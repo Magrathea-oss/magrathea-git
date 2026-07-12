@@ -4,7 +4,6 @@ import java.util.Objects;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.governance.repository.application.PublishImmutableProfileVersionPort;
 import works.magrathea.git.governance.repository.application.PublishedProfileVersion;
-import works.magrathea.git.repository.governance.domain.SemanticPolicyHash;
 
 /** Application command handler for immutable publication required by {@code @REQ-GOV-004}. */
 public final class PublishProfileVersionUseCase {
@@ -40,7 +39,7 @@ public final class PublishProfileVersionUseCase {
         var published = new PublishedProfileVersion(
                 profile.family(),
                 profile.version(),
-                new SemanticPolicyHash(profile.normalizedSemanticFields()).value(),
+                profile.compiledPolicy().snapshot().semanticHash(),
                 profile.yaml(),
                 PublishedProfileVersion.CURRENT_STORAGE_SCHEMA,
                 PublishedProfileVersion.CURRENT_COMPILER_VERSION,

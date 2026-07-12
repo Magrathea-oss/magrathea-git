@@ -1,7 +1,7 @@
 = 6. Runtime View
 :toc:
 
-Status: *planned / Gherkin-informed with four implementation-informed flows*. `REQ-NS-001`, `REQ-GOV-004` immutable profile publication, `REQ-GOV-018` projection rebuild after restart, and the `REQ-GOV-025` unsafe-YAML rejection flow are implemented-and-validated. Other Repository Governance runtime behavior remains planned.
+Status: *planned / Gherkin-informed with five implementation-informed flows*. `REQ-NS-001`, `REQ-GOV-004` immutable profile publication, `REQ-GOV-018` projection rebuild after restart, `REQ-GOV-025` unsafe-YAML rejection, and bounded exact-match `REQ-GOV-026` compilation/evaluation are implemented-and-validated. Other Repository Governance runtime behavior remains planned.
 
 == Nested Repository Creation and Listing (`REQ-NS-001`)
 
@@ -39,6 +39,18 @@ The validated Cucumber flow executes against a real temporary private local bare
 . Attempts to overwrite the published version or recreate/rebind revision 1 fail. Resolution still returns the original profile and binding, and the three-commit history remains preserved.
 
 Focused Cucumber validation passed 1 scenario/7 steps, and the full Maven `verify` reactor passed. This evidence implements local Git publication only for this slice. Governance Git has no hosted/catalog identity or tenant route. General compiler/evaluator/catalog behavior remains absent.
+
+== Deterministic Bounded Policy Compilation and Evaluation (`REQ-GOV-026`)
+
+The validated Cucumber flow passes equivalent strict YAML inputs through the public engine:
+
+. `StrictPolicyYamlValidator` accepts an exact branch matcher either as scalar shorthand or as an explicit mapping and delegates both forms to the same domain `CompiledPolicy` engine.
+. `CompiledPolicy` deterministically orders unordered exact branch and optional-path rules and removes exact duplicates.
+. Fixed schema/compiler identities and canonical rule fields participate in `SemanticPolicyHash`, producing one semantic identity for equivalent inputs.
+. Evaluation applies explicit deny precedence; no match fails closed. Diagnostics and effect plans remain stable.
+. Publication and projection rebuild persist and recover the canonical compiled fields rather than reinterpreting source order.
+
+Focused Cucumber validation passed 1 scenario/6 steps; focused `CompiledPolicy` JavaSpec passed 1/1 and the governance-domain suite passed 3/3. `REQ-GOV-025/004/018` regressions and the full reactor passed. This slice does not implement `REQ-GOV-027` resource bounds, full Git Flow profile semantics, broad matcher language, catalog behavior, or Git mutation enforcement.
 
 == Governance Projection Rebuild after Restart (`REQ-GOV-018`)
 
@@ -90,6 +102,6 @@ Before writability, creation deliberately selects a profile family and exact ver
 
 == Scenario Coverage and Remaining Gaps
 
-The backlog specifies SSH authentication and key failure, strict command/path rejection, baseline protected-ref and stale push rejection, stale-tip and revoked-permission PR merge rejection, SQLite event-loop isolation, restart durability, and exhausted write-contention handling. Only the nested repository creation/listing, immutable profile publication, governance projection rebuild, and unsafe-YAML rejection flows above have runtime validation. The dynamic diagrams remain representative planned architectural flows rather than a diagram per scenario; see xref:appendix-requirements.adoc[the requirements appendix] for the complete mapping.
+The backlog specifies SSH authentication and key failure, strict command/path rejection, baseline protected-ref and stale push rejection, stale-tip and revoked-permission PR merge rejection, SQLite event-loop isolation, restart durability, and exhausted write-contention handling. Only the nested repository creation/listing, immutable profile publication, governance projection rebuild, unsafe-YAML rejection, and bounded exact-match policy compilation/evaluation flows above have runtime validation. The dynamic diagrams remain representative planned architectural flows rather than a diagram per scenario; see xref:appendix-requirements.adoc[the requirements appendix] for the complete mapping.
 
-Repository provisioning recovery, group moves/redirects, generic scheduler saturation, cancellation, storage exhaustion, and quantified recovery/capacity behavior still lack agreed executable scenarios. Declarative governance, profile-specific bootstrap, same-family upgrade, conformance, fail-closed cache/store recovery, deterministic compilation/evaluation, configured bound enforcement, and representative Git Flow profile semantics have planned Gherkin coverage under `REQ-GOV-001..027`, but—apart from `REQ-GOV-004` immutable publication, `REQ-GOV-018` projection rebuild, and `REQ-GOV-025` rejection—still lack runtime implementation and scenario validation. The `ProfileSelection` micro-slice is `PARTIAL_PURE_DOMAIN_SUPPORT` only. Fine-grained tagged decisions and measurable thresholds remain open. Status: *actionable*, owner: implementation/product workflow with `arc42` and `c4model` synchronization after evidence exists.
+Repository provisioning recovery, group moves/redirects, generic scheduler saturation, cancellation, storage exhaustion, and quantified recovery/capacity behavior still lack agreed executable scenarios. Declarative governance, profile-specific bootstrap, same-family upgrade, conformance, fail-closed cache/store recovery, configured bound enforcement, and representative Git Flow profile semantics have planned Gherkin coverage under `REQ-GOV-001..027`, but—apart from `REQ-GOV-004` immutable publication, `REQ-GOV-018` projection rebuild, `REQ-GOV-025` rejection, and the bounded exact-match `REQ-GOV-026` slice—still lack runtime implementation and scenario validation. The `ProfileSelection` micro-slice is `PARTIAL_PURE_DOMAIN_SUPPORT` only. Fine-grained tagged decisions and measurable thresholds remain open. Status: *actionable*, owner: implementation/product workflow with `arc42` and `c4model` synchronization after evidence exists.

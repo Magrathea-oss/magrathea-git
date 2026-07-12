@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "episodeId": "0003-compiled-policy-deterministic-evaluation",
+  "status": "PASS_WITH_WARNING",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0003-compiled-policy-deterministic-evaluation.messages.json",
+    "sha256": "3d67d988e8e8561d7fa5f34973b22c17233a009bdd13ef07f8b2138a511b74c9",
+    "byteSize": 65321,
+    "messageCount": 52,
+    "toolCallResultPairCount": 28
+  },
+  "immutableSources": {
+    "rawEpisodeSha256": "c0efedfa318332a4c6d76018df96d64632c9fc0a7ba7fdae7d88444073089fd9",
+    "eventsSha256": "3038b5c3f206e89952d57f1c5622760b3406ecf49d5afecdb55d2497921f9a10",
+    "eventCount": 326,
+    "finalEventHash": "3da97307ecfb54ba23ec8116b495a63cc2f4a902340c2b2576eb5d6494ef0c79"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:REQ-GOV-026:deterministic-policy-domain-lineage",
+    "repository": "magrathea-git",
+    "requirementId": "REQ-GOV-026",
+    "subjects": [
+      "works.magrathea.git.repository.governance.domain.SemanticPolicyHash",
+      "works.magrathea.git.repository.governance.domain.CompiledPolicy"
+    ],
+    "commitAncestryRoot": "5a7bf017d897da1fdf090918089db3a26f35bca2",
+    "episodeMembers": [
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation"
+    ],
+    "reason": "CompiledPolicy directly reuses SemanticPolicyHash, shares REQ-GOV-026, and f1c7e5f descends from the episode-0002 commit. Partitioning must keep episode 0003 with episode 0002 and its already recorded six-trace JavaSpec construction-defect ladder."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Raw episode validates against the installed workflow-owned bdd-java-episode-v2 schema."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 326 sequence numbers, zero-rooted links, canonical hashes, final hash, sealed events SHA-256, metadata SHA-256, raw episode SHA-256, and candidate source references were recomputed and match."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 28 retained tool observations follow an assistant envelope containing the matching real structured tool call. IDs and names are unique and pair exactly; four nonessential calls (two unrelated successful builds and two duplicate final source reads) were omitted with their results."
+    },
+    {
+      "name": "chronology",
+      "status": "PASS",
+      "evidence": "Retained source sequences ascend through executable fingerprint, corrected Java 21 JavaSpec baseline, describe, generated-spec inspection, exact spec edit, missing-class RED, dry-run, run --generate structural RED, generated-shell inspection, exact implementation/spec edits, focused GREEN, zero-pending report, full domain/module/reactor verification summaries, final scope/hashes, candidate tree, and final handoff."
+    },
+    {
+      "name": "describeAndGenerationBoundary",
+      "status": "PASS",
+      "evidence": "The view retains exact describe output that generated the initial specification and no production class, post-describe production absence, the first spec edit, the subsequent no-write missing-class RED, and run --generate output naming the exact Generated class skeleton path."
+    },
+    {
+      "name": "exactEdits",
+      "status": "PASS",
+      "evidence": "The initial specification edit, generated production-shell replacement, unused-import cleanup, and explicit semantic-hash assertion edit retain their real bounded arguments and paired results."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one JavaSpec example and approved behavior are retained. Canonical duplicate-free compilation and deterministic evaluation are one coherent CompiledPolicy contract; equal snapshot/hash/evaluation, deny precedence, and fail-closed output are jointly required observations."
+    },
+    {
+      "name": "verificationEvidence",
+      "status": "PASS",
+      "evidence": "Causally important output retains profile correction, meaningful RED, exact generation, representative structural RED diagnostics, focused 1/1, full domain 3/3, module success state, full-reactor exact exit/log hash, zero pending, final scope/hashes, and candidate tree; unrelated successful output and warning noise are omitted."
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "evidence": "REQ-GOV-026 is explicitly labeled PARTIAL_PURE_DOMAIN_SUPPORT and gherkinScenarioCompletion=false; YAML parsing/publication/application integration are excluded."
+    },
+    {
+      "name": "privacyAndSecrets",
+      "status": "PASS",
+      "evidence": "No private home/workspace path, private Maven-cache path, temporary absolute path, credential, reward, or RL state field remains in candidate messages."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Episode 0003 is grouped with episode 0002 and its six-trace defect ladder under one REQ-GOV-026 deterministic-policy lineage because CompiledPolicy reuses SemanticPolicyHash and its commit descends from episode 0002."
+    },
+    {
+      "name": "sftOutputMinimization",
+      "status": "PASS",
+      "evidence": "Candidate reduced from 106338 to 65321 bytes (38.6%). Removed 13200 characters of unrelated Maven scenarios, most repetitive structural diagnostics while retaining three representative errors plus exact generation/exit, 5093-character reactor tail except exact exit/log hash, two duplicate final source dumps, and warning-only module output. Exact edits, fingerprint, boundaries, GREEN summaries, scope hashes, and final handoff remain."
+    },
+    {
+      "name": "agentContracts",
+      "status": "WARN",
+      "evidence": "Installed pack validator reports pre-existing project AGENTS.md gaps for semantic atomicity, dataset-writer, dataset-curator, and typed stops. Dataset-writer cannot modify AGENTS.md; sealed-trace and derived-view checks are unaffected."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "note": "Mechanical candidate gates and curator-requested minimization pass. Final CURATED_SFT requires a fresh read-only dataset-curator trajectory approving corrected candidate hash 3d67d988e8e8561d7fa5f34973b22c17233a009bdd13ef07f8b2138a511b74c9.",
+  "correction": {
+    "status": "CORRECTED_FOR_RECURATION",
+    "curatorStatus": "QUALITY_REJECTED",
+    "curatorTraceId": "23693ade-af39-4771-81b8-9175cbb6a53c",
+    "supersededCandidateSha256": "12f28c65c3191dc113ddef2bec14652482793842b41626da5510a2b17aa53a38",
+    "reason": "Re-derived from the same immutable sealed trace to satisfy SFT output minimization; raw episode, sealed events, behavior, exact edits, and product code are unchanged."
+  }
+}

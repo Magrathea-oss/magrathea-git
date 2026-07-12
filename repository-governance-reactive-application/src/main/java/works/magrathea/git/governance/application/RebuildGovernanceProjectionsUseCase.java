@@ -15,7 +15,6 @@ import works.magrathea.git.governance.repository.application.ProjectionRebuildRe
 import works.magrathea.git.governance.repository.application.PublishedProfileVersion;
 import works.magrathea.git.governance.repository.application.ReplaceDisposableGovernanceProjectionsPort;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
-import works.magrathea.git.repository.governance.domain.SemanticPolicyHash;
 
 /** Rebuilds disposable governance projections from verified private authority for {@code @REQ-GOV-018}. */
 public final class RebuildGovernanceProjectionsUseCase {
@@ -50,7 +49,10 @@ public final class RebuildGovernanceProjectionsUseCase {
         Map<String, PublishedProfileVersion> profilesByIdentity = new HashMap<>();
         for (PublishedProfileVersion profile : profiles) {
             requireCompatible(profile);
-            String recomputedHash = new SemanticPolicyHash(profile.normalizedSemanticFields()).value();
+            String recomputedHash = CompiledPolicyPersistenceFields
+                    .decode(profile.normalizedSemanticFields())
+                    .snapshot()
+                    .semanticHash();
             if (!recomputedHash.equals(profile.semanticHash())) {
                 throw new IllegalStateException("Authoritative profile semantic hash mismatch");
             }

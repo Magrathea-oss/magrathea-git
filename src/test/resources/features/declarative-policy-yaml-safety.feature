@@ -21,7 +21,7 @@ Business Need: Compile untrusted policy YAML safely and deterministically
       | filesystem or network access             |
       | an unsupported unbounded matcher         |
 
-  @REQ-GOV-026 @non-functional-requirement @not-implemented
+  @REQ-GOV-026 @non-functional-requirement @implemented-and-validated
   Scenario: Equivalent policy semantics compile to the same decision snapshot
     Given two accepted YAML documents differ only in semantically irrelevant ordering and supported shorthand
     When the same public engine normalizes, compiles, and hashes both documents with the same schema and compiler version

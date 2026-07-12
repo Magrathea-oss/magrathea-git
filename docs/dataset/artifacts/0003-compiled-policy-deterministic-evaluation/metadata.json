@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "d217b6ef-db58-47a5-8896-4e88f640b71a",
+  "parentTraceId": null,
+  "startedAt": "2026-07-12T21:16:55.663Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Implement the smallest pure-domain Spec BDD slice needed for REQ-GOV-026 deterministic policy compilation/evaluation. First inspect/build current `/home/paperboy/workspace/javaspec` develop and obey generated-skeleton/sealed trajectory rules with exact commit-qualified JAR provenance. In `repository-governance-domain`, add a compact immutable policy model: exact bounded matchers (branch and optional path), allow/deny rule effects, complete input facts, deterministic compiled snapshot, decision, stable diagnostics and effect plan. Compilation must canonicalize semantically unordered rules (sorting and exact duplicate elimination), include fixed schema/compiler identity, and evaluate independent of insertion order with explicit deny precedence; no wall-clock/env/filesystem/network dependencies. Reuse `SemanticPolicyHash` for canonical hash rather than SHA duplication. Specify at least: reordered/duplicate semantically equivalent rules produce same hash/snapshot and same evaluation; deny precedence is stable; no match fails closed with deterministic diagnostic/effect plan. Do not parse YAML, edit Gherkin, or touch application/infrastructure. Run JavaSpec generation RED/GREEN, module and reactor verification. Commit nothing; report handoff APIs and provenance. Dataset capture per spec-driven workflow.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-12T07:35:23.098Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b",
+  "initialGit": {
+    "head": "f1c7e5f1ac0e23c96efa019ae319c9db01e61557",
+    "tree": "dfd7177892e43442d023b98e6d96957e9cf63ccc",
+    "statusPorcelainV2": ""
+  }
+}

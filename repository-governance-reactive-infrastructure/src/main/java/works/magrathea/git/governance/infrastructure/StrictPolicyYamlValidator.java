@@ -1,9 +1,11 @@
 package works.magrathea.git.governance.infrastructure;
 
+import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.Map;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
 import java.util.Set;
-import java.util.TreeMap;
 import org.snakeyaml.engine.v2.api.LoadSettings;
 import org.snakeyaml.engine.v2.api.lowlevel.Compose;
 import org.snakeyaml.engine.v2.api.lowlevel.Parse;
@@ -24,10 +26,15 @@ import org.snakeyaml.engine.v2.schema.JsonSchema;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
+import works.magrathea.git.governance.application.CompiledPolicyPersistenceFields;
 import works.magrathea.git.governance.application.PolicyRejectionReason;
 import works.magrathea.git.governance.application.PolicyYamlValidation;
 import works.magrathea.git.governance.application.PolicyYamlValidator;
 import works.magrathea.git.governance.application.ValidatedPolicyProfile;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 
 /** Strict SnakeYAML Engine parser for the deliberately small supported policy schema. */
 public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
@@ -210,7 +217,7 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
             String key = ((ScalarNode) tuple.getKeyNode()).getValue();
             PolicyRejectionReason result = key.equals("effect")
                     ? requireScalar(tuple.getValueNode())
-                    : inspectMapping(tuple.getValueNode(), MATCHER_FIELDS, true);
+                    : inspectMatcher(tuple.getValueNode());
             if (result != null) {
                 return result;
             }
@@ -233,31 +240,35 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                 || !(rulesNode instanceof SequenceNode rules)) {
             return null;
         }
-        Map<String, String> fields = new TreeMap<>();
-        fields.put("profile.family", family);
-        fields.put("schema.apiVersion", apiVersion);
-        fields.put("schema.kind", kind);
-        for (int index = 0; index < rules.getValue().size(); index++) {
-            if (!(rules.getValue().get(index) instanceof MappingNode rule)) {
+        List<Rule> domainRules = new ArrayList<>();
+        for (Node ruleNode : rules.getValue()) {
+            if (!(ruleNode instanceof MappingNode rule)) {
                 return null;
             }
-            String prefix = "rules.%04d.".formatted(index);
             String effect = scalar(rule, "effect");
-            MappingNode matcher = mapping(rule, "matcher");
-            if (effect == null || matcher == null) {
+            Node matcher = value(rule, "matcher");
+            String branch = matcher instanceof ScalarNode shorthand
+                    ? shorthand.getValue()
+                    : matcher instanceof MappingNode expanded ? scalar(expanded, "branch") : null;
+            String path = matcher instanceof MappingNode expanded ? scalar(expanded, "path") : null;
+            if (effect == null || branch == null) {
                 return null;
             }
-            fields.put(prefix + "effect", effect);
-            String branch = scalar(matcher, "branch");
-            String path = scalar(matcher, "path");
-            if (branch != null) {
-                fields.put(prefix + "matcher.branch", branch);
+            RuleEffect ruleEffect;
+            try {
+                ruleEffect = RuleEffect.valueOf(effect.toUpperCase(Locale.ROOT));
+            } catch (IllegalArgumentException unsupported) {
+                return null;
             }
-            if (path != null) {
-                fields.put(prefix + "matcher.path", path);
-            }
+            domainRules.add(new Rule(new ExactMatcher(branch, Optional.ofNullable(path)), ruleEffect));
         }
-        return new ValidatedPolicyProfile(yaml, family, version, fields);
+        CompiledPolicy compiledPolicy = new CompiledPolicy(domainRules);
+        return new ValidatedPolicyProfile(
+                yaml,
+                family,
+                version,
+                CompiledPolicyPersistenceFields.encode(family, apiVersion, kind, compiledPolicy),
+                compiledPolicy);
     }
 
     private MappingNode mapping(MappingNode parent, String field) {
@@ -277,6 +288,13 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
             }
         }
         return null;
+    }
+
+    private PolicyRejectionReason inspectMatcher(Node node) {
+        if (node instanceof ScalarNode) {
+            return null;
+        }
+        return inspectMapping(node, MATCHER_FIELDS, true);
     }
 
     private PolicyRejectionReason inspectMapping(Node node, Set<String> allowedFields, boolean scalarValues) {

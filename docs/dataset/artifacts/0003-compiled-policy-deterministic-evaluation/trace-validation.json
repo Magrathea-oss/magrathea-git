@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "d217b6ef-db58-47a5-8896-4e88f640b71a",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 326,
+    "eventsSha256": "3038b5c3f206e89952d57f1c5622760b3406ecf49d5afecdb55d2497921f9a10",
+    "finalEventHash": "3da97307ecfb54ba23ec8116b495a63cc2f4a902340c2b2576eb5d6494ef0c79",
+    "patchSha256": null
+  },
+  "checks": [
+    {"name":"hashChain","status":"PASS","evidence":"326 sequence numbers, zero-rooted previousHash links, canonical event hashes, terminal hash, events SHA-256, metadata SHA-256, and seal fields independently recomputed."},
+    {"name":"agentAndPrompt","status":"PASS","evidence":"agent=spec-driven; workflow=bdd-java; prompt=bdd-java-spec-driven-v9; captureMode=RAW_EVENT_STREAM; supplied tool registry fingerprint matches metadata."},
+    {"name":"launcherProvenance","status":"PASS","evidence":"Pre-baseline sequence 24/26 reports exact selected JAR path, version 1.0.0-RC4-dev-7fd7054, and SHA-256 201e7702...74beb; independent current fingerprint agrees."},
+    {"name":"newSubjectBoundary","status":"PASS","evidence":"Initial clean Git and pre-authoring source listing/baseline prove both CompiledPolicy paths absent; describe at 162/164 generated the initial spec and no production class; post-edit missing-class RED at 195/197 proves production stayed absent; run --generate call_qP42... at 207/209 first created the exact production path and reported Generated class skeleton."},
+    {"name":"redGreen","status":"PASS","evidence":"Java 8 profile baseline mistake is retained and corrected to Java 21; no-write missing-class RED, dry-run, generated structural RED, focused 1/1, full domain 3/3, module Maven PASS, full reactor PASS, and zero pending are chronological."},
+    {"name":"semanticAtomicity","status":"PASS","evidence":"Exactly one JavaSpec example expresses one approved CompiledPolicy behavior: canonical compilation and deterministic evaluation require jointly observable equal snapshots/hashes/evaluations, explicit deny precedence, and deterministic fail-closed output."},
+    {"name":"scopeAndHashes","status":"PASS","evidence":"Initial Git was clean; seal delta and final status contain only the two authorized CompiledPolicy paths. Final file hashes match the handoff and independent reads."},
+    {"name":"specIntegrity","status":"PASS","evidence":"The post-implementation assertion added explicit semantic-hash equality without removing or weakening any assertion; implementation cleanup removed only an unused import."},
+    {"name":"independentVerification","status":"PASS","evidence":"Dataset-writer repeated focused JavaSpec 1/1 and module Maven verification successfully and reproduced exact file/JAR hashes."},
+    {"name":"agentContracts","status":"WARN","evidence":"Installed validator reports pre-existing AGENTS.md gaps for semantic atomicity, dataset-writer, dataset-curator, and typed stops. Runtime contracts governed this episode; dataset-writer cannot modify AGENTS.md."},
+    {"name":"privacyAndRl","status":"PASS","evidence":"Private paths remain only in separated immutable raw evidence. Derived candidate redacts private roots. No credentials, reward, or RL state sidecar is emitted."}
+  ]
+}

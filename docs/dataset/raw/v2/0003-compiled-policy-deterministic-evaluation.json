@@ -1,0 +1,566 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0003-compiled-policy-deterministic-evaluation",
+  "parentEpisodeId": null,
+  "continuationId": null,
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b",
+    "initialCommit": "f1c7e5f1ac0e23c96efa019ae319c9db01e61557",
+    "initialTree": "dfd7177892e43442d023b98e6d96957e9cf63ccc",
+    "finalCommit": "f1c7e5f1ac0e23c96efa019ae319c9db01e61557",
+    "finalTree": "dfd7177892e43442d023b98e6d96957e9cf63ccc",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-7fd7054",
+      "commit": "7fd7054ba02c0217d1ce3fe783ae5c95c5a5b00a",
+      "fingerprint": "launcher=1.0.0-RC4-dev-7fd7054; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-7fd7054/javaspec-1.0.0-RC4-dev-7fd7054.jar; jarSha256=201e7702f61066e976ec7092cfb3c550a1e146a55c2dc92a555f5e4401374beb"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 selected for authoritative JavaSpec RED/GREEN",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Initial Git clean. Base commit/tree unchanged; exactly two authorized files were absent initially and untracked finally. Candidate tree f9a365503a4ea8ffa704b7f41af9e9d8f07c45ba was computed with a temporary index.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement one semantically atomic pure-domain CompiledPolicy behavior: deterministically compile immutable bounded exact-match rules into a canonical duplicate-free snapshot with fixed schema/compiler identity and SemanticPolicyHash, then evaluate insertion-order independently with deny precedence and deterministic fail-closed diagnostics/effect plan.",
+    "requirements": [
+      "REQ-GOV-026"
+    ],
+    "requirementIds": [
+      "REQ-GOV-026"
+    ],
+    "scenarioIds": [
+      "Equivalent policy semantics compile to the same decision snapshot"
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "repository-governance-domain/target/** (ignored generated/evidence output)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "The sealed spec-driven RAW_EVENT_STREAM proves one semantically atomic pure-domain JavaSpec behavior with exact pre-baseline executable provenance, strict describe/generate boundaries, meaningful RED, focused/full GREEN, bounded scope, exact hashes, and independent verification.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 326 events and sealed hashes independently recomputed."
+      },
+      {
+        "name": "trainingTarget",
+        "status": "PASS",
+        "evidence": "spec-driven v9 pure-domain JavaSpec behavior for REQ-GOV-026."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Pre-baseline exact selected develop JAR path, version, and SHA-256 are sealed."
+      },
+      {
+        "name": "authoringAndGenerationBoundary",
+        "status": "PASS",
+        "evidence": "describe created the initial spec only; missing-class RED after the first edit proves production absent; run --generate call_qP42... first created and exactly reported CompiledPolicy.java."
+      },
+      {
+        "name": "redGreen",
+        "status": "PASS",
+        "evidence": "Missing-class no-write RED, dry-run, generated structural RED, focused 1/1, domain 3/3, module and reactor PASS, zero pending."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Only two authorized files added; exact final hashes and candidate tree match."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "One example and one approved CompiledPolicy behavior jointly cover canonical compilation and its deterministic deny/fail-closed evaluation contract."
+      },
+      {
+        "name": "specIntegrity",
+        "status": "PASS",
+        "evidence": "No assertion was removed or weakened; explicit hash equality was added."
+      },
+      {
+        "name": "agentContracts",
+        "status": "WARN",
+        "evidence": "Installed validator reports pre-existing AGENTS.md governance gaps outside dataset-writer scope."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward or RL state artifact emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 26,
+      "timestamp": "2026-07-12T21:17:17.613Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./bin/javaspec --launcher-fingerprint"
+      },
+      "result": "version 1.0.0-RC4-dev-7fd7054; exact selected JAR; SHA-256 201e7702...74beb.",
+      "exitCode": 0,
+      "summary": "Exact executable JavaSpec provenance captured before project baseline."
+    },
+    {
+      "sequence": 56,
+      "timestamp": "2026-07-12T21:17:38.709Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "mvn -q verify"
+      },
+      "result": "Eight existing Cucumber scenarios and project verification passed.",
+      "exitCode": 0,
+      "summary": "Pre-authoring full project Maven baseline passed."
+    },
+    {
+      "sequence": 62,
+      "timestamp": "2026-07-12T21:18:00.531Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd <javaspec-checkout> && mvn -q verify"
+      },
+      "result": "Command exited with code 0.",
+      "exitCode": 0,
+      "summary": "Current JavaSpec develop checkout build passed without modifying it."
+    },
+    {
+      "sequence": 152,
+      "timestamp": "2026-07-12T21:19:02.104Z",
+      "eventType": "corrected_tool_incident",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "domain JavaSpec baseline --compile without profile"
+      },
+      "result": "Profile compatibility error: records require Java 17 but default target was Java 8.",
+      "exitCode": 1,
+      "summary": "The first JavaSpec baseline command omitted the required Java 21 profile."
+    },
+    {
+      "sequence": 158,
+      "timestamp": "2026-07-12T21:19:08.455Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "domain JavaSpec baseline --compile --profile java21"
+      },
+      "result": "Existing ProfileSelection and SemanticPolicyHash examples passed 2/2, zero pending.",
+      "exitCode": 0,
+      "summary": "Corrected pre-authoring JavaSpec baseline passed on Java 21."
+    },
+    {
+      "sequence": 164,
+      "timestamp": "2026-07-12T21:19:12.634Z",
+      "eventType": "authoring_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "javaspec describe works.magrathea.git.repository.governance.domain.CompiledPolicy"
+      },
+      "result": "Generated specification CompiledPolicySpec.java; No production class was generated.",
+      "exitCode": 0,
+      "summary": "JavaSpec describe created the initial CompiledPolicy specification and no production class."
+    },
+    {
+      "sequence": 185,
+      "timestamp": "2026-07-12T21:19:54.417Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "operation": "replace generated placeholder with canonical compilation, deny-precedence, and fail-closed example"
+      },
+      "result": "Successfully replaced 2 blocks.",
+      "exitCode": 0,
+      "summary": "One semantically atomic deterministic compilation/evaluation behavior replaced the generated placeholder."
+    },
+    {
+      "sequence": 197,
+      "timestamp": "2026-07-12T21:20:06.420Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "focused JavaSpec run without --generate, Java 21"
+      },
+      "result": "Missing CompiledPolicy; exact target path reported; No production files were written.",
+      "exitCode": 1,
+      "summary": "Meaningful missing-class RED preserved the absent production boundary after the first spec edit."
+    },
+    {
+      "sequence": 203,
+      "timestamp": "2026-07-12T21:20:11.430Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "focused JavaSpec run --generate --dry-run, Java 21"
+      },
+      "result": "Would generate CompiledPolicy.java; no files were written.",
+      "exitCode": 1,
+      "summary": "Dry-run confirmed one exact production skeleton and no writes."
+    },
+    {
+      "sequence": 209,
+      "timestamp": "2026-07-12T21:20:16.078Z",
+      "eventType": "generation_and_red",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "focused JavaSpec run --generate --compile --profile java21",
+        "toolCallId": "call_qP42jqt9GUqz6yd9czC9vRIy|fc_0ae0561bc82c4030016a54050d84c081919566aac9b7af0298"
+      },
+      "result": "Generated class skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java; compilation failed on required nested model and methods.",
+      "exitCode": 1,
+      "summary": "JavaSpec run --generate first created production and retained structural RED."
+    },
+    {
+      "sequence": 227,
+      "timestamp": "2026-07-12T21:21:03.525Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+        "operation": "replace generated empty class with deterministic compiled policy"
+      },
+      "result": "Successfully replaced 1 block.",
+      "exitCode": 0,
+      "summary": "The generated shell received the smallest coherent immutable domain implementation."
+    },
+    {
+      "sequence": 233,
+      "timestamp": "2026-07-12T21:21:07.639Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+        "operation": "remove unused ArrayList import"
+      },
+      "result": "Successfully replaced 1 block.",
+      "exitCode": 0,
+      "summary": "An unused import introduced in the bounded implementation edit was removed."
+    },
+    {
+      "sequence": 239,
+      "timestamp": "2026-07-12T21:21:12.091Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "operation": "add explicit semantic hash equality assertion"
+      },
+      "result": "Successfully replaced 1 block.",
+      "exitCode": 0,
+      "summary": "The existing snapshot equality assertion was strengthened with explicit semantic-hash equality without removing assertions."
+    },
+    {
+      "sequence": 251,
+      "timestamp": "2026-07-12T21:21:23.443Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "focused CompiledPolicy JavaSpec run --compile --profile java21"
+      },
+      "result": "Examples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Focused JavaSpec GREEN passed."
+    },
+    {
+      "sequence": 261,
+      "timestamp": "2026-07-12T21:21:33.701Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "repository-governance-domain/target/javaspec-generation-green.json"
+      },
+      "result": "outcome=NO_CHANGES; appliedWrites=0; pendingGenerationWork=0; pendingStubs=[]",
+      "exitCode": 0,
+      "summary": "Final generation report proved no pending generation work or stubs."
+    },
+    {
+      "sequence": 272,
+      "timestamp": "2026-07-12T21:21:40.288Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "full domain JavaSpec run --compile --profile java21"
+      },
+      "result": "Examples: 3 total, 3 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Full domain JavaSpec GREEN passed."
+    },
+    {
+      "sequence": 278,
+      "timestamp": "2026-07-12T21:21:48.873Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -q -pl repository-governance-domain verify"
+      },
+      "result": "Command exited with code 0; warning-only output.",
+      "exitCode": 0,
+      "summary": "Affected module Maven verification passed."
+    },
+    {
+      "sequence": 284,
+      "timestamp": "2026-07-12T21:21:57.939Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -q verify"
+      },
+      "result": "exit=0; log SHA-256 83573f2...50a8; existing Cucumber suite passed.",
+      "exitCode": 0,
+      "summary": "Full Maven reactor verification passed."
+    },
+    {
+      "sequence": 296,
+      "timestamp": "2026-07-12T21:22:08.127Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "final status, hashes, Git commit/tree, and launcher fingerprint"
+      },
+      "result": "Only two CompiledPolicy paths; production 58a3cf...7789; spec e70129...33aa; unchanged HEAD/base tree; exact launcher fingerprint.",
+      "exitCode": 0,
+      "summary": "Final scope, file hashes, Git state, and launcher fingerprint matched the handoff."
+    },
+    {
+      "sequence": 305,
+      "timestamp": "2026-07-12T21:22:18.226Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "temporary-index git write-tree"
+      },
+      "result": "f9a365503a4ea8ffa704b7f41af9e9d8f07c45ba",
+      "exitCode": 0,
+      "summary": "A temporary index computed the uncommitted candidate tree without changing the real index."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0003-compiled-policy-deterministic-evaluation/bounded-behavior.patch",
+      "sha256": "3beed317bd4405621bcb1c2562019d06893647e05679ed93d1b63131cd8c3e2c",
+      "byteSize": 8874,
+      "description": "Bounded authorized two-new-file behavior patch."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "sealed JavaSpec launcher fingerprint before baseline",
+        "exitCode": 0,
+        "summary": "Exact version, selected JAR, and JAR SHA-256 captured."
+      },
+      {
+        "command": "sealed missing-class RED, dry-run, generated structural RED, and final JavaSpec GREEN",
+        "exitCode": 0,
+        "summary": "Focused 1/1 and full domain 3/3 passed with zero pending."
+      },
+      {
+        "command": "./mvnw -q -pl repository-governance-domain verify",
+        "exitCode": 0,
+        "summary": "Sealed and independently repeated module verification passed."
+      },
+      {
+        "command": "./mvnw -q verify",
+        "exitCode": 0,
+        "summary": "Sealed full Maven reactor passed."
+      },
+      {
+        "command": "independent seal/hash-chain/schema/scope validation",
+        "exitCode": 0,
+        "summary": "326-event chain, source hashes, boundaries, scope, and V2 schema passed."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0003-compiled-policy-deterministic-evaluation/trace-validation.json",
+        "sha256": "3991100fe05c3d9f9d080dd49c98a2803ebaeaf633a0e8050d13e96bf1ec4a31",
+        "mediaType": "application/json",
+        "byteSize": 3305,
+        "description": "Independent trace validation results."
+      },
+      {
+        "path": "docs/dataset/artifacts/0003-compiled-policy-deterministic-evaluation/bounded-behavior.patch",
+        "sha256": "3beed317bd4405621bcb1c2562019d06893647e05679ed93d1b63131cd8c3e2c",
+        "mediaType": "text/x-patch",
+        "byteSize": 8874,
+        "description": "Bounded authorized two-new-file behavior patch."
+      },
+      {
+        "path": "docs/dataset/artifacts/0003-compiled-policy-deterministic-evaluation/evidence-summary.md",
+        "sha256": "afd231dbb93b36519de38c6d7a744ec35f59fdfaf537ee29b5dc2ae9e81f4c28",
+        "mediaType": "text/markdown",
+        "byteSize": 1097,
+        "description": "Evidence summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0003-compiled-policy-deterministic-evaluation/resume-capsule.md",
+        "sha256": "50c2d8634b0ae77b49de31020dccc156709d63eb42504d42020feaac35882ec4",
+        "mediaType": "text/markdown",
+        "byteSize": 1465,
+        "description": "Compact safe-resume state."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "CompiledPolicy canonicalizes and hashes immutable exact-match rules and evaluates them deterministically with deny precedence and fail-closed output."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": null,
+    "peakContextTokens": 61043,
+    "totalInputTokens": 82008,
+    "cachedInputTokens": 1482752,
+    "outputTokens": 12943,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 41
+  },
+  "curation": {
+    "status": "CURATED_SFT_CANDIDATE",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "Final CURATED_SFT requires a separate read-only dataset-curator trajectory approving the exact candidate hash.",
+      "The corrected Java 8-default baseline attempt is retained in raw evidence.",
+      "Project AGENTS.md lacks validator-expected governance sections; active runtime contracts governed the episode.",
+      "The broader Gherkin scenario remains incomplete; YAML parsing, publication, and application/infrastructure integration are excluded.",
+      "No RL sidecar or reward was emitted."
+    ],
+    "sftEligibility": {
+      "status": "CANDIDATE",
+      "reason": "One mechanically valid RAW_EVENT_STREAM JavaSpec behavior with complete provenance, strict generation boundaries, RED/GREEN, bounded scope, privacy-safe chronological messages, and mechanical validation; independent curation remains required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No independent evaluation-case approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0003-compiled-policy-deterministic-evaluation/events.jsonl",
+      "sha256": "3038b5c3f206e89952d57f1c5622760b3406ecf49d5afecdb55d2497921f9a10",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 1148166,
+      "description": "Immutable sealed raw observable event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0003-compiled-policy-deterministic-evaluation/metadata.json",
+      "sha256": "b98ce0be6db8419b7e56274e9d2577bb601ca3b27cfcf481ced4fed75e53cf10",
+      "mediaType": "application/json",
+      "byteSize": 2265,
+      "description": "Trajectory metadata."
+    },
+    {
+      "path": "docs/dataset/artifacts/0003-compiled-policy-deterministic-evaluation/seal.json",
+      "sha256": "93e1c9d0d6bedb50d13ac393ec7d62c809504800edd048b0fc24f64be7c90d10",
+      "mediaType": "application/json",
+      "byteSize": 1471,
+      "description": "Trajectory seal manifest."
+    },
+    {
+      "path": "docs/dataset/artifacts/0003-compiled-policy-deterministic-evaluation/bounded-behavior.patch",
+      "sha256": "3beed317bd4405621bcb1c2562019d06893647e05679ed93d1b63131cd8c3e2c",
+      "mediaType": "text/x-patch",
+      "byteSize": 8874,
+      "description": "Bounded authorized two-new-file behavior patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0003-compiled-policy-deterministic-evaluation/trace-validation.json",
+      "sha256": "3991100fe05c3d9f9d080dd49c98a2803ebaeaf633a0e8050d13e96bf1ec4a31",
+      "mediaType": "application/json",
+      "byteSize": 3305,
+      "description": "Independent trace validation results."
+    },
+    {
+      "path": "docs/dataset/artifacts/0003-compiled-policy-deterministic-evaluation/evidence-summary.md",
+      "sha256": "afd231dbb93b36519de38c6d7a744ec35f59fdfaf537ee29b5dc2ae9e81f4c28",
+      "mediaType": "text/markdown",
+      "byteSize": 1097,
+      "description": "Evidence summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0003-compiled-policy-deterministic-evaluation/resume-capsule.md",
+      "sha256": "50c2d8634b0ae77b49de31020dccc156709d63eb42504d42020feaac35882ec4",
+      "mediaType": "text/markdown",
+      "byteSize": 1465,
+      "description": "Compact safe-resume state."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "f1c7e5f1ac0e23c96efa019ae319c9db01e61557",
+    "currentTree": "f9a365503a4ea8ffa704b7f41af9e9d8f07c45ba",
+    "requirementIds": [
+      "REQ-GOV-026"
+    ],
+    "scenarioIds": [
+      "Equivalent policy semantics compile to the same decision snapshot"
+    ],
+    "currentBehavior": "Deterministic immutable exact-match policy compilation/evaluation with canonical duplicate-free rules, stable identity/hash/snapshot, deny precedence, and deterministic fail-closed diagnostics/effect plan.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+        "sha256": "58a3cf8e530cf56ac28e420701dc4d6b67eb4b881b57646e13bb63977bfa7789",
+        "byteSize": 5647
+      },
+      {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "sha256": "e70129332d69b47dae0f8581a5238bbe05a9cc77d207fa766fb8404e578c33aa",
+        "byteSize": 2734
+      }
+    ],
+    "lastVerifiedResult": "Focused JavaSpec 1/1 and module Maven independently pass; sealed full domain JavaSpec 3/3 and full Maven reactor pass; zero pending.",
+    "lastFailureOrStop": null,
+    "unresolvedWork": [
+      "Independent dataset-curator approval is required for final CURATED_SFT.",
+      "YAML normalization/parsing, publication, and application/infrastructure integration remain outside this slice."
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "docs/dataset/**"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-7fd7054; jarSha256=201e7702f61066e976ec7092cfb3c550a1e146a55c2dc92a555f5e4401374beb",
+    "nextPermittedAction": "Parent may delegate read-only dataset-curator review of the exact candidate; any additional behavior requires a separate authorized slice."
+  }
+}
