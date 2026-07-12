@@ -5,7 +5,7 @@ Status: *planned / needs-review*, with implementation evidence for the Namespace
 
 == Business Context
 
-Magrathea Git is the system under design. A collaborator uses its HTTPS web experience directly and uses an external Git client for SSH Git operations. An administrator uses the web experience for identity, key, membership, group, repository, and policy administration. Repository users encounter one repository-level *Policy* panel for familiar controls and workflow/lifecycle governance; the panel does not represent a separate enforcement system.
+Magrathea Git is the system under design. A collaborator is planned to use its HTTPS web experience directly and uses an external Git client for SSH Git operations. The independently built browser frontend currently has no backend API, authentication, browser adapter, E2E path, or production deployment; its component-level scaffold is inside the system boundary but does not establish the planned HTTPS interface. An administrator uses the web experience for identity, key, membership, group, repository, and policy administration. Repository users encounter one repository-level *Policy* panel for familiar controls and workflow/lifecycle governance; the panel does not represent a separate enforcement system.
 
 [plantuml,magrathea-system-context,svg]
 ----
@@ -23,7 +23,7 @@ The xref:appendix-requirements.adoc[executable requirements appendix] contains t
 |Git client |SSH followed by Git smart protocol |Fixed username `git`, public-key proof, strict exec request, pkt-lines and pack data |Host-key proof, authentication result, advertised refs/capabilities, pack/status streams
 |===
 
-A Git client is outside the system. The local SQLite metadata database, tenant bare-repository storage, and private local bare Governance Git store are internal data containers because the application owns how they are used. Governance Git is application persistence, not a `HostedRepository` or external Git system: it has no tenant identity, route, listing, clone URL, SSH/HTTP endpoint, pull request, webhook, import, or mirror. Command and query responsibilities are separate application concerns. Compiled policy snapshots, binding/catalog lookups, and Policy panel read models are rebuildable projections rather than additional authorities. Identity providers, mail, CI, object storage, search, and notification systems are outside current scope and are not assumed to exist.
+A Git client is outside the system. The React/TypeScript browser frontend, planned Web Experience BFF, local SQLite metadata database, tenant bare-repository storage, and private local bare Governance Git store are internal containers because the application owns how they are used. The frontend is currently an independent Vite build under `frontend/`; Maven does not build, embed, or serve it. Governance Git is application persistence, not a `HostedRepository` or external Git system: it has no tenant identity, route, listing, clone URL, SSH/HTTP endpoint, pull request, webhook, import, or mirror. Command and query responsibilities are separate application concerns. Compiled policy snapshots, binding/catalog lookups, and Policy panel read models are rebuildable projections rather than additional authorities. Identity providers, mail, CI, object storage, search, and notification systems are outside current scope and are not assumed to exist.
 
 == System Boundary
 

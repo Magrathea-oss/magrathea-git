@@ -1,4 +1,4 @@
-workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-informed for the REQ-NS-001 Namespace Catalog slice and the implemented-and-validated REQ-GOV-025 unsafe-YAML rejection slice. Repository Governance also has partial pure-domain support for exact profile selection; compilation, evaluation, accepted publication, persistence, and all other governance capabilities remain not implemented." {
+workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-informed for the REQ-NS-001 Namespace Catalog slice, the implemented-and-validated REQ-GOV-025 unsafe-YAML rejection slice, and an independently built browser frontend scaffold. The frontend evidence is component-level only; REQ-GOV-021 and every web Gherkin behavior remain not implemented." {
 
   !identifiers hierarchical
 
@@ -7,7 +7,7 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
     administrator = person "Administrator" "Operates the self-hosted server and administers principals, SSH keys, memberships, groups, and repositories."
     gitClient = softwareSystem "Git Client" "External Git command-line client or compatible developer tool that speaks the Git smart protocol over SSH." "External"
 
-    magrathea = softwareSystem "Magrathea Git" "PARTIAL: REQ-NS-001 has an implementation-informed Namespace Catalog slice. Repository Governance has an implemented-and-validated REQ-GOV-025 rejection slice: unsafe policy YAML is rejected before publication with stable sanitized diagnostics, and blocking validation is isolated on boundedElastic. It also has javaspec-validated partial pure-domain support for exact ProfileSelection. Policy compilation/evaluation, accepted publication and binding, Local Governance Git persistence, REQ-GOV-026/027, and all other governance stories remain not implemented. Git-over-SSH, pull requests, the web experience, and all other capabilities remain planned or not implemented." "Partial" {
+    magrathea = softwareSystem "Magrathea Git" "PARTIAL: REQ-NS-001 has an implementation-informed Namespace Catalog slice. Repository Governance has an implemented-and-validated REQ-GOV-025 rejection slice and javaspec-validated partial pure-domain ProfileSelection support. A separately built React/TypeScript frontend has an implemented-and-validated original application shell and Policy-route component scaffold, but no browser adapter, backend API, authentication, end-to-end path, or Maven serving integration. REQ-GOV-021 and every web Gherkin behavior remain not implemented. Git-over-SSH, pull requests, accepted governance publication/binding, policy evaluation, and all other capabilities remain planned or not implemented." "Partial" {
       identityAccess = container "Identity and Access" "PLANNED EXTRACTABLE BOUNDED CONTEXT: owns principals, SSH public keys, memberships, grants, roles, and current authorization decisions. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. The fixed SSH username 'git' is transport routing data; the accepted public key identifies the principal." "Java 21 bounded context; Spring Boot 4 integration planned" "Planned,Bounded Context"
 
       namespaceCatalog = container "Namespace Catalog" "PARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001: creates arbitrary-depth group hierarchy rows, creates repository catalog entries with stable generated identities and canonical paths, and lists repositories directly in a group. NamespaceCatalogService separates group/repository commands from group repository queries through distinct persistence ports and models. SqliteNamespaceCatalogAdapter implements both ports over one SQLite database and isolates synchronous JDBC on a dedicated bounded-elastic scheduler. Authorization is supplied by the calling use case and is not implemented here; broader catalog lifecycle, visibility, route resolution, Git storage integration, and policy-profile selection during repository creation remain planned or not implemented. Declarative Repository Governance is accepted as a planned direction but is not implemented." "Java 21; Reactor; Xerial SQLite JDBC" "Partial,Bounded Context" {
@@ -36,7 +36,14 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
 
       codeReview = container "Code Review" "PLANNED EXTRACTABLE BOUNDED CONTEXT: owns pull request identity and lifecycle, discussion/review state, observed source and target tips, mergeability, policy orchestration, and merge audit. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. Git remains authoritative for branches and commits." "Java 21 bounded context; Spring Boot 4 integration planned" "Planned,Bounded Context"
 
-      webExperience = container "Web Experience" "PLANNED EXTRACTABLE PRESENTATION CONTEXT/BFF: reactive web orchestration for an original GitHub-familiar UI covering repositories, trees, commits, diffs, nested groups, SSH-key management, and pull requests. It delegates authorization to Identity and Access; UI implementation details are not yet selected." "Spring Boot 4 reactive web orchestration, Java 21; UI technology TBD" "Planned,Bounded Context"
+      browserFrontend = container "Browser Frontend" "SCAFFOLD / COMPONENT-LEVEL IMPLEMENTED AND VALIDATED: an independently built original GitHub-familiar application shell and repository Policy route. The scaffold deliberately makes no default profile selection, preserves immutable profile identity view contracts, invalidates previews when relevant revisions change, renders honest loading/unavailable/empty states, and depends on injectable browser ports. Frozen pnpm install, formatting, lint, 19 tests, and production build pass. It contains no hardcoded production data or copied GitHub assets. No browser adapter, backend API integration, authentication, end-to-end validation, or Maven serving integration exists; REQ-GOV-021 and every web Gherkin behavior remain not implemented." "React 19.2.7; TypeScript 6.0.2; Vite 8.1.4; independently built static assets" "Partial,Scaffold Slice" {
+        frontendShell = component "Application Shell and Routes" "IMPLEMENTED AND COMPONENT-TESTED SCAFFOLD: original GitHub-familiar navigation and route boundaries preserve group and repository context and expose the Policy route without claiming connected data or implemented web behavior." "React 19.2.7; React Router 7.18.1; TypeScript 6.0.2" "Scaffold Slice"
+        repositoryPolicyUi = component "Repository Policy UI" "IMPLEMENTED AND COMPONENT-TESTED SCAFFOLD: renders the profile catalog, exact identity summary, preview panel, and honest loading, unavailable, and empty states. It does not implement REQ-GOV-021 or any other web Gherkin behavior." "React 19.2.7; accessible TypeScript components" "Scaffold Slice"
+        repositoryPolicyState = component "Repository Policy State and Contracts" "IMPLEMENTED AND UNIT-TESTED FRONTEND CORE: immutable view contracts preserve exact family/version/semantic-hash identity, selection starts unselected, exact catalog matching is required, local preview requests bind nothing, and revision changes mark preview state stale." "TypeScript 6.0.2 immutable contracts and pure functions" "Scaffold Slice"
+        repositoryPolicyPorts = component "Repository Policy Browser Ports" "IMPLEMENTED INTERFACES ONLY: injectable catalog, preview, command, and history boundaries permit browser adapters without embedding production data. No browser adapter, HTTP client, API contract, authentication, or backend integration is implemented." "TypeScript interfaces" "Partial"
+      }
+
+      webExperience = container "Web Experience BFF" "PLANNED EXTRACTABLE BACKEND PRESENTATION CONTEXT: future reactive web/API orchestration for repositories, trees, commits, diffs, nested groups, SSH-key management, pull requests, and governance. It delegates authorization to Identity and Access. It does not serve the independently built Browser Frontend through Maven today, and no API or authentication path connects them." "Spring Boot 4 reactive web orchestration, Java 21 planned" "Planned,Bounded Context"
 
       metadataStore = container "SQLite Metadata Database" "PARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001: one SQLite database stores namespace_group and catalog_repository rows used by the implemented Namespace Catalog command/query adapter with immediate consistency. Durable production storage, WAL configuration, and schemas for identities, permissions, pull requests, reviews, durable intents/outbox, and security/policy-decision audit remain planned or not implemented. It is not authoritative for policy profiles or bindings. This is pragmatic command/query separation, not event sourcing, messaging, a generic bus, or separate command/query stores; Git objects and refs remain outside this database." "SQLite via synchronous Xerial JDBC; production durability and WAL planned" "Database,Partial"
 
@@ -45,10 +52,17 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
       bareRepositoryStore = container "Durable Bare-Repository Storage" "PLANNED: dedicated durable local storage root containing bare Git repositories, objects, packs, and refs for the single-node MVP. Catalog identity and authorization are not derived solely from filesystem paths." "Local durable filesystem; layout TBD" "Database,Planned"
     }
 
-    collaborator -> magrathea.webExperience "Browses code and collaborates through groups and pull requests" "HTTPS"
+    collaborator -> magrathea.browserFrontend.frontendShell "Navigates the independently built application shell and repository Policy scaffold; no connected web behavior is claimed" "Browser interaction in component tests"
+    collaborator -> magrathea.webExperience "PLANNED: submits future connected browser requests through the backend presentation context" "HTTPS"
     collaborator -> gitClient "Runs clone, fetch, and push commands"
     gitClient -> magrathea.sshTransport "Clones, fetches, and pushes using the fixed SSH username 'git'" "Git smart protocol over SSH"
-    administrator -> magrathea.webExperience "Administers identities, SSH keys, memberships, groups, and repositories" "HTTPS"
+    administrator -> magrathea.browserFrontend.frontendShell "Navigates the independently built administration shell scaffold; no connected administration behavior is claimed" "Browser interaction in component tests"
+    administrator -> magrathea.webExperience "PLANNED: administers identities, SSH keys, memberships, groups, and repositories through future backend APIs" "HTTPS"
+
+    magrathea.browserFrontend.frontendShell -> magrathea.browserFrontend.repositoryPolicyUi "Routes repository Policy navigation while retaining repository context"
+    magrathea.browserFrontend.repositoryPolicyUi -> magrathea.browserFrontend.repositoryPolicyState "Uses immutable identity, selection, preview, and honest view-state contracts"
+    magrathea.browserFrontend.frontendShell -> magrathea.browserFrontend.repositoryPolicyPorts "Injects the optional catalog boundary into the Policy route; absence is rendered honestly"
+    magrathea.browserFrontend.repositoryPolicyPorts -> magrathea.webExperience "PLANNED ONLY: a future browser adapter would call authenticated backend APIs; no adapter, API, or authentication path exists" "Protocol not selected"
 
     magrathea.webExperience -> magrathea.identityAccess "Authenticates web sessions and requests authorization decisions" "In-process application port initially"
     magrathea.webExperience -> magrathea.namespaceCatalog "Uses group hierarchy, canonical repository routes, and catalog lifecycle use cases" "In-process application port initially"
@@ -92,7 +106,7 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
 
     deploymentEnvironment "Production - Planned Single Node" {
       deploymentNode "Single Application Host" "PLANNED MVP: one operator-managed node. High availability, geo-replication, and externalized bounded contexts are deferred." "Server operating system TBD" "Planned" {
-        deploymentNode "Magrathea Git Application Process" "DESIGN TARGET WITH PARTIAL IMPLEMENTATION EVIDENCE: one executable Spring Boot process is planned to co-deploy the seven intentionally extractable contexts for the MVP. Repository Governance already isolates the implemented REQ-GOV-025 blocking YAML rejection validator on Reactor boundedElastic, but no production deployment or accepted publication is claimed. Co-deployment is an optimization, not a merger of context ownership. Synchronous metadata JDBC and future Git work require separately bounded resources." "Java 21 JVM; Spring Boot 4 target; Reactor boundedElastic used by the implemented validator" "Planned,Partial" {
+        deploymentNode "Magrathea Git Application Process" "DESIGN TARGET WITH PARTIAL IMPLEMENTATION EVIDENCE: one executable Spring Boot process is planned to co-deploy the seven backend contexts for the MVP. The independently built Browser Frontend is not served by Maven and has no deployment instance here. Repository Governance already isolates the implemented REQ-GOV-025 blocking YAML rejection validator on Reactor boundedElastic, but no production deployment or accepted publication is claimed. Co-deployment is an optimization, not a merger of context ownership. Synchronous metadata JDBC and future Git work require separately bounded resources." "Java 21 JVM; Spring Boot 4 target; Reactor boundedElastic used by the implemented validator" "Planned,Partial" {
           containerInstance magrathea.identityAccess
           containerInstance magrathea.namespaceCatalog
           containerInstance magrathea.gitRepository
@@ -120,7 +134,7 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
   views {
     systemContext magrathea "SystemContext" {
       title "C1 System Context: Magrathea Git"
-      description "Phase 2 LATE context. REQ-NS-001 has an implementation-informed Namespace Catalog slice. Repository Governance has an implemented-and-validated REQ-GOV-025 unsafe-YAML rejection slice plus partial pure-domain ProfileSelection support. This does not implement compilation, evaluation, accepted publication or binding, Local Governance Git persistence, REQ-GOV-026/027, or any other governance story. External HTTPS and Git-over-SSH interactions and every other capability shown at this level remain planned or not implemented. Internal containers are intentionally hidden."
+      description "Phase 2 LATE context. REQ-NS-001 has an implementation-informed Namespace Catalog slice; Repository Governance has an implemented-and-validated REQ-GOV-025 rejection slice plus partial pure-domain ProfileSelection support; and an independently built frontend shell/Policy scaffold is component-level implemented and validated. The frontend does not implement REQ-GOV-021 or any web Gherkin behavior and has no browser adapter, backend API, authentication, E2E path, or Maven serving integration. External HTTPS and Git-over-SSH interactions and every other capability shown at this level remain planned or not implemented. Internal containers are intentionally hidden."
       include collaborator
       include administrator
       include gitClient
@@ -129,8 +143,8 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
     }
 
     container magrathea "Containers" {
-      title "C2 Containers: Partial Namespace and Governance Rejection Slices"
-      description "IMPLEMENTATION-INFORMED for REQ-NS-001 and the REQ-GOV-025 rejection path only. Repository Governance strictly rejects eight unsafe YAML construct classes before publication with stable sanitized GOV-YAML-001 through GOV-YAML-008 diagnostics; blocking SnakeYAML Engine 3.0.1 validation runs on boundedElastic, and rejection causes zero publication or binding calls. Focused evidence is 8 Cucumber scenarios/40 steps passing and full Maven verify passing. Compilation/evaluation, accepted publication/binding, REQ-GOV-026/027, all other governance stories, and the Local Governance Git adapter remain not implemented. The planned private Governance Git store is not a hosted repository and has no tenant-facing catalog or route."
+      title "C2 Containers: Partial Backend Slices and Frontend Scaffold"
+      description "IMPLEMENTATION-INFORMED for REQ-NS-001, the REQ-GOV-025 rejection path, and the independently built Browser Frontend scaffold. Frontend evidence is component-level only: frozen pnpm install, formatting, lint, 19 tests, and production build pass for React 19.2.7, TypeScript 6.0.2, and Vite 8.1.4. REQ-GOV-021 and every web Gherkin remain not implemented; no browser adapter, backend API, authentication, E2E path, Maven serving integration, production data, or copied GitHub assets are claimed. Governance compilation/evaluation, accepted publication/binding, REQ-GOV-026/027, all other governance stories, and the Local Governance Git adapter also remain not implemented."
       include collaborator
       include administrator
       include gitClient
@@ -140,6 +154,7 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
       include magrathea.repositoryGovernance
       include magrathea.sshTransport
       include magrathea.codeReview
+      include magrathea.browserFrontend
       include magrathea.webExperience
       include magrathea.metadataStore
       include magrathea.governanceGitStore
@@ -155,6 +170,19 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
       include magrathea.namespaceCatalog.namespaceCatalogQueryPort
       include magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter
       include magrathea.metadataStore
+      autoLayout lr
+    }
+
+    component magrathea.browserFrontend "BrowserFrontendComponents" {
+      title "C3 Browser Frontend: Shell and Repository Policy Scaffold"
+      description "SCAFFOLD / COMPONENT-LEVEL IMPLEMENTED AND VALIDATED ONLY. The independently built React 19.2.7/TypeScript 6.0.2/Vite 8.1.4 frontend provides an original GitHub-familiar shell, repository Policy route/components/core contracts, deliberate no-default selection, immutable exact profile identity views, revision-based stale preview state, honest loading/unavailable/empty states, and injectable browser ports. Frozen pnpm install, formatting, lint, 19 tests, and production build pass. No hardcoded production data or copied GitHub assets exist. REQ-GOV-021 and every web Gherkin behavior remain not implemented; no browser adapter, backend API, authentication, E2E path, Maven serving integration, or production deployment is claimed."
+      include collaborator
+      include administrator
+      include magrathea.browserFrontend.frontendShell
+      include magrathea.browserFrontend.repositoryPolicyUi
+      include magrathea.browserFrontend.repositoryPolicyState
+      include magrathea.browserFrontend.repositoryPolicyPorts
+      include magrathea.webExperience
       autoLayout lr
     }
 
@@ -244,7 +272,7 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
 
     deployment magrathea "Production - Planned Single Node" "SingleNodeDeployment" {
       title "Deployment: Planned Single-Node MVP"
-      description "The seven extractable application contexts are planned to be co-deployed in one Java 21/Spring Boot 4 process on one host. Repository Governance has implemented evidence only for the REQ-GOV-025 rejection validator, whose blocking SnakeYAML work runs on Reactor boundedElastic; this does not establish a production deployment, accepted publication, compilation, evaluation, or persistence. One SQLite metadata database and its WAL/SHM files reside on planned local durable storage. Tenant-hosted bare repositories and the absent private Governance Git adapter's planned store use separate durable volume boundaries; Governance Git is never tenant-routable. Blocking JDBC and future Git access require separate bounded execution resources. This remains a design target, not as-built infrastructure."
+      description "The seven backend contexts are planned to be co-deployed in one Java 21/Spring Boot 4 process on one host. The independently built Browser Frontend is not served by Maven, has no browser adapter/API/authentication/E2E path, and therefore has no production deployment instance in this view. Repository Governance has implemented evidence only for the REQ-GOV-025 rejection validator; this does not establish accepted publication, compilation, evaluation, or persistence. SQLite, hosted repositories, and planned Governance Git retain separate volume boundaries. This remains a design target, not as-built infrastructure."
       include *
       autoLayout lr
     }
@@ -276,6 +304,10 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
         color #ffffff
       }
       element "Implemented Slice" {
+        background #2e7d32
+        color #ffffff
+      }
+      element "Scaffold Slice" {
         background #2e7d32
         color #ffffff
       }

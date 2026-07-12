@@ -1,7 +1,7 @@
 = Appendix: Executable Requirements
 :toc:
 
-Status: *backlog-generated / partially implemented-and-validated*. This appendix reflects the 15 feature files under `src/test/resources/features` as of 2026-07-12. They contain 61 unique `@REQ-*` scenario definitions (94 concrete cases after expanding Scenario Outlines). `REQ-NS-001` and `REQ-GOV-025` are observed `implemented-and-validated`; the other 59 requirements remain `not-implemented`. `REQ-GOV-001` additionally has `PARTIAL_PURE_DOMAIN_SUPPORT` from `ProfileSelection`, which is not Gherkin scenario completion.
+Status: *backlog-generated / partially implemented-and-validated*. This appendix reflects the 15 feature files under `src/test/resources/features` as of 2026-07-12. They contain 61 unique `@REQ-*` scenario definitions (94 concrete cases after expanding Scenario Outlines). `REQ-NS-001` and `REQ-GOV-025` are observed `implemented-and-validated`; the other 59 requirements remain `not-implemented`. `REQ-GOV-001` additionally has `PARTIAL_PURE_DOMAIN_SUPPORT` from `ProfileSelection`, which is not Gherkin scenario completion. The independently tested Browser Frontend scaffold is component evidence only and does not change any declared or observed Gherkin status.
 
 The feature files are the single Gherkin source for Story BDD validation. Cucumber executes the focused `REQ-NS-001` scenario and all eight `REQ-GOV-025` outline examples through shared feature text and thin glue. A separate javaspec validates one pure-domain value related to `REQ-GOV-001`; `REQ-GOV-026`, `REQ-GOV-027`, and every governance story other than `REQ-GOV-025` remain not implemented.
 
@@ -171,7 +171,7 @@ The declared scenario validation mode is *Story BDD with Cucumber*. `UC-NAMESPAC
 |[[REQ-GOV-019]]`REQ-GOV-019` |xref:#UC-GOVERNANCE-PERSISTENCE[UC-GOVERNANCE-PERSISTENCE] |F, NF |Governance Git is never exposed as a hosted repository |Scenario Outline |Planned; `not-implemented`; no validation
 |[[REQ-GOV-020]]`REQ-GOV-020` |xref:#UC-GOVERNANCE-PERSISTENCE[UC-GOVERNANCE-PERSISTENCE] |F, NF |Fail closed when governance authority cannot be verified |Scenario Outline |Planned; `not-implemented`; no validation
 
-|[[REQ-GOV-021]]`REQ-GOV-021` |xref:#UC-REPOSITORY-POLICY-PANEL[UC-REPOSITORY-POLICY-PANEL] |F |Select and preview an exact profile while creating a repository |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-021]]`REQ-GOV-021` |xref:#UC-REPOSITORY-POLICY-PANEL[UC-REPOSITORY-POLICY-PANEL] |F |Select and preview an exact profile while creating a repository |— |Planned; `not-implemented`; the disconnected frontend route/components/core contracts have unit/component evidence only, with no browser adapter, backend, auth, creation workflow, or E2E validation
 |[[REQ-GOV-022]]`REQ-GOV-022` |xref:#UC-REPOSITORY-POLICY-PANEL[UC-REPOSITORY-POLICY-PANEL] |F, NF |Review a same-family semantic diff before upgrade |— |Planned; `not-implemented`; no validation
 |[[REQ-GOV-023]]`REQ-GOV-023` |xref:#UC-REPOSITORY-POLICY-PANEL[UC-REPOSITORY-POLICY-PANEL] |F, NF |Report conformance against an identified repository snapshot |— |Planned; `not-implemented`; no validation
 |[[REQ-GOV-024]]`REQ-GOV-024` |xref:#UC-REPOSITORY-POLICY-PANEL[UC-REPOSITORY-POLICY-PANEL] |F, NF |Inspect reproducible policy history and decision audit |— |Planned; `not-implemented`; no validation

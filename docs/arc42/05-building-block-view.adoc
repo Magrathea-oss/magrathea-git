@@ -1,11 +1,11 @@
 = 5. Building Block View
 :toc:
 
-Status: *planned with implementation-informed Namespace Catalog and Repository Governance slices*. Repository Governance module boundaries are scaffolded; `ProfileSelection` has pure-domain evidence and the `REQ-GOV-025` unsafe-YAML rejection path has application/runtime evidence. Other governance runtime components remain planned.
+Status: *planned with implementation-informed Namespace Catalog and Repository Governance slices, plus a component-level implemented-and-validated browser frontend scaffold*. Repository Governance module boundaries are scaffolded; `ProfileSelection` has pure-domain evidence and the `REQ-GOV-025` unsafe-YAML rejection path has application/runtime evidence. The frontend evidence does not implement `REQ-GOV-021` or any web Gherkin behavior. Other governance and connected web runtime components remain planned.
 
 == Level 1: Magrathea Git
 
-Magrathea Git contains seven intentionally extractable bounded contexts/runtime units plus three stores. Their planned R1 co-deployment does not merge their ownership boundaries. Repository Governance is scaffolded across four modules and has one implemented pure-domain value plus the implemented-and-validated pre-publication rejection slice; accepted publication, compilation/evaluation, and private persistence remain absent.
+Magrathea Git contains seven intentionally extractable backend bounded contexts/runtime units, one independently built Browser Frontend container, and three stores. Their planned R1 co-deployment does not merge their ownership boundaries. Repository Governance is scaffolded across four modules and has one implemented pure-domain value plus the implemented-and-validated pre-publication rejection slice; accepted publication, compilation/evaluation, and private persistence remain absent.
 
 [plantuml,magrathea-containers,svg]
 ----
@@ -23,7 +23,8 @@ include::../c4/export/plantuml-structurizr/structurizr-Containers.puml[]
 |Repository Governance |Immutable YAML profile identities/versions, repository binding revisions, strict parse/validate/normalize/compile semantics, effective policy snapshots/hashes, conformance, evaluation, bootstrap plans, and diagnostics. |Four Maven modules are scaffolded. The domain module javaspec-validates immutable `ProfileSelection(family, version, semanticHash)` as `PARTIAL_PURE_DOMAIN_SUPPORT` for `REQ-GOV-001`. For `REQ-GOV-025`, `PublicPolicyAuthoringService` delegates strict validation to `StrictPolicyYamlValidator` on bounded elastic before publication; all eight unsafe inputs produce stable sanitized `GOV-YAML-001..008` diagnostics and invoke neither publication nor active-binding ports. Compilation/evaluation, accepted publication, `REQ-GOV-026/027`, and persistence remain absent.
 |SSH Transport |SSH handshake/key integration and strict Git exec dispatch. |No shell; delegates identity, resolution, authorization, policy evaluation, and Git execution.
 |Code Review |Pull-request identity/lifecycle, conversation/review state, observed tips, mergeability, and merge audit/orchestration. |References Git commits but never becomes ref authority.
-|Web Experience |Reactive web presentation/BFF for browsing, administration, nested groups, and pull requests. |Delegates policy and use cases; must not encode authorization in views.
+|Browser Frontend |Independent React/TypeScript/Vite static application under `frontend/`, with an original GitHub-familiar shell and repository Policy route/components/core contracts. |Component-level implemented-and-validated only. Selection starts explicitly unselected; exact immutable profile identity, revision-based stale-preview, side-effect-free preview intent, and honest loading/unavailable/empty states are represented behind injectable browser ports. No hardcoded production data, copied GitHub assets, browser adapter, API, authentication, E2E path, or Maven serving integration; `REQ-GOV-021` and all web Gherkin remain not implemented.
+|Web Experience BFF |Planned reactive backend presentation/API orchestration for browsing, administration, nested groups, pull requests, and governance. |Delegates policy and use cases; must not encode authorization in views. It is not connected to or serving the Browser Frontend.
 |SQLite Metadata Store |One local durable database for identity/access, catalogue, pull-request, mutable non-enforcing drafts, and audit metadata. A real SQLite adapter now persists Namespace Catalog groups and repositories through distinct command/query ports. |Immediate consistency is validated only for `REQ-NS-001`; not authoritative for hosted Git objects/refs or immutable governance profiles/bindings. WAL still permits only one writer.
 |Durable Hosted Bare-Repository Storage |Tenant-hosted Git objects, packs, and refs. |Not a source of principal, catalogue, authorization identity, or governance profile/binding authority.
 |Private Governance Git Store |Authoritative immutable profile YAML/version records and repository binding revisions, stored as a local bare Git repository by an infrastructure persistence adapter. |Not a `HostedRepository`; no Namespace Catalog identity or tenant Git/web reachability. Git commits/refs/locks are adapter mechanics. Single-writer initially; planned and not implemented.
@@ -32,7 +33,8 @@ include::../c4/export/plantuml-structurizr/structurizr-Containers.puml[]
 
 == Context Relationships
 
-* Web Experience calls Identity and Access, Namespace Catalog, Git Repository Service query ports, and Code Review.
+* Browser Frontend routes and components depend on injectable runtime-neutral browser ports. No adapter currently connects those ports to a backend.
+* The planned Web Experience BFF calls Identity and Access, Namespace Catalog, Git Repository Service query ports, Repository Governance, and Code Review.
 * SSH Transport authenticates through Identity and Access, resolves through Namespace Catalog, and dispatches authorized streams to Git Repository Service.
 * Code Review reauthorizes, resolves stable repository identity, obtains current gate/ref facts, and asks Repository Governance to evaluate the exact active binding before Git Repository Service conditionally changes refs.
 * Namespace Catalog collects the explicit profile family/version selection during repository creation but never interprets YAML or policy.
@@ -40,6 +42,17 @@ include::../c4/export/plantuml-structurizr/structurizr-Containers.puml[]
 * SSH receive-pack and server-mediated PR/lifecycle/bootstrap paths evaluate every affected ref and the complete command set against the exact pinned compiled snapshot; adapters contain no policy rules.
 * Commands and queries enter separate handlers and behavior-focused ports. SQLite backs current metadata responsibilities; Governance Git separately backs authoritative immutable profiles/bindings; compiled/query projections remain rebuildable.
 * Cross-store changes are never presented as one atomic transaction; they require idempotency, durable intent/outbox where needed, audit, and reconciliation.
+
+== Level 3: Browser Frontend Components
+
+[plantuml,browser-frontend-components,svg]
+----
+include::../c4/export/plantuml-structurizr/structurizr-BrowserFrontendComponents.puml[]
+----
+
+The shell and route boundaries cover groups, repository overview/code/commits/pull requests, and Policy navigation with original project styling. The Policy scaffold provides immutable family/version/semantic-hash and provenance/compatibility/bootstrap view contracts, deliberate no-default exact selection, literal-false local-preview effects for creation/binding/writability, revision-based stale invalidation, and honest loading, unavailable, error, and empty states. Its optional `PolicyCatalogPort` is injected at the route boundary; preview/history ports are runtime-neutral contracts only.
+
+Evidence is limited to the independent frontend build: frozen pnpm install, formatting, lint, 4 Vitest files with 19 passing tests, and a Vite production build. There is no production-data fixture, copied GitHub asset, browser adapter, HTTP/API contract, authentication, backend integration, E2E validation, or Maven serving. Therefore `REQ-GOV-021` and every web Gherkin requirement remain `not-implemented`.
 
 == Level 3: Namespace Catalog Components
 
