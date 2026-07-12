@@ -6,4 +6,8 @@ public interface NamespaceCatalogCommandRepository {
     Mono<Void> createGroup(GroupRow group);
 
     Mono<RepositoryRow> createRepository(RepositoryRow repository);
+
+    Mono<GovernedRepositoryMetadataRow> createGovernedRepositoryPending(
+            RepositoryRow repository,
+            GovernedRepositoryMetadataRow governanceMetadata);
 }

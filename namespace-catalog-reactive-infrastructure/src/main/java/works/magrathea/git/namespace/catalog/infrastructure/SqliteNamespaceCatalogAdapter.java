@@ -15,6 +15,7 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
+import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogQueryRepository;
@@ -50,6 +51,23 @@ public final class SqliteNamespaceCatalogAdapter
                             canonical_path TEXT NOT NULL UNIQUE,
                             UNIQUE (group_path, name)
                         )
+                        """);
+                statement.executeUpdate("""
+                        CREATE TABLE IF NOT EXISTS repository_governance_metadata (
+                            repository_id TEXT PRIMARY KEY
+                                REFERENCES catalog_repository(repository_id),
+                            lifetime_governance_family TEXT NOT NULL,
+                            write_state TEXT NOT NULL
+                                CHECK (write_state = 'GOVERNANCE_BOOTSTRAP_PENDING')
+                        )
+                        """);
+                statement.executeUpdate("""
+                        CREATE TRIGGER IF NOT EXISTS immutable_repository_governance_family
+                        BEFORE UPDATE OF lifetime_governance_family
+                        ON repository_governance_metadata
+                        BEGIN
+                            SELECT RAISE(ABORT, 'lifetime governance family is immutable');
+                        END
                         """);
             }
             return null;
@@ -91,6 +109,42 @@ public final class SqliteNamespaceCatalogAdapter
     }
 
     @Override
+    public Mono<GovernedRepositoryMetadataRow> createGovernedRepositoryPending(
+            RepositoryRow repository,
+            GovernedRepositoryMetadataRow governanceMetadata) {
+        return blocking(() -> {
+            try (Connection connection = open()) {
+                connection.setAutoCommit(false);
+                try (PreparedStatement repositoryInsert = connection.prepareStatement("""
+                            INSERT INTO catalog_repository(repository_id, group_path, name, canonical_path)
+                            VALUES (?, ?, ?, ?)
+                            """);
+                        PreparedStatement metadataInsert = connection.prepareStatement("""
+                            INSERT INTO repository_governance_metadata(
+                                repository_id, lifetime_governance_family, write_state)
+                            VALUES (?, ?, ?)
+                            """)) {
+                    repositoryInsert.setString(1, repository.repositoryId().toString());
+                    repositoryInsert.setString(2, repository.groupPath().canonicalPath());
+                    repositoryInsert.setString(3, repository.name());
+                    repositoryInsert.setString(4, repository.canonicalPath().canonicalPath());
+                    repositoryInsert.executeUpdate();
+
+                    metadataInsert.setString(1, governanceMetadata.repositoryId().toString());
+                    metadataInsert.setString(2, governanceMetadata.lifetimeGovernanceFamily());
+                    metadataInsert.setString(3, governanceMetadata.writeState());
+                    metadataInsert.executeUpdate();
+                    connection.commit();
+                    return governanceMetadata;
+                } catch (SQLException failure) {
+                    connection.rollback();
+                    throw failure;
+                }
+            }
+        });
+    }
+
+    @Override
     public Flux<RepositoryRow> findRepositoriesIn(NamespacePath groupPath) {
         return blocking(() -> {
             List<RepositoryRow> repositories = new ArrayList<>();
@@ -113,6 +167,32 @@ public final class SqliteNamespaceCatalogAdapter
             }
             return List.copyOf(repositories);
         }).flatMapMany(Flux::fromIterable);
+    }
+
+    @Override
+    public Mono<GovernedRepositoryMetadataRow> findGovernanceByCanonicalPath(String canonicalPath) {
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    SELECT r.repository_id, r.canonical_path,
+                           g.lifetime_governance_family, g.write_state
+                    FROM catalog_repository r
+                    JOIN repository_governance_metadata g
+                      ON g.repository_id = r.repository_id
+                    WHERE r.canonical_path = ?
+                    """)) {
+                statement.setString(1, canonicalPath);
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()) {
+                        return null;
+                    }
+                    return new GovernedRepositoryMetadataRow(
+                            UUID.fromString(result.getString("repository_id")),
+                            result.getString("canonical_path"),
+                            result.getString("lifetime_governance_family"),
+                            result.getString("write_state"));
+                }
+            }
+        });
     }
 
     @Override

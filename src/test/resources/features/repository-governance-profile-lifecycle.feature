@@ -3,7 +3,7 @@ Business Need: Bind repositories to immutable declarative governance profiles
   Repository behavior must be reproducible from an exact profile family, version, and semantic hash.
   Catalog presentation and first-party provenance must never create a hidden evaluator mode.
 
-  @REQ-GOV-001 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-GOV-001 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Select an exact profile before a repository becomes writable
     Given principal "alice" may create repository "engineering/platform/road-runner"
     And the visible catalog contains profile "magrathea:protected-main-via-pr" version "1.0.0" with semantic hash "sha256:profile-a"

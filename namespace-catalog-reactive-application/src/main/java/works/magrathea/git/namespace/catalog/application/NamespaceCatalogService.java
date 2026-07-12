@@ -6,6 +6,7 @@ import java.util.UUID;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
+import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogQueryRepository;
@@ -39,17 +40,30 @@ public final class NamespaceCatalogService
 
     @Override
     public Mono<RepositoryCreationResult> createForAuthorizedCollaborator(CreateRepositoryCommand command) {
-        List<String> repositorySegments = new ArrayList<>(command.groupPath().segments());
-        repositorySegments.add(command.repositoryName());
-        RepositoryRow repository = new RepositoryRow(
-                UUID.randomUUID(),
-                command.groupPath(),
-                command.repositoryName(),
-                new NamespacePath(List.copyOf(repositorySegments)));
-
+        RepositoryRow repository = repositoryFor(command);
         return commands.createRepository(repository)
-                .map(created -> new RepositoryCreationResult(
-                        created.repositoryId(), created.canonicalPath().canonicalPath()));
+                .map(NamespaceCatalogService::creationResult);
+    }
+
+    /**
+     * Creates catalog metadata in the same canonical namespace path as REQ-NS-001 while keeping the
+     * repository non-writable before a separate authoritative governance binding is attempted.
+     */
+    public Mono<GovernedRepositoryMetadataRow> createGovernedRepositoryPending(
+            CreateRepositoryCommand command,
+            String lifetimeGovernanceFamily,
+            String writeState) {
+        RepositoryRow repository = repositoryFor(command);
+        var metadata = new GovernedRepositoryMetadataRow(
+                repository.repositoryId(),
+                repository.canonicalPath().canonicalPath(),
+                lifetimeGovernanceFamily,
+                writeState);
+        return commands.createGovernedRepositoryPending(repository, metadata);
+    }
+
+    public Mono<GovernedRepositoryMetadataRow> findGovernanceByCanonicalPath(String canonicalPath) {
+        return queries.findGovernanceByCanonicalPath(canonicalPath);
     }
 
     @Override
@@ -57,6 +71,21 @@ public final class NamespaceCatalogService
         return queries.findRepositoriesIn(groupPath)
                 .map(row -> new RepositoryListItem(
                         row.repositoryId(), row.name(), row.canonicalPath().canonicalPath()));
+    }
+
+    private static RepositoryRow repositoryFor(CreateRepositoryCommand command) {
+        List<String> repositorySegments = new ArrayList<>(command.groupPath().segments());
+        repositorySegments.add(command.repositoryName());
+        return new RepositoryRow(
+                UUID.randomUUID(),
+                command.groupPath(),
+                command.repositoryName(),
+                new NamespacePath(List.copyOf(repositorySegments)));
+    }
+
+    private static RepositoryCreationResult creationResult(RepositoryRow created) {
+        return new RepositoryCreationResult(
+                created.repositoryId(), created.canonicalPath().canonicalPath());
     }
 
     private static NamespacePath prefix(List<String> segments, int length) {

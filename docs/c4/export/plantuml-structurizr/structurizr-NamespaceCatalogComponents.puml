@@ -1,5 +1,5 @@
 @startuml
-title <size:24>C3 Namespace Catalog: REQ-NS-001 Implementation-Informed Slice</size>\n<size:24>IMPLEMENTATION-INFORMED FOR REQ-NS-001 only. NamespaceCatalogService implements hierarchy/repository command and group repository query use cases. Distinct command/query repository ports and row models are implemented by one SQLite adapter; its synchronous JDBC work runs on a dedicated bounded-elastic scheduler. Authorization, inbound adapters, broader lifecycle and route resolution, production database durability/WAL, Git storage integration, and accepted policy-profile selection during repository creation remain planned or not implemented.</size>
+title <size:24>C3 Namespace Catalog: Canonical Creation and Exact Governance Selection</size>\n<size:24>IMPLEMENTED AND VALIDATED for REQ-NS-001 and REQ-GOV-001. Focused REQ-GOV-001 Cucumber evidence passed 1 scenario/8 steps; governance regressions passed 15 scenarios and the full reactor passed. Governed creation reuses NamespaceCatalogService's stable identity/canonical-path path, resolves exact installed family/version/semantic hash, commits the catalog row plus immutable lifetime family and GOVERNANCE_BOOTSTRAP_PENDING in one real SQLite transaction, and only then requests private Governance Git binding revision one. Query exposes version/hash/revision with pending and writable=false. The cross-store saga is deliberately non-atomic; a later binding failure leaves SQLite pending and never writable. Production inbound/authorization adapters, hosted Git provisioning, and governance bootstrap completion (REQ-GOV-008..011) remain absent.</size>
 
 set separator none
 left to right direction
@@ -37,6 +37,31 @@ hide stereotype
     Shadowing: 0;
     MaximumWidth: 450;
   }
+  // Element,Container,Database,Partial,Implemented Slice
+  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbCxJbXBsZW1lbnRlZCBTbGljZQ== {
+    BackgroundColor: #2e7d32;
+    LineColor: #205723;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,Planned
+  .Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA== {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 10-10;
+    LineThickness: 2;
+    RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
   // Relationship
   .Relationship-UmVsYXRpb25zaGlw {
     LineThickness: 2;
@@ -68,23 +93,51 @@ hide stereotype
     HorizontalAlignment: center;
     Shadowing: 0;
   }
+  // Repository Governance
+  .Boundary-UmVwb3NpdG9yeSBHb3Zlcm5hbmNl {
+    BackgroundColor: #ffffff;
+    LineColor: #204d6f;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #438dd5;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
 </style>
 
 rectangle "Magrathea Git\n<size:16>[Software System]</size>" <<Boundary-TWFncmF0aGVhIEdpdA==>> {
-  rectangle "Namespace Catalog\n<size:16>[Container: Java 21; Reactor; Xerial SQLite JDBC]</size>" <<Boundary-TmFtZXNwYWNlIENhdGFsb2c=>> {
-    rectangle "==SQLite Namespace Catalog Adapter\n<size:16>[Component: Xerial SQLite JDBC; Reactor bounded-elastic Scheduler]</size>\n\nIMPLEMENTED FOR REQ-NS-001: SqliteNamespaceCatalogAdapter implements both command and query ports against one SQLite database. Every blocking JDBC unit is subscribed on a dedicated namespace-catalog bounded-elastic Scheduler, which is disposed when the adapter closes." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.SQLiteNamespaceCatalogAdapter
-    rectangle "==Namespace Catalog Service\n<size:16>[Component: Java 21; Reactor Mono/Flux]</size>\n\nIMPLEMENTED FOR REQ-NS-001: NamespaceCatalogService implements GroupHierarchyCommands, RepositoryCommands, and GroupRepositoryQueries. It creates hierarchy prefixes sequentially, creates repository identities and canonical paths, and maps persisted rows to query results." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.NamespaceCatalogService
-    rectangle "==Catalog Command Repository Port\n<size:16>[Component: Java interface; Reactor Mono]</size>\n\nIMPLEMENTED FOR REQ-NS-001: NamespaceCatalogCommandRepository defines group and repository writes using the distinct GroupRow and RepositoryRow persistence models." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.CatalogCommandRepositoryPort
-    rectangle "==Catalog Query Repository Port\n<size:16>[Component: Java interface; Reactor Flux]</size>\n\nIMPLEMENTED FOR REQ-NS-001: NamespaceCatalogQueryRepository defines repository listing by NamespacePath using the RepositoryRow query model." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.CatalogQueryRepositoryPort
+  rectangle "Repository Governance\n<size:16>[Container: Java 21; Reactor; SnakeYAML Engine 3.0.1; JGit 7.3.0.202506031305-r; local disposable filesystem projections]</size>" <<Boundary-UmVwb3NpdG9yeSBHb3Zlcm5hbmNl>> {
+    rectangle "==Local Bare Governance Git Store\n<size:16>[Component: JGit 7.3.0.202506031305-r; filesystem; dedicated Reactor bounded-elastic Scheduler]</size>\n\nIMPLEMENTED AND CUCUMBER-VALIDATED FOR REQ-GOV-004, REQ-GOV-018, AND REQ-GOV-026 PERSISTENCE: a real JGit adapter creates/opens one private local bare repository, stores immutable profile source/manifests with canonical compiled exact-rule fields and compatibility metadata plus exact hash and binding revision manifests, preserves commit history, rejects overwrite/rebinding, and updates refs with expected-old-object compare-and-set. For rebuild it deterministically enumerates authoritative profile and binding manifests and rejects path/record identity inconsistencies. All JGit/filesystem calls run on a dedicated governance-git bounded-elastic scheduler. Backup/restore, integrity tooling, multi-process locking/fencing, and later binding revisions remain absent." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.RepositoryGovernance.LocalBareGovernanceGitStore
   }
 
-  database "==SQLite Metadata Database\n<size:16>[Container: SQLite via synchronous Xerial JDBC; production durability and WAL planned]</size>\n\nPARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001: one SQLite database stores namespace_group and catalog_repository rows used by the implemented Namespace Catalog command/query adapter with immediate consistency. Durable production storage, WAL configuration, and schemas for identities, permissions, pull requests, reviews, durable intents/outbox, and security/policy-decision audit remain planned or not implemented. It is not authoritative for policy profiles or bindings. This is pragmatic command/query separation, not event sourcing, messaging, a generic bus, or separate command/query stores; Git objects and refs remain outside this database." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbA==>> as MagratheaGit.SQLiteMetadataDatabase
+  rectangle "Namespace Catalog\n<size:16>[Container: Java 21; Reactor; Xerial SQLite JDBC]</size>" <<Boundary-TmFtZXNwYWNlIENhdGFsb2c=>> {
+    rectangle "==Installed Profile and Binding Authority Ports\n<size:16>[Component: Java interfaces; Reactor Mono]</size>\n\nIMPLEMENTED PORTS FOR REQ-GOV-001: resolve an exact installed profile and create/resolve an exact immutable repository binding without exposing Governance Git mechanics. Production authorization and inbound adapters remain absent." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.InstalledProfileandBindingAuthorityPorts
+    rectangle "==Catalog Command Repository Port\n<size:16>[Component: Java interface; Reactor Mono]</size>\n\nIMPLEMENTED FOR REQ-NS-001 AND REQ-GOV-001: defines hierarchy/repository writes plus atomic same-SQLite creation of the catalog row and governed pending metadata." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.CatalogCommandRepositoryPort
+    rectangle "==Catalog Query Repository Port\n<size:16>[Component: Java interface; Reactor Flux/Mono]</size>\n\nIMPLEMENTED FOR REQ-NS-001 AND REQ-GOV-001: defines repository listing and canonical-path lookup of governed lifetime/write-state metadata." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.CatalogQueryRepositoryPort
+    rectangle "==SQLite Namespace Catalog Adapter\n<size:16>[Component: Xerial SQLite JDBC; Reactor bounded-elastic Scheduler]</size>\n\nIMPLEMENTED FOR REQ-NS-001 AND REQ-GOV-001: implements command/query ports against one real SQLite database. Governed creation commits catalog and governance metadata in one local transaction; a CHECK constraint permits only GOVERNANCE_BOOTSTRAP_PENDING and a trigger protects lifetime-family immutability. Every blocking JDBC unit runs on a dedicated namespace-catalog bounded-elastic Scheduler." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.SQLiteNamespaceCatalogAdapter
+    rectangle "==Namespace Catalog Service\n<size:16>[Component: Java 21; Reactor Mono/Flux]</size>\n\nIMPLEMENTED FOR REQ-NS-001 AND REUSED BY REQ-GOV-001: implements hierarchy/repository commands and group repository queries, creates stable repository identities and canonical paths, and provides the governed pending creation/query path without duplicating canonical-path policy." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.NamespaceCatalogService
+    rectangle "==Governed Repository Creation Use Case\n<size:16>[Component: Java 21; Reactor Mono]</size>\n\nIMPLEMENTED AND CUCUMBER-VALIDATED FOR REQ-GOV-001: authorizes creation through a port, resolves the exact installed family/version/semantic hash, delegates canonical catalog creation, persists immutable lifetime family with GOVERNANCE_BOOTSTRAP_PENDING before requesting authoritative binding revision one, and never marks the repository writable. The SQLite/Governance Git saga is intentionally non-atomic; partial failure remains pending and non-writable." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.GovernedRepositoryCreationUseCase
+    rectangle "==Repository Governance Query\n<size:16>[Component: Java 21; Reactor Mono]</size>\n\nIMPLEMENTED AND CUCUMBER-VALIDATED FOR REQ-GOV-001: joins canonical-path SQLite metadata with authoritative private Governance Git binding and exposes immutable lifetime family, exact version, semantic hash, binding revision, pending write state, and writable=false while rejecting family conflict." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.RepositoryGovernanceQuery
+  }
+
+  database "==SQLite Metadata Database\n<size:16>[Container: SQLite via synchronous Xerial JDBC; production durability and WAL planned]</size>\n\nPARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001 AND REQ-GOV-001: one real SQLite database stores namespace_group and catalog_repository rows plus repository_governance_metadata. Governed creation commits the repository row, immutable lifetime governance family, and GOVERNANCE_BOOTSTRAP_PENDING in one local transaction before private Governance Git binding revision one is attempted. A CHECK constraint prevents any writable state and a trigger prevents lifetime-family updates. It is authoritative for repository catalog lifetime/write-state metadata, but not profile versions, semantic hashes, or binding revisions. Durable production storage, WAL configuration, and schemas for identities, permissions, pull requests, reviews, durable intents/outbox, and security/policy-decision audit remain planned or absent. This is pragmatic command/query separation, not event sourcing, messaging, a generic bus, or separate command/query stores; Git objects and refs remain outside this database." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbA==>> as MagratheaGit.SQLiteMetadataDatabase
+  database "==Private Governance Git Store\n<size:16>[Container: Private local bare Git repository; JGit 7.3.0.202506031305-r; filesystem]</size>\n\nIMPLEMENTED FOR REQ-GOV-001 INITIAL BINDING, REQ-GOV-004 PUBLICATION, REQ-GOV-018 REBUILD, AND REQ-GOV-026 CANONICAL COMPILED-FIELD PERSISTENCE SLICES: one application-owned local bare Git repository is authoritative for immutable profile source/manifests/hashes, canonical exact-rule fields, compatibility metadata, and initial repository binding revisions. JGit commits preserve history and ref updates use expected-old-object compare-and-set. After restart, complete authoritative profile and binding records are enumerated, compiled policies are reconstructed, and records are verified before deterministic disposable projections are replaced. It is internal infrastructure, not HostedRepository: it has no Namespace Catalog identity, tenant listing, clone URL, SSH/HTTP route, pull request, webhook, import/mirror flow, or ordinary Git Repository Service reachability." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbCxJbXBsZW1lbnRlZCBTbGljZQ==>> as MagratheaGit.PrivateGovernanceGitStore
+  rectangle "==Identity and Access\n<size:16>[Container: Java 21 bounded context; Spring Boot 4 integration planned]</size>\n\nPLANNED EXTRACTABLE BOUNDED CONTEXT: owns principals, SSH public keys, memberships, grants, roles, and current authorization decisions. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. The fixed SSH username 'git' is transport routing data; the accepted public key identifies the principal." <<Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA==>> as MagratheaGit.IdentityandAccess
 }
 
-MagratheaGit.NamespaceCatalog.NamespaceCatalogService --> MagratheaGit.NamespaceCatalog.CatalogCommandRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Creates hierarchy groups and repository catalog rows through the command port\n<size:16>[Reactor Mono]</size>"
-MagratheaGit.NamespaceCatalog.NamespaceCatalogService --> MagratheaGit.NamespaceCatalog.CatalogQueryRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Lists repositories in a group through the query port\n<size:16>[Reactor Flux]</size>"
-MagratheaGit.NamespaceCatalog.SQLiteNamespaceCatalogAdapter --> MagratheaGit.NamespaceCatalog.CatalogCommandRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Implements group and repository writes"
-MagratheaGit.NamespaceCatalog.SQLiteNamespaceCatalogAdapter --> MagratheaGit.NamespaceCatalog.CatalogQueryRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Implements group repository reads"
-MagratheaGit.NamespaceCatalog.SQLiteNamespaceCatalogAdapter --> MagratheaGit.SQLiteMetadataDatabase <<Relationship-UmVsYXRpb25zaGlw>> : "Creates namespace/catalog tables and executes command/query JDBC statements with immediate consistency\n<size:16>[Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler]</size>"
+MagratheaGit.RepositoryGovernance.LocalBareGovernanceGitStore --> MagratheaGit.PrivateGovernanceGitStore <<Relationship-UmVsYXRpb25zaGlw>> : "Reads and writes authoritative source, manifest, hash, and binding revision records using expected-old-object CAS\n<size:16>[JGit/filesystem access on dedicated governance-git Scheduler]</size>"
+MagratheaGit.IdentityandAccess --> MagratheaGit.SQLiteMetadataDatabase <<Relationship-UmVsYXRpb25zaGlw>> : "Uses replaceable command-repository and authorization-query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries\n<size:16>[Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)]</size>"
+MagratheaGit.NamespaceCatalog.GovernedRepositoryCreationUseCase --> MagratheaGit.IdentityandAccess <<Relationship-UmVsYXRpb25zaGlw>> : "Requests repository-creation authorization through an implemented port; the production adapter is absent\n<size:16>[Reactor Mono; adapter not selected]</size>"
+MagratheaGit.NamespaceCatalog.GovernedRepositoryCreationUseCase --> MagratheaGit.NamespaceCatalog.InstalledProfileandBindingAuthorityPorts <<Relationship-UmVsYXRpb25zaGlw>> : "Resolves the exact installed family/version/hash and requests authoritative binding revision one\n<size:16>[Reactor Mono]</size>"
+MagratheaGit.NamespaceCatalog.GovernedRepositoryCreationUseCase --> MagratheaGit.NamespaceCatalog.NamespaceCatalogService <<Relationship-UmVsYXRpb25zaGlw>> : "Delegates stable identity and canonical-path creation with immutable lifetime family and pending write state\n<size:16>[Reactor Mono]</size>"
+MagratheaGit.NamespaceCatalog.RepositoryGovernanceQuery --> MagratheaGit.NamespaceCatalog.CatalogQueryRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Finds governed catalog metadata by canonical path\n<size:16>[Reactor Mono]</size>"
+MagratheaGit.NamespaceCatalog.RepositoryGovernanceQuery --> MagratheaGit.NamespaceCatalog.InstalledProfileandBindingAuthorityPorts <<Relationship-UmVsYXRpb25zaGlw>> : "Resolves authoritative binding version, semantic hash, and revision\n<size:16>[Reactor Mono]</size>"
+MagratheaGit.NamespaceCatalog.NamespaceCatalogService --> MagratheaGit.NamespaceCatalog.CatalogCommandRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Creates hierarchy, repository, and governed pending rows through the command port\n<size:16>[Reactor Mono]</size>"
+MagratheaGit.NamespaceCatalog.NamespaceCatalogService --> MagratheaGit.NamespaceCatalog.CatalogQueryRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Lists repositories and resolves governed metadata through the query port\n<size:16>[Reactor Flux/Mono]</size>"
+MagratheaGit.NamespaceCatalog.SQLiteNamespaceCatalogAdapter --> MagratheaGit.NamespaceCatalog.CatalogCommandRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Implements group, repository, and transactional governed pending writes"
+MagratheaGit.NamespaceCatalog.SQLiteNamespaceCatalogAdapter --> MagratheaGit.NamespaceCatalog.CatalogQueryRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Implements group repository and governed canonical-path reads"
+MagratheaGit.NamespaceCatalog.SQLiteNamespaceCatalogAdapter --> MagratheaGit.SQLiteMetadataDatabase <<Relationship-UmVsYXRpb25zaGlw>> : "Stores the catalog row plus immutable lifetime family and GOVERNANCE_BOOTSTRAP_PENDING in one local SQLite transaction; queries expose pending metadata\n<size:16>[Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler]</size>"
+MagratheaGit.RepositoryGovernance.LocalBareGovernanceGitStore --> MagratheaGit.NamespaceCatalog.InstalledProfileandBindingAuthorityPorts <<Relationship-UmVsYXRpb25zaGlw>> : "Implements REQ-GOV-001 installed-profile resolution and exact binding revision-one create/resolve boundaries\n<size:16>[Reactor Mono; JGit/filesystem on dedicated governance-git Scheduler]</size>"
 
 @enduml
