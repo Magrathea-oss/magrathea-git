@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "episodeId": "0001-profile-selection-exact-value",
+  "status": "PASS_WITH_WARNING",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0001-profile-selection-exact-value.messages.json",
+    "sha256": "33792d1e7b35e4034b4d84b1a93a6a6af59d65128e8b1c48840c3a26a32dedd6",
+    "byteSize": 35191,
+    "messageCount": 40,
+    "toolCallResultPairCount": 19
+  },
+  "immutableSources": {
+    "rawEpisodeSha256": "b4dfd5c2b58c1e5876468d8eb07f5af513817710babcd3ee014c57d4134cb81e",
+    "eventsSha256": "7d5989668bc26e7fb8a27a2680740e27176b1a5459ccdc566015dba8ff180787",
+    "eventCount": 248
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Raw episode validates against the installed workflow-owned bdd-java-episode-v2 schema; immutable raw hash is unchanged."
+    },
+    {
+      "name": "sourceHashes",
+      "status": "PASS",
+      "evidence": "Candidate source hashes match the immutable raw episode and 248-event sealed stream."
+    },
+    {
+      "name": "toolChronology",
+      "status": "PASS",
+      "evidence": "Every one of 19 retained tool observations follows the assistant envelope containing its real structured tool call; IDs, names, bounded arguments, result pairing, and ascending sealed sequence chronology match source events. Sequence-18 commentary is temporally neutral and does not reveal the sequence-20 failure."
+    },
+    {
+      "name": "describeEvidence",
+      "status": "PASS",
+      "evidence": "The sequence-86 observation retains exact bounded launcher output that the specification path was generated and no production class was generated; the fuller immutable result remains in the sealed event stream."
+    },
+    {
+      "name": "requiredActions",
+      "status": "PASS",
+      "evidence": "View retains the initial launcher attempt and observed failure, successful launcher fingerprint, baseline correction, describe with generation-boundary evidence, generated-spec inspection, exact edit, Java-8 correction, Java-21 RED, dry-run, run --generate GREEN, production inspection, focused/module/reactor verification, corrected reactor selection, and final hashes."
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "evidence": "REQ-GOV-001 is explicitly PARTIAL_PURE_DOMAIN_SUPPORT and gherkinScenarioCompletion=false."
+    },
+    {
+      "name": "privacyAndSecrets",
+      "status": "PASS",
+      "evidence": "No private home/workspace paths, private Maven-cache paths, private-key blocks, or credential assignments detected; machine paths are redacted while project-relative paths remain."
+    },
+    {
+      "name": "derivationDiscipline",
+      "status": "PASS",
+      "evidence": "Duplicate envelopes, irrelevant reads, trace self-inspection, wiki writes, unrelated Cucumber output, and repeated warnings were excluded; no hidden reasoning, future-result commentary, or reward/RL fields were emitted. The two curator-identified derivation defects were corrected without changing raw or sealed evidence."
+    },
+    {
+      "name": "agentContracts",
+      "status": "WARN",
+      "evidence": "Installed pack validator still reports pre-existing project AGENTS.md governance-section gaps: semantic atomicity, dataset-writer, dataset-curator, and typed stops. Dataset-writer is not authorized to modify AGENTS.md, and this does not alter the sealed trace or derived-view checks."
+    }
+  ],
+  "readyForFreshCuratorReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "note": "Mechanical validation does not grant CURATED_SFT; a fresh independent read-only dataset-curator trajectory is required."
+}

@@ -1,13 +1,13 @@
 = Appendix: Executable Requirements
 :toc:
 
-Status: *backlog-generated / partially implemented-and-validated*. This appendix reflects the nine feature files under `src/test/resources/features` as of 2026-07-12. They contain 34 unique `@REQ-*` scenario definitions (44 concrete example cases after expanding Scenario Outlines). `REQ-NS-001` is declared and observed `implemented-and-validated`; the other 33 requirements remain `not-implemented`.
+Status: *backlog-generated / partially implemented-and-validated*. This appendix reflects the 15 feature files under `src/test/resources/features` as of 2026-07-12. They contain 61 unique `@REQ-*` scenario definitions (94 concrete cases after expanding Scenario Outlines). `REQ-NS-001` is declared and observed `implemented-and-validated`; the other 60 requirements remain `not-implemented`. `REQ-GOV-001` additionally has `PARTIAL_PURE_DOMAIN_SUPPORT` from `ProfileSelection`, which is not Gherkin scenario completion.
 
-The feature files are the single Gherkin source for validation. Repository policy classifies these capabilities as Story BDD. Cucumber executes the focused `REQ-NS-001` scenario through shared feature text and thin glue; other requirements have no runnable implementation evidence.
+The feature files are the single Gherkin source for Story BDD validation. Cucumber executes the focused `REQ-NS-001` scenario through shared feature text and thin glue. A separate javaspec validates one pure-domain value related to `REQ-GOV-001`; the governance feature remains tagged `@not-implemented` and has no runnable scenario implementation.
 
 == Use-Case Overview
 
-The diagram is a backlog view, not an implementation view. Actors are generalized from the feature narratives; authorization details remain in the scenarios.
+The diagram is a requirements-backlog view, not an implementation view. Actors are generalized from the feature narratives; authorization details remain in the scenarios.
 
 [plantuml,magrathea-use-cases,svg]
 ----
@@ -17,6 +17,7 @@ skinparam shadowing false
 
 actor Collaborator
 actor "SSH Git client" as GitClient
+actor "Profile author" as Author
 actor Operator
 
 rectangle "Magrathea Git (partial)" {
@@ -29,6 +30,12 @@ rectangle "Magrathea Git (partial)" {
   usecase "UC-WEB-NAVIGATION\nNavigate the web experience" as UC_WEB
   usecase "UC-METADATA-CQRS\nSeparate commands and queries" as UC_CQRS
   usecase "UC-SQLITE-OPERATIONS\nOperate SQLite safely" as UC_SQLITE
+  usecase "UC-REPOSITORY-GOVERNANCE\nBind immutable profiles" as UC_GOV
+  usecase "UC-REPOSITORY-POLICY-ENFORCEMENT\nBootstrap and enforce policy" as UC_ENFORCE
+  usecase "UC-GIT-FLOW-PROFILE\nGovern Git Flow lifecycle" as UC_FLOW
+  usecase "UC-GOVERNANCE-PERSISTENCE\nPreserve governance authority" as UC_GOV_STORE
+  usecase "UC-REPOSITORY-POLICY-PANEL\nInspect and change policy" as UC_PANEL
+  usecase "UC-DECLARATIVE-POLICY-ENGINE\nCompile policy safely" as UC_ENGINE
 }
 
 Collaborator --> UC_NS
@@ -36,20 +43,31 @@ Collaborator --> UC_REPO
 Collaborator --> UC_PR
 Collaborator --> UC_WEB
 Collaborator --> UC_CQRS
+Collaborator --> UC_GOV
+Collaborator --> UC_ENFORCE
+Collaborator --> UC_FLOW
+Collaborator --> UC_PANEL
 GitClient --> UC_SSH_ID
 GitClient --> UC_SSH_SVC
 GitClient --> UC_PUSH
+Author --> UC_GOV
+Author --> UC_ENGINE
 Operator --> UC_SQLITE
+Operator --> UC_GOV_STORE
 
 UC_SSH_SVC ..> UC_SSH_ID : requires accepted key
 UC_PUSH ..> UC_SSH_SVC : receive-pack path
 UC_PR ..> UC_REPO : uses repository refs
 UC_CQRS ..> UC_SQLITE : Phase 1 metadata store
+UC_ENFORCE ..> UC_GOV : exact active binding
+UC_FLOW ..> UC_ENFORCE : declarative transitions
+UC_PANEL ..> UC_GOV : projects binding and history
+UC_GOV ..> UC_ENGINE : public compile path
+UC_GOV ..> UC_GOV_STORE : durable authority
 
-note bottom of UC_PUSH
-Baseline protected-ref behavior only.
-Git Flow is disabled, deferred,
-needs review, and is not implemented.
+note bottom of UC_GOV
+Repository Governance is accepted/planned.
+REQ-GOV-001..027 are not implemented.
 end note
 @enduml
 ----
@@ -68,13 +86,19 @@ end note
 |[[UC-WEB-NAVIGATION]]`UC-WEB-NAVIGATION` |Collaborator |Original GitHub-familiar collaboration navigation |3 |Functional and/or non-functional |xref:../../src/test/resources/features/github-familiar-original-web-navigation.feature[github-familiar-original-web-navigation.feature]
 |[[UC-METADATA-CQRS]]`UC-METADATA-CQRS` |Collaborator |Immediate consistency with distinct command/query responsibilities |3 |Functional and/or non-functional |xref:../../src/test/resources/features/pragmatic-cqrs-metadata-behavior.feature[pragmatic-cqrs-metadata-behavior.feature]
 |[[UC-SQLITE-OPERATIONS]]`UC-SQLITE-OPERATIONS` |Operator |Reactive isolation, durability, and write contention |3 |Functional and/or non-functional |xref:../../src/test/resources/features/sqlite-operational-boundaries.feature[sqlite-operational-boundaries.feature]
+|[[UC-REPOSITORY-GOVERNANCE]]`UC-REPOSITORY-GOVERNANCE` |Collaborator / profile author |Exact immutable profile selection, publication, and same-family upgrades |7 |Functional and/or non-functional |xref:../../src/test/resources/features/repository-governance-profile-lifecycle.feature[repository-governance-profile-lifecycle.feature]
+|[[UC-REPOSITORY-POLICY-ENFORCEMENT]]`UC-REPOSITORY-POLICY-ENFORCEMENT` |Collaborator |Safe bootstrap and profile-mediated protected-main mutation |6 |Functional and non-functional |xref:../../src/test/resources/features/repository-policy-bootstrap-and-protected-main.feature[repository-policy-bootstrap-and-protected-main.feature]
+|[[UC-GIT-FLOW-PROFILE]]`UC-GIT-FLOW-PROFILE` |Collaborator / profile author |Declarative feature, release, and hotfix lifecycle |4 |Functional and non-functional |xref:../../src/test/resources/features/git-flow-profile-lifecycle.feature[git-flow-profile-lifecycle.feature]
+|[[UC-GOVERNANCE-PERSISTENCE]]`UC-GOVERNANCE-PERSISTENCE` |Operator |Private durable governance authority, projection rebuild, and fail-closed integrity |3 |Functional and non-functional |xref:../../src/test/resources/features/governance-git-operational-boundaries.feature[governance-git-operational-boundaries.feature]
+|[[UC-REPOSITORY-POLICY-PANEL]]`UC-REPOSITORY-POLICY-PANEL` |Collaborator |Profile selection, preview, conformance, history, and audit |4 |Functional and/or non-functional |xref:../../src/test/resources/features/repository-policy-panel.feature[repository-policy-panel.feature]
+|[[UC-DECLARATIVE-POLICY-ENGINE]]`UC-DECLARATIVE-POLICY-ENGINE` |Profile author / operator |Safe deterministic bounded YAML compilation and evaluation |3 |Non-functional; one also functional |xref:../../src/test/resources/features/declarative-policy-yaml-safety.feature[declarative-policy-yaml-safety.feature]
 |===
 
-The declared validation mode is *Story BDD with Cucumber*. `UC-NAMESPACE-ORGANIZATION` is partial: `REQ-NS-001` has runnable glue and implementation evidence, while `REQ-NS-002` and `REQ-NS-003` remain not executable. Every other use case remains backlog-only.
+The declared scenario validation mode is *Story BDD with Cucumber*. `UC-NAMESPACE-ORGANIZATION` is partial: `REQ-NS-001` has runnable glue and implementation evidence, while `REQ-NS-002` and `REQ-NS-003` remain not executable. The six Repository Governance use cases and all `REQ-GOV-*` rows remain planned and `not-implemented`; `UC-REPOSITORY-GOVERNANCE` has only a separately validated pure-domain value.
 
 == Use-Case-to-Gherkin Mapping and Scenario Catalogue
 
-`F` means `@functional-requirement`; `NF` means `@non-functional-requirement`. All rows carry their enclosing `@UC-*` tag. `REQ-NS-001` carries `@implemented-and-validated`; all other rows carry `@not-implemented`. Scenario Outline example values are part of the linked feature source rather than duplicated here.
+`F` means `@functional-requirement`; `NF` means `@non-functional-requirement`. All rows carry their enclosing `@UC-*` tag. `REQ-NS-001` carries `@implemented-and-validated`; all other rows inherit or carry `@not-implemented`. Scenario Outline example values are part of the linked feature source rather than duplicated here.
 
 [cols="2,2,1,5,3,2",options="header"]
 |===
@@ -89,15 +113,15 @@ The declared validation mode is *Story BDD with Cucumber*. `UC-NAMESPACE-ORGANIZ
 
 |[[REQ-SSH-ID-001]]`REQ-SSH-ID-001` |xref:#UC-SSH-IDENTITY[UC-SSH-IDENTITY] |F, NF |An accepted key identifies its principal for the fixed transport username |— |`not-implemented`; no validation
 |[[REQ-SSH-ID-002]]`REQ-SSH-ID-002` |xref:#UC-SSH-IDENTITY[UC-SSH-IDENTITY] |NF |A username other than the fixed transport username is rejected |— |`not-implemented`; no validation
-|[[REQ-SSH-ID-003]]`REQ-SSH-ID-003` |xref:#UC-SSH-IDENTITY[UC-SSH-IDENTITY] |NF |Authentication fails closed without an active accepted key (unknown; revoked) |Scenario Outline |`not-implemented`; no validation
-|[[REQ-SSH-ID-004]]`REQ-SSH-ID-004` |xref:#UC-SSH-IDENTITY[UC-SSH-IDENTITY] |NF |Non-key authentication is unavailable (password; none) |Scenario Outline |`not-implemented`; no validation
+|[[REQ-SSH-ID-003]]`REQ-SSH-ID-003` |xref:#UC-SSH-IDENTITY[UC-SSH-IDENTITY] |NF |Authentication fails closed without an active accepted key |Scenario Outline |`not-implemented`; no validation
+|[[REQ-SSH-ID-004]]`REQ-SSH-ID-004` |xref:#UC-SSH-IDENTITY[UC-SSH-IDENTITY] |NF |Non-key authentication is unavailable |Scenario Outline |`not-implemented`; no validation
 
 |[[REQ-SSH-SVC-001]]`REQ-SSH-SVC-001` |xref:#UC-SSH-GIT-SERVICES[UC-SSH-GIT-SERVICES] |F, NF |An authorized collaborator starts upload-pack for a canonical repository |— |`not-implemented`; no validation
 |[[REQ-SSH-SVC-002]]`REQ-SSH-SVC-002` |xref:#UC-SSH-GIT-SERVICES[UC-SSH-GIT-SERVICES] |F, NF |An authorized collaborator starts receive-pack for a canonical repository |— |`not-implemented`; no validation
 |[[REQ-SSH-SVC-003]]`REQ-SSH-SVC-003` |xref:#UC-SSH-GIT-SERVICES[UC-SSH-GIT-SERVICES] |NF |Shell and arbitrary SSH requests are rejected |Scenario Outline |`not-implemented`; no validation
 |[[REQ-SSH-SVC-004]]`REQ-SSH-SVC-004` |xref:#UC-SSH-GIT-SERVICES[UC-SSH-GIT-SERVICES] |NF |Unsafe repository paths are rejected before repository access |Scenario Outline |`not-implemented`; no validation
 
-|[[REQ-PUSH-001]]`REQ-PUSH-001` |xref:#UC-SSH-PUSH[UC-SSH-PUSH] |F, NF |An authorized update to an unprotected branch is accepted and audited |— |`not-implemented`; no validation
+|[[REQ-PUSH-001]]`REQ-PUSH-001` |xref:#UC-SSH-PUSH[UC-SSH-PUSH] |F, NF |An authorized update to an unprotected branch is accepted |— |`not-implemented`; no validation
 |[[REQ-PUSH-002]]`REQ-PUSH-002` |xref:#UC-SSH-PUSH[UC-SSH-PUSH] |F, NF |Push permission is revalidated when a ref update executes |— |`not-implemented`; no validation
 |[[REQ-PUSH-003]]`REQ-PUSH-003` |xref:#UC-SSH-PUSH[UC-SSH-PUSH] |F, NF |A protected default branch rejects a direct update forbidden by its policy |— |`not-implemented`; no validation
 |[[REQ-PUSH-004]]`REQ-PUSH-004` |xref:#UC-SSH-PUSH[UC-SSH-PUSH] |F, NF |The protected default branch cannot be force-updated or deleted |Scenario Outline |`not-implemented`; no validation
@@ -107,11 +131,11 @@ The declared validation mode is *Story BDD with Cucumber*. `UC-NAMESPACE-ORGANIZ
 |[[REQ-PR-002]]`REQ-PR-002` |xref:#UC-PULL-REQUESTS[UC-PULL-REQUESTS] |F |Collaborators continue a pull request conversation |— |`not-implemented`; no validation
 |[[REQ-PR-003]]`REQ-PR-003` |xref:#UC-PULL-REQUESTS[UC-PULL-REQUESTS] |F |Close an open pull request without changing its target ref |— |`not-implemented`; no validation
 |[[REQ-PR-004]]`REQ-PR-004` |xref:#UC-PULL-REQUESTS[UC-PULL-REQUESTS] |F, NF |Merge an authorized and currently mergeable pull request |— |`not-implemented`; no validation
-|[[REQ-PR-005]]`REQ-PR-005` |xref:#UC-PULL-REQUESTS[UC-PULL-REQUESTS] |F, NF |A changed source or target ref makes an earlier merge decision stale |Scenario Outline |`not-implemented`; no validation
+|[[REQ-PR-005]]`REQ-PR-005` |xref:#UC-PULL-REQUESTS[UC-PULL-REQUESTS] |F, NF |A changed ref makes an earlier merge decision stale |Scenario Outline |`not-implemented`; no validation
 |[[REQ-PR-006]]`REQ-PR-006` |xref:#UC-PULL-REQUESTS[UC-PULL-REQUESTS] |F, NF |Merge permission is revoked before execution |— |`not-implemented`; no validation
 
 |[[REQ-WEB-001]]`REQ-WEB-001` |xref:#UC-WEB-NAVIGATION[UC-WEB-NAVIGATION] |F |Navigate from a nested group to repository code |— |`not-implemented`; no validation
-|[[REQ-WEB-002]]`REQ-WEB-002` |xref:#UC-WEB-NAVIGATION[UC-WEB-NAVIGATION] |F |Move between code and pull-request work without losing repository context |— |`not-implemented`; no validation
+|[[REQ-WEB-002]]`REQ-WEB-002` |xref:#UC-WEB-NAVIGATION[UC-WEB-NAVIGATION] |F |Move between code and pull request work without losing repository context |— |`not-implemented`; no validation
 |[[REQ-WEB-003]]`REQ-WEB-003` |xref:#UC-WEB-NAVIGATION[UC-WEB-NAVIGATION] |NF |The collaboration interface presents original product identity |`@needs-review` |`not-implemented`; needs review; no validation
 
 |[[REQ-CQRS-001]]`REQ-CQRS-001` |xref:#UC-METADATA-CQRS[UC-METADATA-CQRS] |F, NF |A successful command is immediately visible to an authorized query |— |`not-implemented`; no validation
@@ -121,6 +145,39 @@ The declared validation mode is *Story BDD with Cucumber*. `UC-NAMESPACE-ORGANIZ
 |[[REQ-SQLITE-001]]`REQ-SQLITE-001` |xref:#UC-SQLITE-OPERATIONS[UC-SQLITE-OPERATIONS] |NF |Blocking metadata access does not run on a reactive event-loop thread |— |`not-implemented`; no validation
 |[[REQ-SQLITE-002]]`REQ-SQLITE-002` |xref:#UC-SQLITE-OPERATIONS[UC-SQLITE-OPERATIONS] |F, NF |Committed metadata remains available after a single-node restart |— |`not-implemented`; no validation
 |[[REQ-SQLITE-003]]`REQ-SQLITE-003` |xref:#UC-SQLITE-OPERATIONS[UC-SQLITE-OPERATIONS] |NF |Exhausted write-contention handling does not report a false success |— |`not-implemented`; no validation
+
+|[[REQ-GOV-001]]`REQ-GOV-001` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F, NF |Select an exact profile before a repository becomes writable |— |`PARTIAL_PURE_DOMAIN_SUPPORT`: immutable `ProfileSelection` exactly retains family/version/semantic hash and passes javaspec; declared Gherkin status remains `not-implemented`; no scenario completion
+|[[REQ-GOV-002]]`REQ-GOV-002` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F |Present the initial profile catalog in its accepted order without making a selection |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-003]]`REQ-GOV-003` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F, NF |Compile every bundled profile through the public declarative engine |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-004]]`REQ-GOV-004` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F, NF |Publishing a new version cannot alter an existing published version |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-005]]`REQ-GOV-005` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F |Customizing a published profile creates a non-enforcing draft |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-006]]`REQ-GOV-006` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F, NF |Reject an in-place switch to another profile family in R1 |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-007]]`REQ-GOV-007` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F, NF |Activate an explicit conformant upgrade within the lifetime family |— |Planned; `not-implemented`; no validation
+
+|[[REQ-GOV-008]]`REQ-GOV-008` |xref:#UC-REPOSITORY-POLICY-ENFORCEMENT[UC-REPOSITORY-POLICY-ENFORCEMENT] |F, NF |Initialize a classic repository through its declared bootstrap |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-009]]`REQ-GOV-009` |xref:#UC-REPOSITORY-POLICY-ENFORCEMENT[UC-REPOSITORY-POLICY-ENFORCEMENT] |F, NF |Seed protected main before ordinary pull-request enforcement begins |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-010]]`REQ-GOV-010` |xref:#UC-REPOSITORY-POLICY-ENFORCEMENT[UC-REPOSITORY-POLICY-ENFORCEMENT] |F, NF |Initialize Git Flow production and development refs atomically |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-011]]`REQ-GOV-011` |xref:#UC-REPOSITORY-POLICY-ENFORCEMENT[UC-REPOSITORY-POLICY-ENFORCEMENT] |F, NF |Keep a repository non-writable when its required bootstrap cannot be atomic |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-012]]`REQ-GOV-012` |xref:#UC-REPOSITORY-POLICY-ENFORCEMENT[UC-REPOSITORY-POLICY-ENFORCEMENT] |F, NF |Reject every raw push mutation of protected main |Scenario Outline |Planned; `not-implemented`; no validation
+|[[REQ-GOV-013]]`REQ-GOV-013` |xref:#UC-REPOSITORY-POLICY-ENFORCEMENT[UC-REPOSITORY-POLICY-ENFORCEMENT] |F, NF |Permit protected main mutation only through a current approved pull-request command |— |Planned; `not-implemented`; no validation
+
+|[[REQ-GOV-014]]`REQ-GOV-014` |xref:#UC-GIT-FLOW-PROFILE[UC-GIT-FLOW-PROFILE] |F, NF |Complete a feature through the declared development transition |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-015]]`REQ-GOV-015` |xref:#UC-GIT-FLOW-PROFILE[UC-GIT-FLOW-PROFILE] |F, NF |Complete a release as one declared production and development transition |`@needs-review` |Planned; `not-implemented`; needs review; no validation
+|[[REQ-GOV-016]]`REQ-GOV-016` |xref:#UC-GIT-FLOW-PROFILE[UC-GIT-FLOW-PROFILE] |F, NF |Complete a hotfix from production and reintegrate it as declared |`@needs-review` |Planned; `not-implemented`; needs review; no validation
+|[[REQ-GOV-017]]`REQ-GOV-017` |xref:#UC-GIT-FLOW-PROFILE[UC-GIT-FLOW-PROFILE] |F, NF |Reject publication of an incomplete Git Flow lifecycle definition |`@needs-review` |Planned; `not-implemented`; needs review; no validation
+
+|[[REQ-GOV-018]]`REQ-GOV-018` |xref:#UC-GOVERNANCE-PERSISTENCE[UC-GOVERNANCE-PERSISTENCE] |F, NF |Rebuild governance projections from durable authority after restart |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-019]]`REQ-GOV-019` |xref:#UC-GOVERNANCE-PERSISTENCE[UC-GOVERNANCE-PERSISTENCE] |F, NF |Governance Git is never exposed as a hosted repository |Scenario Outline |Planned; `not-implemented`; no validation
+|[[REQ-GOV-020]]`REQ-GOV-020` |xref:#UC-GOVERNANCE-PERSISTENCE[UC-GOVERNANCE-PERSISTENCE] |F, NF |Fail closed when governance authority cannot be verified |Scenario Outline |Planned; `not-implemented`; no validation
+
+|[[REQ-GOV-021]]`REQ-GOV-021` |xref:#UC-REPOSITORY-POLICY-PANEL[UC-REPOSITORY-POLICY-PANEL] |F |Select and preview an exact profile while creating a repository |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-022]]`REQ-GOV-022` |xref:#UC-REPOSITORY-POLICY-PANEL[UC-REPOSITORY-POLICY-PANEL] |F, NF |Review a same-family semantic diff before upgrade |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-023]]`REQ-GOV-023` |xref:#UC-REPOSITORY-POLICY-PANEL[UC-REPOSITORY-POLICY-PANEL] |F, NF |Report conformance against an identified repository snapshot |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-024]]`REQ-GOV-024` |xref:#UC-REPOSITORY-POLICY-PANEL[UC-REPOSITORY-POLICY-PANEL] |F, NF |Inspect reproducible policy history and decision audit |— |Planned; `not-implemented`; no validation
+
+|[[REQ-GOV-025]]`REQ-GOV-025` |xref:#UC-DECLARATIVE-POLICY-ENGINE[UC-DECLARATIVE-POLICY-ENGINE] |NF |Reject unsafe or ambiguous YAML before publication |Scenario Outline |Planned; `not-implemented`; no validation
+|[[REQ-GOV-026]]`REQ-GOV-026` |xref:#UC-DECLARATIVE-POLICY-ENGINE[UC-DECLARATIVE-POLICY-ENGINE] |NF |Equivalent policy semantics compile to the same decision snapshot |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-027]]`REQ-GOV-027` |xref:#UC-DECLARATIVE-POLICY-ENGINE[UC-DECLARATIVE-POLICY-ENGINE] |F, NF |Exceeding a configured policy-engine bound fails closed |Scenario Outline; `@needs-review` |Planned; `not-implemented`; needs review; no validation
 |===
 
 == Coverage and Evidence Summary
@@ -137,7 +194,13 @@ The declared validation mode is *Story BDD with Cucumber*. `UC-NAMESPACE-ORGANIZ
 |UC-WEB-NAVIGATION |3 |2 |1 |Backlog only; all `not-implemented`; `REQ-WEB-003` needs review
 |UC-METADATA-CQRS |3 |1 |3 |Backlog only; all `not-implemented`
 |UC-SQLITE-OPERATIONS |3 |1 |3 |Backlog only; all `not-implemented`
-|*Total* |*34* |*24* |*24* |*1 implemented-and-validated; 33 not implemented*
+|UC-REPOSITORY-GOVERNANCE |7 |7 |5 |All Gherkin `not-implemented`; `REQ-GOV-001` has partial pure-domain support only
+|UC-REPOSITORY-POLICY-ENFORCEMENT |6 |6 |6 |Planned backlog; all `not-implemented`
+|UC-GIT-FLOW-PROFILE |4 |4 |4 |Planned backlog; all `not-implemented`; 3 need review
+|UC-GOVERNANCE-PERSISTENCE |3 |3 |3 |Planned backlog; all `not-implemented`
+|UC-REPOSITORY-POLICY-PANEL |4 |4 |3 |Planned backlog; all `not-implemented`
+|UC-DECLARATIVE-POLICY-ENGINE |3 |1 |3 |Planned backlog; all `not-implemented`; `REQ-GOV-027` needs review
+|*Total* |*61* |*49* |*48* |*1 implemented-and-validated; 60 not implemented (including all 27 governance requirements)*
 |===
 
 Functional and non-functional counts overlap where a requirement carries both tags.
@@ -146,19 +209,23 @@ Functional and non-functional counts overlap where a requirement carries both ta
 
 `REQ-NS-001` creates the `engineering/platform/security` group hierarchy, creates `key-service` for the scenario's authorized collaborator, returns canonical path `engineering/platform/security/key-service`, and lists the repository in that group. The acceptance fixture uses a real temporary SQLite database, distinct command/query repository contracts and models, and a dedicated bounded-elastic JDBC scheduler.
 
-Evidence reported for the implemented slice:
+Evidence reported for implemented slices:
 
-* focused Cucumber: PASS — 1 scenario, 7 steps;
-* full reactor: `./mvnw verify` PASS — 22 projects including the parent and 21 modules;
-* toolchain: installed JDK 25 compiling with Java release 21; Spring Boot 4.1.0 target;
+* focused Cucumber: PASS — `REQ-NS-001`, 1 scenario, 7 steps;
+* focused javaspec: PASS — immutable Java 21 `ProfileSelection` exposes the exact supplied family, version, and semantic hash;
+* scaffold: four Repository Governance modules, bootstrap/coverage wiring, SnakeYAML Engine 3.0.1 and JGit dependencies, and project-local `bin/javaspec`;
+* full reactor: `./mvnw test` PASS — 26 projects including the parent and 25 modules;
+* dataset provenance: episode `0001-profile-selection-exact-value` independently promoted to `CURATED_SFT` (not product-behavior evidence);
 * operational follow-up: Xerial SQLite emits a Java native-access warning.
 
-This evidence does not implement or validate `REQ-NS-002`, `REQ-NS-003`, the dedicated CQRS/SQLite operational requirements, or any other backlog item. Bootstrap startup had passed previously, but no production deployment or end-to-end Git/SSH behavior is claimed.
+This evidence does not implement or validate `REQ-NS-002`, `REQ-NS-003`, the dedicated CQRS/SQLite operational requirements, or any complete governance scenario. `ProfileSelection` is `PARTIAL_PURE_DOMAIN_SUPPORT` for `REQ-GOV-001`; it does not select before writability, validate or bind a profile, parse YAML safely, persist to Governance Git, or enforce policy. YAML parser safety and Local Governance Git adapter behavior remain absent. No production deployment or end-to-end Git/SSH/governance behavior is claimed.
 
-== Deferred Git Flow Governance
+== Planned Repository Governance
 
-Git Flow governance has no executable production scenario in this backlog. It remains *disabled, deferred, needs-review, and not implemented*. The `UC-SSH-PUSH` protected-default-branch requirements describe baseline protected-ref behavior only; they do not declare Git Flow support. Branch classification, lifecycle, pull-request, tagging, atomic multi-ref update, override, and raw receive-pack semantics require product decisions and a later accepted ADR before any Git Flow scenarios or implementation are added.
+The six governance feature files make the accepted Repository Governance direction executable as a planned backlog: exact immutable profile binding; public-engine parity; typed bootstrap and protected-main enforcement; declarative Git Flow transitions; private Governance Git persistence and fail-closed integrity; one Policy panel; and deterministic bounded YAML processing. All 27 requirements remain *planned / `not-implemented` at Gherkin level*. Only the exact `ProfileSelection` value is implemented-and-javaspec-validated.
+
+Git Flow is therefore no longer absent from the executable backlog: `REQ-GOV-010` and `REQ-GOV-014..017` specify representative bootstrap and lifecycle behavior. It is still not implemented. Fine-grained release/hotfix gates, topology, tags, deletion, overlap, and resource thresholds remain `needs-review` where tagged; baseline authorization, expected-object-ID, pull-request, and raw push requirements continue to apply rather than being duplicated.
 
 == Known Requirement Gaps
 
-The source backlog explicitly leaves the following for product-owner refinement: named roles and action mappings; permission overrides and visibility; namespace collision/move/redirect behavior; web login/bootstrap; exact default-branch bypass policy; pull-request review, source, and merge-strategy rules; measurable UI, performance, contention, backup, recovery, and availability targets; and measurable acceptance criteria for “GitHub-familiar.” These are gaps, not implied behavior.
+The source backlog explicitly leaves the following for product-owner refinement: named roles and action mappings; permission overrides and visibility; namespace collision/move/redirect behavior; web login/bootstrap; exact baseline and classic protections; fine-grained Git Flow branch, gate, merge, tag, deletion, overlap, support-branch, fork, and break-glass semantics; profile signing and Governance Git maintenance; audit retention/tamper controls; numeric parser/compiler/evaluator and scheduler limits; backup/recovery/RPO/RTO/availability targets; and measurable UI, accessibility, performance, contention, and “GitHub-familiar” criteria. These are gaps, not implied behavior.

@@ -9,9 +9,9 @@ Application metadata and Git repository state have different consistency and acc
 Phase 1 prioritizes a simple, single-node deployment. The initially considered PostgreSQL metadata store would add client/server database operations before multi-instance or sustained-write requirements are demonstrated.
 
 ## Decision
-Use one SQLite database as the initial authority for principals, SSH keys, memberships, grants, group and repository catalog metadata, pull requests, reviews, governance configuration, and audit records. Keep the database, `-wal`, and `-shm` files on local durable storage.
+Use one SQLite database as the initial authority for principals, SSH keys, memberships, grants, group and repository catalog metadata, pull requests, reviews, mutable non-enforcing governance drafts, and audit records. ADR 0009 separately assigns authoritative immutable Repository Governance profile versions and repository binding revisions to semantic ports backed by a private local Governance Git adapter. Keep the database, `-wal`, and `-shm` files on local durable storage.
 
-Use bare Git repository storage as the authority for Git objects, packs, refs, and accepted ref updates. Do not represent every Git object as a database entity, and do not infer catalog identity or authorization solely from a filesystem path.
+Use bare hosted-repository Git storage as the authority for tenant repository objects, packs, refs, and accepted ref updates. Governance Git is separate private application persistence and is never a hosted repository. Do not represent every Git object as a database entity, and do not infer catalog identity or authorization solely from a filesystem path.
 
 Prefer the maintained Xerial SQLite JDBC driver behind a database-specific bounded blocking scheduler. Adoption is conditional on a spike validating the selected and pinned versions with Java 21 and Spring Boot 4, including datasource construction, transactions, schema migrations, health checks, shutdown, backup/restore, and the target packaging and container platforms. An unselected community SQLite R2DBC driver is not the baseline merely to expose reactive types.
 
@@ -44,3 +44,6 @@ Each datum has one declared authority, and failure recovery is designed rather t
 - `/home/paperboy/.llm-wiki/wiki/concepts/persistence-port-portability.md`
 - `/home/paperboy/.llm-wiki/wiki/concepts/git-repository-model.md`
 - `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-domain-research-and-mvp-model.md`
+
+## Related ADRs
+- [ADR 0009](0009-persist-repository-governance-in-private-local-git.md)

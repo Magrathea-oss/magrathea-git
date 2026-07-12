@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "independent-curator-decision-v1",
+  "episodeId": "0001-profile-selection-exact-value",
+  "decision": {
+    "curatorStatus": "APPROVED",
+    "promotion": "CURATED_SFT",
+    "curatorTraceId": "efbd1191-e75f-413a-b2f7-4e8ec5d62c05"
+  },
+  "reviewedCandidate": {
+    "path": "docs/dataset/curated/sft-candidates/0001-profile-selection-exact-value.messages.json",
+    "sha256": "33792d1e7b35e4034b4d84b1a93a6a6af59d65128e8b1c48840c3a26a32dedd6",
+    "byteSize": 35191
+  },
+  "reviewedValidation": {
+    "path": "docs/dataset/artifacts/0001-profile-selection-exact-value/sft-view-validation.json",
+    "sha256": "977be8eab356da656079db0678991fdbd050f5815844f6a5b10458d3de237b36",
+    "byteSize": 3686,
+    "status": "PASS_WITH_WARNING"
+  },
+  "immutableSourceEvidence": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "rawEpisodePath": "docs/dataset/raw/v2/0001-profile-selection-exact-value.json",
+    "rawEpisodeSha256": "b4dfd5c2b58c1e5876468d8eb07f5af513817710babcd3ee014c57d4134cb81e",
+    "eventsPath": "docs/dataset/artifacts/0001-profile-selection-exact-value/events.jsonl",
+    "eventsSha256": "7d5989668bc26e7fb8a27a2680740e27176b1a5459ccdc566015dba8ff180787",
+    "sealPath": "docs/dataset/artifacts/0001-profile-selection-exact-value/seal.json",
+    "sealSha256": "ee24a5e662e6fc0e00aa3ddada9c405b0685573cbf7ab2dcbbcce1647c3d3939",
+    "sealedTraceId": "3b624a88-4204-471c-9d86-97ff5c21fc29",
+    "status": "UNCHANGED"
+  },
+  "registration": {
+    "datasetWriterStatus": "ACCEPTED_RAW",
+    "curationStatus": "CURATED_SFT",
+    "trainingEligibility": "JAVASPEC_TRAINING_ELIGIBLE",
+    "evaluationEligibility": "NOT_ELIGIBLE",
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false,
+    "note": "The dataset-writer records the separate read-only curator approval without modifying the candidate, validation, raw episode, or sealed event evidence. The manifest promotion overlay is authoritative for final curation status."
+  }
+}

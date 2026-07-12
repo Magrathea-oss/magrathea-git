@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0001-profile-selection-exact-value",
+  "parentEpisodeId": null,
+  "continuationId": null,
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b",
+    "initialCommit": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "initialTree": "559300f3a64ed841fb37e626dc7406f5df5c9bc3",
+    "finalCommit": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "finalTree": "559300f3a64ed841fb37e626dc7406f5df5c9bc3",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4/javaspec-1.0.0-RC4.jar; jarSha256=6de3ea2970450c1e41b88537173cf4d50bbea49693ce4001b82ce9caebc001ce"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 selected for authoritative JavaSpec RED/GREEN",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Base commit/tree unchanged; the two episode files are untracked inside a pre-existing dirty worktree. Initial and final status snapshots permit independent delta comparison.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement exactly one pure-domain behavior: immutable ProfileSelection captures exact profile family, version, and semantic hash supplied at repository creation and exposes them unchanged.",
+    "requirements": ["REQ-GOV-001"],
+    "requirementIds": ["REQ-GOV-001"],
+    "scenarioIds": ["Select an exact profile before a repository becomes writable"],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileSelectionSpec.java",
+      "repository-governance-domain/target/** (ignored generated/evidence output)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "The sealed spec-driven RAW_EVENT_STREAM proves one pure-domain JavaSpec behavior with exact pre-baseline RC4 provenance, strict describe/generate boundaries, Java 21 no-write RED, minimal record GREEN, bounded scope, final verification, valid seal/hash chain, and transparent corrected command incidents.",
+    "checks": [
+      {"name":"trainingTarget","status":"PASS","evidence":"spec-driven v9 pure-domain JavaSpec value behavior for REQ-GOV-001."},
+      {"name":"sealAndHashChain","status":"PASS","evidence":"Complete 248-event seal; events SHA-256 7d5989668bc26e7fb8a27a2680740e27176b1a5459ccdc566015dba8ff180787; canonical chain and final hash independently verified."},
+      {"name":"launcherProvenance","status":"PASS","evidence":"Sequence 26 precedes baseline and reports RC4, exact selected JAR path, and SHA-256 6de3ea2970450c1e41b88537173cf4d50bbea49693ce4001b82ce9caebc001ce."},
+      {"name":"authoringAndGenerationBoundary","status":"PASS","evidence":"Subject/spec absent; describe generated the initial spec; production remained absent through the first spec edit and meaningful RED; sequence 158 run --generate first created the exact production path and reported Generated record skeleton."},
+      {"name":"redGreen","status":"PASS","evidence":"Java 21 missing-record no-write RED followed by generated exact three-component record GREEN 1/1, focused 1/1, module Maven PASS, and full reactor PASS."},
+      {"name":"scopeAndHashes","status":"PASS","evidence":"Only the two allowed ProfileSelection paths changed; hashes 80cdae... and de3579... match sealed evidence."},
+      {"name":"correctedIncidents","status":"PASS","evidence":"Wrong-root fingerprint, missing report directory, Java 8 default-profile, and incomplete -amd reactor closure are retained in raw evidence and correctly superseded without hiding or rewriting them."},
+      {"name":"agentContractDocumentation","status":"WARN","evidence":"Installed contract validator reports project AGENTS.md guidance gaps. The active runtime workflow contract supplied the necessary dataset boundaries, and the sealed trace itself passes them."},
+      {"name":"rlContract","status":"NOT_APPLICABLE","evidence":"No reward, RL sidecar, or temporally unsafe state artifact emitted."}
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 26,
+      "timestamp": "2026-07-12T13:26:02.067Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"cd repository-governance-domain && ../bin/javaspec --launcher-fingerprint"},
+      "result": "launcher.version=1.0.0-RC4; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4/javaspec-1.0.0-RC4.jar; sha256=6de3ea2970450c1e41b88537173cf4d50bbea49693ce4001b82ce9caebc001ce",
+      "exitCode": 0,
+      "summary": "Exact executable JavaSpec provenance captured before baseline."
+    },
+    {
+      "sequence": 68,
+      "timestamp": "2026-07-12T13:26:37.853Z",
+      "eventType": "corrected_tool_incident",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"JavaSpec baseline with report path before target directory existed"},
+      "result": "No specifications found; report write failed because target directory did not exist.",
+      "exitCode": 70,
+      "summary": "Non-behavioral report-directory setup incident retained; immediately corrected by running the baseline without the report path."
+    },
+    {
+      "sequence": 74,
+      "timestamp": "2026-07-12T13:26:49.548Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty"},
+      "result": "No specifications found in src/test/java.",
+      "exitCode": 0,
+      "summary": "Corrected JavaSpec baseline passed before authoring."
+    },
+    {
+      "sequence": 86,
+      "timestamp": "2026-07-12T13:26:59.264Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"cd repository-governance-domain && ../bin/javaspec describe works.magrathea.git.repository.governance.domain.ProfileSelection"},
+      "result": "Generated specification: src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileSelectionSpec.java; No production class was generated.",
+      "exitCode": 0,
+      "summary": "JavaSpec describe created the initial specification and explicitly did not create production."
+    },
+    {
+      "sequence": 116,
+      "timestamp": "2026-07-12T13:27:43.075Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {"path":"repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileSelectionSpec.java","operation":"replace generated initializable example with one exact-value record example"},
+      "result": "Successfully replaced one bounded block.",
+      "exitCode": 0,
+      "summary": "One behavior authored with named String values, record structure, exact construction, and unchanged component exposure."
+    },
+    {
+      "sequence": 128,
+      "timestamp": "2026-07-12T13:27:58.276Z",
+      "eventType": "corrected_tool_incident",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"JavaSpec selected run without explicit profile"},
+      "result": "Profile compatibility error: record requires Java 17 but target profile is Java 8.",
+      "exitCode": 64,
+      "summary": "Default Java 8 profile incident retained; no production file was created and the next command explicitly selected Java 21."
+    },
+    {
+      "sequence": 134,
+      "timestamp": "2026-07-12T13:28:03.541Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"JavaSpec selected exact-value example with --profile java21 and no --generate"},
+      "result": "ProfileSelectionSpec describes missing record ProfileSelection; target production path reported; No production files were written.",
+      "exitCode": 1,
+      "summary": "Meaningful Java 21 structural RED with explicit no-write evidence."
+    },
+    {
+      "sequence": 146,
+      "timestamp": "2026-07-12T13:28:11.935Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"JavaSpec run --generate --dry-run --profile java21 for the selected example"},
+      "result": "Would generate record skeleton at the exact production path; dry-run found pending work; no files written.",
+      "exitCode": 1,
+      "summary": "Dry-run confirmed the generation plan while preserving the absent production boundary."
+    },
+    {
+      "sequence": 158,
+      "timestamp": "2026-07-12T13:28:19.329Z",
+      "eventType": "generation_and_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"cd repository-governance-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.repository.governance.domain.ProfileSelection --example it_exposes_the_exact_profile_selection_supplied_at_repository_creation"},
+      "result": "Generated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java; Examples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Tool call call_p84lFaC7O6I2VdAdtrX6uKvE first created production as the exact generated three-String record and passed 1/1."
+    },
+    {
+      "sequence": 185,
+      "timestamp": "2026-07-12T13:28:45.312Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"JavaSpec full module run --compile --profile java21"},
+      "result": "Examples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Final direct JavaSpec verification passed with no pending work."
+    },
+    {
+      "sequence": 191,
+      "timestamp": "2026-07-12T13:28:51.685Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"./mvnw -pl repository-governance-domain verify -q"},
+      "result": "Module Maven verify completed successfully.",
+      "exitCode": 0,
+      "summary": "Affected domain module verification passed."
+    },
+    {
+      "sequence": 197,
+      "timestamp": "2026-07-12T13:28:57.648Z",
+      "eventType": "corrected_tool_incident",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"./mvnw -pl repository-governance-domain -am -amd verify -q"},
+      "result": "Dependency resolution failed because -amd selected bootstrap-application without its unrelated infrastructure dependencies.",
+      "exitCode": 1,
+      "summary": "Incomplete reactor-closure selection retained and correctly classified as a command-selection artifact."
+    },
+    {
+      "sequence": 203,
+      "timestamp": "2026-07-12T13:29:07.672Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"./mvnw verify -q"},
+      "result": "Full Maven reactor completed successfully.",
+      "exitCode": 0,
+      "summary": "Correct full-reactor verification passed."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0001-profile-selection-exact-value/bounded-behavior.patch",
+      "sha256": "6646473989206f4d39258d6b0f27187af59348925a5370866a5a6ddb2737b115",
+      "byteSize": 1069,
+      "description": "Bounded two-file new-subject behavior patch; sealed full worktree evidence is stored separately."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {"command":"sealed pre-baseline JavaSpec launcher fingerprint","exitCode":0,"summary":"Exact selected JAR path, RC4 version, and SHA-256 captured."},
+      {"command":"sealed Java 21 no-write RED then generated/final GREEN","exitCode":0,"summary":"Meaningful missing-record RED; generated and final 1/1 GREEN; zero pending."},
+      {"command":"./mvnw -pl repository-governance-domain verify -q","exitCode":0,"summary":"Sealed and independently repeated module Maven verification passed."},
+      {"command":"./mvnw verify -q","exitCode":0,"summary":"Sealed full reactor verification passed after correcting incomplete -amd closure selection."},
+      {"command":"independent seal/hash-chain/schema validation","exitCode":0,"summary":"248-event chain, metadata/seal/patch hashes, boundary chronology, scope, and authoritative V2 schema passed."}
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {"path":"docs/dataset/artifacts/0001-profile-selection-exact-value/trace-validation.json","sha256":"1c0785c8d472bebd917e140944c015e1a4e2b08a88b6bf83db5b47afedcd0c07","mediaType":"application/json","byteSize":2585,"description":"Seal, hash-chain, provenance, boundary, scope, incident, contract, privacy, and RL validation."},
+      {"path":"docs/dataset/artifacts/0001-profile-selection-exact-value/bounded-behavior.patch","sha256":"6646473989206f4d39258d6b0f27187af59348925a5370866a5a6ddb2737b115","mediaType":"text/x-patch","byteSize":1069,"description":"Bounded two-file behavior patch."},
+      {"path":"docs/dataset/artifacts/0001-profile-selection-exact-value/evidence-summary.md","sha256":"6cb1520abb7c25da292a41be6bd9f50a185fa2eb1b6dfd023af724df01443e6b","mediaType":"text/markdown","byteSize":690,"description":"Human-readable evidence summary."},
+      {"path":"docs/dataset/artifacts/0001-profile-selection-exact-value/resume-capsule.md","sha256":"c5013e6b45ed6f5c68f8793c8cf62889961172ebfa90e7e7bdc46228f0499393","mediaType":"text/markdown","byteSize":569,"description":"Compact safe-resume state."}
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "ProfileSelection is one immutable Java 21 record exposing the exact supplied family, version, and semantic hash unchanged."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": null,
+    "peakContextTokens": null,
+    "totalInputTokens": 78853,
+    "cachedInputTokens": 626176,
+    "outputTokens": 8085,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 33
+  },
+  "curation": {
+    "status": "CURATED_SFT_CANDIDATE",
+    "reviewers": ["dataset-writer"],
+    "knownIssues": [
+      "Final CURATED_SFT requires a separate read-only dataset-curator trajectory.",
+      "Corrected command incidents remain in immutable raw evidence and are summarized in this episode rather than hidden.",
+      "Project AGENTS.md lacks several validator-expected dataset governance sections; the active runtime contract governed this episode.",
+      "No RL sidecar or reward was emitted."
+    ],
+    "sftEligibility": {"status":"CANDIDATE","reason":"One RAW_EVENT_STREAM JavaSpec behavior with complete provenance, strict generation boundaries, RED/GREEN, scope, schema, privacy, and mechanical validation. Independent curation remains required."},
+    "evaluationEligibility": {"status":"NOT_ELIGIBLE","reason":"No independent evaluation-case approval."}
+  },
+  "artifacts": [
+    {"path":"docs/dataset/artifacts/0001-profile-selection-exact-value/events.jsonl","sha256":"7d5989668bc26e7fb8a27a2680740e27176b1a5459ccdc566015dba8ff180787","mediaType":"application/x-ndjson","byteSize":638137,"description":"Immutable sealed raw observable event stream."},
+    {"path":"docs/dataset/artifacts/0001-profile-selection-exact-value/metadata.json","sha256":"9d7929cf13e2a8e59347a8d62606100cc74d20b3584385f02f5e56643fd030e9","mediaType":"application/json","byteSize":9890,"description":"Trajectory metadata."},
+    {"path":"docs/dataset/artifacts/0001-profile-selection-exact-value/seal.json","sha256":"ee24a5e662e6fc0e00aa3ddada9c405b0685573cbf7ab2dcbbcce1647c3d3939","mediaType":"application/json","byteSize":17939,"description":"Trajectory seal manifest."},
+    {"path":"docs/dataset/artifacts/0001-profile-selection-exact-value/sealed-worktree.patch","sha256":"5b166a50f1d2eee81c8d545cf5a8dc087f6a9dfd28a59b3b74499c2fdda56838","mediaType":"text/x-patch","byteSize":780845,"description":"Exact sealed worktree snapshot retained as raw evidence; includes pre-existing dirty state and is not a training patch."},
+    {"path":"docs/dataset/artifacts/0001-profile-selection-exact-value/bounded-behavior.patch","sha256":"6646473989206f4d39258d6b0f27187af59348925a5370866a5a6ddb2737b115","mediaType":"text/x-patch","byteSize":1069,"description":"Bounded two-file behavior patch."},
+    {"path":"docs/dataset/artifacts/0001-profile-selection-exact-value/trace-validation.json","sha256":"1c0785c8d472bebd917e140944c015e1a4e2b08a88b6bf83db5b47afedcd0c07","mediaType":"application/json","byteSize":2585,"description":"Independent validation results."},
+    {"path":"docs/dataset/artifacts/0001-profile-selection-exact-value/evidence-summary.md","sha256":"6cb1520abb7c25da292a41be6bd9f50a185fa2eb1b6dfd023af724df01443e6b","mediaType":"text/markdown","byteSize":690,"description":"Evidence summary."},
+    {"path":"docs/dataset/artifacts/0001-profile-selection-exact-value/resume-capsule.md","sha256":"c5013e6b45ed6f5c68f8793c8cf62889961172ebfa90e7e7bdc46228f0499393","mediaType":"text/markdown","byteSize":569,"description":"Compact safe-resume state."}
+  ],
+  "resumeCapsule": {
+    "currentCommit": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "currentTree": "559300f3a64ed841fb37e626dc7406f5df5c9bc3",
+    "requirementIds": ["REQ-GOV-001"],
+    "scenarioIds": ["Select an exact profile before a repository becomes writable"],
+    "currentBehavior": "Immutable ProfileSelection captures exact family, version, and semantic hash and exposes them unchanged.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {"path":"repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java","sha256":"80cdaedc7dffe4ea8c2baebc615469f191e8feb14a9d700429ad1f654fc0ec57","byteSize":146},
+      {"path":"repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileSelectionSpec.java","sha256":"de35792d03486045da14dd3a1ac3ba3e7124bb88f2af8ae9b26bf64730ad99d0","byteSize":595}
+    ],
+    "lastVerifiedResult": "Focused JavaSpec 1/1 and module Maven independently pass; sealed full reactor passes; zero pending.",
+    "lastFailureOrStop": null,
+    "unresolvedWork": ["Independent dataset-curator approval is required for final CURATED_SFT.","Any additional governance behavior requires a separate authorized slice."],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileSelectionSpec.java",
+      "docs/dataset/**"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4; jarSha256=6de3ea2970450c1e41b88537173cf4d50bbea49693ce4001b82ce9caebc001ce",
+    "nextPermittedAction": "Parent may review dataset-only artifacts; final SFT requires an independent read-only dataset-curator trajectory."
+  }
+}

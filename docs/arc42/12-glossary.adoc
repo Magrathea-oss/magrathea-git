@@ -1,7 +1,7 @@
 = 12. Glossary
 :toc:
 
-Status: *draft / partially implementation-informed*, sourced from domain research, user terminology, and the `REQ-NS-001` slice. Ambiguous product terms are marked for clarification.
+Status: *draft / partially implementation-informed*, sourced from domain research, user terminology, `REQ-NS-001`, and the `ProfileSelection` pure-domain slice. Ambiguous product terms are marked for clarification.
 
 [cols="2,4,2,2",options="header"]
 |===
@@ -10,24 +10,37 @@ Status: *draft / partially implementation-informed*, sourced from domain researc
 |Bounded blocking boundary |Adapter boundary that defers synchronous/CPU-heavy work to dedicated bounded execution resources outside reactive event loops. |Cross-cutting |Implemented for Namespace Catalog JDBC with a dedicated bounded-elastic scheduler; other workloads planned
 |Canonical repository path |Normalized full group path plus repository slug used for routing, resolved to a stable repository identity. |Namespace Catalog |`REQ-NS-001` validates `engineering/platform/security/key-service`; normalization/redirect policy needs review
 |Command |Task-named state-changing intent whose handler owns authorization, invariants, concurrency, and transaction demarcation. |Application/CQRS |Confirmed; ADR-0007
-|CQRS |Separation of command and query responsibilities, handlers, models, and ports. In Phase 1 both sides use one immediately consistent SQLite database; CQRS does not imply event sourcing, messaging, or split stores. |Cross-cutting |Confirmed; ADR-0007
+|CQRS |Separation of command and query responsibilities, handlers, models, and ports. Existing/general metadata initially shares one immediately consistent SQLite database; Governance Git is a narrow semantic-authority exception with rebuildable query projections. CQRS does not itself imply event sourcing, messaging, or general split stores. |Cross-cutting |Confirmed; ADR-0007/0009
 |Collaborator |A person who browses, clones/fetches/pushes, or collaborates through pull requests. |System context |Draft stakeholder
-|Git Flow governance |A possible future repository-scoped branch-lifecycle policy. It is disabled, deferred, needs review, and not implemented; classic Git Flow rules are reference vocabulary rather than accepted requirements. |Repository governance/Git |ADR-0008
+|Compiled policy snapshot |Immutable evaluator-ready form produced from a normalized profile, keyed by semantic hash plus schema/compiler version. It is rebuildable and never profile/binding authority. |Repository Governance |Accepted/planned; ADR-0008/0009
+|Conformance |Bounded validation that a complete current or candidate repository snapshot satisfies an exact compiled profile and activation conditions. It is necessary but not alone sufficient for upgrade/activation. |Repository Governance |Accepted/planned
+|Effective policy |Exact immutable normalized/compiled snapshot enforced for a repository after platform invariants, selected profile, and schema defaults are resolved. |Repository Governance |Accepted/planned
+|Git Flow profile |First-party immutable YAML profile `magrathea:git-flow`, compiled by the same public engine as all profiles. It expresses production/development and feature/release/hotfix semantics without a privileged execution mode. |Repository Governance |Accepted architecture; not implemented; ADR-0008
+|Governance Git |Private local bare Git repository used only by an infrastructure persistence adapter for authoritative immutable profile versions and repository binding revisions. It is not a `HostedRepository` and has no tenant route or catalog entry. |Repository Governance infrastructure |Accepted/planned; ADR-0009
 |Git smart protocol |Git pkt-line/capability/ref/object negotiation and pack/status exchange used by upload-pack and receive-pack. |Git Repository Service/SSH |Domain research
 |Group |A namespace node with zero or one parent and child groups/repositories. |Namespace Catalog |Arbitrary depth confirmed
 |Hosted Repository |Stable product/catalog identity associated with a bare Git repository; its path/slug may change. The first slice persists a UUID, group path, name, and canonical path without provisioning Git storage. |Namespace Catalog |Partial implementation; Git association and moves planned
-|JGit |Java implementation/library for Git repository and transport operations; candidate technology requiring version compatibility verification. |Git Repository Service |Planned
+|JGit |Java implementation/library for Git repository and transport operations. |Git Repository Service/Repository Governance infrastructure |Dependency wired; no Local Governance Git adapter or protocol behavior validated
 |Namespace Path |Ordered group slugs forming a canonical route; group identity itself remains stable and path-independent. |Namespace Catalog |Canonical path value and three-level hierarchy implemented; stable group IDs and moves not yet implemented
 |Object ID |Algorithm-aware content identifier for a Git object; must not assume only 40-character SHA-1. |Git Repository Service |Domain research
 |Principal |Application identity to which an SSH public key or web session maps. |Identity and Access |Planned model
-|Protected ref |A ref whose create/update/delete/force-push behavior is constrained by current policy. |Identity and Access/Git |MVP default-branch policy needs confirmation
+|Policy panel |Unified repository UI area for effective binding, repository controls, workflow/lifecycle, profiles, preview/diff/conformance, and history/audit. It projects one governance model and is not the enforcement boundary. |Web Experience/Repository Governance |Accepted information architecture; not implemented
+|Policy profile |Immutable, reusable, versioned YAML definition with stable family identity, exact version, provenance, normalized semantics, and semantic hash. First-party and authored profiles use the same DSL/compiler semantics. |Repository Governance |Accepted/planned
+|Profile family |Stable policy identity selected before repository writability and fixed for that repository's lifetime in R1. Exact versions inside the family may change only by explicit conformant upgrade. |Repository Governance |Accepted R1 rule
+|Profile selection |Immutable Java 21 value containing the exact supplied profile family, version, and semantic hash. It does not itself validate, persist, bind, or enforce a profile. |Repository Governance domain |Implemented-and-javaspec-validated; `PARTIAL_PURE_DOMAIN_SUPPORT` for `REQ-GOV-001`; Gherkin remains `@not-implemented`
+|Protected ref |A ref whose create/update/delete/force-push behavior is constrained by platform invariants and the exact active compiled policy. |Repository Governance/Git Repository Service |Accepted architecture; behavior not implemented
 |Persistence portability |Ability to replace an adapter behind behavior-focused command/query port contracts and semantic contract tests; it does not promise portable SQL or schemas. |Cross-cutting |Confirmed direction
 |Pull request |Application-level proposal to merge the current source-ref tip into a target ref, owning lifecycle and conversation but not Git refs/commits. |Code Review |Required capability
 |Query |Side-effect-free, read-authorized use case returning an immutable projection without becoming an alternate mutation path. |Application/CQRS |Confirmed; ADR-0007
 |Receive-pack |Server-side Git service used for push and proposed ref updates. |SSH/Git Repository Service |Required
 |Ref |Named mutable pointer such as a branch or tag to a Git object ID. |Git Repository Service |Domain research
-|Repository authority |Bare storage is authoritative for Git objects/refs; the metadata store is authoritative for catalogue and collaboration state. |Cross-cutting |Proposed; ADR-0004
+|Repository binding |Versioned repository configuration selecting an exact immutable profile family/version/hash. Every activation creates a binding revision; it never follows `latest`. |Repository Governance |Accepted/planned
+|Repository authority |Tenant bare storage is authoritative for hosted Git objects/refs; SQLite owns declared general application metadata; private Governance Git owns immutable profile and binding revisions; compiled/query projections are rebuildable. |Cross-cutting |Accepted; ADR-0004/0009
+|Repository policy bootstrap |Typed, one-time, idempotent server-mediated operation that validates and creates a profile's complete initial conformant ref topology from expected uninitialized state before writability. It is not a bypass. |Repository Governance/Git Repository Service |Accepted/planned
+|R1 same-family upgrade |Explicit new binding revision to an installed compatible version of the repository's lifetime family, requiring authorization, declared upgrade edge, semantic diff acknowledgement, expected revision/hash, and execution-time conformance. |Repository Governance |Accepted R1 rule
 |Role |Coarse authorization assignment inherited through groups and possibly overridden locally. |Identity and Access |Role set and override semantics need clarification
+|Semantic hash |Canonical content digest of fully resolved normalized policy semantics together with the relevant schema/compiler envelope; used for integrity and reproducible evaluation, not actor identity. |Repository Governance |The exact supplied string is retained by `ProfileSelection`; hash derivation/validation is absent
+|SnakeYAML Engine |YAML parsing library selected for the planned declarative profile parser. Library presence alone does not configure safe loading or enforce the governance schema. |Repository Governance infrastructure |Version 3.0.1 wired; parser and YAML-safety behavior absent
 |SQLite Metadata Store |The initial single local durable database for application metadata. WAL permits reader/writer overlap but the database still has one writer; live database, WAL, and shared-memory files are operated together. |Persistence/deployment |Confirmed; ADR-0004
 |SSH public-key identity |Model where exact SSH username `git` selects transport while proof of an accepted key maps the session to a principal. |Identity and Access/SSH |Planned; ADR-0005
 |Xerial SQLite JDBC |Synchronous SQLite adapter used behind a database-specific bounded-elastic scheduler. |Persistence adapter |Implemented for `REQ-NS-001`; focused/full verification passed on JDK 25 with release 21; native-access warning needs operational follow-up; ADR-0004
@@ -36,4 +49,4 @@ Status: *draft / partially implementation-informed*, sourced from domain researc
 |Web Experience/BFF |Presentation boundary composing authorized repository, namespace, and pull-request use cases for the browser. |Web Experience |Frontend technology TBD
 |===
 
-Terms needing product clarification: `internal` repository visibility, `owner`, `maintainer`, `developer`, `reporter`, group membership override, pull-request approval, draft, stale, mergeable, administrator, and “GitHub-like”.
+Terms needing product clarification: `internal` repository visibility, `owner`, `maintainer`, `developer`, `reporter`, group membership override, pull-request approval, draft retention, stale conformance, mergeable, administrator, policy publisher, break glass, and “GitHub-like”. Exact YAML field names and profile semantics remain undefined until executable requirements and profile contracts are accepted.

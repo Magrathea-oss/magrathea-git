@@ -16,12 +16,15 @@ Status: *draft*. Confirmed constraints come directly from the user; planned cons
 |AC-T6 |Support arbitrary-depth group/subgroup namespace paths while using stable IDs independent of mutable slugs. |Confirmed capability / partially implemented |`REQ-NS-001` validates a three-level hierarchy and UUID repository identity; move semantics remain planned
 |AC-T7 |Git objects and refs remain authoritative in bare repositories, not metadata-database rows. |Confirmed |xref:../adr/0004-separate-metadata-and-git-storage-authority.md[ADR-0004]
 |AC-T8 |Use one SQLite database on local durable storage for initial application metadata; retain its live database, WAL, and shared-memory files together. |Confirmed |ADR-0004
-|AC-T9 |Apply command/query responsibility separation from the start, using distinct handlers, models, and behavior-focused persistence ports over one immediately consistent database. Do not add event sourcing, messaging, generic buses, or separate stores without a later decision. |Confirmed |xref:../adr/0007-apply-pragmatic-cqrs-over-one-metadata-store.md[ADR-0007]
+|AC-T9 |Apply command/query responsibility separation from the start using distinct handlers, models, and behavior-focused persistence ports. Existing/general metadata initially uses one immediately consistent SQLite database; ADR-0009 is the narrow accepted authority exception for immutable governance profiles/bindings. Do not add event sourcing, generic buses, or other physical store splits without a later decision. |Confirmed |xref:../adr/0007-apply-pragmatic-cqrs-over-one-metadata-store.md[ADR-0007]
 |AC-T10 |Blocking JDBC uses a dedicated bounded database scheduler, separate from event loops and Git workload schedulers. |Confirmed / implementation-informed for Namespace Catalog |`SqliteNamespaceCatalogAdapter` uses Xerial JDBC and a dedicated bounded-elastic scheduler; `REQ-NS-001` and full reactor verification passed
 |AC-T11 |Keep SQLite transactions short, use WAL and bounded busy handling, and never include Git/filesystem/network work in a database transaction. |Confirmed |ADR-0004
 |AC-T12 |Cross-store operations expose intermediate states and use idempotency and reconciliation rather than claim atomic database/filesystem transactions. Messaging/outbox infrastructure is deferred until an actual cross-process or separate-store need exists. |Confirmed |ADR-0004
 |AC-T13 |Use expected old object IDs for ref mutation and reauthorize mutations at execution time. |Planned security/correctness constraint |Domain research
-|AC-T14 |Optional repository Git Flow governance is disabled, deferred, and not implemented. Any future policy must enforce every affected receive-pack ref through a transport-independent policy seam after semantics are agreed. |Confirmed deferral / needs-review |xref:../adr/0008-evaluate-optional-repository-git-flow-governance.md[ADR-0008]
+|AC-T14 |Every repository must select a profile family before becoming writable and pin an exact immutable YAML profile version and semantic hash. R1 permits only explicit, declared-compatible, conformant same-family upgrades as new binding revisions; arbitrary family switching, governance disablement, and custom-fork rebinding are excluded. |Accepted; exact `ProfileSelection` value implemented, workflow/scenario not implemented |xref:../adr/0008-evaluate-optional-repository-git-flow-governance.md[ADR-0008]
+|AC-T15 |Git Flow, protected-main-via-PR, and classic behavior are first-party YAML profiles compiled by the same constrained public engine; first-party provenance grants no private evaluator semantics. The initial catalog presentation order is Git Flow, protected-main-via-PR, classic, but order never selects a profile. |Accepted/planned; SnakeYAML Engine wired, parser/compiler safety absent |ADR-0008
+|AC-T16 |Authoritative immutable policy profile versions and repository binding revisions are persisted through semantic ports by an infrastructure adapter in a private local bare Governance Git store. The store is not a `HostedRepository`, has no Namespace Catalog identity, and is unreachable through tenant Git or web features. Compiled snapshots and query models are rebuildable, non-authoritative projections. |Accepted/planned; infrastructure module and JGit dependency scaffolded, adapter behavior absent |xref:../adr/0009-persist-repository-governance-in-private-local-git.md[ADR-0009]
+|AC-T17 |Every profile must define a typed, idempotent, server-mediated bootstrap from uninitialized storage to a complete conformant snapshot. Coupled ref creation is atomic or the repository remains non-writable; no temporary classic or policy-disabled state is allowed. |Accepted architecture / planned / not implemented |ADR-0008
 |===
 
 == Organizational and Operational Constraints
@@ -33,6 +36,7 @@ Status: *draft*. Confirmed constraints come directly from the user; planned cons
 |AC-O2 |The initial deployment, SQLite database/WAL files, and bare repositories use a single node with durable local storage. |Confirmed direction; backup topology needs review
 |AC-O3 |Embedded Java SSH, likely Apache MINA SSHD, requires a compatibility and security spike before production acceptance. |Dependency scaffolded; runtime behavior still needs review
 |AC-O4 |Availability, scale, backup/restore, disaster recovery, monitoring platform, and infrastructure ownership are unknown. |Needs review
+|AC-O5 |The initial Governance Git persistence design is single-writer on private local durable storage. Multi-instance writes require a later coordination, fencing, locking, and shared-filesystem decision. |Accepted architecture / planned
 |===
 
 == Development and Documentation Conventions
@@ -44,4 +48,5 @@ Status: *draft*. Confirmed constraints come directly from the user; planned cons
 * One Gherkin feature source is reused across validation modes; feature text is not duplicated per runner.
 * ARC42 statements distinguish `draft`, `confirmed`, `planned`, `implementation-informed`, `stale`, and `needs-review`.
 * C4 sources are maintained under `docs/c4`; decisions are recorded under `docs/adr`.
-* The Maven reactor contains 21 modules (22 projects including the parent), targets Java 21/Spring Boot 4.1.0, and is verified with `./mvnw verify`; the current installed test JDK is 25 and compilation uses `--release 21`.
+* The Maven reactor contains 25 modules (26 projects including the parent), targets Java 21/Spring Boot 4.1.0, and passes full `./mvnw test`.
+* Pure-domain javaspec work uses the project-local `bin/javaspec` entry point.

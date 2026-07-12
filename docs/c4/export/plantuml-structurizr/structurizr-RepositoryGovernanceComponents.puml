@@ -1,0 +1,122 @@
+@startuml
+title <size:24>C3 Repository Governance: Partial Pure-Domain Support and Planned Design</size>\n<size:24>PARTIAL_PURE_DOMAIN_SUPPORT for REQ-GOV-001 only. The immutable ProfileSelection Java 21 record preserves exact family, version, and semanticHash and is javaspec-validated. Four Maven modules, bootstrap/coverage integration, bin/javaspec, SnakeYAML Engine 3.0.1, and JGit wiring exist, and the full 26-project Maven test reactor passes; these scaffolding facts do not implement the @not-implemented Gherkin behavior. YAML parser safety, semantic repository ports, application orchestration, compiled projections, and the Local Governance Git adapter are absent. The remaining elements show the accepted planned design.</size>
+
+set separator none
+left to right direction
+skinparam ranksep 20
+skinparam nodesep 5
+hide stereotype
+
+<style>
+  root {
+    BackgroundColor: #ffffff;
+    FontColor: #444444;
+  }
+  // Element,Component,Partial Pure Domain Support
+  .Element-RWxlbWVudCxDb21wb25lbnQsUGFydGlhbCBQdXJlIERvbWFpbiBTdXBwb3J0 {
+    BackgroundColor: #7b5e00;
+    LineColor: #564100;
+    LineStyle: 0;
+    LineThickness: 2;
+    RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Component,Planned
+  .Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA== {
+    BackgroundColor: #85bbf0;
+    LineColor: #5d82a8;
+    LineStyle: 10-10;
+    LineThickness: 2;
+    RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,Database,Partial
+  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbA== {
+    BackgroundColor: #2f6f9f;
+    LineColor: #204d6f;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,Database,Planned
+  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGxhbm5lZA== {
+    BackgroundColor: #2f6f9f;
+    LineColor: #204d6f;
+    LineStyle: 10-10;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Relationship
+  .Relationship-UmVsYXRpb25zaGlw {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #444444;
+    FontColor: #444444;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // Magrathea Git
+  .Boundary-TWFncmF0aGVhIEdpdA== {
+    BackgroundColor: #ffffff;
+    LineColor: #204d6f;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #1168bd;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+  // Repository Governance
+  .Boundary-UmVwb3NpdG9yeSBHb3Zlcm5hbmNl {
+    BackgroundColor: #ffffff;
+    LineColor: #564100;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #438dd5;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+</style>
+
+rectangle "Magrathea Git\n<size:16>[Software System]</size>" <<Boundary-TWFncmF0aGVhIEdpdA==>> {
+  rectangle "Repository Governance\n<size:16>[Container: Java 21; scaffolded Maven modules; SnakeYAML Engine 3.0.1 and JGit dependencies wired]</size>" <<Boundary-UmVwb3NpdG9yeSBHb3Zlcm5hbmNl>> {
+    rectangle "==Profile Selection\n<size:16>[Component: Java 21 record]</size>\n\nIMPLEMENTED AND JAVASPEC-VALIDATED PURE-DOMAIN VALUE ONLY: immutable Java 21 record preserving the exact profile family, version, and semantic hash supplied at repository creation. This is PARTIAL_PURE_DOMAIN_SUPPORT for REQ-GOV-001, not implemented repository creation or Gherkin behavior." <<Element-RWxlbWVudCxDb21wb25lbnQsUGFydGlhbCBQdXJlIERvbWFpbiBTdXBwb3J0>> as MagratheaGit.RepositoryGovernance.ProfileSelection
+    rectangle "==Repository Governance Application Service\n<size:16>[Component: Java 21; Reactor dependency wired]</size>\n\nABSENT BEYOND MODULE/PACKAGE SCAFFOLD: planned task-specific commands and authorization-filtered queries for profile publication, exact binding, preview, conformance, one-time bootstrap, and evaluation. REQ-GOV-001 Gherkin remains @not-implemented." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.RepositoryGovernanceApplicationService
+    rectangle "==Policy Compiler and Evaluator\n<size:16>[Component: Pure Java 21 domain component planned; SnakeYAML Engine 3.0.1 wired only]</size>\n\nABSENT: no YAML parser safety, validation, normalization, compilation, hashing, or deterministic evaluator is implemented. SnakeYAML Engine 3.0.1 is dependency wiring only. The planned component fails closed for missing, stale, corrupt, ambiguous, or unsupported inputs." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.PolicyCompilerandEvaluator
+    rectangle "==Workflow Profile Repository Port\n<size:16>[Component: Java interface planned]</size>\n\nABSENT BEYOND MODULE/PACKAGE SCAFFOLD: planned semantic port for immutable profile identities, versions, normalized source facts, lineage, and opaque logical revisions without exposing Git storage mechanics." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.WorkflowProfileRepositoryPort
+    rectangle "==Workflow Binding Repository Port\n<size:16>[Component: Java interface planned]</size>\n\nABSENT BEYOND MODULE/PACKAGE SCAFFOLD: planned semantic port for exact repository binding revisions and active semantic hashes using expected semantic revisions, without exposing internal Git refs or object IDs." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.WorkflowBindingRepositoryPort
+    rectangle "==Local Git Governance Store Adapter\n<size:16>[Component: JGit dependency wired only; filesystem and dedicated bounded blocking scheduler planned]</size>\n\nABSENT: JGit is wired as a dependency, but no adapter behavior exists. The planned adapter implements both semantic repository ports using one private local bare Git repository, adapter-internal CAS, locking, atomic ref transactions, integrity checks, backup/restore, and deterministic projection reconciliation." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.LocalGitGovernanceStoreAdapter
+    rectangle "==Compiled Policy Snapshots and Query Models\n<size:16>[Component: Immutable in-memory and persisted projections; technology TBD]</size>\n\nABSENT: planned verified compiled snapshots, catalog views, binding lookups, and indexes keyed by authoritative opaque revision/hash plus schema/compiler version. They remain discardable caches, never a second authority." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.CompiledPolicySnapshotsandQueryModels
+  }
+
+  database "==SQLite Metadata Database\n<size:16>[Container: SQLite via synchronous Xerial JDBC; production durability and WAL planned]</size>\n\nPARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001: one SQLite database stores namespace_group and catalog_repository rows used by the implemented Namespace Catalog command/query adapter with immediate consistency. Durable production storage, WAL configuration, and schemas for identities, permissions, pull requests, reviews, durable intents/outbox, and security/policy-decision audit remain planned or not implemented. It is not authoritative for policy profiles or bindings. This is pragmatic command/query separation, not event sourcing, messaging, a generic bus, or separate command/query stores; Git objects and refs remain outside this database." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbA==>> as MagratheaGit.SQLiteMetadataDatabase
+  database "==Private Governance Git Store\n<size:16>[Container: Private local bare Git repository on a dedicated durable volume; JGit/filesystem planned]</size>\n\nACCEPTED DIRECTION / PLANNED / NOT IMPLEMENTED: one application-owned local bare Git repository stores authoritative immutable policy profile versions and repository binding revisions behind Repository Governance's semantic persistence ports. It is internal infrastructure, not HostedRepository, and has no Namespace Catalog identity, tenant listing, clone URL, SSH/HTTP route, pull request, webhook, import/mirror flow, or ordinary Git Repository Service reachability. Compiled snapshots and query models are rebuilt from this authority." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGxhbm5lZA==>> as MagratheaGit.PrivateGovernanceGitStore
+}
+
+MagratheaGit.RepositoryGovernance.RepositoryGovernanceApplicationService --> MagratheaGit.RepositoryGovernance.PolicyCompilerandEvaluator <<Relationship-UmVsYXRpb25zaGlw>> : "Validates, compiles, previews, checks conformance, and evaluates exact immutable policies"
+MagratheaGit.RepositoryGovernance.RepositoryGovernanceApplicationService --> MagratheaGit.RepositoryGovernance.WorkflowProfileRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Persists and resolves immutable profile versions through semantic models and expected revisions"
+MagratheaGit.RepositoryGovernance.RepositoryGovernanceApplicationService --> MagratheaGit.RepositoryGovernance.WorkflowBindingRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Persists and resolves exact repository binding revisions through semantic models and expected revisions"
+MagratheaGit.RepositoryGovernance.LocalGitGovernanceStoreAdapter --> MagratheaGit.RepositoryGovernance.WorkflowProfileRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Implements immutable profile persistence without exposing Git mechanics"
+MagratheaGit.RepositoryGovernance.LocalGitGovernanceStoreAdapter --> MagratheaGit.RepositoryGovernance.WorkflowBindingRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Implements binding persistence with adapter-internal CAS and locking"
+MagratheaGit.RepositoryGovernance.LocalGitGovernanceStoreAdapter --> MagratheaGit.PrivateGovernanceGitStore <<Relationship-UmVsYXRpb25zaGlw>> : "Reads and writes authoritative profile and binding records in the private local bare repository\n<size:16>[JGit/filesystem access on a dedicated bounded blocking scheduler]</size>"
+MagratheaGit.RepositoryGovernance.PolicyCompilerandEvaluator --> MagratheaGit.RepositoryGovernance.CompiledPolicySnapshotsandQueryModels <<Relationship-UmVsYXRpb25zaGlw>> : "Builds and verifies immutable compiled snapshots and query models by authoritative revision/hash and compiler/schema version"
+MagratheaGit.RepositoryGovernance.RepositoryGovernanceApplicationService --> MagratheaGit.RepositoryGovernance.CompiledPolicySnapshotsandQueryModels <<Relationship-UmVsYXRpb25zaGlw>> : "Uses verified projections for bounded queries and evaluation; cache misses rebuild off the event loop or deny/retry"
+
+@enduml

@@ -1,18 +1,18 @@
 = 3. System Scope and Context
 :toc:
 
-Status: *planned / needs-review*. No implementation exists.
+Status: *planned / needs-review*, with implementation evidence for the Namespace Catalog slice and only the Repository Governance `ProfileSelection` value. Governance interfaces and runtime behavior remain absent.
 
 == Business Context
 
-Magrathea Git is the system under design. A collaborator uses its HTTPS web experience directly and uses an external Git client for SSH Git operations. An administrator uses the web experience for identity, key, membership, group, and repository administration.
+Magrathea Git is the system under design. A collaborator uses its HTTPS web experience directly and uses an external Git client for SSH Git operations. An administrator uses the web experience for identity, key, membership, group, repository, and policy administration. Repository users encounter one repository-level *Policy* panel for familiar controls and workflow/lifecycle governance; the panel does not represent a separate enforcement system.
 
 [plantuml,magrathea-system-context,svg]
 ----
 include::../c4/export/plantuml-structurizr/structurizr-SystemContext.puml[]
 ----
 
-The xref:appendix-requirements.adoc[executable requirements appendix] contains the current use-case catalogue and maps 34 `@not-implemented` requirement scenarios to their Gherkin sources; this chapter intentionally does not duplicate it.
+The xref:appendix-requirements.adoc[executable requirements appendix] contains the current use-case catalogue and maps all 61 requirements to their Gherkin sources; `REQ-NS-001` is implemented-and-validated and the other 60 remain `not-implemented`. The `ProfileSelection` record is separate partial pure-domain evidence for `REQ-GOV-001`, not scenario completion. This chapter intentionally does not duplicate the catalogue.
 
 == Technical Context
 
@@ -23,7 +23,7 @@ The xref:appendix-requirements.adoc[executable requirements appendix] contains t
 |Git client |SSH followed by Git smart protocol |Fixed username `git`, public-key proof, strict exec request, pkt-lines and pack data |Host-key proof, authentication result, advertised refs/capabilities, pack/status streams
 |===
 
-A Git client is outside the system. The one local SQLite metadata database and bare-repository storage are modeled as internal data containers because the planned application owns how they are used. Command and query responsibilities are separate application concerns but initially share that database with immediate consistency; no broker or external projection store is in scope. Identity providers, mail, CI, object storage, search, and notification systems are outside current MVP scope and are not assumed to exist.
+A Git client is outside the system. The local SQLite metadata database, tenant bare-repository storage, and private local bare Governance Git store are internal data containers because the application owns how they are used. Governance Git is application persistence, not a `HostedRepository` or external Git system: it has no tenant identity, route, listing, clone URL, SSH/HTTP endpoint, pull request, webhook, import, or mirror. Command and query responsibilities are separate application concerns. Compiled policy snapshots, binding/catalog lookups, and Policy panel read models are rebuildable projections rather than additional authorities. Identity providers, mail, CI, object storage, search, and notification systems are outside current scope and are not assumed to exist.
 
 == System Boundary
 
@@ -35,7 +35,8 @@ Inside the planned system boundary:
 * restricted SSH endpoint and Git command dispatch;
 * bare-repository provisioning and Git object/ref operations;
 * pull-request lifecycle, discussion, diff/merge orchestration, and audit;
-* metadata persistence and repository-storage coordination.
+* declarative Repository Governance, immutable profile versions and bindings, conformance, compilation, evaluation, and safe bootstrap;
+* metadata persistence, private Governance Git persistence, and repository-storage coordination.
 
 Outside the boundary or deferred:
 

@@ -1,7 +1,9 @@
-# ADR 0007 — Apply pragmatic CQRS over one metadata store
+# ADR 0007 — Apply pragmatic CQRS with an initial SQLite metadata store
 
 ## Status
 Accepted
+
+ADR 0009 narrows the physical-store scope for authoritative immutable Repository Governance profile versions and binding revisions. That accepted exception is planned and is not yet implemented or semantically validated.
 
 ## Context
 Command use cases such as repository creation, permission changes, pull-request transitions, and merges enforce intent, authorization, invariants, concurrency, and transaction boundaries. Query use cases such as namespace listings, repository summaries, authorization lookups, and pull-request detail need use-case-shaped results and different optimization paths.
@@ -17,23 +19,25 @@ Separate command and query responsibilities from the start:
 - keep domain invariants and mutation authorization in command paths, while queries apply their own read-authorization requirements without becoming an alternate mutation path; and
 - specify observable semantics such as expected versions, uniqueness outcomes, pagination, ordering, case and null handling, time handling, and retryable contention at port boundaries rather than leaking vendor exceptions or persistence sessions.
 
-Initially, command and query adapters use one SQLite database. They may use the same physical tables and update query models in the command transaction where appropriate, providing immediate consistency. Adapter contract tests against real SQLite verify the behavior-focused port semantics.
+For existing and general application metadata, including the immediate Namespace Catalog slice, command and query adapters initially use one SQLite database. They may use the same physical tables and update query models in the command transaction where appropriate, providing immediate consistency. Adapter contract tests against real SQLite verify the behavior-focused port semantics.
 
-This CQRS decision does not introduce event sourcing, a generic command or query bus, messaging, asynchronous command handling, eventual consistency, physically separate command/query stores, or duplicated data by default. Domain events remain optional expressions of meaningful domain or audit facts rather than the source of truth.
+ADR 0009 defines one narrow authority exception: immutable published Repository Governance profile versions and repository binding revisions are authoritative in a private local Governance Git store behind semantic ports. Governance query models and compiled snapshots are rebuildable projections, not co-authoritative command state. This exception does not establish a generic physical command/query-store split; SQLite remains the initial store for other application metadata, including governance projections where applicable.
+
+Apart from that accepted authority allocation, this CQRS decision does not introduce event sourcing, a generic command or query bus, messaging, asynchronous command handling, eventual consistency, physically separate command/query stores, or duplicated data by default. Domain events remain optional expressions of meaningful domain or audit facts rather than the source of truth.
 
 Keep adapters portable at the application boundary, not by reducing all stores to a generic CRUD or lowest-common-denominator SQL abstraction. Do not expose JDBC types, SQL dialect details, ORM entities, connections, or sessions through application ports. A future adapter may move an independently stressed query model to another relational, document, graph, search, or cache store while preserving command semantics.
 
-Moving a query model to a separate store is a later architecture decision. It requires an actual scaling or capability need plus an outbox or change feed, idempotent projection, replay/rebuild and checkpoint behavior, lag and failure observability, and an explicit consistency and read-your-writes contract.
+Except for ADR 0009's accepted authority allocation and rebuildable governance projections, moving a query model to a separate store is a later architecture decision. It requires an actual scaling or capability need plus an outbox or change feed, idempotent projection, replay/rebuild and checkpoint behavior, lag and failure observability, and an explicit consistency and read-your-writes contract.
 
 ## Consequences
-Command intent and invariants remain clear, while query models can fit their consumers and evolve independently. The initial deployment retains one database and immediate consistency. Separate interfaces and models add some deliberate structure even where both adapters currently execute similar SQL.
+Command intent and invariants remain clear, while query models can fit their consumers and evolve independently. Existing and general application metadata, and the immediate Namespace Catalog slice, retain one SQLite database and immediate consistency. ADR 0009's planned Governance Git authority and rebuildable governance projections add a narrowly bounded cross-store consistency and recovery concern without changing the default CQRS approach. Separate interfaces and models add some deliberate structure even where both adapters currently execute similar SQL.
 
-Portability is semantic and test-backed; it does not promise that schemas or queries can be copied unchanged to another database. The team must resist speculative bus frameworks, mirrored models, and projection machinery until repeated needs justify them.
+Portability is semantic and test-backed; it does not promise that schemas or queries can be copied unchanged to another database. Outside ADR 0009's bounded governance projections, the team must resist speculative bus frameworks, mirrored models, and projection machinery until repeated needs justify them.
 
 ## Alternatives Considered
 - One CRUD model and repository interface for commands and queries: rejected because it couples mutation rules to read shapes and weakens future adapter seams.
 - Event-sourced CQRS from the outset: rejected because event replay and eventual projection behavior are not required.
-- Separate command and query databases from the outset: rejected because Phase 1 requires immediate consistency and operational simplicity.
+- Separate command and query databases as the general Phase 1 topology: rejected because the existing/general metadata scope and immediate Namespace Catalog slice require immediate consistency and operational simplicity. ADR 0009's Governance Git authority is a bounded semantic-authority exception, not adoption of this alternative.
 - A generic command/query bus: deferred until multiple handlers demonstrate concrete shared dispatch behavior that cannot be met directly.
 
 ## Evidence
@@ -44,3 +48,4 @@ Portability is semantic and test-backed; it does not promise that schemas or que
 ## Related ADRs
 - [ADR 0002](0002-organize-as-co-deployed-bounded-contexts.md)
 - [ADR 0004](0004-separate-metadata-and-git-storage-authority.md)
+- [ADR 0009](0009-persist-repository-governance-in-private-local-git.md)

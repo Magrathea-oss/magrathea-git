@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "3b624a88-4204-471c-9d86-97ff5c21fc29",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 248,
+    "eventsSha256": "7d5989668bc26e7fb8a27a2680740e27176b1a5459ccdc566015dba8ff180787",
+    "finalEventHash": "2331bff300477093d8e016d8f9a1899d0a5b157e9c589e29c6c0fd8be0e61d80",
+    "patchSha256": "5b166a50f1d2eee81c8d545cf5a8dc087f6a9dfd28a59b3b74499c2fdda56838"
+  },
+  "checks": [
+    {"name":"hashChain","status":"PASS","evidence":"248 canonical event hashes, sequence numbers, and previousHash links independently recomputed."},
+    {"name":"agentAndPrompt","status":"PASS","evidence":"agent=spec-driven; prompt=bdd-java-spec-driven-v9; workflow=bdd-java."},
+    {"name":"launcherProvenance","status":"PASS","evidence":"Pre-baseline selected RC4 JAR path, version, and SHA-256 6de3ea2970450c1e41b88537173cf4d50bbea49693ce4001b82ce9caebc001ce at sequence 26; current launcher fingerprint agrees."},
+    {"name":"newSubjectBoundary","status":"PASS","evidence":"Subject/spec absent; describe created only the spec at sequence 86; production remained absent at sequence 96; run --generate first created production with the exact Generated record skeleton output at sequence 158."},
+    {"name":"redGreen","status":"PASS","evidence":"Java 21 missing-record no-write RED at sequence 134; generated exact record components GREEN 1/1 at 158; focused 1/1 at 185; module and full reactor pass at 191 and 203."},
+    {"name":"scope","status":"PASS","evidence":"Only the two authorized ProfileSelection production/spec paths changed relative to initial Git state; their hashes match."},
+    {"name":"earlyIncidents","status":"PASS","evidence":"Wrong-root launcher command, missing report-directory baseline command, Java 8 default-profile command, and incomplete -amd reactor selection are retained as corrected incidents. None wrote production before valid Java 21 generation or invalidates final verification."},
+    {"name":"agentContracts","status":"WARN","evidence":"Installed pack validator reports project AGENTS.md guidance gaps: semantic atomicity, dataset-writer, dataset-curator, and typed stops. The active runtime contract supplied all required episode boundaries; this project-governance documentation gap does not alter the sealed trace."},
+    {"name":"privacyAndRl","status":"PASS","evidence":"No credentials detected. Raw machine paths remain only in separated immutable evidence; no RL state or reward sidecar was emitted."}
+  ]
+}

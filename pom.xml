@@ -23,6 +23,10 @@
     <module>git-repository-reactive-repository-application</module>
     <module>git-repository-reactive-application</module>
     <module>git-repository-reactive-infrastructure</module>
+    <module>repository-governance-domain</module>
+    <module>repository-governance-reactive-repository-application</module>
+    <module>repository-governance-reactive-application</module>
+    <module>repository-governance-reactive-infrastructure</module>
     <module>code-review-domain</module>
     <module>code-review-reactive-repository-application</module>
     <module>code-review-reactive-application</module>
@@ -43,6 +47,7 @@
     <javaspec.version>1.0.0-RC4</javaspec.version>
     <jacoco.version>0.8.13</jacoco.version>
     <jgit.version>7.3.0.202506031305-r</jgit.version>
+    <snakeyaml-engine.version>3.0.1</snakeyaml-engine.version>
     <sshd.version>2.16.0</sshd.version>
     <sqlite-jdbc.version>3.50.3.0</sqlite-jdbc.version>
     <maven.compiler.release>${java.version}</maven.compiler.release>
@@ -78,6 +83,11 @@
         <groupId>org.eclipse.jgit</groupId>
         <artifactId>org.eclipse.jgit</artifactId>
         <version>${jgit.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.snakeyaml</groupId>
+        <artifactId>snakeyaml-engine</artifactId>
+        <version>${snakeyaml-engine.version}</version>
       </dependency>
       <dependency>
         <groupId>org.apache.sshd</groupId>

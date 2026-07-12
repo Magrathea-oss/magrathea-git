@@ -1,4 +1,4 @@
-workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-informed for the REQ-NS-001 Namespace Catalog slice; every other capability remains planned or not implemented." {
+workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-informed for the REQ-NS-001 Namespace Catalog slice. Repository Governance has scaffolded modules and PARTIAL_PURE_DOMAIN_SUPPORT for exact profile selection; its Gherkin behavior and all broader governance capabilities remain not implemented." {
 
   !identifiers hierarchical
 
@@ -7,17 +7,27 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
     administrator = person "Administrator" "Operates the self-hosted server and administers principals, SSH keys, memberships, groups, and repositories."
     gitClient = softwareSystem "Git Client" "External Git command-line client or compatible developer tool that speaks the Git smart protocol over SSH." "External"
 
-    magrathea = softwareSystem "Magrathea Git" "PARTIAL: REQ-NS-001 has an implementation-informed Namespace Catalog slice for nested group hierarchy creation, repository catalog creation, and group repository listing. Git-over-SSH, pull requests, the web experience, and all other capabilities remain planned or not implemented." "Partial" {
+    magrathea = softwareSystem "Magrathea Git" "PARTIAL: REQ-NS-001 has an implementation-informed Namespace Catalog slice for nested group hierarchy creation, repository catalog creation, and group repository listing. Repository Governance has four scaffolded Maven modules and PARTIAL_PURE_DOMAIN_SUPPORT only: the immutable Java 21 ProfileSelection record preserves the exact family, version, and semantic hash and is javaspec-validated. REQ-GOV-001 Gherkin remains @not-implemented; YAML parser safety, Local Governance Git persistence, and all broader governance behavior are absent. Git-over-SSH, pull requests, the web experience, and all other capabilities remain planned or not implemented." "Partial" {
       identityAccess = container "Identity and Access" "PLANNED EXTRACTABLE BOUNDED CONTEXT: owns principals, SSH public keys, memberships, grants, roles, and current authorization decisions. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. The fixed SSH username 'git' is transport routing data; the accepted public key identifies the principal." "Java 21 bounded context; Spring Boot 4 integration planned" "Planned,Bounded Context"
 
-      namespaceCatalog = container "Namespace Catalog" "PARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001: creates arbitrary-depth group hierarchy rows, creates repository catalog entries with stable generated identities and canonical paths, and lists repositories directly in a group. NamespaceCatalogService separates group/repository commands from group repository queries through distinct persistence ports and models. SqliteNamespaceCatalogAdapter implements both ports over one SQLite database and isolates synchronous JDBC on a dedicated bounded-elastic scheduler. Authorization is supplied by the calling use case and is not implemented here; broader catalog lifecycle, visibility, route resolution, and Git storage integration remain planned or not implemented. Git Flow is disabled/deferred/needs-review/not implemented." "Java 21; Reactor; Xerial SQLite JDBC" "Partial,Bounded Context" {
+      namespaceCatalog = container "Namespace Catalog" "PARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001: creates arbitrary-depth group hierarchy rows, creates repository catalog entries with stable generated identities and canonical paths, and lists repositories directly in a group. NamespaceCatalogService separates group/repository commands from group repository queries through distinct persistence ports and models. SqliteNamespaceCatalogAdapter implements both ports over one SQLite database and isolates synchronous JDBC on a dedicated bounded-elastic scheduler. Authorization is supplied by the calling use case and is not implemented here; broader catalog lifecycle, visibility, route resolution, Git storage integration, and policy-profile selection during repository creation remain planned or not implemented. Declarative Repository Governance is accepted as a planned direction but is not implemented." "Java 21; Reactor; Xerial SQLite JDBC" "Partial,Bounded Context" {
         namespaceCatalogService = component "Namespace Catalog Service" "IMPLEMENTED FOR REQ-NS-001: NamespaceCatalogService implements GroupHierarchyCommands, RepositoryCommands, and GroupRepositoryQueries. It creates hierarchy prefixes sequentially, creates repository identities and canonical paths, and maps persisted rows to query results." "Java 21; Reactor Mono/Flux" "Implemented Slice"
         namespaceCatalogCommandPort = component "Catalog Command Repository Port" "IMPLEMENTED FOR REQ-NS-001: NamespaceCatalogCommandRepository defines group and repository writes using the distinct GroupRow and RepositoryRow persistence models." "Java interface; Reactor Mono" "Implemented Slice"
         namespaceCatalogQueryPort = component "Catalog Query Repository Port" "IMPLEMENTED FOR REQ-NS-001: NamespaceCatalogQueryRepository defines repository listing by NamespacePath using the RepositoryRow query model." "Java interface; Reactor Flux" "Implemented Slice"
         sqliteNamespaceCatalogAdapter = component "SQLite Namespace Catalog Adapter" "IMPLEMENTED FOR REQ-NS-001: SqliteNamespaceCatalogAdapter implements both command and query ports against one SQLite database. Every blocking JDBC unit is subscribed on a dedicated namespace-catalog bounded-elastic Scheduler, which is disposed when the adapter closes." "Xerial SQLite JDBC; Reactor bounded-elastic Scheduler" "Implemented Slice"
       }
 
-      gitRepository = container "Git Repository Service" "PLANNED EXTRACTABLE BOUNDED CONTEXT: owns bare-repository provisioning and Git ref/object operations, including upload-pack, receive-pack, queries, diffs, and conditional merge operations. Blocking filesystem, pack, and JGit work is isolated behind bounded execution resources rather than run on reactive event loops. Optional per-repository Git Flow governance is deferred/needs-review and disabled by default; receive-pack retains a future policy-enforcement seam, not an implemented Git Flow component." "Java 21; JGit planned (compatibility/version to verify)" "Planned,Bounded Context"
+      gitRepository = container "Git Repository Service" "PLANNED EXTRACTABLE BOUNDED CONTEXT: owns hosted bare-repository provisioning and Git ref/object operations, including upload-pack, receive-pack, queries, diffs, and conditional merge operations. Blocking filesystem, pack, and JGit work is isolated behind bounded execution resources rather than run on reactive event loops. It supplies exact ref/object facts and applies only Repository Governance decisions for Magrathea-mediated mutations; it does not own policy semantics." "Java 21; JGit planned (compatibility/version to verify)" "Planned,Bounded Context"
+
+      repositoryGovernance = container "Repository Governance" "PARTIAL_PURE_DOMAIN_SUPPORT for REQ-GOV-001 only: four Maven modules are scaffolded (domain, reactive repository application, reactive application, and reactive infrastructure), bootstrap and coverage wiring are present, and the full 26-project Maven test reactor passes. The immutable Java 21 ProfileSelection record preserves the exact family, version, and semantic hash and is javaspec-validated. REQ-GOV-001 Gherkin remains @not-implemented. SnakeYAML Engine 3.0.1 and JGit dependencies are wired but do not implement safe YAML parsing or Local Governance Git persistence; both remain absent. The accepted broader design still owns declarative repository-policy semantics, exact bindings, compilation, conformance, deterministic evaluation, and policy decision facts, but none of that broader behavior is implemented." "Java 21; scaffolded Maven modules; SnakeYAML Engine 3.0.1 and JGit dependencies wired" "Partial Pure Domain Support,Bounded Context,Accepted Direction" {
+        profileSelection = component "Profile Selection" "IMPLEMENTED AND JAVASPEC-VALIDATED PURE-DOMAIN VALUE ONLY: immutable Java 21 record preserving the exact profile family, version, and semantic hash supplied at repository creation. This is PARTIAL_PURE_DOMAIN_SUPPORT for REQ-GOV-001, not implemented repository creation or Gherkin behavior." "Java 21 record" "Partial Pure Domain Support"
+        repositoryGovernanceService = component "Repository Governance Application Service" "ABSENT BEYOND MODULE/PACKAGE SCAFFOLD: planned task-specific commands and authorization-filtered queries for profile publication, exact binding, preview, conformance, one-time bootstrap, and evaluation. REQ-GOV-001 Gherkin remains @not-implemented." "Java 21; Reactor dependency wired" "Planned"
+        policyCompilerEvaluator = component "Policy Compiler and Evaluator" "ABSENT: no YAML parser safety, validation, normalization, compilation, hashing, or deterministic evaluator is implemented. SnakeYAML Engine 3.0.1 is dependency wiring only. The planned component fails closed for missing, stale, corrupt, ambiguous, or unsupported inputs." "Pure Java 21 domain component planned; SnakeYAML Engine 3.0.1 wired only" "Planned"
+        workflowProfileRepositoryPort = component "Workflow Profile Repository Port" "ABSENT BEYOND MODULE/PACKAGE SCAFFOLD: planned semantic port for immutable profile identities, versions, normalized source facts, lineage, and opaque logical revisions without exposing Git storage mechanics." "Java interface planned" "Planned"
+        workflowBindingRepositoryPort = component "Workflow Binding Repository Port" "ABSENT BEYOND MODULE/PACKAGE SCAFFOLD: planned semantic port for exact repository binding revisions and active semantic hashes using expected semantic revisions, without exposing internal Git refs or object IDs." "Java interface planned" "Planned"
+        localGitGovernanceStoreAdapter = component "Local Git Governance Store Adapter" "ABSENT: JGit is wired as a dependency, but no adapter behavior exists. The planned adapter implements both semantic repository ports using one private local bare Git repository, adapter-internal CAS, locking, atomic ref transactions, integrity checks, backup/restore, and deterministic projection reconciliation." "JGit dependency wired only; filesystem and dedicated bounded blocking scheduler planned" "Planned"
+        policyProjections = component "Compiled Policy Snapshots and Query Models" "ABSENT: planned verified compiled snapshots, catalog views, binding lookups, and indexes keyed by authoritative opaque revision/hash plus schema/compiler version. They remain discardable caches, never a second authority." "Immutable in-memory and persisted projections; technology TBD" "Planned"
+      }
 
       sshTransport = container "SSH Transport" "PLANNED EXTRACTABLE RUNTIME UNIT: embedded restricted SSH endpoint. Accepts public-key authentication for the fixed username 'git', permits only upload-pack and receive-pack exec requests, and delegates identity, canonical path resolution, authorization, and Git execution. Embedded SSH library and port topology remain to be selected." "Java 21 embedded SSH endpoint; library TBD" "Planned,Bounded Context"
 
@@ -25,7 +35,9 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
 
       webExperience = container "Web Experience" "PLANNED EXTRACTABLE PRESENTATION CONTEXT/BFF: reactive web orchestration for an original GitHub-familiar UI covering repositories, trees, commits, diffs, nested groups, SSH-key management, and pull requests. It delegates authorization to Identity and Access; UI implementation details are not yet selected." "Spring Boot 4 reactive web orchestration, Java 21; UI technology TBD" "Planned,Bounded Context"
 
-      metadataStore = container "SQLite Metadata Database" "PARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001: one SQLite database stores namespace_group and catalog_repository rows used by the implemented Namespace Catalog command/query adapter with immediate consistency. Durable production storage, WAL configuration, and schemas for identities, permissions, pull requests, reviews, and audit remain planned or not implemented. This is pragmatic command/query separation, not event sourcing, messaging, a generic bus, or separate command/query stores; Git objects and refs remain outside this database." "SQLite via synchronous Xerial JDBC; production durability and WAL planned" "Database,Partial"
+      metadataStore = container "SQLite Metadata Database" "PARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001: one SQLite database stores namespace_group and catalog_repository rows used by the implemented Namespace Catalog command/query adapter with immediate consistency. Durable production storage, WAL configuration, and schemas for identities, permissions, pull requests, reviews, durable intents/outbox, and security/policy-decision audit remain planned or not implemented. It is not authoritative for policy profiles or bindings. This is pragmatic command/query separation, not event sourcing, messaging, a generic bus, or separate command/query stores; Git objects and refs remain outside this database." "SQLite via synchronous Xerial JDBC; production durability and WAL planned" "Database,Partial"
+
+      governanceGitStore = container "Private Governance Git Store" "ACCEPTED DIRECTION / PLANNED / NOT IMPLEMENTED: one application-owned local bare Git repository stores authoritative immutable policy profile versions and repository binding revisions behind Repository Governance's semantic persistence ports. It is internal infrastructure, not HostedRepository, and has no Namespace Catalog identity, tenant listing, clone URL, SSH/HTTP route, pull request, webhook, import/mirror flow, or ordinary Git Repository Service reachability. Compiled snapshots and query models are rebuilt from this authority." "Private local bare Git repository on a dedicated durable volume; JGit/filesystem planned" "Database,Planned,Accepted Direction"
 
       bareRepositoryStore = container "Durable Bare-Repository Storage" "PLANNED: dedicated durable local storage root containing bare Git repositories, objects, packs, and refs for the single-node MVP. Catalog identity and authorization are not derived solely from filesystem paths." "Local durable filesystem; layout TBD" "Database,Planned"
     }
@@ -38,6 +50,7 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
     magrathea.webExperience -> magrathea.identityAccess "Authenticates web sessions and requests authorization decisions" "In-process application port initially"
     magrathea.webExperience -> magrathea.namespaceCatalog "Uses group hierarchy, canonical repository routes, and catalog lifecycle use cases" "In-process application port initially"
     magrathea.webExperience -> magrathea.gitRepository "Queries refs, commits, trees, blobs, and diffs through bounded blocking adapters" "In-process application port initially"
+    magrathea.webExperience -> magrathea.repositoryGovernance "Uses the repository Policy panel to list exact profiles, preview and explain policies, submit authorized governance commands, and inspect conformance and history" "In-process application port initially"
     magrathea.webExperience -> magrathea.codeReview "Uses pull request, discussion, review, and merge use cases" "In-process application port initially"
 
     magrathea.sshTransport -> magrathea.identityAccess "Maps an accepted public key to a principal and requests current repository/ref authorization" "In-process application port initially"
@@ -45,10 +58,14 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
     magrathea.sshTransport -> magrathea.gitRepository "Dispatches authorized upload-pack or receive-pack sessions without invoking a shell" "Git service application port and byte streams"
     magrathea.gitRepository -> magrathea.identityAccess "Reauthorizes current permission for each proposed ref mutation at execution time, and reports the outcome for audit" "In-process application port initially"
 
-    magrathea.namespaceCatalog -> magrathea.gitRepository "Requests idempotent bare-repository provisioning and lifecycle operations" "In-process application port initially"
+    magrathea.namespaceCatalog -> magrathea.gitRepository "Requests idempotent hosted bare-repository provisioning and applies an accepted one-time initialization proposal using exact expected object IDs" "In-process application port initially"
+    magrathea.namespaceCatalog -> magrathea.repositoryGovernance "During planned repository creation, requests explicit exact-profile binding, evaluates the complete bootstrap snapshot, and activates only a verified conformant initialization" "In-process application port initially"
+    magrathea.gitRepository -> magrathea.repositoryGovernance "Requests deterministic policy decisions for complete Magrathea-mediated ref command sets using an exact binding revision/hash and current ref/object facts" "In-process application port initially"
     magrathea.codeReview -> magrathea.identityAccess "Reauthorizes pull request and target-ref mutations at execution time" "In-process application port initially"
     magrathea.codeReview -> magrathea.namespaceCatalog "Resolves stable source and target repository identities and lifecycle state" "In-process application port initially"
     magrathea.codeReview -> magrathea.gitRepository "Reads tips and diffs and requests a conditional merge/ref update using expected object IDs" "In-process application port initially"
+    magrathea.codeReview -> magrathea.repositoryGovernance "Requests an execution-time decision for an exact pull-request or lifecycle mutation using current approval, check, actor, binding, and ref facts" "In-process application port initially"
+    magrathea.repositoryGovernance -> magrathea.identityAccess "Requests current authorization and platform capability facts for governance commands; policy YAML cannot invent principals or bypass authorization" "In-process application port initially"
 
     magrathea.identityAccess -> magrathea.metadataStore "Uses replaceable command-repository and authorization-query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
     magrathea.namespaceCatalog.namespaceCatalogService -> magrathea.namespaceCatalog.namespaceCatalogCommandPort "Creates hierarchy groups and repository catalog rows through the command port" "Reactor Mono"
@@ -57,14 +74,24 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
     magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.namespaceCatalog.namespaceCatalogQueryPort "Implements group repository reads"
     magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.metadataStore "Creates namespace/catalog tables and executes command/query JDBC statements with immediate consistency" "Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler"
     magrathea.codeReview -> magrathea.metadataStore "Uses replaceable pull-request command and purpose-specific query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
+    magrathea.repositoryGovernance.repositoryGovernanceService -> magrathea.repositoryGovernance.policyCompilerEvaluator "Validates, compiles, previews, checks conformance, and evaluates exact immutable policies"
+    magrathea.repositoryGovernance.repositoryGovernanceService -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Persists and resolves immutable profile versions through semantic models and expected revisions"
+    magrathea.repositoryGovernance.repositoryGovernanceService -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Persists and resolves exact repository binding revisions through semantic models and expected revisions"
+    magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Implements immutable profile persistence without exposing Git mechanics"
+    magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Implements binding persistence with adapter-internal CAS and locking"
+    magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.governanceGitStore "Reads and writes authoritative profile and binding records in the private local bare repository" "JGit/filesystem access on a dedicated bounded blocking scheduler"
+    magrathea.repositoryGovernance.policyCompilerEvaluator -> magrathea.repositoryGovernance.policyProjections "Builds and verifies immutable compiled snapshots and query models by authoritative revision/hash and compiler/schema version"
+    magrathea.repositoryGovernance.repositoryGovernanceService -> magrathea.repositoryGovernance.policyProjections "Uses verified projections for bounded queries and evaluation; cache misses rebuild off the event loop or deny/retry"
+    magrathea.repositoryGovernance -> magrathea.metadataStore "Records planned durable intent/outbox and security/policy-decision audit separately from authoritative profile and binding history" "Synchronous JDBC on a dedicated bounded database scheduler planned"
     magrathea.gitRepository -> magrathea.bareRepositoryStore "Provisions and accesses bare repositories, objects, packs, and refs using bounded blocking execution" "JGit/filesystem access"
 
     deploymentEnvironment "Production - Planned Single Node" {
       deploymentNode "Single Application Host" "PLANNED MVP: one operator-managed node. High availability, geo-replication, and externalized bounded contexts are deferred." "Server operating system TBD" "Planned" {
-        deploymentNode "Magrathea Git Application Process" "PLANNED: one executable Spring Boot process co-deploys the six intentionally extractable contexts for the MVP. Co-deployment is an optimization, not a merger of context ownership. Synchronous metadata JDBC units are offloaded from reactive event loops to a database-specific bounded scheduler, isolated from JGit blocking work." "Java 21 JVM, Spring Boot 4; dedicated bounded database scheduler planned" "Planned" {
+        deploymentNode "Magrathea Git Application Process" "PLANNED: one executable Spring Boot process co-deploys the seven intentionally extractable contexts for the MVP. Co-deployment is an optimization, not a merger of context ownership. Synchronous metadata JDBC units are offloaded from reactive event loops to a database-specific bounded scheduler, isolated from JGit blocking work." "Java 21 JVM, Spring Boot 4; dedicated bounded database scheduler planned" "Planned" {
           containerInstance magrathea.identityAccess
           containerInstance magrathea.namespaceCatalog
           containerInstance magrathea.gitRepository
+          containerInstance magrathea.repositoryGovernance
           containerInstance magrathea.sshTransport
           containerInstance magrathea.codeReview
           containerInstance magrathea.webExperience
@@ -74,7 +101,11 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
           containerInstance magrathea.metadataStore
         }
 
-        deploymentNode "Durable Repository Volume" "PLANNED: locally attached durable storage dedicated to bare repositories. Backup, restore, capacity, and filesystem choices require operational decisions." "Durable filesystem/volume, technology TBD" "Planned" {
+        deploymentNode "Private Governance Volume" "ACCEPTED DIRECTION / PLANNED: locally attached private persistent storage for the application-owned Governance Git repository. It requires a dedicated service identity, restrictive ownership/mode/umask, canonical-path and symlink defenses, integrity checks, complete-store backup/restore, and single-writer operation unless explicit fencing is designed. It is never mounted or routed as tenant repository storage." "Private durable filesystem/volume; bare Git repository" "Planned,Accepted Direction" {
+          containerInstance magrathea.governanceGitStore
+        }
+
+        deploymentNode "Durable Hosted Repository Volume" "PLANNED: locally attached durable storage dedicated to tenant-hosted bare repositories. Backup, restore, capacity, and filesystem choices require operational decisions." "Durable filesystem/volume, technology TBD" "Planned" {
           containerInstance magrathea.bareRepositoryStore
         }
       }
@@ -84,7 +115,7 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
   views {
     systemContext magrathea "SystemContext" {
       title "C1 System Context: Magrathea Git"
-      description "Phase 2 LATE context. Only the REQ-NS-001 Namespace Catalog slice is implementation-informed; external HTTPS and Git-over-SSH interactions and every other capability shown at this level remain planned or not implemented. Internal containers are intentionally hidden."
+      description "Phase 2 LATE context. REQ-NS-001 has an implementation-informed Namespace Catalog slice. Repository Governance has scaffolded modules and PARTIAL_PURE_DOMAIN_SUPPORT only for the exact ProfileSelection value; REQ-GOV-001 Gherkin and all broader governance behavior remain @not-implemented or absent. External HTTPS and Git-over-SSH interactions and every other capability shown at this level remain planned or not implemented. Internal containers are intentionally hidden."
       include collaborator
       include administrator
       include gitClient
@@ -93,30 +124,63 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
     }
 
     container magrathea "Containers" {
-      title "C2 Containers: Partial Namespace Slice and Planned System"
-      description "IMPLEMENTATION-INFORMED only for REQ-NS-001: Namespace Catalog uses distinct command/query ports and models with one SQLite JDBC adapter over one database, and isolates blocking JDBC on a dedicated bounded-elastic scheduler. The other five application containers, production co-deployment, durable metadata topology, and bare-repository storage remain planned or not implemented. No generic bus, messaging, event sourcing, or split stores are modeled. Git Flow remains disabled/deferred/needs-review/not implemented."
+      title "C2 Containers: Partial Namespace and Governance Domain Support"
+      description "IMPLEMENTATION-INFORMED for the REQ-NS-001 Namespace Catalog slice and PARTIAL_PURE_DOMAIN_SUPPORT for REQ-GOV-001 only. Repository Governance has four scaffolded Maven modules; its immutable ProfileSelection record is javaspec-validated and the 26-project Maven test reactor passes. Its Gherkin remains @not-implemented. SnakeYAML Engine 3.0.1 and JGit are wired dependencies only: YAML parser safety and the Local Governance Git adapter are absent. The private Governance Git persistence boundary and broader governance behavior remain planned and not implemented. The Governance Git store is not a hosted repository and has no tenant-facing catalog or route."
       include collaborator
       include administrator
       include gitClient
       include magrathea.identityAccess
       include magrathea.namespaceCatalog
       include magrathea.gitRepository
+      include magrathea.repositoryGovernance
       include magrathea.sshTransport
       include magrathea.codeReview
       include magrathea.webExperience
       include magrathea.metadataStore
+      include magrathea.governanceGitStore
       include magrathea.bareRepositoryStore
       autoLayout lr
     }
 
     component magrathea.namespaceCatalog "NamespaceCatalogComponents" {
       title "C3 Namespace Catalog: REQ-NS-001 Implementation-Informed Slice"
-      description "IMPLEMENTATION-INFORMED FOR REQ-NS-001 only. NamespaceCatalogService implements hierarchy/repository command and group repository query use cases. Distinct command/query repository ports and row models are implemented by one SQLite adapter; its synchronous JDBC work runs on a dedicated bounded-elastic scheduler. Authorization, inbound adapters, broader lifecycle and route resolution, production database durability/WAL, Git storage integration, and every other capability remain planned or not implemented. Git Flow is disabled/deferred/needs-review/not implemented."
+      description "IMPLEMENTATION-INFORMED FOR REQ-NS-001 only. NamespaceCatalogService implements hierarchy/repository command and group repository query use cases. Distinct command/query repository ports and row models are implemented by one SQLite adapter; its synchronous JDBC work runs on a dedicated bounded-elastic scheduler. Authorization, inbound adapters, broader lifecycle and route resolution, production database durability/WAL, Git storage integration, and accepted policy-profile selection during repository creation remain planned or not implemented."
       include magrathea.namespaceCatalog.namespaceCatalogService
       include magrathea.namespaceCatalog.namespaceCatalogCommandPort
       include magrathea.namespaceCatalog.namespaceCatalogQueryPort
       include magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter
       include magrathea.metadataStore
+      autoLayout lr
+    }
+
+    component magrathea.repositoryGovernance "RepositoryGovernanceComponents" {
+      title "C3 Repository Governance: Partial Pure-Domain Support and Planned Design"
+      description "PARTIAL_PURE_DOMAIN_SUPPORT for REQ-GOV-001 only. The immutable ProfileSelection Java 21 record preserves exact family, version, and semanticHash and is javaspec-validated. Four Maven modules, bootstrap/coverage integration, bin/javaspec, SnakeYAML Engine 3.0.1, and JGit wiring exist, and the full 26-project Maven test reactor passes; these scaffolding facts do not implement the @not-implemented Gherkin behavior. YAML parser safety, semantic repository ports, application orchestration, compiled projections, and the Local Governance Git adapter are absent. The remaining elements show the accepted planned design."
+      include magrathea.repositoryGovernance.profileSelection
+      include magrathea.repositoryGovernance.repositoryGovernanceService
+      include magrathea.repositoryGovernance.policyCompilerEvaluator
+      include magrathea.repositoryGovernance.workflowProfileRepositoryPort
+      include magrathea.repositoryGovernance.workflowBindingRepositoryPort
+      include magrathea.repositoryGovernance.localGitGovernanceStoreAdapter
+      include magrathea.repositoryGovernance.policyProjections
+      include magrathea.governanceGitStore
+      include magrathea.metadataStore
+      autoLayout lr
+    }
+
+    dynamic magrathea "RepositoryPolicyBootstrap" {
+      title "Runtime: Repository Creation and Policy Bootstrap"
+      description "ACCEPTED DIRECTION / PLANNED / NOT IMPLEMENTED. Repository creation requires deliberate selection of an exact immutable profile family/version before writability. Bootstrap is a typed, one-time, idempotent server-mediated proposal bound to stable repository identity, exact binding revision/hash, actor, expected old object IDs, complete candidate ref state, and authorization. The hosted repository becomes active only after conformance and postcondition verification; no temporary policy bypass is used."
+      collaborator -> magrathea.webExperience "1. Submit repository creation with an explicitly selected exact profile and seed/import choice" "HTTPS"
+      magrathea.webExperience -> magrathea.identityAccess "2. Authenticate and authorize repository creation and profile selection" "In-process application port initially"
+      magrathea.webExperience -> magrathea.namespaceCatalog "3. Reserve stable repository identity and enter non-writable provisioning" "In-process application port initially"
+      magrathea.namespaceCatalog -> magrathea.repositoryGovernance "4. Resolve the exact immutable profile and persist the initial binding revision/hash using expected revision semantics" "In-process application port initially"
+      magrathea.namespaceCatalog -> magrathea.gitRepository "5. Provision hosted bare storage and stage the exact seed objects and candidate ref set without advertising writability" "In-process application port initially"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "6. Write staged hosted objects on bounded blocking resources" "JGit/filesystem access"
+      magrathea.namespaceCatalog -> magrathea.repositoryGovernance "7. Evaluate the complete one-time initialization proposal against the pinned policy, exact IDs, actor facts, and current snapshot" "In-process application port initially"
+      magrathea.namespaceCatalog -> magrathea.gitRepository "8. Apply only the accepted exact ref set atomically with expected old IDs and verify the resulting hosted refs" "In-process application port initially"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "9. Atomically publish and re-read the accepted hosted ref set" "JGit/filesystem access"
+      magrathea.namespaceCatalog -> magrathea.repositoryGovernance "10. Record verified bootstrap outcome and activate the binding as a new authoritative revision; uncertainty remains non-writable for reconciliation" "In-process application port initially"
       autoLayout lr
     }
 
@@ -137,40 +201,42 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
 
     dynamic magrathea "SshPush" {
       title "Runtime: SSH Push"
-      description "PLANNED representative accepted path. SSH Transport validates the fixed username and strict receive-pack command without a shell. Starting receive-pack does not authorize a ref change: current permission and protected-ref policy are revalidated for each proposed update at execution time, expected-old-ID and force/delete constraints gate ref acceptance, and the decision and outcome are audited. A future policy seam may enforce optional per-repository Git Flow rules, but that mode is deferred/needs-review, disabled by default, and no Git Flow component is implemented or modeled."
+      description "PLANNED representative path for the accepted declarative-governance direction; no push or governance implementation is claimed. SSH Transport validates the fixed username and strict receive-pack command without a shell. Starting receive-pack does not authorize a ref change. Git Repository Service validates quarantined objects and complete proposed commands, reauthorizes, pins the exact active binding revision/hash, and requests a deterministic Repository Governance decision using current facts. Missing, stale, corrupt, or inconsistent policy facts fail closed; accepted updates still require expected-old-ID and atomic ref checks, outcome audit, and reconciliation."
       collaborator -> gitClient "1. Run push"
       gitClient -> magrathea.sshTransport "2. Connect as 'git' and request git-receive-pack for a repository path" "Git smart protocol over SSH"
       magrathea.sshTransport -> magrathea.identityAccess "3. Authenticate the public key and map it to a principal" "In-process application port initially"
       magrathea.identityAccess -> magrathea.metadataStore "4. Read active key and principal data through a purpose-specific query port" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
-      magrathea.sshTransport -> magrathea.namespaceCatalog "5. Parse the allowlisted command and resolve a canonical path to repository identity" "In-process application port initially"
-      magrathea.namespaceCatalog -> magrathea.metadataStore "6. Read canonical namespace and repository catalog data through a purpose-specific query port" "Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler"
+      magrathea.sshTransport -> magrathea.namespaceCatalog "5. Parse the allowlisted command and resolve a canonical path to stable hosted-repository identity" "In-process application port initially"
+      magrathea.namespaceCatalog -> magrathea.metadataStore "6. Read canonical namespace and hosted-repository catalog data through a purpose-specific query port" "Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler"
       magrathea.sshTransport -> magrathea.identityAccess "7. Authorize starting receive-pack for the current principal and repository" "In-process application port initially"
       magrathea.sshTransport -> magrathea.gitRepository "8. Start receive-pack processing on bounded blocking resources; ref updates remain unauthorized" "Git service application port and byte streams"
-      magrathea.gitRepository -> magrathea.identityAccess "9. Reauthorize current permission for each proposed ref mutation" "In-process application port initially"
+      magrathea.gitRepository -> magrathea.identityAccess "9. Reauthorize current permission and load actor capability facts for the proposed mutation" "In-process application port initially"
       magrathea.identityAccess -> magrathea.metadataStore "10. Read current grants and authorization inputs through purpose-specific query ports" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
-      magrathea.gitRepository -> magrathea.bareRepositoryStore "11. Validate objects, expected old IDs, force/delete constraints, and durably apply only accepted ref updates" "JGit/filesystem access"
-      magrathea.gitRepository -> magrathea.identityAccess "12. Report the ref-policy decision and update outcome for audit" "In-process application port initially"
-      magrathea.identityAccess -> magrathea.metadataStore "13. Record immutable push authorization and ref outcome audit data through a command repository port" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
+      magrathea.gitRepository -> magrathea.repositoryGovernance "11. Evaluate the complete validated command set against the exact active binding revision/hash and current ref/object facts" "In-process application port initially"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "12. If accepted, atomically apply hosted ref updates only while expected old IDs still match" "JGit/filesystem access"
+      magrathea.gitRepository -> magrathea.repositoryGovernance "13. Report the mutation outcome for policy-decision audit and reconciliation" "In-process application port initially"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "14. Record durable policy-decision audit and cross-store intent outcome separately from Governance Git history" "Synchronous JDBC on a dedicated bounded database scheduler planned"
       autoLayout lr
     }
 
     dynamic magrathea "PullRequestMerge" {
       title "Runtime: Pull Request Merge"
-      description "PLANNED happy path for a safe merge strategy. Code Review reloads the pull request and observed tips, reauthorizes, resolves stable repository identities, and asks Git Repository Service for a conditional update using expected object IDs. SQLite metadata and Git storage cannot participate in one atomic transaction; failure recovery/reconciliation details remain to be designed."
+      description "PLANNED happy path for a safe server-mediated merge under the accepted declarative-governance direction; no implementation is claimed. Code Review reloads exact PR, approval, check, actor, binding, and tip facts. Repository Governance evaluates the same immutable compiled policy used for receive-pack, and Git Repository Service applies the resulting conditional mutation only with matching expected object IDs. SQLite, Governance Git, hosted Git storage, and audit cannot share one atomic transaction, so planned durable intent, idempotency, and reconciliation are required."
       collaborator -> magrathea.webExperience "1. Request merge from the pull request page" "HTTPS"
       magrathea.webExperience -> magrathea.codeReview "2. Invoke the merge pull request use case for the authenticated principal" "In-process application port initially"
-      magrathea.codeReview -> magrathea.metadataStore "3. Reload lifecycle state, policy state, and observed source/target tips through a purpose-specific query port" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
-      magrathea.codeReview -> magrathea.identityAccess "4. Reauthorize pull request merge and target-ref mutation" "In-process application port initially"
-      magrathea.codeReview -> magrathea.namespaceCatalog "5. Resolve stable source and target repository identities and current lifecycle state" "In-process application port initially"
-      magrathea.codeReview -> magrathea.gitRepository "6. Re-read tips, evaluate mergeability, and request conditional merge/ref update" "In-process application port initially"
-      magrathea.gitRepository -> magrathea.bareRepositoryStore "7. Read objects and atomically update the target ref only if expected IDs still match" "JGit/filesystem access"
-      magrathea.codeReview -> magrathea.metadataStore "8. Record merged lifecycle state and immutable merge audit data through a command repository port" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
+      magrathea.codeReview -> magrathea.metadataStore "3. Reload pull request lifecycle, exact source/target tips, approvals, checks, and durable intent state" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
+      magrathea.codeReview -> magrathea.identityAccess "4. Reauthorize pull request merge and target-ref mutation at execution time" "In-process application port initially"
+      magrathea.codeReview -> magrathea.namespaceCatalog "5. Resolve stable source and target hosted-repository identities and current lifecycle state" "In-process application port initially"
+      magrathea.codeReview -> magrathea.repositoryGovernance "6. Evaluate the exact server-mediated merge proposal against the active binding revision/hash and current gate, actor, and ref facts" "In-process application port initially"
+      magrathea.codeReview -> magrathea.gitRepository "7. Request only the accepted conditional merge/ref proposal using exact expected object IDs" "In-process application port initially"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "8. Re-read objects and atomically update the hosted target ref only if expected IDs still match" "JGit/filesystem access"
+      magrathea.codeReview -> magrathea.metadataStore "9. Record merged lifecycle state, durable intent completion, and immutable merge audit data" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
       autoLayout lr
     }
 
     deployment magrathea "Production - Planned Single Node" "SingleNodeDeployment" {
       title "Deployment: Planned Single-Node MVP"
-      description "The six extractable application contexts are co-deployed in one Java 21/Spring Boot 4 process on one host. One SQLite metadata database and its WAL/SHM files reside on local durable storage; preferred synchronous Xerial JDBC access runs behind a dedicated bounded database scheduler, pending Java 21/Spring Boot 4 compatibility verification. Bare Git repositories use separate durable local storage. This is a design target, not as-built infrastructure."
+      description "The seven extractable application contexts, including accepted-but-unimplemented Repository Governance, are planned to be co-deployed in one Java 21/Spring Boot 4 process on one host. One SQLite metadata database and its WAL/SHM files reside on local durable storage. Tenant-hosted bare repositories and the private application-owned Governance Git repository use separate durable volume boundaries; Governance Git is never tenant-routable. Blocking JDBC and Git access require separate bounded execution resources. This is a design target, not as-built infrastructure."
       include *
       autoLayout lr
     }
@@ -203,6 +269,10 @@ workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-infor
       }
       element "Implemented Slice" {
         background #2e7d32
+        color #ffffff
+      }
+      element "Partial Pure Domain Support" {
+        background #7b5e00
         color #ffffff
       }
       element "External" {

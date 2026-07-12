@@ -82,6 +82,26 @@
     </dependency>
     <dependency>
       <groupId>works.magrathea.git</groupId>
+      <artifactId>repository-governance-domain</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>works.magrathea.git</groupId>
+      <artifactId>repository-governance-reactive-repository-application</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>works.magrathea.git</groupId>
+      <artifactId>repository-governance-reactive-application</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>works.magrathea.git</groupId>
+      <artifactId>repository-governance-reactive-infrastructure</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>works.magrathea.git</groupId>
       <artifactId>code-review-domain</artifactId>
       <version>${project.version}</version>
     </dependency>

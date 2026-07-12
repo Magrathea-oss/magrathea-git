@@ -1,0 +1,24 @@
+--- /dev/null
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java
+@@ -0,0 +1,3 @@
++package works.magrathea.git.repository.governance.domain;
++
++public record ProfileSelection(String family, String version, String semanticHash) { }
+--- /dev/null
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileSelectionSpec.java
+@@ -0,0 +1,17 @@
++package spec.works.magrathea.git.repository.governance.domain;
++
++public class ProfileSelectionSpec extends ProfileSelectionSpecSupport {
++    public void it_exposes_the_exact_profile_selection_supplied_at_repository_creation() {
++        String family = "magrathea:protected-main-via-pr";
++        String version = "1.0.0";
++        String semanticHash = "sha256:profile-a";
++
++        shouldBeARecord();
++        beConstructedWith(family, version, semanticHash);
++        family().shouldReturn(family);
++        version().shouldReturn(version);
++        semanticHash().shouldReturn(semanticHash);
++    }
++}

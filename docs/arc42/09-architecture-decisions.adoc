@@ -7,13 +7,14 @@ Status: *draft index*. ADR bodies are maintained under `docs/adr`.
 |===
 |ADR |Decision |Status
 |xref:../adr/0001-platform-and-product-architecture-constraints.md[0001] |Adopt the Phase 1 platform and product architecture constraints |Accepted
-|xref:../adr/0002-organize-as-co-deployed-bounded-contexts.md[0002] |Organize the initial system as co-deployed bounded contexts |Proposed — Needs Review
+|xref:../adr/0002-organize-as-co-deployed-bounded-contexts.md[0002] |Organize the initial system as co-deployed bounded contexts, including Repository Governance |Proposed — Needs Review
 |xref:../adr/0003-isolate-synchronous-repository-work-from-reactive-orchestration.md[0003] |Isolate synchronous repository work from reactive orchestration |Accepted
 |xref:../adr/0004-separate-metadata-and-git-storage-authority.md[0004] |Separate metadata authority from Git object and ref authority |Accepted
 |xref:../adr/0005-restrict-ssh-to-public-key-git-service-dispatch.md[0005] |Restrict SSH to public-key Git service dispatch |Accepted
 |xref:../adr/0006-embed-java-ssh-endpoint.md[0006] |Embed a Java SSH endpoint with separate network exposure |Proposed — Needs Review
-|xref:../adr/0007-apply-pragmatic-cqrs-over-one-metadata-store.md[0007] |Apply pragmatic CQRS over one metadata store |Accepted
-|xref:../adr/0008-evaluate-optional-repository-git-flow-governance.md[0008] |Evaluate optional repository Git Flow governance |Proposed — Deferred / Needs Review / Disabled
+|xref:../adr/0007-apply-pragmatic-cqrs-over-one-metadata-store.md[0007] |Apply pragmatic CQRS with an initial SQLite metadata store |Accepted
+|xref:../adr/0008-evaluate-optional-repository-git-flow-governance.md[0008] |Adopt declarative repository governance profiles |Accepted — partial pure-domain support / scenarios not implemented
+|xref:../adr/0009-persist-repository-governance-in-private-local-git.md[0009] |Persist Repository Governance authority in a private local Git store |Accepted — module/dependency scaffold only / adapter absent
 |===
 
-Accepted ADRs record direct requirements and their necessary interpretation. `REQ-NS-001` now provides partial implementation evidence for ADR-0003, ADR-0004, and ADR-0007 through the real SQLite adapter, dedicated bounded scheduler, and distinct command/query ports and models; it does not validate those decisions beyond the Namespace Catalog slice. ADR-0008 records only an evaluation seam and explicit deferral: it does not select or implement Git Flow semantics.
+Accepted ADRs record direct requirements and their necessary interpretation. `REQ-NS-001` provides partial implementation evidence for ADR-0003, ADR-0004, and ADR-0007 through the real SQLite adapter, dedicated bounded scheduler, and distinct command/query ports and models; it does not validate those decisions beyond the Namespace Catalog slice. For ADR-0008, `ProfileSelection` supplies only javaspec-validated exact family/version/semantic-hash representation (`PARTIAL_PURE_DOMAIN_SUPPORT` for `REQ-GOV-001`); the Gherkin remains `@not-implemented`. ADR-0009 has infrastructure module and JGit dependency scaffolding only. No safe YAML parser/compiler, binding workflow, bootstrap, evaluator, Local Governance Git adapter behavior, or governance projection is implemented or validated.

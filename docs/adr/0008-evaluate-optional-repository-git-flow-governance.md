@@ -1,47 +1,75 @@
-# ADR 0008 — Evaluate optional repository Git Flow governance
+# ADR 0008 — Adopt declarative repository governance profiles
 
 ## Status
-Proposed
+Accepted
 
-Review state: Deferred — Needs Review. The mode is disabled by default and is not implemented.
+Architecture state: Planned. Implementation is absent; the existing Namespace Catalog slice is unrelated and does not constitute Repository Governance implementation or validation.
 
 ## Context
-Some repositories may want a Git Flow-style policy with production and development branches plus feature, release, and hotfix lifecycles. Git Flow is contextual and often unsuitable for continuous delivery, so it must not become a server-wide default. Its apparent branch vocabulary does not settle the authorization, pull-request, merge, tag, multi-ref update, override, and raw-push semantics needed for safe server enforcement.
+Repository controls include familiar branch and tag protection, push restrictions, pull-request approval and check rules, merge strategies, and default-branch rules. Some repositories also need richer branch-lifecycle governance such as Git Flow. Presenting these as separate settings and workflow products would create conflicting configuration and enforcement models.
+
+R1 defines a declarative Repository Governance model in which Git Flow is an optional per-repository profile interpreted by the common policy engine rather than a privileged execution mode.
+
+Repository policy must be reproducible and auditable. A repository cannot safely follow mutable YAML or a moving `latest` version, and changing workflow families after refs and pull requests exist requires migration semantics that R1 does not provide. Every profile must also provide a path from uninitialized storage to a conformant writable repository without temporarily bypassing policy.
 
 ## Decision
-Evaluate Git Flow as a future optional, repository-scoped governance mode. Keep it disabled by default. Do not implement or advertise support until its behavior is agreed through requirements and a later accepted decision.
+Provide one repository **Policy** panel for both familiar repository controls and workflow/lifecycle governance. The panel presents the effective binding, repository controls, lifecycle rules where applicable, profile/version information, preview and conformance results, and policy history. These views are projections of one governance model, not independent enforcement settings.
 
-The evaluation may use provisional vocabulary for a production branch, development branch, feature branches, release branches, hotfix branches, naming patterns, and version tags. The classic Git Flow transitions are reference material, not accepted Magrathea Git requirements.
+Add Repository Governance as a co-deployed bounded context. It owns profile identity, immutable profile versions, repository binding revisions, DSL validation and compilation, effective immutable policy snapshots, conformance, evaluation, and governance diagnostics. Namespace Catalog collects the creation-time selection and supplies stable hosted-repository identity but does not interpret policy. Identity and Access, Code Review, and Git Repository Service retain their existing authorities and supply current facts through application orchestration.
 
-Before acceptance, define at least:
-- how branches are classified and how ambiguous names, renames, and default-branch changes behave;
-- legal origins and targets for starting, publishing, finishing, abandoning, and deleting each branch class;
-- whether transitions require server-mediated pull requests or may occur through raw pushes;
-- required reviews or checks, permitted merge strategies, tag type and creation, branch deletion, and back-merge behavior;
-- whether a finish operation requires an atomic multi-ref update and how expected old object IDs detect races;
-- rules for force pushes, concurrent releases and hotfixes, maintenance branches, existing nonconforming repositories, and forks;
-- emergency override, authorization, reauthorization, and audit behavior; and
-- safe enable, disable, and reconfiguration behavior while lifecycle branches exist.
+Define profiles as immutable, versioned YAML artifacts accepted by one public, constrained DSL and processed by the same parse, validation, normalization, compilation, hashing, and evaluation engine. Non-disableable platform safety invariants remain in engine code and cannot be weakened by YAML. First-party provenance affects publication, packaging, catalog presentation, and support, but grants no private predicates, effects, precedence, bypasses, or evaluator path.
 
-Preserve a future enforcement seam as a repository governance policy evaluated for every affected ref in receive-pack, after stable repository resolution and with execution-time authorization. UI or pull-request validation alone is insufficient because clients can push directly. Keep governance configuration in application metadata behind behavior-focused ports, independent of SQLite and SSH transport details.
+Ship the initial catalog in this presentation order:
 
-This proposal does not select domain types, configuration schema, branch names, enforcement rules, or a delivery phase. The archived git-flow AVH tool provides vocabulary only and is not a runtime dependency.
+1. `magrathea:git-flow`;
+2. `magrathea:protected-main-via-pr`; and
+3. `magrathea:classic`.
+
+Catalog order is not evaluator precedence, an implicit selection, or a mutable default. Git Flow is a first-party YAML profile compiled and evaluated by the same public engine as every other profile. Its production/development and feature/release/hotfix semantics belong in YAML rather than hardcoded mode dispatch. The protected-main profile permits changes to `main` only through its declared, server-mediated pull-request operation after current authorization, gate, topology, expected-object-ID, and audit checks. Classic behavior is likewise defined by its YAML rather than an engine branch.
+
+Before a repository becomes writable through Magrathea, repository creation must explicitly select a profile family and bind an exact immutable profile version and semantic content hash. The family identity is fixed for the repository lifetime in R1. Every binding change creates a revision and remains pinned; it never follows `latest` or changes merely because another profile version is published.
+
+R1 permits only an explicit move to a version in the same family when all of the following hold:
+
+- the candidate is installed and supported;
+- the profile declares a compatible upgrade edge;
+- the actor is authorized and acknowledges the semantic diff;
+- the expected current binding revision and candidate hash match;
+- compiler and schema versions are compatible; and
+- an execution-time conformance check passes against current repository facts.
+
+Rollback is also a new, explicit same-family binding revision. SemVer alone does not establish conformance or compatibility. R1 provides no arbitrary family switching, profile disablement, invariant-only operation, activation of a custom fork for an existing repository, or custom-fork rebinding. Selecting a different family requires creating a new repository and, if needed, performing a separately audited conformant import; it is not a lossless in-place migration.
+
+Each profile defines a safe initial topology and a typed, idempotent, server-mediated bootstrap operation. Bootstrap binds the stable repository identity, exact profile binding, actor and authorization, exact candidate object IDs and complete ref set, expected uninitialized ref state, and an idempotency key. It validates the complete resulting snapshot and records provenance. Required coupled ref creation must be atomic; if that guarantee is unavailable, the repository remains non-writable rather than falling back to a weaker profile. Normal policy evaluation applies after initialization, and no temporary classic or policy-disabled state is allowed.
+
+All Magrathea-mediated mutation paths evaluate the exact active compiled snapshot. Adapters continue to extract input, delegate, and form responses; they do not own repository policy. Missing, corrupt, stale, or unverifiable policy state fails closed for affected mutations.
 
 ## Consequences
-Repositories retain unrestricted behavior except for separately accepted baseline protection policies. No Git Flow implementation claim can be made from this proposal. Future enforcement can cover both web-mediated and SSH push paths without embedding policy in transport or persistence adapters.
+Users receive one coherent repository policy experience while retaining an explicit choice of workflow family. Git Flow is discoverable first without becoming a global default or gaining implementation privileges. Exact version and hash pinning make decisions reproducible and prevent publisher changes from silently altering existing repositories.
 
-Agreement will require behavior scenarios covering each transition, failure, race, and override. Receive-pack enforcement may increase push complexity, especially for multi-ref operations and user-facing rejection diagnostics.
+The R1 lifetime-family rule avoids unsafe general workflow migration while still permitting reviewed defect and security updates within a family. It deliberately limits flexibility: changing family, disabling governance, or activating a fork requires a new repository until migration semantics are accepted in a later decision.
+
+The engine needs a closed deterministic DSL, strict parser and resource limits, canonical normalization and hashing, conformance checks, semantic diagnostics, and identical enforcement across raw Git and server-mediated operations. Every initial profile needs accepted bootstrap and steady-state behavior requirements before implementation can be reported as validated.
+
+This decision accepts architecture and scope only. Repository Governance, its profiles, Policy panel, compiler/evaluator, bindings, bootstrap flows, and enforcement are not implemented. Existing namespace behavior is unrelated evidence.
 
 ## Alternatives Considered
-- Enable Git Flow globally or by default: rejected because it is not appropriate for every delivery model and its semantics are unresolved.
-- Implement the classic model exactly as described by a tool or article: rejected because those descriptions do not define Magrathea Git authorization, PR, tagging, race, and override behavior.
-- Enforce only in the web UI or pull-request flow: rejected because direct receive-pack updates would bypass policy.
-- Permanently exclude repository governance: not selected because optional demand may justify it after requirements are established.
+- Keep Git Flow as a special optional mode: rejected because mode dispatch would split enforcement and give bundled behavior a privileged path.
+- Store repository controls separately from workflow policy: rejected because overlapping settings could conflict and users would face two governance models.
+- Select the first catalog item implicitly: rejected because catalog order is presentation metadata and family selection has R1 lifetime consequences.
+- Follow `latest` or mutate a published version: rejected because active behavior could change without repository consent or reproducible audit evidence.
+- Permanently pin one version with no upgrade path: rejected because repositories need explicit same-family remediation for profile or compiler defects.
+- Permit arbitrary family switching, disablement, or custom-fork rebinding in R1: rejected because safe ref, pull-request, lifecycle, and recovery migration semantics are not defined.
+- Allow a temporary ungoverned or classic bootstrap: rejected because it creates a policy bypass before the repository reaches its required topology.
 
 ## Evidence
-- `/home/paperboy/.llm-wiki/wiki/concepts/git-flow-repository-governance.md`
-- `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-domain-research-and-mvp-model.md`
+- `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-declarative-repository-workflow-governance-architecture.md`
+
+No executable Repository Governance requirement or semantic validation evidence exists yet.
 
 ## Related ADRs
+- [ADR 0002](0002-organize-as-co-deployed-bounded-contexts.md)
 - [ADR 0004](0004-separate-metadata-and-git-storage-authority.md)
 - [ADR 0005](0005-restrict-ssh-to-public-key-git-service-dispatch.md)
+- [ADR 0007](0007-apply-pragmatic-cqrs-over-one-metadata-store.md)
+- [ADR 0009](0009-persist-repository-governance-in-private-local-git.md)

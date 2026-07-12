@@ -1,11 +1,11 @@
 = 5. Building Block View
 :toc:
 
-Status: *planned with an implementation-informed Namespace Catalog slice*. `REQ-NS-001` justifies a C3 view for the implemented service, command/query ports and models, SQLite adapter, and scheduler. Other container internals remain planned.
+Status: *planned with implementation-informed Namespace Catalog and Repository Governance pure-domain slices*. Repository Governance module boundaries are scaffolded, but only `ProfileSelection` has implemented behavior; runtime components remain planned.
 
 == Level 1: Magrathea Git
 
-Magrathea Git contains six intentionally extractable bounded contexts/runtime units plus two stores. Their planned MVP co-deployment does not merge their ownership boundaries.
+Magrathea Git contains seven intentionally extractable bounded contexts/runtime units plus three stores. Their planned R1 co-deployment does not merge their ownership boundaries. Repository Governance is scaffolded across four modules and has one implemented pure-domain value; its application behavior and private persistence remain absent.
 
 [plantuml,magrathea-containers,svg]
 ----
@@ -19,22 +19,27 @@ include::../c4/export/plantuml-structurizr/structurizr-Containers.puml[]
 |Building block |Responsibility and owned truth |Boundary rules
 |Identity and Access |Principals, SSH public keys, memberships, grants, roles, authorization decisions. |The username `git` is not identity. Default deny; reauthorize mutations.
 |Namespace Catalog |Group adjacency tree, stable group/repository IDs, canonical routes, visibility, and lifecycle metadata. `REQ-NS-001` implements hierarchy creation, repository UUID/canonical path creation, and listing within a group. |Does not own Git objects; never authorizes from raw filesystem paths. Inherited authorization and other namespace behaviors remain unimplemented.
-|Git Repository Service |Bare-repository provisioning; upload-pack/receive-pack; refs, commits, trees, blobs, diffs, and conditional merge/ref operations. |JGit/filesystem authority for objects and refs; synchronous work uses bounded execution resources.
-|SSH Transport |SSH handshake/key integration and strict Git exec dispatch. |No shell; delegates identity, resolution, authorization, and Git execution.
+|Git Repository Service |Tenant bare-repository provisioning; upload-pack/receive-pack; refs, commits, trees, blobs, diffs, and conditional merge/ref operations. |JGit/filesystem authority for hosted-repository objects and refs; synchronous work uses bounded execution resources. It does not expose Governance Git.
+|Repository Governance |Immutable YAML profile identities/versions, repository binding revisions, strict parse/validate/normalize/compile semantics, effective policy snapshots/hashes, conformance, evaluation, bootstrap plans, and diagnostics. |Four Maven modules are scaffolded. The domain module implements and javaspec-validates only immutable `ProfileSelection(family, version, semanticHash)` as `PARTIAL_PURE_DOMAIN_SUPPORT` for `REQ-GOV-001`; ports, orchestration, YAML safety, compilation/evaluation, and persistence behavior are absent.
+|SSH Transport |SSH handshake/key integration and strict Git exec dispatch. |No shell; delegates identity, resolution, authorization, policy evaluation, and Git execution.
 |Code Review |Pull-request identity/lifecycle, conversation/review state, observed tips, mergeability, and merge audit/orchestration. |References Git commits but never becomes ref authority.
 |Web Experience |Reactive web presentation/BFF for browsing, administration, nested groups, and pull requests. |Delegates policy and use cases; must not encode authorization in views.
-|SQLite Metadata Store |One local durable database for identity/access, catalogue, pull-request, governance-configuration, and audit metadata. A real SQLite adapter now persists Namespace Catalog groups and repositories through distinct command/query ports. |Immediate consistency is validated only for the `REQ-NS-001` create-then-list flow; not authoritative for Git objects/refs. WAL still permits only one writer. No event store, broker, or separate read store.
-|Durable Bare-Repository Storage |Bare Git objects, packs, and refs. |Not a source of principal, catalogue, or authorization identity.
+|SQLite Metadata Store |One local durable database for identity/access, catalogue, pull-request, mutable non-enforcing drafts, and audit metadata. A real SQLite adapter now persists Namespace Catalog groups and repositories through distinct command/query ports. |Immediate consistency is validated only for `REQ-NS-001`; not authoritative for hosted Git objects/refs or immutable governance profiles/bindings. WAL still permits only one writer.
+|Durable Hosted Bare-Repository Storage |Tenant-hosted Git objects, packs, and refs. |Not a source of principal, catalogue, authorization identity, or governance profile/binding authority.
+|Private Governance Git Store |Authoritative immutable profile YAML/version records and repository binding revisions, stored as a local bare Git repository by an infrastructure persistence adapter. |Not a `HostedRepository`; no Namespace Catalog identity or tenant Git/web reachability. Git commits/refs/locks are adapter mechanics. Single-writer initially; planned and not implemented.
+|Governance Projections |Compiled snapshots, catalog and binding lookups, and Policy panel query models keyed by authoritative revision/hash plus schema/compiler version. |Rebuildable and non-authoritative; a cache or projection never activates a binding.
 |===
 
 == Context Relationships
 
 * Web Experience calls Identity and Access, Namespace Catalog, Git Repository Service query ports, and Code Review.
 * SSH Transport authenticates through Identity and Access, resolves through Namespace Catalog, and dispatches authorized streams to Git Repository Service.
-* Code Review reauthorizes, resolves stable repository identity, then asks Git Repository Service for tip/diff and conditional merge operations.
-* Commands and queries enter separate handlers and behavior-focused ports, initially backed by one SQLite database with immediate consistency; this logical separation does not create extra C2 containers.
-* Namespace Catalog requests idempotent repository lifecycle operations; database and filesystem changes are never presented as one atomic transaction.
-* A future repository-governance policy seam may be consulted for every affected receive-pack ref, but Git Flow mode is disabled/deferred and no Git Flow component exists.
+* Code Review reauthorizes, resolves stable repository identity, obtains current gate/ref facts, and asks Repository Governance to evaluate the exact active binding before Git Repository Service conditionally changes refs.
+* Namespace Catalog collects the explicit profile family/version selection during repository creation but never interprets YAML or policy.
+* Repository Governance uses semantic `WorkflowProfileRepository` and `WorkflowBindingRepository` ports; a private infrastructure adapter alone translates these operations into Governance Git commits/refs/CAS.
+* SSH receive-pack and server-mediated PR/lifecycle/bootstrap paths evaluate every affected ref and the complete command set against the exact pinned compiled snapshot; adapters contain no policy rules.
+* Commands and queries enter separate handlers and behavior-focused ports. SQLite backs current metadata responsibilities; Governance Git separately backs authoritative immutable profiles/bindings; compiled/query projections remain rebuildable.
+* Cross-store changes are never presented as one atomic transaction; they require idempotency, durable intent/outbox where needed, audit, and reconciliation.
 
 == Level 3: Namespace Catalog Components
 
@@ -50,6 +55,15 @@ Implementation-informed responsibilities:
 * `SqliteNamespaceCatalogAdapter` implements both port families over the same SQLite tables, preserving immediate create-then-query visibility.
 * Every JDBC operation is deferred onto a dedicated `namespace-catalog-sqlite` bounded-elastic scheduler.
 
-This slice does not implement inherited permission evaluation (`REQ-NS-002`), stable-ID authorization (`REQ-NS-003`), Git repository provisioning, or the other bounded contexts. C3 views for those areas remain blocked until corresponding components exist. C4 code diagrams are omitted; Maven modules are packaging boundaries rather than additional C2 containers.
+This slice does not implement inherited permission evaluation (`REQ-NS-002`), stable-ID authorization (`REQ-NS-003`), Git repository provisioning, or the other bounded contexts. Planned C3 views describe accepted component responsibilities but are not implementation evidence. C4 code diagrams are omitted; Maven modules are packaging boundaries rather than additional C2 containers.
+
+== Level 3: Repository Governance Components
+
+[plantuml,repository-governance-components,svg]
+----
+include::../c4/export/plantuml-structurizr/structurizr-RepositoryGovernanceComponents.puml[]
+----
+
+This view separates the policy application service and compiler/evaluator from semantic persistence ports, the private Git-backed adapter, authoritative Governance Git, and rebuildable projections. The domain record `ProfileSelection` is implemented-and-javaspec-validated, and the domain, repository-application, application, and infrastructure Maven modules compile. Application service, ports, compiler/evaluator, projections, YAML parser safety, and Local Governance Git adapter behavior remain absent. Therefore the C3 view is primarily planned and does not imply `REQ-GOV-001` scenario completion.
 
 The authoritative model is xref:../c4/workspace.dsl[docs/c4/workspace.dsl].

@@ -1,0 +1,122 @@
+@startuml
+title <size:24>Runtime: Repository Creation and Policy Bootstrap</size>\n<size:24>ACCEPTED DIRECTION / PLANNED / NOT IMPLEMENTED. Repository creation requires deliberate selection of an exact immutable profile family/version before writability. Bootstrap is a typed, one-time, idempotent server-mediated proposal bound to stable repository identity, exact binding revision/hash, actor, expected old object IDs, complete candidate ref state, and authorization. The hosted repository becomes active only after conformance and postcondition verification; no temporary policy bypass is used.</size>
+
+set separator none
+left to right direction
+skinparam ranksep 20
+skinparam nodesep 5
+hide stereotype
+
+<style>
+  root {
+    BackgroundColor: #ffffff;
+    FontColor: #444444;
+  }
+  // Element,Container,Database,Planned
+  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGxhbm5lZA== {
+    BackgroundColor: #2f6f9f;
+    LineColor: #204d6f;
+    LineStyle: 10-10;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,Partial
+  .Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbA== {
+    BackgroundColor: #2f6f9f;
+    LineColor: #204d6f;
+    LineStyle: 0;
+    LineThickness: 2;
+    RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,Partial Pure Domain Support
+  .Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbCBQdXJlIERvbWFpbiBTdXBwb3J0 {
+    BackgroundColor: #7b5e00;
+    LineColor: #564100;
+    LineStyle: 0;
+    LineThickness: 2;
+    RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,Planned
+  .Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA== {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 10-10;
+    LineThickness: 2;
+    RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Person
+  .Element-RWxlbWVudCxQZXJzb24= {
+    BackgroundColor: #08427b;
+    LineColor: #052e56;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Relationship
+  .Relationship-UmVsYXRpb25zaGlw {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #444444;
+    FontColor: #444444;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // Magrathea Git
+  .Boundary-TWFncmF0aGVhIEdpdA== {
+    BackgroundColor: #ffffff;
+    LineColor: #204d6f;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #1168bd;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+</style>
+
+rectangle "Magrathea Git\n<size:16>[Software System]</size>" <<Boundary-TWFncmF0aGVhIEdpdA==>> {
+  rectangle "==Git Repository Service\n<size:16>[Container: Java 21; JGit planned (compatibility/version to verify)]</size>\n\nPLANNED EXTRACTABLE BOUNDED CONTEXT: owns hosted bare-repository provisioning and Git ref/object operations, including upload-pack, receive-pack, queries, diffs, and conditional merge operations. Blocking filesystem, pack, and JGit work is isolated behind bounded execution resources rather than run on reactive event loops. It supplies exact ref/object facts and applies only Repository Governance decisions for Magrathea-mediated mutations; it does not own policy semantics." <<Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA==>> as MagratheaGit.GitRepositoryService
+  rectangle "==Repository Governance\n<size:16>[Container: Java 21; scaffolded Maven modules; SnakeYAML Engine 3.0.1 and JGit dependencies wired]</size>\n\nPARTIAL_PURE_DOMAIN_SUPPORT for REQ-GOV-001 only: four Maven modules are scaffolded (domain, reactive repository application, reactive application, and reactive infrastructure), bootstrap and coverage wiring are present, and the full 26-project Maven test reactor passes. The immutable Java 21 ProfileSelection record preserves the exact family, version, and semantic hash and is javaspec-validated. REQ-GOV-001 Gherkin remains @not-implemented. SnakeYAML Engine 3.0.1 and JGit dependencies are wired but do not implement safe YAML parsing or Local Governance Git persistence; both remain absent. The accepted broader design still owns declarative repository-policy semantics, exact bindings, compilation, conformance, deterministic evaluation, and policy decision facts, but none of that broader behavior is implemented." <<Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbCBQdXJlIERvbWFpbiBTdXBwb3J0>> as MagratheaGit.RepositoryGovernance
+  rectangle "==Web Experience\n<size:16>[Container: Spring Boot 4 reactive web orchestration, Java 21; UI technology TBD]</size>\n\nPLANNED EXTRACTABLE PRESENTATION CONTEXT/BFF: reactive web orchestration for an original GitHub-familiar UI covering repositories, trees, commits, diffs, nested groups, SSH-key management, and pull requests. It delegates authorization to Identity and Access; UI implementation details are not yet selected." <<Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA==>> as MagratheaGit.WebExperience
+  database "==Durable Bare-Repository Storage\n<size:16>[Container: Local durable filesystem; layout TBD]</size>\n\nPLANNED: dedicated durable local storage root containing bare Git repositories, objects, packs, and refs for the single-node MVP. Catalog identity and authorization are not derived solely from filesystem paths." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGxhbm5lZA==>> as MagratheaGit.DurableBareRepositoryStorage
+  rectangle "==Identity and Access\n<size:16>[Container: Java 21 bounded context; Spring Boot 4 integration planned]</size>\n\nPLANNED EXTRACTABLE BOUNDED CONTEXT: owns principals, SSH public keys, memberships, grants, roles, and current authorization decisions. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. The fixed SSH username 'git' is transport routing data; the accepted public key identifies the principal." <<Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA==>> as MagratheaGit.IdentityandAccess
+  rectangle "==Namespace Catalog\n<size:16>[Container: Java 21; Reactor; Xerial SQLite JDBC]</size>\n\nPARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001: creates arbitrary-depth group hierarchy rows, creates repository catalog entries with stable generated identities and canonical paths, and lists repositories directly in a group. NamespaceCatalogService separates group/repository commands from group repository queries through distinct persistence ports and models. SqliteNamespaceCatalogAdapter implements both ports over one SQLite database and isolates synchronous JDBC on a dedicated bounded-elastic scheduler. Authorization is supplied by the calling use case and is not implemented here; broader catalog lifecycle, visibility, route resolution, Git storage integration, and policy-profile selection during repository creation remain planned or not implemented. Declarative Repository Governance is accepted as a planned direction but is not implemented." <<Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbA==>> as MagratheaGit.NamespaceCatalog
+}
+
+person "==Collaborator\n<size:16>[Person]</size>\n\nDevelops software, works with repositories and nested groups, and collaborates through pull requests." <<Element-RWxlbWVudCxQZXJzb24=>> as Collaborator
+
+Collaborator --> MagratheaGit.WebExperience <<Relationship-UmVsYXRpb25zaGlw>> : "1: 1. Submit repository creation with an explicitly selected exact profile and seed/import choice\n<size:16>[HTTPS]</size>"
+MagratheaGit.WebExperience --> MagratheaGit.IdentityandAccess <<Relationship-UmVsYXRpb25zaGlw>> : "2: 2. Authenticate and authorize repository creation and profile selection\n<size:16>[In-process application port initially]</size>"
+MagratheaGit.WebExperience --> MagratheaGit.NamespaceCatalog <<Relationship-UmVsYXRpb25zaGlw>> : "3: 3. Reserve stable repository identity and enter non-writable provisioning\n<size:16>[In-process application port initially]</size>"
+MagratheaGit.NamespaceCatalog --> MagratheaGit.RepositoryGovernance <<Relationship-UmVsYXRpb25zaGlw>> : "4: 4. Resolve the exact immutable profile and persist the initial binding revision/hash using expected revision semantics\n<size:16>[In-process application port initially]</size>"
+MagratheaGit.NamespaceCatalog --> MagratheaGit.GitRepositoryService <<Relationship-UmVsYXRpb25zaGlw>> : "5: 5. Provision hosted bare storage and stage the exact seed objects and candidate ref set without advertising writability\n<size:16>[In-process application port initially]</size>"
+MagratheaGit.GitRepositoryService --> MagratheaGit.DurableBareRepositoryStorage <<Relationship-UmVsYXRpb25zaGlw>> : "6: 6. Write staged hosted objects on bounded blocking resources\n<size:16>[JGit/filesystem access]</size>"
+MagratheaGit.NamespaceCatalog --> MagratheaGit.RepositoryGovernance <<Relationship-UmVsYXRpb25zaGlw>> : "7: 7. Evaluate the complete one-time initialization proposal against the pinned policy, exact IDs, actor facts, and current snapshot\n<size:16>[In-process application port initially]</size>"
+MagratheaGit.NamespaceCatalog --> MagratheaGit.GitRepositoryService <<Relationship-UmVsYXRpb25zaGlw>> : "8: 8. Apply only the accepted exact ref set atomically with expected old IDs and verify the resulting hosted refs\n<size:16>[In-process application port initially]</size>"
+MagratheaGit.GitRepositoryService --> MagratheaGit.DurableBareRepositoryStorage <<Relationship-UmVsYXRpb25zaGlw>> : "9: 9. Atomically publish and re-read the accepted hosted ref set\n<size:16>[JGit/filesystem access]</size>"
+MagratheaGit.NamespaceCatalog --> MagratheaGit.RepositoryGovernance <<Relationship-UmVsYXRpb25zaGlw>> : "10: 10. Record verified bootstrap outcome and activate the binding as a new authoritative revision; uncertainty remains non-writable for reconciliation\n<size:16>[In-process application port initially]</size>"
+
+@enduml
