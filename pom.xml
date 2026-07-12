@@ -46,6 +46,7 @@
     <cucumber.version>7.34.4</cucumber.version>
     <javaspec.version>1.0.0-RC4</javaspec.version>
     <jacoco.version>0.8.13</jacoco.version>
+    <dependency-check.version>12.2.2</dependency-check.version>
     <jgit.version>7.3.0.202506031305-r</jgit.version>
     <snakeyaml-engine.version>3.0.1</snakeyaml-engine.version>
     <sshd.version>2.16.0</sshd.version>
@@ -177,6 +178,45 @@
   </build>
 
   <profiles>
+    <profile>
+      <id>security</id>
+      <properties>
+        <dependency-check.data.directory>${maven.multiModuleProjectDirectory}/.cache/dependency-check</dependency-check.data.directory>
+        <dependency-check.report.directory>${maven.multiModuleProjectDirectory}/security/reports/dependency-check</dependency-check.report.directory>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.owasp</groupId>
+            <artifactId>dependency-check-maven</artifactId>
+            <version>${dependency-check.version}</version>
+            <inherited>false</inherited>
+            <configuration>
+              <dataDirectory>${dependency-check.data.directory}</dataDirectory>
+              <outputDirectory>${dependency-check.report.directory}</outputDirectory>
+              <formats>
+                <format>HTML</format>
+                <format>JSON</format>
+                <format>SARIF</format>
+              </formats>
+              <prettyPrint>true</prettyPrint>
+              <nvdApiKeyEnvironmentVariable>NVD_API_KEY</nvdApiKeyEnvironmentVariable>
+              <assemblyAnalyzerEnabled>false</assemblyAnalyzerEnabled>
+              <failOnError>true</failOnError>
+            </configuration>
+            <executions>
+              <execution>
+                <id>aggregate-dependency-security-report</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>aggregate</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
     <profile>
       <id>coverage</id>
       <modules>

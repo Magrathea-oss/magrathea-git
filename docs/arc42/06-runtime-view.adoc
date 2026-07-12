@@ -1,7 +1,7 @@
 = 6. Runtime View
 :toc:
 
-Status: *planned / Gherkin-informed with three implementation-informed flows*. `REQ-NS-001`, `REQ-GOV-004` immutable profile publication, and the `REQ-GOV-025` unsafe-YAML rejection flow are implemented-and-validated. Other Repository Governance runtime behavior remains planned.
+Status: *planned / Gherkin-informed with four implementation-informed flows*. `REQ-NS-001`, `REQ-GOV-004` immutable profile publication, `REQ-GOV-018` projection rebuild after restart, and the `REQ-GOV-025` unsafe-YAML rejection flow are implemented-and-validated. Other Repository Governance runtime behavior remains planned.
 
 == Nested Repository Creation and Listing (`REQ-NS-001`)
 
@@ -38,7 +38,19 @@ The validated Cucumber flow executes against a real temporary private local bare
 . The fixture creates binding revision 1 for a repository only after resolving the exact published version/hash. A second explicit version adds a commit without mutating the original source, manifest/hash, or binding.
 . Attempts to overwrite the published version or recreate/rebind revision 1 fail. Resolution still returns the original profile and binding, and the three-commit history remains preserved.
 
-Focused Cucumber validation passed 1 scenario/7 steps, and the full Maven `verify` reactor passed. This evidence implements local Git publication only for this slice. Governance Git has no hosted/catalog identity or tenant route. General compiler/evaluator/catalog behavior and projection rebuild after restart (`REQ-GOV-018`) remain absent.
+Focused Cucumber validation passed 1 scenario/7 steps, and the full Maven `verify` reactor passed. This evidence implements local Git publication only for this slice. Governance Git has no hosted/catalog identity or tenant route. General compiler/evaluator/catalog behavior remains absent.
+
+== Governance Projection Rebuild after Restart (`REQ-GOV-018`)
+
+The validated Cucumber flow restarts application-side infrastructure against the same temporary private bare Governance Git repository after deleting its disposable filesystem projections:
+
+. `RebuildGovernanceProjectionsUseCase` loads the complete authoritative profile and binding state through an authority-specific semantic port.
+. `LocalBareGovernanceGitStore` enumerates persisted immutable profile manifests and binding revisions from Governance Git.
+. The use case validates authority/schema/compiler compatibility, recomputes `SemanticPolicyHash`, and checks path identity, contiguous binding revisions, and profile-binding consistency.
+. `LocalFilesystemGovernanceProjectionStore` builds one deterministic complete generation and atomically replaces the prior projection generation on the dedicated `governance-projection` bounded scheduler.
+. Resolution after rebuild observes the same exact profile/hash/binding state; projections remain disposable and never become authority.
+
+Focused Cucumber validation passed 1 scenario/8 steps, and the full Maven `verify` reactor passed. Corrupt/tampered authority, unsupported compatibility, filesystem failure, concurrency, production backup/restore, and fail-closed quarantine behavior remain unvalidated.
 
 == SSH Clone or Fetch
 
@@ -78,6 +90,6 @@ Before writability, creation deliberately selects a profile family and exact ver
 
 == Scenario Coverage and Remaining Gaps
 
-The backlog specifies SSH authentication and key failure, strict command/path rejection, baseline protected-ref and stale push rejection, stale-tip and revoked-permission PR merge rejection, SQLite event-loop isolation, restart durability, and exhausted write-contention handling. Only the nested repository creation/listing, immutable profile publication, and unsafe-YAML rejection flows above have runtime validation. The dynamic diagrams remain representative planned architectural flows rather than a diagram per scenario; see xref:appendix-requirements.adoc[the requirements appendix] for the complete mapping.
+The backlog specifies SSH authentication and key failure, strict command/path rejection, baseline protected-ref and stale push rejection, stale-tip and revoked-permission PR merge rejection, SQLite event-loop isolation, restart durability, and exhausted write-contention handling. Only the nested repository creation/listing, immutable profile publication, governance projection rebuild, and unsafe-YAML rejection flows above have runtime validation. The dynamic diagrams remain representative planned architectural flows rather than a diagram per scenario; see xref:appendix-requirements.adoc[the requirements appendix] for the complete mapping.
 
-Repository provisioning recovery, group moves/redirects, generic scheduler saturation, cancellation, storage exhaustion, and quantified recovery/capacity behavior still lack agreed executable scenarios. Declarative governance, profile-specific bootstrap, same-family upgrade, conformance, fail-closed cache/store recovery, deterministic compilation/evaluation, configured bound enforcement, and representative Git Flow profile semantics have planned Gherkin coverage under `REQ-GOV-001..027`, but—apart from `REQ-GOV-004` immutable publication and `REQ-GOV-025` rejection—still lack runtime implementation and scenario validation. The `ProfileSelection` micro-slice is `PARTIAL_PURE_DOMAIN_SUPPORT` only. Fine-grained tagged decisions and measurable thresholds remain open. Status: *actionable*, owner: implementation/product workflow with `arc42` and `c4model` synchronization after evidence exists.
+Repository provisioning recovery, group moves/redirects, generic scheduler saturation, cancellation, storage exhaustion, and quantified recovery/capacity behavior still lack agreed executable scenarios. Declarative governance, profile-specific bootstrap, same-family upgrade, conformance, fail-closed cache/store recovery, deterministic compilation/evaluation, configured bound enforcement, and representative Git Flow profile semantics have planned Gherkin coverage under `REQ-GOV-001..027`, but—apart from `REQ-GOV-004` immutable publication, `REQ-GOV-018` projection rebuild, and `REQ-GOV-025` rejection—still lack runtime implementation and scenario validation. The `ProfileSelection` micro-slice is `PARTIAL_PURE_DOMAIN_SUPPORT` only. Fine-grained tagged decisions and measurable thresholds remain open. Status: *actionable*, owner: implementation/product workflow with `arc42` and `c4model` synchronization after evidence exists.

@@ -41,7 +41,10 @@ public final class PublishProfileVersionUseCase {
                 profile.family(),
                 profile.version(),
                 new SemanticPolicyHash(profile.normalizedSemanticFields()).value(),
-                profile.yaml());
+                profile.yaml(),
+                PublishedProfileVersion.CURRENT_STORAGE_SCHEMA,
+                PublishedProfileVersion.CURRENT_COMPILER_VERSION,
+                profile.normalizedSemanticFields());
         return publications.publish(command.authorizedPublisherId(), published);
     }
 }

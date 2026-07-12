@@ -30,6 +30,8 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.governance.repository.application.CreateInitialRepositoryProfileBindingPort;
+import works.magrathea.git.governance.repository.application.GovernanceAuthoritySnapshot;
+import works.magrathea.git.governance.repository.application.LoadGovernanceAuthorityForProjectionRebuildPort;
 import works.magrathea.git.governance.repository.application.PublishImmutableProfileVersionPort;
 import works.magrathea.git.governance.repository.application.PublishedProfileVersion;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
@@ -45,6 +47,7 @@ public final class LocalBareGovernanceGitStore implements
         ResolvePublishedProfileVersionPort,
         CreateInitialRepositoryProfileBindingPort,
         ResolveCurrentRepositoryProfileBindingPort,
+        LoadGovernanceAuthorityForProjectionRebuildPort,
         AutoCloseable {
 
     private static final String REF = "refs/heads/governance";
@@ -86,6 +89,37 @@ public final class LocalBareGovernanceGitStore implements
             try (Repository repository = openRepository()) {
                 String content = readRequired(repository, bindingRevisionPath(repositoryId, 1));
                 return decodeBinding(content);
+            }
+        });
+    }
+
+    @Override
+    public Mono<GovernanceAuthoritySnapshot> loadForProjectionRebuild() {
+        return blocking(() -> {
+            try (Repository repository = openRepository()) {
+                ObjectId head = repository.resolve(REF);
+                Map<String, StoredEntry> entries = readEntries(repository, head);
+                List<PublishedProfileVersion> profiles = new ArrayList<>();
+                List<RepositoryProfileBinding> bindings = new ArrayList<>();
+                for (String path : entries.keySet().stream().sorted().toList()) {
+                    if (path.startsWith("profiles/") && path.endsWith("/manifest")) {
+                        Map<String, String> manifest = decode(readRequired(repository, path));
+                        String family = manifest.get("family");
+                        String version = manifest.get("version");
+                        if (!path.equals(profileManifestPath(family, version))) {
+                            throw new IllegalStateException("Authoritative profile path identity mismatch");
+                        }
+                        profiles.add(loadProfile(repository, family, version));
+                    } else if (path.startsWith("bindings/") && path.endsWith("/manifest")) {
+                        RepositoryProfileBinding binding = decodeBinding(readRequired(repository, path));
+                        if (!path.equals(bindingRevisionPath(
+                                binding.repositoryId(), binding.revision()))) {
+                            throw new IllegalStateException("Authoritative binding path identity mismatch");
+                        }
+                        bindings.add(binding);
+                    }
+                }
+                return new GovernanceAuthoritySnapshot(profiles, bindings);
             }
         });
     }
@@ -218,8 +252,20 @@ public final class LocalBareGovernanceGitStore implements
         String source = readRequired(repository, profileSourcePath(family, version));
         Map<String, String> manifest = decode(readRequired(
                 repository, profileManifestPath(family, version)));
+        Map<String, String> normalizedFields = new HashMap<>();
+        manifest.forEach((key, value) -> {
+            if (key.startsWith("semanticField.")) {
+                normalizedFields.put(key.substring("semanticField.".length()), value);
+            }
+        });
         return new PublishedProfileVersion(
-                manifest.get("family"), manifest.get("version"), manifest.get("semanticHash"), source);
+                manifest.get("family"),
+                manifest.get("version"),
+                manifest.get("semanticHash"),
+                source,
+                manifest.get("storageSchema"),
+                manifest.get("compilerVersion"),
+                normalizedFields);
     }
 
     private boolean exists(Repository repository, String path) throws IOException {
@@ -281,11 +327,16 @@ public final class LocalBareGovernanceGitStore implements
     }
 
     private static String encodeProfile(PublishedProfileVersion profile, String publisher) {
-        return encode(Map.of(
-                "family", profile.family(),
-                "version", profile.version(),
-                "semanticHash", profile.semanticHash(),
-                "publisher", publisher));
+        Map<String, String> values = new HashMap<>();
+        values.put("family", profile.family());
+        values.put("version", profile.version());
+        values.put("semanticHash", profile.semanticHash());
+        values.put("publisher", publisher);
+        values.put("storageSchema", profile.storageSchema());
+        values.put("compilerVersion", profile.compilerVersion());
+        profile.normalizedSemanticFields().forEach(
+                (key, value) -> values.put("semanticField." + key, value));
+        return encode(values);
     }
 
     private static String encodeBinding(RepositoryProfileBinding binding) {

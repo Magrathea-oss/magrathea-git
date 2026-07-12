@@ -1,4 +1,8 @@
 **/target/
+.cache/
+security/reports/dependency-check/dependency-check-report.html
+security/reports/dependency-check/dependency-check-report.json
+security/reports/dependency-check/dependency-check-report.sarif
 .idea/
 .ide/
 .vscode/
