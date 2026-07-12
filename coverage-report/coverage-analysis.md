@@ -1,7 +1,7 @@
 # Coverage analysis
 
 Status: **implemented-and-validated**  
-Evidence date: 2026-07-12
+Evidence date: 2026-07-13
 
 ## Verification
 
@@ -11,7 +11,7 @@ Command:
 ./mvnw clean verify -Pcoverage -Dstyle.color=never
 ```
 
-Result: all 27 reactor projects succeeded in 9.302 s. JaCoCo 0.8.13 loaded execution data from:
+Result: all 27 reactor projects succeeded in 9.220 s. JaCoCo 0.8.13 loaded execution data from:
 
 - `namespace-catalog-domain/target/jacoco.exec` (javaspec)
 - `repository-governance-domain/target/jacoco.exec` (javaspec)
@@ -27,17 +27,17 @@ The XML and CSV counters agree. The HTML report is generated from the same aggre
 
 ## Aggregate result and delta
 
-The comparison baseline is the clean REQ-GOV-018 run recorded earlier on 2026-07-12.
+The comparison baseline is the clean REQ-GOV-026 run recorded on 2026-07-12.
 
 | Counter | Covered | Total | Coverage | Baseline | Delta |
 |---|---:|---:|---:|---:|---:|
-| Instructions | 4,070 | 4,418 | 92.1% | 91.6% (3,476/3,793) | +0.5 pp |
-| Branches | 214 | 293 | 73.0% | 71.3% (189/265) | +1.7 pp |
-| Lines | 822 | 906 | 90.7% | 90.2% (714/792) | +0.6 pp |
-| Methods | 182 | 188 | 96.8% | 96.2% (154/160) | +0.6 pp |
-| Classes | 39 | 43 | 90.7% | 87.5% (28/32) | +3.2 pp |
+| Instructions | 4,297 | 4,675 | 91.9% | 92.1% (4,070/4,418) | -0.2 pp |
+| Branches | 220 | 305 | 72.1% | 73.0% (214/293) | -0.9 pp |
+| Lines | 871 | 962 | 90.5% | 90.7% (822/906) | -0.2 pp |
+| Methods | 198 | 204 | 97.1% | 96.8% (182/188) | +0.3 pp |
+| Classes | 45 | 49 | 91.8% | 90.7% (39/43) | +1.1 pp |
 
-REQ-GOV-026 added 114 executable lines and covered 108 of them in the aggregate comparison. No severe aggregate regression was observed; every aggregate percentage increased.
+The bundled initial-catalog slice added 56 executable lines and covered 49 of them; all 16 added methods and all 6 added classes were exercised. Instruction, branch, and line percentages declined slightly because the loader's defensive failure paths were not exercised. This is not a severe aggregate regression.
 
 ## Module and package result
 
@@ -51,35 +51,30 @@ Each currently analyzable module contains one production package, so module and 
 | `namespace-catalog-reactive-infrastructure` | 47/47 (100.0%) | 4/4 (100.0%) | 1/1 |
 | `repository-governance-domain` | 94/98 (95.9%) | 11/14 (78.6%) | 12/12 |
 | `repository-governance-reactive-repository-application` | 24/25 (96.0%) | 1/2 (50.0%) | 4/4 |
-| `repository-governance-reactive-application` | 141/163 (86.5%) | 23/38 (60.5%) | 11/12 |
-| `repository-governance-reactive-infrastructure` | 484/536 (90.3%) | 173/233 (74.2%) | 4/4 |
+| `repository-governance-reactive-application` | 168/192 (87.5%) | 25/42 (59.5%) | 15/16 |
+| `repository-governance-reactive-infrastructure` | 506/563 (89.9%) | 177/241 (73.4%) | 6/6 |
 | `bootstrap-application` | 0/5 (0.0%) | n/a | 0/3 |
 
 Modules containing only `package-info` or interfaces have no executable JaCoCo counters and are still present in the aggregate report.
 
-## REQ-GOV-026 focused coverage
+## REQ-GOV-002/003 focused coverage
 
-The CompiledPolicy row combines the top-level class and its nine nested production classes.
-
-| Production class/slice | Instructions | Lines | Branches | Methods | Classes |
+| Production class | Instructions | Lines | Branches | Methods | Classes |
 |---|---:|---:|---:|---:|---:|
-| `CompiledPolicy` family | 426/444 (95.9%) | 76/78 (97.4%) | 11/14 (78.6%) | 24/24 (100.0%) | 10/10 |
-| `StrictPolicyYamlValidator` | 835/896 (93.2%) | 173/200 (86.5%) | 113/149 (75.8%) | 19/19 (100.0%) | 1/1 |
-| `CompiledPolicyPersistenceFields` conversion | 148/160 (92.5%) | 25/28 (89.3%) | 7/10 (70.0%) | 3/3 (100.0%) | 1/1 |
-| `PublishProfileVersionUseCase` | 86/103 (83.5%) | 16/19 (84.2%) | 3/6 (50.0%) | 4/4 (100.0%) | 1/1 |
-| `RebuildGovernanceProjectionsUseCase` | 185/220 (84.1%) | 44/51 (86.3%) | 12/20 (60.0%) | 5/5 (100.0%) | 1/1 |
+| `ViewInitialProfileCatalogUseCase` | 38/38 (100.0%) | 13/13 (100.0%) | n/a | 3/3 (100.0%) | 1/1 |
+| `ClasspathBundledPolicyProfileLoader` | 116/136 (85.3%) | 21/26 (80.8%) | 4/8 (50.0%) | 9/9 (100.0%) | 1/1 |
 
-Cross-module attribution is working: `CompiledPolicy` is exercised by both its domain javaspec and the acceptance JVM, while validator, persistence conversion, publication, and rebuild execution from `acceptance-tests` is attributed to their owning production modules. Compared with the REQ-GOV-018 baseline, rebuild moved from 41/48 to 44/51 covered lines without losing covered lines; its branch result remains 12/20.
+Cross-module attribution is working: the REQ-GOV-002/003 Cucumber runner executes both classes from `acceptance-tests`, and the aggregate report attributes them to their owning application and infrastructure modules. The use case is fully covered. Loader misses are its missing-resource, public-validation-failure, and descriptor-identity-mismatch defenses; these do not indicate a JaCoCo attachment or aggregation problem.
 
 ## Test-tool correlation
 
-- **Cucumber:** the acceptance Surefire JVM received the JaCoCo `argLine`; 12 scenarios (68 steps) passed across five requirement runners, including REQ-GOV-026 at 1 scenario/6 steps. `acceptance-tests/target/jacoco.exec` was generated and loaded by `report-aggregate`.
-- **javaspec:** `NamespacePathSpec`, `CompiledPolicySpec`, `ProfileSelectionSpec`, and `SemanticPolicyHashSpec` each passed 1/1. The two domain execution files were generated and loaded. `CompiledPolicySpec` correlates with the focused CompiledPolicy coverage above.
+- **Cucumber:** the acceptance Surefire JVM received the JaCoCo `argLine`; 14 scenarios (79 steps) passed across six requirement runners, including REQ-GOV-002/003 at 2 scenarios/11 steps. `acceptance-tests/target/jacoco.exec` was generated and loaded by `report-aggregate`.
+- **javaspec:** `NamespacePathSpec`, `CompiledPolicySpec`, `ProfileSelectionSpec`, and `SemanticPolicyHashSpec` each passed 1/1. The two domain execution files were generated and loaded, preserving domain coverage alongside the acceptance execution data.
 - No separate server or CLI JVM is launched by either current test path, so no uncovered forked-process agent path was observed.
 
 ## Coverage configuration assessment
 
-No coverage configuration issue was found. The aggregate report includes all newly introduced REQ-GOV-026 production classes and source directories, and all three expected execution-data files are loaded. No Maven or JaCoCo configuration was changed, and no coverage gate was added.
+No coverage configuration issue was found. The aggregate report includes the new REQ-GOV-002/003 application and infrastructure classes and their source directories, and all three expected execution-data files are loaded. No Maven or JaCoCo configuration was changed, and no coverage gate was added.
 
 ## Current gaps
 
@@ -96,11 +91,14 @@ Classes with missed branches:
 - `CompiledPolicy.ExactMatcher`: 3/4
 - `RepositoryProfileBinding`: 1/2
 - `PublishProfileVersionUseCase`: 3/6
+- `InitialProfileCatalogQuery`: 1/2
 - `PublicPolicyAuthoringService`: 1/2
 - `CompiledPolicyPersistenceFields`: 7/10
+- `InitialProfileCatalog.Entry`: 1/2
 - `RebuildGovernanceProjectionsUseCase`: 12/20
+- `ClasspathBundledPolicyProfileLoader`: 4/8
 - `LocalFilesystemGovernanceProjectionStore`: 13/24
 - `StrictPolicyYamlValidator`: 113/149
 - `LocalBareGovernanceGitStore`: 47/60
 
-The focused misses are primarily alternate validation, deny/error, malformed persisted-field, compatibility, and failure paths. Any behavior-level additions should be routed to readable Cucumber scenarios or focused pure-domain javaspec examples according to repository policy, not direct hand-written JUnit tests.
+The focused misses are primarily defensive loader failures; broader misses remain alternate validation, deny/error, malformed persisted-field, compatibility, and failure paths. Any behavior-level additions should be routed to readable Cucumber scenarios or focused pure-domain javaspec examples according to repository policy, not direct hand-written JUnit tests.

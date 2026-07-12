@@ -1,0 +1,12 @@
+# Initial classic catalog artifact using only the public exact branch rule schema.
+apiVersion: magrathea.repository-governance.policy/v1
+kind: RepositoryPolicy
+metadata:
+  name: Classic
+  family: magrathea:classic
+  version: 1.0.0
+policy:
+  rules:
+    - effect: allow
+      matcher:
+        branch: main

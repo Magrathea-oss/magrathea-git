@@ -12,7 +12,7 @@ Business Need: Bind repositories to immutable declarative governance profiles
     And binding revision "1" exposes version "1.0.0" and semantic hash "sha256:profile-a"
     And the repository remains non-writable until that binding's bootstrap completes
 
-  @REQ-GOV-002 @functional-requirement @not-implemented
+  @REQ-GOV-002 @functional-requirement @implemented-and-validated
   Scenario: Present the initial profile catalog in its accepted order without making a selection
     When "alice" views the profile catalog while creating a repository
     Then the catalog presents these profile families in order:
@@ -22,7 +22,7 @@ Business Need: Bind repositories to immutable declarative governance profiles
       | magrathea:classic                     |
     And no profile is selected merely because it appears first
 
-  @REQ-GOV-003 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-GOV-003 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Compile every bundled profile through the public declarative engine
     Given the bundled Git Flow, protected-main-via-PR, and classic YAML artifacts are installed
     When the platform validates and compiles the initial catalog

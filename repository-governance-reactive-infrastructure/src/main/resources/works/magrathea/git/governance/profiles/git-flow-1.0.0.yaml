@@ -1,0 +1,16 @@
+# Initial Git Flow catalog artifact. This bounded profile declares only exact branch rules;
+# broader Git Flow lifecycle enforcement remains outside the current public schema.
+apiVersion: magrathea.repository-governance.policy/v1
+kind: RepositoryPolicy
+metadata:
+  name: Git Flow
+  family: magrathea:git-flow
+  version: 1.0.0
+policy:
+  rules:
+    - effect: allow
+      matcher:
+        branch: main
+    - effect: allow
+      matcher:
+        branch: develop
