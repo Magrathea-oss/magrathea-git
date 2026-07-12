@@ -12,30 +12,30 @@ graph LR
     subgraph 4 ["Magrathea Git"]
       style 4 fill:#ffffff,stroke:#204d6f,color:#204d6f
 
-      subgraph 26 ["Browser Frontend"]
-        style 26 fill:#ffffff,stroke:#205723,color:#205723
+      subgraph 27 ["Browser Frontend"]
+        style 27 fill:#ffffff,stroke:#205723,color:#205723
 
-        27("<div style='font-weight: bold'>Application Shell and Routes</div><div style='font-size: 70%; margin-top: 0px'>[Component: React 19.2.7; React Router 7.18.1; TypeScript 6.0.2]</div><div style='font-size: 80%; margin-top:10px'>IMPLEMENTED AND<br />COMPONENT-TESTED SCAFFOLD:<br />original GitHub-familiar<br />navigation and route<br />boundaries preserve group and<br />repository context and expose<br />the Policy route without<br />claiming connected data or<br />implemented web behavior.</div>")
-        style 27 fill:#2e7d32,stroke:#205723,color:#ffffff
-        28("<div style='font-weight: bold'>Repository Policy UI</div><div style='font-size: 70%; margin-top: 0px'>[Component: React 19.2.7; accessible TypeScript components]</div><div style='font-size: 80%; margin-top:10px'>IMPLEMENTED AND<br />COMPONENT-TESTED SCAFFOLD:<br />renders the profile catalog,<br />exact identity summary,<br />preview panel, and honest<br />loading, unavailable, and<br />empty states. It does not<br />implement REQ-GOV-021 or any<br />other web Gherkin behavior.</div>")
+        28("<div style='font-weight: bold'>Application Shell and Routes</div><div style='font-size: 70%; margin-top: 0px'>[Component: React 19.2.7; React Router 7.18.1; TypeScript 6.0.2]</div><div style='font-size: 80%; margin-top:10px'>IMPLEMENTED AND<br />COMPONENT-TESTED SCAFFOLD:<br />original GitHub-familiar<br />navigation and route<br />boundaries preserve group and<br />repository context and expose<br />the Policy route without<br />claiming connected data or<br />implemented web behavior.</div>")
         style 28 fill:#2e7d32,stroke:#205723,color:#ffffff
-        29("<div style='font-weight: bold'>Repository Policy State and Contracts</div><div style='font-size: 70%; margin-top: 0px'>[Component: TypeScript 6.0.2 immutable contracts and pure functions]</div><div style='font-size: 80%; margin-top:10px'>IMPLEMENTED AND UNIT-TESTED<br />FRONTEND CORE: immutable view<br />contracts preserve exact<br />family/version/semantic-hash<br />identity, selection starts<br />unselected, exact catalog<br />matching is required, local<br />preview requests bind<br />nothing, and revision changes<br />mark preview state stale.</div>")
+        29("<div style='font-weight: bold'>Repository Policy UI</div><div style='font-size: 70%; margin-top: 0px'>[Component: React 19.2.7; accessible TypeScript components]</div><div style='font-size: 80%; margin-top:10px'>IMPLEMENTED AND<br />COMPONENT-TESTED SCAFFOLD:<br />renders the profile catalog,<br />exact identity summary,<br />preview panel, and honest<br />loading, unavailable, and<br />empty states. It does not<br />implement REQ-GOV-021 or any<br />other web Gherkin behavior.</div>")
         style 29 fill:#2e7d32,stroke:#205723,color:#ffffff
-        30("<div style='font-weight: bold'>Repository Policy Browser Ports</div><div style='font-size: 70%; margin-top: 0px'>[Component: TypeScript interfaces]</div><div style='font-size: 80%; margin-top:10px'>IMPLEMENTED INTERFACES ONLY:<br />injectable catalog, preview,<br />command, and history<br />boundaries permit browser<br />adapters without embedding<br />production data. No browser<br />adapter, HTTP client, API<br />contract, authentication, or<br />backend integration is<br />implemented.</div>")
-        style 30 fill:#2f6f9f,stroke:#204d6f,color:#ffffff
+        30("<div style='font-weight: bold'>Repository Policy State and Contracts</div><div style='font-size: 70%; margin-top: 0px'>[Component: TypeScript 6.0.2 immutable contracts and pure functions]</div><div style='font-size: 80%; margin-top:10px'>IMPLEMENTED AND UNIT-TESTED<br />FRONTEND CORE: immutable view<br />contracts preserve exact<br />family/version/semantic-hash<br />identity, selection starts<br />unselected, exact catalog<br />matching is required, local<br />preview requests bind<br />nothing, and revision changes<br />mark preview state stale.</div>")
+        style 30 fill:#2e7d32,stroke:#205723,color:#ffffff
+        31("<div style='font-weight: bold'>Repository Policy Browser Ports</div><div style='font-size: 70%; margin-top: 0px'>[Component: TypeScript interfaces]</div><div style='font-size: 80%; margin-top:10px'>IMPLEMENTED INTERFACES ONLY:<br />injectable catalog, preview,<br />command, and history<br />boundaries permit browser<br />adapters without embedding<br />production data. No browser<br />adapter, HTTP client, API<br />contract, authentication, or<br />backend integration is<br />implemented.</div>")
+        style 31 fill:#2f6f9f,stroke:#204d6f,color:#ffffff
       end
 
-      31("<div style='font-weight: bold'>Web Experience BFF</div><div style='font-size: 70%; margin-top: 0px'>[Container: Spring Boot 4 reactive web orchestration, Java 21 planned]</div><div style='font-size: 80%; margin-top:10px'>PLANNED EXTRACTABLE BACKEND<br />PRESENTATION CONTEXT: future<br />reactive web/API<br />orchestration for<br />repositories, trees, commits,<br />diffs, nested groups, SSH-key<br />management, pull requests,<br />and governance. It delegates<br />authorization to Identity and<br />Access. It does not serve the<br />independently built Browser<br />Frontend through Maven today,<br />and no API or authentication<br />path connects them.</div>")
-      style 31 fill:#438dd5,stroke:#2e6295,color:#ffffff
+      32("<div style='font-weight: bold'>Web Experience BFF</div><div style='font-size: 70%; margin-top: 0px'>[Container: Spring Boot 4 reactive web orchestration, Java 21 planned]</div><div style='font-size: 80%; margin-top:10px'>PLANNED EXTRACTABLE BACKEND<br />PRESENTATION CONTEXT: future<br />reactive web/API<br />orchestration for<br />repositories, trees, commits,<br />diffs, nested groups, SSH-key<br />management, pull requests,<br />and governance. It delegates<br />authorization to Identity and<br />Access. It does not serve the<br />independently built Browser<br />Frontend through Maven today,<br />and no API or authentication<br />path connects them.</div>")
+      style 32 fill:#438dd5,stroke:#2e6295,color:#ffffff
     end
 
-    1-. "<div>Navigates the independently<br />built application shell and<br />repository Policy scaffold;<br />no connected web behavior is<br />claimed</div><div style='font-size: 70%'>[Browser interaction in component tests]</div>" .->27
-    1-. "<div>PLANNED: submits future<br />connected browser requests<br />through the backend<br />presentation context</div><div style='font-size: 70%'>[HTTPS]</div>" .->31
-    2-. "<div>Navigates the independently<br />built administration shell<br />scaffold; no connected<br />administration behavior is<br />claimed</div><div style='font-size: 70%'>[Browser interaction in component tests]</div>" .->27
-    2-. "<div>PLANNED: administers<br />identities, SSH keys,<br />memberships, groups, and<br />repositories through future<br />backend APIs</div><div style='font-size: 70%'>[HTTPS]</div>" .->31
-    27-. "<div>Routes repository Policy<br />navigation while retaining<br />repository context</div><div style='font-size: 70%'></div>" .->28
-    28-. "<div>Uses immutable identity,<br />selection, preview, and<br />honest view-state contracts</div><div style='font-size: 70%'></div>" .->29
-    27-. "<div>Injects the optional catalog<br />boundary into the Policy<br />route; absence is rendered<br />honestly</div><div style='font-size: 70%'></div>" .->30
-    30-. "<div>PLANNED ONLY: a future<br />browser adapter would call<br />authenticated backend APIs;<br />no adapter, API, or<br />authentication path exists</div><div style='font-size: 70%'>[Protocol not selected]</div>" .->31
+    1-. "<div>Navigates the independently<br />built application shell and<br />repository Policy scaffold;<br />no connected web behavior is<br />claimed</div><div style='font-size: 70%'>[Browser interaction in component tests]</div>" .->28
+    1-. "<div>PLANNED: submits future<br />connected browser requests<br />through the backend<br />presentation context</div><div style='font-size: 70%'>[HTTPS]</div>" .->32
+    2-. "<div>Navigates the independently<br />built administration shell<br />scaffold; no connected<br />administration behavior is<br />claimed</div><div style='font-size: 70%'>[Browser interaction in component tests]</div>" .->28
+    2-. "<div>PLANNED: administers<br />identities, SSH keys,<br />memberships, groups, and<br />repositories through future<br />backend APIs</div><div style='font-size: 70%'>[HTTPS]</div>" .->32
+    28-. "<div>Routes repository Policy<br />navigation while retaining<br />repository context</div><div style='font-size: 70%'></div>" .->29
+    29-. "<div>Uses immutable identity,<br />selection, preview, and<br />honest view-state contracts</div><div style='font-size: 70%'></div>" .->30
+    28-. "<div>Injects the optional catalog<br />boundary into the Policy<br />route; absence is rendered<br />honestly</div><div style='font-size: 70%'></div>" .->31
+    31-. "<div>PLANNED ONLY: a future<br />browser adapter would call<br />authenticated backend APIs;<br />no adapter, API, or<br />authentication path exists</div><div style='font-size: 70%'>[Protocol not selected]</div>" .->32
 
   end

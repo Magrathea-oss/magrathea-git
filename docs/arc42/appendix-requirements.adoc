@@ -1,9 +1,9 @@
 = Appendix: Executable Requirements
 :toc:
 
-Status: *backlog-generated / partially implemented-and-validated*. This appendix reflects the 15 feature files under `src/test/resources/features` as of 2026-07-12. They contain 61 unique `@REQ-*` scenario definitions (94 concrete cases after expanding Scenario Outlines). `REQ-NS-001` and `REQ-GOV-025` are observed `implemented-and-validated`; the other 59 requirements remain `not-implemented`. `REQ-GOV-001` additionally has `PARTIAL_PURE_DOMAIN_SUPPORT` from `ProfileSelection`, and `REQ-GOV-026` has `PARTIAL_PURE_DOMAIN_SUPPORT` from `SemanticPolicyHash`; neither is Gherkin scenario completion. The independently tested Browser Frontend scaffold is component evidence only and does not change any declared or observed Gherkin status.
+Status: *backlog-generated / partially implemented-and-validated*. This appendix reflects the 15 feature files under `src/test/resources/features` as of 2026-07-12. They contain 61 unique `@REQ-*` scenario definitions (94 concrete cases after expanding Scenario Outlines). `REQ-NS-001`, `REQ-GOV-004`, and `REQ-GOV-025` are observed `implemented-and-validated`; the other 58 requirements remain `not-implemented`. `REQ-GOV-001` additionally has `PARTIAL_PURE_DOMAIN_SUPPORT` from `ProfileSelection`, and `REQ-GOV-026` has `PARTIAL_PURE_DOMAIN_SUPPORT` from `SemanticPolicyHash`; neither is Gherkin scenario completion. The independently tested Browser Frontend scaffold is component evidence only and does not change any declared or observed Gherkin status.
 
-The feature files are the single Gherkin source for Story BDD validation. Cucumber executes the focused `REQ-NS-001` scenario and all eight `REQ-GOV-025` outline examples through shared feature text and thin glue. Separate javaspecs validate pure-domain values related to `REQ-GOV-001` and `REQ-GOV-026`; both Gherkin requirements, `REQ-GOV-027`, and every governance story other than `REQ-GOV-025` remain not implemented.
+The feature files are the single Gherkin source for Story BDD validation. Cucumber executes the focused `REQ-NS-001` and `REQ-GOV-004` scenarios and all eight `REQ-GOV-025` outline examples through shared feature text and thin glue. Separate javaspecs validate pure-domain values related to `REQ-GOV-001` and `REQ-GOV-026`; both Gherkin requirements, `REQ-GOV-027`, and every governance story other than `REQ-GOV-004` and `REQ-GOV-025` remain not implemented.
 
 == Use-Case Overview
 
@@ -67,7 +67,8 @@ UC_GOV ..> UC_GOV_STORE : durable authority
 
 note bottom of UC_GOV
 Repository Governance is partial.
-REQ-GOV-025 rejection is validated;
+REQ-GOV-004 publication and
+REQ-GOV-025 rejection are validated;
 other REQ-GOV stories are not implemented.
 end note
 @enduml
@@ -95,11 +96,11 @@ end note
 |[[UC-DECLARATIVE-POLICY-ENGINE]]`UC-DECLARATIVE-POLICY-ENGINE` |Profile author / operator |Safe deterministic bounded YAML compilation and evaluation |3 |Non-functional; one also functional |xref:../../src/test/resources/features/declarative-policy-yaml-safety.feature[declarative-policy-yaml-safety.feature]
 |===
 
-The declared scenario validation mode is *Story BDD with Cucumber*. `UC-NAMESPACE-ORGANIZATION` is partial: `REQ-NS-001` has runnable glue and implementation evidence, while `REQ-NS-002` and `REQ-NS-003` remain not executable. `UC-DECLARATIVE-POLICY-ENGINE` is partial because `REQ-GOV-025` has runnable rejection-path evidence and `REQ-GOV-026` has a separately validated hash primitive; `REQ-GOV-026/027` remain not implemented at Gherkin level. The other five Repository Governance use cases remain planned and not implemented; `UC-REPOSITORY-GOVERNANCE` has only a separately validated pure-domain value.
+The declared scenario validation mode is *Story BDD with Cucumber*. `UC-NAMESPACE-ORGANIZATION` is partial: `REQ-NS-001` has runnable glue and implementation evidence, while `REQ-NS-002` and `REQ-NS-003` remain not executable. `UC-DECLARATIVE-POLICY-ENGINE` is partial because `REQ-GOV-025` has runnable rejection-path evidence and `REQ-GOV-026` has a separately validated hash primitive; `REQ-GOV-026/027` remain not implemented at Gherkin level. The other five Repository Governance use cases remain planned and not implemented; `UC-REPOSITORY-GOVERNANCE` is partial because `REQ-GOV-004` is implemented-and-validated while its other requirements remain not implemented.
 
 == Use-Case-to-Gherkin Mapping and Scenario Catalogue
 
-`F` means `@functional-requirement`; `NF` means `@non-functional-requirement`. All rows carry their enclosing `@UC-*` tag. `REQ-NS-001` and `REQ-GOV-025` are implemented-and-validated; all other rows remain not implemented. Scenario Outline example values are part of the linked feature source rather than duplicated here.
+`F` means `@functional-requirement`; `NF` means `@non-functional-requirement`. All rows carry their enclosing `@UC-*` tag. `REQ-NS-001`, `REQ-GOV-004`, and `REQ-GOV-025` are implemented-and-validated; all other rows remain not implemented. Scenario Outline example values are part of the linked feature source rather than duplicated here.
 
 [cols="2,2,1,5,3,2",options="header"]
 |===
@@ -150,7 +151,7 @@ The declared scenario validation mode is *Story BDD with Cucumber*. `UC-NAMESPAC
 |[[REQ-GOV-001]]`REQ-GOV-001` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F, NF |Select an exact profile before a repository becomes writable |— |`PARTIAL_PURE_DOMAIN_SUPPORT`: immutable `ProfileSelection` exactly retains family/version/semantic hash and passes javaspec; declared Gherkin status remains `not-implemented`; no scenario completion
 |[[REQ-GOV-002]]`REQ-GOV-002` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F |Present the initial profile catalog in its accepted order without making a selection |— |Planned; `not-implemented`; no validation
 |[[REQ-GOV-003]]`REQ-GOV-003` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F, NF |Compile every bundled profile through the public declarative engine |— |Planned; `not-implemented`; no validation
-|[[REQ-GOV-004]]`REQ-GOV-004` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F, NF |Publishing a new version cannot alter an existing published version |— |Planned; `not-implemented`; no validation
+|[[REQ-GOV-004]]`REQ-GOV-004` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F, NF |Publishing a new version cannot alter an existing published version |`@implemented-and-validated` |Implemented-and-validated: exact family/version valid YAML is normalized into closed rule fields and hashed with `SemanticPolicyHash`; a real private local bare Governance Git JGit adapter publishes immutable source/manifest/hash with ref CAS, creates binding revision 1, preserves history, and rejects overwrite/rebinding; focused Cucumber PASS (1 scenario/7 steps) and full `./mvnw verify` PASS
 |[[REQ-GOV-005]]`REQ-GOV-005` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F |Customizing a published profile creates a non-enforcing draft |— |Planned; `not-implemented`; no validation
 |[[REQ-GOV-006]]`REQ-GOV-006` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F, NF |Reject an in-place switch to another profile family in R1 |— |Planned; `not-implemented`; no validation
 |[[REQ-GOV-007]]`REQ-GOV-007` |xref:#UC-REPOSITORY-GOVERNANCE[UC-REPOSITORY-GOVERNANCE] |F, NF |Activate an explicit conformant upgrade within the lifetime family |— |Planned; `not-implemented`; no validation
@@ -195,13 +196,13 @@ The declared scenario validation mode is *Story BDD with Cucumber*. `UC-NAMESPAC
 |UC-WEB-NAVIGATION |3 |2 |1 |Backlog only; all `not-implemented`; `REQ-WEB-003` needs review
 |UC-METADATA-CQRS |3 |1 |3 |Backlog only; all `not-implemented`
 |UC-SQLITE-OPERATIONS |3 |1 |3 |Backlog only; all `not-implemented`
-|UC-REPOSITORY-GOVERNANCE |7 |7 |5 |All Gherkin `not-implemented`; `REQ-GOV-001` has partial pure-domain support only
+|UC-REPOSITORY-GOVERNANCE |7 |7 |5 |Partial: `REQ-GOV-004` implemented-and-validated; 6 not implemented; `REQ-GOV-001` has partial pure-domain support only
 |UC-REPOSITORY-POLICY-ENFORCEMENT |6 |6 |6 |Planned backlog; all `not-implemented`
 |UC-GIT-FLOW-PROFILE |4 |4 |4 |Planned backlog; all `not-implemented`; 3 need review
 |UC-GOVERNANCE-PERSISTENCE |3 |3 |3 |Planned backlog; all `not-implemented`
 |UC-REPOSITORY-POLICY-PANEL |4 |4 |3 |Planned backlog; all `not-implemented`
 |UC-DECLARATIVE-POLICY-ENGINE |3 |1 |3 |Partial: `REQ-GOV-025` implemented-and-validated; `REQ-GOV-026` has partial pure-domain support only; `REQ-GOV-026/027` Gherkin not implemented; `REQ-GOV-027` needs review
-|*Total* |*61* |*49* |*48* |*2 implemented-and-validated; 59 not implemented (26 of 27 governance requirements)*
+|*Total* |*61* |*49* |*48* |*3 implemented-and-validated; 58 not implemented (25 of 27 governance requirements)*
 |===
 
 Functional and non-functional counts overlap where a requirement carries both tags.
@@ -213,6 +214,7 @@ Functional and non-functional counts overlap where a requirement carries both ta
 Evidence reported for implemented slices:
 
 * focused Cucumber: PASS — `REQ-NS-001`, 1 scenario, 7 steps;
+* focused Cucumber: PASS — `REQ-GOV-004`, 1 scenario, 7 steps; explicit-version publication and initial binding use a real private local bare Governance Git repository, preserve immutable source/manifest/hash and history, and reject overwrite/rebinding;
 * focused Cucumber: PASS — `REQ-GOV-025`, 8 scenarios, 40 steps; all unsafe inputs are rejected before publication with stable sanitized `GOV-YAML-001..008` diagnostics and zero publication/active-binding port calls;
 * focused javaspec: PASS — immutable Java 21 `ProfileSelection` exposes the exact supplied family, version, and semantic hash;
 * focused javaspec: PASS 1/1 — JDK-only `SemanticPolicyHash` orders flat normalized fields lexically and SHA-256 hashes 4-byte big-endian length-delimited UTF-8 keys/values; full governance-domain javaspec PASS 2/2;
@@ -222,11 +224,11 @@ Evidence reported for implemented slices:
 * dataset provenance: episodes `0001-profile-selection-exact-value` and `0002-semantic-policy-hash-canonical-framing` independently promoted to `CURATED_SFT` (not product-behavior evidence);
 * operational follow-up: Xerial SQLite emits a Java native-access warning.
 
-This evidence does not implement or validate `REQ-NS-002`, `REQ-NS-003`, the dedicated CQRS/SQLite operational requirements, or governance behavior beyond the `REQ-GOV-025` rejection path. `ProfileSelection` is `PARTIAL_PURE_DOMAIN_SUPPORT` for `REQ-GOV-001`; it does not select before writability or bind a profile. `SemanticPolicyHash` is `PARTIAL_PURE_DOMAIN_SUPPORT` for `REQ-GOV-026`; it consumes already-normalized flat fields and does not establish YAML normalization/shorthand or compiler/evaluator decision/effect equivalence. The strict validator rejects the eight specified unsafe constructs, but no compilation/evaluation or accepted publication behavior is claimed. Local Governance Git adapter behavior remains absent. No production deployment or end-to-end Git/SSH/governance behavior is claimed.
+This evidence does not implement or validate `REQ-NS-002`, `REQ-NS-003`, the dedicated CQRS/SQLite operational requirements, or governance behavior beyond the `REQ-GOV-004` immutable publication/binding slice and `REQ-GOV-025` rejection path. `ProfileSelection` is `PARTIAL_PURE_DOMAIN_SUPPORT` for `REQ-GOV-001`; it does not select before writability or bind a profile. `SemanticPolicyHash` is `PARTIAL_PURE_DOMAIN_SUPPORT` for `REQ-GOV-026`; it consumes already-normalized flat fields and does not establish YAML normalization/shorthand or compiler/evaluator decision/effect equivalence. The strict validator rejects the eight specified unsafe constructs; its minimally extended valid path now extracts exact family/version and normalized closed rule fields for `REQ-GOV-004`, but no general compiler/evaluator behavior is claimed. Local Governance Git publication is implemented for this slice; Governance Git remains non-hosted/non-cataloged, while `REQ-GOV-018` rebuild-after-restart and general compiler/evaluator/catalog behavior remain absent. No production deployment or end-to-end Git/SSH/governance behavior is claimed.
 
 == Planned Repository Governance
 
-The six governance feature files make the accepted Repository Governance direction executable as a planned backlog: exact immutable profile binding; public-engine parity; typed bootstrap and protected-main enforcement; declarative Git Flow transitions; private Governance Git persistence and fail-closed integrity; one Policy panel; and deterministic bounded YAML processing. `REQ-GOV-025` is *implemented-and-validated* for unsafe-input rejection. The other 26 requirements remain *planned / `not-implemented` at Gherkin level*. The exact `ProfileSelection` value and isolated `SemanticPolicyHash` framing primitive provide additional javaspec-validated evidence only.
+The six governance feature files make the accepted Repository Governance direction executable as a planned backlog: exact immutable profile binding; public-engine parity; typed bootstrap and protected-main enforcement; declarative Git Flow transitions; private Governance Git persistence and fail-closed integrity; one Policy panel; and deterministic bounded YAML processing. `REQ-GOV-004` is *implemented-and-validated* for immutable explicit-version publication and stable initial binding, and `REQ-GOV-025` is *implemented-and-validated* for unsafe-input rejection. The other 25 requirements remain *planned / `not-implemented` at Gherkin level*. The exact `ProfileSelection` value and isolated `SemanticPolicyHash` framing primitive provide additional javaspec-validated evidence only.
 
 Git Flow is therefore no longer absent from the executable backlog: `REQ-GOV-010` and `REQ-GOV-014..017` specify representative bootstrap and lifecycle behavior. It is still not implemented. Fine-grained release/hotfix gates, topology, tags, deletion, overlap, and resource thresholds remain `needs-review` where tagged; baseline authorization, expected-object-ID, pull-request, and raw push requirements continue to apply rather than being duplicated.
 

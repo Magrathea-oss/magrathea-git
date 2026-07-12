@@ -20,14 +20,14 @@ graph LR
         style 9 fill:#2e7d32,stroke:#205723,color:#ffffff
       end
 
-      32[("<div style='font-weight: bold'>SQLite Metadata Database</div><div style='font-size: 70%; margin-top: 0px'>[Container: SQLite via synchronous Xerial JDBC; production durability and WAL planned]</div><div style='font-size: 80%; margin-top:10px'>PARTIAL /<br />IMPLEMENTATION-INFORMED FOR<br />REQ-NS-001: one SQLite<br />database stores<br />namespace_group and<br />catalog_repository rows used<br />by the implemented Namespace<br />Catalog command/query adapter<br />with immediate consistency.<br />Durable production storage,<br />WAL configuration, and<br />schemas for identities,<br />permissions, pull requests,<br />reviews, durable<br />intents/outbox, and<br />security/policy-decision<br />audit remain planned or not<br />implemented. It is not<br />authoritative for policy<br />profiles or bindings. This is<br />pragmatic command/query<br />separation, not event<br />sourcing, messaging, a<br />generic bus, or separate<br />command/query stores; Git<br />objects and refs remain<br />outside this database.</div>")]
-      style 32 fill:#2f6f9f,stroke:#204d6f,color:#ffffff
+      33[("<div style='font-weight: bold'>SQLite Metadata Database</div><div style='font-size: 70%; margin-top: 0px'>[Container: SQLite via synchronous Xerial JDBC; production durability and WAL planned]</div><div style='font-size: 80%; margin-top:10px'>PARTIAL /<br />IMPLEMENTATION-INFORMED FOR<br />REQ-NS-001: one SQLite<br />database stores<br />namespace_group and<br />catalog_repository rows used<br />by the implemented Namespace<br />Catalog command/query adapter<br />with immediate consistency.<br />Durable production storage,<br />WAL configuration, and<br />schemas for identities,<br />permissions, pull requests,<br />reviews, durable<br />intents/outbox, and<br />security/policy-decision<br />audit remain planned or not<br />implemented. It is not<br />authoritative for policy<br />profiles or bindings. This is<br />pragmatic command/query<br />separation, not event<br />sourcing, messaging, a<br />generic bus, or separate<br />command/query stores; Git<br />objects and refs remain<br />outside this database.</div>")]
+      style 33 fill:#2f6f9f,stroke:#204d6f,color:#ffffff
     end
 
     7-. "<div>Creates hierarchy groups and<br />repository catalog rows<br />through the command port</div><div style='font-size: 70%'>[Reactor Mono]</div>" .->8
     7-. "<div>Lists repositories in a group<br />through the query port</div><div style='font-size: 70%'>[Reactor Flux]</div>" .->9
     10-. "<div>Implements group and<br />repository writes</div><div style='font-size: 70%'></div>" .->8
     10-. "<div>Implements group repository<br />reads</div><div style='font-size: 70%'></div>" .->9
-    10-. "<div>Creates namespace/catalog<br />tables and executes<br />command/query JDBC statements<br />with immediate consistency</div><div style='font-size: 70%'>[Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler]</div>" .->32
+    10-. "<div>Creates namespace/catalog<br />tables and executes<br />command/query JDBC statements<br />with immediate consistency</div><div style='font-size: 70%'>[Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler]</div>" .->33
 
   end

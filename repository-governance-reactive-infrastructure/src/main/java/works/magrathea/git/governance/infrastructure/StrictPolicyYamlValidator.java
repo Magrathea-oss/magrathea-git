@@ -1,7 +1,9 @@
 package works.magrathea.git.governance.infrastructure;
 
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import org.snakeyaml.engine.v2.api.LoadSettings;
 import org.snakeyaml.engine.v2.api.lowlevel.Compose;
 import org.snakeyaml.engine.v2.api.lowlevel.Parse;
@@ -20,6 +22,7 @@ import org.snakeyaml.engine.v2.nodes.SequenceNode;
 import org.snakeyaml.engine.v2.nodes.Tag;
 import org.snakeyaml.engine.v2.schema.JsonSchema;
 import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.governance.application.PolicyRejectionReason;
 import works.magrathea.git.governance.application.PolicyYamlValidation;
@@ -30,7 +33,7 @@ import works.magrathea.git.governance.application.ValidatedPolicyProfile;
 public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
 
     private static final Set<String> ROOT_FIELDS = Set.of("apiVersion", "kind", "metadata", "policy");
-    private static final Set<String> METADATA_FIELDS = Set.of("name");
+    private static final Set<String> METADATA_FIELDS = Set.of("name", "family", "version");
     private static final Set<String> POLICY_FIELDS = Set.of("rules");
     private static final Set<String> RULE_FIELDS = Set.of("effect", "matcher");
     private static final Set<String> MATCHER_FIELDS = Set.of("branch", "path");
@@ -42,6 +45,9 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
     private static final Set<String> STANDARD_TAGS = Set.of(
             Tag.MAP.getValue(), Tag.SEQ.getValue(), Tag.STR.getValue(), Tag.INT.getValue(),
             Tag.FLOAT.getValue(), Tag.BOOL.getValue(), Tag.NULL.getValue());
+
+    private static final Scheduler YAML_SCHEDULER =
+            Schedulers.newBoundedElastic(2, 64, "governance-yaml");
 
     private final LoadSettings settings = LoadSettings.builder()
             .setLabel("policy candidate")
@@ -55,7 +61,7 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
 
     @Override
     public Mono<PolicyYamlValidation> validate(String yaml) {
-        return Mono.fromCallable(() -> validateSynchronously(yaml)).subscribeOn(Schedulers.boundedElastic());
+        return Mono.fromCallable(() -> validateSynchronously(yaml)).subscribeOn(YAML_SCHEDULER);
     }
 
     private PolicyYamlValidation validateSynchronously(String yaml) {
@@ -76,7 +82,10 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
             if (schemaRejection != null) {
                 return rejected(schemaRejection);
             }
-            return new PolicyYamlValidation.Passed(new ValidatedPolicyProfile(yaml));
+            ValidatedPolicyProfile profile = normalize(yaml, (MappingNode) root);
+            return profile == null
+                    ? rejected(PolicyRejectionReason.SCHEMA_SHAPE)
+                    : new PolicyYamlValidation.Passed(profile);
         } catch (DuplicateKeyException duplicate) {
             return rejected(PolicyRejectionReason.DUPLICATE_KEY);
         } catch (RuntimeException malformed) {
@@ -204,6 +213,67 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                     : inspectMapping(tuple.getValueNode(), MATCHER_FIELDS, true);
             if (result != null) {
                 return result;
+            }
+        }
+        return null;
+    }
+
+    private ValidatedPolicyProfile normalize(String yaml, MappingNode root) {
+        String apiVersion = scalar(root, "apiVersion");
+        String kind = scalar(root, "kind");
+        MappingNode metadata = mapping(root, "metadata");
+        MappingNode policy = mapping(root, "policy");
+        if (apiVersion == null || kind == null || metadata == null || policy == null) {
+            return null;
+        }
+        String family = scalar(metadata, "family");
+        String version = scalar(metadata, "version");
+        Node rulesNode = value(policy, "rules");
+        if (family == null || family.isBlank() || version == null || version.isBlank()
+                || !(rulesNode instanceof SequenceNode rules)) {
+            return null;
+        }
+        Map<String, String> fields = new TreeMap<>();
+        fields.put("profile.family", family);
+        fields.put("schema.apiVersion", apiVersion);
+        fields.put("schema.kind", kind);
+        for (int index = 0; index < rules.getValue().size(); index++) {
+            if (!(rules.getValue().get(index) instanceof MappingNode rule)) {
+                return null;
+            }
+            String prefix = "rules.%04d.".formatted(index);
+            String effect = scalar(rule, "effect");
+            MappingNode matcher = mapping(rule, "matcher");
+            if (effect == null || matcher == null) {
+                return null;
+            }
+            fields.put(prefix + "effect", effect);
+            String branch = scalar(matcher, "branch");
+            String path = scalar(matcher, "path");
+            if (branch != null) {
+                fields.put(prefix + "matcher.branch", branch);
+            }
+            if (path != null) {
+                fields.put(prefix + "matcher.path", path);
+            }
+        }
+        return new ValidatedPolicyProfile(yaml, family, version, fields);
+    }
+
+    private MappingNode mapping(MappingNode parent, String field) {
+        Node node = value(parent, field);
+        return node instanceof MappingNode mapping ? mapping : null;
+    }
+
+    private String scalar(MappingNode parent, String field) {
+        Node node = value(parent, field);
+        return node instanceof ScalarNode scalar ? scalar.getValue() : null;
+    }
+
+    private Node value(MappingNode parent, String field) {
+        for (NodeTuple tuple : parent.getValue()) {
+            if (((ScalarNode) tuple.getKeyNode()).getValue().equals(field)) {
+                return tuple.getValueNode();
             }
         }
         return null;

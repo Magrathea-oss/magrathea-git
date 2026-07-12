@@ -1,7 +1,7 @@
 = 6. Runtime View
 :toc:
 
-Status: *planned / Gherkin-informed with two implementation-informed flows*. `REQ-NS-001` and the `REQ-GOV-025` unsafe-YAML rejection flow are implemented-and-validated. Other Repository Governance runtime behavior remains planned.
+Status: *planned / Gherkin-informed with three implementation-informed flows*. `REQ-NS-001`, `REQ-GOV-004` immutable profile publication, and the `REQ-GOV-025` unsafe-YAML rejection flow are implemented-and-validated. Other Repository Governance runtime behavior remains planned.
 
 == Nested Repository Creation and Listing (`REQ-NS-001`)
 
@@ -26,6 +26,19 @@ The validated Cucumber flow executes all eight unsafe-input examples:
 . Acceptance spies verify that `ProfileVersionPublicationPort` and `ActiveProfileBindingPort` each receive zero calls on every rejection.
 
 Focused Cucumber validation passed 8 scenarios/40 steps, and the full Maven `verify` reactor passed. This flow ends in rejection: it supplies no evidence for accepted publication, compilation/evaluation, activation, persistence, `REQ-GOV-026`, or `REQ-GOV-027`.
+
+== Immutable Profile Publication (`REQ-GOV-004`)
+
+The validated Cucumber flow executes against a real temporary private local bare Git repository:
+
+. `PublishProfileVersionUseCase` receives the authorized publisher, explicit profile family/version, and candidate YAML.
+. `StrictPolicyYamlValidator` runs blocking SnakeYAML work on the dedicated `governance-yaml` bounded scheduler, requires exact family/version-bearing valid YAML, and produces normalized closed rule fields.
+. The use case rejects an identity mismatch, computes the semantic hash with the existing `SemanticPolicyHash`, and delegates an immutable publication record through the task-named port.
+. `LocalBareGovernanceGitStore` runs JGit/filesystem work on the separate dedicated `governance-git` bounded scheduler, creates/opens the private bare repository, writes profile source and manifest/hash, and advances `refs/heads/governance` with expected-old-object CAS.
+. The fixture creates binding revision 1 for a repository only after resolving the exact published version/hash. A second explicit version adds a commit without mutating the original source, manifest/hash, or binding.
+. Attempts to overwrite the published version or recreate/rebind revision 1 fail. Resolution still returns the original profile and binding, and the three-commit history remains preserved.
+
+Focused Cucumber validation passed 1 scenario/7 steps, and the full Maven `verify` reactor passed. This evidence implements local Git publication only for this slice. Governance Git has no hosted/catalog identity or tenant route. General compiler/evaluator/catalog behavior and projection rebuild after restart (`REQ-GOV-018`) remain absent.
 
 == SSH Clone or Fetch
 
@@ -65,6 +78,6 @@ Before writability, creation deliberately selects a profile family and exact ver
 
 == Scenario Coverage and Remaining Gaps
 
-The backlog specifies SSH authentication and key failure, strict command/path rejection, baseline protected-ref and stale push rejection, stale-tip and revoked-permission PR merge rejection, SQLite event-loop isolation, restart durability, and exhausted write-contention handling. Only the nested repository creation/listing and unsafe-YAML rejection flows above have runtime validation. The dynamic diagrams remain representative planned architectural flows rather than a diagram per scenario; see xref:appendix-requirements.adoc[the requirements appendix] for the complete mapping.
+The backlog specifies SSH authentication and key failure, strict command/path rejection, baseline protected-ref and stale push rejection, stale-tip and revoked-permission PR merge rejection, SQLite event-loop isolation, restart durability, and exhausted write-contention handling. Only the nested repository creation/listing, immutable profile publication, and unsafe-YAML rejection flows above have runtime validation. The dynamic diagrams remain representative planned architectural flows rather than a diagram per scenario; see xref:appendix-requirements.adoc[the requirements appendix] for the complete mapping.
 
-Repository provisioning recovery, group moves/redirects, generic scheduler saturation, cancellation, storage exhaustion, and quantified recovery/capacity behavior still lack agreed executable scenarios. Declarative governance, profile-specific bootstrap, same-family upgrade, conformance, fail-closed cache/store recovery, deterministic compilation/evaluation, configured bound enforcement, and representative Git Flow profile semantics have planned Gherkin coverage under `REQ-GOV-001..027`, but—apart from `REQ-GOV-025` rejection—still lack runtime implementation and scenario validation. The `ProfileSelection` micro-slice is `PARTIAL_PURE_DOMAIN_SUPPORT` only. Fine-grained tagged decisions and measurable thresholds remain open. Status: *actionable*, owner: implementation/product workflow with `arc42` and `c4model` synchronization after evidence exists.
+Repository provisioning recovery, group moves/redirects, generic scheduler saturation, cancellation, storage exhaustion, and quantified recovery/capacity behavior still lack agreed executable scenarios. Declarative governance, profile-specific bootstrap, same-family upgrade, conformance, fail-closed cache/store recovery, deterministic compilation/evaluation, configured bound enforcement, and representative Git Flow profile semantics have planned Gherkin coverage under `REQ-GOV-001..027`, but—apart from `REQ-GOV-004` immutable publication and `REQ-GOV-025` rejection—still lack runtime implementation and scenario validation. The `ProfileSelection` micro-slice is `PARTIAL_PURE_DOMAIN_SUPPORT` only. Fine-grained tagged decisions and measurable thresholds remain open. Status: *actionable*, owner: implementation/product workflow with `arc42` and `c4model` synchronization after evidence exists.
