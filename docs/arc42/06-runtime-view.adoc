@@ -1,7 +1,7 @@
 = 6. Runtime View
 :toc:
 
-Status: *planned / Gherkin-informed with one implementation-informed flow*. `REQ-NS-001` is implemented-and-validated. Repository Governance has one implemented pure-domain value but no runtime implementation or Gherkin validation.
+Status: *planned / Gherkin-informed with two implementation-informed flows*. `REQ-NS-001` and the `REQ-GOV-025` unsafe-YAML rejection flow are implemented-and-validated. Other Repository Governance runtime behavior remains planned.
 
 == Nested Repository Creation and Listing (`REQ-NS-001`)
 
@@ -14,6 +14,18 @@ The validated Cucumber flow executes these steps against a real temporary SQLite
 . The fixture disposes the scheduler and deletes the temporary database.
 
 Authorization is represented by the scenario's authorized-collaborator application operation; inherited permission evaluation is not part of this slice and remains unimplemented under `REQ-NS-002`. Git bare-repository provisioning is also outside this runtime flow.
+
+== Unsafe Policy YAML Rejection (`REQ-GOV-025`)
+
+The validated Cucumber flow executes all eight unsafe-input examples:
+
+. `PublicPolicyAuthoringService` receives a publication command and delegates YAML validation before any publication or active-binding operation.
+. Blocking `StrictPolicyYamlValidator` work runs on Reactor's bounded-elastic scheduler and uses strict SnakeYAML Engine 3.0.1 parsing plus closed validation.
+. Duplicate keys, unknown fields, YAML references, custom tags, multiple documents, executable constructs, external access, and unbounded matchers are rejected.
+. The caller receives one stable sanitized diagnostic from `GOV-YAML-001` through `GOV-YAML-008`, without leaking parser internals or attacker-controlled content.
+. Acceptance spies verify that `ProfileVersionPublicationPort` and `ActiveProfileBindingPort` each receive zero calls on every rejection.
+
+Focused Cucumber validation passed 8 scenarios/40 steps, and the full Maven `verify` reactor passed. This flow ends in rejection: it supplies no evidence for accepted publication, compilation/evaluation, activation, persistence, `REQ-GOV-026`, or `REQ-GOV-027`.
 
 == SSH Clone or Fetch
 
@@ -53,6 +65,6 @@ Before writability, creation deliberately selects a profile family and exact ver
 
 == Scenario Coverage and Remaining Gaps
 
-The backlog specifies SSH authentication and key failure, strict command/path rejection, baseline protected-ref and stale push rejection, stale-tip and revoked-permission PR merge rejection, SQLite event-loop isolation, restart durability, and exhausted write-contention handling. Only the nested repository creation/listing flow above has runtime validation. The dynamic diagrams remain representative planned architectural flows rather than a diagram per scenario; see xref:appendix-requirements.adoc[the requirements appendix] for the complete mapping.
+The backlog specifies SSH authentication and key failure, strict command/path rejection, baseline protected-ref and stale push rejection, stale-tip and revoked-permission PR merge rejection, SQLite event-loop isolation, restart durability, and exhausted write-contention handling. Only the nested repository creation/listing and unsafe-YAML rejection flows above have runtime validation. The dynamic diagrams remain representative planned architectural flows rather than a diagram per scenario; see xref:appendix-requirements.adoc[the requirements appendix] for the complete mapping.
 
-Repository provisioning recovery, group moves/redirects, generic scheduler saturation, cancellation, storage exhaustion, and quantified recovery/capacity behavior still lack agreed executable scenarios. Declarative governance, profile-specific bootstrap, same-family upgrade, conformance, fail-closed cache/store recovery, and representative Git Flow profile semantics have planned Gherkin coverage under `REQ-GOV-001..027`, but still lack runtime implementation and scenario validation. The `ProfileSelection` micro-slice is `PARTIAL_PURE_DOMAIN_SUPPORT` only. Fine-grained tagged decisions and measurable thresholds remain open. Status: *actionable*, owner: implementation/product workflow with `arc42` and `c4model` synchronization after evidence exists.
+Repository provisioning recovery, group moves/redirects, generic scheduler saturation, cancellation, storage exhaustion, and quantified recovery/capacity behavior still lack agreed executable scenarios. Declarative governance, profile-specific bootstrap, same-family upgrade, conformance, fail-closed cache/store recovery, deterministic compilation/evaluation, configured bound enforcement, and representative Git Flow profile semantics have planned Gherkin coverage under `REQ-GOV-001..027`, but—apart from `REQ-GOV-025` rejection—still lack runtime implementation and scenario validation. The `ProfileSelection` micro-slice is `PARTIAL_PURE_DOMAIN_SUPPORT` only. Fine-grained tagged decisions and measurable thresholds remain open. Status: *actionable*, owner: implementation/product workflow with `arc42` and `c4model` synchronization after evidence exists.

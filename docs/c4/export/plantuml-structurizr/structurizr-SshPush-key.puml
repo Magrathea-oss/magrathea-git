@@ -45,19 +45,6 @@ hide stereotype
     Shadowing: 0;
     MaximumWidth: 200;
   }
-  // Element,Container,Partial Pure Domain Support
-  .Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbCBQdXJlIERvbWFpbiBTdXBwb3J0 {
-    BackgroundColor: #7b5e00;
-    LineColor: #564100;
-    LineStyle: 0;
-    LineThickness: 2;
-    RoundCorner: 20;
-    FontColor: #ffffff;
-    FontSize: 24;
-    HorizontalAlignment: center;
-    Shadowing: 0;
-    MaximumWidth: 200;
-  }
   // Element,Container,Planned
   .Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA== {
     BackgroundColor: #438dd5;
@@ -129,8 +116,6 @@ database "==Container, Database, Partial" <<Element-RWxlbWVudCxDb250YWluZXIsRGF0
 database "==Container, Database, Planned" <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGxhbm5lZA==>>
 
 rectangle "==Container, Partial" <<Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbA==>>
-
-rectangle "==Container, Partial Pure Domain Support" <<Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbCBQdXJlIERvbWFpbiBTdXBwb3J0>>
 
 rectangle "==Container, Planned" <<Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA==>>
 

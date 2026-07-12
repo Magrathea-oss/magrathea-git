@@ -1,9 +1,9 @@
-@UC-DECLARATIVE-POLICY-ENGINE @not-implemented
+@UC-DECLARATIVE-POLICY-ENGINE
 Business Need: Compile untrusted policy YAML safely and deterministically
   Policy authoring must not introduce executable code, ambiguous parsing, unbounded work, or environment-dependent decisions.
   Rejection is an operational and security outcome, not a reason to weaken an active repository policy.
 
-  @REQ-GOV-025 @non-functional-requirement
+  @REQ-GOV-025 @non-functional-requirement @implemented-and-validated
   Scenario Outline: Reject unsafe or ambiguous YAML before publication
     Given an authorized author submits a profile containing <unsafe construct>
     When the public policy engine parses and validates the YAML
@@ -21,7 +21,7 @@ Business Need: Compile untrusted policy YAML safely and deterministically
       | filesystem or network access             |
       | an unsupported unbounded matcher         |
 
-  @REQ-GOV-026 @non-functional-requirement
+  @REQ-GOV-026 @non-functional-requirement @not-implemented
   Scenario: Equivalent policy semantics compile to the same decision snapshot
     Given two accepted YAML documents differ only in semantically irrelevant ordering and supported shorthand
     When the same public engine normalizes, compiles, and hashes both documents with the same schema and compiler version
@@ -29,7 +29,7 @@ Business Need: Compile untrusted policy YAML safely and deterministically
     And the same complete input facts produce the same decision, diagnostics, and effect plan
     And source map order, wall clock, environment, filesystem, and network do not change the result
 
-  @REQ-GOV-027 @functional-requirement @non-functional-requirement @needs-review
+  @REQ-GOV-027 @functional-requirement @non-functional-requirement @needs-review @not-implemented
   Scenario Outline: Exceeding a configured policy-engine bound fails closed
     Given a profile or evaluation exceeds the configured <resource bound>
     When the public engine attempts to compile or evaluate it

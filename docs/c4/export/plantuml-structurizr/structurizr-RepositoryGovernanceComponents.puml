@@ -1,5 +1,5 @@
 @startuml
-title <size:24>C3 Repository Governance: Partial Pure-Domain Support and Planned Design</size>\n<size:24>PARTIAL_PURE_DOMAIN_SUPPORT for REQ-GOV-001 only. The immutable ProfileSelection Java 21 record preserves exact family, version, and semanticHash and is javaspec-validated. Four Maven modules, bootstrap/coverage integration, bin/javaspec, SnakeYAML Engine 3.0.1, and JGit wiring exist, and the full 26-project Maven test reactor passes; these scaffolding facts do not implement the @not-implemented Gherkin behavior. YAML parser safety, semantic repository ports, application orchestration, compiled projections, and the Local Governance Git adapter are absent. The remaining elements show the accepted planned design.</size>
+title <size:24>C3 Repository Governance: REQ-GOV-025 Unsafe-YAML Rejection Slice</size>\n<size:24>IMPLEMENTED AND VALIDATED for the REQ-GOV-025 rejection path only. PublicPolicyAuthoringService delegates first to StrictPolicyYamlValidator; blocking SnakeYAML Engine 3.0.1 parsing runs on boundedElastic and returns stable sanitized GOV-YAML-001 through GOV-YAML-008 diagnostics for the eight specified unsafe construct classes. Rejection produces zero ProfileVersionPublicationPort and ActiveProfileBindingPort calls. Focused Cucumber evidence is 8 scenarios/40 steps passing and full Maven verify passes. Compilation/evaluation and accepted publication/binding are not claimed. REQ-GOV-026/027, every other governance story, projections, broader semantic persistence, and the Local Governance Git adapter remain not implemented.</size>
 
 set separator none
 left to right direction
@@ -11,6 +11,32 @@ hide stereotype
   root {
     BackgroundColor: #ffffff;
     FontColor: #444444;
+  }
+  // Element,Component,Implemented Slice
+  .Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U= {
+    BackgroundColor: #2e7d32;
+    LineColor: #205723;
+    LineStyle: 0;
+    LineThickness: 2;
+    RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Component,Partial
+  .Element-RWxlbWVudCxDb21wb25lbnQsUGFydGlhbA== {
+    BackgroundColor: #2f6f9f;
+    LineColor: #204d6f;
+    LineStyle: 0;
+    LineThickness: 2;
+    RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
   }
   // Element,Component,Partial Pure Domain Support
   .Element-RWxlbWVudCxDb21wb25lbnQsUGFydGlhbCBQdXJlIERvbWFpbiBTdXBwb3J0 {
@@ -85,7 +111,7 @@ hide stereotype
   // Repository Governance
   .Boundary-UmVwb3NpdG9yeSBHb3Zlcm5hbmNl {
     BackgroundColor: #ffffff;
-    LineColor: #564100;
+    LineColor: #204d6f;
     LineStyle: 0;
     LineThickness: 2;
     FontColor: #438dd5;
@@ -96,13 +122,16 @@ hide stereotype
 </style>
 
 rectangle "Magrathea Git\n<size:16>[Software System]</size>" <<Boundary-TWFncmF0aGVhIEdpdA==>> {
-  rectangle "Repository Governance\n<size:16>[Container: Java 21; scaffolded Maven modules; SnakeYAML Engine 3.0.1 and JGit dependencies wired]</size>" <<Boundary-UmVwb3NpdG9yeSBHb3Zlcm5hbmNl>> {
-    rectangle "==Profile Selection\n<size:16>[Component: Java 21 record]</size>\n\nIMPLEMENTED AND JAVASPEC-VALIDATED PURE-DOMAIN VALUE ONLY: immutable Java 21 record preserving the exact profile family, version, and semantic hash supplied at repository creation. This is PARTIAL_PURE_DOMAIN_SUPPORT for REQ-GOV-001, not implemented repository creation or Gherkin behavior." <<Element-RWxlbWVudCxDb21wb25lbnQsUGFydGlhbCBQdXJlIERvbWFpbiBTdXBwb3J0>> as MagratheaGit.RepositoryGovernance.ProfileSelection
-    rectangle "==Repository Governance Application Service\n<size:16>[Component: Java 21; Reactor dependency wired]</size>\n\nABSENT BEYOND MODULE/PACKAGE SCAFFOLD: planned task-specific commands and authorization-filtered queries for profile publication, exact binding, preview, conformance, one-time bootstrap, and evaluation. REQ-GOV-001 Gherkin remains @not-implemented." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.RepositoryGovernanceApplicationService
-    rectangle "==Policy Compiler and Evaluator\n<size:16>[Component: Pure Java 21 domain component planned; SnakeYAML Engine 3.0.1 wired only]</size>\n\nABSENT: no YAML parser safety, validation, normalization, compilation, hashing, or deterministic evaluator is implemented. SnakeYAML Engine 3.0.1 is dependency wiring only. The planned component fails closed for missing, stale, corrupt, ambiguous, or unsupported inputs." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.PolicyCompilerandEvaluator
-    rectangle "==Workflow Profile Repository Port\n<size:16>[Component: Java interface planned]</size>\n\nABSENT BEYOND MODULE/PACKAGE SCAFFOLD: planned semantic port for immutable profile identities, versions, normalized source facts, lineage, and opaque logical revisions without exposing Git storage mechanics." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.WorkflowProfileRepositoryPort
-    rectangle "==Workflow Binding Repository Port\n<size:16>[Component: Java interface planned]</size>\n\nABSENT BEYOND MODULE/PACKAGE SCAFFOLD: planned semantic port for exact repository binding revisions and active semantic hashes using expected semantic revisions, without exposing internal Git refs or object IDs." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.WorkflowBindingRepositoryPort
-    rectangle "==Local Git Governance Store Adapter\n<size:16>[Component: JGit dependency wired only; filesystem and dedicated bounded blocking scheduler planned]</size>\n\nABSENT: JGit is wired as a dependency, but no adapter behavior exists. The planned adapter implements both semantic repository ports using one private local bare Git repository, adapter-internal CAS, locking, atomic ref transactions, integrity checks, backup/restore, and deterministic projection reconciliation." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.LocalGitGovernanceStoreAdapter
+  rectangle "Repository Governance\n<size:16>[Container: Java 21; Reactor; SnakeYAML Engine 3.0.1]</size>" <<Boundary-UmVwb3NpdG9yeSBHb3Zlcm5hbmNl>> {
+    rectangle "==Profile Selection\n<size:16>[Component: Java 21 record]</size>\n\nIMPLEMENTED AND JAVASPEC-VALIDATED PURE-DOMAIN VALUE ONLY: immutable Java 21 record preserving the exact profile family, version, and semantic hash supplied at repository creation. This does not implement repository creation or accepted publication." <<Element-RWxlbWVudCxDb21wb25lbnQsUGFydGlhbCBQdXJlIERvbWFpbiBTdXBwb3J0>> as MagratheaGit.RepositoryGovernance.ProfileSelection
+    rectangle "==Public Policy Authoring Service\n<size:16>[Component: Java 21; Reactor Mono]</size>\n\nIMPLEMENTED AND CUCUMBER-VALIDATED FOR THE REQ-GOV-025 REJECTION PATH ONLY: validates a candidate before sequencing profile publication and binding. A rejected candidate returns the validator's stable sanitized diagnostic and makes zero calls to both side-effect ports. The post-validation accepted path is present as orchestration code but is not behaviorally claimed or validated." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.RepositoryGovernance.PublicPolicyAuthoringService
+    rectangle "==Strict Policy YAML Validator\n<size:16>[Component: SnakeYAML Engine 3.0.1; Reactor boundedElastic]</size>\n\nIMPLEMENTED AND CUCUMBER-VALIDATED FOR REQ-GOV-025: uses SnakeYAML Engine 3.0.1 with strict settings and a closed vocabulary to reject duplicate keys, unknown fields, YAML references, custom tags, multiple documents, executable constructs, external access, and unbounded matchers. It emits stable sanitized GOV-YAML-001 through GOV-YAML-008 diagnostics and runs blocking parsing on Reactor boundedElastic. This is validation only, not policy compilation or evaluation." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.RepositoryGovernance.StrictPolicyYAMLValidator
+    rectangle "==Profile Version Publication Port\n<size:16>[Component: Java interface; Reactor Mono]</size>\n\nIMPLEMENTED INTERFACE USED AS A REJECTION-SAFETY BOUNDARY: publication can only be sequenced after validation passes; focused REQ-GOV-025 scenarios verify zero calls on rejection. No implementation or accepted-publication behavior is claimed." <<Element-RWxlbWVudCxDb21wb25lbnQsUGFydGlhbA==>> as MagratheaGit.RepositoryGovernance.ProfileVersionPublicationPort
+    rectangle "==Active Profile Binding Port\n<size:16>[Component: Java interface; Reactor Mono]</size>\n\nIMPLEMENTED INTERFACE USED AS A REJECTION-SAFETY BOUNDARY: binding can only follow successful validation and publication; focused REQ-GOV-025 scenarios verify zero calls on rejection. No adapter, activation implementation, or accepted-binding behavior is claimed." <<Element-RWxlbWVudCxDb21wb25lbnQsUGFydGlhbA==>> as MagratheaGit.RepositoryGovernance.ActiveProfileBindingPort
+    rectangle "==Policy Compiler and Evaluator\n<size:16>[Component: Pure Java 21 domain component planned]</size>\n\nABSENT: safe rejection validation does not compile, normalize, hash, or evaluate policies. The planned component fails closed for missing, stale, corrupt, ambiguous, or unsupported inputs." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.PolicyCompilerandEvaluator
+    rectangle "==Workflow Profile Repository Port\n<size:16>[Component: Java interface planned]</size>\n\nABSENT: planned broader semantic port for immutable profile identities, versions, normalized source facts, lineage, and opaque logical revisions without exposing Git storage mechanics. It is not the implemented rejection-safety Profile Version Publication Port." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.WorkflowProfileRepositoryPort
+    rectangle "==Workflow Binding Repository Port\n<size:16>[Component: Java interface planned]</size>\n\nABSENT: planned broader semantic port for exact repository binding revisions and active semantic hashes using expected semantic revisions, without exposing internal Git refs or object IDs. It is not the implemented rejection-safety Active Profile Binding Port." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.WorkflowBindingRepositoryPort
+    rectangle "==Local Git Governance Store Adapter\n<size:16>[Component: JGit dependency wired only; filesystem and dedicated bounded blocking scheduler planned]</size>\n\nABSENT: JGit is wired as a dependency, but no adapter behavior exists. The planned adapter implements the broader semantic repository ports using one private local bare Git repository, adapter-internal CAS, locking, atomic ref transactions, integrity checks, backup/restore, and deterministic projection reconciliation." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.LocalGitGovernanceStoreAdapter
     rectangle "==Compiled Policy Snapshots and Query Models\n<size:16>[Component: Immutable in-memory and persisted projections; technology TBD]</size>\n\nABSENT: planned verified compiled snapshots, catalog views, binding lookups, and indexes keyed by authoritative opaque revision/hash plus schema/compiler version. They remain discardable caches, never a second authority." <<Element-RWxlbWVudCxDb21wb25lbnQsUGxhbm5lZA==>> as MagratheaGit.RepositoryGovernance.CompiledPolicySnapshotsandQueryModels
   }
 
@@ -110,13 +139,15 @@ rectangle "Magrathea Git\n<size:16>[Software System]</size>" <<Boundary-TWFncmF0
   database "==Private Governance Git Store\n<size:16>[Container: Private local bare Git repository on a dedicated durable volume; JGit/filesystem planned]</size>\n\nACCEPTED DIRECTION / PLANNED / NOT IMPLEMENTED: one application-owned local bare Git repository stores authoritative immutable policy profile versions and repository binding revisions behind Repository Governance's semantic persistence ports. It is internal infrastructure, not HostedRepository, and has no Namespace Catalog identity, tenant listing, clone URL, SSH/HTTP route, pull request, webhook, import/mirror flow, or ordinary Git Repository Service reachability. Compiled snapshots and query models are rebuilt from this authority." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGxhbm5lZA==>> as MagratheaGit.PrivateGovernanceGitStore
 }
 
-MagratheaGit.RepositoryGovernance.RepositoryGovernanceApplicationService --> MagratheaGit.RepositoryGovernance.PolicyCompilerandEvaluator <<Relationship-UmVsYXRpb25zaGlw>> : "Validates, compiles, previews, checks conformance, and evaluates exact immutable policies"
-MagratheaGit.RepositoryGovernance.RepositoryGovernanceApplicationService --> MagratheaGit.RepositoryGovernance.WorkflowProfileRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Persists and resolves immutable profile versions through semantic models and expected revisions"
-MagratheaGit.RepositoryGovernance.RepositoryGovernanceApplicationService --> MagratheaGit.RepositoryGovernance.WorkflowBindingRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Persists and resolves exact repository binding revisions through semantic models and expected revisions"
+MagratheaGit.RepositoryGovernance.PublicPolicyAuthoringService --> MagratheaGit.RepositoryGovernance.StrictPolicyYAMLValidator <<Relationship-UmVsYXRpb25zaGlw>> : "Validates untrusted policy YAML before any publication or binding side effect\n<size:16>[Reactor Mono; blocking parse subscribed on boundedElastic]</size>"
+MagratheaGit.RepositoryGovernance.PublicPolicyAuthoringService --> MagratheaGit.RepositoryGovernance.ProfileVersionPublicationPort <<Relationship-UmVsYXRpb25zaGlw>> : "Invokes only after validation passes; zero calls on the validated rejection path\n<size:16>[Reactor Mono]</size>"
+MagratheaGit.RepositoryGovernance.PublicPolicyAuthoringService --> MagratheaGit.RepositoryGovernance.ActiveProfileBindingPort <<Relationship-UmVsYXRpb25zaGlw>> : "Invokes only after validation and publication pass; zero calls on the validated rejection path\n<size:16>[Reactor Mono]</size>"
 MagratheaGit.RepositoryGovernance.LocalGitGovernanceStoreAdapter --> MagratheaGit.RepositoryGovernance.WorkflowProfileRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Implements immutable profile persistence without exposing Git mechanics"
 MagratheaGit.RepositoryGovernance.LocalGitGovernanceStoreAdapter --> MagratheaGit.RepositoryGovernance.WorkflowBindingRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Implements binding persistence with adapter-internal CAS and locking"
 MagratheaGit.RepositoryGovernance.LocalGitGovernanceStoreAdapter --> MagratheaGit.PrivateGovernanceGitStore <<Relationship-UmVsYXRpb25zaGlw>> : "Reads and writes authoritative profile and binding records in the private local bare repository\n<size:16>[JGit/filesystem access on a dedicated bounded blocking scheduler]</size>"
 MagratheaGit.RepositoryGovernance.PolicyCompilerandEvaluator --> MagratheaGit.RepositoryGovernance.CompiledPolicySnapshotsandQueryModels <<Relationship-UmVsYXRpb25zaGlw>> : "Builds and verifies immutable compiled snapshots and query models by authoritative revision/hash and compiler/schema version"
-MagratheaGit.RepositoryGovernance.RepositoryGovernanceApplicationService --> MagratheaGit.RepositoryGovernance.CompiledPolicySnapshotsandQueryModels <<Relationship-UmVsYXRpb25zaGlw>> : "Uses verified projections for bounded queries and evaluation; cache misses rebuild off the event loop or deny/retry"
+MagratheaGit.RepositoryGovernance.PolicyCompilerandEvaluator --> MagratheaGit.RepositoryGovernance.WorkflowProfileRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "PLANNED: resolves immutable profiles for compilation and evaluation"
+MagratheaGit.RepositoryGovernance.PolicyCompilerandEvaluator --> MagratheaGit.RepositoryGovernance.WorkflowBindingRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "PLANNED: resolves exact active binding revisions for evaluation"
+MagratheaGit.RepositoryGovernance.PolicyCompilerandEvaluator --> MagratheaGit.RepositoryGovernance.CompiledPolicySnapshotsandQueryModels <<Relationship-UmVsYXRpb25zaGlw>> : "PLANNED: uses verified projections for bounded queries and evaluation; cache misses rebuild off the event loop or deny/retry"
 
 @enduml

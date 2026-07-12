@@ -1,0 +1,253 @@
+package works.magrathea.git.governance.infrastructure;
+
+import java.util.HashSet;
+import java.util.Set;
+import org.snakeyaml.engine.v2.api.LoadSettings;
+import org.snakeyaml.engine.v2.api.lowlevel.Compose;
+import org.snakeyaml.engine.v2.api.lowlevel.Parse;
+import org.snakeyaml.engine.v2.events.AliasEvent;
+import org.snakeyaml.engine.v2.events.CollectionStartEvent;
+import org.snakeyaml.engine.v2.events.DocumentStartEvent;
+import org.snakeyaml.engine.v2.events.Event;
+import org.snakeyaml.engine.v2.events.NodeEvent;
+import org.snakeyaml.engine.v2.events.ScalarEvent;
+import org.snakeyaml.engine.v2.exceptions.DuplicateKeyException;
+import org.snakeyaml.engine.v2.nodes.MappingNode;
+import org.snakeyaml.engine.v2.nodes.Node;
+import org.snakeyaml.engine.v2.nodes.NodeTuple;
+import org.snakeyaml.engine.v2.nodes.ScalarNode;
+import org.snakeyaml.engine.v2.nodes.SequenceNode;
+import org.snakeyaml.engine.v2.nodes.Tag;
+import org.snakeyaml.engine.v2.schema.JsonSchema;
+import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Schedulers;
+import works.magrathea.git.governance.application.PolicyRejectionReason;
+import works.magrathea.git.governance.application.PolicyYamlValidation;
+import works.magrathea.git.governance.application.PolicyYamlValidator;
+import works.magrathea.git.governance.application.ValidatedPolicyProfile;
+
+/** Strict SnakeYAML Engine parser for the deliberately small supported policy schema. */
+public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
+
+    private static final Set<String> ROOT_FIELDS = Set.of("apiVersion", "kind", "metadata", "policy");
+    private static final Set<String> METADATA_FIELDS = Set.of("name");
+    private static final Set<String> POLICY_FIELDS = Set.of("rules");
+    private static final Set<String> RULE_FIELDS = Set.of("effect", "matcher");
+    private static final Set<String> MATCHER_FIELDS = Set.of("branch", "path");
+    private static final Set<String> EXECUTABLE_FIELDS = Set.of("script", "expression", "hook");
+    private static final Set<String> EXTERNAL_ACCESS_FIELDS = Set.of(
+            "file", "filesystem", "network", "socket", "url", "uri");
+    private static final Set<String> UNBOUNDED_MATCHER_FIELDS = Set.of(
+            "regex", "regexp", "glob", "wildcard", "recursive", "unbounded");
+    private static final Set<String> STANDARD_TAGS = Set.of(
+            Tag.MAP.getValue(), Tag.SEQ.getValue(), Tag.STR.getValue(), Tag.INT.getValue(),
+            Tag.FLOAT.getValue(), Tag.BOOL.getValue(), Tag.NULL.getValue());
+
+    private final LoadSettings settings = LoadSettings.builder()
+            .setLabel("policy candidate")
+            .setSchema(new JsonSchema())
+            .setAllowDuplicateKeys(false)
+            .setAllowRecursiveKeys(false)
+            .setAllowNonScalarKeys(false)
+            .setMaxAliasesForCollections(0)
+            .setCodePointLimit(1_000_000)
+            .build();
+
+    @Override
+    public Mono<PolicyYamlValidation> validate(String yaml) {
+        return Mono.fromCallable(() -> validateSynchronously(yaml)).subscribeOn(Schedulers.boundedElastic());
+    }
+
+    private PolicyYamlValidation validateSynchronously(String yaml) {
+        try {
+            PolicyRejectionReason eventRejection = inspectEvents(yaml);
+            if (eventRejection != null) {
+                return rejected(eventRejection);
+            }
+            Node root = new Compose(settings).composeString(yaml).orElse(null);
+            if (root == null) {
+                return rejected(PolicyRejectionReason.SCHEMA_SHAPE);
+            }
+            PolicyRejectionReason vocabularyRejection = inspectClosedVocabulary(root);
+            if (vocabularyRejection != null) {
+                return rejected(vocabularyRejection);
+            }
+            PolicyRejectionReason schemaRejection = inspectSchema(root);
+            if (schemaRejection != null) {
+                return rejected(schemaRejection);
+            }
+            return new PolicyYamlValidation.Passed(new ValidatedPolicyProfile(yaml));
+        } catch (DuplicateKeyException duplicate) {
+            return rejected(PolicyRejectionReason.DUPLICATE_KEY);
+        } catch (RuntimeException malformed) {
+            return rejected(PolicyRejectionReason.MALFORMED_YAML);
+        }
+    }
+
+    private PolicyRejectionReason inspectEvents(String yaml) {
+        int documents = 0;
+        for (Event event : new Parse(settings).parseString(yaml)) {
+            if (event instanceof DocumentStartEvent) {
+                documents++;
+            }
+            if (event instanceof AliasEvent
+                    || event instanceof NodeEvent nodeEvent && nodeEvent.getAnchor().isPresent()) {
+                return PolicyRejectionReason.YAML_REFERENCE;
+            }
+            String explicitTag = switch (event) {
+                case ScalarEvent scalar -> scalar.getTag().orElse(null);
+                case CollectionStartEvent collection -> collection.getTag().orElse(null);
+                default -> null;
+            };
+            if (explicitTag != null && !STANDARD_TAGS.contains(explicitTag)) {
+                return PolicyRejectionReason.CUSTOM_TAG;
+            }
+        }
+        return documents == 1 ? null : PolicyRejectionReason.MULTIPLE_DOCUMENTS;
+    }
+
+    private PolicyRejectionReason inspectClosedVocabulary(Node node) {
+        if (node instanceof MappingNode mapping) {
+            for (NodeTuple tuple : mapping.getValue()) {
+                if (!(tuple.getKeyNode() instanceof ScalarNode key)) {
+                    return PolicyRejectionReason.SCHEMA_SHAPE;
+                }
+                String normalized = key.getValue().toLowerCase(java.util.Locale.ROOT);
+                if (normalized.equals("<<")) {
+                    return PolicyRejectionReason.YAML_REFERENCE;
+                }
+                if (EXECUTABLE_FIELDS.contains(normalized)) {
+                    return PolicyRejectionReason.EXECUTABLE_CONSTRUCT;
+                }
+                if (EXTERNAL_ACCESS_FIELDS.contains(normalized)) {
+                    return PolicyRejectionReason.EXTERNAL_ACCESS;
+                }
+                if (UNBOUNDED_MATCHER_FIELDS.contains(normalized)) {
+                    return PolicyRejectionReason.UNBOUNDED_MATCHER;
+                }
+                PolicyRejectionReason nested = inspectClosedVocabulary(tuple.getValueNode());
+                if (nested != null) {
+                    return nested;
+                }
+            }
+        } else if (node instanceof SequenceNode sequence) {
+            for (Node item : sequence.getValue()) {
+                PolicyRejectionReason nested = inspectClosedVocabulary(item);
+                if (nested != null) {
+                    return nested;
+                }
+            }
+        }
+        return null;
+    }
+
+    private PolicyRejectionReason inspectSchema(Node root) {
+        if (!(root instanceof MappingNode mapping)) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        PolicyRejectionReason fields = rejectUnknown(mapping, ROOT_FIELDS);
+        if (fields != null) {
+            return fields;
+        }
+        var rootMap = mapping.getValue();
+        for (NodeTuple tuple : rootMap) {
+            String key = ((ScalarNode) tuple.getKeyNode()).getValue();
+            PolicyRejectionReason nested = switch (key) {
+                case "apiVersion", "kind" -> requireScalar(tuple.getValueNode());
+                case "metadata" -> inspectMapping(tuple.getValueNode(), METADATA_FIELDS, false);
+                case "policy" -> inspectPolicy(tuple.getValueNode());
+                default -> PolicyRejectionReason.UNKNOWN_FIELD;
+            };
+            if (nested != null) {
+                return nested;
+            }
+        }
+        return null;
+    }
+
+    private PolicyRejectionReason inspectPolicy(Node node) {
+        if (!(node instanceof MappingNode policy)) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        PolicyRejectionReason fields = rejectUnknown(policy, POLICY_FIELDS);
+        if (fields != null) {
+            return fields;
+        }
+        for (NodeTuple tuple : policy.getValue()) {
+            if (((ScalarNode) tuple.getKeyNode()).getValue().equals("rules")) {
+                if (!(tuple.getValueNode() instanceof SequenceNode rules)) {
+                    return PolicyRejectionReason.SCHEMA_SHAPE;
+                }
+                for (Node rule : rules.getValue()) {
+                    PolicyRejectionReason result = inspectRule(rule);
+                    if (result != null) {
+                        return result;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    private PolicyRejectionReason inspectRule(Node node) {
+        if (!(node instanceof MappingNode rule)) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        PolicyRejectionReason fields = rejectUnknown(rule, RULE_FIELDS);
+        if (fields != null) {
+            return fields;
+        }
+        for (NodeTuple tuple : rule.getValue()) {
+            String key = ((ScalarNode) tuple.getKeyNode()).getValue();
+            PolicyRejectionReason result = key.equals("effect")
+                    ? requireScalar(tuple.getValueNode())
+                    : inspectMapping(tuple.getValueNode(), MATCHER_FIELDS, true);
+            if (result != null) {
+                return result;
+            }
+        }
+        return null;
+    }
+
+    private PolicyRejectionReason inspectMapping(Node node, Set<String> allowedFields, boolean scalarValues) {
+        if (!(node instanceof MappingNode mapping)) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        PolicyRejectionReason fields = rejectUnknown(mapping, allowedFields);
+        if (fields != null || !scalarValues) {
+            return fields;
+        }
+        for (NodeTuple tuple : mapping.getValue()) {
+            PolicyRejectionReason result = requireScalar(tuple.getValueNode());
+            if (result != null) {
+                return result;
+            }
+        }
+        return null;
+    }
+
+    private PolicyRejectionReason rejectUnknown(MappingNode mapping, Set<String> allowedFields) {
+        Set<String> seen = new HashSet<>();
+        for (NodeTuple tuple : mapping.getValue()) {
+            if (!(tuple.getKeyNode() instanceof ScalarNode key)) {
+                return PolicyRejectionReason.SCHEMA_SHAPE;
+            }
+            String field = key.getValue();
+            if (!seen.add(field)) {
+                return PolicyRejectionReason.DUPLICATE_KEY;
+            }
+            if (!allowedFields.contains(field)) {
+                return PolicyRejectionReason.UNKNOWN_FIELD;
+            }
+        }
+        return null;
+    }
+
+    private PolicyRejectionReason requireScalar(Node node) {
+        return node instanceof ScalarNode ? null : PolicyRejectionReason.SCHEMA_SHAPE;
+    }
+
+    private PolicyYamlValidation rejected(PolicyRejectionReason reason) {
+        return new PolicyYamlValidation.Rejected(reason);
+    }
+}

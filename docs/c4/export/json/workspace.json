@@ -2,7 +2,7 @@
   "configuration" : {
     "scope" : "SoftwareSystem"
   },
-  "description" : "Phase 2 LATE architecture model: implementation-informed for the REQ-NS-001 Namespace Catalog slice. Repository Governance has scaffolded modules and PARTIAL_PURE_DOMAIN_SUPPORT for exact profile selection; its Gherkin behavior and all broader governance capabilities remain not implemented.",
+  "description" : "Phase 2 LATE architecture model: implementation-informed for the REQ-NS-001 Namespace Catalog slice and the implemented-and-validated REQ-GOV-025 unsafe-YAML rejection slice. Repository Governance also has partial pure-domain support for exact profile selection; compilation, evaluation, accepted publication, persistence, and all other governance capabilities remain not implemented.",
   "documentation" : { },
   "id" : 0,
   "model" : {
@@ -11,316 +11,316 @@
         "containerInstances" : [ {
           "containerId" : "5",
           "environment" : "Production - Planned Single Node",
-          "id" : "71",
+          "id" : "76",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974.1995d63f-329c-40c6-935a-e95677f96004.222688ed-1dcb-48b4-bf5e-2298a4d06842"
+            "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597.b04fe874-0636-44e5-b49c-e75bd925c629.0c0d791a-3e88-4b85-b3ae-e5225fd9816b"
           },
           "relationships" : [ {
             "description" : "Uses replaceable command-repository and authorization-query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries",
-            "destinationId" : "96",
-            "id" : "97",
-            "linkedRelationshipId" : "50",
-            "sourceId" : "71",
+            "destinationId" : "101",
+            "id" : "102",
+            "linkedRelationshipId" : "53",
+            "sourceId" : "76",
             "technology" : "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
           } ],
           "tags" : "Container Instance"
         }, {
           "containerId" : "6",
           "environment" : "Production - Planned Single Node",
-          "id" : "72",
+          "id" : "77",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974.1995d63f-329c-40c6-935a-e95677f96004.b51d4e4f-c228-48a3-b8eb-2c01c457b7e0"
+            "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597.b04fe874-0636-44e5-b49c-e75bd925c629.df7a005c-3fa3-4889-acee-4e9d7b03d57e"
           },
           "relationships" : [ {
             "description" : "Requests idempotent hosted bare-repository provisioning and applies an accepted one-time initialization proposal using exact expected object IDs",
-            "destinationId" : "73",
-            "id" : "75",
-            "linkedRelationshipId" : "42",
-            "sourceId" : "72",
+            "destinationId" : "78",
+            "id" : "80",
+            "linkedRelationshipId" : "45",
+            "sourceId" : "77",
             "technology" : "In-process application port initially"
           }, {
             "description" : "During planned repository creation, requests explicit exact-profile binding, evaluates the complete bootstrap snapshot, and activates only a verified conformant initialization",
-            "destinationId" : "76",
-            "id" : "78",
-            "linkedRelationshipId" : "43",
-            "sourceId" : "72",
+            "destinationId" : "81",
+            "id" : "83",
+            "linkedRelationshipId" : "46",
+            "sourceId" : "77",
             "technology" : "In-process application port initially"
           }, {
             "description" : "Creates namespace/catalog tables and executes command/query JDBC statements with immediate consistency",
-            "destinationId" : "96",
-            "id" : "98",
-            "linkedRelationshipId" : "56",
-            "sourceId" : "72",
+            "destinationId" : "101",
+            "id" : "103",
+            "linkedRelationshipId" : "59",
+            "sourceId" : "77",
             "technology" : "Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler"
           } ],
           "tags" : "Container Instance"
         }, {
           "containerId" : "11",
           "environment" : "Production - Planned Single Node",
-          "id" : "73",
+          "id" : "78",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974.1995d63f-329c-40c6-935a-e95677f96004.2840e71e-d165-4937-ae84-87abfd349d3b"
+            "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597.b04fe874-0636-44e5-b49c-e75bd925c629.11c2b482-6f03-4400-aaee-4ccf00342d09"
           },
           "relationships" : [ {
             "description" : "Reauthorizes current permission for each proposed ref mutation at execution time, and reports the outcome for audit",
-            "destinationId" : "71",
-            "id" : "74",
-            "linkedRelationshipId" : "41",
-            "sourceId" : "73",
-            "technology" : "In-process application port initially"
-          }, {
-            "description" : "Requests deterministic policy decisions for complete Magrathea-mediated ref command sets using an exact binding revision/hash and current ref/object facts",
             "destinationId" : "76",
             "id" : "79",
             "linkedRelationshipId" : "44",
-            "sourceId" : "73",
+            "sourceId" : "78",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Requests deterministic policy decisions for complete Magrathea-mediated ref command sets using an exact binding revision/hash and current ref/object facts",
+            "destinationId" : "81",
+            "id" : "84",
+            "linkedRelationshipId" : "47",
+            "sourceId" : "78",
             "technology" : "In-process application port initially"
           }, {
             "description" : "Provisions and accesses bare repositories, objects, packs, and refs using bounded blocking execution",
-            "destinationId" : "105",
-            "id" : "106",
-            "linkedRelationshipId" : "68",
-            "sourceId" : "73",
+            "destinationId" : "110",
+            "id" : "111",
+            "linkedRelationshipId" : "73",
+            "sourceId" : "78",
             "technology" : "JGit/filesystem access"
           } ],
           "tags" : "Container Instance"
         }, {
           "containerId" : "12",
           "environment" : "Production - Planned Single Node",
-          "id" : "76",
+          "id" : "81",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974.1995d63f-329c-40c6-935a-e95677f96004.49ab96be-7f3a-4d46-8f1e-10e2bbdebc5b"
+            "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597.b04fe874-0636-44e5-b49c-e75bd925c629.aec5a915-aae3-4cb5-8ebf-a56343b4f332"
           },
           "relationships" : [ {
             "description" : "Requests current authorization and platform capability facts for governance commands; policy YAML cannot invent principals or bypass authorization",
-            "destinationId" : "71",
-            "id" : "77",
-            "linkedRelationshipId" : "49",
-            "sourceId" : "76",
+            "destinationId" : "76",
+            "id" : "82",
+            "linkedRelationshipId" : "52",
+            "sourceId" : "81",
             "technology" : "In-process application port initially"
           }, {
             "description" : "Records planned durable intent/outbox and security/policy-decision audit separately from authoritative profile and binding history",
-            "destinationId" : "96",
-            "id" : "99",
-            "linkedRelationshipId" : "67",
-            "sourceId" : "76",
+            "destinationId" : "101",
+            "id" : "104",
+            "linkedRelationshipId" : "72",
+            "sourceId" : "81",
             "technology" : "Synchronous JDBC on a dedicated bounded database scheduler planned"
           }, {
             "description" : "Reads and writes authoritative profile and binding records in the private local bare repository",
-            "destinationId" : "102",
-            "id" : "103",
-            "linkedRelationshipId" : "64",
-            "sourceId" : "76",
+            "destinationId" : "107",
+            "id" : "108",
+            "linkedRelationshipId" : "67",
+            "sourceId" : "81",
             "technology" : "JGit/filesystem access on a dedicated bounded blocking scheduler"
           } ],
           "tags" : "Container Instance"
         }, {
-          "containerId" : "20",
+          "containerId" : "23",
           "environment" : "Production - Planned Single Node",
-          "id" : "80",
+          "id" : "85",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974.1995d63f-329c-40c6-935a-e95677f96004.14b258f5-3896-42e4-97ce-1b9cceacdcea"
+            "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597.b04fe874-0636-44e5-b49c-e75bd925c629.a4f96e9e-e075-4363-80ca-7d01def538fb"
           },
           "relationships" : [ {
             "description" : "Maps an accepted public key to a principal and requests current repository/ref authorization",
-            "destinationId" : "71",
-            "id" : "81",
-            "linkedRelationshipId" : "38",
-            "sourceId" : "80",
+            "destinationId" : "76",
+            "id" : "86",
+            "linkedRelationshipId" : "41",
+            "sourceId" : "85",
             "technology" : "In-process application port initially"
           }, {
             "description" : "Resolves a validated canonical namespace/repository path to stable repository identity",
-            "destinationId" : "72",
-            "id" : "82",
-            "linkedRelationshipId" : "39",
-            "sourceId" : "80",
+            "destinationId" : "77",
+            "id" : "87",
+            "linkedRelationshipId" : "42",
+            "sourceId" : "85",
             "technology" : "In-process application port initially"
           }, {
             "description" : "Dispatches authorized upload-pack or receive-pack sessions without invoking a shell",
-            "destinationId" : "73",
-            "id" : "83",
-            "linkedRelationshipId" : "40",
-            "sourceId" : "80",
+            "destinationId" : "78",
+            "id" : "88",
+            "linkedRelationshipId" : "43",
+            "sourceId" : "85",
             "technology" : "Git service application port and byte streams"
           } ],
           "tags" : "Container Instance"
         }, {
-          "containerId" : "21",
-          "environment" : "Production - Planned Single Node",
-          "id" : "84",
-          "instanceId" : 1,
-          "properties" : {
-            "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974.1995d63f-329c-40c6-935a-e95677f96004.7345b32b-a9d7-4b60-b264-c94e297661e5"
-          },
-          "relationships" : [ {
-            "description" : "Reauthorizes pull request and target-ref mutations at execution time",
-            "destinationId" : "71",
-            "id" : "85",
-            "linkedRelationshipId" : "45",
-            "sourceId" : "84",
-            "technology" : "In-process application port initially"
-          }, {
-            "description" : "Resolves stable source and target repository identities and lifecycle state",
-            "destinationId" : "72",
-            "id" : "86",
-            "linkedRelationshipId" : "46",
-            "sourceId" : "84",
-            "technology" : "In-process application port initially"
-          }, {
-            "description" : "Reads tips and diffs and requests a conditional merge/ref update using expected object IDs",
-            "destinationId" : "73",
-            "id" : "87",
-            "linkedRelationshipId" : "47",
-            "sourceId" : "84",
-            "technology" : "In-process application port initially"
-          }, {
-            "description" : "Requests an execution-time decision for an exact pull-request or lifecycle mutation using current approval, check, actor, binding, and ref facts",
-            "destinationId" : "76",
-            "id" : "88",
-            "linkedRelationshipId" : "48",
-            "sourceId" : "84",
-            "technology" : "In-process application port initially"
-          }, {
-            "description" : "Uses replaceable pull-request command and purpose-specific query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries",
-            "destinationId" : "96",
-            "id" : "100",
-            "linkedRelationshipId" : "57",
-            "sourceId" : "84",
-            "technology" : "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
-          } ],
-          "tags" : "Container Instance"
-        }, {
-          "containerId" : "22",
+          "containerId" : "24",
           "environment" : "Production - Planned Single Node",
           "id" : "89",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974.1995d63f-329c-40c6-935a-e95677f96004.7d79aa74-d6db-4a74-8274-3e34ba629aa5"
+            "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597.b04fe874-0636-44e5-b49c-e75bd925c629.b3e73994-7ec3-4674-ae44-386854048732"
+          },
+          "relationships" : [ {
+            "description" : "Reauthorizes pull request and target-ref mutations at execution time",
+            "destinationId" : "76",
+            "id" : "90",
+            "linkedRelationshipId" : "48",
+            "sourceId" : "89",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Resolves stable source and target repository identities and lifecycle state",
+            "destinationId" : "77",
+            "id" : "91",
+            "linkedRelationshipId" : "49",
+            "sourceId" : "89",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Reads tips and diffs and requests a conditional merge/ref update using expected object IDs",
+            "destinationId" : "78",
+            "id" : "92",
+            "linkedRelationshipId" : "50",
+            "sourceId" : "89",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Requests an execution-time decision for an exact pull-request or lifecycle mutation using current approval, check, actor, binding, and ref facts",
+            "destinationId" : "81",
+            "id" : "93",
+            "linkedRelationshipId" : "51",
+            "sourceId" : "89",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Uses replaceable pull-request command and purpose-specific query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries",
+            "destinationId" : "101",
+            "id" : "105",
+            "linkedRelationshipId" : "60",
+            "sourceId" : "89",
+            "technology" : "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
+          } ],
+          "tags" : "Container Instance"
+        }, {
+          "containerId" : "25",
+          "environment" : "Production - Planned Single Node",
+          "id" : "94",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597.b04fe874-0636-44e5-b49c-e75bd925c629.ff1bd5df-5b5c-4d62-8bc6-3ac3f4df9090"
           },
           "relationships" : [ {
             "description" : "Authenticates web sessions and requests authorization decisions",
-            "destinationId" : "71",
-            "id" : "90",
-            "linkedRelationshipId" : "33",
-            "sourceId" : "89",
+            "destinationId" : "76",
+            "id" : "95",
+            "linkedRelationshipId" : "36",
+            "sourceId" : "94",
             "technology" : "In-process application port initially"
           }, {
             "description" : "Uses group hierarchy, canonical repository routes, and catalog lifecycle use cases",
-            "destinationId" : "72",
-            "id" : "91",
-            "linkedRelationshipId" : "34",
-            "sourceId" : "89",
+            "destinationId" : "77",
+            "id" : "96",
+            "linkedRelationshipId" : "37",
+            "sourceId" : "94",
             "technology" : "In-process application port initially"
           }, {
             "description" : "Queries refs, commits, trees, blobs, and diffs through bounded blocking adapters",
-            "destinationId" : "73",
-            "id" : "92",
-            "linkedRelationshipId" : "35",
-            "sourceId" : "89",
+            "destinationId" : "78",
+            "id" : "97",
+            "linkedRelationshipId" : "38",
+            "sourceId" : "94",
             "technology" : "In-process application port initially"
           }, {
             "description" : "Uses the repository Policy panel to list exact profiles, preview and explain policies, submit authorized governance commands, and inspect conformance and history",
-            "destinationId" : "76",
-            "id" : "93",
-            "linkedRelationshipId" : "36",
-            "sourceId" : "89",
+            "destinationId" : "81",
+            "id" : "98",
+            "linkedRelationshipId" : "39",
+            "sourceId" : "94",
             "technology" : "In-process application port initially"
           }, {
             "description" : "Uses pull request, discussion, review, and merge use cases",
-            "destinationId" : "84",
-            "id" : "94",
-            "linkedRelationshipId" : "37",
-            "sourceId" : "89",
+            "destinationId" : "89",
+            "id" : "99",
+            "linkedRelationshipId" : "40",
+            "sourceId" : "94",
             "technology" : "In-process application port initially"
           } ],
           "tags" : "Container Instance"
         } ],
-        "description" : "PLANNED: one executable Spring Boot process co-deploys the seven intentionally extractable contexts for the MVP. Co-deployment is an optimization, not a merger of context ownership. Synchronous metadata JDBC units are offloaded from reactive event loops to a database-specific bounded scheduler, isolated from JGit blocking work.",
+        "description" : "DESIGN TARGET WITH PARTIAL IMPLEMENTATION EVIDENCE: one executable Spring Boot process is planned to co-deploy the seven intentionally extractable contexts for the MVP. Repository Governance already isolates the implemented REQ-GOV-025 blocking YAML rejection validator on Reactor boundedElastic, but no production deployment or accepted publication is claimed. Co-deployment is an optimization, not a merger of context ownership. Synchronous metadata JDBC and future Git work require separately bounded resources.",
         "environment" : "Production - Planned Single Node",
-        "id" : "70",
+        "id" : "75",
         "instances" : "1",
         "name" : "Magrathea Git Application Process",
         "properties" : {
-          "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974.1995d63f-329c-40c6-935a-e95677f96004"
+          "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597.b04fe874-0636-44e5-b49c-e75bd925c629"
         },
-        "tags" : "Element,Deployment Node,Planned",
-        "technology" : "Java 21 JVM, Spring Boot 4; dedicated bounded database scheduler planned"
+        "tags" : "Element,Deployment Node,Planned,Partial",
+        "technology" : "Java 21 JVM; Spring Boot 4 target; Reactor boundedElastic used by the implemented validator"
       }, {
         "containerInstances" : [ {
-          "containerId" : "23",
+          "containerId" : "26",
           "environment" : "Production - Planned Single Node",
-          "id" : "96",
+          "id" : "101",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974.9d2d388d-b7cf-4584-95c9-cc9bf7544e20.696a18bb-1625-462b-a2af-b25075f77ae2"
+            "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597.d652f36a-0ea5-4bc5-bdfc-07c66f21aea4.1c3e6b9f-7891-432a-b99e-2c1f9890014a"
           },
           "tags" : "Container Instance"
         } ],
         "description" : "PLANNED: locally attached durable storage contains the single live SQLite database together with its WAL and shared-memory files. Backup, restore, checkpointing, capacity, and filesystem choices require operational verification.",
         "environment" : "Production - Planned Single Node",
-        "id" : "95",
+        "id" : "100",
         "instances" : "1",
         "name" : "Durable Metadata Volume",
         "properties" : {
-          "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974.9d2d388d-b7cf-4584-95c9-cc9bf7544e20"
+          "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597.d652f36a-0ea5-4bc5-bdfc-07c66f21aea4"
         },
         "tags" : "Element,Deployment Node,Planned",
         "technology" : "Local durable filesystem/volume; SQLite database, WAL, and SHM files"
       }, {
         "containerInstances" : [ {
-          "containerId" : "24",
+          "containerId" : "27",
           "environment" : "Production - Planned Single Node",
-          "id" : "102",
+          "id" : "107",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974.ba6310a0-2a5c-442f-aeb3-e74cd28af735.f8a5eef3-3e3c-475a-8909-9b5696d25cb5"
+            "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597.992505a5-5c63-4b23-9cc4-16b7c773d653.8626cc53-1d6f-477e-9713-918bde670bb8"
           },
           "tags" : "Container Instance"
         } ],
         "description" : "ACCEPTED DIRECTION / PLANNED: locally attached private persistent storage for the application-owned Governance Git repository. It requires a dedicated service identity, restrictive ownership/mode/umask, canonical-path and symlink defenses, integrity checks, complete-store backup/restore, and single-writer operation unless explicit fencing is designed. It is never mounted or routed as tenant repository storage.",
         "environment" : "Production - Planned Single Node",
-        "id" : "101",
+        "id" : "106",
         "instances" : "1",
         "name" : "Private Governance Volume",
         "properties" : {
-          "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974.ba6310a0-2a5c-442f-aeb3-e74cd28af735"
+          "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597.992505a5-5c63-4b23-9cc4-16b7c773d653"
         },
         "tags" : "Element,Deployment Node,Planned,Accepted Direction",
         "technology" : "Private durable filesystem/volume; bare Git repository"
       }, {
         "containerInstances" : [ {
-          "containerId" : "25",
+          "containerId" : "28",
           "environment" : "Production - Planned Single Node",
-          "id" : "105",
+          "id" : "110",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974.283f4207-39f8-44c2-9a21-a32cc12231e7.ebdd3a0d-4353-438a-83d1-ecb250200e7a"
+            "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597.feb99768-336b-419a-b002-d9d4550458d5.b933b673-d9e4-4495-8fb7-8ea1c9569561"
           },
           "tags" : "Container Instance"
         } ],
         "description" : "PLANNED: locally attached durable storage dedicated to tenant-hosted bare repositories. Backup, restore, capacity, and filesystem choices require operational decisions.",
         "environment" : "Production - Planned Single Node",
-        "id" : "104",
+        "id" : "109",
         "instances" : "1",
         "name" : "Durable Hosted Repository Volume",
         "properties" : {
-          "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974.283f4207-39f8-44c2-9a21-a32cc12231e7"
+          "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597.feb99768-336b-419a-b002-d9d4550458d5"
         },
         "tags" : "Element,Deployment Node,Planned",
         "technology" : "Durable filesystem/volume, technology TBD"
       } ],
       "description" : "PLANNED MVP: one operator-managed node. High availability, geo-replication, and externalized bounded contexts are deferred.",
       "environment" : "Production - Planned Single Node",
-      "id" : "69",
+      "id" : "74",
       "instances" : "1",
       "name" : "Single Application Host",
       "properties" : {
-        "structurizr.dsl.identifier" : "b21a66cc-1f0c-4762-8fda-aa05f3301346.36289249-18d9-4675-9582-3e54559e8974"
+        "structurizr.dsl.identifier" : "d6d202d6-bd13-4026-ae65-7ec1d63ab373.3c3b2724-21cc-492d-baed-3804ec0cd597"
       },
       "tags" : "Element,Deployment Node,Planned",
       "technology" : "Server operating system TBD"
@@ -334,22 +334,22 @@
       },
       "relationships" : [ {
         "description" : "Browses code and collaborates through groups and pull requests",
-        "destinationId" : "22",
-        "id" : "26",
+        "destinationId" : "25",
+        "id" : "29",
         "sourceId" : "1",
         "tags" : "Relationship",
         "technology" : "HTTPS"
       }, {
         "description" : "Browses code and collaborates through groups and pull requests",
         "destinationId" : "4",
-        "id" : "27",
-        "linkedRelationshipId" : "26",
+        "id" : "30",
+        "linkedRelationshipId" : "29",
         "sourceId" : "1",
         "technology" : "HTTPS"
       }, {
         "description" : "Runs clone, fetch, and push commands",
         "destinationId" : "3",
-        "id" : "28",
+        "id" : "31",
         "sourceId" : "1",
         "tags" : "Relationship"
       } ],
@@ -363,16 +363,16 @@
       },
       "relationships" : [ {
         "description" : "Administers identities, SSH keys, memberships, groups, and repositories",
-        "destinationId" : "22",
-        "id" : "31",
+        "destinationId" : "25",
+        "id" : "34",
         "sourceId" : "2",
         "tags" : "Relationship",
         "technology" : "HTTPS"
       }, {
         "description" : "Administers identities, SSH keys, memberships, groups, and repositories",
         "destinationId" : "4",
-        "id" : "32",
-        "linkedRelationshipId" : "31",
+        "id" : "35",
+        "linkedRelationshipId" : "34",
         "sourceId" : "2",
         "technology" : "HTTPS"
       } ],
@@ -388,16 +388,16 @@
       },
       "relationships" : [ {
         "description" : "Clones, fetches, and pushes using the fixed SSH username 'git'",
-        "destinationId" : "20",
-        "id" : "29",
+        "destinationId" : "23",
+        "id" : "32",
         "sourceId" : "3",
         "tags" : "Relationship",
         "technology" : "Git smart protocol over SSH"
       }, {
         "description" : "Clones, fetches, and pushes using the fixed SSH username 'git'",
         "destinationId" : "4",
-        "id" : "30",
-        "linkedRelationshipId" : "29",
+        "id" : "33",
+        "linkedRelationshipId" : "32",
         "sourceId" : "3",
         "technology" : "Git smart protocol over SSH"
       } ],
@@ -413,8 +413,8 @@
         },
         "relationships" : [ {
           "description" : "Uses replaceable command-repository and authorization-query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries",
-          "destinationId" : "23",
-          "id" : "50",
+          "destinationId" : "26",
+          "id" : "53",
           "sourceId" : "5",
           "tags" : "Relationship",
           "technology" : "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
@@ -433,14 +433,14 @@
           "relationships" : [ {
             "description" : "Creates hierarchy groups and repository catalog rows through the command port",
             "destinationId" : "8",
-            "id" : "51",
+            "id" : "54",
             "sourceId" : "7",
             "tags" : "Relationship",
             "technology" : "Reactor Mono"
           }, {
             "description" : "Lists repositories in a group through the query port",
             "destinationId" : "9",
-            "id" : "52",
+            "id" : "55",
             "sourceId" : "7",
             "tags" : "Relationship",
             "technology" : "Reactor Flux"
@@ -478,19 +478,19 @@
           "relationships" : [ {
             "description" : "Implements group and repository writes",
             "destinationId" : "8",
-            "id" : "53",
+            "id" : "56",
             "sourceId" : "10",
             "tags" : "Relationship"
           }, {
             "description" : "Implements group repository reads",
             "destinationId" : "9",
-            "id" : "54",
+            "id" : "57",
             "sourceId" : "10",
             "tags" : "Relationship"
           }, {
             "description" : "Creates namespace/catalog tables and executes command/query JDBC statements with immediate consistency",
-            "destinationId" : "23",
-            "id" : "55",
+            "destinationId" : "26",
+            "id" : "58",
             "sourceId" : "10",
             "tags" : "Relationship",
             "technology" : "Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler"
@@ -508,22 +508,22 @@
         "relationships" : [ {
           "description" : "Requests idempotent hosted bare-repository provisioning and applies an accepted one-time initialization proposal using exact expected object IDs",
           "destinationId" : "11",
-          "id" : "42",
+          "id" : "45",
           "sourceId" : "6",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "During planned repository creation, requests explicit exact-profile binding, evaluates the complete bootstrap snapshot, and activates only a verified conformant initialization",
           "destinationId" : "12",
-          "id" : "43",
+          "id" : "46",
           "sourceId" : "6",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "Creates namespace/catalog tables and executes command/query JDBC statements with immediate consistency",
-          "destinationId" : "23",
-          "id" : "56",
-          "linkedRelationshipId" : "55",
+          "destinationId" : "26",
+          "id" : "59",
+          "linkedRelationshipId" : "58",
           "sourceId" : "6",
           "technology" : "Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler"
         } ],
@@ -540,21 +540,21 @@
         "relationships" : [ {
           "description" : "Reauthorizes current permission for each proposed ref mutation at execution time, and reports the outcome for audit",
           "destinationId" : "5",
-          "id" : "41",
+          "id" : "44",
           "sourceId" : "11",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "Requests deterministic policy decisions for complete Magrathea-mediated ref command sets using an exact binding revision/hash and current ref/object facts",
           "destinationId" : "12",
-          "id" : "44",
+          "id" : "47",
           "sourceId" : "11",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "Provisions and accesses bare repositories, objects, packs, and refs using bounded blocking execution",
-          "destinationId" : "25",
-          "id" : "68",
+          "destinationId" : "28",
+          "id" : "73",
           "sourceId" : "11",
           "tags" : "Relationship",
           "technology" : "JGit/filesystem access"
@@ -563,7 +563,7 @@
         "technology" : "Java 21; JGit planned (compatibility/version to verify)"
       }, {
         "components" : [ {
-          "description" : "IMPLEMENTED AND JAVASPEC-VALIDATED PURE-DOMAIN VALUE ONLY: immutable Java 21 record preserving the exact profile family, version, and semantic hash supplied at repository creation. This is PARTIAL_PURE_DOMAIN_SUPPORT for REQ-GOV-001, not implemented repository creation or Gherkin behavior.",
+          "description" : "IMPLEMENTED AND JAVASPEC-VALIDATED PURE-DOMAIN VALUE ONLY: immutable Java 21 record preserving the exact profile family, version, and semantic hash supplied at repository creation. This does not implement repository creation or accepted publication.",
           "documentation" : { },
           "id" : "13",
           "name" : "Profile Selection",
@@ -573,61 +573,106 @@
           "tags" : "Element,Component,Partial Pure Domain Support",
           "technology" : "Java 21 record"
         }, {
-          "description" : "ABSENT BEYOND MODULE/PACKAGE SCAFFOLD: planned task-specific commands and authorization-filtered queries for profile publication, exact binding, preview, conformance, one-time bootstrap, and evaluation. REQ-GOV-001 Gherkin remains @not-implemented.",
+          "description" : "IMPLEMENTED AND CUCUMBER-VALIDATED FOR THE REQ-GOV-025 REJECTION PATH ONLY: validates a candidate before sequencing profile publication and binding. A rejected candidate returns the validator's stable sanitized diagnostic and makes zero calls to both side-effect ports. The post-validation accepted path is present as orchestration code but is not behaviorally claimed or validated.",
           "documentation" : { },
           "id" : "14",
-          "name" : "Repository Governance Application Service",
+          "name" : "Public Policy Authoring Service",
           "properties" : {
-            "structurizr.dsl.identifier" : "magrathea.repositoryGovernance.repositoryGovernanceService"
+            "structurizr.dsl.identifier" : "magrathea.repositoryGovernance.publicPolicyAuthoringService"
           },
           "relationships" : [ {
-            "description" : "Validates, compiles, previews, checks conformance, and evaluates exact immutable policies",
+            "description" : "Validates untrusted policy YAML before any publication or binding side effect",
             "destinationId" : "15",
-            "id" : "58",
+            "id" : "61",
             "sourceId" : "14",
-            "tags" : "Relationship"
+            "tags" : "Relationship",
+            "technology" : "Reactor Mono; blocking parse subscribed on boundedElastic"
           }, {
-            "description" : "Persists and resolves immutable profile versions through semantic models and expected revisions",
+            "description" : "Invokes only after validation passes; zero calls on the validated rejection path",
             "destinationId" : "16",
-            "id" : "59",
+            "id" : "62",
             "sourceId" : "14",
-            "tags" : "Relationship"
+            "tags" : "Relationship",
+            "technology" : "Reactor Mono"
           }, {
-            "description" : "Persists and resolves exact repository binding revisions through semantic models and expected revisions",
+            "description" : "Invokes only after validation and publication pass; zero calls on the validated rejection path",
             "destinationId" : "17",
-            "id" : "60",
+            "id" : "63",
             "sourceId" : "14",
-            "tags" : "Relationship"
-          }, {
-            "description" : "Uses verified projections for bounded queries and evaluation; cache misses rebuild off the event loop or deny/retry",
-            "destinationId" : "19",
-            "id" : "66",
-            "sourceId" : "14",
-            "tags" : "Relationship"
+            "tags" : "Relationship",
+            "technology" : "Reactor Mono"
           } ],
-          "tags" : "Element,Component,Planned",
-          "technology" : "Java 21; Reactor dependency wired"
+          "tags" : "Element,Component,Implemented Slice",
+          "technology" : "Java 21; Reactor Mono"
         }, {
-          "description" : "ABSENT: no YAML parser safety, validation, normalization, compilation, hashing, or deterministic evaluator is implemented. SnakeYAML Engine 3.0.1 is dependency wiring only. The planned component fails closed for missing, stale, corrupt, ambiguous, or unsupported inputs.",
+          "description" : "IMPLEMENTED AND CUCUMBER-VALIDATED FOR REQ-GOV-025: uses SnakeYAML Engine 3.0.1 with strict settings and a closed vocabulary to reject duplicate keys, unknown fields, YAML references, custom tags, multiple documents, executable constructs, external access, and unbounded matchers. It emits stable sanitized GOV-YAML-001 through GOV-YAML-008 diagnostics and runs blocking parsing on Reactor boundedElastic. This is validation only, not policy compilation or evaluation.",
           "documentation" : { },
           "id" : "15",
+          "name" : "Strict Policy YAML Validator",
+          "properties" : {
+            "structurizr.dsl.identifier" : "magrathea.repositoryGovernance.strictPolicyYamlValidator"
+          },
+          "tags" : "Element,Component,Implemented Slice",
+          "technology" : "SnakeYAML Engine 3.0.1; Reactor boundedElastic"
+        }, {
+          "description" : "IMPLEMENTED INTERFACE USED AS A REJECTION-SAFETY BOUNDARY: publication can only be sequenced after validation passes; focused REQ-GOV-025 scenarios verify zero calls on rejection. No implementation or accepted-publication behavior is claimed.",
+          "documentation" : { },
+          "id" : "16",
+          "name" : "Profile Version Publication Port",
+          "properties" : {
+            "structurizr.dsl.identifier" : "magrathea.repositoryGovernance.profileVersionPublicationPort"
+          },
+          "tags" : "Element,Component,Partial",
+          "technology" : "Java interface; Reactor Mono"
+        }, {
+          "description" : "IMPLEMENTED INTERFACE USED AS A REJECTION-SAFETY BOUNDARY: binding can only follow successful validation and publication; focused REQ-GOV-025 scenarios verify zero calls on rejection. No adapter, activation implementation, or accepted-binding behavior is claimed.",
+          "documentation" : { },
+          "id" : "17",
+          "name" : "Active Profile Binding Port",
+          "properties" : {
+            "structurizr.dsl.identifier" : "magrathea.repositoryGovernance.activeProfileBindingPort"
+          },
+          "tags" : "Element,Component,Partial",
+          "technology" : "Java interface; Reactor Mono"
+        }, {
+          "description" : "ABSENT: safe rejection validation does not compile, normalize, hash, or evaluate policies. The planned component fails closed for missing, stale, corrupt, ambiguous, or unsupported inputs.",
+          "documentation" : { },
+          "id" : "18",
           "name" : "Policy Compiler and Evaluator",
           "properties" : {
             "structurizr.dsl.identifier" : "magrathea.repositoryGovernance.policyCompilerEvaluator"
           },
           "relationships" : [ {
             "description" : "Builds and verifies immutable compiled snapshots and query models by authoritative revision/hash and compiler/schema version",
+            "destinationId" : "22",
+            "id" : "68",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          }, {
+            "description" : "PLANNED: resolves immutable profiles for compilation and evaluation",
             "destinationId" : "19",
-            "id" : "65",
-            "sourceId" : "15",
+            "id" : "69",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          }, {
+            "description" : "PLANNED: resolves exact active binding revisions for evaluation",
+            "destinationId" : "20",
+            "id" : "70",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          }, {
+            "description" : "PLANNED: uses verified projections for bounded queries and evaluation; cache misses rebuild off the event loop or deny/retry",
+            "destinationId" : "22",
+            "id" : "71",
+            "sourceId" : "18",
             "tags" : "Relationship"
           } ],
           "tags" : "Element,Component,Planned",
-          "technology" : "Pure Java 21 domain component planned; SnakeYAML Engine 3.0.1 wired only"
+          "technology" : "Pure Java 21 domain component planned"
         }, {
-          "description" : "ABSENT BEYOND MODULE/PACKAGE SCAFFOLD: planned semantic port for immutable profile identities, versions, normalized source facts, lineage, and opaque logical revisions without exposing Git storage mechanics.",
+          "description" : "ABSENT: planned broader semantic port for immutable profile identities, versions, normalized source facts, lineage, and opaque logical revisions without exposing Git storage mechanics. It is not the implemented rejection-safety Profile Version Publication Port.",
           "documentation" : { },
-          "id" : "16",
+          "id" : "19",
           "name" : "Workflow Profile Repository Port",
           "properties" : {
             "structurizr.dsl.identifier" : "magrathea.repositoryGovernance.workflowProfileRepositoryPort"
@@ -635,9 +680,9 @@
           "tags" : "Element,Component,Planned",
           "technology" : "Java interface planned"
         }, {
-          "description" : "ABSENT BEYOND MODULE/PACKAGE SCAFFOLD: planned semantic port for exact repository binding revisions and active semantic hashes using expected semantic revisions, without exposing internal Git refs or object IDs.",
+          "description" : "ABSENT: planned broader semantic port for exact repository binding revisions and active semantic hashes using expected semantic revisions, without exposing internal Git refs or object IDs. It is not the implemented rejection-safety Active Profile Binding Port.",
           "documentation" : { },
-          "id" : "17",
+          "id" : "20",
           "name" : "Workflow Binding Repository Port",
           "properties" : {
             "structurizr.dsl.identifier" : "magrathea.repositoryGovernance.workflowBindingRepositoryPort"
@@ -645,30 +690,30 @@
           "tags" : "Element,Component,Planned",
           "technology" : "Java interface planned"
         }, {
-          "description" : "ABSENT: JGit is wired as a dependency, but no adapter behavior exists. The planned adapter implements both semantic repository ports using one private local bare Git repository, adapter-internal CAS, locking, atomic ref transactions, integrity checks, backup/restore, and deterministic projection reconciliation.",
+          "description" : "ABSENT: JGit is wired as a dependency, but no adapter behavior exists. The planned adapter implements the broader semantic repository ports using one private local bare Git repository, adapter-internal CAS, locking, atomic ref transactions, integrity checks, backup/restore, and deterministic projection reconciliation.",
           "documentation" : { },
-          "id" : "18",
+          "id" : "21",
           "name" : "Local Git Governance Store Adapter",
           "properties" : {
             "structurizr.dsl.identifier" : "magrathea.repositoryGovernance.localGitGovernanceStoreAdapter"
           },
           "relationships" : [ {
             "description" : "Implements immutable profile persistence without exposing Git mechanics",
-            "destinationId" : "16",
-            "id" : "61",
-            "sourceId" : "18",
+            "destinationId" : "19",
+            "id" : "64",
+            "sourceId" : "21",
             "tags" : "Relationship"
           }, {
             "description" : "Implements binding persistence with adapter-internal CAS and locking",
-            "destinationId" : "17",
-            "id" : "62",
-            "sourceId" : "18",
+            "destinationId" : "20",
+            "id" : "65",
+            "sourceId" : "21",
             "tags" : "Relationship"
           }, {
             "description" : "Reads and writes authoritative profile and binding records in the private local bare repository",
-            "destinationId" : "24",
-            "id" : "63",
-            "sourceId" : "18",
+            "destinationId" : "27",
+            "id" : "66",
+            "sourceId" : "21",
             "tags" : "Relationship",
             "technology" : "JGit/filesystem access on a dedicated bounded blocking scheduler"
           } ],
@@ -677,7 +722,7 @@
         }, {
           "description" : "ABSENT: planned verified compiled snapshots, catalog views, binding lookups, and indexes keyed by authoritative opaque revision/hash plus schema/compiler version. They remain discardable caches, never a second authority.",
           "documentation" : { },
-          "id" : "19",
+          "id" : "22",
           "name" : "Compiled Policy Snapshots and Query Models",
           "properties" : {
             "structurizr.dsl.identifier" : "magrathea.repositoryGovernance.policyProjections"
@@ -685,7 +730,7 @@
           "tags" : "Element,Component,Planned",
           "technology" : "Immutable in-memory and persisted projections; technology TBD"
         } ],
-        "description" : "PARTIAL_PURE_DOMAIN_SUPPORT for REQ-GOV-001 only: four Maven modules are scaffolded (domain, reactive repository application, reactive application, and reactive infrastructure), bootstrap and coverage wiring are present, and the full 26-project Maven test reactor passes. The immutable Java 21 ProfileSelection record preserves the exact family, version, and semantic hash and is javaspec-validated. REQ-GOV-001 Gherkin remains @not-implemented. SnakeYAML Engine 3.0.1 and JGit dependencies are wired but do not implement safe YAML parsing or Local Governance Git persistence; both remain absent. The accepted broader design still owns declarative repository-policy semantics, exact bindings, compilation, conformance, deterministic evaluation, and policy decision facts, but none of that broader behavior is implemented.",
+        "description" : "PARTIAL: the implemented-and-validated REQ-GOV-025 rejection slice strictly parses untrusted policy YAML with SnakeYAML Engine 3.0.1, rejects all eight specified unsafe construct classes with stable sanitized GOV-YAML-001 through GOV-YAML-008 diagnostics before publication, and isolates blocking validation on Reactor boundedElastic. Focused Cucumber evidence is 8 scenarios/40 steps passing, and full Maven verify passes. Rejection invokes neither profile publication nor active binding. The immutable ProfileSelection record separately provides javaspec-validated partial pure-domain support. No accepted-publication behavior, compilation/evaluation, Local Governance Git adapter, REQ-GOV-026/027, or other governance story is implemented.",
         "documentation" : { },
         "id" : "12",
         "name" : "Repository Governance",
@@ -695,31 +740,31 @@
         "relationships" : [ {
           "description" : "Requests current authorization and platform capability facts for governance commands; policy YAML cannot invent principals or bypass authorization",
           "destinationId" : "5",
-          "id" : "49",
+          "id" : "52",
           "sourceId" : "12",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "Reads and writes authoritative profile and binding records in the private local bare repository",
-          "destinationId" : "24",
-          "id" : "64",
-          "linkedRelationshipId" : "63",
+          "destinationId" : "27",
+          "id" : "67",
+          "linkedRelationshipId" : "66",
           "sourceId" : "12",
           "technology" : "JGit/filesystem access on a dedicated bounded blocking scheduler"
         }, {
           "description" : "Records planned durable intent/outbox and security/policy-decision audit separately from authoritative profile and binding history",
-          "destinationId" : "23",
-          "id" : "67",
+          "destinationId" : "26",
+          "id" : "72",
           "sourceId" : "12",
           "tags" : "Relationship",
           "technology" : "Synchronous JDBC on a dedicated bounded database scheduler planned"
         } ],
-        "tags" : "Element,Container,Partial Pure Domain Support,Bounded Context,Accepted Direction",
-        "technology" : "Java 21; scaffolded Maven modules; SnakeYAML Engine 3.0.1 and JGit dependencies wired"
+        "tags" : "Element,Container,Partial,Bounded Context,Accepted Direction",
+        "technology" : "Java 21; Reactor; SnakeYAML Engine 3.0.1"
       }, {
         "description" : "PLANNED EXTRACTABLE RUNTIME UNIT: embedded restricted SSH endpoint. Accepts public-key authentication for the fixed username 'git', permits only upload-pack and receive-pack exec requests, and delegates identity, canonical path resolution, authorization, and Git execution. Embedded SSH library and port topology remain to be selected.",
         "documentation" : { },
-        "id" : "20",
+        "id" : "23",
         "name" : "SSH Transport",
         "properties" : {
           "structurizr.dsl.identifier" : "magrathea.sshTransport"
@@ -727,22 +772,22 @@
         "relationships" : [ {
           "description" : "Maps an accepted public key to a principal and requests current repository/ref authorization",
           "destinationId" : "5",
-          "id" : "38",
-          "sourceId" : "20",
+          "id" : "41",
+          "sourceId" : "23",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "Resolves a validated canonical namespace/repository path to stable repository identity",
           "destinationId" : "6",
-          "id" : "39",
-          "sourceId" : "20",
+          "id" : "42",
+          "sourceId" : "23",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "Dispatches authorized upload-pack or receive-pack sessions without invoking a shell",
           "destinationId" : "11",
-          "id" : "40",
-          "sourceId" : "20",
+          "id" : "43",
+          "sourceId" : "23",
           "tags" : "Relationship",
           "technology" : "Git service application port and byte streams"
         } ],
@@ -751,7 +796,7 @@
       }, {
         "description" : "PLANNED EXTRACTABLE BOUNDED CONTEXT: owns pull request identity and lifecycle, discussion/review state, observed source and target tips, mergeability, policy orchestration, and merge audit. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. Git remains authoritative for branches and commits.",
         "documentation" : { },
-        "id" : "21",
+        "id" : "24",
         "name" : "Code Review",
         "properties" : {
           "structurizr.dsl.identifier" : "magrathea.codeReview"
@@ -759,36 +804,36 @@
         "relationships" : [ {
           "description" : "Reauthorizes pull request and target-ref mutations at execution time",
           "destinationId" : "5",
-          "id" : "45",
-          "sourceId" : "21",
+          "id" : "48",
+          "sourceId" : "24",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "Resolves stable source and target repository identities and lifecycle state",
           "destinationId" : "6",
-          "id" : "46",
-          "sourceId" : "21",
+          "id" : "49",
+          "sourceId" : "24",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "Reads tips and diffs and requests a conditional merge/ref update using expected object IDs",
           "destinationId" : "11",
-          "id" : "47",
-          "sourceId" : "21",
+          "id" : "50",
+          "sourceId" : "24",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "Requests an execution-time decision for an exact pull-request or lifecycle mutation using current approval, check, actor, binding, and ref facts",
           "destinationId" : "12",
-          "id" : "48",
-          "sourceId" : "21",
+          "id" : "51",
+          "sourceId" : "24",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "Uses replaceable pull-request command and purpose-specific query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries",
-          "destinationId" : "23",
-          "id" : "57",
-          "sourceId" : "21",
+          "destinationId" : "26",
+          "id" : "60",
+          "sourceId" : "24",
           "tags" : "Relationship",
           "technology" : "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
         } ],
@@ -797,7 +842,7 @@
       }, {
         "description" : "PLANNED EXTRACTABLE PRESENTATION CONTEXT/BFF: reactive web orchestration for an original GitHub-familiar UI covering repositories, trees, commits, diffs, nested groups, SSH-key management, and pull requests. It delegates authorization to Identity and Access; UI implementation details are not yet selected.",
         "documentation" : { },
-        "id" : "22",
+        "id" : "25",
         "name" : "Web Experience",
         "properties" : {
           "structurizr.dsl.identifier" : "magrathea.webExperience"
@@ -805,36 +850,36 @@
         "relationships" : [ {
           "description" : "Authenticates web sessions and requests authorization decisions",
           "destinationId" : "5",
-          "id" : "33",
-          "sourceId" : "22",
+          "id" : "36",
+          "sourceId" : "25",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "Uses group hierarchy, canonical repository routes, and catalog lifecycle use cases",
           "destinationId" : "6",
-          "id" : "34",
-          "sourceId" : "22",
+          "id" : "37",
+          "sourceId" : "25",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "Queries refs, commits, trees, blobs, and diffs through bounded blocking adapters",
           "destinationId" : "11",
-          "id" : "35",
-          "sourceId" : "22",
+          "id" : "38",
+          "sourceId" : "25",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "Uses the repository Policy panel to list exact profiles, preview and explain policies, submit authorized governance commands, and inspect conformance and history",
           "destinationId" : "12",
-          "id" : "36",
-          "sourceId" : "22",
+          "id" : "39",
+          "sourceId" : "25",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         }, {
           "description" : "Uses pull request, discussion, review, and merge use cases",
-          "destinationId" : "21",
-          "id" : "37",
-          "sourceId" : "22",
+          "destinationId" : "24",
+          "id" : "40",
+          "sourceId" : "25",
           "tags" : "Relationship",
           "technology" : "In-process application port initially"
         } ],
@@ -843,7 +888,7 @@
       }, {
         "description" : "PARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001: one SQLite database stores namespace_group and catalog_repository rows used by the implemented Namespace Catalog command/query adapter with immediate consistency. Durable production storage, WAL configuration, and schemas for identities, permissions, pull requests, reviews, durable intents/outbox, and security/policy-decision audit remain planned or not implemented. It is not authoritative for policy profiles or bindings. This is pragmatic command/query separation, not event sourcing, messaging, a generic bus, or separate command/query stores; Git objects and refs remain outside this database.",
         "documentation" : { },
-        "id" : "23",
+        "id" : "26",
         "name" : "SQLite Metadata Database",
         "properties" : {
           "structurizr.dsl.identifier" : "magrathea.metadataStore"
@@ -853,7 +898,7 @@
       }, {
         "description" : "ACCEPTED DIRECTION / PLANNED / NOT IMPLEMENTED: one application-owned local bare Git repository stores authoritative immutable policy profile versions and repository binding revisions behind Repository Governance's semantic persistence ports. It is internal infrastructure, not HostedRepository, and has no Namespace Catalog identity, tenant listing, clone URL, SSH/HTTP route, pull request, webhook, import/mirror flow, or ordinary Git Repository Service reachability. Compiled snapshots and query models are rebuilt from this authority.",
         "documentation" : { },
-        "id" : "24",
+        "id" : "27",
         "name" : "Private Governance Git Store",
         "properties" : {
           "structurizr.dsl.identifier" : "magrathea.governanceGitStore"
@@ -863,7 +908,7 @@
       }, {
         "description" : "PLANNED: dedicated durable local storage root containing bare Git repositories, objects, packs, and refs for the single-node MVP. Catalog identity and authorization are not derived solely from filesystem paths.",
         "documentation" : { },
-        "id" : "25",
+        "id" : "28",
         "name" : "Durable Bare-Repository Storage",
         "properties" : {
           "structurizr.dsl.identifier" : "magrathea.bareRepositoryStore"
@@ -871,7 +916,7 @@
         "tags" : "Element,Container,Database,Planned",
         "technology" : "Local durable filesystem; layout TBD"
       } ],
-      "description" : "PARTIAL: REQ-NS-001 has an implementation-informed Namespace Catalog slice for nested group hierarchy creation, repository catalog creation, and group repository listing. Repository Governance has four scaffolded Maven modules and PARTIAL_PURE_DOMAIN_SUPPORT only: the immutable Java 21 ProfileSelection record preserves the exact family, version, and semantic hash and is javaspec-validated. REQ-GOV-001 Gherkin remains @not-implemented; YAML parser safety, Local Governance Git persistence, and all broader governance behavior are absent. Git-over-SSH, pull requests, the web experience, and all other capabilities remain planned or not implemented.",
+      "description" : "PARTIAL: REQ-NS-001 has an implementation-informed Namespace Catalog slice. Repository Governance has an implemented-and-validated REQ-GOV-025 rejection slice: unsafe policy YAML is rejected before publication with stable sanitized diagnostics, and blocking validation is isolated on boundedElastic. It also has javaspec-validated partial pure-domain support for exact ProfileSelection. Policy compilation/evaluation, accepted publication and binding, Local Governance Git persistence, REQ-GOV-026/027, and all other governance stories remain not implemented. Git-over-SSH, pull requests, the web experience, and all other capabilities remain planned or not implemented.",
       "documentation" : { },
       "id" : "4",
       "name" : "Magrathea Git",
@@ -883,8 +928,8 @@
   },
   "name" : "Magrathea Git",
   "properties" : {
-    "structurizr.inspection.error" : "13",
-    "structurizr.dsl" : "d29ya3NwYWNlICJNYWdyYXRoZWEgR2l0IiAiUGhhc2UgMiBMQVRFIGFyY2hpdGVjdHVyZSBtb2RlbDogaW1wbGVtZW50YXRpb24taW5mb3JtZWQgZm9yIHRoZSBSRVEtTlMtMDAxIE5hbWVzcGFjZSBDYXRhbG9nIHNsaWNlLiBSZXBvc2l0b3J5IEdvdmVybmFuY2UgaGFzIHNjYWZmb2xkZWQgbW9kdWxlcyBhbmQgUEFSVElBTF9QVVJFX0RPTUFJTl9TVVBQT1JUIGZvciBleGFjdCBwcm9maWxlIHNlbGVjdGlvbjsgaXRzIEdoZXJraW4gYmVoYXZpb3IgYW5kIGFsbCBicm9hZGVyIGdvdmVybmFuY2UgY2FwYWJpbGl0aWVzIHJlbWFpbiBub3QgaW1wbGVtZW50ZWQuIiB7CgogICFpZGVudGlmaWVycyBoaWVyYXJjaGljYWwKCiAgbW9kZWwgewogICAgY29sbGFib3JhdG9yID0gcGVyc29uICJDb2xsYWJvcmF0b3IiICJEZXZlbG9wcyBzb2Z0d2FyZSwgd29ya3Mgd2l0aCByZXBvc2l0b3JpZXMgYW5kIG5lc3RlZCBncm91cHMsIGFuZCBjb2xsYWJvcmF0ZXMgdGhyb3VnaCBwdWxsIHJlcXVlc3RzLiIKICAgIGFkbWluaXN0cmF0b3IgPSBwZXJzb24gIkFkbWluaXN0cmF0b3IiICJPcGVyYXRlcyB0aGUgc2VsZi1ob3N0ZWQgc2VydmVyIGFuZCBhZG1pbmlzdGVycyBwcmluY2lwYWxzLCBTU0gga2V5cywgbWVtYmVyc2hpcHMsIGdyb3VwcywgYW5kIHJlcG9zaXRvcmllcy4iCiAgICBnaXRDbGllbnQgPSBzb2Z0d2FyZVN5c3RlbSAiR2l0IENsaWVudCIgIkV4dGVybmFsIEdpdCBjb21tYW5kLWxpbmUgY2xpZW50IG9yIGNvbXBhdGlibGUgZGV2ZWxvcGVyIHRvb2wgdGhhdCBzcGVha3MgdGhlIEdpdCBzbWFydCBwcm90b2NvbCBvdmVyIFNTSC4iICJFeHRlcm5hbCIKCiAgICBtYWdyYXRoZWEgPSBzb2Z0d2FyZVN5c3RlbSAiTWFncmF0aGVhIEdpdCIgIlBBUlRJQUw6IFJFUS1OUy0wMDEgaGFzIGFuIGltcGxlbWVudGF0aW9uLWluZm9ybWVkIE5hbWVzcGFjZSBDYXRhbG9nIHNsaWNlIGZvciBuZXN0ZWQgZ3JvdXAgaGllcmFyY2h5IGNyZWF0aW9uLCByZXBvc2l0b3J5IGNhdGFsb2cgY3JlYXRpb24sIGFuZCBncm91cCByZXBvc2l0b3J5IGxpc3RpbmcuIFJlcG9zaXRvcnkgR292ZXJuYW5jZSBoYXMgZm91ciBzY2FmZm9sZGVkIE1hdmVuIG1vZHVsZXMgYW5kIFBBUlRJQUxfUFVSRV9ET01BSU5fU1VQUE9SVCBvbmx5OiB0aGUgaW1tdXRhYmxlIEphdmEgMjEgUHJvZmlsZVNlbGVjdGlvbiByZWNvcmQgcHJlc2VydmVzIHRoZSBleGFjdCBmYW1pbHksIHZlcnNpb24sIGFuZCBzZW1hbnRpYyBoYXNoIGFuZCBpcyBqYXZhc3BlYy12YWxpZGF0ZWQuIFJFUS1HT1YtMDAxIEdoZXJraW4gcmVtYWlucyBAbm90LWltcGxlbWVudGVkOyBZQU1MIHBhcnNlciBzYWZldHksIExvY2FsIEdvdmVybmFuY2UgR2l0IHBlcnNpc3RlbmNlLCBhbmQgYWxsIGJyb2FkZXIgZ292ZXJuYW5jZSBiZWhhdmlvciBhcmUgYWJzZW50LiBHaXQtb3Zlci1TU0gsIHB1bGwgcmVxdWVzdHMsIHRoZSB3ZWIgZXhwZXJpZW5jZSwgYW5kIGFsbCBvdGhlciBjYXBhYmlsaXRpZXMgcmVtYWluIHBsYW5uZWQgb3Igbm90IGltcGxlbWVudGVkLiIgIlBhcnRpYWwiIHsKICAgICAgaWRlbnRpdHlBY2Nlc3MgPSBjb250YWluZXIgIklkZW50aXR5IGFuZCBBY2Nlc3MiICJQTEFOTkVEIEVYVFJBQ1RBQkxFIEJPVU5ERUQgQ09OVEVYVDogb3ducyBwcmluY2lwYWxzLCBTU0ggcHVibGljIGtleXMsIG1lbWJlcnNoaXBzLCBncmFudHMsIHJvbGVzLCBhbmQgY3VycmVudCBhdXRob3JpemF0aW9uIGRlY2lzaW9ucy4gU2VwYXJhdGVzIHRhc2stc3BlY2lmaWMgY29tbWFuZCBoYW5kbGluZyBmcm9tIHVzZS1jYXNlIHF1ZXJ5IGhhbmRsaW5nIHRocm91Z2ggYmVoYXZpb3ItZm9jdXNlZCBwZXJzaXN0ZW5jZSBwb3J0cy4gVGhlIGZpeGVkIFNTSCB1c2VybmFtZSAnZ2l0JyBpcyB0cmFuc3BvcnQgcm91dGluZyBkYXRhOyB0aGUgYWNjZXB0ZWQgcHVibGljIGtleSBpZGVudGlmaWVzIHRoZSBwcmluY2lwYWwuIiAiSmF2YSAyMSBib3VuZGVkIGNvbnRleHQ7IFNwcmluZyBCb290IDQgaW50ZWdyYXRpb24gcGxhbm5lZCIgIlBsYW5uZWQsQm91bmRlZCBDb250ZXh0IgoKICAgICAgbmFtZXNwYWNlQ2F0YWxvZyA9IGNvbnRhaW5lciAiTmFtZXNwYWNlIENhdGFsb2ciICJQQVJUSUFMIC8gSU1QTEVNRU5UQVRJT04tSU5GT1JNRUQgRk9SIFJFUS1OUy0wMDE6IGNyZWF0ZXMgYXJiaXRyYXJ5LWRlcHRoIGdyb3VwIGhpZXJhcmNoeSByb3dzLCBjcmVhdGVzIHJlcG9zaXRvcnkgY2F0YWxvZyBlbnRyaWVzIHdpdGggc3RhYmxlIGdlbmVyYXRlZCBpZGVudGl0aWVzIGFuZCBjYW5vbmljYWwgcGF0aHMsIGFuZCBsaXN0cyByZXBvc2l0b3JpZXMgZGlyZWN0bHkgaW4gYSBncm91cC4gTmFtZXNwYWNlQ2F0YWxvZ1NlcnZpY2Ugc2VwYXJhdGVzIGdyb3VwL3JlcG9zaXRvcnkgY29tbWFuZHMgZnJvbSBncm91cCByZXBvc2l0b3J5IHF1ZXJpZXMgdGhyb3VnaCBkaXN0aW5jdCBwZXJzaXN0ZW5jZSBwb3J0cyBhbmQgbW9kZWxzLiBTcWxpdGVOYW1lc3BhY2VDYXRhbG9nQWRhcHRlciBpbXBsZW1lbnRzIGJvdGggcG9ydHMgb3ZlciBvbmUgU1FMaXRlIGRhdGFiYXNlIGFuZCBpc29sYXRlcyBzeW5jaHJvbm91cyBKREJDIG9uIGEgZGVkaWNhdGVkIGJvdW5kZWQtZWxhc3RpYyBzY2hlZHVsZXIuIEF1dGhvcml6YXRpb24gaXMgc3VwcGxpZWQgYnkgdGhlIGNhbGxpbmcgdXNlIGNhc2UgYW5kIGlzIG5vdCBpbXBsZW1lbnRlZCBoZXJlOyBicm9hZGVyIGNhdGFsb2cgbGlmZWN5Y2xlLCB2aXNpYmlsaXR5LCByb3V0ZSByZXNvbHV0aW9uLCBHaXQgc3RvcmFnZSBpbnRlZ3JhdGlvbiwgYW5kIHBvbGljeS1wcm9maWxlIHNlbGVjdGlvbiBkdXJpbmcgcmVwb3NpdG9yeSBjcmVhdGlvbiByZW1haW4gcGxhbm5lZCBvciBub3QgaW1wbGVtZW50ZWQuIERlY2xhcmF0aXZlIFJlcG9zaXRvcnkgR292ZXJuYW5jZSBpcyBhY2NlcHRlZCBhcyBhIHBsYW5uZWQgZGlyZWN0aW9uIGJ1dCBpcyBub3QgaW1wbGVtZW50ZWQuIiAiSmF2YSAyMTsgUmVhY3RvcjsgWGVyaWFsIFNRTGl0ZSBKREJDIiAiUGFydGlhbCxCb3VuZGVkIENvbnRleHQiIHsKICAgICAgICBuYW1lc3BhY2VDYXRhbG9nU2VydmljZSA9IGNvbXBvbmVudCAiTmFtZXNwYWNlIENhdGFsb2cgU2VydmljZSIgIklNUExFTUVOVEVEIEZPUiBSRVEtTlMtMDAxOiBOYW1lc3BhY2VDYXRhbG9nU2VydmljZSBpbXBsZW1lbnRzIEdyb3VwSGllcmFyY2h5Q29tbWFuZHMsIFJlcG9zaXRvcnlDb21tYW5kcywgYW5kIEdyb3VwUmVwb3NpdG9yeVF1ZXJpZXMuIEl0IGNyZWF0ZXMgaGllcmFyY2h5IHByZWZpeGVzIHNlcXVlbnRpYWxseSwgY3JlYXRlcyByZXBvc2l0b3J5IGlkZW50aXRpZXMgYW5kIGNhbm9uaWNhbCBwYXRocywgYW5kIG1hcHMgcGVyc2lzdGVkIHJvd3MgdG8gcXVlcnkgcmVzdWx0cy4iICJKYXZhIDIxOyBSZWFjdG9yIE1vbm8vRmx1eCIgIkltcGxlbWVudGVkIFNsaWNlIgogICAgICAgIG5hbWVzcGFjZUNhdGFsb2dDb21tYW5kUG9ydCA9IGNvbXBvbmVudCAiQ2F0YWxvZyBDb21tYW5kIFJlcG9zaXRvcnkgUG9ydCIgIklNUExFTUVOVEVEIEZPUiBSRVEtTlMtMDAxOiBOYW1lc3BhY2VDYXRhbG9nQ29tbWFuZFJlcG9zaXRvcnkgZGVmaW5lcyBncm91cCBhbmQgcmVwb3NpdG9yeSB3cml0ZXMgdXNpbmcgdGhlIGRpc3RpbmN0IEdyb3VwUm93IGFuZCBSZXBvc2l0b3J5Um93IHBlcnNpc3RlbmNlIG1vZGVscy4iICJKYXZhIGludGVyZmFjZTsgUmVhY3RvciBNb25vIiAiSW1wbGVtZW50ZWQgU2xpY2UiCiAgICAgICAgbmFtZXNwYWNlQ2F0YWxvZ1F1ZXJ5UG9ydCA9IGNvbXBvbmVudCAiQ2F0YWxvZyBRdWVyeSBSZXBvc2l0b3J5IFBvcnQiICJJTVBMRU1FTlRFRCBGT1IgUkVRLU5TLTAwMTogTmFtZXNwYWNlQ2F0YWxvZ1F1ZXJ5UmVwb3NpdG9yeSBkZWZpbmVzIHJlcG9zaXRvcnkgbGlzdGluZyBieSBOYW1lc3BhY2VQYXRoIHVzaW5nIHRoZSBSZXBvc2l0b3J5Um93IHF1ZXJ5IG1vZGVsLiIgIkphdmEgaW50ZXJmYWNlOyBSZWFjdG9yIEZsdXgiICJJbXBsZW1lbnRlZCBTbGljZSIKICAgICAgICBzcWxpdGVOYW1lc3BhY2VDYXRhbG9nQWRhcHRlciA9IGNvbXBvbmVudCAiU1FMaXRlIE5hbWVzcGFjZSBDYXRhbG9nIEFkYXB0ZXIiICJJTVBMRU1FTlRFRCBGT1IgUkVRLU5TLTAwMTogU3FsaXRlTmFtZXNwYWNlQ2F0YWxvZ0FkYXB0ZXIgaW1wbGVtZW50cyBib3RoIGNvbW1hbmQgYW5kIHF1ZXJ5IHBvcnRzIGFnYWluc3Qgb25lIFNRTGl0ZSBkYXRhYmFzZS4gRXZlcnkgYmxvY2tpbmcgSkRCQyB1bml0IGlzIHN1YnNjcmliZWQgb24gYSBkZWRpY2F0ZWQgbmFtZXNwYWNlLWNhdGFsb2cgYm91bmRlZC1lbGFzdGljIFNjaGVkdWxlciwgd2hpY2ggaXMgZGlzcG9zZWQgd2hlbiB0aGUgYWRhcHRlciBjbG9zZXMuIiAiWGVyaWFsIFNRTGl0ZSBKREJDOyBSZWFjdG9yIGJvdW5kZWQtZWxhc3RpYyBTY2hlZHVsZXIiICJJbXBsZW1lbnRlZCBTbGljZSIKICAgICAgfQoKICAgICAgZ2l0UmVwb3NpdG9yeSA9IGNvbnRhaW5lciAiR2l0IFJlcG9zaXRvcnkgU2VydmljZSIgIlBMQU5ORUQgRVhUUkFDVEFCTEUgQk9VTkRFRCBDT05URVhUOiBvd25zIGhvc3RlZCBiYXJlLXJlcG9zaXRvcnkgcHJvdmlzaW9uaW5nIGFuZCBHaXQgcmVmL29iamVjdCBvcGVyYXRpb25zLCBpbmNsdWRpbmcgdXBsb2FkLXBhY2ssIHJlY2VpdmUtcGFjaywgcXVlcmllcywgZGlmZnMsIGFuZCBjb25kaXRpb25hbCBtZXJnZSBvcGVyYXRpb25zLiBCbG9ja2luZyBmaWxlc3lzdGVtLCBwYWNrLCBhbmQgSkdpdCB3b3JrIGlzIGlzb2xhdGVkIGJlaGluZCBib3VuZGVkIGV4ZWN1dGlvbiByZXNvdXJjZXMgcmF0aGVyIHRoYW4gcnVuIG9uIHJlYWN0aXZlIGV2ZW50IGxvb3BzLiBJdCBzdXBwbGllcyBleGFjdCByZWYvb2JqZWN0IGZhY3RzIGFuZCBhcHBsaWVzIG9ubHkgUmVwb3NpdG9yeSBHb3Zlcm5hbmNlIGRlY2lzaW9ucyBmb3IgTWFncmF0aGVhLW1lZGlhdGVkIG11dGF0aW9uczsgaXQgZG9lcyBub3Qgb3duIHBvbGljeSBzZW1hbnRpY3MuIiAiSmF2YSAyMTsgSkdpdCBwbGFubmVkIChjb21wYXRpYmlsaXR5L3ZlcnNpb24gdG8gdmVyaWZ5KSIgIlBsYW5uZWQsQm91bmRlZCBDb250ZXh0IgoKICAgICAgcmVwb3NpdG9yeUdvdmVybmFuY2UgPSBjb250YWluZXIgIlJlcG9zaXRvcnkgR292ZXJuYW5jZSIgIlBBUlRJQUxfUFVSRV9ET01BSU5fU1VQUE9SVCBmb3IgUkVRLUdPVi0wMDEgb25seTogZm91ciBNYXZlbiBtb2R1bGVzIGFyZSBzY2FmZm9sZGVkIChkb21haW4sIHJlYWN0aXZlIHJlcG9zaXRvcnkgYXBwbGljYXRpb24sIHJlYWN0aXZlIGFwcGxpY2F0aW9uLCBhbmQgcmVhY3RpdmUgaW5mcmFzdHJ1Y3R1cmUpLCBib290c3RyYXAgYW5kIGNvdmVyYWdlIHdpcmluZyBhcmUgcHJlc2VudCwgYW5kIHRoZSBmdWxsIDI2LXByb2plY3QgTWF2ZW4gdGVzdCByZWFjdG9yIHBhc3Nlcy4gVGhlIGltbXV0YWJsZSBKYXZhIDIxIFByb2ZpbGVTZWxlY3Rpb24gcmVjb3JkIHByZXNlcnZlcyB0aGUgZXhhY3QgZmFtaWx5LCB2ZXJzaW9uLCBhbmQgc2VtYW50aWMgaGFzaCBhbmQgaXMgamF2YXNwZWMtdmFsaWRhdGVkLiBSRVEtR09WLTAwMSBHaGVya2luIHJlbWFpbnMgQG5vdC1pbXBsZW1lbnRlZC4gU25ha2VZQU1MIEVuZ2luZSAzLjAuMSBhbmQgSkdpdCBkZXBlbmRlbmNpZXMgYXJlIHdpcmVkIGJ1dCBkbyBub3QgaW1wbGVtZW50IHNhZmUgWUFNTCBwYXJzaW5nIG9yIExvY2FsIEdvdmVybmFuY2UgR2l0IHBlcnNpc3RlbmNlOyBib3RoIHJlbWFpbiBhYnNlbnQuIFRoZSBhY2NlcHRlZCBicm9hZGVyIGRlc2lnbiBzdGlsbCBvd25zIGRlY2xhcmF0aXZlIHJlcG9zaXRvcnktcG9saWN5IHNlbWFudGljcywgZXhhY3QgYmluZGluZ3MsIGNvbXBpbGF0aW9uLCBjb25mb3JtYW5jZSwgZGV0ZXJtaW5pc3RpYyBldmFsdWF0aW9uLCBhbmQgcG9saWN5IGRlY2lzaW9uIGZhY3RzLCBidXQgbm9uZSBvZiB0aGF0IGJyb2FkZXIgYmVoYXZpb3IgaXMgaW1wbGVtZW50ZWQuIiAiSmF2YSAyMTsgc2NhZmZvbGRlZCBNYXZlbiBtb2R1bGVzOyBTbmFrZVlBTUwgRW5naW5lIDMuMC4xIGFuZCBKR2l0IGRlcGVuZGVuY2llcyB3aXJlZCIgIlBhcnRpYWwgUHVyZSBEb21haW4gU3VwcG9ydCxCb3VuZGVkIENvbnRleHQsQWNjZXB0ZWQgRGlyZWN0aW9uIiB7CiAgICAgICAgcHJvZmlsZVNlbGVjdGlvbiA9IGNvbXBvbmVudCAiUHJvZmlsZSBTZWxlY3Rpb24iICJJTVBMRU1FTlRFRCBBTkQgSkFWQVNQRUMtVkFMSURBVEVEIFBVUkUtRE9NQUlOIFZBTFVFIE9OTFk6IGltbXV0YWJsZSBKYXZhIDIxIHJlY29yZCBwcmVzZXJ2aW5nIHRoZSBleGFjdCBwcm9maWxlIGZhbWlseSwgdmVyc2lvbiwgYW5kIHNlbWFudGljIGhhc2ggc3VwcGxpZWQgYXQgcmVwb3NpdG9yeSBjcmVhdGlvbi4gVGhpcyBpcyBQQVJUSUFMX1BVUkVfRE9NQUlOX1NVUFBPUlQgZm9yIFJFUS1HT1YtMDAxLCBub3QgaW1wbGVtZW50ZWQgcmVwb3NpdG9yeSBjcmVhdGlvbiBvciBHaGVya2luIGJlaGF2aW9yLiIgIkphdmEgMjEgcmVjb3JkIiAiUGFydGlhbCBQdXJlIERvbWFpbiBTdXBwb3J0IgogICAgICAgIHJlcG9zaXRvcnlHb3Zlcm5hbmNlU2VydmljZSA9IGNvbXBvbmVudCAiUmVwb3NpdG9yeSBHb3Zlcm5hbmNlIEFwcGxpY2F0aW9uIFNlcnZpY2UiICJBQlNFTlQgQkVZT05EIE1PRFVMRS9QQUNLQUdFIFNDQUZGT0xEOiBwbGFubmVkIHRhc2stc3BlY2lmaWMgY29tbWFuZHMgYW5kIGF1dGhvcml6YXRpb24tZmlsdGVyZWQgcXVlcmllcyBmb3IgcHJvZmlsZSBwdWJsaWNhdGlvbiwgZXhhY3QgYmluZGluZywgcHJldmlldywgY29uZm9ybWFuY2UsIG9uZS10aW1lIGJvb3RzdHJhcCwgYW5kIGV2YWx1YXRpb24uIFJFUS1HT1YtMDAxIEdoZXJraW4gcmVtYWlucyBAbm90LWltcGxlbWVudGVkLiIgIkphdmEgMjE7IFJlYWN0b3IgZGVwZW5kZW5jeSB3aXJlZCIgIlBsYW5uZWQiCiAgICAgICAgcG9saWN5Q29tcGlsZXJFdmFsdWF0b3IgPSBjb21wb25lbnQgIlBvbGljeSBDb21waWxlciBhbmQgRXZhbHVhdG9yIiAiQUJTRU5UOiBubyBZQU1MIHBhcnNlciBzYWZldHksIHZhbGlkYXRpb24sIG5vcm1hbGl6YXRpb24sIGNvbXBpbGF0aW9uLCBoYXNoaW5nLCBvciBkZXRlcm1pbmlzdGljIGV2YWx1YXRvciBpcyBpbXBsZW1lbnRlZC4gU25ha2VZQU1MIEVuZ2luZSAzLjAuMSBpcyBkZXBlbmRlbmN5IHdpcmluZyBvbmx5LiBUaGUgcGxhbm5lZCBjb21wb25lbnQgZmFpbHMgY2xvc2VkIGZvciBtaXNzaW5nLCBzdGFsZSwgY29ycnVwdCwgYW1iaWd1b3VzLCBvciB1bnN1cHBvcnRlZCBpbnB1dHMuIiAiUHVyZSBKYXZhIDIxIGRvbWFpbiBjb21wb25lbnQgcGxhbm5lZDsgU25ha2VZQU1MIEVuZ2luZSAzLjAuMSB3aXJlZCBvbmx5IiAiUGxhbm5lZCIKICAgICAgICB3b3JrZmxvd1Byb2ZpbGVSZXBvc2l0b3J5UG9ydCA9IGNvbXBvbmVudCAiV29ya2Zsb3cgUHJvZmlsZSBSZXBvc2l0b3J5IFBvcnQiICJBQlNFTlQgQkVZT05EIE1PRFVMRS9QQUNLQUdFIFNDQUZGT0xEOiBwbGFubmVkIHNlbWFudGljIHBvcnQgZm9yIGltbXV0YWJsZSBwcm9maWxlIGlkZW50aXRpZXMsIHZlcnNpb25zLCBub3JtYWxpemVkIHNvdXJjZSBmYWN0cywgbGluZWFnZSwgYW5kIG9wYXF1ZSBsb2dpY2FsIHJldmlzaW9ucyB3aXRob3V0IGV4cG9zaW5nIEdpdCBzdG9yYWdlIG1lY2hhbmljcy4iICJKYXZhIGludGVyZmFjZSBwbGFubmVkIiAiUGxhbm5lZCIKICAgICAgICB3b3JrZmxvd0JpbmRpbmdSZXBvc2l0b3J5UG9ydCA9IGNvbXBvbmVudCAiV29ya2Zsb3cgQmluZGluZyBSZXBvc2l0b3J5IFBvcnQiICJBQlNFTlQgQkVZT05EIE1PRFVMRS9QQUNLQUdFIFNDQUZGT0xEOiBwbGFubmVkIHNlbWFudGljIHBvcnQgZm9yIGV4YWN0IHJlcG9zaXRvcnkgYmluZGluZyByZXZpc2lvbnMgYW5kIGFjdGl2ZSBzZW1hbnRpYyBoYXNoZXMgdXNpbmcgZXhwZWN0ZWQgc2VtYW50aWMgcmV2aXNpb25zLCB3aXRob3V0IGV4cG9zaW5nIGludGVybmFsIEdpdCByZWZzIG9yIG9iamVjdCBJRHMuIiAiSmF2YSBpbnRlcmZhY2UgcGxhbm5lZCIgIlBsYW5uZWQiCiAgICAgICAgbG9jYWxHaXRHb3Zlcm5hbmNlU3RvcmVBZGFwdGVyID0gY29tcG9uZW50ICJMb2NhbCBHaXQgR292ZXJuYW5jZSBTdG9yZSBBZGFwdGVyIiAiQUJTRU5UOiBKR2l0IGlzIHdpcmVkIGFzIGEgZGVwZW5kZW5jeSwgYnV0IG5vIGFkYXB0ZXIgYmVoYXZpb3IgZXhpc3RzLiBUaGUgcGxhbm5lZCBhZGFwdGVyIGltcGxlbWVudHMgYm90aCBzZW1hbnRpYyByZXBvc2l0b3J5IHBvcnRzIHVzaW5nIG9uZSBwcml2YXRlIGxvY2FsIGJhcmUgR2l0IHJlcG9zaXRvcnksIGFkYXB0ZXItaW50ZXJuYWwgQ0FTLCBsb2NraW5nLCBhdG9taWMgcmVmIHRyYW5zYWN0aW9ucywgaW50ZWdyaXR5IGNoZWNrcywgYmFja3VwL3Jlc3RvcmUsIGFuZCBkZXRlcm1pbmlzdGljIHByb2plY3Rpb24gcmVjb25jaWxpYXRpb24uIiAiSkdpdCBkZXBlbmRlbmN5IHdpcmVkIG9ubHk7IGZpbGVzeXN0ZW0gYW5kIGRlZGljYXRlZCBib3VuZGVkIGJsb2NraW5nIHNjaGVkdWxlciBwbGFubmVkIiAiUGxhbm5lZCIKICAgICAgICBwb2xpY3lQcm9qZWN0aW9ucyA9IGNvbXBvbmVudCAiQ29tcGlsZWQgUG9saWN5IFNuYXBzaG90cyBhbmQgUXVlcnkgTW9kZWxzIiAiQUJTRU5UOiBwbGFubmVkIHZlcmlmaWVkIGNvbXBpbGVkIHNuYXBzaG90cywgY2F0YWxvZyB2aWV3cywgYmluZGluZyBsb29rdXBzLCBhbmQgaW5kZXhlcyBrZXllZCBieSBhdXRob3JpdGF0aXZlIG9wYXF1ZSByZXZpc2lvbi9oYXNoIHBsdXMgc2NoZW1hL2NvbXBpbGVyIHZlcnNpb24uIFRoZXkgcmVtYWluIGRpc2NhcmRhYmxlIGNhY2hlcywgbmV2ZXIgYSBzZWNvbmQgYXV0aG9yaXR5LiIgIkltbXV0YWJsZSBpbi1tZW1vcnkgYW5kIHBlcnNpc3RlZCBwcm9qZWN0aW9uczsgdGVjaG5vbG9neSBUQkQiICJQbGFubmVkIgogICAgICB9CgogICAgICBzc2hUcmFuc3BvcnQgPSBjb250YWluZXIgIlNTSCBUcmFuc3BvcnQiICJQTEFOTkVEIEVYVFJBQ1RBQkxFIFJVTlRJTUUgVU5JVDogZW1iZWRkZWQgcmVzdHJpY3RlZCBTU0ggZW5kcG9pbnQuIEFjY2VwdHMgcHVibGljLWtleSBhdXRoZW50aWNhdGlvbiBmb3IgdGhlIGZpeGVkIHVzZXJuYW1lICdnaXQnLCBwZXJtaXRzIG9ubHkgdXBsb2FkLXBhY2sgYW5kIHJlY2VpdmUtcGFjayBleGVjIHJlcXVlc3RzLCBhbmQgZGVsZWdhdGVzIGlkZW50aXR5LCBjYW5vbmljYWwgcGF0aCByZXNvbHV0aW9uLCBhdXRob3JpemF0aW9uLCBhbmQgR2l0IGV4ZWN1dGlvbi4gRW1iZWRkZWQgU1NIIGxpYnJhcnkgYW5kIHBvcnQgdG9wb2xvZ3kgcmVtYWluIHRvIGJlIHNlbGVjdGVkLiIgIkphdmEgMjEgZW1iZWRkZWQgU1NIIGVuZHBvaW50OyBsaWJyYXJ5IFRCRCIgIlBsYW5uZWQsQm91bmRlZCBDb250ZXh0IgoKICAgICAgY29kZVJldmlldyA9IGNvbnRhaW5lciAiQ29kZSBSZXZpZXciICJQTEFOTkVEIEVYVFJBQ1RBQkxFIEJPVU5ERUQgQ09OVEVYVDogb3ducyBwdWxsIHJlcXVlc3QgaWRlbnRpdHkgYW5kIGxpZmVjeWNsZSwgZGlzY3Vzc2lvbi9yZXZpZXcgc3RhdGUsIG9ic2VydmVkIHNvdXJjZSBhbmQgdGFyZ2V0IHRpcHMsIG1lcmdlYWJpbGl0eSwgcG9saWN5IG9yY2hlc3RyYXRpb24sIGFuZCBtZXJnZSBhdWRpdC4gU2VwYXJhdGVzIHRhc2stc3BlY2lmaWMgY29tbWFuZCBoYW5kbGluZyBmcm9tIHVzZS1jYXNlIHF1ZXJ5IGhhbmRsaW5nIHRocm91Z2ggYmVoYXZpb3ItZm9jdXNlZCBwZXJzaXN0ZW5jZSBwb3J0cy4gR2l0IHJlbWFpbnMgYXV0aG9yaXRhdGl2ZSBmb3IgYnJhbmNoZXMgYW5kIGNvbW1pdHMuIiAiSmF2YSAyMSBib3VuZGVkIGNvbnRleHQ7IFNwcmluZyBCb290IDQgaW50ZWdyYXRpb24gcGxhbm5lZCIgIlBsYW5uZWQsQm91bmRlZCBDb250ZXh0IgoKICAgICAgd2ViRXhwZXJpZW5jZSA9IGNvbnRhaW5lciAiV2ViIEV4cGVyaWVuY2UiICJQTEFOTkVEIEVYVFJBQ1RBQkxFIFBSRVNFTlRBVElPTiBDT05URVhUL0JGRjogcmVhY3RpdmUgd2ViIG9yY2hlc3RyYXRpb24gZm9yIGFuIG9yaWdpbmFsIEdpdEh1Yi1mYW1pbGlhciBVSSBjb3ZlcmluZyByZXBvc2l0b3JpZXMsIHRyZWVzLCBjb21taXRzLCBkaWZmcywgbmVzdGVkIGdyb3VwcywgU1NILWtleSBtYW5hZ2VtZW50LCBhbmQgcHVsbCByZXF1ZXN0cy4gSXQgZGVsZWdhdGVzIGF1dGhvcml6YXRpb24gdG8gSWRlbnRpdHkgYW5kIEFjY2VzczsgVUkgaW1wbGVtZW50YXRpb24gZGV0YWlscyBhcmUgbm90IHlldCBzZWxlY3RlZC4iICJTcHJpbmcgQm9vdCA0IHJlYWN0aXZlIHdlYiBvcmNoZXN0cmF0aW9uLCBKYXZhIDIxOyBVSSB0ZWNobm9sb2d5IFRCRCIgIlBsYW5uZWQsQm91bmRlZCBDb250ZXh0IgoKICAgICAgbWV0YWRhdGFTdG9yZSA9IGNvbnRhaW5lciAiU1FMaXRlIE1ldGFkYXRhIERhdGFiYXNlIiAiUEFSVElBTCAvIElNUExFTUVOVEFUSU9OLUlORk9STUVEIEZPUiBSRVEtTlMtMDAxOiBvbmUgU1FMaXRlIGRhdGFiYXNlIHN0b3JlcyBuYW1lc3BhY2VfZ3JvdXAgYW5kIGNhdGFsb2dfcmVwb3NpdG9yeSByb3dzIHVzZWQgYnkgdGhlIGltcGxlbWVudGVkIE5hbWVzcGFjZSBDYXRhbG9nIGNvbW1hbmQvcXVlcnkgYWRhcHRlciB3aXRoIGltbWVkaWF0ZSBjb25zaXN0ZW5jeS4gRHVyYWJsZSBwcm9kdWN0aW9uIHN0b3JhZ2UsIFdBTCBjb25maWd1cmF0aW9uLCBhbmQgc2NoZW1hcyBmb3IgaWRlbnRpdGllcywgcGVybWlzc2lvbnMsIHB1bGwgcmVxdWVzdHMsIHJldmlld3MsIGR1cmFibGUgaW50ZW50cy9vdXRib3gsIGFuZCBzZWN1cml0eS9wb2xpY3ktZGVjaXNpb24gYXVkaXQgcmVtYWluIHBsYW5uZWQgb3Igbm90IGltcGxlbWVudGVkLiBJdCBpcyBub3QgYXV0aG9yaXRhdGl2ZSBmb3IgcG9saWN5IHByb2ZpbGVzIG9yIGJpbmRpbmdzLiBUaGlzIGlzIHByYWdtYXRpYyBjb21tYW5kL3F1ZXJ5IHNlcGFyYXRpb24sIG5vdCBldmVudCBzb3VyY2luZywgbWVzc2FnaW5nLCBhIGdlbmVyaWMgYnVzLCBvciBzZXBhcmF0ZSBjb21tYW5kL3F1ZXJ5IHN0b3JlczsgR2l0IG9iamVjdHMgYW5kIHJlZnMgcmVtYWluIG91dHNpZGUgdGhpcyBkYXRhYmFzZS4iICJTUUxpdGUgdmlhIHN5bmNocm9ub3VzIFhlcmlhbCBKREJDOyBwcm9kdWN0aW9uIGR1cmFiaWxpdHkgYW5kIFdBTCBwbGFubmVkIiAiRGF0YWJhc2UsUGFydGlhbCIKCiAgICAgIGdvdmVybmFuY2VHaXRTdG9yZSA9IGNvbnRhaW5lciAiUHJpdmF0ZSBHb3Zlcm5hbmNlIEdpdCBTdG9yZSIgIkFDQ0VQVEVEIERJUkVDVElPTiAvIFBMQU5ORUQgLyBOT1QgSU1QTEVNRU5URUQ6IG9uZSBhcHBsaWNhdGlvbi1vd25lZCBsb2NhbCBiYXJlIEdpdCByZXBvc2l0b3J5IHN0b3JlcyBhdXRob3JpdGF0aXZlIGltbXV0YWJsZSBwb2xpY3kgcHJvZmlsZSB2ZXJzaW9ucyBhbmQgcmVwb3NpdG9yeSBiaW5kaW5nIHJldmlzaW9ucyBiZWhpbmQgUmVwb3NpdG9yeSBHb3Zlcm5hbmNlJ3Mgc2VtYW50aWMgcGVyc2lzdGVuY2UgcG9ydHMuIEl0IGlzIGludGVybmFsIGluZnJhc3RydWN0dXJlLCBub3QgSG9zdGVkUmVwb3NpdG9yeSwgYW5kIGhhcyBubyBOYW1lc3BhY2UgQ2F0YWxvZyBpZGVudGl0eSwgdGVuYW50IGxpc3RpbmcsIGNsb25lIFVSTCwgU1NIL0hUVFAgcm91dGUsIHB1bGwgcmVxdWVzdCwgd2ViaG9vaywgaW1wb3J0L21pcnJvciBmbG93LCBvciBvcmRpbmFyeSBHaXQgUmVwb3NpdG9yeSBTZXJ2aWNlIHJlYWNoYWJpbGl0eS4gQ29tcGlsZWQgc25hcHNob3RzIGFuZCBxdWVyeSBtb2RlbHMgYXJlIHJlYnVpbHQgZnJvbSB0aGlzIGF1dGhvcml0eS4iICJQcml2YXRlIGxvY2FsIGJhcmUgR2l0IHJlcG9zaXRvcnkgb24gYSBkZWRpY2F0ZWQgZHVyYWJsZSB2b2x1bWU7IEpHaXQvZmlsZXN5c3RlbSBwbGFubmVkIiAiRGF0YWJhc2UsUGxhbm5lZCxBY2NlcHRlZCBEaXJlY3Rpb24iCgogICAgICBiYXJlUmVwb3NpdG9yeVN0b3JlID0gY29udGFpbmVyICJEdXJhYmxlIEJhcmUtUmVwb3NpdG9yeSBTdG9yYWdlIiAiUExBTk5FRDogZGVkaWNhdGVkIGR1cmFibGUgbG9jYWwgc3RvcmFnZSByb290IGNvbnRhaW5pbmcgYmFyZSBHaXQgcmVwb3NpdG9yaWVzLCBvYmplY3RzLCBwYWNrcywgYW5kIHJlZnMgZm9yIHRoZSBzaW5nbGUtbm9kZSBNVlAuIENhdGFsb2cgaWRlbnRpdHkgYW5kIGF1dGhvcml6YXRpb24gYXJlIG5vdCBkZXJpdmVkIHNvbGVseSBmcm9tIGZpbGVzeXN0ZW0gcGF0aHMuIiAiTG9jYWwgZHVyYWJsZSBmaWxlc3lzdGVtOyBsYXlvdXQgVEJEIiAiRGF0YWJhc2UsUGxhbm5lZCIKICAgIH0KCiAgICBjb2xsYWJvcmF0b3IgLT4gbWFncmF0aGVhLndlYkV4cGVyaWVuY2UgIkJyb3dzZXMgY29kZSBhbmQgY29sbGFib3JhdGVzIHRocm91Z2ggZ3JvdXBzIGFuZCBwdWxsIHJlcXVlc3RzIiAiSFRUUFMiCiAgICBjb2xsYWJvcmF0b3IgLT4gZ2l0Q2xpZW50ICJSdW5zIGNsb25lLCBmZXRjaCwgYW5kIHB1c2ggY29tbWFuZHMiCiAgICBnaXRDbGllbnQgLT4gbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAiQ2xvbmVzLCBmZXRjaGVzLCBhbmQgcHVzaGVzIHVzaW5nIHRoZSBmaXhlZCBTU0ggdXNlcm5hbWUgJ2dpdCciICJHaXQgc21hcnQgcHJvdG9jb2wgb3ZlciBTU0giCiAgICBhZG1pbmlzdHJhdG9yIC0+IG1hZ3JhdGhlYS53ZWJFeHBlcmllbmNlICJBZG1pbmlzdGVycyBpZGVudGl0aWVzLCBTU0gga2V5cywgbWVtYmVyc2hpcHMsIGdyb3VwcywgYW5kIHJlcG9zaXRvcmllcyIgIkhUVFBTIgoKICAgIG1hZ3JhdGhlYS53ZWJFeHBlcmllbmNlIC0+IG1hZ3JhdGhlYS5pZGVudGl0eUFjY2VzcyAiQXV0aGVudGljYXRlcyB3ZWIgc2Vzc2lvbnMgYW5kIHJlcXVlc3RzIGF1dGhvcml6YXRpb24gZGVjaXNpb25zIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgIG1hZ3JhdGhlYS53ZWJFeHBlcmllbmNlIC0+IG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nICJVc2VzIGdyb3VwIGhpZXJhcmNoeSwgY2Fub25pY2FsIHJlcG9zaXRvcnkgcm91dGVzLCBhbmQgY2F0YWxvZyBsaWZlY3ljbGUgdXNlIGNhc2VzIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgIG1hZ3JhdGhlYS53ZWJFeHBlcmllbmNlIC0+IG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5ICJRdWVyaWVzIHJlZnMsIGNvbW1pdHMsIHRyZWVzLCBibG9icywgYW5kIGRpZmZzIHRocm91Z2ggYm91bmRlZCBibG9ja2luZyBhZGFwdGVycyIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZSAtPiBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UgIlVzZXMgdGhlIHJlcG9zaXRvcnkgUG9saWN5IHBhbmVsIHRvIGxpc3QgZXhhY3QgcHJvZmlsZXMsIHByZXZpZXcgYW5kIGV4cGxhaW4gcG9saWNpZXMsIHN1Ym1pdCBhdXRob3JpemVkIGdvdmVybmFuY2UgY29tbWFuZHMsIGFuZCBpbnNwZWN0IGNvbmZvcm1hbmNlIGFuZCBoaXN0b3J5IiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgIG1hZ3JhdGhlYS53ZWJFeHBlcmllbmNlIC0+IG1hZ3JhdGhlYS5jb2RlUmV2aWV3ICJVc2VzIHB1bGwgcmVxdWVzdCwgZGlzY3Vzc2lvbiwgcmV2aWV3LCBhbmQgbWVyZ2UgdXNlIGNhc2VzIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKCiAgICBtYWdyYXRoZWEuc3NoVHJhbnNwb3J0IC0+IG1hZ3JhdGhlYS5pZGVudGl0eUFjY2VzcyAiTWFwcyBhbiBhY2NlcHRlZCBwdWJsaWMga2V5IHRvIGEgcHJpbmNpcGFsIGFuZCByZXF1ZXN0cyBjdXJyZW50IHJlcG9zaXRvcnkvcmVmIGF1dGhvcml6YXRpb24iICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAtPiBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZyAiUmVzb2x2ZXMgYSB2YWxpZGF0ZWQgY2Fub25pY2FsIG5hbWVzcGFjZS9yZXBvc2l0b3J5IHBhdGggdG8gc3RhYmxlIHJlcG9zaXRvcnkgaWRlbnRpdHkiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAtPiBtYWdyYXRoZWEuZ2l0UmVwb3NpdG9yeSAiRGlzcGF0Y2hlcyBhdXRob3JpemVkIHVwbG9hZC1wYWNrIG9yIHJlY2VpdmUtcGFjayBzZXNzaW9ucyB3aXRob3V0IGludm9raW5nIGEgc2hlbGwiICJHaXQgc2VydmljZSBhcHBsaWNhdGlvbiBwb3J0IGFuZCBieXRlIHN0cmVhbXMiCiAgICBtYWdyYXRoZWEuZ2l0UmVwb3NpdG9yeSAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIlJlYXV0aG9yaXplcyBjdXJyZW50IHBlcm1pc3Npb24gZm9yIGVhY2ggcHJvcG9zZWQgcmVmIG11dGF0aW9uIGF0IGV4ZWN1dGlvbiB0aW1lLCBhbmQgcmVwb3J0cyB0aGUgb3V0Y29tZSBmb3IgYXVkaXQiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgoKICAgIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nIC0+IG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5ICJSZXF1ZXN0cyBpZGVtcG90ZW50IGhvc3RlZCBiYXJlLXJlcG9zaXRvcnkgcHJvdmlzaW9uaW5nIGFuZCBhcHBsaWVzIGFuIGFjY2VwdGVkIG9uZS10aW1lIGluaXRpYWxpemF0aW9uIHByb3Bvc2FsIHVzaW5nIGV4YWN0IGV4cGVjdGVkIG9iamVjdCBJRHMiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgLT4gbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlICJEdXJpbmcgcGxhbm5lZCByZXBvc2l0b3J5IGNyZWF0aW9uLCByZXF1ZXN0cyBleHBsaWNpdCBleGFjdC1wcm9maWxlIGJpbmRpbmcsIGV2YWx1YXRlcyB0aGUgY29tcGxldGUgYm9vdHN0cmFwIHNuYXBzaG90LCBhbmQgYWN0aXZhdGVzIG9ubHkgYSB2ZXJpZmllZCBjb25mb3JtYW50IGluaXRpYWxpemF0aW9uIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5IC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZSAiUmVxdWVzdHMgZGV0ZXJtaW5pc3RpYyBwb2xpY3kgZGVjaXNpb25zIGZvciBjb21wbGV0ZSBNYWdyYXRoZWEtbWVkaWF0ZWQgcmVmIGNvbW1hbmQgc2V0cyB1c2luZyBhbiBleGFjdCBiaW5kaW5nIHJldmlzaW9uL2hhc2ggYW5kIGN1cnJlbnQgcmVmL29iamVjdCBmYWN0cyIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICBtYWdyYXRoZWEuY29kZVJldmlldyAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIlJlYXV0aG9yaXplcyBwdWxsIHJlcXVlc3QgYW5kIHRhcmdldC1yZWYgbXV0YXRpb25zIGF0IGV4ZWN1dGlvbiB0aW1lIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgIG1hZ3JhdGhlYS5jb2RlUmV2aWV3IC0+IG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nICJSZXNvbHZlcyBzdGFibGUgc291cmNlIGFuZCB0YXJnZXQgcmVwb3NpdG9yeSBpZGVudGl0aWVzIGFuZCBsaWZlY3ljbGUgc3RhdGUiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgbWFncmF0aGVhLmNvZGVSZXZpZXcgLT4gbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgIlJlYWRzIHRpcHMgYW5kIGRpZmZzIGFuZCByZXF1ZXN0cyBhIGNvbmRpdGlvbmFsIG1lcmdlL3JlZiB1cGRhdGUgdXNpbmcgZXhwZWN0ZWQgb2JqZWN0IElEcyIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICBtYWdyYXRoZWEuY29kZVJldmlldyAtPiBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UgIlJlcXVlc3RzIGFuIGV4ZWN1dGlvbi10aW1lIGRlY2lzaW9uIGZvciBhbiBleGFjdCBwdWxsLXJlcXVlc3Qgb3IgbGlmZWN5Y2xlIG11dGF0aW9uIHVzaW5nIGN1cnJlbnQgYXBwcm92YWwsIGNoZWNrLCBhY3RvciwgYmluZGluZywgYW5kIHJlZiBmYWN0cyIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UgLT4gbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzICJSZXF1ZXN0cyBjdXJyZW50IGF1dGhvcml6YXRpb24gYW5kIHBsYXRmb3JtIGNhcGFiaWxpdHkgZmFjdHMgZm9yIGdvdmVybmFuY2UgY29tbWFuZHM7IHBvbGljeSBZQU1MIGNhbm5vdCBpbnZlbnQgcHJpbmNpcGFscyBvciBieXBhc3MgYXV0aG9yaXphdGlvbiIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCgogICAgbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzIC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICJVc2VzIHJlcGxhY2VhYmxlIGNvbW1hbmQtcmVwb3NpdG9yeSBhbmQgYXV0aG9yaXphdGlvbi1xdWVyeSBhZGFwdGVycyBiZWhpbmQgYmVoYXZpb3ItZm9jdXNlZCBwb3J0czsgc2hhcmVkLXN0b3JlIHVwZGF0ZXMgYXJlIGltbWVkaWF0ZWx5IHZpc2libGUgdG8gcXVlcmllcyIgIlN5bmNocm9ub3VzIFhlcmlhbCBKREJDIG9uIGRlZGljYXRlZCBib3VuZGVkIGRhdGFiYXNlIHNjaGVkdWxlciAocHJlZmVycmVkL3BsYW5uZWQ7IGNvbXBhdGliaWxpdHkgdG8gdmVyaWZ5KSIKICAgIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nLm5hbWVzcGFjZUNhdGFsb2dTZXJ2aWNlIC0+IG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nLm5hbWVzcGFjZUNhdGFsb2dDb21tYW5kUG9ydCAiQ3JlYXRlcyBoaWVyYXJjaHkgZ3JvdXBzIGFuZCByZXBvc2l0b3J5IGNhdGFsb2cgcm93cyB0aHJvdWdoIHRoZSBjb21tYW5kIHBvcnQiICJSZWFjdG9yIE1vbm8iCiAgICBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZy5uYW1lc3BhY2VDYXRhbG9nU2VydmljZSAtPiBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZy5uYW1lc3BhY2VDYXRhbG9nUXVlcnlQb3J0ICJMaXN0cyByZXBvc2l0b3JpZXMgaW4gYSBncm91cCB0aHJvdWdoIHRoZSBxdWVyeSBwb3J0IiAiUmVhY3RvciBGbHV4IgogICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cuc3FsaXRlTmFtZXNwYWNlQ2F0YWxvZ0FkYXB0ZXIgLT4gbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cubmFtZXNwYWNlQ2F0YWxvZ0NvbW1hbmRQb3J0ICJJbXBsZW1lbnRzIGdyb3VwIGFuZCByZXBvc2l0b3J5IHdyaXRlcyIKICAgIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nLnNxbGl0ZU5hbWVzcGFjZUNhdGFsb2dBZGFwdGVyIC0+IG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nLm5hbWVzcGFjZUNhdGFsb2dRdWVyeVBvcnQgIkltcGxlbWVudHMgZ3JvdXAgcmVwb3NpdG9yeSByZWFkcyIKICAgIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nLnNxbGl0ZU5hbWVzcGFjZUNhdGFsb2dBZGFwdGVyIC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICJDcmVhdGVzIG5hbWVzcGFjZS9jYXRhbG9nIHRhYmxlcyBhbmQgZXhlY3V0ZXMgY29tbWFuZC9xdWVyeSBKREJDIHN0YXRlbWVudHMgd2l0aCBpbW1lZGlhdGUgY29uc2lzdGVuY3kiICJTeW5jaHJvbm91cyBYZXJpYWwgU1FMaXRlIEpEQkMgb24gYSBkZWRpY2F0ZWQgYm91bmRlZC1lbGFzdGljIFNjaGVkdWxlciIKICAgIG1hZ3JhdGhlYS5jb2RlUmV2aWV3IC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICJVc2VzIHJlcGxhY2VhYmxlIHB1bGwtcmVxdWVzdCBjb21tYW5kIGFuZCBwdXJwb3NlLXNwZWNpZmljIHF1ZXJ5IGFkYXB0ZXJzIGJlaGluZCBiZWhhdmlvci1mb2N1c2VkIHBvcnRzOyBzaGFyZWQtc3RvcmUgdXBkYXRlcyBhcmUgaW1tZWRpYXRlbHkgdmlzaWJsZSB0byBxdWVyaWVzIiAiU3luY2hyb25vdXMgWGVyaWFsIEpEQkMgb24gZGVkaWNhdGVkIGJvdW5kZWQgZGF0YWJhc2Ugc2NoZWR1bGVyIChwcmVmZXJyZWQvcGxhbm5lZDsgY29tcGF0aWJpbGl0eSB0byB2ZXJpZnkpIgogICAgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLnJlcG9zaXRvcnlHb3Zlcm5hbmNlU2VydmljZSAtPiBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UucG9saWN5Q29tcGlsZXJFdmFsdWF0b3IgIlZhbGlkYXRlcywgY29tcGlsZXMsIHByZXZpZXdzLCBjaGVja3MgY29uZm9ybWFuY2UsIGFuZCBldmFsdWF0ZXMgZXhhY3QgaW1tdXRhYmxlIHBvbGljaWVzIgogICAgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLnJlcG9zaXRvcnlHb3Zlcm5hbmNlU2VydmljZSAtPiBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2Uud29ya2Zsb3dQcm9maWxlUmVwb3NpdG9yeVBvcnQgIlBlcnNpc3RzIGFuZCByZXNvbHZlcyBpbW11dGFibGUgcHJvZmlsZSB2ZXJzaW9ucyB0aHJvdWdoIHNlbWFudGljIG1vZGVscyBhbmQgZXhwZWN0ZWQgcmV2aXNpb25zIgogICAgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLnJlcG9zaXRvcnlHb3Zlcm5hbmNlU2VydmljZSAtPiBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2Uud29ya2Zsb3dCaW5kaW5nUmVwb3NpdG9yeVBvcnQgIlBlcnNpc3RzIGFuZCByZXNvbHZlcyBleGFjdCByZXBvc2l0b3J5IGJpbmRpbmcgcmV2aXNpb25zIHRocm91Z2ggc2VtYW50aWMgbW9kZWxzIGFuZCBleHBlY3RlZCByZXZpc2lvbnMiCiAgICBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UubG9jYWxHaXRHb3Zlcm5hbmNlU3RvcmVBZGFwdGVyIC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZS53b3JrZmxvd1Byb2ZpbGVSZXBvc2l0b3J5UG9ydCAiSW1wbGVtZW50cyBpbW11dGFibGUgcHJvZmlsZSBwZXJzaXN0ZW5jZSB3aXRob3V0IGV4cG9zaW5nIEdpdCBtZWNoYW5pY3MiCiAgICBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UubG9jYWxHaXRHb3Zlcm5hbmNlU3RvcmVBZGFwdGVyIC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZS53b3JrZmxvd0JpbmRpbmdSZXBvc2l0b3J5UG9ydCAiSW1wbGVtZW50cyBiaW5kaW5nIHBlcnNpc3RlbmNlIHdpdGggYWRhcHRlci1pbnRlcm5hbCBDQVMgYW5kIGxvY2tpbmciCiAgICBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UubG9jYWxHaXRHb3Zlcm5hbmNlU3RvcmVBZGFwdGVyIC0+IG1hZ3JhdGhlYS5nb3Zlcm5hbmNlR2l0U3RvcmUgIlJlYWRzIGFuZCB3cml0ZXMgYXV0aG9yaXRhdGl2ZSBwcm9maWxlIGFuZCBiaW5kaW5nIHJlY29yZHMgaW4gdGhlIHByaXZhdGUgbG9jYWwgYmFyZSByZXBvc2l0b3J5IiAiSkdpdC9maWxlc3lzdGVtIGFjY2VzcyBvbiBhIGRlZGljYXRlZCBib3VuZGVkIGJsb2NraW5nIHNjaGVkdWxlciIKICAgIG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZS5wb2xpY3lDb21waWxlckV2YWx1YXRvciAtPiBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UucG9saWN5UHJvamVjdGlvbnMgIkJ1aWxkcyBhbmQgdmVyaWZpZXMgaW1tdXRhYmxlIGNvbXBpbGVkIHNuYXBzaG90cyBhbmQgcXVlcnkgbW9kZWxzIGJ5IGF1dGhvcml0YXRpdmUgcmV2aXNpb24vaGFzaCBhbmQgY29tcGlsZXIvc2NoZW1hIHZlcnNpb24iCiAgICBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UucmVwb3NpdG9yeUdvdmVybmFuY2VTZXJ2aWNlIC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZS5wb2xpY3lQcm9qZWN0aW9ucyAiVXNlcyB2ZXJpZmllZCBwcm9qZWN0aW9ucyBmb3IgYm91bmRlZCBxdWVyaWVzIGFuZCBldmFsdWF0aW9uOyBjYWNoZSBtaXNzZXMgcmVidWlsZCBvZmYgdGhlIGV2ZW50IGxvb3Agb3IgZGVueS9yZXRyeSIKICAgIG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZSAtPiBtYWdyYXRoZWEubWV0YWRhdGFTdG9yZSAiUmVjb3JkcyBwbGFubmVkIGR1cmFibGUgaW50ZW50L291dGJveCBhbmQgc2VjdXJpdHkvcG9saWN5LWRlY2lzaW9uIGF1ZGl0IHNlcGFyYXRlbHkgZnJvbSBhdXRob3JpdGF0aXZlIHByb2ZpbGUgYW5kIGJpbmRpbmcgaGlzdG9yeSIgIlN5bmNocm9ub3VzIEpEQkMgb24gYSBkZWRpY2F0ZWQgYm91bmRlZCBkYXRhYmFzZSBzY2hlZHVsZXIgcGxhbm5lZCIKICAgIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5IC0+IG1hZ3JhdGhlYS5iYXJlUmVwb3NpdG9yeVN0b3JlICJQcm92aXNpb25zIGFuZCBhY2Nlc3NlcyBiYXJlIHJlcG9zaXRvcmllcywgb2JqZWN0cywgcGFja3MsIGFuZCByZWZzIHVzaW5nIGJvdW5kZWQgYmxvY2tpbmcgZXhlY3V0aW9uIiAiSkdpdC9maWxlc3lzdGVtIGFjY2VzcyIKCiAgICBkZXBsb3ltZW50RW52aXJvbm1lbnQgIlByb2R1Y3Rpb24gLSBQbGFubmVkIFNpbmdsZSBOb2RlIiB7CiAgICAgIGRlcGxveW1lbnROb2RlICJTaW5nbGUgQXBwbGljYXRpb24gSG9zdCIgIlBMQU5ORUQgTVZQOiBvbmUgb3BlcmF0b3ItbWFuYWdlZCBub2RlLiBIaWdoIGF2YWlsYWJpbGl0eSwgZ2VvLXJlcGxpY2F0aW9uLCBhbmQgZXh0ZXJuYWxpemVkIGJvdW5kZWQgY29udGV4dHMgYXJlIGRlZmVycmVkLiIgIlNlcnZlciBvcGVyYXRpbmcgc3lzdGVtIFRCRCIgIlBsYW5uZWQiIHsKICAgICAgICBkZXBsb3ltZW50Tm9kZSAiTWFncmF0aGVhIEdpdCBBcHBsaWNhdGlvbiBQcm9jZXNzIiAiUExBTk5FRDogb25lIGV4ZWN1dGFibGUgU3ByaW5nIEJvb3QgcHJvY2VzcyBjby1kZXBsb3lzIHRoZSBzZXZlbiBpbnRlbnRpb25hbGx5IGV4dHJhY3RhYmxlIGNvbnRleHRzIGZvciB0aGUgTVZQLiBDby1kZXBsb3ltZW50IGlzIGFuIG9wdGltaXphdGlvbiwgbm90IGEgbWVyZ2VyIG9mIGNvbnRleHQgb3duZXJzaGlwLiBTeW5jaHJvbm91cyBtZXRhZGF0YSBKREJDIHVuaXRzIGFyZSBvZmZsb2FkZWQgZnJvbSByZWFjdGl2ZSBldmVudCBsb29wcyB0byBhIGRhdGFiYXNlLXNwZWNpZmljIGJvdW5kZWQgc2NoZWR1bGVyLCBpc29sYXRlZCBmcm9tIEpHaXQgYmxvY2tpbmcgd29yay4iICJKYXZhIDIxIEpWTSwgU3ByaW5nIEJvb3QgNDsgZGVkaWNhdGVkIGJvdW5kZWQgZGF0YWJhc2Ugc2NoZWR1bGVyIHBsYW5uZWQiICJQbGFubmVkIiB7CiAgICAgICAgICBjb250YWluZXJJbnN0YW5jZSBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MKICAgICAgICAgIGNvbnRhaW5lckluc3RhbmNlIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nCiAgICAgICAgICBjb250YWluZXJJbnN0YW5jZSBtYWdyYXRoZWEuZ2l0UmVwb3NpdG9yeQogICAgICAgICAgY29udGFpbmVySW5zdGFuY2UgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlCiAgICAgICAgICBjb250YWluZXJJbnN0YW5jZSBtYWdyYXRoZWEuc3NoVHJhbnNwb3J0CiAgICAgICAgICBjb250YWluZXJJbnN0YW5jZSBtYWdyYXRoZWEuY29kZVJldmlldwogICAgICAgICAgY29udGFpbmVySW5zdGFuY2UgbWFncmF0aGVhLndlYkV4cGVyaWVuY2UKICAgICAgICB9CgogICAgICAgIGRlcGxveW1lbnROb2RlICJEdXJhYmxlIE1ldGFkYXRhIFZvbHVtZSIgIlBMQU5ORUQ6IGxvY2FsbHkgYXR0YWNoZWQgZHVyYWJsZSBzdG9yYWdlIGNvbnRhaW5zIHRoZSBzaW5nbGUgbGl2ZSBTUUxpdGUgZGF0YWJhc2UgdG9nZXRoZXIgd2l0aCBpdHMgV0FMIGFuZCBzaGFyZWQtbWVtb3J5IGZpbGVzLiBCYWNrdXAsIHJlc3RvcmUsIGNoZWNrcG9pbnRpbmcsIGNhcGFjaXR5LCBhbmQgZmlsZXN5c3RlbSBjaG9pY2VzIHJlcXVpcmUgb3BlcmF0aW9uYWwgdmVyaWZpY2F0aW9uLiIgIkxvY2FsIGR1cmFibGUgZmlsZXN5c3RlbS92b2x1bWU7IFNRTGl0ZSBkYXRhYmFzZSwgV0FMLCBhbmQgU0hNIGZpbGVzIiAiUGxhbm5lZCIgewogICAgICAgICAgY29udGFpbmVySW5zdGFuY2UgbWFncmF0aGVhLm1ldGFkYXRhU3RvcmUKICAgICAgICB9CgogICAgICAgIGRlcGxveW1lbnROb2RlICJQcml2YXRlIEdvdmVybmFuY2UgVm9sdW1lIiAiQUNDRVBURUQgRElSRUNUSU9OIC8gUExBTk5FRDogbG9jYWxseSBhdHRhY2hlZCBwcml2YXRlIHBlcnNpc3RlbnQgc3RvcmFnZSBmb3IgdGhlIGFwcGxpY2F0aW9uLW93bmVkIEdvdmVybmFuY2UgR2l0IHJlcG9zaXRvcnkuIEl0IHJlcXVpcmVzIGEgZGVkaWNhdGVkIHNlcnZpY2UgaWRlbnRpdHksIHJlc3RyaWN0aXZlIG93bmVyc2hpcC9tb2RlL3VtYXNrLCBjYW5vbmljYWwtcGF0aCBhbmQgc3ltbGluayBkZWZlbnNlcywgaW50ZWdyaXR5IGNoZWNrcywgY29tcGxldGUtc3RvcmUgYmFja3VwL3Jlc3RvcmUsIGFuZCBzaW5nbGUtd3JpdGVyIG9wZXJhdGlvbiB1bmxlc3MgZXhwbGljaXQgZmVuY2luZyBpcyBkZXNpZ25lZC4gSXQgaXMgbmV2ZXIgbW91bnRlZCBvciByb3V0ZWQgYXMgdGVuYW50IHJlcG9zaXRvcnkgc3RvcmFnZS4iICJQcml2YXRlIGR1cmFibGUgZmlsZXN5c3RlbS92b2x1bWU7IGJhcmUgR2l0IHJlcG9zaXRvcnkiICJQbGFubmVkLEFjY2VwdGVkIERpcmVjdGlvbiIgewogICAgICAgICAgY29udGFpbmVySW5zdGFuY2UgbWFncmF0aGVhLmdvdmVybmFuY2VHaXRTdG9yZQogICAgICAgIH0KCiAgICAgICAgZGVwbG95bWVudE5vZGUgIkR1cmFibGUgSG9zdGVkIFJlcG9zaXRvcnkgVm9sdW1lIiAiUExBTk5FRDogbG9jYWxseSBhdHRhY2hlZCBkdXJhYmxlIHN0b3JhZ2UgZGVkaWNhdGVkIHRvIHRlbmFudC1ob3N0ZWQgYmFyZSByZXBvc2l0b3JpZXMuIEJhY2t1cCwgcmVzdG9yZSwgY2FwYWNpdHksIGFuZCBmaWxlc3lzdGVtIGNob2ljZXMgcmVxdWlyZSBvcGVyYXRpb25hbCBkZWNpc2lvbnMuIiAiRHVyYWJsZSBmaWxlc3lzdGVtL3ZvbHVtZSwgdGVjaG5vbG9neSBUQkQiICJQbGFubmVkIiB7CiAgICAgICAgICBjb250YWluZXJJbnN0YW5jZSBtYWdyYXRoZWEuYmFyZVJlcG9zaXRvcnlTdG9yZQogICAgICAgIH0KICAgICAgfQogICAgfQogIH0KCiAgdmlld3MgewogICAgc3lzdGVtQ29udGV4dCBtYWdyYXRoZWEgIlN5c3RlbUNvbnRleHQiIHsKICAgICAgdGl0bGUgIkMxIFN5c3RlbSBDb250ZXh0OiBNYWdyYXRoZWEgR2l0IgogICAgICBkZXNjcmlwdGlvbiAiUGhhc2UgMiBMQVRFIGNvbnRleHQuIFJFUS1OUy0wMDEgaGFzIGFuIGltcGxlbWVudGF0aW9uLWluZm9ybWVkIE5hbWVzcGFjZSBDYXRhbG9nIHNsaWNlLiBSZXBvc2l0b3J5IEdvdmVybmFuY2UgaGFzIHNjYWZmb2xkZWQgbW9kdWxlcyBhbmQgUEFSVElBTF9QVVJFX0RPTUFJTl9TVVBQT1JUIG9ubHkgZm9yIHRoZSBleGFjdCBQcm9maWxlU2VsZWN0aW9uIHZhbHVlOyBSRVEtR09WLTAwMSBHaGVya2luIGFuZCBhbGwgYnJvYWRlciBnb3Zlcm5hbmNlIGJlaGF2aW9yIHJlbWFpbiBAbm90LWltcGxlbWVudGVkIG9yIGFic2VudC4gRXh0ZXJuYWwgSFRUUFMgYW5kIEdpdC1vdmVyLVNTSCBpbnRlcmFjdGlvbnMgYW5kIGV2ZXJ5IG90aGVyIGNhcGFiaWxpdHkgc2hvd24gYXQgdGhpcyBsZXZlbCByZW1haW4gcGxhbm5lZCBvciBub3QgaW1wbGVtZW50ZWQuIEludGVybmFsIGNvbnRhaW5lcnMgYXJlIGludGVudGlvbmFsbHkgaGlkZGVuLiIKICAgICAgaW5jbHVkZSBjb2xsYWJvcmF0b3IKICAgICAgaW5jbHVkZSBhZG1pbmlzdHJhdG9yCiAgICAgIGluY2x1ZGUgZ2l0Q2xpZW50CiAgICAgIGluY2x1ZGUgbWFncmF0aGVhCiAgICAgIGF1dG9MYXlvdXQgbHIKICAgIH0KCiAgICBjb250YWluZXIgbWFncmF0aGVhICJDb250YWluZXJzIiB7CiAgICAgIHRpdGxlICJDMiBDb250YWluZXJzOiBQYXJ0aWFsIE5hbWVzcGFjZSBhbmQgR292ZXJuYW5jZSBEb21haW4gU3VwcG9ydCIKICAgICAgZGVzY3JpcHRpb24gIklNUExFTUVOVEFUSU9OLUlORk9STUVEIGZvciB0aGUgUkVRLU5TLTAwMSBOYW1lc3BhY2UgQ2F0YWxvZyBzbGljZSBhbmQgUEFSVElBTF9QVVJFX0RPTUFJTl9TVVBQT1JUIGZvciBSRVEtR09WLTAwMSBvbmx5LiBSZXBvc2l0b3J5IEdvdmVybmFuY2UgaGFzIGZvdXIgc2NhZmZvbGRlZCBNYXZlbiBtb2R1bGVzOyBpdHMgaW1tdXRhYmxlIFByb2ZpbGVTZWxlY3Rpb24gcmVjb3JkIGlzIGphdmFzcGVjLXZhbGlkYXRlZCBhbmQgdGhlIDI2LXByb2plY3QgTWF2ZW4gdGVzdCByZWFjdG9yIHBhc3Nlcy4gSXRzIEdoZXJraW4gcmVtYWlucyBAbm90LWltcGxlbWVudGVkLiBTbmFrZVlBTUwgRW5naW5lIDMuMC4xIGFuZCBKR2l0IGFyZSB3aXJlZCBkZXBlbmRlbmNpZXMgb25seTogWUFNTCBwYXJzZXIgc2FmZXR5IGFuZCB0aGUgTG9jYWwgR292ZXJuYW5jZSBHaXQgYWRhcHRlciBhcmUgYWJzZW50LiBUaGUgcHJpdmF0ZSBHb3Zlcm5hbmNlIEdpdCBwZXJzaXN0ZW5jZSBib3VuZGFyeSBhbmQgYnJvYWRlciBnb3Zlcm5hbmNlIGJlaGF2aW9yIHJlbWFpbiBwbGFubmVkIGFuZCBub3QgaW1wbGVtZW50ZWQuIFRoZSBHb3Zlcm5hbmNlIEdpdCBzdG9yZSBpcyBub3QgYSBob3N0ZWQgcmVwb3NpdG9yeSBhbmQgaGFzIG5vIHRlbmFudC1mYWNpbmcgY2F0YWxvZyBvciByb3V0ZS4iCiAgICAgIGluY2x1ZGUgY29sbGFib3JhdG9yCiAgICAgIGluY2x1ZGUgYWRtaW5pc3RyYXRvcgogICAgICBpbmNsdWRlIGdpdENsaWVudAogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5pZGVudGl0eUFjY2VzcwogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nCiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEuc3NoVHJhbnNwb3J0CiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLmNvZGVSZXZpZXcKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZQogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlCiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLmdvdmVybmFuY2VHaXRTdG9yZQogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5iYXJlUmVwb3NpdG9yeVN0b3JlCiAgICAgIGF1dG9MYXlvdXQgbHIKICAgIH0KCiAgICBjb21wb25lbnQgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgIk5hbWVzcGFjZUNhdGFsb2dDb21wb25lbnRzIiB7CiAgICAgIHRpdGxlICJDMyBOYW1lc3BhY2UgQ2F0YWxvZzogUkVRLU5TLTAwMSBJbXBsZW1lbnRhdGlvbi1JbmZvcm1lZCBTbGljZSIKICAgICAgZGVzY3JpcHRpb24gIklNUExFTUVOVEFUSU9OLUlORk9STUVEIEZPUiBSRVEtTlMtMDAxIG9ubHkuIE5hbWVzcGFjZUNhdGFsb2dTZXJ2aWNlIGltcGxlbWVudHMgaGllcmFyY2h5L3JlcG9zaXRvcnkgY29tbWFuZCBhbmQgZ3JvdXAgcmVwb3NpdG9yeSBxdWVyeSB1c2UgY2FzZXMuIERpc3RpbmN0IGNvbW1hbmQvcXVlcnkgcmVwb3NpdG9yeSBwb3J0cyBhbmQgcm93IG1vZGVscyBhcmUgaW1wbGVtZW50ZWQgYnkgb25lIFNRTGl0ZSBhZGFwdGVyOyBpdHMgc3luY2hyb25vdXMgSkRCQyB3b3JrIHJ1bnMgb24gYSBkZWRpY2F0ZWQgYm91bmRlZC1lbGFzdGljIHNjaGVkdWxlci4gQXV0aG9yaXphdGlvbiwgaW5ib3VuZCBhZGFwdGVycywgYnJvYWRlciBsaWZlY3ljbGUgYW5kIHJvdXRlIHJlc29sdXRpb24sIHByb2R1Y3Rpb24gZGF0YWJhc2UgZHVyYWJpbGl0eS9XQUwsIEdpdCBzdG9yYWdlIGludGVncmF0aW9uLCBhbmQgYWNjZXB0ZWQgcG9saWN5LXByb2ZpbGUgc2VsZWN0aW9uIGR1cmluZyByZXBvc2l0b3J5IGNyZWF0aW9uIHJlbWFpbiBwbGFubmVkIG9yIG5vdCBpbXBsZW1lbnRlZC4iCiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cubmFtZXNwYWNlQ2F0YWxvZ1NlcnZpY2UKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZy5uYW1lc3BhY2VDYXRhbG9nQ29tbWFuZFBvcnQKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZy5uYW1lc3BhY2VDYXRhbG9nUXVlcnlQb3J0CiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cuc3FsaXRlTmFtZXNwYWNlQ2F0YWxvZ0FkYXB0ZXIKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEubWV0YWRhdGFTdG9yZQogICAgICBhdXRvTGF5b3V0IGxyCiAgICB9CgogICAgY29tcG9uZW50IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZSAiUmVwb3NpdG9yeUdvdmVybmFuY2VDb21wb25lbnRzIiB7CiAgICAgIHRpdGxlICJDMyBSZXBvc2l0b3J5IEdvdmVybmFuY2U6IFBhcnRpYWwgUHVyZS1Eb21haW4gU3VwcG9ydCBhbmQgUGxhbm5lZCBEZXNpZ24iCiAgICAgIGRlc2NyaXB0aW9uICJQQVJUSUFMX1BVUkVfRE9NQUlOX1NVUFBPUlQgZm9yIFJFUS1HT1YtMDAxIG9ubHkuIFRoZSBpbW11dGFibGUgUHJvZmlsZVNlbGVjdGlvbiBKYXZhIDIxIHJlY29yZCBwcmVzZXJ2ZXMgZXhhY3QgZmFtaWx5LCB2ZXJzaW9uLCBhbmQgc2VtYW50aWNIYXNoIGFuZCBpcyBqYXZhc3BlYy12YWxpZGF0ZWQuIEZvdXIgTWF2ZW4gbW9kdWxlcywgYm9vdHN0cmFwL2NvdmVyYWdlIGludGVncmF0aW9uLCBiaW4vamF2YXNwZWMsIFNuYWtlWUFNTCBFbmdpbmUgMy4wLjEsIGFuZCBKR2l0IHdpcmluZyBleGlzdCwgYW5kIHRoZSBmdWxsIDI2LXByb2plY3QgTWF2ZW4gdGVzdCByZWFjdG9yIHBhc3NlczsgdGhlc2Ugc2NhZmZvbGRpbmcgZmFjdHMgZG8gbm90IGltcGxlbWVudCB0aGUgQG5vdC1pbXBsZW1lbnRlZCBHaGVya2luIGJlaGF2aW9yLiBZQU1MIHBhcnNlciBzYWZldHksIHNlbWFudGljIHJlcG9zaXRvcnkgcG9ydHMsIGFwcGxpY2F0aW9uIG9yY2hlc3RyYXRpb24sIGNvbXBpbGVkIHByb2plY3Rpb25zLCBhbmQgdGhlIExvY2FsIEdvdmVybmFuY2UgR2l0IGFkYXB0ZXIgYXJlIGFic2VudC4gVGhlIHJlbWFpbmluZyBlbGVtZW50cyBzaG93IHRoZSBhY2NlcHRlZCBwbGFubmVkIGRlc2lnbi4iCiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLnByb2ZpbGVTZWxlY3Rpb24KICAgICAgaW5jbHVkZSBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UucmVwb3NpdG9yeUdvdmVybmFuY2VTZXJ2aWNlCiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLnBvbGljeUNvbXBpbGVyRXZhbHVhdG9yCiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLndvcmtmbG93UHJvZmlsZVJlcG9zaXRvcnlQb3J0CiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLndvcmtmbG93QmluZGluZ1JlcG9zaXRvcnlQb3J0CiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLmxvY2FsR2l0R292ZXJuYW5jZVN0b3JlQWRhcHRlcgogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZS5wb2xpY3lQcm9qZWN0aW9ucwogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5nb3Zlcm5hbmNlR2l0U3RvcmUKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEubWV0YWRhdGFTdG9yZQogICAgICBhdXRvTGF5b3V0IGxyCiAgICB9CgogICAgZHluYW1pYyBtYWdyYXRoZWEgIlJlcG9zaXRvcnlQb2xpY3lCb290c3RyYXAiIHsKICAgICAgdGl0bGUgIlJ1bnRpbWU6IFJlcG9zaXRvcnkgQ3JlYXRpb24gYW5kIFBvbGljeSBCb290c3RyYXAiCiAgICAgIGRlc2NyaXB0aW9uICJBQ0NFUFRFRCBESVJFQ1RJT04gLyBQTEFOTkVEIC8gTk9UIElNUExFTUVOVEVELiBSZXBvc2l0b3J5IGNyZWF0aW9uIHJlcXVpcmVzIGRlbGliZXJhdGUgc2VsZWN0aW9uIG9mIGFuIGV4YWN0IGltbXV0YWJsZSBwcm9maWxlIGZhbWlseS92ZXJzaW9uIGJlZm9yZSB3cml0YWJpbGl0eS4gQm9vdHN0cmFwIGlzIGEgdHlwZWQsIG9uZS10aW1lLCBpZGVtcG90ZW50IHNlcnZlci1tZWRpYXRlZCBwcm9wb3NhbCBib3VuZCB0byBzdGFibGUgcmVwb3NpdG9yeSBpZGVudGl0eSwgZXhhY3QgYmluZGluZyByZXZpc2lvbi9oYXNoLCBhY3RvciwgZXhwZWN0ZWQgb2xkIG9iamVjdCBJRHMsIGNvbXBsZXRlIGNhbmRpZGF0ZSByZWYgc3RhdGUsIGFuZCBhdXRob3JpemF0aW9uLiBUaGUgaG9zdGVkIHJlcG9zaXRvcnkgYmVjb21lcyBhY3RpdmUgb25seSBhZnRlciBjb25mb3JtYW5jZSBhbmQgcG9zdGNvbmRpdGlvbiB2ZXJpZmljYXRpb247IG5vIHRlbXBvcmFyeSBwb2xpY3kgYnlwYXNzIGlzIHVzZWQuIgogICAgICBjb2xsYWJvcmF0b3IgLT4gbWFncmF0aGVhLndlYkV4cGVyaWVuY2UgIjEuIFN1Ym1pdCByZXBvc2l0b3J5IGNyZWF0aW9uIHdpdGggYW4gZXhwbGljaXRseSBzZWxlY3RlZCBleGFjdCBwcm9maWxlIGFuZCBzZWVkL2ltcG9ydCBjaG9pY2UiICJIVFRQUyIKICAgICAgbWFncmF0aGVhLndlYkV4cGVyaWVuY2UgLT4gbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzICIyLiBBdXRoZW50aWNhdGUgYW5kIGF1dGhvcml6ZSByZXBvc2l0b3J5IGNyZWF0aW9uIGFuZCBwcm9maWxlIHNlbGVjdGlvbiIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS53ZWJFeHBlcmllbmNlIC0+IG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nICIzLiBSZXNlcnZlIHN0YWJsZSByZXBvc2l0b3J5IGlkZW50aXR5IGFuZCBlbnRlciBub24td3JpdGFibGUgcHJvdmlzaW9uaW5nIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgLT4gbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlICI0LiBSZXNvbHZlIHRoZSBleGFjdCBpbW11dGFibGUgcHJvZmlsZSBhbmQgcGVyc2lzdCB0aGUgaW5pdGlhbCBiaW5kaW5nIHJldmlzaW9uL2hhc2ggdXNpbmcgZXhwZWN0ZWQgcmV2aXNpb24gc2VtYW50aWNzIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgLT4gbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgIjUuIFByb3Zpc2lvbiBob3N0ZWQgYmFyZSBzdG9yYWdlIGFuZCBzdGFnZSB0aGUgZXhhY3Qgc2VlZCBvYmplY3RzIGFuZCBjYW5kaWRhdGUgcmVmIHNldCB3aXRob3V0IGFkdmVydGlzaW5nIHdyaXRhYmlsaXR5IiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgLT4gbWFncmF0aGVhLmJhcmVSZXBvc2l0b3J5U3RvcmUgIjYuIFdyaXRlIHN0YWdlZCBob3N0ZWQgb2JqZWN0cyBvbiBib3VuZGVkIGJsb2NraW5nIHJlc291cmNlcyIgIkpHaXQvZmlsZXN5c3RlbSBhY2Nlc3MiCiAgICAgIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nIC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZSAiNy4gRXZhbHVhdGUgdGhlIGNvbXBsZXRlIG9uZS10aW1lIGluaXRpYWxpemF0aW9uIHByb3Bvc2FsIGFnYWluc3QgdGhlIHBpbm5lZCBwb2xpY3ksIGV4YWN0IElEcywgYWN0b3IgZmFjdHMsIGFuZCBjdXJyZW50IHNuYXBzaG90IiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgLT4gbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgIjguIEFwcGx5IG9ubHkgdGhlIGFjY2VwdGVkIGV4YWN0IHJlZiBzZXQgYXRvbWljYWxseSB3aXRoIGV4cGVjdGVkIG9sZCBJRHMgYW5kIHZlcmlmeSB0aGUgcmVzdWx0aW5nIGhvc3RlZCByZWZzIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgLT4gbWFncmF0aGVhLmJhcmVSZXBvc2l0b3J5U3RvcmUgIjkuIEF0b21pY2FsbHkgcHVibGlzaCBhbmQgcmUtcmVhZCB0aGUgYWNjZXB0ZWQgaG9zdGVkIHJlZiBzZXQiICJKR2l0L2ZpbGVzeXN0ZW0gYWNjZXNzIgogICAgICBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZyAtPiBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UgIjEwLiBSZWNvcmQgdmVyaWZpZWQgYm9vdHN0cmFwIG91dGNvbWUgYW5kIGFjdGl2YXRlIHRoZSBiaW5kaW5nIGFzIGEgbmV3IGF1dGhvcml0YXRpdmUgcmV2aXNpb247IHVuY2VydGFpbnR5IHJlbWFpbnMgbm9uLXdyaXRhYmxlIGZvciByZWNvbmNpbGlhdGlvbiIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIGF1dG9MYXlvdXQgbHIKICAgIH0KCiAgICBkeW5hbWljIG1hZ3JhdGhlYSAiU3NoRmV0Y2giIHsKICAgICAgdGl0bGUgIlJ1bnRpbWU6IFNTSCBGZXRjaCAvIENsb25lIgogICAgICBkZXNjcmlwdGlvbiAiUExBTk5FRCBoYXBweSBwYXRoLiBTU0ggVHJhbnNwb3J0IHZhbGlkYXRlcyB0aGUgZml4ZWQgdXNlcm5hbWUgYW5kIHN0cmljdCB1cGxvYWQtcGFjayBjb21tYW5kIHdpdGhvdXQgYSBzaGVsbDsga2V5IGlkZW50aXR5LCBjYW5vbmljYWwgcmVwb3NpdG9yeSByZXNvbHV0aW9uLCBhbmQgcmVhZCBhdXRob3JpemF0aW9uIHByZWNlZGUgcmVmIGFkdmVydGlzZW1lbnQgb3Igb2JqZWN0IHRyYW5zZmVyLiIKICAgICAgY29sbGFib3JhdG9yIC0+IGdpdENsaWVudCAiMS4gUnVuIGNsb25lIG9yIGZldGNoIgogICAgICBnaXRDbGllbnQgLT4gbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAiMi4gQ29ubmVjdCBhcyAnZ2l0JyBhbmQgcmVxdWVzdCBnaXQtdXBsb2FkLXBhY2sgZm9yIGEgcmVwb3NpdG9yeSBwYXRoIiAiR2l0IHNtYXJ0IHByb3RvY29sIG92ZXIgU1NIIgogICAgICBtYWdyYXRoZWEuc3NoVHJhbnNwb3J0IC0+IG1hZ3JhdGhlYS5pZGVudGl0eUFjY2VzcyAiMy4gQXV0aGVudGljYXRlIHRoZSBwdWJsaWMga2V5IGFuZCBtYXAgaXQgdG8gYSBwcmluY2lwYWwiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgICBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgLT4gbWFncmF0aGVhLm1ldGFkYXRhU3RvcmUgIjQuIFJlYWQgYWN0aXZlIGtleSBhbmQgcHJpbmNpcGFsIGRhdGEgdGhyb3VnaCBhIHB1cnBvc2Utc3BlY2lmaWMgcXVlcnkgcG9ydCIgIlN5bmNocm9ub3VzIFhlcmlhbCBKREJDIG9uIGRlZGljYXRlZCBib3VuZGVkIGRhdGFiYXNlIHNjaGVkdWxlciAocHJlZmVycmVkL3BsYW5uZWQ7IGNvbXBhdGliaWxpdHkgdG8gdmVyaWZ5KSIKICAgICAgbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAtPiBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZyAiNS4gUGFyc2UgdGhlIGFsbG93bGlzdGVkIGNvbW1hbmQgYW5kIHJlc29sdmUgYSBjYW5vbmljYWwgcGF0aCB0byByZXBvc2l0b3J5IGlkZW50aXR5IiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgLT4gbWFncmF0aGVhLm1ldGFkYXRhU3RvcmUgIjYuIFJlYWQgY2Fub25pY2FsIG5hbWVzcGFjZSBhbmQgcmVwb3NpdG9yeSBjYXRhbG9nIGRhdGEgdGhyb3VnaCBhIHB1cnBvc2Utc3BlY2lmaWMgcXVlcnkgcG9ydCIgIlN5bmNocm9ub3VzIFhlcmlhbCBTUUxpdGUgSkRCQyBvbiBhIGRlZGljYXRlZCBib3VuZGVkLWVsYXN0aWMgU2NoZWR1bGVyIgogICAgICBtYWdyYXRoZWEuc3NoVHJhbnNwb3J0IC0+IG1hZ3JhdGhlYS5pZGVudGl0eUFjY2VzcyAiNy4gQXV0aG9yaXplIHJlcG9zaXRvcnkgZGlzY292ZXJ5L3JlYWQgZm9yIHRoZSBjdXJyZW50IHByaW5jaXBhbCIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS5zc2hUcmFuc3BvcnQgLT4gbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgIjguIFN0YXJ0IHRoZSBhdXRob3JpemVkIHVwbG9hZC1wYWNrIHNlc3Npb24gb24gYm91bmRlZCBibG9ja2luZyByZXNvdXJjZXMiICJHaXQgc2VydmljZSBhcHBsaWNhdGlvbiBwb3J0IGFuZCBieXRlIHN0cmVhbXMiCiAgICAgIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5IC0+IG1hZ3JhdGhlYS5iYXJlUmVwb3NpdG9yeVN0b3JlICI5LiBSZWFkIHJlZnMsIG9iamVjdHMsIGFuZCBwYWNrcyBmcm9tIHRoZSBiYXJlIHJlcG9zaXRvcnkiICJKR2l0L2ZpbGVzeXN0ZW0gYWNjZXNzIgogICAgICBhdXRvTGF5b3V0IGxyCiAgICB9CgogICAgZHluYW1pYyBtYWdyYXRoZWEgIlNzaFB1c2giIHsKICAgICAgdGl0bGUgIlJ1bnRpbWU6IFNTSCBQdXNoIgogICAgICBkZXNjcmlwdGlvbiAiUExBTk5FRCByZXByZXNlbnRhdGl2ZSBwYXRoIGZvciB0aGUgYWNjZXB0ZWQgZGVjbGFyYXRpdmUtZ292ZXJuYW5jZSBkaXJlY3Rpb247IG5vIHB1c2ggb3IgZ292ZXJuYW5jZSBpbXBsZW1lbnRhdGlvbiBpcyBjbGFpbWVkLiBTU0ggVHJhbnNwb3J0IHZhbGlkYXRlcyB0aGUgZml4ZWQgdXNlcm5hbWUgYW5kIHN0cmljdCByZWNlaXZlLXBhY2sgY29tbWFuZCB3aXRob3V0IGEgc2hlbGwuIFN0YXJ0aW5nIHJlY2VpdmUtcGFjayBkb2VzIG5vdCBhdXRob3JpemUgYSByZWYgY2hhbmdlLiBHaXQgUmVwb3NpdG9yeSBTZXJ2aWNlIHZhbGlkYXRlcyBxdWFyYW50aW5lZCBvYmplY3RzIGFuZCBjb21wbGV0ZSBwcm9wb3NlZCBjb21tYW5kcywgcmVhdXRob3JpemVzLCBwaW5zIHRoZSBleGFjdCBhY3RpdmUgYmluZGluZyByZXZpc2lvbi9oYXNoLCBhbmQgcmVxdWVzdHMgYSBkZXRlcm1pbmlzdGljIFJlcG9zaXRvcnkgR292ZXJuYW5jZSBkZWNpc2lvbiB1c2luZyBjdXJyZW50IGZhY3RzLiBNaXNzaW5nLCBzdGFsZSwgY29ycnVwdCwgb3IgaW5jb25zaXN0ZW50IHBvbGljeSBmYWN0cyBmYWlsIGNsb3NlZDsgYWNjZXB0ZWQgdXBkYXRlcyBzdGlsbCByZXF1aXJlIGV4cGVjdGVkLW9sZC1JRCBhbmQgYXRvbWljIHJlZiBjaGVja3MsIG91dGNvbWUgYXVkaXQsIGFuZCByZWNvbmNpbGlhdGlvbi4iCiAgICAgIGNvbGxhYm9yYXRvciAtPiBnaXRDbGllbnQgIjEuIFJ1biBwdXNoIgogICAgICBnaXRDbGllbnQgLT4gbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAiMi4gQ29ubmVjdCBhcyAnZ2l0JyBhbmQgcmVxdWVzdCBnaXQtcmVjZWl2ZS1wYWNrIGZvciBhIHJlcG9zaXRvcnkgcGF0aCIgIkdpdCBzbWFydCBwcm90b2NvbCBvdmVyIFNTSCIKICAgICAgbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIjMuIEF1dGhlbnRpY2F0ZSB0aGUgcHVibGljIGtleSBhbmQgbWFwIGl0IHRvIGEgcHJpbmNpcGFsIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzIC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICI0LiBSZWFkIGFjdGl2ZSBrZXkgYW5kIHByaW5jaXBhbCBkYXRhIHRocm91Z2ggYSBwdXJwb3NlLXNwZWNpZmljIHF1ZXJ5IHBvcnQiICJTeW5jaHJvbm91cyBYZXJpYWwgSkRCQyBvbiBkZWRpY2F0ZWQgYm91bmRlZCBkYXRhYmFzZSBzY2hlZHVsZXIgKHByZWZlcnJlZC9wbGFubmVkOyBjb21wYXRpYmlsaXR5IHRvIHZlcmlmeSkiCiAgICAgIG1hZ3JhdGhlYS5zc2hUcmFuc3BvcnQgLT4gbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgIjUuIFBhcnNlIHRoZSBhbGxvd2xpc3RlZCBjb21tYW5kIGFuZCByZXNvbHZlIGEgY2Fub25pY2FsIHBhdGggdG8gc3RhYmxlIGhvc3RlZC1yZXBvc2l0b3J5IGlkZW50aXR5IiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgLT4gbWFncmF0aGVhLm1ldGFkYXRhU3RvcmUgIjYuIFJlYWQgY2Fub25pY2FsIG5hbWVzcGFjZSBhbmQgaG9zdGVkLXJlcG9zaXRvcnkgY2F0YWxvZyBkYXRhIHRocm91Z2ggYSBwdXJwb3NlLXNwZWNpZmljIHF1ZXJ5IHBvcnQiICJTeW5jaHJvbm91cyBYZXJpYWwgU1FMaXRlIEpEQkMgb24gYSBkZWRpY2F0ZWQgYm91bmRlZC1lbGFzdGljIFNjaGVkdWxlciIKICAgICAgbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIjcuIEF1dGhvcml6ZSBzdGFydGluZyByZWNlaXZlLXBhY2sgZm9yIHRoZSBjdXJyZW50IHByaW5jaXBhbCBhbmQgcmVwb3NpdG9yeSIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS5zc2hUcmFuc3BvcnQgLT4gbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgIjguIFN0YXJ0IHJlY2VpdmUtcGFjayBwcm9jZXNzaW5nIG9uIGJvdW5kZWQgYmxvY2tpbmcgcmVzb3VyY2VzOyByZWYgdXBkYXRlcyByZW1haW4gdW5hdXRob3JpemVkIiAiR2l0IHNlcnZpY2UgYXBwbGljYXRpb24gcG9ydCBhbmQgYnl0ZSBzdHJlYW1zIgogICAgICBtYWdyYXRoZWEuZ2l0UmVwb3NpdG9yeSAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIjkuIFJlYXV0aG9yaXplIGN1cnJlbnQgcGVybWlzc2lvbiBhbmQgbG9hZCBhY3RvciBjYXBhYmlsaXR5IGZhY3RzIGZvciB0aGUgcHJvcG9zZWQgbXV0YXRpb24iICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgICBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgLT4gbWFncmF0aGVhLm1ldGFkYXRhU3RvcmUgIjEwLiBSZWFkIGN1cnJlbnQgZ3JhbnRzIGFuZCBhdXRob3JpemF0aW9uIGlucHV0cyB0aHJvdWdoIHB1cnBvc2Utc3BlY2lmaWMgcXVlcnkgcG9ydHMiICJTeW5jaHJvbm91cyBYZXJpYWwgSkRCQyBvbiBkZWRpY2F0ZWQgYm91bmRlZCBkYXRhYmFzZSBzY2hlZHVsZXIgKHByZWZlcnJlZC9wbGFubmVkOyBjb21wYXRpYmlsaXR5IHRvIHZlcmlmeSkiCiAgICAgIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5IC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZSAiMTEuIEV2YWx1YXRlIHRoZSBjb21wbGV0ZSB2YWxpZGF0ZWQgY29tbWFuZCBzZXQgYWdhaW5zdCB0aGUgZXhhY3QgYWN0aXZlIGJpbmRpbmcgcmV2aXNpb24vaGFzaCBhbmQgY3VycmVudCByZWYvb2JqZWN0IGZhY3RzIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgLT4gbWFncmF0aGVhLmJhcmVSZXBvc2l0b3J5U3RvcmUgIjEyLiBJZiBhY2NlcHRlZCwgYXRvbWljYWxseSBhcHBseSBob3N0ZWQgcmVmIHVwZGF0ZXMgb25seSB3aGlsZSBleHBlY3RlZCBvbGQgSURzIHN0aWxsIG1hdGNoIiAiSkdpdC9maWxlc3lzdGVtIGFjY2VzcyIKICAgICAgbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgLT4gbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlICIxMy4gUmVwb3J0IHRoZSBtdXRhdGlvbiBvdXRjb21lIGZvciBwb2xpY3ktZGVjaXNpb24gYXVkaXQgYW5kIHJlY29uY2lsaWF0aW9uIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlIC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICIxNC4gUmVjb3JkIGR1cmFibGUgcG9saWN5LWRlY2lzaW9uIGF1ZGl0IGFuZCBjcm9zcy1zdG9yZSBpbnRlbnQgb3V0Y29tZSBzZXBhcmF0ZWx5IGZyb20gR292ZXJuYW5jZSBHaXQgaGlzdG9yeSIgIlN5bmNocm9ub3VzIEpEQkMgb24gYSBkZWRpY2F0ZWQgYm91bmRlZCBkYXRhYmFzZSBzY2hlZHVsZXIgcGxhbm5lZCIKICAgICAgYXV0b0xheW91dCBscgogICAgfQoKICAgIGR5bmFtaWMgbWFncmF0aGVhICJQdWxsUmVxdWVzdE1lcmdlIiB7CiAgICAgIHRpdGxlICJSdW50aW1lOiBQdWxsIFJlcXVlc3QgTWVyZ2UiCiAgICAgIGRlc2NyaXB0aW9uICJQTEFOTkVEIGhhcHB5IHBhdGggZm9yIGEgc2FmZSBzZXJ2ZXItbWVkaWF0ZWQgbWVyZ2UgdW5kZXIgdGhlIGFjY2VwdGVkIGRlY2xhcmF0aXZlLWdvdmVybmFuY2UgZGlyZWN0aW9uOyBubyBpbXBsZW1lbnRhdGlvbiBpcyBjbGFpbWVkLiBDb2RlIFJldmlldyByZWxvYWRzIGV4YWN0IFBSLCBhcHByb3ZhbCwgY2hlY2ssIGFjdG9yLCBiaW5kaW5nLCBhbmQgdGlwIGZhY3RzLiBSZXBvc2l0b3J5IEdvdmVybmFuY2UgZXZhbHVhdGVzIHRoZSBzYW1lIGltbXV0YWJsZSBjb21waWxlZCBwb2xpY3kgdXNlZCBmb3IgcmVjZWl2ZS1wYWNrLCBhbmQgR2l0IFJlcG9zaXRvcnkgU2VydmljZSBhcHBsaWVzIHRoZSByZXN1bHRpbmcgY29uZGl0aW9uYWwgbXV0YXRpb24gb25seSB3aXRoIG1hdGNoaW5nIGV4cGVjdGVkIG9iamVjdCBJRHMuIFNRTGl0ZSwgR292ZXJuYW5jZSBHaXQsIGhvc3RlZCBHaXQgc3RvcmFnZSwgYW5kIGF1ZGl0IGNhbm5vdCBzaGFyZSBvbmUgYXRvbWljIHRyYW5zYWN0aW9uLCBzbyBwbGFubmVkIGR1cmFibGUgaW50ZW50LCBpZGVtcG90ZW5jeSwgYW5kIHJlY29uY2lsaWF0aW9uIGFyZSByZXF1aXJlZC4iCiAgICAgIGNvbGxhYm9yYXRvciAtPiBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZSAiMS4gUmVxdWVzdCBtZXJnZSBmcm9tIHRoZSBwdWxsIHJlcXVlc3QgcGFnZSIgIkhUVFBTIgogICAgICBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZSAtPiBtYWdyYXRoZWEuY29kZVJldmlldyAiMi4gSW52b2tlIHRoZSBtZXJnZSBwdWxsIHJlcXVlc3QgdXNlIGNhc2UgZm9yIHRoZSBhdXRoZW50aWNhdGVkIHByaW5jaXBhbCIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS5jb2RlUmV2aWV3IC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICIzLiBSZWxvYWQgcHVsbCByZXF1ZXN0IGxpZmVjeWNsZSwgZXhhY3Qgc291cmNlL3RhcmdldCB0aXBzLCBhcHByb3ZhbHMsIGNoZWNrcywgYW5kIGR1cmFibGUgaW50ZW50IHN0YXRlIiAiU3luY2hyb25vdXMgWGVyaWFsIEpEQkMgb24gZGVkaWNhdGVkIGJvdW5kZWQgZGF0YWJhc2Ugc2NoZWR1bGVyIChwcmVmZXJyZWQvcGxhbm5lZDsgY29tcGF0aWJpbGl0eSB0byB2ZXJpZnkpIgogICAgICBtYWdyYXRoZWEuY29kZVJldmlldyAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIjQuIFJlYXV0aG9yaXplIHB1bGwgcmVxdWVzdCBtZXJnZSBhbmQgdGFyZ2V0LXJlZiBtdXRhdGlvbiBhdCBleGVjdXRpb24gdGltZSIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS5jb2RlUmV2aWV3IC0+IG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nICI1LiBSZXNvbHZlIHN0YWJsZSBzb3VyY2UgYW5kIHRhcmdldCBob3N0ZWQtcmVwb3NpdG9yeSBpZGVudGl0aWVzIGFuZCBjdXJyZW50IGxpZmVjeWNsZSBzdGF0ZSIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS5jb2RlUmV2aWV3IC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZSAiNi4gRXZhbHVhdGUgdGhlIGV4YWN0IHNlcnZlci1tZWRpYXRlZCBtZXJnZSBwcm9wb3NhbCBhZ2FpbnN0IHRoZSBhY3RpdmUgYmluZGluZyByZXZpc2lvbi9oYXNoIGFuZCBjdXJyZW50IGdhdGUsIGFjdG9yLCBhbmQgcmVmIGZhY3RzIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLmNvZGVSZXZpZXcgLT4gbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgIjcuIFJlcXVlc3Qgb25seSB0aGUgYWNjZXB0ZWQgY29uZGl0aW9uYWwgbWVyZ2UvcmVmIHByb3Bvc2FsIHVzaW5nIGV4YWN0IGV4cGVjdGVkIG9iamVjdCBJRHMiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgICBtYWdyYXRoZWEuZ2l0UmVwb3NpdG9yeSAtPiBtYWdyYXRoZWEuYmFyZVJlcG9zaXRvcnlTdG9yZSAiOC4gUmUtcmVhZCBvYmplY3RzIGFuZCBhdG9taWNhbGx5IHVwZGF0ZSB0aGUgaG9zdGVkIHRhcmdldCByZWYgb25seSBpZiBleHBlY3RlZCBJRHMgc3RpbGwgbWF0Y2giICJKR2l0L2ZpbGVzeXN0ZW0gYWNjZXNzIgogICAgICBtYWdyYXRoZWEuY29kZVJldmlldyAtPiBtYWdyYXRoZWEubWV0YWRhdGFTdG9yZSAiOS4gUmVjb3JkIG1lcmdlZCBsaWZlY3ljbGUgc3RhdGUsIGR1cmFibGUgaW50ZW50IGNvbXBsZXRpb24sIGFuZCBpbW11dGFibGUgbWVyZ2UgYXVkaXQgZGF0YSIgIlN5bmNocm9ub3VzIFhlcmlhbCBKREJDIG9uIGRlZGljYXRlZCBib3VuZGVkIGRhdGFiYXNlIHNjaGVkdWxlciAocHJlZmVycmVkL3BsYW5uZWQ7IGNvbXBhdGliaWxpdHkgdG8gdmVyaWZ5KSIKICAgICAgYXV0b0xheW91dCBscgogICAgfQoKICAgIGRlcGxveW1lbnQgbWFncmF0aGVhICJQcm9kdWN0aW9uIC0gUGxhbm5lZCBTaW5nbGUgTm9kZSIgIlNpbmdsZU5vZGVEZXBsb3ltZW50IiB7CiAgICAgIHRpdGxlICJEZXBsb3ltZW50OiBQbGFubmVkIFNpbmdsZS1Ob2RlIE1WUCIKICAgICAgZGVzY3JpcHRpb24gIlRoZSBzZXZlbiBleHRyYWN0YWJsZSBhcHBsaWNhdGlvbiBjb250ZXh0cywgaW5jbHVkaW5nIGFjY2VwdGVkLWJ1dC11bmltcGxlbWVudGVkIFJlcG9zaXRvcnkgR292ZXJuYW5jZSwgYXJlIHBsYW5uZWQgdG8gYmUgY28tZGVwbG95ZWQgaW4gb25lIEphdmEgMjEvU3ByaW5nIEJvb3QgNCBwcm9jZXNzIG9uIG9uZSBob3N0LiBPbmUgU1FMaXRlIG1ldGFkYXRhIGRhdGFiYXNlIGFuZCBpdHMgV0FML1NITSBmaWxlcyByZXNpZGUgb24gbG9jYWwgZHVyYWJsZSBzdG9yYWdlLiBUZW5hbnQtaG9zdGVkIGJhcmUgcmVwb3NpdG9yaWVzIGFuZCB0aGUgcHJpdmF0ZSBhcHBsaWNhdGlvbi1vd25lZCBHb3Zlcm5hbmNlIEdpdCByZXBvc2l0b3J5IHVzZSBzZXBhcmF0ZSBkdXJhYmxlIHZvbHVtZSBib3VuZGFyaWVzOyBHb3Zlcm5hbmNlIEdpdCBpcyBuZXZlciB0ZW5hbnQtcm91dGFibGUuIEJsb2NraW5nIEpEQkMgYW5kIEdpdCBhY2Nlc3MgcmVxdWlyZSBzZXBhcmF0ZSBib3VuZGVkIGV4ZWN1dGlvbiByZXNvdXJjZXMuIFRoaXMgaXMgYSBkZXNpZ24gdGFyZ2V0LCBub3QgYXMtYnVpbHQgaW5mcmFzdHJ1Y3R1cmUuIgogICAgICBpbmNsdWRlICoKICAgICAgYXV0b0xheW91dCBscgogICAgfQoKICAgIHN0eWxlcyB7CiAgICAgIGVsZW1lbnQgIlBlcnNvbiIgewogICAgICAgIHNoYXBlIHBlcnNvbgogICAgICAgIGJhY2tncm91bmQgIzA4NDI3YgogICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgfQogICAgICBlbGVtZW50ICJTb2Z0d2FyZSBTeXN0ZW0iIHsKICAgICAgICBiYWNrZ3JvdW5kICMxMTY4YmQKICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgIH0KICAgICAgZWxlbWVudCAiQ29udGFpbmVyIiB7CiAgICAgICAgYmFja2dyb3VuZCAjNDM4ZGQ1CiAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICB9CiAgICAgIGVsZW1lbnQgIkRhdGFiYXNlIiB7CiAgICAgICAgc2hhcGUgY3lsaW5kZXIKICAgICAgICBiYWNrZ3JvdW5kICMyZjZmOWYKICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgIH0KICAgICAgZWxlbWVudCAiUGxhbm5lZCIgewogICAgICAgIGJvcmRlciBkYXNoZWQKICAgICAgfQogICAgICBlbGVtZW50ICJQYXJ0aWFsIiB7CiAgICAgICAgYmFja2dyb3VuZCAjMmY2ZjlmCiAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICB9CiAgICAgIGVsZW1lbnQgIkltcGxlbWVudGVkIFNsaWNlIiB7CiAgICAgICAgYmFja2dyb3VuZCAjMmU3ZDMyCiAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICB9CiAgICAgIGVsZW1lbnQgIlBhcnRpYWwgUHVyZSBEb21haW4gU3VwcG9ydCIgewogICAgICAgIGJhY2tncm91bmQgIzdiNWUwMAogICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgfQogICAgICBlbGVtZW50ICJFeHRlcm5hbCIgewogICAgICAgIGJhY2tncm91bmQgIzk5OTk5OQogICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgfQogICAgICBlbGVtZW50ICJEZXBsb3ltZW50IE5vZGUiIHsKICAgICAgICBiYWNrZ3JvdW5kICNlNmVlZjUKICAgICAgICBjb2xvciAjMWYyOTMzCiAgICAgIH0KICAgIH0KCiAgICB0aGVtZSBkZWZhdWx0CiAgfQoKICBjb25maWd1cmF0aW9uIHsKICAgIHNjb3BlIHNvZnR3YXJlc3lzdGVtCiAgfQp9",
+    "structurizr.inspection.error" : "12",
+    "structurizr.dsl" : "d29ya3NwYWNlICJNYWdyYXRoZWEgR2l0IiAiUGhhc2UgMiBMQVRFIGFyY2hpdGVjdHVyZSBtb2RlbDogaW1wbGVtZW50YXRpb24taW5mb3JtZWQgZm9yIHRoZSBSRVEtTlMtMDAxIE5hbWVzcGFjZSBDYXRhbG9nIHNsaWNlIGFuZCB0aGUgaW1wbGVtZW50ZWQtYW5kLXZhbGlkYXRlZCBSRVEtR09WLTAyNSB1bnNhZmUtWUFNTCByZWplY3Rpb24gc2xpY2UuIFJlcG9zaXRvcnkgR292ZXJuYW5jZSBhbHNvIGhhcyBwYXJ0aWFsIHB1cmUtZG9tYWluIHN1cHBvcnQgZm9yIGV4YWN0IHByb2ZpbGUgc2VsZWN0aW9uOyBjb21waWxhdGlvbiwgZXZhbHVhdGlvbiwgYWNjZXB0ZWQgcHVibGljYXRpb24sIHBlcnNpc3RlbmNlLCBhbmQgYWxsIG90aGVyIGdvdmVybmFuY2UgY2FwYWJpbGl0aWVzIHJlbWFpbiBub3QgaW1wbGVtZW50ZWQuIiB7CgogICFpZGVudGlmaWVycyBoaWVyYXJjaGljYWwKCiAgbW9kZWwgewogICAgY29sbGFib3JhdG9yID0gcGVyc29uICJDb2xsYWJvcmF0b3IiICJEZXZlbG9wcyBzb2Z0d2FyZSwgd29ya3Mgd2l0aCByZXBvc2l0b3JpZXMgYW5kIG5lc3RlZCBncm91cHMsIGFuZCBjb2xsYWJvcmF0ZXMgdGhyb3VnaCBwdWxsIHJlcXVlc3RzLiIKICAgIGFkbWluaXN0cmF0b3IgPSBwZXJzb24gIkFkbWluaXN0cmF0b3IiICJPcGVyYXRlcyB0aGUgc2VsZi1ob3N0ZWQgc2VydmVyIGFuZCBhZG1pbmlzdGVycyBwcmluY2lwYWxzLCBTU0gga2V5cywgbWVtYmVyc2hpcHMsIGdyb3VwcywgYW5kIHJlcG9zaXRvcmllcy4iCiAgICBnaXRDbGllbnQgPSBzb2Z0d2FyZVN5c3RlbSAiR2l0IENsaWVudCIgIkV4dGVybmFsIEdpdCBjb21tYW5kLWxpbmUgY2xpZW50IG9yIGNvbXBhdGlibGUgZGV2ZWxvcGVyIHRvb2wgdGhhdCBzcGVha3MgdGhlIEdpdCBzbWFydCBwcm90b2NvbCBvdmVyIFNTSC4iICJFeHRlcm5hbCIKCiAgICBtYWdyYXRoZWEgPSBzb2Z0d2FyZVN5c3RlbSAiTWFncmF0aGVhIEdpdCIgIlBBUlRJQUw6IFJFUS1OUy0wMDEgaGFzIGFuIGltcGxlbWVudGF0aW9uLWluZm9ybWVkIE5hbWVzcGFjZSBDYXRhbG9nIHNsaWNlLiBSZXBvc2l0b3J5IEdvdmVybmFuY2UgaGFzIGFuIGltcGxlbWVudGVkLWFuZC12YWxpZGF0ZWQgUkVRLUdPVi0wMjUgcmVqZWN0aW9uIHNsaWNlOiB1bnNhZmUgcG9saWN5IFlBTUwgaXMgcmVqZWN0ZWQgYmVmb3JlIHB1YmxpY2F0aW9uIHdpdGggc3RhYmxlIHNhbml0aXplZCBkaWFnbm9zdGljcywgYW5kIGJsb2NraW5nIHZhbGlkYXRpb24gaXMgaXNvbGF0ZWQgb24gYm91bmRlZEVsYXN0aWMuIEl0IGFsc28gaGFzIGphdmFzcGVjLXZhbGlkYXRlZCBwYXJ0aWFsIHB1cmUtZG9tYWluIHN1cHBvcnQgZm9yIGV4YWN0IFByb2ZpbGVTZWxlY3Rpb24uIFBvbGljeSBjb21waWxhdGlvbi9ldmFsdWF0aW9uLCBhY2NlcHRlZCBwdWJsaWNhdGlvbiBhbmQgYmluZGluZywgTG9jYWwgR292ZXJuYW5jZSBHaXQgcGVyc2lzdGVuY2UsIFJFUS1HT1YtMDI2LzAyNywgYW5kIGFsbCBvdGhlciBnb3Zlcm5hbmNlIHN0b3JpZXMgcmVtYWluIG5vdCBpbXBsZW1lbnRlZC4gR2l0LW92ZXItU1NILCBwdWxsIHJlcXVlc3RzLCB0aGUgd2ViIGV4cGVyaWVuY2UsIGFuZCBhbGwgb3RoZXIgY2FwYWJpbGl0aWVzIHJlbWFpbiBwbGFubmVkIG9yIG5vdCBpbXBsZW1lbnRlZC4iICJQYXJ0aWFsIiB7CiAgICAgIGlkZW50aXR5QWNjZXNzID0gY29udGFpbmVyICJJZGVudGl0eSBhbmQgQWNjZXNzIiAiUExBTk5FRCBFWFRSQUNUQUJMRSBCT1VOREVEIENPTlRFWFQ6IG93bnMgcHJpbmNpcGFscywgU1NIIHB1YmxpYyBrZXlzLCBtZW1iZXJzaGlwcywgZ3JhbnRzLCByb2xlcywgYW5kIGN1cnJlbnQgYXV0aG9yaXphdGlvbiBkZWNpc2lvbnMuIFNlcGFyYXRlcyB0YXNrLXNwZWNpZmljIGNvbW1hbmQgaGFuZGxpbmcgZnJvbSB1c2UtY2FzZSBxdWVyeSBoYW5kbGluZyB0aHJvdWdoIGJlaGF2aW9yLWZvY3VzZWQgcGVyc2lzdGVuY2UgcG9ydHMuIFRoZSBmaXhlZCBTU0ggdXNlcm5hbWUgJ2dpdCcgaXMgdHJhbnNwb3J0IHJvdXRpbmcgZGF0YTsgdGhlIGFjY2VwdGVkIHB1YmxpYyBrZXkgaWRlbnRpZmllcyB0aGUgcHJpbmNpcGFsLiIgIkphdmEgMjEgYm91bmRlZCBjb250ZXh0OyBTcHJpbmcgQm9vdCA0IGludGVncmF0aW9uIHBsYW5uZWQiICJQbGFubmVkLEJvdW5kZWQgQ29udGV4dCIKCiAgICAgIG5hbWVzcGFjZUNhdGFsb2cgPSBjb250YWluZXIgIk5hbWVzcGFjZSBDYXRhbG9nIiAiUEFSVElBTCAvIElNUExFTUVOVEFUSU9OLUlORk9STUVEIEZPUiBSRVEtTlMtMDAxOiBjcmVhdGVzIGFyYml0cmFyeS1kZXB0aCBncm91cCBoaWVyYXJjaHkgcm93cywgY3JlYXRlcyByZXBvc2l0b3J5IGNhdGFsb2cgZW50cmllcyB3aXRoIHN0YWJsZSBnZW5lcmF0ZWQgaWRlbnRpdGllcyBhbmQgY2Fub25pY2FsIHBhdGhzLCBhbmQgbGlzdHMgcmVwb3NpdG9yaWVzIGRpcmVjdGx5IGluIGEgZ3JvdXAuIE5hbWVzcGFjZUNhdGFsb2dTZXJ2aWNlIHNlcGFyYXRlcyBncm91cC9yZXBvc2l0b3J5IGNvbW1hbmRzIGZyb20gZ3JvdXAgcmVwb3NpdG9yeSBxdWVyaWVzIHRocm91Z2ggZGlzdGluY3QgcGVyc2lzdGVuY2UgcG9ydHMgYW5kIG1vZGVscy4gU3FsaXRlTmFtZXNwYWNlQ2F0YWxvZ0FkYXB0ZXIgaW1wbGVtZW50cyBib3RoIHBvcnRzIG92ZXIgb25lIFNRTGl0ZSBkYXRhYmFzZSBhbmQgaXNvbGF0ZXMgc3luY2hyb25vdXMgSkRCQyBvbiBhIGRlZGljYXRlZCBib3VuZGVkLWVsYXN0aWMgc2NoZWR1bGVyLiBBdXRob3JpemF0aW9uIGlzIHN1cHBsaWVkIGJ5IHRoZSBjYWxsaW5nIHVzZSBjYXNlIGFuZCBpcyBub3QgaW1wbGVtZW50ZWQgaGVyZTsgYnJvYWRlciBjYXRhbG9nIGxpZmVjeWNsZSwgdmlzaWJpbGl0eSwgcm91dGUgcmVzb2x1dGlvbiwgR2l0IHN0b3JhZ2UgaW50ZWdyYXRpb24sIGFuZCBwb2xpY3ktcHJvZmlsZSBzZWxlY3Rpb24gZHVyaW5nIHJlcG9zaXRvcnkgY3JlYXRpb24gcmVtYWluIHBsYW5uZWQgb3Igbm90IGltcGxlbWVudGVkLiBEZWNsYXJhdGl2ZSBSZXBvc2l0b3J5IEdvdmVybmFuY2UgaXMgYWNjZXB0ZWQgYXMgYSBwbGFubmVkIGRpcmVjdGlvbiBidXQgaXMgbm90IGltcGxlbWVudGVkLiIgIkphdmEgMjE7IFJlYWN0b3I7IFhlcmlhbCBTUUxpdGUgSkRCQyIgIlBhcnRpYWwsQm91bmRlZCBDb250ZXh0IiB7CiAgICAgICAgbmFtZXNwYWNlQ2F0YWxvZ1NlcnZpY2UgPSBjb21wb25lbnQgIk5hbWVzcGFjZSBDYXRhbG9nIFNlcnZpY2UiICJJTVBMRU1FTlRFRCBGT1IgUkVRLU5TLTAwMTogTmFtZXNwYWNlQ2F0YWxvZ1NlcnZpY2UgaW1wbGVtZW50cyBHcm91cEhpZXJhcmNoeUNvbW1hbmRzLCBSZXBvc2l0b3J5Q29tbWFuZHMsIGFuZCBHcm91cFJlcG9zaXRvcnlRdWVyaWVzLiBJdCBjcmVhdGVzIGhpZXJhcmNoeSBwcmVmaXhlcyBzZXF1ZW50aWFsbHksIGNyZWF0ZXMgcmVwb3NpdG9yeSBpZGVudGl0aWVzIGFuZCBjYW5vbmljYWwgcGF0aHMsIGFuZCBtYXBzIHBlcnNpc3RlZCByb3dzIHRvIHF1ZXJ5IHJlc3VsdHMuIiAiSmF2YSAyMTsgUmVhY3RvciBNb25vL0ZsdXgiICJJbXBsZW1lbnRlZCBTbGljZSIKICAgICAgICBuYW1lc3BhY2VDYXRhbG9nQ29tbWFuZFBvcnQgPSBjb21wb25lbnQgIkNhdGFsb2cgQ29tbWFuZCBSZXBvc2l0b3J5IFBvcnQiICJJTVBMRU1FTlRFRCBGT1IgUkVRLU5TLTAwMTogTmFtZXNwYWNlQ2F0YWxvZ0NvbW1hbmRSZXBvc2l0b3J5IGRlZmluZXMgZ3JvdXAgYW5kIHJlcG9zaXRvcnkgd3JpdGVzIHVzaW5nIHRoZSBkaXN0aW5jdCBHcm91cFJvdyBhbmQgUmVwb3NpdG9yeVJvdyBwZXJzaXN0ZW5jZSBtb2RlbHMuIiAiSmF2YSBpbnRlcmZhY2U7IFJlYWN0b3IgTW9ubyIgIkltcGxlbWVudGVkIFNsaWNlIgogICAgICAgIG5hbWVzcGFjZUNhdGFsb2dRdWVyeVBvcnQgPSBjb21wb25lbnQgIkNhdGFsb2cgUXVlcnkgUmVwb3NpdG9yeSBQb3J0IiAiSU1QTEVNRU5URUQgRk9SIFJFUS1OUy0wMDE6IE5hbWVzcGFjZUNhdGFsb2dRdWVyeVJlcG9zaXRvcnkgZGVmaW5lcyByZXBvc2l0b3J5IGxpc3RpbmcgYnkgTmFtZXNwYWNlUGF0aCB1c2luZyB0aGUgUmVwb3NpdG9yeVJvdyBxdWVyeSBtb2RlbC4iICJKYXZhIGludGVyZmFjZTsgUmVhY3RvciBGbHV4IiAiSW1wbGVtZW50ZWQgU2xpY2UiCiAgICAgICAgc3FsaXRlTmFtZXNwYWNlQ2F0YWxvZ0FkYXB0ZXIgPSBjb21wb25lbnQgIlNRTGl0ZSBOYW1lc3BhY2UgQ2F0YWxvZyBBZGFwdGVyIiAiSU1QTEVNRU5URUQgRk9SIFJFUS1OUy0wMDE6IFNxbGl0ZU5hbWVzcGFjZUNhdGFsb2dBZGFwdGVyIGltcGxlbWVudHMgYm90aCBjb21tYW5kIGFuZCBxdWVyeSBwb3J0cyBhZ2FpbnN0IG9uZSBTUUxpdGUgZGF0YWJhc2UuIEV2ZXJ5IGJsb2NraW5nIEpEQkMgdW5pdCBpcyBzdWJzY3JpYmVkIG9uIGEgZGVkaWNhdGVkIG5hbWVzcGFjZS1jYXRhbG9nIGJvdW5kZWQtZWxhc3RpYyBTY2hlZHVsZXIsIHdoaWNoIGlzIGRpc3Bvc2VkIHdoZW4gdGhlIGFkYXB0ZXIgY2xvc2VzLiIgIlhlcmlhbCBTUUxpdGUgSkRCQzsgUmVhY3RvciBib3VuZGVkLWVsYXN0aWMgU2NoZWR1bGVyIiAiSW1wbGVtZW50ZWQgU2xpY2UiCiAgICAgIH0KCiAgICAgIGdpdFJlcG9zaXRvcnkgPSBjb250YWluZXIgIkdpdCBSZXBvc2l0b3J5IFNlcnZpY2UiICJQTEFOTkVEIEVYVFJBQ1RBQkxFIEJPVU5ERUQgQ09OVEVYVDogb3ducyBob3N0ZWQgYmFyZS1yZXBvc2l0b3J5IHByb3Zpc2lvbmluZyBhbmQgR2l0IHJlZi9vYmplY3Qgb3BlcmF0aW9ucywgaW5jbHVkaW5nIHVwbG9hZC1wYWNrLCByZWNlaXZlLXBhY2ssIHF1ZXJpZXMsIGRpZmZzLCBhbmQgY29uZGl0aW9uYWwgbWVyZ2Ugb3BlcmF0aW9ucy4gQmxvY2tpbmcgZmlsZXN5c3RlbSwgcGFjaywgYW5kIEpHaXQgd29yayBpcyBpc29sYXRlZCBiZWhpbmQgYm91bmRlZCBleGVjdXRpb24gcmVzb3VyY2VzIHJhdGhlciB0aGFuIHJ1biBvbiByZWFjdGl2ZSBldmVudCBsb29wcy4gSXQgc3VwcGxpZXMgZXhhY3QgcmVmL29iamVjdCBmYWN0cyBhbmQgYXBwbGllcyBvbmx5IFJlcG9zaXRvcnkgR292ZXJuYW5jZSBkZWNpc2lvbnMgZm9yIE1hZ3JhdGhlYS1tZWRpYXRlZCBtdXRhdGlvbnM7IGl0IGRvZXMgbm90IG93biBwb2xpY3kgc2VtYW50aWNzLiIgIkphdmEgMjE7IEpHaXQgcGxhbm5lZCAoY29tcGF0aWJpbGl0eS92ZXJzaW9uIHRvIHZlcmlmeSkiICJQbGFubmVkLEJvdW5kZWQgQ29udGV4dCIKCiAgICAgIHJlcG9zaXRvcnlHb3Zlcm5hbmNlID0gY29udGFpbmVyICJSZXBvc2l0b3J5IEdvdmVybmFuY2UiICJQQVJUSUFMOiB0aGUgaW1wbGVtZW50ZWQtYW5kLXZhbGlkYXRlZCBSRVEtR09WLTAyNSByZWplY3Rpb24gc2xpY2Ugc3RyaWN0bHkgcGFyc2VzIHVudHJ1c3RlZCBwb2xpY3kgWUFNTCB3aXRoIFNuYWtlWUFNTCBFbmdpbmUgMy4wLjEsIHJlamVjdHMgYWxsIGVpZ2h0IHNwZWNpZmllZCB1bnNhZmUgY29uc3RydWN0IGNsYXNzZXMgd2l0aCBzdGFibGUgc2FuaXRpemVkIEdPVi1ZQU1MLTAwMSB0aHJvdWdoIEdPVi1ZQU1MLTAwOCBkaWFnbm9zdGljcyBiZWZvcmUgcHVibGljYXRpb24sIGFuZCBpc29sYXRlcyBibG9ja2luZyB2YWxpZGF0aW9uIG9uIFJlYWN0b3IgYm91bmRlZEVsYXN0aWMuIEZvY3VzZWQgQ3VjdW1iZXIgZXZpZGVuY2UgaXMgOCBzY2VuYXJpb3MvNDAgc3RlcHMgcGFzc2luZywgYW5kIGZ1bGwgTWF2ZW4gdmVyaWZ5IHBhc3Nlcy4gUmVqZWN0aW9uIGludm9rZXMgbmVpdGhlciBwcm9maWxlIHB1YmxpY2F0aW9uIG5vciBhY3RpdmUgYmluZGluZy4gVGhlIGltbXV0YWJsZSBQcm9maWxlU2VsZWN0aW9uIHJlY29yZCBzZXBhcmF0ZWx5IHByb3ZpZGVzIGphdmFzcGVjLXZhbGlkYXRlZCBwYXJ0aWFsIHB1cmUtZG9tYWluIHN1cHBvcnQuIE5vIGFjY2VwdGVkLXB1YmxpY2F0aW9uIGJlaGF2aW9yLCBjb21waWxhdGlvbi9ldmFsdWF0aW9uLCBMb2NhbCBHb3Zlcm5hbmNlIEdpdCBhZGFwdGVyLCBSRVEtR09WLTAyNi8wMjcsIG9yIG90aGVyIGdvdmVybmFuY2Ugc3RvcnkgaXMgaW1wbGVtZW50ZWQuIiAiSmF2YSAyMTsgUmVhY3RvcjsgU25ha2VZQU1MIEVuZ2luZSAzLjAuMSIgIlBhcnRpYWwsQm91bmRlZCBDb250ZXh0LEFjY2VwdGVkIERpcmVjdGlvbiIgewogICAgICAgIHByb2ZpbGVTZWxlY3Rpb24gPSBjb21wb25lbnQgIlByb2ZpbGUgU2VsZWN0aW9uIiAiSU1QTEVNRU5URUQgQU5EIEpBVkFTUEVDLVZBTElEQVRFRCBQVVJFLURPTUFJTiBWQUxVRSBPTkxZOiBpbW11dGFibGUgSmF2YSAyMSByZWNvcmQgcHJlc2VydmluZyB0aGUgZXhhY3QgcHJvZmlsZSBmYW1pbHksIHZlcnNpb24sIGFuZCBzZW1hbnRpYyBoYXNoIHN1cHBsaWVkIGF0IHJlcG9zaXRvcnkgY3JlYXRpb24uIFRoaXMgZG9lcyBub3QgaW1wbGVtZW50IHJlcG9zaXRvcnkgY3JlYXRpb24gb3IgYWNjZXB0ZWQgcHVibGljYXRpb24uIiAiSmF2YSAyMSByZWNvcmQiICJQYXJ0aWFsIFB1cmUgRG9tYWluIFN1cHBvcnQiCiAgICAgICAgcHVibGljUG9saWN5QXV0aG9yaW5nU2VydmljZSA9IGNvbXBvbmVudCAiUHVibGljIFBvbGljeSBBdXRob3JpbmcgU2VydmljZSIgIklNUExFTUVOVEVEIEFORCBDVUNVTUJFUi1WQUxJREFURUQgRk9SIFRIRSBSRVEtR09WLTAyNSBSRUpFQ1RJT04gUEFUSCBPTkxZOiB2YWxpZGF0ZXMgYSBjYW5kaWRhdGUgYmVmb3JlIHNlcXVlbmNpbmcgcHJvZmlsZSBwdWJsaWNhdGlvbiBhbmQgYmluZGluZy4gQSByZWplY3RlZCBjYW5kaWRhdGUgcmV0dXJucyB0aGUgdmFsaWRhdG9yJ3Mgc3RhYmxlIHNhbml0aXplZCBkaWFnbm9zdGljIGFuZCBtYWtlcyB6ZXJvIGNhbGxzIHRvIGJvdGggc2lkZS1lZmZlY3QgcG9ydHMuIFRoZSBwb3N0LXZhbGlkYXRpb24gYWNjZXB0ZWQgcGF0aCBpcyBwcmVzZW50IGFzIG9yY2hlc3RyYXRpb24gY29kZSBidXQgaXMgbm90IGJlaGF2aW9yYWxseSBjbGFpbWVkIG9yIHZhbGlkYXRlZC4iICJKYXZhIDIxOyBSZWFjdG9yIE1vbm8iICJJbXBsZW1lbnRlZCBTbGljZSIKICAgICAgICBzdHJpY3RQb2xpY3lZYW1sVmFsaWRhdG9yID0gY29tcG9uZW50ICJTdHJpY3QgUG9saWN5IFlBTUwgVmFsaWRhdG9yIiAiSU1QTEVNRU5URUQgQU5EIENVQ1VNQkVSLVZBTElEQVRFRCBGT1IgUkVRLUdPVi0wMjU6IHVzZXMgU25ha2VZQU1MIEVuZ2luZSAzLjAuMSB3aXRoIHN0cmljdCBzZXR0aW5ncyBhbmQgYSBjbG9zZWQgdm9jYWJ1bGFyeSB0byByZWplY3QgZHVwbGljYXRlIGtleXMsIHVua25vd24gZmllbGRzLCBZQU1MIHJlZmVyZW5jZXMsIGN1c3RvbSB0YWdzLCBtdWx0aXBsZSBkb2N1bWVudHMsIGV4ZWN1dGFibGUgY29uc3RydWN0cywgZXh0ZXJuYWwgYWNjZXNzLCBhbmQgdW5ib3VuZGVkIG1hdGNoZXJzLiBJdCBlbWl0cyBzdGFibGUgc2FuaXRpemVkIEdPVi1ZQU1MLTAwMSB0aHJvdWdoIEdPVi1ZQU1MLTAwOCBkaWFnbm9zdGljcyBhbmQgcnVucyBibG9ja2luZyBwYXJzaW5nIG9uIFJlYWN0b3IgYm91bmRlZEVsYXN0aWMuIFRoaXMgaXMgdmFsaWRhdGlvbiBvbmx5LCBub3QgcG9saWN5IGNvbXBpbGF0aW9uIG9yIGV2YWx1YXRpb24uIiAiU25ha2VZQU1MIEVuZ2luZSAzLjAuMTsgUmVhY3RvciBib3VuZGVkRWxhc3RpYyIgIkltcGxlbWVudGVkIFNsaWNlIgogICAgICAgIHByb2ZpbGVWZXJzaW9uUHVibGljYXRpb25Qb3J0ID0gY29tcG9uZW50ICJQcm9maWxlIFZlcnNpb24gUHVibGljYXRpb24gUG9ydCIgIklNUExFTUVOVEVEIElOVEVSRkFDRSBVU0VEIEFTIEEgUkVKRUNUSU9OLVNBRkVUWSBCT1VOREFSWTogcHVibGljYXRpb24gY2FuIG9ubHkgYmUgc2VxdWVuY2VkIGFmdGVyIHZhbGlkYXRpb24gcGFzc2VzOyBmb2N1c2VkIFJFUS1HT1YtMDI1IHNjZW5hcmlvcyB2ZXJpZnkgemVybyBjYWxscyBvbiByZWplY3Rpb24uIE5vIGltcGxlbWVudGF0aW9uIG9yIGFjY2VwdGVkLXB1YmxpY2F0aW9uIGJlaGF2aW9yIGlzIGNsYWltZWQuIiAiSmF2YSBpbnRlcmZhY2U7IFJlYWN0b3IgTW9ubyIgIlBhcnRpYWwiCiAgICAgICAgYWN0aXZlUHJvZmlsZUJpbmRpbmdQb3J0ID0gY29tcG9uZW50ICJBY3RpdmUgUHJvZmlsZSBCaW5kaW5nIFBvcnQiICJJTVBMRU1FTlRFRCBJTlRFUkZBQ0UgVVNFRCBBUyBBIFJFSkVDVElPTi1TQUZFVFkgQk9VTkRBUlk6IGJpbmRpbmcgY2FuIG9ubHkgZm9sbG93IHN1Y2Nlc3NmdWwgdmFsaWRhdGlvbiBhbmQgcHVibGljYXRpb247IGZvY3VzZWQgUkVRLUdPVi0wMjUgc2NlbmFyaW9zIHZlcmlmeSB6ZXJvIGNhbGxzIG9uIHJlamVjdGlvbi4gTm8gYWRhcHRlciwgYWN0aXZhdGlvbiBpbXBsZW1lbnRhdGlvbiwgb3IgYWNjZXB0ZWQtYmluZGluZyBiZWhhdmlvciBpcyBjbGFpbWVkLiIgIkphdmEgaW50ZXJmYWNlOyBSZWFjdG9yIE1vbm8iICJQYXJ0aWFsIgogICAgICAgIHBvbGljeUNvbXBpbGVyRXZhbHVhdG9yID0gY29tcG9uZW50ICJQb2xpY3kgQ29tcGlsZXIgYW5kIEV2YWx1YXRvciIgIkFCU0VOVDogc2FmZSByZWplY3Rpb24gdmFsaWRhdGlvbiBkb2VzIG5vdCBjb21waWxlLCBub3JtYWxpemUsIGhhc2gsIG9yIGV2YWx1YXRlIHBvbGljaWVzLiBUaGUgcGxhbm5lZCBjb21wb25lbnQgZmFpbHMgY2xvc2VkIGZvciBtaXNzaW5nLCBzdGFsZSwgY29ycnVwdCwgYW1iaWd1b3VzLCBvciB1bnN1cHBvcnRlZCBpbnB1dHMuIiAiUHVyZSBKYXZhIDIxIGRvbWFpbiBjb21wb25lbnQgcGxhbm5lZCIgIlBsYW5uZWQiCiAgICAgICAgd29ya2Zsb3dQcm9maWxlUmVwb3NpdG9yeVBvcnQgPSBjb21wb25lbnQgIldvcmtmbG93IFByb2ZpbGUgUmVwb3NpdG9yeSBQb3J0IiAiQUJTRU5UOiBwbGFubmVkIGJyb2FkZXIgc2VtYW50aWMgcG9ydCBmb3IgaW1tdXRhYmxlIHByb2ZpbGUgaWRlbnRpdGllcywgdmVyc2lvbnMsIG5vcm1hbGl6ZWQgc291cmNlIGZhY3RzLCBsaW5lYWdlLCBhbmQgb3BhcXVlIGxvZ2ljYWwgcmV2aXNpb25zIHdpdGhvdXQgZXhwb3NpbmcgR2l0IHN0b3JhZ2UgbWVjaGFuaWNzLiBJdCBpcyBub3QgdGhlIGltcGxlbWVudGVkIHJlamVjdGlvbi1zYWZldHkgUHJvZmlsZSBWZXJzaW9uIFB1YmxpY2F0aW9uIFBvcnQuIiAiSmF2YSBpbnRlcmZhY2UgcGxhbm5lZCIgIlBsYW5uZWQiCiAgICAgICAgd29ya2Zsb3dCaW5kaW5nUmVwb3NpdG9yeVBvcnQgPSBjb21wb25lbnQgIldvcmtmbG93IEJpbmRpbmcgUmVwb3NpdG9yeSBQb3J0IiAiQUJTRU5UOiBwbGFubmVkIGJyb2FkZXIgc2VtYW50aWMgcG9ydCBmb3IgZXhhY3QgcmVwb3NpdG9yeSBiaW5kaW5nIHJldmlzaW9ucyBhbmQgYWN0aXZlIHNlbWFudGljIGhhc2hlcyB1c2luZyBleHBlY3RlZCBzZW1hbnRpYyByZXZpc2lvbnMsIHdpdGhvdXQgZXhwb3NpbmcgaW50ZXJuYWwgR2l0IHJlZnMgb3Igb2JqZWN0IElEcy4gSXQgaXMgbm90IHRoZSBpbXBsZW1lbnRlZCByZWplY3Rpb24tc2FmZXR5IEFjdGl2ZSBQcm9maWxlIEJpbmRpbmcgUG9ydC4iICJKYXZhIGludGVyZmFjZSBwbGFubmVkIiAiUGxhbm5lZCIKICAgICAgICBsb2NhbEdpdEdvdmVybmFuY2VTdG9yZUFkYXB0ZXIgPSBjb21wb25lbnQgIkxvY2FsIEdpdCBHb3Zlcm5hbmNlIFN0b3JlIEFkYXB0ZXIiICJBQlNFTlQ6IEpHaXQgaXMgd2lyZWQgYXMgYSBkZXBlbmRlbmN5LCBidXQgbm8gYWRhcHRlciBiZWhhdmlvciBleGlzdHMuIFRoZSBwbGFubmVkIGFkYXB0ZXIgaW1wbGVtZW50cyB0aGUgYnJvYWRlciBzZW1hbnRpYyByZXBvc2l0b3J5IHBvcnRzIHVzaW5nIG9uZSBwcml2YXRlIGxvY2FsIGJhcmUgR2l0IHJlcG9zaXRvcnksIGFkYXB0ZXItaW50ZXJuYWwgQ0FTLCBsb2NraW5nLCBhdG9taWMgcmVmIHRyYW5zYWN0aW9ucywgaW50ZWdyaXR5IGNoZWNrcywgYmFja3VwL3Jlc3RvcmUsIGFuZCBkZXRlcm1pbmlzdGljIHByb2plY3Rpb24gcmVjb25jaWxpYXRpb24uIiAiSkdpdCBkZXBlbmRlbmN5IHdpcmVkIG9ubHk7IGZpbGVzeXN0ZW0gYW5kIGRlZGljYXRlZCBib3VuZGVkIGJsb2NraW5nIHNjaGVkdWxlciBwbGFubmVkIiAiUGxhbm5lZCIKICAgICAgICBwb2xpY3lQcm9qZWN0aW9ucyA9IGNvbXBvbmVudCAiQ29tcGlsZWQgUG9saWN5IFNuYXBzaG90cyBhbmQgUXVlcnkgTW9kZWxzIiAiQUJTRU5UOiBwbGFubmVkIHZlcmlmaWVkIGNvbXBpbGVkIHNuYXBzaG90cywgY2F0YWxvZyB2aWV3cywgYmluZGluZyBsb29rdXBzLCBhbmQgaW5kZXhlcyBrZXllZCBieSBhdXRob3JpdGF0aXZlIG9wYXF1ZSByZXZpc2lvbi9oYXNoIHBsdXMgc2NoZW1hL2NvbXBpbGVyIHZlcnNpb24uIFRoZXkgcmVtYWluIGRpc2NhcmRhYmxlIGNhY2hlcywgbmV2ZXIgYSBzZWNvbmQgYXV0aG9yaXR5LiIgIkltbXV0YWJsZSBpbi1tZW1vcnkgYW5kIHBlcnNpc3RlZCBwcm9qZWN0aW9uczsgdGVjaG5vbG9neSBUQkQiICJQbGFubmVkIgogICAgICB9CgogICAgICBzc2hUcmFuc3BvcnQgPSBjb250YWluZXIgIlNTSCBUcmFuc3BvcnQiICJQTEFOTkVEIEVYVFJBQ1RBQkxFIFJVTlRJTUUgVU5JVDogZW1iZWRkZWQgcmVzdHJpY3RlZCBTU0ggZW5kcG9pbnQuIEFjY2VwdHMgcHVibGljLWtleSBhdXRoZW50aWNhdGlvbiBmb3IgdGhlIGZpeGVkIHVzZXJuYW1lICdnaXQnLCBwZXJtaXRzIG9ubHkgdXBsb2FkLXBhY2sgYW5kIHJlY2VpdmUtcGFjayBleGVjIHJlcXVlc3RzLCBhbmQgZGVsZWdhdGVzIGlkZW50aXR5LCBjYW5vbmljYWwgcGF0aCByZXNvbHV0aW9uLCBhdXRob3JpemF0aW9uLCBhbmQgR2l0IGV4ZWN1dGlvbi4gRW1iZWRkZWQgU1NIIGxpYnJhcnkgYW5kIHBvcnQgdG9wb2xvZ3kgcmVtYWluIHRvIGJlIHNlbGVjdGVkLiIgIkphdmEgMjEgZW1iZWRkZWQgU1NIIGVuZHBvaW50OyBsaWJyYXJ5IFRCRCIgIlBsYW5uZWQsQm91bmRlZCBDb250ZXh0IgoKICAgICAgY29kZVJldmlldyA9IGNvbnRhaW5lciAiQ29kZSBSZXZpZXciICJQTEFOTkVEIEVYVFJBQ1RBQkxFIEJPVU5ERUQgQ09OVEVYVDogb3ducyBwdWxsIHJlcXVlc3QgaWRlbnRpdHkgYW5kIGxpZmVjeWNsZSwgZGlzY3Vzc2lvbi9yZXZpZXcgc3RhdGUsIG9ic2VydmVkIHNvdXJjZSBhbmQgdGFyZ2V0IHRpcHMsIG1lcmdlYWJpbGl0eSwgcG9saWN5IG9yY2hlc3RyYXRpb24sIGFuZCBtZXJnZSBhdWRpdC4gU2VwYXJhdGVzIHRhc2stc3BlY2lmaWMgY29tbWFuZCBoYW5kbGluZyBmcm9tIHVzZS1jYXNlIHF1ZXJ5IGhhbmRsaW5nIHRocm91Z2ggYmVoYXZpb3ItZm9jdXNlZCBwZXJzaXN0ZW5jZSBwb3J0cy4gR2l0IHJlbWFpbnMgYXV0aG9yaXRhdGl2ZSBmb3IgYnJhbmNoZXMgYW5kIGNvbW1pdHMuIiAiSmF2YSAyMSBib3VuZGVkIGNvbnRleHQ7IFNwcmluZyBCb290IDQgaW50ZWdyYXRpb24gcGxhbm5lZCIgIlBsYW5uZWQsQm91bmRlZCBDb250ZXh0IgoKICAgICAgd2ViRXhwZXJpZW5jZSA9IGNvbnRhaW5lciAiV2ViIEV4cGVyaWVuY2UiICJQTEFOTkVEIEVYVFJBQ1RBQkxFIFBSRVNFTlRBVElPTiBDT05URVhUL0JGRjogcmVhY3RpdmUgd2ViIG9yY2hlc3RyYXRpb24gZm9yIGFuIG9yaWdpbmFsIEdpdEh1Yi1mYW1pbGlhciBVSSBjb3ZlcmluZyByZXBvc2l0b3JpZXMsIHRyZWVzLCBjb21taXRzLCBkaWZmcywgbmVzdGVkIGdyb3VwcywgU1NILWtleSBtYW5hZ2VtZW50LCBhbmQgcHVsbCByZXF1ZXN0cy4gSXQgZGVsZWdhdGVzIGF1dGhvcml6YXRpb24gdG8gSWRlbnRpdHkgYW5kIEFjY2VzczsgVUkgaW1wbGVtZW50YXRpb24gZGV0YWlscyBhcmUgbm90IHlldCBzZWxlY3RlZC4iICJTcHJpbmcgQm9vdCA0IHJlYWN0aXZlIHdlYiBvcmNoZXN0cmF0aW9uLCBKYXZhIDIxOyBVSSB0ZWNobm9sb2d5IFRCRCIgIlBsYW5uZWQsQm91bmRlZCBDb250ZXh0IgoKICAgICAgbWV0YWRhdGFTdG9yZSA9IGNvbnRhaW5lciAiU1FMaXRlIE1ldGFkYXRhIERhdGFiYXNlIiAiUEFSVElBTCAvIElNUExFTUVOVEFUSU9OLUlORk9STUVEIEZPUiBSRVEtTlMtMDAxOiBvbmUgU1FMaXRlIGRhdGFiYXNlIHN0b3JlcyBuYW1lc3BhY2VfZ3JvdXAgYW5kIGNhdGFsb2dfcmVwb3NpdG9yeSByb3dzIHVzZWQgYnkgdGhlIGltcGxlbWVudGVkIE5hbWVzcGFjZSBDYXRhbG9nIGNvbW1hbmQvcXVlcnkgYWRhcHRlciB3aXRoIGltbWVkaWF0ZSBjb25zaXN0ZW5jeS4gRHVyYWJsZSBwcm9kdWN0aW9uIHN0b3JhZ2UsIFdBTCBjb25maWd1cmF0aW9uLCBhbmQgc2NoZW1hcyBmb3IgaWRlbnRpdGllcywgcGVybWlzc2lvbnMsIHB1bGwgcmVxdWVzdHMsIHJldmlld3MsIGR1cmFibGUgaW50ZW50cy9vdXRib3gsIGFuZCBzZWN1cml0eS9wb2xpY3ktZGVjaXNpb24gYXVkaXQgcmVtYWluIHBsYW5uZWQgb3Igbm90IGltcGxlbWVudGVkLiBJdCBpcyBub3QgYXV0aG9yaXRhdGl2ZSBmb3IgcG9saWN5IHByb2ZpbGVzIG9yIGJpbmRpbmdzLiBUaGlzIGlzIHByYWdtYXRpYyBjb21tYW5kL3F1ZXJ5IHNlcGFyYXRpb24sIG5vdCBldmVudCBzb3VyY2luZywgbWVzc2FnaW5nLCBhIGdlbmVyaWMgYnVzLCBvciBzZXBhcmF0ZSBjb21tYW5kL3F1ZXJ5IHN0b3JlczsgR2l0IG9iamVjdHMgYW5kIHJlZnMgcmVtYWluIG91dHNpZGUgdGhpcyBkYXRhYmFzZS4iICJTUUxpdGUgdmlhIHN5bmNocm9ub3VzIFhlcmlhbCBKREJDOyBwcm9kdWN0aW9uIGR1cmFiaWxpdHkgYW5kIFdBTCBwbGFubmVkIiAiRGF0YWJhc2UsUGFydGlhbCIKCiAgICAgIGdvdmVybmFuY2VHaXRTdG9yZSA9IGNvbnRhaW5lciAiUHJpdmF0ZSBHb3Zlcm5hbmNlIEdpdCBTdG9yZSIgIkFDQ0VQVEVEIERJUkVDVElPTiAvIFBMQU5ORUQgLyBOT1QgSU1QTEVNRU5URUQ6IG9uZSBhcHBsaWNhdGlvbi1vd25lZCBsb2NhbCBiYXJlIEdpdCByZXBvc2l0b3J5IHN0b3JlcyBhdXRob3JpdGF0aXZlIGltbXV0YWJsZSBwb2xpY3kgcHJvZmlsZSB2ZXJzaW9ucyBhbmQgcmVwb3NpdG9yeSBiaW5kaW5nIHJldmlzaW9ucyBiZWhpbmQgUmVwb3NpdG9yeSBHb3Zlcm5hbmNlJ3Mgc2VtYW50aWMgcGVyc2lzdGVuY2UgcG9ydHMuIEl0IGlzIGludGVybmFsIGluZnJhc3RydWN0dXJlLCBub3QgSG9zdGVkUmVwb3NpdG9yeSwgYW5kIGhhcyBubyBOYW1lc3BhY2UgQ2F0YWxvZyBpZGVudGl0eSwgdGVuYW50IGxpc3RpbmcsIGNsb25lIFVSTCwgU1NIL0hUVFAgcm91dGUsIHB1bGwgcmVxdWVzdCwgd2ViaG9vaywgaW1wb3J0L21pcnJvciBmbG93LCBvciBvcmRpbmFyeSBHaXQgUmVwb3NpdG9yeSBTZXJ2aWNlIHJlYWNoYWJpbGl0eS4gQ29tcGlsZWQgc25hcHNob3RzIGFuZCBxdWVyeSBtb2RlbHMgYXJlIHJlYnVpbHQgZnJvbSB0aGlzIGF1dGhvcml0eS4iICJQcml2YXRlIGxvY2FsIGJhcmUgR2l0IHJlcG9zaXRvcnkgb24gYSBkZWRpY2F0ZWQgZHVyYWJsZSB2b2x1bWU7IEpHaXQvZmlsZXN5c3RlbSBwbGFubmVkIiAiRGF0YWJhc2UsUGxhbm5lZCxBY2NlcHRlZCBEaXJlY3Rpb24iCgogICAgICBiYXJlUmVwb3NpdG9yeVN0b3JlID0gY29udGFpbmVyICJEdXJhYmxlIEJhcmUtUmVwb3NpdG9yeSBTdG9yYWdlIiAiUExBTk5FRDogZGVkaWNhdGVkIGR1cmFibGUgbG9jYWwgc3RvcmFnZSByb290IGNvbnRhaW5pbmcgYmFyZSBHaXQgcmVwb3NpdG9yaWVzLCBvYmplY3RzLCBwYWNrcywgYW5kIHJlZnMgZm9yIHRoZSBzaW5nbGUtbm9kZSBNVlAuIENhdGFsb2cgaWRlbnRpdHkgYW5kIGF1dGhvcml6YXRpb24gYXJlIG5vdCBkZXJpdmVkIHNvbGVseSBmcm9tIGZpbGVzeXN0ZW0gcGF0aHMuIiAiTG9jYWwgZHVyYWJsZSBmaWxlc3lzdGVtOyBsYXlvdXQgVEJEIiAiRGF0YWJhc2UsUGxhbm5lZCIKICAgIH0KCiAgICBjb2xsYWJvcmF0b3IgLT4gbWFncmF0aGVhLndlYkV4cGVyaWVuY2UgIkJyb3dzZXMgY29kZSBhbmQgY29sbGFib3JhdGVzIHRocm91Z2ggZ3JvdXBzIGFuZCBwdWxsIHJlcXVlc3RzIiAiSFRUUFMiCiAgICBjb2xsYWJvcmF0b3IgLT4gZ2l0Q2xpZW50ICJSdW5zIGNsb25lLCBmZXRjaCwgYW5kIHB1c2ggY29tbWFuZHMiCiAgICBnaXRDbGllbnQgLT4gbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAiQ2xvbmVzLCBmZXRjaGVzLCBhbmQgcHVzaGVzIHVzaW5nIHRoZSBmaXhlZCBTU0ggdXNlcm5hbWUgJ2dpdCciICJHaXQgc21hcnQgcHJvdG9jb2wgb3ZlciBTU0giCiAgICBhZG1pbmlzdHJhdG9yIC0+IG1hZ3JhdGhlYS53ZWJFeHBlcmllbmNlICJBZG1pbmlzdGVycyBpZGVudGl0aWVzLCBTU0gga2V5cywgbWVtYmVyc2hpcHMsIGdyb3VwcywgYW5kIHJlcG9zaXRvcmllcyIgIkhUVFBTIgoKICAgIG1hZ3JhdGhlYS53ZWJFeHBlcmllbmNlIC0+IG1hZ3JhdGhlYS5pZGVudGl0eUFjY2VzcyAiQXV0aGVudGljYXRlcyB3ZWIgc2Vzc2lvbnMgYW5kIHJlcXVlc3RzIGF1dGhvcml6YXRpb24gZGVjaXNpb25zIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgIG1hZ3JhdGhlYS53ZWJFeHBlcmllbmNlIC0+IG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nICJVc2VzIGdyb3VwIGhpZXJhcmNoeSwgY2Fub25pY2FsIHJlcG9zaXRvcnkgcm91dGVzLCBhbmQgY2F0YWxvZyBsaWZlY3ljbGUgdXNlIGNhc2VzIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgIG1hZ3JhdGhlYS53ZWJFeHBlcmllbmNlIC0+IG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5ICJRdWVyaWVzIHJlZnMsIGNvbW1pdHMsIHRyZWVzLCBibG9icywgYW5kIGRpZmZzIHRocm91Z2ggYm91bmRlZCBibG9ja2luZyBhZGFwdGVycyIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZSAtPiBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UgIlVzZXMgdGhlIHJlcG9zaXRvcnkgUG9saWN5IHBhbmVsIHRvIGxpc3QgZXhhY3QgcHJvZmlsZXMsIHByZXZpZXcgYW5kIGV4cGxhaW4gcG9saWNpZXMsIHN1Ym1pdCBhdXRob3JpemVkIGdvdmVybmFuY2UgY29tbWFuZHMsIGFuZCBpbnNwZWN0IGNvbmZvcm1hbmNlIGFuZCBoaXN0b3J5IiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgIG1hZ3JhdGhlYS53ZWJFeHBlcmllbmNlIC0+IG1hZ3JhdGhlYS5jb2RlUmV2aWV3ICJVc2VzIHB1bGwgcmVxdWVzdCwgZGlzY3Vzc2lvbiwgcmV2aWV3LCBhbmQgbWVyZ2UgdXNlIGNhc2VzIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKCiAgICBtYWdyYXRoZWEuc3NoVHJhbnNwb3J0IC0+IG1hZ3JhdGhlYS5pZGVudGl0eUFjY2VzcyAiTWFwcyBhbiBhY2NlcHRlZCBwdWJsaWMga2V5IHRvIGEgcHJpbmNpcGFsIGFuZCByZXF1ZXN0cyBjdXJyZW50IHJlcG9zaXRvcnkvcmVmIGF1dGhvcml6YXRpb24iICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAtPiBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZyAiUmVzb2x2ZXMgYSB2YWxpZGF0ZWQgY2Fub25pY2FsIG5hbWVzcGFjZS9yZXBvc2l0b3J5IHBhdGggdG8gc3RhYmxlIHJlcG9zaXRvcnkgaWRlbnRpdHkiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAtPiBtYWdyYXRoZWEuZ2l0UmVwb3NpdG9yeSAiRGlzcGF0Y2hlcyBhdXRob3JpemVkIHVwbG9hZC1wYWNrIG9yIHJlY2VpdmUtcGFjayBzZXNzaW9ucyB3aXRob3V0IGludm9raW5nIGEgc2hlbGwiICJHaXQgc2VydmljZSBhcHBsaWNhdGlvbiBwb3J0IGFuZCBieXRlIHN0cmVhbXMiCiAgICBtYWdyYXRoZWEuZ2l0UmVwb3NpdG9yeSAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIlJlYXV0aG9yaXplcyBjdXJyZW50IHBlcm1pc3Npb24gZm9yIGVhY2ggcHJvcG9zZWQgcmVmIG11dGF0aW9uIGF0IGV4ZWN1dGlvbiB0aW1lLCBhbmQgcmVwb3J0cyB0aGUgb3V0Y29tZSBmb3IgYXVkaXQiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgoKICAgIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nIC0+IG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5ICJSZXF1ZXN0cyBpZGVtcG90ZW50IGhvc3RlZCBiYXJlLXJlcG9zaXRvcnkgcHJvdmlzaW9uaW5nIGFuZCBhcHBsaWVzIGFuIGFjY2VwdGVkIG9uZS10aW1lIGluaXRpYWxpemF0aW9uIHByb3Bvc2FsIHVzaW5nIGV4YWN0IGV4cGVjdGVkIG9iamVjdCBJRHMiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgLT4gbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlICJEdXJpbmcgcGxhbm5lZCByZXBvc2l0b3J5IGNyZWF0aW9uLCByZXF1ZXN0cyBleHBsaWNpdCBleGFjdC1wcm9maWxlIGJpbmRpbmcsIGV2YWx1YXRlcyB0aGUgY29tcGxldGUgYm9vdHN0cmFwIHNuYXBzaG90LCBhbmQgYWN0aXZhdGVzIG9ubHkgYSB2ZXJpZmllZCBjb25mb3JtYW50IGluaXRpYWxpemF0aW9uIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5IC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZSAiUmVxdWVzdHMgZGV0ZXJtaW5pc3RpYyBwb2xpY3kgZGVjaXNpb25zIGZvciBjb21wbGV0ZSBNYWdyYXRoZWEtbWVkaWF0ZWQgcmVmIGNvbW1hbmQgc2V0cyB1c2luZyBhbiBleGFjdCBiaW5kaW5nIHJldmlzaW9uL2hhc2ggYW5kIGN1cnJlbnQgcmVmL29iamVjdCBmYWN0cyIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICBtYWdyYXRoZWEuY29kZVJldmlldyAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIlJlYXV0aG9yaXplcyBwdWxsIHJlcXVlc3QgYW5kIHRhcmdldC1yZWYgbXV0YXRpb25zIGF0IGV4ZWN1dGlvbiB0aW1lIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgIG1hZ3JhdGhlYS5jb2RlUmV2aWV3IC0+IG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nICJSZXNvbHZlcyBzdGFibGUgc291cmNlIGFuZCB0YXJnZXQgcmVwb3NpdG9yeSBpZGVudGl0aWVzIGFuZCBsaWZlY3ljbGUgc3RhdGUiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgbWFncmF0aGVhLmNvZGVSZXZpZXcgLT4gbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgIlJlYWRzIHRpcHMgYW5kIGRpZmZzIGFuZCByZXF1ZXN0cyBhIGNvbmRpdGlvbmFsIG1lcmdlL3JlZiB1cGRhdGUgdXNpbmcgZXhwZWN0ZWQgb2JqZWN0IElEcyIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICBtYWdyYXRoZWEuY29kZVJldmlldyAtPiBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UgIlJlcXVlc3RzIGFuIGV4ZWN1dGlvbi10aW1lIGRlY2lzaW9uIGZvciBhbiBleGFjdCBwdWxsLXJlcXVlc3Qgb3IgbGlmZWN5Y2xlIG11dGF0aW9uIHVzaW5nIGN1cnJlbnQgYXBwcm92YWwsIGNoZWNrLCBhY3RvciwgYmluZGluZywgYW5kIHJlZiBmYWN0cyIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UgLT4gbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzICJSZXF1ZXN0cyBjdXJyZW50IGF1dGhvcml6YXRpb24gYW5kIHBsYXRmb3JtIGNhcGFiaWxpdHkgZmFjdHMgZm9yIGdvdmVybmFuY2UgY29tbWFuZHM7IHBvbGljeSBZQU1MIGNhbm5vdCBpbnZlbnQgcHJpbmNpcGFscyBvciBieXBhc3MgYXV0aG9yaXphdGlvbiIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCgogICAgbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzIC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICJVc2VzIHJlcGxhY2VhYmxlIGNvbW1hbmQtcmVwb3NpdG9yeSBhbmQgYXV0aG9yaXphdGlvbi1xdWVyeSBhZGFwdGVycyBiZWhpbmQgYmVoYXZpb3ItZm9jdXNlZCBwb3J0czsgc2hhcmVkLXN0b3JlIHVwZGF0ZXMgYXJlIGltbWVkaWF0ZWx5IHZpc2libGUgdG8gcXVlcmllcyIgIlN5bmNocm9ub3VzIFhlcmlhbCBKREJDIG9uIGRlZGljYXRlZCBib3VuZGVkIGRhdGFiYXNlIHNjaGVkdWxlciAocHJlZmVycmVkL3BsYW5uZWQ7IGNvbXBhdGliaWxpdHkgdG8gdmVyaWZ5KSIKICAgIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nLm5hbWVzcGFjZUNhdGFsb2dTZXJ2aWNlIC0+IG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nLm5hbWVzcGFjZUNhdGFsb2dDb21tYW5kUG9ydCAiQ3JlYXRlcyBoaWVyYXJjaHkgZ3JvdXBzIGFuZCByZXBvc2l0b3J5IGNhdGFsb2cgcm93cyB0aHJvdWdoIHRoZSBjb21tYW5kIHBvcnQiICJSZWFjdG9yIE1vbm8iCiAgICBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZy5uYW1lc3BhY2VDYXRhbG9nU2VydmljZSAtPiBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZy5uYW1lc3BhY2VDYXRhbG9nUXVlcnlQb3J0ICJMaXN0cyByZXBvc2l0b3JpZXMgaW4gYSBncm91cCB0aHJvdWdoIHRoZSBxdWVyeSBwb3J0IiAiUmVhY3RvciBGbHV4IgogICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cuc3FsaXRlTmFtZXNwYWNlQ2F0YWxvZ0FkYXB0ZXIgLT4gbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cubmFtZXNwYWNlQ2F0YWxvZ0NvbW1hbmRQb3J0ICJJbXBsZW1lbnRzIGdyb3VwIGFuZCByZXBvc2l0b3J5IHdyaXRlcyIKICAgIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nLnNxbGl0ZU5hbWVzcGFjZUNhdGFsb2dBZGFwdGVyIC0+IG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nLm5hbWVzcGFjZUNhdGFsb2dRdWVyeVBvcnQgIkltcGxlbWVudHMgZ3JvdXAgcmVwb3NpdG9yeSByZWFkcyIKICAgIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nLnNxbGl0ZU5hbWVzcGFjZUNhdGFsb2dBZGFwdGVyIC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICJDcmVhdGVzIG5hbWVzcGFjZS9jYXRhbG9nIHRhYmxlcyBhbmQgZXhlY3V0ZXMgY29tbWFuZC9xdWVyeSBKREJDIHN0YXRlbWVudHMgd2l0aCBpbW1lZGlhdGUgY29uc2lzdGVuY3kiICJTeW5jaHJvbm91cyBYZXJpYWwgU1FMaXRlIEpEQkMgb24gYSBkZWRpY2F0ZWQgYm91bmRlZC1lbGFzdGljIFNjaGVkdWxlciIKICAgIG1hZ3JhdGhlYS5jb2RlUmV2aWV3IC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICJVc2VzIHJlcGxhY2VhYmxlIHB1bGwtcmVxdWVzdCBjb21tYW5kIGFuZCBwdXJwb3NlLXNwZWNpZmljIHF1ZXJ5IGFkYXB0ZXJzIGJlaGluZCBiZWhhdmlvci1mb2N1c2VkIHBvcnRzOyBzaGFyZWQtc3RvcmUgdXBkYXRlcyBhcmUgaW1tZWRpYXRlbHkgdmlzaWJsZSB0byBxdWVyaWVzIiAiU3luY2hyb25vdXMgWGVyaWFsIEpEQkMgb24gZGVkaWNhdGVkIGJvdW5kZWQgZGF0YWJhc2Ugc2NoZWR1bGVyIChwcmVmZXJyZWQvcGxhbm5lZDsgY29tcGF0aWJpbGl0eSB0byB2ZXJpZnkpIgogICAgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLnB1YmxpY1BvbGljeUF1dGhvcmluZ1NlcnZpY2UgLT4gbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLnN0cmljdFBvbGljeVlhbWxWYWxpZGF0b3IgIlZhbGlkYXRlcyB1bnRydXN0ZWQgcG9saWN5IFlBTUwgYmVmb3JlIGFueSBwdWJsaWNhdGlvbiBvciBiaW5kaW5nIHNpZGUgZWZmZWN0IiAiUmVhY3RvciBNb25vOyBibG9ja2luZyBwYXJzZSBzdWJzY3JpYmVkIG9uIGJvdW5kZWRFbGFzdGljIgogICAgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLnB1YmxpY1BvbGljeUF1dGhvcmluZ1NlcnZpY2UgLT4gbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLnByb2ZpbGVWZXJzaW9uUHVibGljYXRpb25Qb3J0ICJJbnZva2VzIG9ubHkgYWZ0ZXIgdmFsaWRhdGlvbiBwYXNzZXM7IHplcm8gY2FsbHMgb24gdGhlIHZhbGlkYXRlZCByZWplY3Rpb24gcGF0aCIgIlJlYWN0b3IgTW9ubyIKICAgIG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZS5wdWJsaWNQb2xpY3lBdXRob3JpbmdTZXJ2aWNlIC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZS5hY3RpdmVQcm9maWxlQmluZGluZ1BvcnQgIkludm9rZXMgb25seSBhZnRlciB2YWxpZGF0aW9uIGFuZCBwdWJsaWNhdGlvbiBwYXNzOyB6ZXJvIGNhbGxzIG9uIHRoZSB2YWxpZGF0ZWQgcmVqZWN0aW9uIHBhdGgiICJSZWFjdG9yIE1vbm8iCiAgICBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UubG9jYWxHaXRHb3Zlcm5hbmNlU3RvcmVBZGFwdGVyIC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZS53b3JrZmxvd1Byb2ZpbGVSZXBvc2l0b3J5UG9ydCAiSW1wbGVtZW50cyBpbW11dGFibGUgcHJvZmlsZSBwZXJzaXN0ZW5jZSB3aXRob3V0IGV4cG9zaW5nIEdpdCBtZWNoYW5pY3MiCiAgICBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UubG9jYWxHaXRHb3Zlcm5hbmNlU3RvcmVBZGFwdGVyIC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZS53b3JrZmxvd0JpbmRpbmdSZXBvc2l0b3J5UG9ydCAiSW1wbGVtZW50cyBiaW5kaW5nIHBlcnNpc3RlbmNlIHdpdGggYWRhcHRlci1pbnRlcm5hbCBDQVMgYW5kIGxvY2tpbmciCiAgICBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UubG9jYWxHaXRHb3Zlcm5hbmNlU3RvcmVBZGFwdGVyIC0+IG1hZ3JhdGhlYS5nb3Zlcm5hbmNlR2l0U3RvcmUgIlJlYWRzIGFuZCB3cml0ZXMgYXV0aG9yaXRhdGl2ZSBwcm9maWxlIGFuZCBiaW5kaW5nIHJlY29yZHMgaW4gdGhlIHByaXZhdGUgbG9jYWwgYmFyZSByZXBvc2l0b3J5IiAiSkdpdC9maWxlc3lzdGVtIGFjY2VzcyBvbiBhIGRlZGljYXRlZCBib3VuZGVkIGJsb2NraW5nIHNjaGVkdWxlciIKICAgIG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZS5wb2xpY3lDb21waWxlckV2YWx1YXRvciAtPiBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UucG9saWN5UHJvamVjdGlvbnMgIkJ1aWxkcyBhbmQgdmVyaWZpZXMgaW1tdXRhYmxlIGNvbXBpbGVkIHNuYXBzaG90cyBhbmQgcXVlcnkgbW9kZWxzIGJ5IGF1dGhvcml0YXRpdmUgcmV2aXNpb24vaGFzaCBhbmQgY29tcGlsZXIvc2NoZW1hIHZlcnNpb24iCiAgICBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UucG9saWN5Q29tcGlsZXJFdmFsdWF0b3IgLT4gbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLndvcmtmbG93UHJvZmlsZVJlcG9zaXRvcnlQb3J0ICJQTEFOTkVEOiByZXNvbHZlcyBpbW11dGFibGUgcHJvZmlsZXMgZm9yIGNvbXBpbGF0aW9uIGFuZCBldmFsdWF0aW9uIgogICAgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLnBvbGljeUNvbXBpbGVyRXZhbHVhdG9yIC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZS53b3JrZmxvd0JpbmRpbmdSZXBvc2l0b3J5UG9ydCAiUExBTk5FRDogcmVzb2x2ZXMgZXhhY3QgYWN0aXZlIGJpbmRpbmcgcmV2aXNpb25zIGZvciBldmFsdWF0aW9uIgogICAgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLnBvbGljeUNvbXBpbGVyRXZhbHVhdG9yIC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZS5wb2xpY3lQcm9qZWN0aW9ucyAiUExBTk5FRDogdXNlcyB2ZXJpZmllZCBwcm9qZWN0aW9ucyBmb3IgYm91bmRlZCBxdWVyaWVzIGFuZCBldmFsdWF0aW9uOyBjYWNoZSBtaXNzZXMgcmVidWlsZCBvZmYgdGhlIGV2ZW50IGxvb3Agb3IgZGVueS9yZXRyeSIKICAgIG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZSAtPiBtYWdyYXRoZWEubWV0YWRhdGFTdG9yZSAiUmVjb3JkcyBwbGFubmVkIGR1cmFibGUgaW50ZW50L291dGJveCBhbmQgc2VjdXJpdHkvcG9saWN5LWRlY2lzaW9uIGF1ZGl0IHNlcGFyYXRlbHkgZnJvbSBhdXRob3JpdGF0aXZlIHByb2ZpbGUgYW5kIGJpbmRpbmcgaGlzdG9yeSIgIlN5bmNocm9ub3VzIEpEQkMgb24gYSBkZWRpY2F0ZWQgYm91bmRlZCBkYXRhYmFzZSBzY2hlZHVsZXIgcGxhbm5lZCIKICAgIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5IC0+IG1hZ3JhdGhlYS5iYXJlUmVwb3NpdG9yeVN0b3JlICJQcm92aXNpb25zIGFuZCBhY2Nlc3NlcyBiYXJlIHJlcG9zaXRvcmllcywgb2JqZWN0cywgcGFja3MsIGFuZCByZWZzIHVzaW5nIGJvdW5kZWQgYmxvY2tpbmcgZXhlY3V0aW9uIiAiSkdpdC9maWxlc3lzdGVtIGFjY2VzcyIKCiAgICBkZXBsb3ltZW50RW52aXJvbm1lbnQgIlByb2R1Y3Rpb24gLSBQbGFubmVkIFNpbmdsZSBOb2RlIiB7CiAgICAgIGRlcGxveW1lbnROb2RlICJTaW5nbGUgQXBwbGljYXRpb24gSG9zdCIgIlBMQU5ORUQgTVZQOiBvbmUgb3BlcmF0b3ItbWFuYWdlZCBub2RlLiBIaWdoIGF2YWlsYWJpbGl0eSwgZ2VvLXJlcGxpY2F0aW9uLCBhbmQgZXh0ZXJuYWxpemVkIGJvdW5kZWQgY29udGV4dHMgYXJlIGRlZmVycmVkLiIgIlNlcnZlciBvcGVyYXRpbmcgc3lzdGVtIFRCRCIgIlBsYW5uZWQiIHsKICAgICAgICBkZXBsb3ltZW50Tm9kZSAiTWFncmF0aGVhIEdpdCBBcHBsaWNhdGlvbiBQcm9jZXNzIiAiREVTSUdOIFRBUkdFVCBXSVRIIFBBUlRJQUwgSU1QTEVNRU5UQVRJT04gRVZJREVOQ0U6IG9uZSBleGVjdXRhYmxlIFNwcmluZyBCb290IHByb2Nlc3MgaXMgcGxhbm5lZCB0byBjby1kZXBsb3kgdGhlIHNldmVuIGludGVudGlvbmFsbHkgZXh0cmFjdGFibGUgY29udGV4dHMgZm9yIHRoZSBNVlAuIFJlcG9zaXRvcnkgR292ZXJuYW5jZSBhbHJlYWR5IGlzb2xhdGVzIHRoZSBpbXBsZW1lbnRlZCBSRVEtR09WLTAyNSBibG9ja2luZyBZQU1MIHJlamVjdGlvbiB2YWxpZGF0b3Igb24gUmVhY3RvciBib3VuZGVkRWxhc3RpYywgYnV0IG5vIHByb2R1Y3Rpb24gZGVwbG95bWVudCBvciBhY2NlcHRlZCBwdWJsaWNhdGlvbiBpcyBjbGFpbWVkLiBDby1kZXBsb3ltZW50IGlzIGFuIG9wdGltaXphdGlvbiwgbm90IGEgbWVyZ2VyIG9mIGNvbnRleHQgb3duZXJzaGlwLiBTeW5jaHJvbm91cyBtZXRhZGF0YSBKREJDIGFuZCBmdXR1cmUgR2l0IHdvcmsgcmVxdWlyZSBzZXBhcmF0ZWx5IGJvdW5kZWQgcmVzb3VyY2VzLiIgIkphdmEgMjEgSlZNOyBTcHJpbmcgQm9vdCA0IHRhcmdldDsgUmVhY3RvciBib3VuZGVkRWxhc3RpYyB1c2VkIGJ5IHRoZSBpbXBsZW1lbnRlZCB2YWxpZGF0b3IiICJQbGFubmVkLFBhcnRpYWwiIHsKICAgICAgICAgIGNvbnRhaW5lckluc3RhbmNlIG1hZ3JhdGhlYS5pZGVudGl0eUFjY2VzcwogICAgICAgICAgY29udGFpbmVySW5zdGFuY2UgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cKICAgICAgICAgIGNvbnRhaW5lckluc3RhbmNlIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5CiAgICAgICAgICBjb250YWluZXJJbnN0YW5jZSBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UKICAgICAgICAgIGNvbnRhaW5lckluc3RhbmNlIG1hZ3JhdGhlYS5zc2hUcmFuc3BvcnQKICAgICAgICAgIGNvbnRhaW5lckluc3RhbmNlIG1hZ3JhdGhlYS5jb2RlUmV2aWV3CiAgICAgICAgICBjb250YWluZXJJbnN0YW5jZSBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZQogICAgICAgIH0KCiAgICAgICAgZGVwbG95bWVudE5vZGUgIkR1cmFibGUgTWV0YWRhdGEgVm9sdW1lIiAiUExBTk5FRDogbG9jYWxseSBhdHRhY2hlZCBkdXJhYmxlIHN0b3JhZ2UgY29udGFpbnMgdGhlIHNpbmdsZSBsaXZlIFNRTGl0ZSBkYXRhYmFzZSB0b2dldGhlciB3aXRoIGl0cyBXQUwgYW5kIHNoYXJlZC1tZW1vcnkgZmlsZXMuIEJhY2t1cCwgcmVzdG9yZSwgY2hlY2twb2ludGluZywgY2FwYWNpdHksIGFuZCBmaWxlc3lzdGVtIGNob2ljZXMgcmVxdWlyZSBvcGVyYXRpb25hbCB2ZXJpZmljYXRpb24uIiAiTG9jYWwgZHVyYWJsZSBmaWxlc3lzdGVtL3ZvbHVtZTsgU1FMaXRlIGRhdGFiYXNlLCBXQUwsIGFuZCBTSE0gZmlsZXMiICJQbGFubmVkIiB7CiAgICAgICAgICBjb250YWluZXJJbnN0YW5jZSBtYWdyYXRoZWEubWV0YWRhdGFTdG9yZQogICAgICAgIH0KCiAgICAgICAgZGVwbG95bWVudE5vZGUgIlByaXZhdGUgR292ZXJuYW5jZSBWb2x1bWUiICJBQ0NFUFRFRCBESVJFQ1RJT04gLyBQTEFOTkVEOiBsb2NhbGx5IGF0dGFjaGVkIHByaXZhdGUgcGVyc2lzdGVudCBzdG9yYWdlIGZvciB0aGUgYXBwbGljYXRpb24tb3duZWQgR292ZXJuYW5jZSBHaXQgcmVwb3NpdG9yeS4gSXQgcmVxdWlyZXMgYSBkZWRpY2F0ZWQgc2VydmljZSBpZGVudGl0eSwgcmVzdHJpY3RpdmUgb3duZXJzaGlwL21vZGUvdW1hc2ssIGNhbm9uaWNhbC1wYXRoIGFuZCBzeW1saW5rIGRlZmVuc2VzLCBpbnRlZ3JpdHkgY2hlY2tzLCBjb21wbGV0ZS1zdG9yZSBiYWNrdXAvcmVzdG9yZSwgYW5kIHNpbmdsZS13cml0ZXIgb3BlcmF0aW9uIHVubGVzcyBleHBsaWNpdCBmZW5jaW5nIGlzIGRlc2lnbmVkLiBJdCBpcyBuZXZlciBtb3VudGVkIG9yIHJvdXRlZCBhcyB0ZW5hbnQgcmVwb3NpdG9yeSBzdG9yYWdlLiIgIlByaXZhdGUgZHVyYWJsZSBmaWxlc3lzdGVtL3ZvbHVtZTsgYmFyZSBHaXQgcmVwb3NpdG9yeSIgIlBsYW5uZWQsQWNjZXB0ZWQgRGlyZWN0aW9uIiB7CiAgICAgICAgICBjb250YWluZXJJbnN0YW5jZSBtYWdyYXRoZWEuZ292ZXJuYW5jZUdpdFN0b3JlCiAgICAgICAgfQoKICAgICAgICBkZXBsb3ltZW50Tm9kZSAiRHVyYWJsZSBIb3N0ZWQgUmVwb3NpdG9yeSBWb2x1bWUiICJQTEFOTkVEOiBsb2NhbGx5IGF0dGFjaGVkIGR1cmFibGUgc3RvcmFnZSBkZWRpY2F0ZWQgdG8gdGVuYW50LWhvc3RlZCBiYXJlIHJlcG9zaXRvcmllcy4gQmFja3VwLCByZXN0b3JlLCBjYXBhY2l0eSwgYW5kIGZpbGVzeXN0ZW0gY2hvaWNlcyByZXF1aXJlIG9wZXJhdGlvbmFsIGRlY2lzaW9ucy4iICJEdXJhYmxlIGZpbGVzeXN0ZW0vdm9sdW1lLCB0ZWNobm9sb2d5IFRCRCIgIlBsYW5uZWQiIHsKICAgICAgICAgIGNvbnRhaW5lckluc3RhbmNlIG1hZ3JhdGhlYS5iYXJlUmVwb3NpdG9yeVN0b3JlCiAgICAgICAgfQogICAgICB9CiAgICB9CiAgfQoKICB2aWV3cyB7CiAgICBzeXN0ZW1Db250ZXh0IG1hZ3JhdGhlYSAiU3lzdGVtQ29udGV4dCIgewogICAgICB0aXRsZSAiQzEgU3lzdGVtIENvbnRleHQ6IE1hZ3JhdGhlYSBHaXQiCiAgICAgIGRlc2NyaXB0aW9uICJQaGFzZSAyIExBVEUgY29udGV4dC4gUkVRLU5TLTAwMSBoYXMgYW4gaW1wbGVtZW50YXRpb24taW5mb3JtZWQgTmFtZXNwYWNlIENhdGFsb2cgc2xpY2UuIFJlcG9zaXRvcnkgR292ZXJuYW5jZSBoYXMgYW4gaW1wbGVtZW50ZWQtYW5kLXZhbGlkYXRlZCBSRVEtR09WLTAyNSB1bnNhZmUtWUFNTCByZWplY3Rpb24gc2xpY2UgcGx1cyBwYXJ0aWFsIHB1cmUtZG9tYWluIFByb2ZpbGVTZWxlY3Rpb24gc3VwcG9ydC4gVGhpcyBkb2VzIG5vdCBpbXBsZW1lbnQgY29tcGlsYXRpb24sIGV2YWx1YXRpb24sIGFjY2VwdGVkIHB1YmxpY2F0aW9uIG9yIGJpbmRpbmcsIExvY2FsIEdvdmVybmFuY2UgR2l0IHBlcnNpc3RlbmNlLCBSRVEtR09WLTAyNi8wMjcsIG9yIGFueSBvdGhlciBnb3Zlcm5hbmNlIHN0b3J5LiBFeHRlcm5hbCBIVFRQUyBhbmQgR2l0LW92ZXItU1NIIGludGVyYWN0aW9ucyBhbmQgZXZlcnkgb3RoZXIgY2FwYWJpbGl0eSBzaG93biBhdCB0aGlzIGxldmVsIHJlbWFpbiBwbGFubmVkIG9yIG5vdCBpbXBsZW1lbnRlZC4gSW50ZXJuYWwgY29udGFpbmVycyBhcmUgaW50ZW50aW9uYWxseSBoaWRkZW4uIgogICAgICBpbmNsdWRlIGNvbGxhYm9yYXRvcgogICAgICBpbmNsdWRlIGFkbWluaXN0cmF0b3IKICAgICAgaW5jbHVkZSBnaXRDbGllbnQKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEKICAgICAgYXV0b0xheW91dCBscgogICAgfQoKICAgIGNvbnRhaW5lciBtYWdyYXRoZWEgIkNvbnRhaW5lcnMiIHsKICAgICAgdGl0bGUgIkMyIENvbnRhaW5lcnM6IFBhcnRpYWwgTmFtZXNwYWNlIGFuZCBHb3Zlcm5hbmNlIFJlamVjdGlvbiBTbGljZXMiCiAgICAgIGRlc2NyaXB0aW9uICJJTVBMRU1FTlRBVElPTi1JTkZPUk1FRCBmb3IgUkVRLU5TLTAwMSBhbmQgdGhlIFJFUS1HT1YtMDI1IHJlamVjdGlvbiBwYXRoIG9ubHkuIFJlcG9zaXRvcnkgR292ZXJuYW5jZSBzdHJpY3RseSByZWplY3RzIGVpZ2h0IHVuc2FmZSBZQU1MIGNvbnN0cnVjdCBjbGFzc2VzIGJlZm9yZSBwdWJsaWNhdGlvbiB3aXRoIHN0YWJsZSBzYW5pdGl6ZWQgR09WLVlBTUwtMDAxIHRocm91Z2ggR09WLVlBTUwtMDA4IGRpYWdub3N0aWNzOyBibG9ja2luZyBTbmFrZVlBTUwgRW5naW5lIDMuMC4xIHZhbGlkYXRpb24gcnVucyBvbiBib3VuZGVkRWxhc3RpYywgYW5kIHJlamVjdGlvbiBjYXVzZXMgemVybyBwdWJsaWNhdGlvbiBvciBiaW5kaW5nIGNhbGxzLiBGb2N1c2VkIGV2aWRlbmNlIGlzIDggQ3VjdW1iZXIgc2NlbmFyaW9zLzQwIHN0ZXBzIHBhc3NpbmcgYW5kIGZ1bGwgTWF2ZW4gdmVyaWZ5IHBhc3NpbmcuIENvbXBpbGF0aW9uL2V2YWx1YXRpb24sIGFjY2VwdGVkIHB1YmxpY2F0aW9uL2JpbmRpbmcsIFJFUS1HT1YtMDI2LzAyNywgYWxsIG90aGVyIGdvdmVybmFuY2Ugc3RvcmllcywgYW5kIHRoZSBMb2NhbCBHb3Zlcm5hbmNlIEdpdCBhZGFwdGVyIHJlbWFpbiBub3QgaW1wbGVtZW50ZWQuIFRoZSBwbGFubmVkIHByaXZhdGUgR292ZXJuYW5jZSBHaXQgc3RvcmUgaXMgbm90IGEgaG9zdGVkIHJlcG9zaXRvcnkgYW5kIGhhcyBubyB0ZW5hbnQtZmFjaW5nIGNhdGFsb2cgb3Igcm91dGUuIgogICAgICBpbmNsdWRlIGNvbGxhYm9yYXRvcgogICAgICBpbmNsdWRlIGFkbWluaXN0cmF0b3IKICAgICAgaW5jbHVkZSBnaXRDbGllbnQKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZwogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5CiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlCiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLnNzaFRyYW5zcG9ydAogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5jb2RlUmV2aWV3CiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLndlYkV4cGVyaWVuY2UKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEubWV0YWRhdGFTdG9yZQogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5nb3Zlcm5hbmNlR2l0U3RvcmUKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEuYmFyZVJlcG9zaXRvcnlTdG9yZQogICAgICBhdXRvTGF5b3V0IGxyCiAgICB9CgogICAgY29tcG9uZW50IG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nICJOYW1lc3BhY2VDYXRhbG9nQ29tcG9uZW50cyIgewogICAgICB0aXRsZSAiQzMgTmFtZXNwYWNlIENhdGFsb2c6IFJFUS1OUy0wMDEgSW1wbGVtZW50YXRpb24tSW5mb3JtZWQgU2xpY2UiCiAgICAgIGRlc2NyaXB0aW9uICJJTVBMRU1FTlRBVElPTi1JTkZPUk1FRCBGT1IgUkVRLU5TLTAwMSBvbmx5LiBOYW1lc3BhY2VDYXRhbG9nU2VydmljZSBpbXBsZW1lbnRzIGhpZXJhcmNoeS9yZXBvc2l0b3J5IGNvbW1hbmQgYW5kIGdyb3VwIHJlcG9zaXRvcnkgcXVlcnkgdXNlIGNhc2VzLiBEaXN0aW5jdCBjb21tYW5kL3F1ZXJ5IHJlcG9zaXRvcnkgcG9ydHMgYW5kIHJvdyBtb2RlbHMgYXJlIGltcGxlbWVudGVkIGJ5IG9uZSBTUUxpdGUgYWRhcHRlcjsgaXRzIHN5bmNocm9ub3VzIEpEQkMgd29yayBydW5zIG9uIGEgZGVkaWNhdGVkIGJvdW5kZWQtZWxhc3RpYyBzY2hlZHVsZXIuIEF1dGhvcml6YXRpb24sIGluYm91bmQgYWRhcHRlcnMsIGJyb2FkZXIgbGlmZWN5Y2xlIGFuZCByb3V0ZSByZXNvbHV0aW9uLCBwcm9kdWN0aW9uIGRhdGFiYXNlIGR1cmFiaWxpdHkvV0FMLCBHaXQgc3RvcmFnZSBpbnRlZ3JhdGlvbiwgYW5kIGFjY2VwdGVkIHBvbGljeS1wcm9maWxlIHNlbGVjdGlvbiBkdXJpbmcgcmVwb3NpdG9yeSBjcmVhdGlvbiByZW1haW4gcGxhbm5lZCBvciBub3QgaW1wbGVtZW50ZWQuIgogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nLm5hbWVzcGFjZUNhdGFsb2dTZXJ2aWNlCiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cubmFtZXNwYWNlQ2F0YWxvZ0NvbW1hbmRQb3J0CiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cubmFtZXNwYWNlQ2F0YWxvZ1F1ZXJ5UG9ydAogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nLnNxbGl0ZU5hbWVzcGFjZUNhdGFsb2dBZGFwdGVyCiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLm1ldGFkYXRhU3RvcmUKICAgICAgYXV0b0xheW91dCBscgogICAgfQoKICAgIGNvbXBvbmVudCBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UgIlJlcG9zaXRvcnlHb3Zlcm5hbmNlQ29tcG9uZW50cyIgewogICAgICB0aXRsZSAiQzMgUmVwb3NpdG9yeSBHb3Zlcm5hbmNlOiBSRVEtR09WLTAyNSBVbnNhZmUtWUFNTCBSZWplY3Rpb24gU2xpY2UiCiAgICAgIGRlc2NyaXB0aW9uICJJTVBMRU1FTlRFRCBBTkQgVkFMSURBVEVEIGZvciB0aGUgUkVRLUdPVi0wMjUgcmVqZWN0aW9uIHBhdGggb25seS4gUHVibGljUG9saWN5QXV0aG9yaW5nU2VydmljZSBkZWxlZ2F0ZXMgZmlyc3QgdG8gU3RyaWN0UG9saWN5WWFtbFZhbGlkYXRvcjsgYmxvY2tpbmcgU25ha2VZQU1MIEVuZ2luZSAzLjAuMSBwYXJzaW5nIHJ1bnMgb24gYm91bmRlZEVsYXN0aWMgYW5kIHJldHVybnMgc3RhYmxlIHNhbml0aXplZCBHT1YtWUFNTC0wMDEgdGhyb3VnaCBHT1YtWUFNTC0wMDggZGlhZ25vc3RpY3MgZm9yIHRoZSBlaWdodCBzcGVjaWZpZWQgdW5zYWZlIGNvbnN0cnVjdCBjbGFzc2VzLiBSZWplY3Rpb24gcHJvZHVjZXMgemVybyBQcm9maWxlVmVyc2lvblB1YmxpY2F0aW9uUG9ydCBhbmQgQWN0aXZlUHJvZmlsZUJpbmRpbmdQb3J0IGNhbGxzLiBGb2N1c2VkIEN1Y3VtYmVyIGV2aWRlbmNlIGlzIDggc2NlbmFyaW9zLzQwIHN0ZXBzIHBhc3NpbmcgYW5kIGZ1bGwgTWF2ZW4gdmVyaWZ5IHBhc3Nlcy4gQ29tcGlsYXRpb24vZXZhbHVhdGlvbiBhbmQgYWNjZXB0ZWQgcHVibGljYXRpb24vYmluZGluZyBhcmUgbm90IGNsYWltZWQuIFJFUS1HT1YtMDI2LzAyNywgZXZlcnkgb3RoZXIgZ292ZXJuYW5jZSBzdG9yeSwgcHJvamVjdGlvbnMsIGJyb2FkZXIgc2VtYW50aWMgcGVyc2lzdGVuY2UsIGFuZCB0aGUgTG9jYWwgR292ZXJuYW5jZSBHaXQgYWRhcHRlciByZW1haW4gbm90IGltcGxlbWVudGVkLiIKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UucHJvZmlsZVNlbGVjdGlvbgogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZS5wdWJsaWNQb2xpY3lBdXRob3JpbmdTZXJ2aWNlCiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLnN0cmljdFBvbGljeVlhbWxWYWxpZGF0b3IKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UucHJvZmlsZVZlcnNpb25QdWJsaWNhdGlvblBvcnQKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UuYWN0aXZlUHJvZmlsZUJpbmRpbmdQb3J0CiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLnBvbGljeUNvbXBpbGVyRXZhbHVhdG9yCiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLndvcmtmbG93UHJvZmlsZVJlcG9zaXRvcnlQb3J0CiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLndvcmtmbG93QmluZGluZ1JlcG9zaXRvcnlQb3J0CiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlLmxvY2FsR2l0R292ZXJuYW5jZVN0b3JlQWRhcHRlcgogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZS5wb2xpY3lQcm9qZWN0aW9ucwogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5nb3Zlcm5hbmNlR2l0U3RvcmUKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEubWV0YWRhdGFTdG9yZQogICAgICBhdXRvTGF5b3V0IGxyCiAgICB9CgogICAgZHluYW1pYyBtYWdyYXRoZWEgIlJlcG9zaXRvcnlQb2xpY3lCb290c3RyYXAiIHsKICAgICAgdGl0bGUgIlJ1bnRpbWU6IFJlcG9zaXRvcnkgQ3JlYXRpb24gYW5kIFBvbGljeSBCb290c3RyYXAiCiAgICAgIGRlc2NyaXB0aW9uICJBQ0NFUFRFRCBESVJFQ1RJT04gLyBQTEFOTkVEIC8gTk9UIElNUExFTUVOVEVELiBSZXBvc2l0b3J5IGNyZWF0aW9uIHJlcXVpcmVzIGRlbGliZXJhdGUgc2VsZWN0aW9uIG9mIGFuIGV4YWN0IGltbXV0YWJsZSBwcm9maWxlIGZhbWlseS92ZXJzaW9uIGJlZm9yZSB3cml0YWJpbGl0eS4gQm9vdHN0cmFwIGlzIGEgdHlwZWQsIG9uZS10aW1lLCBpZGVtcG90ZW50IHNlcnZlci1tZWRpYXRlZCBwcm9wb3NhbCBib3VuZCB0byBzdGFibGUgcmVwb3NpdG9yeSBpZGVudGl0eSwgZXhhY3QgYmluZGluZyByZXZpc2lvbi9oYXNoLCBhY3RvciwgZXhwZWN0ZWQgb2xkIG9iamVjdCBJRHMsIGNvbXBsZXRlIGNhbmRpZGF0ZSByZWYgc3RhdGUsIGFuZCBhdXRob3JpemF0aW9uLiBUaGUgaG9zdGVkIHJlcG9zaXRvcnkgYmVjb21lcyBhY3RpdmUgb25seSBhZnRlciBjb25mb3JtYW5jZSBhbmQgcG9zdGNvbmRpdGlvbiB2ZXJpZmljYXRpb247IG5vIHRlbXBvcmFyeSBwb2xpY3kgYnlwYXNzIGlzIHVzZWQuIgogICAgICBjb2xsYWJvcmF0b3IgLT4gbWFncmF0aGVhLndlYkV4cGVyaWVuY2UgIjEuIFN1Ym1pdCByZXBvc2l0b3J5IGNyZWF0aW9uIHdpdGggYW4gZXhwbGljaXRseSBzZWxlY3RlZCBleGFjdCBwcm9maWxlIGFuZCBzZWVkL2ltcG9ydCBjaG9pY2UiICJIVFRQUyIKICAgICAgbWFncmF0aGVhLndlYkV4cGVyaWVuY2UgLT4gbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzICIyLiBBdXRoZW50aWNhdGUgYW5kIGF1dGhvcml6ZSByZXBvc2l0b3J5IGNyZWF0aW9uIGFuZCBwcm9maWxlIHNlbGVjdGlvbiIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS53ZWJFeHBlcmllbmNlIC0+IG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nICIzLiBSZXNlcnZlIHN0YWJsZSByZXBvc2l0b3J5IGlkZW50aXR5IGFuZCBlbnRlciBub24td3JpdGFibGUgcHJvdmlzaW9uaW5nIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgLT4gbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlICI0LiBSZXNvbHZlIHRoZSBleGFjdCBpbW11dGFibGUgcHJvZmlsZSBhbmQgcGVyc2lzdCB0aGUgaW5pdGlhbCBiaW5kaW5nIHJldmlzaW9uL2hhc2ggdXNpbmcgZXhwZWN0ZWQgcmV2aXNpb24gc2VtYW50aWNzIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgLT4gbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgIjUuIFByb3Zpc2lvbiBob3N0ZWQgYmFyZSBzdG9yYWdlIGFuZCBzdGFnZSB0aGUgZXhhY3Qgc2VlZCBvYmplY3RzIGFuZCBjYW5kaWRhdGUgcmVmIHNldCB3aXRob3V0IGFkdmVydGlzaW5nIHdyaXRhYmlsaXR5IiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgLT4gbWFncmF0aGVhLmJhcmVSZXBvc2l0b3J5U3RvcmUgIjYuIFdyaXRlIHN0YWdlZCBob3N0ZWQgb2JqZWN0cyBvbiBib3VuZGVkIGJsb2NraW5nIHJlc291cmNlcyIgIkpHaXQvZmlsZXN5c3RlbSBhY2Nlc3MiCiAgICAgIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nIC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZSAiNy4gRXZhbHVhdGUgdGhlIGNvbXBsZXRlIG9uZS10aW1lIGluaXRpYWxpemF0aW9uIHByb3Bvc2FsIGFnYWluc3QgdGhlIHBpbm5lZCBwb2xpY3ksIGV4YWN0IElEcywgYWN0b3IgZmFjdHMsIGFuZCBjdXJyZW50IHNuYXBzaG90IiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgLT4gbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgIjguIEFwcGx5IG9ubHkgdGhlIGFjY2VwdGVkIGV4YWN0IHJlZiBzZXQgYXRvbWljYWxseSB3aXRoIGV4cGVjdGVkIG9sZCBJRHMgYW5kIHZlcmlmeSB0aGUgcmVzdWx0aW5nIGhvc3RlZCByZWZzIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgLT4gbWFncmF0aGVhLmJhcmVSZXBvc2l0b3J5U3RvcmUgIjkuIEF0b21pY2FsbHkgcHVibGlzaCBhbmQgcmUtcmVhZCB0aGUgYWNjZXB0ZWQgaG9zdGVkIHJlZiBzZXQiICJKR2l0L2ZpbGVzeXN0ZW0gYWNjZXNzIgogICAgICBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZyAtPiBtYWdyYXRoZWEucmVwb3NpdG9yeUdvdmVybmFuY2UgIjEwLiBSZWNvcmQgdmVyaWZpZWQgYm9vdHN0cmFwIG91dGNvbWUgYW5kIGFjdGl2YXRlIHRoZSBiaW5kaW5nIGFzIGEgbmV3IGF1dGhvcml0YXRpdmUgcmV2aXNpb247IHVuY2VydGFpbnR5IHJlbWFpbnMgbm9uLXdyaXRhYmxlIGZvciByZWNvbmNpbGlhdGlvbiIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIGF1dG9MYXlvdXQgbHIKICAgIH0KCiAgICBkeW5hbWljIG1hZ3JhdGhlYSAiU3NoRmV0Y2giIHsKICAgICAgdGl0bGUgIlJ1bnRpbWU6IFNTSCBGZXRjaCAvIENsb25lIgogICAgICBkZXNjcmlwdGlvbiAiUExBTk5FRCBoYXBweSBwYXRoLiBTU0ggVHJhbnNwb3J0IHZhbGlkYXRlcyB0aGUgZml4ZWQgdXNlcm5hbWUgYW5kIHN0cmljdCB1cGxvYWQtcGFjayBjb21tYW5kIHdpdGhvdXQgYSBzaGVsbDsga2V5IGlkZW50aXR5LCBjYW5vbmljYWwgcmVwb3NpdG9yeSByZXNvbHV0aW9uLCBhbmQgcmVhZCBhdXRob3JpemF0aW9uIHByZWNlZGUgcmVmIGFkdmVydGlzZW1lbnQgb3Igb2JqZWN0IHRyYW5zZmVyLiIKICAgICAgY29sbGFib3JhdG9yIC0+IGdpdENsaWVudCAiMS4gUnVuIGNsb25lIG9yIGZldGNoIgogICAgICBnaXRDbGllbnQgLT4gbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAiMi4gQ29ubmVjdCBhcyAnZ2l0JyBhbmQgcmVxdWVzdCBnaXQtdXBsb2FkLXBhY2sgZm9yIGEgcmVwb3NpdG9yeSBwYXRoIiAiR2l0IHNtYXJ0IHByb3RvY29sIG92ZXIgU1NIIgogICAgICBtYWdyYXRoZWEuc3NoVHJhbnNwb3J0IC0+IG1hZ3JhdGhlYS5pZGVudGl0eUFjY2VzcyAiMy4gQXV0aGVudGljYXRlIHRoZSBwdWJsaWMga2V5IGFuZCBtYXAgaXQgdG8gYSBwcmluY2lwYWwiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgICBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgLT4gbWFncmF0aGVhLm1ldGFkYXRhU3RvcmUgIjQuIFJlYWQgYWN0aXZlIGtleSBhbmQgcHJpbmNpcGFsIGRhdGEgdGhyb3VnaCBhIHB1cnBvc2Utc3BlY2lmaWMgcXVlcnkgcG9ydCIgIlN5bmNocm9ub3VzIFhlcmlhbCBKREJDIG9uIGRlZGljYXRlZCBib3VuZGVkIGRhdGFiYXNlIHNjaGVkdWxlciAocHJlZmVycmVkL3BsYW5uZWQ7IGNvbXBhdGliaWxpdHkgdG8gdmVyaWZ5KSIKICAgICAgbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAtPiBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZyAiNS4gUGFyc2UgdGhlIGFsbG93bGlzdGVkIGNvbW1hbmQgYW5kIHJlc29sdmUgYSBjYW5vbmljYWwgcGF0aCB0byByZXBvc2l0b3J5IGlkZW50aXR5IiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgLT4gbWFncmF0aGVhLm1ldGFkYXRhU3RvcmUgIjYuIFJlYWQgY2Fub25pY2FsIG5hbWVzcGFjZSBhbmQgcmVwb3NpdG9yeSBjYXRhbG9nIGRhdGEgdGhyb3VnaCBhIHB1cnBvc2Utc3BlY2lmaWMgcXVlcnkgcG9ydCIgIlN5bmNocm9ub3VzIFhlcmlhbCBTUUxpdGUgSkRCQyBvbiBhIGRlZGljYXRlZCBib3VuZGVkLWVsYXN0aWMgU2NoZWR1bGVyIgogICAgICBtYWdyYXRoZWEuc3NoVHJhbnNwb3J0IC0+IG1hZ3JhdGhlYS5pZGVudGl0eUFjY2VzcyAiNy4gQXV0aG9yaXplIHJlcG9zaXRvcnkgZGlzY292ZXJ5L3JlYWQgZm9yIHRoZSBjdXJyZW50IHByaW5jaXBhbCIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS5zc2hUcmFuc3BvcnQgLT4gbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgIjguIFN0YXJ0IHRoZSBhdXRob3JpemVkIHVwbG9hZC1wYWNrIHNlc3Npb24gb24gYm91bmRlZCBibG9ja2luZyByZXNvdXJjZXMiICJHaXQgc2VydmljZSBhcHBsaWNhdGlvbiBwb3J0IGFuZCBieXRlIHN0cmVhbXMiCiAgICAgIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5IC0+IG1hZ3JhdGhlYS5iYXJlUmVwb3NpdG9yeVN0b3JlICI5LiBSZWFkIHJlZnMsIG9iamVjdHMsIGFuZCBwYWNrcyBmcm9tIHRoZSBiYXJlIHJlcG9zaXRvcnkiICJKR2l0L2ZpbGVzeXN0ZW0gYWNjZXNzIgogICAgICBhdXRvTGF5b3V0IGxyCiAgICB9CgogICAgZHluYW1pYyBtYWdyYXRoZWEgIlNzaFB1c2giIHsKICAgICAgdGl0bGUgIlJ1bnRpbWU6IFNTSCBQdXNoIgogICAgICBkZXNjcmlwdGlvbiAiUExBTk5FRCByZXByZXNlbnRhdGl2ZSBwYXRoIGZvciB0aGUgYWNjZXB0ZWQgZGVjbGFyYXRpdmUtZ292ZXJuYW5jZSBkaXJlY3Rpb247IG5vIHB1c2ggb3IgZ292ZXJuYW5jZSBpbXBsZW1lbnRhdGlvbiBpcyBjbGFpbWVkLiBTU0ggVHJhbnNwb3J0IHZhbGlkYXRlcyB0aGUgZml4ZWQgdXNlcm5hbWUgYW5kIHN0cmljdCByZWNlaXZlLXBhY2sgY29tbWFuZCB3aXRob3V0IGEgc2hlbGwuIFN0YXJ0aW5nIHJlY2VpdmUtcGFjayBkb2VzIG5vdCBhdXRob3JpemUgYSByZWYgY2hhbmdlLiBHaXQgUmVwb3NpdG9yeSBTZXJ2aWNlIHZhbGlkYXRlcyBxdWFyYW50aW5lZCBvYmplY3RzIGFuZCBjb21wbGV0ZSBwcm9wb3NlZCBjb21tYW5kcywgcmVhdXRob3JpemVzLCBwaW5zIHRoZSBleGFjdCBhY3RpdmUgYmluZGluZyByZXZpc2lvbi9oYXNoLCBhbmQgcmVxdWVzdHMgYSBkZXRlcm1pbmlzdGljIFJlcG9zaXRvcnkgR292ZXJuYW5jZSBkZWNpc2lvbiB1c2luZyBjdXJyZW50IGZhY3RzLiBNaXNzaW5nLCBzdGFsZSwgY29ycnVwdCwgb3IgaW5jb25zaXN0ZW50IHBvbGljeSBmYWN0cyBmYWlsIGNsb3NlZDsgYWNjZXB0ZWQgdXBkYXRlcyBzdGlsbCByZXF1aXJlIGV4cGVjdGVkLW9sZC1JRCBhbmQgYXRvbWljIHJlZiBjaGVja3MsIG91dGNvbWUgYXVkaXQsIGFuZCByZWNvbmNpbGlhdGlvbi4iCiAgICAgIGNvbGxhYm9yYXRvciAtPiBnaXRDbGllbnQgIjEuIFJ1biBwdXNoIgogICAgICBnaXRDbGllbnQgLT4gbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAiMi4gQ29ubmVjdCBhcyAnZ2l0JyBhbmQgcmVxdWVzdCBnaXQtcmVjZWl2ZS1wYWNrIGZvciBhIHJlcG9zaXRvcnkgcGF0aCIgIkdpdCBzbWFydCBwcm90b2NvbCBvdmVyIFNTSCIKICAgICAgbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIjMuIEF1dGhlbnRpY2F0ZSB0aGUgcHVibGljIGtleSBhbmQgbWFwIGl0IHRvIGEgcHJpbmNpcGFsIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzIC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICI0LiBSZWFkIGFjdGl2ZSBrZXkgYW5kIHByaW5jaXBhbCBkYXRhIHRocm91Z2ggYSBwdXJwb3NlLXNwZWNpZmljIHF1ZXJ5IHBvcnQiICJTeW5jaHJvbm91cyBYZXJpYWwgSkRCQyBvbiBkZWRpY2F0ZWQgYm91bmRlZCBkYXRhYmFzZSBzY2hlZHVsZXIgKHByZWZlcnJlZC9wbGFubmVkOyBjb21wYXRpYmlsaXR5IHRvIHZlcmlmeSkiCiAgICAgIG1hZ3JhdGhlYS5zc2hUcmFuc3BvcnQgLT4gbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgIjUuIFBhcnNlIHRoZSBhbGxvd2xpc3RlZCBjb21tYW5kIGFuZCByZXNvbHZlIGEgY2Fub25pY2FsIHBhdGggdG8gc3RhYmxlIGhvc3RlZC1yZXBvc2l0b3J5IGlkZW50aXR5IiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgLT4gbWFncmF0aGVhLm1ldGFkYXRhU3RvcmUgIjYuIFJlYWQgY2Fub25pY2FsIG5hbWVzcGFjZSBhbmQgaG9zdGVkLXJlcG9zaXRvcnkgY2F0YWxvZyBkYXRhIHRocm91Z2ggYSBwdXJwb3NlLXNwZWNpZmljIHF1ZXJ5IHBvcnQiICJTeW5jaHJvbm91cyBYZXJpYWwgU1FMaXRlIEpEQkMgb24gYSBkZWRpY2F0ZWQgYm91bmRlZC1lbGFzdGljIFNjaGVkdWxlciIKICAgICAgbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIjcuIEF1dGhvcml6ZSBzdGFydGluZyByZWNlaXZlLXBhY2sgZm9yIHRoZSBjdXJyZW50IHByaW5jaXBhbCBhbmQgcmVwb3NpdG9yeSIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS5zc2hUcmFuc3BvcnQgLT4gbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgIjguIFN0YXJ0IHJlY2VpdmUtcGFjayBwcm9jZXNzaW5nIG9uIGJvdW5kZWQgYmxvY2tpbmcgcmVzb3VyY2VzOyByZWYgdXBkYXRlcyByZW1haW4gdW5hdXRob3JpemVkIiAiR2l0IHNlcnZpY2UgYXBwbGljYXRpb24gcG9ydCBhbmQgYnl0ZSBzdHJlYW1zIgogICAgICBtYWdyYXRoZWEuZ2l0UmVwb3NpdG9yeSAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIjkuIFJlYXV0aG9yaXplIGN1cnJlbnQgcGVybWlzc2lvbiBhbmQgbG9hZCBhY3RvciBjYXBhYmlsaXR5IGZhY3RzIGZvciB0aGUgcHJvcG9zZWQgbXV0YXRpb24iICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgICBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgLT4gbWFncmF0aGVhLm1ldGFkYXRhU3RvcmUgIjEwLiBSZWFkIGN1cnJlbnQgZ3JhbnRzIGFuZCBhdXRob3JpemF0aW9uIGlucHV0cyB0aHJvdWdoIHB1cnBvc2Utc3BlY2lmaWMgcXVlcnkgcG9ydHMiICJTeW5jaHJvbm91cyBYZXJpYWwgSkRCQyBvbiBkZWRpY2F0ZWQgYm91bmRlZCBkYXRhYmFzZSBzY2hlZHVsZXIgKHByZWZlcnJlZC9wbGFubmVkOyBjb21wYXRpYmlsaXR5IHRvIHZlcmlmeSkiCiAgICAgIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5IC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZSAiMTEuIEV2YWx1YXRlIHRoZSBjb21wbGV0ZSB2YWxpZGF0ZWQgY29tbWFuZCBzZXQgYWdhaW5zdCB0aGUgZXhhY3QgYWN0aXZlIGJpbmRpbmcgcmV2aXNpb24vaGFzaCBhbmQgY3VycmVudCByZWYvb2JqZWN0IGZhY3RzIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgLT4gbWFncmF0aGVhLmJhcmVSZXBvc2l0b3J5U3RvcmUgIjEyLiBJZiBhY2NlcHRlZCwgYXRvbWljYWxseSBhcHBseSBob3N0ZWQgcmVmIHVwZGF0ZXMgb25seSB3aGlsZSBleHBlY3RlZCBvbGQgSURzIHN0aWxsIG1hdGNoIiAiSkdpdC9maWxlc3lzdGVtIGFjY2VzcyIKICAgICAgbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgLT4gbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlICIxMy4gUmVwb3J0IHRoZSBtdXRhdGlvbiBvdXRjb21lIGZvciBwb2xpY3ktZGVjaXNpb24gYXVkaXQgYW5kIHJlY29uY2lsaWF0aW9uIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLnJlcG9zaXRvcnlHb3Zlcm5hbmNlIC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICIxNC4gUmVjb3JkIGR1cmFibGUgcG9saWN5LWRlY2lzaW9uIGF1ZGl0IGFuZCBjcm9zcy1zdG9yZSBpbnRlbnQgb3V0Y29tZSBzZXBhcmF0ZWx5IGZyb20gR292ZXJuYW5jZSBHaXQgaGlzdG9yeSIgIlN5bmNocm9ub3VzIEpEQkMgb24gYSBkZWRpY2F0ZWQgYm91bmRlZCBkYXRhYmFzZSBzY2hlZHVsZXIgcGxhbm5lZCIKICAgICAgYXV0b0xheW91dCBscgogICAgfQoKICAgIGR5bmFtaWMgbWFncmF0aGVhICJQdWxsUmVxdWVzdE1lcmdlIiB7CiAgICAgIHRpdGxlICJSdW50aW1lOiBQdWxsIFJlcXVlc3QgTWVyZ2UiCiAgICAgIGRlc2NyaXB0aW9uICJQTEFOTkVEIGhhcHB5IHBhdGggZm9yIGEgc2FmZSBzZXJ2ZXItbWVkaWF0ZWQgbWVyZ2UgdW5kZXIgdGhlIGFjY2VwdGVkIGRlY2xhcmF0aXZlLWdvdmVybmFuY2UgZGlyZWN0aW9uOyBubyBpbXBsZW1lbnRhdGlvbiBpcyBjbGFpbWVkLiBDb2RlIFJldmlldyByZWxvYWRzIGV4YWN0IFBSLCBhcHByb3ZhbCwgY2hlY2ssIGFjdG9yLCBiaW5kaW5nLCBhbmQgdGlwIGZhY3RzLiBSZXBvc2l0b3J5IEdvdmVybmFuY2UgZXZhbHVhdGVzIHRoZSBzYW1lIGltbXV0YWJsZSBjb21waWxlZCBwb2xpY3kgdXNlZCBmb3IgcmVjZWl2ZS1wYWNrLCBhbmQgR2l0IFJlcG9zaXRvcnkgU2VydmljZSBhcHBsaWVzIHRoZSByZXN1bHRpbmcgY29uZGl0aW9uYWwgbXV0YXRpb24gb25seSB3aXRoIG1hdGNoaW5nIGV4cGVjdGVkIG9iamVjdCBJRHMuIFNRTGl0ZSwgR292ZXJuYW5jZSBHaXQsIGhvc3RlZCBHaXQgc3RvcmFnZSwgYW5kIGF1ZGl0IGNhbm5vdCBzaGFyZSBvbmUgYXRvbWljIHRyYW5zYWN0aW9uLCBzbyBwbGFubmVkIGR1cmFibGUgaW50ZW50LCBpZGVtcG90ZW5jeSwgYW5kIHJlY29uY2lsaWF0aW9uIGFyZSByZXF1aXJlZC4iCiAgICAgIGNvbGxhYm9yYXRvciAtPiBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZSAiMS4gUmVxdWVzdCBtZXJnZSBmcm9tIHRoZSBwdWxsIHJlcXVlc3QgcGFnZSIgIkhUVFBTIgogICAgICBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZSAtPiBtYWdyYXRoZWEuY29kZVJldmlldyAiMi4gSW52b2tlIHRoZSBtZXJnZSBwdWxsIHJlcXVlc3QgdXNlIGNhc2UgZm9yIHRoZSBhdXRoZW50aWNhdGVkIHByaW5jaXBhbCIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS5jb2RlUmV2aWV3IC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICIzLiBSZWxvYWQgcHVsbCByZXF1ZXN0IGxpZmVjeWNsZSwgZXhhY3Qgc291cmNlL3RhcmdldCB0aXBzLCBhcHByb3ZhbHMsIGNoZWNrcywgYW5kIGR1cmFibGUgaW50ZW50IHN0YXRlIiAiU3luY2hyb25vdXMgWGVyaWFsIEpEQkMgb24gZGVkaWNhdGVkIGJvdW5kZWQgZGF0YWJhc2Ugc2NoZWR1bGVyIChwcmVmZXJyZWQvcGxhbm5lZDsgY29tcGF0aWJpbGl0eSB0byB2ZXJpZnkpIgogICAgICBtYWdyYXRoZWEuY29kZVJldmlldyAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIjQuIFJlYXV0aG9yaXplIHB1bGwgcmVxdWVzdCBtZXJnZSBhbmQgdGFyZ2V0LXJlZiBtdXRhdGlvbiBhdCBleGVjdXRpb24gdGltZSIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS5jb2RlUmV2aWV3IC0+IG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nICI1LiBSZXNvbHZlIHN0YWJsZSBzb3VyY2UgYW5kIHRhcmdldCBob3N0ZWQtcmVwb3NpdG9yeSBpZGVudGl0aWVzIGFuZCBjdXJyZW50IGxpZmVjeWNsZSBzdGF0ZSIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS5jb2RlUmV2aWV3IC0+IG1hZ3JhdGhlYS5yZXBvc2l0b3J5R292ZXJuYW5jZSAiNi4gRXZhbHVhdGUgdGhlIGV4YWN0IHNlcnZlci1tZWRpYXRlZCBtZXJnZSBwcm9wb3NhbCBhZ2FpbnN0IHRoZSBhY3RpdmUgYmluZGluZyByZXZpc2lvbi9oYXNoIGFuZCBjdXJyZW50IGdhdGUsIGFjdG9yLCBhbmQgcmVmIGZhY3RzIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLmNvZGVSZXZpZXcgLT4gbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgIjcuIFJlcXVlc3Qgb25seSB0aGUgYWNjZXB0ZWQgY29uZGl0aW9uYWwgbWVyZ2UvcmVmIHByb3Bvc2FsIHVzaW5nIGV4YWN0IGV4cGVjdGVkIG9iamVjdCBJRHMiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgICBtYWdyYXRoZWEuZ2l0UmVwb3NpdG9yeSAtPiBtYWdyYXRoZWEuYmFyZVJlcG9zaXRvcnlTdG9yZSAiOC4gUmUtcmVhZCBvYmplY3RzIGFuZCBhdG9taWNhbGx5IHVwZGF0ZSB0aGUgaG9zdGVkIHRhcmdldCByZWYgb25seSBpZiBleHBlY3RlZCBJRHMgc3RpbGwgbWF0Y2giICJKR2l0L2ZpbGVzeXN0ZW0gYWNjZXNzIgogICAgICBtYWdyYXRoZWEuY29kZVJldmlldyAtPiBtYWdyYXRoZWEubWV0YWRhdGFTdG9yZSAiOS4gUmVjb3JkIG1lcmdlZCBsaWZlY3ljbGUgc3RhdGUsIGR1cmFibGUgaW50ZW50IGNvbXBsZXRpb24sIGFuZCBpbW11dGFibGUgbWVyZ2UgYXVkaXQgZGF0YSIgIlN5bmNocm9ub3VzIFhlcmlhbCBKREJDIG9uIGRlZGljYXRlZCBib3VuZGVkIGRhdGFiYXNlIHNjaGVkdWxlciAocHJlZmVycmVkL3BsYW5uZWQ7IGNvbXBhdGliaWxpdHkgdG8gdmVyaWZ5KSIKICAgICAgYXV0b0xheW91dCBscgogICAgfQoKICAgIGRlcGxveW1lbnQgbWFncmF0aGVhICJQcm9kdWN0aW9uIC0gUGxhbm5lZCBTaW5nbGUgTm9kZSIgIlNpbmdsZU5vZGVEZXBsb3ltZW50IiB7CiAgICAgIHRpdGxlICJEZXBsb3ltZW50OiBQbGFubmVkIFNpbmdsZS1Ob2RlIE1WUCIKICAgICAgZGVzY3JpcHRpb24gIlRoZSBzZXZlbiBleHRyYWN0YWJsZSBhcHBsaWNhdGlvbiBjb250ZXh0cyBhcmUgcGxhbm5lZCB0byBiZSBjby1kZXBsb3llZCBpbiBvbmUgSmF2YSAyMS9TcHJpbmcgQm9vdCA0IHByb2Nlc3Mgb24gb25lIGhvc3QuIFJlcG9zaXRvcnkgR292ZXJuYW5jZSBoYXMgaW1wbGVtZW50ZWQgZXZpZGVuY2Ugb25seSBmb3IgdGhlIFJFUS1HT1YtMDI1IHJlamVjdGlvbiB2YWxpZGF0b3IsIHdob3NlIGJsb2NraW5nIFNuYWtlWUFNTCB3b3JrIHJ1bnMgb24gUmVhY3RvciBib3VuZGVkRWxhc3RpYzsgdGhpcyBkb2VzIG5vdCBlc3RhYmxpc2ggYSBwcm9kdWN0aW9uIGRlcGxveW1lbnQsIGFjY2VwdGVkIHB1YmxpY2F0aW9uLCBjb21waWxhdGlvbiwgZXZhbHVhdGlvbiwgb3IgcGVyc2lzdGVuY2UuIE9uZSBTUUxpdGUgbWV0YWRhdGEgZGF0YWJhc2UgYW5kIGl0cyBXQUwvU0hNIGZpbGVzIHJlc2lkZSBvbiBwbGFubmVkIGxvY2FsIGR1cmFibGUgc3RvcmFnZS4gVGVuYW50LWhvc3RlZCBiYXJlIHJlcG9zaXRvcmllcyBhbmQgdGhlIGFic2VudCBwcml2YXRlIEdvdmVybmFuY2UgR2l0IGFkYXB0ZXIncyBwbGFubmVkIHN0b3JlIHVzZSBzZXBhcmF0ZSBkdXJhYmxlIHZvbHVtZSBib3VuZGFyaWVzOyBHb3Zlcm5hbmNlIEdpdCBpcyBuZXZlciB0ZW5hbnQtcm91dGFibGUuIEJsb2NraW5nIEpEQkMgYW5kIGZ1dHVyZSBHaXQgYWNjZXNzIHJlcXVpcmUgc2VwYXJhdGUgYm91bmRlZCBleGVjdXRpb24gcmVzb3VyY2VzLiBUaGlzIHJlbWFpbnMgYSBkZXNpZ24gdGFyZ2V0LCBub3QgYXMtYnVpbHQgaW5mcmFzdHJ1Y3R1cmUuIgogICAgICBpbmNsdWRlICoKICAgICAgYXV0b0xheW91dCBscgogICAgfQoKICAgIHN0eWxlcyB7CiAgICAgIGVsZW1lbnQgIlBlcnNvbiIgewogICAgICAgIHNoYXBlIHBlcnNvbgogICAgICAgIGJhY2tncm91bmQgIzA4NDI3YgogICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgfQogICAgICBlbGVtZW50ICJTb2Z0d2FyZSBTeXN0ZW0iIHsKICAgICAgICBiYWNrZ3JvdW5kICMxMTY4YmQKICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgIH0KICAgICAgZWxlbWVudCAiQ29udGFpbmVyIiB7CiAgICAgICAgYmFja2dyb3VuZCAjNDM4ZGQ1CiAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICB9CiAgICAgIGVsZW1lbnQgIkRhdGFiYXNlIiB7CiAgICAgICAgc2hhcGUgY3lsaW5kZXIKICAgICAgICBiYWNrZ3JvdW5kICMyZjZmOWYKICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgIH0KICAgICAgZWxlbWVudCAiUGxhbm5lZCIgewogICAgICAgIGJvcmRlciBkYXNoZWQKICAgICAgfQogICAgICBlbGVtZW50ICJQYXJ0aWFsIiB7CiAgICAgICAgYmFja2dyb3VuZCAjMmY2ZjlmCiAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICB9CiAgICAgIGVsZW1lbnQgIkltcGxlbWVudGVkIFNsaWNlIiB7CiAgICAgICAgYmFja2dyb3VuZCAjMmU3ZDMyCiAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICB9CiAgICAgIGVsZW1lbnQgIlBhcnRpYWwgUHVyZSBEb21haW4gU3VwcG9ydCIgewogICAgICAgIGJhY2tncm91bmQgIzdiNWUwMAogICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgfQogICAgICBlbGVtZW50ICJFeHRlcm5hbCIgewogICAgICAgIGJhY2tncm91bmQgIzk5OTk5OQogICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgfQogICAgICBlbGVtZW50ICJEZXBsb3ltZW50IE5vZGUiIHsKICAgICAgICBiYWNrZ3JvdW5kICNlNmVlZjUKICAgICAgICBjb2xvciAjMWYyOTMzCiAgICAgIH0KICAgIH0KCiAgICB0aGVtZSBkZWZhdWx0CiAgfQoKICBjb25maWd1cmF0aW9uIHsKICAgIHNjb3BlIHNvZnR3YXJlc3lzdGVtCiAgfQp9",
     "structurizr.inspection.info" : "0",
     "structurizr.inspection.ignore" : "0",
     "structurizr.inspection.warning" : "0"
@@ -917,7 +962,7 @@
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "23",
+        "id" : "26",
         "x" : 0,
         "y" : 0
       } ],
@@ -926,15 +971,15 @@
       "name" : "Component View: Magrathea Git - Namespace Catalog",
       "order" : 3,
       "relationships" : [ {
-        "id" : "51"
-      }, {
-        "id" : "52"
-      }, {
-        "id" : "53"
-      }, {
         "id" : "54"
       }, {
         "id" : "55"
+      }, {
+        "id" : "56"
+      }, {
+        "id" : "57"
+      }, {
+        "id" : "58"
       } ],
       "title" : "C3 Namespace Catalog: REQ-NS-001 Implementation-Informed Slice"
     }, {
@@ -946,7 +991,7 @@
         "vertices" : true
       },
       "containerId" : "12",
-      "description" : "PARTIAL_PURE_DOMAIN_SUPPORT for REQ-GOV-001 only. The immutable ProfileSelection Java 21 record preserves exact family, version, and semanticHash and is javaspec-validated. Four Maven modules, bootstrap/coverage integration, bin/javaspec, SnakeYAML Engine 3.0.1, and JGit wiring exist, and the full 26-project Maven test reactor passes; these scaffolding facts do not implement the @not-implemented Gherkin behavior. YAML parser safety, semantic repository ports, application orchestration, compiled projections, and the Local Governance Git adapter are absent. The remaining elements show the accepted planned design.",
+      "description" : "IMPLEMENTED AND VALIDATED for the REQ-GOV-025 rejection path only. PublicPolicyAuthoringService delegates first to StrictPolicyYamlValidator; blocking SnakeYAML Engine 3.0.1 parsing runs on boundedElastic and returns stable sanitized GOV-YAML-001 through GOV-YAML-008 diagnostics for the eight specified unsafe construct classes. Rejection produces zero ProfileVersionPublicationPort and ActiveProfileBindingPort calls. Focused Cucumber evidence is 8 scenarios/40 steps passing and full Maven verify passes. Compilation/evaluation and accepted publication/binding are not claimed. REQ-GOV-026/027, every other governance story, projections, broader semantic persistence, and the Local Governance Git adapter remain not implemented.",
       "elements" : [ {
         "id" : "13",
         "x" : 0,
@@ -976,11 +1021,23 @@
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "23",
+        "id" : "20",
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "24",
+        "id" : "21",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "22",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "26",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "27",
         "x" : 0,
         "y" : 0
       } ],
@@ -989,23 +1046,27 @@
       "name" : "Component View: Magrathea Git - Repository Governance",
       "order" : 4,
       "relationships" : [ {
-        "id" : "58"
-      }, {
-        "id" : "59"
-      }, {
-        "id" : "60"
-      }, {
         "id" : "61"
       }, {
         "id" : "62"
       }, {
         "id" : "63"
       }, {
+        "id" : "64"
+      }, {
         "id" : "65"
       }, {
         "id" : "66"
+      }, {
+        "id" : "68"
+      }, {
+        "id" : "69"
+      }, {
+        "id" : "70"
+      }, {
+        "id" : "71"
       } ],
-      "title" : "C3 Repository Governance: Partial Pure-Domain Support and Planned Design"
+      "title" : "C3 Repository Governance: REQ-GOV-025 Unsafe-YAML Rejection Slice"
     } ],
     "configuration" : {
       "styles" : {
@@ -1063,7 +1124,7 @@
         "rankSeparation" : 100,
         "vertices" : true
       },
-      "description" : "IMPLEMENTATION-INFORMED for the REQ-NS-001 Namespace Catalog slice and PARTIAL_PURE_DOMAIN_SUPPORT for REQ-GOV-001 only. Repository Governance has four scaffolded Maven modules; its immutable ProfileSelection record is javaspec-validated and the 26-project Maven test reactor passes. Its Gherkin remains @not-implemented. SnakeYAML Engine 3.0.1 and JGit are wired dependencies only: YAML parser safety and the Local Governance Git adapter are absent. The private Governance Git persistence boundary and broader governance behavior remain planned and not implemented. The Governance Git store is not a hosted repository and has no tenant-facing catalog or route.",
+      "description" : "IMPLEMENTATION-INFORMED for REQ-NS-001 and the REQ-GOV-025 rejection path only. Repository Governance strictly rejects eight unsafe YAML construct classes before publication with stable sanitized GOV-YAML-001 through GOV-YAML-008 diagnostics; blocking SnakeYAML Engine 3.0.1 validation runs on boundedElastic, and rejection causes zero publication or binding calls. Focused evidence is 8 Cucumber scenarios/40 steps passing and full Maven verify passing. Compilation/evaluation, accepted publication/binding, REQ-GOV-026/027, all other governance stories, and the Local Governance Git adapter remain not implemented. The planned private Governance Git store is not a hosted repository and has no tenant-facing catalog or route.",
       "elements" : [ {
         "id" : "1",
         "x" : 0,
@@ -1093,18 +1154,6 @@
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "20",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "21",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "22",
-        "x" : 0,
-        "y" : 0
-      }, {
         "id" : "23",
         "x" : 0,
         "y" : 0
@@ -1116,25 +1165,31 @@
         "id" : "25",
         "x" : 0,
         "y" : 0
+      }, {
+        "id" : "26",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "27",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "28",
+        "x" : 0,
+        "y" : 0
       } ],
       "externalSoftwareSystemBoundariesVisible" : false,
       "key" : "Containers",
       "name" : "Container View: Magrathea Git",
       "order" : 2,
       "relationships" : [ {
-        "id" : "26"
-      }, {
-        "id" : "28"
-      }, {
         "id" : "29"
       }, {
         "id" : "31"
       }, {
-        "id" : "33"
+        "id" : "32"
       }, {
         "id" : "34"
-      }, {
-        "id" : "35"
       }, {
         "id" : "36"
       }, {
@@ -1166,18 +1221,24 @@
       }, {
         "id" : "50"
       }, {
-        "id" : "56"
+        "id" : "51"
       }, {
-        "id" : "57"
+        "id" : "52"
       }, {
-        "id" : "64"
+        "id" : "53"
+      }, {
+        "id" : "59"
+      }, {
+        "id" : "60"
       }, {
         "id" : "67"
       }, {
-        "id" : "68"
+        "id" : "72"
+      }, {
+        "id" : "73"
       } ],
       "softwareSystemId" : "4",
-      "title" : "C2 Containers: Partial Namespace and Governance Domain Support"
+      "title" : "C2 Containers: Partial Namespace and Governance Rejection Slices"
     } ],
     "deploymentViews" : [ {
       "automaticLayout" : {
@@ -1187,25 +1248,13 @@
         "rankSeparation" : 100,
         "vertices" : true
       },
-      "description" : "The seven extractable application contexts, including accepted-but-unimplemented Repository Governance, are planned to be co-deployed in one Java 21/Spring Boot 4 process on one host. One SQLite metadata database and its WAL/SHM files reside on local durable storage. Tenant-hosted bare repositories and the private application-owned Governance Git repository use separate durable volume boundaries; Governance Git is never tenant-routable. Blocking JDBC and Git access require separate bounded execution resources. This is a design target, not as-built infrastructure.",
+      "description" : "The seven extractable application contexts are planned to be co-deployed in one Java 21/Spring Boot 4 process on one host. Repository Governance has implemented evidence only for the REQ-GOV-025 rejection validator, whose blocking SnakeYAML work runs on Reactor boundedElastic; this does not establish a production deployment, accepted publication, compilation, evaluation, or persistence. One SQLite metadata database and its WAL/SHM files reside on planned local durable storage. Tenant-hosted bare repositories and the absent private Governance Git adapter's planned store use separate durable volume boundaries; Governance Git is never tenant-routable. Blocking JDBC and future Git access require separate bounded execution resources. This remains a design target, not as-built infrastructure.",
       "elements" : [ {
-        "id" : "69",
+        "id" : "74",
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "70",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "71",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "72",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "73",
+        "id" : "75",
         "x" : 0,
         "y" : 0
       }, {
@@ -1213,11 +1262,19 @@
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "80",
+        "id" : "77",
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "84",
+        "id" : "78",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "81",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "85",
         "x" : 0,
         "y" : 0
       }, {
@@ -1225,11 +1282,11 @@
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "95",
+        "id" : "94",
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "96",
+        "id" : "100",
         "x" : 0,
         "y" : 0
       }, {
@@ -1237,15 +1294,19 @@
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "102",
+        "id" : "106",
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "104",
+        "id" : "107",
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "105",
+        "id" : "109",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "110",
         "x" : 0,
         "y" : 0
       } ],
@@ -1254,29 +1315,27 @@
       "name" : "Deployment View: Magrathea Git - Production - Planned Single Node",
       "order" : 9,
       "relationships" : [ {
-        "id" : "100"
+        "id" : "102"
       }, {
         "id" : "103"
       }, {
-        "id" : "106"
+        "id" : "104"
       }, {
-        "id" : "74"
+        "id" : "105"
       }, {
-        "id" : "75"
+        "id" : "108"
       }, {
-        "id" : "77"
-      }, {
-        "id" : "78"
+        "id" : "111"
       }, {
         "id" : "79"
       }, {
-        "id" : "81"
+        "id" : "80"
       }, {
         "id" : "82"
       }, {
         "id" : "83"
       }, {
-        "id" : "85"
+        "id" : "84"
       }, {
         "id" : "86"
       }, {
@@ -1292,7 +1351,9 @@
       }, {
         "id" : "93"
       }, {
-        "id" : "94"
+        "id" : "95"
+      }, {
+        "id" : "96"
       }, {
         "id" : "97"
       }, {
@@ -1334,11 +1395,11 @@
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "22",
+        "id" : "25",
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "25",
+        "id" : "28",
         "x" : 0,
         "y" : 0
       } ],
@@ -1348,52 +1409,52 @@
       "order" : 5,
       "relationships" : [ {
         "description" : "1. Submit repository creation with an explicitly selected exact profile and seed/import choice",
-        "id" : "26",
+        "id" : "29",
         "order" : "1",
         "response" : false
       }, {
         "description" : "2. Authenticate and authorize repository creation and profile selection",
-        "id" : "33",
+        "id" : "36",
         "order" : "2",
         "response" : false
       }, {
         "description" : "3. Reserve stable repository identity and enter non-writable provisioning",
-        "id" : "34",
+        "id" : "37",
         "order" : "3",
         "response" : false
       }, {
         "description" : "4. Resolve the exact immutable profile and persist the initial binding revision/hash using expected revision semantics",
-        "id" : "43",
+        "id" : "46",
         "order" : "4",
         "response" : false
       }, {
         "description" : "5. Provision hosted bare storage and stage the exact seed objects and candidate ref set without advertising writability",
-        "id" : "42",
+        "id" : "45",
         "order" : "5",
         "response" : false
       }, {
         "description" : "6. Write staged hosted objects on bounded blocking resources",
-        "id" : "68",
+        "id" : "73",
         "order" : "6",
         "response" : false
       }, {
         "description" : "7. Evaluate the complete one-time initialization proposal against the pinned policy, exact IDs, actor facts, and current snapshot",
-        "id" : "43",
+        "id" : "46",
         "order" : "7",
         "response" : false
       }, {
         "description" : "8. Apply only the accepted exact ref set atomically with expected old IDs and verify the resulting hosted refs",
-        "id" : "42",
+        "id" : "45",
         "order" : "8",
         "response" : false
       }, {
         "description" : "9. Atomically publish and re-read the accepted hosted ref set",
-        "id" : "68",
+        "id" : "73",
         "order" : "9",
         "response" : false
       }, {
         "description" : "10. Record verified bootstrap outcome and activate the binding as a new authoritative revision; uncertainty remains non-writable for reconciliation",
-        "id" : "43",
+        "id" : "46",
         "order" : "10",
         "response" : false
       } ],
@@ -1429,15 +1490,15 @@
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "20",
-        "x" : 0,
-        "y" : 0
-      }, {
         "id" : "23",
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "25",
+        "id" : "26",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "28",
         "x" : 0,
         "y" : 0
       } ],
@@ -1447,47 +1508,47 @@
       "order" : 6,
       "relationships" : [ {
         "description" : "1. Run clone or fetch",
-        "id" : "28",
+        "id" : "31",
         "order" : "1",
         "response" : false
       }, {
         "description" : "2. Connect as 'git' and request git-upload-pack for a repository path",
-        "id" : "29",
+        "id" : "32",
         "order" : "2",
         "response" : false
       }, {
         "description" : "3. Authenticate the public key and map it to a principal",
-        "id" : "38",
+        "id" : "41",
         "order" : "3",
         "response" : false
       }, {
         "description" : "4. Read active key and principal data through a purpose-specific query port",
-        "id" : "50",
+        "id" : "53",
         "order" : "4",
         "response" : false
       }, {
         "description" : "5. Parse the allowlisted command and resolve a canonical path to repository identity",
-        "id" : "39",
+        "id" : "42",
         "order" : "5",
         "response" : false
       }, {
         "description" : "6. Read canonical namespace and repository catalog data through a purpose-specific query port",
-        "id" : "56",
+        "id" : "59",
         "order" : "6",
         "response" : false
       }, {
         "description" : "7. Authorize repository discovery/read for the current principal",
-        "id" : "38",
+        "id" : "41",
         "order" : "7",
         "response" : false
       }, {
         "description" : "8. Start the authorized upload-pack session on bounded blocking resources",
-        "id" : "40",
+        "id" : "43",
         "order" : "8",
         "response" : false
       }, {
         "description" : "9. Read refs, objects, and packs from the bare repository",
-        "id" : "68",
+        "id" : "73",
         "order" : "9",
         "response" : false
       } ],
@@ -1527,15 +1588,15 @@
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "20",
-        "x" : 0,
-        "y" : 0
-      }, {
         "id" : "23",
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "25",
+        "id" : "26",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "28",
         "x" : 0,
         "y" : 0
       } ],
@@ -1545,72 +1606,72 @@
       "order" : 7,
       "relationships" : [ {
         "description" : "1. Run push",
-        "id" : "28",
+        "id" : "31",
         "order" : "1",
         "response" : false
       }, {
         "description" : "2. Connect as 'git' and request git-receive-pack for a repository path",
-        "id" : "29",
+        "id" : "32",
         "order" : "2",
         "response" : false
       }, {
         "description" : "3. Authenticate the public key and map it to a principal",
-        "id" : "38",
+        "id" : "41",
         "order" : "3",
         "response" : false
       }, {
         "description" : "4. Read active key and principal data through a purpose-specific query port",
-        "id" : "50",
+        "id" : "53",
         "order" : "4",
         "response" : false
       }, {
         "description" : "5. Parse the allowlisted command and resolve a canonical path to stable hosted-repository identity",
-        "id" : "39",
+        "id" : "42",
         "order" : "5",
         "response" : false
       }, {
         "description" : "6. Read canonical namespace and hosted-repository catalog data through a purpose-specific query port",
-        "id" : "56",
+        "id" : "59",
         "order" : "6",
         "response" : false
       }, {
         "description" : "7. Authorize starting receive-pack for the current principal and repository",
-        "id" : "38",
+        "id" : "41",
         "order" : "7",
         "response" : false
       }, {
         "description" : "8. Start receive-pack processing on bounded blocking resources; ref updates remain unauthorized",
-        "id" : "40",
+        "id" : "43",
         "order" : "8",
         "response" : false
       }, {
         "description" : "9. Reauthorize current permission and load actor capability facts for the proposed mutation",
-        "id" : "41",
+        "id" : "44",
         "order" : "9",
         "response" : false
       }, {
         "description" : "10. Read current grants and authorization inputs through purpose-specific query ports",
-        "id" : "50",
+        "id" : "53",
         "order" : "10",
         "response" : false
       }, {
         "description" : "11. Evaluate the complete validated command set against the exact active binding revision/hash and current ref/object facts",
-        "id" : "44",
+        "id" : "47",
         "order" : "11",
         "response" : false
       }, {
         "description" : "12. If accepted, atomically apply hosted ref updates only while expected old IDs still match",
-        "id" : "68",
+        "id" : "73",
         "order" : "12",
         "response" : false
       }, {
         "description" : "13. Report the mutation outcome for policy-decision audit and reconciliation",
-        "id" : "44",
+        "id" : "47",
         "order" : "13",
         "response" : false
       }, {
         "description" : "14. Record durable policy-decision audit and cross-store intent outcome separately from Governance Git history",
-        "id" : "67",
+        "id" : "72",
         "order" : "14",
         "response" : false
       } ],
@@ -1646,19 +1707,19 @@
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "21",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "22",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "23",
+        "id" : "24",
         "x" : 0,
         "y" : 0
       }, {
         "id" : "25",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "26",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "28",
         "x" : 0,
         "y" : 0
       } ],
@@ -1668,47 +1729,47 @@
       "order" : 8,
       "relationships" : [ {
         "description" : "1. Request merge from the pull request page",
-        "id" : "26",
+        "id" : "29",
         "order" : "1",
         "response" : false
       }, {
         "description" : "2. Invoke the merge pull request use case for the authenticated principal",
-        "id" : "37",
+        "id" : "40",
         "order" : "2",
         "response" : false
       }, {
         "description" : "3. Reload pull request lifecycle, exact source/target tips, approvals, checks, and durable intent state",
-        "id" : "57",
+        "id" : "60",
         "order" : "3",
         "response" : false
       }, {
         "description" : "4. Reauthorize pull request merge and target-ref mutation at execution time",
-        "id" : "45",
+        "id" : "48",
         "order" : "4",
         "response" : false
       }, {
         "description" : "5. Resolve stable source and target hosted-repository identities and current lifecycle state",
-        "id" : "46",
+        "id" : "49",
         "order" : "5",
         "response" : false
       }, {
         "description" : "6. Evaluate the exact server-mediated merge proposal against the active binding revision/hash and current gate, actor, and ref facts",
-        "id" : "48",
+        "id" : "51",
         "order" : "6",
         "response" : false
       }, {
         "description" : "7. Request only the accepted conditional merge/ref proposal using exact expected object IDs",
-        "id" : "47",
+        "id" : "50",
         "order" : "7",
         "response" : false
       }, {
         "description" : "8. Re-read objects and atomically update the hosted target ref only if expected IDs still match",
-        "id" : "68",
+        "id" : "73",
         "order" : "8",
         "response" : false
       }, {
         "description" : "9. Record merged lifecycle state, durable intent completion, and immutable merge audit data",
-        "id" : "57",
+        "id" : "60",
         "order" : "9",
         "response" : false
       } ],
@@ -1722,7 +1783,7 @@
         "rankSeparation" : 100,
         "vertices" : true
       },
-      "description" : "Phase 2 LATE context. REQ-NS-001 has an implementation-informed Namespace Catalog slice. Repository Governance has scaffolded modules and PARTIAL_PURE_DOMAIN_SUPPORT only for the exact ProfileSelection value; REQ-GOV-001 Gherkin and all broader governance behavior remain @not-implemented or absent. External HTTPS and Git-over-SSH interactions and every other capability shown at this level remain planned or not implemented. Internal containers are intentionally hidden.",
+      "description" : "Phase 2 LATE context. REQ-NS-001 has an implementation-informed Namespace Catalog slice. Repository Governance has an implemented-and-validated REQ-GOV-025 unsafe-YAML rejection slice plus partial pure-domain ProfileSelection support. This does not implement compilation, evaluation, accepted publication or binding, Local Governance Git persistence, REQ-GOV-026/027, or any other governance story. External HTTPS and Git-over-SSH interactions and every other capability shown at this level remain planned or not implemented. Internal containers are intentionally hidden.",
       "elements" : [ {
         "id" : "1",
         "x" : 0,
@@ -1745,13 +1806,13 @@
       "name" : "System Context View: Magrathea Git",
       "order" : 1,
       "relationships" : [ {
-        "id" : "27"
-      }, {
-        "id" : "28"
-      }, {
         "id" : "30"
       }, {
-        "id" : "32"
+        "id" : "31"
+      }, {
+        "id" : "33"
+      }, {
+        "id" : "35"
       } ],
       "softwareSystemId" : "4",
       "title" : "C1 System Context: Magrathea Git"
