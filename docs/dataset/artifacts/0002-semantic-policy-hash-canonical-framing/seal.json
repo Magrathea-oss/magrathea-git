@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "616bb434-6ddc-493f-bf8f-ef5cee663f36",
+  "startedAt": "2026-07-12T18:19:01.794Z",
+  "sealedAt": "2026-07-12T18:25:31.252Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 359,
+  "finalEventHash": "1b4fe0aa7bf1f0da01775d849b63b9f92a09aaeb8466e01cda58f7bcaf188400",
+  "eventsSha256": "07a180a8cd8628f42ae069fcf01835441dd458936e96892b9870e56100432b39",
+  "metadataSha256": "2ed2cf0b8ad53ce82e982b0b8eb8ef00368bcee2db49100c5374102d181659b9",
+  "patchSha256": "3c594dcb6bdfd90e7d278cfc892b3207a7a5e61b66f7f41f28af8f48e4563412",
+  "changedFiles": [
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java",
+      "status": "untracked"
+    },
+    {
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java",
+      "status": "untracked"
+    }
+  ],
+  "initialGit": {
+    "head": "df12d5c26fd08fb3b91fe21215a1959217dfe335",
+    "tree": "1ba3ca21e079252d2531c99871b4a01013ba9db1",
+    "statusPorcelainV2": "1 .M N... 100755 100755 100755 945e9bd4afdf042e9afb8d203cf5b4a98a3ecd68 945e9bd4afdf042e9afb8d203cf5b4a98a3ecd68 bin/javaspec"
+  },
+  "finalGit": {
+    "head": "df12d5c26fd08fb3b91fe21215a1959217dfe335",
+    "tree": "1ba3ca21e079252d2531c99871b4a01013ba9db1",
+    "statusPorcelainV2": "1 .M N... 100755 100755 100755 945e9bd4afdf042e9afb8d203cf5b4a98a3ecd68 945e9bd4afdf042e9afb8d203cf5b4a98a3ecd68 bin/javaspec\n? repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java\n? repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java"
+  }
+}

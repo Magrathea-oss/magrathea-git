@@ -1,7 +1,7 @@
 = 3. System Scope and Context
 :toc:
 
-Status: *planned / needs-review*, with implementation evidence for the Namespace Catalog slice, the Repository Governance `ProfileSelection` value, and the `REQ-GOV-025` pre-publication rejection path. Broader governance interfaces and runtime behavior remain absent.
+Status: *planned / needs-review*, with implementation evidence for the Namespace Catalog slice, the Repository Governance `ProfileSelection` and `SemanticPolicyHash` values, and the `REQ-GOV-025` pre-publication rejection path. Broader governance interfaces and runtime behavior remain absent.
 
 == Business Context
 
@@ -12,7 +12,7 @@ Magrathea Git is the system under design. A collaborator is planned to use its H
 include::../c4/export/plantuml-structurizr/structurizr-SystemContext.puml[]
 ----
 
-The xref:appendix-requirements.adoc[executable requirements appendix] contains the current use-case catalogue and maps all 61 requirements to their Gherkin sources; `REQ-NS-001` and `REQ-GOV-025` are implemented-and-validated and the other 59 remain `not-implemented`. The `ProfileSelection` record is separate partial pure-domain evidence for `REQ-GOV-001`, not scenario completion. This chapter intentionally does not duplicate the catalogue.
+The xref:appendix-requirements.adoc[executable requirements appendix] contains the current use-case catalogue and maps all 61 requirements to their Gherkin sources; `REQ-NS-001` and `REQ-GOV-025` are implemented-and-validated and the other 59 remain `not-implemented`. The `ProfileSelection` and `SemanticPolicyHash` records are separate partial pure-domain evidence for `REQ-GOV-001` and `REQ-GOV-026` respectively, not scenario completion. This chapter intentionally does not duplicate the catalogue.
 
 == Technical Context
 

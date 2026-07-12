@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "616bb434-6ddc-493f-bf8f-ef5cee663f36",
+  "parentTraceId": null,
+  "startedAt": "2026-07-12T18:19:01.794Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Resume the previously blocked REQ-GOV-026 pure-domain slice using the current JavaSpec develop launcher. Implement exactly one behavior in repository-governance-domain: SemanticPolicyHash computes a lowercase `sha256:<hex>` from already-normalized flat string fields using lexical key order and unambiguous framing: for each sorted entry, 4-byte big-endian key UTF-8 byte length + key bytes + 4-byte big-endian value UTF-8 byte length + value bytes, concatenated then SHA-256. Prove iteration-order independence using the now-fixed repeated same-signature construction capability or another single coherent example without batching behavior. Scope excludes YAML parsing, nested normalization, shorthand, compiler/evaluator decisions/effects, publication and validation. Strict javaspec current-develop cycle: fingerprint exact dev JAR, baseline, describe absent subject, generated skeleton, meaningful RED, smallest GREEN, focused/module/full reactor verification. One behavior only. Return sealed dataset handoff; do not call dataset-writer.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-12T07:35:23.098Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b",
+  "initialGit": {
+    "head": "df12d5c26fd08fb3b91fe21215a1959217dfe335",
+    "tree": "1ba3ca21e079252d2531c99871b4a01013ba9db1",
+    "statusPorcelainV2": "1 .M N... 100755 100755 100755 945e9bd4afdf042e9afb8d203cf5b4a98a3ecd68 945e9bd4afdf042e9afb8d203cf5b4a98a3ecd68 bin/javaspec"
+  }
+}

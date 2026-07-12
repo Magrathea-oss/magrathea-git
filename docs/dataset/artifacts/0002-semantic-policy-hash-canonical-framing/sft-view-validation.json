@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "episodeId": "0002-semantic-policy-hash-canonical-framing",
+  "status": "PASS_WITH_WARNING",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0002-semantic-policy-hash-canonical-framing.messages.json",
+    "sha256": "eafcac603cbefdfcd779c1e6e37de2f78bbb3bac6b4c283efc3900da761fc4ba",
+    "byteSize": 83179,
+    "messageCount": 64,
+    "toolCallResultPairCount": 31
+  },
+  "immutableSources": {
+    "rawEpisodeSha256": "ee92d671c5ad3e20ed5a195a9753b8f8d989867065ec54d35cd64b79a6ec5c12",
+    "eventsSha256": "07a180a8cd8628f42ae069fcf01835441dd458936e96892b9870e56100432b39",
+    "eventCount": 359,
+    "finalEventHash": "1b4fe0aa7bf1f0da01775d849b63b9f92a09aaeb8466e01cda58f7bcaf188400"
+  },
+  "partitionFamily": {
+    "status": "CORRECTED",
+    "key": "magrathea-git:SemanticPolicyHash:REQ-GOV-026:javaspec-construction-defect-ladder",
+    "repository": "magrathea-git",
+    "requirementId": "REQ-GOV-026",
+    "subject": "works.magrathea.git.repository.governance.domain.SemanticPolicyHash",
+    "commitAncestryRoot": "5a7bf017d897da1fdf090918089db3a26f35bca2",
+    "curatorTrace": {
+      "traceId": "89a9cbe8-bcb0-433a-9ce0-da076e8d3fd4",
+      "eventsSha256": "edc0595e5d5e762ad11c34be99461b83d23bb5fa944e09c2ba525c32c0d37bbb",
+      "sealSha256": "721d083fdf69b60415ff722658c87f155b57dd7bdd7765d95f9b125b4b9c59bc",
+      "finalEventHash": "13075393a49e3f8502725bbf58674ea95575594bb7215e722b721047f60fc326",
+      "eventCount": 143
+    },
+    "traceMembers": [
+      {
+        "traceId": "715ade12-3ee5-4785-a5a1-40ef5f1b0894",
+        "role": "framework-incoherence-attempt",
+        "initialCommit": "5a7bf017d897da1fdf090918089db3a26f35bca2",
+        "eventsSha256": "bb0df03eef1079df85e1343fa7961dc21083294827af997a0f3491f0fe694cf8",
+        "sealSha256": "e053673a2a0616e57417777b4c89a8d3399f39f863e7cb25aff0cddf82437699",
+        "finalEventHash": "7badeeeefb571bcf34d0147e6e614b8aa4b0dd713a1a120e742b33447069ef0a",
+        "eventCount": 194
+      },
+      {
+        "traceId": "ed1eff9f-e450-4b4a-bee5-07a945260dca",
+        "role": "first-attempt-artifact-cleanup",
+        "initialCommit": "5a7bf017d897da1fdf090918089db3a26f35bca2",
+        "eventsSha256": "1135a38d641ea11fa975352ac7d0fc22fdcae1fa8795d37ef9766b33c5abf190",
+        "sealSha256": "97282170d0c30ddc4c1eb731e81c84ced2271cb1345eba5449c35ea9cf9d30a6",
+        "finalEventHash": "a148ee1926c8d990e3b59c1f2f9afccb0a1258df6b31c7d1b113f8c528cfbafb",
+        "eventCount": 151
+      },
+      {
+        "traceId": "d84b05cb-76ca-4344-a364-7d5012ee1ab6",
+        "role": "framework-incoherence-reattempt",
+        "initialCommit": "5a7bf017d897da1fdf090918089db3a26f35bca2",
+        "eventsSha256": "a098b4d10e1ba2c797cf50b6a655521c2ecc0fb013988ce54f3b9c07c700f47f",
+        "sealSha256": "f0447d7bd1a2923cb7f3af6dd993389a89a2e6bb93e5042300b235682d568490",
+        "finalEventHash": "5bd5c008578f0ecdbbb2d66b4089b6f0193466df84515c7e9ebcf042409ce1e7",
+        "eventCount": 287
+      },
+      {
+        "traceId": "b321cf61-5dda-4fbd-8d15-60f2f821ea22",
+        "role": "defect-artifact-cleanup",
+        "initialCommit": "5a7bf017d897da1fdf090918089db3a26f35bca2",
+        "eventsSha256": "dc1fde419d220df11ce8fe1d2a0c35a7e6ea72be3c93c22de7e9b77453372243",
+        "sealSha256": "eae0aaeb67995db721ae59e366368f92cddf01b1274cd16ffdae27e2b428a629",
+        "finalEventHash": "3e1bf8adfc32001c696ef6408b37bfa0da82f00654fb9e5034f0081135cc6ec1",
+        "eventCount": 176
+      },
+      {
+        "traceId": "f1e17942-8192-4e8b-9f9f-229b386c480b",
+        "role": "javaspec-fix-verification",
+        "initialCommit": "df12d5c26fd08fb3b91fe21215a1959217dfe335",
+        "eventsSha256": "b7c7b7516b58e25ff17cf2a581c4ba27ecf3ae6ece78b61fb861ee0d4eb8f953",
+        "sealSha256": "4e37ba5afcd684852735ef2e3550ed5a0950b9e61e54a85114c0e9c379bc45af",
+        "finalEventHash": "abe14b09d5afd2fce8a5528980c11e6a7c6d742fce0e7c5438ac30954ca3abcd",
+        "eventCount": 119
+      },
+      {
+        "traceId": "616bb434-6ddc-493f-bf8f-ef5cee663f36",
+        "role": "successful-continuation",
+        "initialCommit": "df12d5c26fd08fb3b91fe21215a1959217dfe335",
+        "eventsSha256": "07a180a8cd8628f42ae069fcf01835441dd458936e96892b9870e56100432b39",
+        "sealSha256": "16890252ee5bea60133c64224262664834a0d9e12e7ad210aba4ed968e3eb4dd",
+        "finalEventHash": "1b4fe0aa7bf1f0da01775d849b63b9f92a09aaeb8466e01cda58f7bcaf188400",
+        "eventCount": 359
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Raw episode validates against the installed workflow-owned bdd-java-episode-v2 schema; immutable raw hash is unchanged."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 359 sequence numbers, zero-rooted previousHash links, canonical event hashes, final event hash, sealed event SHA-256, raw episode SHA-256, and candidate source references were independently recomputed and match."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 31 retained tool observations follow an assistant envelope containing the matching real structured tool call. IDs and tool names are unique and pair exactly with source message_end results."
+    },
+    {
+      "name": "chronology",
+      "status": "PASS",
+      "evidence": "All retained source-event sequences are ascending. The view preserves fingerprint \u2192 baselines \u2192 absent paths \u2192 describe \u2192 initial generated-spec inspection \u2192 exact spec edit \u2192 production-absent RED \u2192 dry-run \u2192 run --generate generated-stub RED \u2192 exact production edit \u2192 three correction incidents/edits \u2192 focused GREEN \u2192 domain/module/reactor verification \u2192 final sources and hashes."
+    },
+    {
+      "name": "describeAndGenerationBoundary",
+      "status": "PASS",
+      "evidence": "The view retains exact describe output that generated the specification and no production class, the post-edit absence check, the no-write missing-class RED, and run --generate output naming the exact Generated class skeleton path."
+    },
+    {
+      "name": "exactEditsAndCorrectedIncidents",
+      "status": "PASS",
+      "evidence": "The initial specification edit, generated production-stub replacement, both unsuccessful setSubject-oriented specification corrections, isolated generation diagnosis, and final supported specification edit retain their real bounded arguments/results. No assertion was weakened: the known digest and both insertion orders remain."
+    },
+    {
+      "name": "verificationEvidence",
+      "status": "PASS",
+      "evidence": "Causally important outputs retain known-digest computation, missing-class RED, generated-stub digest RED, lifecycle/tooling failures, focused 1/1 GREEN, full domain 2/2 GREEN, module Maven PASS, full reactor PASS, zero pending, final sources, and exact file hashes."
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "evidence": "REQ-GOV-026 is explicitly labeled PARTIAL_PURE_DOMAIN_SUPPORT and gherkinScenarioCompletion=false in coverage, canonical user task, and final assistant answer."
+    },
+    {
+      "name": "privacyAndSecrets",
+      "status": "PASS",
+      "evidence": "No private home/workspace paths, private Maven-cache paths, container hostnames, temporary-directory identities, private-key blocks, credential assignments, rewards, or RL state fields remain. Project-relative paths and reproducible commands are retained; placeholders mark redacted roots."
+    },
+    {
+      "name": "derivationDiscipline",
+      "status": "PASS",
+      "evidence": "Duplicate envelopes, raw-trace self-inspection, polluted broad search, irrelevant reads/wiki writes, repeated scope envelopes, unrelated Cucumber output, and warning noise were removed. No hidden reasoning or future-bearing state artifact was emitted."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Curator trace 89a9cbe8-bcb0-433a-9ce0-da076e8d3fd4 is sealed and requires the complete six-trace SemanticPolicyHash construction-defect ladder, including the cleanup immediately after the first stopped attempt. Every member metadata/events/seal hash and event-chain terminal was recomputed, all members are sealed complete, and Git confirms df12d5c26fd08fb3b91fe21215a1959217dfe335 descends from ancestry root 5a7bf017d897da1fdf090918089db3a26f35bca2. The superseding manifest correction assigns one partition key across both attempts, both cleanups, framework-fix verification, and successful continuation."
+    },
+    {
+      "name": "agentContracts",
+      "status": "WARN",
+      "evidence": "Installed pack validator reports pre-existing project AGENTS.md gaps for semantic atomicity, dataset-writer, dataset-curator, and typed stops. Dataset-writer cannot modify AGENTS.md; this does not alter sealed-trace or derived-view checks."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "readyForFreshCuratorReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "note": "The final curator-requested six-member partition correction is mechanically validated without changing candidate messages, raw episode, or sealed evidence. A fresh separate read-only dataset-curator trajectory must approve the exact unchanged candidate hash and this corrected validation hash."
+}

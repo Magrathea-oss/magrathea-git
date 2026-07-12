@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "616bb434-6ddc-493f-bf8f-ef5cee663f36",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 359,
+    "eventsSha256": "07a180a8cd8628f42ae069fcf01835441dd458936e96892b9870e56100432b39",
+    "finalEventHash": "1b4fe0aa7bf1f0da01775d849b63b9f92a09aaeb8466e01cda58f7bcaf188400",
+    "patchSha256": "3c594dcb6bdfd90e7d278cfc892b3207a7a5e61b66f7f41f28af8f48e4563412"
+  },
+  "checks": [
+    {"name":"hashChain","status":"PASS","evidence":"359 sequence numbers, zero-rooted previousHash links, canonical event hashes, final hash, and source SHA-256 values independently recomputed."},
+    {"name":"agentAndPrompt","status":"PASS","evidence":"agent=spec-driven; workflow=bdd-java; prompt=bdd-java-spec-driven-v9; captureMode=RAW_EVENT_STREAM."},
+    {"name":"launcherProvenance","status":"PASS","evidence":"Pre-baseline sequence 14 reports exact develop JAR path, version 1.0.0-RC4-dev-7fd7054, and SHA-256 201e7702...74beb; independent current fingerprint agrees."},
+    {"name":"newSubjectBoundary","status":"PASS","evidence":"Both paths absent at 83; describe generated only the initial spec at 89; production remained absent through first spec edit at 128; run --generate call_fRd84... first created the exact production path at 164 and reported Generated class skeleton."},
+    {"name":"redGreen","status":"PASS","evidence":"No-write missing-class RED at 134; generated-stub digest RED at 164; focused 1/1 at 287; domain 2/2 at 293; module and full reactor pass at 299/305."},
+    {"name":"behaviorAndScope","status":"PASS","evidence":"One pure-domain behavior only. Final hashes match; initial/final status delta adds only the two authorized SemanticPolicyHash paths. bin/javaspec was pre-existing dirt."},
+    {"name":"specIntegrity","status":"PASS","evidence":"Corrections retained the known digest and both insertion orders; no assertion or behavior was removed."},
+    {"name":"knownDigest","status":"PASS","evidence":"Independent big-endian framing calculation reproduced sha256:d7032fb2f99d9b48356076723b567cb0d0bf8dc3a90e23edbf82f5228a7fc34d."},
+    {"name":"agentContracts","status":"WARN","evidence":"Installed validator reports pre-existing AGENTS.md gaps for semantic atomicity, dataset-writer, dataset-curator, and typed stops. Active runtime contract supplied the constraints; dataset-writer cannot modify AGENTS.md."},
+    {"name":"privacyAndRl","status":"PASS","evidence":"Raw private paths remain only in separated immutable evidence. No credentials, reward, or RL state sidecar was emitted."}
+  ]
+}

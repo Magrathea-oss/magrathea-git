@@ -1,0 +1,71 @@
+--- /dev/null
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java
+@@ -0,0 +1,44 @@
++package works.magrathea.git.repository.governance.domain;
++
++import java.nio.ByteBuffer;
++import java.nio.ByteOrder;
++import java.nio.charset.StandardCharsets;
++import java.security.MessageDigest;
++import java.security.NoSuchAlgorithmException;
++import java.util.HexFormat;
++import java.util.Map;
++import java.util.TreeMap;
++
++public final class SemanticPolicyHash {
++    private final String value;
++
++    public SemanticPolicyHash(Map<String, String> normalizedFields) {
++        MessageDigest digest = sha256();
++        new TreeMap<>(normalizedFields).forEach((key, fieldValue) -> {
++            update(digest, key);
++            update(digest, fieldValue);
++        });
++        value = "sha256:" + HexFormat.of().formatHex(digest.digest());
++    }
++
++    public String value() {
++        return value;
++    }
++
++    private static MessageDigest sha256() {
++        try {
++            return MessageDigest.getInstance("SHA-256");
++        } catch (NoSuchAlgorithmException exception) {
++            throw new IllegalStateException("SHA-256 is unavailable", exception);
++        }
++    }
++
++    private static void update(MessageDigest digest, String field) {
++        byte[] bytes = field.getBytes(StandardCharsets.UTF_8);
++        digest.update(ByteBuffer.allocate(Integer.BYTES)
++                .order(ByteOrder.BIG_ENDIAN)
++                .putInt(bytes.length)
++                .array());
++        digest.update(bytes);
++    }
++}
+--- /dev/null
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java
+@@ -0,0 +1,23 @@
++package spec.works.magrathea.git.repository.governance.domain;
++
++import java.util.LinkedHashMap;
++import java.util.Map;
++import works.magrathea.git.repository.governance.domain.SemanticPolicyHash;
++
++public class SemanticPolicyHashSpec extends SemanticPolicyHashSpecSupport {
++    public void it_computes_the_same_canonical_hash_regardless_of_field_iteration_order() {
++        String expected = "sha256:d7032fb2f99d9b48356076723b567cb0d0bf8dc3a90e23edbf82f5228a7fc34d";
++        Map<String, String> forwardOrder = new LinkedHashMap<>();
++        forwardOrder.put("effect", "allow");
++        forwardOrder.put("ref", "refs/heads/main");
++        Map<String, String> reverseOrder = new LinkedHashMap<>();
++        reverseOrder.put("ref", "refs/heads/main");
++        reverseOrder.put("effect", "allow");
++
++        beConstructedWith(forwardOrder);
++        value().shouldReturn(expected);
++        shouldEqual(new SemanticPolicyHash(reverseOrder).value(), expected);
++    }
++}

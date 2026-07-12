@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "independent-curator-decision-v1",
+  "episodeId": "0002-semantic-policy-hash-canonical-framing",
+  "decision": {
+    "curatorStatus": "APPROVED",
+    "promotion": "CURATED_SFT",
+    "curatorTraceId": "bdb75ab6-d76b-4233-ab27-bfa317c1a21c"
+  },
+  "curatorTraceProvenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "agent": "dataset-curator",
+    "promptVersion": "bdd-java-dataset-curator-v1",
+    "eventsSha256": "581d2768d41dc6da95ee7db0ca0dfe3071b7daffd35d92cb4402fcd1fe0b0a4f",
+    "metadataSha256": "b007e3a5720e6a760388fbb5e855989b872d852c0e3fd2eea0c148f639ce42e7",
+    "finalEventHash": "7a6c6d7d0c620fd2660874656c4993f1ddc813037a28cc45701522068fcc6ecf",
+    "eventCount": 167,
+    "complete": true,
+    "changedFiles": []
+  },
+  "reviewedCandidate": {
+    "path": "docs/dataset/curated/sft-candidates/0002-semantic-policy-hash-canonical-framing.messages.json",
+    "sha256": "eafcac603cbefdfcd779c1e6e37de2f78bbb3bac6b4c283efc3900da761fc4ba",
+    "byteSize": 83179
+  },
+  "reviewedValidation": {
+    "path": "docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/sft-view-validation.json",
+    "sha256": "23ecbf7e140287b855fb2dc1e719ebbb3a0df5815f31e43c99f4b31808bb9a24",
+    "byteSize": 9462,
+    "status": "PASS_WITH_WARNING"
+  },
+  "approvedPartitionFamily": {
+    "status": "APPROVED",
+    "key": "magrathea-git:SemanticPolicyHash:REQ-GOV-026:javaspec-construction-defect-ladder",
+    "commitAncestryRoot": "5a7bf017d897da1fdf090918089db3a26f35bca2",
+    "memberCount": 6,
+    "traceIds": [
+      "715ade12-3ee5-4785-a5a1-40ef5f1b0894",
+      "ed1eff9f-e450-4b4a-bee5-07a945260dca",
+      "d84b05cb-76ca-4344-a364-7d5012ee1ab6",
+      "b321cf61-5dda-4fbd-8d15-60f2f821ea22",
+      "f1e17942-8192-4e8b-9f9f-229b386c480b",
+      "616bb434-6ddc-493f-bf8f-ef5cee663f36"
+    ]
+  },
+  "immutableSourceEvidence": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "rawEpisodePath": "docs/dataset/raw/v2/0002-semantic-policy-hash-canonical-framing.json",
+    "rawEpisodeSha256": "ee92d671c5ad3e20ed5a195a9753b8f8d989867065ec54d35cd64b79a6ec5c12",
+    "eventsPath": "docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/events.jsonl",
+    "eventsSha256": "07a180a8cd8628f42ae069fcf01835441dd458936e96892b9870e56100432b39",
+    "sealPath": "docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/seal.json",
+    "sealSha256": "16890252ee5bea60133c64224262664834a0d9e12e7ad210aba4ed968e3eb4dd",
+    "sealedTraceId": "616bb434-6ddc-493f-bf8f-ef5cee663f36",
+    "status": "UNCHANGED"
+  },
+  "registration": {
+    "datasetWriterStatus": "ACCEPTED_RAW",
+    "curationStatus": "CURATED_SFT",
+    "trainingEligibility": "JAVASPEC_TRAINING_ELIGIBLE",
+    "evaluationEligibility": "NOT_ELIGIBLE",
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false,
+    "note": "The dataset-writer records the separate read-only curator approval of the exact candidate and validation hashes, including the approved six-trace partition family, without modifying the candidate, validation, raw episode, or sealed event evidence. The manifest promotion overlay is authoritative for final curation status."
+  }
+}

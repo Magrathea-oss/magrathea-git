@@ -1,0 +1,384 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0002-semantic-policy-hash-canonical-framing",
+  "parentEpisodeId": null,
+  "continuationId": null,
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b",
+    "initialCommit": "df12d5c26fd08fb3b91fe21215a1959217dfe335",
+    "initialTree": "1ba3ca21e079252d2531c99871b4a01013ba9db1",
+    "finalCommit": "df12d5c26fd08fb3b91fe21215a1959217dfe335",
+    "finalTree": "1ba3ca21e079252d2531c99871b4a01013ba9db1",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-7fd7054",
+      "commit": "7fd7054",
+      "fingerprint": "launcher=1.0.0-RC4-dev-7fd7054; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-7fd7054/javaspec-1.0.0-RC4-dev-7fd7054.jar; jarSha256=201e7702f61066e976ec7092cfb3c550a1e146a55c2dc92a555f5e4401374beb"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 selected for authoritative JavaSpec RED/GREEN",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Base commit/tree unchanged. bin/javaspec was modified before the trace; the two authorized episode files were absent initially and untracked finally.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement exactly one pure-domain behavior: SemanticPolicyHash computes lowercase sha256:<hex> over already-normalized flat string fields using lexical key order and 4-byte big-endian length-delimited UTF-8 key/value framing, independent of map iteration order.",
+    "requirements": ["REQ-GOV-026"],
+    "requirementIds": ["REQ-GOV-026"],
+    "scenarioIds": ["Equivalent policy semantics compile to the same decision snapshot"],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java",
+      "repository-governance-domain/target/** (ignored generated/evidence output)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "The sealed spec-driven RAW_EVENT_STREAM proves one pure-domain JavaSpec behavior with exact pre-baseline develop-binary provenance, strict describe/generate boundaries, meaningful digest RED, focused and domain GREEN, Maven verification, valid hashes, bounded scope, and retained corrected tool/model incidents.",
+    "checks": [
+      {"name":"hashChain","status":"PASS","evidence":"359 sequence numbers, zero-rooted previousHash links, canonical hashes, final hash, and source SHA-256 values independently recomputed."},
+      {"name":"trainingTarget","status":"PASS","evidence":"spec-driven v9 pure-domain JavaSpec behavior for REQ-GOV-026."},
+      {"name":"launcherProvenance","status":"PASS","evidence":"Pre-baseline sequence 14 reports exact develop JAR path, version, and SHA-256; independent current fingerprint agrees."},
+      {"name":"authoringAndGenerationBoundary","status":"PASS","evidence":"Both paths absent; describe generated only the initial spec; production remained absent through first spec edit; run --generate call_fRd84... first created production and reported the exact Generated class skeleton path."},
+      {"name":"redGreen","status":"PASS","evidence":"No-write missing-class RED, generated-stub digest RED, focused 1/1, domain 2/2, module Maven PASS, and full reactor PASS."},
+      {"name":"scopeAndHashes","status":"PASS","evidence":"Only two authorized SemanticPolicyHash paths were added relative to initial status; exact final hashes match. bin/javaspec was pre-existing dirt."},
+      {"name":"specIntegrity","status":"PASS","evidence":"Corrective attempts retained the known digest and both insertion orders; no assertion or behavior was removed."},
+      {"name":"coverage","status":"PASS","evidence":"Explicit partial pure-domain support; YAML normalization/compiler/evaluator and broader scenario completion are excluded."},
+      {"name":"agentContracts","status":"WARN","evidence":"Installed validator reports pre-existing AGENTS.md governance gaps outside dataset-writer write scope; active runtime contract governed this episode."},
+      {"name":"rlContract","status":"NOT_APPLICABLE","evidence":"No reward, RL sidecar, or referenced state artifact emitted."}
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 14,
+      "timestamp": "2026-07-12T18:19:08.031Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"./bin/javaspec --launcher-fingerprint"},
+      "result": "version=1.0.0-RC4-dev-7fd7054; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-7fd7054/javaspec-1.0.0-RC4-dev-7fd7054.jar; sha256=201e7702f61066e976ec7092cfb3c550a1e146a55c2dc92a555f5e4401374beb",
+      "exitCode": 0,
+      "summary": "Exact executable JavaSpec develop provenance captured before baseline."
+    },
+    {
+      "sequence": 71,
+      "timestamp": "2026-07-12T18:20:19.740Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"JavaSpec module baseline --compile --profile java21"},
+      "result": "Existing ProfileSelection example passed 1/1 with zero pending.",
+      "exitCode": 0,
+      "summary": "Pre-authoring JavaSpec baseline passed."
+    },
+    {
+      "sequence": 77,
+      "timestamp": "2026-07-12T18:20:27.269Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"./mvnw -pl repository-governance-domain verify -q"},
+      "result": "Command exited with code 0.",
+      "exitCode": 0,
+      "summary": "Pre-authoring module Maven baseline passed."
+    },
+    {
+      "sequence": 83,
+      "timestamp": "2026-07-12T18:20:34.174Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"test production and specification paths"},
+      "result": "ABSENT SemanticPolicyHash.java; ABSENT SemanticPolicyHashSpec.java.",
+      "exitCode": 0,
+      "summary": "Both new-subject paths were absent before authoring."
+    },
+    {
+      "sequence": 89,
+      "timestamp": "2026-07-12T18:20:40.468Z",
+      "eventType": "authoring_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"cd repository-governance-domain && ../bin/javaspec describe works.magrathea.git.repository.governance.domain.SemanticPolicyHash"},
+      "result": "Generated specification: src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java; No production class was generated.",
+      "exitCode": 0,
+      "summary": "JavaSpec describe created the initial specification and no production class."
+    },
+    {
+      "sequence": 116,
+      "timestamp": "2026-07-12T18:21:03.693Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {"path":"repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java","operation":"replace generated placeholder with one known-digest and reverse-order example"},
+      "result": "Successfully replaced 1 block.",
+      "exitCode": 0,
+      "summary": "Exactly one behavior was authored."
+    },
+    {
+      "sequence": 128,
+      "timestamp": "2026-07-12T18:21:11.784Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"hash specification and assert production absent"},
+      "result": "Specification hash 51d323...; production still absent.",
+      "exitCode": 0,
+      "summary": "Production remained absent through the first specification edit."
+    },
+    {
+      "sequence": 134,
+      "timestamp": "2026-07-12T18:21:18.717Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"focused JavaSpec run without --generate, Java 21"},
+      "result": "Missing class SemanticPolicyHash; exact target path reported; No production files were written.",
+      "exitCode": 1,
+      "summary": "Meaningful missing-class RED preserved the absent production boundary."
+    },
+    {
+      "sequence": 152,
+      "timestamp": "2026-07-12T18:21:33.325Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"focused JavaSpec run --generate --dry-run"},
+      "result": "Would generate class skeleton at exact production path; no files were written.",
+      "exitCode": 1,
+      "summary": "Dry-run confirmed the generation plan without writing."
+    },
+    {
+      "sequence": 164,
+      "timestamp": "2026-07-12T18:21:41.723Z",
+      "eventType": "generation_and_red",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"focused JavaSpec run --generate --compile --profile java21","toolCallId":"call_fRd84FGd2Z3ZKSQCjEWZSxsg|fc_0950b7d77fc8d0e0016a53db0f52cc8191aabb2e2c8f09ff3d"},
+      "result": "Generated class skeleton: src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java; expected known digest but got null; one pending stub.",
+      "exitCode": 1,
+      "summary": "JavaSpec run --generate first created production and preserved behavioral RED."
+    },
+    {
+      "sequence": 191,
+      "timestamp": "2026-07-12T18:22:05.780Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {"path":"repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java","operation":"replace generated stub with bounded lexical-order and length-framing implementation"},
+      "result": "Successfully replaced 1 block.",
+      "exitCode": 0,
+      "summary": "Generated skeleton received the smallest coherent domain implementation."
+    },
+    {
+      "sequence": 203,
+      "timestamp": "2026-07-12T18:22:13.035Z",
+      "eventType": "corrected_tool_incident",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"focused JavaSpec run"},
+      "result": "IllegalStateException: Cannot change subject construction after the subject has been instantiated.",
+      "exitCode": 1,
+      "summary": "The first post-implementation run exposed a repeated-construction expression limitation, not a hash mismatch."
+    },
+    {
+      "sequence": 239,
+      "timestamp": "2026-07-12T18:22:40.212Z",
+      "eventType": "corrected_tool_incident",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"focused JavaSpec run after setSubject correction"},
+      "result": "Prompted to add missing method skeletons; No production files were written.",
+      "exitCode": 1,
+      "summary": "A direct setSubject workaround was structurally interpreted as a missing production method."
+    },
+    {
+      "sequence": 263,
+      "timestamp": "2026-07-12T18:23:09.098Z",
+      "eventType": "corrected_tool_incident",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"focused JavaSpec run after mixed-construction correction"},
+      "result": "Prompted to add missing method skeletons; No production files were written.",
+      "exitCode": 1,
+      "summary": "A mixed construction attempt retained the same structural interpretation."
+    },
+    {
+      "sequence": 269,
+      "timestamp": "2026-07-12T18:23:17.370Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"isolated temporary-copy JavaSpec generation preview"},
+      "result": "The isolated generator would add a setSubject production stub; temporary copy removed.",
+      "exitCode": 0,
+      "summary": "An isolated preview diagnosed the unwanted structural interpretation without changing the project."
+    },
+    {
+      "sequence": 275,
+      "timestamp": "2026-07-12T18:23:25.801Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {"path":"repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java","operation":"retain JavaSpec forward construction and direct second-instance reverse-order equality"},
+      "result": "Successfully replaced 1 block.",
+      "exitCode": 0,
+      "summary": "The correction preserved the known digest and both order assertions without weakening the behavior."
+    },
+    {
+      "sequence": 287,
+      "timestamp": "2026-07-12T18:23:38.782Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"focused JavaSpec run --compile --profile java21"},
+      "result": "Examples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Focused JavaSpec GREEN passed."
+    },
+    {
+      "sequence": 293,
+      "timestamp": "2026-07-12T18:23:47.981Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"full domain JavaSpec run --compile --profile java21"},
+      "result": "Examples: 2 total, 2 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Full domain JavaSpec GREEN passed."
+    },
+    {
+      "sequence": 299,
+      "timestamp": "2026-07-12T18:23:54.939Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"./mvnw -pl repository-governance-domain verify -q"},
+      "result": "Command exited with code 0.",
+      "exitCode": 0,
+      "summary": "Affected module Maven verification passed."
+    },
+    {
+      "sequence": 305,
+      "timestamp": "2026-07-12T18:24:04.379Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"./mvnw verify -q"},
+      "result": "Command exited with code 0; full reactor passed.",
+      "exitCode": 0,
+      "summary": "Full Maven reactor verification passed."
+    },
+    {
+      "sequence": 332,
+      "timestamp": "2026-07-12T18:24:24.555Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {"command":"sha256sum authorized files; capture Git provenance/status and registry fingerprint"},
+      "result": "SemanticPolicyHash.java 0eeabdf...13ee; SemanticPolicyHashSpec.java bce6985...20bf; unchanged commit/tree; only pre-existing bin/javaspec plus two new paths.",
+      "exitCode": 0,
+      "summary": "Final scope, hashes, Git state, and tool registry matched the handoff."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/bounded-behavior.patch",
+      "sha256": "341abf477d8cc8f2c348fc7f6bbe59d86a51b84ec679f7f6b884e17c10ab8dc9",
+      "byteSize": 2734,
+      "description": "Bounded authorized production/spec new-file patch, separated from pre-existing launcher dirt."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {"command":"sealed JavaSpec launcher fingerprint before baseline","exitCode":0,"summary":"Exact develop version, selected JAR, and JAR SHA-256 captured."},
+      {"command":"sealed no-write RED, generated-stub RED, and final JavaSpec GREEN","exitCode":0,"summary":"Focused 1/1 and full domain 2/2 passed with zero pending."},
+      {"command":"./mvnw -pl repository-governance-domain verify -q","exitCode":0,"summary":"Sealed and independently repeated module verification passed."},
+      {"command":"./mvnw verify -q","exitCode":0,"summary":"Sealed full Maven reactor passed."},
+      {"command":"independent seal/hash-chain/schema/digest validation","exitCode":0,"summary":"359-event chain, source hashes, boundaries, scope, exact digest, and V2 schema passed."}
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {"path":"docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/trace-validation.json","sha256":"45fd3665b80e9899521bec9f6dee445ef764cc143a343d0624a3ad3fc31f1344","mediaType":"application/json","byteSize":2659,"description":"Independent trace validation."},
+      {"path":"docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/bounded-behavior.patch","sha256":"341abf477d8cc8f2c348fc7f6bbe59d86a51b84ec679f7f6b884e17c10ab8dc9","mediaType":"text/x-patch","byteSize":2734,"description":"Bounded behavior patch."},
+      {"path":"docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/evidence-summary.md","sha256":"74ed41d7ebd9267361eb201aba2598543678992b3108735544c02d11334a2f69","mediaType":"text/markdown","byteSize":818,"description":"Evidence summary."},
+      {"path":"docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/resume-capsule.md","sha256":"36731a13198d2d70fa5607bb26c3ceaf53d93663aee3d1a2864c2bab7c5da7e1","mediaType":"text/markdown","byteSize":929,"description":"Resume capsule."}
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "SemanticPolicyHash deterministically hashes already-normalized flat fields using lexical key order and length-delimited UTF-8 framing."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": null,
+    "peakContextTokens": 67345,
+    "totalInputTokens": 94779,
+    "cachedInputTokens": 2226688,
+    "outputTokens": 14544,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 51
+  },
+  "curation": {
+    "status": "BEHAVIOR_VERIFIED",
+    "reviewers": ["dataset-writer"],
+    "knownIssues": [
+      "A chronological derived SFT messages view has not been emitted; final CURATED_SFT requires later derivation and separate read-only dataset-curator approval.",
+      "Three post-implementation JavaSpec/model-usage correction attempts remain in raw evidence.",
+      "Project AGENTS.md lacks validator-expected governance sections; the active runtime contract governed the episode.",
+      "This is partial pure-domain support for REQ-GOV-026, not YAML normalization/compiler/evaluator scenario completion.",
+      "No RL sidecar or reward was emitted."
+    ],
+    "sftEligibility": {
+      "status": "ELIGIBLE_FOR_DERIVATION",
+      "reason": "One mechanically valid RAW_EVENT_STREAM JavaSpec behavior with complete provenance, strict generation boundaries, RED/GREEN, and bounded scope. A faithful chronological messages view and independent curation are still required."
+    },
+    "evaluationEligibility": {"status":"NOT_ELIGIBLE","reason":"No independent evaluation-case approval."}
+  },
+  "artifacts": [
+    {"path":"docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/events.jsonl","sha256":"07a180a8cd8628f42ae069fcf01835441dd458936e96892b9870e56100432b39","mediaType":"application/x-ndjson","byteSize":1376013,"description":"Immutable sealed raw observable event stream."},
+    {"path":"docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/metadata.json","sha256":"2ed2cf0b8ad53ce82e982b0b8eb8ef00368bcee2db49100c5374102d181659b9","mediaType":"application/json","byteSize":2114,"description":"Trajectory metadata."},
+    {"path":"docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/seal.json","sha256":"16890252ee5bea60133c64224262664834a0d9e12e7ad210aba4ed968e3eb4dd","mediaType":"application/json","byteSize":1801,"description":"Trajectory seal manifest."},
+    {"path":"docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/sealed-worktree.patch","sha256":"3c594dcb6bdfd90e7d278cfc892b3207a7a5e61b66f7f41f28af8f48e4563412","mediaType":"text/x-patch","byteSize":4225,"description":"Exact sealed tracked-worktree patch; contains only the pre-existing launcher modification and is not the behavior patch."},
+    {"path":"docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/bounded-behavior.patch","sha256":"341abf477d8cc8f2c348fc7f6bbe59d86a51b84ec679f7f6b884e17c10ab8dc9","mediaType":"text/x-patch","byteSize":2734,"description":"Bounded two-new-file behavior patch."},
+    {"path":"docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/trace-validation.json","sha256":"45fd3665b80e9899521bec9f6dee445ef764cc143a343d0624a3ad3fc31f1344","mediaType":"application/json","byteSize":2659,"description":"Independent validation results."},
+    {"path":"docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/evidence-summary.md","sha256":"74ed41d7ebd9267361eb201aba2598543678992b3108735544c02d11334a2f69","mediaType":"text/markdown","byteSize":818,"description":"Evidence summary."},
+    {"path":"docs/dataset/artifacts/0002-semantic-policy-hash-canonical-framing/resume-capsule.md","sha256":"36731a13198d2d70fa5607bb26c3ceaf53d93663aee3d1a2864c2bab7c5da7e1","mediaType":"text/markdown","byteSize":929,"description":"Compact safe-resume state."}
+  ],
+  "resumeCapsule": {
+    "currentCommit": "df12d5c26fd08fb3b91fe21215a1959217dfe335",
+    "currentTree": "1ba3ca21e079252d2531c99871b4a01013ba9db1",
+    "requirementIds": ["REQ-GOV-026"],
+    "scenarioIds": ["Equivalent policy semantics compile to the same decision snapshot"],
+    "currentBehavior": "Lexical-key, big-endian length-delimited UTF-8 SHA-256 for already-normalized flat fields, independent of map iteration order.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {"path":"repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java","sha256":"0eeabdf41f545fb3bf3f3d00a90ea7df951703343013d06c862b2ae2e36413ee","byteSize":1397},
+      {"path":"repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java","sha256":"bce6985a63852a4f00f788160266925f092edcb057f0c448596df12be37e20bf","byteSize":957}
+    ],
+    "lastVerifiedResult": "Focused JavaSpec 1/1 and module Maven independently pass; sealed full domain JavaSpec 2/2 and full Maven reactor pass; zero pending.",
+    "lastFailureOrStop": null,
+    "unresolvedWork": [
+      "A faithful chronological messages derivation and independent dataset-curator approval are required for final CURATED_SFT.",
+      "YAML parsing/normalization, shorthand, compiler/evaluator decisions/effects, publication, and validation remain outside this slice."
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java",
+      "docs/dataset/**"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-7fd7054; jarSha256=201e7702f61066e976ec7092cfb3c550a1e146a55c2dc92a555f5e4401374beb",
+    "nextPermittedAction": "Parent may review dataset-only artifacts; any additional behavior requires a separate authorized slice, and final SFT requires messages derivation plus independent dataset-curator review."
+  }
+}
