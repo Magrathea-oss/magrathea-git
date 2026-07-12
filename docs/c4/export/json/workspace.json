@@ -1,0 +1,1121 @@
+{
+  "configuration" : {
+    "scope" : "SoftwareSystem"
+  },
+  "description" : "Phase 1 EARLY architecture model for the planned self-hosted Git collaboration server, using pragmatic command/query separation over one local SQLite metadata database.",
+  "documentation" : { },
+  "id" : 0,
+  "model" : {
+    "deploymentNodes" : [ {
+      "children" : [ {
+        "containerInstances" : [ {
+          "containerId" : "5",
+          "environment" : "Production - Planned Single Node",
+          "id" : "38",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "f925aaa3-6eb4-4a7a-af18-eb4fb79ef41c.a73d0e1c-3895-4dfe-80f3-af9c90e76baa.b2a9170e-cf35-4ddb-82a1-777917184058.2eaa0200-7ed5-4c03-900b-b769bb26b26b"
+          },
+          "relationships" : [ {
+            "description" : "Uses replaceable command-repository and authorization-query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries",
+            "destinationId" : "57",
+            "id" : "58",
+            "linkedRelationshipId" : "32",
+            "sourceId" : "38",
+            "technology" : "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
+          } ],
+          "tags" : "Container Instance"
+        }, {
+          "containerId" : "6",
+          "environment" : "Production - Planned Single Node",
+          "id" : "39",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "f925aaa3-6eb4-4a7a-af18-eb4fb79ef41c.a73d0e1c-3895-4dfe-80f3-af9c90e76baa.b2a9170e-cf35-4ddb-82a1-777917184058.bc142178-6010-4912-bc55-0eb9dbed8451"
+          },
+          "relationships" : [ {
+            "description" : "Requests idempotent bare-repository provisioning and lifecycle operations",
+            "destinationId" : "40",
+            "id" : "42",
+            "linkedRelationshipId" : "28",
+            "sourceId" : "39",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Uses replaceable catalog command and purpose-specific query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries",
+            "destinationId" : "57",
+            "id" : "59",
+            "linkedRelationshipId" : "33",
+            "sourceId" : "39",
+            "technology" : "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
+          } ],
+          "tags" : "Container Instance"
+        }, {
+          "containerId" : "7",
+          "environment" : "Production - Planned Single Node",
+          "id" : "40",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "f925aaa3-6eb4-4a7a-af18-eb4fb79ef41c.a73d0e1c-3895-4dfe-80f3-af9c90e76baa.b2a9170e-cf35-4ddb-82a1-777917184058.102deadb-bf6f-4b37-8e5f-3c9c32dac87d"
+          },
+          "relationships" : [ {
+            "description" : "Reauthorizes current permission for each proposed ref mutation at execution time, and reports the outcome for audit",
+            "destinationId" : "38",
+            "id" : "41",
+            "linkedRelationshipId" : "27",
+            "sourceId" : "40",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Provisions and accesses bare repositories, objects, packs, and refs using bounded blocking execution",
+            "destinationId" : "62",
+            "id" : "63",
+            "linkedRelationshipId" : "35",
+            "sourceId" : "40",
+            "technology" : "JGit/filesystem access"
+          } ],
+          "tags" : "Container Instance"
+        }, {
+          "containerId" : "8",
+          "environment" : "Production - Planned Single Node",
+          "id" : "43",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "f925aaa3-6eb4-4a7a-af18-eb4fb79ef41c.a73d0e1c-3895-4dfe-80f3-af9c90e76baa.b2a9170e-cf35-4ddb-82a1-777917184058.ff0b6dc1-a43b-4fb5-b5d8-202b0651b129"
+          },
+          "relationships" : [ {
+            "description" : "Maps an accepted public key to a principal and requests current repository/ref authorization",
+            "destinationId" : "38",
+            "id" : "44",
+            "linkedRelationshipId" : "24",
+            "sourceId" : "43",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Resolves a validated canonical namespace/repository path to stable repository identity",
+            "destinationId" : "39",
+            "id" : "45",
+            "linkedRelationshipId" : "25",
+            "sourceId" : "43",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Dispatches authorized upload-pack or receive-pack sessions without invoking a shell",
+            "destinationId" : "40",
+            "id" : "46",
+            "linkedRelationshipId" : "26",
+            "sourceId" : "43",
+            "technology" : "Git service application port and byte streams"
+          } ],
+          "tags" : "Container Instance"
+        }, {
+          "containerId" : "9",
+          "environment" : "Production - Planned Single Node",
+          "id" : "47",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "f925aaa3-6eb4-4a7a-af18-eb4fb79ef41c.a73d0e1c-3895-4dfe-80f3-af9c90e76baa.b2a9170e-cf35-4ddb-82a1-777917184058.23c142cb-a60d-42d7-b6bf-7eef9be10f0c"
+          },
+          "relationships" : [ {
+            "description" : "Reauthorizes pull request and target-ref mutations at execution time",
+            "destinationId" : "38",
+            "id" : "48",
+            "linkedRelationshipId" : "29",
+            "sourceId" : "47",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Resolves stable source and target repository identities and lifecycle state",
+            "destinationId" : "39",
+            "id" : "49",
+            "linkedRelationshipId" : "30",
+            "sourceId" : "47",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Reads tips and diffs and requests a conditional merge/ref update using expected object IDs",
+            "destinationId" : "40",
+            "id" : "50",
+            "linkedRelationshipId" : "31",
+            "sourceId" : "47",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Uses replaceable pull-request command and purpose-specific query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries",
+            "destinationId" : "57",
+            "id" : "60",
+            "linkedRelationshipId" : "34",
+            "sourceId" : "47",
+            "technology" : "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
+          } ],
+          "tags" : "Container Instance"
+        }, {
+          "containerId" : "10",
+          "environment" : "Production - Planned Single Node",
+          "id" : "51",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "f925aaa3-6eb4-4a7a-af18-eb4fb79ef41c.a73d0e1c-3895-4dfe-80f3-af9c90e76baa.b2a9170e-cf35-4ddb-82a1-777917184058.407fef5d-b42f-44df-b54d-70ea621e9d04"
+          },
+          "relationships" : [ {
+            "description" : "Authenticates web sessions and requests authorization decisions",
+            "destinationId" : "38",
+            "id" : "52",
+            "linkedRelationshipId" : "20",
+            "sourceId" : "51",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Uses group hierarchy, canonical repository routes, and catalog lifecycle use cases",
+            "destinationId" : "39",
+            "id" : "53",
+            "linkedRelationshipId" : "21",
+            "sourceId" : "51",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Queries refs, commits, trees, blobs, and diffs through bounded blocking adapters",
+            "destinationId" : "40",
+            "id" : "54",
+            "linkedRelationshipId" : "22",
+            "sourceId" : "51",
+            "technology" : "In-process application port initially"
+          }, {
+            "description" : "Uses pull request, discussion, review, and merge use cases",
+            "destinationId" : "47",
+            "id" : "55",
+            "linkedRelationshipId" : "23",
+            "sourceId" : "51",
+            "technology" : "In-process application port initially"
+          } ],
+          "tags" : "Container Instance"
+        } ],
+        "description" : "PLANNED: one executable Spring Boot process co-deploys the six intentionally extractable contexts for the MVP. Co-deployment is an optimization, not a merger of context ownership. Synchronous metadata JDBC units are offloaded from reactive event loops to a database-specific bounded scheduler, isolated from JGit blocking work.",
+        "environment" : "Production - Planned Single Node",
+        "id" : "37",
+        "instances" : "1",
+        "name" : "Magrathea Git Application Process",
+        "properties" : {
+          "structurizr.dsl.identifier" : "f925aaa3-6eb4-4a7a-af18-eb4fb79ef41c.a73d0e1c-3895-4dfe-80f3-af9c90e76baa.b2a9170e-cf35-4ddb-82a1-777917184058"
+        },
+        "tags" : "Element,Deployment Node,Planned",
+        "technology" : "Java 21 JVM, Spring Boot 4; dedicated bounded database scheduler planned"
+      }, {
+        "containerInstances" : [ {
+          "containerId" : "11",
+          "environment" : "Production - Planned Single Node",
+          "id" : "57",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "f925aaa3-6eb4-4a7a-af18-eb4fb79ef41c.a73d0e1c-3895-4dfe-80f3-af9c90e76baa.e4798b30-5073-4b5d-b776-04f7509f8701.5a8b1112-38c2-44f6-b551-e469df9c0839"
+          },
+          "tags" : "Container Instance"
+        } ],
+        "description" : "PLANNED: locally attached durable storage contains the single live SQLite database together with its WAL and shared-memory files. Backup, restore, checkpointing, capacity, and filesystem choices require operational verification.",
+        "environment" : "Production - Planned Single Node",
+        "id" : "56",
+        "instances" : "1",
+        "name" : "Durable Metadata Volume",
+        "properties" : {
+          "structurizr.dsl.identifier" : "f925aaa3-6eb4-4a7a-af18-eb4fb79ef41c.a73d0e1c-3895-4dfe-80f3-af9c90e76baa.e4798b30-5073-4b5d-b776-04f7509f8701"
+        },
+        "tags" : "Element,Deployment Node,Planned",
+        "technology" : "Local durable filesystem/volume; SQLite database, WAL, and SHM files"
+      }, {
+        "containerInstances" : [ {
+          "containerId" : "12",
+          "environment" : "Production - Planned Single Node",
+          "id" : "62",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "f925aaa3-6eb4-4a7a-af18-eb4fb79ef41c.a73d0e1c-3895-4dfe-80f3-af9c90e76baa.70c3e3c7-65ec-4929-ae53-1d31b63581b3.b77d5337-a111-40fc-8dee-f499c6f86467"
+          },
+          "tags" : "Container Instance"
+        } ],
+        "description" : "PLANNED: locally attached durable storage dedicated to bare repositories. Backup, restore, capacity, and filesystem choices require operational decisions.",
+        "environment" : "Production - Planned Single Node",
+        "id" : "61",
+        "instances" : "1",
+        "name" : "Durable Repository Volume",
+        "properties" : {
+          "structurizr.dsl.identifier" : "f925aaa3-6eb4-4a7a-af18-eb4fb79ef41c.a73d0e1c-3895-4dfe-80f3-af9c90e76baa.70c3e3c7-65ec-4929-ae53-1d31b63581b3"
+        },
+        "tags" : "Element,Deployment Node,Planned",
+        "technology" : "Durable filesystem/volume, technology TBD"
+      } ],
+      "description" : "PLANNED MVP: one operator-managed node. High availability, geo-replication, and externalized bounded contexts are deferred.",
+      "environment" : "Production - Planned Single Node",
+      "id" : "36",
+      "instances" : "1",
+      "name" : "Single Application Host",
+      "properties" : {
+        "structurizr.dsl.identifier" : "f925aaa3-6eb4-4a7a-af18-eb4fb79ef41c.a73d0e1c-3895-4dfe-80f3-af9c90e76baa"
+      },
+      "tags" : "Element,Deployment Node,Planned",
+      "technology" : "Server operating system TBD"
+    } ],
+    "people" : [ {
+      "description" : "Develops software, works with repositories and nested groups, and collaborates through pull requests.",
+      "id" : "1",
+      "name" : "Collaborator",
+      "properties" : {
+        "structurizr.dsl.identifier" : "collaborator"
+      },
+      "relationships" : [ {
+        "description" : "Browses code and collaborates through groups and pull requests",
+        "destinationId" : "10",
+        "id" : "13",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Browses code and collaborates through groups and pull requests",
+        "destinationId" : "4",
+        "id" : "14",
+        "linkedRelationshipId" : "13",
+        "sourceId" : "1",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Runs clone, fetch, and push commands",
+        "destinationId" : "3",
+        "id" : "15",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Operates the self-hosted server and administers principals, SSH keys, memberships, groups, and repositories.",
+      "id" : "2",
+      "name" : "Administrator",
+      "properties" : {
+        "structurizr.dsl.identifier" : "administrator"
+      },
+      "relationships" : [ {
+        "description" : "Administers identities, SSH keys, memberships, groups, and repositories",
+        "destinationId" : "10",
+        "id" : "18",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Administers identities, SSH keys, memberships, groups, and repositories",
+        "destinationId" : "4",
+        "id" : "19",
+        "linkedRelationshipId" : "18",
+        "sourceId" : "2",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "description" : "External Git command-line client or compatible developer tool that speaks the Git smart protocol over SSH.",
+      "documentation" : { },
+      "id" : "3",
+      "name" : "Git Client",
+      "properties" : {
+        "structurizr.dsl.identifier" : "gitClient"
+      },
+      "relationships" : [ {
+        "description" : "Clones, fetches, and pushes using the fixed SSH username 'git'",
+        "destinationId" : "8",
+        "id" : "16",
+        "sourceId" : "3",
+        "tags" : "Relationship",
+        "technology" : "Git smart protocol over SSH"
+      }, {
+        "description" : "Clones, fetches, and pushes using the fixed SSH username 'git'",
+        "destinationId" : "4",
+        "id" : "17",
+        "linkedRelationshipId" : "16",
+        "sourceId" : "3",
+        "technology" : "Git smart protocol over SSH"
+      } ],
+      "tags" : "Element,Software System,External"
+    }, {
+      "containers" : [ {
+        "description" : "PLANNED EXTRACTABLE BOUNDED CONTEXT: owns principals, SSH public keys, memberships, grants, roles, and current authorization decisions. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. The fixed SSH username 'git' is transport routing data; the accepted public key identifies the principal.",
+        "documentation" : { },
+        "id" : "5",
+        "name" : "Identity and Access",
+        "properties" : {
+          "structurizr.dsl.identifier" : "magrathea.identityAccess"
+        },
+        "relationships" : [ {
+          "description" : "Uses replaceable command-repository and authorization-query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries",
+          "destinationId" : "11",
+          "id" : "32",
+          "sourceId" : "5",
+          "tags" : "Relationship",
+          "technology" : "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
+        } ],
+        "tags" : "Element,Container,Planned,Bounded Context",
+        "technology" : "Java 21 bounded context; Spring Boot 4 integration planned"
+      }, {
+        "description" : "PLANNED EXTRACTABLE BOUNDED CONTEXT: owns the arbitrary-depth group tree, stable group and repository identities, canonical routes, repository catalog metadata, visibility, and lifecycle. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. It does not own Git objects or refs.",
+        "documentation" : { },
+        "id" : "6",
+        "name" : "Namespace Catalog",
+        "properties" : {
+          "structurizr.dsl.identifier" : "magrathea.namespaceCatalog"
+        },
+        "relationships" : [ {
+          "description" : "Requests idempotent bare-repository provisioning and lifecycle operations",
+          "destinationId" : "7",
+          "id" : "28",
+          "sourceId" : "6",
+          "tags" : "Relationship",
+          "technology" : "In-process application port initially"
+        }, {
+          "description" : "Uses replaceable catalog command and purpose-specific query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries",
+          "destinationId" : "11",
+          "id" : "33",
+          "sourceId" : "6",
+          "tags" : "Relationship",
+          "technology" : "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
+        } ],
+        "tags" : "Element,Container,Planned,Bounded Context",
+        "technology" : "Java 21 bounded context; Spring Boot 4 integration planned"
+      }, {
+        "description" : "PLANNED EXTRACTABLE BOUNDED CONTEXT: owns bare-repository provisioning and Git ref/object operations, including upload-pack, receive-pack, queries, diffs, and conditional merge operations. Blocking filesystem, pack, and JGit work is isolated behind bounded execution resources rather than run on reactive event loops. Optional per-repository Git Flow governance is deferred/needs-review and disabled by default; receive-pack retains a future policy-enforcement seam, not an implemented Git Flow component.",
+        "documentation" : { },
+        "id" : "7",
+        "name" : "Git Repository Service",
+        "properties" : {
+          "structurizr.dsl.identifier" : "magrathea.gitRepository"
+        },
+        "relationships" : [ {
+          "description" : "Reauthorizes current permission for each proposed ref mutation at execution time, and reports the outcome for audit",
+          "destinationId" : "5",
+          "id" : "27",
+          "sourceId" : "7",
+          "tags" : "Relationship",
+          "technology" : "In-process application port initially"
+        }, {
+          "description" : "Provisions and accesses bare repositories, objects, packs, and refs using bounded blocking execution",
+          "destinationId" : "12",
+          "id" : "35",
+          "sourceId" : "7",
+          "tags" : "Relationship",
+          "technology" : "JGit/filesystem access"
+        } ],
+        "tags" : "Element,Container,Planned,Bounded Context",
+        "technology" : "Java 21; JGit planned (compatibility/version to verify)"
+      }, {
+        "description" : "PLANNED EXTRACTABLE RUNTIME UNIT: embedded restricted SSH endpoint. Accepts public-key authentication for the fixed username 'git', permits only upload-pack and receive-pack exec requests, and delegates identity, canonical path resolution, authorization, and Git execution. Embedded SSH library and port topology remain to be selected.",
+        "documentation" : { },
+        "id" : "8",
+        "name" : "SSH Transport",
+        "properties" : {
+          "structurizr.dsl.identifier" : "magrathea.sshTransport"
+        },
+        "relationships" : [ {
+          "description" : "Maps an accepted public key to a principal and requests current repository/ref authorization",
+          "destinationId" : "5",
+          "id" : "24",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "In-process application port initially"
+        }, {
+          "description" : "Resolves a validated canonical namespace/repository path to stable repository identity",
+          "destinationId" : "6",
+          "id" : "25",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "In-process application port initially"
+        }, {
+          "description" : "Dispatches authorized upload-pack or receive-pack sessions without invoking a shell",
+          "destinationId" : "7",
+          "id" : "26",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "Git service application port and byte streams"
+        } ],
+        "tags" : "Element,Container,Planned,Bounded Context",
+        "technology" : "Java 21 embedded SSH endpoint; library TBD"
+      }, {
+        "description" : "PLANNED EXTRACTABLE BOUNDED CONTEXT: owns pull request identity and lifecycle, discussion/review state, observed source and target tips, mergeability, policy orchestration, and merge audit. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. Git remains authoritative for branches and commits.",
+        "documentation" : { },
+        "id" : "9",
+        "name" : "Code Review",
+        "properties" : {
+          "structurizr.dsl.identifier" : "magrathea.codeReview"
+        },
+        "relationships" : [ {
+          "description" : "Reauthorizes pull request and target-ref mutations at execution time",
+          "destinationId" : "5",
+          "id" : "29",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "In-process application port initially"
+        }, {
+          "description" : "Resolves stable source and target repository identities and lifecycle state",
+          "destinationId" : "6",
+          "id" : "30",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "In-process application port initially"
+        }, {
+          "description" : "Reads tips and diffs and requests a conditional merge/ref update using expected object IDs",
+          "destinationId" : "7",
+          "id" : "31",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "In-process application port initially"
+        }, {
+          "description" : "Uses replaceable pull-request command and purpose-specific query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries",
+          "destinationId" : "11",
+          "id" : "34",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
+        } ],
+        "tags" : "Element,Container,Planned,Bounded Context",
+        "technology" : "Java 21 bounded context; Spring Boot 4 integration planned"
+      }, {
+        "description" : "PLANNED EXTRACTABLE PRESENTATION CONTEXT/BFF: reactive web orchestration for an original GitHub-familiar UI covering repositories, trees, commits, diffs, nested groups, SSH-key management, and pull requests. It delegates authorization to Identity and Access; UI implementation details are not yet selected.",
+        "documentation" : { },
+        "id" : "10",
+        "name" : "Web Experience",
+        "properties" : {
+          "structurizr.dsl.identifier" : "magrathea.webExperience"
+        },
+        "relationships" : [ {
+          "description" : "Authenticates web sessions and requests authorization decisions",
+          "destinationId" : "5",
+          "id" : "20",
+          "sourceId" : "10",
+          "tags" : "Relationship",
+          "technology" : "In-process application port initially"
+        }, {
+          "description" : "Uses group hierarchy, canonical repository routes, and catalog lifecycle use cases",
+          "destinationId" : "6",
+          "id" : "21",
+          "sourceId" : "10",
+          "tags" : "Relationship",
+          "technology" : "In-process application port initially"
+        }, {
+          "description" : "Queries refs, commits, trees, blobs, and diffs through bounded blocking adapters",
+          "destinationId" : "7",
+          "id" : "22",
+          "sourceId" : "10",
+          "tags" : "Relationship",
+          "technology" : "In-process application port initially"
+        }, {
+          "description" : "Uses pull request, discussion, review, and merge use cases",
+          "destinationId" : "9",
+          "id" : "23",
+          "sourceId" : "10",
+          "tags" : "Relationship",
+          "technology" : "In-process application port initially"
+        } ],
+        "tags" : "Element,Container,Planned,Bounded Context",
+        "technology" : "Spring Boot 4 reactive web orchestration, Java 21; UI technology TBD"
+      }, {
+        "description" : "PLANNED: one local transactional metadata database on durable storage for principals, keys, memberships and grants, namespace/catalog metadata, pull requests, reviews, and audit records. Command and query adapters use the same database for immediate consistency; this is pragmatic CQRS, not event sourcing, messaging, a generic bus, or separate command/query stores. It is not authoritative for Git objects or refs.",
+        "documentation" : { },
+        "id" : "11",
+        "name" : "SQLite Metadata Database",
+        "properties" : {
+          "structurizr.dsl.identifier" : "magrathea.metadataStore"
+        },
+        "tags" : "Element,Container,Database,Planned",
+        "technology" : "SQLite with WAL; synchronous Xerial JDBC preferred pending Java 21/Spring Boot 4 compatibility verification"
+      }, {
+        "description" : "PLANNED: dedicated durable local storage root containing bare Git repositories, objects, packs, and refs for the single-node MVP. Catalog identity and authorization are not derived solely from filesystem paths.",
+        "documentation" : { },
+        "id" : "12",
+        "name" : "Durable Bare-Repository Storage",
+        "properties" : {
+          "structurizr.dsl.identifier" : "magrathea.bareRepositoryStore"
+        },
+        "tags" : "Element,Container,Database,Planned",
+        "technology" : "Local durable filesystem; layout TBD"
+      } ],
+      "description" : "PLANNED: Self-hosted Git collaboration server with Git-over-SSH, arbitrary-depth groups, pull requests, and an original GitHub-familiar web experience.",
+      "documentation" : { },
+      "id" : "4",
+      "name" : "Magrathea Git",
+      "properties" : {
+        "structurizr.dsl.identifier" : "magrathea"
+      },
+      "tags" : "Element,Software System,Planned"
+    } ]
+  },
+  "name" : "Magrathea Git",
+  "properties" : {
+    "structurizr.inspection.error" : "3",
+    "structurizr.dsl" : "d29ya3NwYWNlICJNYWdyYXRoZWEgR2l0IiAiUGhhc2UgMSBFQVJMWSBhcmNoaXRlY3R1cmUgbW9kZWwgZm9yIHRoZSBwbGFubmVkIHNlbGYtaG9zdGVkIEdpdCBjb2xsYWJvcmF0aW9uIHNlcnZlciwgdXNpbmcgcHJhZ21hdGljIGNvbW1hbmQvcXVlcnkgc2VwYXJhdGlvbiBvdmVyIG9uZSBsb2NhbCBTUUxpdGUgbWV0YWRhdGEgZGF0YWJhc2UuIiB7CgogICFpZGVudGlmaWVycyBoaWVyYXJjaGljYWwKCiAgbW9kZWwgewogICAgY29sbGFib3JhdG9yID0gcGVyc29uICJDb2xsYWJvcmF0b3IiICJEZXZlbG9wcyBzb2Z0d2FyZSwgd29ya3Mgd2l0aCByZXBvc2l0b3JpZXMgYW5kIG5lc3RlZCBncm91cHMsIGFuZCBjb2xsYWJvcmF0ZXMgdGhyb3VnaCBwdWxsIHJlcXVlc3RzLiIKICAgIGFkbWluaXN0cmF0b3IgPSBwZXJzb24gIkFkbWluaXN0cmF0b3IiICJPcGVyYXRlcyB0aGUgc2VsZi1ob3N0ZWQgc2VydmVyIGFuZCBhZG1pbmlzdGVycyBwcmluY2lwYWxzLCBTU0gga2V5cywgbWVtYmVyc2hpcHMsIGdyb3VwcywgYW5kIHJlcG9zaXRvcmllcy4iCiAgICBnaXRDbGllbnQgPSBzb2Z0d2FyZVN5c3RlbSAiR2l0IENsaWVudCIgIkV4dGVybmFsIEdpdCBjb21tYW5kLWxpbmUgY2xpZW50IG9yIGNvbXBhdGlibGUgZGV2ZWxvcGVyIHRvb2wgdGhhdCBzcGVha3MgdGhlIEdpdCBzbWFydCBwcm90b2NvbCBvdmVyIFNTSC4iICJFeHRlcm5hbCIKCiAgICBtYWdyYXRoZWEgPSBzb2Z0d2FyZVN5c3RlbSAiTWFncmF0aGVhIEdpdCIgIlBMQU5ORUQ6IFNlbGYtaG9zdGVkIEdpdCBjb2xsYWJvcmF0aW9uIHNlcnZlciB3aXRoIEdpdC1vdmVyLVNTSCwgYXJiaXRyYXJ5LWRlcHRoIGdyb3VwcywgcHVsbCByZXF1ZXN0cywgYW5kIGFuIG9yaWdpbmFsIEdpdEh1Yi1mYW1pbGlhciB3ZWIgZXhwZXJpZW5jZS4iICJQbGFubmVkIiB7CiAgICAgIGlkZW50aXR5QWNjZXNzID0gY29udGFpbmVyICJJZGVudGl0eSBhbmQgQWNjZXNzIiAiUExBTk5FRCBFWFRSQUNUQUJMRSBCT1VOREVEIENPTlRFWFQ6IG93bnMgcHJpbmNpcGFscywgU1NIIHB1YmxpYyBrZXlzLCBtZW1iZXJzaGlwcywgZ3JhbnRzLCByb2xlcywgYW5kIGN1cnJlbnQgYXV0aG9yaXphdGlvbiBkZWNpc2lvbnMuIFNlcGFyYXRlcyB0YXNrLXNwZWNpZmljIGNvbW1hbmQgaGFuZGxpbmcgZnJvbSB1c2UtY2FzZSBxdWVyeSBoYW5kbGluZyB0aHJvdWdoIGJlaGF2aW9yLWZvY3VzZWQgcGVyc2lzdGVuY2UgcG9ydHMuIFRoZSBmaXhlZCBTU0ggdXNlcm5hbWUgJ2dpdCcgaXMgdHJhbnNwb3J0IHJvdXRpbmcgZGF0YTsgdGhlIGFjY2VwdGVkIHB1YmxpYyBrZXkgaWRlbnRpZmllcyB0aGUgcHJpbmNpcGFsLiIgIkphdmEgMjEgYm91bmRlZCBjb250ZXh0OyBTcHJpbmcgQm9vdCA0IGludGVncmF0aW9uIHBsYW5uZWQiICJQbGFubmVkLEJvdW5kZWQgQ29udGV4dCIKCiAgICAgIG5hbWVzcGFjZUNhdGFsb2cgPSBjb250YWluZXIgIk5hbWVzcGFjZSBDYXRhbG9nIiAiUExBTk5FRCBFWFRSQUNUQUJMRSBCT1VOREVEIENPTlRFWFQ6IG93bnMgdGhlIGFyYml0cmFyeS1kZXB0aCBncm91cCB0cmVlLCBzdGFibGUgZ3JvdXAgYW5kIHJlcG9zaXRvcnkgaWRlbnRpdGllcywgY2Fub25pY2FsIHJvdXRlcywgcmVwb3NpdG9yeSBjYXRhbG9nIG1ldGFkYXRhLCB2aXNpYmlsaXR5LCBhbmQgbGlmZWN5Y2xlLiBTZXBhcmF0ZXMgdGFzay1zcGVjaWZpYyBjb21tYW5kIGhhbmRsaW5nIGZyb20gdXNlLWNhc2UgcXVlcnkgaGFuZGxpbmcgdGhyb3VnaCBiZWhhdmlvci1mb2N1c2VkIHBlcnNpc3RlbmNlIHBvcnRzLiBJdCBkb2VzIG5vdCBvd24gR2l0IG9iamVjdHMgb3IgcmVmcy4iICJKYXZhIDIxIGJvdW5kZWQgY29udGV4dDsgU3ByaW5nIEJvb3QgNCBpbnRlZ3JhdGlvbiBwbGFubmVkIiAiUGxhbm5lZCxCb3VuZGVkIENvbnRleHQiCgogICAgICBnaXRSZXBvc2l0b3J5ID0gY29udGFpbmVyICJHaXQgUmVwb3NpdG9yeSBTZXJ2aWNlIiAiUExBTk5FRCBFWFRSQUNUQUJMRSBCT1VOREVEIENPTlRFWFQ6IG93bnMgYmFyZS1yZXBvc2l0b3J5IHByb3Zpc2lvbmluZyBhbmQgR2l0IHJlZi9vYmplY3Qgb3BlcmF0aW9ucywgaW5jbHVkaW5nIHVwbG9hZC1wYWNrLCByZWNlaXZlLXBhY2ssIHF1ZXJpZXMsIGRpZmZzLCBhbmQgY29uZGl0aW9uYWwgbWVyZ2Ugb3BlcmF0aW9ucy4gQmxvY2tpbmcgZmlsZXN5c3RlbSwgcGFjaywgYW5kIEpHaXQgd29yayBpcyBpc29sYXRlZCBiZWhpbmQgYm91bmRlZCBleGVjdXRpb24gcmVzb3VyY2VzIHJhdGhlciB0aGFuIHJ1biBvbiByZWFjdGl2ZSBldmVudCBsb29wcy4gT3B0aW9uYWwgcGVyLXJlcG9zaXRvcnkgR2l0IEZsb3cgZ292ZXJuYW5jZSBpcyBkZWZlcnJlZC9uZWVkcy1yZXZpZXcgYW5kIGRpc2FibGVkIGJ5IGRlZmF1bHQ7IHJlY2VpdmUtcGFjayByZXRhaW5zIGEgZnV0dXJlIHBvbGljeS1lbmZvcmNlbWVudCBzZWFtLCBub3QgYW4gaW1wbGVtZW50ZWQgR2l0IEZsb3cgY29tcG9uZW50LiIgIkphdmEgMjE7IEpHaXQgcGxhbm5lZCAoY29tcGF0aWJpbGl0eS92ZXJzaW9uIHRvIHZlcmlmeSkiICJQbGFubmVkLEJvdW5kZWQgQ29udGV4dCIKCiAgICAgIHNzaFRyYW5zcG9ydCA9IGNvbnRhaW5lciAiU1NIIFRyYW5zcG9ydCIgIlBMQU5ORUQgRVhUUkFDVEFCTEUgUlVOVElNRSBVTklUOiBlbWJlZGRlZCByZXN0cmljdGVkIFNTSCBlbmRwb2ludC4gQWNjZXB0cyBwdWJsaWMta2V5IGF1dGhlbnRpY2F0aW9uIGZvciB0aGUgZml4ZWQgdXNlcm5hbWUgJ2dpdCcsIHBlcm1pdHMgb25seSB1cGxvYWQtcGFjayBhbmQgcmVjZWl2ZS1wYWNrIGV4ZWMgcmVxdWVzdHMsIGFuZCBkZWxlZ2F0ZXMgaWRlbnRpdHksIGNhbm9uaWNhbCBwYXRoIHJlc29sdXRpb24sIGF1dGhvcml6YXRpb24sIGFuZCBHaXQgZXhlY3V0aW9uLiBFbWJlZGRlZCBTU0ggbGlicmFyeSBhbmQgcG9ydCB0b3BvbG9neSByZW1haW4gdG8gYmUgc2VsZWN0ZWQuIiAiSmF2YSAyMSBlbWJlZGRlZCBTU0ggZW5kcG9pbnQ7IGxpYnJhcnkgVEJEIiAiUGxhbm5lZCxCb3VuZGVkIENvbnRleHQiCgogICAgICBjb2RlUmV2aWV3ID0gY29udGFpbmVyICJDb2RlIFJldmlldyIgIlBMQU5ORUQgRVhUUkFDVEFCTEUgQk9VTkRFRCBDT05URVhUOiBvd25zIHB1bGwgcmVxdWVzdCBpZGVudGl0eSBhbmQgbGlmZWN5Y2xlLCBkaXNjdXNzaW9uL3JldmlldyBzdGF0ZSwgb2JzZXJ2ZWQgc291cmNlIGFuZCB0YXJnZXQgdGlwcywgbWVyZ2VhYmlsaXR5LCBwb2xpY3kgb3JjaGVzdHJhdGlvbiwgYW5kIG1lcmdlIGF1ZGl0LiBTZXBhcmF0ZXMgdGFzay1zcGVjaWZpYyBjb21tYW5kIGhhbmRsaW5nIGZyb20gdXNlLWNhc2UgcXVlcnkgaGFuZGxpbmcgdGhyb3VnaCBiZWhhdmlvci1mb2N1c2VkIHBlcnNpc3RlbmNlIHBvcnRzLiBHaXQgcmVtYWlucyBhdXRob3JpdGF0aXZlIGZvciBicmFuY2hlcyBhbmQgY29tbWl0cy4iICJKYXZhIDIxIGJvdW5kZWQgY29udGV4dDsgU3ByaW5nIEJvb3QgNCBpbnRlZ3JhdGlvbiBwbGFubmVkIiAiUGxhbm5lZCxCb3VuZGVkIENvbnRleHQiCgogICAgICB3ZWJFeHBlcmllbmNlID0gY29udGFpbmVyICJXZWIgRXhwZXJpZW5jZSIgIlBMQU5ORUQgRVhUUkFDVEFCTEUgUFJFU0VOVEFUSU9OIENPTlRFWFQvQkZGOiByZWFjdGl2ZSB3ZWIgb3JjaGVzdHJhdGlvbiBmb3IgYW4gb3JpZ2luYWwgR2l0SHViLWZhbWlsaWFyIFVJIGNvdmVyaW5nIHJlcG9zaXRvcmllcywgdHJlZXMsIGNvbW1pdHMsIGRpZmZzLCBuZXN0ZWQgZ3JvdXBzLCBTU0gta2V5IG1hbmFnZW1lbnQsIGFuZCBwdWxsIHJlcXVlc3RzLiBJdCBkZWxlZ2F0ZXMgYXV0aG9yaXphdGlvbiB0byBJZGVudGl0eSBhbmQgQWNjZXNzOyBVSSBpbXBsZW1lbnRhdGlvbiBkZXRhaWxzIGFyZSBub3QgeWV0IHNlbGVjdGVkLiIgIlNwcmluZyBCb290IDQgcmVhY3RpdmUgd2ViIG9yY2hlc3RyYXRpb24sIEphdmEgMjE7IFVJIHRlY2hub2xvZ3kgVEJEIiAiUGxhbm5lZCxCb3VuZGVkIENvbnRleHQiCgogICAgICBtZXRhZGF0YVN0b3JlID0gY29udGFpbmVyICJTUUxpdGUgTWV0YWRhdGEgRGF0YWJhc2UiICJQTEFOTkVEOiBvbmUgbG9jYWwgdHJhbnNhY3Rpb25hbCBtZXRhZGF0YSBkYXRhYmFzZSBvbiBkdXJhYmxlIHN0b3JhZ2UgZm9yIHByaW5jaXBhbHMsIGtleXMsIG1lbWJlcnNoaXBzIGFuZCBncmFudHMsIG5hbWVzcGFjZS9jYXRhbG9nIG1ldGFkYXRhLCBwdWxsIHJlcXVlc3RzLCByZXZpZXdzLCBhbmQgYXVkaXQgcmVjb3Jkcy4gQ29tbWFuZCBhbmQgcXVlcnkgYWRhcHRlcnMgdXNlIHRoZSBzYW1lIGRhdGFiYXNlIGZvciBpbW1lZGlhdGUgY29uc2lzdGVuY3k7IHRoaXMgaXMgcHJhZ21hdGljIENRUlMsIG5vdCBldmVudCBzb3VyY2luZywgbWVzc2FnaW5nLCBhIGdlbmVyaWMgYnVzLCBvciBzZXBhcmF0ZSBjb21tYW5kL3F1ZXJ5IHN0b3Jlcy4gSXQgaXMgbm90IGF1dGhvcml0YXRpdmUgZm9yIEdpdCBvYmplY3RzIG9yIHJlZnMuIiAiU1FMaXRlIHdpdGggV0FMOyBzeW5jaHJvbm91cyBYZXJpYWwgSkRCQyBwcmVmZXJyZWQgcGVuZGluZyBKYXZhIDIxL1NwcmluZyBCb290IDQgY29tcGF0aWJpbGl0eSB2ZXJpZmljYXRpb24iICJEYXRhYmFzZSxQbGFubmVkIgoKICAgICAgYmFyZVJlcG9zaXRvcnlTdG9yZSA9IGNvbnRhaW5lciAiRHVyYWJsZSBCYXJlLVJlcG9zaXRvcnkgU3RvcmFnZSIgIlBMQU5ORUQ6IGRlZGljYXRlZCBkdXJhYmxlIGxvY2FsIHN0b3JhZ2Ugcm9vdCBjb250YWluaW5nIGJhcmUgR2l0IHJlcG9zaXRvcmllcywgb2JqZWN0cywgcGFja3MsIGFuZCByZWZzIGZvciB0aGUgc2luZ2xlLW5vZGUgTVZQLiBDYXRhbG9nIGlkZW50aXR5IGFuZCBhdXRob3JpemF0aW9uIGFyZSBub3QgZGVyaXZlZCBzb2xlbHkgZnJvbSBmaWxlc3lzdGVtIHBhdGhzLiIgIkxvY2FsIGR1cmFibGUgZmlsZXN5c3RlbTsgbGF5b3V0IFRCRCIgIkRhdGFiYXNlLFBsYW5uZWQiCiAgICB9CgogICAgY29sbGFib3JhdG9yIC0+IG1hZ3JhdGhlYS53ZWJFeHBlcmllbmNlICJCcm93c2VzIGNvZGUgYW5kIGNvbGxhYm9yYXRlcyB0aHJvdWdoIGdyb3VwcyBhbmQgcHVsbCByZXF1ZXN0cyIgIkhUVFBTIgogICAgY29sbGFib3JhdG9yIC0+IGdpdENsaWVudCAiUnVucyBjbG9uZSwgZmV0Y2gsIGFuZCBwdXNoIGNvbW1hbmRzIgogICAgZ2l0Q2xpZW50IC0+IG1hZ3JhdGhlYS5zc2hUcmFuc3BvcnQgIkNsb25lcywgZmV0Y2hlcywgYW5kIHB1c2hlcyB1c2luZyB0aGUgZml4ZWQgU1NIIHVzZXJuYW1lICdnaXQnIiAiR2l0IHNtYXJ0IHByb3RvY29sIG92ZXIgU1NIIgogICAgYWRtaW5pc3RyYXRvciAtPiBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZSAiQWRtaW5pc3RlcnMgaWRlbnRpdGllcywgU1NIIGtleXMsIG1lbWJlcnNoaXBzLCBncm91cHMsIGFuZCByZXBvc2l0b3JpZXMiICJIVFRQUyIKCiAgICBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZSAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIkF1dGhlbnRpY2F0ZXMgd2ViIHNlc3Npb25zIGFuZCByZXF1ZXN0cyBhdXRob3JpemF0aW9uIGRlY2lzaW9ucyIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZSAtPiBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZyAiVXNlcyBncm91cCBoaWVyYXJjaHksIGNhbm9uaWNhbCByZXBvc2l0b3J5IHJvdXRlcywgYW5kIGNhdGFsb2cgbGlmZWN5Y2xlIHVzZSBjYXNlcyIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZSAtPiBtYWdyYXRoZWEuZ2l0UmVwb3NpdG9yeSAiUXVlcmllcyByZWZzLCBjb21taXRzLCB0cmVlcywgYmxvYnMsIGFuZCBkaWZmcyB0aHJvdWdoIGJvdW5kZWQgYmxvY2tpbmcgYWRhcHRlcnMiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgbWFncmF0aGVhLndlYkV4cGVyaWVuY2UgLT4gbWFncmF0aGVhLmNvZGVSZXZpZXcgIlVzZXMgcHVsbCByZXF1ZXN0LCBkaXNjdXNzaW9uLCByZXZpZXcsIGFuZCBtZXJnZSB1c2UgY2FzZXMiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgoKICAgIG1hZ3JhdGhlYS5zc2hUcmFuc3BvcnQgLT4gbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzICJNYXBzIGFuIGFjY2VwdGVkIHB1YmxpYyBrZXkgdG8gYSBwcmluY2lwYWwgYW5kIHJlcXVlc3RzIGN1cnJlbnQgcmVwb3NpdG9yeS9yZWYgYXV0aG9yaXphdGlvbiIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICBtYWdyYXRoZWEuc3NoVHJhbnNwb3J0IC0+IG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nICJSZXNvbHZlcyBhIHZhbGlkYXRlZCBjYW5vbmljYWwgbmFtZXNwYWNlL3JlcG9zaXRvcnkgcGF0aCB0byBzdGFibGUgcmVwb3NpdG9yeSBpZGVudGl0eSIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICBtYWdyYXRoZWEuc3NoVHJhbnNwb3J0IC0+IG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5ICJEaXNwYXRjaGVzIGF1dGhvcml6ZWQgdXBsb2FkLXBhY2sgb3IgcmVjZWl2ZS1wYWNrIHNlc3Npb25zIHdpdGhvdXQgaW52b2tpbmcgYSBzaGVsbCIgIkdpdCBzZXJ2aWNlIGFwcGxpY2F0aW9uIHBvcnQgYW5kIGJ5dGUgc3RyZWFtcyIKICAgIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5IC0+IG1hZ3JhdGhlYS5pZGVudGl0eUFjY2VzcyAiUmVhdXRob3JpemVzIGN1cnJlbnQgcGVybWlzc2lvbiBmb3IgZWFjaCBwcm9wb3NlZCByZWYgbXV0YXRpb24gYXQgZXhlY3V0aW9uIHRpbWUsIGFuZCByZXBvcnRzIHRoZSBvdXRjb21lIGZvciBhdWRpdCIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCgogICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgLT4gbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgIlJlcXVlc3RzIGlkZW1wb3RlbnQgYmFyZS1yZXBvc2l0b3J5IHByb3Zpc2lvbmluZyBhbmQgbGlmZWN5Y2xlIG9wZXJhdGlvbnMiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgbWFncmF0aGVhLmNvZGVSZXZpZXcgLT4gbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzICJSZWF1dGhvcml6ZXMgcHVsbCByZXF1ZXN0IGFuZCB0YXJnZXQtcmVmIG11dGF0aW9ucyBhdCBleGVjdXRpb24gdGltZSIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICBtYWdyYXRoZWEuY29kZVJldmlldyAtPiBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZyAiUmVzb2x2ZXMgc3RhYmxlIHNvdXJjZSBhbmQgdGFyZ2V0IHJlcG9zaXRvcnkgaWRlbnRpdGllcyBhbmQgbGlmZWN5Y2xlIHN0YXRlIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgIG1hZ3JhdGhlYS5jb2RlUmV2aWV3IC0+IG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5ICJSZWFkcyB0aXBzIGFuZCBkaWZmcyBhbmQgcmVxdWVzdHMgYSBjb25kaXRpb25hbCBtZXJnZS9yZWYgdXBkYXRlIHVzaW5nIGV4cGVjdGVkIG9iamVjdCBJRHMiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgoKICAgIG1hZ3JhdGhlYS5pZGVudGl0eUFjY2VzcyAtPiBtYWdyYXRoZWEubWV0YWRhdGFTdG9yZSAiVXNlcyByZXBsYWNlYWJsZSBjb21tYW5kLXJlcG9zaXRvcnkgYW5kIGF1dGhvcml6YXRpb24tcXVlcnkgYWRhcHRlcnMgYmVoaW5kIGJlaGF2aW9yLWZvY3VzZWQgcG9ydHM7IHNoYXJlZC1zdG9yZSB1cGRhdGVzIGFyZSBpbW1lZGlhdGVseSB2aXNpYmxlIHRvIHF1ZXJpZXMiICJTeW5jaHJvbm91cyBYZXJpYWwgSkRCQyBvbiBkZWRpY2F0ZWQgYm91bmRlZCBkYXRhYmFzZSBzY2hlZHVsZXIgKHByZWZlcnJlZC9wbGFubmVkOyBjb21wYXRpYmlsaXR5IHRvIHZlcmlmeSkiCiAgICBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZyAtPiBtYWdyYXRoZWEubWV0YWRhdGFTdG9yZSAiVXNlcyByZXBsYWNlYWJsZSBjYXRhbG9nIGNvbW1hbmQgYW5kIHB1cnBvc2Utc3BlY2lmaWMgcXVlcnkgYWRhcHRlcnMgYmVoaW5kIGJlaGF2aW9yLWZvY3VzZWQgcG9ydHM7IHNoYXJlZC1zdG9yZSB1cGRhdGVzIGFyZSBpbW1lZGlhdGVseSB2aXNpYmxlIHRvIHF1ZXJpZXMiICJTeW5jaHJvbm91cyBYZXJpYWwgSkRCQyBvbiBkZWRpY2F0ZWQgYm91bmRlZCBkYXRhYmFzZSBzY2hlZHVsZXIgKHByZWZlcnJlZC9wbGFubmVkOyBjb21wYXRpYmlsaXR5IHRvIHZlcmlmeSkiCiAgICBtYWdyYXRoZWEuY29kZVJldmlldyAtPiBtYWdyYXRoZWEubWV0YWRhdGFTdG9yZSAiVXNlcyByZXBsYWNlYWJsZSBwdWxsLXJlcXVlc3QgY29tbWFuZCBhbmQgcHVycG9zZS1zcGVjaWZpYyBxdWVyeSBhZGFwdGVycyBiZWhpbmQgYmVoYXZpb3ItZm9jdXNlZCBwb3J0czsgc2hhcmVkLXN0b3JlIHVwZGF0ZXMgYXJlIGltbWVkaWF0ZWx5IHZpc2libGUgdG8gcXVlcmllcyIgIlN5bmNocm9ub3VzIFhlcmlhbCBKREJDIG9uIGRlZGljYXRlZCBib3VuZGVkIGRhdGFiYXNlIHNjaGVkdWxlciAocHJlZmVycmVkL3BsYW5uZWQ7IGNvbXBhdGliaWxpdHkgdG8gdmVyaWZ5KSIKICAgIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5IC0+IG1hZ3JhdGhlYS5iYXJlUmVwb3NpdG9yeVN0b3JlICJQcm92aXNpb25zIGFuZCBhY2Nlc3NlcyBiYXJlIHJlcG9zaXRvcmllcywgb2JqZWN0cywgcGFja3MsIGFuZCByZWZzIHVzaW5nIGJvdW5kZWQgYmxvY2tpbmcgZXhlY3V0aW9uIiAiSkdpdC9maWxlc3lzdGVtIGFjY2VzcyIKCiAgICBkZXBsb3ltZW50RW52aXJvbm1lbnQgIlByb2R1Y3Rpb24gLSBQbGFubmVkIFNpbmdsZSBOb2RlIiB7CiAgICAgIGRlcGxveW1lbnROb2RlICJTaW5nbGUgQXBwbGljYXRpb24gSG9zdCIgIlBMQU5ORUQgTVZQOiBvbmUgb3BlcmF0b3ItbWFuYWdlZCBub2RlLiBIaWdoIGF2YWlsYWJpbGl0eSwgZ2VvLXJlcGxpY2F0aW9uLCBhbmQgZXh0ZXJuYWxpemVkIGJvdW5kZWQgY29udGV4dHMgYXJlIGRlZmVycmVkLiIgIlNlcnZlciBvcGVyYXRpbmcgc3lzdGVtIFRCRCIgIlBsYW5uZWQiIHsKICAgICAgICBkZXBsb3ltZW50Tm9kZSAiTWFncmF0aGVhIEdpdCBBcHBsaWNhdGlvbiBQcm9jZXNzIiAiUExBTk5FRDogb25lIGV4ZWN1dGFibGUgU3ByaW5nIEJvb3QgcHJvY2VzcyBjby1kZXBsb3lzIHRoZSBzaXggaW50ZW50aW9uYWxseSBleHRyYWN0YWJsZSBjb250ZXh0cyBmb3IgdGhlIE1WUC4gQ28tZGVwbG95bWVudCBpcyBhbiBvcHRpbWl6YXRpb24sIG5vdCBhIG1lcmdlciBvZiBjb250ZXh0IG93bmVyc2hpcC4gU3luY2hyb25vdXMgbWV0YWRhdGEgSkRCQyB1bml0cyBhcmUgb2ZmbG9hZGVkIGZyb20gcmVhY3RpdmUgZXZlbnQgbG9vcHMgdG8gYSBkYXRhYmFzZS1zcGVjaWZpYyBib3VuZGVkIHNjaGVkdWxlciwgaXNvbGF0ZWQgZnJvbSBKR2l0IGJsb2NraW5nIHdvcmsuIiAiSmF2YSAyMSBKVk0sIFNwcmluZyBCb290IDQ7IGRlZGljYXRlZCBib3VuZGVkIGRhdGFiYXNlIHNjaGVkdWxlciBwbGFubmVkIiAiUGxhbm5lZCIgewogICAgICAgICAgY29udGFpbmVySW5zdGFuY2UgbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzCiAgICAgICAgICBjb250YWluZXJJbnN0YW5jZSBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZwogICAgICAgICAgY29udGFpbmVySW5zdGFuY2UgbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkKICAgICAgICAgIGNvbnRhaW5lckluc3RhbmNlIG1hZ3JhdGhlYS5zc2hUcmFuc3BvcnQKICAgICAgICAgIGNvbnRhaW5lckluc3RhbmNlIG1hZ3JhdGhlYS5jb2RlUmV2aWV3CiAgICAgICAgICBjb250YWluZXJJbnN0YW5jZSBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZQogICAgICAgIH0KCiAgICAgICAgZGVwbG95bWVudE5vZGUgIkR1cmFibGUgTWV0YWRhdGEgVm9sdW1lIiAiUExBTk5FRDogbG9jYWxseSBhdHRhY2hlZCBkdXJhYmxlIHN0b3JhZ2UgY29udGFpbnMgdGhlIHNpbmdsZSBsaXZlIFNRTGl0ZSBkYXRhYmFzZSB0b2dldGhlciB3aXRoIGl0cyBXQUwgYW5kIHNoYXJlZC1tZW1vcnkgZmlsZXMuIEJhY2t1cCwgcmVzdG9yZSwgY2hlY2twb2ludGluZywgY2FwYWNpdHksIGFuZCBmaWxlc3lzdGVtIGNob2ljZXMgcmVxdWlyZSBvcGVyYXRpb25hbCB2ZXJpZmljYXRpb24uIiAiTG9jYWwgZHVyYWJsZSBmaWxlc3lzdGVtL3ZvbHVtZTsgU1FMaXRlIGRhdGFiYXNlLCBXQUwsIGFuZCBTSE0gZmlsZXMiICJQbGFubmVkIiB7CiAgICAgICAgICBjb250YWluZXJJbnN0YW5jZSBtYWdyYXRoZWEubWV0YWRhdGFTdG9yZQogICAgICAgIH0KCiAgICAgICAgZGVwbG95bWVudE5vZGUgIkR1cmFibGUgUmVwb3NpdG9yeSBWb2x1bWUiICJQTEFOTkVEOiBsb2NhbGx5IGF0dGFjaGVkIGR1cmFibGUgc3RvcmFnZSBkZWRpY2F0ZWQgdG8gYmFyZSByZXBvc2l0b3JpZXMuIEJhY2t1cCwgcmVzdG9yZSwgY2FwYWNpdHksIGFuZCBmaWxlc3lzdGVtIGNob2ljZXMgcmVxdWlyZSBvcGVyYXRpb25hbCBkZWNpc2lvbnMuIiAiRHVyYWJsZSBmaWxlc3lzdGVtL3ZvbHVtZSwgdGVjaG5vbG9neSBUQkQiICJQbGFubmVkIiB7CiAgICAgICAgICBjb250YWluZXJJbnN0YW5jZSBtYWdyYXRoZWEuYmFyZVJlcG9zaXRvcnlTdG9yZQogICAgICAgIH0KICAgICAgfQogICAgfQogIH0KCiAgdmlld3MgewogICAgc3lzdGVtQ29udGV4dCBtYWdyYXRoZWEgIlN5c3RlbUNvbnRleHQiIHsKICAgICAgdGl0bGUgIkMxIFN5c3RlbSBDb250ZXh0OiBNYWdyYXRoZWEgR2l0IgogICAgICBkZXNjcmlwdGlvbiAiUGhhc2UgMSBwbGFubmVkIGNvbnRleHQ6IGNvbGxhYm9yYXRvcnMgYW5kIGFkbWluaXN0cmF0b3JzIHVzZSBhIHNlbGYtaG9zdGVkIEdpdCBjb2xsYWJvcmF0aW9uIHNlcnZlciB0aHJvdWdoIEhUVFBTIGFuZCByZXN0cmljdGVkIEdpdC1vdmVyLVNTSC4gSW50ZXJuYWwgY29udGFpbmVycyBhcmUgaW50ZW50aW9uYWxseSBoaWRkZW4uIgogICAgICBpbmNsdWRlIGNvbGxhYm9yYXRvcgogICAgICBpbmNsdWRlIGFkbWluaXN0cmF0b3IKICAgICAgaW5jbHVkZSBnaXRDbGllbnQKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEKICAgICAgYXV0b0xheW91dCBscgogICAgfQoKICAgIGNvbnRhaW5lciBtYWdyYXRoZWEgIkNvbnRhaW5lcnMiIHsKICAgICAgdGl0bGUgIkMyIENvbnRhaW5lcnM6IFBsYW5uZWQgRXh0cmFjdGFibGUgQ29udGV4dHMgYW5kIERhdGEgU3RvcmVzIgogICAgICBkZXNjcmlwdGlvbiAiVGhlIHNpeCBhcHBsaWNhdGlvbiBjb250YWluZXJzIGFyZSBpbnRlbnRpb25hbGx5IGV4dHJhY3RhYmxlIGJvdW5kZWQgY29udGV4dHMvcnVudGltZSB1bml0cy4gRm9yIHRoZSBzaW5nbGUtbm9kZSBNVlAgdGhleSBhcmUgcGxhbm5lZCB0byBiZSBjby1kZXBsb3llZCBpbiBvbmUgU3ByaW5nIEJvb3QgNC9KYXZhIDIxIHByb2Nlc3Mgd2hpbGUgcmV0YWluaW5nIG93bmVyc2hpcCBib3VuZGFyaWVzLiBDb21tYW5kcyBhbmQgcXVlcmllcyB1c2Ugc2VwYXJhdGUgYmVoYXZpb3ItZm9jdXNlZCBwb3J0cyBhbmQgcmVwbGFjZWFibGUgYWRhcHRlcnMgb3ZlciBvbmUgbG9jYWwgU1FMaXRlIGRhdGFiYXNlIHdpdGggaW1tZWRpYXRlIGNvbnNpc3RlbmN5OyBubyBnZW5lcmljIGJ1cywgbWVzc2FnaW5nLCBldmVudCBzb3VyY2luZywgb3Igc3BsaXQgc3RvcmVzIGFyZSBtb2RlbGVkLiBEdXJhYmxlIGJhcmUtcmVwb3NpdG9yeSBzdG9yYWdlIHNlcGFyYXRlbHkgb3ducyBHaXQgb2JqZWN0cyBhbmQgcmVmcy4gT3B0aW9uYWwgcGVyLXJlcG9zaXRvcnkgR2l0IEZsb3cgZ292ZXJuYW5jZSBpcyBkZWZlcnJlZC9uZWVkcy1yZXZpZXcgYW5kIGRpc2FibGVkIGJ5IGRlZmF1bHQuIgogICAgICBpbmNsdWRlIGNvbGxhYm9yYXRvcgogICAgICBpbmNsdWRlIGFkbWluaXN0cmF0b3IKICAgICAgaW5jbHVkZSBnaXRDbGllbnQKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZwogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5CiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLnNzaFRyYW5zcG9ydAogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5jb2RlUmV2aWV3CiAgICAgIGluY2x1ZGUgbWFncmF0aGVhLndlYkV4cGVyaWVuY2UKICAgICAgaW5jbHVkZSBtYWdyYXRoZWEubWV0YWRhdGFTdG9yZQogICAgICBpbmNsdWRlIG1hZ3JhdGhlYS5iYXJlUmVwb3NpdG9yeVN0b3JlCiAgICAgIGF1dG9MYXlvdXQgbHIKICAgIH0KCiAgICBkeW5hbWljIG1hZ3JhdGhlYSAiU3NoRmV0Y2giIHsKICAgICAgdGl0bGUgIlJ1bnRpbWU6IFNTSCBGZXRjaCAvIENsb25lIgogICAgICBkZXNjcmlwdGlvbiAiUExBTk5FRCBoYXBweSBwYXRoLiBTU0ggVHJhbnNwb3J0IHZhbGlkYXRlcyB0aGUgZml4ZWQgdXNlcm5hbWUgYW5kIHN0cmljdCB1cGxvYWQtcGFjayBjb21tYW5kIHdpdGhvdXQgYSBzaGVsbDsga2V5IGlkZW50aXR5LCBjYW5vbmljYWwgcmVwb3NpdG9yeSByZXNvbHV0aW9uLCBhbmQgcmVhZCBhdXRob3JpemF0aW9uIHByZWNlZGUgcmVmIGFkdmVydGlzZW1lbnQgb3Igb2JqZWN0IHRyYW5zZmVyLiIKICAgICAgY29sbGFib3JhdG9yIC0+IGdpdENsaWVudCAiMS4gUnVuIGNsb25lIG9yIGZldGNoIgogICAgICBnaXRDbGllbnQgLT4gbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAiMi4gQ29ubmVjdCBhcyAnZ2l0JyBhbmQgcmVxdWVzdCBnaXQtdXBsb2FkLXBhY2sgZm9yIGEgcmVwb3NpdG9yeSBwYXRoIiAiR2l0IHNtYXJ0IHByb3RvY29sIG92ZXIgU1NIIgogICAgICBtYWdyYXRoZWEuc3NoVHJhbnNwb3J0IC0+IG1hZ3JhdGhlYS5pZGVudGl0eUFjY2VzcyAiMy4gQXV0aGVudGljYXRlIHRoZSBwdWJsaWMga2V5IGFuZCBtYXAgaXQgdG8gYSBwcmluY2lwYWwiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgICBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgLT4gbWFncmF0aGVhLm1ldGFkYXRhU3RvcmUgIjQuIFJlYWQgYWN0aXZlIGtleSBhbmQgcHJpbmNpcGFsIGRhdGEgdGhyb3VnaCBhIHB1cnBvc2Utc3BlY2lmaWMgcXVlcnkgcG9ydCIgIlN5bmNocm9ub3VzIFhlcmlhbCBKREJDIG9uIGRlZGljYXRlZCBib3VuZGVkIGRhdGFiYXNlIHNjaGVkdWxlciAocHJlZmVycmVkL3BsYW5uZWQ7IGNvbXBhdGliaWxpdHkgdG8gdmVyaWZ5KSIKICAgICAgbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAtPiBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZyAiNS4gUGFyc2UgdGhlIGFsbG93bGlzdGVkIGNvbW1hbmQgYW5kIHJlc29sdmUgYSBjYW5vbmljYWwgcGF0aCB0byByZXBvc2l0b3J5IGlkZW50aXR5IiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgLT4gbWFncmF0aGVhLm1ldGFkYXRhU3RvcmUgIjYuIFJlYWQgY2Fub25pY2FsIG5hbWVzcGFjZSBhbmQgcmVwb3NpdG9yeSBjYXRhbG9nIGRhdGEgdGhyb3VnaCBhIHB1cnBvc2Utc3BlY2lmaWMgcXVlcnkgcG9ydCIgIlN5bmNocm9ub3VzIFhlcmlhbCBKREJDIG9uIGRlZGljYXRlZCBib3VuZGVkIGRhdGFiYXNlIHNjaGVkdWxlciAocHJlZmVycmVkL3BsYW5uZWQ7IGNvbXBhdGliaWxpdHkgdG8gdmVyaWZ5KSIKICAgICAgbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIjcuIEF1dGhvcml6ZSByZXBvc2l0b3J5IGRpc2NvdmVyeS9yZWFkIGZvciB0aGUgY3VycmVudCBwcmluY2lwYWwiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgICBtYWdyYXRoZWEuc3NoVHJhbnNwb3J0IC0+IG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5ICI4LiBTdGFydCB0aGUgYXV0aG9yaXplZCB1cGxvYWQtcGFjayBzZXNzaW9uIG9uIGJvdW5kZWQgYmxvY2tpbmcgcmVzb3VyY2VzIiAiR2l0IHNlcnZpY2UgYXBwbGljYXRpb24gcG9ydCBhbmQgYnl0ZSBzdHJlYW1zIgogICAgICBtYWdyYXRoZWEuZ2l0UmVwb3NpdG9yeSAtPiBtYWdyYXRoZWEuYmFyZVJlcG9zaXRvcnlTdG9yZSAiOS4gUmVhZCByZWZzLCBvYmplY3RzLCBhbmQgcGFja3MgZnJvbSB0aGUgYmFyZSByZXBvc2l0b3J5IiAiSkdpdC9maWxlc3lzdGVtIGFjY2VzcyIKICAgICAgYXV0b0xheW91dCBscgogICAgfQoKICAgIGR5bmFtaWMgbWFncmF0aGVhICJTc2hQdXNoIiB7CiAgICAgIHRpdGxlICJSdW50aW1lOiBTU0ggUHVzaCIKICAgICAgZGVzY3JpcHRpb24gIlBMQU5ORUQgcmVwcmVzZW50YXRpdmUgYWNjZXB0ZWQgcGF0aC4gU1NIIFRyYW5zcG9ydCB2YWxpZGF0ZXMgdGhlIGZpeGVkIHVzZXJuYW1lIGFuZCBzdHJpY3QgcmVjZWl2ZS1wYWNrIGNvbW1hbmQgd2l0aG91dCBhIHNoZWxsLiBTdGFydGluZyByZWNlaXZlLXBhY2sgZG9lcyBub3QgYXV0aG9yaXplIGEgcmVmIGNoYW5nZTogY3VycmVudCBwZXJtaXNzaW9uIGFuZCBwcm90ZWN0ZWQtcmVmIHBvbGljeSBhcmUgcmV2YWxpZGF0ZWQgZm9yIGVhY2ggcHJvcG9zZWQgdXBkYXRlIGF0IGV4ZWN1dGlvbiB0aW1lLCBleHBlY3RlZC1vbGQtSUQgYW5kIGZvcmNlL2RlbGV0ZSBjb25zdHJhaW50cyBnYXRlIHJlZiBhY2NlcHRhbmNlLCBhbmQgdGhlIGRlY2lzaW9uIGFuZCBvdXRjb21lIGFyZSBhdWRpdGVkLiBBIGZ1dHVyZSBwb2xpY3kgc2VhbSBtYXkgZW5mb3JjZSBvcHRpb25hbCBwZXItcmVwb3NpdG9yeSBHaXQgRmxvdyBydWxlcywgYnV0IHRoYXQgbW9kZSBpcyBkZWZlcnJlZC9uZWVkcy1yZXZpZXcsIGRpc2FibGVkIGJ5IGRlZmF1bHQsIGFuZCBubyBHaXQgRmxvdyBjb21wb25lbnQgaXMgaW1wbGVtZW50ZWQgb3IgbW9kZWxlZC4iCiAgICAgIGNvbGxhYm9yYXRvciAtPiBnaXRDbGllbnQgIjEuIFJ1biBwdXNoIgogICAgICBnaXRDbGllbnQgLT4gbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAiMi4gQ29ubmVjdCBhcyAnZ2l0JyBhbmQgcmVxdWVzdCBnaXQtcmVjZWl2ZS1wYWNrIGZvciBhIHJlcG9zaXRvcnkgcGF0aCIgIkdpdCBzbWFydCBwcm90b2NvbCBvdmVyIFNTSCIKICAgICAgbWFncmF0aGVhLnNzaFRyYW5zcG9ydCAtPiBtYWdyYXRoZWEuaWRlbnRpdHlBY2Nlc3MgIjMuIEF1dGhlbnRpY2F0ZSB0aGUgcHVibGljIGtleSBhbmQgbWFwIGl0IHRvIGEgcHJpbmNpcGFsIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzIC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICI0LiBSZWFkIGFjdGl2ZSBrZXkgYW5kIHByaW5jaXBhbCBkYXRhIHRocm91Z2ggYSBwdXJwb3NlLXNwZWNpZmljIHF1ZXJ5IHBvcnQiICJTeW5jaHJvbm91cyBYZXJpYWwgSkRCQyBvbiBkZWRpY2F0ZWQgYm91bmRlZCBkYXRhYmFzZSBzY2hlZHVsZXIgKHByZWZlcnJlZC9wbGFubmVkOyBjb21wYXRpYmlsaXR5IHRvIHZlcmlmeSkiCiAgICAgIG1hZ3JhdGhlYS5zc2hUcmFuc3BvcnQgLT4gbWFncmF0aGVhLm5hbWVzcGFjZUNhdGFsb2cgIjUuIFBhcnNlIHRoZSBhbGxvd2xpc3RlZCBjb21tYW5kIGFuZCByZXNvbHZlIGEgY2Fub25pY2FsIHBhdGggdG8gcmVwb3NpdG9yeSBpZGVudGl0eSIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS5uYW1lc3BhY2VDYXRhbG9nIC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICI2LiBSZWFkIGNhbm9uaWNhbCBuYW1lc3BhY2UgYW5kIHJlcG9zaXRvcnkgY2F0YWxvZyBkYXRhIHRocm91Z2ggYSBwdXJwb3NlLXNwZWNpZmljIHF1ZXJ5IHBvcnQiICJTeW5jaHJvbm91cyBYZXJpYWwgSkRCQyBvbiBkZWRpY2F0ZWQgYm91bmRlZCBkYXRhYmFzZSBzY2hlZHVsZXIgKHByZWZlcnJlZC9wbGFubmVkOyBjb21wYXRpYmlsaXR5IHRvIHZlcmlmeSkiCiAgICAgIG1hZ3JhdGhlYS5zc2hUcmFuc3BvcnQgLT4gbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzICI3LiBBdXRob3JpemUgc3RhcnRpbmcgcmVjZWl2ZS1wYWNrIGZvciB0aGUgY3VycmVudCBwcmluY2lwYWwgYW5kIHJlcG9zaXRvcnkiICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgICBtYWdyYXRoZWEuc3NoVHJhbnNwb3J0IC0+IG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5ICI4LiBTdGFydCByZWNlaXZlLXBhY2sgcHJvY2Vzc2luZyBvbiBib3VuZGVkIGJsb2NraW5nIHJlc291cmNlczsgcmVmIHVwZGF0ZXMgcmVtYWluIHVuYXV0aG9yaXplZCIgIkdpdCBzZXJ2aWNlIGFwcGxpY2F0aW9uIHBvcnQgYW5kIGJ5dGUgc3RyZWFtcyIKICAgICAgbWFncmF0aGVhLmdpdFJlcG9zaXRvcnkgLT4gbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzICI5LiBSZWF1dGhvcml6ZSBjdXJyZW50IHBlcm1pc3Npb24gZm9yIGVhY2ggcHJvcG9zZWQgcmVmIG11dGF0aW9uIiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzIC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICIxMC4gUmVhZCBjdXJyZW50IGdyYW50cyBhbmQgYXV0aG9yaXphdGlvbiBpbnB1dHMgdGhyb3VnaCBwdXJwb3NlLXNwZWNpZmljIHF1ZXJ5IHBvcnRzIiAiU3luY2hyb25vdXMgWGVyaWFsIEpEQkMgb24gZGVkaWNhdGVkIGJvdW5kZWQgZGF0YWJhc2Ugc2NoZWR1bGVyIChwcmVmZXJyZWQvcGxhbm5lZDsgY29tcGF0aWJpbGl0eSB0byB2ZXJpZnkpIgogICAgICBtYWdyYXRoZWEuZ2l0UmVwb3NpdG9yeSAtPiBtYWdyYXRoZWEuYmFyZVJlcG9zaXRvcnlTdG9yZSAiMTEuIFZhbGlkYXRlIG9iamVjdHMsIGV4cGVjdGVkIG9sZCBJRHMsIGZvcmNlL2RlbGV0ZSBjb25zdHJhaW50cywgYW5kIGR1cmFibHkgYXBwbHkgb25seSBhY2NlcHRlZCByZWYgdXBkYXRlcyIgIkpHaXQvZmlsZXN5c3RlbSBhY2Nlc3MiCiAgICAgIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5IC0+IG1hZ3JhdGhlYS5pZGVudGl0eUFjY2VzcyAiMTIuIFJlcG9ydCB0aGUgcmVmLXBvbGljeSBkZWNpc2lvbiBhbmQgdXBkYXRlIG91dGNvbWUgZm9yIGF1ZGl0IiAiSW4tcHJvY2VzcyBhcHBsaWNhdGlvbiBwb3J0IGluaXRpYWxseSIKICAgICAgbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzIC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICIxMy4gUmVjb3JkIGltbXV0YWJsZSBwdXNoIGF1dGhvcml6YXRpb24gYW5kIHJlZiBvdXRjb21lIGF1ZGl0IGRhdGEgdGhyb3VnaCBhIGNvbW1hbmQgcmVwb3NpdG9yeSBwb3J0IiAiU3luY2hyb25vdXMgWGVyaWFsIEpEQkMgb24gZGVkaWNhdGVkIGJvdW5kZWQgZGF0YWJhc2Ugc2NoZWR1bGVyIChwcmVmZXJyZWQvcGxhbm5lZDsgY29tcGF0aWJpbGl0eSB0byB2ZXJpZnkpIgogICAgICBhdXRvTGF5b3V0IGxyCiAgICB9CgogICAgZHluYW1pYyBtYWdyYXRoZWEgIlB1bGxSZXF1ZXN0TWVyZ2UiIHsKICAgICAgdGl0bGUgIlJ1bnRpbWU6IFB1bGwgUmVxdWVzdCBNZXJnZSIKICAgICAgZGVzY3JpcHRpb24gIlBMQU5ORUQgaGFwcHkgcGF0aCBmb3IgYSBzYWZlIG1lcmdlIHN0cmF0ZWd5LiBDb2RlIFJldmlldyByZWxvYWRzIHRoZSBwdWxsIHJlcXVlc3QgYW5kIG9ic2VydmVkIHRpcHMsIHJlYXV0aG9yaXplcywgcmVzb2x2ZXMgc3RhYmxlIHJlcG9zaXRvcnkgaWRlbnRpdGllcywgYW5kIGFza3MgR2l0IFJlcG9zaXRvcnkgU2VydmljZSBmb3IgYSBjb25kaXRpb25hbCB1cGRhdGUgdXNpbmcgZXhwZWN0ZWQgb2JqZWN0IElEcy4gU1FMaXRlIG1ldGFkYXRhIGFuZCBHaXQgc3RvcmFnZSBjYW5ub3QgcGFydGljaXBhdGUgaW4gb25lIGF0b21pYyB0cmFuc2FjdGlvbjsgZmFpbHVyZSByZWNvdmVyeS9yZWNvbmNpbGlhdGlvbiBkZXRhaWxzIHJlbWFpbiB0byBiZSBkZXNpZ25lZC4iCiAgICAgIGNvbGxhYm9yYXRvciAtPiBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZSAiMS4gUmVxdWVzdCBtZXJnZSBmcm9tIHRoZSBwdWxsIHJlcXVlc3QgcGFnZSIgIkhUVFBTIgogICAgICBtYWdyYXRoZWEud2ViRXhwZXJpZW5jZSAtPiBtYWdyYXRoZWEuY29kZVJldmlldyAiMi4gSW52b2tlIHRoZSBtZXJnZSBwdWxsIHJlcXVlc3QgdXNlIGNhc2UgZm9yIHRoZSBhdXRoZW50aWNhdGVkIHByaW5jaXBhbCIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS5jb2RlUmV2aWV3IC0+IG1hZ3JhdGhlYS5tZXRhZGF0YVN0b3JlICIzLiBSZWxvYWQgbGlmZWN5Y2xlIHN0YXRlLCBwb2xpY3kgc3RhdGUsIGFuZCBvYnNlcnZlZCBzb3VyY2UvdGFyZ2V0IHRpcHMgdGhyb3VnaCBhIHB1cnBvc2Utc3BlY2lmaWMgcXVlcnkgcG9ydCIgIlN5bmNocm9ub3VzIFhlcmlhbCBKREJDIG9uIGRlZGljYXRlZCBib3VuZGVkIGRhdGFiYXNlIHNjaGVkdWxlciAocHJlZmVycmVkL3BsYW5uZWQ7IGNvbXBhdGliaWxpdHkgdG8gdmVyaWZ5KSIKICAgICAgbWFncmF0aGVhLmNvZGVSZXZpZXcgLT4gbWFncmF0aGVhLmlkZW50aXR5QWNjZXNzICI0LiBSZWF1dGhvcml6ZSBwdWxsIHJlcXVlc3QgbWVyZ2UgYW5kIHRhcmdldC1yZWYgbXV0YXRpb24iICJJbi1wcm9jZXNzIGFwcGxpY2F0aW9uIHBvcnQgaW5pdGlhbGx5IgogICAgICBtYWdyYXRoZWEuY29kZVJldmlldyAtPiBtYWdyYXRoZWEubmFtZXNwYWNlQ2F0YWxvZyAiNS4gUmVzb2x2ZSBzdGFibGUgc291cmNlIGFuZCB0YXJnZXQgcmVwb3NpdG9yeSBpZGVudGl0aWVzIGFuZCBjdXJyZW50IGxpZmVjeWNsZSBzdGF0ZSIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS5jb2RlUmV2aWV3IC0+IG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5ICI2LiBSZS1yZWFkIHRpcHMsIGV2YWx1YXRlIG1lcmdlYWJpbGl0eSwgYW5kIHJlcXVlc3QgY29uZGl0aW9uYWwgbWVyZ2UvcmVmIHVwZGF0ZSIgIkluLXByb2Nlc3MgYXBwbGljYXRpb24gcG9ydCBpbml0aWFsbHkiCiAgICAgIG1hZ3JhdGhlYS5naXRSZXBvc2l0b3J5IC0+IG1hZ3JhdGhlYS5iYXJlUmVwb3NpdG9yeVN0b3JlICI3LiBSZWFkIG9iamVjdHMgYW5kIGF0b21pY2FsbHkgdXBkYXRlIHRoZSB0YXJnZXQgcmVmIG9ubHkgaWYgZXhwZWN0ZWQgSURzIHN0aWxsIG1hdGNoIiAiSkdpdC9maWxlc3lzdGVtIGFjY2VzcyIKICAgICAgbWFncmF0aGVhLmNvZGVSZXZpZXcgLT4gbWFncmF0aGVhLm1ldGFkYXRhU3RvcmUgIjguIFJlY29yZCBtZXJnZWQgbGlmZWN5Y2xlIHN0YXRlIGFuZCBpbW11dGFibGUgbWVyZ2UgYXVkaXQgZGF0YSB0aHJvdWdoIGEgY29tbWFuZCByZXBvc2l0b3J5IHBvcnQiICJTeW5jaHJvbm91cyBYZXJpYWwgSkRCQyBvbiBkZWRpY2F0ZWQgYm91bmRlZCBkYXRhYmFzZSBzY2hlZHVsZXIgKHByZWZlcnJlZC9wbGFubmVkOyBjb21wYXRpYmlsaXR5IHRvIHZlcmlmeSkiCiAgICAgIGF1dG9MYXlvdXQgbHIKICAgIH0KCiAgICBkZXBsb3ltZW50IG1hZ3JhdGhlYSAiUHJvZHVjdGlvbiAtIFBsYW5uZWQgU2luZ2xlIE5vZGUiICJTaW5nbGVOb2RlRGVwbG95bWVudCIgewogICAgICB0aXRsZSAiRGVwbG95bWVudDogUGxhbm5lZCBTaW5nbGUtTm9kZSBNVlAiCiAgICAgIGRlc2NyaXB0aW9uICJUaGUgc2l4IGV4dHJhY3RhYmxlIGFwcGxpY2F0aW9uIGNvbnRleHRzIGFyZSBjby1kZXBsb3llZCBpbiBvbmUgSmF2YSAyMS9TcHJpbmcgQm9vdCA0IHByb2Nlc3Mgb24gb25lIGhvc3QuIE9uZSBTUUxpdGUgbWV0YWRhdGEgZGF0YWJhc2UgYW5kIGl0cyBXQUwvU0hNIGZpbGVzIHJlc2lkZSBvbiBsb2NhbCBkdXJhYmxlIHN0b3JhZ2U7IHByZWZlcnJlZCBzeW5jaHJvbm91cyBYZXJpYWwgSkRCQyBhY2Nlc3MgcnVucyBiZWhpbmQgYSBkZWRpY2F0ZWQgYm91bmRlZCBkYXRhYmFzZSBzY2hlZHVsZXIsIHBlbmRpbmcgSmF2YSAyMS9TcHJpbmcgQm9vdCA0IGNvbXBhdGliaWxpdHkgdmVyaWZpY2F0aW9uLiBCYXJlIEdpdCByZXBvc2l0b3JpZXMgdXNlIHNlcGFyYXRlIGR1cmFibGUgbG9jYWwgc3RvcmFnZS4gVGhpcyBpcyBhIGRlc2lnbiB0YXJnZXQsIG5vdCBhcy1idWlsdCBpbmZyYXN0cnVjdHVyZS4iCiAgICAgIGluY2x1ZGUgKgogICAgICBhdXRvTGF5b3V0IGxyCiAgICB9CgogICAgc3R5bGVzIHsKICAgICAgZWxlbWVudCAiUGVyc29uIiB7CiAgICAgICAgc2hhcGUgcGVyc29uCiAgICAgICAgYmFja2dyb3VuZCAjMDg0MjdiCiAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICB9CiAgICAgIGVsZW1lbnQgIlNvZnR3YXJlIFN5c3RlbSIgewogICAgICAgIGJhY2tncm91bmQgIzExNjhiZAogICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgfQogICAgICBlbGVtZW50ICJDb250YWluZXIiIHsKICAgICAgICBiYWNrZ3JvdW5kICM0MzhkZDUKICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgIH0KICAgICAgZWxlbWVudCAiRGF0YWJhc2UiIHsKICAgICAgICBzaGFwZSBjeWxpbmRlcgogICAgICAgIGJhY2tncm91bmQgIzJmNmY5ZgogICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgfQogICAgICBlbGVtZW50ICJQbGFubmVkIiB7CiAgICAgICAgYm9yZGVyIGRhc2hlZAogICAgICB9CiAgICAgIGVsZW1lbnQgIkV4dGVybmFsIiB7CiAgICAgICAgYmFja2dyb3VuZCAjOTk5OTk5CiAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICB9CiAgICAgIGVsZW1lbnQgIkRlcGxveW1lbnQgTm9kZSIgewogICAgICAgIGJhY2tncm91bmQgI2U2ZWVmNQogICAgICAgIGNvbG9yICMxZjI5MzMKICAgICAgfQogICAgfQoKICAgIHRoZW1lIGRlZmF1bHQKICB9CgogIGNvbmZpZ3VyYXRpb24gewogICAgc2NvcGUgc29mdHdhcmVzeXN0ZW0KICB9Cn0=",
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.warning" : "0"
+  },
+  "views" : {
+    "configuration" : {
+      "styles" : {
+        "elements" : [ {
+          "background" : "#438dd5",
+          "color" : "#ffffff",
+          "tag" : "Container"
+        }, {
+          "background" : "#2f6f9f",
+          "color" : "#ffffff",
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "background" : "#e6eef5",
+          "color" : "#1f2933",
+          "tag" : "Deployment Node"
+        }, {
+          "background" : "#999999",
+          "color" : "#ffffff",
+          "tag" : "External"
+        }, {
+          "background" : "#08427b",
+          "color" : "#ffffff",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "border" : "Dashed",
+          "tag" : "Planned"
+        }, {
+          "background" : "#1168bd",
+          "color" : "#ffffff",
+          "tag" : "Software System"
+        } ]
+      },
+      "terminology" : { },
+      "themes" : [ "https://static.structurizr.com/themes/default/theme.json" ]
+    },
+    "containerViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "The six application containers are intentionally extractable bounded contexts/runtime units. For the single-node MVP they are planned to be co-deployed in one Spring Boot 4/Java 21 process while retaining ownership boundaries. Commands and queries use separate behavior-focused ports and replaceable adapters over one local SQLite database with immediate consistency; no generic bus, messaging, event sourcing, or split stores are modeled. Durable bare-repository storage separately owns Git objects and refs. Optional per-repository Git Flow governance is deferred/needs-review and disabled by default.",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "Containers",
+      "name" : "Container View: Magrathea Git",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "13"
+      }, {
+        "id" : "15"
+      }, {
+        "id" : "16"
+      }, {
+        "id" : "18"
+      }, {
+        "id" : "20"
+      }, {
+        "id" : "21"
+      }, {
+        "id" : "22"
+      }, {
+        "id" : "23"
+      }, {
+        "id" : "24"
+      }, {
+        "id" : "25"
+      }, {
+        "id" : "26"
+      }, {
+        "id" : "27"
+      }, {
+        "id" : "28"
+      }, {
+        "id" : "29"
+      }, {
+        "id" : "30"
+      }, {
+        "id" : "31"
+      }, {
+        "id" : "32"
+      }, {
+        "id" : "33"
+      }, {
+        "id" : "34"
+      }, {
+        "id" : "35"
+      } ],
+      "softwareSystemId" : "4",
+      "title" : "C2 Containers: Planned Extractable Contexts and Data Stores"
+    } ],
+    "deploymentViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "The six extractable application contexts are co-deployed in one Java 21/Spring Boot 4 process on one host. One SQLite metadata database and its WAL/SHM files reside on local durable storage; preferred synchronous Xerial JDBC access runs behind a dedicated bounded database scheduler, pending Java 21/Spring Boot 4 compatibility verification. Bare Git repositories use separate durable local storage. This is a design target, not as-built infrastructure.",
+      "elements" : [ {
+        "id" : "36",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "37",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "38",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "39",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "40",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "43",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "47",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "51",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "56",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "57",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "61",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "62",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "environment" : "Production - Planned Single Node",
+      "key" : "SingleNodeDeployment",
+      "name" : "Deployment View: Magrathea Git - Production - Planned Single Node",
+      "order" : 6,
+      "relationships" : [ {
+        "id" : "41"
+      }, {
+        "id" : "42"
+      }, {
+        "id" : "44"
+      }, {
+        "id" : "45"
+      }, {
+        "id" : "46"
+      }, {
+        "id" : "48"
+      }, {
+        "id" : "49"
+      }, {
+        "id" : "50"
+      }, {
+        "id" : "52"
+      }, {
+        "id" : "53"
+      }, {
+        "id" : "54"
+      }, {
+        "id" : "55"
+      }, {
+        "id" : "58"
+      }, {
+        "id" : "59"
+      }, {
+        "id" : "60"
+      }, {
+        "id" : "63"
+      } ],
+      "softwareSystemId" : "4",
+      "title" : "Deployment: Planned Single-Node MVP"
+    } ],
+    "dynamicViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "PLANNED happy path. SSH Transport validates the fixed username and strict upload-pack command without a shell; key identity, canonical repository resolution, and read authorization precede ref advertisement or object transfer.",
+      "elementId" : "4",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "SshFetch",
+      "name" : "Dynamic View: Magrathea Git",
+      "order" : 3,
+      "relationships" : [ {
+        "description" : "1. Run clone or fetch",
+        "id" : "15",
+        "order" : "1",
+        "response" : false
+      }, {
+        "description" : "2. Connect as 'git' and request git-upload-pack for a repository path",
+        "id" : "16",
+        "order" : "2",
+        "response" : false
+      }, {
+        "description" : "3. Authenticate the public key and map it to a principal",
+        "id" : "24",
+        "order" : "3",
+        "response" : false
+      }, {
+        "description" : "4. Read active key and principal data through a purpose-specific query port",
+        "id" : "32",
+        "order" : "4",
+        "response" : false
+      }, {
+        "description" : "5. Parse the allowlisted command and resolve a canonical path to repository identity",
+        "id" : "25",
+        "order" : "5",
+        "response" : false
+      }, {
+        "description" : "6. Read canonical namespace and repository catalog data through a purpose-specific query port",
+        "id" : "33",
+        "order" : "6",
+        "response" : false
+      }, {
+        "description" : "7. Authorize repository discovery/read for the current principal",
+        "id" : "24",
+        "order" : "7",
+        "response" : false
+      }, {
+        "description" : "8. Start the authorized upload-pack session on bounded blocking resources",
+        "id" : "26",
+        "order" : "8",
+        "response" : false
+      }, {
+        "description" : "9. Read refs, objects, and packs from the bare repository",
+        "id" : "35",
+        "order" : "9",
+        "response" : false
+      } ],
+      "title" : "Runtime: SSH Fetch / Clone"
+    }, {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "PLANNED representative accepted path. SSH Transport validates the fixed username and strict receive-pack command without a shell. Starting receive-pack does not authorize a ref change: current permission and protected-ref policy are revalidated for each proposed update at execution time, expected-old-ID and force/delete constraints gate ref acceptance, and the decision and outcome are audited. A future policy seam may enforce optional per-repository Git Flow rules, but that mode is deferred/needs-review, disabled by default, and no Git Flow component is implemented or modeled.",
+      "elementId" : "4",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "SshPush",
+      "name" : "Dynamic View: Magrathea Git",
+      "order" : 4,
+      "relationships" : [ {
+        "description" : "1. Run push",
+        "id" : "15",
+        "order" : "1",
+        "response" : false
+      }, {
+        "description" : "2. Connect as 'git' and request git-receive-pack for a repository path",
+        "id" : "16",
+        "order" : "2",
+        "response" : false
+      }, {
+        "description" : "3. Authenticate the public key and map it to a principal",
+        "id" : "24",
+        "order" : "3",
+        "response" : false
+      }, {
+        "description" : "4. Read active key and principal data through a purpose-specific query port",
+        "id" : "32",
+        "order" : "4",
+        "response" : false
+      }, {
+        "description" : "5. Parse the allowlisted command and resolve a canonical path to repository identity",
+        "id" : "25",
+        "order" : "5",
+        "response" : false
+      }, {
+        "description" : "6. Read canonical namespace and repository catalog data through a purpose-specific query port",
+        "id" : "33",
+        "order" : "6",
+        "response" : false
+      }, {
+        "description" : "7. Authorize starting receive-pack for the current principal and repository",
+        "id" : "24",
+        "order" : "7",
+        "response" : false
+      }, {
+        "description" : "8. Start receive-pack processing on bounded blocking resources; ref updates remain unauthorized",
+        "id" : "26",
+        "order" : "8",
+        "response" : false
+      }, {
+        "description" : "9. Reauthorize current permission for each proposed ref mutation",
+        "id" : "27",
+        "order" : "9",
+        "response" : false
+      }, {
+        "description" : "10. Read current grants and authorization inputs through purpose-specific query ports",
+        "id" : "32",
+        "order" : "10",
+        "response" : false
+      }, {
+        "description" : "11. Validate objects, expected old IDs, force/delete constraints, and durably apply only accepted ref updates",
+        "id" : "35",
+        "order" : "11",
+        "response" : false
+      }, {
+        "description" : "12. Report the ref-policy decision and update outcome for audit",
+        "id" : "27",
+        "order" : "12",
+        "response" : false
+      }, {
+        "description" : "13. Record immutable push authorization and ref outcome audit data through a command repository port",
+        "id" : "32",
+        "order" : "13",
+        "response" : false
+      } ],
+      "title" : "Runtime: SSH Push"
+    }, {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "PLANNED happy path for a safe merge strategy. Code Review reloads the pull request and observed tips, reauthorizes, resolves stable repository identities, and asks Git Repository Service for a conditional update using expected object IDs. SQLite metadata and Git storage cannot participate in one atomic transaction; failure recovery/reconciliation details remain to be designed.",
+      "elementId" : "4",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "PullRequestMerge",
+      "name" : "Dynamic View: Magrathea Git",
+      "order" : 5,
+      "relationships" : [ {
+        "description" : "1. Request merge from the pull request page",
+        "id" : "13",
+        "order" : "1",
+        "response" : false
+      }, {
+        "description" : "2. Invoke the merge pull request use case for the authenticated principal",
+        "id" : "23",
+        "order" : "2",
+        "response" : false
+      }, {
+        "description" : "3. Reload lifecycle state, policy state, and observed source/target tips through a purpose-specific query port",
+        "id" : "34",
+        "order" : "3",
+        "response" : false
+      }, {
+        "description" : "4. Reauthorize pull request merge and target-ref mutation",
+        "id" : "29",
+        "order" : "4",
+        "response" : false
+      }, {
+        "description" : "5. Resolve stable source and target repository identities and current lifecycle state",
+        "id" : "30",
+        "order" : "5",
+        "response" : false
+      }, {
+        "description" : "6. Re-read tips, evaluate mergeability, and request conditional merge/ref update",
+        "id" : "31",
+        "order" : "6",
+        "response" : false
+      }, {
+        "description" : "7. Read objects and atomically update the target ref only if expected IDs still match",
+        "id" : "35",
+        "order" : "7",
+        "response" : false
+      }, {
+        "description" : "8. Record merged lifecycle state and immutable merge audit data through a command repository port",
+        "id" : "34",
+        "order" : "8",
+        "response" : false
+      } ],
+      "title" : "Runtime: Pull Request Merge"
+    } ],
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Phase 1 planned context: collaborators and administrators use a self-hosted Git collaboration server through HTTPS and restricted Git-over-SSH. Internal containers are intentionally hidden.",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "SystemContext",
+      "name" : "System Context View: Magrathea Git",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "14"
+      }, {
+        "id" : "15"
+      }, {
+        "id" : "17"
+      }, {
+        "id" : "19"
+      } ],
+      "softwareSystemId" : "4",
+      "title" : "C1 System Context: Magrathea Git"
+    } ]
+  }
+}

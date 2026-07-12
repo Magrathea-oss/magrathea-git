@@ -1,0 +1,43 @@
+= 5. Building Block View
+:toc:
+
+Status: *planned*. The repository contains no application design or code; therefore no C3 component or C4 code views are justified yet.
+
+== Level 1: Magrathea Git
+
+Magrathea Git contains six intentionally extractable bounded contexts/runtime units plus two stores. Their planned MVP co-deployment does not merge their ownership boundaries.
+
+[plantuml,magrathea-containers,svg]
+----
+include::../c4/export/plantuml-structurizr/structurizr-Containers.puml[]
+----
+
+== Level 2: Containers and Responsibilities
+
+[cols="2,4,3",options="header"]
+|===
+|Building block |Responsibility and owned truth |Boundary rules
+|Identity and Access |Principals, SSH public keys, memberships, grants, roles, authorization decisions. |The username `git` is not identity. Default deny; reauthorize mutations.
+|Namespace Catalog |Group adjacency tree, stable group/repository IDs, canonical routes, visibility, and lifecycle metadata. |Does not own Git objects; never authorizes from raw filesystem paths.
+|Git Repository Service |Bare-repository provisioning; upload-pack/receive-pack; refs, commits, trees, blobs, diffs, and conditional merge/ref operations. |JGit/filesystem authority for objects and refs; synchronous work uses bounded execution resources.
+|SSH Transport |SSH handshake/key integration and strict Git exec dispatch. |No shell; delegates identity, resolution, authorization, and Git execution.
+|Code Review |Pull-request identity/lifecycle, conversation/review state, observed tips, mergeability, and merge audit/orchestration. |References Git commits but never becomes ref authority.
+|Web Experience |Reactive web presentation/BFF for browsing, administration, nested groups, and pull requests. |Delegates policy and use cases; must not encode authorization in views.
+|SQLite Metadata Store |One local durable database for identity/access, catalogue, pull-request, governance-configuration, and audit metadata. Command and query adapters may share tables while implementing distinct behavior-focused ports. |Immediate consistency in Phase 1; not authoritative for Git objects/refs. WAL still permits only one writer. No event store, broker, or separate read store.
+|Durable Bare-Repository Storage |Bare Git objects, packs, and refs. |Not a source of principal, catalogue, or authorization identity.
+|===
+
+== Context Relationships
+
+* Web Experience calls Identity and Access, Namespace Catalog, Git Repository Service query ports, and Code Review.
+* SSH Transport authenticates through Identity and Access, resolves through Namespace Catalog, and dispatches authorized streams to Git Repository Service.
+* Code Review reauthorizes, resolves stable repository identity, then asks Git Repository Service for tip/diff and conditional merge operations.
+* Commands and queries enter separate handlers and behavior-focused ports, initially backed by one SQLite database with immediate consistency; this logical separation does not create extra C2 containers.
+* Namespace Catalog requests idempotent repository lifecycle operations; database and filesystem changes are never presented as one atomic transaction.
+* A future repository-governance policy seam may be consulted for every affected receive-pack ref, but Git Flow mode is disabled/deferred and no Git Flow component exists.
+
+== Lower-Level Views
+
+C3 component diagrams are *blocked* until application ports/components or code exist. C4 code diagrams are omitted. Adding package/module boxes now would invent structure and confuse build packaging with C4 containers.
+
+The authoritative model is xref:../c4/workspace.dsl[docs/c4/workspace.dsl].

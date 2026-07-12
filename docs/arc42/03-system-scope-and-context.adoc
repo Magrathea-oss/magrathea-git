@@ -1,0 +1,51 @@
+= 3. System Scope and Context
+:toc:
+
+Status: *planned / needs-review*. No implementation exists.
+
+== Business Context
+
+Magrathea Git is the system under design. A collaborator uses its HTTPS web experience directly and uses an external Git client for SSH Git operations. An administrator uses the web experience for identity, key, membership, group, and repository administration.
+
+[plantuml,magrathea-system-context,svg]
+----
+include::../c4/export/plantuml-structurizr/structurizr-SystemContext.puml[]
+----
+
+The xref:appendix-requirements.adoc[executable requirements appendix] contains the current use-case catalogue and maps 34 `@not-implemented` requirement scenarios to their Gherkin sources; this chapter intentionally does not duplicate it.
+
+== Technical Context
+
+[cols="1,1,2,2",options="header"]
+|===
+|External party/system |Interface |Inbound data |Outbound data
+|Collaborator or administrator browser |HTTPS, exact API/UI design TBD |Web authentication/session data, administration and collaboration commands |HTML/assets or API representations, repository and PR views
+|Git client |SSH followed by Git smart protocol |Fixed username `git`, public-key proof, strict exec request, pkt-lines and pack data |Host-key proof, authentication result, advertised refs/capabilities, pack/status streams
+|===
+
+A Git client is outside the system. The one local SQLite metadata database and bare-repository storage are modeled as internal data containers because the planned application owns how they are used. Command and query responsibilities are separate application concerns but initially share that database with immediate consistency; no broker or external projection store is in scope. Identity providers, mail, CI, object storage, search, and notification systems are outside current MVP scope and are not assumed to exist.
+
+== System Boundary
+
+Inside the planned system boundary:
+
+* web/API presentation and session integration;
+* principal, SSH-key, membership, role, and authorization policies;
+* group hierarchy, canonical repository routing, and repository catalogue;
+* restricted SSH endpoint and Git command dispatch;
+* bare-repository provisioning and Git object/ref operations;
+* pull-request lifecycle, discussion, diff/merge orchestration, and audit;
+* metadata persistence and repository-storage coordination.
+
+Outside the boundary or deferred:
+
+* developer Git clients and browsers;
+* general shell hosting and arbitrary SSH services;
+* Git smart HTTP, LFS, CI runners, packages/releases, wikis, notifications, search, mirroring, geo-replication, and high availability;
+* external identity provider behavior until a web authentication decision exists.
+
+== Open Interfaces
+
+HTTPS API shape, web authentication, SSH library and port, host-key custody, Git protocol capability/version policy, public clone URL shape, and operator interfaces are *needs-review*. See xref:../adr/0006-embed-java-ssh-endpoint.md[ADR-0006].
+
+The authoritative model source is xref:../c4/workspace.dsl[docs/c4/workspace.dsl].

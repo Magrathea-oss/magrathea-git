@@ -1,0 +1,39 @@
+= 12. Glossary
+:toc:
+
+Status: *draft*, sourced from the domain research and user terminology. Ambiguous product terms are marked for clarification.
+
+[cols="2,4,2,2",options="header"]
+|===
+|Term |Definition |Scope |Evidence/status
+|Bare repository |A Git repository without a working tree, containing refs and the object database used for server-side hosting. |Git Repository Service |Domain research
+|Bounded blocking boundary |Adapter boundary that defers synchronous/CPU-heavy work to dedicated bounded execution resources outside reactive event loops. |Cross-cutting |Reactive blocking concept; planned
+|Canonical repository path |Normalized full group path plus repository slug used for routing, resolved to a stable repository identity. |Namespace Catalog |Exact normalization/redirect policy needs review
+|Command |Task-named state-changing intent whose handler owns authorization, invariants, concurrency, and transaction demarcation. |Application/CQRS |Confirmed; ADR-0007
+|CQRS |Separation of command and query responsibilities, handlers, models, and ports. In Phase 1 both sides use one immediately consistent SQLite database; CQRS does not imply event sourcing, messaging, or split stores. |Cross-cutting |Confirmed; ADR-0007
+|Collaborator |A person who browses, clones/fetches/pushes, or collaborates through pull requests. |System context |Draft stakeholder
+|Git Flow governance |A possible future repository-scoped branch-lifecycle policy. It is disabled, deferred, needs review, and not implemented; classic Git Flow rules are reference vocabulary rather than accepted requirements. |Repository governance/Git |ADR-0008
+|Git smart protocol |Git pkt-line/capability/ref/object negotiation and pack/status exchange used by upload-pack and receive-pack. |Git Repository Service/SSH |Domain research
+|Group |A namespace node with zero or one parent and child groups/repositories. |Namespace Catalog |Arbitrary depth confirmed
+|Hosted Repository |Stable product/catalog identity associated with a bare Git repository; its path/slug may change. |Namespace Catalog |Planned model
+|JGit |Java implementation/library for Git repository and transport operations; candidate technology requiring version compatibility verification. |Git Repository Service |Planned
+|Namespace Path |Ordered group slugs forming a canonical route; group identity itself remains stable and path-independent. |Namespace Catalog |Planned
+|Object ID |Algorithm-aware content identifier for a Git object; must not assume only 40-character SHA-1. |Git Repository Service |Domain research
+|Principal |Application identity to which an SSH public key or web session maps. |Identity and Access |Planned model
+|Protected ref |A ref whose create/update/delete/force-push behavior is constrained by current policy. |Identity and Access/Git |MVP default-branch policy needs confirmation
+|Persistence portability |Ability to replace an adapter behind behavior-focused command/query port contracts and semantic contract tests; it does not promise portable SQL or schemas. |Cross-cutting |Confirmed direction
+|Pull request |Application-level proposal to merge the current source-ref tip into a target ref, owning lifecycle and conversation but not Git refs/commits. |Code Review |Required capability
+|Query |Side-effect-free, read-authorized use case returning an immutable projection without becoming an alternate mutation path. |Application/CQRS |Confirmed; ADR-0007
+|Receive-pack |Server-side Git service used for push and proposed ref updates. |SSH/Git Repository Service |Required
+|Ref |Named mutable pointer such as a branch or tag to a Git object ID. |Git Repository Service |Domain research
+|Repository authority |Bare storage is authoritative for Git objects/refs; the metadata store is authoritative for catalogue and collaboration state. |Cross-cutting |Proposed; ADR-0004
+|Role |Coarse authorization assignment inherited through groups and possibly overridden locally. |Identity and Access |Role set and override semantics need clarification
+|SQLite Metadata Store |The initial single local durable database for application metadata. WAL permits reader/writer overlap but the database still has one writer; live database, WAL, and shared-memory files are operated together. |Persistence/deployment |Confirmed; ADR-0004
+|SSH public-key identity |Model where exact SSH username `git` selects transport while proof of an accepted key maps the session to a principal. |Identity and Access/SSH |Planned; ADR-0005
+|Xerial SQLite JDBC |Preferred maintained synchronous SQLite adapter baseline, isolated on a database-specific bounded scheduler and conditional on Java 21/Spring Boot 4 compatibility verification. |Persistence adapter |Planned/verification pending; ADR-0004
+|Subgroup |A group whose parent is another group; nesting depth is not artificially capped by the domain model. |Namespace Catalog |Required capability
+|Upload-pack |Server-side Git service used for clone and fetch. |SSH/Git Repository Service |Required
+|Web Experience/BFF |Presentation boundary composing authorized repository, namespace, and pull-request use cases for the browser. |Web Experience |Frontend technology TBD
+|===
+
+Terms needing product clarification: `internal` repository visibility, `owner`, `maintainer`, `developer`, `reporter`, group membership override, pull-request approval, draft, stale, mergeable, administrator, and “GitHub-like”.

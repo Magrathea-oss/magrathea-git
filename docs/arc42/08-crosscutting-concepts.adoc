@@ -1,0 +1,58 @@
+= 8. Cross-cutting Concepts
+:toc:
+
+Status: *planned / Gherkin-informed*. The initial executable backlog now covers selected security, authorization, concurrency, persistence, UI-identity, and operational concepts, but all 34 requirements remain `@not-implemented` and no implementation evidence exists.
+
+== Identity, Authentication, and Sessions
+
+SSH accepts only exact username `git`; the accepted active public key maps to one principal. Password and `none` authentication are disabled. Key enrollment, duplicate-key policy, revocation timing, expiry, web login/bootstrap, account recovery, and web session management are *needs-review*. Authentication logs and domain authorization/audit records remain distinguishable.
+
+== Authorization
+
+Default deny for namespace, repository, ref, and pull-request actions. Evaluate `(principal, canonical resource ID, action, current policy)`, combining inherited group role, explicit repository grants, visibility, and protected-ref rules. Never infer permission solely from a path or UI visibility. Reauthorize mutations at execution time and avoid disclosing private repository existence or refs before read authorization.
+
+Exact role inheritance, override, visibility, cache invalidation, and administrator semantics need confirmation.
+
+== SSH and Path Security
+
+Strictly parse only upload-pack and receive-pack exec requests; do not invoke a shell. Reject shell, PTY, forwarding, subsystems, environment injection, absolute/traversal paths, unsafe separators, NUL/control characters, normalization ambiguity, and symlink escape. Canonicalize input, resolve to a stable repository ID, then authorize. Host-key algorithms, key custody/rotation, brute-force controls, dependency hardening, and audit require the ADR-0006 spike.
+
+== Reactive and Blocking Boundaries
+
+WebFlux/Reactor orchestrates asynchronous workflows. JGit, filesystem, compression, history/diff traversal, pack processing, synchronous SSH repository callbacks, and JDBC execute through deferred adapters on dedicated bounded schedulers—not Netty/reactive event loops. JDBC uses a database-specific scheduler separate from Git workloads so pack load cannot starve metadata access; scheduler and connection-pool bounds must agree. Bound concurrency and queues separately for upload-pack, receive-pack, diff, merge, and metadata. Apply timeouts, size limits, deterministic resource closure, cancellation policy, per-repository ref-mutation serialization where needed, and scheduler saturation metrics.
+
+== CQRS, Persistence, Transactions, and Consistency
+
+Commands use task-named handlers/models and aggregate- or task-focused persistence ports; queries use side-effect-free handlers, immutable use-case projections, and purpose-specific ports. Mutation invariants and transaction boundaries remain on the command path. Ports specify concurrency, uniqueness, pagination, ordering, null/case/time, authorization, and contention semantics without leaking JDBC, SQL, or ORM types. Real-SQLite adapter contract tests are required. This is behavioral portability, not lowest-common-denominator CRUD or schema portability.
+
+One SQLite database is the initial authority for application metadata; bare repositories are the authority for Git objects/refs. Command and query adapters may share tables and update query models in the command transaction for immediate consistency. Event sourcing, generic command/query buses, messaging, asynchronous commands, separate stores, and eventual consistency are not introduced. A later separately stored projection would require a new decision covering change capture/outbox, idempotency, rebuild/checkpoint, lag observability, and read-your-writes.
+
+Prefer maintained Xerial SQLite JDBC behind the dedicated database scheduler, subject to a pinned-version Java 21/Spring Boot 4 spike. Keep the live database, `-wal`, and `-shm` files on local durable storage; enable WAL, keep reads/writes short, configure a measured busy timeout, retry with capped backoff only for idempotent operations, monitor checkpoint/WAL growth, and never include Git/filesystem/network work in a SQLite transaction. Stable IDs remain independent of slugs and paths. Cross-store workflows use explicit states, idempotency, retries, and reconcilers. Merge/provisioning failure semantics remain to be designed.
+
+== Repository Governance
+
+Baseline protected-ref rules remain separate from optional Git Flow governance. Git Flow is *deferred/needs-review*, disabled by default, and not implemented. A future transport-independent policy seam must evaluate every affected receive-pack ref after stable repository resolution and with execution-time authorization; UI-only enforcement would be bypassable. Branch classification, lifecycle, PR requirements, merge/tag behavior, atomic multi-ref updates, deletion, override, and safe reconfiguration are unresolved and require Gherkin scenarios plus a later accepted decision.
+
+== Git Integrity and Concurrency
+
+Use algorithm-aware object IDs. Push and merge use expected old IDs and connectivity validation; protect the default branch from unauthorized direct updates, force pushes, and deletes. Re-read PR tips at merge time and return stale rather than overwrite concurrent changes. Retain JGit quarantine/connectivity behavior where available and validated.
+
+== Validation and Error Handling
+
+Validate at trust boundaries and represent domain rejection separately from transport failure and resource saturation. Avoid repository-existence or authorization side channels. API/protocol error taxonomy, localization, retryability, and correlation identifiers are open. Untrusted filenames, commit messages, diffs, and Markdown require output encoding/sanitization and control-character handling.
+
+== Audit
+
+Candidate MVP audit events include key enrollment/revocation, authentication outcomes, authorization denial, membership changes, repository lifecycle, accepted/rejected ref updates, protected-ref decisions, and PR merges. Records should identify actor, stable resource, action, outcome, time, correlation/session ID, and relevant old/new object IDs without recording secrets or pack content. Retention and tamper-resistance requirements are unknown.
+
+== Observability and Capacity
+
+Measure HTTP/SSH sessions, authentication/authorization outcomes, Git bytes and durations, each scheduler's queue/saturation/rejection, database pool use, SQLite write wait/latency, busy outcomes, transaction duration, WAL size/checkpoints, repository locks, JGit errors, reconciliation failures, disk/inode use, backup verification, and PR merge outcomes. Limits for pack size, object count, history/diff traversal, concurrent sessions, CPU, memory, disk, and time require load evidence.
+
+== Configuration and Secrets
+
+Keep web-session secrets, SSH host private keys, encryption keys, and any deployment-specific database secrets outside source control. Protect SQLite and repository files through least-privilege filesystem ownership and permissions. Validate startup configuration and fail safely for missing key material. Configuration mechanism, secret store, rotation process, and environment separation are undecided.
+
+== Testing and Documentation
+
+Cucumber owns readable executable capabilities and quality scenarios; javaspec owns focused pure-domain invariants. Direct hand-written JUnit behavior tests are forbidden. Blocking-boundary checks, protocol integration, concurrency/race, traversal/fuzz, resource-limit, and backup/restore tests will be needed. Status labels must distinguish configuration/placeholders from implemented and validated behavior.

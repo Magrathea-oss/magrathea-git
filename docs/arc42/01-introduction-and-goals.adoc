@@ -1,0 +1,70 @@
+= 1. Introduction and Goals
+:toc:
+
+Status: *confirmed direction with unresolved product details*.
+
+The user has confirmed the stated Phase 1 direction and accepted the previously proposed defaults unless contradicted below. The remaining questions are explicit product details, not permission to replace confirmed choices with invented answers.
+
+== Requirements Overview
+
+Magrathea Git is intended to be a self-hosted Git collaboration server built with Java 21 and Spring Boot 4. The requested capabilities are:
+
+* Git clone/fetch and push over SSH, using the fixed transport username `git`;
+* pull-request-based collaboration;
+* GitLab-like groups and subgroups nested to arbitrary depth;
+* reactive patterns;
+* pragmatic CQRS from the start, with separate command and query responsibilities over one immediately consistent SQLite database; and
+* an original web experience resembling GitHub as closely as practical without copying protected branding, assets, source code, or trade dress.
+
+Reactive patterns apply to web/API orchestration and bounded streaming. Synchronous JGit, filesystem, pack-processing, JDBC, and relevant SSH work remain behind dedicated bounded blocking boundaries. CQRS does not imply event sourcing, messaging, generic buses, eventual consistency, or separate stores in Phase 1.
+
+== Business Goals
+
+[cols="1,3,1",options="header"]
+|===
+|ID |Goal |Status
+|BG-1 |Provide one self-hosted place to store Git repositories and collaborate through pull requests. |Confirmed
+|BG-2 |Support familiar Git SSH workflows and familiar repository/code-review navigation. |Confirmed
+|BG-3 |Organize repositories through arbitrarily deep organizational namespaces. |Confirmed
+|BG-4 |Offer a maintainable Java-based platform with explicit capacity and security boundaries. |Confirmed
+|BG-5 |Keep Phase 1 single-node operation simple through local durable SQLite metadata storage while preserving behavior-focused adapter seams for later database choices. |Confirmed
+|===
+
+No commercial model, target organization, migration objective, compliance objective, or success metric has been stated.
+
+== Quality Goals
+
+[cols="1,2,3,1",options="header"]
+|===
+|Priority |Quality |Intent |Status
+|1 |Security |A fixed SSH username must not become identity; key mapping, default-deny authorization, strict command parsing, protected refs, and safe path resolution are fundamental. |Confirmed direction
+|2 |Correctness and integrity |Concurrent push and pull-request merge operations must not lose ref updates; Git and metadata authority must remain explicit. |Confirmed direction
+|3 |Responsiveness under load |Blocking or CPU-heavy Git and blocking JDBC work must not starve reactive event loops or unrelated sessions. |Confirmed direction
+|4 |Usability |Repository browsing, nested groups, and pull-request flows should feel familiar to GitHub users while retaining original branding and implementation. |Confirmed direction
+|5 |Modularity and operability |CQRS responsibilities, capability boundaries, behavior-focused ports, audit, resource limits, reconciliation, and diagnostics should permit safe operation and later adapter replacement or extraction where justified. |Confirmed direction
+|===
+
+Measurable targets remain unresolved. Draft scenarios appear in xref:10-quality-requirements.adoc[Chapter 10].
+
+== Stakeholders
+
+[cols="1,2,2",options="header"]
+|===
+|Stakeholder |Expected interest |Status
+|Collaborator |Clone/fetch/push, browse code, and use pull requests. |Accepted Phase 1 stakeholder role
+|Administrator/operator |Manage identities, SSH keys, memberships, groups, repositories, storage, and service health. |Accepted Phase 1 stakeholder role
+|Product owner/sponsor |Defines business outcomes, scope, and acceptance priorities. |Identity and expectations unknown
+|Security/review authority |Approves authentication, authorization, cryptographic, and audit policies. |Unknown whether this role exists
+|===
+
+== Genuinely Unresolved Product Questions
+
+The architecture does not infer answers to:
+
+. The target users and operating environment (personal/team/enterprise, expected users, repositories, storage, concurrent Git sessions, and availability objectives).
+. The web login/bootstrap mechanism used to create principals and manage SSH keys.
+. Namespace visibility, inherited membership, local override, repository/group slug collision, move, and redirect semantics.
+. MVP pull-request policy: same-repository branches only, merge-commit-only, review requirements, and protected-default-branch behavior.
+. Deployment, backup/restore, retention, audit, privacy, compliance, accessibility, browser, and localization requirements.
+. What “resembles GitHub as closely as practical” means as testable UX acceptance criteria.
+. Whether any repository should later support optional Git Flow governance and, if so, its branch, pull-request, merge, tagging, multi-ref update, override, and receive-pack semantics. Git Flow remains disabled, deferred, and not implemented until these semantics are agreed.

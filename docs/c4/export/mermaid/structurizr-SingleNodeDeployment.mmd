@@ -1,0 +1,60 @@
+graph LR
+  linkStyle default fill:#ffffff
+
+  subgraph diagram ["Deployment: Planned Single-Node MVP"]
+    style diagram fill:#ffffff,stroke:#ffffff
+
+    subgraph 36 ["Single Application Host"]
+      style 36 fill:#ffffff,stroke:#a1a6ab,color:#1f2933
+
+      subgraph 37 ["Magrathea Git Application Process"]
+        style 37 fill:#ffffff,stroke:#a1a6ab,color:#1f2933
+
+        38("<div style='font-weight: bold'>Identity and Access</div><div style='font-size: 70%; margin-top: 0px'>[Container: Java 21 bounded context; Spring Boot 4 integration planned]</div><div style='font-size: 80%; margin-top:10px'>PLANNED EXTRACTABLE BOUNDED<br />CONTEXT: owns principals, SSH<br />public keys, memberships,<br />grants, roles, and current<br />authorization decisions.<br />Separates task-specific<br />command handling from<br />use-case query handling<br />through behavior-focused<br />persistence ports. The fixed<br />SSH username 'git' is<br />transport routing data; the<br />accepted public key<br />identifies the principal.</div>")
+        style 38 fill:#438dd5,stroke:#2e6295,color:#ffffff
+        39("<div style='font-weight: bold'>Namespace Catalog</div><div style='font-size: 70%; margin-top: 0px'>[Container: Java 21 bounded context; Spring Boot 4 integration planned]</div><div style='font-size: 80%; margin-top:10px'>PLANNED EXTRACTABLE BOUNDED<br />CONTEXT: owns the<br />arbitrary-depth group tree,<br />stable group and repository<br />identities, canonical routes,<br />repository catalog metadata,<br />visibility, and lifecycle.<br />Separates task-specific<br />command handling from<br />use-case query handling<br />through behavior-focused<br />persistence ports. It does<br />not own Git objects or refs.</div>")
+        style 39 fill:#438dd5,stroke:#2e6295,color:#ffffff
+        40("<div style='font-weight: bold'>Git Repository Service</div><div style='font-size: 70%; margin-top: 0px'>[Container: Java 21; JGit planned (compatibility/version to verify)]</div><div style='font-size: 80%; margin-top:10px'>PLANNED EXTRACTABLE BOUNDED<br />CONTEXT: owns bare-repository<br />provisioning and Git<br />ref/object operations,<br />including upload-pack,<br />receive-pack, queries, diffs,<br />and conditional merge<br />operations. Blocking<br />filesystem, pack, and JGit<br />work is isolated behind<br />bounded execution resources<br />rather than run on reactive<br />event loops. Optional<br />per-repository Git Flow<br />governance is<br />deferred/needs-review and<br />disabled by default;<br />receive-pack retains a future<br />policy-enforcement seam, not<br />an implemented Git Flow<br />component.</div>")
+        style 40 fill:#438dd5,stroke:#2e6295,color:#ffffff
+        43("<div style='font-weight: bold'>SSH Transport</div><div style='font-size: 70%; margin-top: 0px'>[Container: Java 21 embedded SSH endpoint; library TBD]</div><div style='font-size: 80%; margin-top:10px'>PLANNED EXTRACTABLE RUNTIME<br />UNIT: embedded restricted SSH<br />endpoint. Accepts public-key<br />authentication for the fixed<br />username 'git', permits only<br />upload-pack and receive-pack<br />exec requests, and delegates<br />identity, canonical path<br />resolution, authorization,<br />and Git execution. Embedded<br />SSH library and port topology<br />remain to be selected.</div>")
+        style 43 fill:#438dd5,stroke:#2e6295,color:#ffffff
+        47("<div style='font-weight: bold'>Code Review</div><div style='font-size: 70%; margin-top: 0px'>[Container: Java 21 bounded context; Spring Boot 4 integration planned]</div><div style='font-size: 80%; margin-top:10px'>PLANNED EXTRACTABLE BOUNDED<br />CONTEXT: owns pull request<br />identity and lifecycle,<br />discussion/review state,<br />observed source and target<br />tips, mergeability, policy<br />orchestration, and merge<br />audit. Separates<br />task-specific command<br />handling from use-case query<br />handling through<br />behavior-focused persistence<br />ports. Git remains<br />authoritative for branches<br />and commits.</div>")
+        style 47 fill:#438dd5,stroke:#2e6295,color:#ffffff
+        51("<div style='font-weight: bold'>Web Experience</div><div style='font-size: 70%; margin-top: 0px'>[Container: Spring Boot 4 reactive web orchestration, Java 21; UI technology TBD]</div><div style='font-size: 80%; margin-top:10px'>PLANNED EXTRACTABLE<br />PRESENTATION CONTEXT/BFF:<br />reactive web orchestration<br />for an original<br />GitHub-familiar UI covering<br />repositories, trees, commits,<br />diffs, nested groups, SSH-key<br />management, and pull<br />requests. It delegates<br />authorization to Identity and<br />Access; UI implementation<br />details are not yet selected.</div>")
+        style 51 fill:#438dd5,stroke:#2e6295,color:#ffffff
+      end
+
+      subgraph 56 ["Durable Metadata Volume"]
+        style 56 fill:#ffffff,stroke:#a1a6ab,color:#1f2933
+
+        57[("<div style='font-weight: bold'>SQLite Metadata Database</div><div style='font-size: 70%; margin-top: 0px'>[Container: SQLite with WAL; synchronous Xerial JDBC preferred pending Java 21/Spring Boot 4 compatibility verification]</div><div style='font-size: 80%; margin-top:10px'>PLANNED: one local<br />transactional metadata<br />database on durable storage<br />for principals, keys,<br />memberships and grants,<br />namespace/catalog metadata,<br />pull requests, reviews, and<br />audit records. Command and<br />query adapters use the same<br />database for immediate<br />consistency; this is<br />pragmatic CQRS, not event<br />sourcing, messaging, a<br />generic bus, or separate<br />command/query stores. It is<br />not authoritative for Git<br />objects or refs.</div>")]
+        style 57 fill:#2f6f9f,stroke:#204d6f,color:#ffffff
+      end
+
+      subgraph 61 ["Durable Repository Volume"]
+        style 61 fill:#ffffff,stroke:#a1a6ab,color:#1f2933
+
+        62[("<div style='font-weight: bold'>Durable Bare-Repository Storage</div><div style='font-size: 70%; margin-top: 0px'>[Container: Local durable filesystem; layout TBD]</div><div style='font-size: 80%; margin-top:10px'>PLANNED: dedicated durable<br />local storage root containing<br />bare Git repositories,<br />objects, packs, and refs for<br />the single-node MVP. Catalog<br />identity and authorization<br />are not derived solely from<br />filesystem paths.</div>")]
+        style 62 fill:#2f6f9f,stroke:#204d6f,color:#ffffff
+      end
+
+    end
+
+    40-. "<div>Reauthorizes current<br />permission for each proposed<br />ref mutation at execution<br />time, and reports the outcome<br />for audit</div><div style='font-size: 70%'>[In-process application port initially]</div>" .->38
+    39-. "<div>Requests idempotent<br />bare-repository provisioning<br />and lifecycle operations</div><div style='font-size: 70%'>[In-process application port initially]</div>" .->40
+    43-. "<div>Maps an accepted public key<br />to a principal and requests<br />current repository/ref<br />authorization</div><div style='font-size: 70%'>[In-process application port initially]</div>" .->38
+    43-. "<div>Resolves a validated<br />canonical<br />namespace/repository path to<br />stable repository identity</div><div style='font-size: 70%'>[In-process application port initially]</div>" .->39
+    43-. "<div>Dispatches authorized<br />upload-pack or receive-pack<br />sessions without invoking a<br />shell</div><div style='font-size: 70%'>[Git service application port and byte streams]</div>" .->40
+    47-. "<div>Reauthorizes pull request and<br />target-ref mutations at<br />execution time</div><div style='font-size: 70%'>[In-process application port initially]</div>" .->38
+    47-. "<div>Resolves stable source and<br />target repository identities<br />and lifecycle state</div><div style='font-size: 70%'>[In-process application port initially]</div>" .->39
+    47-. "<div>Reads tips and diffs and<br />requests a conditional<br />merge/ref update using<br />expected object IDs</div><div style='font-size: 70%'>[In-process application port initially]</div>" .->40
+    51-. "<div>Authenticates web sessions<br />and requests authorization<br />decisions</div><div style='font-size: 70%'>[In-process application port initially]</div>" .->38
+    51-. "<div>Uses group hierarchy,<br />canonical repository routes,<br />and catalog lifecycle use<br />cases</div><div style='font-size: 70%'>[In-process application port initially]</div>" .->39
+    51-. "<div>Queries refs, commits, trees,<br />blobs, and diffs through<br />bounded blocking adapters</div><div style='font-size: 70%'>[In-process application port initially]</div>" .->40
+    51-. "<div>Uses pull request,<br />discussion, review, and merge<br />use cases</div><div style='font-size: 70%'>[In-process application port initially]</div>" .->47
+    38-. "<div>Uses replaceable<br />command-repository and<br />authorization-query adapters<br />behind behavior-focused<br />ports; shared-store updates<br />are immediately visible to<br />queries</div><div style='font-size: 70%'>[Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)]</div>" .->57
+    39-. "<div>Uses replaceable catalog<br />command and purpose-specific<br />query adapters behind<br />behavior-focused ports;<br />shared-store updates are<br />immediately visible to<br />queries</div><div style='font-size: 70%'>[Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)]</div>" .->57
+    47-. "<div>Uses replaceable pull-request<br />command and purpose-specific<br />query adapters behind<br />behavior-focused ports;<br />shared-store updates are<br />immediately visible to<br />queries</div><div style='font-size: 70%'>[Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)]</div>" .->57
+    40-. "<div>Provisions and accesses bare<br />repositories, objects, packs,<br />and refs using bounded<br />blocking execution</div><div style='font-size: 70%'>[JGit/filesystem access]</div>" .->62
+
+  end

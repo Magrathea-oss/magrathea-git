@@ -1,0 +1,46 @@
+= 2. Architecture Constraints
+:toc:
+
+Status: *draft*. Confirmed constraints come directly from the user; planned constraints require review.
+
+== Technical Constraints
+
+[cols="1,3,1,2",options="header"]
+|===
+|ID |Constraint |Status |Evidence
+|AC-T1 |Use Java 21 and Spring Boot 4. |Confirmed |xref:../adr/0001-platform-and-product-architecture-constraints.md[ADR-0001]
+|AC-T2 |Use reactive patterns for orchestration; synchronous repository work must not execute on reactive event-loop threads. |Confirmed requirement / interpretation needs review |xref:../adr/0003-isolate-synchronous-repository-work-from-reactive-orchestration.md[ADR-0003]
+|AC-T3 |Serve Git fetch and push over SSH with exact transport username `git`. |Confirmed |ADR-0001, ADR-0005
+|AC-T4 |Map an accepted SSH public key to an application principal; reject password, `none`, shell, PTY, forwarding, and arbitrary commands for MVP. |Planned security constraint |ADR-0005
+|AC-T5 |Allow only strictly parsed `git-upload-pack` and `git-receive-pack`; never invoke a shell. |Planned security constraint |ADR-0005
+|AC-T6 |Support arbitrary-depth group/subgroup namespace paths while using stable IDs independent of mutable slugs. |Confirmed capability / planned model |Domain research
+|AC-T7 |Git objects and refs remain authoritative in bare repositories, not metadata-database rows. |Confirmed |xref:../adr/0004-separate-metadata-and-git-storage-authority.md[ADR-0004]
+|AC-T8 |Use one SQLite database on local durable storage for initial application metadata; retain its live database, WAL, and shared-memory files together. |Confirmed |ADR-0004
+|AC-T9 |Apply command/query responsibility separation from the start, using distinct handlers, models, and behavior-focused persistence ports over one immediately consistent database. Do not add event sourcing, messaging, generic buses, or separate stores without a later decision. |Confirmed |xref:../adr/0007-apply-pragmatic-cqrs-over-one-metadata-store.md[ADR-0007]
+|AC-T10 |Blocking JDBC uses a dedicated bounded database scheduler, separate from event loops and Git workload schedulers. Xerial SQLite JDBC is the preferred baseline, subject to Java 21/Spring Boot 4 compatibility verification. |Confirmed direction / verification pending |ADR-0003, ADR-0004
+|AC-T11 |Keep SQLite transactions short, use WAL and bounded busy handling, and never include Git/filesystem/network work in a database transaction. |Confirmed |ADR-0004
+|AC-T12 |Cross-store operations expose intermediate states and use idempotency and reconciliation rather than claim atomic database/filesystem transactions. Messaging/outbox infrastructure is deferred until an actual cross-process or separate-store need exists. |Confirmed |ADR-0004
+|AC-T13 |Use expected old object IDs for ref mutation and reauthorize mutations at execution time. |Planned security/correctness constraint |Domain research
+|AC-T14 |Optional repository Git Flow governance is disabled, deferred, and not implemented. Any future policy must enforce every affected receive-pack ref through a transport-independent policy seam after semantics are agreed. |Confirmed deferral / needs-review |xref:../adr/0008-evaluate-optional-repository-git-flow-governance.md[ADR-0008]
+|===
+
+== Organizational and Operational Constraints
+
+[cols="1,3,1",options="header"]
+|===
+|ID |Constraint |Status
+|AC-O1 |The initial topology is one co-deployed process with extractable bounded-context boundaries. |Proposed — needs review
+|AC-O2 |The initial deployment, SQLite database/WAL files, and bare repositories use a single node with durable local storage. |Confirmed direction; backup topology needs review
+|AC-O3 |Embedded Java SSH, likely Apache MINA SSHD, requires a compatibility and security spike before production acceptance. |Proposed — needs review
+|AC-O4 |Availability, scale, backup/restore, disaster recovery, monitoring platform, and infrastructure ownership are unknown. |Needs review
+|===
+
+== Development and Documentation Conventions
+
+* Architecture documentation and user-facing project artifacts are written in English.
+* Story behavior with living-documentation value uses Cucumber; focused pure-domain behavior uses javaspec. Direct hand-written JUnit behavior tests are forbidden.
+* A feature is not complete based on placeholders, mapped routes, hardcoded responses, no-op behavior, or configuration alone.
+* Adapters remain thin (`extract -> delegate -> response`); business policy belongs behind application/domain ports.
+* One Gherkin feature source is reused across validation modes; feature text is not duplicated per runner.
+* ARC42 statements distinguish `draft`, `confirmed`, `planned`, `implementation-informed`, `stale`, and `needs-review`.
+* C4 sources are maintained under `docs/c4`; decisions are recorded under `docs/adr`.

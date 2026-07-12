@@ -1,0 +1,39 @@
+graph LR
+  linkStyle default fill:#ffffff
+
+  subgraph diagram ["Runtime: SSH Fetch / Clone"]
+    style diagram fill:#ffffff,stroke:#ffffff
+
+    subgraph 4 ["Magrathea Git"]
+      style 4 fill:#ffffff,stroke:#0b4884,color:#0b4884
+
+      11[("<div style='font-weight: bold'>SQLite Metadata Database</div><div style='font-size: 70%; margin-top: 0px'>[Container: SQLite with WAL; synchronous Xerial JDBC preferred pending Java 21/Spring Boot 4 compatibility verification]</div><div style='font-size: 80%; margin-top:10px'>PLANNED: one local<br />transactional metadata<br />database on durable storage<br />for principals, keys,<br />memberships and grants,<br />namespace/catalog metadata,<br />pull requests, reviews, and<br />audit records. Command and<br />query adapters use the same<br />database for immediate<br />consistency; this is<br />pragmatic CQRS, not event<br />sourcing, messaging, a<br />generic bus, or separate<br />command/query stores. It is<br />not authoritative for Git<br />objects or refs.</div>")]
+      style 11 fill:#2f6f9f,stroke:#204d6f,color:#ffffff
+      12[("<div style='font-weight: bold'>Durable Bare-Repository Storage</div><div style='font-size: 70%; margin-top: 0px'>[Container: Local durable filesystem; layout TBD]</div><div style='font-size: 80%; margin-top:10px'>PLANNED: dedicated durable<br />local storage root containing<br />bare Git repositories,<br />objects, packs, and refs for<br />the single-node MVP. Catalog<br />identity and authorization<br />are not derived solely from<br />filesystem paths.</div>")]
+      style 12 fill:#2f6f9f,stroke:#204d6f,color:#ffffff
+      5("<div style='font-weight: bold'>Identity and Access</div><div style='font-size: 70%; margin-top: 0px'>[Container: Java 21 bounded context; Spring Boot 4 integration planned]</div><div style='font-size: 80%; margin-top:10px'>PLANNED EXTRACTABLE BOUNDED<br />CONTEXT: owns principals, SSH<br />public keys, memberships,<br />grants, roles, and current<br />authorization decisions.<br />Separates task-specific<br />command handling from<br />use-case query handling<br />through behavior-focused<br />persistence ports. The fixed<br />SSH username 'git' is<br />transport routing data; the<br />accepted public key<br />identifies the principal.</div>")
+      style 5 fill:#438dd5,stroke:#2e6295,color:#ffffff
+      6("<div style='font-weight: bold'>Namespace Catalog</div><div style='font-size: 70%; margin-top: 0px'>[Container: Java 21 bounded context; Spring Boot 4 integration planned]</div><div style='font-size: 80%; margin-top:10px'>PLANNED EXTRACTABLE BOUNDED<br />CONTEXT: owns the<br />arbitrary-depth group tree,<br />stable group and repository<br />identities, canonical routes,<br />repository catalog metadata,<br />visibility, and lifecycle.<br />Separates task-specific<br />command handling from<br />use-case query handling<br />through behavior-focused<br />persistence ports. It does<br />not own Git objects or refs.</div>")
+      style 6 fill:#438dd5,stroke:#2e6295,color:#ffffff
+      7("<div style='font-weight: bold'>Git Repository Service</div><div style='font-size: 70%; margin-top: 0px'>[Container: Java 21; JGit planned (compatibility/version to verify)]</div><div style='font-size: 80%; margin-top:10px'>PLANNED EXTRACTABLE BOUNDED<br />CONTEXT: owns bare-repository<br />provisioning and Git<br />ref/object operations,<br />including upload-pack,<br />receive-pack, queries, diffs,<br />and conditional merge<br />operations. Blocking<br />filesystem, pack, and JGit<br />work is isolated behind<br />bounded execution resources<br />rather than run on reactive<br />event loops. Optional<br />per-repository Git Flow<br />governance is<br />deferred/needs-review and<br />disabled by default;<br />receive-pack retains a future<br />policy-enforcement seam, not<br />an implemented Git Flow<br />component.</div>")
+      style 7 fill:#438dd5,stroke:#2e6295,color:#ffffff
+      8("<div style='font-weight: bold'>SSH Transport</div><div style='font-size: 70%; margin-top: 0px'>[Container: Java 21 embedded SSH endpoint; library TBD]</div><div style='font-size: 80%; margin-top:10px'>PLANNED EXTRACTABLE RUNTIME<br />UNIT: embedded restricted SSH<br />endpoint. Accepts public-key<br />authentication for the fixed<br />username 'git', permits only<br />upload-pack and receive-pack<br />exec requests, and delegates<br />identity, canonical path<br />resolution, authorization,<br />and Git execution. Embedded<br />SSH library and port topology<br />remain to be selected.</div>")
+      style 8 fill:#438dd5,stroke:#2e6295,color:#ffffff
+    end
+
+    1["<div style='font-weight: bold'>Collaborator</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Develops software, works with<br />repositories and nested<br />groups, and collaborates<br />through pull requests.</div>"]
+    style 1 fill:#08427b,stroke:#052e56,color:#ffffff
+    3("<div style='font-weight: bold'>Git Client</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>External Git command-line<br />client or compatible<br />developer tool that speaks<br />the Git smart protocol over<br />SSH.</div>")
+    style 3 fill:#999999,stroke:#6b6b6b,color:#ffffff
+
+    1-. "<div>1. 1. Run clone or fetch</div><div style='font-size: 70%'></div>" .->3
+    3-. "<div>2. 2. Connect as 'git' and<br />request git-upload-pack for a<br />repository path</div><div style='font-size: 70%'>[Git smart protocol over SSH]</div>" .->8
+    8-. "<div>3. 3. Authenticate the public<br />key and map it to a principal</div><div style='font-size: 70%'>[In-process application port initially]</div>" .->5
+    5-. "<div>4. 4. Read active key and<br />principal data through a<br />purpose-specific query port</div><div style='font-size: 70%'>[Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)]</div>" .->11
+    8-. "<div>5. 5. Parse the allowlisted<br />command and resolve a<br />canonical path to repository<br />identity</div><div style='font-size: 70%'>[In-process application port initially]</div>" .->6
+    6-. "<div>6. 6. Read canonical<br />namespace and repository<br />catalog data through a<br />purpose-specific query port</div><div style='font-size: 70%'>[Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)]</div>" .->11
+    8-. "<div>7. 7. Authorize repository<br />discovery/read for the<br />current principal</div><div style='font-size: 70%'>[In-process application port initially]</div>" .->5
+    8-. "<div>8. 8. Start the authorized<br />upload-pack session on<br />bounded blocking resources</div><div style='font-size: 70%'>[Git service application port and byte streams]</div>" .->7
+    7-. "<div>9. 9. Read refs, objects, and<br />packs from the bare<br />repository</div><div style='font-size: 70%'>[JGit/filesystem access]</div>" .->12
+
+  end

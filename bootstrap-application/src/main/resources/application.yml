@@ -1,0 +1,25 @@
+# Status: config-only. These values reserve independently tunable blocking-workload
+# boundaries; no scheduler, database, Git, or SSH behavior is implemented yet.
+magrathea:
+  execution:
+    metadata:
+      thread-cap: ${MAGRATHEA_METADATA_THREADS:4}
+      queue-cap: ${MAGRATHEA_METADATA_QUEUE:64}
+    upload-pack:
+      thread-cap: ${MAGRATHEA_UPLOAD_PACK_THREADS:4}
+      queue-cap: ${MAGRATHEA_UPLOAD_PACK_QUEUE:16}
+    receive-pack:
+      thread-cap: ${MAGRATHEA_RECEIVE_PACK_THREADS:2}
+      queue-cap: ${MAGRATHEA_RECEIVE_PACK_QUEUE:8}
+    diff:
+      thread-cap: ${MAGRATHEA_DIFF_THREADS:2}
+      queue-cap: ${MAGRATHEA_DIFF_QUEUE:16}
+    merge:
+      thread-cap: ${MAGRATHEA_MERGE_THREADS:2}
+      queue-cap: ${MAGRATHEA_MERGE_QUEUE:8}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

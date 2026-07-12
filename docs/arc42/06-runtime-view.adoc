@@ -1,0 +1,37 @@
+= 6. Runtime View
+:toc:
+
+Status: *planned / Gherkin-informed*. The runtime views are design views aligned with the initial executable requirements backlog; all 34 requirements remain `@not-implemented`, and no runtime implementation or validation evidence exists.
+
+== SSH Clone or Fetch
+
+[plantuml,ssh-fetch-runtime,svg]
+----
+include::../c4/export/plantuml-structurizr/structurizr-SshFetch.puml[]
+----
+
+Key invariant: validate exact username, authenticate key to principal, strictly parse command, resolve canonical repository identity, authorize read, and only then advertise refs or run upload-pack. Repository execution leaves SSH/reactive event loops for bounded resources.
+
+== SSH Push
+
+[plantuml,ssh-push-runtime,svg]
+----
+include::../c4/export/plantuml-structurizr/structurizr-SshPush.puml[]
+----
+
+Key invariant: receive-pack starts only after authentication, canonical resolution, and authorization. Connectivity, size/resource, expected-old-ID, protected-ref, force/delete, and current authorization checks gate ref acceptance. The receive-pack path preserves a transport-independent repository-policy seam; optional Git Flow governance is disabled and performs no enforcement until its semantics are agreed and implemented. Any derived post-push projection is outside ref acceptance.
+
+== Pull Request Merge
+
+[plantuml,pull-request-merge-runtime,svg]
+----
+include::../c4/export/plantuml-structurizr/structurizr-PullRequestMerge.puml[]
+----
+
+Key invariant: reload PR and current source/target tips, reauthorize the merger and target mutation, then conditionally update the target ref only if expected IDs still match. Command-side metadata updates and use-case query projections may commit immediately in one SQLite transaction, but SQLite and Git storage cannot commit atomically; completion/failure semantics and reconciliation are *needs-review*.
+
+== Scenario Coverage and Remaining Gaps
+
+The current backlog now specifies SSH authentication and key failure, strict command/path rejection, baseline protected-ref and stale push rejection, stale-tip and revoked-permission PR merge rejection, SQLite event-loop isolation, restart durability, and exhausted write-contention handling. The dynamic diagrams above remain representative architectural flows rather than a diagram per scenario; see xref:appendix-requirements.adoc[the requirements appendix] for the complete mapping.
+
+Repository provisioning recovery, group moves/redirects, generic scheduler saturation, cancellation, storage exhaustion, and quantified recovery/capacity behavior still lack agreed executable scenarios. Git Flow runtime scenarios remain *blocked/needs-review* until policy semantics are agreed; Git Flow is disabled, deferred, and not implemented. Owner: `arc42` with `c4model`, driven by future Gherkin and implementation evidence.

@@ -1,0 +1,19 @@
+= 9. Architecture Decisions
+:toc:
+
+Status: *draft index*. ADR bodies are maintained under `docs/adr`.
+
+[cols="1,4,2",options="header"]
+|===
+|ADR |Decision |Status
+|xref:../adr/0001-platform-and-product-architecture-constraints.md[0001] |Adopt the Phase 1 platform and product architecture constraints |Accepted
+|xref:../adr/0002-organize-as-co-deployed-bounded-contexts.md[0002] |Organize the initial system as co-deployed bounded contexts |Proposed — Needs Review
+|xref:../adr/0003-isolate-synchronous-repository-work-from-reactive-orchestration.md[0003] |Isolate synchronous repository work from reactive orchestration |Accepted
+|xref:../adr/0004-separate-metadata-and-git-storage-authority.md[0004] |Separate metadata authority from Git object and ref authority |Accepted
+|xref:../adr/0005-restrict-ssh-to-public-key-git-service-dispatch.md[0005] |Restrict SSH to public-key Git service dispatch |Accepted
+|xref:../adr/0006-embed-java-ssh-endpoint.md[0006] |Embed a Java SSH endpoint with separate network exposure |Proposed — Needs Review
+|xref:../adr/0007-apply-pragmatic-cqrs-over-one-metadata-store.md[0007] |Apply pragmatic CQRS over one metadata store |Accepted
+|xref:../adr/0008-evaluate-optional-repository-git-flow-governance.md[0008] |Evaluate optional repository Git Flow governance |Proposed — Deferred / Needs Review / Disabled
+|===
+
+Accepted ADRs record direct requirements and their necessary interpretation; they still describe planned architecture until implementation evidence exists. ADR-0008 records only an evaluation seam and explicit deferral: it does not select or implement Git Flow semantics.

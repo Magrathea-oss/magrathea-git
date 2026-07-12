@@ -1,0 +1,69 @@
+# Repository Agent Policy
+
+## Delivery model
+
+This repository uses the active `bdd-java` workflow. Requirements and executable behavior are the implementation plan; do not create or maintain `PLAN.md`.
+
+## Behavior classification
+
+Classify every behavior test before implementation:
+
+- Use **Story BDD with Cucumber** when the behavior is valuable as readable living documentation, including user-facing, integration, security, operational, resilience, or performance behavior.
+- Use **Spec BDD with javaspec** for focused pure-domain behavior such as value objects, aggregates, invariants, policies, domain errors, and state transitions.
+- Do not write direct hand-written JUnit behavior tests. JUnit Platform, runners, and build integration may remain test infrastructure.
+- Do not duplicate one test purpose across Cucumber and javaspec. A story and a domain specification may cover different abstraction levels of the same capability.
+
+Use Java 21 language features when they naturally clarify the domain model. Avoid both legacy Java idioms and ornamental use of new syntax.
+
+## BDD execution rules
+
+- Refresh or add the relevant `.feature` file before implementing behavior with living-documentation value.
+- Establish at least one meaningful RED result before changing production behavior.
+- Implement the smallest coherent GREEN change and verify it.
+- A Gherkin feature file is the single source for all runners and validation modes; never duplicate feature text.
+- Pure-domain javaspec work must follow the workflow's generated-skeleton and sealed-trajectory rules.
+
+## Architecture and ownership
+
+Typical module ownership is:
+
+- `*-domain`: pure domain behavior, owned by `spec-driven`.
+- `*-reactive-repository-application` and `*-reactive-application`: ports and orchestration, normally owned by `story-driven`.
+- `*-reactive-infrastructure`: persistence, Git, SSH, and other outbound adapters, owned by `story-driven`.
+- `*-adapter` and bootstrap modules: inbound handlers, routers, Cucumber glue, and runtime integration, owned by `story-driven`; Maven and Docker scaffolding is owned by `bdd-java-scaffolder`.
+- Frontend files are owned by the corresponding frontend workflow agents.
+
+Adapters follow `extract -> delegate -> response`. They must not contain domain rules, application orchestration, persistence logic, authorization policy, Git ref policy, or production in-memory state.
+
+For Java inspection and safe structural refactoring, use RefactorKit where available. Preview each refactoring, apply one transaction at a time, and verify afterward.
+
+## Project-specific boundaries
+
+- Spring WebFlux provides reactive orchestration. JGit, filesystem, pack processing, and other blocking work must run behind explicit bounded schedulers; never block event-loop threads.
+- SSH uses the fixed transport username `git`. The accepted public key identifies the principal.
+- Only strictly parsed `git-upload-pack` and `git-receive-pack` commands are allowed. Never invoke a shell or authorize a raw filesystem path.
+- Resolve a stable repository identity before authorization. Reauthorize mutations at execution time and use expected ref object IDs for race detection.
+- Git storage owns objects and refs. Application storage owns catalog metadata, permissions, pull requests, and audit records.
+- UI work may use familiar GitHub information architecture, but must use original branding and respect asset and trade-dress licenses.
+
+## Completion and evidence
+
+Do not claim a capability is complete based on a route, DTO, enum, configuration entry, placeholder, hardcoded response, no-op, or status-code-only smoke test. Use explicit status wording such as:
+
+- `implemented-and-validated`
+- `implemented-not-e2e-validated`
+- `partial`
+- `config-only`
+- `placeholder`
+- `absent`
+- `not-implemented`
+
+Run the narrowest relevant verification after each change, then the affected reactor verification before handoff. Report exact commands, outcomes, changed paths, and unresolved risks.
+
+## Documentation discipline
+
+Keep ARC42, C4, ADRs, the Gherkin requirements appendix, glossary, and README synchronized with implemented evidence. Mark uncertain content as `draft`, `planned`, `blocked`, `needs-review`, or `stale` instead of inventing certainty.
+
+Report documentation gaps with one of: `actionable`, `blocked`, `missing-agent-capability`, `out-of-scope`, `stale`, or `unknown`.
+
+All generated code comments, documentation, diagrams, reports, examples, and user-facing artifact text must be in English.

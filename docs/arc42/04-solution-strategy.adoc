@@ -1,0 +1,30 @@
+= 4. Solution Strategy
+:toc:
+
+Status: *draft / planned*. Only the platform and requested capabilities are confirmed.
+
+[cols="2,4,2",options="header"]
+|===
+|Concern |Strategy |Evidence/status
+|Platform |Java 21 and Spring Boot 4; Spring WebFlux/Reactor for web/API orchestration and bounded streaming. |Confirmed; ADR-0001 and ADR-0003
+|Modularity |Six explicit bounded contexts: Identity and Access, Namespace Catalog, Git Repository Service, SSH Transport, Code Review, and Web Experience. Initially co-deploy through in-process ports while preserving ownership and extraction seams. |Proposed; xref:../adr/0002-organize-as-co-deployed-bounded-contexts.md[ADR-0002]
+|Git execution |Use tested JGit transport/repository primitives rather than implementing pack protocol from scratch. Put all synchronous/CPU-heavy work behind dedicated bounded schedulers, workload-specific limits, timeouts, and deterministic cleanup. |Planned; JGit/Spring Boot 4 compatibility not verified
+|SSH security |Treat `git` only as transport routing. Map public keys to principals; strictly parse two allowlisted Git service commands; canonicalize, resolve, authorize, then execute without a shell. |Planned; ADR-0005
+|Namespace model |Represent groups as an adjacency tree with stable IDs, arbitrary-depth canonical paths, sibling uniqueness, cycle prevention, and explicit inherited authorization. |Planned; exact move/override/visibility semantics need review
+|Persistence |Use one local durable SQLite database as application-metadata authority and bare Git repositories as object/ref authority. Prefer Xerial JDBC on a dedicated bounded database scheduler, pending compatibility verification. Use WAL, short transactions, bounded busy handling, explicit workflow states, idempotency, and reconciliation. |Confirmed; xref:../adr/0004-separate-metadata-and-git-storage-authority.md[ADR-0004]
+|CQRS and portability |Separate task-named command handlers/models/ports from side-effect-free query handlers/projections/ports from the start. Both sides initially use the same SQLite database with immediate consistency. Portability is behavioral and contract-tested, not generic CRUD or portable SQL. Do not add event sourcing, generic buses, messaging, or split stores yet. |Confirmed; xref:../adr/0007-apply-pragmatic-cqrs-over-one-metadata-store.md[ADR-0007]
+|Repository governance |Preserve a future receive-pack policy seam for optional per-repository Git Flow evaluation, but keep the mode disabled, deferred, and unimplemented until branch, PR, merge, tagging, override, and multi-ref semantics are agreed. |Confirmed deferral / needs-review; xref:../adr/0008-evaluate-optional-repository-git-flow-governance.md[ADR-0008]
+|Pull requests |Keep PR lifecycle and conversation in Code Review while refs/commits remain in Git. Re-read tips and use expected-ID conditional target updates at merge. |Planned; MVP policy needs confirmation
+|Web experience |Use a presentation/BFF boundary that delegates policy, with original visual assets and GitHub-familiar information architecture. |Confirmed intent; frontend technology and measurable UX criteria TBD
+|Deployment |Co-deploy contexts in one process and one-node topology for MVP, retaining separate ownership boundaries. |Proposed; ADR-0002 and ADR-0006
+|===
+
+== MVP Strategy
+
+The researched MVP candidate includes key enrollment/revocation, public-key-only SSH fetch/push, private/internal bare repositories, nested groups and coarse inherited roles, repository browsing, basic pull requests and discussion, one safe merge strategy, default-branch protection, original responsive UI, and security/audit events.
+
+This scope direction is accepted. Web authentication bootstrap, visibility semantics, exact roles, review requirements, measurable objectives, and deployment details remain open. Git Flow governance is not MVP behavior and must not be inferred from baseline protected-branch support.
+
+== Deferred Candidate Scope
+
+Git smart HTTP, LFS, rich submodule UI, wikis, releases/packages, CI/check integrations, code owners, advanced approvals, signed-push enforcement, SSH certificates, deploy keys, forks/cross-instance PRs, squash/rebase merge, mirroring, geo/HA, full-text search, notifications, and protocol-v2 optimization beyond library defaults are accepted deferred scope. Optional per-repository Git Flow governance is also deferred, but uniquely remains *needs-review* because its semantics and eventual adoption are unresolved.

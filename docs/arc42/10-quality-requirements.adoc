@@ -1,0 +1,52 @@
+= 10. Quality Requirements
+:toc:
+
+Status: *draft / backlog-informed / needs user confirmation*. The initial Gherkin backlog covers selected quality scenarios, but priorities and measurable thresholds remain proposed rather than commitments; every linked requirement is `@not-implemented`.
+
+== Draft Quality Tree
+
+* Security
+** SSH key identity and restricted command surface
+** authorization and private-resource confidentiality
+** protected refs, input/path safety, web content safety
+* Correctness and integrity
+** conditional ref mutation and concurrency
+** explicit metadata/Git authority and recovery
+** immediate command/query consistency in the initial SQLite adapter
+* Performance and resilience
+** event-loop protection and bounded Git/database overload
+** SQLite contention, WAL, backup, and migration observability
+** Git workload resource limits and cleanup
+* Usability and accessibility
+** familiar collaboration navigation
+** responsive, accessible original UI
+* Maintainability and operability
+** bounded-context ownership
+** audit, observability, reconciliation, backup/restore
+
+== Draft Quality Scenarios
+
+[cols="1,2,2,3,1",options="header"]
+|===
+|ID |Quality |Stimulus/context |Expected response and proposed measure |Status
+|QS-SEC-1 |Authentication |An SSH connection uses a username other than `git`, a revoked/unknown key, password, or `none`. |Reject before repository discovery; record a non-secret-bearing authentication outcome. |Backlog: xref:appendix-requirements.adoc#REQ-SSH-ID-002[REQ-SSH-ID-002]–xref:appendix-requirements.adoc#REQ-SSH-ID-004[004]; not implemented; threshold TBD
+|QS-SEC-2 |Command/path safety |An authenticated client requests shell/PTY/unallowlisted command or sends traversal, normalization, control-character, or symlink-escape input. |Reject without shell execution, repository access, or private-resource disclosure; audit the denial. |Backlog: xref:appendix-requirements.adoc#REQ-SSH-SVC-003[REQ-SSH-SVC-003] and xref:appendix-requirements.adoc#REQ-SSH-SVC-004[004]; not implemented
+|QS-SEC-3 |Authorization |A principal lacks read/write/ref/merge permission or policy changes during a long operation. |Default deny; do not advertise private refs before read authorization; reauthorize mutation at execution. |Backlog: xref:appendix-requirements.adoc#REQ-NS-003[REQ-NS-003], xref:appendix-requirements.adoc#REQ-PUSH-002[REQ-PUSH-002]–xref:appendix-requirements.adoc#REQ-PUSH-004[004], xref:appendix-requirements.adoc#REQ-PR-006[REQ-PR-006]; not implemented
+|QS-COR-1 |Concurrent update |A branch moves after push negotiation or PR mergeability calculation. |Expected-old-ID update fails as stale; no unrelated ref is changed; caller can recompute/retry. |Backlog: xref:appendix-requirements.adoc#REQ-PUSH-005[REQ-PUSH-005] and xref:appendix-requirements.adoc#REQ-PR-005[REQ-PR-005]; not implemented
+|QS-COR-2 |Cross-store failure |Process/storage failure occurs between metadata and repository changes. |Expose a non-success intermediate state; idempotent retry/reconciliation converges without duplicate repository identity or silent lost state. Recovery-time target TBD. |Planned
+|QS-COR-3 |Immediate query consistency |A successful metadata command updates state consumed by a Phase 1 query. |The subsequent authorized query observes the committed change through the same SQLite database; no messaging or projection lag is required. |Backlog: xref:appendix-requirements.adoc#REQ-CQRS-001[REQ-CQRS-001] and xref:appendix-requirements.adoc#REQ-CQRS-003[003]; not implemented; threshold TBD
+|QS-PERF-1 |Event-loop safety |Git pack, diff, merge, or filesystem work blocks or consumes CPU. |Work runs only on the designated bounded executor; event-loop blocking checks fail the build when violated. |Partial backlog (database): xref:appendix-requirements.adoc#REQ-SQLITE-001[REQ-SQLITE-001]; not implemented
+|QS-PERF-2 |Overload |A bounded Git or database workload queue is saturated. |Reject or time out according to explicit protocol/API semantics; queues, threads, and database connections remain bounded; Git pack load cannot starve metadata work. Numeric SLO TBD. |Partial backlog (SQLite contention): xref:appendix-requirements.adoc#REQ-SQLITE-003[REQ-SQLITE-003]; not implemented; numeric SLO TBD
+|QS-PERF-3 |SQLite contention |Concurrent writes encounter `SQLITE_BUSY` or WAL checkpoint pressure. |Keep transactions short; apply measured busy timeout and capped retry only to idempotent operations; surface exhaustion and emit contention/WAL metrics. Migration threshold TBD. |Partial backlog: xref:appendix-requirements.adoc#REQ-SQLITE-003[REQ-SQLITE-003]; not implemented
+|QS-RES-1 |Malicious/large input |Pack, history, diff, or concurrent sessions exceed configured resource limits. |Terminate safely, release repositories/walkers/streams/temp data, preserve accepted refs, and emit metrics/audit as appropriate. Limits TBD. |Planned
+|QS-USE-1 |Familiarity |A GitHub-familiar user navigates group, repository, code, commit, and PR views. |Can complete agreed tasks with original branding and accessible responsive interaction. Task/time/accessibility criteria TBD. |Partial backlog: xref:appendix-requirements.adoc#REQ-WEB-001[REQ-WEB-001]–xref:appendix-requirements.adoc#REQ-WEB-003[003]; not implemented; needs review
+|QS-OPS-1 |Restore |An operator restores SQLite metadata and repository storage after failure. |The database, WAL state, and repositories are restored to a mutually reconcilable point; discrepancies are reported. RPO/RTO and procedure TBD. |Restart durability only: xref:appendix-requirements.adoc#REQ-SQLITE-002[REQ-SQLITE-002]; restore remains a gap; not implemented
+|QS-MOD-1 |Persistence replacement |A conventional or non-conventional query-store adapter is evaluated later. |It implements the same behavior-focused query-port contract without exposing vendor types or changing command semantics; any split-store consistency machinery requires a new decision. |Backlog direction: xref:appendix-requirements.adoc#REQ-CQRS-002[REQ-CQRS-002] and xref:appendix-requirements.adoc#REQ-CQRS-003[003]; not implemented
+|QS-GOV-1 |Deferred Git Flow |A repository has no later accepted Git Flow policy. |Git Flow remains disabled and causes no receive-pack restrictions; no implementation or support claim is made. |Confirmed deferral
+|===
+
+== Validation Approach
+
+The xref:appendix-requirements.adoc[executable requirements appendix] records the current Story BDD coverage: SSH security, protected-ref and stale-update behavior, PR merge races, immediate CQRS consistency, SQLite event-loop isolation/contention/durability, and original web identity are expressed in shared Gherkin. Cucumber is the planned validation mode, but no glue, runner evidence, or implementation exists yet. Pure domain invariants added later should use javaspec without duplicating these story-level purposes.
+
+Integration validation must include real SSH/Git interoperability, real-SQLite adapter contracts and database/filesystem failure boundaries, JDBC event-loop isolation, busy/WAL/backup behavior, race tests, event-loop blocking detection, fuzz/path cases, and resource exhaustion. The Xerial baseline requires an explicit pinned-version Java 21/Spring Boot 4 compatibility spike. No requirement has been validated.

@@ -1,0 +1,37 @@
+= 7. Deployment View
+:toc:
+
+Status: *planned / needs-review*. This is a design candidate, not an as-built deployment.
+
+== Planned Single-Node MVP
+
+[plantuml,single-node-deployment,svg]
+----
+include::../c4/export/plantuml-structurizr/structurizr-SingleNodeDeployment.puml[]
+----
+
+The candidate topology maps all six application contexts to one Java 21/Spring Boot 4 process on one host. One SQLite database supplies metadata persistence; its live database, `-wal`, and `-shm` files remain together on local durable storage. A separately identified durable area stores bare repositories. HTTPS and SSH require distinct network listeners; exact ports and ingress are undecided.
+
+== Deployment Nodes
+
+[cols="2,3,2",options="header"]
+|===
+|Node |Mapped containers |Status
+|Application process |Identity and Access, Namespace Catalog, Git Repository Service, SSH Transport, Code Review, Web Experience, Xerial JDBC adapter, dedicated bounded database scheduler |Planned; Xerial/Java 21/Spring Boot 4 compatibility and executable packaging/process privileges TBD
+|Local metadata storage |SQLite Metadata Store including live database, WAL, and shared-memory files |Confirmed direction; location, permissions, checkpoint, backup/restore, and monitoring details TBD
+|Durable repository storage |Bare-Repository Storage |Planned; filesystem, mount, ownership, capacity, backup, and restore TBD
+|===
+
+== Open Deployment Decisions
+
+* development, test, staging, and production topology;
+* operating system, packaging, image/container strategy, service manager, and JVM limits;
+* HTTPS termination, DNS, certificates, firewall, SSH public port, and host-key custody;
+* coordinated SQLite (including WAL state) and repository backup consistency, restore objectives, disaster recovery, and retention;
+* measured SQLite busy timeout/retry limits, scheduler/pool sizing, checkpoint policy, and migration thresholds;
+* migration to a client/server store when multi-instance writes, sustained contention, HA/remote-storage needs, or unmet backup/operational requirements trigger it;
+* storage capacity/inode monitoring, encryption, filesystem selection, and repository quarantine/temp areas;
+* log/metric/tracing platform, secrets management, health checks, and alert ownership;
+* scaling and isolation criteria for moving SSH or bounded contexts to separate processes/nodes.
+
+Until these are decided, deployment documentation beyond this candidate is *blocked/unknown*.

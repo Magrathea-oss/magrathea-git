@@ -1,0 +1,151 @@
+= Appendix: Executable Requirements
+:toc:
+
+Status: *backlog-generated / not implemented*. This appendix reflects the nine feature files under `src/test/resources/features` as of 2026-07-12. They contain 34 unique `@REQ-*` scenario definitions (44 concrete example cases after expanding Scenario Outlines). Every requirement is declared `@not-implemented`; no Cucumber glue, runner, application implementation, or validation evidence is claimed.
+
+The feature files are the single Gherkin source for future validation modes. The repository policy classifies these capabilities as Story BDD. Cucumber is the planned executable validation mode, but no validation-mode tag or runnable glue is currently declared in the feature metadata.
+
+== Use-Case Overview
+
+The diagram is a backlog view, not an implementation view. Actors are generalized from the feature narratives; authorization details remain in the scenarios.
+
+[plantuml,magrathea-use-cases,svg]
+----
+@startuml
+left to right direction
+skinparam shadowing false
+
+actor Collaborator
+actor "SSH Git client" as GitClient
+actor Operator
+
+rectangle "Magrathea Git (planned)" {
+  usecase "UC-NAMESPACE-ORGANIZATION\nOrganize nested groups" as UC_NS
+  usecase "UC-REPOSITORY-COLLABORATION\nCreate and browse repositories" as UC_REPO
+  usecase "UC-SSH-IDENTITY\nIdentify clients by SSH key" as UC_SSH_ID
+  usecase "UC-SSH-GIT-SERVICES\nServe restricted Git operations" as UC_SSH_SVC
+  usecase "UC-SSH-PUSH\nAuthorize and protect pushes" as UC_PUSH
+  usecase "UC-PULL-REQUESTS\nCollaborate and merge safely" as UC_PR
+  usecase "UC-WEB-NAVIGATION\nNavigate the web experience" as UC_WEB
+  usecase "UC-METADATA-CQRS\nSeparate commands and queries" as UC_CQRS
+  usecase "UC-SQLITE-OPERATIONS\nOperate SQLite safely" as UC_SQLITE
+}
+
+Collaborator --> UC_NS
+Collaborator --> UC_REPO
+Collaborator --> UC_PR
+Collaborator --> UC_WEB
+Collaborator --> UC_CQRS
+GitClient --> UC_SSH_ID
+GitClient --> UC_SSH_SVC
+GitClient --> UC_PUSH
+Operator --> UC_SQLITE
+
+UC_SSH_SVC ..> UC_SSH_ID : requires accepted key
+UC_PUSH ..> UC_SSH_SVC : receive-pack path
+UC_PR ..> UC_REPO : uses repository refs
+UC_CQRS ..> UC_SQLITE : Phase 1 metadata store
+
+note bottom of UC_PUSH
+Baseline protected-ref behavior only.
+Git Flow is disabled, deferred,
+needs review, and is not implemented.
+end note
+@enduml
+----
+
+== Use-Case Catalogue
+
+[cols="2,2,3,1,2,3",options="header"]
+|===
+|Use-case ID |Primary actor |Capability area |REQ IDs |Classification |Feature source
+|[[UC-NAMESPACE-ORGANIZATION]]`UC-NAMESPACE-ORGANIZATION` |Collaborator |Nested namespaces and inherited authorization |3 |Functional; one also non-functional |xref:../../src/test/resources/features/nested-groups-and-inherited-permissions.feature[nested-groups-and-inherited-permissions.feature]
+|[[UC-REPOSITORY-COLLABORATION]]`UC-REPOSITORY-COLLABORATION` |Collaborator |Repository creation, code browsing, and history |3 |Functional |xref:../../src/test/resources/features/repository-creation-and-browsing.feature[repository-creation-and-browsing.feature]
+|[[UC-SSH-IDENTITY]]`UC-SSH-IDENTITY` |SSH Git client |Public-key identity and fixed transport username |4 |Functional and/or non-functional |xref:../../src/test/resources/features/ssh-public-key-identity.feature[ssh-public-key-identity.feature]
+|[[UC-SSH-GIT-SERVICES]]`UC-SSH-GIT-SERVICES` |SSH Git client |Strict upload-pack/receive-pack dispatch and path safety |4 |Functional and/or non-functional |xref:../../src/test/resources/features/restricted-ssh-git-services.feature[restricted-ssh-git-services.feature]
+|[[UC-SSH-PUSH]]`UC-SSH-PUSH` |SSH Git client |Execution-time push authorization, protected refs, and race detection |5 |Functional and non-functional |xref:../../src/test/resources/features/push-authorization-and-protected-default-branch.feature[push-authorization-and-protected-default-branch.feature]
+|[[UC-PULL-REQUESTS]]`UC-PULL-REQUESTS` |Collaborator |Pull-request lifecycle, conversation, and safe merge |6 |Functional and/or non-functional |xref:../../src/test/resources/features/pull-request-lifecycle-and-safe-merge.feature[pull-request-lifecycle-and-safe-merge.feature]
+|[[UC-WEB-NAVIGATION]]`UC-WEB-NAVIGATION` |Collaborator |Original GitHub-familiar collaboration navigation |3 |Functional and/or non-functional |xref:../../src/test/resources/features/github-familiar-original-web-navigation.feature[github-familiar-original-web-navigation.feature]
+|[[UC-METADATA-CQRS]]`UC-METADATA-CQRS` |Collaborator |Immediate consistency with distinct command/query responsibilities |3 |Functional and/or non-functional |xref:../../src/test/resources/features/pragmatic-cqrs-metadata-behavior.feature[pragmatic-cqrs-metadata-behavior.feature]
+|[[UC-SQLITE-OPERATIONS]]`UC-SQLITE-OPERATIONS` |Operator |Reactive isolation, durability, and write contention |3 |Functional and/or non-functional |xref:../../src/test/resources/features/sqlite-operational-boundaries.feature[sqlite-operational-boundaries.feature]
+|===
+
+For every use case above, the declared validation mode is *Story BDD; planned Cucumber*. Current validation status is *not executable*: the feature source exists, but glue and implementation do not.
+
+== Use-Case-to-Gherkin Mapping and Scenario Catalogue
+
+`F` means `@functional-requirement`; `NF` means `@non-functional-requirement`. All rows also carry their enclosing `@UC-*` tag and `@not-implemented`. Scenario Outline example values are part of the linked feature source rather than duplicated here.
+
+[cols="2,2,1,5,3,2",options="header"]
+|===
+|Requirement ID |Use case |Class |Scenario / executable rule |Additional tags |Declared and observed status
+|[[REQ-NS-001]]`REQ-NS-001` |xref:#UC-NAMESPACE-ORGANIZATION[UC-NAMESPACE-ORGANIZATION] |F |Create a repository below several subgroup levels |— |`not-implemented`; no validation
+|[[REQ-NS-002]]`REQ-NS-002` |xref:#UC-NAMESPACE-ORGANIZATION[UC-NAMESPACE-ORGANIZATION] |F |A permission granted on an ancestor applies to a descendant repository |— |`not-implemented`; no validation
+|[[REQ-NS-003]]`REQ-NS-003` |xref:#UC-NAMESPACE-ORGANIZATION[UC-NAMESPACE-ORGANIZATION] |F, NF |Authorization follows stable repository identity rather than a raw storage path |— |`not-implemented`; no validation
+
+|[[REQ-REPO-001]]`REQ-REPO-001` |xref:#UC-REPOSITORY-COLLABORATION[UC-REPOSITORY-COLLABORATION] |F |Create a repository in an authorized group |— |`not-implemented`; no validation
+|[[REQ-REPO-002]]`REQ-REPO-002` |xref:#UC-REPOSITORY-COLLABORATION[UC-REPOSITORY-COLLABORATION] |F |Browse the default branch of a repository |— |`not-implemented`; no validation
+|[[REQ-REPO-003]]`REQ-REPO-003` |xref:#UC-REPOSITORY-COLLABORATION[UC-REPOSITORY-COLLABORATION] |F |Browse commit history without changing repository state |— |`not-implemented`; no validation
+
+|[[REQ-SSH-ID-001]]`REQ-SSH-ID-001` |xref:#UC-SSH-IDENTITY[UC-SSH-IDENTITY] |F, NF |An accepted key identifies its principal for the fixed transport username |— |`not-implemented`; no validation
+|[[REQ-SSH-ID-002]]`REQ-SSH-ID-002` |xref:#UC-SSH-IDENTITY[UC-SSH-IDENTITY] |NF |A username other than the fixed transport username is rejected |— |`not-implemented`; no validation
+|[[REQ-SSH-ID-003]]`REQ-SSH-ID-003` |xref:#UC-SSH-IDENTITY[UC-SSH-IDENTITY] |NF |Authentication fails closed without an active accepted key (unknown; revoked) |Scenario Outline |`not-implemented`; no validation
+|[[REQ-SSH-ID-004]]`REQ-SSH-ID-004` |xref:#UC-SSH-IDENTITY[UC-SSH-IDENTITY] |NF |Non-key authentication is unavailable (password; none) |Scenario Outline |`not-implemented`; no validation
+
+|[[REQ-SSH-SVC-001]]`REQ-SSH-SVC-001` |xref:#UC-SSH-GIT-SERVICES[UC-SSH-GIT-SERVICES] |F, NF |An authorized collaborator starts upload-pack for a canonical repository |— |`not-implemented`; no validation
+|[[REQ-SSH-SVC-002]]`REQ-SSH-SVC-002` |xref:#UC-SSH-GIT-SERVICES[UC-SSH-GIT-SERVICES] |F, NF |An authorized collaborator starts receive-pack for a canonical repository |— |`not-implemented`; no validation
+|[[REQ-SSH-SVC-003]]`REQ-SSH-SVC-003` |xref:#UC-SSH-GIT-SERVICES[UC-SSH-GIT-SERVICES] |NF |Shell and arbitrary SSH requests are rejected |Scenario Outline |`not-implemented`; no validation
+|[[REQ-SSH-SVC-004]]`REQ-SSH-SVC-004` |xref:#UC-SSH-GIT-SERVICES[UC-SSH-GIT-SERVICES] |NF |Unsafe repository paths are rejected before repository access |Scenario Outline |`not-implemented`; no validation
+
+|[[REQ-PUSH-001]]`REQ-PUSH-001` |xref:#UC-SSH-PUSH[UC-SSH-PUSH] |F, NF |An authorized update to an unprotected branch is accepted and audited |— |`not-implemented`; no validation
+|[[REQ-PUSH-002]]`REQ-PUSH-002` |xref:#UC-SSH-PUSH[UC-SSH-PUSH] |F, NF |Push permission is revalidated when a ref update executes |— |`not-implemented`; no validation
+|[[REQ-PUSH-003]]`REQ-PUSH-003` |xref:#UC-SSH-PUSH[UC-SSH-PUSH] |F, NF |A protected default branch rejects a direct update forbidden by its policy |— |`not-implemented`; no validation
+|[[REQ-PUSH-004]]`REQ-PUSH-004` |xref:#UC-SSH-PUSH[UC-SSH-PUSH] |F, NF |The protected default branch cannot be force-updated or deleted |Scenario Outline |`not-implemented`; no validation
+|[[REQ-PUSH-005]]`REQ-PUSH-005` |xref:#UC-SSH-PUSH[UC-SSH-PUSH] |F, NF |A concurrent branch movement rejects a stale proposed update |— |`not-implemented`; no validation
+
+|[[REQ-PR-001]]`REQ-PR-001` |xref:#UC-PULL-REQUESTS[UC-PULL-REQUESTS] |F |Open a pull request between readable refs |— |`not-implemented`; no validation
+|[[REQ-PR-002]]`REQ-PR-002` |xref:#UC-PULL-REQUESTS[UC-PULL-REQUESTS] |F |Collaborators continue a pull request conversation |— |`not-implemented`; no validation
+|[[REQ-PR-003]]`REQ-PR-003` |xref:#UC-PULL-REQUESTS[UC-PULL-REQUESTS] |F |Close an open pull request without changing its target ref |— |`not-implemented`; no validation
+|[[REQ-PR-004]]`REQ-PR-004` |xref:#UC-PULL-REQUESTS[UC-PULL-REQUESTS] |F, NF |Merge an authorized and currently mergeable pull request |— |`not-implemented`; no validation
+|[[REQ-PR-005]]`REQ-PR-005` |xref:#UC-PULL-REQUESTS[UC-PULL-REQUESTS] |F, NF |A changed source or target ref makes an earlier merge decision stale |Scenario Outline |`not-implemented`; no validation
+|[[REQ-PR-006]]`REQ-PR-006` |xref:#UC-PULL-REQUESTS[UC-PULL-REQUESTS] |F, NF |Merge permission is revoked before execution |— |`not-implemented`; no validation
+
+|[[REQ-WEB-001]]`REQ-WEB-001` |xref:#UC-WEB-NAVIGATION[UC-WEB-NAVIGATION] |F |Navigate from a nested group to repository code |— |`not-implemented`; no validation
+|[[REQ-WEB-002]]`REQ-WEB-002` |xref:#UC-WEB-NAVIGATION[UC-WEB-NAVIGATION] |F |Move between code and pull-request work without losing repository context |— |`not-implemented`; no validation
+|[[REQ-WEB-003]]`REQ-WEB-003` |xref:#UC-WEB-NAVIGATION[UC-WEB-NAVIGATION] |NF |The collaboration interface presents original product identity |`@needs-review` |`not-implemented`; needs review; no validation
+
+|[[REQ-CQRS-001]]`REQ-CQRS-001` |xref:#UC-METADATA-CQRS[UC-METADATA-CQRS] |F, NF |A successful command is immediately visible to an authorized query |— |`not-implemented`; no validation
+|[[REQ-CQRS-002]]`REQ-CQRS-002` |xref:#UC-METADATA-CQRS[UC-METADATA-CQRS] |NF |Command and query responsibilities remain distinct |— |`not-implemented`; no validation
+|[[REQ-CQRS-003]]`REQ-CQRS-003` |xref:#UC-METADATA-CQRS[UC-METADATA-CQRS] |NF |Phase 1 CQRS does not require distributed projection infrastructure |— |`not-implemented`; no validation
+
+|[[REQ-SQLITE-001]]`REQ-SQLITE-001` |xref:#UC-SQLITE-OPERATIONS[UC-SQLITE-OPERATIONS] |NF |Blocking metadata access does not run on a reactive event-loop thread |— |`not-implemented`; no validation
+|[[REQ-SQLITE-002]]`REQ-SQLITE-002` |xref:#UC-SQLITE-OPERATIONS[UC-SQLITE-OPERATIONS] |F, NF |Committed metadata remains available after a single-node restart |— |`not-implemented`; no validation
+|[[REQ-SQLITE-003]]`REQ-SQLITE-003` |xref:#UC-SQLITE-OPERATIONS[UC-SQLITE-OPERATIONS] |NF |Exhausted write-contention handling does not report a false success |— |`not-implemented`; no validation
+|===
+
+== Coverage and Evidence Summary
+
+[cols="2,1,1,1,3",options="header"]
+|===
+|Use case |REQ definitions |Functional-tagged |Non-functional-tagged |Evidence status
+|UC-NAMESPACE-ORGANIZATION |3 |3 |1 |Backlog only; all `not-implemented`
+|UC-REPOSITORY-COLLABORATION |3 |3 |0 |Backlog only; all `not-implemented`
+|UC-SSH-IDENTITY |4 |1 |4 |Backlog only; all `not-implemented`
+|UC-SSH-GIT-SERVICES |4 |2 |4 |Backlog only; all `not-implemented`
+|UC-SSH-PUSH |5 |5 |5 |Backlog only; all `not-implemented`
+|UC-PULL-REQUESTS |6 |6 |3 |Backlog only; all `not-implemented`
+|UC-WEB-NAVIGATION |3 |2 |1 |Backlog only; all `not-implemented`; `REQ-WEB-003` needs review
+|UC-METADATA-CQRS |3 |1 |3 |Backlog only; all `not-implemented`
+|UC-SQLITE-OPERATIONS |3 |1 |3 |Backlog only; all `not-implemented`
+|*Total* |*34* |*24* |*24* |*No implementation or validation evidence*
+|===
+
+Functional and non-functional counts overlap where a requirement carries both tags.
+
+== Deferred Git Flow Governance
+
+Git Flow governance has no executable production scenario in this backlog. It remains *disabled, deferred, needs-review, and not implemented*. The `UC-SSH-PUSH` protected-default-branch requirements describe baseline protected-ref behavior only; they do not declare Git Flow support. Branch classification, lifecycle, pull-request, tagging, atomic multi-ref update, override, and raw receive-pack semantics require product decisions and a later accepted ADR before any Git Flow scenarios or implementation are added.
+
+== Known Requirement Gaps
+
+The source backlog explicitly leaves the following for product-owner refinement: named roles and action mappings; permission overrides and visibility; namespace collision/move/redirect behavior; web login/bootstrap; exact default-branch bypass policy; pull-request review, source, and merge-strategy rules; measurable UI, performance, contention, backup, recovery, and availability targets; and measurable acceptance criteria for “GitHub-familiar.” These are gaps, not implied behavior.

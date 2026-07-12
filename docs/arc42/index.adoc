@@ -1,0 +1,20 @@
+= Magrathea Git Architecture Documentation
+:toc:
+
+Status: *Phase 1 EARLY — confirmed direction with planned, backlog-informed, and needs-review detail*. The executable backlog contains 34 uniquely identified `@not-implemented` requirements. This documentation records decisions, requirements, and explicit deferrals; it is not implementation evidence.
+
+* xref:01-introduction-and-goals.adoc[1. Introduction and Goals]
+* xref:02-architecture-constraints.adoc[2. Architecture Constraints]
+* xref:03-system-scope-and-context.adoc[3. System Scope and Context]
+* xref:04-solution-strategy.adoc[4. Solution Strategy]
+* xref:05-building-block-view.adoc[5. Building Block View]
+* xref:06-runtime-view.adoc[6. Runtime View]
+* xref:07-deployment-view.adoc[7. Deployment View]
+* xref:08-crosscutting-concepts.adoc[8. Cross-cutting Concepts]
+* xref:09-architecture-decisions.adoc[9. Architecture Decisions]
+* xref:10-quality-requirements.adoc[10. Quality Requirements]
+* xref:11-risks-and-technical-debt.adoc[11. Risks and Technical Debt]
+* xref:12-glossary.adoc[12. Glossary]
+* xref:appendix-requirements.adoc[Appendix: Executable Requirements]
+
+Model sources and exported diagrams are under `../c4/`; decision records are under `../adr/`.

@@ -1,0 +1,29 @@
+= 11. Risks and Technical Debt
+:toc:
+
+Status: *draft / human review required*. With no implementation, these are architectural risks and assumptions rather than observed code debt.
+
+[cols="1,3,2,3,1",options="header"]
+|===
+|ID |Risk or open assumption |Impact |Mitigation / next action |Status
+|R-01 |Spring Boot 4 compatibility with selected JGit and SSH library/version is unverified. |Build/runtime incompatibility or security exposure. |Pin versions; run dependency/API/security and protocol interoperability spike. |High; owner: architecture/scaffolding
+|R-02 |Embedded SSH shares process resources and privileges with web/Git workloads. |One workload or library flaw can affect the whole service. |ADR-0006 spike; strict feature disablement, limits, privileges; retain external OpenSSH/separate-process alternative. |High; needs review
+|R-03 |SSH command/path parsing, Unicode, quoting, separators, aliases, moves, or symlinks enable injection/traversal. |Unauthorized repository access or code execution. |Strict grammar, no shell, stable-ID resolution, canonical root checks, fuzz/adversarial tests. |High
+|R-04 |Fixed `git` username is mistakenly treated as principal identity. |Authorization collapse across all users. |Key-to-principal mapping and architecture tests; keep transport/auth domains separate. |High
+|R-05 |Inherited group roles, overrides, visibility, redirects, or caches are underspecified. |Authorization bypass or inconsistent access. |Product decision table plus pure policy specs and mutation-time authorization. |High; blocked on user decisions
+|R-06 |JGit/pack/diff/merge work starves event loops or bounded schedulers. |Service-wide latency, denial of service, resource leaks. |Dedicated workload pools, hard bounds, cancellation/cleanup, saturation metrics, load and BlockHound-style tests. |High
+|R-07 |Malicious packs or repository history exhaust CPU, memory, disk, or inodes. |Availability loss or storage corruption. |Quarantine/connectivity validation, quotas, limits, temp-space controls, cleanup/recovery testing. |High
+|R-08 |SQLite metadata and Git filesystem changes partially succeed. |Orphans, missing repositories, inconsistent PR/merge status. |Explicit states, idempotency, reconciliation, operator-visible failures; define merge truth semantics. Do not add outbox/messaging without a real split-store/process need. |High; accepted design, behavior unimplemented
+|R-09 |Concurrent push/merge updates race. |Lost updates or invalid merge result. |Expected-old-ID compare-and-set, re-read/re-authorize, per-repository serialization where necessary. |High
+|R-10 |Untrusted repository text/Markdown is rendered unsafely. |Stored XSS, terminal/control-character abuse. |Contextual encoding, sanitization, CSP, safe Markdown policy, adversarial browser tests. |High
+|R-11 |Host keys, user keys, secrets, algorithms, and revocation operations are undefined. |Impersonation, lockout, weak cryptography. |Define custody/rotation/backup/algorithm policy and incident response before production. |High; needs review
+|R-12 |Single-node local SQLite/repository storage lacks backup, restore, RPO/RTO, capacity, and HA decisions. |Data loss and unacceptable downtime; copying only the main database can omit WAL state. |Confirm objectives; keep SQLite/WAL files local; design coordinated backup/restore, checkpoints, capacity monitoring, and recovery rehearsals. |High; blocked
+|R-13 |“GitHub-like” has no measurable acceptance boundary. |Scope growth, legal/design risk, inaccessible or inconsistent UX. |Define prioritized workflows, design tokens, accessibility/browser targets, and original-asset policy. |Medium; needs review
+|R-14 |MVP/deferred scope and PR policy remain unconfirmed. |Architecture and requirements churn. |Confirm Chapter 1, same-repository PR assumption, merge strategy, approvals, visibility, and role model. |High; user review
+|R-15 |C4/ARC42 are design-only and can drift after implementation starts. |Misleading documentation. |Update after every implemented slice; mark evidence status; validate Structurizr and links in CI. |Medium
+|R-16 |Xerial SQLite JDBC and the migration/pooling stack are unverified on the selected Java 21/Spring Boot 4/package platform. |Startup, transaction, native-library, health, shutdown, or backup failures. |Pin versions and run the compatibility spike before implementation acceptance; keep the adapter decision conditional on evidence. |High; actionable
+|R-17 |SQLite's single writer, busy errors, long reads, or checkpoint starvation exceed the workload. |Write latency/failure, WAL growth, scheduler saturation, degraded availability. |Short transactions, bounded pool/scheduler, measured busy handling and WAL metrics; migrate when multi-instance or sustained-write/HA/backup triggers are met. |High; thresholds need review
+|R-18 |CQRS becomes speculative framework infrastructure or falsely implies event sourcing/eventual consistency. |Complexity, duplicated models/data, unclear transaction and authorization semantics. |Direct task/query handlers and behavior-focused ports only; contract-test adapters; require a later ADR for buses, messaging, or split stores. |Medium
+|R-19 |Unresolved Git Flow semantics are implemented or advertised prematurely. |Unexpected push rejection, bypasses, ref/tag corruption, incompatible workflows. |Keep disabled/deferred; define branch/PR/tag/multi-ref/override semantics in reviewed scenarios and a later accepted ADR before implementation. |High; needs-review
+
+No implementation-informed technical debt is recorded yet.
