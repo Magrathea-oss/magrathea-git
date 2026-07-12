@@ -1,7 +1,19 @@
 = 6. Runtime View
 :toc:
 
-Status: *planned / Gherkin-informed*. The runtime views are design views aligned with the initial executable requirements backlog; all 34 requirements remain `@not-implemented`, and no runtime implementation or validation evidence exists.
+Status: *planned / Gherkin-informed with one implementation-informed flow*. `REQ-NS-001` is implemented-and-validated; the other 33 requirements and the SSH, push, and pull-request runtime diagrams remain planned.
+
+== Nested Repository Creation and Listing (`REQ-NS-001`)
+
+The validated Cucumber flow executes these steps against a real temporary SQLite database:
+
+. The acceptance fixture creates `SqliteNamespaceCatalogAdapter` with a one-thread, queue-cap-16 dedicated bounded-elastic scheduler and initializes the group/repository tables.
+. `NamespaceCatalogService.createHierarchy` creates `engineering`, `engineering/platform`, and `engineering/platform/security` in parent-before-child order through the command repository port.
+. `createForAuthorizedCollaborator` creates `key-service` with a generated repository UUID and canonical path `engineering/platform/security/key-service` through the command port.
+. The service returns the canonical path, then `listRepositories` queries the same SQLite database through the distinct query port and returns the created repository in the security group.
+. The fixture disposes the scheduler and deletes the temporary database.
+
+Authorization is represented by the scenario's authorized-collaborator application operation; inherited permission evaluation is not part of this slice and remains unimplemented under `REQ-NS-002`. Git bare-repository provisioning is also outside this runtime flow.
 
 == SSH Clone or Fetch
 
@@ -32,6 +44,6 @@ Key invariant: reload PR and current source/target tips, reauthorize the merger 
 
 == Scenario Coverage and Remaining Gaps
 
-The current backlog now specifies SSH authentication and key failure, strict command/path rejection, baseline protected-ref and stale push rejection, stale-tip and revoked-permission PR merge rejection, SQLite event-loop isolation, restart durability, and exhausted write-contention handling. The dynamic diagrams above remain representative architectural flows rather than a diagram per scenario; see xref:appendix-requirements.adoc[the requirements appendix] for the complete mapping.
+The backlog specifies SSH authentication and key failure, strict command/path rejection, baseline protected-ref and stale push rejection, stale-tip and revoked-permission PR merge rejection, SQLite event-loop isolation, restart durability, and exhausted write-contention handling. Only the nested repository creation/listing flow above has runtime validation. The dynamic diagrams remain representative planned architectural flows rather than a diagram per scenario; see xref:appendix-requirements.adoc[the requirements appendix] for the complete mapping.
 
 Repository provisioning recovery, group moves/redirects, generic scheduler saturation, cancellation, storage exhaustion, and quantified recovery/capacity behavior still lack agreed executable scenarios. Git Flow runtime scenarios remain *blocked/needs-review* until policy semantics are agreed; Git Flow is disabled, deferred, and not implemented. Owner: `arc42` with `c4model`, driven by future Gherkin and implementation evidence.

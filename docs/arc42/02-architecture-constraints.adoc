@@ -13,11 +13,11 @@ Status: *draft*. Confirmed constraints come directly from the user; planned cons
 |AC-T3 |Serve Git fetch and push over SSH with exact transport username `git`. |Confirmed |ADR-0001, ADR-0005
 |AC-T4 |Map an accepted SSH public key to an application principal; reject password, `none`, shell, PTY, forwarding, and arbitrary commands for MVP. |Planned security constraint |ADR-0005
 |AC-T5 |Allow only strictly parsed `git-upload-pack` and `git-receive-pack`; never invoke a shell. |Planned security constraint |ADR-0005
-|AC-T6 |Support arbitrary-depth group/subgroup namespace paths while using stable IDs independent of mutable slugs. |Confirmed capability / planned model |Domain research
+|AC-T6 |Support arbitrary-depth group/subgroup namespace paths while using stable IDs independent of mutable slugs. |Confirmed capability / partially implemented |`REQ-NS-001` validates a three-level hierarchy and UUID repository identity; move semantics remain planned
 |AC-T7 |Git objects and refs remain authoritative in bare repositories, not metadata-database rows. |Confirmed |xref:../adr/0004-separate-metadata-and-git-storage-authority.md[ADR-0004]
 |AC-T8 |Use one SQLite database on local durable storage for initial application metadata; retain its live database, WAL, and shared-memory files together. |Confirmed |ADR-0004
 |AC-T9 |Apply command/query responsibility separation from the start, using distinct handlers, models, and behavior-focused persistence ports over one immediately consistent database. Do not add event sourcing, messaging, generic buses, or separate stores without a later decision. |Confirmed |xref:../adr/0007-apply-pragmatic-cqrs-over-one-metadata-store.md[ADR-0007]
-|AC-T10 |Blocking JDBC uses a dedicated bounded database scheduler, separate from event loops and Git workload schedulers. Xerial SQLite JDBC is the preferred baseline, subject to Java 21/Spring Boot 4 compatibility verification. |Confirmed direction / verification pending |ADR-0003, ADR-0004
+|AC-T10 |Blocking JDBC uses a dedicated bounded database scheduler, separate from event loops and Git workload schedulers. |Confirmed / implementation-informed for Namespace Catalog |`SqliteNamespaceCatalogAdapter` uses Xerial JDBC and a dedicated bounded-elastic scheduler; `REQ-NS-001` and full reactor verification passed
 |AC-T11 |Keep SQLite transactions short, use WAL and bounded busy handling, and never include Git/filesystem/network work in a database transaction. |Confirmed |ADR-0004
 |AC-T12 |Cross-store operations expose intermediate states and use idempotency and reconciliation rather than claim atomic database/filesystem transactions. Messaging/outbox infrastructure is deferred until an actual cross-process or separate-store need exists. |Confirmed |ADR-0004
 |AC-T13 |Use expected old object IDs for ref mutation and reauthorize mutations at execution time. |Planned security/correctness constraint |Domain research
@@ -31,7 +31,7 @@ Status: *draft*. Confirmed constraints come directly from the user; planned cons
 |ID |Constraint |Status
 |AC-O1 |The initial topology is one co-deployed process with extractable bounded-context boundaries. |Proposed — needs review
 |AC-O2 |The initial deployment, SQLite database/WAL files, and bare repositories use a single node with durable local storage. |Confirmed direction; backup topology needs review
-|AC-O3 |Embedded Java SSH, likely Apache MINA SSHD, requires a compatibility and security spike before production acceptance. |Proposed — needs review
+|AC-O3 |Embedded Java SSH, likely Apache MINA SSHD, requires a compatibility and security spike before production acceptance. |Dependency scaffolded; runtime behavior still needs review
 |AC-O4 |Availability, scale, backup/restore, disaster recovery, monitoring platform, and infrastructure ownership are unknown. |Needs review
 |===
 
@@ -44,3 +44,4 @@ Status: *draft*. Confirmed constraints come directly from the user; planned cons
 * One Gherkin feature source is reused across validation modes; feature text is not duplicated per runner.
 * ARC42 statements distinguish `draft`, `confirmed`, `planned`, `implementation-informed`, `stale`, and `needs-review`.
 * C4 sources are maintained under `docs/c4`; decisions are recorded under `docs/adr`.
+* The Maven reactor contains 21 modules (22 projects including the parent), targets Java 21/Spring Boot 4.1.0, and is verified with `./mvnw verify`; the current installed test JDK is 25 and compilation uses `--release 21`.

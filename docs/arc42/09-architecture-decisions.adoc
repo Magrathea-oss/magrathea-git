@@ -16,4 +16,4 @@ Status: *draft index*. ADR bodies are maintained under `docs/adr`.
 |xref:../adr/0008-evaluate-optional-repository-git-flow-governance.md[0008] |Evaluate optional repository Git Flow governance |Proposed — Deferred / Needs Review / Disabled
 |===
 
-Accepted ADRs record direct requirements and their necessary interpretation; they still describe planned architecture until implementation evidence exists. ADR-0008 records only an evaluation seam and explicit deferral: it does not select or implement Git Flow semantics.
+Accepted ADRs record direct requirements and their necessary interpretation. `REQ-NS-001` now provides partial implementation evidence for ADR-0003, ADR-0004, and ADR-0007 through the real SQLite adapter, dedicated bounded scheduler, and distinct command/query ports and models; it does not validate those decisions beyond the Namespace Catalog slice. ADR-0008 records only an evaluation seam and explicit deferral: it does not select or implement Git Flow semantics.

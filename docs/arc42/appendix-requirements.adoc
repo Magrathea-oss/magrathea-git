@@ -1,9 +1,9 @@
 = Appendix: Executable Requirements
 :toc:
 
-Status: *backlog-generated / not implemented*. This appendix reflects the nine feature files under `src/test/resources/features` as of 2026-07-12. They contain 34 unique `@REQ-*` scenario definitions (44 concrete example cases after expanding Scenario Outlines). Every requirement is declared `@not-implemented`; no Cucumber glue, runner, application implementation, or validation evidence is claimed.
+Status: *backlog-generated / partially implemented-and-validated*. This appendix reflects the nine feature files under `src/test/resources/features` as of 2026-07-12. They contain 34 unique `@REQ-*` scenario definitions (44 concrete example cases after expanding Scenario Outlines). `REQ-NS-001` is declared and observed `implemented-and-validated`; the other 33 requirements remain `not-implemented`.
 
-The feature files are the single Gherkin source for future validation modes. The repository policy classifies these capabilities as Story BDD. Cucumber is the planned executable validation mode, but no validation-mode tag or runnable glue is currently declared in the feature metadata.
+The feature files are the single Gherkin source for validation. Repository policy classifies these capabilities as Story BDD. Cucumber executes the focused `REQ-NS-001` scenario through shared feature text and thin glue; other requirements have no runnable implementation evidence.
 
 == Use-Case Overview
 
@@ -19,7 +19,7 @@ actor Collaborator
 actor "SSH Git client" as GitClient
 actor Operator
 
-rectangle "Magrathea Git (planned)" {
+rectangle "Magrathea Git (partial)" {
   usecase "UC-NAMESPACE-ORGANIZATION\nOrganize nested groups" as UC_NS
   usecase "UC-REPOSITORY-COLLABORATION\nCreate and browse repositories" as UC_REPO
   usecase "UC-SSH-IDENTITY\nIdentify clients by SSH key" as UC_SSH_ID
@@ -70,16 +70,16 @@ end note
 |[[UC-SQLITE-OPERATIONS]]`UC-SQLITE-OPERATIONS` |Operator |Reactive isolation, durability, and write contention |3 |Functional and/or non-functional |xref:../../src/test/resources/features/sqlite-operational-boundaries.feature[sqlite-operational-boundaries.feature]
 |===
 
-For every use case above, the declared validation mode is *Story BDD; planned Cucumber*. Current validation status is *not executable*: the feature source exists, but glue and implementation do not.
+The declared validation mode is *Story BDD with Cucumber*. `UC-NAMESPACE-ORGANIZATION` is partial: `REQ-NS-001` has runnable glue and implementation evidence, while `REQ-NS-002` and `REQ-NS-003` remain not executable. Every other use case remains backlog-only.
 
 == Use-Case-to-Gherkin Mapping and Scenario Catalogue
 
-`F` means `@functional-requirement`; `NF` means `@non-functional-requirement`. All rows also carry their enclosing `@UC-*` tag and `@not-implemented`. Scenario Outline example values are part of the linked feature source rather than duplicated here.
+`F` means `@functional-requirement`; `NF` means `@non-functional-requirement`. All rows carry their enclosing `@UC-*` tag. `REQ-NS-001` carries `@implemented-and-validated`; all other rows carry `@not-implemented`. Scenario Outline example values are part of the linked feature source rather than duplicated here.
 
 [cols="2,2,1,5,3,2",options="header"]
 |===
 |Requirement ID |Use case |Class |Scenario / executable rule |Additional tags |Declared and observed status
-|[[REQ-NS-001]]`REQ-NS-001` |xref:#UC-NAMESPACE-ORGANIZATION[UC-NAMESPACE-ORGANIZATION] |F |Create a repository below several subgroup levels |— |`not-implemented`; no validation
+|[[REQ-NS-001]]`REQ-NS-001` |xref:#UC-NAMESPACE-ORGANIZATION[UC-NAMESPACE-ORGANIZATION] |F |Create a repository below several subgroup levels |`@implemented-and-validated` |Implemented-and-validated: real SQLite, distinct command/query ports and models, dedicated bounded-elastic JDBC scheduler; focused Cucumber PASS (1 scenario/7 steps) and full `./mvnw verify` PASS
 |[[REQ-NS-002]]`REQ-NS-002` |xref:#UC-NAMESPACE-ORGANIZATION[UC-NAMESPACE-ORGANIZATION] |F |A permission granted on an ancestor applies to a descendant repository |— |`not-implemented`; no validation
 |[[REQ-NS-003]]`REQ-NS-003` |xref:#UC-NAMESPACE-ORGANIZATION[UC-NAMESPACE-ORGANIZATION] |F, NF |Authorization follows stable repository identity rather than a raw storage path |— |`not-implemented`; no validation
 
@@ -128,7 +128,7 @@ For every use case above, the declared validation mode is *Story BDD; planned Cu
 [cols="2,1,1,1,3",options="header"]
 |===
 |Use case |REQ definitions |Functional-tagged |Non-functional-tagged |Evidence status
-|UC-NAMESPACE-ORGANIZATION |3 |3 |1 |Backlog only; all `not-implemented`
+|UC-NAMESPACE-ORGANIZATION |3 |3 |1 |Partial: `REQ-NS-001` implemented-and-validated; 2 not implemented
 |UC-REPOSITORY-COLLABORATION |3 |3 |0 |Backlog only; all `not-implemented`
 |UC-SSH-IDENTITY |4 |1 |4 |Backlog only; all `not-implemented`
 |UC-SSH-GIT-SERVICES |4 |2 |4 |Backlog only; all `not-implemented`
@@ -137,10 +137,23 @@ For every use case above, the declared validation mode is *Story BDD; planned Cu
 |UC-WEB-NAVIGATION |3 |2 |1 |Backlog only; all `not-implemented`; `REQ-WEB-003` needs review
 |UC-METADATA-CQRS |3 |1 |3 |Backlog only; all `not-implemented`
 |UC-SQLITE-OPERATIONS |3 |1 |3 |Backlog only; all `not-implemented`
-|*Total* |*34* |*24* |*24* |*No implementation or validation evidence*
+|*Total* |*34* |*24* |*24* |*1 implemented-and-validated; 33 not implemented*
 |===
 
 Functional and non-functional counts overlap where a requirement carries both tags.
+
+== Validation Evidence
+
+`REQ-NS-001` creates the `engineering/platform/security` group hierarchy, creates `key-service` for the scenario's authorized collaborator, returns canonical path `engineering/platform/security/key-service`, and lists the repository in that group. The acceptance fixture uses a real temporary SQLite database, distinct command/query repository contracts and models, and a dedicated bounded-elastic JDBC scheduler.
+
+Evidence reported for the implemented slice:
+
+* focused Cucumber: PASS — 1 scenario, 7 steps;
+* full reactor: `./mvnw verify` PASS — 22 projects including the parent and 21 modules;
+* toolchain: installed JDK 25 compiling with Java release 21; Spring Boot 4.1.0 target;
+* operational follow-up: Xerial SQLite emits a Java native-access warning.
+
+This evidence does not implement or validate `REQ-NS-002`, `REQ-NS-003`, the dedicated CQRS/SQLite operational requirements, or any other backlog item. Bootstrap startup had passed previously, but no production deployment or end-to-end Git/SSH behavior is claimed.
 
 == Deferred Git Flow Governance
 

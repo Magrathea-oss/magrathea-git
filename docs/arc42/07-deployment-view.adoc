@@ -1,7 +1,7 @@
 = 7. Deployment View
 :toc:
 
-Status: *planned / needs-review*. This is a design candidate, not an as-built deployment.
+Status: *planned / partially scaffold-informed / needs-review*. The Maven bootstrap and Namespace Catalog SQLite slice provide local-process evidence, but this remains a deployment candidate rather than a production as-built view.
 
 == Planned Single-Node MVP
 
@@ -10,15 +10,15 @@ Status: *planned / needs-review*. This is a design candidate, not an as-built de
 include::../c4/export/plantuml-structurizr/structurizr-SingleNodeDeployment.puml[]
 ----
 
-The candidate topology maps all six application contexts to one Java 21/Spring Boot 4 process on one host. One SQLite database supplies metadata persistence; its live database, `-wal`, and `-shm` files remain together on local durable storage. A separately identified durable area stores bare repositories. HTTPS and SSH require distinct network listeners; exact ports and ingress are undecided.
+The candidate topology maps all six application contexts to one Java 21/Spring Boot 4 process on one host. The 21-module Maven scaffold (22 reactor projects with the parent) and a previously passing bootstrap startup support the co-deployment direction, but do not validate production packaging. One real SQLite database supplies the implemented Namespace Catalog slice; production placement of its live database, `-wal`, and `-shm` files together on local durable storage remains planned. A separately identified durable area stores bare repositories. HTTPS and SSH require distinct network listeners; exact ports and ingress are undecided.
 
 == Deployment Nodes
 
 [cols="2,3,2",options="header"]
 |===
 |Node |Mapped containers |Status
-|Application process |Identity and Access, Namespace Catalog, Git Repository Service, SSH Transport, Code Review, Web Experience, Xerial JDBC adapter, dedicated bounded database scheduler |Planned; Xerial/Java 21/Spring Boot 4 compatibility and executable packaging/process privileges TBD
-|Local metadata storage |SQLite Metadata Store including live database, WAL, and shared-memory files |Confirmed direction; location, permissions, checkpoint, backup/restore, and monitoring details TBD
+|Application process |Identity and Access, Namespace Catalog, Git Repository Service, SSH Transport, Code Review, Web Experience, Xerial JDBC adapter, dedicated bounded database scheduler |Partially scaffolded; Namespace Catalog SQLite adapter and dedicated scheduler validated, bootstrap startup previously passed; executable packaging/process privileges and other contexts remain TBD
+|Local metadata storage |SQLite Metadata Store including live database, WAL, and shared-memory files |Real temporary SQLite used by `REQ-NS-001`; production location, WAL policy, permissions, checkpoint, backup/restore, and monitoring remain TBD
 |Durable repository storage |Bare-Repository Storage |Planned; filesystem, mount, ownership, capacity, backup, and restore TBD
 |===
 

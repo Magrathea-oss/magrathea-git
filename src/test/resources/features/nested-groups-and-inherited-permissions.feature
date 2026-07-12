@@ -3,7 +3,7 @@ Ability: Organize repositories in nested groups with inherited permissions
   Magrathea Git must let collaborators use repositories in arbitrarily deep group paths
   while authorization follows the resolved repository identity and current group permissions.
 
-  @REQ-NS-001 @functional-requirement @not-implemented
+  @REQ-NS-001 @functional-requirement @implemented-and-validated
   Scenario: Create a repository below several subgroup levels
     Given the group "engineering" contains the subgroup "platform"
     And the subgroup "engineering/platform" contains the subgroup "security"

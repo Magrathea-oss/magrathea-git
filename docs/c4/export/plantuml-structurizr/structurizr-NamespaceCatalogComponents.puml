@@ -1,0 +1,90 @@
+@startuml
+title <size:24>C3 Namespace Catalog: REQ-NS-001 Implementation-Informed Slice</size>\n<size:24>IMPLEMENTATION-INFORMED FOR REQ-NS-001 only. NamespaceCatalogService implements hierarchy/repository command and group repository query use cases. Distinct command/query repository ports and row models are implemented by one SQLite adapter; its synchronous JDBC work runs on a dedicated bounded-elastic scheduler. Authorization, inbound adapters, broader lifecycle and route resolution, production database durability/WAL, Git storage integration, and every other capability remain planned or not implemented. Git Flow is disabled/deferred/needs-review/not implemented.</size>
+
+set separator none
+left to right direction
+skinparam ranksep 20
+skinparam nodesep 5
+hide stereotype
+
+<style>
+  root {
+    BackgroundColor: #ffffff;
+    FontColor: #444444;
+  }
+  // Element,Component,Implemented Slice
+  .Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U= {
+    BackgroundColor: #2e7d32;
+    LineColor: #205723;
+    LineStyle: 0;
+    LineThickness: 2;
+    RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,Database,Partial
+  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbA== {
+    BackgroundColor: #2f6f9f;
+    LineColor: #204d6f;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Relationship
+  .Relationship-UmVsYXRpb25zaGlw {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #444444;
+    FontColor: #444444;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // Magrathea Git
+  .Boundary-TWFncmF0aGVhIEdpdA== {
+    BackgroundColor: #ffffff;
+    LineColor: #204d6f;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #1168bd;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+  // Namespace Catalog
+  .Boundary-TmFtZXNwYWNlIENhdGFsb2c= {
+    BackgroundColor: #ffffff;
+    LineColor: #204d6f;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #438dd5;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+</style>
+
+rectangle "Magrathea Git\n<size:16>[Software System]</size>" <<Boundary-TWFncmF0aGVhIEdpdA==>> {
+  rectangle "Namespace Catalog\n<size:16>[Container: Java 21; Reactor; Xerial SQLite JDBC]</size>" <<Boundary-TmFtZXNwYWNlIENhdGFsb2c=>> {
+    rectangle "==SQLite Namespace Catalog Adapter\n<size:16>[Component: Xerial SQLite JDBC; Reactor bounded-elastic Scheduler]</size>\n\nIMPLEMENTED FOR REQ-NS-001: SqliteNamespaceCatalogAdapter implements both command and query ports against one SQLite database. Every blocking JDBC unit is subscribed on a dedicated namespace-catalog bounded-elastic Scheduler, which is disposed when the adapter closes." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.SQLiteNamespaceCatalogAdapter
+    rectangle "==Namespace Catalog Service\n<size:16>[Component: Java 21; Reactor Mono/Flux]</size>\n\nIMPLEMENTED FOR REQ-NS-001: NamespaceCatalogService implements GroupHierarchyCommands, RepositoryCommands, and GroupRepositoryQueries. It creates hierarchy prefixes sequentially, creates repository identities and canonical paths, and maps persisted rows to query results." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.NamespaceCatalogService
+    rectangle "==Catalog Command Repository Port\n<size:16>[Component: Java interface; Reactor Mono]</size>\n\nIMPLEMENTED FOR REQ-NS-001: NamespaceCatalogCommandRepository defines group and repository writes using the distinct GroupRow and RepositoryRow persistence models." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.CatalogCommandRepositoryPort
+    rectangle "==Catalog Query Repository Port\n<size:16>[Component: Java interface; Reactor Flux]</size>\n\nIMPLEMENTED FOR REQ-NS-001: NamespaceCatalogQueryRepository defines repository listing by NamespacePath using the RepositoryRow query model." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.NamespaceCatalog.CatalogQueryRepositoryPort
+  }
+
+  database "==SQLite Metadata Database\n<size:16>[Container: SQLite via synchronous Xerial JDBC; production durability and WAL planned]</size>\n\nPARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001: one SQLite database stores namespace_group and catalog_repository rows used by the implemented Namespace Catalog command/query adapter with immediate consistency. Durable production storage, WAL configuration, and schemas for identities, permissions, pull requests, reviews, and audit remain planned or not implemented. This is pragmatic command/query separation, not event sourcing, messaging, a generic bus, or separate command/query stores; Git objects and refs remain outside this database." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbA==>> as MagratheaGit.SQLiteMetadataDatabase
+}
+
+MagratheaGit.NamespaceCatalog.NamespaceCatalogService --> MagratheaGit.NamespaceCatalog.CatalogCommandRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Creates hierarchy groups and repository catalog rows through the command port\n<size:16>[Reactor Mono]</size>"
+MagratheaGit.NamespaceCatalog.NamespaceCatalogService --> MagratheaGit.NamespaceCatalog.CatalogQueryRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Lists repositories in a group through the query port\n<size:16>[Reactor Flux]</size>"
+MagratheaGit.NamespaceCatalog.SQLiteNamespaceCatalogAdapter --> MagratheaGit.NamespaceCatalog.CatalogCommandRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Implements group and repository writes"
+MagratheaGit.NamespaceCatalog.SQLiteNamespaceCatalogAdapter --> MagratheaGit.NamespaceCatalog.CatalogQueryRepositoryPort <<Relationship-UmVsYXRpb25zaGlw>> : "Implements group repository reads"
+MagratheaGit.NamespaceCatalog.SQLiteNamespaceCatalogAdapter --> MagratheaGit.SQLiteMetadataDatabase <<Relationship-UmVsYXRpb25zaGlw>> : "Creates namespace/catalog tables and executes command/query JDBC statements with immediate consistency\n<size:16>[Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler]</size>"
+
+@enduml

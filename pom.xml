@@ -41,6 +41,7 @@
     <spring-boot.version>4.1.0</spring-boot.version>
     <cucumber.version>7.34.4</cucumber.version>
     <javaspec.version>1.0.0-RC4</javaspec.version>
+    <jacoco.version>0.8.13</jacoco.version>
     <jgit.version>7.3.0.202506031305-r</jgit.version>
     <sshd.version>2.16.0</sshd.version>
     <sqlite-jdbc.version>3.50.3.0</sqlite-jdbc.version>
@@ -164,4 +165,36 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <profile>
+      <id>coverage</id>
+      <modules>
+        <module>coverage-report</module>
+      </modules>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.jacoco</groupId>
+            <artifactId>jacoco-maven-plugin</artifactId>
+            <version>${jacoco.version}</version>
+            <executions>
+              <execution>
+                <id>prepare-unit-test-coverage-agent</id>
+                <goals>
+                  <goal>prepare-agent</goal>
+                </goals>
+              </execution>
+              <execution>
+                <id>prepare-integration-test-coverage-agent</id>
+                <goals>
+                  <goal>prepare-agent-integration</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

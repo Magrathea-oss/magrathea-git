@@ -8,12 +8,37 @@ hide stereotype
     BackgroundColor: #ffffff;
     FontColor: #444444;
   }
+  // Element,Container,Database,Partial
+  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbA== {
+    BackgroundColor: #2f6f9f;
+    LineColor: #204d6f;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 200;
+  }
   // Element,Container,Database,Planned
   .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGxhbm5lZA== {
     BackgroundColor: #2f6f9f;
     LineColor: #204d6f;
     LineStyle: 10-10;
     LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 200;
+  }
+  // Element,Container,Partial
+  .Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbA== {
+    BackgroundColor: #2f6f9f;
+    LineColor: #204d6f;
+    LineStyle: 0;
+    LineThickness: 2;
+    RoundCorner: 20;
     FontColor: #ffffff;
     FontSize: 24;
     HorizontalAlignment: center;
@@ -70,8 +95,8 @@ hide stereotype
   // Magrathea Git
   .Boundary-TWFncmF0aGVhIEdpdA== {
     BackgroundColor: #ffffff;
-    LineColor: #0b4884;
-    LineStyle: 10-10;
+    LineColor: #204d6f;
+    LineStyle: 0;
     LineThickness: 2;
     FontColor: #1168bd;
     FontSize: 24;
@@ -86,7 +111,11 @@ hide stereotype
   }
 </style>
 
+database "==Container, Database, Partial" <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbA==>>
+
 database "==Container, Database, Planned" <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGxhbm5lZA==>>
+
+rectangle "==Container, Partial" <<Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbA==>>
 
 rectangle "==Container, Planned" <<Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA==>>
 

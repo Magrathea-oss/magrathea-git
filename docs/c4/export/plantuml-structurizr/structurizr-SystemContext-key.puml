@@ -33,11 +33,11 @@ hide stereotype
     Shadowing: 0;
     MaximumWidth: 200;
   }
-  // Element,Software System,Planned
-  .Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sUGxhbm5lZA== {
-    BackgroundColor: #1168bd;
-    LineColor: #0b4884;
-    LineStyle: 10-10;
+  // Element,Software System,Partial
+  .Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sUGFydGlhbA== {
+    BackgroundColor: #2f6f9f;
+    LineColor: #204d6f;
+    LineStyle: 0;
     LineThickness: 2;
     RoundCorner: 20;
     FontColor: #ffffff;
@@ -67,7 +67,7 @@ person "==Person" <<Element-RWxlbWVudCxQZXJzb24=>>
 
 rectangle "==Software System, External" <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw=>>
 
-rectangle "==Software System, Planned" <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sUGxhbm5lZA==>>
+rectangle "==Software System, Partial" <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sUGFydGlhbA==>>
 
 rectangle "." <<.Element-Transparent>> as 1
 1 --> 1 <<Relationship-UmVsYXRpb25zaGlw>> : "Relationship"

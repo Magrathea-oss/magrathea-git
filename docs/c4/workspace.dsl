@@ -1,4 +1,4 @@
-workspace "Magrathea Git" "Phase 1 EARLY architecture model for the planned self-hosted Git collaboration server, using pragmatic command/query separation over one local SQLite metadata database." {
+workspace "Magrathea Git" "Phase 2 LATE architecture model: implementation-informed for the REQ-NS-001 Namespace Catalog slice; every other capability remains planned or not implemented." {
 
   !identifiers hierarchical
 
@@ -7,10 +7,15 @@ workspace "Magrathea Git" "Phase 1 EARLY architecture model for the planned self
     administrator = person "Administrator" "Operates the self-hosted server and administers principals, SSH keys, memberships, groups, and repositories."
     gitClient = softwareSystem "Git Client" "External Git command-line client or compatible developer tool that speaks the Git smart protocol over SSH." "External"
 
-    magrathea = softwareSystem "Magrathea Git" "PLANNED: Self-hosted Git collaboration server with Git-over-SSH, arbitrary-depth groups, pull requests, and an original GitHub-familiar web experience." "Planned" {
+    magrathea = softwareSystem "Magrathea Git" "PARTIAL: REQ-NS-001 has an implementation-informed Namespace Catalog slice for nested group hierarchy creation, repository catalog creation, and group repository listing. Git-over-SSH, pull requests, the web experience, and all other capabilities remain planned or not implemented." "Partial" {
       identityAccess = container "Identity and Access" "PLANNED EXTRACTABLE BOUNDED CONTEXT: owns principals, SSH public keys, memberships, grants, roles, and current authorization decisions. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. The fixed SSH username 'git' is transport routing data; the accepted public key identifies the principal." "Java 21 bounded context; Spring Boot 4 integration planned" "Planned,Bounded Context"
 
-      namespaceCatalog = container "Namespace Catalog" "PLANNED EXTRACTABLE BOUNDED CONTEXT: owns the arbitrary-depth group tree, stable group and repository identities, canonical routes, repository catalog metadata, visibility, and lifecycle. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. It does not own Git objects or refs." "Java 21 bounded context; Spring Boot 4 integration planned" "Planned,Bounded Context"
+      namespaceCatalog = container "Namespace Catalog" "PARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001: creates arbitrary-depth group hierarchy rows, creates repository catalog entries with stable generated identities and canonical paths, and lists repositories directly in a group. NamespaceCatalogService separates group/repository commands from group repository queries through distinct persistence ports and models. SqliteNamespaceCatalogAdapter implements both ports over one SQLite database and isolates synchronous JDBC on a dedicated bounded-elastic scheduler. Authorization is supplied by the calling use case and is not implemented here; broader catalog lifecycle, visibility, route resolution, and Git storage integration remain planned or not implemented. Git Flow is disabled/deferred/needs-review/not implemented." "Java 21; Reactor; Xerial SQLite JDBC" "Partial,Bounded Context" {
+        namespaceCatalogService = component "Namespace Catalog Service" "IMPLEMENTED FOR REQ-NS-001: NamespaceCatalogService implements GroupHierarchyCommands, RepositoryCommands, and GroupRepositoryQueries. It creates hierarchy prefixes sequentially, creates repository identities and canonical paths, and maps persisted rows to query results." "Java 21; Reactor Mono/Flux" "Implemented Slice"
+        namespaceCatalogCommandPort = component "Catalog Command Repository Port" "IMPLEMENTED FOR REQ-NS-001: NamespaceCatalogCommandRepository defines group and repository writes using the distinct GroupRow and RepositoryRow persistence models." "Java interface; Reactor Mono" "Implemented Slice"
+        namespaceCatalogQueryPort = component "Catalog Query Repository Port" "IMPLEMENTED FOR REQ-NS-001: NamespaceCatalogQueryRepository defines repository listing by NamespacePath using the RepositoryRow query model." "Java interface; Reactor Flux" "Implemented Slice"
+        sqliteNamespaceCatalogAdapter = component "SQLite Namespace Catalog Adapter" "IMPLEMENTED FOR REQ-NS-001: SqliteNamespaceCatalogAdapter implements both command and query ports against one SQLite database. Every blocking JDBC unit is subscribed on a dedicated namespace-catalog bounded-elastic Scheduler, which is disposed when the adapter closes." "Xerial SQLite JDBC; Reactor bounded-elastic Scheduler" "Implemented Slice"
+      }
 
       gitRepository = container "Git Repository Service" "PLANNED EXTRACTABLE BOUNDED CONTEXT: owns bare-repository provisioning and Git ref/object operations, including upload-pack, receive-pack, queries, diffs, and conditional merge operations. Blocking filesystem, pack, and JGit work is isolated behind bounded execution resources rather than run on reactive event loops. Optional per-repository Git Flow governance is deferred/needs-review and disabled by default; receive-pack retains a future policy-enforcement seam, not an implemented Git Flow component." "Java 21; JGit planned (compatibility/version to verify)" "Planned,Bounded Context"
 
@@ -20,7 +25,7 @@ workspace "Magrathea Git" "Phase 1 EARLY architecture model for the planned self
 
       webExperience = container "Web Experience" "PLANNED EXTRACTABLE PRESENTATION CONTEXT/BFF: reactive web orchestration for an original GitHub-familiar UI covering repositories, trees, commits, diffs, nested groups, SSH-key management, and pull requests. It delegates authorization to Identity and Access; UI implementation details are not yet selected." "Spring Boot 4 reactive web orchestration, Java 21; UI technology TBD" "Planned,Bounded Context"
 
-      metadataStore = container "SQLite Metadata Database" "PLANNED: one local transactional metadata database on durable storage for principals, keys, memberships and grants, namespace/catalog metadata, pull requests, reviews, and audit records. Command and query adapters use the same database for immediate consistency; this is pragmatic CQRS, not event sourcing, messaging, a generic bus, or separate command/query stores. It is not authoritative for Git objects or refs." "SQLite with WAL; synchronous Xerial JDBC preferred pending Java 21/Spring Boot 4 compatibility verification" "Database,Planned"
+      metadataStore = container "SQLite Metadata Database" "PARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001: one SQLite database stores namespace_group and catalog_repository rows used by the implemented Namespace Catalog command/query adapter with immediate consistency. Durable production storage, WAL configuration, and schemas for identities, permissions, pull requests, reviews, and audit remain planned or not implemented. This is pragmatic command/query separation, not event sourcing, messaging, a generic bus, or separate command/query stores; Git objects and refs remain outside this database." "SQLite via synchronous Xerial JDBC; production durability and WAL planned" "Database,Partial"
 
       bareRepositoryStore = container "Durable Bare-Repository Storage" "PLANNED: dedicated durable local storage root containing bare Git repositories, objects, packs, and refs for the single-node MVP. Catalog identity and authorization are not derived solely from filesystem paths." "Local durable filesystem; layout TBD" "Database,Planned"
     }
@@ -46,7 +51,11 @@ workspace "Magrathea Git" "Phase 1 EARLY architecture model for the planned self
     magrathea.codeReview -> magrathea.gitRepository "Reads tips and diffs and requests a conditional merge/ref update using expected object IDs" "In-process application port initially"
 
     magrathea.identityAccess -> magrathea.metadataStore "Uses replaceable command-repository and authorization-query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
-    magrathea.namespaceCatalog -> magrathea.metadataStore "Uses replaceable catalog command and purpose-specific query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
+    magrathea.namespaceCatalog.namespaceCatalogService -> magrathea.namespaceCatalog.namespaceCatalogCommandPort "Creates hierarchy groups and repository catalog rows through the command port" "Reactor Mono"
+    magrathea.namespaceCatalog.namespaceCatalogService -> magrathea.namespaceCatalog.namespaceCatalogQueryPort "Lists repositories in a group through the query port" "Reactor Flux"
+    magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.namespaceCatalog.namespaceCatalogCommandPort "Implements group and repository writes"
+    magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.namespaceCatalog.namespaceCatalogQueryPort "Implements group repository reads"
+    magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.metadataStore "Creates namespace/catalog tables and executes command/query JDBC statements with immediate consistency" "Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler"
     magrathea.codeReview -> magrathea.metadataStore "Uses replaceable pull-request command and purpose-specific query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
     magrathea.gitRepository -> magrathea.bareRepositoryStore "Provisions and accesses bare repositories, objects, packs, and refs using bounded blocking execution" "JGit/filesystem access"
 
@@ -75,7 +84,7 @@ workspace "Magrathea Git" "Phase 1 EARLY architecture model for the planned self
   views {
     systemContext magrathea "SystemContext" {
       title "C1 System Context: Magrathea Git"
-      description "Phase 1 planned context: collaborators and administrators use a self-hosted Git collaboration server through HTTPS and restricted Git-over-SSH. Internal containers are intentionally hidden."
+      description "Phase 2 LATE context. Only the REQ-NS-001 Namespace Catalog slice is implementation-informed; external HTTPS and Git-over-SSH interactions and every other capability shown at this level remain planned or not implemented. Internal containers are intentionally hidden."
       include collaborator
       include administrator
       include gitClient
@@ -84,8 +93,8 @@ workspace "Magrathea Git" "Phase 1 EARLY architecture model for the planned self
     }
 
     container magrathea "Containers" {
-      title "C2 Containers: Planned Extractable Contexts and Data Stores"
-      description "The six application containers are intentionally extractable bounded contexts/runtime units. For the single-node MVP they are planned to be co-deployed in one Spring Boot 4/Java 21 process while retaining ownership boundaries. Commands and queries use separate behavior-focused ports and replaceable adapters over one local SQLite database with immediate consistency; no generic bus, messaging, event sourcing, or split stores are modeled. Durable bare-repository storage separately owns Git objects and refs. Optional per-repository Git Flow governance is deferred/needs-review and disabled by default."
+      title "C2 Containers: Partial Namespace Slice and Planned System"
+      description "IMPLEMENTATION-INFORMED only for REQ-NS-001: Namespace Catalog uses distinct command/query ports and models with one SQLite JDBC adapter over one database, and isolates blocking JDBC on a dedicated bounded-elastic scheduler. The other five application containers, production co-deployment, durable metadata topology, and bare-repository storage remain planned or not implemented. No generic bus, messaging, event sourcing, or split stores are modeled. Git Flow remains disabled/deferred/needs-review/not implemented."
       include collaborator
       include administrator
       include gitClient
@@ -100,6 +109,17 @@ workspace "Magrathea Git" "Phase 1 EARLY architecture model for the planned self
       autoLayout lr
     }
 
+    component magrathea.namespaceCatalog "NamespaceCatalogComponents" {
+      title "C3 Namespace Catalog: REQ-NS-001 Implementation-Informed Slice"
+      description "IMPLEMENTATION-INFORMED FOR REQ-NS-001 only. NamespaceCatalogService implements hierarchy/repository command and group repository query use cases. Distinct command/query repository ports and row models are implemented by one SQLite adapter; its synchronous JDBC work runs on a dedicated bounded-elastic scheduler. Authorization, inbound adapters, broader lifecycle and route resolution, production database durability/WAL, Git storage integration, and every other capability remain planned or not implemented. Git Flow is disabled/deferred/needs-review/not implemented."
+      include magrathea.namespaceCatalog.namespaceCatalogService
+      include magrathea.namespaceCatalog.namespaceCatalogCommandPort
+      include magrathea.namespaceCatalog.namespaceCatalogQueryPort
+      include magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter
+      include magrathea.metadataStore
+      autoLayout lr
+    }
+
     dynamic magrathea "SshFetch" {
       title "Runtime: SSH Fetch / Clone"
       description "PLANNED happy path. SSH Transport validates the fixed username and strict upload-pack command without a shell; key identity, canonical repository resolution, and read authorization precede ref advertisement or object transfer."
@@ -108,7 +128,7 @@ workspace "Magrathea Git" "Phase 1 EARLY architecture model for the planned self
       magrathea.sshTransport -> magrathea.identityAccess "3. Authenticate the public key and map it to a principal" "In-process application port initially"
       magrathea.identityAccess -> magrathea.metadataStore "4. Read active key and principal data through a purpose-specific query port" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
       magrathea.sshTransport -> magrathea.namespaceCatalog "5. Parse the allowlisted command and resolve a canonical path to repository identity" "In-process application port initially"
-      magrathea.namespaceCatalog -> magrathea.metadataStore "6. Read canonical namespace and repository catalog data through a purpose-specific query port" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
+      magrathea.namespaceCatalog -> magrathea.metadataStore "6. Read canonical namespace and repository catalog data through a purpose-specific query port" "Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler"
       magrathea.sshTransport -> magrathea.identityAccess "7. Authorize repository discovery/read for the current principal" "In-process application port initially"
       magrathea.sshTransport -> magrathea.gitRepository "8. Start the authorized upload-pack session on bounded blocking resources" "Git service application port and byte streams"
       magrathea.gitRepository -> magrathea.bareRepositoryStore "9. Read refs, objects, and packs from the bare repository" "JGit/filesystem access"
@@ -123,7 +143,7 @@ workspace "Magrathea Git" "Phase 1 EARLY architecture model for the planned self
       magrathea.sshTransport -> magrathea.identityAccess "3. Authenticate the public key and map it to a principal" "In-process application port initially"
       magrathea.identityAccess -> magrathea.metadataStore "4. Read active key and principal data through a purpose-specific query port" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
       magrathea.sshTransport -> magrathea.namespaceCatalog "5. Parse the allowlisted command and resolve a canonical path to repository identity" "In-process application port initially"
-      magrathea.namespaceCatalog -> magrathea.metadataStore "6. Read canonical namespace and repository catalog data through a purpose-specific query port" "Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)"
+      magrathea.namespaceCatalog -> magrathea.metadataStore "6. Read canonical namespace and repository catalog data through a purpose-specific query port" "Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler"
       magrathea.sshTransport -> magrathea.identityAccess "7. Authorize starting receive-pack for the current principal and repository" "In-process application port initially"
       magrathea.sshTransport -> magrathea.gitRepository "8. Start receive-pack processing on bounded blocking resources; ref updates remain unauthorized" "Git service application port and byte streams"
       magrathea.gitRepository -> magrathea.identityAccess "9. Reauthorize current permission for each proposed ref mutation" "In-process application port initially"
@@ -176,6 +196,14 @@ workspace "Magrathea Git" "Phase 1 EARLY architecture model for the planned self
       }
       element "Planned" {
         border dashed
+      }
+      element "Partial" {
+        background #2f6f9f
+        color #ffffff
+      }
+      element "Implemented Slice" {
+        background #2e7d32
+        color #ffffff
       }
       element "External" {
         background #999999

@@ -1,7 +1,7 @@
 = 8. Cross-cutting Concepts
 :toc:
 
-Status: *planned / Gherkin-informed*. The initial executable backlog now covers selected security, authorization, concurrency, persistence, UI-identity, and operational concepts, but all 34 requirements remain `@not-implemented` and no implementation evidence exists.
+Status: *planned / Gherkin-informed / partially implementation-informed*. `REQ-NS-001` validates selected Namespace Catalog, CQRS, SQLite, and scheduler concepts; the other 33 requirements remain not implemented.
 
 == Identity, Authentication, and Sessions
 
@@ -19,7 +19,7 @@ Strictly parse only upload-pack and receive-pack exec requests; do not invoke a 
 
 == Reactive and Blocking Boundaries
 
-WebFlux/Reactor orchestrates asynchronous workflows. JGit, filesystem, compression, history/diff traversal, pack processing, synchronous SSH repository callbacks, and JDBC execute through deferred adapters on dedicated bounded schedulers—not Netty/reactive event loops. JDBC uses a database-specific scheduler separate from Git workloads so pack load cannot starve metadata access; scheduler and connection-pool bounds must agree. Bound concurrency and queues separately for upload-pack, receive-pack, diff, merge, and metadata. Apply timeouts, size limits, deterministic resource closure, cancellation policy, per-repository ref-mutation serialization where needed, and scheduler saturation metrics.
+WebFlux/Reactor orchestrates asynchronous workflows. JGit, filesystem, compression, history/diff traversal, pack processing, synchronous SSH repository callbacks, and JDBC execute through deferred adapters on dedicated bounded schedulers—not Netty/reactive event loops. The implemented Namespace Catalog adapter wraps JDBC calls in deferred Reactor publishers and subscribes them on its own named bounded-elastic scheduler; the Cucumber slice exercised this boundary, but did not independently assert the executing thread name. JDBC uses a database-specific scheduler separate from future Git workloads so pack load cannot starve metadata access; scheduler and connection-pool bounds must agree. Bound concurrency and queues separately for upload-pack, receive-pack, diff, merge, and metadata. Apply timeouts, size limits, deterministic resource closure, cancellation policy, per-repository ref-mutation serialization where needed, and scheduler saturation metrics.
 
 == CQRS, Persistence, Transactions, and Consistency
 
@@ -27,7 +27,7 @@ Commands use task-named handlers/models and aggregate- or task-focused persisten
 
 One SQLite database is the initial authority for application metadata; bare repositories are the authority for Git objects/refs. Command and query adapters may share tables and update query models in the command transaction for immediate consistency. Event sourcing, generic command/query buses, messaging, asynchronous commands, separate stores, and eventual consistency are not introduced. A later separately stored projection would require a new decision covering change capture/outbox, idempotency, rebuild/checkpoint, lag observability, and read-your-writes.
 
-Prefer maintained Xerial SQLite JDBC behind the dedicated database scheduler, subject to a pinned-version Java 21/Spring Boot 4 spike. Keep the live database, `-wal`, and `-shm` files on local durable storage; enable WAL, keep reads/writes short, configure a measured busy timeout, retry with capped backoff only for idempotent operations, monitor checkpoint/WAL growth, and never include Git/filesystem/network work in a SQLite transaction. Stable IDs remain independent of slugs and paths. Cross-store workflows use explicit states, idempotency, retries, and reconcilers. Merge/provisioning failure semantics remain to be designed.
+The Namespace Catalog slice uses pinned Xerial SQLite JDBC behind its dedicated database scheduler and passed focused and full-reactor verification on installed JDK 25 with Java `--release 21`. This is compatibility evidence for the tested slice, not production-operability evidence. The run emits SQLite's Java native-access warning; startup flags/module configuration and future JDK behavior require operational follow-up. Keep the live database, `-wal`, and `-shm` files on local durable storage; enable WAL, keep reads/writes short, configure a measured busy timeout, retry with capped backoff only for idempotent operations, monitor checkpoint/WAL growth, and never include Git/filesystem/network work in a SQLite transaction. Stable IDs remain independent of slugs and paths. Cross-store workflows use explicit states, idempotency, retries, and reconcilers. Merge/provisioning failure semantics remain to be designed.
 
 == Repository Governance
 
@@ -55,4 +55,4 @@ Keep web-session secrets, SSH host private keys, encryption keys, and any deploy
 
 == Testing and Documentation
 
-Cucumber owns readable executable capabilities and quality scenarios; javaspec owns focused pure-domain invariants. Direct hand-written JUnit behavior tests are forbidden. Blocking-boundary checks, protocol integration, concurrency/race, traversal/fuzz, resource-limit, and backup/restore tests will be needed. Status labels must distinguish configuration/placeholders from implemented and validated behavior.
+Cucumber owns readable executable capabilities and quality scenarios; javaspec owns focused pure-domain invariants. Direct hand-written JUnit behavior tests are forbidden. The focused `REQ-NS-001` Cucumber run passed with 1 scenario and 7 steps, and the full `./mvnw verify` reactor passed. Blocking-thread assertions, protocol integration, concurrency/race, traversal/fuzz, resource-limit, and backup/restore tests are still needed. Status labels must distinguish configuration/placeholders from implemented and validated behavior.
