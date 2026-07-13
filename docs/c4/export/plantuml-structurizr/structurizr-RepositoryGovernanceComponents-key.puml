@@ -67,6 +67,17 @@ hide stereotype
     FontSize: 24;
     MaximumWidth: 200;
   }
+  // Git Repository Service
+  .Boundary-R2l0IFJlcG9zaXRvcnkgU2VydmljZQ== {
+    BackgroundColor: #ffffff;
+    LineColor: #204d6f;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #438dd5;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
   // Magrathea Git
   .Boundary-TWFncmF0aGVhIEdpdA== {
     BackgroundColor: #ffffff;

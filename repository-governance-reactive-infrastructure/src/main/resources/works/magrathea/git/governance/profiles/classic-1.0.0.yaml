@@ -1,4 +1,4 @@
-# Initial classic catalog artifact using only the public exact branch rule schema.
+# Classic profile with public typed initialization and ordinary exact branch semantics.
 apiVersion: magrathea.repository-governance.policy/v1
 kind: RepositoryPolicy
 metadata:
@@ -6,6 +6,11 @@ metadata:
   family: magrathea:classic
   version: 1.0.0
 policy:
+  bootstrap:
+    operation: initialize
+    refs:
+      - refs/heads/main
+    atomicity: required
   rules:
     - effect: allow
       matcher:

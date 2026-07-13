@@ -108,9 +108,12 @@ public final class InitialGovernanceCatalogSteps {
     @Then("no bundled profile receives a private predicate, effect, precedence, or bypass")
     public void noPrivateEvaluatorSemantics() {
         for (InitialProfileCatalog.Entry entry : catalog.entries()) {
-            var publicRecompilation = new CompiledPolicy(entry.compiledSnapshot().canonicalRules()).snapshot();
-            requireEqual(entry.compiledSnapshot(), publicRecompilation,
-                    "snapshot determined only by public rules for " + entry.family());
+            CompiledPolicy publicPolicy = entry.compiledSnapshot().bootstrapDeclaration()
+                    .map(bootstrap -> new CompiledPolicy(
+                            entry.compiledSnapshot().canonicalRules(), bootstrap))
+                    .orElseGet(() -> new CompiledPolicy(entry.compiledSnapshot().canonicalRules()));
+            requireEqual(entry.compiledSnapshot(), publicPolicy.snapshot(),
+                    "snapshot determined only by public declarations for " + entry.family());
         }
     }
 

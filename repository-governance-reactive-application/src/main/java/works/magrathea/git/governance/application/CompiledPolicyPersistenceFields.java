@@ -6,6 +6,9 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
@@ -25,6 +28,13 @@ public final class CompiledPolicyPersistenceFields {
         fields.put("profile.family", family);
         fields.put("schema.apiVersion", apiVersion);
         fields.put("schema.kind", kind);
+        compiledPolicy.snapshot().bootstrapDeclaration().ifPresent(bootstrap -> {
+            fields.put("bootstrap.operation", bootstrap.operation().name().toLowerCase(java.util.Locale.ROOT));
+            fields.put("bootstrap.atomicity", bootstrap.atomicity().name().toLowerCase(java.util.Locale.ROOT));
+            for (int index = 0; index < bootstrap.exactRefs().size(); index++) {
+                fields.put("bootstrap.refs.%04d".formatted(index), bootstrap.exactRefs().get(index));
+            }
+        });
         List<Rule> rules = compiledPolicy.snapshot().canonicalRules();
         for (int index = 0; index < rules.size(); index++) {
             String prefix = "rules.%04d.".formatted(index);
@@ -58,6 +68,29 @@ public final class CompiledPolicyPersistenceFields {
                     new ExactMatcher(branch, Optional.ofNullable(fields.get(prefix + "matcher.path"))),
                     ruleEffect));
         }
-        return new CompiledPolicy(rules);
+        String operation = fields.get("bootstrap.operation");
+        String atomicity = fields.get("bootstrap.atomicity");
+        if (operation == null && atomicity == null) {
+            return new CompiledPolicy(rules);
+        }
+        if (operation == null || atomicity == null) {
+            throw new IllegalStateException("Incomplete persisted bootstrap declaration");
+        }
+        List<String> refs = new ArrayList<>();
+        for (int index = 0; ; index++) {
+            String ref = fields.get("bootstrap.refs.%04d".formatted(index));
+            if (ref == null) {
+                break;
+            }
+            refs.add(ref);
+        }
+        try {
+            return new CompiledPolicy(rules, new BootstrapDeclaration(
+                    BootstrapOperation.valueOf(operation.toUpperCase(java.util.Locale.ROOT)),
+                    refs,
+                    AtomicityRequirement.valueOf(atomicity.toUpperCase(java.util.Locale.ROOT))));
+        } catch (IllegalArgumentException invalid) {
+            throw new IllegalStateException("Unsupported persisted bootstrap declaration", invalid);
+        }
     }
 }

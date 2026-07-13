@@ -1,0 +1,495 @@
+{
+  "schemaVersion": "derived-sft-messages-v1",
+  "episodeId": "0004-compiled-policy-bootstrap-semantics",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "source": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "traceId": "7ced36c2-d4be-4184-b4fd-a674e3dd01ea",
+    "eventsPath": "docs/dataset/artifacts/0004-compiled-policy-bootstrap-semantics/events.jsonl",
+    "eventsSha256": "392a7ca5ce65100b5b5b188499cb2df33232fb9f88eb5c95fa2a154b013ce1ad",
+    "eventCount": 278,
+    "rawEpisodePath": "docs/dataset/raw/v2/0004-compiled-policy-bootstrap-semantics.json",
+    "rawEpisodeSha256": "0a39c42baed0f716a1dceb81063da34ba6b4ed7fd1b7f7fc0e5ee8fcdf85adb1"
+  },
+  "coverage": {
+    "requirementId": "REQ-GOV-008",
+    "classification": "PARTIAL_PURE_DOMAIN_SUPPORT",
+    "behavior": "CompiledPolicy canonicalizes and hashes a typed bootstrap declaration and deterministically validates complete expected-unborn ref snapshots.",
+    "gherkinScenario": "Bootstrap a new repository with the selected profile before first writability",
+    "gherkinScenarioCompletion": false,
+    "note": "The JavaSpec slice proves only the pure-domain compiled contract. Story/application/JGit orchestration remains excluded."
+  },
+  "derivationPolicy": {
+    "chronology": "ascending sealed source-event sequence; commentary is temporally neutral",
+    "toolCalls": "real tool names, IDs, and bounded arguments copied from source message_end events",
+    "toolResults": "every retained result follows its structured source call; exact relevant output or documented bounded excerpt retained",
+    "removed": [
+      "turn/tool-execution duplicate envelopes",
+      "wiki actions and source inspection",
+      "JavaSpec source checkout inspection/build output",
+      "wrong-directory and Java-8-default corrected baseline attempts not needed for the behavior path",
+      "duplicate source reads and diff source dumps",
+      "warning-only Maven output and unrelated Cucumber scenario output"
+    ],
+    "redactions": [
+      "private home/workspace roots",
+      "private Maven cache roots"
+    ],
+    "hiddenReasoningIncluded": false
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Implement one pure-domain JavaSpec continuation with exact pre-baseline executable fingerprinting, meaningful specification-first RED, smallest compatible GREEN, and focused/module/reactor verification. Existing subjects do not repeat describe or generation. Preserve chronological observable evidence and bounded file scope.",
+      "derivation": {
+        "kind": "prompt-contract-summary",
+        "source": "bdd-java-spec-driven-v9"
+      }
+    },
+    {
+      "role": "user",
+      "content": "Extend existing CompiledPolicy for REQ-GOV-008 with a generic typed INITIALIZE bootstrap declaration: canonical deduplicated exact refs and atomicity participate in snapshot/hash identity; complete expected-unborn refs map to one seed object; partial, extra, conflicting, and insufficiently atomic candidates fail closed deterministically. Preserve existing rule evaluation. Exclude YAML, application, JGit, and Gherkin edits.",
+      "derivation": {
+        "kind": "canonical-task-with-coverage-annotation",
+        "sourceEventSequences": [
+          3
+        ]
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll preserve the exact selected JavaSpec artifact fingerprint before using baseline evidence.",
+      "tool_calls": [
+        {
+          "id": "call_gYuU8ocfMved3M6o1Am5qa3g|fc_0b970b17e7e283e5016a5423aff7208191a65f39302484d904",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./bin/javaspec --launcher-fingerprint",
+              "timeout": 120
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          18
+        ],
+        "transformation": "selected real source tool call in ascending chronology; duplicate envelopes removed; private roots redacted"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_gYuU8ocfMved3M6o1Am5qa3g|fc_0b970b17e7e283e5016a5423aff7208191a65f39302484d904",
+      "name": "bash",
+      "content": "javaspec.launcher.version=1.0.0-RC4-dev-7fd7054\njavaspec.launcher.jar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-7fd7054/javaspec-1.0.0-RC4-dev-7fd7054.jar\njavaspec.launcher.sha256=201e7702f61066e976ec7092cfb3c550a1e146a55c2dc92a555f5e4401374beb\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          21
+        ],
+        "transformation": "real paired source result; private roots redacted; no semantic result alteration"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "The existing subject and specification are present. I’ll establish the authoritative Java 21 domain baseline before editing.",
+      "tool_calls": [
+        {
+          "id": "call_nYUYDDZ5SlwgGHqKVyxQxkmT|fc_0b970b17e7e283e5016a5423ff54d48191806deeb15f28f27e",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --profile java21",
+              "timeout": 300
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          144
+        ],
+        "transformation": "selected real source tool call in ascending chronology; duplicate envelopes removed; private roots redacted"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_nYUYDDZ5SlwgGHqKVyxQxkmT|fc_0b970b17e7e283e5016a5423ff54d48191806deeb15f28f27e",
+      "name": "bash",
+      "content": "Found 3 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nspec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec describes record works.magrathea.git.repository.governance.domain.ProfileSelection; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java\nspec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec describes works.magrathea.git.repository.governance.domain.SemanticPolicyHash; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java\nCompilation up to date (6 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed (it compiles and evaluates bounded rules deterministically and fails closed)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec#it_exposes_the_exact_profile_selection_supplied_at_repository_creation (it exposes the exact profile selection supplied at repository creation)\n  PASSED spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec#it_computes_the_same_canonical_hash_regardless_of_field_iteration_order (it computes the same canonical hash regardless of field iteration order)\nExamples: 3 total, 3 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          147
+        ],
+        "transformation": "real paired source result; private roots redacted; no semantic result alteration"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Baseline is 3/3 with zero pending. I’ll add one JavaSpec example for the coherent bootstrap policy-semantics contract.",
+      "tool_calls": [
+        {
+          "id": "call_f0ulJqMzVFol3SCjGZkEsJWB|fc_0b970b17e7e283e5016a542445bca48191a2ec1986795cc70e",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+              "edits": [
+                {
+                  "oldText": "import java.util.List;\nimport java.util.Optional;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;",
+                  "newText": "import java.util.List;\nimport java.util.Map;\nimport java.util.Optional;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapConformance;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapRefTransition;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapViolation;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.CandidateBootstrapRefSnapshot;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;"
+                },
+                {
+                  "oldText": "        shouldEqual(forward.evaluate(new InputFacts(\"refs/heads/develop\", Optional.empty())), new Evaluation(\n                Decision.DENY,\n                List.of(new Diagnostic(\"GOV-POLICY-001\", \"No policy rule matched the complete input facts.\")),\n                new EffectPlan(List.of())));\n    }\n}",
+                  "newText": "        shouldEqual(forward.evaluate(new InputFacts(\"refs/heads/develop\", Optional.empty())), new Evaluation(\n                Decision.DENY,\n                List.of(new Diagnostic(\"GOV-POLICY-001\", \"No policy rule matched the complete input facts.\")),\n                new EffectPlan(List.of())));\n    }\n\n    public void it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics() {\n        Rule allowMain = new Rule(new ExactMatcher(\"refs/heads/main\", Optional.empty()), RuleEffect.ALLOW);\n        BootstrapDeclaration forwardDeclaration = new BootstrapDeclaration(\n                BootstrapOperation.INITIALIZE,\n                List.of(\"refs/heads/develop\", \"refs/heads/main\", \"refs/heads/main\"),\n                AtomicityRequirement.REQUIRED);\n        BootstrapDeclaration reorderedDeclaration = new BootstrapDeclaration(\n                BootstrapOperation.INITIALIZE,\n                List.of(\"refs/heads/main\", \"refs/heads/develop\"),\n                AtomicityRequirement.REQUIRED);\n        CompiledPolicy forward = new CompiledPolicy(List.of(allowMain), forwardDeclaration);\n        CompiledPolicy reordered = new CompiledPolicy(List.of(allowMain), reorderedDeclaration);\n        CompiledPolicy changedRefs = new CompiledPolicy(List.of(allowMain), new BootstrapDeclaration(\n                BootstrapOperation.INITIALIZE,\n                List.of(\"refs/heads/main\"),\n                AtomicityRequirement.REQUIRED));\n        CompiledPolicy changedAtomicity = new CompiledPolicy(List.of(allowMain), new BootstrapDeclaration(\n                BootstrapOperation.INITIALIZE,\n                List.of(\"refs/heads/develop\", \"refs/heads/main\"),\n                AtomicityRequirement.NOT_REQUIRED));\n\n        shouldEqual(forward.snapshot(), reordered.snapshot());\n        shouldEqual(forward.snapshot().bootstrapDeclaration(), Optional.of(reorderedDeclaration));\n        shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());\n        shouldEqual(forward.snapshot().semanticHash().equals(changedRefs.snapshot().semanticHash()), false);\n        shouldEqual(forward.snapshot().semanticHash().equals(changedAtomicity.snapshot().semanticHash()), false);\n\n        CandidateBootstrapRefSnapshot exact = forwardDeclaration.candidate(\"seed-1\", true);\n        shouldEqual(forward.checkBootstrap(exact), new BootstrapConformance(true, List.of()));\n        shouldEqual(changedAtomicity.checkBootstrap(changedAtomicity.snapshot()\n                .bootstrapDeclaration().orElseThrow().candidate(\"seed-1\", false)),\n                new BootstrapConformance(true, List.of()));\n\n        CandidateBootstrapRefSnapshot partial = new CandidateBootstrapRefSnapshot(\n                BootstrapOperation.INITIALIZE,\n                \"seed-1\",\n                Map.of(\"refs/heads/main\", new BootstrapRefTransition(Optional.empty(), \"seed-1\")),\n                true);\n        CandidateBootstrapRefSnapshot extra = new CandidateBootstrapRefSnapshot(\n                BootstrapOperation.INITIALIZE,\n                \"seed-1\",\n                Map.of(\n                        \"refs/heads/main\", new BootstrapRefTransition(Optional.empty(), \"seed-1\"),\n                        \"refs/heads/develop\", new BootstrapRefTransition(Optional.empty(), \"seed-1\"),\n                        \"refs/heads/release\", new BootstrapRefTransition(Optional.empty(), \"seed-1\")),\n                true);\n        CandidateBootstrapRefSnapshot conflicting = new CandidateBootstrapRefSnapshot(\n                BootstrapOperation.INITIALIZE,\n                \"seed-1\",\n                Map.of(\n                        \"refs/heads/main\", new BootstrapRefTransition(Optional.of(\"existing-1\"), \"seed-1\"),\n                        \"refs/heads/develop\", new BootstrapRefTransition(Optional.empty(), \"seed-2\")),\n                true);\n\n        shouldEqual(forward.checkBootstrap(partial), new BootstrapConformance(\n                false, List.of(BootstrapViolation.MISSING_DECLARED_REF)));\n        shouldEqual(forward.checkBootstrap(extra), new BootstrapConformance(\n                false, List.of(BootstrapViolation.EXTRA_UNDECLARED_REF)));\n        shouldEqual(forward.checkBootstrap(conflicting), new BootstrapConformance(\n                false, List.of(BootstrapViolation.CONFLICTING_REF)));\n        shouldEqual(forward.checkBootstrap(forwardDeclaration.candidate(\"seed-1\", false)), new BootstrapConformance(\n                false, List.of(BootstrapViolation.ATOMICITY_REQUIRED)));\n    }\n}"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          174
+        ],
+        "transformation": "selected real source tool call in ascending chronology; duplicate envelopes removed; private roots redacted"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_f0ulJqMzVFol3SCjGZkEsJWB|fc_0b970b17e7e283e5016a542445bca48191a2ec1986795cc70e",
+      "name": "edit",
+      "content": "Successfully replaced 2 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java.",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          177
+        ],
+        "transformation": "real paired source result; private roots redacted; no semantic result alteration"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "The specification changed first. I’ll run only the new example to obtain meaningful RED against unchanged production.",
+      "tool_calls": [
+        {
+          "id": "call_5dgpP5DmhFh9Imq9JVL8M5q9|fc_0b970b17e7e283e5016a5424627a7c81918cc2caaffcc90054",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --profile java21 --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics --report target/javaspec-bootstrap-red.json",
+              "timeout": 300
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          186
+        ],
+        "transformation": "selected real source tool call in ascending chronology; duplicate envelopes removed; private roots redacted"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5dgpP5DmhFh9Imq9JVL8M5q9|fc_0b970b17e7e283e5016a5424627a7c81918cc2caaffcc90054",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompilation failed:\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:7:71: error: cannot find symbol   symbol:   class AtomicityRequirement   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:8:71: error: cannot find symbol   symbol:   class BootstrapConformance   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:9:71: error: cannot find symbol   symbol:   class BootstrapDeclaration   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:10:71: error: cannot find symbol   symbol:   class BootstrapOperation   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:11:71: error: cannot find symbol   symbol:   class BootstrapRefTransition   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:12:71: error: cannot find symbol   symbol:   class BootstrapViolation   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:13:71: error: cannot find symbol   symbol:   class CandidateBootstrapRefSnapshot   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n[additional repetitive missing-symbol diagnostics omitted]\nCommand exited with code 1\n",
+      "is_error": true,
+      "derivation": {
+        "sourceEventSequences": [
+          189
+        ],
+        "transformation": "verbatim bounded excerpt retaining subject, failure, seven missing bootstrap types, and exit; repetitive downstream diagnostics omitted"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "RED is scoped to the missing bootstrap API. I’ll implement the smallest compatible extension to existing CompiledPolicy.",
+      "tool_calls": [
+        {
+          "id": "call_ecLmlXvrWdkFIfYHD34MCHFx|fc_0b970b17e7e283e5016a5424778f54819193573b2177a6e5ab",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+              "edits": [
+                {
+                  "oldText": "import java.util.Comparator;\nimport java.util.LinkedHashMap;\nimport java.util.List;",
+                  "newText": "import java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.LinkedHashMap;\nimport java.util.List;"
+                },
+                {
+                  "oldText": "    public CompiledPolicy(List<Rule> rules) {\n        List<Rule> canonicalRules = Objects.requireNonNull(rules, \"rules\").stream()\n                .sorted(CANONICAL_RULE_ORDER)\n                .distinct()\n                .toList();\n        snapshot = new Snapshot(\n                SCHEMA_ID,\n                COMPILER_ID,\n                new SemanticPolicyHash(normalizedFields(canonicalRules)).value(),\n                canonicalRules);\n    }",
+                  "newText": "    public CompiledPolicy(List<Rule> rules) {\n        this(rules, Optional.empty());\n    }\n\n    public CompiledPolicy(List<Rule> rules, BootstrapDeclaration bootstrapDeclaration) {\n        this(rules, Optional.of(Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\")));\n    }\n\n    private CompiledPolicy(List<Rule> rules, Optional<BootstrapDeclaration> bootstrapDeclaration) {\n        List<Rule> canonicalRules = Objects.requireNonNull(rules, \"rules\").stream()\n                .sorted(CANONICAL_RULE_ORDER)\n                .distinct()\n                .toList();\n        snapshot = new Snapshot(\n                SCHEMA_ID,\n                COMPILER_ID,\n                new SemanticPolicyHash(normalizedFields(canonicalRules, bootstrapDeclaration)).value(),\n                canonicalRules,\n                bootstrapDeclaration);\n    }"
+                },
+                {
+                  "oldText": "    private static Map<String, String> normalizedFields(List<Rule> rules) {\n        Map<String, String> fields = new LinkedHashMap<>();\n        fields.put(\"schema.id\", SCHEMA_ID);\n        fields.put(\"compiler.id\", COMPILER_ID);\n        fields.put(\"rule.count\", Integer.toString(rules.size()));\n        for (int index = 0; index < rules.size(); index++) {\n            Rule rule = rules.get(index);\n            String prefix = \"rule.\" + index + \".\";\n            fields.put(prefix + \"effect\", rule.effect().name());\n            fields.put(prefix + \"matcher.branch\", rule.matcher().branch());\n            fields.put(prefix + \"matcher.path.present\", Boolean.toString(rule.matcher().path().isPresent()));\n            rule.matcher().path().ifPresent(path -> fields.put(prefix + \"matcher.path\", path));\n        }\n        return fields;\n    }\n\n    public enum RuleEffect { ALLOW, DENY }",
+                  "newText": "    public BootstrapConformance checkBootstrap(CandidateBootstrapRefSnapshot candidate) {\n        Objects.requireNonNull(candidate, \"candidate\");\n        if (snapshot.bootstrapDeclaration().isEmpty()) {\n            return new BootstrapConformance(false, List.of(BootstrapViolation.BOOTSTRAP_NOT_DECLARED));\n        }\n\n        BootstrapDeclaration declaration = snapshot.bootstrapDeclaration().orElseThrow();\n        List<BootstrapViolation> violations = new ArrayList<>();\n        if (candidate.operation() != declaration.operation()) {\n            violations.add(BootstrapViolation.OPERATION_MISMATCH);\n        }\n        if (!candidate.refs().keySet().containsAll(declaration.exactRefs())) {\n            violations.add(BootstrapViolation.MISSING_DECLARED_REF);\n        }\n        if (!declaration.exactRefs().containsAll(candidate.refs().keySet())) {\n            violations.add(BootstrapViolation.EXTRA_UNDECLARED_REF);\n        }\n        boolean conflictingRef = declaration.exactRefs().stream()\n                .filter(candidate.refs()::containsKey)\n                .map(candidate.refs()::get)\n                .anyMatch(transition -> transition.expectedObjectId().isPresent()\n                        || !candidate.seedObjectId().equals(transition.resultingObjectId()));\n        if (conflictingRef) {\n            violations.add(BootstrapViolation.CONFLICTING_REF);\n        }\n        if (declaration.atomicity() == AtomicityRequirement.REQUIRED && !candidate.executedAtomically()) {\n            violations.add(BootstrapViolation.ATOMICITY_REQUIRED);\n        }\n        return new BootstrapConformance(violations.isEmpty(), violations);\n    }\n\n    private static Map<String, String> normalizedFields(\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration) {\n        Map<String, String> fields = new LinkedHashMap<>();\n        fields.put(\"schema.id\", SCHEMA_ID);\n        fields.put(\"compiler.id\", COMPILER_ID);\n        fields.put(\"rule.count\", Integer.toString(rules.size()));\n        for (int index = 0; index < rules.size(); index++) {\n            Rule rule = rules.get(index);\n            String prefix = \"rule.\" + index + \".\";\n            fields.put(prefix + \"effect\", rule.effect().name());\n            fields.put(prefix + \"matcher.branch\", rule.matcher().branch());\n            fields.put(prefix + \"matcher.path.present\", Boolean.toString(rule.matcher().path().isPresent()));\n            rule.matcher().path().ifPresent(path -> fields.put(prefix + \"matcher.path\", path));\n        }\n        bootstrapDeclaration.ifPresent(bootstrap -> {\n            fields.put(\"bootstrap.operation\", bootstrap.operation().name());\n            fields.put(\"bootstrap.atomicity\", bootstrap.atomicity().name());\n            fields.put(\"bootstrap.ref.count\", Integer.toString(bootstrap.exactRefs().size()));\n            for (int index = 0; index < bootstrap.exactRefs().size(); index++) {\n                fields.put(\"bootstrap.ref.\" + index, bootstrap.exactRefs().get(index));\n            }\n        });\n        return fields;\n    }\n\n    public enum RuleEffect { ALLOW, DENY }"
+                },
+                {
+                  "oldText": "    public enum Decision { ALLOW, DENY }\n\n    public record ExactMatcher(String branch, Optional<String> path) {",
+                  "newText": "    public enum Decision { ALLOW, DENY }\n\n    public enum BootstrapOperation { INITIALIZE }\n\n    public enum AtomicityRequirement { REQUIRED, NOT_REQUIRED }\n\n    public enum BootstrapViolation {\n        BOOTSTRAP_NOT_DECLARED,\n        OPERATION_MISMATCH,\n        MISSING_DECLARED_REF,\n        EXTRA_UNDECLARED_REF,\n        CONFLICTING_REF,\n        ATOMICITY_REQUIRED\n    }\n\n    public record BootstrapDeclaration(\n            BootstrapOperation operation,\n            List<String> exactRefs,\n            AtomicityRequirement atomicity) {\n        public BootstrapDeclaration {\n            Objects.requireNonNull(operation, \"operation\");\n            exactRefs = Objects.requireNonNull(exactRefs, \"exactRefs\").stream()\n                    .map(ref -> requireText(ref, \"exactRef\"))\n                    .sorted()\n                    .distinct()\n                    .toList();\n            if (exactRefs.isEmpty()) {\n                throw new IllegalArgumentException(\"exactRefs must not be empty\");\n            }\n            Objects.requireNonNull(atomicity, \"atomicity\");\n        }\n\n        public CandidateBootstrapRefSnapshot candidate(String seedObjectId, boolean executedAtomically) {\n            requireText(seedObjectId, \"seedObjectId\");\n            Map<String, BootstrapRefTransition> refs = new LinkedHashMap<>();\n            exactRefs.forEach(ref -> refs.put(\n                    ref,\n                    new BootstrapRefTransition(Optional.empty(), seedObjectId)));\n            return new CandidateBootstrapRefSnapshot(operation, seedObjectId, refs, executedAtomically);\n        }\n    }\n\n    public record BootstrapRefTransition(Optional<String> expectedObjectId, String resultingObjectId) {\n        public BootstrapRefTransition {\n            expectedObjectId = Objects.requireNonNull(expectedObjectId, \"expectedObjectId\");\n            expectedObjectId.ifPresent(value -> requireText(value, \"expectedObjectId\"));\n            requireText(resultingObjectId, \"resultingObjectId\");\n        }\n    }\n\n    public record CandidateBootstrapRefSnapshot(\n            BootstrapOperation operation,\n            String seedObjectId,\n            Map<String, BootstrapRefTransition> refs,\n            boolean executedAtomically) {\n        public CandidateBootstrapRefSnapshot {\n            Objects.requireNonNull(operation, \"operation\");\n            requireText(seedObjectId, \"seedObjectId\");\n            refs = Map.copyOf(Objects.requireNonNull(refs, \"refs\"));\n            refs.forEach((ref, transition) -> {\n                requireText(ref, \"ref\");\n                Objects.requireNonNull(transition, \"transition\");\n            });\n        }\n    }\n\n    public record BootstrapConformance(boolean conforms, List<BootstrapViolation> violations) {\n        public BootstrapConformance {\n            violations = List.copyOf(Objects.requireNonNull(violations, \"violations\"));\n            if (conforms != violations.isEmpty()) {\n                throw new IllegalArgumentException(\"conforms must agree with violations\");\n            }\n        }\n    }\n\n    public record ExactMatcher(String branch, Optional<String> path) {"
+                },
+                {
+                  "oldText": "    public record Snapshot(String schemaId, String compilerId, String semanticHash, List<Rule> canonicalRules) {\n        public Snapshot {\n            requireText(schemaId, \"schemaId\");\n            requireText(compilerId, \"compilerId\");\n            requireText(semanticHash, \"semanticHash\");\n            canonicalRules = List.copyOf(canonicalRules);\n        }\n    }",
+                  "newText": "    public record Snapshot(\n            String schemaId,\n            String compilerId,\n            String semanticHash,\n            List<Rule> canonicalRules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration) {\n        public Snapshot {\n            requireText(schemaId, \"schemaId\");\n            requireText(compilerId, \"compilerId\");\n            requireText(semanticHash, \"semanticHash\");\n            canonicalRules = List.copyOf(canonicalRules);\n            bootstrapDeclaration = Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\");\n        }\n    }"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          192
+        ],
+        "transformation": "selected real source tool call in ascending chronology; duplicate envelopes removed; private roots redacted"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ecLmlXvrWdkFIfYHD34MCHFx|fc_0b970b17e7e283e5016a5424778f54819193573b2177a6e5ab",
+      "name": "edit",
+      "content": "Successfully replaced 5 block(s) in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java.",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          195
+        ],
+        "transformation": "real paired source result; private roots redacted; no semantic result alteration"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll run the selected example and require zero pending.",
+      "tool_calls": [
+        {
+          "id": "call_H7bwuAjS0w5KsdVgVDCZKk16|fc_0b970b17e7e283e5016a5424a3806081918f9de7740eaafa7d",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --profile java21 --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics --report target/javaspec-bootstrap-green.json",
+              "timeout": 300
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          204
+        ],
+        "transformation": "selected real source tool call in ascending chronology; duplicate envelopes removed; private roots redacted"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_H7bwuAjS0w5KsdVgVDCZKk16|fc_0b970b17e7e283e5016a5424a3806081918f9de7740eaafa7d",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompiled 6 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics (it canonicalizes and checks the declared bootstrap snapshot as policy semantics)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          207
+        ],
+        "transformation": "real paired source result; private roots redacted; no semantic result alteration"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Focused GREEN is 1/1. I’ll verify both CompiledPolicy behaviors together.",
+      "tool_calls": [
+        {
+          "id": "call_BEKAhqZmaYxcSOG5sfAYAUvh|fc_0b970b17e7e283e5016a5424ae376481918d815a2aa5bfcca7",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --profile java21 --class works.magrathea.git.repository.governance.domain.CompiledPolicy --report target/javaspec-compiled-policy-full.json",
+              "timeout": 300
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          216
+        ],
+        "transformation": "selected real source tool call in ascending chronology; duplicate envelopes removed; private roots redacted"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_BEKAhqZmaYxcSOG5sfAYAUvh|fc_0b970b17e7e283e5016a5424ae376481918d815a2aa5bfcca7",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompilation up to date (6 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed (it compiles and evaluates bounded rules deterministically and fails closed)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics (it canonicalizes and checks the declared bootstrap snapshot as policy semantics)\nExamples: 2 total, 2 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          219
+        ],
+        "transformation": "real paired source result; private roots redacted; no semantic result alteration"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "CompiledPolicy is 2/2. I’ll run all domain JavaSpec examples.",
+      "tool_calls": [
+        {
+          "id": "call_69IwmUtzRG64L9VWWcUmLVxj|fc_0b970b17e7e283e5016a5424b125348191a49f86ccb63955a0",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --profile java21 --report target/javaspec-domain-full.json",
+              "timeout": 300
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          222
+        ],
+        "transformation": "selected real source tool call in ascending chronology; duplicate envelopes removed; private roots redacted"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_69IwmUtzRG64L9VWWcUmLVxj|fc_0b970b17e7e283e5016a5424b125348191a49f86ccb63955a0",
+      "name": "bash",
+      "content": "Found 3 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nspec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec describes record works.magrathea.git.repository.governance.domain.ProfileSelection; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java\nspec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec describes works.magrathea.git.repository.governance.domain.SemanticPolicyHash; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java\nCompilation up to date (6 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed (it compiles and evaluates bounded rules deterministically and fails closed)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics (it canonicalizes and checks the declared bootstrap snapshot as policy semantics)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec#it_exposes_the_exact_profile_selection_supplied_at_repository_creation (it exposes the exact profile selection supplied at repository creation)\n  PASSED spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec#it_computes_the_same_canonical_hash_regardless_of_field_iteration_order (it computes the same canonical hash regardless of field iteration order)\nExamples: 4 total, 4 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          225
+        ],
+        "transformation": "real paired source result; private roots redacted; no semantic result alteration"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Domain JavaSpec is 4/4 with zero pending. I’ll run the affected Maven module.",
+      "tool_calls": [
+        {
+          "id": "call_64wOB9qwrpT9PQTN5yqgARDd|fc_0b970b17e7e283e5016a5424b5c05c8191bf369b0c2987ef8c",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -q -pl repository-governance-domain test",
+              "timeout": 600
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          228
+        ],
+        "transformation": "selected real source tool call in ascending chronology; duplicate envelopes removed; private roots redacted"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_64wOB9qwrpT9PQTN5yqgARDd|fc_0b970b17e7e283e5016a5424b5c05c8191bf369b0c2987ef8c",
+      "name": "bash",
+      "content": "Command completed successfully with exit code 0; warning-only and unrelated acceptance output omitted.\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          231
+        ],
+        "transformation": "paired successful result reduced to exit semantics; warning-only and unrelated Maven output omitted by minimization policy"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "The module passes. I’ll verify the full reactor without retaining unrelated scenario output in the derived candidate.",
+      "tool_calls": [
+        {
+          "id": "call_QA77nsiem3yReZqPmY3Ltyf2|fc_0b970b17e7e283e5016a5424bf8b2881918473a2c610bae57e",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -q test",
+              "timeout": 1200
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          240
+        ],
+        "transformation": "selected real source tool call in ascending chronology; duplicate envelopes removed; private roots redacted"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_QA77nsiem3yReZqPmY3Ltyf2|fc_0b970b17e7e283e5016a5424bf8b2881918473a2c610bae57e",
+      "name": "bash",
+      "content": "Command completed successfully with exit code 0; warning-only and unrelated acceptance output omitted.\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          243
+        ],
+        "transformation": "paired successful result reduced to exit semantics; warning-only and unrelated Maven output omitted by minimization policy"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "All verification passes. I’ll capture exact final hashes and bounded Git state.",
+      "tool_calls": [
+        {
+          "id": "call_vlscJp0gAbdNHgF4MZw5Uphl|fc_0b970b17e7e283e5016a5424dbad048191b160dad547b8d240",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java && git rev-parse HEAD^{commit} HEAD^{tree} && git status --short"
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          258
+        ],
+        "transformation": "selected real source tool call in ascending chronology; duplicate envelopes removed; private roots redacted"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_vlscJp0gAbdNHgF4MZw5Uphl|fc_0b970b17e7e283e5016a5424dbad048191b160dad547b8d240",
+      "name": "bash",
+      "content": "0e2d9907172bcf7b7a766092f7d7b599fc6c639ff824429a654950bdd1b0e2ce  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nb887b80a893f7232bc8cdea878320d86f20781ae269a4f9d9f1a0e4800761875  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\n0eeabdf41f545fb3bf3f3d00a90ea7df951703343013d06c862b2ae2e36413ee  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java\nbce6985a63852a4f00f788160266925f092edcb057f0c448596df12be37e20bf  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java\ncb2f0b623a4ac9bb11ddef935b37068aa12f3c73\nfe5f5bfcb4a396ee84343fa834fec84d64f06e66\n M repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n M repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          261
+        ],
+        "transformation": "real paired source result; private roots redacted; no semantic result alteration"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Implemented and validated the REQ-GOV-008 pure-domain continuation. Bootstrap refs are canonical and identity-bearing; exact expected-unborn single-seed candidates conform; partial, extra, conflicting, and required-non-atomic candidates fail closed. Focused JavaSpec 1/1, CompiledPolicy 2/2, domain 4/4, module Maven, and full reactor pass. Exactly the two authorized CompiledPolicy files changed. REQ-GOV-008 Story/application/JGit orchestration remains incomplete.",
+      "derivation": {
+        "kind": "bounded-final-handoff-summary",
+        "sourceEventSequences": [
+          273
+        ]
+      }
+    }
+  ]
+}

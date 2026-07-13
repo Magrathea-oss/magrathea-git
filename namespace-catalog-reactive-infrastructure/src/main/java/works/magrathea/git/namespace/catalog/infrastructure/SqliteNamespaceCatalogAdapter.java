@@ -58,7 +58,9 @@ public final class SqliteNamespaceCatalogAdapter
                                 REFERENCES catalog_repository(repository_id),
                             lifetime_governance_family TEXT NOT NULL,
                             write_state TEXT NOT NULL
-                                CHECK (write_state = 'GOVERNANCE_BOOTSTRAP_PENDING')
+                                CHECK (write_state IN (
+                                    'GOVERNANCE_BOOTSTRAP_PENDING',
+                                    'GOVERNANCE_WRITABLE'))
                         )
                         """);
                 statement.executeUpdate("""

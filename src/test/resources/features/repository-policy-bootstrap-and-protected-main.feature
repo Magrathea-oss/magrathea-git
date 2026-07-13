@@ -1,10 +1,10 @@
-@UC-REPOSITORY-POLICY-ENFORCEMENT @not-implemented
+@UC-REPOSITORY-POLICY-ENFORCEMENT
 Ability: Bootstrap and enforce a selected repository profile without a policy bypass
   These scenarios depend on canonical repository identity, current authorization, expected-object-ID checks,
   pull-request gate facts, and conditional Git ref updates specified by the repository, push, and pull-request features.
   They add profile-specific governance and do not replace those baseline requirements.
 
-  @REQ-GOV-008 @functional-requirement @non-functional-requirement
+  @REQ-GOV-008 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Initialize a classic repository through its declared bootstrap
     Given a new repository is non-writable and bound to an exact "magrathea:classic" version and hash
     And its refs are in the expected uninitialized state
@@ -13,7 +13,7 @@ Ability: Bootstrap and enforce a selected repository profile without a policy by
     And bootstrap provenance records the repository, actor, binding, seed, created refs, and outcome
     And the repository becomes writable only after the resulting snapshot is verified
 
-  @REQ-GOV-009 @functional-requirement @non-functional-requirement
+  @REQ-GOV-009 @functional-requirement @non-functional-requirement @not-implemented
   Scenario: Seed protected main before ordinary pull-request enforcement begins
     Given a new repository is non-writable and bound to an exact "magrathea:protected-main-via-pr" version and hash
     And branch "main" is unborn
@@ -22,7 +22,7 @@ Ability: Bootstrap and enforce a selected repository profile without a policy by
     And the resulting snapshot and bootstrap provenance are verified before writability
     And later changes to "main" remain subject to the profile's ordinary pull-request rule
 
-  @REQ-GOV-010 @functional-requirement @non-functional-requirement
+  @REQ-GOV-010 @functional-requirement @non-functional-requirement @not-implemented
   Scenario: Initialize Git Flow production and development refs atomically
     Given a new repository is non-writable and bound to an exact "magrathea:git-flow" version and hash
     And the selected profile declares production ref "main" and development ref "develop"
@@ -32,7 +32,7 @@ Ability: Bootstrap and enforce a selected repository profile without a policy by
     And no conflicting lifecycle ref is present
     And the repository becomes writable only after the complete resulting snapshot is verified
 
-  @REQ-GOV-011 @functional-requirement @non-functional-requirement
+  @REQ-GOV-011 @functional-requirement @non-functional-requirement @not-implemented
   Scenario: Keep a repository non-writable when its required bootstrap cannot be atomic
     Given a profile requires coupled creation of production and development refs
     And the Git storage cannot guarantee the required atomic ref transaction
@@ -41,7 +41,7 @@ Ability: Bootstrap and enforce a selected repository profile without a policy by
     And the repository remains non-writable under its selected profile
     And the platform does not fall back to classic or policy-disabled behavior
 
-  @REQ-GOV-012 @functional-requirement @non-functional-requirement
+  @REQ-GOV-012 @functional-requirement @non-functional-requirement @not-implemented
   Scenario Outline: Reject every raw push mutation of protected main
     Given repository "engineering/platform/road-runner" is active under "magrathea:protected-main-via-pr"
     And "main" is <initial state>
@@ -57,7 +57,7 @@ Ability: Bootstrap and enforce a selected repository profile without a policy by
       | at object ID "M1"                | a non-fast-forward or force update |
       | at object ID "M1"                | deletion                           |
 
-  @REQ-GOV-013 @functional-requirement @non-functional-requirement
+  @REQ-GOV-013 @functional-requirement @non-functional-requirement @not-implemented
   Scenario: Permit protected main mutation only through a current approved pull-request command
     Given open pull request "42" targets "main" from source tip "S1" to expected target tip "M1"
     And its current approvals and checks satisfy the exact active "magrathea:protected-main-via-pr" profile

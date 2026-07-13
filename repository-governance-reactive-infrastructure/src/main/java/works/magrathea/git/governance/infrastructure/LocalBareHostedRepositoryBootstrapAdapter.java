@@ -1,0 +1,155 @@
+package works.magrathea.git.governance.infrastructure;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.Base64;
+import java.util.List;
+import java.util.Map;
+import org.eclipse.jgit.lib.BatchRefUpdate;
+import org.eclipse.jgit.lib.CommitBuilder;
+import org.eclipse.jgit.lib.Constants;
+import org.eclipse.jgit.lib.NullProgressMonitor;
+import org.eclipse.jgit.lib.ObjectId;
+import org.eclipse.jgit.lib.ObjectInserter;
+import org.eclipse.jgit.lib.PersonIdent;
+import org.eclipse.jgit.lib.Ref;
+import org.eclipse.jgit.lib.Repository;
+import org.eclipse.jgit.revwalk.RevWalk;
+import org.eclipse.jgit.storage.file.FileRepositoryBuilder;
+import org.eclipse.jgit.transport.ReceiveCommand;
+import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Scheduler;
+import reactor.core.scheduler.Schedulers;
+import works.magrathea.git.governance.repository.application.HostedRepositoryBootstrapPort;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.CandidateBootstrapRefSnapshot;
+
+/** Local bare hosted-repository JGit adapter with expected-zero atomic ref creation. */
+public final class LocalBareHostedRepositoryBootstrapAdapter
+        implements HostedRepositoryBootstrapPort, AutoCloseable {
+
+    private static final PersonIdent SEED_AUTHOR = new PersonIdent(
+            "Magrathea Bootstrap", "bootstrap@localhost", Instant.EPOCH, ZoneOffset.UTC);
+
+    private final Path root;
+    private final Scheduler scheduler;
+
+    public LocalBareHostedRepositoryBootstrapAdapter(Path root) {
+        this.root = root;
+        this.scheduler = Schedulers.newBoundedElastic(4, 128, "hosted-repository-git");
+    }
+
+    /** Creates a deterministic real commit object without changing refs. */
+    public Mono<String> createSeedCommit(String repositoryId) {
+        return blocking(() -> {
+            try (Repository repository = open(repositoryId);
+                    ObjectInserter inserter = repository.newObjectInserter()) {
+                ObjectId tree = inserter.insert(Constants.OBJ_TREE, new byte[0]);
+                CommitBuilder commit = new CommitBuilder();
+                commit.setTreeId(tree);
+                commit.setAuthor(SEED_AUTHOR);
+                commit.setCommitter(SEED_AUTHOR);
+                commit.setMessage("Initialize repository\n");
+                ObjectId commitId = inserter.insert(commit);
+                inserter.flush();
+                return commitId.name();
+            }
+        });
+    }
+
+    @Override
+    public Mono<CandidateBootstrapRefSnapshot> initialize(
+            String repositoryId,
+            BootstrapDeclaration declaration,
+            String exactSeedCommitId) {
+        return blocking(() -> initializeSynchronously(repositoryId, declaration, exactSeedCommitId));
+    }
+
+    /** Acceptance-visible complete hosted ref snapshot. */
+    public Mono<Map<String, String>> refs(String repositoryId) {
+        return blocking(() -> {
+            try (Repository repository = open(repositoryId)) {
+                return currentRefs(repository);
+            }
+        });
+    }
+
+    /** Acceptance-visible proof that the exact object is a real commit. */
+    public Mono<Boolean> isCommit(String repositoryId, String objectId) {
+        return blocking(() -> {
+            try (Repository repository = open(repositoryId); RevWalk walk = new RevWalk(repository)) {
+                walk.parseCommit(ObjectId.fromString(objectId));
+                return true;
+            }
+        });
+    }
+
+    private CandidateBootstrapRefSnapshot initializeSynchronously(
+            String repositoryId,
+            BootstrapDeclaration declaration,
+            String exactSeedCommitId) throws Exception {
+        ObjectId seed = ObjectId.fromString(exactSeedCommitId);
+        try (Repository repository = open(repositoryId); RevWalk walk = new RevWalk(repository)) {
+            walk.parseCommit(seed);
+            Map<String, String> before = currentRefs(repository);
+            Map<String, String> expectedResult = declaration.exactRefs().stream().collect(
+                    java.util.stream.Collectors.toUnmodifiableMap(ref -> ref, ignored -> seed.name()));
+            if (before.equals(expectedResult)) {
+                return declaration.candidate(seed.name(), true);
+            }
+            if (!before.isEmpty()) {
+                throw new IllegalStateException("Hosted repository is not in the expected uninitialized state");
+            }
+            List<ReceiveCommand> commands = declaration.exactRefs().stream()
+                    .map(ref -> new ReceiveCommand(ObjectId.zeroId(), seed, ref))
+                    .toList();
+            BatchRefUpdate update = repository.getRefDatabase().newBatchUpdate();
+            update.setAtomic(true);
+            update.addCommand(commands);
+            update.execute(walk, NullProgressMonitor.INSTANCE);
+            if (commands.stream().anyMatch(command -> command.getResult() != ReceiveCommand.Result.OK)) {
+                throw new IllegalStateException("Atomic expected-zero ref creation failed: " + commands);
+            }
+            if (!currentRefs(repository).equals(expectedResult)) {
+                throw new IllegalStateException("Complete hosted ref snapshot verification failed");
+            }
+            return declaration.candidate(seed.name(), true);
+        }
+    }
+
+    private Map<String, String> currentRefs(Repository repository) throws IOException {
+        List<Ref> refs = repository.getRefDatabase().getRefsByPrefix(Constants.R_HEADS);
+        return refs.stream().collect(java.util.stream.Collectors.toUnmodifiableMap(
+                Ref::getName, ref -> ref.getObjectId().name()));
+    }
+
+    private Repository open(String repositoryId) throws IOException {
+        Path gitDirectory = root.resolve(safe(repositoryId) + ".git");
+        Files.createDirectories(root);
+        Repository repository = new FileRepositoryBuilder()
+                .setGitDir(gitDirectory.toFile()).setBare().build();
+        if (!repository.getObjectDatabase().exists()) repository.create(true);
+        return repository;
+    }
+
+    private <T> Mono<T> blocking(CheckedSupplier<T> work) {
+        return Mono.fromCallable(work::get).subscribeOn(scheduler);
+    }
+
+    private static String safe(String value) {
+        return Base64.getUrlEncoder().withoutPadding()
+                .encodeToString(value.getBytes(StandardCharsets.UTF_8));
+    }
+
+    @Override
+    public void close() {
+        scheduler.dispose();
+    }
+
+    @FunctionalInterface
+    private interface CheckedSupplier<T> { T get() throws Exception; }
+}

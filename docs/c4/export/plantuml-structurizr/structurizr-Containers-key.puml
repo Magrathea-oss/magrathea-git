@@ -32,18 +32,6 @@ hide stereotype
     Shadowing: 0;
     MaximumWidth: 200;
   }
-  // Element,Container,Database,Planned
-  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGxhbm5lZA== {
-    BackgroundColor: #2f6f9f;
-    LineColor: #204d6f;
-    LineStyle: 10-10;
-    LineThickness: 2;
-    FontColor: #ffffff;
-    FontSize: 24;
-    HorizontalAlignment: center;
-    Shadowing: 0;
-    MaximumWidth: 200;
-  }
   // Element,Container,Partial
   .Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbA== {
     BackgroundColor: #2f6f9f;
@@ -139,8 +127,6 @@ hide stereotype
 database "==Container, Database, Partial" <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbA==>>
 
 database "==Container, Database, Partial, Implemented Slice" <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbCxJbXBsZW1lbnRlZCBTbGljZQ==>>
-
-database "==Container, Database, Planned" <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGxhbm5lZA==>>
 
 rectangle "==Container, Partial" <<Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbA==>>
 

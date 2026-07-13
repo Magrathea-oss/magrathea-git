@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "7ced36c2-d4be-4184-b4fd-a674e3dd01ea",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 278,
+    "eventsSha256": "392a7ca5ce65100b5b5b188499cb2df33232fb9f88eb5c95fa2a154b013ce1ad",
+    "finalEventHash": "2f2b9178b83e815247b5f95cf94f041ecf4b6e650a8a6490a96b8f2dbb83aeb2",
+    "metadataSha256": "6c1015755e1d3fe4d527e5332345a6cc62645b80d0dfcbd4e6722d1782bfcbe6",
+    "patchSha256": "3b026a21dcff77805bd242fbc36a7754d3307a7f46d8054c4d58b1efca324b96"
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 278 sequence numbers, zero-rooted previousHash links, canonical event hashes, terminal hash, events SHA-256, metadata SHA-256, patch SHA-256, and seal fields independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "agent=spec-driven; workflow=bdd-java; prompt=bdd-java-spec-driven-v9; RAW_EVENT_STREAM; supplied tool registry fingerprint matches metadata."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequence 18/21 reports exact selected JAR path, version 1.0.0-RC4-dev-7fd7054, and SHA-256 201e7702...74beb."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "CompiledPolicy production and JavaSpec specification existed at initial clean Git state. This is a continuation slice, so describe/generate were correctly not repeated; productionCreationMode is NOT_APPLICABLE_EXISTING_SUBJECT."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Java 21 baseline 3/3 preceded the first spec edit. Selected compilation RED names missing bootstrap API. Focused 1/1, CompiledPolicy 2/2, domain 4/4, module Maven, and full reactor then pass with zero pending."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Seal and patch contain exactly two allowed modified CompiledPolicy paths. Current SHA-256 values match sealed handoff and candidate tree was independently calculated without modifying Git state."
+    },
+    {
+      "name": "specIntegrity",
+      "status": "PASS",
+      "evidence": "One new JavaSpec example was added; the prior deterministic evaluation example and API compatibility remain exercised. No assertion was removed or weakened."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one new behavior covers bootstrap declaration identity and conformance as one coherent policy-semantic contract."
+    },
+    {
+      "name": "independentVerification",
+      "status": "PASS",
+      "evidence": "Dataset-writer repeated the selected JavaSpec example (1/1, zero pending) and module Maven test successfully."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "Private paths remain only in separated immutable raw evidence. Derived candidate redacts private roots and has no reward or RL sidecar."
+    },
+    {
+      "name": "agentContracts",
+      "status": "WARN",
+      "evidence": "Installed pack validator reports pre-existing AGENTS.md gaps for semantic atomicity, dataset-writer, dataset-curator, and typed stops; dataset-writer cannot alter AGENTS.md."
+    }
+  ]
+}

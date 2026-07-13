@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "7ced36c2-d4be-4184-b4fd-a674e3dd01ea",
+  "parentTraceId": null,
+  "startedAt": "2026-07-12T23:30:43.808Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Unblock REQ-GOV-008 with a pure-domain Spec BDD extension to existing `CompiledPolicy`. Inspect/build current javaspec develop and obey exact fingerprint/generated-skeleton/sealed trajectory rules. Add a generic typed bootstrap declaration to CompiledPolicy (no profile-family names): operation identity for initialize, declared exact ref set, atomicity requirement. Canonicalize ref ordering and deduplicate; include bootstrap operation/refs/atomicity in snapshot canonical fields and SemanticPolicyHash so changes affect identity while ordering does not. Add domain behavior to create/check a complete candidate bootstrap ref snapshot from expected-unborn declared refs to one exact seed object ID, rejecting missing/extra/conflicting refs and non-atomic execution when atomicity is required. Preserve existing rule evaluation API/behavior and compatibility via constructor overload or explicit no-bootstrap default as appropriate. Specify: reordered refs same snapshot/hash; changed refs or atomicity changes hash; exact complete snapshot conforms; partial/extra/conflicting/non-atomic fails closed deterministically. No YAML/application/JGit edits. Run focused/full JavaSpec, module/full reactor, diff. Dataset capture required.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-12T07:35:23.098Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b",
+  "initialGit": {
+    "head": "cb2f0b623a4ac9bb11ddef935b37068aa12f3c73",
+    "tree": "fe5f5bfcb4a396ee84343fa834fec84d64f06e66",
+    "statusPorcelainV2": ""
+  }
+}

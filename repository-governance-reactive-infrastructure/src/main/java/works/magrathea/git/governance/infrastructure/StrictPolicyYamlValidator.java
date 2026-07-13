@@ -32,6 +32,9 @@ import works.magrathea.git.governance.application.PolicyYamlValidation;
 import works.magrathea.git.governance.application.PolicyYamlValidator;
 import works.magrathea.git.governance.application.ValidatedPolicyProfile;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
@@ -41,7 +44,8 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
 
     private static final Set<String> ROOT_FIELDS = Set.of("apiVersion", "kind", "metadata", "policy");
     private static final Set<String> METADATA_FIELDS = Set.of("name", "family", "version");
-    private static final Set<String> POLICY_FIELDS = Set.of("rules");
+    private static final Set<String> POLICY_FIELDS = Set.of("bootstrap", "rules");
+    private static final Set<String> BOOTSTRAP_FIELDS = Set.of("operation", "refs", "atomicity");
     private static final Set<String> RULE_FIELDS = Set.of("effect", "matcher");
     private static final Set<String> MATCHER_FIELDS = Set.of("branch", "path");
     private static final Set<String> EXECUTABLE_FIELDS = Set.of("script", "expression", "hook");
@@ -190,7 +194,13 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
             return fields;
         }
         for (NodeTuple tuple : policy.getValue()) {
-            if (((ScalarNode) tuple.getKeyNode()).getValue().equals("rules")) {
+            String field = ((ScalarNode) tuple.getKeyNode()).getValue();
+            if (field.equals("bootstrap")) {
+                PolicyRejectionReason result = inspectBootstrap(tuple.getValueNode());
+                if (result != null) {
+                    return result;
+                }
+            } else if (field.equals("rules")) {
                 if (!(tuple.getValueNode() instanceof SequenceNode rules)) {
                     return PolicyRejectionReason.SCHEMA_SHAPE;
                 }
@@ -200,6 +210,30 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                         return result;
                     }
                 }
+            }
+        }
+        return null;
+    }
+
+    private PolicyRejectionReason inspectBootstrap(Node node) {
+        if (!(node instanceof MappingNode bootstrap)) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        PolicyRejectionReason fields = rejectUnknown(bootstrap, BOOTSTRAP_FIELDS);
+        if (fields != null) {
+            return fields;
+        }
+        Node refs = value(bootstrap, "refs");
+        if (!(refs instanceof SequenceNode sequence) || sequence.getValue().isEmpty()) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        if (requireScalar(value(bootstrap, "operation")) != null
+                || requireScalar(value(bootstrap, "atomicity")) != null) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        for (Node ref : sequence.getValue()) {
+            if (requireScalar(ref) != null) {
+                return PolicyRejectionReason.SCHEMA_SHAPE;
             }
         }
         return null;
@@ -262,7 +296,33 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
             }
             domainRules.add(new Rule(new ExactMatcher(branch, Optional.ofNullable(path)), ruleEffect));
         }
-        CompiledPolicy compiledPolicy = new CompiledPolicy(domainRules);
+        MappingNode bootstrap = mapping(policy, "bootstrap");
+        CompiledPolicy compiledPolicy;
+        if (bootstrap == null) {
+            compiledPolicy = new CompiledPolicy(domainRules);
+        } else {
+            String operation = scalar(bootstrap, "operation");
+            String atomicity = scalar(bootstrap, "atomicity");
+            Node refsNode = value(bootstrap, "refs");
+            if (operation == null || atomicity == null || !(refsNode instanceof SequenceNode refs)) {
+                return null;
+            }
+            List<String> exactRefs = new ArrayList<>();
+            for (Node ref : refs.getValue()) {
+                if (!(ref instanceof ScalarNode scalarRef)) {
+                    return null;
+                }
+                exactRefs.add(scalarRef.getValue());
+            }
+            try {
+                compiledPolicy = new CompiledPolicy(domainRules, new BootstrapDeclaration(
+                        BootstrapOperation.valueOf(operation.toUpperCase(Locale.ROOT)),
+                        exactRefs,
+                        AtomicityRequirement.valueOf(atomicity.toUpperCase(Locale.ROOT))));
+            } catch (IllegalArgumentException unsupported) {
+                return null;
+            }
+        }
         return new ValidatedPolicyProfile(
                 yaml,
                 family,

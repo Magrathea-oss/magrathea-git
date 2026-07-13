@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "episodeId": "0004-compiled-policy-bootstrap-semantics",
+  "status": "PASS_WITH_WARNING",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0004-compiled-policy-bootstrap-semantics.messages.json",
+    "sha256": "4f8cad809a1d36000e4148e385d1d4d9031bd0b52d855d5acbed3197cd900bc3",
+    "byteSize": 44471,
+    "messageCount": 25,
+    "toolCallResultPairCount": 11
+  },
+  "immutableSources": {
+    "rawEpisodeSha256": "0a39c42baed0f716a1dceb81063da34ba6b4ed7fd1b7f7fc0e5ee8fcdf85adb1",
+    "eventsSha256": "392a7ca5ce65100b5b5b188499cb2df33232fb9f88eb5c95fa2a154b013ce1ad",
+    "eventCount": 278,
+    "finalEventHash": "2f2b9178b83e815247b5f95cf94f041ecf4b6e650a8a6490a96b8f2dbb83aeb2"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:REQ-GOV-026+REQ-GOV-008:compiled-policy-domain-lineage",
+    "repository": "magrathea-git",
+    "requirementIds": [
+      "REQ-GOV-026",
+      "REQ-GOV-008"
+    ],
+    "subjects": [
+      "works.magrathea.git.repository.governance.domain.SemanticPolicyHash",
+      "works.magrathea.git.repository.governance.domain.CompiledPolicy"
+    ],
+    "commitAncestryRoot": "5a7bf017d897da1fdf090918089db3a26f35bca2",
+    "episodeMembers": [
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics"
+    ],
+    "reason": "Episode 0004 continues the same CompiledPolicy subject and SemanticPolicyHash dependency created in episodes 0002/0003; keep the complete subject and commit-ancestry lineage in one partition family."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Raw episode validates against the installed workflow-owned bdd-java-episode-v2 schema."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 278 sequence numbers, links, canonical hashes, terminal hash, events/metadata/patch hashes, and candidate source references were recomputed and match."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 11 retained tool observations follow an assistant envelope containing the matching real structured tool call; IDs and names pair exactly."
+    },
+    {
+      "name": "chronology",
+      "status": "PASS",
+      "evidence": "Retained source sequences ascend through fingerprint, Java 21 baseline, exact spec edit, focused RED, exact implementation edit, focused/subject/domain GREEN, Maven module/reactor success, final scope/hashes, and bounded handoff."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "CompiledPolicy and its JavaSpec specification existed in initial Git. The candidate does not invent or reward repeated describe/generate actions for this continuation."
+    },
+    {
+      "name": "exactEdits",
+      "status": "PASS",
+      "evidence": "The complete real bounded specification and production edit arguments and paired edit results are retained."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Java 21 baseline 3/3 precedes first spec edit; representative missing-member compilation RED precedes production edit; focused 1/1, CompiledPolicy 2/2, domain 4/4 and Maven successes follow."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one new JavaSpec example expresses one coherent policy-semantic behavior: bootstrap declaration identity plus complete candidate conformance."
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "evidence": "REQ-GOV-008 is explicitly PARTIAL_PURE_DOMAIN_SUPPORT and gherkinScenarioCompletion=false; Story/application/JGit orchestration remains excluded."
+    },
+    {
+      "name": "privacyAndSecrets",
+      "status": "PASS",
+      "evidence": "No private home/workspace path, Maven-cache path, credential, reward, or RL state remains in candidate messages."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Episode 0004 is grouped with episodes 0002/0003 because it continues CompiledPolicy and its SemanticPolicyHash dependency in the same ancestry lineage."
+    },
+    {
+      "name": "sftOutputMinimization",
+      "status": "PASS",
+      "evidence": "The 44 KB candidate omits JavaSpec checkout/build noise, wiki actions, broad source dumps, duplicate diff dumps, warning-only Maven text, and unrelated Cucumber scenario output while retaining exact fingerprint, edits, RED/GREEN summaries, hashes, and scope."
+    },
+    {
+      "name": "agentContracts",
+      "status": "WARN",
+      "evidence": "Installed validator reports pre-existing project AGENTS.md gaps for semantic atomicity, dataset-writer, dataset-curator, and typed stops; dataset-writer cannot modify AGENTS.md."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "note": "Mechanical gates and lean-output checks pass. Final CURATED_SFT requires a separate read-only dataset-curator trajectory approving candidate hash 4f8cad809a1d36000e4148e385d1d4d9031bd0b52d855d5acbed3197cd900bc3."
+}
