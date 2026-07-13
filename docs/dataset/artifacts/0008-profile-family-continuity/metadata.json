@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "6f55069f-aad3-4761-981a-520391814029",
+  "parentTraceId": null,
+  "startedAt": "2026-07-13T18:52:32.280Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Resume REQ-GOV-006 new-subject lifetime family continuity with installed JavaSpec 1.0.0-RC4-dev-e62cb32 SHA 61ac841b8d2e6d83b0db84e084a81a44b640440541d03224bb3e63c618cc42d6. Capture fingerprint then follow describe/spec/generate RED/GREEN strictly. Implement approved behavior, module/reactor/diff, dataset capture partial support.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-12T07:35:23.098Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b",
+  "initialGit": {
+    "head": "8ec63f9e5ba0ab9aaa52ef5c2f17944cde1bc402",
+    "tree": "65b86e611fa9d37c18b518ce9e4b91d3773dac3a",
+    "statusPorcelainV2": ""
+  }
+}

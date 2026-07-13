@@ -13,7 +13,7 @@ Status: *draft index*. ADR bodies are maintained under `docs/adr`.
 |xref:../adr/0005-restrict-ssh-to-public-key-git-service-dispatch.md[0005] |Restrict SSH to public-key Git service dispatch |Accepted
 |xref:../adr/0006-embed-java-ssh-endpoint.md[0006] |Embed a Java SSH endpoint with separate network exposure |Proposed — Needs Review
 |xref:../adr/0007-apply-pragmatic-cqrs-over-one-metadata-store.md[0007] |Apply pragmatic CQRS with an initial SQLite metadata store |Accepted
-|xref:../adr/0008-evaluate-optional-repository-git-flow-governance.md[0008] |Adopt declarative repository governance profiles |Accepted — validated slices are `REQ-GOV-001..005`, `REQ-GOV-008..014`, `REQ-GOV-018`, and `REQ-GOV-025..026`; the first strict profile is an initial slice, while `REQ-GOV-028..040` confirm final scope for full Git Flow and generic typed deterministic primitives for bounded variants, with exact semantics still `@needs-review`. `REQ-GOV-040` is post-R1 family migration
+|xref:../adr/0008-evaluate-optional-repository-git-flow-governance.md[0008] |Adopt declarative repository governance profiles |Accepted — validated slices are `REQ-GOV-001..006`, `REQ-GOV-008..014`, `REQ-GOV-018`, and `REQ-GOV-025..026`; the first strict profile is an initial slice, while `REQ-GOV-028..040` confirm final scope for full Git Flow and generic typed deterministic primitives for bounded variants, with exact semantics still `@needs-review`. `REQ-GOV-040` is post-R1 family migration
 |xref:../adr/0009-persist-repository-governance-in-private-local-git.md[0009] |Persist Repository Governance authority in a private local Git store |Accepted — `REQ-GOV-001/004/005/018` initial binding, publication, customization authority split, and rebuild slices implemented
 |===
 

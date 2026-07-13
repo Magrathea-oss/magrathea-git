@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "6f55069f-aad3-4761-981a-520391814029",
+  "startedAt": "2026-07-13T18:52:32.280Z",
+  "sealedAt": "2026-07-13T19:03:26.855Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 478,
+  "finalEventHash": "5845c7c2e2caf8308aa25a79d0374a6c4f88aa574141f78d7783ee5089c4d4c4",
+  "eventsSha256": "5c563658e656a818b6324551957a9cdba9c75116b1ac757098a5585b7a524e41",
+  "metadataSha256": "5ac167911ad35525c9c3345f01e9f568c89209881530c0e75d38a3ce57320121",
+  "patchSha256": null,
+  "changedFiles": [
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuity.java",
+      "status": "untracked"
+    },
+    {
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuitySpec.java",
+      "status": "untracked"
+    }
+  ],
+  "initialGit": {
+    "head": "8ec63f9e5ba0ab9aaa52ef5c2f17944cde1bc402",
+    "tree": "65b86e611fa9d37c18b518ce9e4b91d3773dac3a",
+    "statusPorcelainV2": ""
+  },
+  "finalGit": {
+    "head": "8ec63f9e5ba0ab9aaa52ef5c2f17944cde1bc402",
+    "tree": "65b86e611fa9d37c18b518ce9e4b91d3773dac3a",
+    "statusPorcelainV2": "? repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuity.java\n? repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuitySpec.java"
+  }
+}

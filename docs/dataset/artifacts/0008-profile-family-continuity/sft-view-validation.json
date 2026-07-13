@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "episodeId": "0008-profile-family-continuity",
+  "status": "PASS_WITH_WARNING",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0008-profile-family-continuity.messages.json",
+    "sha256": "33ac4dd6ca67e79273c6fd0ff86c249922c419e2e6fb4aeb82d99dbec2cc97e2",
+    "byteSize": 62956,
+    "messageCount": 47,
+    "toolCallResultPairCount": 22
+  },
+  "immutableSources": {
+    "rawEpisodeSha256": "0b878c888ccde5f63fc9c9831445159ff56a3ab7ba04cacadb46dc9da4caa1fd",
+    "eventsSha256": "5c563658e656a818b6324551957a9cdba9c75116b1ac757098a5585b7a524e41",
+    "eventCount": 478,
+    "finalEventHash": "5845c7c2e2caf8308aa25a79d0374a6c4f88aa574141f78d7783ee5089c4d4c4"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:REQ-GOV-001+REQ-GOV-006:profile-selection-continuity-lineage",
+    "repository": "magrathea-git",
+    "requirementIds": [
+      "REQ-GOV-001",
+      "REQ-GOV-006"
+    ],
+    "subjects": [
+      "works.magrathea.git.repository.governance.domain.ProfileSelection",
+      "works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity"
+    ],
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0008-profile-family-continuity"
+    ],
+    "reason": "Episode 0008 directly uses the ProfileSelection value created in episode 0001 and specifies lifetime-family continuity over that subject in the same repository and commit ancestry; keep both in one partition family."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Raw episode validates against the installed workflow-owned V2 schema."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 478 links/hashes and events/metadata/seal hashes were recomputed."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 22 retained tool results immediately follow matching real structured calls with exact IDs and names."
+    },
+    {
+      "name": "chronology",
+      "status": "PASS",
+      "evidence": "Fingerprint, clean Git state, Java 21 baseline, absence, describe, post-describe absence, specification edits, dry-run, exact generation, generated RED, production edit, causally required specification corrections, GREEN, broad verification, hashes, and final scope ascend chronologically."
+    },
+    {
+      "name": "newSubjectDescribeBoundary",
+      "status": "PASS",
+      "evidence": "Candidate retains the real absence check, exact describe call/output, generated initial specification, explicit no-production output, and post-describe production-absence proof."
+    },
+    {
+      "name": "productionGenerationBoundary",
+      "status": "PASS",
+      "evidence": "Candidate retains the complete real first-creation tool call and complete paired result, including the exact Generated record skeleton line and generated missing-member diagnostics."
+    },
+    {
+      "name": "exactEdits",
+      "status": "PASS",
+      "evidence": "Complete real arguments for the initial specification edit, constructor-evidence correction, generated-skeleton implementation, direct-construction correction, and final helper narrowing are retained."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Baseline 7/7 and specification edits precede generation; generated missing-member RED precedes production implementation; focused 1/1 and domain 8/8 follow with zero pending."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one new JavaSpec example expresses one coherent lifetime-family continuity decision and invalid-state boundary."
+    },
+    {
+      "name": "broadVerification",
+      "status": "PASS",
+      "evidence": "Candidate retains bounded authoritative module 8/8 BUILD SUCCESS and reactor repository-governance-domain/acceptance-tests/BUILD SUCCESS evidence with the reactor log digest."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Final hashes and status prove exactly two authorized new files; the bounded patch and synthetic tree independently match."
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "evidence": "REQ-GOV-006 is explicitly partial and gherkinScenarioCompletion=false."
+    },
+    {
+      "name": "privacyAndSecrets",
+      "status": "PASS",
+      "evidence": "No private root, hostname, credential, reward, or RL state remains in candidate messages."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Grouped with episode 0001 by direct ProfileSelection dependency, requirement lineage, repository, and commit ancestry."
+    },
+    {
+      "name": "sftOutputMinimization",
+      "status": "PASS_WITH_WARNING",
+      "evidence": "Broad inspection, unprofiled baseline, duplicate GREEN, wrong reactor path, missing report hash, report rereads, trace self-greps, wiki writes, and duplicate final diffs are omitted. Two corrected failures remain because they causally explain exact specification edits that lead to the final file."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack contract validator passed."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "note": "Mechanical gates pass. Final CURATED_SFT requires separate curator approval of candidate SHA-256 33ac4dd6ca67e79273c6fd0ff86c249922c419e2e6fb4aeb82d99dbec2cc97e2."
+}

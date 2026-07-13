@@ -45,7 +45,7 @@ Business Need: Bind repositories to immutable declarative governance profiles
     And the published profile and active repository binding remain unchanged
     And publishing the customization creates a new profile identity or new immutable version rather than mutating its source
 
-  @REQ-GOV-006 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-GOV-006 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Reject an in-place switch to another profile family in R1
     Given repository "engineering/platform/road-runner" has lifetime family "magrathea:git-flow"
     When "alice" requests binding to "magrathea:classic" version "1.0.0"

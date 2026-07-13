@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "independent-curator-decision-v1",
+  "episodeId": "0008-profile-family-continuity",
+  "decision": {
+    "curatorStatus": "APPROVED",
+    "promotion": "CURATED_SFT",
+    "curatorTraceId": "5eed21cd-38b5-4782-bedb-8684522886a5",
+    "blockingFindings": [],
+    "correctionRequestForDatasetWriter": null
+  },
+  "requestedOverlay": {
+    "entryType": "finalCurationPromotion",
+    "curationStatus": "CURATED_SFT",
+    "javaspecEligibility": "ELIGIBLE",
+    "trainingEligibility": "CURATED_SFT",
+    "evaluationEligibility": "NOT_ELIGIBLE",
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false
+  },
+  "reviewedCandidate": {
+    "path": "docs/dataset/curated/sft-candidates/0008-profile-family-continuity.messages.json",
+    "sha256": "33ac4dd6ca67e79273c6fd0ff86c249922c419e2e6fb4aeb82d99dbec2cc97e2",
+    "byteSize": 62956
+  },
+  "reviewedRawEpisode": {
+    "path": "docs/dataset/raw/v2/0008-profile-family-continuity.json",
+    "sha256": "0b878c888ccde5f63fc9c9831445159ff56a3ab7ba04cacadb46dc9da4caa1fd",
+    "byteSize": 24280
+  },
+  "reviewedTraceValidation": {
+    "path": "docs/dataset/artifacts/0008-profile-family-continuity/trace-validation.json",
+    "sha256": "91c0788b9b6bba610da68d3997dda4e3e7551a6a127f47590fb8703fc314ded3",
+    "byteSize": 5326,
+    "status": "PASS_WITH_WARNING"
+  },
+  "reviewedSftViewValidation": {
+    "path": "docs/dataset/artifacts/0008-profile-family-continuity/sft-view-validation.json",
+    "sha256": "f18354d60a9d8aefd28b733acee4b44aab0db2608e35194acde35938fed81b3e",
+    "byteSize": 5681,
+    "status": "PASS_WITH_WARNING"
+  },
+  "reviewedEvidenceSummary": {
+    "path": "docs/dataset/artifacts/0008-profile-family-continuity/evidence-summary.md",
+    "sha256": "817f7e1b47ccda88b760e2d42755357bc372cb8c64edcdcf34feb0fdd4dbe0b9",
+    "byteSize": 1814
+  },
+  "reviewedResumeCapsule": {
+    "path": "docs/dataset/artifacts/0008-profile-family-continuity/resume-capsule.md",
+    "sha256": "e3d15a4e4b154f08c654d986c97e35e5915a3fe68d0cc112ed8f1b1530e39bfd",
+    "byteSize": 1818
+  },
+  "reviewedFocusedReplay": {
+    "sha256": "897f42124c80a235c4d546b581b08282f2eefc8fb383a5e38e6537da7115e531",
+    "byteSize": 2308,
+    "status": "PASS"
+  },
+  "approvedPartitionFamily": {
+    "status": "APPROVED",
+    "key": "magrathea-git:REQ-GOV-001+REQ-GOV-006:profile-selection-continuity-lineage",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0008-profile-family-continuity"
+    ],
+    "reason": "Episode 0008 directly depends on ProfileSelection from episode 0001 and descends from the declared ancestry root."
+  },
+  "immutableSourceEvidence": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "sealedTraceId": "6f55069f-aad3-4761-981a-520391814029",
+    "eventCount": 478,
+    "finalEventHash": "5845c7c2e2caf8308aa25a79d0374a6c4f88aa574141f78d7783ee5089c4d4c4",
+    "traceComplete": true,
+    "traceExitCode": 0,
+    "eventsPath": "docs/dataset/artifacts/0008-profile-family-continuity/events.jsonl",
+    "eventsSha256": "5c563658e656a818b6324551957a9cdba9c75116b1ac757098a5585b7a524e41",
+    "eventsByteSize": 2003875,
+    "metadataPath": "docs/dataset/artifacts/0008-profile-family-continuity/metadata.json",
+    "metadataSha256": "5ac167911ad35525c9c3345f01e9f568c89209881530c0e75d38a3ce57320121",
+    "metadataByteSize": 1278,
+    "sealPath": "docs/dataset/artifacts/0008-profile-family-continuity/seal.json",
+    "sealSha256": "03eee804cb98b1bdf8a494f44664e956e6911c961aab4345f2f8859a6a2ecde9",
+    "sealByteSize": 1507,
+    "boundedPatchPath": "docs/dataset/artifacts/0008-profile-family-continuity/bounded-behavior.patch",
+    "boundedPatchSha256": "680f75adbb5784dd317895f991c61a869cb7e98995eb509f39fc25e744e0176e",
+    "boundedPatchByteSize": 4790,
+    "status": "UNCHANGED"
+  },
+  "checksPerformed": [
+    "All 478 zero-rooted event hashes and links were independently recomputed successfully.",
+    "The raw episode passed the installed workflow-owned V2 schema.",
+    "Pre-baseline JavaSpec 1.0.0-RC4-dev-e62cb32 executable provenance was confirmed with JAR SHA-256 61ac841b8d2e6d83b0db84e084a81a44b640440541d03224bb3e63c618cc42d6.",
+    "The initial clean Git state, absent subject and specification, specification-only describe output, and post-describe production absence were confirmed.",
+    "JavaSpec generation first created production and emitted the exact matching Generated record skeleton output.",
+    "The generated missing-member RED for authorized(), decisionCode(), and explanation() was meaningful and preceded production implementation.",
+    "The two retained corrections were causally necessary and the 22 retained tool call/result pairs were complete, adjacent, and chronological.",
+    "Focused 1/1, domain 8/8, module 8/8, reactor BUILD SUCCESS, zero pending, and independent focused replay 1/1 were confirmed.",
+    "The exact 4,790-byte patch, synthetic tree 9ca6311ea57dfc9c234e06643cefabd7832dcbe5, and exactly two authorized product files were confirmed.",
+    "Candidate privacy, credential, hidden-reasoning, reward, preference, and RL-state checks passed.",
+    "REQ-GOV-006 is canonical, partial, and records gherkinScenarioCompletion=false."
+  ],
+  "registration": {
+    "datasetWriterStatus": "ACCEPTED_RAW",
+    "curationStatus": "CURATED_SFT",
+    "trainingEligibility": "JAVASPEC_TRAINING_ELIGIBLE",
+    "evaluationEligibility": "NOT_ELIGIBLE",
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false,
+    "note": "The dataset-writer records the separate read-only curator approval for the exact candidate, raw episode, event stream, metadata, seal, bounded patch, trace validation, SFT-view validation, evidence summary, replay evidence, and approved partition-family hashes with no blocking findings. The append-only manifest promotion overlay is authoritative for effective final curation status."
+  }
+}

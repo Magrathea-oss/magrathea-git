@@ -1,0 +1,539 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0008-profile-family-continuity",
+  "parentEpisodeId": null,
+  "continuationId": "profile-family-continuity",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b",
+    "initialCommit": "8ec63f9e5ba0ab9aaa52ef5c2f17944cde1bc402",
+    "initialTree": "65b86e611fa9d37c18b518ce9e4b91d3773dac3a",
+    "finalCommit": "8ec63f9e5ba0ab9aaa52ef5c2f17944cde1bc402",
+    "finalTree": "9ca6311ea57dfc9c234e06643cefabd7832dcbe5",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-e62cb32",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-e62cb32; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-e62cb32/javaspec-1.0.0-RC4-dev-e62cb32.jar; jarSha256=61ac841b8d2e6d83b0db84e084a81a44b640440541d03224bb3e63c618cc42d6"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 selected for authoritative JavaSpec verification",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Initial Git state was clean. Exactly two authorized Java files were created as untracked worktree files; HEAD remained unchanged. Synthetic final allowed-path tree 9ca6311ea57dfc9c234e06643cefabd7832dcbe5 was computed without modifying the real index.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "For partial REQ-GOV-006 support, add a pure-domain ProfileFamilyContinuity value that authorizes only a candidate ProfileSelection from the repository lifetime family in R1, returns stable continuity or unsupported-switch diagnostics, and rejects invalid family state.",
+    "requirements": [
+      "REQ-GOV-006"
+    ],
+    "requirementIds": [
+      "REQ-GOV-006"
+    ],
+    "scenarioIds": [
+      "Reject an in-place switch to another profile family in R1"
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuity.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuitySpec.java",
+      "repository-governance-domain/target/** (ignored evidence output)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "The sealed spec-driven RAW_EVENT_STREAM proves one coherent pure-domain new-subject JavaSpec behavior with exact executable provenance, strict describe/generate boundaries, meaningful generated missing-member RED, final GREEN, exactly two authorized files, complete module/reactor verification, and independent mechanical validation.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 478 sealed events and source SHA-256 values independently recomputed."
+      },
+      {
+        "name": "trainingTarget",
+        "status": "PASS",
+        "evidence": "spec-driven v9 pure-domain JavaSpec behavior for partial REQ-GOV-006 family continuity."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Exact pre-baseline selected JAR path, version 1.0.0-RC4-dev-e62cb32, and SHA-256 61ac841b8d2e6d83b0db84e084a81a44b640440541d03224bb3e63c618cc42d6 are sealed."
+      },
+      {
+        "name": "describeBoundary",
+        "status": "PASS",
+        "evidence": "Initial subject/spec were absent; describe generated only ProfileFamilyContinuitySpec and explicitly generated no production class; production remained absent through the first specification edits."
+      },
+      {
+        "name": "generationBoundary",
+        "status": "PASS",
+        "evidence": "productionCreationMode=JAVASPEC_RUN_GENERATE. Tool call call_CYU8KA6Z1FU9COv671jHgdHv|fc_02b79a376c63d737016a55350646348191be0be4c7fb67be5f first created production and reported exactly 'Generated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuity.java'."
+      },
+      {
+        "name": "redGreen",
+        "status": "PASS",
+        "evidence": "Baseline 7/7; generated skeleton compilation RED on the three required behavior members; one production implementation edit; final focused 1/1 and domain 8/8 with zero pending."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly two authorized new files, 77 lines, exact 4,790-byte patch, matching final hashes, and synthetic candidate tree."
+      },
+      {
+        "name": "broadVerification",
+        "status": "PASS",
+        "evidence": "Final module verification passed 8/8 and final full reactor passed every module including acceptance-tests."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "One JavaSpec example specifies one coherent lifetime-family continuity decision, stable diagnostics, and its invalid-state boundary."
+      },
+      {
+        "name": "specIntegrity",
+        "status": "PASS",
+        "evidence": "Specification corrections changed JavaSpec construction mechanics without removing same-family, different-family, diagnostic, record, accessor, or invalid-state assertions."
+      },
+      {
+        "name": "agentContracts",
+        "status": "PASS",
+        "evidence": "Installed workflow-pack validator passed directly."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward or RL state artifact emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 27,
+      "timestamp": "2026-07-13T18:52:53.303Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec --launcher-fingerprint"
+      },
+      "result": "Version 1.0.0-RC4-dev-e62cb32; exact selected JAR; SHA-256 61ac841b8d2e6d83b0db84e084a81a44b640440541d03224bb3e63c618cc42d6.",
+      "exitCode": 0,
+      "summary": "Executable provenance captured before baseline."
+    },
+    {
+      "sequence": 33,
+      "timestamp": "2026-07-13T18:52:56.314Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status and initial HEAD/tree"
+      },
+      "result": "Clean worktree; HEAD 8ec63f9e5ba0ab9aaa52ef5c2f17944cde1bc402; tree 65b86e611fa9d37c18b518ce9e4b91d3773dac3a.",
+      "exitCode": 0,
+      "summary": "Clean initial Git boundary captured."
+    },
+    {
+      "sequence": 105,
+      "timestamp": "2026-07-13T18:53:37.529Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "full domain JavaSpec baseline --compile --profile java21"
+      },
+      "result": "Examples: 7 total, 7 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Authoritative Java 21 baseline passed before authoring."
+    },
+    {
+      "sequence": 165,
+      "timestamp": "2026-07-13T18:55:16.557Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "assert subject and specification absent"
+      },
+      "result": "new subject and specification are absent",
+      "exitCode": 0,
+      "summary": "New-subject boundary confirmed immediately before describe."
+    },
+    {
+      "sequence": 171,
+      "timestamp": "2026-07-13T18:55:23.446Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "toolCallId": "call_hJ19xb60cfeuBTG98occTYbL|fc_02b79a376c63d737016a55349a92a88191937a1802e98058b3",
+        "command": "cd repository-governance-domain && ../bin/javaspec describe works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity"
+      },
+      "result": "Generated specification: src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuitySpec.java; No production class was generated.",
+      "exitCode": 0,
+      "summary": "Describe created the initial specification only."
+    },
+    {
+      "sequence": 183,
+      "timestamp": "2026-07-13T18:55:30.609Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "hash generated specification and assert production absent"
+      },
+      "result": "Generated specification SHA-256 631694dcac340b16858b0c44120389ca8bd1d7f2ed3ddb6c597b0127d415a680; production path absent.",
+      "exitCode": 0,
+      "summary": "Production remained absent after describe."
+    },
+    {
+      "sequence": 201,
+      "timestamp": "2026-07-13T18:56:14.400Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "command": "replace generated initializable example with one lifetime-family continuity behavior"
+      },
+      "result": "Successfully replaced 1 block.",
+      "exitCode": 0,
+      "summary": "The coherent behavior specification was authored before production creation."
+    },
+    {
+      "sequence": 237,
+      "timestamp": "2026-07-13T18:57:02.069Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "focused JavaSpec dry-run --compile --profile java21"
+      },
+      "result": "Missing ProfileFamilyContinuity record; would generate the exact record skeleton; dry-run wrote no files.",
+      "exitCode": 1,
+      "summary": "No-write missing-subject RED immediately preceded generation."
+    },
+    {
+      "sequence": 249,
+      "timestamp": "2026-07-13T18:57:12.219Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "toolCallId": "call_CYU8KA6Z1FU9COv671jHgdHv|fc_02b79a376c63d737016a55350646348191be0be4c7fb67be5f",
+        "command": "cd repository-governance-domain && ../bin/javaspec run --generate --compile --profile java21 --class works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity --example it_authorizes_only_a_selection_from_the_repository_lifetime_family_in_r1"
+      },
+      "result": "Generated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuity.java; compilation then failed because authorized(), decisionCode(), and explanation() were missing.",
+      "exitCode": 1,
+      "summary": "JavaSpec first created production and established meaningful generated missing-member RED."
+    },
+    {
+      "sequence": 273,
+      "timestamp": "2026-07-13T18:57:37.196Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "command": "implement family validation, authorization, decision code, and explanation in the generated record skeleton"
+      },
+      "result": "Successfully replaced 1 block.",
+      "exitCode": 0,
+      "summary": "Smallest coherent production implementation applied to the generated skeleton."
+    },
+    {
+      "sequence": 321,
+      "timestamp": "2026-07-13T18:59:14.795Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "focused ProfileFamilyContinuity JavaSpec run --generate --compile --profile java21"
+      },
+      "result": "Examples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Focused JavaSpec first reached GREEN after construction-mechanics correction."
+    },
+    {
+      "sequence": 405,
+      "timestamp": "2026-07-13T19:01:06.975Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "final focused ProfileFamilyContinuity JavaSpec run --compile --profile java21"
+      },
+      "result": "Examples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Final focused JavaSpec GREEN passed."
+    },
+    {
+      "sequence": 411,
+      "timestamp": "2026-07-13T19:01:11.740Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "full domain JavaSpec run --compile --profile java21"
+      },
+      "result": "Examples: 8 total, 8 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Final full-domain JavaSpec GREEN passed."
+    },
+    {
+      "sequence": 417,
+      "timestamp": "2026-07-13T19:01:21.865Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain verify -Dstyle.color=never"
+      },
+      "result": "Tests run: 8, Failures: 0, Errors: 0, Skipped: 0; BUILD SUCCESS.",
+      "exitCode": 0,
+      "summary": "Affected module verification passed."
+    },
+    {
+      "sequence": 423,
+      "timestamp": "2026-07-13T19:01:34.281Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw verify -Dstyle.color=never"
+      },
+      "result": "All reactor modules including acceptance-tests succeeded; BUILD SUCCESS; log SHA-256 0243da5bc2d223ac7ca3b031eabd45d8e01ff29528c8e0b36380c1b41b9da189.",
+      "exitCode": 0,
+      "summary": "Full reactor verification passed."
+    },
+    {
+      "sequence": 435,
+      "timestamp": "2026-07-13T19:01:44.807Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "capture final source and verification artifact SHA-256 values"
+      },
+      "result": "Production a8346e800014dfadadc8b1feada8d950ab4af03c6835ddacb27a06c20f56e8d8; specification c1d607dacd4e328e9eb66536f845cf1a654202cf56ed865c6ef16bd027bb1291.",
+      "exitCode": 0,
+      "summary": "Final file hashes captured."
+    },
+    {
+      "sequence": 447,
+      "timestamp": "2026-07-13T19:02:07.835Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "final diff and Git status inspection"
+      },
+      "result": "Exactly ProfileFamilyContinuity.java and ProfileFamilyContinuitySpec.java are untracked; no other product files changed.",
+      "exitCode": 0,
+      "summary": "Final two-file scope confirmed."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0008-profile-family-continuity/bounded-behavior.patch",
+      "sha256": "680f75adbb5784dd317895f991c61a869cb7e98995eb509f39fc25e744e0176e",
+      "byteSize": 4790,
+      "description": "Exact sealed two-new-file ProfileFamilyContinuity delta."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "sealed pre-baseline JavaSpec launcher fingerprint",
+        "exitCode": 0,
+        "summary": "Exact selected JAR path, version, and SHA-256 captured."
+      },
+      {
+        "command": "sealed describe/spec/dry-run/generate/generated-RED/implementation sequence",
+        "exitCode": 0,
+        "summary": "Strict new-subject boundaries and meaningful generated missing-member RED verified."
+      },
+      {
+        "command": "final focused and full-domain JavaSpec --compile --profile java21",
+        "exitCode": 0,
+        "summary": "Focused 1/1 and domain 8/8, zero pending."
+      },
+      {
+        "command": "./mvnw -pl repository-governance-domain verify -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "Module 8/8 and BUILD SUCCESS."
+      },
+      {
+        "command": "./mvnw verify -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "Every reactor module including acceptance-tests passed; BUILD SUCCESS."
+      },
+      {
+        "command": "independent seal/hash-chain/schema/scope validation and focused replay",
+        "exitCode": 0,
+        "summary": "478-event chain, source hashes, generation boundary, exact two-file scope, focused replay, and agent contracts passed."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0008-profile-family-continuity/trace-validation.json",
+        "sha256": "91c0788b9b6bba610da68d3997dda4e3e7551a6a127f47590fb8703fc314ded3",
+        "mediaType": "application/json",
+        "byteSize": 5326,
+        "description": "Independent trace and policy validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0008-profile-family-continuity/bounded-behavior.patch",
+        "sha256": "680f75adbb5784dd317895f991c61a869cb7e98995eb509f39fc25e744e0176e",
+        "mediaType": "text/x-patch",
+        "byteSize": 4790,
+        "description": "Exact two-new-file behavior delta."
+      },
+      {
+        "path": "docs/dataset/artifacts/0008-profile-family-continuity/evidence-summary.md",
+        "sha256": "817f7e1b47ccda88b760e2d42755357bc372cb8c64edcdcf34feb0fdd4dbe0b9",
+        "mediaType": "text/markdown",
+        "byteSize": 1814,
+        "description": "Concise evidence summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0008-profile-family-continuity/resume-capsule.md",
+        "sha256": "e3d15a4e4b154f08c654d986c97e35e5915a3fe68d0cc112ed8f1b1530e39bfd",
+        "mediaType": "text/markdown",
+        "byteSize": 1818,
+        "description": "Compact safe-resume state."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "ProfileFamilyContinuity now makes the R1 lifetime-family continuity decision explicit with stable diagnostics and invalid-state rejection."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": null,
+    "peakContextTokens": 118573,
+    "totalInputTokens": 160111,
+    "cachedInputTokens": 6029824,
+    "outputTokens": 20664,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 79
+  },
+  "curation": {
+    "status": "CURATED_SFT_CANDIDATE",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "Final CURATED_SFT requires separate read-only dataset-curator approval of exact candidate/source hashes.",
+      "REQ-GOV-006 remains partial: Story/application authorization, active-binding persistence, unchanged-binding proof, and acceptance completion are excluded.",
+      "The raw trace includes corrected default-Java-8, constructor-evidence ambiguity, repeated subject-construction, wrong reactor-log directory, and missing-report hash attempts; only causally required behavior/tooling corrections remain in the lean candidate.",
+      "The generation command exits 1 only after successfully applying the exact record skeleton because the required behavior members are intentionally absent; the paired generation report records TYPE_SKELETON APPLIED and no pending stubs.",
+      "No RL sidecar or reward was emitted."
+    ],
+    "sftEligibility": {
+      "status": "CANDIDATE",
+      "reason": "One mechanically valid RAW_EVENT_STREAM JavaSpec behavior with complete provenance, strict new-subject boundaries, meaningful generated RED, exact edits, final GREEN, privacy-safe lean messages, and grouped lineage; independent curation remains required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No independent evaluation-case approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0008-profile-family-continuity/events.jsonl",
+      "sha256": "5c563658e656a818b6324551957a9cdba9c75116b1ac757098a5585b7a524e41",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 2003875,
+      "description": "Immutable sealed raw observable event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0008-profile-family-continuity/metadata.json",
+      "sha256": "5ac167911ad35525c9c3345f01e9f568c89209881530c0e75d38a3ce57320121",
+      "mediaType": "application/json",
+      "byteSize": 1278,
+      "description": "Trajectory metadata."
+    },
+    {
+      "path": "docs/dataset/artifacts/0008-profile-family-continuity/seal.json",
+      "sha256": "03eee804cb98b1bdf8a494f44664e956e6911c961aab4345f2f8859a6a2ecde9",
+      "mediaType": "application/json",
+      "byteSize": 1507,
+      "description": "Trajectory seal manifest; source patch is null because both product files are untracked."
+    },
+    {
+      "path": "docs/dataset/artifacts/0008-profile-family-continuity/bounded-behavior.patch",
+      "sha256": "680f75adbb5784dd317895f991c61a869cb7e98995eb509f39fc25e744e0176e",
+      "mediaType": "text/x-patch",
+      "byteSize": 4790,
+      "description": "Exact two-new-file behavior delta reconstructed from the sealed final no-index diff."
+    },
+    {
+      "path": "docs/dataset/artifacts/0008-profile-family-continuity/trace-validation.json",
+      "sha256": "91c0788b9b6bba610da68d3997dda4e3e7551a6a127f47590fb8703fc314ded3",
+      "mediaType": "application/json",
+      "byteSize": 5326,
+      "description": "Independent trace and policy validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0008-profile-family-continuity/evidence-summary.md",
+      "sha256": "817f7e1b47ccda88b760e2d42755357bc372cb8c64edcdcf34feb0fdd4dbe0b9",
+      "mediaType": "text/markdown",
+      "byteSize": 1814,
+      "description": "Concise evidence summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0008-profile-family-continuity/resume-capsule.md",
+      "sha256": "e3d15a4e4b154f08c654d986c97e35e5915a3fe68d0cc112ed8f1b1530e39bfd",
+      "mediaType": "text/markdown",
+      "byteSize": 1818,
+      "description": "Compact safe-resume state."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "8ec63f9e5ba0ab9aaa52ef5c2f17944cde1bc402",
+    "currentTree": "9ca6311ea57dfc9c234e06643cefabd7832dcbe5",
+    "requirementIds": [
+      "REQ-GOV-006"
+    ],
+    "scenarioIds": [
+      "Reject an in-place switch to another profile family in R1"
+    ],
+    "currentBehavior": "ProfileFamilyContinuity authorizes a candidate from the repository lifetime family, denies another family with stable R1 remediation, and rejects blank/null family state.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuity.java",
+        "sha256": "a8346e800014dfadadc8b1feada8d950ab4af03c6835ddacb27a06c20f56e8d8",
+        "byteSize": 1392
+      },
+      {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuitySpec.java",
+        "sha256": "c1d607dacd4e328e9eb66536f845cf1a654202cf56ed865c6ef16bd027bb1291",
+        "byteSize": 2376
+      }
+    ],
+    "lastVerifiedResult": "Focused JavaSpec 1/1, domain 8/8, module 8/8, full reactor BUILD SUCCESS, zero pending; dataset-writer replayed focused 1/1 with the sealed JAR.",
+    "lastFailureOrStop": "No terminal failure. Corrected raw incidents did not alter the strict generation boundary or final behavior.",
+    "unresolvedWork": [
+      "Independent dataset-curator approval.",
+      "Story/application authorization, active-binding persistence, unchanged-binding proof, and full REQ-GOV-006 acceptance."
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuity.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuitySpec.java",
+      "docs/dataset/**"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-e62cb32; jarSha256=61ac841b8d2e6d83b0db84e084a81a44b640440541d03224bb3e63c618cc42d6",
+    "nextPermittedAction": "Parent delegates read-only dataset-curator review of the exact candidate/source hashes; product integration returns to the workflow owner."
+  }
+}

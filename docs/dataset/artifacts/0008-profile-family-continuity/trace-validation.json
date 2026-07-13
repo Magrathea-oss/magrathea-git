@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "6f55069f-aad3-4761-981a-520391814029",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 478,
+    "eventsSha256": "5c563658e656a818b6324551957a9cdba9c75116b1ac757098a5585b7a524e41",
+    "finalEventHash": "5845c7c2e2caf8308aa25a79d0374a6c4f88aa574141f78d7783ee5089c4d4c4",
+    "metadataSha256": "5ac167911ad35525c9c3345f01e9f568c89209881530c0e75d38a3ce57320121",
+    "sealSha256": "03eee804cb98b1bdf8a494f44664e956e6911c961aab4345f2f8859a6a2ecde9",
+    "patchSha256": null
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 478 zero-rooted sequence links, canonical event hashes, terminal hash, and source file SHA-256 values were independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "agent=spec-driven; prompt=bdd-java-spec-driven-v9; workflow=bdd-java; captureMode=RAW_EVENT_STREAM; workflow tool registry SHA-256 58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequences 24/27 contain the exact selected JAR path, version 1.0.0-RC4-dev-e62cb32, and SHA-256 61ac841b8d2e6d83b0db84e084a81a44b640440541d03224bb3e63c618cc42d6. Dataset-writer's focused replay fingerprint agreed."
+    },
+    {
+      "name": "newSubjectDescribeBoundary",
+      "status": "PASS",
+      "evidence": "Initial Git was clean and both subject/spec paths were absent at sequences 30/33 and 162/165. Describe at 168/171 generated only the initial specification and explicitly reported that no production class was generated. Production remained absent after describe at 180/183 and through the first specification edits."
+    },
+    {
+      "name": "productionGenerationBoundary",
+      "status": "PASS",
+      "evidence": "The production path remained absent through dry-run 234/237. Tool call call_CYU8KA6Z1FU9COv671jHgdHv|fc_02b79a376c63d737016a55350646348191be0be4c7fb67be5f at sequence 246 was the first creator; its complete paired result at 249 reported exactly 'Generated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuity.java'. The generation report records TYPE_SKELETON APPLIED and no pending stubs."
+    },
+    {
+      "name": "meaningfulGeneratedRed",
+      "status": "PASS",
+      "evidence": "Immediately after generation, compilation failed because authorized(), decisionCode(), and explanation() were absent from the generated two-component record skeleton. This is a behavior-relevant missing-member RED before the production implementation edit."
+    },
+    {
+      "name": "redGreenAndSpecIntegrity",
+      "status": "PASS",
+      "evidence": "Java 21 baseline was 7/7. One coherent specification example was authored before generation; corrected constructor-evidence and subject-lifecycle usages did not weaken assertions. The production skeleton received one bounded implementation edit. Final focused JavaSpec passed 1/1 and full domain JavaSpec passed 8/8 with zero pending."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Seal finalGit and changedFiles identify exactly two authorized untracked Java files. Their final hashes are a8346e800014dfadadc8b1feada8d950ab4af03c6835ddacb27a06c20f56e8d8 and c1d607dacd4e328e9eb66536f845cf1a654202cf56ed865c6ef16bd027bb1291. The exact 4,790-byte two-new-file patch and synthetic candidate tree 9ca6311ea57dfc9c234e06643cefabd7832dcbe5 independently match."
+    },
+    {
+      "name": "broadVerification",
+      "status": "PASS",
+      "evidence": "Final sealed module verification passed 8 tests and BUILD SUCCESS at 414/417. Final reactor verification passed every module, acceptance-tests, and BUILD SUCCESS at 420/423 with log SHA-256 0243da5bc2d223ac7ca3b031eabd45d8e01ff29528c8e0b36380c1b41b9da189."
+    },
+    {
+      "name": "independentVerification",
+      "status": "PASS",
+      "evidence": "Dataset-writer replayed the focused example 1/1 using the sealed JAR and ran the installed workflow-pack contract validator successfully. Broad verification was checked against complete sealed results rather than rerun outside product ownership."
+    },
+    {
+      "name": "correctedIncidents",
+      "status": "WARN",
+      "evidence": "The immutable raw trace includes a corrected default-Java-8 baseline, ambiguous constructor evidence, an unsupported repeated subject-construction attempt, a wrong reactor log directory, and a missing-report hash attempt. None created production early, weakened the behavior, changed extra product files, or invalidated final GREEN. The lean candidate retains only failures causally required to explain specification corrections and omits the incidental environment/path attempts."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "Private machine roots remain only in immutable raw evidence. The candidate redacts them and contains no credentials, reward, or RL state sidecar."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "The installed workflow-pack validator passed directly."
+    }
+  ]
+}
