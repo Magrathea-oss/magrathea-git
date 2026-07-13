@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.Base64;
@@ -25,6 +26,7 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.governance.repository.application.HostedRepositoryBootstrapPort;
+import works.magrathea.git.governance.repository.application.HostedRepositoryBootstrapPort.Capabilities;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CandidateBootstrapRefSnapshot;
 
@@ -34,9 +36,17 @@ public final class LocalBareHostedRepositoryBootstrapAdapter
 
     private static final PersonIdent SEED_AUTHOR = new PersonIdent(
             "Magrathea Bootstrap", "bootstrap@localhost", Instant.EPOCH, ZoneOffset.UTC);
+    private static final String REFTABLE_CONFIG = """
+            [core]
+            \trepositoryFormatVersion = 1
+            \tbare = true
+            [extensions]
+            \trefStorage = reftable
+            """;
 
     private final Path root;
     private final Scheduler scheduler;
+    private final Object creationLock = new Object();
 
     public LocalBareHostedRepositoryBootstrapAdapter(Path root) {
         this.root = root;
@@ -57,6 +67,15 @@ public final class LocalBareHostedRepositoryBootstrapAdapter
                 ObjectId commitId = inserter.insert(commit);
                 inserter.flush();
                 return commitId.name();
+            }
+        });
+    }
+
+    @Override
+    public Mono<Capabilities> capabilities(String repositoryId) {
+        return blocking(() -> {
+            try (Repository repository = open(repositoryId)) {
+                return new Capabilities(supportsAtomicRefTransactions(repository));
             }
         });
     }
@@ -94,6 +113,10 @@ public final class LocalBareHostedRepositoryBootstrapAdapter
             String exactSeedCommitId) throws Exception {
         ObjectId seed = ObjectId.fromString(exactSeedCommitId);
         try (Repository repository = open(repositoryId); RevWalk walk = new RevWalk(repository)) {
+            if (!supportsAtomicRefTransactions(repository)) {
+                throw new IllegalStateException(
+                        "Hosted Git repository cannot guarantee atomic ref transactions");
+            }
             walk.parseCommit(seed);
             Map<String, String> before = currentRefs(repository);
             Map<String, String> expectedResult = declaration.exactRefs().stream().collect(
@@ -109,12 +132,16 @@ public final class LocalBareHostedRepositoryBootstrapAdapter
                     .toList();
             BatchRefUpdate update = repository.getRefDatabase().newBatchUpdate();
             update.setAtomic(true);
+            if (!update.isAtomic()) {
+                throw new IllegalStateException("JGit batch did not retain the atomic transaction request");
+            }
             update.addCommand(commands);
             update.execute(walk, NullProgressMonitor.INSTANCE);
             if (commands.stream().anyMatch(command -> command.getResult() != ReceiveCommand.Result.OK)) {
                 throw new IllegalStateException("Atomic expected-zero ref creation failed: " + commands);
             }
-            if (!currentRefs(repository).equals(expectedResult)) {
+            Map<String, String> after = currentRefs(repository);
+            if (!after.equals(expectedResult)) {
                 throw new IllegalStateException("Complete hosted ref snapshot verification failed");
             }
             return declaration.candidate(seed.name(), true);
@@ -122,7 +149,7 @@ public final class LocalBareHostedRepositoryBootstrapAdapter
     }
 
     private Map<String, String> currentRefs(Repository repository) throws IOException {
-        List<Ref> refs = repository.getRefDatabase().getRefsByPrefix(Constants.R_HEADS);
+        List<Ref> refs = repository.getRefDatabase().getRefsByPrefix(Constants.R_REFS);
         return refs.stream().collect(java.util.stream.Collectors.toUnmodifiableMap(
                 Ref::getName, ref -> ref.getObjectId().name()));
     }
@@ -130,10 +157,57 @@ public final class LocalBareHostedRepositoryBootstrapAdapter
     private Repository open(String repositoryId) throws IOException {
         Path gitDirectory = root.resolve(safe(repositoryId) + ".git");
         Files.createDirectories(root);
-        Repository repository = new FileRepositoryBuilder()
-                .setGitDir(gitDirectory.toFile()).setBare().build();
-        if (!repository.getObjectDatabase().exists()) repository.create(true);
+        ensureReftableRepository(gitDirectory);
+        Repository repository = build(gitDirectory);
+        if (!repository.getObjectDatabase().exists()) {
+            repository.close();
+            throw new IOException("Hosted Git object database was not initialized");
+        }
         return repository;
+    }
+
+    private void ensureReftableRepository(Path gitDirectory) throws IOException {
+        synchronized (creationLock) {
+            Path config = gitDirectory.resolve("config");
+            if (Files.exists(config)) {
+                return;
+            }
+            Files.createDirectories(gitDirectory);
+            Files.writeString(config, REFTABLE_CONFIG, StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
+            try (Repository repository = build(gitDirectory)) {
+                if (!supportsAtomicRefTransactions(repository)) {
+                    throw new IOException("Configured JGit reftable repository is not atomic");
+                }
+                repository.getRefDatabase().create();
+                repository.getObjectDatabase().create();
+                Files.createDirectories(gitDirectory.resolve("branches"));
+                Files.createDirectories(gitDirectory.resolve("hooks"));
+                var head = repository.updateRef(Constants.HEAD);
+                head.disableRefLog();
+                var result = head.link(Constants.R_HEADS + "main");
+                if (result != org.eclipse.jgit.lib.RefUpdate.Result.NEW
+                        && result != org.eclipse.jgit.lib.RefUpdate.Result.NO_CHANGE) {
+                    throw new IOException("Cannot initialize hosted repository HEAD: " + result);
+                }
+            }
+        }
+    }
+
+    private Repository build(Path gitDirectory) throws IOException {
+        return new FileRepositoryBuilder()
+                .setGitDir(gitDirectory.toFile())
+                .setBare()
+                .build();
+    }
+
+    private boolean supportsAtomicRefTransactions(Repository repository) {
+        String refStorage = repository.getConfig().getString("extensions", null, "refStorage");
+        long format = repository.getConfig().getLong("core", null, "repositoryFormatVersion", 0);
+        return repository.isBare()
+                && format == 1
+                && "reftable".equalsIgnoreCase(refStorage)
+                && repository.getRefDatabase().performsAtomicTransactions();
     }
 
     private <T> Mono<T> blocking(CheckedSupplier<T> work) {

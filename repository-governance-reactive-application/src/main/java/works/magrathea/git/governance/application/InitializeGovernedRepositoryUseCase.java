@@ -11,11 +11,13 @@ import works.magrathea.git.governance.repository.application.RepositoryProfileBi
 import works.magrathea.git.governance.repository.application.ResolveCurrentRepositoryProfileBindingPort;
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
 
 /**
- * Executes a compiled typed bootstrap declaration and activates writes only after Git conformance
- * and durable provenance are verified.
+ * Executes the active profile's compiled bootstrap declaration after storage-capability preflight,
+ * then activates writes only after Git conformance and durable provenance are verified.
+ * This generic orchestration supports REQ-GOV-008 through REQ-GOV-011 without profile-family dispatch.
  */
 public final class InitializeGovernedRepositoryUseCase {
 
@@ -69,9 +71,10 @@ public final class InitializeGovernedRepositoryUseCase {
             Context context) {
         BootstrapDeclaration declaration = context.policy().snapshot().bootstrapDeclaration()
                 .orElseThrow(() -> new IllegalStateException("Selected policy does not declare bootstrap"));
-        return provenance.requirePending(command.repositoryId())
-                .then(hostedRepository.initialize(
-                        command.repositoryId(), declaration, command.exactSeedCommitId()))
+        return requireStorageCapabilities(command.repositoryId(), declaration)
+                .then(provenance.requirePending(command.repositoryId()))
+                .then(Mono.defer(() -> hostedRepository.initialize(
+                        command.repositoryId(), declaration, command.exactSeedCommitId())))
                 .flatMap(candidate -> {
                     var conformance = context.policy().checkBootstrap(candidate);
                     if (!conformance.conforms()) {
@@ -88,6 +91,19 @@ public final class InitializeGovernedRepositoryUseCase {
                 .onErrorResume(failure -> provenance.recordFailure(
                                 provenance(command, Map.of(), Outcome.FAILED_CLOSED))
                         .then(Mono.error(failure)));
+    }
+
+    private Mono<Void> requireStorageCapabilities(
+            String repositoryId,
+            BootstrapDeclaration declaration) {
+        return hostedRepository.capabilities(repositoryId)
+                .switchIfEmpty(Mono.error(new IllegalStateException(
+                        "Hosted Git storage did not report bootstrap capabilities")))
+                .flatMap(capabilities -> declaration.atomicity() == AtomicityRequirement.REQUIRED
+                                && !capabilities.atomicRefTransactions()
+                        ? Mono.error(new IllegalStateException(
+                                "Hosted Git storage cannot guarantee the required atomic ref transaction"))
+                        : Mono.empty());
     }
 
     private static Context requireExactContext(

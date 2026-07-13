@@ -3,7 +3,7 @@
 ## Status
 Accepted
 
-Architecture state: Partial. Repository Governance has implemented-and-validated slices for REQ-GOV-001, REQ-GOV-002, REQ-GOV-003, REQ-GOV-004, REQ-GOV-008, REQ-GOV-009, REQ-GOV-018, REQ-GOV-025, and REQ-GOV-026. Governance Git publication, initial binding, and rebuild support are implemented for the corresponding validated slices. REQ-GOV-010 through REQ-GOV-013, REQ-GOV-027, and broad profile lifecycle and enforcement remain absent; the accepted decision as a whole is not fully implemented.
+Architecture state: Partial. Repository Governance has implemented-and-validated slices for REQ-GOV-001, REQ-GOV-002, REQ-GOV-003, REQ-GOV-004, REQ-GOV-008, REQ-GOV-009, REQ-GOV-010, REQ-GOV-011, REQ-GOV-018, REQ-GOV-025, and REQ-GOV-026. Governance Git publication, initial binding, and rebuild support are implemented for the corresponding validated slices. Git Flow initialization now has validated atomic coupled-ref creation and fail-closed unsupported-capability behavior. REQ-GOV-012, REQ-GOV-013, REQ-GOV-027, and broad profile lifecycle and enforcement remain absent; the accepted decision as a whole is not fully implemented.
 
 ## Context
 Repository controls include familiar branch and tag protection, push restrictions, pull-request approval and check rules, merge strategies, and default-branch rules. Some repositories also need richer branch-lifecycle governance such as Git Flow. Presenting these as separate settings and workflow products would create conflicting configuration and enforcement models.
@@ -51,7 +51,7 @@ The R1 lifetime-family rule avoids unsafe general workflow migration while still
 
 The engine needs a closed deterministic DSL, strict parser and resource limits, canonical normalization and hashing, conformance checks, semantic diagnostics, and identical enforcement across raw Git and server-mediated operations. Every initial profile needs accepted bootstrap and steady-state behavior requirements before implementation can be reported as validated.
 
-Implementation evidence covers only the validated slices listed in Status: exact profile selection and catalog behavior, immutable publication and initial binding, bounded compilation and bootstrap behavior, deterministic rebuild, and rejection safety. It does not establish the complete Policy panel, later binding lifecycle, broad Git Flow or protected-main lifecycle semantics, or enforcement across all mutation paths.
+Implementation evidence covers only the validated slices listed in Status: exact profile selection and catalog behavior, immutable publication and initial binding, bounded compilation and bootstrap behavior, deterministic rebuild, and rejection safety. For Git Flow bootstrap, it now also establishes required atomic creation of `main` and `develop` at one real seed commit, complete-snapshot conformance, provenance, idempotent replay, writability only after verification, and pre-mutation rejection when atomic transactions are unsupported. It does not establish the complete Policy panel, later binding lifecycle, broad Git Flow or protected-main lifecycle semantics, or enforcement across all mutation paths.
 
 ## Alternatives Considered
 - Keep Git Flow as a special optional mode: rejected because mode dispatch would split enforcement and give bundled behavior a privileged path.
@@ -65,7 +65,16 @@ Implementation evidence covers only the validated slices listed in Status: exact
 ## Evidence
 - `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-declarative-repository-workflow-governance-architecture.md`
 
-Executable semantic and acceptance validation exists for REQ-GOV-001, REQ-GOV-002, REQ-GOV-003, REQ-GOV-004, REQ-GOV-008, REQ-GOV-009, REQ-GOV-018, REQ-GOV-025, and REQ-GOV-026. This evidence is slice-scoped; REQ-GOV-010 through REQ-GOV-013, REQ-GOV-027, and broad profile lifecycle and enforcement remain absent.
+Evidence refreshed and checked on 2026-07-13:
+
+- [REQ-GOV-010 and REQ-GOV-011](../../src/test/resources/features/repository-policy-bootstrap-and-protected-main.feature) are `implemented-and-validated`. The focused runners, [REQ-GOV-010](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqGov010AcceptanceTest.java) and [REQ-GOV-011](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqGov011AcceptanceTest.java), pass 2 scenarios and 17 steps.
+- The generic [Git Flow YAML profile](../../repository-governance-reactive-infrastructure/src/main/resources/works/magrathea/git/governance/profiles/git-flow-1.0.0.yaml) declares typed `INITIALIZE`, exact refs `refs/heads/main` and `refs/heads/develop`, and `REQUIRED` atomicity. The public loader, validator, compiler, and application path consume this declaration; no privileged Git Flow evaluator path is evidenced.
+- The [hosted Git adapter](../../repository-governance-reactive-infrastructure/src/main/java/works/magrathea/git/governance/infrastructure/LocalBareHostedRepositoryBootstrapAdapter.java) reports atomic capability only for the real bare repository-format-v1 reftable store when JGit `RefDatabase.performsAtomicTransactions()` agrees. The validated success path sends two expected-zero `ReceiveCommand`s in one atomic `BatchRefUpdate` at a real JGit seed commit, verifies command results and the complete resulting snapshot, records exact provenance, supports same-key idempotent replay, and enables writability only after verification.
+- The [application use case](../../repository-governance-reactive-application/src/main/java/works/magrathea/git/governance/application/InitializeGovernedRepositoryUseCase.java) preflights required atomicity. The unsupported-capability scenario fails before hosted-ref mutation, leaves the complete ref snapshot empty and the repository non-writable, records a failed-closed outcome with no partial refs, and retains the exact Git Flow binding without classic or policy-disabled fallback.
+- `./mvnw clean verify -Pcoverage -Dstyle.color=never` passed all 27 reactor projects. All acceptance runners passed 19 scenarios and 120 steps. The [aggregate report](../../coverage-report/coverage-analysis.md) records 1,366/1,506 lines (90.7%), 327/487 branches (67.1%), 321/329 methods (97.6%), and 69/73 classes (94.5%).
+- OWASP Dependency-Check monitoring is unchanged and remains `blocked`: the [baseline analysis](../../security/reports/dependency-check/baseline-analysis.md) records incomplete vulnerability-feed loading, not a clean security baseline. This implementation evidence does not resolve that monitoring gap.
+
+Executable semantic and acceptance validation now exists for REQ-GOV-001, REQ-GOV-002, REQ-GOV-003, REQ-GOV-004, REQ-GOV-008, REQ-GOV-009, REQ-GOV-010, REQ-GOV-011, REQ-GOV-018, REQ-GOV-025, and REQ-GOV-026. This evidence is slice-scoped; REQ-GOV-012, REQ-GOV-013, REQ-GOV-027, and broad profile lifecycle and enforcement remain absent.
 
 ## Related ADRs
 - [ADR 0002](0002-organize-as-co-deployed-bounded-contexts.md)

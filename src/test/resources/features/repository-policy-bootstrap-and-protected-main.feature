@@ -22,7 +22,7 @@ Ability: Bootstrap and enforce a selected repository profile without a policy by
     And the resulting snapshot and bootstrap provenance are verified before writability
     And later changes to "main" remain subject to the profile's ordinary pull-request rule
 
-  @REQ-GOV-010 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-GOV-010 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Initialize Git Flow production and development refs atomically
     Given a new repository is non-writable and bound to an exact "magrathea:git-flow" version and hash
     And the selected profile declares production ref "main" and development ref "develop"
@@ -32,7 +32,7 @@ Ability: Bootstrap and enforce a selected repository profile without a policy by
     And no conflicting lifecycle ref is present
     And the repository becomes writable only after the complete resulting snapshot is verified
 
-  @REQ-GOV-011 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-GOV-011 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Keep a repository non-writable when its required bootstrap cannot be atomic
     Given a profile requires coupled creation of production and development refs
     And the Git storage cannot guarantee the required atomic ref transaction

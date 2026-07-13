@@ -1,5 +1,5 @@
-# Initial Git Flow catalog artifact. This bounded profile declares only exact branch rules;
-# broader Git Flow lifecycle enforcement remains outside the current public schema.
+# Git Flow profile with public typed, coupled initialization and exact branch rules.
+# Broader Git Flow lifecycle enforcement remains outside this bounded profile slice.
 apiVersion: magrathea.repository-governance.policy/v1
 kind: RepositoryPolicy
 metadata:
@@ -7,6 +7,12 @@ metadata:
   family: magrathea:git-flow
   version: 1.0.0
 policy:
+  bootstrap:
+    operation: initialize
+    refs:
+      - refs/heads/main
+      - refs/heads/develop
+    atomicity: required
   rules:
     - effect: allow
       matcher:
