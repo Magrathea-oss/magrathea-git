@@ -20,25 +20,28 @@ GitHub Flow is mostly a documented usage pattern over `protected-main-via-pr` or
 
 ### Current Magrathea engine baseline
 
-Repository evidence inspected for this report:
+**Dated evidence snapshot:** repository commit `f519dbfec0ce3cc299a9ccbb561407eaa1f3ff37` (`f519dbf`), committed 2026-07-13 and inspected immediately before this research-only cleanup. Later implementation must not be inferred from this snapshot.
+
+Repository evidence inspected at that snapshot:
 
 - `repository-governance-domain/.../CompiledPolicy.java` supports ordered rules with `allow` or `deny` and an **exact branch**, optionally combined with an **exact path**.
-- `StrictPolicyYamlValidator.java` admits only `effect`, `matcher.branch`, and optional `matcher.path` in the rule vocabulary.
-- The three bundled `1.0.0` YAML files are explicitly bounded exact-branch baselines:
-  - `classic`: allow exact `main`;
-  - `protected-main-via-pr`: deny exact `main`;
-  - `git-flow`: allow exact `main` and `develop`.
-- The compiler fails closed when no rule matches and gives deny precedence. These compiled rules are not, by themselves, complete workflow implementations.
-- Repository documentation explicitly says broader matchers, pull-request/lifecycle enforcement, bootstrap, transitions, gates, tags, and effects remain outside this exact-rule baseline.
+- `StrictPolicyYamlValidator.java` admits only `effect`, `matcher.branch`, and optional `matcher.path` in the ordinary rule vocabulary. It also admits a bounded generic compiled bootstrap declaration: operation `initialize`, canonical exact full refs, and required atomicity.
+- The three bundled `1.0.0` YAML files remain explicitly bounded exact-branch baselines:
+  - `classic`: allow exact `main`, with generic atomic initialization of exact `refs/heads/main`;
+  - `protected-main-via-pr`: deny exact `main`, with the same generic atomic initialization of exact `refs/heads/main`;
+  - `git-flow`: allow exact `main` and `develop`, with no compiled bootstrap declaration in this snapshot.
+- Classic and protected-main bootstrap are implemented-and-validated through the same family-neutral compiled path: expected-unborn exact refs are initialized to the real seed object with an expected-zero atomic JGit update, then the resulting complete snapshot and ordinary policy are verified before durable provenance and writable activation. This is bounded initialization evidence, not general workflow-transition or mutation-effect support.
+- The ordinary rule compiler fails closed when no rule matches and gives deny precedence. These compiled rules and the bounded bootstrap operation are not, by themselves, complete workflow implementations.
+- Broad ref classes or prefixes, general typed lifecycle transitions and effects, pull-request approvals/check gates, tags, and ordinary raw/server-mediated mutation enforcement remain absent at this snapshot. Git Flow bootstrap also remains absent.
 
-Accordingly, “expressible now” below means only a static decision over an exact `(branch, optional path)` fact. It does **not** mean end-to-end receive-pack or pull-request enforcement is complete.
+Accordingly, “expressible now” below means a static decision over an exact `(branch, optional path)` fact, plus the bounded one-time generic initialization of declared exact refs described above. It does **not** mean end-to-end receive-pack, broad lifecycle, effect, or pull-request enforcement is complete.
 
 ### Evaluation vocabulary
 
-- **Current exact engine:** exact branch/path plus allow/deny.
+- **Current exact engine:** exact branch/path plus allow/deny, and bounded generic `initialize` bootstrap over declared exact full refs with required atomicity.
 - **Future predicates:** facts such as ref class/prefix, operation type, source and target topology, ancestry, pull-request state, approvals/checks, source repository, deployment state, branch age, and release support state.
-- **Future transitions:** typed create/start/integrate/promote/finish/abandon/retire operations with expected object IDs.
-- **Future effects:** bounded atomic ref updates, tag creation, source deletion, back-merge or verified cherry-pick, and audit/reconciliation facts. Arbitrary scripts and deployments should not become YAML effects.
+- **Future transitions:** general typed create/start/integrate/promote/finish/abandon/retire operations with expected object IDs; the bounded current initialization operation does not provide these lifecycle transitions.
+- **Future effects:** general bounded atomic ref updates, tag creation, source deletion, back-merge or verified cherry-pick, and audit/reconciliation facts. The validated exact-ref bootstrap update is not a general effects facility. Arbitrary scripts and deployments should not become YAML effects.
 
 ## Comparative summary
 

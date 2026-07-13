@@ -8,10 +8,10 @@ hide stereotype
     BackgroundColor: #ffffff;
     FontColor: #444444;
   }
-  // Element,Component,Partial
-  .Element-RWxlbWVudCxDb21wb25lbnQsUGFydGlhbA== {
-    BackgroundColor: #2f6f9f;
-    LineColor: #204d6f;
+  // Element,Component
+  .Element-RWxlbWVudCxDb21wb25lbnQ= {
+    BackgroundColor: #85bbf0;
+    LineColor: #5d82a8;
     LineStyle: 0;
     LineThickness: 2;
     RoundCorner: 20;
@@ -21,24 +21,11 @@ hide stereotype
     Shadowing: 0;
     MaximumWidth: 200;
   }
-  // Element,Component,Scaffold Slice
-  .Element-RWxlbWVudCxDb21wb25lbnQsU2NhZmZvbGQgU2xpY2U= {
-    BackgroundColor: #2e7d32;
-    LineColor: #205723;
-    LineStyle: 0;
-    LineThickness: 2;
-    RoundCorner: 20;
-    FontColor: #ffffff;
-    FontSize: 24;
-    HorizontalAlignment: center;
-    Shadowing: 0;
-    MaximumWidth: 200;
-  }
-  // Element,Container,Planned
-  .Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA== {
+  // Element,Container
+  .Element-RWxlbWVudCxDb250YWluZXI= {
     BackgroundColor: #438dd5;
     LineColor: #2e6295;
-    LineStyle: 10-10;
+    LineStyle: 0;
     LineThickness: 2;
     RoundCorner: 20;
     FontColor: #ffffff;
@@ -71,7 +58,7 @@ hide stereotype
   // Browser Frontend
   .Boundary-QnJvd3NlciBGcm9udGVuZA== {
     BackgroundColor: #ffffff;
-    LineColor: #205723;
+    LineColor: #2e6295;
     LineStyle: 0;
     LineThickness: 2;
     FontColor: #438dd5;
@@ -82,7 +69,7 @@ hide stereotype
   // Magrathea Git
   .Boundary-TWFncmF0aGVhIEdpdA== {
     BackgroundColor: #ffffff;
-    LineColor: #204d6f;
+    LineColor: #0b4884;
     LineStyle: 0;
     LineThickness: 2;
     FontColor: #1168bd;
@@ -98,11 +85,9 @@ hide stereotype
   }
 </style>
 
-rectangle "==Component, Partial" <<Element-RWxlbWVudCxDb21wb25lbnQsUGFydGlhbA==>>
+rectangle "==Component" <<Element-RWxlbWVudCxDb21wb25lbnQ=>>
 
-rectangle "==Component, Scaffold Slice" <<Element-RWxlbWVudCxDb21wb25lbnQsU2NhZmZvbGQgU2xpY2U=>>
-
-rectangle "==Container, Planned" <<Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA==>>
+rectangle "==Container" <<Element-RWxlbWVudCxDb250YWluZXI=>>
 
 person "==Person" <<Element-RWxlbWVudCxQZXJzb24=>>
 

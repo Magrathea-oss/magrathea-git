@@ -1,5 +1,5 @@
 @startuml
-title <size:24>Runtime: SSH Fetch / Clone</size>\n<size:24>PLANNED happy path. SSH Transport validates the fixed username and strict upload-pack command without a shell; key identity, canonical repository resolution, and read authorization precede ref advertisement or object transfer.</size>
+title <size:24>Runtime: SSH Fetch / Clone</size>\n<size:24>SSH Transport validates the fixed username and strict upload-pack command without a shell; key identity, canonical repository resolution, and read authorization precede ref advertisement or object transfer.</size>
 
 set separator none
 left to right direction
@@ -12,50 +12,25 @@ hide stereotype
     BackgroundColor: #ffffff;
     FontColor: #444444;
   }
-  // Element,Container,Database,Partial
-  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbA== {
-    BackgroundColor: #2f6f9f;
-    LineColor: #204d6f;
-    LineStyle: 0;
-    LineThickness: 2;
-    FontColor: #ffffff;
-    FontSize: 24;
-    HorizontalAlignment: center;
-    Shadowing: 0;
-    MaximumWidth: 450;
-  }
-  // Element,Container,Database,Partial,Implemented Slice
-  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbCxJbXBsZW1lbnRlZCBTbGljZQ== {
-    BackgroundColor: #2e7d32;
-    LineColor: #205723;
-    LineStyle: 0;
-    LineThickness: 2;
-    FontColor: #ffffff;
-    FontSize: 24;
-    HorizontalAlignment: center;
-    Shadowing: 0;
-    MaximumWidth: 450;
-  }
-  // Element,Container,Partial
-  .Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbA== {
-    BackgroundColor: #2f6f9f;
-    LineColor: #204d6f;
-    LineStyle: 0;
-    LineThickness: 2;
-    RoundCorner: 20;
-    FontColor: #ffffff;
-    FontSize: 24;
-    HorizontalAlignment: center;
-    Shadowing: 0;
-    MaximumWidth: 450;
-  }
-  // Element,Container,Planned
-  .Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA== {
+  // Element,Container
+  .Element-RWxlbWVudCxDb250YWluZXI= {
     BackgroundColor: #438dd5;
     LineColor: #2e6295;
-    LineStyle: 10-10;
+    LineStyle: 0;
     LineThickness: 2;
     RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,Database
+  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2U= {
+    BackgroundColor: #2f6f9f;
+    LineColor: #204d6f;
+    LineStyle: 0;
+    LineThickness: 2;
     FontColor: #ffffff;
     FontSize: 24;
     HorizontalAlignment: center;
@@ -99,7 +74,7 @@ hide stereotype
   // Magrathea Git
   .Boundary-TWFncmF0aGVhIEdpdA== {
     BackgroundColor: #ffffff;
-    LineColor: #204d6f;
+    LineColor: #0b4884;
     LineStyle: 0;
     LineThickness: 2;
     FontColor: #1168bd;
@@ -110,12 +85,12 @@ hide stereotype
 </style>
 
 rectangle "Magrathea Git\n<size:16>[Software System]</size>" <<Boundary-TWFncmF0aGVhIEdpdA==>> {
-  rectangle "==Git Repository Service\n<size:16>[Container: Java 21; Reactor; JGit 7.3.0.202506031305-r]</size>\n\nPARTIAL FOR REQ-GOV-008/009: a profile-family-neutral narrow local hosted-repository adapter opens a real bare repository, creates a deterministic real seed commit object, and applies the declared exact refs with JGit expected-zero commands in one atomic batch. It rejects a non-empty unexpected repository, verifies the complete refs/heads snapshot, and isolates JGit/filesystem work on a dedicated bounded-elastic scheduler. Upload-pack, receive-pack, general provisioning, queries, diffs, and ordinary mutation paths remain planned." <<Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbA==>> as MagratheaGit.GitRepositoryService
-  rectangle "==SSH Transport\n<size:16>[Container: Java 21 embedded SSH endpoint; library TBD]</size>\n\nPLANNED EXTRACTABLE RUNTIME UNIT: embedded restricted SSH endpoint. Accepts public-key authentication for the fixed username 'git', permits only upload-pack and receive-pack exec requests, and delegates identity, canonical path resolution, authorization, and Git execution. Embedded SSH library and port topology remain to be selected." <<Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA==>> as MagratheaGit.SSHTransport
-  database "==SQLite Metadata Database\n<size:16>[Container: SQLite via synchronous Xerial JDBC; production durability and WAL planned]</size>\n\nPARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001, REQ-GOV-001, AND REQ-GOV-008/009: one real SQLite database stores catalog rows, immutable lifetime governance family, pending/writable state, and durable bootstrap provenance/idempotency. Governed creation starts pending. Only a transaction that stores VERIFIED_WRITABLE provenance may activate GOVERNANCE_WRITABLE; FAILED_CLOSED evidence leaves pending state unchanged. It remains separate from hosted Git and private Governance Git, so no cross-store atomicity is claimed. Production durability/WAL, identities, permissions, pull requests, and audit remain planned or absent." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbA==>> as MagratheaGit.SQLiteMetadataDatabase
-  database "==Hosted Bare-Repository Storage\n<size:16>[Container: Local filesystem; JGit bare repository]</size>\n\nPARTIAL FOR REQ-GOV-008/009: acceptance evidence uses a real local bare repository containing a real deterministic seed commit and the verified refs/heads/main result. The narrow adapter derives a safe local directory name from repository identity. Production durable attachment, general provisioning/layout, authorization, backup/restore, and all ordinary Git service paths remain planned." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbCxJbXBsZW1lbnRlZCBTbGljZQ==>> as MagratheaGit.HostedBareRepositoryStorage
-  rectangle "==Identity and Access\n<size:16>[Container: Java 21 bounded context; Spring Boot 4 integration planned]</size>\n\nPLANNED EXTRACTABLE BOUNDED CONTEXT: owns principals, SSH public keys, memberships, grants, roles, and current authorization decisions. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. The fixed SSH username 'git' is transport routing data; the accepted public key identifies the principal." <<Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA==>> as MagratheaGit.IdentityandAccess
-  rectangle "==Namespace Catalog\n<size:16>[Container: Java 21; Reactor; Xerial SQLite JDBC]</size>\n\nPARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001, REQ-GOV-001, AND REQ-GOV-008/009: owns stable catalog identity, canonical path, immutable lifetime governance family, and repository write state. Creation atomically stores the catalog row and GOVERNANCE_BOOTSTRAP_PENDING before private Governance Git binding revision one. Declared bootstrap later changes only a verified pending repository to GOVERNANCE_WRITABLE in the same SQLite transaction that records successful provenance; failures leave it non-writable." <<Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbA==>> as MagratheaGit.NamespaceCatalog
+  rectangle "==Git Repository Service\n<size:16>[Container: Java 21; Reactor; JGit 7.3.0.202506031305-r]</size>\n\nOwns hosted Git objects and refs, repository bootstrap, upload-pack and receive-pack execution, repository queries, diffs, and conditional ref mutation. Exact bootstrap applies declared refs with expected-zero commands in one atomic batch, rejects unexpected pre-existing refs, verifies the complete ref snapshot, and isolates blocking Git/filesystem work on a dedicated bounded-elastic scheduler." <<Element-RWxlbWVudCxDb250YWluZXI=>> as MagratheaGit.GitRepositoryService
+  rectangle "==SSH Transport\n<size:16>[Container: Java 21 embedded SSH endpoint; library TBD]</size>\n\nEmbedded restricted SSH endpoint. Accepts public-key authentication for the fixed username 'git', permits only upload-pack and receive-pack exec requests, and delegates identity, canonical path resolution, authorization, and Git execution. Embedded SSH library and port topology remain to be selected." <<Element-RWxlbWVudCxDb250YWluZXI=>> as MagratheaGit.SSHTransport
+  database "==SQLite Metadata Database\n<size:16>[Container: SQLite via synchronous Xerial JDBC; WAL-backed durable volume]</size>\n\nStores catalog rows, identities, permissions, pull requests, audit records, immutable lifetime governance family, pending/writable state, and durable bootstrap provenance/idempotency. Governed creation starts pending. Only a transaction that stores VERIFIED_WRITABLE provenance may activate GOVERNANCE_WRITABLE; FAILED_CLOSED evidence leaves pending state unchanged. It remains separate from hosted Git and private Governance Git, so no cross-store atomicity is claimed." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2U=>> as MagratheaGit.SQLiteMetadataDatabase
+  database "==Hosted Bare-Repository Storage\n<size:16>[Container: Local filesystem; JGit bare repository]</size>\n\nStores hosted bare repositories, Git objects, and refs on a durable filesystem volume. Repository directories derive from stable repository identity; storage access is mediated by the Git Repository Service." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2U=>> as MagratheaGit.HostedBareRepositoryStorage
+  rectangle "==Identity and Access\n<size:16>[Container: Java 21 bounded context; Spring Boot 4 integration]</size>\n\nOwns principals, SSH public keys, memberships, grants, roles, and current authorization decisions. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. The fixed SSH username 'git' is transport routing data; the accepted public key identifies the principal." <<Element-RWxlbWVudCxDb250YWluZXI=>> as MagratheaGit.IdentityandAccess
+  rectangle "==Namespace Catalog\n<size:16>[Container: Java 21; Reactor; Xerial SQLite JDBC]</size>\n\nOwns stable catalog identity, canonical path, immutable lifetime governance family, and repository write state. Creation atomically stores the catalog row and GOVERNANCE_BOOTSTRAP_PENDING before private Governance Git binding revision one. Declared bootstrap later changes only a verified pending repository to GOVERNANCE_WRITABLE in the same SQLite transaction that records successful provenance; failures leave it non-writable." <<Element-RWxlbWVudCxDb250YWluZXI=>> as MagratheaGit.NamespaceCatalog
 }
 
 person "==Collaborator\n<size:16>[Person]</size>\n\nDevelops software, works with repositories and nested groups, and collaborates through pull requests." <<Element-RWxlbWVudCxQZXJzb24=>> as Collaborator
@@ -124,11 +99,11 @@ rectangle "==Git Client\n<size:16>[Software System]</size>\n\nExternal Git comma
 Collaborator --> GitClient <<Relationship-UmVsYXRpb25zaGlw>> : "1: 1. Run clone or fetch"
 GitClient --> MagratheaGit.SSHTransport <<Relationship-UmVsYXRpb25zaGlw>> : "2: 2. Connect as 'git' and request git-upload-pack for a repository path\n<size:16>[Git smart protocol over SSH]</size>"
 MagratheaGit.SSHTransport --> MagratheaGit.IdentityandAccess <<Relationship-UmVsYXRpb25zaGlw>> : "3: 3. Authenticate the public key and map it to a principal\n<size:16>[In-process application port initially]</size>"
-MagratheaGit.IdentityandAccess --> MagratheaGit.SQLiteMetadataDatabase <<Relationship-UmVsYXRpb25zaGlw>> : "4: 4. Read active key and principal data through a purpose-specific query port\n<size:16>[Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)]</size>"
+MagratheaGit.IdentityandAccess --> MagratheaGit.SQLiteMetadataDatabase <<Relationship-UmVsYXRpb25zaGlw>> : "4: 4. Read active key and principal data through a purpose-specific query port\n<size:16>[Synchronous Xerial JDBC on a dedicated bounded database scheduler]</size>"
 MagratheaGit.SSHTransport --> MagratheaGit.NamespaceCatalog <<Relationship-UmVsYXRpb25zaGlw>> : "5: 5. Parse the allowlisted command and resolve a canonical path to repository identity\n<size:16>[In-process application port initially]</size>"
 MagratheaGit.NamespaceCatalog --> MagratheaGit.SQLiteMetadataDatabase <<Relationship-UmVsYXRpb25zaGlw>> : "6: 6. Read canonical namespace and repository catalog data through a purpose-specific query port\n<size:16>[Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler]</size>"
 MagratheaGit.SSHTransport --> MagratheaGit.IdentityandAccess <<Relationship-UmVsYXRpb25zaGlw>> : "7: 7. Authorize repository discovery/read for the current principal\n<size:16>[In-process application port initially]</size>"
 MagratheaGit.SSHTransport --> MagratheaGit.GitRepositoryService <<Relationship-UmVsYXRpb25zaGlw>> : "8: 8. Start the authorized upload-pack session on bounded blocking resources\n<size:16>[Git service application port and byte streams]</size>"
-MagratheaGit.GitRepositoryService --> MagratheaGit.HostedBareRepositoryStorage <<Relationship-UmVsYXRpb25zaGlw>> : "9: 9. PLANNED: read refs, objects, and packs from the bare repository\n<size:16>[JGit/filesystem on dedicated hosted-repository-git Scheduler]</size>"
+MagratheaGit.GitRepositoryService --> MagratheaGit.HostedBareRepositoryStorage <<Relationship-UmVsYXRpb25zaGlw>> : "9: 9. Read refs, objects, and packs from the bare repository\n<size:16>[JGit/filesystem on dedicated hosted-repository-git Scheduler]</size>"
 
 @enduml

@@ -1,5 +1,5 @@
 @startuml
-title <size:24>C3 Git Repository Service: Exact Declared Bootstrap Adapter</size>\n<size:24>IMPLEMENTED AND VALIDATED ONLY FOR THE NARROW REQ-GOV-008/009 HOSTED-REPOSITORY SLICE. A profile-family-neutral adapter gives a real local bare repository a deterministic real seed commit and one expected-zero atomic BatchRefUpdate for the compiled declaration's exact refs. It rejects unexpected pre-existing refs and verifies the complete refs/heads snapshot. General provisioning, upload-pack, receive-pack, authorization, and ordinary mutation paths remain absent.</size>
+title <size:24>C3 Git Repository Service: Exact Declared Bootstrap Adapter</size>\n<size:24>The Git Repository Service owns hosted repository provisioning and operations. Its profile-family-neutral bootstrap adapter creates a deterministic seed commit, applies the compiled declaration's exact refs with expected-zero commands in one atomic batch, rejects unexpected pre-existing refs, and verifies the complete ref snapshot.</size>
 
 set separator none
 left to right direction
@@ -12,10 +12,10 @@ hide stereotype
     BackgroundColor: #ffffff;
     FontColor: #444444;
   }
-  // Element,Component,Implemented Slice
-  .Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U= {
-    BackgroundColor: #2e7d32;
-    LineColor: #205723;
+  // Element,Component
+  .Element-RWxlbWVudCxDb21wb25lbnQ= {
+    BackgroundColor: #85bbf0;
+    LineColor: #5d82a8;
     LineStyle: 0;
     LineThickness: 2;
     RoundCorner: 20;
@@ -25,10 +25,10 @@ hide stereotype
     Shadowing: 0;
     MaximumWidth: 450;
   }
-  // Element,Container,Database,Partial,Implemented Slice
-  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbCxJbXBsZW1lbnRlZCBTbGljZQ== {
-    BackgroundColor: #2e7d32;
-    LineColor: #205723;
+  // Element,Container,Database
+  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2U= {
+    BackgroundColor: #2f6f9f;
+    LineColor: #204d6f;
     LineStyle: 0;
     LineThickness: 2;
     FontColor: #ffffff;
@@ -49,7 +49,7 @@ hide stereotype
   // Git Repository Service
   .Boundary-R2l0IFJlcG9zaXRvcnkgU2VydmljZQ== {
     BackgroundColor: #ffffff;
-    LineColor: #204d6f;
+    LineColor: #2e6295;
     LineStyle: 0;
     LineThickness: 2;
     FontColor: #438dd5;
@@ -60,7 +60,7 @@ hide stereotype
   // Magrathea Git
   .Boundary-TWFncmF0aGVhIEdpdA== {
     BackgroundColor: #ffffff;
-    LineColor: #204d6f;
+    LineColor: #0b4884;
     LineStyle: 0;
     LineThickness: 2;
     FontColor: #1168bd;
@@ -71,7 +71,7 @@ hide stereotype
   // Repository Governance
   .Boundary-UmVwb3NpdG9yeSBHb3Zlcm5hbmNl {
     BackgroundColor: #ffffff;
-    LineColor: #204d6f;
+    LineColor: #2e6295;
     LineStyle: 0;
     LineThickness: 2;
     FontColor: #438dd5;
@@ -83,15 +83,15 @@ hide stereotype
 
 rectangle "Magrathea Git\n<size:16>[Software System]</size>" <<Boundary-TWFncmF0aGVhIEdpdA==>> {
   rectangle "Git Repository Service\n<size:16>[Container: Java 21; Reactor; JGit 7.3.0.202506031305-r]</size>" <<Boundary-R2l0IFJlcG9zaXRvcnkgU2VydmljZQ==>> {
-    rectangle "==Hosted Repository Bootstrap Port\n<size:16>[Component: Java interface; Reactor Mono]</size>\n\nIMPLEMENTED FOR REQ-GOV-008/009: profile-family-neutral task boundary for exact compare-and-set initialization from a typed declaration and exact seed commit." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.GitRepositoryService.HostedRepositoryBootstrapPort
-    rectangle "==Local Bare Hosted Repository Bootstrap Adapter\n<size:16>[Component: JGit 7.3.0.202506031305-r; filesystem; Reactor bounded-elastic Scheduler]</size>\n\nIMPLEMENTED AND CUCUMBER-VALIDATED FOR REQ-GOV-008/009: opens a real local bare repository, creates a real deterministic seed commit, applies expected-zero ReceiveCommands with BatchRefUpdate atomic=true, rejects unexpected pre-existing refs, and verifies the complete refs/heads result. Blocking work runs on a dedicated hosted-repository-git bounded-elastic scheduler." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.GitRepositoryService.LocalBareHostedRepositoryBootstrapAdapter
+    rectangle "==Hosted Repository Bootstrap Port\n<size:16>[Component: Java interface; Reactor Mono]</size>\n\nProfile-family-neutral task boundary for exact compare-and-set initialization from a typed declaration and exact seed commit." <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as MagratheaGit.GitRepositoryService.HostedRepositoryBootstrapPort
+    rectangle "==Local Bare Hosted Repository Bootstrap Adapter\n<size:16>[Component: JGit 7.3.0.202506031305-r; filesystem; Reactor bounded-elastic Scheduler]</size>\n\nOpens a real local bare repository, creates a real deterministic seed commit, applies expected-zero ReceiveCommands with BatchRefUpdate atomic=true, rejects unexpected pre-existing refs, and verifies the complete refs/heads result. Blocking work runs on a dedicated hosted-repository-git bounded-elastic scheduler." <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as MagratheaGit.GitRepositoryService.LocalBareHostedRepositoryBootstrapAdapter
   }
 
   rectangle "Repository Governance\n<size:16>[Container: Java 21; Reactor; SnakeYAML Engine 3.0.1; JGit 7.3.0.202506031305-r; Xerial SQLite JDBC]</size>" <<Boundary-UmVwb3NpdG9yeSBHb3Zlcm5hbmNl>> {
-    rectangle "==Initialize Governed Repository Use Case\n<size:16>[Component: Java 21; Reactor Mono]</size>\n\nIMPLEMENTED AND CUCUMBER-VALIDATED FOR REQ-GOV-008/009 WITHOUT PROFILE-FAMILY HARDCODING: authorizes, resolves and pins the exact active binding/profile/hash, decodes persisted compiled fields, requires durable bootstrap-pending state, delegates the compiled declaration's one typed initialization, checks exact resulting snapshot conformance, and requests activation only after verification. Same-key exact-request retries replay safely; mismatched replay and different-key later initialization are rejected. Failures record FAILED_CLOSED or preserve non-writability." <<Element-RWxlbWVudCxDb21wb25lbnQsSW1wbGVtZW50ZWQgU2xpY2U=>> as MagratheaGit.RepositoryGovernance.InitializeGovernedRepositoryUseCase
+    rectangle "==Initialize Governed Repository Use Case\n<size:16>[Component: Java 21; Reactor Mono]</size>\n\nAuthorizes, resolves and pins the exact active binding/profile/hash, decodes persisted compiled fields, requires durable bootstrap-pending state, delegates the compiled declaration's one typed initialization, checks exact resulting snapshot conformance, and requests activation only after verification. Same-key exact-request retries replay safely; mismatched replay and different-key later initialization are rejected. Failures record FAILED_CLOSED or preserve non-writability." <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as MagratheaGit.RepositoryGovernance.InitializeGovernedRepositoryUseCase
   }
 
-  database "==Hosted Bare-Repository Storage\n<size:16>[Container: Local filesystem; JGit bare repository]</size>\n\nPARTIAL FOR REQ-GOV-008/009: acceptance evidence uses a real local bare repository containing a real deterministic seed commit and the verified refs/heads/main result. The narrow adapter derives a safe local directory name from repository identity. Production durable attachment, general provisioning/layout, authorization, backup/restore, and all ordinary Git service paths remain planned." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbCxJbXBsZW1lbnRlZCBTbGljZQ==>> as MagratheaGit.HostedBareRepositoryStorage
+  database "==Hosted Bare-Repository Storage\n<size:16>[Container: Local filesystem; JGit bare repository]</size>\n\nStores hosted bare repositories, Git objects, and refs on a durable filesystem volume. Repository directories derive from stable repository identity; storage access is mediated by the Git Repository Service." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2U=>> as MagratheaGit.HostedBareRepositoryStorage
 }
 
 MagratheaGit.RepositoryGovernance.InitializeGovernedRepositoryUseCase --> MagratheaGit.GitRepositoryService.HostedRepositoryBootstrapPort <<Relationship-UmVsYXRpb25zaGlw>> : "Requests typed initialization with exact refs, required atomicity, and exact seed commit\n<size:16>[Reactor Mono]</size>"

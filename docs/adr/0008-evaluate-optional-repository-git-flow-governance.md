@@ -3,7 +3,7 @@
 ## Status
 Accepted
 
-Architecture state: Planned. Implementation is absent; the existing Namespace Catalog slice is unrelated and does not constitute Repository Governance implementation or validation.
+Architecture state: Partial. Repository Governance has implemented-and-validated slices for REQ-GOV-001, REQ-GOV-002, REQ-GOV-003, REQ-GOV-004, REQ-GOV-008, REQ-GOV-009, REQ-GOV-018, REQ-GOV-025, and REQ-GOV-026. Governance Git publication, initial binding, and rebuild support are implemented for the corresponding validated slices. REQ-GOV-010 through REQ-GOV-013, REQ-GOV-027, and broad profile lifecycle and enforcement remain absent; the accepted decision as a whole is not fully implemented.
 
 ## Context
 Repository controls include familiar branch and tag protection, push restrictions, pull-request approval and check rules, merge strategies, and default-branch rules. Some repositories also need richer branch-lifecycle governance such as Git Flow. Presenting these as separate settings and workflow products would create conflicting configuration and enforcement models.
@@ -51,7 +51,7 @@ The R1 lifetime-family rule avoids unsafe general workflow migration while still
 
 The engine needs a closed deterministic DSL, strict parser and resource limits, canonical normalization and hashing, conformance checks, semantic diagnostics, and identical enforcement across raw Git and server-mediated operations. Every initial profile needs accepted bootstrap and steady-state behavior requirements before implementation can be reported as validated.
 
-This decision accepts architecture and scope only. Repository Governance, its profiles, Policy panel, compiler/evaluator, bindings, bootstrap flows, and enforcement are not implemented. Existing namespace behavior is unrelated evidence.
+Implementation evidence covers only the validated slices listed in Status: exact profile selection and catalog behavior, immutable publication and initial binding, bounded compilation and bootstrap behavior, deterministic rebuild, and rejection safety. It does not establish the complete Policy panel, later binding lifecycle, broad Git Flow or protected-main lifecycle semantics, or enforcement across all mutation paths.
 
 ## Alternatives Considered
 - Keep Git Flow as a special optional mode: rejected because mode dispatch would split enforcement and give bundled behavior a privileged path.
@@ -65,7 +65,7 @@ This decision accepts architecture and scope only. Repository Governance, its pr
 ## Evidence
 - `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-declarative-repository-workflow-governance-architecture.md`
 
-No executable Repository Governance requirement or semantic validation evidence exists yet.
+Executable semantic and acceptance validation exists for REQ-GOV-001, REQ-GOV-002, REQ-GOV-003, REQ-GOV-004, REQ-GOV-008, REQ-GOV-009, REQ-GOV-018, REQ-GOV-025, and REQ-GOV-026. This evidence is slice-scoped; REQ-GOV-010 through REQ-GOV-013, REQ-GOV-027, and broad profile lifecycle and enforcement remain absent.
 
 ## Related ADRs
 - [ADR 0002](0002-organize-as-co-deployed-bounded-contexts.md)

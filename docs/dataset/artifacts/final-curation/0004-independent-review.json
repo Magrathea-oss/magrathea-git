@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "independent-curator-decision-v1",
+  "episodeId": "0004-compiled-policy-bootstrap-semantics",
+  "decision": {
+    "curatorStatus": "APPROVED",
+    "promotion": "CURATED_SFT",
+    "curatorTraceId": "38240929-7e3b-4888-b4b7-07dedab299e6",
+    "blockers": []
+  },
+  "reviewedCandidate": {
+    "path": "docs/dataset/curated/sft-candidates/0004-compiled-policy-bootstrap-semantics.messages.json",
+    "sha256": "4f8cad809a1d36000e4148e385d1d4d9031bd0b52d855d5acbed3197cd900bc3",
+    "byteSize": 44471
+  },
+  "reviewedValidation": {
+    "path": "docs/dataset/artifacts/0004-compiled-policy-bootstrap-semantics/sft-view-validation.json",
+    "sha256": "2727a21637282caca27cc8a2fb6f8eb815c9853b687fa7632b317e82d91256e1",
+    "byteSize": 5253,
+    "status": "PASS_WITH_WARNING"
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:REQ-GOV-026+REQ-GOV-008:compiled-policy-domain-lineage",
+    "commitAncestryRoot": "5a7bf017d897da1fdf090918089db3a26f35bca2",
+    "episodeMembers": [
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics"
+    ]
+  },
+  "immutableSourceEvidence": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "rawEpisodePath": "docs/dataset/raw/v2/0004-compiled-policy-bootstrap-semantics.json",
+    "rawEpisodeSha256": "0a39c42baed0f716a1dceb81063da34ba6b4ed7fd1b7f7fc0e5ee8fcdf85adb1",
+    "eventsPath": "docs/dataset/artifacts/0004-compiled-policy-bootstrap-semantics/events.jsonl",
+    "eventsSha256": "392a7ca5ce65100b5b5b188499cb2df33232fb9f88eb5c95fa2a154b013ce1ad",
+    "sealPath": "docs/dataset/artifacts/0004-compiled-policy-bootstrap-semantics/seal.json",
+    "sealSha256": "b52d5c3184292b6124490c4815f2ef22356b7d0016edfc35c680e686c32982a3",
+    "boundedPatchPath": "docs/dataset/artifacts/0004-compiled-policy-bootstrap-semantics/bounded-behavior.patch",
+    "boundedPatchSha256": "3b026a21dcff77805bd242fbc36a7754d3307a7f46d8054c4d58b1efca324b96",
+    "sealedTraceId": "7ced36c2-d4be-4184-b4fd-a674e3dd01ea",
+    "status": "UNCHANGED"
+  },
+  "registration": {
+    "datasetWriterStatus": "ACCEPTED_RAW",
+    "curationStatus": "CURATED_SFT",
+    "trainingEligibility": "JAVASPEC_TRAINING_ELIGIBLE",
+    "evaluationEligibility": "NOT_ELIGIBLE",
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false,
+    "note": "The dataset-writer records the separate read-only curator approval for the exact candidate, raw episode, validation, and bounded patch hashes without modifying immutable source or derived candidate evidence. The manifest promotion overlay is authoritative for final curation status."
+  }
+}

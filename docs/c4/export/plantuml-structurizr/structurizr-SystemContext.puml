@@ -1,5 +1,5 @@
 @startuml
-title <size:24>C1 System Context: Magrathea Git</size>\n<size:24>Phase 2 LATE context. REQ-NS-001 is implementation-informed; governance has implemented-and-validated REQ-GOV-001..004, REQ-GOV-008/009 declared repository bootstrap, REQ-GOV-018, REQ-GOV-025, and bounded REQ-GOV-026. Overall Gherkin evidence is 10/61 implemented-and-validated and 51 absent. A generic public bootstrap declaration is canonical hash/persistence/rebuild semantics. Without profile-family hardcoding, classic and protected main both atomically initialize refs/heads/main in real local bare hosted Git from expected zero to an exact real seed. Exact binding/hash, pending state, complete result, provenance, and idempotency are verified before activation. The protected profile's same immutable CompiledPolicy permits this one-time bootstrap while ordinary main mutation remains DENY. Same-key replay is safe and a different later initialization is rejected. REQ-GOV-010..013, full pull-request merge, REQ-GOV-027, broad matcher/lifecycle semantics, REQ-GOV-021, and every web behavior remain absent. External HTTPS and Git-over-SSH interactions remain planned. Internal containers are intentionally hidden.</size>
+title <size:24>C1 System Context: Magrathea Git</size>\n<size:24>Magrathea Git is a self-hosted Git collaboration system used by collaborators and administrators through browser workflows and by Git clients through the smart protocol over SSH. Internal containers are intentionally hidden.</size>
 
 set separator none
 left to right direction
@@ -24,10 +24,10 @@ hide stereotype
     Shadowing: 0;
     MaximumWidth: 450;
   }
-  // Element,Software System,External
-  .Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw= {
-    BackgroundColor: #999999;
-    LineColor: #6b6b6b;
+  // Element,Software System
+  .Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0= {
+    BackgroundColor: #1168bd;
+    LineColor: #0b4884;
     LineStyle: 0;
     LineThickness: 2;
     RoundCorner: 20;
@@ -37,10 +37,10 @@ hide stereotype
     Shadowing: 0;
     MaximumWidth: 450;
   }
-  // Element,Software System,Partial
-  .Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sUGFydGlhbA== {
-    BackgroundColor: #2f6f9f;
-    LineColor: #204d6f;
+  // Element,Software System,External
+  .Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw= {
+    BackgroundColor: #999999;
+    LineColor: #6b6b6b;
     LineStyle: 0;
     LineThickness: 2;
     RoundCorner: 20;
@@ -64,11 +64,11 @@ hide stereotype
 person "==Collaborator\n<size:16>[Person]</size>\n\nDevelops software, works with repositories and nested groups, and collaborates through pull requests." <<Element-RWxlbWVudCxQZXJzb24=>> as Collaborator
 person "==Administrator\n<size:16>[Person]</size>\n\nOperates the self-hosted server and administers principals, SSH keys, memberships, groups, and repositories." <<Element-RWxlbWVudCxQZXJzb24=>> as Administrator
 rectangle "==Git Client\n<size:16>[Software System]</size>\n\nExternal Git command-line client or compatible developer tool that speaks the Git smart protocol over SSH." <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw=>> as GitClient
-rectangle "==Magrathea Git\n<size:16>[Software System]</size>\n\nPARTIAL: REQ-NS-001 and implemented-and-validated governance slices cover exact repository binding, bundled/public immutable profiles, deterministic rebuild, strict rejection, bounded exact rules, and REQ-GOV-008/009 declared bootstrap. Generic bounded public YAML bootstrap fields (operation, exact refs, atomicity) participate in the canonical snapshot, semantic hash, persistence, and rebuild. Both classic and protected-main profiles declare INITIALIZE of refs/heads/main with REQUIRED atomicity through the same engine, without profile-family hardcoding. For protected main, the same immutable CompiledPolicy permits its one-time expected-zero bootstrap at the exact seed while its ordinary rule still returns DENY for later main mutation. Exact binding/hash, pending state, resulting refs, provenance, and idempotency checks precede verified-only writability; same-key replay is safe and a different later initialization is rejected. Overall Gherkin evidence is 10/61 implemented-and-validated and 51 absent. A separately built React/TypeScript frontend has an implemented-and-validated shell and Policy-route component scaffold, but no connected path. REQ-GOV-010..013, REQ-GOV-021, every web behavior, Git-over-SSH, raw mutation integration, full pull-request merge, REQ-GOV-027 bounds, broader Git Flow/protected-main semantics, and all other capabilities remain planned or absent." <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sUGFydGlhbA==>> as MagratheaGit
+rectangle "==Magrathea Git\n<size:16>[Software System]</size>\n\nA self-hosted Git collaboration system with namespace governance, repository policy, SSH transport, code review, and browser workflows. Generic bounded public YAML bootstrap fields participate in canonical snapshots, semantic hashes, persistence, and rebuild. Classic and protected-main profiles use the same family-neutral engine. Exact binding, hash, pending state, resulting refs, provenance, and idempotency checks precede repository writability." <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0=>> as MagratheaGit
 
-Collaborator --> MagratheaGit <<Relationship-UmVsYXRpb25zaGlw>> : "Navigates the independently built application shell and repository Policy scaffold; no connected web behavior is claimed\n<size:16>[Browser interaction in component tests]</size>"
+Collaborator --> MagratheaGit <<Relationship-UmVsYXRpb25zaGlw>> : "Navigates the application shell and repository Policy experience\n<size:16>[Browser interaction]</size>"
 Collaborator --> GitClient <<Relationship-UmVsYXRpb25zaGlw>> : "Runs clone, fetch, and push commands"
 GitClient --> MagratheaGit <<Relationship-UmVsYXRpb25zaGlw>> : "Clones, fetches, and pushes using the fixed SSH username 'git'\n<size:16>[Git smart protocol over SSH]</size>"
-Administrator --> MagratheaGit <<Relationship-UmVsYXRpb25zaGlw>> : "Navigates the independently built administration shell scaffold; no connected administration behavior is claimed\n<size:16>[Browser interaction in component tests]</size>"
+Administrator --> MagratheaGit <<Relationship-UmVsYXRpb25zaGlw>> : "Navigates the administration experience\n<size:16>[Browser interaction]</size>"
 
 @enduml

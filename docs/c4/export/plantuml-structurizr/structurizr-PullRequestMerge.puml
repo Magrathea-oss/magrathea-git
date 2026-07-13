@@ -1,5 +1,5 @@
 @startuml
-title <size:24>Runtime: Pull Request Merge</size>\n<size:24>PLANNED happy path for a safe server-mediated merge under the accepted declarative-governance direction; no implementation is claimed. Code Review reloads exact PR, approval, check, actor, binding, and tip facts. Repository Governance evaluates the same immutable compiled policy used for receive-pack, and Git Repository Service applies the resulting conditional mutation only with matching expected object IDs. SQLite, Governance Git, hosted Git storage, and audit cannot share one atomic transaction, so planned durable intent, idempotency, and reconciliation are required.</size>
+title <size:24>Runtime: Pull Request Merge</size>\n<size:24>Code Review reloads exact pull-request, approval, check, actor, binding, and tip facts. Repository Governance evaluates the same immutable compiled policy used for receive-pack, and Git Repository Service applies the resulting conditional mutation only with matching expected object IDs. SQLite, Governance Git, hosted Git storage, and audit cannot share one atomic transaction, so durable intent, idempotency, and reconciliation are required.</size>
 
 set separator none
 left to right direction
@@ -12,50 +12,25 @@ hide stereotype
     BackgroundColor: #ffffff;
     FontColor: #444444;
   }
-  // Element,Container,Database,Partial
-  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbA== {
-    BackgroundColor: #2f6f9f;
-    LineColor: #204d6f;
-    LineStyle: 0;
-    LineThickness: 2;
-    FontColor: #ffffff;
-    FontSize: 24;
-    HorizontalAlignment: center;
-    Shadowing: 0;
-    MaximumWidth: 450;
-  }
-  // Element,Container,Database,Partial,Implemented Slice
-  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbCxJbXBsZW1lbnRlZCBTbGljZQ== {
-    BackgroundColor: #2e7d32;
-    LineColor: #205723;
-    LineStyle: 0;
-    LineThickness: 2;
-    FontColor: #ffffff;
-    FontSize: 24;
-    HorizontalAlignment: center;
-    Shadowing: 0;
-    MaximumWidth: 450;
-  }
-  // Element,Container,Partial
-  .Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbA== {
-    BackgroundColor: #2f6f9f;
-    LineColor: #204d6f;
-    LineStyle: 0;
-    LineThickness: 2;
-    RoundCorner: 20;
-    FontColor: #ffffff;
-    FontSize: 24;
-    HorizontalAlignment: center;
-    Shadowing: 0;
-    MaximumWidth: 450;
-  }
-  // Element,Container,Planned
-  .Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA== {
+  // Element,Container
+  .Element-RWxlbWVudCxDb250YWluZXI= {
     BackgroundColor: #438dd5;
     LineColor: #2e6295;
-    LineStyle: 10-10;
+    LineStyle: 0;
     LineThickness: 2;
     RoundCorner: 20;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,Database
+  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2U= {
+    BackgroundColor: #2f6f9f;
+    LineColor: #204d6f;
+    LineStyle: 0;
+    LineThickness: 2;
     FontColor: #ffffff;
     FontSize: 24;
     HorizontalAlignment: center;
@@ -86,7 +61,7 @@ hide stereotype
   // Magrathea Git
   .Boundary-TWFncmF0aGVhIEdpdA== {
     BackgroundColor: #ffffff;
-    LineColor: #204d6f;
+    LineColor: #0b4884;
     LineStyle: 0;
     LineThickness: 2;
     FontColor: #1168bd;
@@ -97,26 +72,26 @@ hide stereotype
 </style>
 
 rectangle "Magrathea Git\n<size:16>[Software System]</size>" <<Boundary-TWFncmF0aGVhIEdpdA==>> {
-  rectangle "==Git Repository Service\n<size:16>[Container: Java 21; Reactor; JGit 7.3.0.202506031305-r]</size>\n\nPARTIAL FOR REQ-GOV-008/009: a profile-family-neutral narrow local hosted-repository adapter opens a real bare repository, creates a deterministic real seed commit object, and applies the declared exact refs with JGit expected-zero commands in one atomic batch. It rejects a non-empty unexpected repository, verifies the complete refs/heads snapshot, and isolates JGit/filesystem work on a dedicated bounded-elastic scheduler. Upload-pack, receive-pack, general provisioning, queries, diffs, and ordinary mutation paths remain planned." <<Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbA==>> as MagratheaGit.GitRepositoryService
-  rectangle "==Repository Governance\n<size:16>[Container: Java 21; Reactor; SnakeYAML Engine 3.0.1; JGit 7.3.0.202506031305-r; Xerial SQLite JDBC]</size>\n\nPARTIAL: REQ-GOV-001..004, REQ-GOV-008/009, REQ-GOV-018, REQ-GOV-025, and bounded REQ-GOV-026 are implemented-and-validated. The public strict YAML schema accepts a generic bounded bootstrap declaration containing operation, exact refs, and atomicity. CompiledPolicy canonicalizes it into the snapshot/hash, validates a complete expected-unborn-to-seed topology, and fails closed on missing, extra, conflicting, wrong-operation, or non-atomic facts. Canonical compiled fields persist to private Governance Git and rebuild identically. Classic and protected-main YAML both declare INITIALIZE refs/heads/main with REQUIRED atomicity; the latter's same immutable compiled policy permits this typed bootstrap while its ordinary exact main rule remains DENY. The family-neutral use case pins exact binding/profile/hash, requires durable pending state before Git execution, verifies the complete result, persists exact SQLite idempotency/provenance, and activates only after verification. Same-key replay is safe; mismatched replay and a different later initialization are rejected. REQ-GOV-010..013, REQ-GOV-027 bounds, broad matcher languages, raw mutation integration, and full pull-request merge remain absent." <<Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbA==>> as MagratheaGit.RepositoryGovernance
-  rectangle "==Code Review\n<size:16>[Container: Java 21 bounded context; Spring Boot 4 integration planned]</size>\n\nPLANNED EXTRACTABLE BOUNDED CONTEXT: owns pull request identity and lifecycle, discussion/review state, observed source and target tips, mergeability, policy orchestration, and merge audit. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. Git remains authoritative for branches and commits." <<Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA==>> as MagratheaGit.CodeReview
-  rectangle "==Web Experience BFF\n<size:16>[Container: Spring Boot 4 reactive web orchestration, Java 21 planned]</size>\n\nPLANNED EXTRACTABLE BACKEND PRESENTATION CONTEXT: future reactive web/API orchestration for repositories, trees, commits, diffs, nested groups, SSH-key management, pull requests, and governance. It delegates authorization to Identity and Access. It does not serve the independently built Browser Frontend through Maven today, and no API or authentication path connects them." <<Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA==>> as MagratheaGit.WebExperienceBFF
-  database "==SQLite Metadata Database\n<size:16>[Container: SQLite via synchronous Xerial JDBC; production durability and WAL planned]</size>\n\nPARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001, REQ-GOV-001, AND REQ-GOV-008/009: one real SQLite database stores catalog rows, immutable lifetime governance family, pending/writable state, and durable bootstrap provenance/idempotency. Governed creation starts pending. Only a transaction that stores VERIFIED_WRITABLE provenance may activate GOVERNANCE_WRITABLE; FAILED_CLOSED evidence leaves pending state unchanged. It remains separate from hosted Git and private Governance Git, so no cross-store atomicity is claimed. Production durability/WAL, identities, permissions, pull requests, and audit remain planned or absent." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbA==>> as MagratheaGit.SQLiteMetadataDatabase
-  database "==Hosted Bare-Repository Storage\n<size:16>[Container: Local filesystem; JGit bare repository]</size>\n\nPARTIAL FOR REQ-GOV-008/009: acceptance evidence uses a real local bare repository containing a real deterministic seed commit and the verified refs/heads/main result. The narrow adapter derives a safe local directory name from repository identity. Production durable attachment, general provisioning/layout, authorization, backup/restore, and all ordinary Git service paths remain planned." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2UsUGFydGlhbCxJbXBsZW1lbnRlZCBTbGljZQ==>> as MagratheaGit.HostedBareRepositoryStorage
-  rectangle "==Identity and Access\n<size:16>[Container: Java 21 bounded context; Spring Boot 4 integration planned]</size>\n\nPLANNED EXTRACTABLE BOUNDED CONTEXT: owns principals, SSH public keys, memberships, grants, roles, and current authorization decisions. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. The fixed SSH username 'git' is transport routing data; the accepted public key identifies the principal." <<Element-RWxlbWVudCxDb250YWluZXIsUGxhbm5lZA==>> as MagratheaGit.IdentityandAccess
-  rectangle "==Namespace Catalog\n<size:16>[Container: Java 21; Reactor; Xerial SQLite JDBC]</size>\n\nPARTIAL / IMPLEMENTATION-INFORMED FOR REQ-NS-001, REQ-GOV-001, AND REQ-GOV-008/009: owns stable catalog identity, canonical path, immutable lifetime governance family, and repository write state. Creation atomically stores the catalog row and GOVERNANCE_BOOTSTRAP_PENDING before private Governance Git binding revision one. Declared bootstrap later changes only a verified pending repository to GOVERNANCE_WRITABLE in the same SQLite transaction that records successful provenance; failures leave it non-writable." <<Element-RWxlbWVudCxDb250YWluZXIsUGFydGlhbA==>> as MagratheaGit.NamespaceCatalog
+  rectangle "==Git Repository Service\n<size:16>[Container: Java 21; Reactor; JGit 7.3.0.202506031305-r]</size>\n\nOwns hosted Git objects and refs, repository bootstrap, upload-pack and receive-pack execution, repository queries, diffs, and conditional ref mutation. Exact bootstrap applies declared refs with expected-zero commands in one atomic batch, rejects unexpected pre-existing refs, verifies the complete ref snapshot, and isolates blocking Git/filesystem work on a dedicated bounded-elastic scheduler." <<Element-RWxlbWVudCxDb250YWluZXI=>> as MagratheaGit.GitRepositoryService
+  rectangle "==Repository Governance\n<size:16>[Container: Java 21; Reactor; SnakeYAML Engine 3.0.1; JGit 7.3.0.202506031305-r; Xerial SQLite JDBC]</size>\n\nOwns immutable policy profiles, repository bindings, strict policy compilation, deterministic evaluation, governance authority, and disposable projections. The public YAML schema accepts a bounded bootstrap declaration containing operation, exact refs, and atomicity. CompiledPolicy canonicalizes declarations into the snapshot and semantic hash and fails closed on incomplete, conflicting, or non-atomic facts. The family-neutral bootstrap path pins the exact binding, profile, and hash; requires durable pending state; verifies the complete result; persists idempotency and provenance; and activates writability only after verification." <<Element-RWxlbWVudCxDb250YWluZXI=>> as MagratheaGit.RepositoryGovernance
+  rectangle "==Code Review\n<size:16>[Container: Java 21 bounded context; Spring Boot 4 integration]</size>\n\nOwns pull request identity and lifecycle, discussion/review state, observed source and target tips, mergeability, policy orchestration, and merge audit. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. Git remains authoritative for branches and commits." <<Element-RWxlbWVudCxDb250YWluZXI=>> as MagratheaGit.CodeReview
+  rectangle "==Web Experience BFF\n<size:16>[Container: Spring Boot 4 reactive web orchestration; Java 21]</size>\n\nReactive web/API orchestration for repositories, trees, commits, diffs, nested groups, SSH-key management, pull requests, and governance. It delegates authorization to Identity and Access. It exposes authenticated backend APIs through browser adapters and remains independent of static frontend packaging." <<Element-RWxlbWVudCxDb250YWluZXI=>> as MagratheaGit.WebExperienceBFF
+  database "==SQLite Metadata Database\n<size:16>[Container: SQLite via synchronous Xerial JDBC; WAL-backed durable volume]</size>\n\nStores catalog rows, identities, permissions, pull requests, audit records, immutable lifetime governance family, pending/writable state, and durable bootstrap provenance/idempotency. Governed creation starts pending. Only a transaction that stores VERIFIED_WRITABLE provenance may activate GOVERNANCE_WRITABLE; FAILED_CLOSED evidence leaves pending state unchanged. It remains separate from hosted Git and private Governance Git, so no cross-store atomicity is claimed." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2U=>> as MagratheaGit.SQLiteMetadataDatabase
+  database "==Hosted Bare-Repository Storage\n<size:16>[Container: Local filesystem; JGit bare repository]</size>\n\nStores hosted bare repositories, Git objects, and refs on a durable filesystem volume. Repository directories derive from stable repository identity; storage access is mediated by the Git Repository Service." <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2U=>> as MagratheaGit.HostedBareRepositoryStorage
+  rectangle "==Identity and Access\n<size:16>[Container: Java 21 bounded context; Spring Boot 4 integration]</size>\n\nOwns principals, SSH public keys, memberships, grants, roles, and current authorization decisions. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. The fixed SSH username 'git' is transport routing data; the accepted public key identifies the principal." <<Element-RWxlbWVudCxDb250YWluZXI=>> as MagratheaGit.IdentityandAccess
+  rectangle "==Namespace Catalog\n<size:16>[Container: Java 21; Reactor; Xerial SQLite JDBC]</size>\n\nOwns stable catalog identity, canonical path, immutable lifetime governance family, and repository write state. Creation atomically stores the catalog row and GOVERNANCE_BOOTSTRAP_PENDING before private Governance Git binding revision one. Declared bootstrap later changes only a verified pending repository to GOVERNANCE_WRITABLE in the same SQLite transaction that records successful provenance; failures leave it non-writable." <<Element-RWxlbWVudCxDb250YWluZXI=>> as MagratheaGit.NamespaceCatalog
 }
 
 person "==Collaborator\n<size:16>[Person]</size>\n\nDevelops software, works with repositories and nested groups, and collaborates through pull requests." <<Element-RWxlbWVudCxQZXJzb24=>> as Collaborator
 
 Collaborator --> MagratheaGit.WebExperienceBFF <<Relationship-UmVsYXRpb25zaGlw>> : "1: 1. Request merge from the pull request page\n<size:16>[HTTPS]</size>"
 MagratheaGit.WebExperienceBFF --> MagratheaGit.CodeReview <<Relationship-UmVsYXRpb25zaGlw>> : "2: 2. Invoke the merge pull request use case for the authenticated principal\n<size:16>[In-process application port initially]</size>"
-MagratheaGit.CodeReview --> MagratheaGit.SQLiteMetadataDatabase <<Relationship-UmVsYXRpb25zaGlw>> : "3: 3. Reload pull request lifecycle, exact source/target tips, approvals, checks, and durable intent state\n<size:16>[Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)]</size>"
+MagratheaGit.CodeReview --> MagratheaGit.SQLiteMetadataDatabase <<Relationship-UmVsYXRpb25zaGlw>> : "3: 3. Reload pull request lifecycle, exact source/target tips, approvals, checks, and durable intent state\n<size:16>[Synchronous Xerial JDBC on a dedicated bounded database scheduler]</size>"
 MagratheaGit.CodeReview --> MagratheaGit.IdentityandAccess <<Relationship-UmVsYXRpb25zaGlw>> : "4: 4. Reauthorize pull request merge and target-ref mutation at execution time\n<size:16>[In-process application port initially]</size>"
 MagratheaGit.CodeReview --> MagratheaGit.NamespaceCatalog <<Relationship-UmVsYXRpb25zaGlw>> : "5: 5. Resolve stable source and target hosted-repository identities and current lifecycle state\n<size:16>[In-process application port initially]</size>"
 MagratheaGit.CodeReview --> MagratheaGit.RepositoryGovernance <<Relationship-UmVsYXRpb25zaGlw>> : "6: 6. Evaluate the exact server-mediated merge proposal against the active binding revision/hash and current gate, actor, and ref facts\n<size:16>[In-process application port initially]</size>"
 MagratheaGit.CodeReview --> MagratheaGit.GitRepositoryService <<Relationship-UmVsYXRpb25zaGlw>> : "7: 7. Request only the accepted conditional merge/ref proposal using exact expected object IDs\n<size:16>[In-process application port initially]</size>"
-MagratheaGit.GitRepositoryService --> MagratheaGit.HostedBareRepositoryStorage <<Relationship-UmVsYXRpb25zaGlw>> : "8: 8. PLANNED: re-read objects and atomically update the hosted target ref only if expected IDs still match\n<size:16>[JGit/filesystem on dedicated hosted-repository-git Scheduler]</size>"
-MagratheaGit.CodeReview --> MagratheaGit.SQLiteMetadataDatabase <<Relationship-UmVsYXRpb25zaGlw>> : "9: 9. Record merged lifecycle state, durable intent completion, and immutable merge audit data\n<size:16>[Synchronous Xerial JDBC on dedicated bounded database scheduler (preferred/planned; compatibility to verify)]</size>"
+MagratheaGit.GitRepositoryService --> MagratheaGit.HostedBareRepositoryStorage <<Relationship-UmVsYXRpb25zaGlw>> : "8: 8. Re-read objects and atomically update the hosted target ref only if expected IDs still match\n<size:16>[JGit/filesystem on dedicated hosted-repository-git Scheduler]</size>"
+MagratheaGit.CodeReview --> MagratheaGit.SQLiteMetadataDatabase <<Relationship-UmVsYXRpb25zaGlw>> : "9: 9. Record merged lifecycle state, durable intent completion, and immutable merge audit data\n<size:16>[Synchronous Xerial JDBC on a dedicated bounded database scheduler]</size>"
 
 @enduml

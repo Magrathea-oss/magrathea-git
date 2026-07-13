@@ -6,3 +6,4 @@
 - Build: module Maven and full reactor passed in the sealed stream; focused JavaSpec and module Maven were independently repeated.
 - Scope: only `SemanticPolicyHash.java` and `SemanticPolicyHashSpec.java`; `bin/javaspec` was pre-existing dirt.
 - Excluded: YAML parsing/normalization, shorthand, compiler/evaluator decisions and effects, publication, and validation. The broader Gherkin scenario remains incomplete.
+- Curation: `CURATED_SFT`; independent dataset-curator trace `bdb75ab6-d76b-4233-ab27-bfa317c1a21c` approved candidate SHA-256 `eafcac603cbefdfcd779c1e6e37de2f78bbb3bac6b4c283efc3900da761fc4ba` and its six-trace partition family; the immutable final-review artifact and append-only manifest promotion are authoritative.

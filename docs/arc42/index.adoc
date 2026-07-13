@@ -1,7 +1,11 @@
 = Magrathea Git Architecture Documentation
 :toc:
 
-Status: *Phase 2 LATE — implementation-informed for the Namespace Catalog slice, nine Repository Governance stories, governance pure-domain slices, and a component-level Browser Frontend scaffold; remaining detail planned or needs-review*. Of 61 executable Gherkin requirements, `REQ-NS-001`, `REQ-GOV-001`, `REQ-GOV-002`, `REQ-GOV-003`, `REQ-GOV-004`, `REQ-GOV-008`, `REQ-GOV-009`, `REQ-GOV-018`, `REQ-GOV-025`, and `REQ-GOV-026` are implemented-and-validated; the other 51 remain `not-implemented`. `REQ-GOV-008/009` validate the same canonical public bootstrap declaration for classic and protected-main, expected-zero atomic initialization in real hosted bare Git, exact identity/state/result and ordinary-policy verification, durable SQLite provenance/idempotency, replay safety, and verified-only activation without family hardcoding. Protected-main ordinary mutation remains denied; `REQ-GOV-010..013` remain absent. The independent React/TypeScript/Vite shell and Policy scaffold passes format, lint, 19 tests, and production build, but `REQ-GOV-021` and all web Gherkin remain not implemented. `REQ-GOV-026` validates deterministic bounded exact-match compilation/evaluation through the public strict YAML adapter and domain `CompiledPolicy`. `REQ-GOV-002/003` add three real bundled English YAML 1.0.0 resources and public-path compilation. These exact-branch/path baselines do not complete broader Git Flow or protected-main lifecycle/enforcement. `REQ-GOV-027` bounds, broad matcher language, upgrades, and mutation enforcement remain absent. Opt-in JaCoCo coverage is 90.8% lines/68.0% branches, methods 97.5%, and classes 94.4% (rounded branch coverage unchanged; no severe regression), with no thresholds; the initial OWASP Dependency-Check vulnerability baseline remains blocked and is monitoring only; no new scan claim is made.
+This index is the architecture hub for Magrathea Git. The ARC42 chapters integrate confirmed decisions, executable requirements, and implementation evidence into the maintained architecture narrative. Specialist sources remain authoritative only within the boundaries stated below; they do not independently override ARC42's integrated architecture status.
+
+Status: *implementation-informed and incomplete*. Of 61 executable Gherkin requirements, 10 are `implemented-and-validated` and 51 are `not-implemented`. The validated set is `REQ-NS-001`, `REQ-GOV-001..004`, `REQ-GOV-008..009`, `REQ-GOV-018`, and `REQ-GOV-025..026`. See xref:appendix-requirements.adoc[the executable requirements appendix] for the authoritative integrated catalogue, validation mode, and evidence boundaries.
+
+== Architecture Chapters
 
 * xref:01-introduction-and-goals.adoc[1. Introduction and Goals]
 * xref:02-architecture-constraints.adoc[2. Architecture Constraints]
@@ -17,4 +21,30 @@ Status: *Phase 2 LATE — implementation-informed for the Namespace Catalog slic
 * xref:12-glossary.adoc[12. Glossary]
 * xref:appendix-requirements.adoc[Appendix: Executable Requirements]
 
-Model sources and exported diagrams are under `../c4/`; decision records are under `../adr/`.
+== Specialist Sources and Evidence
+
+[cols="2,5",options="header"]
+|===
+|Source |Authority boundary
+
+|xref:09-architecture-decisions.adoc[ADR index and linked ADR bodies]
+|Accepted decisions and rationale. ADRs constrain architecture but do not by themselves prove implementation or requirement completion.
+
+|xref:../c4/workspace.dsl[Structurizr DSL] and xref:../c4/export/plantuml-structurizr/structurizr-SystemContext.puml[generated C4 export]
+|Stable system structure, boundaries, relationships, runtime views, and deployment mappings. The DSL is the model source; exports are generated views. C4 descriptions do not own mutable implementation counts, coverage, or requirement status.
+
+|xref:../../src/test/resources/features/README.md[Gherkin backlog]
+|Feature files are authoritative for executable behavior, classification, and declared status. The ARC42 requirements appendix integrates their catalogue with observed validation evidence.
+
+|xref:../research/branching-workflow-governance-profiles.md[Research snapshot]
+|Dated source synthesis and planning recommendations. Research is not a requirement, ADR, implementation claim, or profile contract.
+
+|xref:../dataset/manifest.jsonl[Dataset provenance manifest]
+|Append-only episode admission, derivation, partition, and final-curation overlays. Dataset status proves training-evidence provenance only; it adds no product behavior or Gherkin validation.
+
+|xref:../../coverage-report/coverage-analysis.md[Coverage analysis]
+|Observed JaCoCo measurements for a named run. Coverage is not a configured quality gate and does not prove feature completeness or security.
+
+|xref:../../security/reports/dependency-check/baseline-analysis.md[Dependency security baseline analysis]
+|Vulnerability-feed and scan evidence only. The authoritative baseline is currently *blocked*; incomplete-feed zero findings are not a clean security result.
+|===

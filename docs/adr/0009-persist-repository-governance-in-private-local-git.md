@@ -3,7 +3,7 @@
 ## Status
 Accepted
 
-Architecture state: Planned. The semantic ports, Governance Git adapter, authoritative records, and rebuildable projections described here are not implemented or semantically validated.
+Architecture state: Partial. Semantic ports and the private local Governance Git adapter implement validated publication, initial-binding, canonical persistence, authority enumeration, and deterministic projection-rebuild slices. Current implemented-and-validated Repository Governance requirements are REQ-GOV-001, REQ-GOV-002, REQ-GOV-003, REQ-GOV-004, REQ-GOV-008, REQ-GOV-009, REQ-GOV-018, REQ-GOV-025, and REQ-GOV-026; the persistence behavior in this ADR directly supports the binding, publication, and rebuild slices of REQ-GOV-001, REQ-GOV-004, REQ-GOV-018, and REQ-GOV-026. REQ-GOV-010 through REQ-GOV-013, REQ-GOV-027, later binding lifecycle, and broad profile lifecycle and enforcement remain absent. The accepted persistence decision as a whole is not fully implemented.
 
 ## Context
 ADR 0008 requires immutable profile versions, exact repository bindings, revision history, semantic hashes, and explicit compare-and-set updates. These records benefit from immutable content and version history, but treating their persistence repository as a tenant repository would recursively mix application persistence with the hosted-repository domain.
@@ -36,7 +36,7 @@ Compiled runtime snapshots and query models can be discarded and rebuilt, reduci
 
 The local store naturally favors one writer. Horizontal governance writes are not supported until coordination and fencing semantics are accepted and validated. Git history can aid provenance and recovery but does not replace authenticated command audit.
 
-This is an accepted persistence architecture, not an implementation claim. The repository currently has no Governance Git adapter or validated profile/binding persistence behavior.
+This remains an accepted persistence architecture with partial implementation evidence. Governance Git publication, initial binding, canonical compiled-field persistence, authority enumeration, and deterministic projection rebuild are implemented for the validated slices. Backup and restore, integrity tooling, later binding revisions, multi-process locking and fencing, and the broader lifecycle and enforcement scope remain absent.
 
 ## Alternatives Considered
 - Persist authoritative profile and binding revisions only as ordinary SQLite governance rows: not selected because the accepted model assigns immutable, versioned Repository Governance records to the semantic Git-backed adapter while retaining SQLite for other metadata.
@@ -49,7 +49,7 @@ This is an accepted persistence architecture, not an implementation claim. The r
 ## Evidence
 - `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-declarative-repository-workflow-governance-architecture.md`
 
-No implementation or semantic validation evidence exists yet.
+Executable semantic and acceptance evidence validates Governance Git publication, initial binding, canonical persistence, and rebuild behavior within REQ-GOV-001, REQ-GOV-004, REQ-GOV-018, and REQ-GOV-026. The broader validated Repository Governance set is REQ-GOV-001, REQ-GOV-002, REQ-GOV-003, REQ-GOV-004, REQ-GOV-008, REQ-GOV-009, REQ-GOV-018, REQ-GOV-025, and REQ-GOV-026. This does not validate the entire ADR; REQ-GOV-010 through REQ-GOV-013, REQ-GOV-027, later binding lifecycle, and broad profile lifecycle and enforcement remain absent.
 
 ## Related ADRs
 - [ADR 0003](0003-isolate-synchronous-repository-work-from-reactive-orchestration.md)
