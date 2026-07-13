@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "9bc0fa56-b3b8-4c8f-94fb-588b5d394f70",
+  "parentTraceId": null,
+  "startedAt": "2026-07-13T14:19:09.197Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Resume tiny REQ-GOV-014 composition continuation with installed JavaSpec 1.0.0-RC4-dev-8c72c1c jar SHA d140cbc975082ad3ea165174e1f4d5f7e54d6456f82b7bc7b86db1b98fc5e9c5. Add/spec public generic composition API retaining rules+bootstrap+merge+lifecycle in one snapshot/hash. Preserve APIs. Focused/full/module/reactor/diff, dataset capture.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-12T07:35:23.098Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b",
+  "initialGit": {
+    "head": "c06e3407e4e2f429c32afacf9b80b061c421f1b5",
+    "tree": "be8ae8cce7859b289d89fe47bfda17b88ffc622e",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 9a993e82c61f22f3cb653965383f1f0f2f8cbd4b 9a993e82c61f22f3cb653965383f1f0f2f8cbd4b docs/dataset/manifest.jsonl\n1 .M N... 100644 100644 100644 2197bea91f3bd2b50b6b8db092082371749bd608 2197bea91f3bd2b50b6b8db092082371749bd608 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n1 .M N... 100644 100644 100644 a44bc598711f694070832a58c27a49b6586318da a44bc598711f694070832a58c27a49b6586318da repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/bounded-behavior.patch\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/events.jsonl\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/evidence-summary.md\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/metadata.json\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/resume-capsule.md\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/seal.json\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/sft-view-validation.json\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/trace-validation.json\n? docs/dataset/artifacts/final-curation/0006-independent-review.json\n? docs/dataset/curated/sft-candidates/0006-compiled-policy-lifecycle-transition.messages.json\n? docs/dataset/raw/v2/0006-compiled-policy-lifecycle-transition.json"
+  }
+}

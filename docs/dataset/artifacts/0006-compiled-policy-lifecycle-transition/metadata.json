@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "c9e9655c-3365-4c8f-8347-658e3fff0581",
+  "parentTraceId": null,
+  "startedAt": "2026-07-13T13:44:24.258Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Resume REQ-GOV-014 CompiledPolicy lifecycle transition slice with exact JavaSpec 1.0.0-RC4-dev-2aed19c at installed jar SHA ae317f5a26f6855cc2590daf04a90c81fbccae2af4f684910a762ebd840bda9c. Capture fingerprint before baseline. Implement previously approved generic typed lifecycle declaration/facts/authorization/effect plan in existing CompiledPolicy; preserve all prior APIs. Focused/full JavaSpec, module/reactor/diff, dataset capture required, partial support only.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-12T07:35:23.098Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b",
+  "initialGit": {
+    "head": "c06e3407e4e2f429c32afacf9b80b061c421f1b5",
+    "tree": "be8ae8cce7859b289d89fe47bfda17b88ffc622e",
+    "statusPorcelainV2": ""
+  }
+}

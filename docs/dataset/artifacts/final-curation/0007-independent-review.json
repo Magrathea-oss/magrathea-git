@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "independent-curator-decision-v1",
+  "episodeId": "0007-compiled-policy-composition",
+  "decision": {
+    "curatorStatus": "APPROVED",
+    "promotion": "CURATED_SFT",
+    "curatorTraceId": "7737c348-521a-48b4-9dc8-be6275659d1b",
+    "blockers": []
+  },
+  "requestedOverlay": {
+    "entryType": "finalCurationPromotion",
+    "curationStatus": "CURATED_SFT",
+    "javaspecEligibility": "ELIGIBLE",
+    "trainingEligibility": "CURATED_SFT",
+    "evaluationEligibility": "NOT_ELIGIBLE",
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false
+  },
+  "reviewedCandidate": {
+    "path": "docs/dataset/curated/sft-candidates/0007-compiled-policy-composition.messages.json",
+    "sha256": "b566d6749b056d9a2bf978692c73e402855210de71e44f67bffd986f1bad233c",
+    "byteSize": 31643
+  },
+  "reviewedRawEpisode": {
+    "path": "docs/dataset/raw/v2/0007-compiled-policy-composition.json",
+    "sha256": "fec9d1bc6a67245b677b06aab93e20aca42391024593f20f33e3fa596b899a3e",
+    "byteSize": 21398
+  },
+  "reviewedTraceValidation": {
+    "path": "docs/dataset/artifacts/0007-compiled-policy-composition/trace-validation.json",
+    "sha256": "005d78b407a8d6d10a55dbb8ea4044f2a0526faf9e42057ca1a0487b2ff65bd1",
+    "byteSize": 3163,
+    "status": "PASS"
+  },
+  "reviewedSftViewValidation": {
+    "path": "docs/dataset/artifacts/0007-compiled-policy-composition/sft-view-validation.json",
+    "sha256": "d19664861392c8fdb4331e4a39f923f0fcfabe6ea4a35c7ba7a6724369049084",
+    "byteSize": 4842,
+    "status": "PASS"
+  },
+  "approvedPartitionFamily": {
+    "status": "APPROVED",
+    "key": "magrathea-git:REQ-GOV-026+REQ-GOV-008+REQ-GOV-013+REQ-GOV-014:compiled-policy-domain-lineage",
+    "commitAncestryRoot": "5a7bf017d897da1fdf090918089db3a26f35bca2",
+    "episodeMembers": [
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition"
+    ]
+  },
+  "immutableSourceEvidence": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "rawEpisodePath": "docs/dataset/raw/v2/0007-compiled-policy-composition.json",
+    "rawEpisodeSha256": "fec9d1bc6a67245b677b06aab93e20aca42391024593f20f33e3fa596b899a3e",
+    "eventsPath": "docs/dataset/artifacts/0007-compiled-policy-composition/events.jsonl",
+    "eventsSha256": "6fd9a99483567b1fc4ae3954548da298e5d6a4889f7c29c895d399659fcf56fb",
+    "metadataPath": "docs/dataset/artifacts/0007-compiled-policy-composition/metadata.json",
+    "metadataSha256": "fcff532a29492117537867bb7c7d9c9a0801f02d30c54adf05a596ae4fcff2d6",
+    "sealPath": "docs/dataset/artifacts/0007-compiled-policy-composition/seal.json",
+    "sealSha256": "f0fcd8f6e763fe1d44b87e44a478916fe8be619a0c6ffe84c33d14c1a8772f6f",
+    "boundedPatchPath": "docs/dataset/artifacts/0007-compiled-policy-composition/bounded-behavior.patch",
+    "boundedPatchSha256": "113091197cb43c6fc1fb806d5f99a772f7c6716ef57f7896b319d6a67afd862a",
+    "sealedTraceId": "9bc0fa56-b3b8-4c8f-94fb-588b5d394f70",
+    "status": "UNCHANGED"
+  },
+  "registration": {
+    "datasetWriterStatus": "ACCEPTED_RAW",
+    "curationStatus": "CURATED_SFT",
+    "trainingEligibility": "JAVASPEC_TRAINING_ELIGIBLE",
+    "evaluationEligibility": "NOT_ELIGIBLE",
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false,
+    "note": "The dataset-writer records the separate read-only curator approval for the exact candidate, raw episode, trace validation, SFT-view validation, bounded patch, seal, event-stream, metadata, and approved partition-family hashes with no blockers. The append-only manifest promotion overlay is authoritative for effective final curation status."
+  }
+}

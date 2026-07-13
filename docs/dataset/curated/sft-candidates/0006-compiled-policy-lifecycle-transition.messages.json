@@ -1,0 +1,485 @@
+{
+  "schemaVersion": "derived-sft-messages-v1",
+  "episodeId": "0006-compiled-policy-lifecycle-transition",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "source": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "traceId": "c9e9655c-3365-4c8f-8347-658e3fff0581",
+    "eventsPath": "docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/events.jsonl",
+    "eventsSha256": "71455fd2aaee640c98225ab8177057f0f7448143c441e5457b670ffb9faa4fa3",
+    "eventCount": 193,
+    "rawEpisodePath": "docs/dataset/raw/v2/0006-compiled-policy-lifecycle-transition.json",
+    "rawEpisodeSha256": "c7aa78133824e0549ff6e5440d1642c578679f5e504b323491dd30a1d3b2bb49"
+  },
+  "coverage": {
+    "requirementId": "REQ-GOV-014",
+    "classification": "PARTIAL_PURE_DOMAIN_SUPPORT",
+    "behavior": "CompiledPolicy canonicalizes lifecycle declarations and deterministically authorizes complete matching facts into exact-ID effects.",
+    "gherkinScenario": "Complete a feature through the declared development transition",
+    "gherkinScenarioCompletion": false,
+    "note": "Only the pure-domain compiled contract is proven; application, Git execution, persistence, audit, and Story/E2E remain excluded."
+  },
+  "derivationPolicy": {
+    "chronology": "ascending sealed source-event sequence; commentary is temporally neutral",
+    "toolCalls": "real tool names, IDs, and complete bounded arguments copied from source message_end events",
+    "toolResults": "every retained result follows its structured call; exact relevant output or documented bounded excerpt retained",
+    "removed": [
+      "wiki/source/framework inspection",
+      "diff-stat-only checks",
+      "duplicate CompiledPolicy GREEN between focused and domain GREEN",
+      "warning-only module text",
+      "generation-report and RefactorKit detail",
+      "irrelevant reactor tail",
+      "duplicate fingerprint and broad final handoff"
+    ],
+    "redactions": [
+      "private Maven cache root"
+    ],
+    "hiddenReasoningIncluded": false
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Implement one existing-subject pure-domain JavaSpec continuation with exact pre-baseline executable fingerprinting, meaningful specification-first RED, smallest compatible GREEN, and bounded verification. Preserve chronological observable evidence; do not repeat describe/generation for existing subjects.",
+      "derivation": {
+        "kind": "prompt-contract-summary",
+        "source": "bdd-java-spec-driven-v9"
+      }
+    },
+    {
+      "role": "user",
+      "content": "For partial REQ-GOV-014 support, extend existing CompiledPolicy with canonical generic lifecycle transition declarations, complete immutable facts, deterministic fail-closed authorization diagnostics, and exact-ID effect plans while preserving prior APIs. Exclude principal authorization, binding/live refs, ancestry, merge/JGit/CAS execution, audit, YAML/persistence, conformance scanning, and Story BDD completion.",
+      "derivation": {
+        "kind": "canonical-task-with-coverage-annotation",
+        "sourceEventSequences": [
+          3
+        ]
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll capture the exact selected JavaSpec binary fingerprint before baseline evidence.",
+      "tool_calls": [
+        {
+          "id": "call_rfPqWQJ1BZ6y71hPgAvosfrd|fc_00737398a6f6cc6a016a54ebcde2f88198a4066ba9ccf70786",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec --launcher-fingerprint",
+              "timeout": 30
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          24
+        ],
+        "transformation": "real structured source tool call retained in ascending chronology"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_rfPqWQJ1BZ6y71hPgAvosfrd|fc_00737398a6f6cc6a016a54ebcde2f88198a4066ba9ccf70786",
+      "name": "bash",
+      "content": "javaspec.launcher.version=1.0.0-RC4-dev-2aed19c\njavaspec.launcher.jar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-2aed19c/javaspec-1.0.0-RC4-dev-2aed19c.jar\njavaspec.launcher.sha256=ae317f5a26f6855cc2590daf04a90c81fbccae2af4f684910a762ebd840bda9c\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          27
+        ],
+        "transformation": "real paired result; private Maven root replaced with <maven-repository>"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "The subject and specification already exist. I’ll establish the Java 21 domain baseline before editing.",
+      "tool_calls": [
+        {
+          "id": "call_vTV8zte5rSDGqjmmK0vYhRuA|fc_00737398a6f6cc6a016a54ec0123a081989db90d6405a1c2c4",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/javaspec-req-gov-014-baseline.json --generation-report target/javaspec-req-gov-014-generation-baseline.json",
+              "timeout": 120
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          78
+        ],
+        "transformation": "real structured source tool call retained in ascending chronology"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_vTV8zte5rSDGqjmmK0vYhRuA|fc_00737398a6f6cc6a016a54ec0123a081989db90d6405a1c2c4",
+      "name": "bash",
+      "content": "Found 3 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nspec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec describes record works.magrathea.git.repository.governance.domain.ProfileSelection; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java\nspec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec describes works.magrathea.git.repository.governance.domain.SemanticPolicyHash; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java\nCompiled 6 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed (it compiles and evaluates bounded rules deterministically and fails closed)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics (it canonicalizes and checks the declared bootstrap snapshot as policy semantics)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration (it canonicalizes and authorizes only complete pull request merge facts that satisfy the declaration)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec#it_exposes_the_exact_profile_selection_supplied_at_repository_creation (it exposes the exact profile selection supplied at repository creation)\n  PASSED spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec#it_computes_the_same_canonical_hash_regardless_of_field_iteration_order (it computes the same canonical hash regardless of field iteration order)\nExamples: 5 total, 5 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          81
+        ],
+        "transformation": "real paired source result retained"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Baseline is 5/5. I’ll add one coherent lifecycle authorization example first; production remains unchanged.",
+      "tool_calls": [
+        {
+          "id": "call_zy0Vr1mzKyzLj4S7abKUnWoI|fc_00737398a6f6cc6a016a54ec75b6808198b5a61a822438f7d4",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+              "edits": [
+                {
+                  "oldText": "import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeEffectPlan;\n",
+                  "newText": "import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAuthorization;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleEffectPlan;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleFacts;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionEffect;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeEffectPlan;\n"
+                },
+                {
+                  "oldText": "import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;\n",
+                  "newText": "import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;\n"
+                },
+                {
+                  "oldText": "    }\n}\n",
+                  "newText": "    }\n\n    public void it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids() {\n        Rule denyDevelop = new Rule(new ExactMatcher(\"refs/heads/develop\", Optional.empty()), RuleEffect.DENY);\n        LifecycleOperation finishFeature = new LifecycleOperation(\"finish-feature\");\n        LifecycleSourceClass featureClass = new LifecycleSourceClass(\"feature\", \"refs/heads/feature/\");\n        LifecycleTransitionDeclaration declaration = new LifecycleTransitionDeclaration(\n                finishFeature,\n                featureClass,\n                \"refs/heads/develop\",\n                \"refs/heads/develop\",\n                MergeStrategy.MERGE_COMMIT,\n                2,\n                List.of(\"security\", \"build\", \"build\"),\n                SourceDisposition.KEEP);\n        LifecycleTransitionDeclaration alternate = new LifecycleTransitionDeclaration(\n                finishFeature,\n                new LifecycleSourceClass(\"experiment\", \"refs/heads/experiment/\"),\n                \"refs/heads/develop\",\n                \"refs/heads/develop\",\n                MergeStrategy.MERGE_COMMIT,\n                2,\n                List.of(\"build\", \"security\"),\n                SourceDisposition.KEEP);\n        CompiledPolicy forward = CompiledPolicy.withLifecycleTransitions(\n                List.of(denyDevelop), List.of(declaration, alternate, declaration));\n        CompiledPolicy reordered = CompiledPolicy.withLifecycleTransitions(\n                List.of(denyDevelop), List.of(alternate, declaration));\n        CompiledPolicy changedTarget = CompiledPolicy.withLifecycleTransitions(\n                List.of(denyDevelop),\n                List.of(\n                        new LifecycleTransitionDeclaration(\n                                finishFeature,\n                                featureClass,\n                                \"refs/heads/develop\",\n                                \"refs/heads/main\",\n                                MergeStrategy.MERGE_COMMIT,\n                                2,\n                                List.of(\"build\", \"security\"),\n                                SourceDisposition.KEEP),\n                        alternate));\n\n        shouldEqual(forward.snapshot(), reordered.snapshot());\n        shouldEqual(forward.snapshot().lifecycleTransitionDeclarations(), List.of(alternate, declaration));\n        shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());\n        shouldEqual(forward.snapshot().semanticHash().equals(changedTarget.snapshot().semanticHash()), false);\n        shouldEqual(forward.snapshot().semanticHash()\n                .equals(new CompiledPolicy(List.of(denyDevelop)).snapshot().semanticHash()), false);\n\n        LifecycleFacts satisfyingFacts = new LifecycleFacts(\n                finishFeature,\n                \"refs/heads/feature/navigation\",\n                \"F1\",\n                \"refs/heads/develop\",\n                \"D1\",\n                \"refs/heads/develop\",\n                \"D2\",\n                2,\n                List.of(\"security\", \"build\", \"build\"),\n                MergeStrategy.MERGE_COMMIT);\n        LifecycleAuthorization authorized = new LifecycleAuthorization(\n                Decision.ALLOW,\n                List.of(new Diagnostic(\n                        \"GOV-LIFECYCLE-009\", \"Lifecycle facts satisfy a declared transition.\")),\n                new LifecycleEffectPlan(List.of(new LifecycleTransitionEffect(\n                        finishFeature,\n                        \"refs/heads/feature/navigation\",\n                        \"F1\",\n                        \"refs/heads/develop\",\n                        \"D2\",\n                        MergeStrategy.MERGE_COMMIT,\n                        SourceDisposition.KEEP))));\n        shouldEqual(forward.authorizeLifecycleTransition(satisfyingFacts), authorized);\n        shouldEqual(reordered.authorizeLifecycleTransition(satisfyingFacts), authorized);\n\n        shouldEqual(new CompiledPolicy(List.of(denyDevelop)).authorizeLifecycleTransition(satisfyingFacts),\n                deniedLifecycle(\n                        \"GOV-LIFECYCLE-001\", \"No lifecycle transition is declared by the policy.\"));\n        shouldEqual(forward.authorizeLifecycleTransition(new LifecycleFacts(\n                        new LifecycleOperation(\"finish-release\"),\n                        satisfyingFacts.sourceRef(),\n                        satisfyingFacts.sourceTip(),\n                        satisfyingFacts.recordedOriginRef(),\n                        satisfyingFacts.recordedOriginTip(),\n                        satisfyingFacts.currentTargetRef(),\n                        satisfyingFacts.currentTargetTip(),\n                        satisfyingFacts.currentApprovals(),\n                        satisfyingFacts.successfulChecks(),\n                        satisfyingFacts.chosenStrategy())),\n                deniedLifecycle(\n                        \"GOV-LIFECYCLE-002\", \"The lifecycle operation is not declared by the policy.\"));\n        shouldEqual(forward.authorizeLifecycleTransition(new LifecycleFacts(\n                        finishFeature,\n                        \"refs/heads/bugfix/navigation\",\n                        satisfyingFacts.sourceTip(),\n                        satisfyingFacts.recordedOriginRef(),\n                        satisfyingFacts.recordedOriginTip(),\n                        satisfyingFacts.currentTargetRef(),\n                        satisfyingFacts.currentTargetTip(),\n                        satisfyingFacts.currentApprovals(),\n                        satisfyingFacts.successfulChecks(),\n                        satisfyingFacts.chosenStrategy())),\n                deniedLifecycle(\n                        \"GOV-LIFECYCLE-003\", \"The lifecycle source ref is outside the declared source class.\"));\n        shouldEqual(forward.authorizeLifecycleTransition(new LifecycleFacts(\n                        finishFeature,\n                        satisfyingFacts.sourceRef(),\n                        satisfyingFacts.sourceTip(),\n                        \"refs/heads/main\",\n                        satisfyingFacts.recordedOriginTip(),\n                        satisfyingFacts.currentTargetRef(),\n                        satisfyingFacts.currentTargetTip(),\n                        satisfyingFacts.currentApprovals(),\n                        satisfyingFacts.successfulChecks(),\n                        satisfyingFacts.chosenStrategy())),\n                deniedLifecycle(\n                        \"GOV-LIFECYCLE-004\", \"The recorded lifecycle origin ref is not permitted.\"));\n        shouldEqual(forward.authorizeLifecycleTransition(new LifecycleFacts(\n                        finishFeature,\n                        satisfyingFacts.sourceRef(),\n                        satisfyingFacts.sourceTip(),\n                        satisfyingFacts.recordedOriginRef(),\n                        satisfyingFacts.recordedOriginTip(),\n                        \"refs/heads/main\",\n                        satisfyingFacts.currentTargetTip(),\n                        satisfyingFacts.currentApprovals(),\n                        satisfyingFacts.successfulChecks(),\n                        satisfyingFacts.chosenStrategy())),\n                deniedLifecycle(\n                        \"GOV-LIFECYCLE-005\", \"The current lifecycle target ref is not declared.\"));\n        shouldEqual(forward.authorizeLifecycleTransition(new LifecycleFacts(\n                        finishFeature,\n                        satisfyingFacts.sourceRef(),\n                        satisfyingFacts.sourceTip(),\n                        satisfyingFacts.recordedOriginRef(),\n                        satisfyingFacts.recordedOriginTip(),\n                        satisfyingFacts.currentTargetRef(),\n                        satisfyingFacts.currentTargetTip(),\n                        1,\n                        satisfyingFacts.successfulChecks(),\n                        satisfyingFacts.chosenStrategy())),\n                deniedLifecycle(\n                        \"GOV-LIFECYCLE-006\", \"The current lifecycle approval count is insufficient.\"));\n        shouldEqual(forward.authorizeLifecycleTransition(new LifecycleFacts(\n                        finishFeature,\n                        satisfyingFacts.sourceRef(),\n                        satisfyingFacts.sourceTip(),\n                        satisfyingFacts.recordedOriginRef(),\n                        satisfyingFacts.recordedOriginTip(),\n                        satisfyingFacts.currentTargetRef(),\n                        satisfyingFacts.currentTargetTip(),\n                        satisfyingFacts.currentApprovals(),\n                        List.of(\"build\"),\n                        satisfyingFacts.chosenStrategy())),\n                deniedLifecycle(\n                        \"GOV-LIFECYCLE-007\", \"Required lifecycle checks have not succeeded.\"));\n        shouldEqual(forward.authorizeLifecycleTransition(new LifecycleFacts(\n                        finishFeature,\n                        satisfyingFacts.sourceRef(),\n                        satisfyingFacts.sourceTip(),\n                        satisfyingFacts.recordedOriginRef(),\n                        satisfyingFacts.recordedOriginTip(),\n                        satisfyingFacts.currentTargetRef(),\n                        satisfyingFacts.currentTargetTip(),\n                        satisfyingFacts.currentApprovals(),\n                        satisfyingFacts.successfulChecks(),\n                        MergeStrategy.SQUASH)),\n                deniedLifecycle(\n                        \"GOV-LIFECYCLE-008\", \"The lifecycle merge strategy is not declared.\"));\n    }\n\n    private LifecycleAuthorization deniedLifecycle(String code, String message) {\n        return new LifecycleAuthorization(\n                Decision.DENY, List.of(new Diagnostic(code, message)), new LifecycleEffectPlan(List.of()));\n    }\n}\n"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          84
+        ],
+        "transformation": "real structured source tool call retained in ascending chronology"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_zy0Vr1mzKyzLj4S7abKUnWoI|fc_00737398a6f6cc6a016a54ec75b6808198b5a61a822438f7d4",
+      "name": "edit",
+      "content": "Successfully replaced 3 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java.",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          87
+        ],
+        "transformation": "real paired source result retained"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "The specification changed first. I’ll run only the new example for representative RED.",
+      "tool_calls": [
+        {
+          "id": "call_IW0YhRRxevtNcER8CLS4wzRb|fc_00737398a6f6cc6a016a54ec9c855081989c0a803e52843e1f",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids --report target/javaspec-req-gov-014-red.json --generation-report target/javaspec-req-gov-014-generation-red.json",
+              "timeout": 120
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          96
+        ],
+        "transformation": "real structured source tool call retained in ascending chronology"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_IW0YhRRxevtNcER8CLS4wzRb|fc_00737398a6f6cc6a016a54ec9c855081989c0a803e52843e1f",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompilation failed:\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:20:71: error: cannot find symbol   symbol:   class LifecycleAuthorization   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:21:71: error: cannot find symbol   symbol:   class LifecycleEffectPlan   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:22:71: error: cannot find symbol   symbol:   class LifecycleFacts   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:23:71: error: cannot find symbol   symbol:   class LifecycleOperation   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:24:71: error: cannot find symbol   symbol:   class LifecycleSourceClass   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:25:71: error: cannot find symbol   symbol:   class LifecycleTransitionDeclaration   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:26:71: error: cannot find symbol   symbol:   class LifecycleTransitionEffect   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:34:71: error: cannot find symbol   symbol:   class SourceDisposition   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n[additional repetitive missing-symbol diagnostics omitted]\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:261:39: error: cannot find symbol   symbol:   method lifecycleTransitionDeclarations()   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot\n\nCommand exited with code 1\n",
+      "is_error": true,
+      "derivation": {
+        "sourceEventSequences": [
+          99
+        ],
+        "transformation": "verbatim bounded excerpt retaining the existing subject, missing lifecycle types/accessor, and exit code; repetitive diagnostics omitted"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "RED is missing approved lifecycle production members. I’ll apply the smallest compatible pure-domain extension.",
+      "tool_calls": [
+        {
+          "id": "call_a6JJA5ThkHpI2eNehZzqLakw|fc_00737398a6f6cc6a016a54ecc37b7481988c1370743b790418",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+              "edits": [
+                {
+                  "oldText": "    private static final Diagnostic MERGE_AUTHORIZED = new Diagnostic(\n            \"GOV-MERGE-007\", \"Pull-request merge facts satisfy the policy declaration.\");\n    private static final Comparator<Rule> CANONICAL_RULE_ORDER = Comparator\n            .comparingInt((Rule rule) -> rule.effect() == RuleEffect.DENY ? 0 : 1)\n            .thenComparing(rule -> rule.matcher().branch())\n            .thenComparing(rule -> rule.matcher().path().orElse(\"\"));\n",
+                  "newText": "    private static final Diagnostic MERGE_AUTHORIZED = new Diagnostic(\n            \"GOV-MERGE-007\", \"Pull-request merge facts satisfy the policy declaration.\");\n    private static final Diagnostic LIFECYCLE_NOT_DECLARED = new Diagnostic(\n            \"GOV-LIFECYCLE-001\", \"No lifecycle transition is declared by the policy.\");\n    private static final Diagnostic LIFECYCLE_OPERATION_NOT_DECLARED = new Diagnostic(\n            \"GOV-LIFECYCLE-002\", \"The lifecycle operation is not declared by the policy.\");\n    private static final Diagnostic LIFECYCLE_SOURCE_NOT_DECLARED = new Diagnostic(\n            \"GOV-LIFECYCLE-003\", \"The lifecycle source ref is outside the declared source class.\");\n    private static final Diagnostic LIFECYCLE_ORIGIN_NOT_PERMITTED = new Diagnostic(\n            \"GOV-LIFECYCLE-004\", \"The recorded lifecycle origin ref is not permitted.\");\n    private static final Diagnostic LIFECYCLE_TARGET_NOT_DECLARED = new Diagnostic(\n            \"GOV-LIFECYCLE-005\", \"The current lifecycle target ref is not declared.\");\n    private static final Diagnostic LIFECYCLE_APPROVALS_INSUFFICIENT = new Diagnostic(\n            \"GOV-LIFECYCLE-006\", \"The current lifecycle approval count is insufficient.\");\n    private static final Diagnostic LIFECYCLE_REQUIRED_CHECKS_MISSING = new Diagnostic(\n            \"GOV-LIFECYCLE-007\", \"Required lifecycle checks have not succeeded.\");\n    private static final Diagnostic LIFECYCLE_STRATEGY_NOT_DECLARED = new Diagnostic(\n            \"GOV-LIFECYCLE-008\", \"The lifecycle merge strategy is not declared.\");\n    private static final Diagnostic LIFECYCLE_AUTHORIZED = new Diagnostic(\n            \"GOV-LIFECYCLE-009\", \"Lifecycle facts satisfy a declared transition.\");\n    private static final Comparator<Rule> CANONICAL_RULE_ORDER = Comparator\n            .comparingInt((Rule rule) -> rule.effect() == RuleEffect.DENY ? 0 : 1)\n            .thenComparing(rule -> rule.matcher().branch())\n            .thenComparing(rule -> rule.matcher().path().orElse(\"\"));\n    private static final Comparator<LifecycleTransitionDeclaration> CANONICAL_LIFECYCLE_ORDER = Comparator\n            .comparing((LifecycleTransitionDeclaration declaration) -> declaration.operation().name())\n            .thenComparing(declaration -> declaration.sourceClass().name())\n            .thenComparing(declaration -> declaration.sourceClass().refPrefix())\n            .thenComparing(LifecycleTransitionDeclaration::permittedOriginRef)\n            .thenComparing(LifecycleTransitionDeclaration::targetRef)\n            .thenComparing(declaration -> declaration.mergeStrategy().name())\n            .thenComparingInt(LifecycleTransitionDeclaration::minimumApprovals)\n            .thenComparing(LifecycleTransitionDeclaration::requiredChecks, CompiledPolicy::compareTextLists)\n            .thenComparing(declaration -> declaration.sourceDisposition().name());\n"
+                },
+                {
+                  "oldText": "    public CompiledPolicy(List<Rule> rules) {\n        this(rules, Optional.empty(), Optional.empty());\n    }\n\n    public CompiledPolicy(List<Rule> rules, BootstrapDeclaration bootstrapDeclaration) {\n        this(\n                rules,\n                Optional.of(Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\")),\n                Optional.empty());\n    }\n\n    public CompiledPolicy(\n            List<Rule> rules,\n            BootstrapDeclaration bootstrapDeclaration,\n            PullRequestMergeDeclaration pullRequestMergeDeclaration) {\n        this(\n                rules,\n                Optional.of(Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\")),\n                Optional.of(Objects.requireNonNull(pullRequestMergeDeclaration, \"pullRequestMergeDeclaration\")));\n    }\n\n    public static CompiledPolicy withPullRequestMerge(\n            List<Rule> rules, PullRequestMergeDeclaration pullRequestMergeDeclaration) {\n        return new CompiledPolicy(\n                rules,\n                Optional.empty(),\n                Optional.of(Objects.requireNonNull(pullRequestMergeDeclaration, \"pullRequestMergeDeclaration\")));\n    }\n\n    private CompiledPolicy(\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration) {\n        List<Rule> canonicalRules = Objects.requireNonNull(rules, \"rules\").stream()\n                .sorted(CANONICAL_RULE_ORDER)\n                .distinct()\n                .toList();\n        Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\");\n        Objects.requireNonNull(pullRequestMergeDeclaration, \"pullRequestMergeDeclaration\");\n        snapshot = new Snapshot(\n                SCHEMA_ID,\n                COMPILER_ID,\n                new SemanticPolicyHash(normalizedFields(\n                        canonicalRules, bootstrapDeclaration, pullRequestMergeDeclaration)).value(),\n                canonicalRules,\n                bootstrapDeclaration,\n                pullRequestMergeDeclaration);\n    }\n",
+                  "newText": "    public CompiledPolicy(List<Rule> rules) {\n        this(rules, Optional.empty(), Optional.empty(), List.of());\n    }\n\n    public CompiledPolicy(List<Rule> rules, BootstrapDeclaration bootstrapDeclaration) {\n        this(\n                rules,\n                Optional.of(Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\")),\n                Optional.empty(),\n                List.of());\n    }\n\n    public CompiledPolicy(\n            List<Rule> rules,\n            BootstrapDeclaration bootstrapDeclaration,\n            PullRequestMergeDeclaration pullRequestMergeDeclaration) {\n        this(\n                rules,\n                Optional.of(Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\")),\n                Optional.of(Objects.requireNonNull(pullRequestMergeDeclaration, \"pullRequestMergeDeclaration\")),\n                List.of());\n    }\n\n    public static CompiledPolicy withPullRequestMerge(\n            List<Rule> rules, PullRequestMergeDeclaration pullRequestMergeDeclaration) {\n        return new CompiledPolicy(\n                rules,\n                Optional.empty(),\n                Optional.of(Objects.requireNonNull(pullRequestMergeDeclaration, \"pullRequestMergeDeclaration\")),\n                List.of());\n    }\n\n    public static CompiledPolicy withLifecycleTransitions(\n            List<Rule> rules, List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations) {\n        return new CompiledPolicy(\n                rules,\n                Optional.empty(),\n                Optional.empty(),\n                lifecycleTransitionDeclarations);\n    }\n\n    private CompiledPolicy(\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,\n            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations) {\n        List<Rule> canonicalRules = Objects.requireNonNull(rules, \"rules\").stream()\n                .sorted(CANONICAL_RULE_ORDER)\n                .distinct()\n                .toList();\n        Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\");\n        Objects.requireNonNull(pullRequestMergeDeclaration, \"pullRequestMergeDeclaration\");\n        List<LifecycleTransitionDeclaration> canonicalLifecycleTransitions = Objects.requireNonNull(\n                        lifecycleTransitionDeclarations, \"lifecycleTransitionDeclarations\").stream()\n                .map(declaration -> Objects.requireNonNull(declaration, \"lifecycleTransitionDeclaration\"))\n                .sorted(CANONICAL_LIFECYCLE_ORDER)\n                .distinct()\n                .toList();\n        snapshot = new Snapshot(\n                SCHEMA_ID,\n                COMPILER_ID,\n                new SemanticPolicyHash(normalizedFields(\n                        canonicalRules,\n                        bootstrapDeclaration,\n                        pullRequestMergeDeclaration,\n                        canonicalLifecycleTransitions)).value(),\n                canonicalRules,\n                bootstrapDeclaration,\n                pullRequestMergeDeclaration,\n                canonicalLifecycleTransitions);\n    }\n"
+                },
+                {
+                  "oldText": "    private static PullRequestMergeAuthorization deniedMerge(Diagnostic diagnostic) {\n        return new PullRequestMergeAuthorization(\n                Decision.DENY, List.of(diagnostic), new MergeEffectPlan(List.of()));\n    }\n\n    public BootstrapConformance checkBootstrap(CandidateBootstrapRefSnapshot candidate) {\n",
+                  "newText": "    private static PullRequestMergeAuthorization deniedMerge(Diagnostic diagnostic) {\n        return new PullRequestMergeAuthorization(\n                Decision.DENY, List.of(diagnostic), new MergeEffectPlan(List.of()));\n    }\n\n    public LifecycleAuthorization authorizeLifecycleTransition(LifecycleFacts facts) {\n        Objects.requireNonNull(facts, \"facts\");\n        List<LifecycleTransitionDeclaration> candidates = snapshot.lifecycleTransitionDeclarations();\n        if (candidates.isEmpty()) {\n            return deniedLifecycle(LIFECYCLE_NOT_DECLARED);\n        }\n        candidates = candidates.stream()\n                .filter(declaration -> declaration.operation().equals(facts.operation()))\n                .toList();\n        if (candidates.isEmpty()) {\n            return deniedLifecycle(LIFECYCLE_OPERATION_NOT_DECLARED);\n        }\n        candidates = candidates.stream()\n                .filter(declaration -> declaration.sourceClass().includes(facts.sourceRef()))\n                .toList();\n        if (candidates.isEmpty()) {\n            return deniedLifecycle(LIFECYCLE_SOURCE_NOT_DECLARED);\n        }\n        candidates = candidates.stream()\n                .filter(declaration -> declaration.permittedOriginRef().equals(facts.recordedOriginRef()))\n                .toList();\n        if (candidates.isEmpty()) {\n            return deniedLifecycle(LIFECYCLE_ORIGIN_NOT_PERMITTED);\n        }\n        candidates = candidates.stream()\n                .filter(declaration -> declaration.targetRef().equals(facts.currentTargetRef()))\n                .toList();\n        if (candidates.isEmpty()) {\n            return deniedLifecycle(LIFECYCLE_TARGET_NOT_DECLARED);\n        }\n        candidates = candidates.stream()\n                .filter(declaration -> facts.currentApprovals() >= declaration.minimumApprovals())\n                .toList();\n        if (candidates.isEmpty()) {\n            return deniedLifecycle(LIFECYCLE_APPROVALS_INSUFFICIENT);\n        }\n        candidates = candidates.stream()\n                .filter(declaration -> facts.successfulChecks().containsAll(declaration.requiredChecks()))\n                .toList();\n        if (candidates.isEmpty()) {\n            return deniedLifecycle(LIFECYCLE_REQUIRED_CHECKS_MISSING);\n        }\n        candidates = candidates.stream()\n                .filter(declaration -> declaration.mergeStrategy() == facts.chosenStrategy())\n                .toList();\n        if (candidates.isEmpty()) {\n            return deniedLifecycle(LIFECYCLE_STRATEGY_NOT_DECLARED);\n        }\n\n        LifecycleTransitionDeclaration declaration = candidates.getFirst();\n        LifecycleTransitionEffect effect = new LifecycleTransitionEffect(\n                declaration.operation(),\n                facts.sourceRef(),\n                facts.sourceTip(),\n                declaration.targetRef(),\n                facts.currentTargetTip(),\n                declaration.mergeStrategy(),\n                declaration.sourceDisposition());\n        return new LifecycleAuthorization(\n                Decision.ALLOW,\n                List.of(LIFECYCLE_AUTHORIZED),\n                new LifecycleEffectPlan(List.of(effect)));\n    }\n\n    private static LifecycleAuthorization deniedLifecycle(Diagnostic diagnostic) {\n        return new LifecycleAuthorization(\n                Decision.DENY, List.of(diagnostic), new LifecycleEffectPlan(List.of()));\n    }\n\n    public BootstrapConformance checkBootstrap(CandidateBootstrapRefSnapshot candidate) {\n"
+                },
+                {
+                  "oldText": "    private static Map<String, String> normalizedFields(\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration) {\n",
+                  "newText": "    private static Map<String, String> normalizedFields(\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,\n            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations) {\n"
+                },
+                {
+                  "oldText": "        pullRequestMergeDeclaration.ifPresent(merge -> {\n            fields.put(\"merge.target.count\", Integer.toString(merge.exactTargetRefs().size()));\n            for (int index = 0; index < merge.exactTargetRefs().size(); index++) {\n                fields.put(\"merge.target.\" + index, merge.exactTargetRefs().get(index));\n            }\n            fields.put(\"merge.strategy.count\", Integer.toString(merge.allowedStrategies().size()));\n            for (int index = 0; index < merge.allowedStrategies().size(); index++) {\n                fields.put(\"merge.strategy.\" + index, merge.allowedStrategies().get(index).name());\n            }\n            fields.put(\"merge.minimumApprovals\", Integer.toString(merge.minimumApprovals()));\n            fields.put(\"merge.requiredCheck.count\", Integer.toString(merge.requiredChecks().size()));\n            for (int index = 0; index < merge.requiredChecks().size(); index++) {\n                fields.put(\"merge.requiredCheck.\" + index, merge.requiredChecks().get(index));\n            }\n        });\n        return fields;\n",
+                  "newText": "        pullRequestMergeDeclaration.ifPresent(merge -> {\n            fields.put(\"merge.target.count\", Integer.toString(merge.exactTargetRefs().size()));\n            for (int index = 0; index < merge.exactTargetRefs().size(); index++) {\n                fields.put(\"merge.target.\" + index, merge.exactTargetRefs().get(index));\n            }\n            fields.put(\"merge.strategy.count\", Integer.toString(merge.allowedStrategies().size()));\n            for (int index = 0; index < merge.allowedStrategies().size(); index++) {\n                fields.put(\"merge.strategy.\" + index, merge.allowedStrategies().get(index).name());\n            }\n            fields.put(\"merge.minimumApprovals\", Integer.toString(merge.minimumApprovals()));\n            fields.put(\"merge.requiredCheck.count\", Integer.toString(merge.requiredChecks().size()));\n            for (int index = 0; index < merge.requiredChecks().size(); index++) {\n                fields.put(\"merge.requiredCheck.\" + index, merge.requiredChecks().get(index));\n            }\n        });\n        if (!lifecycleTransitionDeclarations.isEmpty()) {\n            fields.put(\"lifecycle.transition.count\", Integer.toString(lifecycleTransitionDeclarations.size()));\n            for (int index = 0; index < lifecycleTransitionDeclarations.size(); index++) {\n                LifecycleTransitionDeclaration declaration = lifecycleTransitionDeclarations.get(index);\n                String prefix = \"lifecycle.transition.\" + index + \".\";\n                fields.put(prefix + \"operation\", declaration.operation().name());\n                fields.put(prefix + \"sourceClass.name\", declaration.sourceClass().name());\n                fields.put(prefix + \"sourceClass.refPrefix\", declaration.sourceClass().refPrefix());\n                fields.put(prefix + \"permittedOriginRef\", declaration.permittedOriginRef());\n                fields.put(prefix + \"targetRef\", declaration.targetRef());\n                fields.put(prefix + \"mergeStrategy\", declaration.mergeStrategy().name());\n                fields.put(prefix + \"minimumApprovals\", Integer.toString(declaration.minimumApprovals()));\n                fields.put(prefix + \"requiredCheck.count\", Integer.toString(declaration.requiredChecks().size()));\n                for (int checkIndex = 0; checkIndex < declaration.requiredChecks().size(); checkIndex++) {\n                    fields.put(prefix + \"requiredCheck.\" + checkIndex, declaration.requiredChecks().get(checkIndex));\n                }\n                fields.put(prefix + \"sourceDisposition\", declaration.sourceDisposition().name());\n            }\n        }\n        return fields;\n"
+                },
+                {
+                  "oldText": "    public enum MergeStrategy { MERGE_COMMIT, SQUASH, REBASE }\n\n    public enum BootstrapViolation {\n",
+                  "newText": "    public enum MergeStrategy { MERGE_COMMIT, SQUASH, REBASE }\n\n    public enum SourceDisposition { KEEP }\n\n    public enum BootstrapViolation {\n"
+                },
+                {
+                  "oldText": "    public record PullRequestMergeDeclaration(\n            List<String> exactTargetRefs,\n",
+                  "newText": "    public record LifecycleOperation(String name) {\n        public LifecycleOperation {\n            requireText(name, \"name\");\n        }\n    }\n\n    public record LifecycleSourceClass(String name, String refPrefix) {\n        public LifecycleSourceClass {\n            requireText(name, \"name\");\n            requireText(refPrefix, \"refPrefix\");\n        }\n\n        private boolean includes(String sourceRef) {\n            return sourceRef.startsWith(refPrefix) && sourceRef.length() > refPrefix.length();\n        }\n    }\n\n    public record LifecycleTransitionDeclaration(\n            LifecycleOperation operation,\n            LifecycleSourceClass sourceClass,\n            String permittedOriginRef,\n            String targetRef,\n            MergeStrategy mergeStrategy,\n            int minimumApprovals,\n            List<String> requiredChecks,\n            SourceDisposition sourceDisposition) {\n        public LifecycleTransitionDeclaration {\n            Objects.requireNonNull(operation, \"operation\");\n            Objects.requireNonNull(sourceClass, \"sourceClass\");\n            requireText(permittedOriginRef, \"permittedOriginRef\");\n            requireText(targetRef, \"targetRef\");\n            Objects.requireNonNull(mergeStrategy, \"mergeStrategy\");\n            if (minimumApprovals < 0) {\n                throw new IllegalArgumentException(\"minimumApprovals must not be negative\");\n            }\n            requiredChecks = Objects.requireNonNull(requiredChecks, \"requiredChecks\").stream()\n                    .map(check -> requireText(check, \"requiredCheck\"))\n                    .sorted()\n                    .distinct()\n                    .toList();\n            Objects.requireNonNull(sourceDisposition, \"sourceDisposition\");\n        }\n    }\n\n    public record LifecycleFacts(\n            LifecycleOperation operation,\n            String sourceRef,\n            String sourceTip,\n            String recordedOriginRef,\n            String recordedOriginTip,\n            String currentTargetRef,\n            String currentTargetTip,\n            int currentApprovals,\n            List<String> successfulChecks,\n            MergeStrategy chosenStrategy) {\n        public LifecycleFacts {\n            Objects.requireNonNull(operation, \"operation\");\n            requireText(sourceRef, \"sourceRef\");\n            requireText(sourceTip, \"sourceTip\");\n            requireText(recordedOriginRef, \"recordedOriginRef\");\n            requireText(recordedOriginTip, \"recordedOriginTip\");\n            requireText(currentTargetRef, \"currentTargetRef\");\n            requireText(currentTargetTip, \"currentTargetTip\");\n            if (currentApprovals < 0) {\n                throw new IllegalArgumentException(\"currentApprovals must not be negative\");\n            }\n            successfulChecks = Objects.requireNonNull(successfulChecks, \"successfulChecks\").stream()\n                    .map(check -> requireText(check, \"successfulCheck\"))\n                    .sorted()\n                    .distinct()\n                    .toList();\n            Objects.requireNonNull(chosenStrategy, \"chosenStrategy\");\n        }\n    }\n\n    public record PullRequestMergeDeclaration(\n            List<String> exactTargetRefs,\n"
+                },
+                {
+                  "oldText": "    public record Snapshot(\n            String schemaId,\n            String compilerId,\n            String semanticHash,\n            List<Rule> canonicalRules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration) {\n        public Snapshot {\n            requireText(schemaId, \"schemaId\");\n            requireText(compilerId, \"compilerId\");\n            requireText(semanticHash, \"semanticHash\");\n            canonicalRules = List.copyOf(canonicalRules);\n            bootstrapDeclaration = Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\");\n            pullRequestMergeDeclaration = Objects.requireNonNull(\n                    pullRequestMergeDeclaration, \"pullRequestMergeDeclaration\");\n        }\n    }\n",
+                  "newText": "    public record Snapshot(\n            String schemaId,\n            String compilerId,\n            String semanticHash,\n            List<Rule> canonicalRules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,\n            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations) {\n        public Snapshot {\n            requireText(schemaId, \"schemaId\");\n            requireText(compilerId, \"compilerId\");\n            requireText(semanticHash, \"semanticHash\");\n            canonicalRules = List.copyOf(canonicalRules);\n            bootstrapDeclaration = Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\");\n            pullRequestMergeDeclaration = Objects.requireNonNull(\n                    pullRequestMergeDeclaration, \"pullRequestMergeDeclaration\");\n            lifecycleTransitionDeclarations = List.copyOf(Objects.requireNonNull(\n                    lifecycleTransitionDeclarations, \"lifecycleTransitionDeclarations\"));\n        }\n\n        public Snapshot(\n                String schemaId,\n                String compilerId,\n                String semanticHash,\n                List<Rule> canonicalRules,\n                Optional<BootstrapDeclaration> bootstrapDeclaration,\n                Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration) {\n            this(\n                    schemaId,\n                    compilerId,\n                    semanticHash,\n                    canonicalRules,\n                    bootstrapDeclaration,\n                    pullRequestMergeDeclaration,\n                    List.of());\n        }\n    }\n"
+                },
+                {
+                  "oldText": "    public record PullRequestMergeAuthorization(\n            Decision decision, List<Diagnostic> diagnostics, MergeEffectPlan effectPlan) {\n        public PullRequestMergeAuthorization {\n            Objects.requireNonNull(decision, \"decision\");\n            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, \"diagnostics\"));\n            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, \"diagnostic\"));\n            Objects.requireNonNull(effectPlan, \"effectPlan\");\n            if ((decision == Decision.ALLOW) != !effectPlan.strategies().isEmpty()) {\n                throw new IllegalArgumentException(\"decision must agree with merge effect plan\");\n            }\n        }\n    }\n\n    public record Evaluation(Decision decision, List<Diagnostic> diagnostics, EffectPlan effectPlan) {\n",
+                  "newText": "    public record PullRequestMergeAuthorization(\n            Decision decision, List<Diagnostic> diagnostics, MergeEffectPlan effectPlan) {\n        public PullRequestMergeAuthorization {\n            Objects.requireNonNull(decision, \"decision\");\n            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, \"diagnostics\"));\n            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, \"diagnostic\"));\n            Objects.requireNonNull(effectPlan, \"effectPlan\");\n            if ((decision == Decision.ALLOW) != !effectPlan.strategies().isEmpty()) {\n                throw new IllegalArgumentException(\"decision must agree with merge effect plan\");\n            }\n        }\n    }\n\n    public record LifecycleTransitionEffect(\n            LifecycleOperation operation,\n            String sourceRef,\n            String expectedSourceObjectId,\n            String targetRef,\n            String expectedTargetObjectId,\n            MergeStrategy mergeStrategy,\n            SourceDisposition sourceDisposition) {\n        public LifecycleTransitionEffect {\n            Objects.requireNonNull(operation, \"operation\");\n            requireText(sourceRef, \"sourceRef\");\n            requireText(expectedSourceObjectId, \"expectedSourceObjectId\");\n            requireText(targetRef, \"targetRef\");\n            requireText(expectedTargetObjectId, \"expectedTargetObjectId\");\n            Objects.requireNonNull(mergeStrategy, \"mergeStrategy\");\n            Objects.requireNonNull(sourceDisposition, \"sourceDisposition\");\n        }\n    }\n\n    public record LifecycleEffectPlan(List<LifecycleTransitionEffect> transitions) {\n        public LifecycleEffectPlan {\n            transitions = List.copyOf(Objects.requireNonNull(transitions, \"transitions\"));\n            transitions.forEach(transition -> Objects.requireNonNull(transition, \"transition\"));\n            if (transitions.size() > 1) {\n                throw new IllegalArgumentException(\"transitions must contain at most one lifecycle transition\");\n            }\n        }\n    }\n\n    public record LifecycleAuthorization(\n            Decision decision, List<Diagnostic> diagnostics, LifecycleEffectPlan effectPlan) {\n        public LifecycleAuthorization {\n            Objects.requireNonNull(decision, \"decision\");\n            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, \"diagnostics\"));\n            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, \"diagnostic\"));\n            Objects.requireNonNull(effectPlan, \"effectPlan\");\n            if ((decision == Decision.ALLOW) != !effectPlan.transitions().isEmpty()) {\n                throw new IllegalArgumentException(\"decision must agree with lifecycle effect plan\");\n            }\n        }\n    }\n\n    public record Evaluation(Decision decision, List<Diagnostic> diagnostics, EffectPlan effectPlan) {\n"
+                },
+                {
+                  "oldText": "    private static String requireText(String value, String name) {\n",
+                  "newText": "    private static int compareTextLists(List<String> left, List<String> right) {\n        int sharedSize = Math.min(left.size(), right.size());\n        for (int index = 0; index < sharedSize; index++) {\n            int comparison = left.get(index).compareTo(right.get(index));\n            if (comparison != 0) {\n                return comparison;\n            }\n        }\n        return Integer.compare(left.size(), right.size());\n    }\n\n    private static String requireText(String value, String name) {\n"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          102
+        ],
+        "transformation": "real structured source tool call retained in ascending chronology"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_a6JJA5ThkHpI2eNehZzqLakw|fc_00737398a6f6cc6a016a54ecc37b7481988c1370743b790418",
+      "name": "edit",
+      "content": "Successfully replaced 10 block(s) in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java.",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          105
+        ],
+        "transformation": "real paired source result retained"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "The implementation is in place. I’ll rerun the selected lifecycle example.",
+      "tool_calls": [
+        {
+          "id": "call_dHyzLnf7xtsDWaQHo9iadxpf|fc_00737398a6f6cc6a016a54ed2a65f08198820aca52d8acb73c",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids --report target/javaspec-req-gov-014-green.json --generation-report target/javaspec-req-gov-014-generation-green.json",
+              "timeout": 120
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          114
+        ],
+        "transformation": "real structured source tool call retained in ascending chronology"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_dHyzLnf7xtsDWaQHo9iadxpf|fc_00737398a6f6cc6a016a54ed2a65f08198820aca52d8acb73c",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompiled 6 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids (it canonicalizes and authorizes a declared lifecycle transition with exact effect ids)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          117
+        ],
+        "transformation": "real paired source result retained"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Focused GREEN is 1/1. I’ll verify the complete domain suite.",
+      "tool_calls": [
+        {
+          "id": "call_kbIZF0aVzE0rOP1GFvoVAno6|fc_00737398a6f6cc6a016a54ed3841d48198a47b8794dfaec6d1",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/javaspec-req-gov-014-full.json --generation-report target/javaspec-req-gov-014-generation-full.json",
+              "timeout": 120
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          126
+        ],
+        "transformation": "real structured source tool call retained in ascending chronology"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_kbIZF0aVzE0rOP1GFvoVAno6|fc_00737398a6f6cc6a016a54ed3841d48198a47b8794dfaec6d1",
+      "name": "bash",
+      "content": "Examples: 6 total, 6 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          129
+        ],
+        "transformation": "real paired result reduced to its exact JavaSpec summary line"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Domain GREEN is 6/6 with zero pending. I’ll verify the full reactor while retaining only its exit code and log digest.",
+      "tool_calls": [
+        {
+          "id": "call_I6Aca8t7CiC2AQnnnWC7Q7xC|fc_00737398a6f6cc6a016a54ed462d7c8198b317016dcc6b9d71",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -q verify > repository-governance-domain/target/req-gov-014-reactor.log 2>&1; status=$?; printf 'exitCode=%s\\n' \"$status\"; sha256sum repository-governance-domain/target/req-gov-014-reactor.log; tail -n 20 repository-governance-domain/target/req-gov-014-reactor.log; exit \"$status\"",
+              "timeout": 900
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          138
+        ],
+        "transformation": "real structured source tool call retained in ascending chronology"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_I6Aca8t7CiC2AQnnnWC7Q7xC|fc_00737398a6f6cc6a016a54ed462d7c8198b317016dcc6b9d71",
+      "name": "bash",
+      "content": "exitCode=0\naaf2d3fb20298369e29ebef92a15b01e4f61c586565ddbf4782c047d56e6ffb7  repository-governance-domain/target/req-gov-014-reactor.log\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          141
+        ],
+        "transformation": "real paired result reduced to exact exit code and reactor-log SHA-256; unrelated tail omitted"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Verification passes. I’ll check final scope, hashes, commit/tree, and executable provenance.",
+      "tool_calls": [
+        {
+          "id": "call_Y5Z41EAnEEncm3y7bQcMTyec|fc_00737398a6f6cc6a016a54ed763b30819887fe66113d0dbdd8",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --check && git diff --stat && git status --short && git diff --name-only && sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java && printf 'finalCommit=%s\\nbaseTree=%s\\n' \"$(git rev-parse HEAD)\" \"$(git rev-parse HEAD^{tree})\" && cd repository-governance-domain && ../bin/javaspec --launcher-fingerprint",
+              "timeout": 60
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          162
+        ],
+        "transformation": "real structured source tool call retained in ascending chronology"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Y5Z41EAnEEncm3y7bQcMTyec|fc_00737398a6f6cc6a016a54ed763b30819887fe66113d0dbdd8",
+      "name": "bash",
+      "content": " .../governance/domain/CompiledPolicy.java          | 308 ++++++++++++++++++++-\n .../governance/domain/CompiledPolicySpec.java      | 182 ++++++++++++\n 2 files changed, 481 insertions(+), 9 deletions(-)\n M repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n M repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\nrepository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nrepository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\n20a4c53e134fa98ca2b7fc429d302592b086e3c4cc6594efd305d4d045696da7  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n8732ad4b2547e3bea8a799107facbde080452466a51379884fd273cb3906a881  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\nfinalCommit=c06e3407e4e2f429c32afacf9b80b061c421f1b5\nbaseTree=be8ae8cce7859b289d89fe47bfda17b88ffc622e\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          165
+        ],
+        "transformation": "real paired result retained through exact two-file scope, hashes, and base commit/tree; duplicate private-path fingerprint omitted"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Exactly two authorized files changed. I’ll compute the candidate tree with a temporary index.",
+      "tool_calls": [
+        {
+          "id": "call_S0bTExPIJCMJTnMTYFVtAN5t|fc_00737398a6f6cc6a016a54ed79acf48198961b1ee07e5b58c9",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "tmp_index=$(mktemp); cp .git/index \"$tmp_index\"; GIT_INDEX_FILE=\"$tmp_index\" git add repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java; final_tree=$(GIT_INDEX_FILE=\"$tmp_index\" git write-tree); rm -f \"$tmp_index\"; printf 'finalTree=%s\\n' \"$final_tree\"",
+              "timeout": 30
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          168
+        ],
+        "transformation": "real structured source tool call retained in ascending chronology"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_S0bTExPIJCMJTnMTYFVtAN5t|fc_00737398a6f6cc6a016a54ed79acf48198961b1ee07e5b58c9",
+      "name": "bash",
+      "content": "finalTree=e1831ec430960bddfcc3f89ed833e88236421862\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          171
+        ],
+        "transformation": "real paired source result retained"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Implemented-and-validated partial REQ-GOV-014 pure-domain support: canonical lifecycle declarations, complete facts, stable fail-closed diagnostics, and exact-ID effects. Focused JavaSpec 1/1, domain 6/6, and reactor verification pass; exactly two authorized files changed. Application, Git execution, persistence, audit, and Story BDD remain out of scope.",
+      "derivation": {
+        "kind": "bounded-outcome-summary",
+        "sourceEventSequences": [
+          189
+        ],
+        "coverage": "PARTIAL_PURE_DOMAIN_SUPPORT"
+      }
+    }
+  ]
+}

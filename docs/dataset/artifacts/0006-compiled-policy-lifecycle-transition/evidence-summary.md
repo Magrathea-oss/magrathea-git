@@ -1,0 +1,10 @@
+# Evidence summary — 0006-compiled-policy-lifecycle-transition
+
+- **Target:** `spec-driven` pure-domain JavaSpec continuation for partial `REQ-GOV-014` support.
+- **Capture:** sealed `RAW_EVENT_STREAM`, trace `c9e9655c-3365-4c8f-8347-658e3fff0581`, 193 events; hash chain and source hashes recomputed.
+- **Executable:** JavaSpec `1.0.0-RC4-dev-2aed19c`, JAR SHA-256 `ae317f5a26f6855cc2590daf04a90c81fbccae2af4f684910a762ebd840bda9c`, fingerprinted before baseline.
+- **Boundary:** existing `CompiledPolicy` subject/spec; no repeated `describe` or generation.
+- **RED/edit/GREEN:** baseline 5/5; one exact three-block spec edit; missing-lifecycle-member compilation RED; one exact ten-block production edit; focused 1/1 and domain 6/6 GREEN with zero pending.
+- **Verification:** module and reactor passed; reactor log SHA-256 `aaf2d3fb20298369e29ebef92a15b01e4f61c586565ddbf4782c047d56e6ffb7`; exact two-file scope and candidate tree `e1831ec430960bddfcc3f89ed833e88236421862` matched. Dataset-writer replayed focused 1/1 and module verification with the sealed JAR.
+- **Coverage:** partial domain support only; application authorization, ancestry/live refs, merge/JGit/CAS, audit, YAML/persistence, conformance scan, and Story BDD remain excluded.
+- **Curation:** `CURATED_SFT`; independent dataset-curator trace `b6c4bb3f-ddd6-40d5-afaa-6c7e279fca3f` approved candidate SHA-256 `104cbe8c7a047675d27a601732217c0df4155bb932a97e6657c479f658de55c3` against raw `c7aa78133824e0549ff6e5440d1642c578679f5e504b323491dd30a1d3b2bb49`, validation `0ae48f83723e30fe14a7f414c3428b942f2398da698d8efdbbf974afbe40b5a0`, bounded patch `1e93ab6f87c6017cee7c0e6c541810d6bfaea9f9c89163c0ac86a0680ea91216`, seal `eb85a0152f6ebf5e8ddc7e4ee380c97f9a84e25cf2242fd11d3df78dc432a42a`, events `71455fd2aaee640c98225ab8177057f0f7448143c441e5457b670ffb9faa4fa3`, and metadata `9351bbe1d55574efb3f3e19c6488fd3dfa5900ff3d012df2f883490246819758`, with no blockers. The immutable final-review artifact and append-only manifest promotion are authoritative.

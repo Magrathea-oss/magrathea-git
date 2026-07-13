@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "c9e9655c-3365-4c8f-8347-658e3fff0581",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 193,
+    "eventsSha256": "71455fd2aaee640c98225ab8177057f0f7448143c441e5457b670ffb9faa4fa3",
+    "finalEventHash": "5dcdfa5d16bb76defe19aa6e360b20ee6b9d8df647a818146d3e22b8d728fab4",
+    "metadataSha256": "9351bbe1d55574efb3f3e19c6488fd3dfa5900ff3d012df2f883490246819758",
+    "patchSha256": "1e93ab6f87c6017cee7c0e6c541810d6bfaea9f9c89163c0ac86a0680ea91216"
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 193 sequences, zero-rooted links, canonical hashes, terminal hash, and source SHA-256 values were recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "agent=spec-driven; prompt=bdd-java-spec-driven-v9; RAW_EVENT_STREAM; tool registry SHA-256 58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequences 24/27 contain exact selected JAR path, version 1.0.0-RC4-dev-2aed19c, and SHA-256 ae317f5a26f6855cc2590daf04a90c81fbccae2af4f684910a762ebd840bda9c."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "CompiledPolicy and CompiledPolicySpec existed in the clean initial tree; describe/generation were correctly not repeated."
+    },
+    {
+      "name": "redGreenAndExactEdits",
+      "status": "PASS",
+      "evidence": "Baseline 5/5; exact three-block spec edit; missing-member RED; exact ten-block production edit; final focused 1/1, CompiledPolicy 4/4, and domain 6/6 with zero pending."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two authorized files; pre/post hashes, sealed patch, clean diff check, and candidate tree e1831ec430960bddfcc3f89ed833e88236421862 match."
+    },
+    {
+      "name": "independentVerification",
+      "status": "PASS",
+      "evidence": "Dataset-writer replayed focused JavaSpec 1/1 and module Maven verification with JAVASPEC_JAR pinned to the sealed binary. The unpinned launcher first targeted a later unavailable artifact; no implementation or dataset source was changed."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "Private roots remain only in immutable raw evidence. Derived candidate redacts them and emits no reward or RL state."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack contract validator passed directly."
+    }
+  ]
+}

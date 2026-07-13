@@ -10,10 +10,14 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Atomicity
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
 /** Stable persistence representation for rebuilding a domain-compiled policy snapshot. */
 public final class CompiledPolicyPersistenceFields {
@@ -52,6 +56,26 @@ public final class CompiledPolicyPersistenceFields {
                         merge.requiredChecks().get(index));
             }
         });
+        List<LifecycleTransitionDeclaration> transitions =
+                compiledPolicy.snapshot().lifecycleTransitionDeclarations();
+        for (int index = 0; index < transitions.size(); index++) {
+            String prefix = "lifecycleTransitions.%04d.".formatted(index);
+            LifecycleTransitionDeclaration transition = transitions.get(index);
+            fields.put(prefix + "operation", transition.operation().name());
+            fields.put(prefix + "sourceClass.name", transition.sourceClass().name());
+            fields.put(prefix + "sourceClass.refPrefix", transition.sourceClass().refPrefix());
+            fields.put(prefix + "permittedOriginRef", transition.permittedOriginRef());
+            fields.put(prefix + "targetRef", transition.targetRef());
+            fields.put(prefix + "mergeStrategy",
+                    transition.mergeStrategy().name().toLowerCase(java.util.Locale.ROOT));
+            fields.put(prefix + "minimumApprovals", Integer.toString(transition.minimumApprovals()));
+            for (int checkIndex = 0; checkIndex < transition.requiredChecks().size(); checkIndex++) {
+                fields.put(prefix + "requiredChecks.%04d".formatted(checkIndex),
+                        transition.requiredChecks().get(checkIndex));
+            }
+            fields.put(prefix + "sourceDisposition",
+                    transition.sourceDisposition().name().toLowerCase(java.util.Locale.ROOT));
+        }
         List<Rule> rules = compiledPolicy.snapshot().canonicalRules();
         for (int index = 0; index < rules.size(); index++) {
             String prefix = "rules.%04d.".formatted(index);
@@ -87,16 +111,9 @@ public final class CompiledPolicyPersistenceFields {
         }
         BootstrapDeclaration bootstrap = decodeBootstrap(fields);
         PullRequestMergeDeclaration merge = decodePullRequestMerge(fields);
-        if (bootstrap != null && merge != null) {
-            return new CompiledPolicy(rules, bootstrap, merge);
-        }
-        if (bootstrap != null) {
-            return new CompiledPolicy(rules, bootstrap);
-        }
-        if (merge != null) {
-            return CompiledPolicy.withPullRequestMerge(rules, merge);
-        }
-        return new CompiledPolicy(rules);
+        List<LifecycleTransitionDeclaration> transitions = decodeLifecycleTransitions(fields);
+        return new CompiledPolicy(
+                rules, Optional.ofNullable(bootstrap), Optional.ofNullable(merge), transitions);
     }
 
     private static BootstrapDeclaration decodeBootstrap(Map<String, String> fields) {
@@ -140,6 +157,44 @@ public final class CompiledPolicyPersistenceFields {
         } catch (IllegalArgumentException invalid) {
             throw new IllegalStateException("Unsupported persisted pull-request merge declaration", invalid);
         }
+    }
+
+    private static List<LifecycleTransitionDeclaration> decodeLifecycleTransitions(
+            Map<String, String> fields) {
+        List<LifecycleTransitionDeclaration> transitions = new ArrayList<>();
+        for (int index = 0; ; index++) {
+            String prefix = "lifecycleTransitions.%04d.".formatted(index);
+            String operation = fields.get(prefix + "operation");
+            if (operation == null) {
+                break;
+            }
+            String sourceClassName = fields.get(prefix + "sourceClass.name");
+            String sourceClassRefPrefix = fields.get(prefix + "sourceClass.refPrefix");
+            String permittedOriginRef = fields.get(prefix + "permittedOriginRef");
+            String targetRef = fields.get(prefix + "targetRef");
+            String strategy = fields.get(prefix + "mergeStrategy");
+            String minimumApprovals = fields.get(prefix + "minimumApprovals");
+            String sourceDisposition = fields.get(prefix + "sourceDisposition");
+            if (sourceClassName == null || sourceClassRefPrefix == null || permittedOriginRef == null
+                    || targetRef == null || strategy == null || minimumApprovals == null
+                    || sourceDisposition == null) {
+                throw new IllegalStateException("Incomplete persisted lifecycle transition declaration");
+            }
+            try {
+                transitions.add(new LifecycleTransitionDeclaration(
+                        new LifecycleOperation(operation),
+                        new LifecycleSourceClass(sourceClassName, sourceClassRefPrefix),
+                        permittedOriginRef,
+                        targetRef,
+                        MergeStrategy.valueOf(strategy.toUpperCase(java.util.Locale.ROOT)),
+                        Integer.parseInt(minimumApprovals),
+                        indexedValues(fields, prefix + "requiredChecks."),
+                        SourceDisposition.valueOf(sourceDisposition.toUpperCase(java.util.Locale.ROOT))));
+            } catch (IllegalArgumentException invalid) {
+                throw new IllegalStateException("Unsupported persisted lifecycle transition declaration", invalid);
+            }
+        }
+        return List.copyOf(transitions);
     }
 
     private static List<String> indexedValues(Map<String, String> fields, String prefix) {

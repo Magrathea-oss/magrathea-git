@@ -36,20 +36,29 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Atomicity
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
 /** Strict SnakeYAML Engine parser for the deliberately small supported policy schema. */
 public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
 
     private static final Set<String> ROOT_FIELDS = Set.of("apiVersion", "kind", "metadata", "policy");
     private static final Set<String> METADATA_FIELDS = Set.of("name", "family", "version");
-    private static final Set<String> POLICY_FIELDS = Set.of("bootstrap", "pullRequestMerge", "rules");
+    private static final Set<String> POLICY_FIELDS = Set.of(
+            "bootstrap", "pullRequestMerge", "lifecycleTransitions", "rules");
     private static final Set<String> BOOTSTRAP_FIELDS = Set.of("operation", "refs", "atomicity");
     private static final Set<String> PULL_REQUEST_MERGE_FIELDS = Set.of(
             "targetRefs", "strategies", "minimumApprovals", "requiredChecks");
+    private static final Set<String> LIFECYCLE_TRANSITION_FIELDS = Set.of(
+            "operation", "sourceClass", "permittedOriginRef", "targetRef", "mergeStrategy",
+            "minimumApprovals", "requiredChecks", "sourceDisposition");
+    private static final Set<String> LIFECYCLE_SOURCE_CLASS_FIELDS = Set.of("name", "refPrefix");
     private static final Set<String> RULE_FIELDS = Set.of("effect", "matcher");
     private static final Set<String> MATCHER_FIELDS = Set.of("branch", "path");
     private static final Set<String> EXECUTABLE_FIELDS = Set.of("script", "expression", "hook");
@@ -209,6 +218,11 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                 if (result != null) {
                     return result;
                 }
+            } else if (field.equals("lifecycleTransitions")) {
+                PolicyRejectionReason result = inspectLifecycleTransitions(tuple.getValueNode());
+                if (result != null) {
+                    return result;
+                }
             } else if (field.equals("rules")) {
                 if (!(tuple.getValueNode() instanceof SequenceNode rules)) {
                     return PolicyRejectionReason.SCHEMA_SHAPE;
@@ -261,6 +275,30 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                 || inspectScalarSequence(value(merge, "strategies"), false) != null
                 || inspectScalarSequence(value(merge, "requiredChecks"), true) != null) {
             return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        return null;
+    }
+
+    private PolicyRejectionReason inspectLifecycleTransitions(Node node) {
+        if (!(node instanceof SequenceNode transitions) || transitions.getValue().isEmpty()) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        for (Node transitionNode : transitions.getValue()) {
+            if (!(transitionNode instanceof MappingNode transition)) {
+                return PolicyRejectionReason.SCHEMA_SHAPE;
+            }
+            PolicyRejectionReason fields = rejectUnknown(transition, LIFECYCLE_TRANSITION_FIELDS);
+            if (fields != null
+                    || inspectMapping(value(transition, "sourceClass"), LIFECYCLE_SOURCE_CLASS_FIELDS, true) != null
+                    || requireScalar(value(transition, "operation")) != null
+                    || requireScalar(value(transition, "permittedOriginRef")) != null
+                    || requireScalar(value(transition, "targetRef")) != null
+                    || requireScalar(value(transition, "mergeStrategy")) != null
+                    || requireScalar(value(transition, "minimumApprovals")) != null
+                    || inspectScalarSequence(value(transition, "requiredChecks"), true) != null
+                    || requireScalar(value(transition, "sourceDisposition")) != null) {
+                return PolicyRejectionReason.SCHEMA_SHAPE;
+            }
         }
         return null;
     }
@@ -336,19 +374,17 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
         }
         MappingNode bootstrapNode = mapping(policy, "bootstrap");
         MappingNode mergeNode = mapping(policy, "pullRequestMerge");
+        Node lifecycleNode = value(policy, "lifecycleTransitions");
         try {
             BootstrapDeclaration bootstrap = normalizeBootstrap(bootstrapNode);
             PullRequestMergeDeclaration merge = normalizePullRequestMerge(mergeNode);
-            CompiledPolicy compiledPolicy;
-            if (bootstrap != null && merge != null) {
-                compiledPolicy = new CompiledPolicy(domainRules, bootstrap, merge);
-            } else if (bootstrap != null) {
-                compiledPolicy = new CompiledPolicy(domainRules, bootstrap);
-            } else if (merge != null) {
-                compiledPolicy = CompiledPolicy.withPullRequestMerge(domainRules, merge);
-            } else {
-                compiledPolicy = new CompiledPolicy(domainRules);
-            }
+            List<LifecycleTransitionDeclaration> lifecycleTransitions =
+                    normalizeLifecycleTransitions(lifecycleNode);
+            CompiledPolicy compiledPolicy = new CompiledPolicy(
+                    domainRules,
+                    Optional.ofNullable(bootstrap),
+                    Optional.ofNullable(merge),
+                    lifecycleTransitions);
             return new ValidatedPolicyProfile(
                     yaml,
                     family,
@@ -392,6 +428,38 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                 .toList();
         return new PullRequestMergeDeclaration(
                 targets, strategies, Integer.parseInt(minimumApprovals), checks);
+    }
+
+    private List<LifecycleTransitionDeclaration> normalizeLifecycleTransitions(Node node) {
+        if (node == null) {
+            return List.of();
+        }
+        if (!(node instanceof SequenceNode transitions)) {
+            throw new IllegalArgumentException("Invalid lifecycle transition declarations");
+        }
+        List<LifecycleTransitionDeclaration> declarations = new ArrayList<>();
+        for (Node transitionNode : transitions.getValue()) {
+            if (!(transitionNode instanceof MappingNode transition)) {
+                throw new IllegalArgumentException("Invalid lifecycle transition declaration");
+            }
+            MappingNode sourceClass = mapping(transition, "sourceClass");
+            List<String> checks = scalarList(transition, "requiredChecks");
+            if (sourceClass == null || checks == null) {
+                throw new IllegalArgumentException("Incomplete lifecycle transition declaration");
+            }
+            declarations.add(new LifecycleTransitionDeclaration(
+                    new LifecycleOperation(scalar(transition, "operation")),
+                    new LifecycleSourceClass(
+                            scalar(sourceClass, "name"), scalar(sourceClass, "refPrefix")),
+                    scalar(transition, "permittedOriginRef"),
+                    scalar(transition, "targetRef"),
+                    MergeStrategy.valueOf(scalar(transition, "mergeStrategy").toUpperCase(Locale.ROOT)),
+                    Integer.parseInt(scalar(transition, "minimumApprovals")),
+                    checks,
+                    SourceDisposition.valueOf(
+                            scalar(transition, "sourceDisposition").toUpperCase(Locale.ROOT))));
+        }
+        return List.copyOf(declarations);
     }
 
     private List<String> scalarList(MappingNode parent, String field) {

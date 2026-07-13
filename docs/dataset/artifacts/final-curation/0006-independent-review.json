@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "independent-curator-decision-v1",
+  "episodeId": "0006-compiled-policy-lifecycle-transition",
+  "decision": {
+    "curatorStatus": "APPROVED",
+    "promotion": "CURATED_SFT",
+    "curatorTraceId": "b6c4bb3f-ddd6-40d5-afaa-6c7e279fca3f",
+    "blockers": []
+  },
+  "requestedOverlay": {
+    "entryType": "finalCurationPromotion",
+    "curationStatus": "CURATED_SFT",
+    "javaspecEligibility": "ELIGIBLE"
+  },
+  "reviewedCandidate": {
+    "path": "docs/dataset/curated/sft-candidates/0006-compiled-policy-lifecycle-transition.messages.json",
+    "sha256": "104cbe8c7a047675d27a601732217c0df4155bb932a97e6657c479f658de55c3",
+    "byteSize": 65236
+  },
+  "reviewedValidation": {
+    "path": "docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/sft-view-validation.json",
+    "sha256": "0ae48f83723e30fe14a7f414c3428b942f2398da698d8efdbbf974afbe40b5a0",
+    "byteSize": 4399,
+    "status": "PASS"
+  },
+  "approvedPartitionFamily": {
+    "status": "APPROVED",
+    "key": "magrathea-git:REQ-GOV-026+REQ-GOV-008+REQ-GOV-013+REQ-GOV-014:compiled-policy-domain-lineage",
+    "commitAncestryRoot": "5a7bf017d897da1fdf090918089db3a26f35bca2",
+    "episodeMembers": [
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition"
+    ]
+  },
+  "immutableSourceEvidence": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "rawEpisodePath": "docs/dataset/raw/v2/0006-compiled-policy-lifecycle-transition.json",
+    "rawEpisodeSha256": "c7aa78133824e0549ff6e5440d1642c578679f5e504b323491dd30a1d3b2bb49",
+    "eventsPath": "docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/events.jsonl",
+    "eventsSha256": "71455fd2aaee640c98225ab8177057f0f7448143c441e5457b670ffb9faa4fa3",
+    "metadataPath": "docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/metadata.json",
+    "metadataSha256": "9351bbe1d55574efb3f3e19c6488fd3dfa5900ff3d012df2f883490246819758",
+    "sealPath": "docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/seal.json",
+    "sealSha256": "eb85a0152f6ebf5e8ddc7e4ee380c97f9a84e25cf2242fd11d3df78dc432a42a",
+    "boundedPatchPath": "docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/bounded-behavior.patch",
+    "boundedPatchSha256": "1e93ab6f87c6017cee7c0e6c541810d6bfaea9f9c89163c0ac86a0680ea91216",
+    "sealedTraceId": "c9e9655c-3365-4c8f-8347-658e3fff0581",
+    "status": "UNCHANGED"
+  },
+  "registration": {
+    "datasetWriterStatus": "ACCEPTED_RAW",
+    "curationStatus": "CURATED_SFT",
+    "trainingEligibility": "JAVASPEC_TRAINING_ELIGIBLE",
+    "evaluationEligibility": "NOT_ELIGIBLE",
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false,
+    "note": "The dataset-writer records the separate read-only curator approval for the exact candidate, validation, raw episode, bounded patch, seal, event-stream, metadata, and partition-family hashes with no blockers. The append-only manifest promotion overlay is authoritative for effective final curation status."
+  }
+}

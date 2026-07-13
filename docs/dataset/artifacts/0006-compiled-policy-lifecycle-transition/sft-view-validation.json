@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "episodeId": "0006-compiled-policy-lifecycle-transition",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0006-compiled-policy-lifecycle-transition.messages.json",
+    "sha256": "104cbe8c7a047675d27a601732217c0df4155bb932a97e6657c479f658de55c3",
+    "byteSize": 65236,
+    "messageCount": 23,
+    "toolCallResultPairCount": 10
+  },
+  "immutableSources": {
+    "rawEpisodeSha256": "c7aa78133824e0549ff6e5440d1642c578679f5e504b323491dd30a1d3b2bb49",
+    "eventsSha256": "71455fd2aaee640c98225ab8177057f0f7448143c441e5457b670ffb9faa4fa3",
+    "eventCount": 193,
+    "finalEventHash": "5dcdfa5d16bb76defe19aa6e360b20ee6b9d8df647a818146d3e22b8d728fab4"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:REQ-GOV-026+REQ-GOV-008+REQ-GOV-013+REQ-GOV-014:compiled-policy-domain-lineage",
+    "repository": "magrathea-git",
+    "requirementIds": [
+      "REQ-GOV-026",
+      "REQ-GOV-008",
+      "REQ-GOV-013",
+      "REQ-GOV-014"
+    ],
+    "subjects": [
+      "works.magrathea.git.repository.governance.domain.SemanticPolicyHash",
+      "works.magrathea.git.repository.governance.domain.CompiledPolicy"
+    ],
+    "commitAncestryRoot": "5a7bf017d897da1fdf090918089db3a26f35bca2",
+    "episodeMembers": [
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition"
+    ],
+    "reason": "Episode 0006 continues the same CompiledPolicy subject and SemanticPolicyHash dependency in the same commit ancestry."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Raw episode validates against the installed workflow-owned V2 schema."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 193 links/hashes and events/metadata/patch hashes were recomputed."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 10 retained tool results follow matching real structured calls with exact IDs/names."
+    },
+    {
+      "name": "chronology",
+      "status": "PASS",
+      "evidence": "Fingerprint, baseline, exact spec edit, representative RED, exact production edit, focused/domain GREEN, reactor, scope/hashes, and tree ascend chronologically."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "Existing subject/spec; no invented describe or generation."
+    },
+    {
+      "name": "exactEdits",
+      "status": "PASS",
+      "evidence": "Complete real arguments for the three-block spec edit and ten-block production edit are retained."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Baseline 5/5 precedes spec edit; missing-member RED precedes production edit; focused 1/1 and domain 6/6 follow."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one new JavaSpec example expresses one coherent lifecycle declaration/facts/authorization/effect contract."
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "evidence": "REQ-GOV-014 is explicitly partial and gherkinScenarioCompletion=false."
+    },
+    {
+      "name": "privacyAndSecrets",
+      "status": "PASS",
+      "evidence": "No private root, credential, reward, or RL state remains in candidate messages."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Grouped with episodes 0002-0005 by subject, dependency, continuation, and ancestry."
+    },
+    {
+      "name": "sftOutputMinimization",
+      "status": "PASS",
+      "evidence": "Broad inspection, duplicate GREEN, warning-only module output, irrelevant reactor tail, and duplicate final evidence are omitted."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validator passed."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "note": "Mechanical gates and lean-output checks pass. Final CURATED_SFT requires separate curator approval of candidate SHA-256 104cbe8c7a047675d27a601732217c0df4155bb932a97e6657c479f658de55c3."
+}

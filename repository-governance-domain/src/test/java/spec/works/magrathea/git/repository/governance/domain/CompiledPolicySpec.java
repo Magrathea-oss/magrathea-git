@@ -17,6 +17,13 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.EffectPla
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Evaluation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleEffectPlan;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeEffectPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeAuthorization;
@@ -24,6 +31,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullReque
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
 public class CompiledPolicySpec extends CompiledPolicySpecSupport {
     public void it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed() {
@@ -207,5 +215,214 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                         List.of(new Diagnostic(
                                 "GOV-MERGE-001", "Pull-request merge is not declared by the policy.")),
                         new MergeEffectPlan(List.of())));
+    }
+
+    public void it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids() {
+        Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+        LifecycleOperation finishFeature = new LifecycleOperation("finish-feature");
+        LifecycleSourceClass featureClass = new LifecycleSourceClass("feature", "refs/heads/feature/");
+        LifecycleTransitionDeclaration declaration = new LifecycleTransitionDeclaration(
+                finishFeature,
+                featureClass,
+                "refs/heads/develop",
+                "refs/heads/develop",
+                MergeStrategy.MERGE_COMMIT,
+                2,
+                List.of("security", "build", "build"),
+                SourceDisposition.KEEP);
+        LifecycleTransitionDeclaration alternate = new LifecycleTransitionDeclaration(
+                finishFeature,
+                new LifecycleSourceClass("experiment", "refs/heads/experiment/"),
+                "refs/heads/develop",
+                "refs/heads/develop",
+                MergeStrategy.MERGE_COMMIT,
+                2,
+                List.of("build", "security"),
+                SourceDisposition.KEEP);
+        CompiledPolicy forward = CompiledPolicy.withLifecycleTransitions(
+                List.of(denyDevelop), List.of(declaration, alternate, declaration));
+        CompiledPolicy reordered = CompiledPolicy.withLifecycleTransitions(
+                List.of(denyDevelop), List.of(alternate, declaration));
+        CompiledPolicy changedTarget = CompiledPolicy.withLifecycleTransitions(
+                List.of(denyDevelop),
+                List.of(
+                        new LifecycleTransitionDeclaration(
+                                finishFeature,
+                                featureClass,
+                                "refs/heads/develop",
+                                "refs/heads/main",
+                                MergeStrategy.MERGE_COMMIT,
+                                2,
+                                List.of("build", "security"),
+                                SourceDisposition.KEEP),
+                        alternate));
+
+        shouldEqual(forward.snapshot(), reordered.snapshot());
+        shouldEqual(forward.snapshot().lifecycleTransitionDeclarations(), List.of(alternate, declaration));
+        shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());
+        shouldEqual(forward.snapshot().semanticHash().equals(changedTarget.snapshot().semanticHash()), false);
+        shouldEqual(forward.snapshot().semanticHash()
+                .equals(new CompiledPolicy(List.of(denyDevelop)).snapshot().semanticHash()), false);
+
+        LifecycleFacts satisfyingFacts = new LifecycleFacts(
+                finishFeature,
+                "refs/heads/feature/navigation",
+                "F1",
+                "refs/heads/develop",
+                "D1",
+                "refs/heads/develop",
+                "D2",
+                2,
+                List.of("security", "build", "build"),
+                MergeStrategy.MERGE_COMMIT);
+        LifecycleAuthorization authorized = new LifecycleAuthorization(
+                Decision.ALLOW,
+                List.of(new Diagnostic(
+                        "GOV-LIFECYCLE-009", "Lifecycle facts satisfy a declared transition.")),
+                new LifecycleEffectPlan(List.of(new LifecycleTransitionEffect(
+                        finishFeature,
+                        "refs/heads/feature/navigation",
+                        "F1",
+                        "refs/heads/develop",
+                        "D2",
+                        MergeStrategy.MERGE_COMMIT,
+                        SourceDisposition.KEEP))));
+        shouldEqual(forward.authorizeLifecycleTransition(satisfyingFacts), authorized);
+        shouldEqual(reordered.authorizeLifecycleTransition(satisfyingFacts), authorized);
+
+        shouldEqual(new CompiledPolicy(List.of(denyDevelop)).authorizeLifecycleTransition(satisfyingFacts),
+                deniedLifecycle(
+                        "GOV-LIFECYCLE-001", "No lifecycle transition is declared by the policy."));
+        shouldEqual(forward.authorizeLifecycleTransition(new LifecycleFacts(
+                        new LifecycleOperation("finish-release"),
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.sourceTip(),
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.recordedOriginTip(),
+                        satisfyingFacts.currentTargetRef(),
+                        satisfyingFacts.currentTargetTip(),
+                        satisfyingFacts.currentApprovals(),
+                        satisfyingFacts.successfulChecks(),
+                        satisfyingFacts.chosenStrategy())),
+                deniedLifecycle(
+                        "GOV-LIFECYCLE-002", "The lifecycle operation is not declared by the policy."));
+        shouldEqual(forward.authorizeLifecycleTransition(new LifecycleFacts(
+                        finishFeature,
+                        "refs/heads/bugfix/navigation",
+                        satisfyingFacts.sourceTip(),
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.recordedOriginTip(),
+                        satisfyingFacts.currentTargetRef(),
+                        satisfyingFacts.currentTargetTip(),
+                        satisfyingFacts.currentApprovals(),
+                        satisfyingFacts.successfulChecks(),
+                        satisfyingFacts.chosenStrategy())),
+                deniedLifecycle(
+                        "GOV-LIFECYCLE-003", "The lifecycle source ref is outside the declared source class."));
+        shouldEqual(forward.authorizeLifecycleTransition(new LifecycleFacts(
+                        finishFeature,
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.sourceTip(),
+                        "refs/heads/main",
+                        satisfyingFacts.recordedOriginTip(),
+                        satisfyingFacts.currentTargetRef(),
+                        satisfyingFacts.currentTargetTip(),
+                        satisfyingFacts.currentApprovals(),
+                        satisfyingFacts.successfulChecks(),
+                        satisfyingFacts.chosenStrategy())),
+                deniedLifecycle(
+                        "GOV-LIFECYCLE-004", "The recorded lifecycle origin ref is not permitted."));
+        shouldEqual(forward.authorizeLifecycleTransition(new LifecycleFacts(
+                        finishFeature,
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.sourceTip(),
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.recordedOriginTip(),
+                        "refs/heads/main",
+                        satisfyingFacts.currentTargetTip(),
+                        satisfyingFacts.currentApprovals(),
+                        satisfyingFacts.successfulChecks(),
+                        satisfyingFacts.chosenStrategy())),
+                deniedLifecycle(
+                        "GOV-LIFECYCLE-005", "The current lifecycle target ref is not declared."));
+        shouldEqual(forward.authorizeLifecycleTransition(new LifecycleFacts(
+                        finishFeature,
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.sourceTip(),
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.recordedOriginTip(),
+                        satisfyingFacts.currentTargetRef(),
+                        satisfyingFacts.currentTargetTip(),
+                        1,
+                        satisfyingFacts.successfulChecks(),
+                        satisfyingFacts.chosenStrategy())),
+                deniedLifecycle(
+                        "GOV-LIFECYCLE-006", "The current lifecycle approval count is insufficient."));
+        shouldEqual(forward.authorizeLifecycleTransition(new LifecycleFacts(
+                        finishFeature,
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.sourceTip(),
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.recordedOriginTip(),
+                        satisfyingFacts.currentTargetRef(),
+                        satisfyingFacts.currentTargetTip(),
+                        satisfyingFacts.currentApprovals(),
+                        List.of("build"),
+                        satisfyingFacts.chosenStrategy())),
+                deniedLifecycle(
+                        "GOV-LIFECYCLE-007", "Required lifecycle checks have not succeeded."));
+        shouldEqual(forward.authorizeLifecycleTransition(new LifecycleFacts(
+                        finishFeature,
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.sourceTip(),
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.recordedOriginTip(),
+                        satisfyingFacts.currentTargetRef(),
+                        satisfyingFacts.currentTargetTip(),
+                        satisfyingFacts.currentApprovals(),
+                        satisfyingFacts.successfulChecks(),
+                        MergeStrategy.SQUASH)),
+                deniedLifecycle(
+                        "GOV-LIFECYCLE-008", "The lifecycle merge strategy is not declared."));
+    }
+
+    public void it_composes_all_policy_declarations_in_one_semantic_snapshot() {
+        Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+        BootstrapDeclaration bootstrap = new BootstrapDeclaration(
+                BootstrapOperation.INITIALIZE,
+                List.of("refs/heads/main", "refs/heads/develop"),
+                AtomicityRequirement.REQUIRED);
+        PullRequestMergeDeclaration merge = new PullRequestMergeDeclaration(
+                List.of("refs/heads/main"),
+                List.of(MergeStrategy.MERGE_COMMIT),
+                1,
+                List.of("build"));
+        LifecycleTransitionDeclaration finishFeature = new LifecycleTransitionDeclaration(
+                new LifecycleOperation("finish-feature"),
+                new LifecycleSourceClass("feature", "refs/heads/feature/"),
+                "refs/heads/develop",
+                "refs/heads/develop",
+                MergeStrategy.MERGE_COMMIT,
+                1,
+                List.of("build"),
+                SourceDisposition.KEEP);
+
+        CompiledPolicy composed = new CompiledPolicy(
+                List.of(denyDevelop),
+                Optional.of(bootstrap),
+                Optional.of(merge),
+                List.of(finishFeature));
+
+        shouldEqual(composed.snapshot().canonicalRules(), List.of(denyDevelop));
+        shouldEqual(composed.snapshot().bootstrapDeclaration(), Optional.of(bootstrap));
+        shouldEqual(composed.snapshot().pullRequestMergeDeclaration(), Optional.of(merge));
+        shouldEqual(composed.snapshot().lifecycleTransitionDeclarations(), List.of(finishFeature));
+        shouldEqual(composed.snapshot().semanticHash()
+                .equals(new CompiledPolicy(List.of(denyDevelop), bootstrap, merge).snapshot().semanticHash()), false);
+    }
+
+    private LifecycleAuthorization deniedLifecycle(String code, String message) {
+        return new LifecycleAuthorization(
+                Decision.DENY, List.of(new Diagnostic(code, message)), new LifecycleEffectPlan(List.of()));
     }
 }

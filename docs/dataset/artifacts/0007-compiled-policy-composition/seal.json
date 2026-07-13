@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "9bc0fa56-b3b8-4c8f-94fb-588b5d394f70",
+  "startedAt": "2026-07-13T14:19:09.197Z",
+  "sealedAt": "2026-07-13T14:24:06.750Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 247,
+  "finalEventHash": "14e91dc62ca0c2b7e0befbbe2a7ae678354560721a23228bc8d869be8ad77732",
+  "eventsSha256": "6fd9a99483567b1fc4ae3954548da298e5d6a4889f7c29c895d399659fcf56fb",
+  "metadataSha256": "fcff532a29492117537867bb7c7d9c9a0801f02d30c54adf05a596ae4fcff2d6",
+  "patchSha256": "0f9f2bfb35071c7bb59747e3b4b3d409977d472b688298cf7eb90411c6f847b0",
+  "changedFiles": [],
+  "initialGit": {
+    "head": "c06e3407e4e2f429c32afacf9b80b061c421f1b5",
+    "tree": "be8ae8cce7859b289d89fe47bfda17b88ffc622e",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 9a993e82c61f22f3cb653965383f1f0f2f8cbd4b 9a993e82c61f22f3cb653965383f1f0f2f8cbd4b docs/dataset/manifest.jsonl\n1 .M N... 100644 100644 100644 2197bea91f3bd2b50b6b8db092082371749bd608 2197bea91f3bd2b50b6b8db092082371749bd608 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n1 .M N... 100644 100644 100644 a44bc598711f694070832a58c27a49b6586318da a44bc598711f694070832a58c27a49b6586318da repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/bounded-behavior.patch\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/events.jsonl\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/evidence-summary.md\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/metadata.json\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/resume-capsule.md\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/seal.json\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/sft-view-validation.json\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/trace-validation.json\n? docs/dataset/artifacts/final-curation/0006-independent-review.json\n? docs/dataset/curated/sft-candidates/0006-compiled-policy-lifecycle-transition.messages.json\n? docs/dataset/raw/v2/0006-compiled-policy-lifecycle-transition.json"
+  },
+  "finalGit": {
+    "head": "c06e3407e4e2f429c32afacf9b80b061c421f1b5",
+    "tree": "be8ae8cce7859b289d89fe47bfda17b88ffc622e",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 9a993e82c61f22f3cb653965383f1f0f2f8cbd4b 9a993e82c61f22f3cb653965383f1f0f2f8cbd4b docs/dataset/manifest.jsonl\n1 .M N... 100644 100644 100644 2197bea91f3bd2b50b6b8db092082371749bd608 2197bea91f3bd2b50b6b8db092082371749bd608 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n1 .M N... 100644 100644 100644 a44bc598711f694070832a58c27a49b6586318da a44bc598711f694070832a58c27a49b6586318da repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/bounded-behavior.patch\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/events.jsonl\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/evidence-summary.md\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/metadata.json\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/resume-capsule.md\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/seal.json\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/sft-view-validation.json\n? docs/dataset/artifacts/0006-compiled-policy-lifecycle-transition/trace-validation.json\n? docs/dataset/artifacts/final-curation/0006-independent-review.json\n? docs/dataset/curated/sft-candidates/0006-compiled-policy-lifecycle-transition.messages.json\n? docs/dataset/raw/v2/0006-compiled-policy-lifecycle-transition.json"
+  }
+}

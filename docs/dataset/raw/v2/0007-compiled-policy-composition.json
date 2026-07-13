@@ -1,0 +1,484 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0007-compiled-policy-composition",
+  "parentEpisodeId": "0006-compiled-policy-lifecycle-transition",
+  "continuationId": "compiled-policy-composition",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b",
+    "initialCommit": "c06e3407e4e2f429c32afacf9b80b061c421f1b5",
+    "initialTree": "be8ae8cce7859b289d89fe47bfda17b88ffc622e",
+    "finalCommit": "c06e3407e4e2f429c32afacf9b80b061c421f1b5",
+    "finalTree": "d39f1848a9f9af6ed3e33a74dbe077d9f8fd230c",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-8c72c1c",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-8c72c1c; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-8c72c1c/javaspec-1.0.0-RC4-dev-8c72c1c.jar; jarSha256=d140cbc975082ad3ea165174e1f4d5f7e54d6456f82b7bc7b86db1b98fc5e9c5"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 selected for authoritative full-domain JavaSpec verification",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Initial HEAD/tree were unchanged but the authorized product files and episode-0006 dataset artifacts were already dirty from the parent continuation. Exact pre-edit file hashes identify that boundary. Exactly two authorized files changed through two sealed one-block edits; synthetic final allowed-path tree d39f1848a9f9af6ed3e33a74dbe077d9f8fd230c was calculated without modifying the real index.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "For partial REQ-GOV-014 support, expose a generic CompiledPolicy composition API that retains rules, optional bootstrap, optional pull-request merge, and lifecycle declarations in one immutable snapshot and semantic hash while preserving existing APIs.",
+    "requirements": [
+      "REQ-GOV-014"
+    ],
+    "requirementIds": [
+      "REQ-GOV-014"
+    ],
+    "scenarioIds": [
+      "Complete a feature through the declared development transition"
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "repository-governance-domain/target/** (ignored evidence output)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "The sealed spec-driven RAW_EVENT_STREAM proves one tiny pure-domain existing-subject JavaSpec continuation with exact executable provenance, meaningful private-access RED, two exact one-block edits, final GREEN, bounded two-file scope, and independent replay.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 247 sealed events and source hashes independently recomputed."
+      },
+      {
+        "name": "trainingTarget",
+        "status": "PASS",
+        "evidence": "spec-driven v9 pure-domain JavaSpec continuation for partial REQ-GOV-014 composition support."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Exact pre-baseline selected JAR path, version 1.0.0-RC4-dev-8c72c1c, and SHA-256 d140cbc975082ad3ea165174e1f4d5f7e54d6456f82b7bc7b86db1b98fc5e9c5 are sealed."
+      },
+      {
+        "name": "continuationBoundary",
+        "status": "PASS",
+        "evidence": "Existing CompiledPolicy subject/spec continued directly from episode 0006; no repeated describe/generation required."
+      },
+      {
+        "name": "redGreen",
+        "status": "PASS",
+        "evidence": "Baseline 4/4, exact spec edit, private-access RED, exact production visibility edit, focused 1/1, CompiledPolicy 5/5, domain 7/7, module 7/7, zero pending."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Two sealed one-block edit calls reverse exactly to parent-episode hashes and forward to post hashes; bounded patch is exactly two files. Synthetic final tree matches."
+      },
+      {
+        "name": "reactorKnownStoryRed",
+        "status": "PASS",
+        "evidence": "Reactor reached acceptance-tests and failed only on the known REQ-GOV-014 undefined Story BDD scenario; this is corroborative broad verification, not the JavaSpec RED/GREEN source."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "One JavaSpec example specifies one coherent all-declarations composition boundary."
+      },
+      {
+        "name": "specIntegrity",
+        "status": "PASS",
+        "evidence": "No existing assertion was removed or weakened; one complete example was added before production editing."
+      },
+      {
+        "name": "agentContracts",
+        "status": "PASS",
+        "evidence": "Installed workflow-pack validator passed."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward or RL state artifact emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 33,
+      "timestamp": "2026-07-13T14:19:27.811Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./bin/javaspec --launcher-fingerprint"
+      },
+      "result": "Version 1.0.0-RC4-dev-8c72c1c; exact selected JAR; SHA-256 d140cbc975082ad3ea165174e1f4d5f7e54d6456f82b7bc7b86db1b98fc5e9c5.",
+      "exitCode": 0,
+      "summary": "Executable provenance captured before baseline."
+    },
+    {
+      "sequence": 102,
+      "timestamp": "2026-07-13T14:20:16.636Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "pre-edit SHA-256 for two authorized files"
+      },
+      "result": "Production 20a4c53e134fa98ca2b7fc429d302592b086e3c4cc6594efd305d4d045696da7; spec 8732ad4b2547e3bea8a799107facbde080452466a51379884fd273cb3906a881.",
+      "exitCode": 0,
+      "summary": "Dirty parent-episode boundary captured exactly."
+    },
+    {
+      "sequence": 114,
+      "timestamp": "2026-07-13T14:20:24.416Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "CompiledPolicy JavaSpec baseline --compile"
+      },
+      "result": "Examples: 4 total, 4 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Authoritative existing-subject baseline passed before edits."
+    },
+    {
+      "sequence": 120,
+      "timestamp": "2026-07-13T14:20:53.323Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "command": "add one all-declarations composition example to CompiledPolicySpec"
+      },
+      "result": "Successfully replaced 1 block.",
+      "exitCode": 0,
+      "summary": "One coherent composition specification example was added first."
+    },
+    {
+      "sequence": 132,
+      "timestamp": "2026-07-13T14:21:03.993Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "focused composition JavaSpec run --compile"
+      },
+      "result": "Compilation failed because the exact four-argument CompiledPolicy constructor had private access.",
+      "exitCode": 1,
+      "summary": "Meaningful private-access RED preceded production editing."
+    },
+    {
+      "sequence": 138,
+      "timestamp": "2026-07-13T14:21:09.919Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "command": "change the existing four-argument constructor visibility from private to public"
+      },
+      "result": "Successfully replaced 1 block.",
+      "exitCode": 0,
+      "summary": "Smallest compatible composition boundary applied."
+    },
+    {
+      "sequence": 150,
+      "timestamp": "2026-07-13T14:21:17.507Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "focused composition JavaSpec run --compile"
+      },
+      "result": "Examples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Focused JavaSpec GREEN passed."
+    },
+    {
+      "sequence": 168,
+      "timestamp": "2026-07-13T14:21:36.343Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "full domain JavaSpec run --compile --profile java21"
+      },
+      "result": "Examples: 7 total, 7 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Full-domain JavaSpec GREEN passed."
+    },
+    {
+      "sequence": 174,
+      "timestamp": "2026-07-13T14:21:48.257Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain verify"
+      },
+      "result": "Tests run: 7, Failures: 0, Errors: 0, Skipped: 0; BUILD SUCCESS.",
+      "exitCode": 0,
+      "summary": "Affected module verification passed."
+    },
+    {
+      "sequence": 180,
+      "timestamp": "2026-07-13T14:22:02.169Z",
+      "eventType": "verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw verify"
+      },
+      "result": "All preceding modules passed; acceptance-tests failed. Reactor log SHA-256 20b0be90787238ebec6a87a0c846d8524f455d848c725367cab4bb4b2baa0252.",
+      "exitCode": 1,
+      "summary": "Reactor failure was subsequently isolated to the known Story BDD RED."
+    },
+    {
+      "sequence": 186,
+      "timestamp": "2026-07-13T14:22:06.910Z",
+      "eventType": "verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "inspect reactor and acceptance report failures"
+      },
+      "result": "REQ-GOV-014: one undefined scenario, seven undefined steps; domain tests 7/7 passed.",
+      "exitCode": 0,
+      "summary": "No domain regression; known Story BDD RED only."
+    },
+    {
+      "sequence": 198,
+      "timestamp": "2026-07-13T14:22:35.193Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "post-edit SHA-256 for two authorized files"
+      },
+      "result": "Production 39119a13cc79cc13ce1dc485f4e35e0d16b1011ac90728d45d74c765625844c1; spec a81ae8f30409b91cd09eaa3cc6da1f33046ead594b9f82a692dccb175ee4f883.",
+      "exitCode": 0,
+      "summary": "Final file hashes captured."
+    },
+    {
+      "sequence": 222,
+      "timestamp": "2026-07-13T14:22:59.080Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "temporary-index git write-tree for allowed paths"
+      },
+      "result": "d39f1848a9f9af6ed3e33a74dbe077d9f8fd230c",
+      "exitCode": 0,
+      "summary": "Synthetic candidate tree calculated without changing the real index."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0007-compiled-policy-composition/bounded-behavior.patch",
+      "sha256": "113091197cb43c6fc1fb806d5f99a772f7c6716ef57f7896b319d6a67afd862a",
+      "byteSize": 3540,
+      "description": "Exact sealed two-file composition delta."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "sealed pre-baseline JavaSpec launcher fingerprint",
+        "exitCode": 0,
+        "summary": "Exact selected JAR path, version, and SHA-256 captured."
+      },
+      {
+        "command": "sealed baseline, exact edits, focused RED, and final JavaSpec GREEN sequence",
+        "exitCode": 0,
+        "summary": "Baseline 4/4; focused 1/1; CompiledPolicy 5/5; domain 7/7; zero pending."
+      },
+      {
+        "command": "./mvnw -pl repository-governance-domain verify",
+        "exitCode": 0,
+        "summary": "Sealed module verification passed 7/7; dataset-writer repeated module verification successfully."
+      },
+      {
+        "command": "./mvnw verify",
+        "exitCode": 1,
+        "summary": "All preceding modules passed; acceptance-tests failed only on the known REQ-GOV-014 undefined Story BDD scenario."
+      },
+      {
+        "command": "independent seal/hash-chain/schema/scope validation and focused replay",
+        "exitCode": 0,
+        "summary": "247-event chain, source hashes, continuation boundary, exact two-edit scope, focused replay, and V2 schema passed."
+      }
+    ],
+    "outcome": "PARTIAL",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0007-compiled-policy-composition/trace-validation.json",
+        "sha256": "005d78b407a8d6d10a55dbb8ea4044f2a0526faf9e42057ca1a0487b2ff65bd1",
+        "mediaType": "application/json",
+        "byteSize": 3163,
+        "description": "Independent trace and policy validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0007-compiled-policy-composition/bounded-behavior.patch",
+        "sha256": "113091197cb43c6fc1fb806d5f99a772f7c6716ef57f7896b319d6a67afd862a",
+        "mediaType": "text/x-patch",
+        "byteSize": 3540,
+        "description": "Exact two-file composition delta reconstructed from sealed edit calls and verified pre/post hashes."
+      },
+      {
+        "path": "docs/dataset/artifacts/0007-compiled-policy-composition/evidence-summary.md",
+        "sha256": "a794664c496a36e2e584d11487ccd7ed4d5b87a4f284c545b0124720ef5808e2",
+        "mediaType": "text/markdown",
+        "byteSize": 1535,
+        "description": "Concise evidence summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0007-compiled-policy-composition/resume-capsule.md",
+        "sha256": "36dd2f5b896c627a25101ff46d8e5a3d1883f317f6100de38577eb2248b6e5f0",
+        "mediaType": "text/markdown",
+        "byteSize": 1674,
+        "description": "Compact safe-resume state."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "CompiledPolicy now exposes a generic public composition boundary that retains all supported declarations in one immutable snapshot and semantic hash."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": null,
+    "peakContextTokens": 93321,
+    "totalInputTokens": 123421,
+    "cachedInputTokens": 1813504,
+    "outputTokens": 10184,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 35
+  },
+  "curation": {
+    "status": "CURATED_SFT_CANDIDATE",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "Final CURATED_SFT requires separate read-only dataset-curator approval of exact candidate/source hashes.",
+      "REQ-GOV-014 remains partial: Story/application authorization, binding/live refs, ancestry, merge/JGit/CAS, audit, YAML/persistence, and conformance work are excluded.",
+      "The trace began from the dirty output of parent episode 0006; the seal status therefore listed no changedFiles. Exact sealed edit calls plus pre/post hashes independently bound the two-file composition delta.",
+      "The full reactor failed only on the already-established REQ-GOV-014 undefined Story BDD scenario; JavaSpec focused/domain and module verification passed.",
+      "The unprofiled full-domain JavaSpec attempt selected Java 8 and was corrected with --profile java21; the incident remains immutable raw but is omitted from the lean candidate.",
+      "Dataset-writer replay initially followed the current unpinned launcher configuration, which targeted a later unavailable artifact; replay passed after pinning the sealed JAR.",
+      "No RL sidecar or reward was emitted."
+    ],
+    "sftEligibility": {
+      "status": "CANDIDATE",
+      "reason": "One mechanically valid RAW_EVENT_STREAM JavaSpec behavior with complete provenance, private-access RED, two exact one-block edits, GREEN, privacy-safe lean messages, and grouped lineage; independent curation remains required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No independent evaluation-case approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0007-compiled-policy-composition/events.jsonl",
+      "sha256": "6fd9a99483567b1fc4ae3954548da298e5d6a4889f7c29c895d399659fcf56fb",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 1439347,
+      "description": "Immutable sealed raw observable event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0007-compiled-policy-composition/metadata.json",
+      "sha256": "fcff532a29492117537867bb7c7d9c9a0801f02d30c54adf05a596ae4fcff2d6",
+      "mediaType": "application/json",
+      "byteSize": 2810,
+      "description": "Trajectory metadata."
+    },
+    {
+      "path": "docs/dataset/artifacts/0007-compiled-policy-composition/seal.json",
+      "sha256": "f0fcd8f6e763fe1d44b87e44a478916fe8be619a0c6ffe84c33d14c1a8772f6f",
+      "mediaType": "application/json",
+      "byteSize": 3995,
+      "description": "Trajectory seal manifest."
+    },
+    {
+      "path": "docs/dataset/artifacts/0007-compiled-policy-composition/sealed-worktree.patch",
+      "sha256": "0f9f2bfb35071c7bb59747e3b4b3d409977d472b688298cf7eb90411c6f847b0",
+      "mediaType": "text/x-patch",
+      "byteSize": 55725,
+      "description": "Exact seal-owned worktree patch; includes the dirty parent episode and is not the bounded behavior patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0007-compiled-policy-composition/bounded-behavior.patch",
+      "sha256": "113091197cb43c6fc1fb806d5f99a772f7c6716ef57f7896b319d6a67afd862a",
+      "mediaType": "text/x-patch",
+      "byteSize": 3540,
+      "description": "Exact two-file composition delta reconstructed from sealed edit calls and verified pre/post hashes."
+    },
+    {
+      "path": "docs/dataset/artifacts/0007-compiled-policy-composition/trace-validation.json",
+      "sha256": "005d78b407a8d6d10a55dbb8ea4044f2a0526faf9e42057ca1a0487b2ff65bd1",
+      "mediaType": "application/json",
+      "byteSize": 3163,
+      "description": "Independent trace and policy validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0007-compiled-policy-composition/evidence-summary.md",
+      "sha256": "a794664c496a36e2e584d11487ccd7ed4d5b87a4f284c545b0124720ef5808e2",
+      "mediaType": "text/markdown",
+      "byteSize": 1535,
+      "description": "Concise evidence summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0007-compiled-policy-composition/resume-capsule.md",
+      "sha256": "36dd2f5b896c627a25101ff46d8e5a3d1883f317f6100de38577eb2248b6e5f0",
+      "mediaType": "text/markdown",
+      "byteSize": 1674,
+      "description": "Compact safe-resume state."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "c06e3407e4e2f429c32afacf9b80b061c421f1b5",
+    "currentTree": "d39f1848a9f9af6ed3e33a74dbe077d9f8fd230c",
+    "requirementIds": [
+      "REQ-GOV-014"
+    ],
+    "scenarioIds": [
+      "Complete a feature through the declared development transition"
+    ],
+    "currentBehavior": "A public generic CompiledPolicy constructor composes rules, optional bootstrap, optional pull-request merge, and lifecycle declarations into one immutable snapshot and semantic hash.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+        "sha256": "39119a13cc79cc13ce1dc485f4e35e0d16b1011ac90728d45d74c765625844c1",
+        "byteSize": 35598
+      },
+      {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "sha256": "a81ae8f30409b91cd09eaa3cc6da1f33046ead594b9f82a692dccb175ee4f883",
+        "byteSize": 26385
+      }
+    ],
+    "lastVerifiedResult": "Focused JavaSpec 1/1, CompiledPolicy 5/5, domain 7/7, module 7/7, zero pending; dataset-writer replayed focused and module successfully.",
+    "lastFailureOrStop": "Full reactor failed only on the known REQ-GOV-014 Story BDD RED: one undefined scenario and seven undefined steps.",
+    "unresolvedWork": [
+      "Independent dataset-curator approval.",
+      "All broader REQ-GOV-014 Story, application, adapter, Git, persistence, audit, and conformance work."
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "docs/dataset/**"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-8c72c1c; jarSha256=d140cbc975082ad3ea165174e1f4d5f7e54d6456f82b7bc7b86db1b98fc5e9c5",
+    "nextPermittedAction": "Parent delegates read-only dataset-curator review of the exact candidate; product continuation returns to the workflow owner."
+  }
+}

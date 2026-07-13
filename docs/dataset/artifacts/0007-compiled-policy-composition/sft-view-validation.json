@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "episodeId": "0007-compiled-policy-composition",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0007-compiled-policy-composition.messages.json",
+    "sha256": "b566d6749b056d9a2bf978692c73e402855210de71e44f67bffd986f1bad233c",
+    "byteSize": 31643,
+    "messageCount": 27,
+    "toolCallResultPairCount": 12
+  },
+  "immutableSources": {
+    "rawEpisodeSha256": "fec9d1bc6a67245b677b06aab93e20aca42391024593f20f33e3fa596b899a3e",
+    "eventsSha256": "6fd9a99483567b1fc4ae3954548da298e5d6a4889f7c29c895d399659fcf56fb",
+    "eventCount": 247,
+    "finalEventHash": "14e91dc62ca0c2b7e0befbbe2a7ae678354560721a23228bc8d869be8ad77732"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:REQ-GOV-026+REQ-GOV-008+REQ-GOV-013+REQ-GOV-014:compiled-policy-domain-lineage",
+    "repository": "magrathea-git",
+    "requirementIds": [
+      "REQ-GOV-026",
+      "REQ-GOV-008",
+      "REQ-GOV-013",
+      "REQ-GOV-014"
+    ],
+    "subjects": [
+      "works.magrathea.git.repository.governance.domain.SemanticPolicyHash",
+      "works.magrathea.git.repository.governance.domain.CompiledPolicy"
+    ],
+    "commitAncestryRoot": "5a7bf017d897da1fdf090918089db3a26f35bca2",
+    "episodeMembers": [
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition"
+    ],
+    "reason": "Episode 0007 directly continues episode 0006 on the same CompiledPolicy subject, SemanticPolicyHash dependency, requirement family, dirty parent state, and commit ancestry."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Raw episode validates against the installed workflow-owned V2 schema."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 247 links/hashes and events/metadata/patch hashes were recomputed."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 12 retained tool results follow matching real structured calls with exact IDs/names."
+    },
+    {
+      "name": "chronology",
+      "status": "PASS",
+      "evidence": "Fingerprint, baseline, exact spec edit, private-access RED, exact production edit, focused/domain GREEN, module, known reactor Story RED, hashes, and tree ascend chronologically."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "Existing subject/spec directly continue episode 0006; no invented describe or generation."
+    },
+    {
+      "name": "exactEdits",
+      "status": "PASS",
+      "evidence": "Complete real arguments for the one-block specification edit and one-block production edit are retained."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Baseline 4/4 precedes spec edit; private-access RED precedes production edit; focused 1/1 and domain 7/7 follow."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one new JavaSpec example expresses one coherent all-declarations composition boundary."
+    },
+    {
+      "name": "reactorInterpretation",
+      "status": "PASS",
+      "evidence": "Reactor exit 1 is retained and bounded evidence proves it is solely the known undefined REQ-GOV-014 Story scenario; no false full-reactor GREEN is claimed."
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "evidence": "REQ-GOV-014 is explicitly partial and gherkinScenarioCompletion=false."
+    },
+    {
+      "name": "privacyAndSecrets",
+      "status": "PASS",
+      "evidence": "No private root, hostname, credential, reward, or RL state remains in candidate messages."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Grouped with episodes 0002-0006 by subject, dependency, continuation, dirty parent boundary, and ancestry."
+    },
+    {
+      "name": "sftOutputMinimization",
+      "status": "PASS",
+      "evidence": "Broad inspection, giant parent-inclusive diffs, duplicate GREEN, corrected profile attempt, report rereads, unrelated reactor matches, and wiki writes are omitted."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack contract validator passed."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "note": "Mechanical gates and lean-output checks pass. Final CURATED_SFT requires separate curator approval of candidate SHA-256 b566d6749b056d9a2bf978692c73e402855210de71e44f67bffd986f1bad233c."
+}

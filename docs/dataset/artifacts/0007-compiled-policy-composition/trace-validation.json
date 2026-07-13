@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "9bc0fa56-b3b8-4c8f-94fb-588b5d394f70",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 247,
+    "eventsSha256": "6fd9a99483567b1fc4ae3954548da298e5d6a4889f7c29c895d399659fcf56fb",
+    "finalEventHash": "14e91dc62ca0c2b7e0befbbe2a7ae678354560721a23228bc8d869be8ad77732",
+    "metadataSha256": "fcff532a29492117537867bb7c7d9c9a0801f02d30c54adf05a596ae4fcff2d6",
+    "patchSha256": "0f9f2bfb35071c7bb59747e3b4b3d409977d472b688298cf7eb90411c6f847b0"
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 247 sequences, zero-rooted links, canonical hashes, terminal hash, and source SHA-256 values were independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "agent=spec-driven; prompt=bdd-java-spec-driven-v9; RAW_EVENT_STREAM; tool registry SHA-256 58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequences 30/33 contain the exact selected JAR path, version 1.0.0-RC4-dev-8c72c1c, and SHA-256 d140cbc975082ad3ea165174e1f4d5f7e54d6456f82b7bc7b86db1b98fc5e9c5."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "CompiledPolicy and CompiledPolicySpec existed in the dirty parent-episode state; their exact pre-edit hashes equal episode 0006 outputs. Describe/generation were correctly not repeated."
+    },
+    {
+      "name": "redGreenAndExactEdits",
+      "status": "PASS",
+      "evidence": "Baseline 4/4; exact one-block spec edit; private-access compilation RED; exact one-block production visibility edit; focused 1/1, CompiledPolicy 5/5, and domain 7/7 with zero pending."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "The seal status stayed textually dirty and therefore listed no changedFiles; independent reverse-application of the two sealed edit calls reproduced both pre-edit hashes and the 3,540-byte bounded two-file patch. Post hashes and synthetic tree d39f1848a9f9af6ed3e33a74dbe077d9f8fd230c match."
+    },
+    {
+      "name": "knownStoryRed",
+      "status": "PASS",
+      "evidence": "Module verification passed 7/7. Reactor exit 1 was isolated to the pre-existing REQ-GOV-014 undefined Cucumber scenario after all preceding modules passed; JavaSpec remains the behavior RED/GREEN source."
+    },
+    {
+      "name": "independentVerification",
+      "status": "PASS",
+      "evidence": "Dataset-writer replayed focused JavaSpec 1/1 with JAVASPEC_JAR pinned to the sealed binary and repeated module Maven verification successfully."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "Private roots remain only in immutable raw evidence. Derived candidate redacts them and emits no reward or RL state."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack contract validator passed directly."
+    }
+  ]
+}

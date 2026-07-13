@@ -1,0 +1,57 @@
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+@@ -107,7 +107,7 @@
+                 lifecycleTransitionDeclarations);
+     }
+ 
+-    private CompiledPolicy(
++    public CompiledPolicy(
+             List<Rule> rules,
+             Optional<BootstrapDeclaration> bootstrapDeclaration,
+             Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+@@ -386,6 +386,41 @@
+                         "GOV-LIFECYCLE-008", "The lifecycle merge strategy is not declared."));
+     }
+ 
++    public void it_composes_all_policy_declarations_in_one_semantic_snapshot() {
++        Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
++        BootstrapDeclaration bootstrap = new BootstrapDeclaration(
++                BootstrapOperation.INITIALIZE,
++                List.of("refs/heads/main", "refs/heads/develop"),
++                AtomicityRequirement.REQUIRED);
++        PullRequestMergeDeclaration merge = new PullRequestMergeDeclaration(
++                List.of("refs/heads/main"),
++                List.of(MergeStrategy.MERGE_COMMIT),
++                1,
++                List.of("build"));
++        LifecycleTransitionDeclaration finishFeature = new LifecycleTransitionDeclaration(
++                new LifecycleOperation("finish-feature"),
++                new LifecycleSourceClass("feature", "refs/heads/feature/"),
++                "refs/heads/develop",
++                "refs/heads/develop",
++                MergeStrategy.MERGE_COMMIT,
++                1,
++                List.of("build"),
++                SourceDisposition.KEEP);
++
++        CompiledPolicy composed = new CompiledPolicy(
++                List.of(denyDevelop),
++                Optional.of(bootstrap),
++                Optional.of(merge),
++                List.of(finishFeature));
++
++        shouldEqual(composed.snapshot().canonicalRules(), List.of(denyDevelop));
++        shouldEqual(composed.snapshot().bootstrapDeclaration(), Optional.of(bootstrap));
++        shouldEqual(composed.snapshot().pullRequestMergeDeclaration(), Optional.of(merge));
++        shouldEqual(composed.snapshot().lifecycleTransitionDeclarations(), List.of(finishFeature));
++        shouldEqual(composed.snapshot().semanticHash()
++                .equals(new CompiledPolicy(List.of(denyDevelop), bootstrap, merge).snapshot().semanticHash()), false);
++    }
++
+     private LifecycleAuthorization deniedLifecycle(String code, String message) {
+         return new LifecycleAuthorization(
+                 Decision.DENY, List.of(new Diagnostic(code, message)), new LifecycleEffectPlan(List.of()));

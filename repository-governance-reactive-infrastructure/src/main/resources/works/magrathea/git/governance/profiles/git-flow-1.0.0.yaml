@@ -1,5 +1,5 @@
-# Git Flow profile with public typed, coupled initialization and exact branch rules.
-# Broader Git Flow lifecycle enforcement remains outside this bounded profile slice.
+# Git Flow profile with typed coupled initialization and one declared feature completion transition.
+# Release and hotfix lifecycle enforcement remains outside this bounded profile slice.
 apiVersion: magrathea.repository-governance.policy/v1
 kind: RepositoryPolicy
 metadata:
@@ -13,6 +13,19 @@ policy:
       - refs/heads/main
       - refs/heads/develop
     atomicity: required
+  lifecycleTransitions:
+    - operation: finish-feature
+      sourceClass:
+        name: feature
+        refPrefix: refs/heads/feature/
+      permittedOriginRef: refs/heads/develop
+      targetRef: refs/heads/develop
+      mergeStrategy: merge_commit
+      minimumApprovals: 2
+      requiredChecks:
+        - build
+        - security
+      sourceDisposition: keep
   rules:
     - effect: allow
       matcher:
