@@ -5,13 +5,13 @@ Evidence date: 2026-07-13
 
 ## Verification
 
-Command:
+Clean aggregate command:
 
 ```text
 ./mvnw clean verify -Pcoverage -Dstyle.color=never
 ```
 
-Result: all 27 reactor projects succeeded in 11.359 s. Maven reported 820 tests across the tested modules with no failures or errors. The acceptance runners passed 25 scenarios and 170 steps, including the REQ-GOV-014 scenario with 9/9 steps. JavaSpec passed `NamespacePathSpec` 1/1 and the repository-governance specifications 7/7, including `CompiledPolicySpec` 5/5.
+Result: all 27 reactor projects succeeded in 11.476 s. The acceptance runners passed 26 scenarios and 177 steps, including the REQ-GOV-005 scenario with 7/7 hook-and-step executions. Acceptance Surefire reported 990 test cases, 964 skipped by runner filtering, with no failures or errors. JavaSpec passed `NamespacePathSpec` 1/1 and the repository-governance specifications 7/7 (`CompiledPolicySpec` 5/5, `ProfileSelectionSpec` 1/1, and `SemanticPolicyHashSpec` 1/1).
 
 JaCoCo 0.8.13 loaded execution data from:
 
@@ -19,7 +19,7 @@ JaCoCo 0.8.13 loaded execution data from:
 - `repository-governance-domain/target/jacoco.exec` (JavaSpec)
 - `acceptance-tests/target/jacoco.exec` (Cucumber)
 
-Reports:
+Aggregate reports:
 
 - HTML: `coverage-report/target/site/jacoco-aggregate/index.html`
 - XML: `coverage-report/target/site/jacoco-aggregate/jacoco.xml`
@@ -29,19 +29,19 @@ The XML and CSV counters agree. The HTML report is generated from the same aggre
 
 ## Aggregate result and delta
 
-The comparison baseline is the immediately preceding clean REQ-GOV-013 aggregate run recorded in this report on 2026-07-13.
+The comparison baseline is the immediately preceding clean REQ-GOV-014 aggregate recorded in this report on 2026-07-13.
 
-| Counter | Covered | Total | Coverage | REQ-GOV-013 baseline | Delta |
+| Counter | Covered | Total | Coverage | REQ-GOV-014 baseline | Delta |
 |---|---:|---:|---:|---:|---:|
-| Instructions | 14,711 | 16,254 | 90.5% | 89.7% (10,955/12,218) | +0.8 pp |
-| Branches | 651 | 1,049 | 62.1% | 62.7% (505/805) | -0.7 pp |
-| Lines | 2,923 | 3,248 | 90.0% | 89.0% (2,187/2,458) | +1.0 pp |
-| Methods | 603 | 623 | 96.8% | 96.4% (480/498) | +0.4 pp |
-| Classes | 118 | 123 | 95.9% | 95.1% (97/102) | +0.8 pp |
+| Instructions | 16,202 | 17,976 | 90.1% | 90.5% (14,711/16,254) | -0.4 pp |
+| Branches | 701 | 1,145 | 61.2% | 62.1% (651/1,049) | -0.8 pp |
+| Lines | 3,245 | 3,616 | 89.7% | 90.0% (2,923/3,248) | -0.3 pp |
+| Methods | 673 | 701 | 96.0% | 96.8% (603/623) | -0.8 pp |
+| Classes | 128 | 133 | 96.2% | 95.9% (118/123) | +0.3 pp |
 
-REQ-GOV-014 lifecycle finish plus the CompiledPolicy lifecycle/composition additions add 790 executable lines, of which 736 are covered; 4,036 instructions, of which 3,756 are covered; 244 branches, of which 146 are covered; 125 methods, of which 123 are covered; and 21 classes, all of which are exercised.
+REQ-GOV-005 customization adds 368 executable lines, of which 322 are covered; 1,722 instructions, of which 1,491 are covered; 96 branches, of which 50 are covered; 78 methods, of which 70 are covered; and 10 classes, all of which are exercised. The added-code coverage is 87.5% lines and 52.1% branches.
 
-There is **no new severe regression against the immediately preceding REQ-GOV-013 aggregate**: the largest decline is 0.7 percentage points in branches. However, the older REQ-GOV-010/011 branch baseline was 67.1%; the current 62.1% is a displayed 5.0-point decline, so the existing **severe long-baseline branch regression is flagged again**. The new lifecycle code substantially increases defensive branching while the single acceptance story exercises the successful finish path. Per user policy, this report does not add a broad test fix, coverage gate, or behavior change.
+There is **no severe regression against the immediately preceding aggregate**: the largest decline is 0.8 percentage points. The older REQ-GOV-010/011 branch baseline was 67.1%; the current 61.2% is a 5.9-point decline, so the existing **severe long-baseline branch regression is flagged again**. The successful customization story adds replay, collision, authorization, consistency, and transactional defensive branches that are not all exercised. Per user policy, no broad test fix, coverage gate, or behavior change was added.
 
 ## Module result
 
@@ -52,9 +52,9 @@ There is **no new severe regression against the immediately preceding REQ-GOV-01
 | `namespace-catalog-reactive-application` | 89/93 (95.7%) | 7/12 (58.3%) | 11/11 |
 | `namespace-catalog-reactive-infrastructure` | 75/81 (92.6%) | 5/12 (41.7%) | 1/1 |
 | `repository-governance-domain` | 435/456 (95.4%) | 101/120 (84.2%) | 32/32 |
-| `repository-governance-reactive-repository-application` | 151/165 (91.5%) | 17/42 (40.5%) | 16/17 |
-| `repository-governance-reactive-application` | 546/609 (89.7%) | 132/234 (56.4%) | 29/30 |
-| `repository-governance-reactive-infrastructure` | 1,193/1,364 (87.5%) | 327/517 (63.2%) | 12/12 |
+| `repository-governance-reactive-repository-application` | 183/199 (92.0%) | 21/48 (43.8%) | 20/21 |
+| `repository-governance-reactive-application` | 682/763 (89.4%) | 155/276 (56.2%) | 34/35 |
+| `repository-governance-reactive-infrastructure` | 1,347/1,544 (87.2%) | 350/565 (61.9%) | 13/13 |
 | `code-review-reactive-repository-application` | 61/67 (91.0%) | 6/12 (50.0%) | 6/6 |
 | `code-review-reactive-application` | 93/107 (86.9%) | 23/46 (50.0%) | 5/5 |
 | `code-review-reactive-infrastructure` | 270/291 (92.8%) | 33/54 (61.1%) | 2/2 |
@@ -62,73 +62,59 @@ There is **no new severe regression against the immediately preceding REQ-GOV-01
 
 Modules containing only `package-info` or interfaces have no executable JaCoCo counters and remain present in the aggregate report.
 
-## REQ-GOV-014 focused coverage
+## REQ-GOV-005 focused coverage
 
-The requested lifecycle adapter/store paths are named `LocalBareFeatureFinishAdapter` and `SqliteFeatureFinishStore` in the implementation.
+Focused command:
 
-| Production class or path | Instructions | Lines | Branches | Methods |
+```text
+./mvnw -pl acceptance-tests -am test -Pcoverage \
+  -Dtest=ReqGov005AcceptanceTest \
+  -Dsurefire.failIfNoSpecifiedTests=false \
+  -Djacoco.destFile='${project.build.directory}/jacoco-req-gov-005.exec' \
+  -Dstyle.color=never
+```
+
+The command passed in 3.784 s and generated `acceptance-tests/target/jacoco-req-gov-005.exec`. That isolated execution data was reported against the owning repository-governance application, repository-application, infrastructure, and domain class directories with the fully qualified JaCoCo 0.8.13 `report` goal. This preserves the clean reactor aggregate while directly proving cross-module execution from the acceptance module.
+
+| Production class | Instructions | Lines | Branches | Methods |
 |---|---:|---:|---:|---:|
-| `CompiledPolicy.authorizeLifecycleTransition` | 139/139 (100.0%) | 51/51 (100.0%) | 16/16 (100.0%) | 1/1 (100.0%) |
-| Lifecycle authorization/effect records | 124/134 (92.5%) | 21/23 (91.3%) | 6/8 (75.0%) | 5/5 (100.0%) |
-| `CompiledPolicy` domain family | 2,145/2,234 (96.0%) | 417/436 (95.6%) | 101/120 (84.2%) | 87/88 (98.9%) |
-| `FinishFeatureUseCase` family | 575/647 (88.9%) | 97/111 (87.4%) | 33/66 (50.0%) | 20/21 (95.2%) |
-| `LocalBareFeatureFinishAdapter` | 533/583 (91.4%) | 105/115 (91.3%) | 20/34 (58.8%) | 25/25 (100.0%) |
-| `SqliteFeatureFinishStore` | 824/869 (94.8%) | 188/200 (94.0%) | 19/32 (59.4%) | 31/31 (100.0%) |
-| `CompiledPolicyPersistenceFields` | 674/722 (93.4%) | 115/127 (90.6%) | 43/62 (69.4%) | 10/10 (100.0%) |
-| `StrictPolicyYamlValidator` | 1,404/1,528 (91.9%) | 284/336 (84.5%) | 182/261 (69.7%) | 28/28 (100.0%) |
+| `StartProfileCustomizationUseCase` | 229/251 (91.2%) | 49/54 (90.7%) | 6/12 (50.0%) | 12/12 (100.0%) |
+| `PublishProfileCustomizationUseCase` | 335/430 (77.9%) | 68/81 (84.0%) | 17/30 (56.7%) | 21/27 (77.8%) |
+| `SqliteProfileCustomizationStore` | 566/660 (85.8%) | 135/159 (84.9%) | 18/40 (45.0%) | 25/27 (92.6%) |
+| `PublishProfileVersionUseCase` | 86/103 (83.5%) | 16/19 (84.2%) | 3/6 (50.0%) | 4/4 (100.0%) |
+| `StrictPolicyYamlValidator` | 1,013/1,528 (66.3%) | 207/336 (61.6%) | 119/261 (45.6%) | 23/28 (82.1%) |
 
-The `CompiledPolicy` domain family expanded from 262 to 436 executable lines. Of the 174 added lines, 166 are covered. Branch coverage rises from 82.4% to 84.2%, while line coverage changes from 95.8% to 95.6%. The family adds 46 branches, 40 covered, and 31 methods, 30 covered.
+The start path covers current SQLite authorization, exact current Governance Git binding resolution, immutable source and introducing-revision lookup, deterministic draft identity, and durable non-enforcing draft insertion. Its five uncovered lines are authorization denial, binding/source mismatch, and the unavailable-SHA-256 defensive fallback.
 
-### Lifecycle authorization and composition
+The publication path covers author reauthorization, explicit new family/version, unused-version lookup, durable publication intent, strict YAML validation and compilation, immutable Governance Git publication, SQLite completion, exact replay, and unchanged active binding. Uncovered alternatives include unauthorized or mismatched authors/requests, target collision, prepared-intent recovery, malformed completed state, and consistency failures.
 
-`authorizeLifecycleTransition` and its `deniedLifecycle` helper are fully covered. Collectively, JavaSpec and the Cucumber story execute fail-closed decisions for missing declarations/facts and mismatched operation, source class/ref, origin, target, strategy, approvals, and checks, plus the allowed exact-ID lifecycle effect. The authorization method, all seven matching lambdas, and the typed allowed effect are covered.
+The SQLite store covers schema initialization, authorization grant/read, replay-safe start, draft reload, publication preparation, published-state transition, exact replay reads, SQLite reopening, and bounded scheduling. Remaining misses are collision, rollback, concurrent-change, invalid-author, and malformed publication alternatives.
 
-The public four-argument CompiledPolicy composition constructor is 53/53 instructions and 17/17 lines covered. The JavaSpec composition example exercises canonical rules, optional bootstrap, optional pull-request merge, and lifecycle declarations in one semantic snapshot/hash. Remaining domain-family misses are defensive record null/invariant checks and one snapshot convenience method, not the lifecycle authorization algorithm.
+### Governance Git source lookup and publication
 
-The lifecycle authorization/effect record grouping comprises `LifecycleAuthorization`, `LifecycleEffectPlan`, and `LifecycleTransitionEffect`. Its two uncovered lines and two missed branch outcomes are defensive invalid-record checks; every method is exercised.
+These method counters come only from the isolated REQ-GOV-005 execution:
 
-### Finish-feature orchestration
-
-The successful REQ-GOV-014 scenario covers current binding and immutable-profile resolution, persisted-policy decoding/hash verification, feature state and principal authorization reads, domain lifecycle authorization, exact effect matching, hosted-Git execution, result topology validation, post-integration same-profile confirmation, completion/audit delegation, and receipt construction.
-
-Fourteen use-case-family lines remain uncovered. They are fail-closed alternatives for unavailable binding/profile/state, unauthorized or non-active state, stale accepted facts, denied/mismatched lifecycle effects, malformed hosted-Git results, changed post-integration profile identity, inconsistent immutable profile metadata/hash, and the diagnostic-code reduction lambda. The successful orchestration path is coverage-evidenced; these denial/error paths are not.
-
-### Local bare lifecycle adapter
-
-All 25 adapter methods are exercised. Coverage includes bounded-scheduler execution, real bare-repository setup/opening, commit creation, origin/source/target ancestry checks, deterministic two-parent merge creation, expected-old-ID target compare-and-set, post-update ref verification, KEEP source disposition, and acceptance-visible ref/parent/ancestry helpers.
-
-Ten lines remain uncovered in unsupported strategy/disposition, changed refs, invalid origin or result topology, post-CAS mismatch, invalid parent object, failed ref update, and missing-ref failures. These are defensive paths; the successful merge-commit/CAS path is evidenced.
-
-### SQLite lifecycle store
-
-All 31 methods are exercised. Coverage includes schema initialization, durable active-feature/origin facts, approvals/checks/permission writes, current state and authorization reads, transactional FINISHED transition, accepted-mutation audit/check/parent inserts, deterministic audit reload, SQLite reopening, and bounded scheduling.
-
-Twelve lines remain uncovered around absent-state lookup, transaction rollback/rethrow, changed-before-completion rejection, failed audit insertion, missing generated audit ID, and alternate permission outcomes. The successful durable transaction and readback are evidenced; defensive database failures are not.
-
-## YAML and persistence integration
-
-| Lifecycle integration path | Instructions | Lines | Branches | Methods |
+| `LocalBareGovernanceGitStore` path | Instructions | Lines | Branches | Methods |
 |---|---:|---:|---:|---:|
-| `StrictPolicyYamlValidator.inspectLifecycleTransitions` | 97/103 (94.2%) | 15/18 (83.3%) | 14/26 (53.8%) | 1/1 |
-| `StrictPolicyYamlValidator.normalizeLifecycleTransitions` | 103/118 (87.3%) | 20/23 (87.0%) | 8/12 (66.7%) | 1/1 |
-| `CompiledPolicyPersistenceFields` lifecycle encoder slice | 121/121 (100.0%) | 18/18 (100.0%) | 4/4 (100.0%) | within `encode` |
-| `CompiledPolicyPersistenceFields.decodeLifecycleTransitions` | 118/130 (90.8%) | 21/24 (87.5%) | 9/16 (56.3%) | 1/1 |
+| `resolveCustomizationSource` plus worker lambda | 28/28 (100.0%) | 5/5 (100.0%) | n/a | 2/2 |
+| `loadProfile` | 49/49 (100.0%) | 11/11 (100.0%) | n/a | 1/1 |
+| `findIntroducingRevision` | 45/55 (81.8%) | 13/15 (86.7%) | 5/8 (62.5%) | 1/1 |
+| `publish` entry, worker lambda, and `publishSynchronously` | 63/68 (92.6%) | 12/13 (92.3%) | 2/4 (50.0%) | 3/3 |
+| shared Git `commit` | 102/109 (93.6%) | 24/25 (96.0%) | 9/10 (90.0%) | 1/1 |
 
-The bundled Git Flow YAML passes the strict shared schema and normalization path. Its typed `finish-feature` declaration is included in canonical semantic hashing, fully encoded into normalized persistence fields, decoded by the use case, and checked against the immutable profile manifest. The successful YAML-to-domain-to-persistence round trip is covered.
-
-The remaining focused misses are malformed lifecycle sequence/mapping/scalar alternatives, incomplete persisted lifecycle fields, and unsupported persisted strategy/number/disposition values. They are defensive rejection paths and are not claimed by the successful REQ-GOV-014 scenario.
+The focused story reads the exact source YAML and manifest, walks Git history to the introducing commit, publishes a new source/manifest pair, and updates the governance ref by expected-old-object-ID compare-and-set. Misses are the absent-history, duplicate immutable version, and failed compare-and-set alternatives; successful lookup and publication are evidenced.
 
 ## Test-tool correlation
 
-- **Cucumber:** the acceptance Surefire JVM received the JaCoCo `argLine`; 25 scenarios and 170 steps passed across fourteen requirement runners. REQ-GOV-014 contributed 1 scenario and 9 steps. `acceptance-tests/target/jacoco.exec` was generated and loaded by `report-aggregate`.
-- **JavaSpec:** `NamespacePathSpec` passed 1/1; `CompiledPolicySpec` passed 5/5; `ProfileSelectionSpec` and `SemanticPolicyHashSpec` each passed 1/1. Both domain execution files were generated and loaded, preserving pure-domain coverage alongside acceptance execution data.
-- No separate server or CLI JVM is launched by either current test path. JGit and SQLite run in the instrumented acceptance JVM, so no missing forked-process agent path was observed.
+- **Cucumber:** the acceptance Surefire JVM received the JaCoCo `argLine`; all 26 scenarios and 177 steps passed. REQ-GOV-005 contributed 1 scenario and 7 hook-and-step executions. Both aggregate and isolated execution files were observed.
+- **JavaSpec:** `NamespacePathSpec` passed 1/1; `CompiledPolicySpec` passed 5/5; `ProfileSelectionSpec` and `SemanticPolicyHashSpec` each passed 1/1. Both domain execution files were loaded by `report-aggregate`, preserving pure-domain coverage alongside Cucumber evidence.
+- No separate server or CLI JVM is launched by either current test path. JGit and SQLite run in the instrumented acceptance JVM, so no missing forked-process coverage path was observed.
 
-Cross-module attribution is working: tests owned by `acceptance-tests` execute production classes from repository-governance domain, application, repository-application, and infrastructure modules, and `report-aggregate` attributes their counters to the owning modules.
+Cross-module attribution is working: tests owned by `acceptance-tests` execute and report production classes from repository-governance domain, application, repository-application, and infrastructure modules.
 
 ## Coverage configuration assessment
 
-No coverage configuration issue was found. The aggregate already declares all repository-governance production modules, contains every requested focused class, and loads all three expected execution-data files. No easy Maven correction was necessary. No POM, broad coverage fix, coverage gate, or behavior file was changed for this refresh.
+No coverage configuration defect was found. The aggregate declares all repository-governance production modules, includes every requested focused class, and loads all three expected aggregate execution-data files. The focused execution also reports the acceptance data against each owning module. No easy Maven correction was necessary; no coverage POM, broad coverage fix, coverage gate, or behavior file was changed for this refresh.
 
 ## Current gaps
 
@@ -140,4 +126,4 @@ Completely untested executable production classes remain:
 - `ExecutionCapacityProperties`: 0/1 lines, 0/1 methods
 - `MagratheaGitApplication`: 0/3 lines, 0/2 methods
 
-Broader misses remain alternate validation, authorization denial/error, malformed persisted-field, compatibility, rollback, and adapter-failure paths. Any behavior-level additions should be routed to readable Cucumber scenarios or focused pure-domain JavaSpec examples according to repository policy, not direct hand-written JUnit tests.
+Broader misses remain alternate validation, authorization denial/error, malformed persisted-state, replay collision, rollback, concurrency, compatibility, and adapter-failure paths. They are recorded without adding broad fixes or gates.

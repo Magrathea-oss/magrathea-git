@@ -32,10 +32,12 @@ import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.governance.repository.application.CreateInitialRepositoryProfileBindingPort;
 import works.magrathea.git.governance.repository.application.GovernanceAuthoritySnapshot;
 import works.magrathea.git.governance.repository.application.LoadGovernanceAuthorityForProjectionRebuildPort;
+import works.magrathea.git.governance.repository.application.ProfileCustomizationSource;
 import works.magrathea.git.governance.repository.application.PublishImmutableProfileVersionPort;
 import works.magrathea.git.governance.repository.application.PublishedProfileVersion;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
 import works.magrathea.git.governance.repository.application.ResolveCurrentRepositoryProfileBindingPort;
+import works.magrathea.git.governance.repository.application.ResolveProfileCustomizationSourcePort;
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 
 /**
@@ -45,6 +47,7 @@ import works.magrathea.git.governance.repository.application.ResolvePublishedPro
 public final class LocalBareGovernanceGitStore implements
         PublishImmutableProfileVersionPort,
         ResolvePublishedProfileVersionPort,
+        ResolveProfileCustomizationSourcePort,
         CreateInitialRepositoryProfileBindingPort,
         ResolveCurrentRepositoryProfileBindingPort,
         LoadGovernanceAuthorityForProjectionRebuildPort,
@@ -74,6 +77,19 @@ public final class LocalBareGovernanceGitStore implements
         return blocking(() -> {
             try (Repository repository = openRepository()) {
                 return loadProfile(repository, family, version);
+            }
+        });
+    }
+
+    @Override
+    public Mono<ProfileCustomizationSource> resolveCustomizationSource(
+            String family,
+            String version) {
+        return blocking(() -> {
+            try (Repository repository = openRepository()) {
+                PublishedProfileVersion profile = loadProfile(repository, family, version);
+                return new ProfileCustomizationSource(
+                        profile, findIntroducingRevision(repository, family, version));
             }
         });
     }
@@ -268,13 +284,47 @@ public final class LocalBareGovernanceGitStore implements
                 normalizedFields);
     }
 
+    private String findIntroducingRevision(
+            Repository repository,
+            String family,
+            String version) throws IOException {
+        ObjectId head = repository.resolve(REF);
+        if (head == null) {
+            throw new NoSuchElementException("Governance record not found");
+        }
+        String sourcePath = profileSourcePath(family, version);
+        String introducingRevision = null;
+        try (RevWalk walk = new RevWalk(repository)) {
+            RevCommit current = walk.parseCommit(head);
+            while (existsAtRevision(repository, current, sourcePath)) {
+                introducingRevision = current.name();
+                if (current.getParentCount() == 0) {
+                    break;
+                }
+                current = walk.parseCommit(current.getParent(0));
+            }
+        }
+        if (introducingRevision == null) {
+            throw new NoSuchElementException("Governance record not found");
+        }
+        return introducingRevision;
+    }
+
     private boolean exists(Repository repository, String path) throws IOException {
         ObjectId head = repository.resolve(REF);
         if (head == null) {
             return false;
         }
-        try (RevWalk walk = new RevWalk(repository);
-                TreeWalk tree = TreeWalk.forPath(repository, path, walk.parseCommit(head).getTree())) {
+        try (RevWalk walk = new RevWalk(repository)) {
+            return existsAtRevision(repository, walk.parseCommit(head), path);
+        }
+    }
+
+    private boolean existsAtRevision(
+            Repository repository,
+            RevCommit revision,
+            String path) throws IOException {
+        try (TreeWalk tree = TreeWalk.forPath(repository, path, revision.getTree())) {
             return tree != null;
         }
     }

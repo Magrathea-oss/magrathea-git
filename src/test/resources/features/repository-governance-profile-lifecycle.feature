@@ -37,7 +37,7 @@ Business Need: Bind repositories to immutable declarative governance profiles
     And version "1.0.0" still resolves to semantic hash "sha256:profile-a"
     And repositories bound to version "1.0.0" remain bound to the same semantics
 
-  @REQ-GOV-005 @functional-requirement @not-implemented
+  @REQ-GOV-005 @functional-requirement @implemented-and-validated
   Scenario: Customizing a published profile creates a non-enforcing draft
     Given repository "engineering/platform/road-runner" is bound to "magrathea:git-flow" version "1.0.0"
     When authorized profile author "alice" starts a customization from that version
