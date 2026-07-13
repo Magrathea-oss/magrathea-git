@@ -2,7 +2,7 @@
 Ability: Govern a representative Git Flow lifecycle through the declarative profile
   Git Flow behavior comes from the exact compiled "magrathea:git-flow" YAML profile.
   Baseline pull-request, authorization, stale-tip, and expected-object-ID behavior remains specified elsewhere.
-  Fine-grained gates, merge strategies, tag format, branch deletion, and release/hotfix overlap still need review.
+  Fine-grained gates and bounded choices for the accepted final-scope primitives still need review.
 
   @REQ-GOV-014 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Complete a feature through the declared development transition
@@ -34,8 +34,20 @@ Ability: Govern a representative Git Flow lifecycle through the declarative prof
 
   @REQ-GOV-017 @functional-requirement @non-functional-requirement @not-implemented @needs-review
   Scenario: Reject publication of an incomplete Git Flow lifecycle definition
-    Given a Git Flow profile candidate declares production, development, feature, release, and hotfix classes
-    But it omits a required choice for lifecycle origins, gates, merge topology, tags, deletion, default branch, or release and hotfix interaction
+    Given a Git Flow profile candidate declares its required production and development classes
+    And every optional lifecycle class and bounded workflow primitive must be explicitly enabled or disabled
+    But the candidate omits an enablement decision or a required bounded choice for an enabled primitive among:
+      | primitive                                   |
+      | feature, release, hotfix, or support lifecycle |
+      | lifecycle start, finish, or abandon         |
+      | lifecycle origin and gate set               |
+      | merge topology and source disposition       |
+      | controlled disposable-ref rebuild           |
+      | tag form and signing trust                  |
+      | release and hotfix interaction              |
+      | cross-repository integration                |
+      | default branch and migration edge           |
     When an authorized publisher validates the candidate
     Then publication is rejected with stable diagnostics for every bounded omission
+    And disabled primitives require no operational choices and cannot be invoked
     And no repository can bind to the incomplete candidate

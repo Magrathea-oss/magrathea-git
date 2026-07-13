@@ -14,7 +14,8 @@ Magrathea Git is intended to be a self-hosted Git collaboration server built wit
 * GitLab-like groups and subgroups nested to arbitrary depth;
 * reactive patterns;
 * pragmatic CQRS from the start, with separate command and query responsibilities over declared authoritative stores;
-* declarative repository governance through one Policy panel, requiring an immutable YAML profile family/version before writability; and
+* declarative repository governance through one Policy panel, requiring an immutable YAML profile family/version before writability;
+* full Git Flow plus meaningful bounded workflow variants expressed only through generic typed deterministic public primitives; and
 * an original web experience resembling GitHub as closely as practical without copying protected branding, assets, source code, or trade dress.
 
 Reactive patterns apply to web/API orchestration and bounded streaming. Synchronous JGit, filesystem, pack-processing, policy compilation/persistence, JDBC, and relevant SSH work remain behind dedicated bounded blocking boundaries. CQRS does not imply event sourcing or generic buses. SQLite remains the initial general metadata store; accepted governance architecture assigns immutable profile and binding authority to private local Governance Git while keeping compiled/query projections rebuildable.
@@ -29,7 +30,7 @@ Reactive patterns apply to web/API orchestration and bounded streaming. Synchron
 |BG-3 |Organize repositories through arbitrarily deep organizational namespaces. |Confirmed
 |BG-4 |Offer a maintainable Java-based platform with explicit capacity and security boundaries. |Confirmed
 |BG-5 |Keep Phase 1 single-node operation simple through local durable SQLite metadata storage while preserving behavior-focused adapter seams for later database choices. |Confirmed
-|BG-6 |Give each repository one coherent, reproducible policy model for familiar controls and workflow/lifecycle governance, including Git Flow without privileged hardcoded semantics. |Confirmed direction; implementation absent
+|BG-6 |Give each repository one coherent, reproducible policy model for familiar controls and workflow/lifecycle governance. The final target includes full Git Flow plus generic typed deterministic public primitives for meaningful bounded variants, without privileged hardcoded semantics or executable extension mechanisms. |Confirmed final scope; partial implementation
 |===
 
 No commercial model, target organization, migration objective, compliance objective, or success metric has been stated.
@@ -69,4 +70,4 @@ The architecture does not infer answers to:
 . MVP pull-request policy: same-repository branches only, merge-commit-only, review requirements, and protected-default-branch behavior.
 . Deployment, backup/restore, retention, audit, privacy, compliance, accessibility, browser, and localization requirements.
 . What “resembles GitHub as closely as practical” means as testable UX acceptance criteria.
-. Exact YAML semantics, bootstrap choices, approvals/checks, branch names/defaults, merge/tag behavior, limits, signing policy, incident authority, and recovery objectives for each accepted first-party profile and the governance engine. The declarative direction and R1 lifetime-family rule are confirmed; these detailed contracts remain unresolved and implementation is absent.
+. Exact YAML semantics, bootstrap choices, approvals/checks, branch names/defaults, merge/tag behavior, limits, signing policy, incident authority, and recovery objectives for each accepted first-party profile and the governance engine. The first strict Git Flow profile is an initial delivery profile rather than the final scope boundary. Full Git Flow and generic typed deterministic primitives for bounded variants are confirmed final scope through `REQ-GOV-028..040`, while those requirements' exact semantics remain `@needs-review`. Scripts, arbitrary expressions, executable hooks or plugins, external filesystem or network access, and unbounded matchers are permanently excluded. The R1 lifetime-family rule remains confirmed; `REQ-GOV-040` places typed family migration after R1 without enabling it in R1.
