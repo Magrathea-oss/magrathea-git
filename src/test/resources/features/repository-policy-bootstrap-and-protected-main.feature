@@ -41,7 +41,7 @@ Ability: Bootstrap and enforce a selected repository profile without a policy by
     And the repository remains non-writable under its selected profile
     And the platform does not fall back to classic or policy-disabled behavior
 
-  @REQ-GOV-012 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-GOV-012 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario Outline: Reject every raw push mutation of protected main
     Given repository "engineering/platform/road-runner" is active under "magrathea:protected-main-via-pr"
     And "main" is <initial state>
