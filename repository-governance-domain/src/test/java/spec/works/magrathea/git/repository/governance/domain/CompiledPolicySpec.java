@@ -17,6 +17,11 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.EffectPla
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Evaluation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeEffectPlan;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 
@@ -111,5 +116,96 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 false, List.of(BootstrapViolation.CONFLICTING_REF)));
         shouldEqual(forward.checkBootstrap(forwardDeclaration.candidate("seed-1", false)), new BootstrapConformance(
                 false, List.of(BootstrapViolation.ATOMICITY_REQUIRED)));
+    }
+
+    public void it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration() {
+        Rule denyMain = new Rule(new ExactMatcher("refs/heads/main", Optional.empty()), RuleEffect.DENY);
+        PullRequestMergeDeclaration forwardDeclaration = new PullRequestMergeDeclaration(
+                List.of("refs/heads/release", "refs/heads/main", "refs/heads/main"),
+                List.of(MergeStrategy.MERGE_COMMIT, MergeStrategy.MERGE_COMMIT),
+                2,
+                List.of("security", "build", "build"));
+        PullRequestMergeDeclaration reorderedDeclaration = new PullRequestMergeDeclaration(
+                List.of("refs/heads/main", "refs/heads/release"),
+                List.of(MergeStrategy.MERGE_COMMIT),
+                2,
+                List.of("build", "security"));
+        CompiledPolicy forward = CompiledPolicy.withPullRequestMerge(List.of(denyMain), forwardDeclaration);
+        CompiledPolicy reordered = CompiledPolicy.withPullRequestMerge(List.of(denyMain), reorderedDeclaration);
+        CompiledPolicy changedTargets = CompiledPolicy.withPullRequestMerge(List.of(denyMain),
+                new PullRequestMergeDeclaration(
+                        List.of("refs/heads/main"),
+                        reorderedDeclaration.allowedStrategies(),
+                        reorderedDeclaration.minimumApprovals(),
+                        reorderedDeclaration.requiredChecks()));
+        CompiledPolicy changedStrategies = CompiledPolicy.withPullRequestMerge(List.of(denyMain),
+                new PullRequestMergeDeclaration(
+                        reorderedDeclaration.exactTargetRefs(),
+                        List.of(MergeStrategy.MERGE_COMMIT, MergeStrategy.REBASE),
+                        reorderedDeclaration.minimumApprovals(),
+                        reorderedDeclaration.requiredChecks()));
+        CompiledPolicy changedApprovals = CompiledPolicy.withPullRequestMerge(List.of(denyMain),
+                new PullRequestMergeDeclaration(
+                        reorderedDeclaration.exactTargetRefs(),
+                        reorderedDeclaration.allowedStrategies(),
+                        3,
+                        reorderedDeclaration.requiredChecks()));
+        CompiledPolicy changedChecks = CompiledPolicy.withPullRequestMerge(List.of(denyMain),
+                new PullRequestMergeDeclaration(
+                        reorderedDeclaration.exactTargetRefs(),
+                        reorderedDeclaration.allowedStrategies(),
+                        reorderedDeclaration.minimumApprovals(),
+                        List.of("build", "security", "supply-chain")));
+
+        shouldEqual(forward.snapshot(), reordered.snapshot());
+        shouldEqual(forward.snapshot().pullRequestMergeDeclaration(), Optional.of(reorderedDeclaration));
+        shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());
+        shouldEqual(forward.snapshot().semanticHash().equals(changedTargets.snapshot().semanticHash()), false);
+        shouldEqual(forward.snapshot().semanticHash().equals(changedStrategies.snapshot().semanticHash()), false);
+        shouldEqual(forward.snapshot().semanticHash().equals(changedApprovals.snapshot().semanticHash()), false);
+        shouldEqual(forward.snapshot().semanticHash().equals(changedChecks.snapshot().semanticHash()), false);
+        shouldEqual(forward.snapshot().semanticHash()
+                .equals(new CompiledPolicy(List.of(denyMain)).snapshot().semanticHash()), false);
+
+        PullRequestMergeFacts satisfyingFacts = new PullRequestMergeFacts(
+                "refs/heads/main",
+                "S1",
+                "M1",
+                2,
+                List.of("security", "build", "build"),
+                MergeStrategy.MERGE_COMMIT);
+        PullRequestMergeAuthorization authorized = new PullRequestMergeAuthorization(
+                Decision.ALLOW,
+                List.of(new Diagnostic(
+                        "GOV-MERGE-007", "Pull-request merge facts satisfy the policy declaration.")),
+                new MergeEffectPlan(List.of(MergeStrategy.MERGE_COMMIT)));
+        shouldEqual(forward.authorizePullRequestMerge(Optional.of(satisfyingFacts)), authorized);
+        shouldEqual(reordered.authorizePullRequestMerge(Optional.of(satisfyingFacts)), authorized);
+
+        PullRequestMergeFacts wrongFacts = new PullRequestMergeFacts(
+                "refs/heads/develop",
+                "S1",
+                "M1",
+                1,
+                List.of("build"),
+                MergeStrategy.SQUASH);
+        shouldEqual(forward.authorizePullRequestMerge(Optional.of(wrongFacts)), new PullRequestMergeAuthorization(
+                Decision.DENY,
+                List.of(
+                        new Diagnostic("GOV-MERGE-003", "The pull-request target is not declared by the policy."),
+                        new Diagnostic("GOV-MERGE-004", "The pull-request merge strategy is not allowed."),
+                        new Diagnostic("GOV-MERGE-005", "The current pull-request approval count is insufficient."),
+                        new Diagnostic("GOV-MERGE-006", "Required pull-request checks have not succeeded.")),
+                new MergeEffectPlan(List.of())));
+        shouldEqual(forward.authorizePullRequestMerge(Optional.empty()), new PullRequestMergeAuthorization(
+                Decision.DENY,
+                List.of(new Diagnostic("GOV-MERGE-002", "Complete pull-request merge facts are required.")),
+                new MergeEffectPlan(List.of())));
+        shouldEqual(new CompiledPolicy(List.of(denyMain)).authorizePullRequestMerge(Optional.of(satisfyingFacts)),
+                new PullRequestMergeAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-MERGE-001", "Pull-request merge is not declared by the policy.")),
+                        new MergeEffectPlan(List.of())));
     }
 }

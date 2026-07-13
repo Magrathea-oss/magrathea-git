@@ -10,6 +10,8 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Atomicity
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 
@@ -33,6 +35,21 @@ public final class CompiledPolicyPersistenceFields {
             fields.put("bootstrap.atomicity", bootstrap.atomicity().name().toLowerCase(java.util.Locale.ROOT));
             for (int index = 0; index < bootstrap.exactRefs().size(); index++) {
                 fields.put("bootstrap.refs.%04d".formatted(index), bootstrap.exactRefs().get(index));
+            }
+        });
+        compiledPolicy.snapshot().pullRequestMergeDeclaration().ifPresent(merge -> {
+            fields.put("pullRequestMerge.minimumApprovals", Integer.toString(merge.minimumApprovals()));
+            for (int index = 0; index < merge.exactTargetRefs().size(); index++) {
+                fields.put("pullRequestMerge.targetRefs.%04d".formatted(index),
+                        merge.exactTargetRefs().get(index));
+            }
+            for (int index = 0; index < merge.allowedStrategies().size(); index++) {
+                fields.put("pullRequestMerge.strategies.%04d".formatted(index),
+                        merge.allowedStrategies().get(index).name().toLowerCase(java.util.Locale.ROOT));
+            }
+            for (int index = 0; index < merge.requiredChecks().size(); index++) {
+                fields.put("pullRequestMerge.requiredChecks.%04d".formatted(index),
+                        merge.requiredChecks().get(index));
             }
         });
         List<Rule> rules = compiledPolicy.snapshot().canonicalRules();
@@ -68,29 +85,72 @@ public final class CompiledPolicyPersistenceFields {
                     new ExactMatcher(branch, Optional.ofNullable(fields.get(prefix + "matcher.path"))),
                     ruleEffect));
         }
+        BootstrapDeclaration bootstrap = decodeBootstrap(fields);
+        PullRequestMergeDeclaration merge = decodePullRequestMerge(fields);
+        if (bootstrap != null && merge != null) {
+            return new CompiledPolicy(rules, bootstrap, merge);
+        }
+        if (bootstrap != null) {
+            return new CompiledPolicy(rules, bootstrap);
+        }
+        if (merge != null) {
+            return CompiledPolicy.withPullRequestMerge(rules, merge);
+        }
+        return new CompiledPolicy(rules);
+    }
+
+    private static BootstrapDeclaration decodeBootstrap(Map<String, String> fields) {
         String operation = fields.get("bootstrap.operation");
         String atomicity = fields.get("bootstrap.atomicity");
         if (operation == null && atomicity == null) {
-            return new CompiledPolicy(rules);
+            return null;
         }
         if (operation == null || atomicity == null) {
             throw new IllegalStateException("Incomplete persisted bootstrap declaration");
         }
-        List<String> refs = new ArrayList<>();
-        for (int index = 0; ; index++) {
-            String ref = fields.get("bootstrap.refs.%04d".formatted(index));
-            if (ref == null) {
-                break;
-            }
-            refs.add(ref);
-        }
+        List<String> refs = indexedValues(fields, "bootstrap.refs.");
         try {
-            return new CompiledPolicy(rules, new BootstrapDeclaration(
+            return new BootstrapDeclaration(
                     BootstrapOperation.valueOf(operation.toUpperCase(java.util.Locale.ROOT)),
                     refs,
-                    AtomicityRequirement.valueOf(atomicity.toUpperCase(java.util.Locale.ROOT))));
+                    AtomicityRequirement.valueOf(atomicity.toUpperCase(java.util.Locale.ROOT)));
         } catch (IllegalArgumentException invalid) {
             throw new IllegalStateException("Unsupported persisted bootstrap declaration", invalid);
         }
+    }
+
+    private static PullRequestMergeDeclaration decodePullRequestMerge(Map<String, String> fields) {
+        String minimumApprovals = fields.get("pullRequestMerge.minimumApprovals");
+        List<String> targetRefs = indexedValues(fields, "pullRequestMerge.targetRefs.");
+        List<String> strategyNames = indexedValues(fields, "pullRequestMerge.strategies.");
+        List<String> requiredChecks = indexedValues(fields, "pullRequestMerge.requiredChecks.");
+        if (minimumApprovals == null && targetRefs.isEmpty() && strategyNames.isEmpty()
+                && requiredChecks.isEmpty()) {
+            return null;
+        }
+        if (minimumApprovals == null || targetRefs.isEmpty() || strategyNames.isEmpty()) {
+            throw new IllegalStateException("Incomplete persisted pull-request merge declaration");
+        }
+        try {
+            List<MergeStrategy> strategies = strategyNames.stream()
+                    .map(name -> MergeStrategy.valueOf(name.toUpperCase(java.util.Locale.ROOT)))
+                    .toList();
+            return new PullRequestMergeDeclaration(
+                    targetRefs, strategies, Integer.parseInt(minimumApprovals), requiredChecks);
+        } catch (IllegalArgumentException invalid) {
+            throw new IllegalStateException("Unsupported persisted pull-request merge declaration", invalid);
+        }
+    }
+
+    private static List<String> indexedValues(Map<String, String> fields, String prefix) {
+        List<String> values = new ArrayList<>();
+        for (int index = 0; ; index++) {
+            String value = fields.get(prefix + "%04d".formatted(index));
+            if (value == null) {
+                break;
+            }
+            values.add(value);
+        }
+        return values;
     }
 }

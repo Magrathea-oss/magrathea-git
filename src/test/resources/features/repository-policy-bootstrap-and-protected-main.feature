@@ -57,7 +57,7 @@ Ability: Bootstrap and enforce a selected repository profile without a policy by
       | at object ID "M1"                | a non-fast-forward or force update |
       | at object ID "M1"                | deletion                           |
 
-  @REQ-GOV-013 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-GOV-013 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Permit protected main mutation only through a current approved pull-request command
     Given open pull request "42" targets "main" from source tip "S1" to expected target tip "M1"
     And its current approvals and checks satisfy the exact active "magrathea:protected-main-via-pr" profile

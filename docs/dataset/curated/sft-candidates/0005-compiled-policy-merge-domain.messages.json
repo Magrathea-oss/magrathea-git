@@ -1,0 +1,590 @@
+{
+  "schemaVersion": "derived-sft-messages-v1",
+  "episodeId": "0005-compiled-policy-merge-domain",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "source": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "traceId": "90ba8174-f75c-43c1-b6b7-fd7c170756e2",
+    "eventsPath": "docs/dataset/artifacts/0005-compiled-policy-merge-domain/events.jsonl",
+    "eventsSha256": "8653655e05bc0405daebb74103229da7e69013ec7218467d19f918164206c2dc",
+    "eventCount": 364,
+    "rawEpisodePath": "docs/dataset/raw/v2/0005-compiled-policy-merge-domain.json",
+    "rawEpisodeSha256": "4704f8a0a3ac60c108015464b0f049404a3f9b7d97a19e281f8453a8b54e97c7"
+  },
+  "coverage": {
+    "requirementId": "REQ-GOV-013",
+    "classification": "PARTIAL_PURE_DOMAIN_SUPPORT",
+    "behavior": "CompiledPolicy canonicalizes and hashes an optional typed pull-request merge declaration and deterministically authorizes only complete supplied facts satisfying it.",
+    "gherkinScenario": "Permit protected main mutation only through a current approved pull-request command",
+    "gherkinScenarioCompletion": false,
+    "note": "The JavaSpec slice proves only the pure-domain compiled contract. Principal authorization, binding/live refs, merge computation, JGit/CAS, auditing, and Story/E2E orchestration remain excluded."
+  },
+  "derivationPolicy": {
+    "chronology": "ascending sealed source-event sequence; commentary is temporally neutral",
+    "toolCalls": "real tool names, IDs, and complete bounded arguments copied from source message_end events",
+    "toolResults": "every retained result follows its structured source call; exact relevant output or a documented bounded excerpt is retained",
+    "removed": [
+      "turn/tool-execution duplicate envelopes",
+      "wiki actions and broad requirement/source inspection",
+      "corrected Java-8-default full-baseline attempt",
+      "initial duplicate GREEN/module/reactor runs before the same-example strengthening edit",
+      "duplicate diff/stat/check dumps and generation dry-run",
+      "warning-only/private-path Maven output and repetitive reactor entries"
+    ],
+    "redactions": [
+      "private home/workspace roots",
+      "private Maven cache roots"
+    ],
+    "hiddenReasoningIncluded": false
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Implement one pure-domain JavaSpec continuation with exact pre-baseline executable fingerprinting, meaningful specification-first RED, smallest compatible GREEN, and focused/module/reactor verification. Existing subjects do not repeat describe or generation. Preserve chronological observable evidence and bounded file scope.",
+      "derivation": {
+        "kind": "prompt-contract-summary",
+        "source": "bdd-java-spec-driven-v9"
+      }
+    },
+    {
+      "role": "user",
+      "content": "Extend existing CompiledPolicy for partial REQ-GOV-013 support with an optional canonical typed pull-request merge declaration: exact targets, MERGE_COMMIT strategy, minimum approvals, and required checks participate in snapshot/hash identity; complete immutable merge facts deterministically authorize satisfying input and fail closed with stable diagnostics and an empty effect plan for missing or wrong facts. Preserve existing constructors and behavior. Exclude application authorization, binding/live refs, merge computation, JGit/CAS, auditing, and Gherkin implementation.",
+      "derivation": {
+        "kind": "canonical-task-with-coverage-annotation",
+        "sourceEventSequences": [
+          3
+        ]
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll capture the exact selected JavaSpec executable fingerprint before relying on baseline evidence.",
+      "tool_calls": [
+        {
+          "id": "call_J5Iqty0RBO1nnDvptyOjpWbz|fc_0f79317e30e9fb08016a54d4b446f08191abcb30c3afa8c8f1",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./bin/javaspec --launcher-fingerprint",
+              "timeout": 120
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          24
+        ],
+        "transformation": "selected real structured source tool call in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_J5Iqty0RBO1nnDvptyOjpWbz|fc_0f79317e30e9fb08016a54d4b446f08191abcb30c3afa8c8f1",
+      "name": "bash",
+      "content": "javaspec.launcher.version=1.0.0-RC4-dev-cd8daa8\njavaspec.launcher.jar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-cd8daa8/javaspec-1.0.0-RC4-dev-cd8daa8.jar\njavaspec.launcher.sha256=a2346d8ce6b46dd196d4084ff87602f899ef8f32eac68d9a0de476f038ee9f76\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          27
+        ],
+        "transformation": "real paired source result; private Maven root replaced with <maven-repository>; no semantic result alteration"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "The existing subject and specification are present. I’ll establish the authoritative Java 21 full-domain baseline before editing.",
+      "tool_calls": [
+        {
+          "id": "call_cJCVyLM0yXAf3GQmDtulM5GZ|fc_0f79317e30e9fb08016a54d4edb33c8191bb8a921520a1ac70",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report /tmp/req-gov-013-baseline-full-java21.json",
+              "timeout": 120
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          114
+        ],
+        "transformation": "selected real structured source tool call in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_cJCVyLM0yXAf3GQmDtulM5GZ|fc_0f79317e30e9fb08016a54d4edb33c8191bb8a921520a1ac70",
+      "name": "bash",
+      "content": "Found 3 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nspec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec describes record works.magrathea.git.repository.governance.domain.ProfileSelection; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java\nspec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec describes works.magrathea.git.repository.governance.domain.SemanticPolicyHash; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java\nCompilation up to date (6 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed (it compiles and evaluates bounded rules deterministically and fails closed)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics (it canonicalizes and checks the declared bootstrap snapshot as policy semantics)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec#it_exposes_the_exact_profile_selection_supplied_at_repository_creation (it exposes the exact profile selection supplied at repository creation)\n  PASSED spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec#it_computes_the_same_canonical_hash_regardless_of_field_iteration_order (it computes the same canonical hash regardless of field iteration order)\nExamples: 4 total, 4 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          117
+        ],
+        "transformation": "real paired source result retained; corrected Java-8-default attempt omitted from this lean behavior path"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Baseline is 4/4 with zero pending. I’ll add one JavaSpec example for the coherent merge policy-semantics contract.",
+      "tool_calls": [
+        {
+          "id": "call_8TSGUni2XDOAwvuSWSjE1mO2|fc_0f79317e30e9fb08016a54d545fa6c8191be9f0dea7010ad85",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+              "edits": [
+                {
+                  "oldText": "import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;",
+                  "newText": "import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeEffectPlan;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeAuthorization;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;"
+                },
+                {
+                  "oldText": "        shouldEqual(forward.checkBootstrap(forwardDeclaration.candidate(\"seed-1\", false)), new BootstrapConformance(\n                false, List.of(BootstrapViolation.ATOMICITY_REQUIRED)));\n    }\n}",
+                  "newText": "        shouldEqual(forward.checkBootstrap(forwardDeclaration.candidate(\"seed-1\", false)), new BootstrapConformance(\n                false, List.of(BootstrapViolation.ATOMICITY_REQUIRED)));\n    }\n\n    public void it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration() {\n        Rule denyMain = new Rule(new ExactMatcher(\"refs/heads/main\", Optional.empty()), RuleEffect.DENY);\n        PullRequestMergeDeclaration forwardDeclaration = new PullRequestMergeDeclaration(\n                List.of(\"refs/heads/release\", \"refs/heads/main\", \"refs/heads/main\"),\n                List.of(MergeStrategy.MERGE_COMMIT, MergeStrategy.MERGE_COMMIT),\n                2,\n                List.of(\"security\", \"build\", \"build\"));\n        PullRequestMergeDeclaration reorderedDeclaration = new PullRequestMergeDeclaration(\n                List.of(\"refs/heads/main\", \"refs/heads/release\"),\n                List.of(MergeStrategy.MERGE_COMMIT),\n                2,\n                List.of(\"build\", \"security\"));\n        CompiledPolicy forward = CompiledPolicy.withPullRequestMerge(List.of(denyMain), forwardDeclaration);\n        CompiledPolicy reordered = CompiledPolicy.withPullRequestMerge(List.of(denyMain), reorderedDeclaration);\n        CompiledPolicy changedApprovals = CompiledPolicy.withPullRequestMerge(List.of(denyMain),\n                new PullRequestMergeDeclaration(\n                        reorderedDeclaration.exactTargetRefs(),\n                        reorderedDeclaration.allowedStrategies(),\n                        3,\n                        reorderedDeclaration.requiredChecks()));\n        CompiledPolicy changedChecks = CompiledPolicy.withPullRequestMerge(List.of(denyMain),\n                new PullRequestMergeDeclaration(\n                        reorderedDeclaration.exactTargetRefs(),\n                        reorderedDeclaration.allowedStrategies(),\n                        reorderedDeclaration.minimumApprovals(),\n                        List.of(\"build\", \"security\", \"supply-chain\")));\n\n        shouldEqual(forward.snapshot(), reordered.snapshot());\n        shouldEqual(forward.snapshot().pullRequestMergeDeclaration(), Optional.of(reorderedDeclaration));\n        shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());\n        shouldEqual(forward.snapshot().semanticHash().equals(changedApprovals.snapshot().semanticHash()), false);\n        shouldEqual(forward.snapshot().semanticHash().equals(changedChecks.snapshot().semanticHash()), false);\n\n        PullRequestMergeFacts satisfyingFacts = new PullRequestMergeFacts(\n                \"refs/heads/main\",\n                \"S1\",\n                \"M1\",\n                2,\n                List.of(\"security\", \"build\", \"build\"),\n                MergeStrategy.MERGE_COMMIT);\n        PullRequestMergeAuthorization authorized = new PullRequestMergeAuthorization(\n                Decision.ALLOW,\n                List.of(new Diagnostic(\n                        \"GOV-MERGE-007\", \"Pull-request merge facts satisfy the policy declaration.\")),\n                new MergeEffectPlan(List.of(MergeStrategy.MERGE_COMMIT)));\n        shouldEqual(forward.authorizePullRequestMerge(Optional.of(satisfyingFacts)), authorized);\n        shouldEqual(reordered.authorizePullRequestMerge(Optional.of(satisfyingFacts)), authorized);\n\n        PullRequestMergeFacts wrongFacts = new PullRequestMergeFacts(\n                \"refs/heads/develop\",\n                \"S1\",\n                \"M1\",\n                1,\n                List.of(\"build\"),\n                MergeStrategy.SQUASH);\n        shouldEqual(forward.authorizePullRequestMerge(Optional.of(wrongFacts)), new PullRequestMergeAuthorization(\n                Decision.DENY,\n                List.of(\n                        new Diagnostic(\"GOV-MERGE-003\", \"The pull-request target is not declared by the policy.\"),\n                        new Diagnostic(\"GOV-MERGE-004\", \"The pull-request merge strategy is not allowed.\"),\n                        new Diagnostic(\"GOV-MERGE-005\", \"The current pull-request approval count is insufficient.\"),\n                        new Diagnostic(\"GOV-MERGE-006\", \"Required pull-request checks have not succeeded.\")),\n                new MergeEffectPlan(List.of())));\n        shouldEqual(forward.authorizePullRequestMerge(Optional.empty()), new PullRequestMergeAuthorization(\n                Decision.DENY,\n                List.of(new Diagnostic(\"GOV-MERGE-002\", \"Complete pull-request merge facts are required.\")),\n                new MergeEffectPlan(List.of())));\n        shouldEqual(new CompiledPolicy(List.of(denyMain)).authorizePullRequestMerge(Optional.of(satisfyingFacts)),\n                new PullRequestMergeAuthorization(\n                        Decision.DENY,\n                        List.of(new Diagnostic(\n                                \"GOV-MERGE-001\", \"Pull-request merge is not declared by the policy.\")),\n                        new MergeEffectPlan(List.of())));\n    }\n}"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          150
+        ],
+        "transformation": "selected real structured source tool call in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8TSGUni2XDOAwvuSWSjE1mO2|fc_0f79317e30e9fb08016a54d545fa6c8191be9f0dea7010ad85",
+      "name": "edit",
+      "content": "Successfully replaced 2 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java.",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          153
+        ],
+        "transformation": "real paired edit result; complete real edit arguments retained in the preceding structured call"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "The specification changed first. I’ll run only the new example to obtain meaningful RED against unchanged production.",
+      "tool_calls": [
+        {
+          "id": "call_hApsOfYYoMuRjgSPPm5Oy5iq|fc_0f79317e30e9fb08016a54d56787648191aedfeee05cb5a0b2",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration --report /tmp/req-gov-013-red.json",
+              "timeout": 120
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          174
+        ],
+        "transformation": "selected real structured source tool call in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_hApsOfYYoMuRjgSPPm5Oy5iq|fc_0f79317e30e9fb08016a54d56787648191aedfeee05cb5a0b2",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompilation failed:\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:20:71: error: cannot find symbol   symbol:   class MergeEffectPlan   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:21:71: error: cannot find symbol   symbol:   class MergeStrategy   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:22:71: error: cannot find symbol   symbol:   class PullRequestMergeAuthorization   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:23:71: error: cannot find symbol   symbol:   class PullRequestMergeDeclaration   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:24:71: error: cannot find symbol   symbol:   class PullRequestMergeFacts   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:149:39: error: cannot find symbol   symbol:   method pullRequestMergeDeclaration()   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:184:28: error: cannot find symbol   symbol:   method authorizePullRequestMerge(java.util.Optional<java.lang.Object>)   location: variable forward of type works.magrathea.git.repository.governance.domain.CompiledPolicy\n[additional repetitive missing-symbol diagnostics omitted]\n\nCommand exited with code 1\n",
+      "is_error": true,
+      "derivation": {
+        "sourceEventSequences": [
+          177
+        ],
+        "transformation": "verbatim bounded excerpt retaining subject, five missing merge types, missing snapshot/authorization methods, and exit code; repetitive downstream diagnostics omitted"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "RED is scoped to the absent approved merge API. I’ll implement the smallest compatible pure-domain extension to existing CompiledPolicy.",
+      "tool_calls": [
+        {
+          "id": "call_LqRDuHgmfzlTZJBAlzxRV1UC|fc_0f79317e30e9fb08016a54d5838fe48191a42845268aaeaf7c",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+              "edits": [
+                {
+                  "oldText": "    private static final Diagnostic ALLOW_MATCH = new Diagnostic(\n            \"GOV-POLICY-003\", \"An exact allow rule matched the input facts.\");\n    private static final Comparator<Rule> CANONICAL_RULE_ORDER = Comparator",
+                  "newText": "    private static final Diagnostic ALLOW_MATCH = new Diagnostic(\n            \"GOV-POLICY-003\", \"An exact allow rule matched the input facts.\");\n    private static final Diagnostic MERGE_NOT_DECLARED = new Diagnostic(\n            \"GOV-MERGE-001\", \"Pull-request merge is not declared by the policy.\");\n    private static final Diagnostic MERGE_FACTS_MISSING = new Diagnostic(\n            \"GOV-MERGE-002\", \"Complete pull-request merge facts are required.\");\n    private static final Diagnostic MERGE_TARGET_NOT_DECLARED = new Diagnostic(\n            \"GOV-MERGE-003\", \"The pull-request target is not declared by the policy.\");\n    private static final Diagnostic MERGE_STRATEGY_NOT_ALLOWED = new Diagnostic(\n            \"GOV-MERGE-004\", \"The pull-request merge strategy is not allowed.\");\n    private static final Diagnostic MERGE_APPROVALS_INSUFFICIENT = new Diagnostic(\n            \"GOV-MERGE-005\", \"The current pull-request approval count is insufficient.\");\n    private static final Diagnostic MERGE_REQUIRED_CHECKS_MISSING = new Diagnostic(\n            \"GOV-MERGE-006\", \"Required pull-request checks have not succeeded.\");\n    private static final Diagnostic MERGE_AUTHORIZED = new Diagnostic(\n            \"GOV-MERGE-007\", \"Pull-request merge facts satisfy the policy declaration.\");\n    private static final Comparator<Rule> CANONICAL_RULE_ORDER = Comparator"
+                },
+                {
+                  "oldText": "    public CompiledPolicy(List<Rule> rules) {\n        this(rules, Optional.empty());\n    }\n\n    public CompiledPolicy(List<Rule> rules, BootstrapDeclaration bootstrapDeclaration) {\n        this(rules, Optional.of(Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\")));\n    }\n\n    private CompiledPolicy(List<Rule> rules, Optional<BootstrapDeclaration> bootstrapDeclaration) {\n        List<Rule> canonicalRules = Objects.requireNonNull(rules, \"rules\").stream()\n                .sorted(CANONICAL_RULE_ORDER)\n                .distinct()\n                .toList();\n        snapshot = new Snapshot(\n                SCHEMA_ID,\n                COMPILER_ID,\n                new SemanticPolicyHash(normalizedFields(canonicalRules, bootstrapDeclaration)).value(),\n                canonicalRules,\n                bootstrapDeclaration);\n    }",
+                  "newText": "    public CompiledPolicy(List<Rule> rules) {\n        this(rules, Optional.empty(), Optional.empty());\n    }\n\n    public CompiledPolicy(List<Rule> rules, BootstrapDeclaration bootstrapDeclaration) {\n        this(\n                rules,\n                Optional.of(Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\")),\n                Optional.empty());\n    }\n\n    public CompiledPolicy(\n            List<Rule> rules,\n            BootstrapDeclaration bootstrapDeclaration,\n            PullRequestMergeDeclaration pullRequestMergeDeclaration) {\n        this(\n                rules,\n                Optional.of(Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\")),\n                Optional.of(Objects.requireNonNull(pullRequestMergeDeclaration, \"pullRequestMergeDeclaration\")));\n    }\n\n    public static CompiledPolicy withPullRequestMerge(\n            List<Rule> rules, PullRequestMergeDeclaration pullRequestMergeDeclaration) {\n        return new CompiledPolicy(\n                rules,\n                Optional.empty(),\n                Optional.of(Objects.requireNonNull(pullRequestMergeDeclaration, \"pullRequestMergeDeclaration\")));\n    }\n\n    private CompiledPolicy(\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration) {\n        List<Rule> canonicalRules = Objects.requireNonNull(rules, \"rules\").stream()\n                .sorted(CANONICAL_RULE_ORDER)\n                .distinct()\n                .toList();\n        Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\");\n        Objects.requireNonNull(pullRequestMergeDeclaration, \"pullRequestMergeDeclaration\");\n        snapshot = new Snapshot(\n                SCHEMA_ID,\n                COMPILER_ID,\n                new SemanticPolicyHash(normalizedFields(\n                        canonicalRules, bootstrapDeclaration, pullRequestMergeDeclaration)).value(),\n                canonicalRules,\n                bootstrapDeclaration,\n                pullRequestMergeDeclaration);\n    }"
+                },
+                {
+                  "oldText": "        return new Evaluation(Decision.DENY, List.of(NO_MATCH), new EffectPlan(List.of()));\n    }\n\n    public BootstrapConformance checkBootstrap(CandidateBootstrapRefSnapshot candidate) {",
+                  "newText": "        return new Evaluation(Decision.DENY, List.of(NO_MATCH), new EffectPlan(List.of()));\n    }\n\n    public PullRequestMergeAuthorization authorizePullRequestMerge(Optional<PullRequestMergeFacts> suppliedFacts) {\n        Objects.requireNonNull(suppliedFacts, \"suppliedFacts\");\n        if (snapshot.pullRequestMergeDeclaration().isEmpty()) {\n            return deniedMerge(MERGE_NOT_DECLARED);\n        }\n        if (suppliedFacts.isEmpty()) {\n            return deniedMerge(MERGE_FACTS_MISSING);\n        }\n\n        PullRequestMergeDeclaration declaration = snapshot.pullRequestMergeDeclaration().orElseThrow();\n        PullRequestMergeFacts facts = suppliedFacts.orElseThrow();\n        List<Diagnostic> diagnostics = new ArrayList<>();\n        if (!declaration.exactTargetRefs().contains(facts.targetRef())) {\n            diagnostics.add(MERGE_TARGET_NOT_DECLARED);\n        }\n        if (!declaration.allowedStrategies().contains(facts.chosenStrategy())) {\n            diagnostics.add(MERGE_STRATEGY_NOT_ALLOWED);\n        }\n        if (facts.currentApprovals() < declaration.minimumApprovals()) {\n            diagnostics.add(MERGE_APPROVALS_INSUFFICIENT);\n        }\n        if (!facts.successfulChecks().containsAll(declaration.requiredChecks())) {\n            diagnostics.add(MERGE_REQUIRED_CHECKS_MISSING);\n        }\n        if (!diagnostics.isEmpty()) {\n            return new PullRequestMergeAuthorization(\n                    Decision.DENY, diagnostics, new MergeEffectPlan(List.of()));\n        }\n        return new PullRequestMergeAuthorization(\n                Decision.ALLOW,\n                List.of(MERGE_AUTHORIZED),\n                new MergeEffectPlan(List.of(facts.chosenStrategy())));\n    }\n\n    private static PullRequestMergeAuthorization deniedMerge(Diagnostic diagnostic) {\n        return new PullRequestMergeAuthorization(\n                Decision.DENY, List.of(diagnostic), new MergeEffectPlan(List.of()));\n    }\n\n    public BootstrapConformance checkBootstrap(CandidateBootstrapRefSnapshot candidate) {"
+                },
+                {
+                  "oldText": "    private static Map<String, String> normalizedFields(\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration) {",
+                  "newText": "    private static Map<String, String> normalizedFields(\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration) {"
+                },
+                {
+                  "oldText": "        bootstrapDeclaration.ifPresent(bootstrap -> {\n            fields.put(\"bootstrap.operation\", bootstrap.operation().name());\n            fields.put(\"bootstrap.atomicity\", bootstrap.atomicity().name());\n            fields.put(\"bootstrap.ref.count\", Integer.toString(bootstrap.exactRefs().size()));\n            for (int index = 0; index < bootstrap.exactRefs().size(); index++) {\n                fields.put(\"bootstrap.ref.\" + index, bootstrap.exactRefs().get(index));\n            }\n        });\n        return fields;",
+                  "newText": "        bootstrapDeclaration.ifPresent(bootstrap -> {\n            fields.put(\"bootstrap.operation\", bootstrap.operation().name());\n            fields.put(\"bootstrap.atomicity\", bootstrap.atomicity().name());\n            fields.put(\"bootstrap.ref.count\", Integer.toString(bootstrap.exactRefs().size()));\n            for (int index = 0; index < bootstrap.exactRefs().size(); index++) {\n                fields.put(\"bootstrap.ref.\" + index, bootstrap.exactRefs().get(index));\n            }\n        });\n        pullRequestMergeDeclaration.ifPresent(merge -> {\n            fields.put(\"merge.target.count\", Integer.toString(merge.exactTargetRefs().size()));\n            for (int index = 0; index < merge.exactTargetRefs().size(); index++) {\n                fields.put(\"merge.target.\" + index, merge.exactTargetRefs().get(index));\n            }\n            fields.put(\"merge.strategy.count\", Integer.toString(merge.allowedStrategies().size()));\n            for (int index = 0; index < merge.allowedStrategies().size(); index++) {\n                fields.put(\"merge.strategy.\" + index, merge.allowedStrategies().get(index).name());\n            }\n            fields.put(\"merge.minimumApprovals\", Integer.toString(merge.minimumApprovals()));\n            fields.put(\"merge.requiredCheck.count\", Integer.toString(merge.requiredChecks().size()));\n            for (int index = 0; index < merge.requiredChecks().size(); index++) {\n                fields.put(\"merge.requiredCheck.\" + index, merge.requiredChecks().get(index));\n            }\n        });\n        return fields;"
+                },
+                {
+                  "oldText": "    public enum AtomicityRequirement { REQUIRED, NOT_REQUIRED }\n\n    public enum BootstrapViolation {",
+                  "newText": "    public enum AtomicityRequirement { REQUIRED, NOT_REQUIRED }\n\n    public enum MergeStrategy { MERGE_COMMIT, SQUASH, REBASE }\n\n    public enum BootstrapViolation {"
+                },
+                {
+                  "oldText": "    public record BootstrapConformance(boolean conforms, List<BootstrapViolation> violations) {\n        public BootstrapConformance {\n            violations = List.copyOf(Objects.requireNonNull(violations, \"violations\"));\n            if (conforms != violations.isEmpty()) {\n                throw new IllegalArgumentException(\"conforms must agree with violations\");\n            }\n        }\n    }\n\n    public record ExactMatcher(String branch, Optional<String> path) {",
+                  "newText": "    public record BootstrapConformance(boolean conforms, List<BootstrapViolation> violations) {\n        public BootstrapConformance {\n            violations = List.copyOf(Objects.requireNonNull(violations, \"violations\"));\n            if (conforms != violations.isEmpty()) {\n                throw new IllegalArgumentException(\"conforms must agree with violations\");\n            }\n        }\n    }\n\n    public record PullRequestMergeDeclaration(\n            List<String> exactTargetRefs,\n            List<MergeStrategy> allowedStrategies,\n            int minimumApprovals,\n            List<String> requiredChecks) {\n        public PullRequestMergeDeclaration {\n            exactTargetRefs = Objects.requireNonNull(exactTargetRefs, \"exactTargetRefs\").stream()\n                    .map(ref -> requireText(ref, \"exactTargetRef\"))\n                    .sorted()\n                    .distinct()\n                    .toList();\n            if (exactTargetRefs.isEmpty()) {\n                throw new IllegalArgumentException(\"exactTargetRefs must not be empty\");\n            }\n            allowedStrategies = Objects.requireNonNull(allowedStrategies, \"allowedStrategies\").stream()\n                    .map(strategy -> Objects.requireNonNull(strategy, \"allowedStrategy\"))\n                    .sorted(Comparator.comparing(Enum::name))\n                    .distinct()\n                    .toList();\n            if (allowedStrategies.isEmpty()) {\n                throw new IllegalArgumentException(\"allowedStrategies must not be empty\");\n            }\n            if (minimumApprovals < 0) {\n                throw new IllegalArgumentException(\"minimumApprovals must not be negative\");\n            }\n            requiredChecks = Objects.requireNonNull(requiredChecks, \"requiredChecks\").stream()\n                    .map(check -> requireText(check, \"requiredCheck\"))\n                    .sorted()\n                    .distinct()\n                    .toList();\n        }\n    }\n\n    public record PullRequestMergeFacts(\n            String targetRef,\n            String sourceTip,\n            String targetTip,\n            int currentApprovals,\n            List<String> successfulChecks,\n            MergeStrategy chosenStrategy) {\n        public PullRequestMergeFacts {\n            requireText(targetRef, \"targetRef\");\n            requireText(sourceTip, \"sourceTip\");\n            requireText(targetTip, \"targetTip\");\n            if (currentApprovals < 0) {\n                throw new IllegalArgumentException(\"currentApprovals must not be negative\");\n            }\n            successfulChecks = Objects.requireNonNull(successfulChecks, \"successfulChecks\").stream()\n                    .map(check -> requireText(check, \"successfulCheck\"))\n                    .sorted()\n                    .distinct()\n                    .toList();\n            Objects.requireNonNull(chosenStrategy, \"chosenStrategy\");\n        }\n    }\n\n    public record ExactMatcher(String branch, Optional<String> path) {"
+                },
+                {
+                  "oldText": "    public record Snapshot(\n            String schemaId,\n            String compilerId,\n            String semanticHash,\n            List<Rule> canonicalRules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration) {\n        public Snapshot {\n            requireText(schemaId, \"schemaId\");\n            requireText(compilerId, \"compilerId\");\n            requireText(semanticHash, \"semanticHash\");\n            canonicalRules = List.copyOf(canonicalRules);\n            bootstrapDeclaration = Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\");\n        }\n    }",
+                  "newText": "    public record Snapshot(\n            String schemaId,\n            String compilerId,\n            String semanticHash,\n            List<Rule> canonicalRules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration) {\n        public Snapshot {\n            requireText(schemaId, \"schemaId\");\n            requireText(compilerId, \"compilerId\");\n            requireText(semanticHash, \"semanticHash\");\n            canonicalRules = List.copyOf(canonicalRules);\n            bootstrapDeclaration = Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\");\n            pullRequestMergeDeclaration = Objects.requireNonNull(\n                    pullRequestMergeDeclaration, \"pullRequestMergeDeclaration\");\n        }\n    }"
+                },
+                {
+                  "oldText": "    public record EffectPlan(List<RuleEffect> effects) {\n        public EffectPlan {\n            effects = List.copyOf(effects);\n        }\n    }\n\n    public record Evaluation(Decision decision, List<Diagnostic> diagnostics, EffectPlan effectPlan) {",
+                  "newText": "    public record EffectPlan(List<RuleEffect> effects) {\n        public EffectPlan {\n            effects = List.copyOf(effects);\n        }\n    }\n\n    public record MergeEffectPlan(List<MergeStrategy> strategies) {\n        public MergeEffectPlan {\n            strategies = List.copyOf(Objects.requireNonNull(strategies, \"strategies\"));\n            strategies.forEach(strategy -> Objects.requireNonNull(strategy, \"strategy\"));\n            if (strategies.size() > 1) {\n                throw new IllegalArgumentException(\"strategies must contain at most one merge strategy\");\n            }\n        }\n    }\n\n    public record PullRequestMergeAuthorization(\n            Decision decision, List<Diagnostic> diagnostics, MergeEffectPlan effectPlan) {\n        public PullRequestMergeAuthorization {\n            Objects.requireNonNull(decision, \"decision\");\n            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, \"diagnostics\"));\n            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, \"diagnostic\"));\n            Objects.requireNonNull(effectPlan, \"effectPlan\");\n            if ((decision == Decision.ALLOW) != !effectPlan.strategies().isEmpty()) {\n                throw new IllegalArgumentException(\"decision must agree with merge effect plan\");\n            }\n        }\n    }\n\n    public record Evaluation(Decision decision, List<Diagnostic> diagnostics, EffectPlan effectPlan) {"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          180
+        ],
+        "transformation": "selected real structured source tool call in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_LqRDuHgmfzlTZJBAlzxRV1UC|fc_0f79317e30e9fb08016a54d5838fe48191a42845268aaeaf7c",
+      "name": "edit",
+      "content": "Successfully replaced 9 block(s) in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java.",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          183
+        ],
+        "transformation": "real paired edit result; complete real nine-block implementation arguments retained in the preceding structured call"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Review found that the same example should explicitly prove target, strategy, approval, check, and no-declaration hash sensitivity. I’ll strengthen that one example without adding another behavior.",
+      "tool_calls": [
+        {
+          "id": "call_NEq6txbgAdPsE9s0FqulnryG|fc_0f79317e30e9fb08016a54d6168ddc81918c97d3e56b3aabd5",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+              "edits": [
+                {
+                  "oldText": "        CompiledPolicy changedApprovals = CompiledPolicy.withPullRequestMerge(List.of(denyMain),\n                new PullRequestMergeDeclaration(\n                        reorderedDeclaration.exactTargetRefs(),\n                        reorderedDeclaration.allowedStrategies(),\n                        3,\n                        reorderedDeclaration.requiredChecks()));\n        CompiledPolicy changedChecks = CompiledPolicy.withPullRequestMerge(List.of(denyMain),",
+                  "newText": "        CompiledPolicy changedTargets = CompiledPolicy.withPullRequestMerge(List.of(denyMain),\n                new PullRequestMergeDeclaration(\n                        List.of(\"refs/heads/main\"),\n                        reorderedDeclaration.allowedStrategies(),\n                        reorderedDeclaration.minimumApprovals(),\n                        reorderedDeclaration.requiredChecks()));\n        CompiledPolicy changedStrategies = CompiledPolicy.withPullRequestMerge(List.of(denyMain),\n                new PullRequestMergeDeclaration(\n                        reorderedDeclaration.exactTargetRefs(),\n                        List.of(MergeStrategy.MERGE_COMMIT, MergeStrategy.REBASE),\n                        reorderedDeclaration.minimumApprovals(),\n                        reorderedDeclaration.requiredChecks()));\n        CompiledPolicy changedApprovals = CompiledPolicy.withPullRequestMerge(List.of(denyMain),\n                new PullRequestMergeDeclaration(\n                        reorderedDeclaration.exactTargetRefs(),\n                        reorderedDeclaration.allowedStrategies(),\n                        3,\n                        reorderedDeclaration.requiredChecks()));\n        CompiledPolicy changedChecks = CompiledPolicy.withPullRequestMerge(List.of(denyMain),"
+                },
+                {
+                  "oldText": "        shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());\n        shouldEqual(forward.snapshot().semanticHash().equals(changedApprovals.snapshot().semanticHash()), false);\n        shouldEqual(forward.snapshot().semanticHash().equals(changedChecks.snapshot().semanticHash()), false);",
+                  "newText": "        shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());\n        shouldEqual(forward.snapshot().semanticHash().equals(changedTargets.snapshot().semanticHash()), false);\n        shouldEqual(forward.snapshot().semanticHash().equals(changedStrategies.snapshot().semanticHash()), false);\n        shouldEqual(forward.snapshot().semanticHash().equals(changedApprovals.snapshot().semanticHash()), false);\n        shouldEqual(forward.snapshot().semanticHash().equals(changedChecks.snapshot().semanticHash()), false);\n        shouldEqual(forward.snapshot().semanticHash()\n                .equals(new CompiledPolicy(List.of(denyMain)).snapshot().semanticHash()), false);"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          258
+        ],
+        "transformation": "selected real structured source tool call in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_NEq6txbgAdPsE9s0FqulnryG|fc_0f79317e30e9fb08016a54d6168ddc81918c97d3e56b3aabd5",
+      "name": "edit",
+      "content": "Successfully replaced 2 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java.",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          261
+        ],
+        "transformation": "real paired edit result; complete real strengthening arguments retained in the preceding structured call"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "The exact edits are complete. I’ll run the strengthened selected example and require zero pending.",
+      "tool_calls": [
+        {
+          "id": "call_g7P73poNtVCPPsGfe0ZULg9w|fc_0f79317e30e9fb08016a54d62967bc8191906f8273f5b7097d",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration --report /tmp/req-gov-013-final-focused.json",
+              "timeout": 120
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          282
+        ],
+        "transformation": "selected real structured source tool call in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_g7P73poNtVCPPsGfe0ZULg9w|fc_0f79317e30e9fb08016a54d62967bc8191906f8273f5b7097d",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompiled 6 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration (it canonicalizes and authorizes only complete pull request merge facts that satisfy the declaration)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          285
+        ],
+        "transformation": "selected real source call/result in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Final focused GREEN is 1/1. I’ll run all domain JavaSpec examples.",
+      "tool_calls": [
+        {
+          "id": "call_21fCfTTe45nNkjL9EoONgK31|fc_0f79317e30e9fb08016a54d62edd88819184cb50ad5a2a8230",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report /tmp/req-gov-013-final-full-javaspec.json",
+              "timeout": 120
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          288
+        ],
+        "transformation": "selected real structured source tool call in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_21fCfTTe45nNkjL9EoONgK31|fc_0f79317e30e9fb08016a54d62edd88819184cb50ad5a2a8230",
+      "name": "bash",
+      "content": "Found 3 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nspec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec describes record works.magrathea.git.repository.governance.domain.ProfileSelection; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java\nspec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec describes works.magrathea.git.repository.governance.domain.SemanticPolicyHash; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java\nCompilation up to date (6 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed (it compiles and evaluates bounded rules deterministically and fails closed)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics (it canonicalizes and checks the declared bootstrap snapshot as policy semantics)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration (it canonicalizes and authorizes only complete pull request merge facts that satisfy the declaration)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec#it_exposes_the_exact_profile_selection_supplied_at_repository_creation (it exposes the exact profile selection supplied at repository creation)\n  PASSED spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec#it_computes_the_same_canonical_hash_regardless_of_field_iteration_order (it computes the same canonical hash regardless of field iteration order)\nExamples: 5 total, 5 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          291
+        ],
+        "transformation": "selected real source call/result in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Domain JavaSpec is 5/5 with zero pending. I’ll verify the affected Maven module.",
+      "tool_calls": [
+        {
+          "id": "call_utLEhSwsqyUM1bzQcDwUJhYo|fc_0f79317e30e9fb08016a54d63313a0819195bd551784afc208",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -pl repository-governance-domain verify -Dstyle.color=never",
+              "timeout": 600
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          294
+        ],
+        "transformation": "selected real structured source tool call in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_utLEhSwsqyUM1bzQcDwUJhYo|fc_0f79317e30e9fb08016a54d63313a0819195bd551784afc208",
+      "name": "bash",
+      "content": "[INFO] Running spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0\n[INFO] Results:\n[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0\n[INFO] BUILD SUCCESS\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          297
+        ],
+        "transformation": "documented bounded reduction retaining all module test counts and BUILD SUCCESS; timing, warning-only, and private-path output omitted"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "The module passes 5/5. I’ll verify the full reactor while retaining only its aggregate result and log hash.",
+      "tool_calls": [
+        {
+          "id": "call_tKgiokSBqenetR6ETiEBY0MO|fc_0f79317e30e9fb08016a54d637eaac8191b43d41209ed016a8",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw verify -Dstyle.color=never > /tmp/req-gov-013-final-reactor.log 2>&1; exit_code=$?; tail -n 45 /tmp/req-gov-013-final-reactor.log; printf '\\nexitCode=%s\\nlog=/tmp/req-gov-013-final-reactor.log\\nsha256=%s\\n' \"$exit_code\" \"$(sha256sum /tmp/req-gov-013-final-reactor.log | cut -d' ' -f1)\"; exit \"$exit_code\"",
+              "timeout": 1200
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          300
+        ],
+        "transformation": "selected real structured source tool call in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_tKgiokSBqenetR6ETiEBY0MO|fc_0f79317e30e9fb08016a54d637eaac8191b43d41209ed016a8",
+      "name": "bash",
+      "content": "[WARNING] Tests run: 696, Failures: 0, Errors: 0, Skipped: 673\n[INFO] Reactor Summary for Magrathea Git 0.1.0-SNAPSHOT:\n[26 reactor entries all reported SUCCESS; repetitive entries omitted]\n[INFO] BUILD SUCCESS\nexitCode=0\nsha256=a72ddbc19a7c12a3b1e779ca21c749c937a0ef59bf605f4caff0b8692219dd41\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          303
+        ],
+        "transformation": "verbatim bounded excerpt retaining aggregate test result, reactor success, exit code, and log SHA-256; repetitive module entries omitted"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "All verification passes. I’ll confirm the final changed-file scope.",
+      "tool_calls": [
+        {
+          "id": "call_Wlq9ptpjq2TzX3807MMwqqhk|fc_0f79317e30e9fb08016a54d6492a1881918decb53a917663ef",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short"
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          318
+        ],
+        "transformation": "selected real structured source tool call in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Wlq9ptpjq2TzX3807MMwqqhk|fc_0f79317e30e9fb08016a54d6492a1881918decb53a917663ef",
+      "name": "bash",
+      "content": " M repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n M repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          321
+        ],
+        "transformation": "selected real source call/result in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Exactly the two authorized files changed. I’ll capture their final SHA-256 hashes.",
+      "tool_calls": [
+        {
+          "id": "call_WBg65OjuK20qDaSP2fOguezx|fc_0f79317e30e9fb08016a54d64b72c48191b5b6474192538a00",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          324
+        ],
+        "transformation": "selected real structured source tool call in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_WBg65OjuK20qDaSP2fOguezx|fc_0f79317e30e9fb08016a54d64b72c48191b5b6474192538a00",
+      "name": "bash",
+      "content": "424321396eeaffb8d6d03acc8b9e5b6330c07d5c8e5b5ed807eaba657dabb7dd  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n3a287b917a10b617ae7a5d071c495847a6145de83ecd325575caeae4be65555c  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          327
+        ],
+        "transformation": "selected real source call/result in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "The file hashes match the handoff. I’ll calculate the uncommitted candidate tree with a temporary index, without altering the real index.",
+      "tool_calls": [
+        {
+          "id": "call_wYiglGaSvuL2nzCeL7daOQTv|fc_0f79317e30e9fb08016a54d6568f108191992068c937482eac",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "temporary_index=$(mktemp); cp .git/index \"$temporary_index\"; GIT_INDEX_FILE=\"$temporary_index\" git add repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java; printf 'workingTree=%s\\n' \"$(GIT_INDEX_FILE=\"$temporary_index\" git write-tree)\"; rm -f \"$temporary_index\""
+            }
+          }
+        }
+      ],
+      "derivation": {
+        "sourceEventSequences": [
+          336
+        ],
+        "transformation": "selected real structured source tool call in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_wYiglGaSvuL2nzCeL7daOQTv|fc_0f79317e30e9fb08016a54d6568f108191992068c937482eac",
+      "name": "bash",
+      "content": "workingTree=84a2f2d04866257975f96d03d21dbb0faf15dabc\n",
+      "is_error": false,
+      "derivation": {
+        "sourceEventSequences": [
+          339
+        ],
+        "transformation": "selected real source call/result in ascending chronology; duplicate envelopes removed"
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Implemented and validated the partial REQ-GOV-013 pure-domain continuation. CompiledPolicy now canonicalizes and hashes optional merge declarations, retains complete immutable merge facts, authorizes satisfying MERGE_COMMIT facts, and denies missing or wrong facts with deterministic diagnostics and empty effects. Final selected JavaSpec 1/1, domain 5/5, module 5/5, and the 26-module reactor with 696 tests pass. Exactly the two authorized CompiledPolicy files changed. Application authorization, binding/live refs, merge computation, JGit/CAS, audit orchestration, and REQ-GOV-013 Story BDD/E2E remain incomplete.",
+      "derivation": {
+        "kind": "bounded-final-handoff-summary",
+        "sourceEventSequences": [
+          360
+        ]
+      }
+    }
+  ]
+}

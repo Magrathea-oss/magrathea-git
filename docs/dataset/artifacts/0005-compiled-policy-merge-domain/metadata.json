@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "90ba8174-f75c-43c1-b6b7-fd7c170756e2",
+  "parentTraceId": null,
+  "startedAt": "2026-07-13T12:05:45.280Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Resume REQ-GOV-013 CompiledPolicy merge-domain continuation now exact JavaSpec `1.0.0-RC4-dev-cd8daa8` is installed at `/home/paperboy/.m2/repository/io/github/jvmspec/javaspec/1.0.0-RC4-dev-cd8daa8/javaspec-1.0.0-RC4-dev-cd8daa8.jar`, SHA-256 a2346d8ce6b46dd196d4084ff87602f899ef8f32eac68d9a0de476f038ee9f76. Capture launcher fingerprint before baseline. Implement the previously approved smallest pure-domain slice in existing CompiledPolicy: optional canonical typed PR merge declaration with exact targets, MERGE_COMMIT strategy, minimum approvals, required checks; canonical/hash participation; complete merge facts; deterministic authorize/deny diagnostics/effect plan. Preserve constructors and existing behavior. Application authorization/binding/live refs/JGit/CAS remain out of domain. Specify equivalence/hash sensitivity/satisfying authorization/fail-closed missing and wrong facts. Run focused/full JavaSpec, module/reactor, diff. Dataset capture required; partial domain support only.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-12T07:35:23.098Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b",
+  "initialGit": {
+    "head": "7fd68a2d4b4d882f8f561b871984112c972d3232",
+    "tree": "1ffee0862ecae012eb5904a765e7493f4a2908dd",
+    "statusPorcelainV2": ""
+  }
+}

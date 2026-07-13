@@ -1,7 +1,7 @@
 = 3. System Scope and Context
 :toc:
 
-Status: *planned / needs-review*, with implementation evidence for the Namespace Catalog slice, Repository Governance exact selection/pending creation, bundled catalog/public-path compilation, publication/rebuild, generic classic, protected-main, and Git Flow hosted-repository bootstrap plus fail-closed atomic-capability preflight (`REQ-GOV-008..011`), the `REQ-GOV-025` pre-publication rejection path, and the bounded exact-match `REQ-GOV-026` compiler/evaluator path. Broader governance interfaces and runtime behavior remain absent.
+Status: *planned / needs-review*, with implementation evidence for the Namespace Catalog slice, Repository Governance exact selection/pending creation, bundled catalog/public-path compilation, publication/rebuild, generic classic, protected-main, and Git Flow hosted-repository bootstrap plus fail-closed atomic-capability preflight (`REQ-GOV-008..011`), protected-main raw denial and typed PR merge (`REQ-GOV-012/013`), the `REQ-GOV-025` pre-publication rejection path, and the bounded exact-match `REQ-GOV-026` compiler/evaluator path. Broader governance interfaces and runtime behavior remain absent.
 
 == Business Context
 
@@ -12,7 +12,7 @@ Magrathea Git is the system under design. A collaborator is planned to use its H
 include::../c4/export/plantuml-structurizr/structurizr-SystemContext.puml[]
 ----
 
-The xref:appendix-requirements.adoc[executable requirements appendix] contains the current use-case catalogue and maps all 61 requirements to their Gherkin sources; `REQ-NS-001`, `REQ-GOV-001..004`, `REQ-GOV-008..012`, `REQ-GOV-018`, and `REQ-GOV-025..026` are implemented-and-validated and the other 48 remain `not-implemented`. `REQ-GOV-008..011` validate classic, protected-main, and coupled-ref Git Flow initialization through the same generic compiled path, including fail-closed preflight when required atomic transactions are unsupported. `REQ-GOV-012` validates protected-main denial at the task-named raw receive-pack command-set boundary; SSH/network E2E and approved pull-request mutation (`REQ-GOV-013`) are not claimed. This chapter intentionally does not duplicate the catalogue.
+The xref:appendix-requirements.adoc[executable requirements appendix] contains the current use-case catalogue and maps all 61 requirements to their Gherkin sources; `REQ-NS-001`, `REQ-GOV-001..004`, `REQ-GOV-008..013`, `REQ-GOV-018`, and `REQ-GOV-025..026` are implemented-and-validated and the other 47 remain `not-implemented`. `REQ-GOV-008..011` validate generic bootstrap and required-atomicity preflight; `REQ-GOV-012` validates raw protected-main denial; and `REQ-GOV-013` validates a typed protected-main merge through real local JGit and SQLite. Neither governance slice establishes SSH/network E2E, and `REQ-GOV-013` overlaps with but does not implement the broader `REQ-PR-001..006` lifecycle. This chapter intentionally does not duplicate the catalogue.
 
 == Technical Context
 

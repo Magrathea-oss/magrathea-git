@@ -36,6 +36,8 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Atomicity
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 
@@ -44,8 +46,10 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
 
     private static final Set<String> ROOT_FIELDS = Set.of("apiVersion", "kind", "metadata", "policy");
     private static final Set<String> METADATA_FIELDS = Set.of("name", "family", "version");
-    private static final Set<String> POLICY_FIELDS = Set.of("bootstrap", "rules");
+    private static final Set<String> POLICY_FIELDS = Set.of("bootstrap", "pullRequestMerge", "rules");
     private static final Set<String> BOOTSTRAP_FIELDS = Set.of("operation", "refs", "atomicity");
+    private static final Set<String> PULL_REQUEST_MERGE_FIELDS = Set.of(
+            "targetRefs", "strategies", "minimumApprovals", "requiredChecks");
     private static final Set<String> RULE_FIELDS = Set.of("effect", "matcher");
     private static final Set<String> MATCHER_FIELDS = Set.of("branch", "path");
     private static final Set<String> EXECUTABLE_FIELDS = Set.of("script", "expression", "hook");
@@ -200,6 +204,11 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                 if (result != null) {
                     return result;
                 }
+            } else if (field.equals("pullRequestMerge")) {
+                PolicyRejectionReason result = inspectPullRequestMerge(tuple.getValueNode());
+                if (result != null) {
+                    return result;
+                }
             } else if (field.equals("rules")) {
                 if (!(tuple.getValueNode() instanceof SequenceNode rules)) {
                     return PolicyRejectionReason.SCHEMA_SHAPE;
@@ -233,6 +242,35 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
         }
         for (Node ref : sequence.getValue()) {
             if (requireScalar(ref) != null) {
+                return PolicyRejectionReason.SCHEMA_SHAPE;
+            }
+        }
+        return null;
+    }
+
+    private PolicyRejectionReason inspectPullRequestMerge(Node node) {
+        if (!(node instanceof MappingNode merge)) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        PolicyRejectionReason fields = rejectUnknown(merge, PULL_REQUEST_MERGE_FIELDS);
+        if (fields != null) {
+            return fields;
+        }
+        if (requireScalar(value(merge, "minimumApprovals")) != null
+                || inspectScalarSequence(value(merge, "targetRefs"), false) != null
+                || inspectScalarSequence(value(merge, "strategies"), false) != null
+                || inspectScalarSequence(value(merge, "requiredChecks"), true) != null) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        return null;
+    }
+
+    private PolicyRejectionReason inspectScalarSequence(Node node, boolean allowEmpty) {
+        if (!(node instanceof SequenceNode sequence) || !allowEmpty && sequence.getValue().isEmpty()) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        for (Node item : sequence.getValue()) {
+            if (requireScalar(item) != null) {
                 return PolicyRejectionReason.SCHEMA_SHAPE;
             }
         }
@@ -296,39 +334,79 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
             }
             domainRules.add(new Rule(new ExactMatcher(branch, Optional.ofNullable(path)), ruleEffect));
         }
-        MappingNode bootstrap = mapping(policy, "bootstrap");
-        CompiledPolicy compiledPolicy;
-        if (bootstrap == null) {
-            compiledPolicy = new CompiledPolicy(domainRules);
-        } else {
-            String operation = scalar(bootstrap, "operation");
-            String atomicity = scalar(bootstrap, "atomicity");
-            Node refsNode = value(bootstrap, "refs");
-            if (operation == null || atomicity == null || !(refsNode instanceof SequenceNode refs)) {
-                return null;
+        MappingNode bootstrapNode = mapping(policy, "bootstrap");
+        MappingNode mergeNode = mapping(policy, "pullRequestMerge");
+        try {
+            BootstrapDeclaration bootstrap = normalizeBootstrap(bootstrapNode);
+            PullRequestMergeDeclaration merge = normalizePullRequestMerge(mergeNode);
+            CompiledPolicy compiledPolicy;
+            if (bootstrap != null && merge != null) {
+                compiledPolicy = new CompiledPolicy(domainRules, bootstrap, merge);
+            } else if (bootstrap != null) {
+                compiledPolicy = new CompiledPolicy(domainRules, bootstrap);
+            } else if (merge != null) {
+                compiledPolicy = CompiledPolicy.withPullRequestMerge(domainRules, merge);
+            } else {
+                compiledPolicy = new CompiledPolicy(domainRules);
             }
-            List<String> exactRefs = new ArrayList<>();
-            for (Node ref : refs.getValue()) {
-                if (!(ref instanceof ScalarNode scalarRef)) {
-                    return null;
-                }
-                exactRefs.add(scalarRef.getValue());
-            }
-            try {
-                compiledPolicy = new CompiledPolicy(domainRules, new BootstrapDeclaration(
-                        BootstrapOperation.valueOf(operation.toUpperCase(Locale.ROOT)),
-                        exactRefs,
-                        AtomicityRequirement.valueOf(atomicity.toUpperCase(Locale.ROOT))));
-            } catch (IllegalArgumentException unsupported) {
-                return null;
-            }
+            return new ValidatedPolicyProfile(
+                    yaml,
+                    family,
+                    version,
+                    CompiledPolicyPersistenceFields.encode(family, apiVersion, kind, compiledPolicy),
+                    compiledPolicy);
+        } catch (IllegalArgumentException unsupported) {
+            return null;
         }
-        return new ValidatedPolicyProfile(
-                yaml,
-                family,
-                version,
-                CompiledPolicyPersistenceFields.encode(family, apiVersion, kind, compiledPolicy),
-                compiledPolicy);
+    }
+
+    private BootstrapDeclaration normalizeBootstrap(MappingNode bootstrap) {
+        if (bootstrap == null) {
+            return null;
+        }
+        String operation = scalar(bootstrap, "operation");
+        String atomicity = scalar(bootstrap, "atomicity");
+        List<String> refs = scalarList(bootstrap, "refs");
+        if (operation == null || atomicity == null || refs == null) {
+            throw new IllegalArgumentException("Incomplete bootstrap declaration");
+        }
+        return new BootstrapDeclaration(
+                BootstrapOperation.valueOf(operation.toUpperCase(Locale.ROOT)),
+                refs,
+                AtomicityRequirement.valueOf(atomicity.toUpperCase(Locale.ROOT)));
+    }
+
+    private PullRequestMergeDeclaration normalizePullRequestMerge(MappingNode merge) {
+        if (merge == null) {
+            return null;
+        }
+        List<String> targets = scalarList(merge, "targetRefs");
+        List<String> strategyNames = scalarList(merge, "strategies");
+        String minimumApprovals = scalar(merge, "minimumApprovals");
+        List<String> checks = scalarList(merge, "requiredChecks");
+        if (targets == null || strategyNames == null || minimumApprovals == null || checks == null) {
+            throw new IllegalArgumentException("Incomplete pull-request merge declaration");
+        }
+        List<MergeStrategy> strategies = strategyNames.stream()
+                .map(strategy -> MergeStrategy.valueOf(strategy.toUpperCase(Locale.ROOT)))
+                .toList();
+        return new PullRequestMergeDeclaration(
+                targets, strategies, Integer.parseInt(minimumApprovals), checks);
+    }
+
+    private List<String> scalarList(MappingNode parent, String field) {
+        Node node = value(parent, field);
+        if (!(node instanceof SequenceNode sequence)) {
+            return null;
+        }
+        List<String> values = new ArrayList<>();
+        for (Node item : sequence.getValue()) {
+            if (!(item instanceof ScalarNode scalar)) {
+                return null;
+            }
+            values.add(scalar.getValue());
+        }
+        return values;
     }
 
     private MappingNode mapping(MappingNode parent, String field) {

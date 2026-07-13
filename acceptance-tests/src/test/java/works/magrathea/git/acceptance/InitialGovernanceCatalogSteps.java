@@ -108,11 +108,23 @@ public final class InitialGovernanceCatalogSteps {
     @Then("no bundled profile receives a private predicate, effect, precedence, or bypass")
     public void noPrivateEvaluatorSemantics() {
         for (InitialProfileCatalog.Entry entry : catalog.entries()) {
-            CompiledPolicy publicPolicy = entry.compiledSnapshot().bootstrapDeclaration()
-                    .map(bootstrap -> new CompiledPolicy(
-                            entry.compiledSnapshot().canonicalRules(), bootstrap))
-                    .orElseGet(() -> new CompiledPolicy(entry.compiledSnapshot().canonicalRules()));
-            requireEqual(entry.compiledSnapshot(), publicPolicy.snapshot(),
+            var snapshot = entry.compiledSnapshot();
+            CompiledPolicy publicPolicy;
+            if (snapshot.bootstrapDeclaration().isPresent()
+                    && snapshot.pullRequestMergeDeclaration().isPresent()) {
+                publicPolicy = new CompiledPolicy(
+                        snapshot.canonicalRules(), snapshot.bootstrapDeclaration().orElseThrow(),
+                        snapshot.pullRequestMergeDeclaration().orElseThrow());
+            } else if (snapshot.bootstrapDeclaration().isPresent()) {
+                publicPolicy = new CompiledPolicy(
+                        snapshot.canonicalRules(), snapshot.bootstrapDeclaration().orElseThrow());
+            } else if (snapshot.pullRequestMergeDeclaration().isPresent()) {
+                publicPolicy = CompiledPolicy.withPullRequestMerge(
+                        snapshot.canonicalRules(), snapshot.pullRequestMergeDeclaration().orElseThrow());
+            } else {
+                publicPolicy = new CompiledPolicy(snapshot.canonicalRules());
+            }
+            requireEqual(snapshot, publicPolicy.snapshot(),
                     "snapshot determined only by public declarations for " + entry.family());
         }
     }

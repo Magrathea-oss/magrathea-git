@@ -1,5 +1,4 @@
-# Protected main profile with public typed initialization and ordinary exact deny semantics.
-# Pull-request merge semantics remain outside this bounded profile slice.
+# Protected main profile with typed initialization, raw mutation denial, and typed PR merge semantics.
 apiVersion: magrathea.repository-governance.policy/v1
 kind: RepositoryPolicy
 metadata:
@@ -12,6 +11,15 @@ policy:
     refs:
       - refs/heads/main
     atomicity: required
+  pullRequestMerge:
+    targetRefs:
+      - refs/heads/main
+    strategies:
+      - merge_commit
+    minimumApprovals: 2
+    requiredChecks:
+      - build
+      - security
   rules:
     - effect: deny
       matcher:
