@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "independent-curator-decision-v1",
+  "episodeId": "0009-compiled-policy-compatible-upgrade",
+  "decision": {
+    "curatorStatus": "APPROVED",
+    "promotion": "CURATED_SFT",
+    "curatorTraceId": "02695a7e-d783-42c6-a44e-17e607de0cfb",
+    "blockingFindings": [],
+    "correctionRequestForDatasetWriter": {
+      "contentCorrections": "NONE",
+      "action": "Persist a hash-bound status-only final-curation overlay for these exact candidate, raw, trace, patch and validation hashes."
+    }
+  },
+  "requestedOverlay": {
+    "entryType": "finalCurationPromotion",
+    "curationStatus": "CURATED_SFT",
+    "javaspecEligibility": "ELIGIBLE",
+    "trainingEligibility": "CURATED_SFT",
+    "evaluationEligibility": "NOT_ELIGIBLE",
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false
+  },
+  "reviewedCandidate": {
+    "path": "docs/dataset/curated/sft-candidates/0009-compiled-policy-compatible-upgrade.messages.json",
+    "sha256": "3e2ade69781bad4b69f1637d2d027c5d8ad7026d6179e385328f2844b6ff91f5",
+    "byteSize": 89398
+  },
+  "reviewedRawEpisode": {
+    "path": "docs/dataset/raw/v2/0009-compiled-policy-compatible-upgrade.json",
+    "sha256": "86a2e8d11584e96ad60356d50c412778a4d34d085ee6261068cd8de3f6a5dc6a",
+    "byteSize": 22827
+  },
+  "reviewedTraceValidation": {
+    "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/trace-validation.json",
+    "sha256": "92ff0f24bd479e5db08e389d555c2516b49a6751ba9acfcac3ae055f860db61c",
+    "byteSize": 3210,
+    "status": "PASS"
+  },
+  "reviewedSftViewValidation": {
+    "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/sft-view-validation.json",
+    "sha256": "732bdff3aa26f2dd0653d5a8cd763da0c2d0ff5dd9a4aae9bee932a4dc8be7f5",
+    "byteSize": 5872,
+    "status": "PASS"
+  },
+  "reviewedEvidenceSummary": {
+    "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/evidence-summary.md",
+    "sha256": "b0a17b7a765659a423e7deb56a73ef7124e3de3c7dc73deefc09b535937ff51c",
+    "byteSize": 2045
+  },
+  "reviewedResumeCapsule": {
+    "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/resume-capsule.md",
+    "sha256": "8811940fc87527e16bf6823d0e917642462284237e9e793b343bbd7554e08b8b",
+    "byteSize": 1808
+  },
+  "approvedPartitionFamily": {
+    "status": "APPROVED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade"
+    ]
+  },
+  "immutableSourceEvidence": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "sealedTraceId": "9dc6bc47-bcba-40ba-abd8-27839127d89b",
+    "eventCount": 205,
+    "finalEventHash": "25ea3dc16d1af1d75eeba4efdaef78a3b16935101f26a883bf4e6a965e458f17",
+    "traceComplete": true,
+    "traceExitCode": 0,
+    "eventsPath": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/events.jsonl",
+    "eventsSha256": "e43864e7439ffafd6273bb0ff21b071aa5814507c8c97e0354de2c99c6e94522",
+    "eventsByteSize": 2108203,
+    "metadataPath": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/metadata.json",
+    "metadataSha256": "937387484ea066e688b9eee02982a918453f474a6dad8c33fd709e6dabed5076",
+    "metadataByteSize": 2120,
+    "sealPath": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/seal.json",
+    "sealSha256": "2c49b39ea5060302078e422947fb86e57c931190ea7eecd4ae7a5144b21f31fe",
+    "sealByteSize": 1741,
+    "boundedPatchPath": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/bounded-behavior.patch",
+    "boundedPatchSha256": "5844006d92519af72cdd5f085ffc821b9126ef618fa1d5bbca634a9d249e2383",
+    "boundedPatchByteSize": 37628,
+    "status": "UNCHANGED"
+  },
+  "checksPerformed": [
+    "Recomputed the complete 205-event hash chain, source hashes and terminal hash.",
+    "Validated the raw episode against the installed V2 schema.",
+    "Confirmed CompiledPolicy and CompiledPolicySpec existed at the clean initial commit; generation is correctly NOT_APPLICABLE_EXISTING_SUBJECT.",
+    "Confirmed JavaSpec 1.0.0-RC4-dev-3790931 JAR SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b was fingerprinted before baseline.",
+    "Confirmed specification edit precedes meaningful missing-production-member RED, which precedes the production edit.",
+    "Confirmed the patch contains exactly two files, 473 insertions and 6 deletions; pre/post hashes match and synthetic tree recomputes to f9d3965e46f268819249b10cfb9d15e457de03c2.",
+    "Validated focused 1/1, CompiledPolicy 6/6, domain 9/9, zero pending generation, module 9/9 and all 26 reactor modules GREEN.",
+    "Confirmed all 13 retained tool results immediately follow exact real structured calls; chronology is ascending and minimized without removing causal evidence.",
+    "Confirmed private roots and credentials are absent from the candidate.",
+    "Confirmed one coherent compatible-upgrade authorization behavior and explicit partial REQ-GOV-007 coverage.",
+    "Confirmed merged ProfileSelection/ProfileFamilyContinuity/SemanticPolicyHash/CompiledPolicy lineage and ancestry grouping."
+  ],
+  "registration": {
+    "datasetWriterStatus": "ACCEPTED_RAW",
+    "curationStatus": "CURATED_SFT",
+    "trainingEligibility": "JAVASPEC_TRAINING_ELIGIBLE",
+    "evaluationEligibility": "NOT_ELIGIBLE",
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false,
+    "note": "The dataset-writer records the separate read-only curator approval for the exact candidate, raw episode, event stream, metadata, seal, bounded patch, trace validation, SFT-view validation, evidence summary, resume capsule, and approved partition-family hashes with no blocking findings or content corrections. The append-only manifest promotion overlay is authoritative for effective final curation status."
+  }
+}

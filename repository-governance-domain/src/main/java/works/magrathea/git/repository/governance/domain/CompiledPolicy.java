@@ -49,6 +49,32 @@ public final class CompiledPolicy {
             "GOV-LIFECYCLE-008", "The lifecycle merge strategy is not declared.");
     private static final Diagnostic LIFECYCLE_AUTHORIZED = new Diagnostic(
             "GOV-LIFECYCLE-009", "Lifecycle facts satisfy a declared transition.");
+    private static final Diagnostic UPGRADE_NOT_DECLARED = new Diagnostic(
+            "GOV-UPGRADE-001", "The candidate policy declares no compatible upgrade edge.");
+    private static final Diagnostic UPGRADE_FAMILY_MISMATCH = new Diagnostic(
+            "GOV-UPGRADE-002", "Current and candidate profiles must match the repository lifetime family.");
+    private static final Diagnostic UPGRADE_CANDIDATE_HASH_MISMATCH = new Diagnostic(
+            "GOV-UPGRADE-003", "The candidate selection must pin this compiled policy semantic hash.");
+    private static final Diagnostic UPGRADE_DIRECT_EDGE_MISSING = new Diagnostic(
+            "GOV-UPGRADE-004", "No direct compatible-upgrade declaration matches the exact current profile.");
+    private static final Diagnostic UPGRADE_ACKNOWLEDGEMENT_REVISION_MISMATCH = new Diagnostic(
+            "GOV-UPGRADE-005", "The semantic-diff acknowledgement is bound to a different binding revision.");
+    private static final Diagnostic UPGRADE_ACKNOWLEDGEMENT_CURRENT_HASH_MISMATCH = new Diagnostic(
+            "GOV-UPGRADE-006", "The semantic-diff acknowledgement is bound to a different current hash.");
+    private static final Diagnostic UPGRADE_ACKNOWLEDGEMENT_CANDIDATE_HASH_MISMATCH = new Diagnostic(
+            "GOV-UPGRADE-007", "The semantic-diff acknowledgement is bound to a different candidate hash.");
+    private static final Diagnostic UPGRADE_CONFORMANCE_REVISION_MISMATCH = new Diagnostic(
+            "GOV-UPGRADE-008", "Conformance evidence is bound to a different binding revision.");
+    private static final Diagnostic UPGRADE_CONFORMANCE_CURRENT_HASH_MISMATCH = new Diagnostic(
+            "GOV-UPGRADE-009", "Conformance evidence is bound to a different current hash.");
+    private static final Diagnostic UPGRADE_CONFORMANCE_CANDIDATE_HASH_MISMATCH = new Diagnostic(
+            "GOV-UPGRADE-010", "Conformance evidence is bound to a different candidate hash.");
+    private static final Diagnostic UPGRADE_REQUIRED_REF_MISSING = new Diagnostic(
+            "GOV-UPGRADE-011", "Conformance evidence is missing a candidate-required ref.");
+    private static final Diagnostic UPGRADE_REVISION_OVERFLOW = new Diagnostic(
+            "GOV-UPGRADE-012", "The current binding revision cannot advance without overflow.");
+    private static final Diagnostic UPGRADE_AUTHORIZED = new Diagnostic(
+            "GOV-UPGRADE-013", "Exact compatible-upgrade facts authorize a new pinned binding revision.");
     private static final Comparator<Rule> CANONICAL_RULE_ORDER = Comparator
             .comparingInt((Rule rule) -> rule.effect() == RuleEffect.DENY ? 0 : 1)
             .thenComparing(rule -> rule.matcher().branch())
@@ -63,11 +89,15 @@ public final class CompiledPolicy {
             .thenComparingInt(LifecycleTransitionDeclaration::minimumApprovals)
             .thenComparing(LifecycleTransitionDeclaration::requiredChecks, CompiledPolicy::compareTextLists)
             .thenComparing(declaration -> declaration.sourceDisposition().name());
+    private static final Comparator<CompatibleUpgradeDeclaration> CANONICAL_UPGRADE_ORDER = Comparator
+            .comparing(CompatibleUpgradeDeclaration::sourceVersion)
+            .thenComparing(CompatibleUpgradeDeclaration::sourceSemanticHash)
+            .thenComparing(CompatibleUpgradeDeclaration::requiredRefs, CompiledPolicy::compareRequiredRefs);
 
     private final Snapshot snapshot;
 
     public CompiledPolicy(List<Rule> rules) {
-        this(rules, Optional.empty(), Optional.empty(), List.of());
+        this(rules, Optional.empty(), Optional.empty(), List.of(), List.of());
     }
 
     public CompiledPolicy(List<Rule> rules, BootstrapDeclaration bootstrapDeclaration) {
@@ -75,6 +105,7 @@ public final class CompiledPolicy {
                 rules,
                 Optional.of(Objects.requireNonNull(bootstrapDeclaration, "bootstrapDeclaration")),
                 Optional.empty(),
+                List.of(),
                 List.of());
     }
 
@@ -86,6 +117,7 @@ public final class CompiledPolicy {
                 rules,
                 Optional.of(Objects.requireNonNull(bootstrapDeclaration, "bootstrapDeclaration")),
                 Optional.of(Objects.requireNonNull(pullRequestMergeDeclaration, "pullRequestMergeDeclaration")),
+                List.of(),
                 List.of());
     }
 
@@ -95,6 +127,7 @@ public final class CompiledPolicy {
                 rules,
                 Optional.empty(),
                 Optional.of(Objects.requireNonNull(pullRequestMergeDeclaration, "pullRequestMergeDeclaration")),
+                List.of(),
                 List.of());
     }
 
@@ -104,7 +137,18 @@ public final class CompiledPolicy {
                 rules,
                 Optional.empty(),
                 Optional.empty(),
-                lifecycleTransitionDeclarations);
+                lifecycleTransitionDeclarations,
+                List.of());
+    }
+
+    public static CompiledPolicy withCompatibleUpgrades(
+            List<Rule> rules, List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations) {
+        return new CompiledPolicy(
+                rules,
+                Optional.empty(),
+                Optional.empty(),
+                List.of(),
+                compatibleUpgradeDeclarations);
     }
 
     public CompiledPolicy(
@@ -112,6 +156,20 @@ public final class CompiledPolicy {
             Optional<BootstrapDeclaration> bootstrapDeclaration,
             Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
             List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations) {
+        this(
+                rules,
+                bootstrapDeclaration,
+                pullRequestMergeDeclaration,
+                lifecycleTransitionDeclarations,
+                List.of());
+    }
+
+    public CompiledPolicy(
+            List<Rule> rules,
+            Optional<BootstrapDeclaration> bootstrapDeclaration,
+            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations) {
         List<Rule> canonicalRules = Objects.requireNonNull(rules, "rules").stream()
                 .sorted(CANONICAL_RULE_ORDER)
                 .distinct()
@@ -124,6 +182,12 @@ public final class CompiledPolicy {
                 .sorted(CANONICAL_LIFECYCLE_ORDER)
                 .distinct()
                 .toList();
+        List<CompatibleUpgradeDeclaration> canonicalCompatibleUpgrades = Objects.requireNonNull(
+                        compatibleUpgradeDeclarations, "compatibleUpgradeDeclarations").stream()
+                .map(declaration -> Objects.requireNonNull(declaration, "compatibleUpgradeDeclaration"))
+                .sorted(CANONICAL_UPGRADE_ORDER)
+                .distinct()
+                .toList();
         snapshot = new Snapshot(
                 SCHEMA_ID,
                 COMPILER_ID,
@@ -131,11 +195,13 @@ public final class CompiledPolicy {
                         canonicalRules,
                         bootstrapDeclaration,
                         pullRequestMergeDeclaration,
-                        canonicalLifecycleTransitions)).value(),
+                        canonicalLifecycleTransitions,
+                        canonicalCompatibleUpgrades)).value(),
                 canonicalRules,
                 bootstrapDeclaration,
                 pullRequestMergeDeclaration,
-                canonicalLifecycleTransitions);
+                canonicalLifecycleTransitions,
+                canonicalCompatibleUpgrades);
     }
 
     public Snapshot snapshot() {
@@ -265,6 +331,72 @@ public final class CompiledPolicy {
                 Decision.DENY, List.of(diagnostic), new LifecycleEffectPlan(List.of()));
     }
 
+    public CompatibleUpgradeAuthorization authorizeCompatibleUpgrade(CompatibleUpgradeFacts facts) {
+        Objects.requireNonNull(facts, "facts");
+        if (snapshot.compatibleUpgradeDeclarations().isEmpty()) {
+            return deniedUpgrade(UPGRADE_NOT_DECLARED);
+        }
+        if (!facts.lifetimeFamily().equals(facts.currentSelection().family())
+                || !facts.lifetimeFamily().equals(facts.candidateSelection().family())) {
+            return deniedUpgrade(UPGRADE_FAMILY_MISMATCH);
+        }
+        if (!snapshot.semanticHash().equals(facts.candidateSelection().semanticHash())) {
+            return deniedUpgrade(UPGRADE_CANDIDATE_HASH_MISMATCH);
+        }
+
+        Optional<CompatibleUpgradeDeclaration> matchingDeclaration = snapshot.compatibleUpgradeDeclarations().stream()
+                .filter(declaration -> declaration.sourceVersion().equals(facts.currentSelection().version()))
+                .filter(declaration -> declaration.sourceSemanticHash().equals(
+                        facts.currentSelection().semanticHash()))
+                .findFirst();
+        if (matchingDeclaration.isEmpty()) {
+            return deniedUpgrade(UPGRADE_DIRECT_EDGE_MISSING);
+        }
+
+        CompatibleUpgradeAcknowledgement acknowledgement = facts.acknowledgement();
+        CompatibleUpgradeConformanceEvidence conformance = facts.conformanceEvidence();
+        List<Diagnostic> diagnostics = new ArrayList<>();
+        if (acknowledgement.expectedBindingRevision() != facts.currentBindingRevision()) {
+            diagnostics.add(UPGRADE_ACKNOWLEDGEMENT_REVISION_MISMATCH);
+        }
+        if (!acknowledgement.currentSemanticHash().equals(facts.currentSelection().semanticHash())) {
+            diagnostics.add(UPGRADE_ACKNOWLEDGEMENT_CURRENT_HASH_MISMATCH);
+        }
+        if (!acknowledgement.candidateSemanticHash().equals(facts.candidateSelection().semanticHash())) {
+            diagnostics.add(UPGRADE_ACKNOWLEDGEMENT_CANDIDATE_HASH_MISMATCH);
+        }
+        if (conformance.expectedBindingRevision() != facts.currentBindingRevision()) {
+            diagnostics.add(UPGRADE_CONFORMANCE_REVISION_MISMATCH);
+        }
+        if (!conformance.currentSemanticHash().equals(facts.currentSelection().semanticHash())) {
+            diagnostics.add(UPGRADE_CONFORMANCE_CURRENT_HASH_MISMATCH);
+        }
+        if (!conformance.candidateSemanticHash().equals(facts.candidateSelection().semanticHash())) {
+            diagnostics.add(UPGRADE_CONFORMANCE_CANDIDATE_HASH_MISMATCH);
+        }
+        if (!conformance.observedRequiredRefs().containsAll(matchingDeclaration.orElseThrow().requiredRefs())) {
+            diagnostics.add(UPGRADE_REQUIRED_REF_MISSING);
+        }
+        if (facts.currentBindingRevision() == Long.MAX_VALUE) {
+            diagnostics.add(UPGRADE_REVISION_OVERFLOW);
+        }
+        if (!diagnostics.isEmpty()) {
+            return new CompatibleUpgradeAuthorization(
+                    Decision.DENY, diagnostics, new CompatibleUpgradeEffectPlan(List.of()));
+        }
+        return new CompatibleUpgradeAuthorization(
+                Decision.ALLOW,
+                List.of(UPGRADE_AUTHORIZED),
+                new CompatibleUpgradeEffectPlan(List.of(new UpgradeBinding(
+                        facts.currentBindingRevision() + 1,
+                        facts.candidateSelection()))));
+    }
+
+    private static CompatibleUpgradeAuthorization deniedUpgrade(Diagnostic diagnostic) {
+        return new CompatibleUpgradeAuthorization(
+                Decision.DENY, List.of(diagnostic), new CompatibleUpgradeEffectPlan(List.of()));
+    }
+
     public BootstrapConformance checkBootstrap(CandidateBootstrapRefSnapshot candidate) {
         Objects.requireNonNull(candidate, "candidate");
         if (snapshot.bootstrapDeclaration().isEmpty()) {
@@ -300,7 +432,8 @@ public final class CompiledPolicy {
             List<Rule> rules,
             Optional<BootstrapDeclaration> bootstrapDeclaration,
             Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
-            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations) {
+            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations) {
         Map<String, String> fields = new LinkedHashMap<>();
         fields.put("schema.id", SCHEMA_ID);
         fields.put("compiler.id", COMPILER_ID);
@@ -355,6 +488,20 @@ public final class CompiledPolicy {
                 fields.put(prefix + "sourceDisposition", declaration.sourceDisposition().name());
             }
         }
+        if (!compatibleUpgradeDeclarations.isEmpty()) {
+            fields.put("compatibleUpgrade.count", Integer.toString(compatibleUpgradeDeclarations.size()));
+            for (int index = 0; index < compatibleUpgradeDeclarations.size(); index++) {
+                CompatibleUpgradeDeclaration declaration = compatibleUpgradeDeclarations.get(index);
+                String prefix = "compatibleUpgrade." + index + ".";
+                fields.put(prefix + "sourceVersion", declaration.sourceVersion());
+                fields.put(prefix + "sourceSemanticHash", declaration.sourceSemanticHash());
+                fields.put(prefix + "requiredRef.count", Integer.toString(declaration.requiredRefs().size()));
+                for (int refIndex = 0; refIndex < declaration.requiredRefs().size(); refIndex++) {
+                    fields.put(prefix + "requiredRef." + refIndex,
+                            declaration.requiredRefs().get(refIndex).exactRef());
+                }
+            }
+        }
         return fields;
     }
 
@@ -377,6 +524,77 @@ public final class CompiledPolicy {
         EXTRA_UNDECLARED_REF,
         CONFLICTING_REF,
         ATOMICITY_REQUIRED
+    }
+
+    public record RequiredRef(String exactRef) implements Comparable<RequiredRef> {
+        public RequiredRef {
+            requireText(exactRef, "exactRef");
+        }
+
+        @Override
+        public int compareTo(RequiredRef other) {
+            return exactRef.compareTo(Objects.requireNonNull(other, "other").exactRef);
+        }
+    }
+
+    public record CompatibleUpgradeDeclaration(
+            String sourceVersion,
+            String sourceSemanticHash,
+            List<RequiredRef> requiredRefs) {
+        public CompatibleUpgradeDeclaration {
+            requireText(sourceVersion, "sourceVersion");
+            requireText(sourceSemanticHash, "sourceSemanticHash");
+            requiredRefs = Objects.requireNonNull(requiredRefs, "requiredRefs").stream()
+                    .map(ref -> Objects.requireNonNull(ref, "requiredRef"))
+                    .sorted()
+                    .distinct()
+                    .toList();
+        }
+    }
+
+    public record CompatibleUpgradeAcknowledgement(
+            long expectedBindingRevision,
+            String currentSemanticHash,
+            String candidateSemanticHash) {
+        public CompatibleUpgradeAcknowledgement {
+            requirePositiveRevision(expectedBindingRevision, "expectedBindingRevision");
+            requireText(currentSemanticHash, "currentSemanticHash");
+            requireText(candidateSemanticHash, "candidateSemanticHash");
+        }
+    }
+
+    public record CompatibleUpgradeConformanceEvidence(
+            long expectedBindingRevision,
+            String currentSemanticHash,
+            String candidateSemanticHash,
+            List<RequiredRef> observedRequiredRefs) {
+        public CompatibleUpgradeConformanceEvidence {
+            requirePositiveRevision(expectedBindingRevision, "expectedBindingRevision");
+            requireText(currentSemanticHash, "currentSemanticHash");
+            requireText(candidateSemanticHash, "candidateSemanticHash");
+            observedRequiredRefs = Objects.requireNonNull(observedRequiredRefs, "observedRequiredRefs").stream()
+                    .map(ref -> Objects.requireNonNull(ref, "observedRequiredRef"))
+                    .sorted()
+                    .distinct()
+                    .toList();
+        }
+    }
+
+    public record CompatibleUpgradeFacts(
+            String lifetimeFamily,
+            ProfileSelection currentSelection,
+            long currentBindingRevision,
+            ProfileSelection candidateSelection,
+            CompatibleUpgradeAcknowledgement acknowledgement,
+            CompatibleUpgradeConformanceEvidence conformanceEvidence) {
+        public CompatibleUpgradeFacts {
+            requireText(lifetimeFamily, "lifetimeFamily");
+            requireProfileSelection(currentSelection, "currentSelection");
+            requirePositiveRevision(currentBindingRevision, "currentBindingRevision");
+            requireProfileSelection(candidateSelection, "candidateSelection");
+            Objects.requireNonNull(acknowledgement, "acknowledgement");
+            Objects.requireNonNull(conformanceEvidence, "conformanceEvidence");
+        }
     }
 
     public record BootstrapDeclaration(
@@ -605,7 +823,8 @@ public final class CompiledPolicy {
             List<Rule> canonicalRules,
             Optional<BootstrapDeclaration> bootstrapDeclaration,
             Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
-            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations) {
+            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations) {
         public Snapshot {
             requireText(schemaId, "schemaId");
             requireText(compilerId, "compilerId");
@@ -616,6 +835,27 @@ public final class CompiledPolicy {
                     pullRequestMergeDeclaration, "pullRequestMergeDeclaration");
             lifecycleTransitionDeclarations = List.copyOf(Objects.requireNonNull(
                     lifecycleTransitionDeclarations, "lifecycleTransitionDeclarations"));
+            compatibleUpgradeDeclarations = List.copyOf(Objects.requireNonNull(
+                    compatibleUpgradeDeclarations, "compatibleUpgradeDeclarations"));
+        }
+
+        public Snapshot(
+                String schemaId,
+                String compilerId,
+                String semanticHash,
+                List<Rule> canonicalRules,
+                Optional<BootstrapDeclaration> bootstrapDeclaration,
+                Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+                List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations) {
+            this(
+                    schemaId,
+                    compilerId,
+                    semanticHash,
+                    canonicalRules,
+                    bootstrapDeclaration,
+                    pullRequestMergeDeclaration,
+                    lifecycleTransitionDeclarations,
+                    List.of());
         }
 
         public Snapshot(
@@ -632,6 +872,7 @@ public final class CompiledPolicy {
                     canonicalRules,
                     bootstrapDeclaration,
                     pullRequestMergeDeclaration,
+                    List.of(),
                     List.of());
         }
     }
@@ -714,6 +955,36 @@ public final class CompiledPolicy {
         }
     }
 
+    public record UpgradeBinding(long revision, ProfileSelection selection) {
+        public UpgradeBinding {
+            requirePositiveRevision(revision, "revision");
+            requireProfileSelection(selection, "selection");
+        }
+    }
+
+    public record CompatibleUpgradeEffectPlan(List<UpgradeBinding> bindings) {
+        public CompatibleUpgradeEffectPlan {
+            bindings = List.copyOf(Objects.requireNonNull(bindings, "bindings"));
+            bindings.forEach(binding -> Objects.requireNonNull(binding, "binding"));
+            if (bindings.size() > 1) {
+                throw new IllegalArgumentException("bindings must contain at most one upgrade binding");
+            }
+        }
+    }
+
+    public record CompatibleUpgradeAuthorization(
+            Decision decision, List<Diagnostic> diagnostics, CompatibleUpgradeEffectPlan effectPlan) {
+        public CompatibleUpgradeAuthorization {
+            Objects.requireNonNull(decision, "decision");
+            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
+            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
+            Objects.requireNonNull(effectPlan, "effectPlan");
+            if ((decision == Decision.ALLOW) != !effectPlan.bindings().isEmpty()) {
+                throw new IllegalArgumentException("decision must agree with compatible upgrade effect plan");
+            }
+        }
+    }
+
     public record Evaluation(Decision decision, List<Diagnostic> diagnostics, EffectPlan effectPlan) {
         public Evaluation {
             Objects.requireNonNull(decision, "decision");
@@ -731,6 +1002,30 @@ public final class CompiledPolicy {
             }
         }
         return Integer.compare(left.size(), right.size());
+    }
+
+    private static int compareRequiredRefs(List<RequiredRef> left, List<RequiredRef> right) {
+        int sharedSize = Math.min(left.size(), right.size());
+        for (int index = 0; index < sharedSize; index++) {
+            int comparison = left.get(index).compareTo(right.get(index));
+            if (comparison != 0) {
+                return comparison;
+            }
+        }
+        return Integer.compare(left.size(), right.size());
+    }
+
+    private static void requireProfileSelection(ProfileSelection selection, String name) {
+        Objects.requireNonNull(selection, name);
+        requireText(selection.family(), name + ".family");
+        requireText(selection.version(), name + ".version");
+        requireText(selection.semanticHash(), name + ".semanticHash");
+    }
+
+    private static void requirePositiveRevision(long revision, String name) {
+        if (revision < 1) {
+            throw new IllegalArgumentException(name + " must be positive");
+        }
     }
 
     private static String requireText(String value, String name) {

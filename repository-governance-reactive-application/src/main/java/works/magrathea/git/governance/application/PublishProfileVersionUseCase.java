@@ -43,7 +43,8 @@ public final class PublishProfileVersionUseCase {
                 profile.yaml(),
                 PublishedProfileVersion.CURRENT_STORAGE_SCHEMA,
                 PublishedProfileVersion.CURRENT_COMPILER_VERSION,
-                profile.normalizedSemanticFields());
+                profile.normalizedSemanticFields(),
+                profile.compiledPolicy().snapshot().compatibleUpgradeDeclarations());
         return publications.publish(command.authorizedPublisherId(), published);
     }
 }

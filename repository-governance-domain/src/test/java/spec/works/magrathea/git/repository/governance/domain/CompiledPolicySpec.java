@@ -11,6 +11,12 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Bootstrap
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapRefTransition;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapViolation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CandidateBootstrapRefSnapshot;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAcknowledgement;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeConformanceEvidence;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeEffectPlan;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.EffectPlan;
@@ -29,9 +35,12 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStra
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
+import works.magrathea.git.repository.governance.domain.ProfileSelection;
 
 public class CompiledPolicySpec extends CompiledPolicySpecSupport {
     public void it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed() {
@@ -386,6 +395,155 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                         "GOV-LIFECYCLE-008", "The lifecycle merge strategy is not declared."));
     }
 
+    public void it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one() {
+        Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+        RequiredRef main = new RequiredRef("refs/heads/main");
+        RequiredRef develop = new RequiredRef("refs/heads/develop");
+        CompatibleUpgradeDeclaration direct = new CompatibleUpgradeDeclaration(
+                "1.0.0",
+                "sha256:profile-a",
+                List.of(main, develop, main));
+        CompatibleUpgradeDeclaration reordered = new CompatibleUpgradeDeclaration(
+                "1.0.0",
+                "sha256:profile-a",
+                List.of(develop, main));
+        CompiledPolicy candidatePolicy = CompiledPolicy.withCompatibleUpgrades(
+                List.of(denyDevelop), List.of(direct, reordered));
+        CompiledPolicy canonicalCandidatePolicy = CompiledPolicy.withCompatibleUpgrades(
+                List.of(denyDevelop), List.of(reordered));
+        CompiledPolicy changedSourceVersion = CompiledPolicy.withCompatibleUpgrades(
+                List.of(denyDevelop), List.of(new CompatibleUpgradeDeclaration(
+                        "release-A", "sha256:profile-a", List.of(develop, main))));
+        CompiledPolicy changedSourceHash = CompiledPolicy.withCompatibleUpgrades(
+                List.of(denyDevelop), List.of(new CompatibleUpgradeDeclaration(
+                        "1.0.0", "sha256:profile-other", List.of(develop, main))));
+        CompiledPolicy changedRequiredRefs = CompiledPolicy.withCompatibleUpgrades(
+                List.of(denyDevelop), List.of(new CompatibleUpgradeDeclaration(
+                        "1.0.0", "sha256:profile-a", List.of(main))));
+
+        shouldEqual(candidatePolicy.snapshot(), canonicalCandidatePolicy.snapshot());
+        shouldEqual(candidatePolicy.snapshot().compatibleUpgradeDeclarations(), List.of(reordered));
+        shouldEqual(candidatePolicy.snapshot().semanticHash(), canonicalCandidatePolicy.snapshot().semanticHash());
+        shouldEqual(candidatePolicy.snapshot().semanticHash()
+                .equals(changedSourceVersion.snapshot().semanticHash()), false);
+        shouldEqual(candidatePolicy.snapshot().semanticHash()
+                .equals(changedSourceHash.snapshot().semanticHash()), false);
+        shouldEqual(candidatePolicy.snapshot().semanticHash()
+                .equals(changedRequiredRefs.snapshot().semanticHash()), false);
+        shouldEqual(candidatePolicy.snapshot().semanticHash()
+                .equals(new CompiledPolicy(List.of(denyDevelop)).snapshot().semanticHash()), false);
+
+        ProfileSelection current = new ProfileSelection(
+                "magrathea:git-flow", "1.0.0", "sha256:profile-a");
+        ProfileSelection candidate = new ProfileSelection(
+                "magrathea:git-flow", "1.0.1", candidatePolicy.snapshot().semanticHash());
+        CompatibleUpgradeAcknowledgement acknowledgement = new CompatibleUpgradeAcknowledgement(
+                7, current.semanticHash(), candidate.semanticHash());
+        CompatibleUpgradeConformanceEvidence conformance = new CompatibleUpgradeConformanceEvidence(
+                7, current.semanticHash(), candidate.semanticHash(), List.of(main, develop, main));
+        CompatibleUpgradeFacts satisfyingFacts = new CompatibleUpgradeFacts(
+                "magrathea:git-flow", current, 7, candidate, acknowledgement, conformance);
+        CompatibleUpgradeAuthorization authorized = new CompatibleUpgradeAuthorization(
+                Decision.ALLOW,
+                List.of(new Diagnostic(
+                        "GOV-UPGRADE-013", "Exact compatible-upgrade facts authorize a new pinned binding revision.")),
+                new CompatibleUpgradeEffectPlan(List.of(new UpgradeBinding(8, candidate))));
+
+        shouldEqual(candidatePolicy.authorizeCompatibleUpgrade(satisfyingFacts), authorized);
+        shouldEqual(canonicalCandidatePolicy.authorizeCompatibleUpgrade(satisfyingFacts), authorized);
+
+        CompatibleUpgradeFacts wrongDirectSource = new CompatibleUpgradeFacts(
+                satisfyingFacts.lifetimeFamily(),
+                new ProfileSelection(current.family(), current.version(), "sha256:profile-stale"),
+                satisfyingFacts.currentBindingRevision(),
+                candidate,
+                acknowledgement,
+                conformance);
+        shouldEqual(candidatePolicy.authorizeCompatibleUpgrade(wrongDirectSource), deniedUpgrade(
+                "GOV-UPGRADE-004", "No direct compatible-upgrade declaration matches the exact current profile."));
+        shouldEqual(new CompiledPolicy(List.of(denyDevelop)).authorizeCompatibleUpgrade(satisfyingFacts), deniedUpgrade(
+                "GOV-UPGRADE-001", "The candidate policy declares no compatible upgrade edge."));
+        shouldEqual(candidatePolicy.authorizeCompatibleUpgrade(new CompatibleUpgradeFacts(
+                        "magrathea:classic",
+                        current,
+                        7,
+                        candidate,
+                        acknowledgement,
+                        conformance)),
+                deniedUpgrade(
+                        "GOV-UPGRADE-002", "Current and candidate profiles must match the repository lifetime family."));
+        shouldEqual(candidatePolicy.authorizeCompatibleUpgrade(new CompatibleUpgradeFacts(
+                        satisfyingFacts.lifetimeFamily(),
+                        current,
+                        7,
+                        new ProfileSelection(candidate.family(), candidate.version(), "sha256:uncompiled-candidate"),
+                        acknowledgement,
+                        conformance)),
+                deniedUpgrade(
+                        "GOV-UPGRADE-003", "The candidate selection must pin this compiled policy semantic hash."));
+
+        CompatibleUpgradeAcknowledgement staleAcknowledgement = new CompatibleUpgradeAcknowledgement(
+                6, "sha256:acknowledged-old", "sha256:acknowledged-candidate");
+        CompatibleUpgradeConformanceEvidence staleConformance = new CompatibleUpgradeConformanceEvidence(
+                6,
+                "sha256:observed-old",
+                "sha256:observed-candidate",
+                List.of(main));
+        shouldEqual(candidatePolicy.authorizeCompatibleUpgrade(new CompatibleUpgradeFacts(
+                        satisfyingFacts.lifetimeFamily(),
+                        current,
+                        Long.MAX_VALUE,
+                        candidate,
+                        staleAcknowledgement,
+                        staleConformance)),
+                new CompatibleUpgradeAuthorization(
+                        Decision.DENY,
+                        List.of(
+                                new Diagnostic(
+                                        "GOV-UPGRADE-005",
+                                        "The semantic-diff acknowledgement is bound to a different binding revision."),
+                                new Diagnostic(
+                                        "GOV-UPGRADE-006",
+                                        "The semantic-diff acknowledgement is bound to a different current hash."),
+                                new Diagnostic(
+                                        "GOV-UPGRADE-007",
+                                        "The semantic-diff acknowledgement is bound to a different candidate hash."),
+                                new Diagnostic(
+                                        "GOV-UPGRADE-008",
+                                        "Conformance evidence is bound to a different binding revision."),
+                                new Diagnostic(
+                                        "GOV-UPGRADE-009",
+                                        "Conformance evidence is bound to a different current hash."),
+                                new Diagnostic(
+                                        "GOV-UPGRADE-010",
+                                        "Conformance evidence is bound to a different candidate hash."),
+                                new Diagnostic(
+                                        "GOV-UPGRADE-011",
+                                        "Conformance evidence is missing a candidate-required ref."),
+                                new Diagnostic(
+                                        "GOV-UPGRADE-012",
+                                        "The current binding revision cannot advance without overflow.")),
+                        new CompatibleUpgradeEffectPlan(List.of())));
+
+        shouldEqual(constructionFailure(() -> new RequiredRef(" ")), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new CompatibleUpgradeDeclaration(
+                null, "sha256:profile-a", List.of(main))), NullPointerException.class);
+        shouldEqual(constructionFailure(() -> new CompatibleUpgradeDeclaration(
+                "1.0.0", " ", List.of(main))), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new CompatibleUpgradeDeclaration(
+                "1.0.0", "sha256:profile-a", null)), NullPointerException.class);
+        shouldEqual(constructionFailure(() -> new CompatibleUpgradeAcknowledgement(
+                0, current.semanticHash(), candidate.semanticHash())), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new CompatibleUpgradeConformanceEvidence(
+                7, current.semanticHash(), candidate.semanticHash(), null)), NullPointerException.class);
+        shouldEqual(constructionFailure(() -> new CompatibleUpgradeFacts(
+                " ", current, 7, candidate, acknowledgement, conformance)), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new CompatibleUpgradeFacts(
+                current.family(), null, 7, candidate, acknowledgement, conformance)), NullPointerException.class);
+        shouldEqual(constructionFailure(() -> new CompatibleUpgradeFacts(
+                current.family(), current, 7, candidate, null, conformance)), NullPointerException.class);
+    }
+
     public void it_composes_all_policy_declarations_in_one_semantic_snapshot() {
         Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
         BootstrapDeclaration bootstrap = new BootstrapDeclaration(
@@ -419,6 +577,20 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         shouldEqual(composed.snapshot().lifecycleTransitionDeclarations(), List.of(finishFeature));
         shouldEqual(composed.snapshot().semanticHash()
                 .equals(new CompiledPolicy(List.of(denyDevelop), bootstrap, merge).snapshot().semanticHash()), false);
+    }
+
+    private CompatibleUpgradeAuthorization deniedUpgrade(String code, String message) {
+        return new CompatibleUpgradeAuthorization(
+                Decision.DENY, List.of(new Diagnostic(code, message)), new CompatibleUpgradeEffectPlan(List.of()));
+    }
+
+    private Class<? extends RuntimeException> constructionFailure(Runnable construction) {
+        try {
+            construction.run();
+            return null;
+        } catch (RuntimeException failure) {
+            return failure.getClass();
+        }
     }
 
     private LifecycleAuthorization deniedLifecycle(String code, String message) {

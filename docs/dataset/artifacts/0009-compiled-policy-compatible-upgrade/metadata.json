@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "9dc6bc47-bcba-40ba-abd8-27839127d89b",
+  "parentTraceId": null,
+  "startedAt": "2026-07-13T20:30:35.539Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Fresh trace: implement smallest pure-domain REQ-GOV-007 slice under strict JavaSpec BDD, mandatory raw dataset. Exact installed launcher is 1.0.0-RC4-dev-3790931 JAR SHA c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b; capture fingerprint first. Extend public generic CompiledPolicy semantic model with canonical compatible-upgrade declaration: exact opaque source version + source semantic hash and closed typed required refs; direct edges only, sorted/deduped, participates in Snapshot/canonical hash fields, no SemVer/ranges/transitivity/family dispatch. Add focused pure authorization behavior consuming lifetime family/current exact ProfileSelection+binding revision, candidate exact ProfileSelection and declaration, acknowledgement bound to expected revision/current hash/candidate hash, and conformance evidence bound likewise plus observed required refs. Stable failures; success N+1 exact pinned candidate. Null/blank/overflow. Exclude YAML/application/persistence/audit, REQ022/040/general conformance. Strict describe/generate/sealed rules, meaningful RED, focused/full/module/reactor, clean bounded diff. Record candidate dataset episode 0009.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-12T07:35:23.098Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b",
+  "initialGit": {
+    "head": "98932a2777890140cfc86244ad5a832e3119c91f",
+    "tree": "03320061c3dc673ba5961a59b78618970f1321dd",
+    "statusPorcelainV2": ""
+  }
+}

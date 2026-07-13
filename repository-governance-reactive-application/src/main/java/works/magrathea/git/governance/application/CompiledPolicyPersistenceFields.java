@@ -9,12 +9,14 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
@@ -76,6 +78,18 @@ public final class CompiledPolicyPersistenceFields {
             fields.put(prefix + "sourceDisposition",
                     transition.sourceDisposition().name().toLowerCase(java.util.Locale.ROOT));
         }
+        List<CompatibleUpgradeDeclaration> upgrades =
+                compiledPolicy.snapshot().compatibleUpgradeDeclarations();
+        for (int index = 0; index < upgrades.size(); index++) {
+            String prefix = "compatibleUpgrades.%04d.".formatted(index);
+            CompatibleUpgradeDeclaration upgrade = upgrades.get(index);
+            fields.put(prefix + "sourceVersion", upgrade.sourceVersion());
+            fields.put(prefix + "sourceSemanticHash", upgrade.sourceSemanticHash());
+            for (int refIndex = 0; refIndex < upgrade.requiredRefs().size(); refIndex++) {
+                fields.put(prefix + "requiredRefs.%04d".formatted(refIndex),
+                        upgrade.requiredRefs().get(refIndex).exactRef());
+            }
+        }
         List<Rule> rules = compiledPolicy.snapshot().canonicalRules();
         for (int index = 0; index < rules.size(); index++) {
             String prefix = "rules.%04d.".formatted(index);
@@ -112,8 +126,9 @@ public final class CompiledPolicyPersistenceFields {
         BootstrapDeclaration bootstrap = decodeBootstrap(fields);
         PullRequestMergeDeclaration merge = decodePullRequestMerge(fields);
         List<LifecycleTransitionDeclaration> transitions = decodeLifecycleTransitions(fields);
+        List<CompatibleUpgradeDeclaration> upgrades = decodeCompatibleUpgrades(fields);
         return new CompiledPolicy(
-                rules, Optional.ofNullable(bootstrap), Optional.ofNullable(merge), transitions);
+                rules, Optional.ofNullable(bootstrap), Optional.ofNullable(merge), transitions, upgrades);
     }
 
     private static BootstrapDeclaration decodeBootstrap(Map<String, String> fields) {
@@ -195,6 +210,32 @@ public final class CompiledPolicyPersistenceFields {
             }
         }
         return List.copyOf(transitions);
+    }
+
+    private static List<CompatibleUpgradeDeclaration> decodeCompatibleUpgrades(
+            Map<String, String> fields) {
+        List<CompatibleUpgradeDeclaration> upgrades = new ArrayList<>();
+        for (int index = 0; ; index++) {
+            String prefix = "compatibleUpgrades.%04d.".formatted(index);
+            String sourceVersion = fields.get(prefix + "sourceVersion");
+            String sourceHash = fields.get(prefix + "sourceSemanticHash");
+            if (sourceVersion == null && sourceHash == null) {
+                break;
+            }
+            List<String> requiredRefNames = indexedValues(fields, prefix + "requiredRefs.");
+            if (sourceVersion == null || sourceHash == null || requiredRefNames.isEmpty()) {
+                throw new IllegalStateException("Incomplete persisted compatible-upgrade declaration");
+            }
+            try {
+                upgrades.add(new CompatibleUpgradeDeclaration(
+                        sourceVersion,
+                        sourceHash,
+                        requiredRefNames.stream().map(RequiredRef::new).toList()));
+            } catch (IllegalArgumentException invalid) {
+                throw new IllegalStateException("Unsupported persisted compatible-upgrade declaration", invalid);
+            }
+        }
+        return List.copyOf(upgrades);
     }
 
     private static List<String> indexedValues(Map<String, String> fields, String prefix) {

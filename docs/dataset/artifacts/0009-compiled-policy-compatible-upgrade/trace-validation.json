@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "9dc6bc47-bcba-40ba-abd8-27839127d89b",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 205,
+    "eventsSha256": "e43864e7439ffafd6273bb0ff21b071aa5814507c8c97e0354de2c99c6e94522",
+    "finalEventHash": "25ea3dc16d1af1d75eeba4efdaef78a3b16935101f26a883bf4e6a965e458f17",
+    "metadataSha256": "937387484ea066e688b9eee02982a918453f474a6dad8c33fd709e6dabed5076",
+    "patchSha256": "5844006d92519af72cdd5f085ffc821b9126ef618fa1d5bbca634a9d249e2383"
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 205 sequences, zero-rooted links, canonical event hashes, terminal hash, and sealed source SHA-256 values were independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "agent=spec-driven; prompt=bdd-java-spec-driven-v9; captureMode=RAW_EVENT_STREAM; workflow registry SHA-256 58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b; runtime tool registry SHA-256 e18c268c80292aed3a9b410b6a8298c07dc338d634cc9c36d2884b7ca9e063d5."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequences 12/15 contain the exact selected JAR path, version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "existingSubjectBoundary",
+      "status": "PASS",
+      "evidence": "CompiledPolicy.java and CompiledPolicySpec.java existed in the clean initial tree. productionCreationMode=NOT_APPLICABLE_EXISTING_SUBJECT; describe and run --generate were correctly not repeated."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "CompiledPolicy baseline 5/5; complete specification edit; meaningful missing-member compilation RED; complete production edit; focused 1/1, CompiledPolicy 6/6, and domain 9/9 with zero pending."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Seal and exact patch contain only CompiledPolicy.java and CompiledPolicySpec.java. Pre/post SHA-256 values, 473 insertions/6 deletions, and synthetic candidate tree f9d3965e46f268819249b10cfb9d15e457de03c2 independently agree."
+    },
+    {
+      "name": "broadVerification",
+      "status": "PASS",
+      "evidence": "Sealed module verification passed 9 tests; all 26 reactor modules including acceptance-tests passed. JavaSpec dry-run explicitly reported no pending generation/update work."
+    },
+    {
+      "name": "independentReplay",
+      "status": "PASS",
+      "evidence": "Dataset-writer pinned the sealed JAR and replayed the focused JavaSpec example 1/1, then repeated module verification with 9 tests and BUILD SUCCESS."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "Private roots remain only in immutable raw evidence. The derived candidate redacts them and emits no reward or RL state."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack contract validator passed directly."
+    }
+  ]
+}

@@ -29,6 +29,8 @@ import org.eclipse.jgit.revwalk.RevWalk;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
+import works.magrathea.git.governance.application.CompiledPolicyPersistenceFields;
+import works.magrathea.git.governance.repository.application.AppendCompatibleUpgradeBindingPort;
 import works.magrathea.git.governance.repository.application.CreateInitialRepositoryProfileBindingPort;
 import works.magrathea.git.governance.repository.application.GovernanceAuthoritySnapshot;
 import works.magrathea.git.governance.repository.application.LoadGovernanceAuthorityForProjectionRebuildPort;
@@ -50,6 +52,7 @@ public final class LocalBareGovernanceGitStore implements
         ResolveProfileCustomizationSourcePort,
         CreateInitialRepositoryProfileBindingPort,
         ResolveCurrentRepositoryProfileBindingPort,
+        AppendCompatibleUpgradeBindingPort,
         LoadGovernanceAuthorityForProjectionRebuildPort,
         AutoCloseable {
 
@@ -103,10 +106,19 @@ public final class LocalBareGovernanceGitStore implements
     public Mono<RepositoryProfileBinding> resolve(String repositoryId) {
         return blocking(() -> {
             try (Repository repository = openRepository()) {
-                String content = readRequired(repository, bindingRevisionPath(repositoryId, 1));
-                return decodeBinding(content);
+                return loadCurrentBinding(repository, repositoryId);
             }
         });
+    }
+
+    @Override
+    public Mono<RepositoryProfileBinding> appendCompatibleUpgrade(
+            String repositoryId,
+            long expectedCurrentRevision,
+            String expectedCurrentSemanticHash,
+            RepositoryProfileBinding nextBinding) {
+        return blocking(() -> appendCompatibleUpgradeSynchronously(
+                repositoryId, expectedCurrentRevision, expectedCurrentSemanticHash, nextBinding));
     }
 
     @Override
@@ -198,6 +210,60 @@ public final class LocalBareGovernanceGitStore implements
         }
     }
 
+    private RepositoryProfileBinding appendCompatibleUpgradeSynchronously(
+            String repositoryId,
+            long expectedCurrentRevision,
+            String expectedCurrentSemanticHash,
+            RepositoryProfileBinding nextBinding) throws IOException {
+        try (Repository repository = openRepository()) {
+            RepositoryProfileBinding current = loadCurrentBinding(repository, repositoryId);
+            if (current.revision() != expectedCurrentRevision
+                    || !current.semanticHash().equals(expectedCurrentSemanticHash)) {
+                throw new IllegalStateException("Compatible-upgrade binding compare-and-set failed");
+            }
+            if (!nextBinding.repositoryId().equals(repositoryId)
+                    || nextBinding.revision() != Math.addExact(expectedCurrentRevision, 1)
+                    || !nextBinding.family().equals(current.family())) {
+                throw new IllegalArgumentException("Invalid compatible-upgrade binding append");
+            }
+            PublishedProfileVersion candidate = loadProfile(
+                    repository, nextBinding.family(), nextBinding.version());
+            if (!candidate.semanticHash().equals(nextBinding.semanticHash())) {
+                throw new IllegalArgumentException("Upgrade binding hash does not match published candidate");
+            }
+            String path = bindingRevisionPath(repositoryId, nextBinding.revision());
+            if (exists(repository, path)) {
+                throw new IllegalStateException("Compatible-upgrade binding revision already exists");
+            }
+            commit(repository, Map.of(path, encodeBinding(nextBinding).getBytes(StandardCharsets.UTF_8)),
+                    "Upgrade repository governance " + repositoryId + " to revision "
+                            + nextBinding.revision());
+            return nextBinding;
+        }
+    }
+
+    private RepositoryProfileBinding loadCurrentBinding(
+            Repository repository, String repositoryId) throws IOException {
+        String prefix = "bindings/" + safe(repositoryId) + "/revisions/";
+        RepositoryProfileBinding current = null;
+        for (String path : readEntries(repository, repository.resolve(REF)).keySet()) {
+            if (!path.startsWith(prefix) || !path.endsWith("/manifest")) {
+                continue;
+            }
+            RepositoryProfileBinding candidate = decodeBinding(readRequired(repository, path));
+            if (!candidate.repositoryId().equals(repositoryId)) {
+                throw new IllegalStateException("Authoritative binding path identity mismatch");
+            }
+            if (current == null || candidate.revision() > current.revision()) {
+                current = candidate;
+            }
+        }
+        if (current == null) {
+            throw new NoSuchElementException("Governance record not found");
+        }
+        return current;
+    }
+
     private void commit(Repository repository, Map<String, byte[]> additions, String message)
             throws IOException {
         ObjectId expectedHead = repository.resolve(REF);
@@ -281,7 +347,9 @@ public final class LocalBareGovernanceGitStore implements
                 source,
                 manifest.get("storageSchema"),
                 manifest.get("compilerVersion"),
-                normalizedFields);
+                normalizedFields,
+                CompiledPolicyPersistenceFields.decode(normalizedFields)
+                        .snapshot().compatibleUpgradeDeclarations());
     }
 
     private String findIntroducingRevision(

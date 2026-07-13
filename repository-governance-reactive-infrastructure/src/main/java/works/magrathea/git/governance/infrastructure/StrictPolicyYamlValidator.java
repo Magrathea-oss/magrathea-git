@@ -35,12 +35,14 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
@@ -51,8 +53,12 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
     private static final Set<String> ROOT_FIELDS = Set.of("apiVersion", "kind", "metadata", "policy");
     private static final Set<String> METADATA_FIELDS = Set.of("name", "family", "version");
     private static final Set<String> POLICY_FIELDS = Set.of(
-            "bootstrap", "pullRequestMerge", "lifecycleTransitions", "rules");
+            "bootstrap", "pullRequestMerge", "lifecycleTransitions", "compatibleUpgrades", "rules");
     private static final Set<String> BOOTSTRAP_FIELDS = Set.of("operation", "refs", "atomicity");
+    private static final Set<String> COMPATIBLE_UPGRADE_FIELDS = Set.of(
+            "sourceVersion", "sourceSemanticHash", "requiredRefs");
+    private static final int MAX_COMPATIBLE_UPGRADES = 32;
+    private static final int MAX_COMPATIBLE_UPGRADE_REFS = 32;
     private static final Set<String> PULL_REQUEST_MERGE_FIELDS = Set.of(
             "targetRefs", "strategies", "minimumApprovals", "requiredChecks");
     private static final Set<String> LIFECYCLE_TRANSITION_FIELDS = Set.of(
@@ -223,6 +229,11 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                 if (result != null) {
                     return result;
                 }
+            } else if (field.equals("compatibleUpgrades")) {
+                PolicyRejectionReason result = inspectCompatibleUpgrades(tuple.getValueNode());
+                if (result != null) {
+                    return result;
+                }
             } else if (field.equals("rules")) {
                 if (!(tuple.getValueNode() instanceof SequenceNode rules)) {
                     return PolicyRejectionReason.SCHEMA_SHAPE;
@@ -303,6 +314,29 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
         return null;
     }
 
+    private PolicyRejectionReason inspectCompatibleUpgrades(Node node) {
+        if (!(node instanceof SequenceNode upgrades)
+                || upgrades.getValue().isEmpty()
+                || upgrades.getValue().size() > MAX_COMPATIBLE_UPGRADES) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        for (Node upgradeNode : upgrades.getValue()) {
+            if (!(upgradeNode instanceof MappingNode upgrade)) {
+                return PolicyRejectionReason.SCHEMA_SHAPE;
+            }
+            PolicyRejectionReason fields = rejectUnknown(upgrade, COMPATIBLE_UPGRADE_FIELDS);
+            Node requiredRefs = value(upgrade, "requiredRefs");
+            if (fields != null
+                    || requireScalar(value(upgrade, "sourceVersion")) != null
+                    || requireScalar(value(upgrade, "sourceSemanticHash")) != null
+                    || inspectScalarSequence(requiredRefs, false) != null
+                    || ((SequenceNode) requiredRefs).getValue().size() > MAX_COMPATIBLE_UPGRADE_REFS) {
+                return PolicyRejectionReason.SCHEMA_SHAPE;
+            }
+        }
+        return null;
+    }
+
     private PolicyRejectionReason inspectScalarSequence(Node node, boolean allowEmpty) {
         if (!(node instanceof SequenceNode sequence) || !allowEmpty && sequence.getValue().isEmpty()) {
             return PolicyRejectionReason.SCHEMA_SHAPE;
@@ -375,16 +409,20 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
         MappingNode bootstrapNode = mapping(policy, "bootstrap");
         MappingNode mergeNode = mapping(policy, "pullRequestMerge");
         Node lifecycleNode = value(policy, "lifecycleTransitions");
+        Node compatibleUpgradesNode = value(policy, "compatibleUpgrades");
         try {
             BootstrapDeclaration bootstrap = normalizeBootstrap(bootstrapNode);
             PullRequestMergeDeclaration merge = normalizePullRequestMerge(mergeNode);
             List<LifecycleTransitionDeclaration> lifecycleTransitions =
                     normalizeLifecycleTransitions(lifecycleNode);
+            List<CompatibleUpgradeDeclaration> compatibleUpgrades =
+                    normalizeCompatibleUpgrades(compatibleUpgradesNode);
             CompiledPolicy compiledPolicy = new CompiledPolicy(
                     domainRules,
                     Optional.ofNullable(bootstrap),
                     Optional.ofNullable(merge),
-                    lifecycleTransitions);
+                    lifecycleTransitions,
+                    compatibleUpgrades);
             return new ValidatedPolicyProfile(
                     yaml,
                     family,
@@ -460,6 +498,53 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                             scalar(transition, "sourceDisposition").toUpperCase(Locale.ROOT))));
         }
         return List.copyOf(declarations);
+    }
+
+    private List<CompatibleUpgradeDeclaration> normalizeCompatibleUpgrades(Node node) {
+        if (node == null) {
+            return List.of();
+        }
+        if (!(node instanceof SequenceNode upgrades)) {
+            throw new IllegalArgumentException("Invalid compatible-upgrade declarations");
+        }
+        List<CompatibleUpgradeDeclaration> declarations = new ArrayList<>();
+        for (Node upgradeNode : upgrades.getValue()) {
+            if (!(upgradeNode instanceof MappingNode upgrade)) {
+                throw new IllegalArgumentException("Invalid compatible-upgrade declaration");
+            }
+            String sourceVersion = scalar(upgrade, "sourceVersion");
+            String sourceHash = scalar(upgrade, "sourceSemanticHash");
+            List<String> refs = scalarList(upgrade, "requiredRefs");
+            if (!isExactVersion(sourceVersion) || sourceHash == null || sourceHash.isBlank()
+                    || refs == null || refs.isEmpty() || refs.stream().anyMatch(ref -> !isExactHeadRef(ref))) {
+                throw new IllegalArgumentException("Compatible upgrades require exact source facts and head refs");
+            }
+            declarations.add(new CompatibleUpgradeDeclaration(
+                    sourceVersion,
+                    sourceHash,
+                    refs.stream().map(RequiredRef::new).toList()));
+        }
+        return List.copyOf(declarations);
+    }
+
+    private boolean isExactVersion(String version) {
+        return version != null
+                && version.matches("[A-Za-z0-9][A-Za-z0-9._-]{0,127}")
+                && !version.equalsIgnoreCase("latest");
+    }
+
+    private boolean isExactHeadRef(String ref) {
+        if (ref == null || !ref.startsWith("refs/heads/") || ref.length() > 255) {
+            return false;
+        }
+        String suffix = ref.substring("refs/heads/".length());
+        return suffix.matches("[A-Za-z0-9][A-Za-z0-9._/-]*")
+                && !suffix.contains("..")
+                && !suffix.contains("//")
+                && !suffix.contains("@{")
+                && !suffix.endsWith("/")
+                && !suffix.endsWith(".")
+                && !suffix.endsWith(".lock");
     }
 
     private List<String> scalarList(MappingNode parent, String field) {

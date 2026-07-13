@@ -2,6 +2,7 @@
 Business Need: Bind repositories to immutable declarative governance profiles
   Repository behavior must be reproducible from an exact profile family, version, and semantic hash.
   Catalog presentation and first-party provenance must never create a hidden evaluator mode.
+  Same-family task confirmation here excludes the REQ-GOV-022 Policy panel UI and REQ-GOV-040 cross-family migration.
 
   @REQ-GOV-001 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Select an exact profile before a repository becomes writable
@@ -53,13 +54,19 @@ Business Need: Bind repositories to immutable declarative governance profiles
     And the active binding remains unchanged
     And the response explains that a different family requires a new repository and a separately conformant import
 
-  @REQ-GOV-007 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-GOV-007 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Activate an explicit conformant upgrade within the lifetime family
-    Given repository "engineering/platform/road-runner" is bound to "magrathea:git-flow" version "1.0.0" at binding revision "7"
-    And installed version "1.0.1" declares a compatible upgrade edge from "1.0.0"
-    And "alice" is authorized and acknowledges the semantic diff to candidate hash "sha256:profile-b"
-    And the current repository facts conform to version "1.0.1"
-    When "alice" confirms the upgrade with expected binding revision "7" and candidate hash "sha256:profile-b"
-    Then a new binding revision pins "magrathea:git-flow" version "1.0.1" and hash "sha256:profile-b"
+    Given repository "engineering/platform/road-runner" is bound to "magrathea:git-flow" version "1.0.0" at binding revision "7" with its runtime-compiled current semantic hash
+    And candidate public YAML for "magrathea:git-flow" version "1.0.1" compiles at runtime to the candidate semantic hash and declares one direct compatible-upgrade edge from exact version "1.0.0" and the runtime-compiled current semantic hash
+    And that direct edge requires current real refs "refs/heads/main" and "refs/heads/develop"
+    And "alice" remains authorized at execution time and her semantic-diff acknowledgement is bound to the repository, revision "7", the runtime-compiled current semantic hash, and the runtime-compiled candidate semantic hash
+    And conformance evidence bound to revision "7" and both runtime-compiled semantic hashes observes current real refs "refs/heads/main" and "refs/heads/develop" and reports candidate conformance
+    When "alice" confirms the upgrade with expected binding revision "7", the runtime-compiled current semantic hash, and the runtime-compiled candidate semantic hash
+    Then exact binding revision "8" pins "magrathea:git-flow" version "1.0.1" and the runtime-compiled candidate semantic hash
+    And binding revisions "1" through "7" remain immutable and retained
     And no binding follows a moving "latest" version
-    And the upgrade decision is audited
+    And a durable completed upgrade audit records actor "alice", expected revision "7", both runtime-compiled semantic hashes, resulting revision "8", and decision "GOV-UPGRADE-013"
+    When "alice" repeats that confirmation with stale expected binding revision "7", the prior runtime-compiled current semantic hash, and the same runtime-compiled candidate semantic hash
+    Then logical compare-and-swap rejects the stale confirmation without creating binding revision "9"
+    And binding revision "8" remains current
+    And no additional completed upgrade audit is recorded

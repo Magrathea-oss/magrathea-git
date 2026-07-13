@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "9dc6bc47-bcba-40ba-abd8-27839127d89b",
+  "startedAt": "2026-07-13T20:30:35.539Z",
+  "sealedAt": "2026-07-13T20:40:00.370Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 205,
+  "finalEventHash": "25ea3dc16d1af1d75eeba4efdaef78a3b16935101f26a883bf4e6a965e458f17",
+  "eventsSha256": "e43864e7439ffafd6273bb0ff21b071aa5814507c8c97e0354de2c99c6e94522",
+  "metadataSha256": "937387484ea066e688b9eee02982a918453f474a6dad8c33fd709e6dabed5076",
+  "patchSha256": "5844006d92519af72cdd5f085ffc821b9126ef618fa1d5bbca634a9d249e2383",
+  "changedFiles": [
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "status": ".M"
+    }
+  ],
+  "initialGit": {
+    "head": "98932a2777890140cfc86244ad5a832e3119c91f",
+    "tree": "03320061c3dc673ba5961a59b78618970f1321dd",
+    "statusPorcelainV2": ""
+  },
+  "finalGit": {
+    "head": "98932a2777890140cfc86244ad5a832e3119c91f",
+    "tree": "03320061c3dc673ba5961a59b78618970f1321dd",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 b2c63f11ddfa218bed9cb87d5be9bc218fc02df6 b2c63f11ddfa218bed9cb87d5be9bc218fc02df6 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n1 .M N... 100644 100644 100644 b6fd23881a6b2f8768a9e6f81fb389c80286c89c b6fd23881a6b2f8768a9e6f81fb389c80286c89c repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+  }
+}

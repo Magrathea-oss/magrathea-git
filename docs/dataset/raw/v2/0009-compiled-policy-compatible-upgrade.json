@@ -1,0 +1,515 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0009-compiled-policy-compatible-upgrade",
+  "parentEpisodeId": "0007-compiled-policy-composition",
+  "continuationId": "compiled-policy-compatible-upgrade",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "workflow-sha256:58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b;runtime-sha256:e18c268c80292aed3a9b410b6a8298c07dc338d634cc9c36d2884b7ca9e063d5",
+    "initialCommit": "98932a2777890140cfc86244ad5a832e3119c91f",
+    "initialTree": "03320061c3dc673ba5961a59b78618970f1321dd",
+    "finalCommit": "98932a2777890140cfc86244ad5a832e3119c91f",
+    "finalTree": "f9d3965e46f268819249b10cfb9d15e457de03c2",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-3790931",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-3790931; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 selected for authoritative JavaSpec verification",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Initial Git state was clean. Exactly two authorized tracked Java files were modified; HEAD remained unchanged. Synthetic final allowed-path tree f9d3965e46f268819249b10cfb9d15e457de03c2 was computed without modifying the real index.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "For partial REQ-GOV-007 support, extend the existing CompiledPolicy pure-domain model with canonical exact direct compatible-upgrade declarations and authorize only same-family exact candidate activation backed by revision/hash-bound acknowledgement and conformance evidence, producing one N+1 pinned binding.",
+    "requirements": [
+      "REQ-GOV-007"
+    ],
+    "requirementIds": [
+      "REQ-GOV-007"
+    ],
+    "scenarioIds": [
+      "Activate an explicit conformant upgrade within the lifetime family"
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "repository-governance-domain/target/** (ignored evidence output)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "The sealed spec-driven RAW_EVENT_STREAM proves one coherent pure-domain existing-subject JavaSpec behavior with exact executable provenance, meaningful missing-member RED, complete exact edits, final GREEN, no pending generation work, exactly two modified authorized files, broad verification, and independent replay.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 205 sealed events and source SHA-256 values independently recomputed."
+      },
+      {
+        "name": "trainingTarget",
+        "status": "PASS",
+        "evidence": "spec-driven v9 pure-domain JavaSpec existing-subject extension for partial REQ-GOV-007."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Exact pre-baseline selected JAR path, version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b are sealed."
+      },
+      {
+        "name": "generationBoundary",
+        "status": "NOT_APPLICABLE",
+        "evidence": "productionCreationMode=NOT_APPLICABLE_EXISTING_SUBJECT; CompiledPolicy and its JavaSpec existed in the initial clean tree, so describe/generation were correctly not repeated."
+      },
+      {
+        "name": "redGreen",
+        "status": "PASS",
+        "evidence": "Baseline 5/5; complete spec edit; focused missing-member compilation RED; complete production edit; focused 1/1, CompiledPolicy 6/6, domain 9/9, zero pending."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly two authorized modified files, exact clean-base patch, matching pre/post hashes, and matching synthetic candidate tree."
+      },
+      {
+        "name": "broadVerification",
+        "status": "PASS",
+        "evidence": "Module verification passed 9 tests and all 26 reactor modules including acceptance-tests passed."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "Exactly one new JavaSpec example expresses one coherent exact direct compatible-upgrade authorization boundary."
+      },
+      {
+        "name": "specIntegrity",
+        "status": "PASS",
+        "evidence": "No existing assertion was removed or weakened; one complete example and helper assertions were added before production editing."
+      },
+      {
+        "name": "agentContracts",
+        "status": "PASS",
+        "evidence": "Installed workflow-pack validator passed."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward or RL state artifact emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 15,
+      "timestamp": "2026-07-13T20:30:49.604Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./bin/javaspec --launcher-fingerprint"
+      },
+      "result": "Version 1.0.0-RC4-dev-3790931; exact selected JAR; SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b.",
+      "exitCode": 0,
+      "summary": "Executable provenance captured before baseline."
+    },
+    {
+      "sequence": 72,
+      "timestamp": "2026-07-13T20:31:32.721Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status, initial HEAD/tree, and workflow tool registry check"
+      },
+      "result": "Clean worktree; HEAD 98932a2777890140cfc86244ad5a832e3119c91f; tree 03320061c3dc673ba5961a59b78618970f1321dd.",
+      "exitCode": 0,
+      "summary": "Clean initial Git boundary captured."
+    },
+    {
+      "sequence": 90,
+      "timestamp": "2026-07-13T20:31:47.731Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "CompiledPolicy JavaSpec baseline --compile --profile java21"
+      },
+      "result": "Examples: 5 total, 5 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Authoritative existing-subject baseline passed before edits."
+    },
+    {
+      "sequence": 96,
+      "timestamp": "2026-07-13T20:33:00.260Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "pre-edit SHA-256 for the two authorized files"
+      },
+      "result": "Production 39119a13cc79cc13ce1dc485f4e35e0d16b1011ac90728d45d74c765625844c1; specification a81ae8f30409b91cd09eaa3cc6da1f33046ead594b9f82a692dccb175ee4f883.",
+      "exitCode": 0,
+      "summary": "Exact clean-tree continuation boundary captured."
+    },
+    {
+      "sequence": 102,
+      "timestamp": "2026-07-13T20:34:05.709Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "command": "add one exact compatible-upgrade behavior and helper assertions to CompiledPolicySpec"
+      },
+      "result": "Successfully replaced 5 blocks.",
+      "exitCode": 0,
+      "summary": "One coherent behavior specification was added before production editing."
+    },
+    {
+      "sequence": 114,
+      "timestamp": "2026-07-13T20:34:15.550Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "focused compatible-upgrade JavaSpec run --compile --profile java21"
+      },
+      "result": "Compilation failed because the specified compatible-upgrade declaration, facts, acknowledgement, conformance, authorization, effect, typed-ref, and Snapshot members did not exist.",
+      "exitCode": 1,
+      "summary": "Meaningful missing-production-member RED preceded production editing."
+    },
+    {
+      "sequence": 120,
+      "timestamp": "2026-07-13T20:36:46.407Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "command": "implement compatible-upgrade declarations, canonical snapshot/hash fields, exact bound authorization, stable diagnostics, effects, and validation in CompiledPolicy"
+      },
+      "result": "Successfully replaced 10 blocks.",
+      "exitCode": 0,
+      "summary": "Smallest coherent production change applied to the existing subject."
+    },
+    {
+      "sequence": 132,
+      "timestamp": "2026-07-13T20:37:15.482Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "focused compatible-upgrade JavaSpec run --compile --profile java21"
+      },
+      "result": "Examples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Focused JavaSpec GREEN passed."
+    },
+    {
+      "sequence": 138,
+      "timestamp": "2026-07-13T20:37:42.556Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "complete CompiledPolicy JavaSpec run --compile --profile java21"
+      },
+      "result": "Examples: 6 total, 6 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Accumulated subject specification passed."
+    },
+    {
+      "sequence": 144,
+      "timestamp": "2026-07-13T20:37:48.776Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "full domain JavaSpec run --compile --profile java21"
+      },
+      "result": "Examples: 9 total, 9 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Full-domain JavaSpec GREEN passed."
+    },
+    {
+      "sequence": 150,
+      "timestamp": "2026-07-13T20:37:53.490Z",
+      "eventType": "verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "CompiledPolicy JavaSpec dry-run --profile java21"
+      },
+      "result": "Dry-run found no pending generation/update work.",
+      "exitCode": 0,
+      "summary": "Existing-subject generation status is clean; execution was intentionally skipped because this check omitted --compile."
+    },
+    {
+      "sequence": 156,
+      "timestamp": "2026-07-13T20:38:06.920Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain verify -Dstyle.color=never"
+      },
+      "result": "Tests run: 9, Failures: 0, Errors: 0, Skipped: 0; BUILD SUCCESS; log SHA-256 0e75affa7632859b1db51b5f2a76104b88a72525ffb30988d248053327ed5c5f.",
+      "exitCode": 0,
+      "summary": "Affected module verification passed."
+    },
+    {
+      "sequence": 168,
+      "timestamp": "2026-07-13T20:38:17.456Z",
+      "eventType": "verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit diagnostics repository-governance-domain"
+      },
+      "result": "No diagnostics.",
+      "exitCode": 0,
+      "summary": "Post-GREEN structural diagnostics passed."
+    },
+    {
+      "sequence": 174,
+      "timestamp": "2026-07-13T20:38:30.131Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw verify -Dstyle.color=never"
+      },
+      "result": "All 26 reactor modules including repository-governance-domain and acceptance-tests succeeded; log SHA-256 72828965903fdc6df91e80828333da3b4d8c91c53763acda8898b7db18933381.",
+      "exitCode": 0,
+      "summary": "Full reactor verification passed."
+    },
+    {
+      "sequence": 180,
+      "timestamp": "2026-07-13T20:38:35.173Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "final diff, status, and whitespace inspection"
+      },
+      "result": "Exactly CompiledPolicy.java and CompiledPolicySpec.java were modified; 473 insertions, 6 deletions; git diff --check passed.",
+      "exitCode": 0,
+      "summary": "Exact two-file product scope confirmed."
+    },
+    {
+      "sequence": 186,
+      "timestamp": "2026-07-13T20:38:46.478Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "capture final source/report hashes and synthetic candidate tree"
+      },
+      "result": "Production 00102f83bceb4b6bd8d2498b43c4b92f1aa9e5fd636f8b918e56cdc371e120fa; specification 5a2898c4eabfd3badf2aff6b357c3ffe5665aae5e08117f7feb742b46d3b6ea0; final tree f9d3965e46f268819249b10cfb9d15e457de03c2.",
+      "exitCode": 0,
+      "summary": "Final hashes and allowed-path candidate tree captured."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/bounded-behavior.patch",
+      "sha256": "5844006d92519af72cdd5f085ffc821b9126ef618fa1d5bbca634a9d249e2383",
+      "byteSize": 37628,
+      "description": "Exact sealed two-file compatible-upgrade behavior delta."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "sealed pre-baseline JavaSpec launcher fingerprint",
+        "exitCode": 0,
+        "summary": "Exact selected JAR path, version, and SHA-256 captured."
+      },
+      {
+        "command": "sealed baseline, complete spec edit, focused RED, complete production edit, and JavaSpec GREEN sequence",
+        "exitCode": 0,
+        "summary": "Baseline 5/5; focused 1/1; CompiledPolicy 6/6; domain 9/9; zero pending."
+      },
+      {
+        "command": "./mvnw -pl repository-governance-domain verify -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "Sealed and replayed module verification passed 9 tests with BUILD SUCCESS."
+      },
+      {
+        "command": "./mvnw verify -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "All 26 reactor modules including acceptance-tests passed."
+      },
+      {
+        "command": "independent seal/hash-chain/schema/scope validation and focused replay",
+        "exitCode": 0,
+        "summary": "205-event chain, source hashes, existing-subject boundary, exact two-file scope, focused replay, and agent contracts passed."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/trace-validation.json",
+        "sha256": "92ff0f24bd479e5db08e389d555c2516b49a6751ba9acfcac3ae055f860db61c",
+        "mediaType": "application/json",
+        "byteSize": 3210,
+        "description": "Independent trace and policy validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/bounded-behavior.patch",
+        "sha256": "5844006d92519af72cdd5f085ffc821b9126ef618fa1d5bbca634a9d249e2383",
+        "mediaType": "text/x-patch",
+        "byteSize": 37628,
+        "description": "Exact sealed two-file compatible-upgrade behavior delta."
+      },
+      {
+        "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/evidence-summary.md",
+        "sha256": "b0a17b7a765659a423e7deb56a73ef7124e3de3c7dc73deefc09b535937ff51c",
+        "mediaType": "text/markdown",
+        "byteSize": 2045,
+        "description": "Concise evidence summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/resume-capsule.md",
+        "sha256": "8811940fc87527e16bf6823d0e917642462284237e9e793b343bbd7554e08b8b",
+        "mediaType": "text/markdown",
+        "byteSize": 1808,
+        "description": "Compact safe-resume state."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "CompiledPolicy now models canonical exact direct compatible upgrades and authorizes only exact same-family bound evidence to emit one N+1 candidate binding."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": null,
+    "peakContextTokens": 116304,
+    "totalInputTokens": 129776,
+    "cachedInputTokens": 2137088,
+    "outputTokens": 22771,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 30
+  },
+  "curation": {
+    "status": "CURATED_SFT_CANDIDATE",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "Final CURATED_SFT requires separate read-only dataset-curator approval of exact candidate/source hashes.",
+      "REQ-GOV-007 remains partial: Story/application activation, YAML, persistence, audit, general conformance, REQ-GOV-022, and REQ-GOV-040 are excluded.",
+      "The requested RED JSON report was not written because compilation stopped before report creation; the complete sealed command/output is authoritative RED evidence.",
+      "The no-pending dry-run intentionally omitted --compile, so example execution was skipped while generation status was checked; compiled GREEN evidence is separate and complete.",
+      "No RL sidecar or reward was emitted."
+    ],
+    "sftEligibility": {
+      "status": "CANDIDATE",
+      "reason": "One mechanically valid RAW_EVENT_STREAM JavaSpec behavior with complete provenance, meaningful missing-member RED, complete exact edits, GREEN, zero pending work, privacy-safe lean messages, and grouped lineage; independent curation remains required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No independent evaluation-case approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/events.jsonl",
+      "sha256": "e43864e7439ffafd6273bb0ff21b071aa5814507c8c97e0354de2c99c6e94522",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 2108203,
+      "description": "Immutable sealed raw observable event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/metadata.json",
+      "sha256": "937387484ea066e688b9eee02982a918453f474a6dad8c33fd709e6dabed5076",
+      "mediaType": "application/json",
+      "byteSize": 2120,
+      "description": "Trajectory metadata."
+    },
+    {
+      "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/seal.json",
+      "sha256": "2c49b39ea5060302078e422947fb86e57c931190ea7eecd4ae7a5144b21f31fe",
+      "mediaType": "application/json",
+      "byteSize": 1741,
+      "description": "Trajectory seal manifest."
+    },
+    {
+      "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/bounded-behavior.patch",
+      "sha256": "5844006d92519af72cdd5f085ffc821b9126ef618fa1d5bbca634a9d249e2383",
+      "mediaType": "text/x-patch",
+      "byteSize": 37628,
+      "description": "Exact sealed two-file compatible-upgrade behavior delta."
+    },
+    {
+      "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/trace-validation.json",
+      "sha256": "92ff0f24bd479e5db08e389d555c2516b49a6751ba9acfcac3ae055f860db61c",
+      "mediaType": "application/json",
+      "byteSize": 3210,
+      "description": "Independent trace and policy validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/evidence-summary.md",
+      "sha256": "b0a17b7a765659a423e7deb56a73ef7124e3de3c7dc73deefc09b535937ff51c",
+      "mediaType": "text/markdown",
+      "byteSize": 2045,
+      "description": "Concise evidence summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0009-compiled-policy-compatible-upgrade/resume-capsule.md",
+      "sha256": "8811940fc87527e16bf6823d0e917642462284237e9e793b343bbd7554e08b8b",
+      "mediaType": "text/markdown",
+      "byteSize": 1808,
+      "description": "Compact safe-resume state."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "98932a2777890140cfc86244ad5a832e3119c91f",
+    "currentTree": "f9d3965e46f268819249b10cfb9d15e457de03c2",
+    "requirementIds": [
+      "REQ-GOV-007"
+    ],
+    "scenarioIds": [
+      "Activate an explicit conformant upgrade within the lifetime family"
+    ],
+    "currentBehavior": "CompiledPolicy canonicalizes exact direct compatible-upgrade declarations, includes them in its snapshot/hash, and authorizes only same-family exact revision/hash-bound evidence to produce one N+1 candidate binding.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+        "sha256": "00102f83bceb4b6bd8d2498b43c4b92f1aa9e5fd636f8b918e56cdc371e120fa",
+        "byteSize": 51231
+      },
+      {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "sha256": "5a2898c4eabfd3badf2aff6b357c3ffe5665aae5e08117f7feb742b46d3b6ea0",
+        "byteSize": 37858
+      }
+    ],
+    "lastVerifiedResult": "Focused JavaSpec 1/1, CompiledPolicy 6/6, domain 9/9, module 9 tests, all 26 reactor modules SUCCESS, and no pending generation/update work; dataset-writer replayed focused and module successfully.",
+    "lastFailureOrStop": "Meaningful pre-implementation JavaSpec compilation RED for missing compatible-upgrade production members; no terminal failure.",
+    "unresolvedWork": [
+      "Independent dataset-curator approval.",
+      "All broader REQ-GOV-007 Story/application activation, YAML, persistence, audit, and general conformance work.",
+      "REQ-GOV-022 and REQ-GOV-040."
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "docs/dataset/**"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-3790931; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b",
+    "nextPermittedAction": "Parent delegates read-only dataset-curator review of the exact candidate; product integration returns to the workflow owner."
+  }
+}

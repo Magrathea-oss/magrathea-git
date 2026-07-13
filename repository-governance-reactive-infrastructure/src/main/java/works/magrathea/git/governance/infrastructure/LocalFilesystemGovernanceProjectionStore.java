@@ -18,6 +18,7 @@ import java.util.NoSuchElementException;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
+import works.magrathea.git.governance.application.CompiledPolicyPersistenceFields;
 import works.magrathea.git.governance.repository.application.GovernanceAuthoritySnapshot;
 import works.magrathea.git.governance.repository.application.ProjectionRebuildReceipt;
 import works.magrathea.git.governance.repository.application.PublishedProfileVersion;
@@ -161,7 +162,9 @@ public final class LocalFilesystemGovernanceProjectionStore implements
         return new PublishedProfileVersion(
                 values.get("family"), values.get("version"), values.get("semanticHash"),
                 values.get("sourceYaml"), values.get("storageSchema"),
-                values.get("compilerVersion"), normalized);
+                values.get("compilerVersion"), normalized,
+                CompiledPolicyPersistenceFields.decode(normalized)
+                        .snapshot().compatibleUpgradeDeclarations());
     }
 
     private static String encodeBinding(RepositoryProfileBinding binding) {

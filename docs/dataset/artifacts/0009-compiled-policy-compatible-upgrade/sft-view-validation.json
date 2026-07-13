@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "episodeId": "0009-compiled-policy-compatible-upgrade",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0009-compiled-policy-compatible-upgrade.messages.json",
+    "sha256": "3e2ade69781bad4b69f1637d2d027c5d8ad7026d6179e385328f2844b6ff91f5",
+    "byteSize": 89398,
+    "messageCount": 29,
+    "toolCallResultPairCount": 13
+  },
+  "immutableSources": {
+    "rawEpisodeSha256": "86a2e8d11584e96ad60356d50c412778a4d34d085ee6261068cd8de3f6a5dc6a",
+    "eventsSha256": "e43864e7439ffafd6273bb0ff21b071aa5814507c8c97e0354de2c99c6e94522",
+    "eventCount": 205,
+    "finalEventHash": "25ea3dc16d1af1d75eeba4efdaef78a3b16935101f26a883bf4e6a965e458f17"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "requirementIds": [
+      "REQ-GOV-001",
+      "REQ-GOV-006",
+      "REQ-GOV-007",
+      "REQ-GOV-008",
+      "REQ-GOV-013",
+      "REQ-GOV-014",
+      "REQ-GOV-026"
+    ],
+    "subjects": [
+      "works.magrathea.git.repository.governance.domain.ProfileSelection",
+      "works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity",
+      "works.magrathea.git.repository.governance.domain.SemanticPolicyHash",
+      "works.magrathea.git.repository.governance.domain.CompiledPolicy"
+    ],
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade"
+    ],
+    "reason": "Episode 0009 continues CompiledPolicy and SemanticPolicyHash while directly consuming ProfileSelection and same-family semantics; group both previously separate subject lineages under their common commit ancestry to prevent train/evaluation leakage."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Raw episode validates against the installed workflow-owned V2 schema."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 205 links/hashes and events/metadata/patch hashes were recomputed."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 13 retained tool results immediately follow matching real structured calls with exact IDs and names."
+    },
+    {
+      "name": "chronology",
+      "status": "PASS",
+      "evidence": "Fingerprint, clean Git state, Java 21 baseline, pre-hashes, complete spec edit, missing-member RED, complete production edit, focused/domain GREEN, no-pending check, module/reactor GREEN, and final exact scope ascend chronologically."
+    },
+    {
+      "name": "existingSubjectBoundary",
+      "status": "PASS",
+      "evidence": "CompiledPolicy and its specification existed in the clean initial tree; productionCreationMode is NOT_APPLICABLE_EXISTING_SUBJECT and no describe/generation is invented."
+    },
+    {
+      "name": "exactEdits",
+      "status": "PASS",
+      "evidence": "Complete real arguments for the five-block specification edit and ten-block production edit are retained."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Baseline 5/5 and complete specification edit precede meaningful missing-member compilation RED; production edit precedes focused 1/1 and domain 9/9."
+    },
+    {
+      "name": "noPendingGeneration",
+      "status": "PASS",
+      "evidence": "Candidate retains the exact dry-run line: Dry-run found no pending generation/update work."
+    },
+    {
+      "name": "broadVerification",
+      "status": "PASS",
+      "evidence": "Candidate retains module 9-test BUILD SUCCESS and all-26-module reactor SUCCESS evidence with log digests."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Final hashes, seal changedFiles, exact bounded patch, and synthetic tree prove exactly two authorized modified files."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one new JavaSpec example expresses one coherent exact direct compatible-upgrade authorization boundary."
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "evidence": "REQ-GOV-007 is explicitly partial and gherkinScenarioCompletion=false."
+    },
+    {
+      "name": "privacyAndSecrets",
+      "status": "PASS",
+      "evidence": "No private root, hostname, credential, reward, or RL state remains in candidate messages."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "ProfileSelection/ProfileFamilyContinuity and SemanticPolicyHash/CompiledPolicy lineages are grouped because episode 0009 bridges both under common commit ancestry."
+    },
+    {
+      "name": "sftOutputMinimization",
+      "status": "PASS",
+      "evidence": "Broad discovery, CLI help, repeated giant diffs, duplicate subject GREEN, diagnostics-only work, wiki writes, report noise, and the large final handoff are omitted."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack contract validator passed."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "note": "Mechanical gates and lean-output checks pass. Final CURATED_SFT requires separate curator approval of candidate SHA-256 3e2ade69781bad4b69f1637d2d027c5d8ad7026d6179e385328f2844b6ff91f5."
+}
