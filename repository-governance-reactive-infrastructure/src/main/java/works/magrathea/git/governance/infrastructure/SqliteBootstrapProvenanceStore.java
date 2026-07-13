@@ -70,6 +70,23 @@ public final class SqliteBootstrapProvenanceStore implements BootstrapProvenance
     }
 
     @Override
+    public Mono<Void> requirePending(String repositoryId) {
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement(
+                    "SELECT write_state FROM repository_governance_metadata WHERE repository_id = ?")) {
+                statement.setString(1, repositoryId);
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()
+                            || !"GOVERNANCE_BOOTSTRAP_PENDING".equals(result.getString("write_state"))) {
+                        throw new SQLException("Repository is not bootstrap-pending");
+                    }
+                }
+            }
+            return null;
+        }).then();
+    }
+
+    @Override
     public Mono<BootstrapProvenance> recordVerifiedAndActivate(BootstrapProvenance provenance) {
         if (provenance.outcome() != Outcome.VERIFIED_WRITABLE) {
             return Mono.error(new IllegalArgumentException("Verified activation requires success outcome"));

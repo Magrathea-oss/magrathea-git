@@ -1,5 +1,5 @@
-# Initial protected-main catalog artifact. This bounded profile declares an exact rule only;
-# pull-request and transport enforcement remain outside the current public schema.
+# Protected main profile with public typed initialization and ordinary exact deny semantics.
+# Pull-request merge semantics remain outside this bounded profile slice.
 apiVersion: magrathea.repository-governance.policy/v1
 kind: RepositoryPolicy
 metadata:
@@ -7,6 +7,11 @@ metadata:
   family: magrathea:protected-main-via-pr
   version: 1.0.0
 policy:
+  bootstrap:
+    operation: initialize
+    refs:
+      - refs/heads/main
+    atomicity: required
   rules:
     - effect: deny
       matcher:

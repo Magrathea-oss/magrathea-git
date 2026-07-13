@@ -54,13 +54,14 @@ public final class ClassicRepositoryBootstrapSteps {
     private String repositoryId;
     private String seedCommitId;
     private RepositoryBootstrapReceipt receipt;
+    private RepositoryBootstrapReceipt replayReceipt;
     private Map<String, String> completeRefs;
     private boolean snapshotConformanceVerified;
 
-    @Before("@REQ-GOV-008")
+    @Before("@REQ-GOV-008 or @REQ-GOV-009")
     public void prepareRealStores() throws IOException {
-        Path scenario = Path.of("target", "req-gov-008", UUID.randomUUID().toString());
-        database = Files.createTempFile("req-gov-008-", ".sqlite");
+        Path scenario = Path.of("target", "repository-bootstrap", UUID.randomUUID().toString());
+        database = Files.createTempFile("repository-bootstrap-", ".sqlite");
         catalogSqlite = new SqliteNamespaceCatalogAdapter("jdbc:sqlite:" + database, 1, 16);
         catalogSqlite.initialize().block();
         provenanceStore = new SqliteBootstrapProvenanceStore("jdbc:sqlite:" + database, 1, 16);
@@ -73,7 +74,7 @@ public final class ClassicRepositoryBootstrapSteps {
         namespaceCatalog.createHierarchy(path("engineering/platform")).block();
     }
 
-    @After("@REQ-GOV-008")
+    @After("@REQ-GOV-008 or @REQ-GOV-009")
     public void closeRealStores() throws IOException {
         if (bundledProfiles != null) bundledProfiles.close();
         if (projections != null) projections.close();
@@ -93,10 +94,10 @@ public final class ClassicRepositoryBootstrapSteps {
                         "catalog-installer", family, bundled.version(), bundled.yaml())).block();
         compiledPolicy = CompiledPolicyPersistenceFields.decode(profile.normalizedSemanticFields());
         var declaration = compiledPolicy.snapshot().bootstrapDeclaration().orElseThrow(
-                () -> new AssertionError("Classic YAML must compile a typed bootstrap declaration"));
-        requireEqual(List.of("refs/heads/main"), declaration.exactRefs(), "classic bootstrap refs");
-        requireEqual("INITIALIZE", declaration.operation().name(), "classic bootstrap operation");
-        requireEqual("REQUIRED", declaration.atomicity().name(), "classic bootstrap atomicity");
+                () -> new AssertionError("Bundled YAML must compile a typed bootstrap declaration"));
+        requireEqual(List.of("refs/heads/main"), declaration.exactRefs(), "bootstrap refs");
+        requireEqual("INITIALIZE", declaration.operation().name(), "bootstrap operation");
+        requireEqual("REQUIRED", declaration.atomicity().name(), "bootstrap atomicity");
 
         var creation = createPending("road-runner", family);
         repositoryId = creation.repositoryId().toString();
@@ -127,9 +128,74 @@ public final class ClassicRepositoryBootstrapSteps {
         var command = command(repositoryId, seedCommitId, "classic-bootstrap-1");
         var useCase = bootstrapUseCase();
         receipt = useCase.initialize(command).block();
-        RepositoryBootstrapReceipt replay = useCase.initialize(command).block();
-        require(replay.idempotentReplay(), "same-key retry returns durable result");
-        requireEqual(receipt.resultingRefs(), replay.resultingRefs(), "same-key retry refs");
+        replayReceipt = useCase.initialize(command).block();
+        require(replayReceipt.idempotentReplay(), "same-key retry returns durable result");
+        requireEqual(receipt.resultingRefs(), replayReceipt.resultingRefs(), "same-key retry refs");
+    }
+
+    @Given("branch {string} is unborn")
+    public void branchIsUnborn(String branch) {
+        requireEqual("main", branch, "scenario branch");
+        requireEqual(Map.of(), hostedGit.refs(repositoryId).block(), "unborn hosted refs");
+    }
+
+    @When("an authorized actor initializes protected main at exact seed object ID {string}")
+    public void initializeProtectedMain(String seedLabel) {
+        requireEqual("S1", seedLabel, "scenario seed label");
+        seedCommitId = hostedGit.createSeedCommit(repositoryId).block();
+        require(Boolean.TRUE.equals(hostedGit.isCommit(repositoryId, seedCommitId).block()),
+                "S1 is a real exact commit object");
+        var useCase = bootstrapUseCase();
+        var initialization = command(repositoryId, seedCommitId, "protected-main-bootstrap-1");
+        receipt = useCase.initialize(initialization).block();
+        replayReceipt = useCase.initialize(initialization).block();
+
+        String laterSeed = hostedGit.createSeedCommit(repositoryId).block();
+        try {
+            useCase.initialize(command(repositoryId, laterSeed, "protected-main-bootstrap-2")).block();
+            throw new AssertionError("A later initialization must fail");
+        } catch (RuntimeException expected) {
+            requireEqual(Map.of("refs/heads/main", seedCommitId), hostedGit.refs(repositoryId).block(),
+                    "later initialization cannot move main");
+        }
+    }
+
+    @Then("the one-time server operation creates {string} from expected zero to {string}")
+    public void verifyOneTimeExpectedZeroCreation(String branch, String seedLabel) {
+        requireEqual("main", branch, "created branch");
+        requireEqual("S1", seedLabel, "created seed label");
+        requireEqual(Map.of("refs/heads/main", seedCommitId), receipt.resultingRefs(),
+                "expected-zero creation result");
+        require(replayReceipt.idempotentReplay(), "same-key replay is safe");
+        requireEqual(receipt.resultingRefs(), replayReceipt.resultingRefs(), "replayed result");
+    }
+
+    @Then("the resulting snapshot and bootstrap provenance are verified before writability")
+    public void verifyProtectedSnapshotProvenanceAndWritability() {
+        completeRefs = hostedGit.refs(repositoryId).block();
+        var candidate = compiledPolicy.snapshot().bootstrapDeclaration().orElseThrow()
+                .candidate(seedCommitId, true);
+        require(compiledPolicy.checkBootstrap(candidate).conforms(),
+                "compiled bootstrap declaration accepts the complete result");
+        BootstrapProvenance stored = provenanceStore.find(
+                repositoryId, "protected-main-bootstrap-1").block();
+        requireEqual(BootstrapProvenance.Outcome.VERIFIED_WRITABLE, stored.outcome(),
+                "verified bootstrap provenance");
+        requireEqual(completeRefs, stored.resultingRefs(), "verified provenance refs");
+        require(receipt.writable(), "verified receipt is writable");
+        requireEqual("GOVERNANCE_WRITABLE", provenanceStore.writeState(repositoryId).block(),
+                "writability after verification");
+        snapshotConformanceVerified = true;
+    }
+
+    @Then("later changes to {string} remain subject to the profile's ordinary pull-request rule")
+    public void ordinaryProtectedMainMutationRemainsDenied(String branch) {
+        require(snapshotConformanceVerified, "bootstrap verification completed");
+        requireEqual(Decision.DENY,
+                compiledPolicy.evaluate(new InputFacts(branch, java.util.Optional.empty())).decision(),
+                "same active compiled policy denies ordinary main mutation");
+        requireEqual(Map.of("refs/heads/main", seedCommitId), hostedGit.refs(repositoryId).block(),
+                "ordinary evaluation does not move main");
     }
 
     @Then("the complete candidate ref snapshot is checked against the selected classic profile")

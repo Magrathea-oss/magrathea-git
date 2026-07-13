@@ -6,6 +6,9 @@ import reactor.core.publisher.Mono;
 public interface BootstrapProvenancePort {
     Mono<BootstrapProvenance> find(String repositoryId, String idempotencyKey);
 
+    /** Fails unless durable repository metadata is still bootstrap-pending. */
+    Mono<Void> requirePending(String repositoryId);
+
     /** Atomically stores verified provenance and changes pending metadata to writable. */
     Mono<BootstrapProvenance> recordVerifiedAndActivate(BootstrapProvenance provenance);
 

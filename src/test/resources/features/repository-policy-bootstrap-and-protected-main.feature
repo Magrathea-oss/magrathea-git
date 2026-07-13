@@ -13,7 +13,7 @@ Ability: Bootstrap and enforce a selected repository profile without a policy by
     And bootstrap provenance records the repository, actor, binding, seed, created refs, and outcome
     And the repository becomes writable only after the resulting snapshot is verified
 
-  @REQ-GOV-009 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-GOV-009 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Seed protected main before ordinary pull-request enforcement begins
     Given a new repository is non-writable and bound to an exact "magrathea:protected-main-via-pr" version and hash
     And branch "main" is unborn

@@ -1,7 +1,7 @@
 graph LR
   linkStyle default fill:#ffffff
 
-  subgraph diagram ["C3 Git Repository Service: Exact Classic Bootstrap Adapter"]
+  subgraph diagram ["C3 Git Repository Service: Exact Declared Bootstrap Adapter"]
     style diagram fill:#ffffff,stroke:#ffffff
 
     subgraph 4 ["Magrathea Git"]
@@ -10,20 +10,20 @@ graph LR
       subgraph 14 ["Git Repository Service"]
         style 14 fill:#ffffff,stroke:#204d6f,color:#204d6f
 
-        15("<div style='font-weight: bold'>Hosted Repository Bootstrap Port</div><div style='font-size: 70%; margin-top: 0px'>[Component: Java interface; Reactor Mono]</div><div style='font-size: 80%; margin-top:10px'>IMPLEMENTED FOR REQ-GOV-008:<br />task boundary for exact<br />compare-and-set<br />initialization from a typed<br />declaration and exact seed<br />commit.</div>")
+        15("<div style='font-weight: bold'>Hosted Repository Bootstrap Port</div><div style='font-size: 70%; margin-top: 0px'>[Component: Java interface; Reactor Mono]</div><div style='font-size: 80%; margin-top:10px'>IMPLEMENTED FOR<br />REQ-GOV-008/009:<br />profile-family-neutral task<br />boundary for exact<br />compare-and-set<br />initialization from a typed<br />declaration and exact seed<br />commit.</div>")
         style 15 fill:#2e7d32,stroke:#205723,color:#ffffff
-        16("<div style='font-weight: bold'>Local Bare Hosted Repository Bootstrap Adapter</div><div style='font-size: 70%; margin-top: 0px'>[Component: JGit 7.3.0.202506031305-r; filesystem; Reactor bounded-elastic Scheduler]</div><div style='font-size: 80%; margin-top:10px'>IMPLEMENTED AND<br />CUCUMBER-VALIDATED FOR<br />REQ-GOV-008: opens a real<br />local bare repository,<br />creates a real deterministic<br />seed commit, applies<br />expected-zero ReceiveCommands<br />with BatchRefUpdate<br />atomic=true, rejects<br />unexpected pre-existing refs,<br />and verifies the complete<br />refs/heads result. Blocking<br />work runs on a dedicated<br />hosted-repository-git<br />bounded-elastic scheduler.</div>")
+        16("<div style='font-weight: bold'>Local Bare Hosted Repository Bootstrap Adapter</div><div style='font-size: 70%; margin-top: 0px'>[Component: JGit 7.3.0.202506031305-r; filesystem; Reactor bounded-elastic Scheduler]</div><div style='font-size: 80%; margin-top:10px'>IMPLEMENTED AND<br />CUCUMBER-VALIDATED FOR<br />REQ-GOV-008/009: opens a real<br />local bare repository,<br />creates a real deterministic<br />seed commit, applies<br />expected-zero ReceiveCommands<br />with BatchRefUpdate<br />atomic=true, rejects<br />unexpected pre-existing refs,<br />and verifies the complete<br />refs/heads result. Blocking<br />work runs on a dedicated<br />hosted-repository-git<br />bounded-elastic scheduler.</div>")
         style 16 fill:#2e7d32,stroke:#205723,color:#ffffff
       end
 
       subgraph 17 ["Repository Governance"]
         style 17 fill:#ffffff,stroke:#204d6f,color:#204d6f
 
-        30("<div style='font-weight: bold'>Initialize Governed Repository Use Case</div><div style='font-size: 70%; margin-top: 0px'>[Component: Java 21; Reactor Mono]</div><div style='font-size: 80%; margin-top:10px'>IMPLEMENTED AND<br />CUCUMBER-VALIDATED FOR<br />REQ-GOV-008: authorizes,<br />resolves and pins the exact<br />active binding/profile/hash,<br />decodes persisted compiled<br />fields, requires declared<br />refs to be allowed by<br />ordinary policy, delegates<br />one typed initialization,<br />checks complete bootstrap<br />conformance, and requests<br />activation only after<br />verification. Same-request<br />durable retries replay<br />safely; failures record<br />FAILED_CLOSED and never<br />activate.</div>")
+        30("<div style='font-weight: bold'>Initialize Governed Repository Use Case</div><div style='font-size: 70%; margin-top: 0px'>[Component: Java 21; Reactor Mono]</div><div style='font-size: 80%; margin-top:10px'>IMPLEMENTED AND<br />CUCUMBER-VALIDATED FOR<br />REQ-GOV-008/009 WITHOUT<br />PROFILE-FAMILY HARDCODING:<br />authorizes, resolves and pins<br />the exact active<br />binding/profile/hash, decodes<br />persisted compiled fields,<br />requires durable<br />bootstrap-pending state,<br />delegates the compiled<br />declaration's one typed<br />initialization, checks exact<br />resulting snapshot<br />conformance, and requests<br />activation only after<br />verification. Same-key<br />exact-request retries replay<br />safely; mismatched replay and<br />different-key later<br />initialization are rejected.<br />Failures record FAILED_CLOSED<br />or preserve non-writability.</div>")
         style 30 fill:#2e7d32,stroke:#205723,color:#ffffff
       end
 
-      47[("<div style='font-weight: bold'>Hosted Bare-Repository Storage</div><div style='font-size: 70%; margin-top: 0px'>[Container: Local filesystem; JGit bare repository]</div><div style='font-size: 80%; margin-top:10px'>PARTIAL FOR REQ-GOV-008:<br />acceptance evidence uses a<br />real local bare repository<br />containing a real<br />deterministic seed commit and<br />the verified refs/heads/main<br />result. The narrow adapter<br />derives a safe local<br />directory name from<br />repository identity.<br />Production durable<br />attachment, general<br />provisioning/layout,<br />authorization,<br />backup/restore, and all<br />ordinary Git service paths<br />remain planned.</div>")]
+      47[("<div style='font-weight: bold'>Hosted Bare-Repository Storage</div><div style='font-size: 70%; margin-top: 0px'>[Container: Local filesystem; JGit bare repository]</div><div style='font-size: 80%; margin-top:10px'>PARTIAL FOR REQ-GOV-008/009:<br />acceptance evidence uses a<br />real local bare repository<br />containing a real<br />deterministic seed commit and<br />the verified refs/heads/main<br />result. The narrow adapter<br />derives a safe local<br />directory name from<br />repository identity.<br />Production durable<br />attachment, general<br />provisioning/layout,<br />authorization,<br />backup/restore, and all<br />ordinary Git service paths<br />remain planned.</div>")]
       style 47 fill:#2e7d32,stroke:#205723,color:#ffffff
     end
 

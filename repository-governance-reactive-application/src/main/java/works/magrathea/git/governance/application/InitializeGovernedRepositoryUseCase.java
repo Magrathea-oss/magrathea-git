@@ -12,12 +12,10 @@ import works.magrathea.git.governance.repository.application.ResolveCurrentRepos
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
 
 /**
- * Executes the declared classic bootstrap and activates writes only after Git conformance and
- * durable provenance are verified for {@code REQ-GOV-008}.
+ * Executes a compiled typed bootstrap declaration and activates writes only after Git conformance
+ * and durable provenance are verified.
  */
 public final class InitializeGovernedRepositoryUseCase {
 
@@ -71,8 +69,9 @@ public final class InitializeGovernedRepositoryUseCase {
             Context context) {
         BootstrapDeclaration declaration = context.policy().snapshot().bootstrapDeclaration()
                 .orElseThrow(() -> new IllegalStateException("Selected policy does not declare bootstrap"));
-        requireOrdinaryRuleSemantics(context.policy(), declaration);
-        return hostedRepository.initialize(command.repositoryId(), declaration, command.exactSeedCommitId())
+        return provenance.requirePending(command.repositoryId())
+                .then(hostedRepository.initialize(
+                        command.repositoryId(), declaration, command.exactSeedCommitId()))
                 .flatMap(candidate -> {
                     var conformance = context.policy().checkBootstrap(candidate);
                     if (!conformance.conforms()) {
@@ -103,17 +102,6 @@ public final class InitializeGovernedRepositoryUseCase {
             throw new IllegalArgumentException("Bootstrap command does not match the exact active binding");
         }
         return context;
-    }
-
-    private static void requireOrdinaryRuleSemantics(
-            CompiledPolicy policy,
-            BootstrapDeclaration declaration) {
-        for (String ref : declaration.exactRefs()) {
-            if (!ref.startsWith("refs/heads/") || policy.evaluate(new InputFacts(
-                    ref.substring("refs/heads/".length()), java.util.Optional.empty())).decision() != Decision.ALLOW) {
-                throw new IllegalStateException("Bootstrap ref is not allowed by ordinary policy rules");
-            }
-        }
     }
 
     private static void requireSameRequest(

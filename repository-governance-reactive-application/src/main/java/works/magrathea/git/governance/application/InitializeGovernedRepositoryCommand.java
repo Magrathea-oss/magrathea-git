@@ -2,7 +2,7 @@ package works.magrathea.git.governance.application;
 
 import java.util.Objects;
 
-/** Exact typed initialization request for {@code REQ-GOV-008}. */
+/** Exact request for a selected policy's typed initialization declaration. */
 public record InitializeGovernedRepositoryCommand(
         String repositoryId,
         String actorId,
