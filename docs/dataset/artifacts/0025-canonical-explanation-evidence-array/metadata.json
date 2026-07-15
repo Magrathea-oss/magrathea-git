@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "203db829-6d2c-4ad9-ad14-5b64d566b4d6",
+  "parentTraceId": null,
+  "startedAt": "2026-07-15T20:20:13.994Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Implement exactly one new-subject pure-domain JavaSpec slice under REQ-GOV-039: canonical name/value evidence arrays shared by request and effect evidence. Follow the strict absent-subject trajectory: begin authoring with `javaspec describe`, keep production absent until `javaspec run --generate` creates the matching skeleton and reports its path, establish meaningful RED, make the smallest GREEN production change, then stop. Confirm raw capture and exact launcher fingerprint before edits. Do not modify docs, Gherkin, application/infrastructure, or dataset files.\n\nApproved subject and behavior:\n- New domain subject: CanonicalExplanationEvidence in the same governance domain package.\n- Represent a finite list of string-scalar name/value entries, where both name and value use CanonicalExplanationText.\n- Expose canonical evidence as a CanonicalExplanationValue array of exact closed objects with only `name` and `value` members.\n- Accept empty and unordered input; deterministically sort entries by name using CanonicalExplanationText unsigned lexicographic UTF-16 code-unit order before array construction.\n- Reject a null list, null entry, null name/value, or duplicate exact name (which also prevents duplicate complete entries) through one stable public domain error.\n- Defensively capture input so caller mutation cannot alter the aggregate or canonical output.\n- Preserve each supplied value string exactly; no normalization, parsing, booleans/numbers/nulls, or extra object members.\n- This behavior applies only to request/effect evidence shape and ordering. Do not implement repository facts, matched IDs, reasons, groups/effects, dependencies, complete payload schema, hash roles, output bounds/replacement, sidecar, application/runtime, persistence, or Story behavior.\n\nTest classification: Spec BDD/javaspec, exactly one focused example for the new subject. Use Java 21 naturally. Verify focused subject, all domain specs, and affected Maven module. Baseline is clean commit e548e5a. Return the full dataset-ready handoff: describe/generation evidence, RED/GREEN commands/results, changed paths and pre/post hashes, launcher fingerprint, prompt/workflow/tool provenance, verification, and exclusions. Do not commit.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-15T09:26:33.817Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "e548e5a4414d80bedbb7199cd1079b8b012c8aba",
+    "tree": "94fff28d625cd5eb69100258bcfd530e18d72f0d",
+    "statusPorcelainV2": ""
+  }
+}

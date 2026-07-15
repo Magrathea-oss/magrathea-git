@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "203db829-6d2c-4ad9-ad14-5b64d566b4d6",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 407,
+    "eventsSha256": "2060ab8c293ae11e77cc6cb65393d884ac329338c6067c9de12db5049023e704",
+    "finalEventHash": "28dc0c82ec9ee9439a03b6761714ac174847385721880e57d31c3c2051692143",
+    "metadataSha256": "ae3fb0b6689fcd899541bda7666b83938f397e6b7875f13f54da1922d8c0dbca",
+    "sealSha256": "ba6f86f68d8750516556a4aa7f9dd6e973ed9c37893f549bcac4b3250ace01c0",
+    "sealedWorktreePatchStatus": "ABSENT_DISCLOSED",
+    "sealedWorktreePatchSha256": null,
+    "boundedBehaviorPatchStatus": "NOT_CREATED",
+    "boundedBehaviorPatchSha256": null
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "generationToolCallId": "call_9DjBkU8vgzAfIf4RTDU9gphi|fc_019539fa78aff91d016a57ec219f68819ba1e4f3f485b1af96",
+    "generationOutputLine": "Generated class skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationEvidence.java",
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationEvidence.java",
+    "manualProductionShellBeforeGeneration": false
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 407 zero-rooted canonical links, terminal hash, and sealed events/metadata hashes independently recomputed."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "spec-driven, bdd-java-spec-driven-v9, bdd-java, RAW_EVENT_STREAM, and tool registry e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d agree."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Sequences 19-20 bind the exact selected JAR path, version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b before baseline."
+    },
+    {
+      "name": "initialBoundary",
+      "status": "PASS",
+      "evidence": "Initial status is clean at e548e5a4/tree 94fff28d; sequence 109 proves both behavior paths absent."
+    },
+    {
+      "name": "newSubjectGenerationBoundary",
+      "status": "PASS",
+      "evidence": "The invalid describe option wrote no files; successful describe created only the spec and explicitly no production; production remained absent after the first spec edit and dry-run; sequence 181 run --generate was the first production creator with the exact Generated class skeleton line."
+    },
+    {
+      "name": "redGreenChronology",
+      "status": "PASS",
+      "evidence": "After disclosed command corrections, Java 21 baseline 24/24; no-write RED; generated-skeleton compilation RED; one production edit; focused 1/1; domain 25/25; Maven exit 0; final data-only spec strengthening followed by the same final GREEN gates."
+    },
+    {
+      "name": "prePostReconstruction",
+      "status": "PASS",
+      "evidence": "Absent preimages plus describe output, exact initial spec read, exact spec/production edits, generated skeleton read, complete final postimage reads/no-index outputs, and an in-memory replacement replay reconstruct 50328d15...04d6 and 66ae1ebc...dcd7 byte-for-byte."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Seal final status lists exactly the two authorized untracked files; reconstructed/current postimages are 2,243 and 3,898 bytes with the sealed final hashes."
+    },
+    {
+      "name": "sealedPatch",
+      "status": "WARN",
+      "evidence": "seal.patchSha256 is null and worktree.patch is absent because both paths are untracked. No sealed or derived patch artifact is claimed or created; complete direct sealed evidence closes both new-file deltas."
+    },
+    {
+      "name": "disclosedNoise",
+      "status": "PASS",
+      "evidence": "Root-relative exit 127, default Java 8 exit 64, and invalid describe option exit 64 all precede successful authoring, wrote no behavior files, and are retained in the candidate chronology."
+    },
+    {
+      "name": "oneBehaviorScope",
+      "status": "PASS",
+      "evidence": "Exactly one focused JavaSpec example covers the single evidence-array invariant and its stable invalid-input boundary; excluded aggregate/payload/application behavior is absent."
+    },
+    {
+      "name": "specificationIntegrity",
+      "status": "PASS",
+      "evidence": "The post-GREEN specification-only edit strengthens scalar-looking string data (1, true, null), changes no production, and is followed by focused/domain/Maven final verification."
+    },
+    {
+      "name": "generationCompletion",
+      "status": "PASS",
+      "evidence": "Applied report records one TYPE_SKELETON write; final subject/domain reports record NO_CHANGES, zero writes, zero pending work, and zero pending stubs."
+    },
+    {
+      "name": "duplicateAbsence",
+      "status": "PASS",
+      "evidence": "Trace ID, events hash, final source hashes, slice ID, and episode ID were absent from all prior docs/dataset bytes."
+    },
+    {
+      "name": "candidateChronologyAndPairing",
+      "status": "PASS",
+      "evidence": "41 unique exact tool calls/results retain ascending starts [19, 25, 31, 43, 49, 85, 91, 97, 103, 109, 115, 121, 127, 133, 145, 169, 175, 181, 187, 193, 199, 223, 229, 235, 241, 247, 259, 265, 271, 277, 283, 307, 313, 319, 325, 331, 337, 349, 355, 361, 373]; no parallel call group is partially represented."
+    },
+    {
+      "name": "candidatePrivacy",
+      "status": "PASS",
+      "evidence": "Private Maven roots are neutralized; wiki/trace paths, host metadata, identity-bearing listings, and harness trailers are excluded."
+    },
+    {
+      "name": "workflowOwnedSchema",
+      "status": "PASS",
+      "evidence": "Raw episode is prepared for direct validation against the installed workflow-owned V2 schema."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed pack validate-agent-contracts.py returned PASS."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward or RL state artifact is emitted."
+    }
+  ]
+}

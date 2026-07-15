@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "203db829-6d2c-4ad9-ad14-5b64d566b4d6",
+  "startedAt": "2026-07-15T20:20:13.994Z",
+  "sealedAt": "2026-07-15T20:27:21.067Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 407,
+  "finalEventHash": "28dc0c82ec9ee9439a03b6761714ac174847385721880e57d31c3c2051692143",
+  "eventsSha256": "2060ab8c293ae11e77cc6cb65393d884ac329338c6067c9de12db5049023e704",
+  "metadataSha256": "ae3fb0b6689fcd899541bda7666b83938f397e6b7875f13f54da1922d8c0dbca",
+  "patchSha256": null,
+  "changedFiles": [
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationEvidence.java",
+      "status": "untracked"
+    },
+    {
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationEvidenceSpec.java",
+      "status": "untracked"
+    }
+  ],
+  "initialGit": {
+    "head": "e548e5a4414d80bedbb7199cd1079b8b012c8aba",
+    "tree": "94fff28d625cd5eb69100258bcfd530e18d72f0d",
+    "statusPorcelainV2": ""
+  },
+  "finalGit": {
+    "head": "e548e5a4414d80bedbb7199cd1079b8b012c8aba",
+    "tree": "94fff28d625cd5eb69100258bcfd530e18d72f0d",
+    "statusPorcelainV2": "? repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationEvidence.java\n? repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationEvidenceSpec.java"
+  }
+}
