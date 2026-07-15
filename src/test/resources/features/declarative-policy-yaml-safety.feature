@@ -29,19 +29,40 @@ Business Need: Compile untrusted policy YAML safely and deterministically
     And the same complete input facts produce the same decision, diagnostics, and effect plan
     And source map order, wall clock, environment, filesystem, and network do not change the result
 
-  @REQ-GOV-027 @functional-requirement @non-functional-requirement @needs-review @not-implemented
-  Scenario Outline: Exceeding a configured policy-engine bound fails closed
-    Given a profile or evaluation exceeds the configured <resource bound>
-    When the public engine attempts to compile or evaluate it
-    Then the operation fails with a bounded deterministic diagnostic
-    And no incomplete scan or partial compilation is treated as conformant
-    And an affected repository mutation is denied or reported retryable without changing refs
+  @REQ-GOV-027 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario Outline: Enforce the immutable gov-limits-v1 policy-engine bounds
+    Given "gov-limits-v1" and its semantic hash are part of the complete compiler or evaluation input and audit evidence
+    And its hard cardinality, size, and work maxima are:
+      | bounded input or work                         | hard maximum                              |
+      | UTF-8 YAML                                    | 256 KiB                                   |
+      | parsed nodes                                  | 8,192                                     |
+      | nesting depth                                 | 32                                        |
+      | any scalar                                    | 16 KiB                                    |
+      | matchers                                      | 1,024                                     |
+      | typed lifecycle and transition declarations  | 64 total                                  |
+      | required checks                               | 32 per declaration                        |
+      | distinct check references                    | 256 per profile                           |
+      | receive-pack commands                        | 256                                       |
+      | refs scanned per snapshot                    | 10,000                                    |
+      | active lifecycle records scanned per snapshot | 256                                      |
+      | graph work                                    | 100,000 unique commits or 200,000 parent edges |
+      | deterministically accounted request allocation | 32 MiB                                  |
+      | diagnostics                                   | 64, each at most 1 KiB                    |
+      | encoded diagnostics or explanation           | 16 KiB total                              |
+    And its operational deadlines are 2 seconds for parse plus compile, 250 milliseconds for pure evaluation, and 5 seconds for bounded Git, ref, and graph fact acquisition
+    And the engine encounters <bounded condition>
+    When the public engine attempts publication or a repository decision
+    Then <required result>
+    And the result identifies one stable bound ID, the configured limit, and the observed counter where safe
+    And it exposes no elapsed timing, partial match, partial compilation, partial conformance, or partial allow
+    And no repository ref changes
+    And operators may lower external admission or concurrency limits, but changing a semantic limit requires a new named limit-set version
 
     Examples:
-      | resource bound                 |
-      | YAML byte, node, or depth limit |
-      | matcher or transition count     |
-      | refs or commands scanned        |
-      | graph-walk work                 |
-      | compile or evaluation time      |
-      | memory or diagnostic size       |
+      | bounded condition                                                        | required result                                                        |
+      | deterministic excess of a YAML, node, depth, or scalar maximum           | publication is REJECTED and mutation is DENIED_RESOURCE_BOUND          |
+      | deterministic excess of a matcher, declaration, or check maximum         | publication is REJECTED and mutation is DENIED_RESOURCE_BOUND          |
+      | deterministic excess of a command, ref, or lifecycle-record maximum      | publication is REJECTED and mutation is DENIED_RESOURCE_BOUND          |
+      | deterministic excess of a commit or parent-edge graph-work maximum       | publication is REJECTED and mutation is DENIED_RESOURCE_BOUND          |
+      | deterministic excess of accounted allocation or bounded output size      | publication is REJECTED and mutation is DENIED_RESOURCE_BOUND          |
+      | scheduler saturation, deadline expiry, cancellation before complete facts, or inability to reserve an allowed allocation | the operational result is RETRYABLE_RESOURCE_UNAVAILABLE rather than a canonical policy allow or deny |

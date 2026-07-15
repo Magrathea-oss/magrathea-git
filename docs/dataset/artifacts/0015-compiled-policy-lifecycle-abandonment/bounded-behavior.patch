@@ -1,0 +1,765 @@
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+@@ -24,6 +24,19 @@
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExplanationFact;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAncestry;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAuthorization;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonCommitDisposition;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonDeclaration;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonEffectPlan;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonExplanation;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonFacts;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonGate;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonPullRequestDisposition;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefDeleteEffect;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefResult;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefScope;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonStateTransition;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAuthorization;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionAuthorization;
+@@ -1275,6 +1288,217 @@
+                 "start-feature", "refs/heads/develop", "feature/")), IllegalArgumentException.class);
+     }
+ 
++    public void it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment() {
++        LifecycleAbandonDeclaration feature = new LifecycleAbandonDeclaration(
++                new LifecycleOperation("abandon-feature"),
++                new LifecycleSourceClass("feature", "refs/heads/feature/"),
++                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
++                SourceDisposition.DELETE);
++        LifecycleAbandonDeclaration release = new LifecycleAbandonDeclaration(
++                new LifecycleOperation("abandon-release"),
++                new LifecycleSourceClass("release", "refs/heads/release/"),
++                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
++                SourceDisposition.DELETE);
++        LifecycleStartDeclaration featureStart = startDeclaration(
++                "start-feature", "refs/heads/develop", "refs/heads/feature/");
++        CompiledPolicy forward = CompiledPolicy.withLifecycleDeclarations(
++                List.of(), List.of(featureStart), List.of(release, feature));
++        CompiledPolicy reordered = CompiledPolicy.withLifecycleDeclarations(
++                List.of(), List.of(featureStart), List.of(feature, release));
++        CompiledPolicy changedPrefix = CompiledPolicy.withLifecycleDeclarations(
++                List.of(), List.of(featureStart), List.of(
++                        feature,
++                        new LifecycleAbandonDeclaration(
++                                release.operation(),
++                                new LifecycleSourceClass("stabilization", "refs/heads/stabilization/"),
++                                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
++                                SourceDisposition.DELETE)));
++
++        shouldEqual(forward.snapshot(), reordered.snapshot());
++        shouldEqual(forward.snapshot().schemaId(), "magrathea.repository-governance.policy/v2");
++        shouldEqual(forward.snapshot().compilerId(), "magrathea.repository-governance.compiler/v2");
++        shouldEqual(forward.snapshot().lifecycleStartDeclarations(), List.of(featureStart));
++        shouldEqual(forward.snapshot().lifecycleAbandonDeclarations(), List.of(feature, release));
++        shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());
++        shouldEqual(forward.snapshot().semanticHash().equals(changedPrefix.snapshot().semanticHash()), false);
++        shouldEqual(feature.ancestry(), LifecycleAbandonAncestry.NONE);
++        shouldEqual(feature.gate(), LifecycleAbandonGate.NONE);
++        shouldEqual(feature.refScope(), LifecycleAbandonRefScope.SOURCE_ONLY);
++        shouldEqual(feature.commitDisposition(), LifecycleAbandonCommitDisposition.RETAIN);
++        shouldEqual(
++                feature.pullRequestDisposition(),
++                LifecycleAbandonPullRequestDisposition.SEPARATE_DECISION);
++
++        LifecycleAbandonFacts satisfyingFacts = new LifecycleAbandonFacts(
++                feature.operation(),
++                "navigation",
++                "lifecycle-42",
++                "lifecycle-42",
++                LifecycleState.ACTIVE,
++                "refs/heads/feature/navigation",
++                "4444444444444444444444444444444444444444",
++                Optional.of("4444444444444444444444444444444444444444"));
++        LifecycleAbandonExplanation explanation = new LifecycleAbandonExplanation(List.of(
++                new ExplanationFact("operation", "abandon-feature"),
++                new ExplanationFact("lifecycle.class.name", "feature"),
++                new ExplanationFact("lifecycle.class.refPrefix", "refs/heads/feature/"),
++                new ExplanationFact("instance.mapping", "EXACT_SINGLE_SEGMENT_SUFFIX"),
++                new ExplanationFact("instance.value", "navigation"),
++                new ExplanationFact("source.ref", "refs/heads/feature/navigation"),
++                new ExplanationFact("source.disposition", "DELETE"),
++                new ExplanationFact("snapshot.expectedId", "lifecycle-42"),
++                new ExplanationFact("snapshot.state.from", "ACTIVE"),
++                new ExplanationFact("snapshot.state.to", "ABANDONED"),
++                new ExplanationFact("ancestry", "NONE"),
++                new ExplanationFact("gate", "NONE"),
++                new ExplanationFact("ref.scope", "SOURCE_ONLY"),
++                new ExplanationFact("commit.disposition", "RETAIN"),
++                new ExplanationFact("pullRequest.disposition", "SEPARATE_DECISION")));
++        LifecycleAbandonAuthorization authorized = new LifecycleAbandonAuthorization(
++                Decision.ALLOW,
++                List.of(new Diagnostic(
++                        "GOV-LIFECYCLE-ABANDON-009",
++                        "Lifecycle abandonment facts authorize one expected-ID source deletion and ACTIVE-to-ABANDONED transition.")),
++                new LifecycleAbandonEffectPlan(
++                        List.of(new LifecycleAbandonRefDeleteEffect(
++                                "refs/heads/feature/navigation",
++                                "4444444444444444444444444444444444444444",
++                                LifecycleAbandonRefResult.ZERO)),
++                        Optional.of(new LifecycleAbandonStateTransition(
++                                "lifecycle-42",
++                                feature.operation(),
++                                "navigation",
++                                "refs/heads/feature/navigation",
++                                LifecycleState.ACTIVE,
++                                LifecycleState.ABANDONED))),
++                explanation);
++
++        shouldEqual(forward.authorizeLifecycleAbandon(satisfyingFacts), authorized);
++        shouldEqual(reordered.authorizeLifecycleAbandon(satisfyingFacts), authorized);
++        shouldEqual(
++                new CompiledPolicy(List.of()).authorizeLifecycleAbandon(satisfyingFacts),
++                deniedAbandon(
++                        "GOV-LIFECYCLE-ABANDON-001",
++                        "No lifecycle abandonment is declared by the policy.",
++                        new LifecycleAbandonExplanation(List.of())));
++        shouldEqual(
++                forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(
++                        new LifecycleOperation("abandon-support"),
++                        satisfyingFacts.instance(),
++                        satisfyingFacts.expectedLifecycleSnapshotId(),
++                        satisfyingFacts.currentLifecycleSnapshotId(),
++                        satisfyingFacts.currentLifecycleState(),
++                        satisfyingFacts.sourceRef(),
++                        satisfyingFacts.expectedSourceObjectId(),
++                        satisfyingFacts.currentSourceObjectId())),
++                deniedAbandon(
++                        "GOV-LIFECYCLE-ABANDON-002",
++                        "The lifecycle abandonment operation is not declared by the policy.",
++                        new LifecycleAbandonExplanation(List.of())));
++        for (String invalid : List.of(
++                "", ".", "..", ".hidden", "name.", "name.lock", "path/escape", "path\\escape",
++                "bad..name", "bad@{name", "bad name", "bad~name", "bad^name", "bad:name", "bad?name",
++                "bad*name", "bad[name", "bad\u0001name")) {
++            shouldEqual(
++                    forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(
++                            feature.operation(),
++                            invalid,
++                            satisfyingFacts.expectedLifecycleSnapshotId(),
++                            satisfyingFacts.currentLifecycleSnapshotId(),
++                            LifecycleState.ACTIVE,
++                            satisfyingFacts.sourceRef(),
++                            satisfyingFacts.expectedSourceObjectId(),
++                            satisfyingFacts.currentSourceObjectId())),
++                    deniedAbandon(
++                            "GOV-LIFECYCLE-ABANDON-003",
++                            "The lifecycle abandonment instance is not one canonical Git-ref segment.",
++                            new LifecycleAbandonExplanation(List.of())));
++        }
++        shouldEqual(
++                forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(
++                        feature.operation(),
++                        satisfyingFacts.instance(),
++                        satisfyingFacts.expectedLifecycleSnapshotId(),
++                        satisfyingFacts.currentLifecycleSnapshotId(),
++                        LifecycleState.ACTIVE,
++                        "refs/heads/bugfix/navigation",
++                        satisfyingFacts.expectedSourceObjectId(),
++                        satisfyingFacts.currentSourceObjectId())),
++                deniedAbandon(
++                        "GOV-LIFECYCLE-ABANDON-004",
++                        "The lifecycle instance does not map to the exact declared source ref.",
++                        new LifecycleAbandonExplanation(List.of())));
++        shouldEqual(
++                forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(
++                        feature.operation(),
++                        satisfyingFacts.instance(),
++                        "lifecycle-42",
++                        "lifecycle-replaced",
++                        LifecycleState.ABANDONED,
++                        satisfyingFacts.sourceRef(),
++                        satisfyingFacts.expectedSourceObjectId(),
++                        Optional.empty())),
++                new LifecycleAbandonAuthorization(
++                        Decision.DENY,
++                        List.of(
++                                new Diagnostic(
++                                        "GOV-LIFECYCLE-ABANDON-005",
++                                        "The current lifecycle snapshot does not match the expected snapshot identity."),
++                                new Diagnostic(
++                                        "GOV-LIFECYCLE-ABANDON-006",
++                                        "Lifecycle abandonment requires the current snapshot to be ACTIVE."),
++                                new Diagnostic(
++                                        "GOV-LIFECYCLE-ABANDON-007",
++                                        "The declared lifecycle source ref is currently missing.")),
++                        new LifecycleAbandonEffectPlan(List.of(), Optional.empty()),
++                        explanation));
++        shouldEqual(
++                forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(
++                        feature.operation(),
++                        satisfyingFacts.instance(),
++                        satisfyingFacts.expectedLifecycleSnapshotId(),
++                        satisfyingFacts.currentLifecycleSnapshotId(),
++                        LifecycleState.ACTIVE,
++                        satisfyingFacts.sourceRef(),
++                        satisfyingFacts.expectedSourceObjectId(),
++                        Optional.of("5555555555555555555555555555555555555555"))),
++                deniedAbandon(
++                        "GOV-LIFECYCLE-ABANDON-008",
++                        "The lifecycle source is not at its expected current object ID.",
++                        explanation));
++
++        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleAbandons(
++                List.of(), List.of(feature, feature))), IllegalArgumentException.class);
++        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleAbandons(
++                List.of(), List.of(feature, new LifecycleAbandonDeclaration(
++                        feature.operation(),
++                        new LifecycleSourceClass("experiment", "refs/heads/experiment/"),
++                        LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
++                        SourceDisposition.DELETE)))), IllegalArgumentException.class);
++        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleAbandons(
++                List.of(), List.of(feature, new LifecycleAbandonDeclaration(
++                        new LifecycleOperation("abandon-experiment"),
++                        new LifecycleSourceClass("feature", "refs/heads/experiment/"),
++                        LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
++                        SourceDisposition.DELETE)))), IllegalArgumentException.class);
++        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleAbandons(
++                List.of(), List.of(feature, new LifecycleAbandonDeclaration(
++                        new LifecycleOperation("abandon-subfeature"),
++                        new LifecycleSourceClass("subfeature", "refs/heads/feature/nested/"),
++                        LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
++                        SourceDisposition.DELETE)))), IllegalArgumentException.class);
++        shouldEqual(constructionFailure(() -> new LifecycleAbandonDeclaration(
++                feature.operation(),
++                feature.lifecycleClass(),
++                feature.instanceMapping(),
++                SourceDisposition.KEEP)), IllegalArgumentException.class);
++        shouldEqual(constructionFailure(() -> new LifecycleAbandonDeclaration(
++                feature.operation(),
++                new LifecycleSourceClass("feature", "feature/"),
++                feature.instanceMapping(),
++                SourceDisposition.DELETE)), IllegalArgumentException.class);
++    }
++
+     public void it_composes_all_policy_declarations_in_one_semantic_snapshot() {
+         Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+         BootstrapDeclaration bootstrap = new BootstrapDeclaration(
+@@ -1308,6 +1532,15 @@
+         shouldEqual(composed.snapshot().lifecycleTransitionDeclarations(), List.of(finishFeature));
+         shouldEqual(composed.snapshot().semanticHash()
+                 .equals(new CompiledPolicy(List.of(denyDevelop), bootstrap, merge).snapshot().semanticHash()), false);
++    }
++
++    private LifecycleAbandonAuthorization deniedAbandon(
++            String code, String message, LifecycleAbandonExplanation explanation) {
++        return new LifecycleAbandonAuthorization(
++                Decision.DENY,
++                List.of(new Diagnostic(code, message)),
++                new LifecycleAbandonEffectPlan(List.of(), Optional.empty()),
++                explanation);
+     }
+ 
+     private LifecycleStartDeclaration startDeclaration(
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+@@ -52,6 +52,27 @@
+     private static final Diagnostic LIFECYCLE_START_AUTHORIZED = new Diagnostic(
+             "GOV-LIFECYCLE-START-009",
+             "Lifecycle start facts authorize one expected-zero ref creation and ACTIVE snapshot.");
++    private static final Diagnostic LIFECYCLE_ABANDON_NOT_DECLARED = new Diagnostic(
++            "GOV-LIFECYCLE-ABANDON-001", "No lifecycle abandonment is declared by the policy.");
++    private static final Diagnostic LIFECYCLE_ABANDON_OPERATION_NOT_DECLARED = new Diagnostic(
++            "GOV-LIFECYCLE-ABANDON-002", "The lifecycle abandonment operation is not declared by the policy.");
++    private static final Diagnostic LIFECYCLE_ABANDON_INSTANCE_INVALID = new Diagnostic(
++            "GOV-LIFECYCLE-ABANDON-003",
++            "The lifecycle abandonment instance is not one canonical Git-ref segment.");
++    private static final Diagnostic LIFECYCLE_ABANDON_SOURCE_NOT_DECLARED = new Diagnostic(
++            "GOV-LIFECYCLE-ABANDON-004", "The lifecycle instance does not map to the exact declared source ref.");
++    private static final Diagnostic LIFECYCLE_ABANDON_SNAPSHOT_MISMATCH = new Diagnostic(
++            "GOV-LIFECYCLE-ABANDON-005",
++            "The current lifecycle snapshot does not match the expected snapshot identity.");
++    private static final Diagnostic LIFECYCLE_ABANDON_NOT_ACTIVE = new Diagnostic(
++            "GOV-LIFECYCLE-ABANDON-006", "Lifecycle abandonment requires the current snapshot to be ACTIVE.");
++    private static final Diagnostic LIFECYCLE_ABANDON_SOURCE_MISSING = new Diagnostic(
++            "GOV-LIFECYCLE-ABANDON-007", "The declared lifecycle source ref is currently missing.");
++    private static final Diagnostic LIFECYCLE_ABANDON_SOURCE_STALE = new Diagnostic(
++            "GOV-LIFECYCLE-ABANDON-008", "The lifecycle source is not at its expected current object ID.");
++    private static final Diagnostic LIFECYCLE_ABANDON_AUTHORIZED = new Diagnostic(
++            "GOV-LIFECYCLE-ABANDON-009",
++            "Lifecycle abandonment facts authorize one expected-ID source deletion and ACTIVE-to-ABANDONED transition.");
+     private static final Diagnostic LIFECYCLE_NOT_DECLARED = new Diagnostic(
+             "GOV-LIFECYCLE-001", "No lifecycle transition is declared by the policy.");
+     private static final Diagnostic LIFECYCLE_OPERATION_NOT_DECLARED = new Diagnostic(
+@@ -143,6 +164,12 @@
+             .thenComparing(LifecycleStartDeclaration::exactOriginRef)
+             .thenComparing(LifecycleStartDeclaration::destinationPrefix)
+             .thenComparing(declaration -> declaration.instanceMapping().name());
++    private static final Comparator<LifecycleAbandonDeclaration> CANONICAL_LIFECYCLE_ABANDON_ORDER = Comparator
++            .comparing((LifecycleAbandonDeclaration declaration) -> declaration.operation().name())
++            .thenComparing(declaration -> declaration.lifecycleClass().name())
++            .thenComparing(declaration -> declaration.lifecycleClass().refPrefix())
++            .thenComparing(declaration -> declaration.instanceMapping().name())
++            .thenComparing(declaration -> declaration.sourceDisposition().name());
+     private static final Comparator<LifecycleTransitionDeclaration> CANONICAL_LIFECYCLE_ORDER = Comparator
+             .comparing((LifecycleTransitionDeclaration declaration) -> declaration.operation().name())
+             .thenComparing(declaration -> declaration.sourceClass().name())
+@@ -264,6 +291,18 @@
+ 
+     public static CompiledPolicy withLifecycleStarts(
+             List<Rule> rules, List<LifecycleStartDeclaration> lifecycleStartDeclarations) {
++        return withLifecycleDeclarations(rules, lifecycleStartDeclarations, List.of());
++    }
++
++    public static CompiledPolicy withLifecycleAbandons(
++            List<Rule> rules, List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {
++        return withLifecycleDeclarations(rules, List.of(), lifecycleAbandonDeclarations);
++    }
++
++    public static CompiledPolicy withLifecycleDeclarations(
++            List<Rule> rules,
++            List<LifecycleStartDeclaration> lifecycleStartDeclarations,
++            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {
+         return new CompiledPolicy(
+                 rules,
+                 Optional.empty(),
+@@ -272,6 +311,7 @@
+                 List.of(),
+                 List.of(),
+                 lifecycleStartDeclarations,
++                lifecycleAbandonDeclarations,
+                 true);
+     }
+ 
+@@ -318,6 +358,7 @@
+                 compatibleUpgradeDeclarations,
+                 lifecycleCompletionDeclarations,
+                 List.of(),
++                List.of(),
+                 false);
+     }
+ 
+@@ -329,6 +370,7 @@
+             List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+             List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
+             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
++            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
+             boolean nextSchema) {
+         List<Rule> canonicalRules = Objects.requireNonNull(rules, "rules").stream()
+                 .sorted(CANONICAL_RULE_ORDER)
+@@ -362,6 +404,14 @@
+         List<LifecycleStartDeclaration> canonicalLifecycleStarts = suppliedLifecycleStarts.stream()
+                 .sorted(CANONICAL_LIFECYCLE_START_ORDER)
+                 .toList();
++        List<LifecycleAbandonDeclaration> suppliedLifecycleAbandons = Objects.requireNonNull(
++                        lifecycleAbandonDeclarations, "lifecycleAbandonDeclarations").stream()
++                .map(declaration -> Objects.requireNonNull(declaration, "lifecycleAbandonDeclaration"))
++                .toList();
++        validateLifecycleAbandonDeclarations(suppliedLifecycleAbandons);
++        List<LifecycleAbandonDeclaration> canonicalLifecycleAbandons = suppliedLifecycleAbandons.stream()
++                .sorted(CANONICAL_LIFECYCLE_ABANDON_ORDER)
++                .toList();
+         String schemaId = nextSchema ? NEXT_SCHEMA_ID : SCHEMA_ID;
+         String compilerId = nextSchema ? NEXT_COMPILER_ID : COMPILER_ID;
+         snapshot = new Snapshot(
+@@ -376,14 +426,16 @@
+                         canonicalLifecycleTransitions,
+                         canonicalCompatibleUpgrades,
+                         canonicalLifecycleCompletions,
+-                        canonicalLifecycleStarts)).value(),
++                        canonicalLifecycleStarts,
++                        canonicalLifecycleAbandons)).value(),
+                 canonicalRules,
+                 bootstrapDeclaration,
+                 pullRequestMergeDeclaration,
+                 canonicalLifecycleTransitions,
+                 canonicalCompatibleUpgrades,
+                 canonicalLifecycleCompletions,
+-                canonicalLifecycleStarts);
++                canonicalLifecycleStarts,
++                canonicalLifecycleAbandons);
+     }
+ 
+     public Snapshot snapshot() {
+@@ -506,6 +558,98 @@
+                 Decision.DENY,
+                 List.of(diagnostic),
+                 new LifecycleStartEffectPlan(List.of(), Optional.empty()));
++    }
++
++    public LifecycleAbandonAuthorization authorizeLifecycleAbandon(LifecycleAbandonFacts facts) {
++        Objects.requireNonNull(facts, "facts");
++        List<LifecycleAbandonDeclaration> candidates = snapshot.lifecycleAbandonDeclarations();
++        if (candidates.isEmpty()) {
++            return deniedLifecycleAbandon(
++                    LIFECYCLE_ABANDON_NOT_DECLARED, new LifecycleAbandonExplanation(List.of()));
++        }
++        candidates = candidates.stream()
++                .filter(declaration -> declaration.operation().equals(facts.operation()))
++                .toList();
++        if (candidates.isEmpty()) {
++            return deniedLifecycleAbandon(
++                    LIFECYCLE_ABANDON_OPERATION_NOT_DECLARED, new LifecycleAbandonExplanation(List.of()));
++        }
++        if (!isCanonicalSingleRefSegment(facts.instance())) {
++            return deniedLifecycleAbandon(
++                    LIFECYCLE_ABANDON_INSTANCE_INVALID, new LifecycleAbandonExplanation(List.of()));
++        }
++
++        LifecycleAbandonDeclaration declaration = candidates.getFirst();
++        if (!declaration.sourceRef(facts.instance()).equals(facts.sourceRef())) {
++            return deniedLifecycleAbandon(
++                    LIFECYCLE_ABANDON_SOURCE_NOT_DECLARED, new LifecycleAbandonExplanation(List.of()));
++        }
++
++        LifecycleAbandonExplanation explanation = lifecycleAbandonExplanation(declaration, facts);
++        List<Diagnostic> diagnostics = new ArrayList<>();
++        if (!facts.expectedLifecycleSnapshotId().equals(facts.currentLifecycleSnapshotId())) {
++            diagnostics.add(LIFECYCLE_ABANDON_SNAPSHOT_MISMATCH);
++        }
++        if (facts.currentLifecycleState() != LifecycleState.ACTIVE) {
++            diagnostics.add(LIFECYCLE_ABANDON_NOT_ACTIVE);
++        }
++        if (facts.currentSourceObjectId().isEmpty()) {
++            diagnostics.add(LIFECYCLE_ABANDON_SOURCE_MISSING);
++        } else if (!facts.expectedSourceObjectId().equals(facts.currentSourceObjectId().orElseThrow())) {
++            diagnostics.add(LIFECYCLE_ABANDON_SOURCE_STALE);
++        }
++        if (!diagnostics.isEmpty()) {
++            return new LifecycleAbandonAuthorization(
++                    Decision.DENY,
++                    diagnostics,
++                    new LifecycleAbandonEffectPlan(List.of(), Optional.empty()),
++                    explanation);
++        }
++
++        LifecycleAbandonRefDeleteEffect refDelete = new LifecycleAbandonRefDeleteEffect(
++                facts.sourceRef(), facts.expectedSourceObjectId(), LifecycleAbandonRefResult.ZERO);
++        LifecycleAbandonStateTransition stateTransition = new LifecycleAbandonStateTransition(
++                facts.expectedLifecycleSnapshotId(),
++                facts.operation(),
++                facts.instance(),
++                facts.sourceRef(),
++                LifecycleState.ACTIVE,
++                LifecycleState.ABANDONED);
++        return new LifecycleAbandonAuthorization(
++                Decision.ALLOW,
++                List.of(LIFECYCLE_ABANDON_AUTHORIZED),
++                new LifecycleAbandonEffectPlan(List.of(refDelete), Optional.of(stateTransition)),
++                explanation);
++    }
++
++    private static LifecycleAbandonAuthorization deniedLifecycleAbandon(
++            Diagnostic diagnostic, LifecycleAbandonExplanation explanation) {
++        return new LifecycleAbandonAuthorization(
++                Decision.DENY,
++                List.of(diagnostic),
++                new LifecycleAbandonEffectPlan(List.of(), Optional.empty()),
++                explanation);
++    }
++
++    private static LifecycleAbandonExplanation lifecycleAbandonExplanation(
++            LifecycleAbandonDeclaration declaration, LifecycleAbandonFacts facts) {
++        return new LifecycleAbandonExplanation(List.of(
++                new ExplanationFact("operation", declaration.operation().name()),
++                new ExplanationFact("lifecycle.class.name", declaration.lifecycleClass().name()),
++                new ExplanationFact("lifecycle.class.refPrefix", declaration.lifecycleClass().refPrefix()),
++                new ExplanationFact("instance.mapping", declaration.instanceMapping().name()),
++                new ExplanationFact("instance.value", facts.instance()),
++                new ExplanationFact("source.ref", facts.sourceRef()),
++                new ExplanationFact("source.disposition", declaration.sourceDisposition().name()),
++                new ExplanationFact("snapshot.expectedId", facts.expectedLifecycleSnapshotId()),
++                new ExplanationFact("snapshot.state.from", LifecycleState.ACTIVE.name()),
++                new ExplanationFact("snapshot.state.to", LifecycleState.ABANDONED.name()),
++                new ExplanationFact("ancestry", declaration.ancestry().name()),
++                new ExplanationFact("gate", declaration.gate().name()),
++                new ExplanationFact("ref.scope", declaration.refScope().name()),
++                new ExplanationFact("commit.disposition", declaration.commitDisposition().name()),
++                new ExplanationFact(
++                        "pullRequest.disposition", declaration.pullRequestDisposition().name())));
+     }
+ 
+     public LifecycleAuthorization authorizeLifecycleTransition(LifecycleFacts facts) {
+@@ -897,7 +1041,8 @@
+             List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+             List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+             List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
+-            List<LifecycleStartDeclaration> lifecycleStartDeclarations) {
++            List<LifecycleStartDeclaration> lifecycleStartDeclarations,
++            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {
+         Map<String, String> fields = new LinkedHashMap<>();
+         fields.put("schema.id", schemaId);
+         fields.put("compiler.id", compilerId);
+@@ -1009,6 +1154,23 @@
+                 fields.put(prefix + "activeInstanceMaximum", declaration.activeInstanceMaximum().name());
+             }
+         }
++        if (!lifecycleAbandonDeclarations.isEmpty()) {
++            fields.put("lifecycle.abandon.count", Integer.toString(lifecycleAbandonDeclarations.size()));
++            for (int index = 0; index < lifecycleAbandonDeclarations.size(); index++) {
++                LifecycleAbandonDeclaration declaration = lifecycleAbandonDeclarations.get(index);
++                String prefix = "lifecycle.abandon." + index + ".";
++                fields.put(prefix + "operation", declaration.operation().name());
++                fields.put(prefix + "lifecycleClass.name", declaration.lifecycleClass().name());
++                fields.put(prefix + "lifecycleClass.refPrefix", declaration.lifecycleClass().refPrefix());
++                fields.put(prefix + "instanceMapping", declaration.instanceMapping().name());
++                fields.put(prefix + "sourceDisposition", declaration.sourceDisposition().name());
++                fields.put(prefix + "ancestry", declaration.ancestry().name());
++                fields.put(prefix + "gate", declaration.gate().name());
++                fields.put(prefix + "refScope", declaration.refScope().name());
++                fields.put(prefix + "commitDisposition", declaration.commitDisposition().name());
++                fields.put(prefix + "pullRequestDisposition", declaration.pullRequestDisposition().name());
++            }
++        }
+         if (!compatibleUpgradeDeclarations.isEmpty()) {
+             fields.put("compatibleUpgrade.count", Integer.toString(compatibleUpgradeDeclarations.size()));
+             for (int index = 0; index < compatibleUpgradeDeclarations.size(); index++) {
+@@ -1046,7 +1208,19 @@
+ 
+     public enum LifecycleStartRefExpectation { EXPECTED_ZERO }
+ 
+-    public enum LifecycleState { ACTIVE }
++    public enum LifecycleAbandonAncestry { NONE }
++
++    public enum LifecycleAbandonGate { NONE }
++
++    public enum LifecycleAbandonRefScope { SOURCE_ONLY }
++
++    public enum LifecycleAbandonCommitDisposition { RETAIN }
++
++    public enum LifecycleAbandonPullRequestDisposition { SEPARATE_DECISION }
++
++    public enum LifecycleAbandonRefResult { ZERO }
++
++    public enum LifecycleState { ACTIVE, ABANDONED }
+ 
+     public enum LifecycleOriginAncestry { REQUIRED }
+ 
+@@ -1256,6 +1430,69 @@
+             requireText(expectedOriginObjectId, "expectedOriginObjectId");
+             requireText(currentOriginObjectId, "currentOriginObjectId");
+             requireExactRef(destinationRef, "destinationRef");
++        }
++    }
++
++    public record LifecycleAbandonDeclaration(
++            LifecycleOperation operation,
++            LifecycleSourceClass lifecycleClass,
++            LifecycleInstanceMapping instanceMapping,
++            SourceDisposition sourceDisposition) {
++        public LifecycleAbandonDeclaration {
++            Objects.requireNonNull(operation, "operation");
++            Objects.requireNonNull(lifecycleClass, "lifecycleClass");
++            requireRefMappingPrefix(lifecycleClass.refPrefix(), "lifecycleClass.refPrefix", "refs/heads/", true);
++            Objects.requireNonNull(instanceMapping, "instanceMapping");
++            Objects.requireNonNull(sourceDisposition, "sourceDisposition");
++            if (sourceDisposition != SourceDisposition.DELETE) {
++                throw new IllegalArgumentException("sourceDisposition must be DELETE");
++            }
++        }
++
++        public LifecycleAbandonAncestry ancestry() {
++            return LifecycleAbandonAncestry.NONE;
++        }
++
++        public LifecycleAbandonGate gate() {
++            return LifecycleAbandonGate.NONE;
++        }
++
++        public LifecycleAbandonRefScope refScope() {
++            return LifecycleAbandonRefScope.SOURCE_ONLY;
++        }
++
++        public LifecycleAbandonCommitDisposition commitDisposition() {
++            return LifecycleAbandonCommitDisposition.RETAIN;
++        }
++
++        public LifecycleAbandonPullRequestDisposition pullRequestDisposition() {
++            return LifecycleAbandonPullRequestDisposition.SEPARATE_DECISION;
++        }
++
++        private String sourceRef(String instance) {
++            return requireExactRef(lifecycleClass.refPrefix() + instance, "sourceRef");
++        }
++    }
++
++    public record LifecycleAbandonFacts(
++            LifecycleOperation operation,
++            String instance,
++            String expectedLifecycleSnapshotId,
++            String currentLifecycleSnapshotId,
++            LifecycleState currentLifecycleState,
++            String sourceRef,
++            String expectedSourceObjectId,
++            Optional<String> currentSourceObjectId) {
++        public LifecycleAbandonFacts {
++            Objects.requireNonNull(operation, "operation");
++            Objects.requireNonNull(instance, "instance");
++            requireText(expectedLifecycleSnapshotId, "expectedLifecycleSnapshotId");
++            requireText(currentLifecycleSnapshotId, "currentLifecycleSnapshotId");
++            Objects.requireNonNull(currentLifecycleState, "currentLifecycleState");
++            requireExactRef(sourceRef, "sourceRef");
++            requireText(expectedSourceObjectId, "expectedSourceObjectId");
++            currentSourceObjectId = Objects.requireNonNull(currentSourceObjectId, "currentSourceObjectId");
++            currentSourceObjectId.ifPresent(objectId -> requireText(objectId, "currentSourceObjectId"));
+         }
+     }
+ 
+@@ -1758,7 +1995,8 @@
+             List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+             List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+             List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
+-            List<LifecycleStartDeclaration> lifecycleStartDeclarations) {
++            List<LifecycleStartDeclaration> lifecycleStartDeclarations,
++            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {
+         public Snapshot {
+             requireText(schemaId, "schemaId");
+             requireText(compilerId, "compilerId");
+@@ -1775,6 +2013,8 @@
+                     lifecycleCompletionDeclarations, "lifecycleCompletionDeclarations"));
+             lifecycleStartDeclarations = List.copyOf(Objects.requireNonNull(
+                     lifecycleStartDeclarations, "lifecycleStartDeclarations"));
++            lifecycleAbandonDeclarations = List.copyOf(Objects.requireNonNull(
++                    lifecycleAbandonDeclarations, "lifecycleAbandonDeclarations"));
+         }
+ 
+         public Snapshot(
+@@ -1796,6 +2036,7 @@
+                     lifecycleTransitionDeclarations,
+                     compatibleUpgradeDeclarations,
+                     List.of(),
++                    List.of(),
+                     List.of());
+         }
+ 
+@@ -1817,6 +2058,7 @@
+                     lifecycleTransitionDeclarations,
+                     List.of(),
+                     List.of(),
++                    List.of(),
+                     List.of());
+         }
+ 
+@@ -1837,6 +2079,7 @@
+                     List.of(),
+                     List.of(),
+                     List.of(),
++                    List.of(),
+                     List.of());
+         }
+     }
+@@ -1975,6 +2218,93 @@
+         }
+     }
+ 
++    public record LifecycleAbandonRefDeleteEffect(
++            String sourceRef,
++            String expectedSourceObjectId,
++            LifecycleAbandonRefResult resultingRef) {
++        public LifecycleAbandonRefDeleteEffect {
++            requireExactRef(sourceRef, "sourceRef");
++            requireText(expectedSourceObjectId, "expectedSourceObjectId");
++            Objects.requireNonNull(resultingRef, "resultingRef");
++            if (resultingRef != LifecycleAbandonRefResult.ZERO) {
++                throw new IllegalArgumentException("resultingRef must be ZERO");
++            }
++        }
++    }
++
++    public record LifecycleAbandonStateTransition(
++            String lifecycleSnapshotId,
++            LifecycleOperation operation,
++            String instance,
++            String lifecycleRef,
++            LifecycleState fromState,
++            LifecycleState toState) {
++        public LifecycleAbandonStateTransition {
++            requireText(lifecycleSnapshotId, "lifecycleSnapshotId");
++            Objects.requireNonNull(operation, "operation");
++            requireSingleRefSegment(instance, "instance");
++            requireExactRef(lifecycleRef, "lifecycleRef");
++            Objects.requireNonNull(fromState, "fromState");
++            Objects.requireNonNull(toState, "toState");
++            if (fromState != LifecycleState.ACTIVE || toState != LifecycleState.ABANDONED) {
++                throw new IllegalArgumentException("state transition must be ACTIVE to ABANDONED");
++            }
++        }
++    }
++
++    public record LifecycleAbandonEffectPlan(
++            List<LifecycleAbandonRefDeleteEffect> refDeletes,
++            Optional<LifecycleAbandonStateTransition> stateTransition) {
++        public LifecycleAbandonEffectPlan {
++            refDeletes = List.copyOf(Objects.requireNonNull(refDeletes, "refDeletes"));
++            refDeletes.forEach(refDelete -> Objects.requireNonNull(refDelete, "refDelete"));
++            stateTransition = Objects.requireNonNull(stateTransition, "stateTransition");
++            if (refDeletes.size() > 1) {
++                throw new IllegalArgumentException("refDeletes must contain at most one ref deletion");
++            }
++            if (refDeletes.isEmpty() != stateTransition.isEmpty()) {
++                throw new IllegalArgumentException(
++                        "stateTransition must be present exactly when a ref deletion is present");
++            }
++            if (stateTransition.isPresent()
++                    && !refDeletes.getFirst().sourceRef().equals(stateTransition.orElseThrow().lifecycleRef())) {
++                throw new IllegalArgumentException(
++                        "ref deletion and state transition must identify the same lifecycle ref");
++            }
++        }
++    }
++
++    public record LifecycleAbandonExplanation(List<ExplanationFact> facts) {
++        public LifecycleAbandonExplanation {
++            List<ExplanationFact> suppliedFacts = Objects.requireNonNull(facts, "facts");
++            if (suppliedFacts.size() > 16) {
++                throw new IllegalArgumentException("facts must contain at most sixteen explanation facts");
++            }
++            facts = suppliedFacts.stream()
++                    .map(fact -> Objects.requireNonNull(fact, "fact"))
++                    .sorted()
++                    .distinct()
++                    .toList();
++        }
++    }
++
++    public record LifecycleAbandonAuthorization(
++            Decision decision,
++            List<Diagnostic> diagnostics,
++            LifecycleAbandonEffectPlan effectPlan,
++            LifecycleAbandonExplanation explanation) {
++        public LifecycleAbandonAuthorization {
++            Objects.requireNonNull(decision, "decision");
++            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
++            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
++            Objects.requireNonNull(effectPlan, "effectPlan");
++            Objects.requireNonNull(explanation, "explanation");
++            if ((decision == Decision.ALLOW) != !effectPlan.refDeletes().isEmpty()) {
++                throw new IllegalArgumentException("decision must agree with lifecycle abandonment effect plan");
++            }
++        }
++    }
++
+     public record LifecycleAuthorization(
+             Decision decision, List<Diagnostic> diagnostics, LifecycleEffectPlan effectPlan) {
+         public LifecycleAuthorization {
+@@ -2156,6 +2486,25 @@
+         }
+     }
+ 
++    private static void validateLifecycleAbandonDeclarations(List<LifecycleAbandonDeclaration> declarations) {
++        for (int leftIndex = 0; leftIndex < declarations.size(); leftIndex++) {
++            LifecycleAbandonDeclaration left = declarations.get(leftIndex);
++            for (int rightIndex = leftIndex + 1; rightIndex < declarations.size(); rightIndex++) {
++                LifecycleAbandonDeclaration right = declarations.get(rightIndex);
++                if (left.operation().equals(right.operation())) {
++                    throw new IllegalArgumentException("lifecycle abandonment operations must be unique");
++                }
++                if (left.lifecycleClass().name().equals(right.lifecycleClass().name())) {
++                    throw new IllegalArgumentException("lifecycle abandonment classes must be unique");
++                }
++                if (left.lifecycleClass().refPrefix().startsWith(right.lifecycleClass().refPrefix())
++                        || right.lifecycleClass().refPrefix().startsWith(left.lifecycleClass().refPrefix())) {
++                    throw new IllegalArgumentException("lifecycle abandonment source prefixes must not overlap");
++                }
++            }
++        }
++    }
++
+     private static String requireRefMappingPrefix(
+             String value, String name, String namespace, boolean trailingSlashRequired) {
+         requireText(value, name);

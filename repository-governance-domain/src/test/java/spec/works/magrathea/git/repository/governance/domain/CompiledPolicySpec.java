@@ -23,10 +23,52 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.EffectPla
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Evaluation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExplanationFact;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAncestry;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonCommitDisposition;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonEffectPlan;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonExplanation;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonGate;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonPullRequestDisposition;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefDeleteEffect;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefResult;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefScope;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonStateTransition;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionEffect;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionEffectPlan;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionExplanation;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleEffectPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstance;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstanceMapping;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationId;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationIntent;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationState;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationSelector;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartActiveInstanceMaximum;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartEffectPlan;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartRefCreateEffect;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartRefExpectation;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartReviewGate;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartSnapshotPlan;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleState;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionEffect;
@@ -39,6 +81,10 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredR
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
 import works.magrathea.git.repository.governance.domain.ProfileSelection;
 
@@ -395,6 +441,569 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                         "GOV-LIFECYCLE-008", "The lifecycle merge strategy is not declared."));
     }
 
+    public void it_canonicalizes_and_authorizes_one_exact_compound_lifecycle_completion_plan() {
+        Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+        LifecycleOperation finishRelease = new LifecycleOperation("finish-release");
+        LifecycleSourceClass releaseClass = new LifecycleSourceClass("release", "refs/heads/release/");
+        LifecycleIntegrationId production = new LifecycleIntegrationId("production");
+        LifecycleIntegrationId development = new LifecycleIntegrationId("development");
+        LifecycleIntegrationDeclaration mainIntegration = new LifecycleIntegrationDeclaration(
+                production, "refs/heads/main", MergeStrategy.MERGE_COMMIT);
+        LifecycleIntegrationDeclaration developIntegration = new LifecycleIntegrationDeclaration(
+                development, "refs/heads/develop", MergeStrategy.MERGE_COMMIT);
+        LifecycleTagDeclaration releaseTag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                production);
+        LifecycleCompletionDeclaration forwardDeclaration = new LifecycleCompletionDeclaration(
+                finishRelease,
+                releaseClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/develop",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("security", "build", "build"),
+                List.of(mainIntegration, developIntegration),
+                releaseTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED);
+        LifecycleCompletionDeclaration canonicalDeclaration = new LifecycleCompletionDeclaration(
+                finishRelease,
+                releaseClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/develop",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(developIntegration, mainIntegration),
+                releaseTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED);
+        CompiledPolicy forward = CompiledPolicy.withLifecycleCompletions(
+                List.of(denyDevelop), List.of(forwardDeclaration, canonicalDeclaration));
+        CompiledPolicy canonical = CompiledPolicy.withLifecycleCompletions(
+                List.of(denyDevelop), List.of(canonicalDeclaration));
+        CompiledPolicy changedTagPrefix = CompiledPolicy.withLifecycleCompletions(
+                List.of(denyDevelop), List.of(new LifecycleCompletionDeclaration(
+                        finishRelease,
+                        releaseClass,
+                        LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                        "refs/heads/develop",
+                        LifecycleOriginAncestry.REQUIRED,
+                        2,
+                        List.of("build", "security"),
+                        List.of(developIntegration, mainIntegration),
+                        new LifecycleTagDeclaration(
+                                "refs/tags/release-",
+                                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                                LifecycleTagForm.ANNOTATED,
+                                LifecycleTagSigning.UNSIGNED,
+                                production),
+                        SourceDisposition.DELETE,
+                        AtomicityRequirement.REQUIRED)));
+
+        shouldEqual(forward.snapshot(), canonical.snapshot());
+        shouldEqual(forward.snapshot().lifecycleCompletionDeclarations(), List.of(canonicalDeclaration));
+        shouldEqual(forward.snapshot().semanticHash(), canonical.snapshot().semanticHash());
+        shouldEqual(forward.snapshot().semanticHash().equals(changedTagPrefix.snapshot().semanticHash()), false);
+        shouldEqual(forward.snapshot().semanticHash()
+                .equals(new CompiledPolicy(List.of(denyDevelop)).snapshot().semanticHash()), false);
+
+        LifecycleInstance instance = new LifecycleInstance("1.2.0");
+        LifecycleIntegrationState developState = new LifecycleIntegrationState(
+                development, "refs/heads/develop", "D2", "D2");
+        LifecycleIntegrationState mainState = new LifecycleIntegrationState(
+                production, "refs/heads/main", "M1", "M1");
+        LifecycleCompletionFacts satisfyingFacts = new LifecycleCompletionFacts(
+                finishRelease,
+                instance,
+                "refs/heads/release/1.2.0",
+                "R1",
+                "R1",
+                "refs/heads/develop",
+                true,
+                2,
+                List.of("security", "build", "build"),
+                List.of(mainState, developState),
+                "refs/tags/v1.2.0",
+                true,
+                true,
+                true);
+        LifecycleCompletionExplanation explanation = new LifecycleCompletionExplanation(List.of(
+                new ExplanationFact("tag.targetIntegration", "production"),
+                new ExplanationFact("operation", "finish-release"),
+                new ExplanationFact("instance.mapping", "EXACT_SINGLE_SEGMENT_SUFFIX"),
+                new ExplanationFact("instance.value", "1.2.0"),
+                new ExplanationFact("source.ref", "refs/heads/release/1.2.0"),
+                new ExplanationFact("origin.ref", "refs/heads/develop"),
+                new ExplanationFact("origin.ancestry", "REQUIRED"),
+                new ExplanationFact("gates.minimumApprovals", "2"),
+                new ExplanationFact("gates.requiredChecks", "build,security"),
+                new ExplanationFact(
+                        "integration.development",
+                        "refs/heads/develop|MERGE_COMMIT|TARGET_FIRST_SOURCE_SECOND"),
+                new ExplanationFact(
+                        "integration.production",
+                        "refs/heads/main|MERGE_COMMIT|TARGET_FIRST_SOURCE_SECOND"),
+                new ExplanationFact("tag.ref", "refs/tags/v1.2.0"),
+                new ExplanationFact("tag.form", "ANNOTATED"),
+                new ExplanationFact("tag.signing", "UNSIGNED"),
+                new ExplanationFact("source.disposition", "DELETE"),
+                new ExplanationFact("atomicity", "REQUIRED")));
+        List<LifecycleCompletionEffect> effects = List.of(
+                new LifecycleIntegrationIntent(
+                        development,
+                        "refs/heads/develop",
+                        "D2",
+                        "refs/heads/release/1.2.0",
+                        "R1",
+                        MergeStrategy.MERGE_COMMIT,
+                        LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND),
+                new LifecycleIntegrationIntent(
+                        production,
+                        "refs/heads/main",
+                        "M1",
+                        "refs/heads/release/1.2.0",
+                        "R1",
+                        MergeStrategy.MERGE_COMMIT,
+                        LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND),
+                new LifecycleAnnotatedTagIntent(
+                        "refs/tags/v1.2.0",
+                        LifecycleTagForm.ANNOTATED,
+                        LifecycleTagSigning.UNSIGNED,
+                        production),
+                new LifecycleSourceDeleteIntent("refs/heads/release/1.2.0", "R1"));
+        LifecycleCompletionAuthorization authorized = new LifecycleCompletionAuthorization(
+                Decision.ALLOW,
+                List.of(new Diagnostic(
+                        "GOV-LIFECYCLE-023",
+                        "Lifecycle completion facts authorize the exact compound effect plan.")),
+                new LifecycleCompletionEffectPlan(effects, Optional.of(AtomicityRequirement.REQUIRED)),
+                explanation);
+
+        shouldEqual(forward.authorizeLifecycleCompletion(satisfyingFacts), authorized);
+        shouldEqual(canonical.authorizeLifecycleCompletion(satisfyingFacts), authorized);
+
+        LifecycleCompletionFacts staleAndUnsatisfied = new LifecycleCompletionFacts(
+                finishRelease,
+                instance,
+                satisfyingFacts.sourceRef(),
+                satisfyingFacts.expectedSourceObjectId(),
+                "R2",
+                satisfyingFacts.recordedOriginRef(),
+                false,
+                1,
+                List.of("build"),
+                List.of(
+                        new LifecycleIntegrationState(
+                                development, "refs/heads/develop", "D2", "D3"),
+                        mainState),
+                satisfyingFacts.tagRef(),
+                true,
+                false,
+                false);
+        shouldEqual(forward.authorizeLifecycleCompletion(staleAndUnsatisfied),
+                new LifecycleCompletionAuthorization(
+                        Decision.DENY,
+                        List.of(
+                                new Diagnostic(
+                                        "GOV-LIFECYCLE-014",
+                                        "The lifecycle source is not at its expected current object ID."),
+                                new Diagnostic(
+                                        "GOV-LIFECYCLE-015",
+                                        "Required lifecycle origin ancestry is not satisfied."),
+                                new Diagnostic(
+                                        "GOV-LIFECYCLE-017",
+                                        "A lifecycle integration is not at its expected current object ID."),
+                                new Diagnostic(
+                                        "GOV-LIFECYCLE-018",
+                                        "The current lifecycle completion approval count is insufficient."),
+                                new Diagnostic(
+                                        "GOV-LIFECYCLE-019",
+                                        "Required lifecycle completion checks have not succeeded."),
+                                new Diagnostic(
+                                        "GOV-LIFECYCLE-021",
+                                        "The lifecycle completion tag must be expected and currently absent."),
+                                new Diagnostic(
+                                        "GOV-LIFECYCLE-022",
+                                        "Required atomic lifecycle ref updates are unavailable.")),
+                        new LifecycleCompletionEffectPlan(List.of(), Optional.empty()),
+                        explanation));
+        shouldEqual(forward.authorizeLifecycleCompletion(new LifecycleCompletionFacts(
+                        finishRelease,
+                        instance,
+                        satisfyingFacts.sourceRef(),
+                        "R1",
+                        "R1",
+                        satisfyingFacts.recordedOriginRef(),
+                        true,
+                        2,
+                        List.of("build", "security"),
+                        List.of(mainState),
+                        satisfyingFacts.tagRef(),
+                        true,
+                        true,
+                        true)),
+                new LifecycleCompletionAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-LIFECYCLE-016",
+                                "Lifecycle completion facts do not contain the exact declared integration set.")),
+                        new LifecycleCompletionEffectPlan(List.of(), Optional.empty()),
+                        explanation));
+        shouldEqual(new CompiledPolicy(List.of(denyDevelop)).authorizeLifecycleCompletion(satisfyingFacts),
+                new LifecycleCompletionAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-LIFECYCLE-010",
+                                "No compound lifecycle completion is declared by the policy.")),
+                        new LifecycleCompletionEffectPlan(List.of(), Optional.empty()),
+                        new LifecycleCompletionExplanation(List.of())));
+
+        shouldEqual(constructionFailure(() -> new LifecycleCompletionDeclaration(
+                finishRelease,
+                releaseClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/develop",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(mainIntegration, new LifecycleIntegrationDeclaration(
+                        production, "refs/heads/develop", MergeStrategy.MERGE_COMMIT)),
+                releaseTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED)), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new LifecycleCompletionDeclaration(
+                finishRelease,
+                releaseClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/develop",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(mainIntegration, new LifecycleIntegrationDeclaration(
+                        development, "refs/heads/main", MergeStrategy.MERGE_COMMIT)),
+                releaseTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED)), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new LifecycleCompletionDeclaration(
+                finishRelease,
+                releaseClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/develop",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(developIntegration, mainIntegration),
+                new LifecycleTagDeclaration(
+                        "refs/tags/v",
+                        LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                        LifecycleTagForm.ANNOTATED,
+                        LifecycleTagSigning.UNSIGNED,
+                        new LifecycleIntegrationId("missing")),
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED)), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new LifecycleCompletionDeclaration(
+                finishRelease,
+                new LifecycleSourceClass("release", "release/"),
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/develop",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(developIntegration, mainIntegration),
+                releaseTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED)), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new LifecycleInstance("1/2")), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new LifecycleIntegrationDeclaration(
+                development, "develop", MergeStrategy.MERGE_COMMIT)), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new LifecycleTagDeclaration(
+                "v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                production)), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new LifecycleCompletionFacts(
+                finishRelease,
+                instance,
+                "release/1.2.0",
+                "R1",
+                "R1",
+                "refs/heads/develop",
+                true,
+                2,
+                List.of("build", "security"),
+                List.of(developState, mainState),
+                "refs/tags/v1.2.0",
+                true,
+                true,
+                true)), IllegalArgumentException.class);
+    }
+
+    public void it_resolves_a_declared_hotfix_reintegration_target_and_authorizes_only_the_exact_atomic_plan() {
+        LifecycleOperation finishHotfix = new LifecycleOperation("finish-hotfix");
+        LifecycleSourceClass hotfixClass = new LifecycleSourceClass("hotfix", "refs/heads/hotfix/");
+        LifecycleSourceClass releaseClass = new LifecycleSourceClass("release", "refs/heads/release/");
+        LifecycleIntegrationId production = new LifecycleIntegrationId("production");
+        LifecycleIntegrationId reintegration = new LifecycleIntegrationId("reintegration");
+        LifecycleIntegrationDeclaration mainIntegration = new LifecycleIntegrationDeclaration(
+                production, "refs/heads/main", MergeStrategy.MERGE_COMMIT);
+        LifecycleIntegrationDeclaration developFallback = new LifecycleIntegrationDeclaration(
+                reintegration, "refs/heads/develop", MergeStrategy.MERGE_COMMIT);
+        LifecycleTagDeclaration hotfixTag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                production);
+        LifecycleReintegrationDeclaration selector = new LifecycleReintegrationDeclaration(
+                reintegration,
+                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                "refs/heads/develop",
+                releaseClass);
+        LifecycleCompletionDeclaration forwardDeclaration = new LifecycleCompletionDeclaration(
+                finishHotfix,
+                hotfixClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/main",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("security", "build", "build"),
+                List.of(mainIntegration, developFallback),
+                hotfixTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED,
+                Optional.of(selector));
+        LifecycleCompletionDeclaration canonicalDeclaration = new LifecycleCompletionDeclaration(
+                finishHotfix,
+                hotfixClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/main",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(developFallback, mainIntegration),
+                hotfixTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED,
+                Optional.of(selector));
+        CompiledPolicy forward = CompiledPolicy.withLifecycleCompletions(
+                List.of(), List.of(forwardDeclaration, canonicalDeclaration));
+        CompiledPolicy canonical = CompiledPolicy.withLifecycleCompletions(
+                List.of(), List.of(canonicalDeclaration));
+        CompiledPolicy changedActiveClass = CompiledPolicy.withLifecycleCompletions(
+                List.of(), List.of(new LifecycleCompletionDeclaration(
+                        finishHotfix,
+                        hotfixClass,
+                        LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                        "refs/heads/main",
+                        LifecycleOriginAncestry.REQUIRED,
+                        2,
+                        List.of("build", "security"),
+                        List.of(developFallback, mainIntegration),
+                        hotfixTag,
+                        SourceDisposition.DELETE,
+                        AtomicityRequirement.REQUIRED,
+                        Optional.of(new LifecycleReintegrationDeclaration(
+                                reintegration,
+                                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                                "refs/heads/develop",
+                                new LifecycleSourceClass("support", "refs/heads/support/"))))));
+
+        shouldEqual(forward.snapshot(), canonical.snapshot());
+        shouldEqual(forward.snapshot().lifecycleCompletionDeclarations(), List.of(canonicalDeclaration));
+        shouldEqual(forward.snapshot().semanticHash(), canonical.snapshot().semanticHash());
+        shouldEqual(forward.snapshot().semanticHash().equals(changedActiveClass.snapshot().semanticHash()), false);
+
+        LifecycleInstance instance = new LifecycleInstance("1.2.1");
+        LifecycleIntegrationState mainState = new LifecycleIntegrationState(
+                production, "refs/heads/main", "M1", "M1");
+        LifecycleIntegrationState developState = new LifecycleIntegrationState(
+                reintegration, "refs/heads/develop", "D1", "D1");
+        LifecycleReintegrationFacts noActiveRelease = new LifecycleReintegrationFacts(
+                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                "L1",
+                "L1",
+                Optional.empty(),
+                List.of());
+        LifecycleCompletionFacts noActiveReleaseFacts = hotfixFacts(
+                finishHotfix,
+                instance,
+                List.of(developState, mainState),
+                Optional.of("M0"),
+                Optional.of(noActiveRelease));
+        shouldEqual(forward.authorizeLifecycleCompletion(noActiveReleaseFacts), new LifecycleCompletionAuthorization(
+                Decision.ALLOW,
+                List.of(new Diagnostic(
+                        "GOV-LIFECYCLE-023",
+                        "Lifecycle completion facts authorize the exact compound effect plan.")),
+                hotfixPlan("refs/heads/develop", "D1"),
+                hotfixExplanation("refs/heads/develop")));
+
+        LifecycleIntegrationState releaseState = new LifecycleIntegrationState(
+                reintegration, "refs/heads/release/1.3.0", "R3", "R3");
+        LifecycleReintegrationFacts oneActiveRelease = new LifecycleReintegrationFacts(
+                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                "L2",
+                "L2",
+                Optional.of("refs/heads/release/1.3.0"),
+                List.of("refs/heads/release/1.3.0"));
+        LifecycleCompletionFacts oneActiveReleaseFacts = hotfixFacts(
+                finishHotfix,
+                instance,
+                List.of(releaseState, mainState),
+                Optional.of("M0"),
+                Optional.of(oneActiveRelease));
+        shouldEqual(canonical.authorizeLifecycleCompletion(oneActiveReleaseFacts), new LifecycleCompletionAuthorization(
+                Decision.ALLOW,
+                List.of(new Diagnostic(
+                        "GOV-LIFECYCLE-023",
+                        "Lifecycle completion facts authorize the exact compound effect plan.")),
+                hotfixPlan("refs/heads/release/1.3.0", "R3"),
+                hotfixExplanation("refs/heads/release/1.3.0")));
+
+        shouldEqual(forward.authorizeLifecycleCompletion(hotfixFacts(
+                        finishHotfix,
+                        instance,
+                        List.of(developState, mainState),
+                        Optional.empty(),
+                        Optional.of(noActiveRelease))),
+                deniedCompletion(
+                        "GOV-LIFECYCLE-024",
+                        "The recorded lifecycle completion origin object ID is required.",
+                        hotfixExplanation("refs/heads/develop", Optional.empty())));
+        shouldEqual(forward.authorizeLifecycleCompletion(hotfixFacts(
+                        finishHotfix,
+                        instance,
+                        List.of(developState, mainState),
+                        Optional.of("M0"),
+                        Optional.empty())),
+                deniedCompletion(
+                        "GOV-LIFECYCLE-025",
+                        "Current lifecycle reintegration facts are required.",
+                        hotfixExplanation("MISSING")));
+        shouldEqual(forward.authorizeLifecycleCompletion(hotfixFacts(
+                        finishHotfix,
+                        instance,
+                        List.of(developState, mainState),
+                        Optional.of("M0"),
+                        Optional.of(new LifecycleReintegrationFacts(
+                                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                                "L1",
+                                "L2",
+                                Optional.empty(),
+                                List.of())))),
+                deniedCompletion(
+                        "GOV-LIFECYCLE-026",
+                        "Lifecycle reintegration facts are stale.",
+                        hotfixExplanation("STALE")));
+        shouldEqual(forward.authorizeLifecycleCompletion(hotfixFacts(
+                        finishHotfix,
+                        instance,
+                        List.of(developState, mainState),
+                        Optional.of("M0"),
+                        Optional.of(new LifecycleReintegrationFacts(
+                                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                                "L1",
+                                "L1",
+                                Optional.of("refs/heads/release/1.3.0"),
+                                List.of("refs/heads/release/1.3.0", "refs/heads/release/1.4.0"))))),
+                deniedCompletion(
+                        "GOV-LIFECYCLE-027",
+                        "Lifecycle reintegration has multiple current active refs.",
+                        hotfixExplanation("MULTIPLE")));
+        shouldEqual(forward.authorizeLifecycleCompletion(hotfixFacts(
+                        finishHotfix,
+                        instance,
+                        List.of(developState, mainState),
+                        Optional.of("M0"),
+                        Optional.of(new LifecycleReintegrationFacts(
+                                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                                "L1",
+                                "L1",
+                                Optional.of("refs/heads/release/1.3.0"),
+                                List.of("refs/heads/release/1.4.0"))))),
+                deniedCompletion(
+                        "GOV-LIFECYCLE-028",
+                        "Lifecycle reintegration state is ambiguous.",
+                        hotfixExplanation("AMBIGUOUS")));
+        shouldEqual(forward.authorizeLifecycleCompletion(new LifecycleCompletionFacts(
+                        noActiveReleaseFacts.operation(),
+                        noActiveReleaseFacts.instance(),
+                        noActiveReleaseFacts.sourceRef(),
+                        noActiveReleaseFacts.expectedSourceObjectId(),
+                        noActiveReleaseFacts.currentSourceObjectId(),
+                        noActiveReleaseFacts.recordedOriginRef(),
+                        false,
+                        noActiveReleaseFacts.currentApprovals(),
+                        noActiveReleaseFacts.successfulChecks(),
+                        noActiveReleaseFacts.integrations(),
+                        noActiveReleaseFacts.tagRef(),
+                        noActiveReleaseFacts.tagExpectedAbsent(),
+                        noActiveReleaseFacts.tagCurrentlyAbsent(),
+                        noActiveReleaseFacts.atomicRefUpdatesSupported(),
+                        noActiveReleaseFacts.recordedOriginObjectId(),
+                        noActiveReleaseFacts.reintegrationFacts())),
+                deniedCompletion(
+                        "GOV-LIFECYCLE-015",
+                        "Required lifecycle origin ancestry is not satisfied.",
+                        hotfixExplanation("refs/heads/develop")));
+
+        shouldEqual(constructionFailure(() -> new LifecycleReintegrationDeclaration(
+                new LifecycleIntegrationId("missing"),
+                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                "refs/heads/develop",
+                releaseClass)), null);
+        shouldEqual(constructionFailure(() -> new LifecycleCompletionDeclaration(
+                finishHotfix,
+                hotfixClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/main",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(developFallback, mainIntegration),
+                hotfixTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED,
+                Optional.of(new LifecycleReintegrationDeclaration(
+                        new LifecycleIntegrationId("missing"),
+                        LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                        "refs/heads/develop",
+                        releaseClass)))), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new LifecycleCompletionDeclaration(
+                finishHotfix,
+                hotfixClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/main",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(developFallback, mainIntegration),
+                hotfixTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED,
+                Optional.of(new LifecycleReintegrationDeclaration(
+                        reintegration,
+                        LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                        "refs/heads/integration",
+                        releaseClass)))), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new LifecycleReintegrationFacts(
+                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                "L1",
+                "L1",
+                Optional.empty(),
+                List.of(
+                        "refs/heads/release/1",
+                        "refs/heads/release/2",
+                        "refs/heads/release/3",
+                        "refs/heads/release/4",
+                        "refs/heads/release/5"))), IllegalArgumentException.class);
+    }
+
     public void it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one() {
         Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
         RequiredRef main = new RequiredRef("refs/heads/main");
@@ -544,6 +1153,352 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 current.family(), current, 7, candidate, null, conformance)), NullPointerException.class);
     }
 
+    public void it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan() {
+        LifecycleStartDeclaration feature = startDeclaration(
+                "start-feature", "refs/heads/develop", "refs/heads/feature/");
+        LifecycleStartDeclaration release = startDeclaration(
+                "start-release", "refs/heads/develop", "refs/heads/release/");
+        LifecycleStartDeclaration hotfix = startDeclaration(
+                "start-hotfix", "refs/heads/main", "refs/heads/hotfix/");
+        CompiledPolicy forward = CompiledPolicy.withLifecycleStarts(
+                List.of(), List.of(release, hotfix, feature));
+        CompiledPolicy reordered = CompiledPolicy.withLifecycleStarts(
+                List.of(), List.of(feature, hotfix, release));
+        CompiledPolicy changedPrefix = CompiledPolicy.withLifecycleStarts(
+                List.of(), List.of(
+                        feature,
+                        hotfix,
+                        startDeclaration("start-release", "refs/heads/develop", "refs/heads/stabilize/")));
+
+        shouldEqual(forward.snapshot(), reordered.snapshot());
+        shouldEqual(forward.snapshot().schemaId(), "magrathea.repository-governance.policy/v2");
+        shouldEqual(forward.snapshot().compilerId(), "magrathea.repository-governance.compiler/v2");
+        shouldEqual(forward.snapshot().lifecycleStartDeclarations(), List.of(feature, hotfix, release));
+        shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());
+        shouldEqual(forward.snapshot().semanticHash().equals(changedPrefix.snapshot().semanticHash()), false);
+        shouldEqual(feature.reviewGate(), LifecycleStartReviewGate.NONE);
+        shouldEqual(feature.activeInstanceMaximum(), LifecycleStartActiveInstanceMaximum.NONE);
+
+        shouldEqual(
+                forward.authorizeLifecycleStart(startFacts(
+                        feature, "navigation", "refs/heads/feature/navigation", "1111111", "1111111", true, true)),
+                allowedStart(feature, "navigation", "refs/heads/feature/navigation", "1111111"));
+        shouldEqual(
+                forward.authorizeLifecycleStart(startFacts(
+                        release, "2.0.0", "refs/heads/release/2.0.0", "2222222", "2222222", true, true)),
+                allowedStart(release, "2.0.0", "refs/heads/release/2.0.0", "2222222"));
+        shouldEqual(
+                forward.authorizeLifecycleStart(startFacts(
+                        hotfix, "1.9.1", "refs/heads/hotfix/1.9.1", "3333333", "3333333", true, true)),
+                allowedStart(hotfix, "1.9.1", "refs/heads/hotfix/1.9.1", "3333333"));
+
+        LifecycleStartFacts validFeature = startFacts(
+                feature, "navigation", "refs/heads/feature/navigation", "1111111", "1111111", true, true);
+        shouldEqual(new CompiledPolicy(List.of()).authorizeLifecycleStart(validFeature), deniedStart(
+                "GOV-LIFECYCLE-START-001", "No lifecycle start is declared by the policy."));
+        shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(
+                        new LifecycleOperation("start-support"),
+                        validFeature.instance(),
+                        validFeature.originRef(),
+                        validFeature.expectedOriginObjectId(),
+                        validFeature.currentOriginObjectId(),
+                        validFeature.destinationRef(),
+                        validFeature.destinationExpectedAbsent(),
+                        validFeature.destinationCurrentlyAbsent())),
+                deniedStart(
+                        "GOV-LIFECYCLE-START-002",
+                        "The lifecycle start operation is not declared by the policy."));
+        for (String invalid : List.of(
+                "", ".", "..", ".hidden", "name.", "name.lock", "path/escape", "path\\escape",
+                "bad..name", "bad@{name", "bad name", "bad~name", "bad^name", "bad:name", "bad?name",
+                "bad*name", "bad[name", "bad\u0001name")) {
+            shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(
+                            feature.operation(),
+                            invalid,
+                            feature.exactOriginRef(),
+                            "1111111",
+                            "1111111",
+                            "refs/heads/feature/candidate",
+                            true,
+                            true)),
+                    deniedStart(
+                            "GOV-LIFECYCLE-START-003",
+                            "The lifecycle start instance is not one canonical Git-ref segment."));
+        }
+        shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(
+                        feature.operation(),
+                        "navigation",
+                        "refs/heads/main",
+                        "1111111",
+                        "1111111",
+                        "refs/heads/feature/navigation",
+                        true,
+                        true)),
+                deniedStart(
+                        "GOV-LIFECYCLE-START-004",
+                        "The lifecycle start origin ref is not the exact declared origin."));
+        shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(
+                        feature.operation(),
+                        "navigation",
+                        feature.exactOriginRef(),
+                        "1111111",
+                        "1111111",
+                        "refs/heads/feature/other",
+                        true,
+                        true)),
+                deniedStart(
+                        "GOV-LIFECYCLE-START-005",
+                        "The lifecycle start destination does not match the declared instance mapping."));
+        shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(
+                        feature.operation(),
+                        "navigation",
+                        feature.exactOriginRef(),
+                        "1111111",
+                        "stale-origin",
+                        "refs/heads/feature/navigation",
+                        false,
+                        false)),
+                new LifecycleStartAuthorization(
+                        Decision.DENY,
+                        List.of(
+                                new Diagnostic(
+                                        "GOV-LIFECYCLE-START-006",
+                                        "The lifecycle start origin is not at its expected current object ID."),
+                                new Diagnostic(
+                                        "GOV-LIFECYCLE-START-007",
+                                        "The lifecycle start destination must be expected absent."),
+                                new Diagnostic(
+                                        "GOV-LIFECYCLE-START-008",
+                                        "The lifecycle start destination is currently present.")),
+                        new LifecycleStartEffectPlan(List.of(), Optional.empty())));
+
+        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleStarts(
+                List.of(), List.of(feature, feature))), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleStarts(
+                List.of(), List.of(feature, startDeclaration(
+                        "start-feature", "refs/heads/main", "refs/heads/experiment/")))),
+                IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleStarts(
+                List.of(), List.of(feature, startDeclaration(
+                        "start-experiment", "refs/heads/develop", "refs/heads/feature/nested/")))),
+                IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> startDeclaration(
+                "start-feature", "develop", "refs/heads/feature/")), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> startDeclaration(
+                "start-feature", "refs/heads/develop", "feature/")), IllegalArgumentException.class);
+    }
+
+    public void it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment() {
+        LifecycleAbandonDeclaration feature = new LifecycleAbandonDeclaration(
+                new LifecycleOperation("abandon-feature"),
+                new LifecycleSourceClass("feature", "refs/heads/feature/"),
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                SourceDisposition.DELETE);
+        LifecycleAbandonDeclaration release = new LifecycleAbandonDeclaration(
+                new LifecycleOperation("abandon-release"),
+                new LifecycleSourceClass("release", "refs/heads/release/"),
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                SourceDisposition.DELETE);
+        LifecycleStartDeclaration featureStart = startDeclaration(
+                "start-feature", "refs/heads/develop", "refs/heads/feature/");
+        CompiledPolicy forward = CompiledPolicy.withLifecycleDeclarations(
+                List.of(), List.of(featureStart), List.of(release, feature));
+        CompiledPolicy reordered = CompiledPolicy.withLifecycleDeclarations(
+                List.of(), List.of(featureStart), List.of(feature, release));
+        CompiledPolicy changedPrefix = CompiledPolicy.withLifecycleDeclarations(
+                List.of(), List.of(featureStart), List.of(
+                        feature,
+                        new LifecycleAbandonDeclaration(
+                                release.operation(),
+                                new LifecycleSourceClass("stabilization", "refs/heads/stabilization/"),
+                                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                                SourceDisposition.DELETE)));
+
+        shouldEqual(forward.snapshot(), reordered.snapshot());
+        shouldEqual(forward.snapshot().schemaId(), "magrathea.repository-governance.policy/v2");
+        shouldEqual(forward.snapshot().compilerId(), "magrathea.repository-governance.compiler/v2");
+        shouldEqual(forward.snapshot().lifecycleStartDeclarations(), List.of(featureStart));
+        shouldEqual(forward.snapshot().lifecycleAbandonDeclarations(), List.of(feature, release));
+        shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());
+        shouldEqual(forward.snapshot().semanticHash().equals(changedPrefix.snapshot().semanticHash()), false);
+        shouldEqual(feature.ancestry(), LifecycleAbandonAncestry.NONE);
+        shouldEqual(feature.gate(), LifecycleAbandonGate.NONE);
+        shouldEqual(feature.refScope(), LifecycleAbandonRefScope.SOURCE_ONLY);
+        shouldEqual(feature.commitDisposition(), LifecycleAbandonCommitDisposition.RETAIN);
+        shouldEqual(
+                feature.pullRequestDisposition(),
+                LifecycleAbandonPullRequestDisposition.SEPARATE_DECISION);
+
+        LifecycleAbandonFacts satisfyingFacts = new LifecycleAbandonFacts(
+                feature.operation(),
+                "navigation",
+                "lifecycle-42",
+                "lifecycle-42",
+                LifecycleState.ACTIVE,
+                "refs/heads/feature/navigation",
+                "4444444444444444444444444444444444444444",
+                Optional.of("4444444444444444444444444444444444444444"));
+        LifecycleAbandonExplanation explanation = new LifecycleAbandonExplanation(List.of(
+                new ExplanationFact("operation", "abandon-feature"),
+                new ExplanationFact("lifecycle.class.name", "feature"),
+                new ExplanationFact("lifecycle.class.refPrefix", "refs/heads/feature/"),
+                new ExplanationFact("instance.mapping", "EXACT_SINGLE_SEGMENT_SUFFIX"),
+                new ExplanationFact("instance.value", "navigation"),
+                new ExplanationFact("source.ref", "refs/heads/feature/navigation"),
+                new ExplanationFact("source.disposition", "DELETE"),
+                new ExplanationFact("snapshot.expectedId", "lifecycle-42"),
+                new ExplanationFact("snapshot.state.from", "ACTIVE"),
+                new ExplanationFact("snapshot.state.to", "ABANDONED"),
+                new ExplanationFact("ancestry", "NONE"),
+                new ExplanationFact("gate", "NONE"),
+                new ExplanationFact("ref.scope", "SOURCE_ONLY"),
+                new ExplanationFact("commit.disposition", "RETAIN"),
+                new ExplanationFact("pullRequest.disposition", "SEPARATE_DECISION")));
+        LifecycleAbandonAuthorization authorized = new LifecycleAbandonAuthorization(
+                Decision.ALLOW,
+                List.of(new Diagnostic(
+                        "GOV-LIFECYCLE-ABANDON-009",
+                        "Lifecycle abandonment facts authorize one expected-ID source deletion and ACTIVE-to-ABANDONED transition.")),
+                new LifecycleAbandonEffectPlan(
+                        List.of(new LifecycleAbandonRefDeleteEffect(
+                                "refs/heads/feature/navigation",
+                                "4444444444444444444444444444444444444444",
+                                LifecycleAbandonRefResult.ZERO)),
+                        Optional.of(new LifecycleAbandonStateTransition(
+                                "lifecycle-42",
+                                feature.operation(),
+                                "navigation",
+                                "refs/heads/feature/navigation",
+                                LifecycleState.ACTIVE,
+                                LifecycleState.ABANDONED))),
+                explanation);
+
+        shouldEqual(forward.authorizeLifecycleAbandon(satisfyingFacts), authorized);
+        shouldEqual(reordered.authorizeLifecycleAbandon(satisfyingFacts), authorized);
+        shouldEqual(
+                new CompiledPolicy(List.of()).authorizeLifecycleAbandon(satisfyingFacts),
+                deniedAbandon(
+                        "GOV-LIFECYCLE-ABANDON-001",
+                        "No lifecycle abandonment is declared by the policy.",
+                        new LifecycleAbandonExplanation(List.of())));
+        shouldEqual(
+                forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(
+                        new LifecycleOperation("abandon-support"),
+                        satisfyingFacts.instance(),
+                        satisfyingFacts.expectedLifecycleSnapshotId(),
+                        satisfyingFacts.currentLifecycleSnapshotId(),
+                        satisfyingFacts.currentLifecycleState(),
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.expectedSourceObjectId(),
+                        satisfyingFacts.currentSourceObjectId())),
+                deniedAbandon(
+                        "GOV-LIFECYCLE-ABANDON-002",
+                        "The lifecycle abandonment operation is not declared by the policy.",
+                        new LifecycleAbandonExplanation(List.of())));
+        for (String invalid : List.of(
+                "", ".", "..", ".hidden", "name.", "name.lock", "path/escape", "path\\escape",
+                "bad..name", "bad@{name", "bad name", "bad~name", "bad^name", "bad:name", "bad?name",
+                "bad*name", "bad[name", "bad\u0001name")) {
+            shouldEqual(
+                    forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(
+                            feature.operation(),
+                            invalid,
+                            satisfyingFacts.expectedLifecycleSnapshotId(),
+                            satisfyingFacts.currentLifecycleSnapshotId(),
+                            LifecycleState.ACTIVE,
+                            satisfyingFacts.sourceRef(),
+                            satisfyingFacts.expectedSourceObjectId(),
+                            satisfyingFacts.currentSourceObjectId())),
+                    deniedAbandon(
+                            "GOV-LIFECYCLE-ABANDON-003",
+                            "The lifecycle abandonment instance is not one canonical Git-ref segment.",
+                            new LifecycleAbandonExplanation(List.of())));
+        }
+        shouldEqual(
+                forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(
+                        feature.operation(),
+                        satisfyingFacts.instance(),
+                        satisfyingFacts.expectedLifecycleSnapshotId(),
+                        satisfyingFacts.currentLifecycleSnapshotId(),
+                        LifecycleState.ACTIVE,
+                        "refs/heads/bugfix/navigation",
+                        satisfyingFacts.expectedSourceObjectId(),
+                        satisfyingFacts.currentSourceObjectId())),
+                deniedAbandon(
+                        "GOV-LIFECYCLE-ABANDON-004",
+                        "The lifecycle instance does not map to the exact declared source ref.",
+                        new LifecycleAbandonExplanation(List.of())));
+        shouldEqual(
+                forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(
+                        feature.operation(),
+                        satisfyingFacts.instance(),
+                        "lifecycle-42",
+                        "lifecycle-replaced",
+                        LifecycleState.ABANDONED,
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.expectedSourceObjectId(),
+                        Optional.empty())),
+                new LifecycleAbandonAuthorization(
+                        Decision.DENY,
+                        List.of(
+                                new Diagnostic(
+                                        "GOV-LIFECYCLE-ABANDON-005",
+                                        "The current lifecycle snapshot does not match the expected snapshot identity."),
+                                new Diagnostic(
+                                        "GOV-LIFECYCLE-ABANDON-006",
+                                        "Lifecycle abandonment requires the current snapshot to be ACTIVE."),
+                                new Diagnostic(
+                                        "GOV-LIFECYCLE-ABANDON-007",
+                                        "The declared lifecycle source ref is currently missing.")),
+                        new LifecycleAbandonEffectPlan(List.of(), Optional.empty()),
+                        explanation));
+        shouldEqual(
+                forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(
+                        feature.operation(),
+                        satisfyingFacts.instance(),
+                        satisfyingFacts.expectedLifecycleSnapshotId(),
+                        satisfyingFacts.currentLifecycleSnapshotId(),
+                        LifecycleState.ACTIVE,
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.expectedSourceObjectId(),
+                        Optional.of("5555555555555555555555555555555555555555"))),
+                deniedAbandon(
+                        "GOV-LIFECYCLE-ABANDON-008",
+                        "The lifecycle source is not at its expected current object ID.",
+                        explanation));
+
+        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleAbandons(
+                List.of(), List.of(feature, feature))), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleAbandons(
+                List.of(), List.of(feature, new LifecycleAbandonDeclaration(
+                        feature.operation(),
+                        new LifecycleSourceClass("experiment", "refs/heads/experiment/"),
+                        LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                        SourceDisposition.DELETE)))), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleAbandons(
+                List.of(), List.of(feature, new LifecycleAbandonDeclaration(
+                        new LifecycleOperation("abandon-experiment"),
+                        new LifecycleSourceClass("feature", "refs/heads/experiment/"),
+                        LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                        SourceDisposition.DELETE)))), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleAbandons(
+                List.of(), List.of(feature, new LifecycleAbandonDeclaration(
+                        new LifecycleOperation("abandon-subfeature"),
+                        new LifecycleSourceClass("subfeature", "refs/heads/feature/nested/"),
+                        LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                        SourceDisposition.DELETE)))), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new LifecycleAbandonDeclaration(
+                feature.operation(),
+                feature.lifecycleClass(),
+                feature.instanceMapping(),
+                SourceDisposition.KEEP)), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new LifecycleAbandonDeclaration(
+                feature.operation(),
+                new LifecycleSourceClass("feature", "feature/"),
+                feature.instanceMapping(),
+                SourceDisposition.DELETE)), IllegalArgumentException.class);
+    }
+
     public void it_composes_all_policy_declarations_in_one_semantic_snapshot() {
         Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
         BootstrapDeclaration bootstrap = new BootstrapDeclaration(
@@ -577,6 +1532,171 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         shouldEqual(composed.snapshot().lifecycleTransitionDeclarations(), List.of(finishFeature));
         shouldEqual(composed.snapshot().semanticHash()
                 .equals(new CompiledPolicy(List.of(denyDevelop), bootstrap, merge).snapshot().semanticHash()), false);
+    }
+
+    private LifecycleAbandonAuthorization deniedAbandon(
+            String code, String message, LifecycleAbandonExplanation explanation) {
+        return new LifecycleAbandonAuthorization(
+                Decision.DENY,
+                List.of(new Diagnostic(code, message)),
+                new LifecycleAbandonEffectPlan(List.of(), Optional.empty()),
+                explanation);
+    }
+
+    private LifecycleStartDeclaration startDeclaration(
+            String operation, String originRef, String destinationPrefix) {
+        return new LifecycleStartDeclaration(
+                new LifecycleOperation(operation),
+                originRef,
+                destinationPrefix,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX);
+    }
+
+    private LifecycleStartFacts startFacts(
+            LifecycleStartDeclaration declaration,
+            String instance,
+            String destinationRef,
+            String expectedOriginObjectId,
+            String currentOriginObjectId,
+            boolean destinationExpectedAbsent,
+            boolean destinationCurrentlyAbsent) {
+        return new LifecycleStartFacts(
+                declaration.operation(),
+                instance,
+                declaration.exactOriginRef(),
+                expectedOriginObjectId,
+                currentOriginObjectId,
+                destinationRef,
+                destinationExpectedAbsent,
+                destinationCurrentlyAbsent);
+    }
+
+    private LifecycleStartAuthorization allowedStart(
+            LifecycleStartDeclaration declaration,
+            String instance,
+            String destinationRef,
+            String originObjectId) {
+        return new LifecycleStartAuthorization(
+                Decision.ALLOW,
+                List.of(new Diagnostic(
+                        "GOV-LIFECYCLE-START-009",
+                        "Lifecycle start facts authorize one expected-zero ref creation and ACTIVE snapshot.")),
+                new LifecycleStartEffectPlan(
+                        List.of(new LifecycleStartRefCreateEffect(
+                                destinationRef,
+                                LifecycleStartRefExpectation.EXPECTED_ZERO,
+                                originObjectId)),
+                        Optional.of(new LifecycleStartSnapshotPlan(
+                                declaration.operation(),
+                                instance,
+                                destinationRef,
+                                LifecycleState.ACTIVE,
+                                declaration.exactOriginRef(),
+                                originObjectId))));
+    }
+
+    private LifecycleStartAuthorization deniedStart(String code, String message) {
+        return new LifecycleStartAuthorization(
+                Decision.DENY,
+                List.of(new Diagnostic(code, message)),
+                new LifecycleStartEffectPlan(List.of(), Optional.empty()));
+    }
+
+    private LifecycleCompletionFacts hotfixFacts(
+            LifecycleOperation operation,
+            LifecycleInstance instance,
+            List<LifecycleIntegrationState> integrations,
+            Optional<String> recordedOriginObjectId,
+            Optional<LifecycleReintegrationFacts> reintegrationFacts) {
+        return new LifecycleCompletionFacts(
+                operation,
+                instance,
+                "refs/heads/hotfix/1.2.1",
+                "H1",
+                "H1",
+                "refs/heads/main",
+                true,
+                2,
+                List.of("security", "build", "build"),
+                integrations,
+                "refs/tags/v1.2.1",
+                true,
+                true,
+                true,
+                recordedOriginObjectId,
+                reintegrationFacts);
+    }
+
+    private LifecycleCompletionEffectPlan hotfixPlan(String reintegrationTargetRef, String reintegrationObjectId) {
+        return new LifecycleCompletionEffectPlan(List.of(
+                new LifecycleIntegrationIntent(
+                        new LifecycleIntegrationId("production"),
+                        "refs/heads/main",
+                        "M1",
+                        "refs/heads/hotfix/1.2.1",
+                        "H1",
+                        MergeStrategy.MERGE_COMMIT,
+                        LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND),
+                new LifecycleIntegrationIntent(
+                        new LifecycleIntegrationId("reintegration"),
+                        reintegrationTargetRef,
+                        reintegrationObjectId,
+                        "refs/heads/hotfix/1.2.1",
+                        "H1",
+                        MergeStrategy.MERGE_COMMIT,
+                        LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND),
+                new LifecycleAnnotatedTagIntent(
+                        "refs/tags/v1.2.1",
+                        LifecycleTagForm.ANNOTATED,
+                        LifecycleTagSigning.UNSIGNED,
+                        new LifecycleIntegrationId("production")),
+                new LifecycleSourceDeleteIntent("refs/heads/hotfix/1.2.1", "H1")),
+                Optional.of(AtomicityRequirement.REQUIRED));
+    }
+
+    private LifecycleCompletionExplanation hotfixExplanation(String selection) {
+        return hotfixExplanation(selection, Optional.of("M0"));
+    }
+
+    private LifecycleCompletionExplanation hotfixExplanation(
+            String selection, Optional<String> recordedOriginObjectId) {
+        List<ExplanationFact> facts = new java.util.ArrayList<>(List.of(
+                new ExplanationFact("operation", "finish-hotfix"),
+                new ExplanationFact("instance.mapping", "EXACT_SINGLE_SEGMENT_SUFFIX"),
+                new ExplanationFact("instance.value", "1.2.1"),
+                new ExplanationFact("source.ref", "refs/heads/hotfix/1.2.1"),
+                new ExplanationFact("origin.ref", "refs/heads/main"),
+                new ExplanationFact("origin.ancestry", "REQUIRED"),
+                new ExplanationFact("gates.minimumApprovals", "2"),
+                new ExplanationFact("gates.requiredChecks", "build,security"),
+                new ExplanationFact(
+                        "integration.production",
+                        "refs/heads/main|MERGE_COMMIT|TARGET_FIRST_SOURCE_SECOND"),
+                new ExplanationFact(
+                        "integration.reintegration",
+                        "refs/heads/develop|MERGE_COMMIT|TARGET_FIRST_SOURCE_SECOND"),
+                new ExplanationFact("reintegration.selector", "ACTIVE_RELEASE_ELSE_DEVELOP"),
+                new ExplanationFact("reintegration.fallbackRef", "refs/heads/develop"),
+                new ExplanationFact("reintegration.activeClass.name", "release"),
+                new ExplanationFact("reintegration.activeClass.refPrefix", "refs/heads/release/"),
+                new ExplanationFact("reintegration.selection", selection),
+                new ExplanationFact("tag.ref", "refs/tags/v1.2.1"),
+                new ExplanationFact("tag.form", "ANNOTATED"),
+                new ExplanationFact("tag.signing", "UNSIGNED"),
+                new ExplanationFact("tag.targetIntegration", "production"),
+                new ExplanationFact("source.disposition", "DELETE"),
+                new ExplanationFact("atomicity", "REQUIRED")));
+        recordedOriginObjectId.ifPresent(objectId -> facts.add(new ExplanationFact("origin.objectId", objectId)));
+        return new LifecycleCompletionExplanation(facts);
+    }
+
+    private LifecycleCompletionAuthorization deniedCompletion(
+            String code, String message, LifecycleCompletionExplanation explanation) {
+        return new LifecycleCompletionAuthorization(
+                Decision.DENY,
+                List.of(new Diagnostic(code, message)),
+                new LifecycleCompletionEffectPlan(List.of(), Optional.empty()),
+                explanation);
     }
 
     private CompatibleUpgradeAuthorization deniedUpgrade(String code, String message) {

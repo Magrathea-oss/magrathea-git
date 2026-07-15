@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "validationId": "0010-corrected-6cd9a0ad",
+  "episodeId": "0010-compiled-policy-compound-lifecycle-completion",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0010-compiled-policy-compound-lifecycle-completion.corrected-6cd9a0ad.messages.json",
+    "sha256": "778ea4a54c2f9d45cb56a73dd74b2876ef4747a2c40d5dbddf1db3691115afb5",
+    "byteSize": 116442,
+    "messageCount": 39,
+    "toolCallResultPairCount": 18
+  },
+  "rejectionOverlay": {
+    "path": "docs/dataset/artifacts/final-curation/0010-rejection-overlay-6cd9a0ad.json",
+    "sha256": "9135fa12158569d6e40d3e5b16ce3a45f346ca39107de94f3be3f87979051947",
+    "curatorTraceId": "6cd9a0ad-c643-4d7c-909e-485368fbff4a",
+    "curatorStatus": "SECURITY_REJECTED",
+    "sftEligibility": "NOT_CURATED"
+  },
+  "supersedesRejectedValidation": {
+    "path": "docs/dataset/artifacts/0010-compiled-policy-compound-lifecycle-completion/sft-view-validation.json",
+    "sha256": "935a4087a8fbf2e11e248350551dae8d53fd9810ab3942cdd59f39113b6b6c41",
+    "byteSize": 5991,
+    "retainedUnmodified": true,
+    "scope": "Corrected candidate validation only; the rejected validation remains immutable historical evidence."
+  },
+  "rejectedCandidatePreservation": {
+    "path": "docs/dataset/curated/sft-candidates/0010-compiled-policy-compound-lifecycle-completion.messages.json",
+    "sha256": "ce5073a7c81ea16f8d810a09ad93c8e5fbbd62a46d8a5febe94f1d719ea9c4b6",
+    "byteSize": 115353,
+    "retainedUnmodified": true,
+    "effectiveCurationStatus": "SECURITY_REJECTED",
+    "sftEligibility": "NOT_CURATED"
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0010-compiled-policy-compound-lifecycle-completion.json",
+    "rawEpisodeSha256": "36c92a3533e6fcd764bca1d05132e91a111f9cf6102d2e44e5aa7ecbf740c337",
+    "eventsPath": "docs/dataset/artifacts/0010-compiled-policy-compound-lifecycle-completion/events.jsonl",
+    "eventsSha256": "6b1d9c9b1b4d170566ba616ad75507d88ac0df35ba945bccfb24416a4db40e59",
+    "eventCount": 370,
+    "sealPath": "docs/dataset/artifacts/0010-compiled-policy-compound-lifecycle-completion/seal.json",
+    "sealSha256": "3a62e324588d377c41f515bd41b70b0f510e20a2d85b3c519d9d89bc98790123",
+    "finalEventHash": "9224bd0a13802faefc45b1566fcf7574acf1d510e3844208b05e1b44e91bb62c",
+    "traceValidationPath": "docs/dataset/artifacts/0010-compiled-policy-compound-lifecycle-completion/trace-validation.json",
+    "traceValidationSha256": "23ccc74ca49e027e2eddc6dde59ace9fd57e64637bd44b25044c8e1a882cf7cb"
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion"
+    ]
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "The immutable raw episode validates with jsonschema 4.26.0 against the installed workflow-owned bdd-java-episode-v2.schema.json."
+    },
+    {
+      "name": "correctedCandidateStructuralSchema",
+      "status": "PASS",
+      "evidence": "schemaVersion, episode/source bindings, 39-message role structure, structured function calls, and tool observations are mechanically valid."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 370 zero-rooted event links and canonical hashes were recomputed with terminal hash 9224bd0a13802faefc45b1566fcf7574acf1d510e3844208b05e1b44e91bb62c; events, metadata, and sealed patch hashes match the seal."
+    },
+    {
+      "name": "rejectedArtifactPreservation",
+      "status": "PASS",
+      "evidence": "The rejected candidate remains SHA-256 ce5073a7c81ea16f8d810a09ad93c8e5fbbd62a46d8a5febe94f1d719ea9c4b6 and its rejected validation remains SHA-256 935a4087a8fbf2e11e248350551dae8d53fd9810ab3942cdd59f39113b6b6c41."
+    },
+    {
+      "name": "correctionScope",
+      "status": "PASS",
+      "evidence": "The corrected messages preserve the rejected view's chronology and evidence while removing the entire irrelevant tool-harness truncation trailer from messages[29].content; reactor evidence through BUILD SUCCESS remains present."
+    },
+    {
+      "name": "privacy",
+      "status": "PASS",
+      "evidence": "The corrected candidate contains zero /tmp, /home, /Users, pi-bash temporary-log, full-output trailer, private workspace-root, hostname, credential, reward, or RL-state disclosures."
+    },
+    {
+      "name": "leanness",
+      "status": "PASS",
+      "evidence": "No tool-harness truncation trailer remains; no extra tool call/result was added; the corrected view retains only the existing 18 teaching-relevant calls/results and the broad reactor success evidence."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "Exactly 18 unique structured assistant calls have exactly 18 immediately following tool results with matching IDs and tool names."
+    },
+    {
+      "name": "broadVerificationEvidence",
+      "status": "PASS",
+      "evidence": "messages[29].content retains the acceptance-tests reactor row and BUILD SUCCESS; module 10-test success and no-pending JavaSpec evidence also remain."
+    },
+    {
+      "name": "hashBindings",
+      "status": "PASS",
+      "evidence": "Corrected candidate, rejection overlay, rejected candidate, rejected validation, raw episode, event stream, seal, and trace-validation hashes were recomputed and match all declared bindings."
+    },
+    {
+      "name": "manifest",
+      "status": "PASS",
+      "evidence": "The append-only rejection and corrected-candidate entries are ordered, separately identify rejected and corrected hashes, preserve the partition family, and require fresh independent review."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "The installed workflow-pack validate-agent-contracts.py command passed directly."
+    }
+  ],
+  "readyForFreshIndependentCuratorReview": true,
+  "requiresFreshIndependentReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_FRESH_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "note": "Mechanical, privacy, leanness, pairing, hash, manifest, schema, and agent-contract gates pass for the separately identified corrected candidate. The exact rejected candidate remains SECURITY_REJECTED/NOT_CURATED. Final CURATED_SFT requires a fresh independent dataset-curator decision on candidate SHA-256 778ea4a54c2f9d45cb56a73dd74b2876ef4747a2c40d5dbddf1db3691115afb5."
+}

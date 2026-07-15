@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "episodeId": "0015-compiled-policy-lifecycle-abandonment",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0015-compiled-policy-lifecycle-abandonment.messages.json",
+    "sha256": "4a14bbb691cf590c0fae04c5a4ed88110a4da25170f22cd9f3da84ac47e10e69",
+    "byteSize": 131199,
+    "messageCount": 55,
+    "toolCallResultPairCount": 26
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0015-compiled-policy-lifecycle-abandonment.json",
+    "rawEpisodeSha256": "bd955b3966ce20aedfffbb9f6d24aa3b0e00bfae748685676d288ad86c2e72e0",
+    "eventsPath": "docs/dataset/artifacts/0015-compiled-policy-lifecycle-abandonment/events.jsonl",
+    "eventsSha256": "db4a6c9b19649041e336464c3f98abe0b3327704c9e9e70b1bad72a4b14e72d6",
+    "eventCount": 477,
+    "sealPath": "docs/dataset/artifacts/0015-compiled-policy-lifecycle-abandonment/seal.json",
+    "sealSha256": "4f72c768fd2c99504be32f46424f92c9e456917cf65ca622b72c3e8919eea0d5",
+    "finalEventHash": "d02248a3a7e1329c217537c0c3c3665fbcb7cbaffb67ef1f086656e57e0e36b2",
+    "traceValidationPath": "docs/dataset/artifacts/0015-compiled-policy-lifecycle-abandonment/trace-validation.json",
+    "traceValidationSha256": "bd9978130732c6b9694316112c86fc78c00f1dd031805b97376a2b328556f6a8"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "requirementIds": [
+      "REQ-GOV-001",
+      "REQ-GOV-006",
+      "REQ-GOV-007",
+      "REQ-GOV-008",
+      "REQ-GOV-013",
+      "REQ-GOV-014",
+      "REQ-GOV-015",
+      "REQ-GOV-016",
+      "REQ-GOV-017",
+      "REQ-GOV-026",
+      "REQ-GOV-027",
+      "REQ-GOV-028",
+      "REQ-GOV-029"
+    ],
+    "subjects": [
+      "works.magrathea.git.repository.governance.domain.ProfileSelection",
+      "works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity",
+      "works.magrathea.git.repository.governance.domain.SemanticPolicyHash",
+      "works.magrathea.git.repository.governance.domain.CompiledPolicy",
+      "works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness",
+      "works.magrathea.git.repository.governance.domain.GovernanceLimitSet"
+    ],
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment"
+    ],
+    "reason": "Episode 0015 continues the same dirty CompiledPolicy/SemanticPolicyHash lineage and accumulated governance-domain verification family; grouping prevents train/evaluation leakage."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "The raw episode validates with jsonschema against the installed workflow-owned bdd-java-episode-v2.schema.json, SHA-256 af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7."
+    },
+    {
+      "name": "candidateStructuralSchema",
+      "status": "PASS",
+      "evidence": "55 messages contain 26 real structured calls and 26 uniquely matching immediately following tool observations."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 477 zero-rooted event links, canonical event hashes, terminal hash, and events/metadata/sealed-patch hashes were recomputed; immutable copies match the sealed source."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "Every retained tool result follows its matching unique structured call with the real bounded arguments and source call ID."
+    },
+    {
+      "name": "chronology",
+      "status": "PASS",
+      "evidence": "Fingerprint, baseline, pre-edit hashes, exact specification edit, missing-member RED, all production edit attempts/results, first focused GREEN, compositional production/spec completion, final focused/subject/domain/module/reactor GREEN, RefactorKit, source hashes, diff check, accumulated diff hash, resolved Git tree, and report hash remain ordered."
+    },
+    {
+      "name": "existingSubjectBoundary",
+      "status": "PASS",
+      "evidence": "Both product paths existed at the dirty continuation boundary with pre-edit hashes matching episode 0014 final hashes; describe and generation were correctly not repeated."
+    },
+    {
+      "name": "exactEdits",
+      "status": "PASS",
+      "evidence": "All six successful causally relevant edit calls are retained with complete oldText/newText arguments. The rejected non-unique edit call/result is also retained and changed nothing."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Baseline 9/9 precedes missing-member RED; implementation edits precede first focused GREEN; compositional completion precedes final focused 1/1, subject 10/10, and domain/module 15/15 GREEN."
+    },
+    {
+      "name": "broadVerification",
+      "status": "PASS",
+      "evidence": "Candidate retains module 15/15, five-project reactor BUILD SUCCESS, RefactorKit scan/no-diagnostics, git diff --check, final source hashes, sealed Git tree, accumulated diff hash, and focused report hash."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exact edit reversal and reconstructed bounded patch prove only two authorized dirty paths changed in this episode: specification +233/-0 and production +354/-5."
+    },
+    {
+      "name": "finalGitTreeResolution",
+      "status": "PASS",
+      "evidence": "seal.finalGit and sequence 422 resolve the unchanged committed HEAD tree 43b9da067d209f5c7883fc63b687c0a5ba530b69. This honestly supersedes the handoff placeholder without claiming a synthetic dirty-worktree tree."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one JavaSpec example expresses one coherent generic lifecycle-abandon declaration, composition, authorization, deletion, transition, and denial behavior."
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "evidence": "REQ-GOV-029 is explicitly partial and gherkinScenarioCompletion=false; YAML, Story/application orchestration, authorization/binding, Git/JGit, persistence, audit, recovery, documentation, and acceptance integration are excluded."
+    },
+    {
+      "name": "privacyAndSecrets",
+      "status": "PASS",
+      "evidence": "A full candidate scan found no source trace ID, host identifier, private absolute path, harness trailer, credential, reward, or RL state."
+    },
+    {
+      "name": "workflowOwnedCandidateValidator",
+      "status": "PASS",
+      "evidence": "validate-sft-candidate.py returned PASS with 55 messages and no SFT-HARNESS-TRAILER-001 or SFT-PRIVATE-PATH-001 finding."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Episode 0015 is grouped with the unified governance-domain subject and commit-ancestry family."
+    },
+    {
+      "name": "sftOutputMinimization",
+      "status": "PASS",
+      "evidence": "Broad discovery, wiki/source reads, wrong-root setup, repeated status/diff reads, failed temporary report lookup, private runtime metadata, wiki output, and final raw handoff are omitted."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "note": "Mechanical, privacy, pairing, hash, scope, existing-subject boundary, schema, domain-boundary, final-tree, and lineage gates pass. No promotion or final curation occurred; CURATED_SFT requires independent dataset-curator review of the exact candidate hash."
+}

@@ -3,7 +3,7 @@
 
 This index is the architecture hub for Magrathea Git. The ARC42 chapters integrate confirmed decisions, executable requirements, and implementation evidence into the maintained architecture narrative. Specialist sources remain authoritative only within the boundaries stated below; they do not independently override ARC42's integrated architecture status.
 
-Status: *implementation-informed and incomplete*. Of 74 executable Gherkin requirements, 18 are `implemented-and-validated` and 56 are `not-implemented`. The validated set is `REQ-NS-001`, `REQ-GOV-001..014`, `REQ-GOV-018`, and `REQ-GOV-025..026`. The confirmed final target includes full Git Flow plus generic typed deterministic public primitives for meaningful bounded workflow variants. The first strict Git Flow profile is only an initial delivery profile; `REQ-GOV-028..040` are accepted final scope but remain `@needs-review` and `not-implemented`. Scripts, arbitrary expressions, executable plugins or hooks, external filesystem/network access, and unbounded matchers remain permanently prohibited. See xref:appendix-requirements.adoc[the executable requirements appendix] for the authoritative integrated catalogue, validation mode, and evidence boundaries.
+Status: *implementation-informed and incomplete*. Of 74 executable Gherkin requirements, 24 are `implemented-and-validated` and 50 are `not-implemented`, with zero `needs-review`. The validated set is `REQ-NS-001`, `REQ-GOV-001..018`, and `REQ-GOV-025..029`. `REQ-GOV-029` implements generic public schema-v2 fixed-`DELETE` lifecycle abandonment through the common compiler/hash/persistence/Governance Git rebuild path. Typed execution revalidates current authorization, repository binding, profile/version, immutable `ACTIVE` snapshot, and source OID; durable SQLite intent/completion records a distinct `ABANDONED` audit with replay/conflict/open-intent recovery; bounded-scheduler bare JGit expected-ID-deletes only the configured source ref. Production, development, tags, objects, and all other refs remain unchanged; the deleted tip remains readable and follows ordinary unreachable-object retention and garbage collection. The slice adds no family dispatch, ancestry/gate, pull-request-disposition, or SQLite/Git atomicity claim and implies no `REQ-GOV-030`+ behavior. The semantic/planning contracts for `REQ-GOV-030..040` and `REQ-WEB-003` remain `not-implemented`. The first strict Git Flow profile remains only an initial delivery profile. Signing is installation-optional with the current profile `UNSIGNED`; D40 uses a planned durable fence/recoverable migration saga; the web identity remains original Magrathea Git while familiar GitHub-like information architecture is allowed. Scripts, arbitrary expressions, executable plugins or hooks, external filesystem/network access, and unbounded matchers remain permanently prohibited. See xref:appendix-requirements.adoc[the executable requirements appendix] for the authoritative integrated catalogue, validation mode, and evidence boundaries.
 
 == Architecture Chapters
 
@@ -21,6 +21,11 @@ Status: *implementation-informed and incomplete*. Of 74 executable Gherkin requi
 * xref:12-glossary.adoc[12. Glossary]
 * xref:appendix-requirements.adoc[Appendix: Executable Requirements]
 
+[[c4-viewing-workflow]]
+== C4 Model and Default-view Workflow
+
+The authoritative C4 model is xref:../c4/workspace.dsl[`docs/c4/workspace.dsl`]. Use the normal `edit -> validate -> review` workflow: validate the DSL with the installed Structurizr tooling, then open that workspace in Structurizr and review its 21 default views. Generated exports and rendered images are derived artifacts and are not maintained in this repository. ARC42 chapters name the relevant default view instead of including a generated file.
+
 == Specialist Sources and Evidence
 
 [cols="2,5",options="header"]
@@ -30,8 +35,8 @@ Status: *implementation-informed and incomplete*. Of 74 executable Gherkin requi
 |xref:09-architecture-decisions.adoc[ADR index and linked ADR bodies]
 |Accepted decisions and rationale. ADRs constrain architecture but do not by themselves prove implementation or requirement completion.
 
-|xref:../c4/workspace.dsl[Structurizr DSL] and xref:../c4/export/plantuml-structurizr/structurizr-SystemContext.puml[generated C4 export]
-|Stable system structure, boundaries, relationships, runtime views, and deployment mappings. The DSL is the model source; exports are generated views. C4 descriptions do not own mutable implementation counts, coverage, or requirement status.
+|xref:../c4/workspace.dsl[Structurizr DSL] and <<c4-viewing-workflow,default-view workflow>>
+|Stable system structure, boundaries, relationships, runtime views, and deployment mappings. The workspace and its default Structurizr views are authoritative; generated exports are not maintained. C4 descriptions do not own mutable implementation counts, coverage, or requirement status.
 
 |xref:../../src/test/resources/features/README.md[Gherkin backlog]
 |Feature files are authoritative for executable behavior, classification, and declared status. The ARC42 requirements appendix integrates their catalogue with observed validation evidence.

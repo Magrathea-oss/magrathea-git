@@ -23,9 +23,19 @@ public final class PublishProfileVersionUseCase {
         Objects.requireNonNull(command, "command");
         return validator.validate(command.yaml()).flatMap(validation -> switch (validation) {
             case PolicyYamlValidation.Rejected rejected -> Mono.error(new IllegalArgumentException(
-                    rejected.reason().sanitizedMessage()));
+                    sanitizedRejection(rejected)));
             case PolicyYamlValidation.Passed passed -> publishValidated(command, passed.profile());
         });
+    }
+
+    private static String sanitizedRejection(PolicyYamlValidation.Rejected rejected) {
+        if (rejected.diagnostics().isEmpty()) {
+            return rejected.reason().sanitizedMessage();
+        }
+        return rejected.reason().sanitizedMessage() + " " + rejected.diagnostics().stream()
+                .map(PolicyValidationDiagnostic::canonicalForm)
+                .reduce((left, right) -> left + "; " + right)
+                .orElseThrow();
     }
 
     private Mono<PublishedProfileVersion> publishValidated(

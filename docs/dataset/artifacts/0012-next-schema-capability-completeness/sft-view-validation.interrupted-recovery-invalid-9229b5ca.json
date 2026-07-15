@@ -1,0 +1,167 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "episodeId": "0012-next-schema-capability-completeness",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0012-next-schema-capability-completeness.messages.json",
+    "sha256": "b106e7b23e5c3e7835916d9c2b9e1b2dfa6d57789a68161921b30bcb75b7400b",
+    "byteSize": 101272,
+    "messageCount": 35,
+    "toolCallResultPairCount": 16
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0012-next-schema-capability-completeness.json",
+    "rawEpisodeSha256": "685f1a7859df88bd8c640c70a97f90ed34d8acd838c6cc1287cce2633eb180e4",
+    "eventsPath": "docs/dataset/artifacts/0012-next-schema-capability-completeness/events.jsonl",
+    "eventsSha256": "1c16ad9cdb2c8a03d0f6605e507276584869b30c7dc147bf3cfd73175807f510",
+    "eventCount": 364,
+    "sealPath": "docs/dataset/artifacts/0012-next-schema-capability-completeness/seal.json",
+    "sealSha256": "8979138c98c7f9caaaff54968772089ac0ce4877d01b02925a4c4c4cf1fd219a",
+    "finalEventHash": "847f87810f778391b4bbfd0e62866b13be11907811c9c8aae89539da972ab48c",
+    "traceValidationPath": "docs/dataset/artifacts/0012-next-schema-capability-completeness/trace-validation.json",
+    "traceValidationSha256": "96154f385b8860ddd03b528099f3b72672399701e4366063501d38ee1f23b810"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "requirementIds": [
+      "REQ-GOV-001",
+      "REQ-GOV-006",
+      "REQ-GOV-007",
+      "REQ-GOV-008",
+      "REQ-GOV-013",
+      "REQ-GOV-014",
+      "REQ-GOV-015",
+      "REQ-GOV-016",
+      "REQ-GOV-017",
+      "REQ-GOV-026"
+    ],
+    "subjects": [
+      "works.magrathea.git.repository.governance.domain.ProfileSelection",
+      "works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity",
+      "works.magrathea.git.repository.governance.domain.SemanticPolicyHash",
+      "works.magrathea.git.repository.governance.domain.CompiledPolicy",
+      "works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness"
+    ],
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness"
+    ],
+    "reason": "Episode 0012 adds a new pure-domain checker inside the same dirty governance-domain commit ancestry and verification family; keep it with prior governance-domain subjects to prevent train/evaluation leakage."
+  },
+  "checks": [
+    {
+      "name": "interruptionRecovery",
+      "status": "PASS",
+      "evidence": "All eight complete pre-existing 0012 source/evidence artifacts were preserved byte-for-byte. No raw episode or candidate existed to overwrite; recovered artifacts use the canonical episode paths."
+    },
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "The raw episode validates with jsonschema against the installed workflow-owned bdd-java-episode-v2.schema.json, SHA-256 af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7."
+    },
+    {
+      "name": "candidateStructuralSchema",
+      "status": "PASS",
+      "evidence": "35 messages contain 16 paired structured calls and tool observations."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 364 zero-rooted event links, canonical event hashes, terminal hash, and events/metadata/sealed-patch hashes were recomputed; copied source hashes match the unchanged sealed source."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 16 retained tool results immediately follow matching unique structured calls with complete bounded arguments."
+    },
+    {
+      "name": "chronology",
+      "status": "PASS",
+      "evidence": "Fingerprint, Java 21 baseline, describe, exact specification edit, no-write missing-class RED, dry-run, run --generate missing-member RED, exact production edit, focused/subject/domain GREEN, reactor verification, diff check, and hashes remain ordered."
+    },
+    {
+      "name": "newSubjectDescribeBoundary",
+      "status": "PASS",
+      "evidence": "Both product paths were initially absent; javaspec describe created the initial specification and explicitly reported that no production class was generated."
+    },
+    {
+      "name": "newSubjectGenerationBoundary",
+      "status": "PASS",
+      "evidence": "Production remained absent through describe, the first specification edit, no-write RED, and dry-run. The retained javaspec run --generate call first created production and exactly reported the matching Generated class skeleton path."
+    },
+    {
+      "name": "exactEdits",
+      "status": "PASS",
+      "evidence": "Both real edit calls are retained with complete bounded oldText/newText arguments."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Baseline 11/11 precedes the missing-class and generated missing-member RED results; one production edit precedes focused and complete-subject 1/1 plus domain 12/12 GREEN with zero pending generation."
+    },
+    {
+      "name": "broadVerification",
+      "status": "PASS",
+      "evidence": "Candidate retains affected five-project reactor BUILD SUCCESS, 12 domain tests, and final git diff --check evidence."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Seal, bounded patch, and final hashes prove only the two authorized new paths: production +436 and specification +201."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one JavaSpec example expresses one coherent finite next-schema capability-completeness behavior."
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "evidence": "REQ-GOV-017 is explicitly partial and gherkinScenarioCompletion=false; public parsing/publication and future capability implementation are excluded."
+    },
+    {
+      "name": "privacyAndSecrets",
+      "status": "PASS",
+      "evidence": "A full candidate scan found no source trace ID, host identifier, private absolute path, harness trailer, credential, reward, or RL state."
+    },
+    {
+      "name": "workflowOwnedCandidateValidator",
+      "status": "PASS",
+      "evidence": "validate-sft-candidate.py returned PASS with 35 messages and no SFT-HARNESS-TRAILER-001 or SFT-PRIVATE-PATH-001 finding."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Episode 0012 is grouped with the unified governance-domain subject and commit-ancestry family."
+    },
+    {
+      "name": "sftOutputMinimization",
+      "status": "PASS",
+      "evidence": "Broad discovery, wiki/source reads, wrong-root/default-profile setup attempts, repeated status/diff/report reads, private runtime metadata, wiki output, and final handoff are omitted."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "note": "Mechanical, privacy, pairing, hash, scope, generation-boundary, schema-firewall, and lineage gates pass. Final CURATED_SFT requires independent dataset-curator review of candidate SHA-256 b106e7b23e5c3e7835916d9c2b9e1b2dfa6d57789a68161921b30bcb75b7400b."
+}

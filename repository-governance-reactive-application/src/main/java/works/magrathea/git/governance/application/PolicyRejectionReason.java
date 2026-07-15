@@ -11,7 +11,12 @@ public enum PolicyRejectionReason {
     EXTERNAL_ACCESS("GOV-YAML-007", "Policy YAML external access constructs are not supported."),
     UNBOUNDED_MATCHER("GOV-YAML-008", "Policy YAML matcher constructs must be bounded and supported."),
     MALFORMED_YAML("GOV-YAML-009", "Policy YAML is malformed."),
-    SCHEMA_SHAPE("GOV-YAML-010", "Policy YAML does not match the supported schema shape.");
+    SCHEMA_SHAPE("GOV-YAML-010", "Policy YAML does not match the supported schema shape."),
+    INCOMPLETE_NEXT_SCHEMA(
+            "GOV-COMPLETE", "Next-schema policy capability decisions are incomplete."),
+    UNSUPPORTED_NEXT_SCHEMA(
+            "GOV-SCHEMA-UNSUPPORTED",
+            "Next-schema policy semantics are not yet supported for publication or binding.");
 
     private final String code;
     private final String sanitizedMessage;

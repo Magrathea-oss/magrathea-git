@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "e65fd491-d715-4a85-89c1-e4ec6f1462b7",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 262,
+    "eventsSha256": "707b19e9adb5e57aefa05f09e8398a7a0d423c44dd17535ee39397037ffed68f",
+    "finalEventHash": "507ccd9bbd5bc5473214ff005e1cc6297acafbc8fe22df1fe0e2aa1d3857af6c",
+    "metadataSha256": "664699fc886ed8cf923c7bab0184db2fe98ee3f7b27966df5c37706c05789eaf",
+    "sealedWorktreePatchSha256": "84dc02c57dbf57ce329e07f654d4603fbc39b5e861034c9d4f491b7dfa5bbe27",
+    "boundedBehaviorPatchSha256": "2af7743659c58d36341ae252702ba6fa5a00c833c5c4e9483b3ac2738fe4a5e4"
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 262 zero-rooted links, canonical event hashes, terminal hash, and sealed source SHA-256 values were independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "agent=spec-driven; prompt=bdd-java-spec-driven-v9; captureMode=RAW_EVENT_STREAM; workflow registry SHA-256 58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b; runtime tool registry SHA-256 e18c268c80292aed3a9b410b6a8298c07dc338d634cc9c36d2884b7ca9e063d5."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequences 12/15 contain the exact selected JAR path, version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "existingSubjectBoundary",
+      "status": "PASS",
+      "evidence": "CompiledPolicy.java and CompiledPolicySpec.java existed at the initial dirty continuation boundary with pre-edit hashes matching episode 0010 final hashes. describe/generation were correctly not repeated."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "CompiledPolicy baseline 7/7; specification-first missing-member RED; non-weakening specification refinement; exact production edits; captured lambda-capture correction; focused 1/1, CompiledPolicy 8/8, domain 11/11."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Sealed read observations reconstructed both pre-images, every exact edit applied uniquely, and reconstructed post-images match handoff hashes. Bounded delta: production +260/-6; specification +361/-0."
+    },
+    {
+      "name": "preexistingWorkPreserved",
+      "status": "PASS",
+      "evidence": "Initial and final full statusPorcelainV2 snapshots are byte-identical. seal.changedFiles is empty because both authorized files were already dirty; exact chronological edits and pre/post hashes independently bind this continuation delta."
+    },
+    {
+      "name": "broadVerification",
+      "status": "PASS",
+      "evidence": "Focused report 1/1, subject report 8/8, domain report 11/11, module 11 tests, affected five-project reactor BUILD SUCCESS, diagnostics clean, and git diff --check PASS are sealed."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one new JavaSpec example expresses one coherent deterministic hotfix reintegration selector and exact atomic effect-plan boundary."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "Private roots, trace IDs, host metadata, and harness trailers remain only in immutable raw/audit evidence; the derived candidate omits them and emits no reward or RL state."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    }
+  ]
+}

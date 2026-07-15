@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "independent-curator-decision-v1",
+  "entryType": "finalCurationPromotion",
+  "overlayId": "0014-sft-promotion-dd63b5c6",
+  "appendOnly": true,
+  "episodeId": "0014-compiled-policy-lifecycle-start",
+  "captureMode": "RAW_EVENT_STREAM",
+  "datasetWriterStatus": "ACCEPTED_RAW",
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "promotionScope": "SFT_CANDIDATE_ONLY",
+  "curatorTraceId": "dd63b5c6-e4ef-4beb-bf96-f2eb35e7dc08",
+  "curatorStatus": "APPROVED",
+  "promotion": "CURATED_SFT",
+  "blockingFindings": [],
+  "curationStatus": "CURATED_SFT",
+  "trainingEligibility": "CURATED_SFT",
+  "sftEligibility": "CURATED_SFT",
+  "javaspecEligibility": "ELIGIBLE",
+  "preferenceEligibility": "NOT_ELIGIBLE",
+  "evaluationEligibility": "NOT_ELIGIBLE",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "partitionFamilyKey": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+  "reviewedArtifacts": [
+    {
+      "artifactId": "0014-sft-candidate",
+      "type": "SFT_MESSAGES_VIEW",
+      "path": "docs/dataset/curated/sft-candidates/0014-compiled-policy-lifecycle-start.messages.json",
+      "sha256": "689a21247c49b38961fb6064b425ace3a2535739ce3a8f5f7482eff6d1ce56f7",
+      "byteSize": 97637,
+      "curationStatus": "CURATED_SFT"
+    },
+    {
+      "artifactId": "0014-sft-validation",
+      "type": "DERIVED_VIEW_VALIDATION",
+      "path": "docs/dataset/artifacts/0014-compiled-policy-lifecycle-start/sft-view-validation.json",
+      "sha256": "2333ba2c3a1e3e1560dd74f806a7e14adc6f377053d419efbfa2d442c1fc4ac8",
+      "byteSize": 8039,
+      "status": "PASS"
+    },
+    {
+      "artifactId": "0014-trace-validation",
+      "type": "TRACE_VALIDATION",
+      "path": "docs/dataset/artifacts/0014-compiled-policy-lifecycle-start/trace-validation.json",
+      "sha256": "c8f06a22b9b69b7ef1a8486c5c95223efdeb8a060ef981d71eb15c8495e6d819",
+      "byteSize": 4422,
+      "status": "PASS"
+    },
+    {
+      "artifactId": "0014-bounded-behavior-patch",
+      "type": "BOUNDED_BEHAVIOR_PATCH",
+      "path": "docs/dataset/artifacts/0014-compiled-policy-lifecycle-start/bounded-behavior.patch",
+      "sha256": "4194437b78d70b140ea3eb2e98ea417415f3e30831ca102925900b46cda72d52",
+      "byteSize": 39850
+    }
+  ],
+  "immutableSourceEvidence": {
+    "rawEpisode": {
+      "path": "docs/dataset/raw/v2/0014-compiled-policy-lifecycle-start.json",
+      "sha256": "bdcbad73c6fc83c2fa0b54842498a21986de1cdd21692af9041d52f49223f85f",
+      "byteSize": 25229,
+      "retainedUnmodified": true
+    },
+    "trace": {
+      "traceId": "1a3d2c71-b909-48a2-9c34-064cc30af859",
+      "eventsPath": "docs/dataset/artifacts/0014-compiled-policy-lifecycle-start/events.jsonl",
+      "eventsSha256": "3e51e8f06677d4ed08907c56b99e57130481ebc7b93ca5ffc30562f3e2a57e6f",
+      "eventsByteSize": 3144021,
+      "metadataPath": "docs/dataset/artifacts/0014-compiled-policy-lifecycle-start/metadata.json",
+      "metadataSha256": "7266d78d2ad3130d5896a9bf982be18885ed4c845798a4b953646f06efd26001",
+      "metadataByteSize": 26827,
+      "sealPath": "docs/dataset/artifacts/0014-compiled-policy-lifecycle-start/seal.json",
+      "sealSha256": "6f36c6703d9fb4f0a8c9960f642f8e326c147650f434f34244e9d1b4bf50d037",
+      "sealByteSize": 48855,
+      "sealedWorktreePatchPath": "docs/dataset/artifacts/0014-compiled-policy-lifecycle-start/sealed-worktree.patch",
+      "sealedWorktreePatchSha256": "506a7b6463cd280a65ac32205aa885667446186f1668d00e7fff472736daf323",
+      "sealedWorktreePatchByteSize": 2493217,
+      "boundedPatchPath": "docs/dataset/artifacts/0014-compiled-policy-lifecycle-start/bounded-behavior.patch",
+      "boundedPatchSha256": "4194437b78d70b140ea3eb2e98ea417415f3e30831ca102925900b46cda72d52",
+      "boundedPatchByteSize": 39850,
+      "traceValidationPath": "docs/dataset/artifacts/0014-compiled-policy-lifecycle-start/trace-validation.json",
+      "traceValidationSha256": "c8f06a22b9b69b7ef1a8486c5c95223efdeb8a060ef981d71eb15c8495e6d819",
+      "traceValidationByteSize": 4422,
+      "traceValidationStatus": "PASS",
+      "eventCount": 358,
+      "finalEventHash": "5d5c5c165974e8e266fd3aebb9bac52202333918e04c84290daeebe489de1028"
+    }
+  },
+  "independentReview": {
+    "agent": "dataset-curator",
+    "readOnly": true,
+    "traceId": "dd63b5c6-e4ef-4beb-bf96-f2eb35e7dc08",
+    "curatorStatus": "APPROVED",
+    "reviewedCandidateSha256": "689a21247c49b38961fb6064b425ace3a2535739ce3a8f5f7482eff6d1ce56f7",
+    "reviewedRawEpisodeSha256": "bdcbad73c6fc83c2fa0b54842498a21986de1cdd21692af9041d52f49223f85f",
+    "reviewedTraceValidationSha256": "c8f06a22b9b69b7ef1a8486c5c95223efdeb8a060ef981d71eb15c8495e6d819",
+    "reviewedSftValidationSha256": "2333ba2c3a1e3e1560dd74f806a7e14adc6f377053d419efbfa2d442c1fc4ac8",
+    "reviewedSealSha256": "6f36c6703d9fb4f0a8c9960f642f8e326c147650f434f34244e9d1b4bf50d037",
+    "blockingFindings": [],
+    "decisionBinding": "PASS"
+  },
+  "partitionFamily": {
+    "status": "APPROVED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start"
+    ]
+  },
+  "statusOnlyPersistence": {
+    "contentModified": false,
+    "rawEpisodeModified": false,
+    "candidateModified": false,
+    "traceValidationModified": false,
+    "sftValidationModified": false,
+    "sealedArtifactsModified": false,
+    "productFilesModified": false,
+    "manifestAction": "APPEND_ONLY"
+  },
+  "validation": {
+    "curatorDecisionBinding": "PASS",
+    "candidateHashAndPrivacy": "PASS",
+    "sftValidationHashAndStatus": "PASS",
+    "rawEpisodeHashAndSchema": "PASS",
+    "sealedSourceHashes": "PASS",
+    "eventHashChain": "PASS",
+    "traceValidationHashAndStatus": "PASS",
+    "boundedPatchHash": "PASS",
+    "partitionFamily": "PASS",
+    "agentContracts": "PASS",
+    "diffCheck": "PASS"
+  },
+  "reason": "Independent read-only curator trace dd63b5c6-e4ef-4beb-bf96-f2eb35e7dc08 approved exact candidate SHA-256 689a21247c49b38961fb6064b425ace3a2535739ce3a8f5f7482eff6d1ce56f7 with no blocking findings. This append-only overlay promotes only that immutable JavaSpec SFT candidate to CURATED_SFT; preference and evaluation remain not eligible, no reward or RL sidecar is emitted, and raw, candidate, validation, patch, sealed evidence, partition family, and product files remain unchanged."
+}

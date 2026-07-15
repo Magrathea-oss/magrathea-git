@@ -20,9 +20,15 @@ Ability: Navigate collaboration features through an original and familiar web ex
     Then the page still identifies repository "engineering/platform/road-runner"
     And "alice" can return to the repository code
 
-  @REQ-WEB-003 @non-functional-requirement @needs-review @not-implemented
-  Scenario: The collaboration interface presents original product identity
+  @REQ-WEB-003 @non-functional-requirement @not-implemented
+  Scenario: Present a familiar collaboration experience with an original Magrathea Git identity
     Given a collaborator opens the Magrathea Git web experience
-    Then the interface identifies the product as "Magrathea Git"
-    And the interface does not present GitHub branding as Magrathea Git branding
-    And every third-party visual asset in the interface has recorded license approval
+    Then its product name, visual identity, components, assets, and copy are original Magrathea Git presentation
+    And familiar GitHub-like information architecture and interaction patterns may be used without copying GitHub's product identity
+    And no GitHub, Octocat, or Invertocat name, logo, mascot, product lockup, or other mark is presented as Magrathea Git branding
+    And the experience neither claims nor implies GitHub affiliation, endorsement, or sponsorship
+    And a descriptive GitHub reference appears only inside an explicit migration or integration function and is text-only by default
+    And actual use of a GitHub or other third-party mark requires the applicable permission and remains secondary to Magrathea Git identity
+    And every shipped or runtime-fetched third-party asset is appropriately licensed and approved for that use
+    And no unlicensed, copied, remotely drifting, or provenance-unknown third-party asset is permitted
+    And this requirement does not yet require an automated asset-license ledger or build gate and does not claim a legal conclusion

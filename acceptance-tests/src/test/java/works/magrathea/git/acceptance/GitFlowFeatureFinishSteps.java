@@ -168,6 +168,8 @@ public final class GitFlowFeatureFinishSteps {
 
     @Then("the resulting repository conforms to the same compiled profile")
     public void resultingRepositoryConformsToSameCompiledProfile() {
+        if (GitFlowHotfixFinishSteps.verifyActiveHotfixConformance()) return;
+        if (GitFlowReleaseFinishSteps.verifyActiveReleaseConformance()) return;
         require(receipt.sourceRetained(), "receipt KEEP source result");
         require(receipt.conformsToSameCompiledProfile(), "receipt same-profile conformance");
         require(hostedGit.isAncestor(

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "5f325b9f-37e4-4ee5-b818-9b69932eef7d",
+  "parentTraceId": null,
+  "startedAt": "2026-07-13T22:49:21.454Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Implement smallest pure-domain Spec BDD slice for accepted REQ-GOV-015 in existing CompiledPolicy; mandatory RAW dataset episode 0010. Fingerprint exact 1.0.0-RC4-dev-3790931 SHA c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b before baseline. Add a generic canonical compound lifecycle-completion declaration, distinct from single transition: operation; source class + EXACT_SINGLE_SEGMENT_SUFFIX instance mapping; exact permitted origin with required ancestry; canonical gates; two or bounded integrations with typed IDs/exact target refs/MERGE_COMMIT; annotated tag exact prefix + same mapping, ANNOTATED, UNSIGNED, target integration; SourceDisposition.DELETE; Atomicity REQUIRED. Add pure facts and authorization that deterministically derives exact source/tag refs from opaque bounded instance, verifies exact refs/expected current IDs, origin ancestry, gates, absent tag, exact integration set, atomic capability, and returns one ordered logical effect plan: independent target-first/source-second integration intents, unsigned annotated tag targeting named production integration result, expected-source delete, atomic required. Stable GOV-LIFECYCLE diagnostics and canonical explanation facts; fail closed and no effects. Canonical sort/dedup and semantic hash/snapshot participation; constructor invariants reject duplicate integration IDs/targets, dangling tag target, invalid prefix/instance/ref. No Git object materialization/YAML/persistence/application, no family dispatch/SemVer, no REQ016/028/031-034/039 claims. Existing-subject strict JavaSpec RED then production, no generate unless tool legitimately reports missing structural update; focused/full/module/reactor/diff. Preserve preexisting feature/docs edits and edit only CompiledPolicy + CompiledPolicySpec. Capture raw trajectory.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-12T07:35:23.098Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b",
+  "initialGit": {
+    "head": "e69c550346994c53553bc5ebba87b1fb92356130",
+    "tree": "43b9da067d209f5c7883fc63b687c0a5ba530b69",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 a3181781b9fc6d04fc4b90d72af5c8c320fedfef a3181781b9fc6d04fc4b90d72af5c8c320fedfef docs/adr/0008-evaluate-optional-repository-git-flow-governance.md\n1 .M N... 100644 100644 100644 b2a8151853b148875a0f8c8a9b099c0c54d5fdde b2a8151853b148875a0f8c8a9b099c0c54d5fdde docs/arc42/02-architecture-constraints.adoc\n1 .M N... 100644 100644 100644 6692a6f174d474eef7e17e5aea91d35ec23c8eda 6692a6f174d474eef7e17e5aea91d35ec23c8eda docs/arc42/04-solution-strategy.adoc\n1 .M N... 100644 100644 100644 41da76bbab382d421e2c595766d497e88b7ab37f 41da76bbab382d421e2c595766d497e88b7ab37f docs/arc42/05-building-block-view.adoc\n1 .M N... 100644 100644 100644 4cb67f1175053cc2385192b17364db17652d592e 4cb67f1175053cc2385192b17364db17652d592e docs/arc42/06-runtime-view.adoc\n1 .M N... 100644 100644 100644 9ebc453b0025ef68e76cf25b9be0b8f9ca5b8d43 9ebc453b0025ef68e76cf25b9be0b8f9ca5b8d43 docs/arc42/07-deployment-view.adoc\n1 .M N... 100644 100644 100644 f4451295f83c050038ca26f53e275d9e2bc07741 f4451295f83c050038ca26f53e275d9e2bc07741 docs/arc42/08-crosscutting-concepts.adoc\n1 .M N... 100644 100644 100644 3cb10f2104caa5918358959c41d88e0ad08d1431 3cb10f2104caa5918358959c41d88e0ad08d1431 docs/arc42/09-architecture-decisions.adoc\n1 .M N... 100644 100644 100644 16cdf5bb9b1b551719c76df819ad926be4d71172 16cdf5bb9b1b551719c76df819ad926be4d71172 docs/arc42/10-quality-requirements.adoc\n1 .M N... 100644 100644 100644 ef290cf28d753ea1510ec1730f9b64d60607fd8e ef290cf28d753ea1510ec1730f9b64d60607fd8e docs/arc42/11-risks-and-technical-debt.adoc\n1 .M N... 100644 100644 100644 7212fbfa409d4e2fe0bea2f98fe55d5d40e8e895 7212fbfa409d4e2fe0bea2f98fe55d5d40e8e895 docs/arc42/12-glossary.adoc\n1 .M N... 100644 100644 100644 1a12f9f25f8aebe61d8c908dcff9a49b0e24948d 1a12f9f25f8aebe61d8c908dcff9a49b0e24948d docs/arc42/appendix-requirements.adoc\n1 .M N... 100644 100644 100644 b29222c0cb88df707b329201802740773393cd52 b29222c0cb88df707b329201802740773393cd52 src/test/resources/features/git-flow-profile-lifecycle.feature"
+  }
+}

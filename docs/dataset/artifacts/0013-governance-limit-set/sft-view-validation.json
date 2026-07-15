@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "episodeId": "0013-governance-limit-set",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0013-governance-limit-set.messages.json",
+    "sha256": "d8a1556cba5059937f4ee8052826f5b0d30d54ae6097ca78fcfd43d1801a13a4",
+    "byteSize": 98910,
+    "messageCount": 41,
+    "toolCallResultPairCount": 20
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0013-governance-limit-set.json",
+    "rawEpisodeSha256": "4e568841705d854aeaf60788ad8da59056db6856786731f8e5746ce1b4c263c2",
+    "eventsPath": "docs/dataset/artifacts/0013-governance-limit-set/events.jsonl",
+    "eventsSha256": "cfd7f45aafe3bcf676e3818e016a35f99116b64860db7d8c836f6e8dfd810fd5",
+    "eventCount": 388,
+    "sealPath": "docs/dataset/artifacts/0013-governance-limit-set/seal.json",
+    "sealSha256": "af8b7b8e16d0d6c1176fc375a71af14768a16cc7de5618cc367fedb1aa8e882f",
+    "finalEventHash": "2a302bd0059df88577053eae7e32e9afb1ecc035a7e75f003994b5ab6f2b54cc",
+    "traceValidationPath": "docs/dataset/artifacts/0013-governance-limit-set/trace-validation.json",
+    "traceValidationSha256": "6cacfab8d271f84666cb6b96ee8ff835c8fd0f0734dc1b30b3be4fc08b024a5e"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "requirementIds": [
+      "REQ-GOV-001",
+      "REQ-GOV-006",
+      "REQ-GOV-007",
+      "REQ-GOV-008",
+      "REQ-GOV-013",
+      "REQ-GOV-014",
+      "REQ-GOV-015",
+      "REQ-GOV-016",
+      "REQ-GOV-017",
+      "REQ-GOV-026",
+      "REQ-GOV-027"
+    ],
+    "subjects": [
+      "works.magrathea.git.repository.governance.domain.ProfileSelection",
+      "works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity",
+      "works.magrathea.git.repository.governance.domain.SemanticPolicyHash",
+      "works.magrathea.git.repository.governance.domain.CompiledPolicy",
+      "works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness",
+      "works.magrathea.git.repository.governance.domain.GovernanceLimitSet"
+    ],
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set"
+    ],
+    "reason": "Episode 0013 adds a new pure-domain limit-set subject inside the same dirty governance-domain commit ancestry and verification family; keep it with all prior governance-domain episodes to prevent train/evaluation leakage."
+  },
+  "checks": [
+    {
+      "name": "episodeIsolation",
+      "status": "PASS",
+      "evidence": "Episode 0013 uses only its own GovernanceLimitSet source artifacts. No episode-0012 interrupted-recovery artifact was copied, referenced, reused, or superseded."
+    },
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "The raw episode validates with jsonschema against the installed workflow-owned bdd-java-episode-v2.schema.json, SHA-256 af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7."
+    },
+    {
+      "name": "candidateStructuralSchema",
+      "status": "PASS",
+      "evidence": "41 messages contain 20 real structured calls and 20 matching tool observations."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 388 zero-rooted event links, canonical event hashes, terminal hash, and events/metadata/sealed-patch hashes were recomputed; copied source hashes match the unchanged sealed source."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 20 retained tool results follow matching unique structured calls with complete bounded arguments; the final three calls preserve their source call ordering and their observations preserve sealed result chronology."
+    },
+    {
+      "name": "chronology",
+      "status": "PASS",
+      "evidence": "Fingerprint, Java 21 baseline, describe, exact specification edits, no-write missing-class RED, dry-run, run --generate missing-member RED, exact production edit, evidence-strengthening spec edit, final focused/subject/domain GREEN, module/reactor verification, and hashes remain ordered."
+    },
+    {
+      "name": "newSubjectDescribeBoundary",
+      "status": "PASS",
+      "evidence": "Both product paths were initially absent; javaspec describe created the initial specification and explicitly reported that no production class was generated."
+    },
+    {
+      "name": "newSubjectGenerationBoundary",
+      "status": "PASS",
+      "evidence": "Production remained absent through describe, the first specification edit, no-write RED, and dry-run. The retained javaspec run --generate call first created production and exactly reported the matching Generated class skeleton path."
+    },
+    {
+      "name": "exactEdits",
+      "status": "PASS",
+      "evidence": "All four causally relevant real edit calls are retained with complete bounded oldText/newText arguments: initial spec, expected semantic hash, generated production shell, and final non-weakening spec evidence assertions."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Baseline 12/12 precedes missing-class and generated missing-member RED; the production edit and specification evidence tightening precede final focused/subject 1/1 plus domain 13/13 GREEN."
+    },
+    {
+      "name": "broadVerification",
+      "status": "PASS",
+      "evidence": "Candidate retains domain Maven 13-test BUILD SUCCESS, RefactorKit no-diagnostics, affected 26-entry reactor BUILD SUCCESS, report hashes, product hashes, and final git diff --check evidence."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Seal, bounded patch, and final hashes prove only two authorized new paths: production +363 and specification +226."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one JavaSpec example expresses one coherent immutable governance resource-limit behavior."
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "evidence": "REQ-GOV-027 is explicitly partial and gherkinScenarioCompletion=false; public YAML/parser, scheduler, application, adapter, persistence, Story BDD, documentation, and integration are excluded."
+    },
+    {
+      "name": "privacyAndSecrets",
+      "status": "PASS",
+      "evidence": "A full candidate scan found no source trace ID, host identifier, private absolute path, harness trailer, credential, reward, or RL state."
+    },
+    {
+      "name": "workflowOwnedCandidateValidator",
+      "status": "PASS",
+      "evidence": "validate-sft-candidate.py returned PASS with 41 messages and no SFT-HARNESS-TRAILER-001 or SFT-PRIVATE-PATH-001 finding."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Episode 0013 is grouped with the unified governance-domain subject and commit-ancestry family."
+    },
+    {
+      "name": "sftOutputMinimization",
+      "status": "PASS",
+      "evidence": "Broad discovery, wiki/source reads, wrong-root setup, repeated status/diff/report/source reads, private runtime metadata, wiki output, and final raw handoff are omitted."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "note": "Mechanical, privacy, pairing, hash, scope, generation-boundary, schema, domain-boundary, episode-isolation, and lineage gates pass. Final CURATED_SFT requires independent dataset-curator review of the exact candidate hash."
+}

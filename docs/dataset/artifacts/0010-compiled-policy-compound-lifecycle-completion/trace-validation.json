@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "5f325b9f-37e4-4ee5-b818-9b69932eef7d",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 370,
+    "eventsSha256": "6b1d9c9b1b4d170566ba616ad75507d88ac0df35ba945bccfb24416a4db40e59",
+    "finalEventHash": "9224bd0a13802faefc45b1566fcf7574acf1d510e3844208b05e1b44e91bb62c",
+    "metadataSha256": "f24f6980d8d24a529417e94b5b8c57a23939dbe32f7f48cda201ba558077a377",
+    "sealedWorktreePatchSha256": "e61f410d84e7b03ae9a98585bd89faabbb34bc2e94909c6ce8b6cd04fd5d8a7d",
+    "boundedBehaviorPatchSha256": "07a7b3786e29379ef42e2b19721d72fd770ad62dc65c496dbff70068042e8f0c"
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 370 zero-rooted links, canonical event hashes, terminal hash, and sealed events/metadata/worktree-patch SHA-256 values were independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "agent=spec-driven; prompt=bdd-java-spec-driven-v9; captureMode=RAW_EVENT_STREAM; workflow registry SHA-256 58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b; runtime tool registry SHA-256 e18c268c80292aed3a9b410b6a8298c07dc338d634cc9c36d2884b7ca9e063d5."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequences 24/27 contain the exact selected JAR path, version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "existingSubjectBoundary",
+      "status": "PASS",
+      "evidence": "CompiledPolicy.java and CompiledPolicySpec.java existed at the initial Git boundary with pre-edit hashes matching HEAD. productionCreationMode=NOT_APPLICABLE_EXISTING_SUBJECT; describe and run --generate were correctly not repeated."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Java 21 domain baseline 9/9; one complete specification edit; meaningful 100-error missing-production-member compilation RED; four bounded production edit calls; focused 1/1, CompiledPolicy 7/7, and domain 10/10 with zero pending."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Seal changedFiles and the independently extracted bounded patch contain exactly CompiledPolicy.java (+644/-5) and CompiledPolicySpec.java (+322/-0). Pre/post SHA-256 values match; the product-only candidate tree is 68e8727e7c2fd0167cf869fb78852b7f3f89a5be."
+    },
+    {
+      "name": "preexistingDocumentationPreserved",
+      "status": "PASS",
+      "evidence": "The initial and final status snapshots contain the same twelve documentation files and one feature file. They predated spec-driven execution and are absent from seal.changedFiles and the bounded behavior patch. The immutable full sealed patch is retained separately only to verify seal.patchSha256."
+    },
+    {
+      "name": "broadVerification",
+      "status": "PASS",
+      "evidence": "Sealed module verification passed 10 tests; all 26 reactor modules including acceptance-tests passed. JavaSpec dry-run explicitly reported no pending generation/update work."
+    },
+    {
+      "name": "independentReplay",
+      "status": "PASS",
+      "evidence": "Dataset-writer re-fingerprinted the exact selected JAR, replayed the focused JavaSpec example 1/1, and repeated module verification with 10 tests and BUILD SUCCESS."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one new JavaSpec example expresses one coherent compound lifecycle-completion authorization boundary; no existing example or assertion was removed."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "Private roots remain only in immutable raw evidence. The derived candidate redacts them and emits no reward or RL state."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "The installed workflow-pack agent-contract validator passed directly."
+    }
+  ]
+}

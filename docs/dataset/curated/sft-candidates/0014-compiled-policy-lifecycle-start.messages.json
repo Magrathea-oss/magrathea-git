@@ -1,0 +1,607 @@
+{
+  "schemaVersion": "derived-sft-messages-v1",
+  "episodeId": "0014-compiled-policy-lifecycle-start",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "coverage": {
+    "requirementId": "REQ-GOV-028",
+    "classification": "PARTIAL_PURE_DOMAIN_SUPPORT",
+    "behavior": "CompiledPolicy canonicalizes generic schema-v2 lifecycle-start declarations and authorizes only one exact expected-zero ref-create plus immutable ACTIVE snapshot plan.",
+    "gherkinScenario": "Start one lifecycle ref from its exact declared origin",
+    "gherkinScenarioCompletion": false,
+    "note": "Only pure-domain declaration, canonicalization, mapping, and authorization planning are proven; public YAML, Story/application orchestration, Git/JGit execution, authorization principals, persistence, audit, recovery, documentation, and acceptance integration remain excluded."
+  },
+  "derivationPolicy": {
+    "chronology": "ascending immutable source chronology; commentary is bounded to information available at each retained action",
+    "toolCalls": "real tool names, call IDs, and complete bounded arguments; private Maven and temporary roots are replaced with neutral placeholders",
+    "toolResults": "every retained result follows its matching structured call; causally relevant output is retained",
+    "removed": [
+      "trace identifiers and source-event metadata",
+      "private workspace, Maven, wiki, trajectory, host, and temporary paths",
+      "harness truncation trailers",
+      "broad requirement/wiki/source discovery and source reads",
+      "default-Java-8 setup correction",
+      "repeated status and cumulative-diff inspections",
+      "repository-wide RefactorKit classpath noise",
+      "wiki output and final raw handoff"
+    ],
+    "hiddenReasoningIncluded": false
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "requirementIds": [
+      "REQ-GOV-001",
+      "REQ-GOV-006",
+      "REQ-GOV-007",
+      "REQ-GOV-008",
+      "REQ-GOV-013",
+      "REQ-GOV-014",
+      "REQ-GOV-015",
+      "REQ-GOV-016",
+      "REQ-GOV-017",
+      "REQ-GOV-026",
+      "REQ-GOV-027",
+      "REQ-GOV-028"
+    ],
+    "subjects": [
+      "works.magrathea.git.repository.governance.domain.ProfileSelection",
+      "works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity",
+      "works.magrathea.git.repository.governance.domain.SemanticPolicyHash",
+      "works.magrathea.git.repository.governance.domain.CompiledPolicy",
+      "works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness",
+      "works.magrathea.git.repository.governance.domain.GovernanceLimitSet"
+    ],
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start"
+    ],
+    "reason": "Episode 0014 continues the same dirty CompiledPolicy and SemanticPolicyHash lineage and accumulated governance-domain verification family; grouping prevents train/evaluation leakage."
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Implement one existing-subject pure-domain JavaSpec behavior with exact pre-baseline executable fingerprinting, a Java 21 baseline, specification-first missing-member RED, the smallest coherent GREEN, and focused/subject/domain/reactor verification. Preserve unrelated dirty work. Do not repeat describe or generation for an existing subject, and exclude YAML, orchestration, principal authorization, persistence, Git/JGit, SQLite, audit, recovery, glue, documentation, and dataset work."
+    },
+    {
+      "role": "user",
+      "content": "For partial REQ-GOV-028, extend generic CompiledPolicy schema-v2 semantics with typed lifecycle-start declarations for exact operation, origin ref, and one destination prefix. Accept exactly one nonempty canonical Git-ref segment and reject invalid syntax or declaration collisions. Canonical ordering and hash must be stable. Authorization must require matching expected/current origin OIDs and expected/current destination absence, then emit exactly one EXPECTED_ZERO ref-create at the origin commit and one immutable ACTIVE snapshot. Invalid, stale, present, or undeclared facts must deny without effects. Review gates and active-instance maxima are NONE."
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll bind the exact JavaSpec launcher before the authoritative Java 21 baseline.",
+      "tool_calls": [
+        {
+          "id": "call_AxQePMByFKmv3wM6NrSIbBeS|fc_0d9abfea1e1517c2016a5659219d708195a00c414b95627ae2",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec --launcher-fingerprint"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_AxQePMByFKmv3wM6NrSIbBeS|fc_0d9abfea1e1517c2016a5659219d708195a00c414b95627ae2",
+      "name": "bash",
+      "content": "javaspec.launcher.version=1.0.0-RC4-dev-3790931\njavaspec.launcher.jar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar\njavaspec.launcher.sha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll capture the existing CompiledPolicy continuation boundary before editing.",
+      "tool_calls": [
+        {
+          "id": "call_z2nH7ynHIjo8Y0950uqJsY1Q|fc_0d9abfea1e1517c2016a565955f5a88195a3e00fe6a60c4121",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_z2nH7ynHIjo8Y0950uqJsY1Q|fc_0d9abfea1e1517c2016a565955f5a88195a3e00fe6a60c4121",
+      "name": "bash",
+      "content": "6175230c6ec693fce74ff58261c1e53eb68c48b9ae970dacea672dcbc1468d69  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n73b2d492e29979ad126e3ca9427b9879157b232039075b0518c781ad0c9ac1eb  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll establish the Java 21 full-domain baseline before specifying lifecycle start.",
+      "tool_calls": [
+        {
+          "id": "call_6m6dD9gxEggE9najaqoTLa2q|fc_0d9abfea1e1517c2016a56597488048195abd6cf8b4ec3d05f",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_6m6dD9gxEggE9najaqoTLa2q|fc_0d9abfea1e1517c2016a56597488048195abd6cf8b4ec3d05f",
+      "name": "bash",
+      "content": "Found 6 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nspec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec describes works.magrathea.git.repository.governance.domain.GovernanceLimitSet; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java\nspec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec describes works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/NextSchemaCapabilityCompleteness.java\nspec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec describes record works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuity.java\nspec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec describes record works.magrathea.git.repository.governance.domain.ProfileSelection; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java\nspec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec describes works.magrathea.git.repository.governance.domain.SemanticPolicyHash; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java\nCompiled 12 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed (it compiles and evaluates bounded rules deterministically and fails closed)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics (it canonicalizes and checks the declared bootstrap snapshot as policy semantics)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration (it canonicalizes and authorizes only complete pull request merge facts that satisfy the declaration)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids (it canonicalizes and authorizes a declared lifecycle transition with exact effect ids)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_one_exact_compound_lifecycle_completion_plan (it canonicalizes and authorizes one exact compound lifecycle completion plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_a_declared_hotfix_reintegration_target_and_authorizes_only_the_exact_atomic_plan (it resolves a declared hotfix reintegration target and authorizes only the exact atomic plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one (it authorizes only an exact bound direct compatible upgrade and pins revision n plus one)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_composes_all_policy_declarations_in_one_semantic_snapshot (it composes all policy declarations in one semantic snapshot)\n  PASSED spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec#it_classifies_complete_resource_observations_under_immutable_gov_limits_v1 (it classifies complete resource observations under immutable gov limits v1)\n  PASSED spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec#it_validates_next_schema_capability_completeness_in_canonical_bounded_order (it validates next schema capability completeness in canonical bounded order)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec#it_authorizes_only_a_selection_from_the_repository_lifetime_family_in_r1 (it authorizes only a selection from the repository lifetime family in r1)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec#it_exposes_the_exact_profile_selection_supplied_at_repository_creation (it exposes the exact profile selection supplied at repository creation)\n  PASSED spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec#it_computes_the_same_canonical_hash_regardless_of_field_iteration_order (it computes the same canonical hash regardless of field iteration order)\nExamples: 13 total, 13 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll add one public-model example for generic schema-v2 lifecycle-start declarations, canonical semantics, exact expected-zero planning, ACTIVE snapshots, and fail-closed denials.",
+      "tool_calls": [
+        {
+          "id": "call_WvA5QOKrny9hZ8CE8wiOd4hM|fc_0d9abfea1e1517c2016a5659e7ea8881958625f9b5dc04491d",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+              "edits": [
+                {
+                  "oldText": "import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationSelector;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;",
+                  "newText": "import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationSelector;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartActiveInstanceMaximum;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartAuthorization;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartEffectPlan;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartFacts;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartRefCreateEffect;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartRefExpectation;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartReviewGate;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartSnapshotPlan;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleState;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;"
+                },
+                {
+                  "oldText": "    public void it_composes_all_policy_declarations_in_one_semantic_snapshot() {",
+                  "newText": "    public void it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan() {\n        LifecycleStartDeclaration feature = startDeclaration(\n                \"start-feature\", \"refs/heads/develop\", \"refs/heads/feature/\");\n        LifecycleStartDeclaration release = startDeclaration(\n                \"start-release\", \"refs/heads/develop\", \"refs/heads/release/\");\n        LifecycleStartDeclaration hotfix = startDeclaration(\n                \"start-hotfix\", \"refs/heads/main\", \"refs/heads/hotfix/\");\n        CompiledPolicy forward = CompiledPolicy.withLifecycleStarts(\n                List.of(), List.of(release, hotfix, feature));\n        CompiledPolicy reordered = CompiledPolicy.withLifecycleStarts(\n                List.of(), List.of(feature, hotfix, release));\n        CompiledPolicy changedPrefix = CompiledPolicy.withLifecycleStarts(\n                List.of(), List.of(\n                        feature,\n                        hotfix,\n                        startDeclaration(\"start-release\", \"refs/heads/develop\", \"refs/heads/stabilize/\")));\n\n        shouldEqual(forward.snapshot(), reordered.snapshot());\n        shouldEqual(forward.snapshot().schemaId(), \"magrathea.repository-governance.policy/v2\");\n        shouldEqual(forward.snapshot().compilerId(), \"magrathea.repository-governance.compiler/v2\");\n        shouldEqual(forward.snapshot().lifecycleStartDeclarations(), List.of(feature, hotfix, release));\n        shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());\n        shouldEqual(forward.snapshot().semanticHash().equals(changedPrefix.snapshot().semanticHash()), false);\n        shouldEqual(feature.reviewGate(), LifecycleStartReviewGate.NONE);\n        shouldEqual(feature.activeInstanceMaximum(), LifecycleStartActiveInstanceMaximum.NONE);\n\n        shouldEqual(\n                forward.authorizeLifecycleStart(startFacts(\n                        feature, \"navigation\", \"refs/heads/feature/navigation\", \"1111111\", \"1111111\", true, true)),\n                allowedStart(feature, \"navigation\", \"refs/heads/feature/navigation\", \"1111111\"));\n        shouldEqual(\n                forward.authorizeLifecycleStart(startFacts(\n                        release, \"2.0.0\", \"refs/heads/release/2.0.0\", \"2222222\", \"2222222\", true, true)),\n                allowedStart(release, \"2.0.0\", \"refs/heads/release/2.0.0\", \"2222222\"));\n        shouldEqual(\n                forward.authorizeLifecycleStart(startFacts(\n                        hotfix, \"1.9.1\", \"refs/heads/hotfix/1.9.1\", \"3333333\", \"3333333\", true, true)),\n                allowedStart(hotfix, \"1.9.1\", \"refs/heads/hotfix/1.9.1\", \"3333333\"));\n\n        LifecycleStartFacts validFeature = startFacts(\n                feature, \"navigation\", \"refs/heads/feature/navigation\", \"1111111\", \"1111111\", true, true);\n        shouldEqual(new CompiledPolicy(List.of()).authorizeLifecycleStart(validFeature), deniedStart(\n                \"GOV-LIFECYCLE-START-001\", \"No lifecycle start is declared by the policy.\"));\n        shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(\n                        new LifecycleOperation(\"start-support\"),\n                        validFeature.instance(),\n                        validFeature.originRef(),\n                        validFeature.expectedOriginObjectId(),\n                        validFeature.currentOriginObjectId(),\n                        validFeature.destinationRef(),\n                        validFeature.destinationExpectedAbsent(),\n                        validFeature.destinationCurrentlyAbsent())),\n                deniedStart(\n                        \"GOV-LIFECYCLE-START-002\",\n                        \"The lifecycle start operation is not declared by the policy.\"));\n        for (String invalid : List.of(\n                \"\", \".\", \"..\", \".hidden\", \"name.\", \"name.lock\", \"path/escape\", \"path\\\\escape\",\n                \"bad..name\", \"bad@{name\", \"bad name\", \"bad~name\", \"bad^name\", \"bad:name\", \"bad?name\",\n                \"bad*name\", \"bad[name\", \"bad\\u0001name\")) {\n            shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(\n                            feature.operation(),\n                            invalid,\n                            feature.exactOriginRef(),\n                            \"1111111\",\n                            \"1111111\",\n                            \"refs/heads/feature/candidate\",\n                            true,\n                            true)),\n                    deniedStart(\n                            \"GOV-LIFECYCLE-START-003\",\n                            \"The lifecycle start instance is not one canonical Git-ref segment.\"));\n        }\n        shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(\n                        feature.operation(),\n                        \"navigation\",\n                        \"refs/heads/main\",\n                        \"1111111\",\n                        \"1111111\",\n                        \"refs/heads/feature/navigation\",\n                        true,\n                        true)),\n                deniedStart(\n                        \"GOV-LIFECYCLE-START-004\",\n                        \"The lifecycle start origin ref is not the exact declared origin.\"));\n        shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(\n                        feature.operation(),\n                        \"navigation\",\n                        feature.exactOriginRef(),\n                        \"1111111\",\n                        \"1111111\",\n                        \"refs/heads/feature/other\",\n                        true,\n                        true)),\n                deniedStart(\n                        \"GOV-LIFECYCLE-START-005\",\n                        \"The lifecycle start destination does not match the declared instance mapping.\"));\n        shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(\n                        feature.operation(),\n                        \"navigation\",\n                        feature.exactOriginRef(),\n                        \"1111111\",\n                        \"stale-origin\",\n                        \"refs/heads/feature/navigation\",\n                        false,\n                        false)),\n                new LifecycleStartAuthorization(\n                        Decision.DENY,\n                        List.of(\n                                new Diagnostic(\n                                        \"GOV-LIFECYCLE-START-006\",\n                                        \"The lifecycle start origin is not at its expected current object ID.\"),\n                                new Diagnostic(\n                                        \"GOV-LIFECYCLE-START-007\",\n                                        \"The lifecycle start destination must be expected absent.\"),\n                                new Diagnostic(\n                                        \"GOV-LIFECYCLE-START-008\",\n                                        \"The lifecycle start destination is currently present.\")),\n                        new LifecycleStartEffectPlan(List.of(), Optional.empty())));\n\n        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleStarts(\n                List.of(), List.of(feature, feature))), IllegalArgumentException.class);\n        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleStarts(\n                List.of(), List.of(feature, startDeclaration(\n                        \"start-feature\", \"refs/heads/main\", \"refs/heads/experiment/\")))),\n                IllegalArgumentException.class);\n        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleStarts(\n                List.of(), List.of(feature, startDeclaration(\n                        \"start-experiment\", \"refs/heads/develop\", \"refs/heads/feature/nested/\")))),\n                IllegalArgumentException.class);\n        shouldEqual(constructionFailure(() -> startDeclaration(\n                \"start-feature\", \"develop\", \"refs/heads/feature/\")), IllegalArgumentException.class);\n        shouldEqual(constructionFailure(() -> startDeclaration(\n                \"start-feature\", \"refs/heads/develop\", \"feature/\")), IllegalArgumentException.class);\n    }\n\n    public void it_composes_all_policy_declarations_in_one_semantic_snapshot() {"
+                },
+                {
+                  "oldText": "    private LifecycleCompletionFacts hotfixFacts(",
+                  "newText": "    private LifecycleStartDeclaration startDeclaration(\n            String operation, String originRef, String destinationPrefix) {\n        return new LifecycleStartDeclaration(\n                new LifecycleOperation(operation),\n                originRef,\n                destinationPrefix,\n                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX);\n    }\n\n    private LifecycleStartFacts startFacts(\n            LifecycleStartDeclaration declaration,\n            String instance,\n            String destinationRef,\n            String expectedOriginObjectId,\n            String currentOriginObjectId,\n            boolean destinationExpectedAbsent,\n            boolean destinationCurrentlyAbsent) {\n        return new LifecycleStartFacts(\n                declaration.operation(),\n                instance,\n                declaration.exactOriginRef(),\n                expectedOriginObjectId,\n                currentOriginObjectId,\n                destinationRef,\n                destinationExpectedAbsent,\n                destinationCurrentlyAbsent);\n    }\n\n    private LifecycleStartAuthorization allowedStart(\n            LifecycleStartDeclaration declaration,\n            String instance,\n            String destinationRef,\n            String originObjectId) {\n        return new LifecycleStartAuthorization(\n                Decision.ALLOW,\n                List.of(new Diagnostic(\n                        \"GOV-LIFECYCLE-START-009\",\n                        \"Lifecycle start facts authorize one expected-zero ref creation and ACTIVE snapshot.\")),\n                new LifecycleStartEffectPlan(\n                        List.of(new LifecycleStartRefCreateEffect(\n                                destinationRef,\n                                LifecycleStartRefExpectation.EXPECTED_ZERO,\n                                originObjectId)),\n                        Optional.of(new LifecycleStartSnapshotPlan(\n                                declaration.operation(),\n                                instance,\n                                destinationRef,\n                                LifecycleState.ACTIVE,\n                                declaration.exactOriginRef(),\n                                originObjectId))));\n    }\n\n    private LifecycleStartAuthorization deniedStart(String code, String message) {\n        return new LifecycleStartAuthorization(\n                Decision.DENY,\n                List.of(new Diagnostic(code, message)),\n                new LifecycleStartEffectPlan(List.of(), Optional.empty()));\n    }\n\n    private LifecycleCompletionFacts hotfixFacts("
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_WvA5QOKrny9hZ8CE8wiOd4hM|fc_0d9abfea1e1517c2016a5659e7ea8881958625f9b5dc04491d",
+      "name": "edit",
+      "content": "Successfully replaced 3 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "The specification now names absent lifecycle-start members. I’ll run only that example to establish a meaningful existing-subject missing-member RED.",
+      "tool_calls": [
+        {
+          "id": "call_HLIbwCCN8PAXcF3kgDq9CbN7|fc_0d9abfea1e1517c2016a565a0ea77081959f3f55b0dfa5dcc0",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_HLIbwCCN8PAXcF3kgDq9CbN7|fc_0d9abfea1e1517c2016a565a0ea77081959f3f55b0dfa5dcc0",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompilation failed:\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:49:71: error: cannot find symbol   symbol:   class LifecycleStartActiveInstanceMaximum   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:50:71: error: cannot find symbol   symbol:   class LifecycleStartAuthorization   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:51:71: error: cannot find symbol   symbol:   class LifecycleStartDeclaration   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:52:71: error: cannot find symbol   symbol:   class LifecycleStartEffectPlan   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:53:71: error: cannot find symbol   symbol:   class LifecycleStartFacts   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:54:71: error: cannot find symbol   symbol:   class LifecycleStartRefCreateEffect   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:55:71: error: cannot find symbol   symbol:   class LifecycleStartRefExpectation   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:56:71: error: cannot find symbol   symbol:   class LifecycleStartReviewGate   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:57:71: error: cannot find symbol   symbol:   class LifecycleStartSnapshotPlan   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:58:71: error: cannot find symbol   symbol:   class LifecycleState   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1313:13: error: cannot find symbol   symbol:   class LifecycleStartDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1323:13: error: cannot find symbol   symbol:   class LifecycleStartDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1322:13: error: cannot find symbol   symbol:   class LifecycleStartFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1342:13: error: cannot find symbol   symbol:   class LifecycleStartDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1341:13: error: cannot find symbol   symbol:   class LifecycleStartAuthorization   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1365:13: error: cannot find symbol   symbol:   class LifecycleStartAuthorization   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1144:9: error: cannot find symbol   symbol:   class LifecycleStartDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1146:9: error: cannot find symbol   symbol:   class LifecycleStartDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1148:9: error: cannot find symbol   symbol:   class LifecycleStartDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1163:39: error: cannot find symbol   symbol:   method lifecycleStartDeclarations()   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1166:43: error: cannot find symbol   symbol:   variable LifecycleStartReviewGate   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1167:54: error: cannot find symbol   symbol:   variable LifecycleStartActiveInstanceMaximum   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1182:9: error: cannot find symbol   symbol:   class LifecycleStartFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1186:57: error: cannot find symbol   symbol:   class LifecycleStartFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1202:61: error: cannot find symbol   symbol:   class LifecycleStartFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1215:57: error: cannot find symbol   symbol:   class LifecycleStartFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1227:57: error: cannot find symbol   symbol:   class LifecycleStartFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1248:21: error: cannot find symbol   symbol:   class LifecycleStartAuthorization   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1260:29: error: cannot find symbol   symbol:   class LifecycleStartEffectPlan   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1239:57: error: cannot find symbol   symbol:   class LifecycleStartFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1315:20: error: cannot find symbol   symbol:   class LifecycleStartDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1330:20: error: cannot find symbol   symbol:   class LifecycleStartFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1346:20: error: cannot find symbol   symbol:   class LifecycleStartAuthorization   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1351:21: error: cannot find symbol   symbol:   class LifecycleStartEffectPlan   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1352:37: error: cannot find symbol   symbol:   class LifecycleStartRefCreateEffect   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1354:33: error: cannot find symbol   symbol:   variable LifecycleStartRefExpectation   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1356:41: error: cannot find symbol   symbol:   class LifecycleStartSnapshotPlan   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1360:33: error: cannot find symbol   symbol:   variable LifecycleState   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1366:20: error: cannot find symbol   symbol:   class LifecycleStartAuthorization   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1369:21: error: cannot find symbol   symbol:   class LifecycleStartEffectPlan   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "RED is compilation failure on the lifecycle-start API. I’ll add only the coherent declaration, facts, authorization, effect-plan, snapshot, diagnostics, and canonical snapshot/hash integration.",
+      "tool_calls": [
+        {
+          "id": "call_cRnkXumZIJ9WeefDNTJdD5nU|fc_0d9abfea1e1517c2016a565a3f46b88195970dba76b0da8327",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+              "edits": [
+                {
+                  "oldText": "    private static final String SCHEMA_ID = \"magrathea.repository-governance.policy/v1\";\n    private static final String COMPILER_ID = \"magrathea.repository-governance.compiler/v1\";",
+                  "newText": "    private static final String SCHEMA_ID = \"magrathea.repository-governance.policy/v1\";\n    private static final String COMPILER_ID = \"magrathea.repository-governance.compiler/v1\";\n    private static final String NEXT_SCHEMA_ID = \"magrathea.repository-governance.policy/v2\";\n    private static final String NEXT_COMPILER_ID = \"magrathea.repository-governance.compiler/v2\";"
+                },
+                {
+                  "oldText": "    private static final Diagnostic LIFECYCLE_NOT_DECLARED = new Diagnostic(\n            \"GOV-LIFECYCLE-001\", \"No lifecycle transition is declared by the policy.\");",
+                  "newText": "    private static final Diagnostic LIFECYCLE_START_NOT_DECLARED = new Diagnostic(\n            \"GOV-LIFECYCLE-START-001\", \"No lifecycle start is declared by the policy.\");\n    private static final Diagnostic LIFECYCLE_START_OPERATION_NOT_DECLARED = new Diagnostic(\n            \"GOV-LIFECYCLE-START-002\", \"The lifecycle start operation is not declared by the policy.\");\n    private static final Diagnostic LIFECYCLE_START_INSTANCE_INVALID = new Diagnostic(\n            \"GOV-LIFECYCLE-START-003\", \"The lifecycle start instance is not one canonical Git-ref segment.\");\n    private static final Diagnostic LIFECYCLE_START_ORIGIN_NOT_DECLARED = new Diagnostic(\n            \"GOV-LIFECYCLE-START-004\", \"The lifecycle start origin ref is not the exact declared origin.\");\n    private static final Diagnostic LIFECYCLE_START_DESTINATION_MISMATCH = new Diagnostic(\n            \"GOV-LIFECYCLE-START-005\", \"The lifecycle start destination does not match the declared instance mapping.\");\n    private static final Diagnostic LIFECYCLE_START_ORIGIN_STALE = new Diagnostic(\n            \"GOV-LIFECYCLE-START-006\", \"The lifecycle start origin is not at its expected current object ID.\");\n    private static final Diagnostic LIFECYCLE_START_DESTINATION_NOT_EXPECTED_ABSENT = new Diagnostic(\n            \"GOV-LIFECYCLE-START-007\", \"The lifecycle start destination must be expected absent.\");\n    private static final Diagnostic LIFECYCLE_START_DESTINATION_PRESENT = new Diagnostic(\n            \"GOV-LIFECYCLE-START-008\", \"The lifecycle start destination is currently present.\");\n    private static final Diagnostic LIFECYCLE_START_AUTHORIZED = new Diagnostic(\n            \"GOV-LIFECYCLE-START-009\",\n            \"Lifecycle start facts authorize one expected-zero ref creation and ACTIVE snapshot.\");\n    private static final Diagnostic LIFECYCLE_NOT_DECLARED = new Diagnostic(\n            \"GOV-LIFECYCLE-001\", \"No lifecycle transition is declared by the policy.\");"
+                },
+                {
+                  "oldText": "    private static final Comparator<LifecycleTransitionDeclaration> CANONICAL_LIFECYCLE_ORDER = Comparator\n            .comparing((LifecycleTransitionDeclaration declaration) -> declaration.operation().name())",
+                  "newText": "    private static final Comparator<LifecycleStartDeclaration> CANONICAL_LIFECYCLE_START_ORDER = Comparator\n            .comparing((LifecycleStartDeclaration declaration) -> declaration.operation().name())\n            .thenComparing(LifecycleStartDeclaration::exactOriginRef)\n            .thenComparing(LifecycleStartDeclaration::destinationPrefix)\n            .thenComparing(declaration -> declaration.instanceMapping().name());\n    private static final Comparator<LifecycleTransitionDeclaration> CANONICAL_LIFECYCLE_ORDER = Comparator\n            .comparing((LifecycleTransitionDeclaration declaration) -> declaration.operation().name())"
+                },
+                {
+                  "oldText": "    public static CompiledPolicy withLifecycleCompletions(\n            List<Rule> rules, List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations) {\n        return new CompiledPolicy(\n                rules,\n                Optional.empty(),\n                Optional.empty(),\n                List.of(),\n                List.of(),\n                lifecycleCompletionDeclarations);\n    }",
+                  "newText": "    public static CompiledPolicy withLifecycleCompletions(\n            List<Rule> rules, List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations) {\n        return new CompiledPolicy(\n                rules,\n                Optional.empty(),\n                Optional.empty(),\n                List.of(),\n                List.of(),\n                lifecycleCompletionDeclarations);\n    }\n\n    public static CompiledPolicy withLifecycleStarts(\n            List<Rule> rules, List<LifecycleStartDeclaration> lifecycleStartDeclarations) {\n        return new CompiledPolicy(\n                rules,\n                Optional.empty(),\n                Optional.empty(),\n                List.of(),\n                List.of(),\n                List.of(),\n                lifecycleStartDeclarations,\n                true);\n    }"
+                },
+                {
+                  "oldText": "    public CompiledPolicy(\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,\n            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,\n            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,\n            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations) {\n        List<Rule> canonicalRules = Objects.requireNonNull(rules, \"rules\").stream()",
+                  "newText": "    public CompiledPolicy(\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,\n            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,\n            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,\n            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations) {\n        this(\n                rules,\n                bootstrapDeclaration,\n                pullRequestMergeDeclaration,\n                lifecycleTransitionDeclarations,\n                compatibleUpgradeDeclarations,\n                lifecycleCompletionDeclarations,\n                List.of(),\n                false);\n    }\n\n    private CompiledPolicy(\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,\n            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,\n            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,\n            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,\n            List<LifecycleStartDeclaration> lifecycleStartDeclarations,\n            boolean nextSchema) {\n        List<Rule> canonicalRules = Objects.requireNonNull(rules, \"rules\").stream()"
+                },
+                {
+                  "oldText": "        List<LifecycleCompletionDeclaration> canonicalLifecycleCompletions = Objects.requireNonNull(\n                        lifecycleCompletionDeclarations, \"lifecycleCompletionDeclarations\").stream()\n                .map(declaration -> Objects.requireNonNull(declaration, \"lifecycleCompletionDeclaration\"))\n                .sorted(CANONICAL_COMPLETION_ORDER)\n                .distinct()\n                .toList();\n        snapshot = new Snapshot(\n                SCHEMA_ID,\n                COMPILER_ID,\n                new SemanticPolicyHash(normalizedFields(\n                        canonicalRules,\n                        bootstrapDeclaration,\n                        pullRequestMergeDeclaration,\n                        canonicalLifecycleTransitions,\n                        canonicalCompatibleUpgrades,\n                        canonicalLifecycleCompletions)).value(),\n                canonicalRules,\n                bootstrapDeclaration,\n                pullRequestMergeDeclaration,\n                canonicalLifecycleTransitions,\n                canonicalCompatibleUpgrades,\n                canonicalLifecycleCompletions);",
+                  "newText": "        List<LifecycleCompletionDeclaration> canonicalLifecycleCompletions = Objects.requireNonNull(\n                        lifecycleCompletionDeclarations, \"lifecycleCompletionDeclarations\").stream()\n                .map(declaration -> Objects.requireNonNull(declaration, \"lifecycleCompletionDeclaration\"))\n                .sorted(CANONICAL_COMPLETION_ORDER)\n                .distinct()\n                .toList();\n        List<LifecycleStartDeclaration> suppliedLifecycleStarts = Objects.requireNonNull(\n                        lifecycleStartDeclarations, \"lifecycleStartDeclarations\").stream()\n                .map(declaration -> Objects.requireNonNull(declaration, \"lifecycleStartDeclaration\"))\n                .toList();\n        validateLifecycleStartDeclarations(suppliedLifecycleStarts);\n        List<LifecycleStartDeclaration> canonicalLifecycleStarts = suppliedLifecycleStarts.stream()\n                .sorted(CANONICAL_LIFECYCLE_START_ORDER)\n                .toList();\n        String schemaId = nextSchema ? NEXT_SCHEMA_ID : SCHEMA_ID;\n        String compilerId = nextSchema ? NEXT_COMPILER_ID : COMPILER_ID;\n        snapshot = new Snapshot(\n                schemaId,\n                compilerId,\n                new SemanticPolicyHash(normalizedFields(\n                        schemaId,\n                        compilerId,\n                        canonicalRules,\n                        bootstrapDeclaration,\n                        pullRequestMergeDeclaration,\n                        canonicalLifecycleTransitions,\n                        canonicalCompatibleUpgrades,\n                        canonicalLifecycleCompletions,\n                        canonicalLifecycleStarts)).value(),\n                canonicalRules,\n                bootstrapDeclaration,\n                pullRequestMergeDeclaration,\n                canonicalLifecycleTransitions,\n                canonicalCompatibleUpgrades,\n                canonicalLifecycleCompletions,\n                canonicalLifecycleStarts);"
+                },
+                {
+                  "oldText": "    public LifecycleAuthorization authorizeLifecycleTransition(LifecycleFacts facts) {",
+                  "newText": "    public LifecycleStartAuthorization authorizeLifecycleStart(LifecycleStartFacts facts) {\n        Objects.requireNonNull(facts, \"facts\");\n        List<LifecycleStartDeclaration> candidates = snapshot.lifecycleStartDeclarations();\n        if (candidates.isEmpty()) {\n            return deniedLifecycleStart(LIFECYCLE_START_NOT_DECLARED);\n        }\n        candidates = candidates.stream()\n                .filter(declaration -> declaration.operation().equals(facts.operation()))\n                .toList();\n        if (candidates.isEmpty()) {\n            return deniedLifecycleStart(LIFECYCLE_START_OPERATION_NOT_DECLARED);\n        }\n        if (!isCanonicalSingleRefSegment(facts.instance())) {\n            return deniedLifecycleStart(LIFECYCLE_START_INSTANCE_INVALID);\n        }\n\n        LifecycleStartDeclaration declaration = candidates.getFirst();\n        List<Diagnostic> diagnostics = new ArrayList<>();\n        if (!declaration.exactOriginRef().equals(facts.originRef())) {\n            diagnostics.add(LIFECYCLE_START_ORIGIN_NOT_DECLARED);\n        }\n        if (!declaration.destinationRef(facts.instance()).equals(facts.destinationRef())) {\n            diagnostics.add(LIFECYCLE_START_DESTINATION_MISMATCH);\n        }\n        if (!facts.expectedOriginObjectId().equals(facts.currentOriginObjectId())) {\n            diagnostics.add(LIFECYCLE_START_ORIGIN_STALE);\n        }\n        if (!facts.destinationExpectedAbsent()) {\n            diagnostics.add(LIFECYCLE_START_DESTINATION_NOT_EXPECTED_ABSENT);\n        }\n        if (!facts.destinationCurrentlyAbsent()) {\n            diagnostics.add(LIFECYCLE_START_DESTINATION_PRESENT);\n        }\n        if (!diagnostics.isEmpty()) {\n            return new LifecycleStartAuthorization(\n                    Decision.DENY,\n                    diagnostics,\n                    new LifecycleStartEffectPlan(List.of(), Optional.empty()));\n        }\n\n        LifecycleStartRefCreateEffect refCreate = new LifecycleStartRefCreateEffect(\n                facts.destinationRef(),\n                LifecycleStartRefExpectation.EXPECTED_ZERO,\n                facts.expectedOriginObjectId());\n        LifecycleStartSnapshotPlan lifecycleSnapshot = new LifecycleStartSnapshotPlan(\n                facts.operation(),\n                facts.instance(),\n                facts.destinationRef(),\n                LifecycleState.ACTIVE,\n                facts.originRef(),\n                facts.expectedOriginObjectId());\n        return new LifecycleStartAuthorization(\n                Decision.ALLOW,\n                List.of(LIFECYCLE_START_AUTHORIZED),\n                new LifecycleStartEffectPlan(List.of(refCreate), Optional.of(lifecycleSnapshot)));\n    }\n\n    private static LifecycleStartAuthorization deniedLifecycleStart(Diagnostic diagnostic) {\n        return new LifecycleStartAuthorization(\n                Decision.DENY,\n                List.of(diagnostic),\n                new LifecycleStartEffectPlan(List.of(), Optional.empty()));\n    }\n\n    public LifecycleAuthorization authorizeLifecycleTransition(LifecycleFacts facts) {"
+                },
+                {
+                  "oldText": "    private static Map<String, String> normalizedFields(\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,\n            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,\n            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,\n            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations) {\n        Map<String, String> fields = new LinkedHashMap<>();\n        fields.put(\"schema.id\", SCHEMA_ID);\n        fields.put(\"compiler.id\", COMPILER_ID);",
+                  "newText": "    private static Map<String, String> normalizedFields(\n            String schemaId,\n            String compilerId,\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,\n            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,\n            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,\n            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,\n            List<LifecycleStartDeclaration> lifecycleStartDeclarations) {\n        Map<String, String> fields = new LinkedHashMap<>();\n        fields.put(\"schema.id\", schemaId);\n        fields.put(\"compiler.id\", compilerId);"
+                },
+                {
+                  "oldText": "        if (!compatibleUpgradeDeclarations.isEmpty()) {\n            fields.put(\"compatibleUpgrade.count\", Integer.toString(compatibleUpgradeDeclarations.size()));",
+                  "newText": "        if (!lifecycleStartDeclarations.isEmpty()) {\n            fields.put(\"lifecycle.start.count\", Integer.toString(lifecycleStartDeclarations.size()));\n            for (int index = 0; index < lifecycleStartDeclarations.size(); index++) {\n                LifecycleStartDeclaration declaration = lifecycleStartDeclarations.get(index);\n                String prefix = \"lifecycle.start.\" + index + \".\";\n                fields.put(prefix + \"operation\", declaration.operation().name());\n                fields.put(prefix + \"exactOriginRef\", declaration.exactOriginRef());\n                fields.put(prefix + \"destinationPrefix\", declaration.destinationPrefix());\n                fields.put(prefix + \"instanceMapping\", declaration.instanceMapping().name());\n                fields.put(prefix + \"reviewGate\", declaration.reviewGate().name());\n                fields.put(prefix + \"activeInstanceMaximum\", declaration.activeInstanceMaximum().name());\n            }\n        }\n        if (!compatibleUpgradeDeclarations.isEmpty()) {\n            fields.put(\"compatibleUpgrade.count\", Integer.toString(compatibleUpgradeDeclarations.size()));"
+                },
+                {
+                  "oldText": "    public enum LifecycleInstanceMapping { EXACT_SINGLE_SEGMENT_SUFFIX }\n\n    public enum LifecycleOriginAncestry { REQUIRED }",
+                  "newText": "    public enum LifecycleInstanceMapping { EXACT_SINGLE_SEGMENT_SUFFIX }\n\n    public enum LifecycleStartReviewGate { NONE }\n\n    public enum LifecycleStartActiveInstanceMaximum { NONE }\n\n    public enum LifecycleStartRefExpectation { EXPECTED_ZERO }\n\n    public enum LifecycleState { ACTIVE }\n\n    public enum LifecycleOriginAncestry { REQUIRED }"
+                },
+                {
+                  "oldText": "    public record LifecycleSourceClass(String name, String refPrefix) {\n        public LifecycleSourceClass {\n            requireText(name, \"name\");\n            requireText(refPrefix, \"refPrefix\");\n        }\n\n        private boolean includes(String sourceRef) {\n            return sourceRef.startsWith(refPrefix) && sourceRef.length() > refPrefix.length();\n        }\n    }\n\n    public record LifecycleTransitionDeclaration(",
+                  "newText": "    public record LifecycleSourceClass(String name, String refPrefix) {\n        public LifecycleSourceClass {\n            requireText(name, \"name\");\n            requireText(refPrefix, \"refPrefix\");\n        }\n\n        private boolean includes(String sourceRef) {\n            return sourceRef.startsWith(refPrefix) && sourceRef.length() > refPrefix.length();\n        }\n    }\n\n    public record LifecycleStartDeclaration(\n            LifecycleOperation operation,\n            String exactOriginRef,\n            String destinationPrefix,\n            LifecycleInstanceMapping instanceMapping) {\n        public LifecycleStartDeclaration {\n            Objects.requireNonNull(operation, \"operation\");\n            requireExactRef(exactOriginRef, \"exactOriginRef\");\n            requireRefMappingPrefix(destinationPrefix, \"destinationPrefix\", \"refs/heads/\", true);\n            Objects.requireNonNull(instanceMapping, \"instanceMapping\");\n        }\n\n        public LifecycleStartReviewGate reviewGate() {\n            return LifecycleStartReviewGate.NONE;\n        }\n\n        public LifecycleStartActiveInstanceMaximum activeInstanceMaximum() {\n            return LifecycleStartActiveInstanceMaximum.NONE;\n        }\n\n        private String destinationRef(String instance) {\n            return requireExactRef(destinationPrefix + instance, \"destinationRef\");\n        }\n    }\n\n    public record LifecycleStartFacts(\n            LifecycleOperation operation,\n            String instance,\n            String originRef,\n            String expectedOriginObjectId,\n            String currentOriginObjectId,\n            String destinationRef,\n            boolean destinationExpectedAbsent,\n            boolean destinationCurrentlyAbsent) {\n        public LifecycleStartFacts {\n            Objects.requireNonNull(operation, \"operation\");\n            Objects.requireNonNull(instance, \"instance\");\n            requireExactRef(originRef, \"originRef\");\n            requireText(expectedOriginObjectId, \"expectedOriginObjectId\");\n            requireText(currentOriginObjectId, \"currentOriginObjectId\");\n            requireExactRef(destinationRef, \"destinationRef\");\n        }\n    }\n\n    public record LifecycleTransitionDeclaration("
+                },
+                {
+                  "oldText": "    public record Snapshot(\n            String schemaId,\n            String compilerId,\n            String semanticHash,\n            List<Rule> canonicalRules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,\n            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,\n            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,\n            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations) {\n        public Snapshot {\n            requireText(schemaId, \"schemaId\");\n            requireText(compilerId, \"compilerId\");\n            requireText(semanticHash, \"semanticHash\");\n            canonicalRules = List.copyOf(canonicalRules);\n            bootstrapDeclaration = Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\");\n            pullRequestMergeDeclaration = Objects.requireNonNull(\n                    pullRequestMergeDeclaration, \"pullRequestMergeDeclaration\");\n            lifecycleTransitionDeclarations = List.copyOf(Objects.requireNonNull(\n                    lifecycleTransitionDeclarations, \"lifecycleTransitionDeclarations\"));\n            compatibleUpgradeDeclarations = List.copyOf(Objects.requireNonNull(\n                    compatibleUpgradeDeclarations, \"compatibleUpgradeDeclarations\"));\n            lifecycleCompletionDeclarations = List.copyOf(Objects.requireNonNull(\n                    lifecycleCompletionDeclarations, \"lifecycleCompletionDeclarations\"));\n        }",
+                  "newText": "    public record Snapshot(\n            String schemaId,\n            String compilerId,\n            String semanticHash,\n            List<Rule> canonicalRules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,\n            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,\n            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,\n            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,\n            List<LifecycleStartDeclaration> lifecycleStartDeclarations) {\n        public Snapshot {\n            requireText(schemaId, \"schemaId\");\n            requireText(compilerId, \"compilerId\");\n            requireText(semanticHash, \"semanticHash\");\n            canonicalRules = List.copyOf(canonicalRules);\n            bootstrapDeclaration = Objects.requireNonNull(bootstrapDeclaration, \"bootstrapDeclaration\");\n            pullRequestMergeDeclaration = Objects.requireNonNull(\n                    pullRequestMergeDeclaration, \"pullRequestMergeDeclaration\");\n            lifecycleTransitionDeclarations = List.copyOf(Objects.requireNonNull(\n                    lifecycleTransitionDeclarations, \"lifecycleTransitionDeclarations\"));\n            compatibleUpgradeDeclarations = List.copyOf(Objects.requireNonNull(\n                    compatibleUpgradeDeclarations, \"compatibleUpgradeDeclarations\"));\n            lifecycleCompletionDeclarations = List.copyOf(Objects.requireNonNull(\n                    lifecycleCompletionDeclarations, \"lifecycleCompletionDeclarations\"));\n            lifecycleStartDeclarations = List.copyOf(Objects.requireNonNull(\n                    lifecycleStartDeclarations, \"lifecycleStartDeclarations\"));\n        }"
+                },
+                {
+                  "oldText": "                    lifecycleTransitionDeclarations,\n                    compatibleUpgradeDeclarations,\n                    List.of());\n        }\n\n        public Snapshot(\n                String schemaId,",
+                  "newText": "                    lifecycleTransitionDeclarations,\n                    compatibleUpgradeDeclarations,\n                    List.of(),\n                    List.of());\n        }\n\n        public Snapshot(\n                String schemaId,"
+                },
+                {
+                  "oldText": "                    lifecycleTransitionDeclarations,\n                    List.of(),\n                    List.of());\n        }\n\n        public Snapshot(\n                String schemaId,",
+                  "newText": "                    lifecycleTransitionDeclarations,\n                    List.of(),\n                    List.of(),\n                    List.of());\n        }\n\n        public Snapshot(\n                String schemaId,"
+                },
+                {
+                  "oldText": "                    pullRequestMergeDeclaration,\n                    List.of(),\n                    List.of(),\n                    List.of());\n        }\n    }",
+                  "newText": "                    pullRequestMergeDeclaration,\n                    List.of(),\n                    List.of(),\n                    List.of(),\n                    List.of());\n        }\n    }"
+                },
+                {
+                  "oldText": "    public record LifecycleAuthorization(\n            Decision decision, List<Diagnostic> diagnostics, LifecycleEffectPlan effectPlan) {",
+                  "newText": "    public record LifecycleStartRefCreateEffect(\n            String destinationRef,\n            LifecycleStartRefExpectation expectedDestination,\n            String resultingObjectId) {\n        public LifecycleStartRefCreateEffect {\n            requireExactRef(destinationRef, \"destinationRef\");\n            Objects.requireNonNull(expectedDestination, \"expectedDestination\");\n            requireText(resultingObjectId, \"resultingObjectId\");\n        }\n    }\n\n    public record LifecycleStartSnapshotPlan(\n            LifecycleOperation operation,\n            String instance,\n            String lifecycleRef,\n            LifecycleState state,\n            String exactOriginRef,\n            String exactOriginObjectId) {\n        public LifecycleStartSnapshotPlan {\n            Objects.requireNonNull(operation, \"operation\");\n            requireSingleRefSegment(instance, \"instance\");\n            requireExactRef(lifecycleRef, \"lifecycleRef\");\n            Objects.requireNonNull(state, \"state\");\n            requireExactRef(exactOriginRef, \"exactOriginRef\");\n            requireText(exactOriginObjectId, \"exactOriginObjectId\");\n        }\n    }\n\n    public record LifecycleStartEffectPlan(\n            List<LifecycleStartRefCreateEffect> refCreates,\n            Optional<LifecycleStartSnapshotPlan> lifecycleSnapshot) {\n        public LifecycleStartEffectPlan {\n            refCreates = List.copyOf(Objects.requireNonNull(refCreates, \"refCreates\"));\n            refCreates.forEach(refCreate -> Objects.requireNonNull(refCreate, \"refCreate\"));\n            lifecycleSnapshot = Objects.requireNonNull(lifecycleSnapshot, \"lifecycleSnapshot\");\n            if (refCreates.size() > 1) {\n                throw new IllegalArgumentException(\"refCreates must contain at most one ref creation\");\n            }\n            if (refCreates.isEmpty() != lifecycleSnapshot.isEmpty()) {\n                throw new IllegalArgumentException(\n                        \"lifecycleSnapshot must be present exactly when a ref creation is present\");\n            }\n            lifecycleSnapshot.ifPresent(snapshotPlan -> {\n                LifecycleStartRefCreateEffect refCreate = refCreates.getFirst();\n                if (!refCreate.destinationRef().equals(snapshotPlan.lifecycleRef())\n                        || !refCreate.resultingObjectId().equals(snapshotPlan.exactOriginObjectId())) {\n                    throw new IllegalArgumentException(\n                            \"ref creation and lifecycle snapshot must identify the same ref and origin object\");\n                }\n            });\n        }\n    }\n\n    public record LifecycleStartAuthorization(\n            Decision decision,\n            List<Diagnostic> diagnostics,\n            LifecycleStartEffectPlan effectPlan) {\n        public LifecycleStartAuthorization {\n            Objects.requireNonNull(decision, \"decision\");\n            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, \"diagnostics\"));\n            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, \"diagnostic\"));\n            Objects.requireNonNull(effectPlan, \"effectPlan\");\n            if ((decision == Decision.ALLOW) != !effectPlan.refCreates().isEmpty()) {\n                throw new IllegalArgumentException(\"decision must agree with lifecycle start effect plan\");\n            }\n        }\n    }\n\n    public record LifecycleAuthorization(\n            Decision decision, List<Diagnostic> diagnostics, LifecycleEffectPlan effectPlan) {"
+                },
+                {
+                  "oldText": "    private static String requireRefMappingPrefix(\n            String value, String name, String namespace, boolean trailingSlashRequired) {",
+                  "newText": "    private static void validateLifecycleStartDeclarations(List<LifecycleStartDeclaration> declarations) {\n        for (int leftIndex = 0; leftIndex < declarations.size(); leftIndex++) {\n            LifecycleStartDeclaration left = declarations.get(leftIndex);\n            for (int rightIndex = leftIndex + 1; rightIndex < declarations.size(); rightIndex++) {\n                LifecycleStartDeclaration right = declarations.get(rightIndex);\n                if (left.operation().equals(right.operation())) {\n                    throw new IllegalArgumentException(\"lifecycle start operations must be unique\");\n                }\n                if (left.destinationPrefix().startsWith(right.destinationPrefix())\n                        || right.destinationPrefix().startsWith(left.destinationPrefix())) {\n                    throw new IllegalArgumentException(\"lifecycle start destination prefixes must not overlap\");\n                }\n            }\n        }\n    }\n\n    private static String requireRefMappingPrefix(\n            String value, String name, String namespace, boolean trailingSlashRequired) {"
+                },
+                {
+                  "oldText": "    private static String requireExactRef(String value, String name) {\n        requireText(value, name);\n        if (!value.startsWith(\"refs/\")\n                || value.endsWith(\"/\")\n                || value.contains(\"//\")\n                || value.contains(\"..\")\n                || value.contains(\"@{\")\n                || value.indexOf('\\\\') >= 0\n                || value.chars().anyMatch(character -> Character.isWhitespace(character)\n                        || Character.isISOControl(character))) {\n            throw new IllegalArgumentException(name + \" must be a valid exact ref\");\n        }\n        return value;\n    }\n\n    private static String requireSingleRefSegment(String value, String name) {\n        requireText(value, name);\n        if (value.length() > 128\n                || value.equals(\".\")\n                || value.equals(\"..\")\n                || value.indexOf('/') >= 0\n                || value.indexOf('\\\\') >= 0\n                || value.contains(\"..\")\n                || value.contains(\"@{\")\n                || value.chars().anyMatch(character -> Character.isWhitespace(character)\n                        || Character.isISOControl(character))) {\n            throw new IllegalArgumentException(name + \" must be one bounded ref segment\");\n        }\n        return value;\n    }",
+                  "newText": "    private static String requireExactRef(String value, String name) {\n        requireText(value, name);\n        boolean invalidComponent = false;\n        for (String component : value.split(\"/\", -1)) {\n            if (!isValidRefComponent(component)) {\n                invalidComponent = true;\n                break;\n            }\n        }\n        if (!value.startsWith(\"refs/\")\n                || value.endsWith(\"/\")\n                || value.contains(\"//\")\n                || value.contains(\"..\")\n                || value.contains(\"@{\")\n                || invalidComponent) {\n            throw new IllegalArgumentException(name + \" must be a valid exact ref\");\n        }\n        return value;\n    }\n\n    private static String requireSingleRefSegment(String value, String name) {\n        if (!isCanonicalSingleRefSegment(value)) {\n            throw new IllegalArgumentException(name + \" must be one bounded ref segment\");\n        }\n        return value;\n    }\n\n    private static boolean isCanonicalSingleRefSegment(String value) {\n        return value != null && value.length() <= 128 && isValidRefComponent(value);\n    }\n\n    private static boolean isValidRefComponent(String value) {\n        return value != null\n                && !value.isEmpty()\n                && !value.startsWith(\".\")\n                && !value.endsWith(\".\")\n                && !value.endsWith(\".lock\")\n                && !value.contains(\"..\")\n                && !value.contains(\"@{\")\n                && value.indexOf('/') < 0\n                && value.chars().noneMatch(character -> Character.isWhitespace(character)\n                        || Character.isISOControl(character)\n                        || character == 0x7f\n                        || \"~^:?*[\\\\\".indexOf(character) >= 0);\n    }"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_cRnkXumZIJ9WeefDNTJdD5nU|fc_0d9abfea1e1517c2016a565a3f46b88195970dba76b0da8327",
+      "name": "edit",
+      "content": "Successfully replaced 18 block(s) in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll run the focused example as the first GREEN candidate.",
+      "tool_calls": [
+        {
+          "id": "call_KORHjskJWPJuVj3oG1ONN8ow|fc_0d9abfea1e1517c2016a565ab70b0881959cb81cfc8ecd7cfb",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_KORHjskJWPJuVj3oG1ONN8ow|fc_0d9abfea1e1517c2016a565ab70b0881959cb81cfc8ecd7cfb",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompilation failed:\n  src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java:1952:59: error: local variables referenced from a lambda expression must be final or effectively final\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "The candidate exposed a compact-record lambda capture defect after normalization. I’ll replace that private validation lambda with the equivalent direct check without changing the domain contract.",
+      "tool_calls": [
+        {
+          "id": "call_kEmRYje0MOkxZnebTxoIlKi7|fc_0d9abfea1e1517c2016a565ac245388195a84cec488dd454d8",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+              "edits": [
+                {
+                  "oldText": "            lifecycleSnapshot.ifPresent(snapshotPlan -> {\n                LifecycleStartRefCreateEffect refCreate = refCreates.getFirst();\n                if (!refCreate.destinationRef().equals(snapshotPlan.lifecycleRef())\n                        || !refCreate.resultingObjectId().equals(snapshotPlan.exactOriginObjectId())) {\n                    throw new IllegalArgumentException(\n                            \"ref creation and lifecycle snapshot must identify the same ref and origin object\");\n                }\n            });",
+                  "newText": "            if (lifecycleSnapshot.isPresent()) {\n                LifecycleStartSnapshotPlan snapshotPlan = lifecycleSnapshot.orElseThrow();\n                LifecycleStartRefCreateEffect refCreate = refCreates.getFirst();\n                if (!refCreate.destinationRef().equals(snapshotPlan.lifecycleRef())\n                        || !refCreate.resultingObjectId().equals(snapshotPlan.exactOriginObjectId())) {\n                    throw new IllegalArgumentException(\n                            \"ref creation and lifecycle snapshot must identify the same ref and origin object\");\n                }\n            }"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_kEmRYje0MOkxZnebTxoIlKi7|fc_0d9abfea1e1517c2016a565ac245388195a84cec488dd454d8",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll rerun the focused lifecycle-start example after the correction.",
+      "tool_calls": [
+        {
+          "id": "call_0YgWeRjUMaE5T7LABLNVJMLJ|fc_0d9abfea1e1517c2016a565ad8167481958e11b57b967956c4",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0YgWeRjUMaE5T7LABLNVJMLJ|fc_0d9abfea1e1517c2016a565ad8167481958e11b57b967956c4",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompiled 12 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan (it canonicalizes and authorizes only one exact declared lifecycle start plan)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll verify every CompiledPolicy example.",
+      "tool_calls": [
+        {
+          "id": "call_eIhHCOd7DAFC7TM4PhGFp6Q9|fc_0d9abfea1e1517c2016a565adecf6481958476b15957e20faa",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_eIhHCOd7DAFC7TM4PhGFp6Q9|fc_0d9abfea1e1517c2016a565adecf6481958476b15957e20faa",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompilation up to date (12 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed (it compiles and evaluates bounded rules deterministically and fails closed)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics (it canonicalizes and checks the declared bootstrap snapshot as policy semantics)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration (it canonicalizes and authorizes only complete pull request merge facts that satisfy the declaration)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids (it canonicalizes and authorizes a declared lifecycle transition with exact effect ids)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_one_exact_compound_lifecycle_completion_plan (it canonicalizes and authorizes one exact compound lifecycle completion plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_a_declared_hotfix_reintegration_target_and_authorizes_only_the_exact_atomic_plan (it resolves a declared hotfix reintegration target and authorizes only the exact atomic plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one (it authorizes only an exact bound direct compatible upgrade and pins revision n plus one)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan (it canonicalizes and authorizes only one exact declared lifecycle start plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_composes_all_policy_declarations_in_one_semantic_snapshot (it composes all policy declarations in one semantic snapshot)\nExamples: 9 total, 9 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll verify the complete governance-domain JavaSpec suite under Java 21.",
+      "tool_calls": [
+        {
+          "id": "call_uYPs2xx0MzwhrkC2ZikQVJHt|fc_0d9abfea1e1517c2016a565ae3ed2c81958046c8c03b5c24d5",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_uYPs2xx0MzwhrkC2ZikQVJHt|fc_0d9abfea1e1517c2016a565ae3ed2c81958046c8c03b5c24d5",
+      "name": "bash",
+      "content": "Found 6 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nspec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec describes works.magrathea.git.repository.governance.domain.GovernanceLimitSet; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java\nspec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec describes works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/NextSchemaCapabilityCompleteness.java\nspec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec describes record works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuity.java\nspec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec describes record works.magrathea.git.repository.governance.domain.ProfileSelection; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java\nspec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec describes works.magrathea.git.repository.governance.domain.SemanticPolicyHash; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java\nCompilation up to date (12 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed (it compiles and evaluates bounded rules deterministically and fails closed)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics (it canonicalizes and checks the declared bootstrap snapshot as policy semantics)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration (it canonicalizes and authorizes only complete pull request merge facts that satisfy the declaration)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids (it canonicalizes and authorizes a declared lifecycle transition with exact effect ids)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_one_exact_compound_lifecycle_completion_plan (it canonicalizes and authorizes one exact compound lifecycle completion plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_a_declared_hotfix_reintegration_target_and_authorizes_only_the_exact_atomic_plan (it resolves a declared hotfix reintegration target and authorizes only the exact atomic plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one (it authorizes only an exact bound direct compatible upgrade and pins revision n plus one)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan (it canonicalizes and authorizes only one exact declared lifecycle start plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_composes_all_policy_declarations_in_one_semantic_snapshot (it composes all policy declarations in one semantic snapshot)\n  PASSED spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec#it_classifies_complete_resource_observations_under_immutable_gov_limits_v1 (it classifies complete resource observations under immutable gov limits v1)\n  PASSED spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec#it_validates_next_schema_capability_completeness_in_canonical_bounded_order (it validates next schema capability completeness in canonical bounded order)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec#it_authorizes_only_a_selection_from_the_repository_lifetime_family_in_r1 (it authorizes only a selection from the repository lifetime family in r1)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec#it_exposes_the_exact_profile_selection_supplied_at_repository_creation (it exposes the exact profile selection supplied at repository creation)\n  PASSED spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec#it_computes_the_same_canonical_hash_regardless_of_field_iteration_order (it computes the same canonical hash regardless of field iteration order)\nExamples: 14 total, 14 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Repository-wide diagnostics had unrelated infrastructure classpath findings; I’ll isolate diagnostics to the owned pure-domain module.",
+      "tool_calls": [
+        {
+          "id": "call_LfS4z5rotRoy6YvyXbP5IsXD|fc_0d9abfea1e1517c2016a565b08abb48195a4bdd1ab5324b0f7",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "refactorkit diagnostics repository-governance-domain",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_LfS4z5rotRoy6YvyXbP5IsXD|fc_0d9abfea1e1517c2016a565b08abb48195a4bdd1ab5324b0f7",
+      "name": "bash",
+      "content": "No diagnostics.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll verify the affected governance reactor without changing product files.",
+      "tool_calls": [
+        {
+          "id": "call_PXayMJ5lGZMeM8pSWCRQr3rF|fc_0d9abfea1e1517c2016a565b0fc1548195a33e954121fa3090",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -q -pl repository-governance-reactive-infrastructure -am verify -Dstyle.color=never",
+              "timeout": 300
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_PXayMJ5lGZMeM8pSWCRQr3rF|fc_0d9abfea1e1517c2016a565b0fc1548195a33e954121fa3090",
+      "name": "bash",
+      "content": "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:<maven-wrapper>/apache-maven-3.9.11/a2d47e15/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll run the final whitespace/error diff check.",
+      "tool_calls": [
+        {
+          "id": "call_mJ12CWsKvBVxhuO3EUxyWo6j|fc_0d9abfea1e1517c2016a565b3a02b08195b899a3616fd8234b",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --check",
+              "timeout": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_mJ12CWsKvBVxhuO3EUxyWo6j|fc_0d9abfea1e1517c2016a565b3a02b08195b899a3616fd8234b",
+      "name": "bash",
+      "content": "(no output)",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll capture final source hashes for the two authorized paths.",
+      "tool_calls": [
+        {
+          "id": "call_aamxEKou5AL3idKKtXtnmjYl|fc_0d9abfea1e1517c2016a565b3dbc148195859fd3ef8fe9375c",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_aamxEKou5AL3idKKtXtnmjYl|fc_0d9abfea1e1517c2016a565b3dbc148195859fd3ef8fe9375c",
+      "name": "bash",
+      "content": "44251b03b673dbcc90bc6934f428fa22e64a7a711359988a13b6b4e68449226b  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n03f8f02c263a5cf385c7db63e884ac5ab017e43cabac331ec0510af17032c4f7  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll capture the sealed Git commit and tree without staging or committing dirty work.",
+      "tool_calls": [
+        {
+          "id": "call_4vmgsZeffmUCE0xNFjHmTLlQ|fc_0d9abfea1e1517c2016a565b47a7ac8195901ad0545acf99b7",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git rev-parse HEAD HEAD^{tree}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_4vmgsZeffmUCE0xNFjHmTLlQ|fc_0d9abfea1e1517c2016a565b47a7ac8195901ad0545acf99b7",
+      "name": "bash",
+      "content": "e69c550346994c53553bc5ebba87b1fb92356130\n43b9da067d209f5c7883fc63b687c0a5ba530b69\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll bind the accumulated allowed-path worktree diff supplied to the workflow.",
+      "tool_calls": [
+        {
+          "id": "call_FIV96urxDkoeFa2jNcqFiBS2|fc_0d9abfea1e1517c2016a565b51fd748195b4862c0483098149",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff -- repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java > <temp>/req-gov-028-final-allowed.diff && sha256sum <temp>/req-gov-028-final-allowed.diff && wc -l <temp>/req-gov-028-final-allowed.diff",
+              "timeout": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_FIV96urxDkoeFa2jNcqFiBS2|fc_0d9abfea1e1517c2016a565b51fd748195b4862c0483098149",
+      "name": "bash",
+      "content": "3ec041182799e4fe83f02468032cfb921eae9fa650ad1efc7135ac792ec3a27e  <temp>/req-gov-028-final-allowed.diff\n2325 <temp>/req-gov-028-final-allowed.diff\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll produce and hash the final focused JavaSpec report in the module target directory.",
+      "tool_calls": [
+        {
+          "id": "call_sOIAXTtAxwEQikmVD13UZPv1|fc_0d9abfea1e1517c2016a565b67e17c8195838865cc56c45682",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan --report target/req-gov-028-javaspec-report.json && test -f target/req-gov-028-javaspec-report.json && sha256sum target/req-gov-028-javaspec-report.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_sOIAXTtAxwEQikmVD13UZPv1|fc_0d9abfea1e1517c2016a565b67e17c8195838865cc56c45682",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompilation up to date (12 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan (it canonicalizes and authorizes only one exact declared lifecycle start plan)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n71d5b2723f18a93b9bec382fcc57cf46a5233398f16d4cb40caef353c125743f  target/req-gov-028-javaspec-report.json\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Implemented and validated the pure-domain lifecycle-start slice. The meaningful missing-member RED preceded production edits; focused JavaSpec passed 1/1, CompiledPolicy passed 9/9, the domain passed 14/14, owned-module diagnostics were clean, the affected governance reactor exited successfully, and the final focused report was hashed. Only the existing CompiledPolicy production and specification paths were edited; integration concerns remain outside this slice."
+    }
+  ]
+}

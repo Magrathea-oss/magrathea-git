@@ -11,8 +11,20 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Bootstrap
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstanceMapping;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationId;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationSelector;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
@@ -58,6 +70,27 @@ public final class CompiledPolicyPersistenceFields {
                         merge.requiredChecks().get(index));
             }
         });
+        List<LifecycleStartDeclaration> starts =
+                compiledPolicy.snapshot().lifecycleStartDeclarations();
+        for (int index = 0; index < starts.size(); index++) {
+            String prefix = "lifecycleStarts.%04d.".formatted(index);
+            LifecycleStartDeclaration start = starts.get(index);
+            fields.put(prefix + "operation", start.operation().name());
+            fields.put(prefix + "exactOriginRef", start.exactOriginRef());
+            fields.put(prefix + "destinationPrefix", start.destinationPrefix());
+            fields.put(prefix + "instanceMapping", start.instanceMapping().name());
+        }
+        List<LifecycleAbandonDeclaration> abandons =
+                compiledPolicy.snapshot().lifecycleAbandonDeclarations();
+        for (int index = 0; index < abandons.size(); index++) {
+            String prefix = "lifecycleAbandons.%04d.".formatted(index);
+            LifecycleAbandonDeclaration abandon = abandons.get(index);
+            fields.put(prefix + "operation", abandon.operation().name());
+            fields.put(prefix + "lifecycleClass.name", abandon.lifecycleClass().name());
+            fields.put(prefix + "lifecycleClass.refPrefix", abandon.lifecycleClass().refPrefix());
+            fields.put(prefix + "instanceMapping", abandon.instanceMapping().name());
+            fields.put(prefix + "sourceDisposition", abandon.sourceDisposition().name());
+        }
         List<LifecycleTransitionDeclaration> transitions =
                 compiledPolicy.snapshot().lifecycleTransitionDeclarations();
         for (int index = 0; index < transitions.size(); index++) {
@@ -77,6 +110,48 @@ public final class CompiledPolicyPersistenceFields {
             }
             fields.put(prefix + "sourceDisposition",
                     transition.sourceDisposition().name().toLowerCase(java.util.Locale.ROOT));
+        }
+        List<LifecycleCompletionDeclaration> completions =
+                compiledPolicy.snapshot().lifecycleCompletionDeclarations();
+        for (int index = 0; index < completions.size(); index++) {
+            String prefix = "lifecycleCompletions.%04d.".formatted(index);
+            LifecycleCompletionDeclaration completion = completions.get(index);
+            fields.put(prefix + "operation", completion.operation().name());
+            fields.put(prefix + "sourceClass.name", completion.sourceClass().name());
+            fields.put(prefix + "sourceClass.refPrefix", completion.sourceClass().refPrefix());
+            fields.put(prefix + "instanceMapping", completion.instanceMapping().name());
+            fields.put(prefix + "permittedOriginRef", completion.permittedOriginRef());
+            fields.put(prefix + "originAncestry", completion.originAncestry().name());
+            fields.put(prefix + "minimumApprovals", Integer.toString(completion.minimumApprovals()));
+            for (int checkIndex = 0; checkIndex < completion.requiredChecks().size(); checkIndex++) {
+                fields.put(prefix + "requiredChecks.%04d".formatted(checkIndex),
+                        completion.requiredChecks().get(checkIndex));
+            }
+            for (int integrationIndex = 0;
+                    integrationIndex < completion.integrations().size(); integrationIndex++) {
+                String integrationPrefix = prefix + "integrations.%04d.".formatted(integrationIndex);
+                LifecycleIntegrationDeclaration integration =
+                        completion.integrations().get(integrationIndex);
+                fields.put(integrationPrefix + "id", integration.id().value());
+                fields.put(integrationPrefix + "targetRef", integration.exactTargetRef());
+                fields.put(integrationPrefix + "mergeStrategy", integration.mergeStrategy().name());
+            }
+            completion.reintegration().ifPresent(reintegration -> {
+                fields.put(prefix + "reintegration.integration", reintegration.integration().value());
+                fields.put(prefix + "reintegration.selector", reintegration.selector().name());
+                fields.put(prefix + "reintegration.fallbackTargetRef", reintegration.fallbackTargetRef());
+                fields.put(prefix + "reintegration.activeSourceClass.name",
+                        reintegration.activeSourceClass().name());
+                fields.put(prefix + "reintegration.activeSourceClass.refPrefix",
+                        reintegration.activeSourceClass().refPrefix());
+            });
+            fields.put(prefix + "tag.exactPrefix", completion.tag().exactPrefix());
+            fields.put(prefix + "tag.instanceMapping", completion.tag().instanceMapping().name());
+            fields.put(prefix + "tag.form", completion.tag().form().name());
+            fields.put(prefix + "tag.signing", completion.tag().signing().name());
+            fields.put(prefix + "tag.targetIntegration", completion.tag().targetIntegration().value());
+            fields.put(prefix + "sourceDisposition", completion.sourceDisposition().name());
+            fields.put(prefix + "atomicity", completion.atomicity().name());
         }
         List<CompatibleUpgradeDeclaration> upgrades =
                 compiledPolicy.snapshot().compatibleUpgradeDeclarations();
@@ -125,10 +200,86 @@ public final class CompiledPolicyPersistenceFields {
         }
         BootstrapDeclaration bootstrap = decodeBootstrap(fields);
         PullRequestMergeDeclaration merge = decodePullRequestMerge(fields);
+        List<LifecycleStartDeclaration> starts = decodeLifecycleStarts(fields);
+        List<LifecycleAbandonDeclaration> abandons = decodeLifecycleAbandons(fields);
         List<LifecycleTransitionDeclaration> transitions = decodeLifecycleTransitions(fields);
         List<CompatibleUpgradeDeclaration> upgrades = decodeCompatibleUpgrades(fields);
+        List<LifecycleCompletionDeclaration> completions = decodeLifecycleCompletions(fields);
+        String apiVersion = fields.get("schema.apiVersion");
+        if (!starts.isEmpty() || !abandons.isEmpty()) {
+            if (!"magrathea.repository-governance.policy/v2".equals(apiVersion)
+                    || bootstrap != null || merge != null || !transitions.isEmpty()
+                    || !upgrades.isEmpty() || !completions.isEmpty() || starts.isEmpty()) {
+                throw new IllegalStateException("Unsupported mixed persisted schema-v2 policy semantics");
+            }
+            return CompiledPolicy.withLifecycleDeclarations(rules, starts, abandons);
+        }
+        if ("magrathea.repository-governance.policy/v2".equals(apiVersion)) {
+            throw new IllegalStateException("Persisted schema-v2 policy lacks supported semantics");
+        }
         return new CompiledPolicy(
-                rules, Optional.ofNullable(bootstrap), Optional.ofNullable(merge), transitions, upgrades);
+                rules, Optional.ofNullable(bootstrap), Optional.ofNullable(merge), transitions, upgrades,
+                completions);
+    }
+
+    private static List<LifecycleStartDeclaration> decodeLifecycleStarts(
+            Map<String, String> fields) {
+        List<LifecycleStartDeclaration> starts = new ArrayList<>();
+        for (int index = 0; ; index++) {
+            String prefix = "lifecycleStarts.%04d.".formatted(index);
+            String operation = fields.get(prefix + "operation");
+            if (operation == null) {
+                break;
+            }
+            String origin = fields.get(prefix + "exactOriginRef");
+            String destination = fields.get(prefix + "destinationPrefix");
+            String mapping = fields.get(prefix + "instanceMapping");
+            if (origin == null || destination == null || mapping == null) {
+                throw new IllegalStateException("Incomplete persisted lifecycle start declaration");
+            }
+            try {
+                starts.add(new LifecycleStartDeclaration(
+                        new LifecycleOperation(operation),
+                        origin,
+                        destination,
+                        LifecycleInstanceMapping.valueOf(mapping)));
+            } catch (IllegalArgumentException invalid) {
+                throw new IllegalStateException(
+                        "Unsupported persisted lifecycle start declaration", invalid);
+            }
+        }
+        return List.copyOf(starts);
+    }
+
+    private static List<LifecycleAbandonDeclaration> decodeLifecycleAbandons(
+            Map<String, String> fields) {
+        List<LifecycleAbandonDeclaration> abandons = new ArrayList<>();
+        for (int index = 0; ; index++) {
+            String prefix = "lifecycleAbandons.%04d.".formatted(index);
+            String operation = fields.get(prefix + "operation");
+            if (operation == null) {
+                break;
+            }
+            String className = fields.get(prefix + "lifecycleClass.name");
+            String classPrefix = fields.get(prefix + "lifecycleClass.refPrefix");
+            String mapping = fields.get(prefix + "instanceMapping");
+            String disposition = fields.get(prefix + "sourceDisposition");
+            if (className == null || classPrefix == null || mapping == null || disposition == null) {
+                throw new IllegalStateException(
+                        "Incomplete persisted lifecycle abandonment declaration");
+            }
+            try {
+                abandons.add(new LifecycleAbandonDeclaration(
+                        new LifecycleOperation(operation),
+                        new LifecycleSourceClass(className, classPrefix),
+                        LifecycleInstanceMapping.valueOf(mapping),
+                        SourceDisposition.valueOf(disposition)));
+            } catch (IllegalArgumentException invalid) {
+                throw new IllegalStateException(
+                        "Unsupported persisted lifecycle abandonment declaration", invalid);
+            }
+        }
+        return List.copyOf(abandons);
     }
 
     private static BootstrapDeclaration decodeBootstrap(Map<String, String> fields) {
@@ -210,6 +361,96 @@ public final class CompiledPolicyPersistenceFields {
             }
         }
         return List.copyOf(transitions);
+    }
+
+    private static List<LifecycleCompletionDeclaration> decodeLifecycleCompletions(
+            Map<String, String> fields) {
+        List<LifecycleCompletionDeclaration> completions = new ArrayList<>();
+        for (int index = 0; ; index++) {
+            String prefix = "lifecycleCompletions.%04d.".formatted(index);
+            String operation = fields.get(prefix + "operation");
+            if (operation == null) break;
+            String sourceClassName = fields.get(prefix + "sourceClass.name");
+            String sourceClassRefPrefix = fields.get(prefix + "sourceClass.refPrefix");
+            String instanceMapping = fields.get(prefix + "instanceMapping");
+            String permittedOriginRef = fields.get(prefix + "permittedOriginRef");
+            String originAncestry = fields.get(prefix + "originAncestry");
+            String minimumApprovals = fields.get(prefix + "minimumApprovals");
+            String tagPrefix = fields.get(prefix + "tag.exactPrefix");
+            String tagInstanceMapping = fields.get(prefix + "tag.instanceMapping");
+            String tagForm = fields.get(prefix + "tag.form");
+            String tagSigning = fields.get(prefix + "tag.signing");
+            String tagTargetIntegration = fields.get(prefix + "tag.targetIntegration");
+            String sourceDisposition = fields.get(prefix + "sourceDisposition");
+            String atomicity = fields.get(prefix + "atomicity");
+            if (sourceClassName == null || sourceClassRefPrefix == null || instanceMapping == null
+                    || permittedOriginRef == null || originAncestry == null || minimumApprovals == null
+                    || tagPrefix == null || tagInstanceMapping == null || tagForm == null
+                    || tagSigning == null || tagTargetIntegration == null
+                    || sourceDisposition == null || atomicity == null) {
+                throw new IllegalStateException("Incomplete persisted lifecycle completion declaration");
+            }
+            List<LifecycleIntegrationDeclaration> integrations = new ArrayList<>();
+            for (int integrationIndex = 0; ; integrationIndex++) {
+                String integrationPrefix = prefix + "integrations.%04d.".formatted(integrationIndex);
+                String id = fields.get(integrationPrefix + "id");
+                if (id == null) break;
+                String targetRef = fields.get(integrationPrefix + "targetRef");
+                String strategy = fields.get(integrationPrefix + "mergeStrategy");
+                if (targetRef == null || strategy == null) {
+                    throw new IllegalStateException("Incomplete persisted lifecycle integration declaration");
+                }
+                integrations.add(new LifecycleIntegrationDeclaration(
+                        new LifecycleIntegrationId(id), targetRef,
+                        MergeStrategy.valueOf(strategy.toUpperCase(java.util.Locale.ROOT))));
+            }
+            try {
+                LifecycleInstanceMapping mapping = LifecycleInstanceMapping.valueOf(
+                        instanceMapping.toUpperCase(java.util.Locale.ROOT));
+                String reintegrationIntegration = fields.get(prefix + "reintegration.integration");
+                String reintegrationSelector = fields.get(prefix + "reintegration.selector");
+                String reintegrationFallback = fields.get(prefix + "reintegration.fallbackTargetRef");
+                String activeClassName = fields.get(prefix + "reintegration.activeSourceClass.name");
+                String activeClassPrefix = fields.get(prefix + "reintegration.activeSourceClass.refPrefix");
+                boolean anyReintegration = reintegrationIntegration != null || reintegrationSelector != null
+                        || reintegrationFallback != null || activeClassName != null || activeClassPrefix != null;
+                boolean completeReintegration = reintegrationIntegration != null && reintegrationSelector != null
+                        && reintegrationFallback != null && activeClassName != null && activeClassPrefix != null;
+                if (anyReintegration && !completeReintegration) {
+                    throw new IllegalStateException(
+                            "Incomplete persisted lifecycle reintegration declaration");
+                }
+                Optional<LifecycleReintegrationDeclaration> reintegration = completeReintegration
+                        ? Optional.of(new LifecycleReintegrationDeclaration(
+                                new LifecycleIntegrationId(reintegrationIntegration),
+                                LifecycleReintegrationSelector.valueOf(
+                                        reintegrationSelector.toUpperCase(java.util.Locale.ROOT)),
+                                reintegrationFallback,
+                                new LifecycleSourceClass(activeClassName, activeClassPrefix)))
+                        : Optional.empty();
+                completions.add(new LifecycleCompletionDeclaration(
+                        new LifecycleOperation(operation),
+                        new LifecycleSourceClass(sourceClassName, sourceClassRefPrefix), mapping,
+                        permittedOriginRef,
+                        LifecycleOriginAncestry.valueOf(originAncestry.toUpperCase(java.util.Locale.ROOT)),
+                        Integer.parseInt(minimumApprovals),
+                        indexedValues(fields, prefix + "requiredChecks."), integrations,
+                        new LifecycleTagDeclaration(
+                                tagPrefix,
+                                LifecycleInstanceMapping.valueOf(
+                                        tagInstanceMapping.toUpperCase(java.util.Locale.ROOT)),
+                                LifecycleTagForm.valueOf(tagForm.toUpperCase(java.util.Locale.ROOT)),
+                                LifecycleTagSigning.valueOf(tagSigning.toUpperCase(java.util.Locale.ROOT)),
+                                new LifecycleIntegrationId(tagTargetIntegration)),
+                        SourceDisposition.valueOf(sourceDisposition.toUpperCase(java.util.Locale.ROOT)),
+                        AtomicityRequirement.valueOf(atomicity.toUpperCase(java.util.Locale.ROOT)),
+                        reintegration));
+            } catch (IllegalArgumentException invalid) {
+                throw new IllegalStateException(
+                        "Unsupported persisted lifecycle completion declaration", invalid);
+            }
+        }
+        return List.copyOf(completions);
     }
 
     private static List<CompatibleUpgradeDeclaration> decodeCompatibleUpgrades(

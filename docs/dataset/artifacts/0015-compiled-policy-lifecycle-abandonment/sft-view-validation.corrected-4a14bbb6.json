@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "validationId": "0015-corrected-4a14bbb6",
+  "episodeId": "0015-compiled-policy-lifecycle-abandonment",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0015-compiled-policy-lifecycle-abandonment.corrected-4a14bbb6.messages.json",
+    "sha256": "3df39f6d7b554d07607a82c4f9ce95cdd4470a7fe0e9bf9f441b74c1c75c107f",
+    "byteSize": 131411,
+    "messageCount": 55,
+    "toolCallResultPairCount": 26
+  },
+  "supersededDerivedView": {
+    "candidatePath": "docs/dataset/curated/sft-candidates/0015-compiled-policy-lifecycle-abandonment.messages.json",
+    "candidateSha256": "4a14bbb691cf590c0fae04c5a4ed88110a4da25170f22cd9f3da84ac47e10e69",
+    "candidateByteSize": 131199,
+    "validationPath": "docs/dataset/artifacts/0015-compiled-policy-lifecycle-abandonment/sft-view-validation.json",
+    "validationSha256": "ba1ee3e3d04a42e86ecb2e1cb1b33f87a732a8ec5c6ddb59e15b2f91c7ca9c4e",
+    "validationByteSize": 8576,
+    "retainedUnmodified": true,
+    "effectiveDerivationStatus": "QUALITY_REJECTED_CHRONOLOGY",
+    "reason": "The original derived view placed source sequence 145 before source sequence 139 while declaring ascending chronology. Its candidate and validation remain immutable historical evidence and are not eligible for curator promotion."
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0015-compiled-policy-lifecycle-abandonment.json",
+    "rawEpisodeSha256": "bd955b3966ce20aedfffbb9f6d24aa3b0e00bfae748685676d288ad86c2e72e0",
+    "eventsPath": "docs/dataset/artifacts/0015-compiled-policy-lifecycle-abandonment/events.jsonl",
+    "eventsSha256": "db4a6c9b19649041e336464c3f98abe0b3327704c9e9e70b1bad72a4b14e72d6",
+    "eventCount": 477,
+    "sealPath": "docs/dataset/artifacts/0015-compiled-policy-lifecycle-abandonment/seal.json",
+    "sealSha256": "4f72c768fd2c99504be32f46424f92c9e456917cf65ca622b72c3e8919eea0d5",
+    "finalEventHash": "d02248a3a7e1329c217537c0c3c3665fbcb7cbaffb67ef1f086656e57e0e36b2",
+    "traceValidationPath": "docs/dataset/artifacts/0015-compiled-policy-lifecycle-abandonment/trace-validation.json",
+    "traceValidationSha256": "bd9978130732c6b9694316112c86fc78c00f1dd031805b97376a2b328556f6a8"
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment"
+    ]
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "The immutable raw episode validates with jsonschema against the installed workflow-owned bdd-java-episode-v2.schema.json, SHA-256 af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 477 zero-rooted event links and canonical hashes were recomputed; terminal, event-stream, metadata, seal, and sealed-patch hashes agree."
+    },
+    {
+      "name": "supersededArtifactPreservation",
+      "status": "PASS",
+      "evidence": "The chronology-invalid candidate remains SHA-256 4a14bbb691cf590c0fae04c5a4ed88110a4da25170f22cd9f3da84ac47e10e69 and its historical validation remains SHA-256 ba1ee3e3d04a42e86ecb2e1cb1b33f87a732a8ec5c6ddb59e15b2f91c7ca9c4e."
+    },
+    {
+      "name": "correctionScope",
+      "status": "PASS",
+      "evidence": "Only two adjacent complete call/result pairs were reordered: source sequence 139 now precedes source sequence 145. Call IDs, names, bounded arguments, outputs, errors, all other messages, raw episode, source evidence, and partition family are unchanged."
+    },
+    {
+      "name": "sourceChronology",
+      "status": "PASS",
+      "evidence": "Retained source tool-start sequence order is exactly [31, 139, 145, 151, 175, 181, 205, 211, 235, 259, 277, 301, 325, 331, 343, 355, 361, 373, 379, 391, 397, 409, 415, 421, 439, 449]."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "Exactly 26 unique structured assistant calls have 26 immediately following tool results with matching source call IDs and tool names."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Executable fingerprint precedes baseline 9/9 and pre-edit hashes; the specification edit precedes missing-member RED; all production/compositional edits precede final focused 1/1, subject 10/10, and domain/module 15/15 GREEN."
+    },
+    {
+      "name": "broadVerification",
+      "status": "PASS",
+      "evidence": "The corrected view retains module 15/15, five-project reactor BUILD SUCCESS, RefactorKit scan/no-diagnostics, diff check, final hashes, resolved committed Git tree, cumulative diff hash, and final report hash."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exact edit reversal and reconstructed bounded patch prove only the two authorized dirty paths changed: specification +233/-0 and production +354/-5."
+    },
+    {
+      "name": "privacy",
+      "status": "PASS",
+      "evidence": "The corrected candidate contains no private absolute path, source trace ID, hostname, harness truncation trailer, credential, reward, or RL state."
+    },
+    {
+      "name": "workflowOwnedCandidateValidator",
+      "status": "PASS",
+      "evidence": "validate-sft-candidate.py returned PASS with 55 messages and no SFT-HARNESS-TRAILER-001 or SFT-PRIVATE-PATH-001 finding."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "The corrected view remains grouped with the unified governance-domain subject and commit-ancestry family."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "The installed workflow-pack validate-agent-contracts.py passed directly."
+    }
+  ],
+  "readyForFreshIndependentCuratorReview": true,
+  "requiresFreshIndependentReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_FRESH_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "note": "The separately named corrected candidate passes chronology, privacy, pairing, hash, scope, schema, final-tree, lineage, and agent-contract gates. The exact superseded candidate is quality-rejected for chronology and must not be promoted. Final CURATED_SFT requires independent dataset-curator review of corrected candidate SHA-256 3df39f6d7b554d07607a82c4f9ce95cdd4470a7fe0e9bf9f441b74c1c75c107f."
+}

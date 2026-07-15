@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "5f325b9f-37e4-4ee5-b818-9b69932eef7d",
+  "startedAt": "2026-07-13T22:49:21.454Z",
+  "sealedAt": "2026-07-13T23:01:29.337Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 370,
+  "finalEventHash": "9224bd0a13802faefc45b1566fcf7574acf1d510e3844208b05e1b44e91bb62c",
+  "eventsSha256": "6b1d9c9b1b4d170566ba616ad75507d88ac0df35ba945bccfb24416a4db40e59",
+  "metadataSha256": "f24f6980d8d24a529417e94b5b8c57a23939dbe32f7f48cda201ba558077a377",
+  "patchSha256": "e61f410d84e7b03ae9a98585bd89faabbb34bc2e94909c6ce8b6cd04fd5d8a7d",
+  "changedFiles": [
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "status": ".M"
+    }
+  ],
+  "initialGit": {
+    "head": "e69c550346994c53553bc5ebba87b1fb92356130",
+    "tree": "43b9da067d209f5c7883fc63b687c0a5ba530b69",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 a3181781b9fc6d04fc4b90d72af5c8c320fedfef a3181781b9fc6d04fc4b90d72af5c8c320fedfef docs/adr/0008-evaluate-optional-repository-git-flow-governance.md\n1 .M N... 100644 100644 100644 b2a8151853b148875a0f8c8a9b099c0c54d5fdde b2a8151853b148875a0f8c8a9b099c0c54d5fdde docs/arc42/02-architecture-constraints.adoc\n1 .M N... 100644 100644 100644 6692a6f174d474eef7e17e5aea91d35ec23c8eda 6692a6f174d474eef7e17e5aea91d35ec23c8eda docs/arc42/04-solution-strategy.adoc\n1 .M N... 100644 100644 100644 41da76bbab382d421e2c595766d497e88b7ab37f 41da76bbab382d421e2c595766d497e88b7ab37f docs/arc42/05-building-block-view.adoc\n1 .M N... 100644 100644 100644 4cb67f1175053cc2385192b17364db17652d592e 4cb67f1175053cc2385192b17364db17652d592e docs/arc42/06-runtime-view.adoc\n1 .M N... 100644 100644 100644 9ebc453b0025ef68e76cf25b9be0b8f9ca5b8d43 9ebc453b0025ef68e76cf25b9be0b8f9ca5b8d43 docs/arc42/07-deployment-view.adoc\n1 .M N... 100644 100644 100644 f4451295f83c050038ca26f53e275d9e2bc07741 f4451295f83c050038ca26f53e275d9e2bc07741 docs/arc42/08-crosscutting-concepts.adoc\n1 .M N... 100644 100644 100644 3cb10f2104caa5918358959c41d88e0ad08d1431 3cb10f2104caa5918358959c41d88e0ad08d1431 docs/arc42/09-architecture-decisions.adoc\n1 .M N... 100644 100644 100644 16cdf5bb9b1b551719c76df819ad926be4d71172 16cdf5bb9b1b551719c76df819ad926be4d71172 docs/arc42/10-quality-requirements.adoc\n1 .M N... 100644 100644 100644 ef290cf28d753ea1510ec1730f9b64d60607fd8e ef290cf28d753ea1510ec1730f9b64d60607fd8e docs/arc42/11-risks-and-technical-debt.adoc\n1 .M N... 100644 100644 100644 7212fbfa409d4e2fe0bea2f98fe55d5d40e8e895 7212fbfa409d4e2fe0bea2f98fe55d5d40e8e895 docs/arc42/12-glossary.adoc\n1 .M N... 100644 100644 100644 1a12f9f25f8aebe61d8c908dcff9a49b0e24948d 1a12f9f25f8aebe61d8c908dcff9a49b0e24948d docs/arc42/appendix-requirements.adoc\n1 .M N... 100644 100644 100644 b29222c0cb88df707b329201802740773393cd52 b29222c0cb88df707b329201802740773393cd52 src/test/resources/features/git-flow-profile-lifecycle.feature"
+  },
+  "finalGit": {
+    "head": "e69c550346994c53553bc5ebba87b1fb92356130",
+    "tree": "43b9da067d209f5c7883fc63b687c0a5ba530b69",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 a3181781b9fc6d04fc4b90d72af5c8c320fedfef a3181781b9fc6d04fc4b90d72af5c8c320fedfef docs/adr/0008-evaluate-optional-repository-git-flow-governance.md\n1 .M N... 100644 100644 100644 b2a8151853b148875a0f8c8a9b099c0c54d5fdde b2a8151853b148875a0f8c8a9b099c0c54d5fdde docs/arc42/02-architecture-constraints.adoc\n1 .M N... 100644 100644 100644 6692a6f174d474eef7e17e5aea91d35ec23c8eda 6692a6f174d474eef7e17e5aea91d35ec23c8eda docs/arc42/04-solution-strategy.adoc\n1 .M N... 100644 100644 100644 41da76bbab382d421e2c595766d497e88b7ab37f 41da76bbab382d421e2c595766d497e88b7ab37f docs/arc42/05-building-block-view.adoc\n1 .M N... 100644 100644 100644 4cb67f1175053cc2385192b17364db17652d592e 4cb67f1175053cc2385192b17364db17652d592e docs/arc42/06-runtime-view.adoc\n1 .M N... 100644 100644 100644 9ebc453b0025ef68e76cf25b9be0b8f9ca5b8d43 9ebc453b0025ef68e76cf25b9be0b8f9ca5b8d43 docs/arc42/07-deployment-view.adoc\n1 .M N... 100644 100644 100644 f4451295f83c050038ca26f53e275d9e2bc07741 f4451295f83c050038ca26f53e275d9e2bc07741 docs/arc42/08-crosscutting-concepts.adoc\n1 .M N... 100644 100644 100644 3cb10f2104caa5918358959c41d88e0ad08d1431 3cb10f2104caa5918358959c41d88e0ad08d1431 docs/arc42/09-architecture-decisions.adoc\n1 .M N... 100644 100644 100644 16cdf5bb9b1b551719c76df819ad926be4d71172 16cdf5bb9b1b551719c76df819ad926be4d71172 docs/arc42/10-quality-requirements.adoc\n1 .M N... 100644 100644 100644 ef290cf28d753ea1510ec1730f9b64d60607fd8e ef290cf28d753ea1510ec1730f9b64d60607fd8e docs/arc42/11-risks-and-technical-debt.adoc\n1 .M N... 100644 100644 100644 7212fbfa409d4e2fe0bea2f98fe55d5d40e8e895 7212fbfa409d4e2fe0bea2f98fe55d5d40e8e895 docs/arc42/12-glossary.adoc\n1 .M N... 100644 100644 100644 1a12f9f25f8aebe61d8c908dcff9a49b0e24948d 1a12f9f25f8aebe61d8c908dcff9a49b0e24948d docs/arc42/appendix-requirements.adoc\n1 .M N... 100644 100644 100644 99dcf9c7bd805798ba0a2de9af6f3645d8e75e5e 99dcf9c7bd805798ba0a2de9af6f3645d8e75e5e repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n1 .M N... 100644 100644 100644 0ef38a5e3b37b903f6e2c08fb0e2282bd24fa4a0 0ef38a5e3b37b903f6e2c08fb0e2282bd24fa4a0 repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\n1 .M N... 100644 100644 100644 b29222c0cb88df707b329201802740773393cd52 b29222c0cb88df707b329201802740773393cd52 src/test/resources/features/git-flow-profile-lifecycle.feature"
+  }
+}

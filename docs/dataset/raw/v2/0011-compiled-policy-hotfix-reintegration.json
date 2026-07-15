@@ -1,0 +1,594 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0011-compiled-policy-hotfix-reintegration",
+  "parentEpisodeId": "0010-compiled-policy-compound-lifecycle-completion",
+  "continuationId": "compiled-policy-hotfix-reintegration",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "workflow-sha256:58f9fb4ff63c4ac748fcf030b843b8687a38b4aab2362dd8974d2b5b32f7776b;runtime-sha256:e18c268c80292aed3a9b410b6a8298c07dc338d634cc9c36d2884b7ca9e063d5",
+    "initialCommit": "e69c550346994c53553bc5ebba87b1fb92356130",
+    "initialTree": "43b9da067d209f5c7883fc63b687c0a5ba530b69",
+    "finalCommit": "e69c550346994c53553bc5ebba87b1fb92356130",
+    "finalTree": "43b9da067d209f5c7883fc63b687c0a5ba530b69",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-3790931",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-3790931; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 selected for authoritative full-domain JavaSpec verification",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "The initial worktree already contained extensive unrelated work, including the episode-0010 versions of both authorized Java files. Spec-driven changed only those two authorized files. Initial/final status snapshots and HEAD were unchanged; exact pre/post content is bound by sealed reads, edit calls, hashes, and the reconstructed bounded patch.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement the smallest pure-domain JavaSpec slice for accepted REQ-GOV-016 by extending CompiledPolicy with deterministic ACTIVE_RELEASE_ELSE_DEVELOP reintegration, exact fail-closed selector facts, canonical semantic hashing, and the bounded hotfix completion effect plan without profile-family hardcoding.",
+    "requirements": [
+      "REQ-GOV-016"
+    ],
+    "requirementIds": [
+      "REQ-GOV-016"
+    ],
+    "scenarioIds": [
+      "Complete a hotfix from production and reintegrate it as declared"
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "repository-governance-domain/target/** (ignored evidence output)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "The sealed spec-driven RAW_EVENT_STREAM proves one coherent pure-domain existing-subject JavaSpec behavior with exact executable provenance, meaningful missing-member RED, non-weakening specification refinement, complete exact edits and correction, final GREEN, authorized scope, preserved pre-existing work, and broad verification.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 262 zero-rooted links, canonical event hashes, terminal hash, and sealed source SHA-256 values independently recomputed."
+      },
+      {
+        "name": "trainingTarget",
+        "status": "PASS",
+        "evidence": "spec-driven v9 pure-domain JavaSpec existing-subject behavior for partial REQ-GOV-016."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Exact pre-baseline selected JAR path, version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b are sealed."
+      },
+      {
+        "name": "generationBoundary",
+        "status": "NOT_APPLICABLE",
+        "evidence": "CompiledPolicy and its JavaSpec existed at the dirty continuation boundary; productionCreationMode=NOT_APPLICABLE_EXISTING_SUBJECT and describe/generation were correctly not repeated."
+      },
+      {
+        "name": "redGreen",
+        "status": "PASS",
+        "evidence": "Baseline 7/7; specification-first missing-member RED; non-weakening expectation refinement; exact production edits; captured lambda correction; focused 1/1, CompiledPolicy 8/8, domain 11/11."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exact sealed reads reconstruct pre-images; all exact edits apply uniquely; post hashes match. Bounded behavior delta is production +260/-6 and specification +361/-0."
+      },
+      {
+        "name": "preexistingWorkPreserved",
+        "status": "PASS",
+        "evidence": "Initial/final full status snapshots are byte-identical; no unrelated file was edited by this trace."
+      },
+      {
+        "name": "broadVerification",
+        "status": "PASS",
+        "evidence": "Module verification passed 11 tests; all five affected governance reactor projects passed; reports prove focused 1/1, subject 8/8, domain 11/11."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "Exactly one new JavaSpec example expresses one coherent hotfix reintegration selector and exact atomic effect plan."
+      },
+      {
+        "name": "specIntegrity",
+        "status": "PASS",
+        "evidence": "No existing assertion was removed or weakened; the post-RED specification-only refinement made the missing-origin explanation expectation more precise before production editing."
+      },
+      {
+        "name": "agentContracts",
+        "status": "PASS",
+        "evidence": "Installed workflow-pack validator passed."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward or RL state artifact emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 15,
+      "timestamp": "2026-07-14T07:15:32.543Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./bin/javaspec --launcher-fingerprint"
+      },
+      "result": "Version 1.0.0-RC4-dev-3790931; exact selected JAR; SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b.",
+      "exitCode": 0,
+      "summary": "Executable provenance captured before baseline."
+    },
+    {
+      "sequence": 27,
+      "timestamp": "2026-07-14T07:15:42.638Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status and base commit/tree"
+      },
+      "result": "Large pre-existing dirty worktree recorded; HEAD and tree matched the handoff.",
+      "exitCode": 0,
+      "summary": "Dirty continuation boundary captured for preservation."
+    },
+    {
+      "sequence": 81,
+      "timestamp": "2026-07-14T07:16:30.031Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "CompiledPolicy JavaSpec baseline --compile"
+      },
+      "result": "Examples: 7 total, 7 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Existing-subject baseline passed before edits."
+    },
+    {
+      "sequence": 93,
+      "timestamp": "2026-07-14T07:17:44.359Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "pre-edit SHA-256 for authorized files"
+      },
+      "result": "Production 3ecf41ab23738d0f616128e8b2cfd5e3d9fae82316b966895a750893fa56a3d4; specification 5a9b99260088e14b4e9c3379fc05cc4ad938175512d7420c000b08ff718675d1.",
+      "exitCode": 0,
+      "summary": "Exact episode-0010 continuation boundary captured."
+    },
+    {
+      "sequence": 99,
+      "timestamp": "2026-07-14T07:19:50.626Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "command": "add one hotfix reintegration behavior and helpers to CompiledPolicySpec"
+      },
+      "result": "Successfully replaced 3 blocks.",
+      "exitCode": 0,
+      "summary": "One coherent behavior specification added before production editing."
+    },
+    {
+      "sequence": 111,
+      "timestamp": "2026-07-14T07:20:06.883Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "focused hotfix reintegration JavaSpec run --compile"
+      },
+      "result": "Compilation failed on absent LifecycleReintegrationDeclaration, LifecycleReintegrationFacts, LifecycleReintegrationSelector, and extended completion-fact members.",
+      "exitCode": 1,
+      "summary": "Meaningful missing-production-member RED preceded production editing."
+    },
+    {
+      "sequence": 117,
+      "timestamp": "2026-07-14T07:21:02.432Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "command": "refine missing-origin explanation expectation without weakening behavior"
+      },
+      "result": "Successfully replaced 2 blocks.",
+      "exitCode": 0,
+      "summary": "Specification-only expectation precision improved before production editing."
+    },
+    {
+      "sequence": 129,
+      "timestamp": "2026-07-14T07:23:13.934Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "command": "implement canonical reintegration declaration/facts, selector resolution, diagnostics, snapshot/hash fields, facts, explanation, and effects"
+      },
+      "result": "Successfully replaced 14 blocks.",
+      "exitCode": 0,
+      "summary": "Main coherent production edit applied."
+    },
+    {
+      "sequence": 141,
+      "timestamp": "2026-07-14T07:23:32.745Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "command": "allow the no-reintegration internal resolution state"
+      },
+      "result": "Successfully replaced 1 block.",
+      "exitCode": 0,
+      "summary": "Internal existing-lifecycle compatibility adjustment applied."
+    },
+    {
+      "sequence": 153,
+      "timestamp": "2026-07-14T07:23:44.081Z",
+      "eventType": "verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "focused hotfix reintegration JavaSpec GREEN candidate"
+      },
+      "result": "Production compilation failed because a canonicalized constructor parameter was captured after assignment.",
+      "exitCode": 1,
+      "summary": "Captured implementation compilation defect before final GREEN."
+    },
+    {
+      "sequence": 165,
+      "timestamp": "2026-07-14T07:23:57.255Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "command": "capture the effectively-final supplied integration list in validation"
+      },
+      "result": "Successfully replaced 1 block.",
+      "exitCode": 0,
+      "summary": "Mechanical lambda-capture correction applied."
+    },
+    {
+      "sequence": 177,
+      "timestamp": "2026-07-14T07:24:08.344Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "focused hotfix reintegration JavaSpec run --compile"
+      },
+      "result": "Examples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Focused JavaSpec GREEN passed."
+    },
+    {
+      "sequence": 183,
+      "timestamp": "2026-07-14T07:24:16.204Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "complete CompiledPolicy JavaSpec run --compile"
+      },
+      "result": "Examples: 8 total, 8 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Accumulated subject specification passed."
+    },
+    {
+      "sequence": 195,
+      "timestamp": "2026-07-14T07:24:28.287Z",
+      "eventType": "verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "unprofiled full domain JavaSpec run"
+      },
+      "result": "Stopped before compilation because default Java 8 cannot execute existing record subjects.",
+      "exitCode": 64,
+      "summary": "Environment/profile correction captured; no product change."
+    },
+    {
+      "sequence": 201,
+      "timestamp": "2026-07-14T07:24:37.096Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "full domain JavaSpec run --compile --profile java21"
+      },
+      "result": "Examples: 11 total, 11 passed, 0 failed, 0 broken, 0 skipped, 0 pending.",
+      "exitCode": 0,
+      "summary": "Full-domain JavaSpec GREEN passed."
+    },
+    {
+      "sequence": 207,
+      "timestamp": "2026-07-14T07:24:44.180Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain verify -Dstyle.color=never"
+      },
+      "result": "Tests run: 11, Failures: 0, Errors: 0, Skipped: 0; BUILD SUCCESS.",
+      "exitCode": 0,
+      "summary": "Affected module verification passed."
+    },
+    {
+      "sequence": 213,
+      "timestamp": "2026-07-14T07:25:04.355Z",
+      "eventType": "verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain spotless:check -Dstyle.color=never"
+      },
+      "result": "No Spotless Maven plugin is configured; command made no changes.",
+      "exitCode": 1,
+      "summary": "Non-authoritative tooling probe failed without affecting product verification."
+    },
+    {
+      "sequence": 219,
+      "timestamp": "2026-07-14T07:25:15.962Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-reactive-infrastructure -am verify -Dstyle.color=never"
+      },
+      "result": "All five affected reactor projects succeeded; BUILD SUCCESS.",
+      "exitCode": 0,
+      "summary": "Affected governance reactor passed."
+    },
+    {
+      "sequence": 225,
+      "timestamp": "2026-07-14T07:25:50.342Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "final scoped diff and git diff --check"
+      },
+      "result": "Cumulative worktree diff showed two authorized Java files; git diff --check passed.",
+      "exitCode": 0,
+      "summary": "Final whitespace and product path scope confirmed; bounded delta reconstructed independently."
+    },
+    {
+      "sequence": 231,
+      "timestamp": "2026-07-14T07:25:57.701Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "final source/report SHA-256 capture"
+      },
+      "result": "Production 6175230c6ec693fce74ff58261c1e53eb68c48b9ae970dacea672dcbc1468d69; specification 73b2d492e29979ad126e3ca9427b9879157b232039075b0518c781ad0c9ac1eb; focused/subject/domain reports matched handoff. RED report absent because compilation failed before report creation.",
+      "exitCode": 1,
+      "summary": "Source/report hashes captured despite expected absent RED report."
+    },
+    {
+      "sequence": 237,
+      "timestamp": "2026-07-14T07:26:02.202Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "final commit/tree and domain status"
+      },
+      "result": "HEAD e69c550346994c53553bc5ebba87b1fb92356130; HEAD tree 43b9da067d209f5c7883fc63b687c0a5ba530b69; exactly the two authorized domain Java files remained modified.",
+      "exitCode": 0,
+      "summary": "Final Git provenance captured without committing."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/bounded-behavior.patch",
+      "sha256": "2af7743659c58d36341ae252702ba6fa5a00c833c5c4e9483b3ac2738fe4a5e4",
+      "byteSize": 44306,
+      "description": "Exact reconstructed two-file hotfix reintegration behavior delta."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "sealed pre-baseline JavaSpec launcher fingerprint",
+        "exitCode": 0,
+        "summary": "Exact selected JAR path, version, and SHA-256 captured."
+      },
+      {
+        "command": "sealed baseline, specification-first RED, exact edits/correction, and JavaSpec GREEN sequence",
+        "exitCode": 0,
+        "summary": "Baseline 7/7; focused 1/1; CompiledPolicy 8/8; domain 11/11."
+      },
+      {
+        "command": "./mvnw -pl repository-governance-domain verify -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "Module verification passed 11 tests with BUILD SUCCESS."
+      },
+      {
+        "command": "./mvnw -pl repository-governance-reactive-infrastructure -am verify -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "All five affected reactor projects passed."
+      },
+      {
+        "command": "independent seal/hash-chain/schema/scope reconstruction and agent-contract validation",
+        "exitCode": 0,
+        "summary": "262-event chain, source hashes, existing-subject boundary, exact two-file content delta, preservation boundary, and contracts passed."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/trace-validation.json",
+        "sha256": "6b3afa8c1950b5306e813c58d2267bacd9b94c56880c5654973353f0baa635d7",
+        "byteSize": 3714,
+        "mediaType": "application/json",
+        "description": "Independent trace and policy validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/bounded-behavior.patch",
+        "sha256": "2af7743659c58d36341ae252702ba6fa5a00c833c5c4e9483b3ac2738fe4a5e4",
+        "byteSize": 44306,
+        "mediaType": "text/x-patch",
+        "description": "Exact two-file behavior delta."
+      },
+      {
+        "path": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/evidence-summary.md",
+        "sha256": "3537aad0170c2a8341066b0917e1b160667656e6966732e09f9b491a8926a6a7",
+        "byteSize": 2483,
+        "mediaType": "text/markdown",
+        "description": "Concise evidence summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/resume-capsule.md",
+        "sha256": "b1e716d37b96058af4a8f50955b3ff88824970d1114607f0c164c32c6286a702",
+        "byteSize": 1756,
+        "mediaType": "text/markdown",
+        "description": "Compact safe-resume state."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "CompiledPolicy deterministically resolves ACTIVE_RELEASE_ELSE_DEVELOP and authorizes only exact current hotfix facts to emit the bounded required-atomic reintegration plan; invalid selector states fail closed."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": null,
+    "peakContextTokens": 120649,
+    "totalInputTokens": 153663,
+    "cachedInputTokens": 3279360,
+    "outputTokens": 29319,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 43
+  },
+  "curation": {
+    "status": "CURATED_SFT_CANDIDATE",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "Final CURATED_SFT requires separate read-only dataset-curator approval of exact candidate/source hashes.",
+      "REQ-GOV-016 remains partial: public YAML, Story/application orchestration, Git/JGit execution, persistence, audit, replay/recovery, and complete acceptance are excluded.",
+      "The RED JSON report was not produced because compilation failed before report creation; the sealed command/output is authoritative RED evidence.",
+      "A non-weakening specification expectation refinement occurred after the missing-member RED and before production editing; it is retained chronologically in the candidate.",
+      "The first production GREEN candidate exposed a lambda-capture compilation defect; the exact one-line correction and subsequent GREEN are retained.",
+      "The seal reports no changedFiles because both authorized files were already dirty; exact pre/post reconstruction independently proves the bounded continuation delta.",
+      "The unprofiled domain run and unsupported Spotless probe are retained raw as corrected environment/tooling incidents.",
+      "No RL sidecar or reward was emitted."
+    ],
+    "sftEligibility": {
+      "status": "CANDIDATE",
+      "reason": "One mechanically valid RAW_EVENT_STREAM JavaSpec behavior with complete provenance, meaningful RED, exact chronological edits/correction, GREEN, privacy-safe paired messages, and grouped lineage; independent curation remains required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No independent evaluation-case approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/events.jsonl",
+      "sha256": "707b19e9adb5e57aefa05f09e8398a7a0d423c44dd17535ee39397037ffed68f",
+      "byteSize": 2494210,
+      "mediaType": "application/x-ndjson",
+      "description": "Immutable sealed raw observable event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/metadata.json",
+      "sha256": "664699fc886ed8cf923c7bab0184db2fe98ee3f7b27966df5c37706c05789eaf",
+      "byteSize": 14516,
+      "mediaType": "application/json",
+      "description": "Trajectory metadata."
+    },
+    {
+      "path": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/seal.json",
+      "sha256": "a320212054c9a89c3b94bd77ec466a802f6dee5b9b6ff4b86e78383cca7ff945",
+      "byteSize": 24437,
+      "mediaType": "application/json",
+      "description": "Trajectory seal manifest."
+    },
+    {
+      "path": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/sealed-worktree.patch",
+      "sha256": "84dc02c57dbf57ce329e07f654d4603fbc39b5e861034c9d4f491b7dfa5bbe27",
+      "byteSize": 1740347,
+      "mediaType": "text/x-patch",
+      "description": "Immutable full sealed worktree patch used only for seal and preservation verification."
+    },
+    {
+      "path": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/bounded-behavior.patch",
+      "sha256": "2af7743659c58d36341ae252702ba6fa5a00c833c5c4e9483b3ac2738fe4a5e4",
+      "byteSize": 44306,
+      "mediaType": "text/x-patch",
+      "description": "Exact reconstructed two-file hotfix reintegration behavior delta."
+    },
+    {
+      "path": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/trace-validation.json",
+      "sha256": "6b3afa8c1950b5306e813c58d2267bacd9b94c56880c5654973353f0baa635d7",
+      "byteSize": 3714,
+      "mediaType": "application/json",
+      "description": "Independent trace, chain, boundary, and policy validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/evidence-summary.md",
+      "sha256": "3537aad0170c2a8341066b0917e1b160667656e6966732e09f9b491a8926a6a7",
+      "byteSize": 2483,
+      "mediaType": "text/markdown",
+      "description": "Concise evidence summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/resume-capsule.md",
+      "sha256": "b1e716d37b96058af4a8f50955b3ff88824970d1114607f0c164c32c6286a702",
+      "byteSize": 1756,
+      "mediaType": "text/markdown",
+      "description": "Compact safe-resume state."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "e69c550346994c53553bc5ebba87b1fb92356130",
+    "currentTree": "43b9da067d209f5c7883fc63b687c0a5ba530b69",
+    "requirementIds": [
+      "REQ-GOV-016"
+    ],
+    "scenarioIds": [
+      "Complete a hotfix from production and reintegrate it as declared"
+    ],
+    "currentBehavior": "CompiledPolicy canonicalizes and resolves ACTIVE_RELEASE_ELSE_DEVELOP, fails closed for invalid lifecycle snapshots, and emits the exact bounded hotfix reintegration effect plan.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+        "sha256": "6175230c6ec693fce74ff58261c1e53eb68c48b9ae970dacea672dcbc1468d69",
+        "byteSize": 100025
+      },
+      {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "sha256": "73b2d492e29979ad126e3ca9427b9879157b232039075b0518c781ad0c9ac1eb",
+        "byteSize": 75860
+      }
+    ],
+    "lastVerifiedResult": "Focused JavaSpec 1/1, CompiledPolicy 8/8, domain 11/11, module 11 tests, affected five-project reactor SUCCESS, and diagnostics clean.",
+    "lastFailureOrStop": "Meaningful pre-production missing-member RED; one lambda-capture compilation defect corrected before GREEN; no terminal failure.",
+    "unresolvedWork": [
+      "Independent dataset-curator approval.",
+      "Public YAML, Story/application, Git/JGit, persistence, audit, replay/recovery, and full REQ-GOV-016 acceptance."
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "docs/dataset/**"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-3790931; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b",
+    "nextPermittedAction": "Parent delegates read-only dataset-curator review of the exact candidate; product integration returns to the workflow owner."
+  }
+}

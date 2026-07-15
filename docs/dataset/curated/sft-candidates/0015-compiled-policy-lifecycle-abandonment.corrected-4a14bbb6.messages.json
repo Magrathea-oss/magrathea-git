@@ -1,0 +1,835 @@
+{
+  "schemaVersion": "derived-sft-messages-v1",
+  "episodeId": "0015-compiled-policy-lifecycle-abandonment",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "coverage": {
+    "requirementId": "REQ-GOV-029",
+    "classification": "PARTIAL_PURE_DOMAIN_SUPPORT",
+    "behavior": "CompiledPolicy canonicalizes generic schema-v2 fixed-DELETE lifecycle-abandon declarations and authorizes only one exact source deletion plus ACTIVE-to-ABANDONED transition.",
+    "gherkinScenario": "Abandon one exact active lifecycle source",
+    "gherkinScenarioCompletion": false,
+    "note": "Only pure-domain declaration, canonicalization, composition, authorization planning, deletion, transition, and denials are proven; public YAML, Story/application orchestration, authorization/binding, Git/JGit execution, persistence, audit, recovery, documentation, and acceptance integration remain excluded."
+  },
+  "derivationPolicy": {
+    "chronology": "ascending immutable source chronology; commentary is bounded to information available at each retained action",
+    "toolCalls": "real tool names, source call IDs, and complete bounded arguments; private Maven, workspace, and temporary roots are replaced with neutral placeholders",
+    "toolResults": "every retained result immediately follows its matching structured call; causally relevant output is retained",
+    "removed": [
+      "trace identifiers and source-event metadata",
+      "private workspace, Maven, wiki, trajectory, host, and temporary paths",
+      "harness truncation trailers",
+      "broad requirement/wiki/source discovery and source reads",
+      "wrong-root launcher setup",
+      "repeated diff/status inspection",
+      "failed absolute temporary report-hash lookup",
+      "wiki output and final raw handoff"
+    ],
+    "hiddenReasoningIncluded": false,
+    "correction": "Corrected view orders the source sequence-139 baseline pair before the source sequence-145 pre-edit-hash pair; all call IDs, bounded arguments, results, and all other messages are unchanged."
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "requirementIds": [
+      "REQ-GOV-001",
+      "REQ-GOV-006",
+      "REQ-GOV-007",
+      "REQ-GOV-008",
+      "REQ-GOV-013",
+      "REQ-GOV-014",
+      "REQ-GOV-015",
+      "REQ-GOV-016",
+      "REQ-GOV-017",
+      "REQ-GOV-026",
+      "REQ-GOV-027",
+      "REQ-GOV-028",
+      "REQ-GOV-029"
+    ],
+    "subjects": [
+      "works.magrathea.git.repository.governance.domain.ProfileSelection",
+      "works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity",
+      "works.magrathea.git.repository.governance.domain.SemanticPolicyHash",
+      "works.magrathea.git.repository.governance.domain.CompiledPolicy",
+      "works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness",
+      "works.magrathea.git.repository.governance.domain.GovernanceLimitSet"
+    ],
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment"
+    ],
+    "reason": "Episode 0015 continues the same dirty CompiledPolicy/SemanticPolicyHash lineage and accumulated governance-domain verification family; grouping prevents train/evaluation leakage."
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Implement one existing-subject pure-domain JavaSpec behavior with exact pre-baseline executable fingerprinting, a meaningful specification-first RED, bounded exact edits, complete GREEN verification, preserved dirty work, and explicit evidence. Do not use Cucumber as RED/GREEN evidence, do not hand-write JUnit behavior tests, and do not cross domain, application, infrastructure, documentation, or dataset ownership boundaries."
+    },
+    {
+      "role": "user",
+      "content": "For partial REQ-GOV-029, extend generic CompiledPolicy schema-v2 semantics with typed fixed-DELETE lifecycle-abandon declarations and stable canonical composition. Authorize only the exact declared ACTIVE snapshot and expected/current source OID to emit one source deletion plus ACTIVE-to-ABANDONED transition. Deny every invalid, stale, missing, mismatched, non-active, or undeclared request without effects, with bounded semantics excluding ancestry, gates, unrelated refs, commit erasure, and pull-request disposition."
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll bind the exact JavaSpec executable before the existing-subject baseline.",
+      "tool_calls": [
+        {
+          "id": "call_407SCFKS76Usih25tVLdeh9V|fc_02d7c5ed30225081016a567378cc548191b3b327fed83c9d56",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec --launcher-fingerprint",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_407SCFKS76Usih25tVLdeh9V|fc_02d7c5ed30225081016a567378cc548191b3b327fed83c9d56",
+      "name": "bash",
+      "content": "javaspec.launcher.version=1.0.0-RC4-dev-3790931\njavaspec.launcher.jar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar\njavaspec.launcher.sha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll establish the complete CompiledPolicy baseline before specifying abandonment.",
+      "tool_calls": [
+        {
+          "id": "call_zL5adqkgb9RIIhvsD7YDbDvY|fc_02d7c5ed30225081016a5673b4039c8191a4353d566a589d47",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --report <temp>/req-gov-029-baseline.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_zL5adqkgb9RIIhvsD7YDbDvY|fc_02d7c5ed30225081016a5673b4039c8191a4353d566a589d47",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompiled 12 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed (it compiles and evaluates bounded rules deterministically and fails closed)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics (it canonicalizes and checks the declared bootstrap snapshot as policy semantics)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration (it canonicalizes and authorizes only complete pull request merge facts that satisfy the declaration)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids (it canonicalizes and authorizes a declared lifecycle transition with exact effect ids)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_one_exact_compound_lifecycle_completion_plan (it canonicalizes and authorizes one exact compound lifecycle completion plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_a_declared_hotfix_reintegration_target_and_authorizes_only_the_exact_atomic_plan (it resolves a declared hotfix reintegration target and authorizes only the exact atomic plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one (it authorizes only an exact bound direct compatible upgrade and pins revision n plus one)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan (it canonicalizes and authorizes only one exact declared lifecycle start plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_composes_all_policy_declarations_in_one_semantic_snapshot (it composes all policy declarations in one semantic snapshot)\nExamples: 9 total, 9 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll capture both existing-subject source hashes before editing.",
+      "tool_calls": [
+        {
+          "id": "call_Blf84TnGqf6l4nm1E2IbU51a|fc_02d7c5ed30225081016a5673ba35a4819193cbfee418bc6c36",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Blf84TnGqf6l4nm1E2IbU51a|fc_02d7c5ed30225081016a5673ba35a4819193cbfee418bc6c36",
+      "name": "bash",
+      "content": "44251b03b673dbcc90bc6934f428fa22e64a7a711359988a13b6b4e68449226b  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n03f8f02c263a5cf385c7db63e884ac5ab017e43cabac331ec0510af17032c4f7  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll add one JavaSpec example for generic lifecycle-abandon declarations, canonical composition, exact ACTIVE snapshot authorization, one delete plus ABANDONED transition, and effect-free denials.",
+      "tool_calls": [
+        {
+          "id": "call_iyeLvy1qZrJETkX2Of6KLDNi|fc_02d7c5ed30225081016a567407ede48191ab7b7f515857b03a",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+              "edits": [
+                {
+                  "oldText": "import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAuthorization;",
+                  "newText": "import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAncestry;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAuthorization;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonCommitDisposition;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonDeclaration;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonEffectPlan;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonExplanation;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonFacts;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonGate;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonPullRequestDisposition;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefDeleteEffect;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefResult;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefScope;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonStateTransition;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;\nimport works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAuthorization;"
+                },
+                {
+                  "oldText": "    public void it_composes_all_policy_declarations_in_one_semantic_snapshot() {",
+                  "newText": "    public void it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment() {\n        LifecycleAbandonDeclaration feature = new LifecycleAbandonDeclaration(\n                new LifecycleOperation(\"abandon-feature\"),\n                new LifecycleSourceClass(\"feature\", \"refs/heads/feature/\"),\n                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,\n                SourceDisposition.DELETE);\n        LifecycleAbandonDeclaration release = new LifecycleAbandonDeclaration(\n                new LifecycleOperation(\"abandon-release\"),\n                new LifecycleSourceClass(\"release\", \"refs/heads/release/\"),\n                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,\n                SourceDisposition.DELETE);\n        CompiledPolicy forward = CompiledPolicy.withLifecycleAbandons(\n                List.of(), List.of(release, feature));\n        CompiledPolicy reordered = CompiledPolicy.withLifecycleAbandons(\n                List.of(), List.of(feature, release));\n        CompiledPolicy changedPrefix = CompiledPolicy.withLifecycleAbandons(\n                List.of(), List.of(\n                        feature,\n                        new LifecycleAbandonDeclaration(\n                                release.operation(),\n                                new LifecycleSourceClass(\"stabilization\", \"refs/heads/stabilization/\"),\n                                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,\n                                SourceDisposition.DELETE)));\n\n        shouldEqual(forward.snapshot(), reordered.snapshot());\n        shouldEqual(forward.snapshot().schemaId(), \"magrathea.repository-governance.policy/v2\");\n        shouldEqual(forward.snapshot().compilerId(), \"magrathea.repository-governance.compiler/v2\");\n        shouldEqual(forward.snapshot().lifecycleAbandonDeclarations(), List.of(feature, release));\n        shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());\n        shouldEqual(forward.snapshot().semanticHash().equals(changedPrefix.snapshot().semanticHash()), false);\n        shouldEqual(feature.ancestry(), LifecycleAbandonAncestry.NONE);\n        shouldEqual(feature.gate(), LifecycleAbandonGate.NONE);\n        shouldEqual(feature.refScope(), LifecycleAbandonRefScope.SOURCE_ONLY);\n        shouldEqual(feature.commitDisposition(), LifecycleAbandonCommitDisposition.RETAIN);\n        shouldEqual(\n                feature.pullRequestDisposition(),\n                LifecycleAbandonPullRequestDisposition.SEPARATE_DECISION);\n\n        LifecycleAbandonFacts satisfyingFacts = new LifecycleAbandonFacts(\n                feature.operation(),\n                \"navigation\",\n                \"lifecycle-42\",\n                \"lifecycle-42\",\n                LifecycleState.ACTIVE,\n                \"refs/heads/feature/navigation\",\n                \"4444444444444444444444444444444444444444\",\n                Optional.of(\"4444444444444444444444444444444444444444\"));\n        LifecycleAbandonExplanation explanation = new LifecycleAbandonExplanation(List.of(\n                new ExplanationFact(\"operation\", \"abandon-feature\"),\n                new ExplanationFact(\"lifecycle.class.name\", \"feature\"),\n                new ExplanationFact(\"lifecycle.class.refPrefix\", \"refs/heads/feature/\"),\n                new ExplanationFact(\"instance.mapping\", \"EXACT_SINGLE_SEGMENT_SUFFIX\"),\n                new ExplanationFact(\"instance.value\", \"navigation\"),\n                new ExplanationFact(\"source.ref\", \"refs/heads/feature/navigation\"),\n                new ExplanationFact(\"source.disposition\", \"DELETE\"),\n                new ExplanationFact(\"snapshot.expectedId\", \"lifecycle-42\"),\n                new ExplanationFact(\"snapshot.state.from\", \"ACTIVE\"),\n                new ExplanationFact(\"snapshot.state.to\", \"ABANDONED\"),\n                new ExplanationFact(\"ancestry\", \"NONE\"),\n                new ExplanationFact(\"gate\", \"NONE\"),\n                new ExplanationFact(\"ref.scope\", \"SOURCE_ONLY\"),\n                new ExplanationFact(\"commit.disposition\", \"RETAIN\"),\n                new ExplanationFact(\"pullRequest.disposition\", \"SEPARATE_DECISION\")));\n        LifecycleAbandonAuthorization authorized = new LifecycleAbandonAuthorization(\n                Decision.ALLOW,\n                List.of(new Diagnostic(\n                        \"GOV-LIFECYCLE-ABANDON-009\",\n                        \"Lifecycle abandonment facts authorize one expected-ID source deletion and ACTIVE-to-ABANDONED transition.\")),\n                new LifecycleAbandonEffectPlan(\n                        List.of(new LifecycleAbandonRefDeleteEffect(\n                                \"refs/heads/feature/navigation\",\n                                \"4444444444444444444444444444444444444444\",\n                                LifecycleAbandonRefResult.ZERO)),\n                        Optional.of(new LifecycleAbandonStateTransition(\n                                \"lifecycle-42\",\n                                feature.operation(),\n                                \"navigation\",\n                                \"refs/heads/feature/navigation\",\n                                LifecycleState.ACTIVE,\n                                LifecycleState.ABANDONED))),\n                explanation);\n\n        shouldEqual(forward.authorizeLifecycleAbandon(satisfyingFacts), authorized);\n        shouldEqual(reordered.authorizeLifecycleAbandon(satisfyingFacts), authorized);\n        shouldEqual(\n                new CompiledPolicy(List.of()).authorizeLifecycleAbandon(satisfyingFacts),\n                deniedAbandon(\n                        \"GOV-LIFECYCLE-ABANDON-001\",\n                        \"No lifecycle abandonment is declared by the policy.\",\n                        new LifecycleAbandonExplanation(List.of())));\n        shouldEqual(\n                forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(\n                        new LifecycleOperation(\"abandon-support\"),\n                        satisfyingFacts.instance(),\n                        satisfyingFacts.expectedLifecycleSnapshotId(),\n                        satisfyingFacts.currentLifecycleSnapshotId(),\n                        satisfyingFacts.currentLifecycleState(),\n                        satisfyingFacts.sourceRef(),\n                        satisfyingFacts.expectedSourceObjectId(),\n                        satisfyingFacts.currentSourceObjectId())),\n                deniedAbandon(\n                        \"GOV-LIFECYCLE-ABANDON-002\",\n                        \"The lifecycle abandonment operation is not declared by the policy.\",\n                        new LifecycleAbandonExplanation(List.of())));\n        for (String invalid : List.of(\n                \"\", \".\", \"..\", \".hidden\", \"name.\", \"name.lock\", \"path/escape\", \"path\\\\escape\",\n                \"bad..name\", \"bad@{name\", \"bad name\", \"bad~name\", \"bad^name\", \"bad:name\", \"bad?name\",\n                \"bad*name\", \"bad[name\", \"bad\\u0001name\")) {\n            shouldEqual(\n                    forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(\n                            feature.operation(),\n                            invalid,\n                            satisfyingFacts.expectedLifecycleSnapshotId(),\n                            satisfyingFacts.currentLifecycleSnapshotId(),\n                            LifecycleState.ACTIVE,\n                            satisfyingFacts.sourceRef(),\n                            satisfyingFacts.expectedSourceObjectId(),\n                            satisfyingFacts.currentSourceObjectId())),\n                    deniedAbandon(\n                            \"GOV-LIFECYCLE-ABANDON-003\",\n                            \"The lifecycle abandonment instance is not one canonical Git-ref segment.\",\n                            new LifecycleAbandonExplanation(List.of())));\n        }\n        shouldEqual(\n                forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(\n                        feature.operation(),\n                        satisfyingFacts.instance(),\n                        satisfyingFacts.expectedLifecycleSnapshotId(),\n                        satisfyingFacts.currentLifecycleSnapshotId(),\n                        LifecycleState.ACTIVE,\n                        \"refs/heads/bugfix/navigation\",\n                        satisfyingFacts.expectedSourceObjectId(),\n                        satisfyingFacts.currentSourceObjectId())),\n                deniedAbandon(\n                        \"GOV-LIFECYCLE-ABANDON-004\",\n                        \"The lifecycle instance does not map to the exact declared source ref.\",\n                        new LifecycleAbandonExplanation(List.of())));\n        shouldEqual(\n                forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(\n                        feature.operation(),\n                        satisfyingFacts.instance(),\n                        \"lifecycle-42\",\n                        \"lifecycle-replaced\",\n                        LifecycleState.ABANDONED,\n                        satisfyingFacts.sourceRef(),\n                        satisfyingFacts.expectedSourceObjectId(),\n                        Optional.empty())),\n                new LifecycleAbandonAuthorization(\n                        Decision.DENY,\n                        List.of(\n                                new Diagnostic(\n                                        \"GOV-LIFECYCLE-ABANDON-005\",\n                                        \"The current lifecycle snapshot does not match the expected snapshot identity.\"),\n                                new Diagnostic(\n                                        \"GOV-LIFECYCLE-ABANDON-006\",\n                                        \"Lifecycle abandonment requires the current snapshot to be ACTIVE.\"),\n                                new Diagnostic(\n                                        \"GOV-LIFECYCLE-ABANDON-007\",\n                                        \"The declared lifecycle source ref is currently missing.\")),\n                        new LifecycleAbandonEffectPlan(List.of(), Optional.empty()),\n                        explanation));\n        shouldEqual(\n                forward.authorizeLifecycleAbandon(new LifecycleAbandonFacts(\n                        feature.operation(),\n                        satisfyingFacts.instance(),\n                        satisfyingFacts.expectedLifecycleSnapshotId(),\n                        satisfyingFacts.currentLifecycleSnapshotId(),\n                        LifecycleState.ACTIVE,\n                        satisfyingFacts.sourceRef(),\n                        satisfyingFacts.expectedSourceObjectId(),\n                        Optional.of(\"5555555555555555555555555555555555555555\"))),\n                deniedAbandon(\n                        \"GOV-LIFECYCLE-ABANDON-008\",\n                        \"The lifecycle source is not at its expected current object ID.\",\n                        explanation));\n\n        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleAbandons(\n                List.of(), List.of(feature, feature))), IllegalArgumentException.class);\n        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleAbandons(\n                List.of(), List.of(feature, new LifecycleAbandonDeclaration(\n                        feature.operation(),\n                        new LifecycleSourceClass(\"experiment\", \"refs/heads/experiment/\"),\n                        LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,\n                        SourceDisposition.DELETE)))), IllegalArgumentException.class);\n        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleAbandons(\n                List.of(), List.of(feature, new LifecycleAbandonDeclaration(\n                        new LifecycleOperation(\"abandon-experiment\"),\n                        new LifecycleSourceClass(\"feature\", \"refs/heads/experiment/\"),\n                        LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,\n                        SourceDisposition.DELETE)))), IllegalArgumentException.class);\n        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleAbandons(\n                List.of(), List.of(feature, new LifecycleAbandonDeclaration(\n                        new LifecycleOperation(\"abandon-subfeature\"),\n                        new LifecycleSourceClass(\"subfeature\", \"refs/heads/feature/nested/\"),\n                        LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,\n                        SourceDisposition.DELETE)))), IllegalArgumentException.class);\n        shouldEqual(constructionFailure(() -> new LifecycleAbandonDeclaration(\n                feature.operation(),\n                feature.lifecycleClass(),\n                feature.instanceMapping(),\n                SourceDisposition.KEEP)), IllegalArgumentException.class);\n        shouldEqual(constructionFailure(() -> new LifecycleAbandonDeclaration(\n                feature.operation(),\n                new LifecycleSourceClass(\"feature\", \"feature/\"),\n                feature.instanceMapping(),\n                SourceDisposition.DELETE)), IllegalArgumentException.class);\n    }\n\n    public void it_composes_all_policy_declarations_in_one_semantic_snapshot() {"
+                },
+                {
+                  "oldText": "    private LifecycleStartDeclaration startDeclaration(\n",
+                  "newText": "    private LifecycleAbandonAuthorization deniedAbandon(\n            String code, String message, LifecycleAbandonExplanation explanation) {\n        return new LifecycleAbandonAuthorization(\n                Decision.DENY,\n                List.of(new Diagnostic(code, message)),\n                new LifecycleAbandonEffectPlan(List.of(), Optional.empty()),\n                explanation);\n    }\n\n    private LifecycleStartDeclaration startDeclaration(\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_iyeLvy1qZrJETkX2Of6KLDNi|fc_02d7c5ed30225081016a567407ede48191ab7b7f515857b03a",
+      "name": "edit",
+      "content": "Successfully replaced 3 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "The specification names absent abandonment members. I’ll run only that example for meaningful missing-member RED.",
+      "tool_calls": [
+        {
+          "id": "call_ySrWWvRsFvBbWubxrVKogBsg|fc_02d7c5ed30225081016a567437de7c819186cbeeee2420f3fb",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment --report <temp>/req-gov-029-red.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ySrWWvRsFvBbWubxrVKogBsg|fc_02d7c5ed30225081016a567437de7c819186cbeeee2420f3fb",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompilation failed:\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:27:71: error: cannot find symbol   symbol:   class LifecycleAbandonAncestry   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:28:71: error: cannot find symbol   symbol:   class LifecycleAbandonAuthorization   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:29:71: error: cannot find symbol   symbol:   class LifecycleAbandonCommitDisposition   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:30:71: error: cannot find symbol   symbol:   class LifecycleAbandonDeclaration   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:31:71: error: cannot find symbol   symbol:   class LifecycleAbandonEffectPlan   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:32:71: error: cannot find symbol   symbol:   class LifecycleAbandonExplanation   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:33:71: error: cannot find symbol   symbol:   class LifecycleAbandonFacts   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:34:71: error: cannot find symbol   symbol:   class LifecycleAbandonGate   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:35:71: error: cannot find symbol   symbol:   class LifecycleAbandonPullRequestDisposition   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:36:71: error: cannot find symbol   symbol:   class LifecycleAbandonRefDeleteEffect   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:37:71: error: cannot find symbol   symbol:   class LifecycleAbandonRefResult   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:38:71: error: cannot find symbol   symbol:   class LifecycleAbandonRefScope   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:39:71: error: cannot find symbol   symbol:   class LifecycleAbandonStateTransition   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1535:42: error: cannot find symbol   symbol:   class LifecycleAbandonExplanation   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1534:13: error: cannot find symbol   symbol:   class LifecycleAbandonAuthorization   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1292:9: error: cannot find symbol   symbol:   class LifecycleAbandonDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1292:51: error: cannot find symbol   symbol:   class LifecycleAbandonDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1297:9: error: cannot find symbol   symbol:   class LifecycleAbandonDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1297:51: error: cannot find symbol   symbol:   class LifecycleAbandonDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1309:29: error: cannot find symbol   symbol:   class LifecycleAbandonDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1318:39: error: cannot find symbol   symbol:   method lifecycleAbandonDeclarations()   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1321:41: error: cannot find symbol   symbol:   variable LifecycleAbandonAncestry   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1322:37: error: cannot find symbol   symbol:   variable LifecycleAbandonGate   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1323:41: error: cannot find symbol   symbol:   variable LifecycleAbandonRefScope   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1324:50: error: cannot find symbol   symbol:   variable LifecycleAbandonCommitDisposition   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1327:17: error: cannot find symbol   symbol:   variable LifecycleAbandonPullRequestDisposition   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1329:9: error: cannot find symbol   symbol:   class LifecycleAbandonFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1329:53: error: cannot find symbol   symbol:   class LifecycleAbandonFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1338:9: error: cannot find symbol   symbol:   class LifecycleAbandonExplanation   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1338:55: error: cannot find symbol   symbol:   class LifecycleAbandonExplanation   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1354:9: error: cannot find symbol   symbol:   class LifecycleAbandonAuthorization   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1354:56: error: cannot find symbol   symbol:   class LifecycleAbandonAuthorization   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1359:21: error: cannot find symbol   symbol:   class LifecycleAbandonEffectPlan   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1360:37: error: cannot find symbol   symbol:   class LifecycleAbandonRefDeleteEffect   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1363:33: error: cannot find symbol   symbol:   variable LifecycleAbandonRefResult   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1364:41: error: cannot find symbol   symbol:   class LifecycleAbandonStateTransition   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1370:47: error: cannot find symbol   symbol:   variable ABANDONED   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleState\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1380:29: error: cannot find symbol   symbol:   class LifecycleAbandonExplanation   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1382:55: error: cannot find symbol   symbol:   class LifecycleAbandonFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1394:29: error: cannot find symbol   symbol:   class LifecycleAbandonExplanation   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1400:59: error: cannot find symbol   symbol:   class LifecycleAbandonFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1412:33: error: cannot find symbol   symbol:   class LifecycleAbandonExplanation   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1415:55: error: cannot find symbol   symbol:   class LifecycleAbandonFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1427:29: error: cannot find symbol   symbol:   class LifecycleAbandonExplanation   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1438:21: error: cannot find symbol   symbol:   class LifecycleAbandonAuthorization   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1450:29: error: cannot find symbol   symbol:   class LifecycleAbandonEffectPlan   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1429:55: error: cannot find symbol   symbol:   class LifecycleAbandonFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1434:39: error: cannot find symbol   symbol:   variable ABANDONED   location: class works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleState\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1453:55: error: cannot find symbol   symbol:   class LifecycleAbandonFacts   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1470:49: error: cannot find symbol   symbol:   class LifecycleAbandonDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1476:49: error: cannot find symbol   symbol:   class LifecycleAbandonDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1482:49: error: cannot find symbol   symbol:   class LifecycleAbandonDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1487:51: error: cannot find symbol   symbol:   class LifecycleAbandonDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1492:51: error: cannot find symbol   symbol:   class LifecycleAbandonDeclaration   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1536:20: error: cannot find symbol   symbol:   class LifecycleAbandonAuthorization   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java:1539:21: error: cannot find symbol   symbol:   class LifecycleAbandonEffectPlan   location: class spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "RED is on the absent abandonment API. I’ll add the first coherent declaration and snapshot boundary.",
+      "tool_calls": [
+        {
+          "id": "call_SsbEt0aOxkM10r6UfERFCtxZ|fc_02d7c5ed30225081016a567451b354819183e5f25f42d535e2",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+              "edits": [
+                {
+                  "oldText": "    private static final Diagnostic LIFECYCLE_START_AUTHORIZED = new Diagnostic(\n            \"GOV-LIFECYCLE-START-009\",\n            \"Lifecycle start facts authorize one expected-zero ref creation and ACTIVE snapshot.\");\n",
+                  "newText": "    private static final Diagnostic LIFECYCLE_START_AUTHORIZED = new Diagnostic(\n            \"GOV-LIFECYCLE-START-009\",\n            \"Lifecycle start facts authorize one expected-zero ref creation and ACTIVE snapshot.\");\n    private static final Diagnostic LIFECYCLE_ABANDON_NOT_DECLARED = new Diagnostic(\n            \"GOV-LIFECYCLE-ABANDON-001\", \"No lifecycle abandonment is declared by the policy.\");\n    private static final Diagnostic LIFECYCLE_ABANDON_OPERATION_NOT_DECLARED = new Diagnostic(\n            \"GOV-LIFECYCLE-ABANDON-002\", \"The lifecycle abandonment operation is not declared by the policy.\");\n    private static final Diagnostic LIFECYCLE_ABANDON_INSTANCE_INVALID = new Diagnostic(\n            \"GOV-LIFECYCLE-ABANDON-003\",\n            \"The lifecycle abandonment instance is not one canonical Git-ref segment.\");\n    private static final Diagnostic LIFECYCLE_ABANDON_SOURCE_NOT_DECLARED = new Diagnostic(\n            \"GOV-LIFECYCLE-ABANDON-004\", \"The lifecycle instance does not map to the exact declared source ref.\");\n    private static final Diagnostic LIFECYCLE_ABANDON_SNAPSHOT_MISMATCH = new Diagnostic(\n            \"GOV-LIFECYCLE-ABANDON-005\",\n            \"The current lifecycle snapshot does not match the expected snapshot identity.\");\n    private static final Diagnostic LIFECYCLE_ABANDON_NOT_ACTIVE = new Diagnostic(\n            \"GOV-LIFECYCLE-ABANDON-006\", \"Lifecycle abandonment requires the current snapshot to be ACTIVE.\");\n    private static final Diagnostic LIFECYCLE_ABANDON_SOURCE_MISSING = new Diagnostic(\n            \"GOV-LIFECYCLE-ABANDON-007\", \"The declared lifecycle source ref is currently missing.\");\n    private static final Diagnostic LIFECYCLE_ABANDON_SOURCE_STALE = new Diagnostic(\n            \"GOV-LIFECYCLE-ABANDON-008\", \"The lifecycle source is not at its expected current object ID.\");\n    private static final Diagnostic LIFECYCLE_ABANDON_AUTHORIZED = new Diagnostic(\n            \"GOV-LIFECYCLE-ABANDON-009\",\n            \"Lifecycle abandonment facts authorize one expected-ID source deletion and ACTIVE-to-ABANDONED transition.\");\n"
+                },
+                {
+                  "oldText": "    private static final Comparator<LifecycleTransitionDeclaration> CANONICAL_LIFECYCLE_ORDER = Comparator\n",
+                  "newText": "    private static final Comparator<LifecycleAbandonDeclaration> CANONICAL_LIFECYCLE_ABANDON_ORDER = Comparator\n            .comparing((LifecycleAbandonDeclaration declaration) -> declaration.operation().name())\n            .thenComparing(declaration -> declaration.lifecycleClass().name())\n            .thenComparing(declaration -> declaration.lifecycleClass().refPrefix())\n            .thenComparing(declaration -> declaration.instanceMapping().name())\n            .thenComparing(declaration -> declaration.sourceDisposition().name());\n    private static final Comparator<LifecycleTransitionDeclaration> CANONICAL_LIFECYCLE_ORDER = Comparator\n"
+                },
+                {
+                  "oldText": "    public static CompiledPolicy withLifecycleStarts(\n            List<Rule> rules, List<LifecycleStartDeclaration> lifecycleStartDeclarations) {\n        return new CompiledPolicy(\n                rules,\n                Optional.empty(),\n                Optional.empty(),\n                List.of(),\n                List.of(),\n                List.of(),\n                lifecycleStartDeclarations,\n                true);\n    }\n",
+                  "newText": "    public static CompiledPolicy withLifecycleStarts(\n            List<Rule> rules, List<LifecycleStartDeclaration> lifecycleStartDeclarations) {\n        return new CompiledPolicy(\n                rules,\n                Optional.empty(),\n                Optional.empty(),\n                List.of(),\n                List.of(),\n                List.of(),\n                lifecycleStartDeclarations,\n                List.of(),\n                true);\n    }\n\n    public static CompiledPolicy withLifecycleAbandons(\n            List<Rule> rules, List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {\n        return new CompiledPolicy(\n                rules,\n                Optional.empty(),\n                Optional.empty(),\n                List.of(),\n                List.of(),\n                List.of(),\n                List.of(),\n                lifecycleAbandonDeclarations,\n                true);\n    }\n"
+                },
+                {
+                  "oldText": "                lifecycleCompletionDeclarations,\n                List.of(),\n                false);\n",
+                  "newText": "                lifecycleCompletionDeclarations,\n                List.of(),\n                List.of(),\n                false);\n"
+                },
+                {
+                  "oldText": "            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,\n            List<LifecycleStartDeclaration> lifecycleStartDeclarations,\n            boolean nextSchema) {\n",
+                  "newText": "            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,\n            List<LifecycleStartDeclaration> lifecycleStartDeclarations,\n            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,\n            boolean nextSchema) {\n"
+                },
+                {
+                  "oldText": "        List<LifecycleStartDeclaration> canonicalLifecycleStarts = suppliedLifecycleStarts.stream()\n                .sorted(CANONICAL_LIFECYCLE_START_ORDER)\n                .toList();\n        String schemaId = nextSchema ? NEXT_SCHEMA_ID : SCHEMA_ID;\n",
+                  "newText": "        List<LifecycleStartDeclaration> canonicalLifecycleStarts = suppliedLifecycleStarts.stream()\n                .sorted(CANONICAL_LIFECYCLE_START_ORDER)\n                .toList();\n        List<LifecycleAbandonDeclaration> suppliedLifecycleAbandons = Objects.requireNonNull(\n                        lifecycleAbandonDeclarations, \"lifecycleAbandonDeclarations\").stream()\n                .map(declaration -> Objects.requireNonNull(declaration, \"lifecycleAbandonDeclaration\"))\n                .toList();\n        validateLifecycleAbandonDeclarations(suppliedLifecycleAbandons);\n        List<LifecycleAbandonDeclaration> canonicalLifecycleAbandons = suppliedLifecycleAbandons.stream()\n                .sorted(CANONICAL_LIFECYCLE_ABANDON_ORDER)\n                .toList();\n        String schemaId = nextSchema ? NEXT_SCHEMA_ID : SCHEMA_ID;\n"
+                },
+                {
+                  "oldText": "                        canonicalCompatibleUpgrades,\n                        canonicalLifecycleCompletions,\n                        canonicalLifecycleStarts)).value(),\n                canonicalRules,\n                bootstrapDeclaration,\n                pullRequestMergeDeclaration,\n                canonicalLifecycleTransitions,\n                canonicalCompatibleUpgrades,\n                canonicalLifecycleCompletions,\n                canonicalLifecycleStarts);\n",
+                  "newText": "                        canonicalCompatibleUpgrades,\n                        canonicalLifecycleCompletions,\n                        canonicalLifecycleStarts,\n                        canonicalLifecycleAbandons)).value(),\n                canonicalRules,\n                bootstrapDeclaration,\n                pullRequestMergeDeclaration,\n                canonicalLifecycleTransitions,\n                canonicalCompatibleUpgrades,\n                canonicalLifecycleCompletions,\n                canonicalLifecycleStarts,\n                canonicalLifecycleAbandons);\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_SsbEt0aOxkM10r6UfERFCtxZ|fc_02d7c5ed30225081016a567451b354819183e5f25f42d535e2",
+      "name": "edit",
+      "content": "Successfully replaced 7 block(s) in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll extend the policy factory and canonical framing with one bounded exact edit transaction.",
+      "tool_calls": [
+        {
+          "id": "call_TDAb2wVLBNBp82hpgPuWWaYL|fc_02d7c5ed30225081016a5674749f0c81918ca3faff31dcfb58",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+              "edits": [
+                {
+                  "oldText": "    private static LifecycleStartAuthorization deniedLifecycleStart(Diagnostic diagnostic) {\n        return new LifecycleStartAuthorization(\n                Decision.DENY,\n                List.of(diagnostic),\n                new LifecycleStartEffectPlan(List.of(), Optional.empty()));\n    }\n\n    public LifecycleAuthorization authorizeLifecycleTransition(LifecycleFacts facts) {\n",
+                  "newText": "    private static LifecycleStartAuthorization deniedLifecycleStart(Diagnostic diagnostic) {\n        return new LifecycleStartAuthorization(\n                Decision.DENY,\n                List.of(diagnostic),\n                new LifecycleStartEffectPlan(List.of(), Optional.empty()));\n    }\n\n    public LifecycleAbandonAuthorization authorizeLifecycleAbandon(LifecycleAbandonFacts facts) {\n        Objects.requireNonNull(facts, \"facts\");\n        List<LifecycleAbandonDeclaration> candidates = snapshot.lifecycleAbandonDeclarations();\n        if (candidates.isEmpty()) {\n            return deniedLifecycleAbandon(\n                    LIFECYCLE_ABANDON_NOT_DECLARED, new LifecycleAbandonExplanation(List.of()));\n        }\n        candidates = candidates.stream()\n                .filter(declaration -> declaration.operation().equals(facts.operation()))\n                .toList();\n        if (candidates.isEmpty()) {\n            return deniedLifecycleAbandon(\n                    LIFECYCLE_ABANDON_OPERATION_NOT_DECLARED, new LifecycleAbandonExplanation(List.of()));\n        }\n        if (!isCanonicalSingleRefSegment(facts.instance())) {\n            return deniedLifecycleAbandon(\n                    LIFECYCLE_ABANDON_INSTANCE_INVALID, new LifecycleAbandonExplanation(List.of()));\n        }\n\n        LifecycleAbandonDeclaration declaration = candidates.getFirst();\n        if (!declaration.sourceRef(facts.instance()).equals(facts.sourceRef())) {\n            return deniedLifecycleAbandon(\n                    LIFECYCLE_ABANDON_SOURCE_NOT_DECLARED, new LifecycleAbandonExplanation(List.of()));\n        }\n\n        LifecycleAbandonExplanation explanation = lifecycleAbandonExplanation(declaration, facts);\n        List<Diagnostic> diagnostics = new ArrayList<>();\n        if (!facts.expectedLifecycleSnapshotId().equals(facts.currentLifecycleSnapshotId())) {\n            diagnostics.add(LIFECYCLE_ABANDON_SNAPSHOT_MISMATCH);\n        }\n        if (facts.currentLifecycleState() != LifecycleState.ACTIVE) {\n            diagnostics.add(LIFECYCLE_ABANDON_NOT_ACTIVE);\n        }\n        if (facts.currentSourceObjectId().isEmpty()) {\n            diagnostics.add(LIFECYCLE_ABANDON_SOURCE_MISSING);\n        } else if (!facts.expectedSourceObjectId().equals(facts.currentSourceObjectId().orElseThrow())) {\n            diagnostics.add(LIFECYCLE_ABANDON_SOURCE_STALE);\n        }\n        if (!diagnostics.isEmpty()) {\n            return new LifecycleAbandonAuthorization(\n                    Decision.DENY,\n                    diagnostics,\n                    new LifecycleAbandonEffectPlan(List.of(), Optional.empty()),\n                    explanation);\n        }\n\n        LifecycleAbandonRefDeleteEffect refDelete = new LifecycleAbandonRefDeleteEffect(\n                facts.sourceRef(), facts.expectedSourceObjectId(), LifecycleAbandonRefResult.ZERO);\n        LifecycleAbandonStateTransition stateTransition = new LifecycleAbandonStateTransition(\n                facts.expectedLifecycleSnapshotId(),\n                facts.operation(),\n                facts.instance(),\n                facts.sourceRef(),\n                LifecycleState.ACTIVE,\n                LifecycleState.ABANDONED);\n        return new LifecycleAbandonAuthorization(\n                Decision.ALLOW,\n                List.of(LIFECYCLE_ABANDON_AUTHORIZED),\n                new LifecycleAbandonEffectPlan(List.of(refDelete), Optional.of(stateTransition)),\n                explanation);\n    }\n\n    private static LifecycleAbandonAuthorization deniedLifecycleAbandon(\n            Diagnostic diagnostic, LifecycleAbandonExplanation explanation) {\n        return new LifecycleAbandonAuthorization(\n                Decision.DENY,\n                List.of(diagnostic),\n                new LifecycleAbandonEffectPlan(List.of(), Optional.empty()),\n                explanation);\n    }\n\n    private static LifecycleAbandonExplanation lifecycleAbandonExplanation(\n            LifecycleAbandonDeclaration declaration, LifecycleAbandonFacts facts) {\n        return new LifecycleAbandonExplanation(List.of(\n                new ExplanationFact(\"operation\", declaration.operation().name()),\n                new ExplanationFact(\"lifecycle.class.name\", declaration.lifecycleClass().name()),\n                new ExplanationFact(\"lifecycle.class.refPrefix\", declaration.lifecycleClass().refPrefix()),\n                new ExplanationFact(\"instance.mapping\", declaration.instanceMapping().name()),\n                new ExplanationFact(\"instance.value\", facts.instance()),\n                new ExplanationFact(\"source.ref\", facts.sourceRef()),\n                new ExplanationFact(\"source.disposition\", declaration.sourceDisposition().name()),\n                new ExplanationFact(\"snapshot.expectedId\", facts.expectedLifecycleSnapshotId()),\n                new ExplanationFact(\"snapshot.state.from\", LifecycleState.ACTIVE.name()),\n                new ExplanationFact(\"snapshot.state.to\", LifecycleState.ABANDONED.name()),\n                new ExplanationFact(\"ancestry\", declaration.ancestry().name()),\n                new ExplanationFact(\"gate\", declaration.gate().name()),\n                new ExplanationFact(\"ref.scope\", declaration.refScope().name()),\n                new ExplanationFact(\"commit.disposition\", declaration.commitDisposition().name()),\n                new ExplanationFact(\n                        \"pullRequest.disposition\", declaration.pullRequestDisposition().name())));\n    }\n\n    public LifecycleAuthorization authorizeLifecycleTransition(LifecycleFacts facts) {\n"
+                },
+                {
+                  "oldText": "            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,\n            List<LifecycleStartDeclaration> lifecycleStartDeclarations) {\n",
+                  "newText": "            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,\n            List<LifecycleStartDeclaration> lifecycleStartDeclarations,\n            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {\n"
+                },
+                {
+                  "oldText": "        if (!compatibleUpgradeDeclarations.isEmpty()) {\n",
+                  "newText": "        if (!lifecycleAbandonDeclarations.isEmpty()) {\n            fields.put(\"lifecycle.abandon.count\", Integer.toString(lifecycleAbandonDeclarations.size()));\n            for (int index = 0; index < lifecycleAbandonDeclarations.size(); index++) {\n                LifecycleAbandonDeclaration declaration = lifecycleAbandonDeclarations.get(index);\n                String prefix = \"lifecycle.abandon.\" + index + \".\";\n                fields.put(prefix + \"operation\", declaration.operation().name());\n                fields.put(prefix + \"lifecycleClass.name\", declaration.lifecycleClass().name());\n                fields.put(prefix + \"lifecycleClass.refPrefix\", declaration.lifecycleClass().refPrefix());\n                fields.put(prefix + \"instanceMapping\", declaration.instanceMapping().name());\n                fields.put(prefix + \"sourceDisposition\", declaration.sourceDisposition().name());\n                fields.put(prefix + \"ancestry\", declaration.ancestry().name());\n                fields.put(prefix + \"gate\", declaration.gate().name());\n                fields.put(prefix + \"refScope\", declaration.refScope().name());\n                fields.put(prefix + \"commitDisposition\", declaration.commitDisposition().name());\n                fields.put(prefix + \"pullRequestDisposition\", declaration.pullRequestDisposition().name());\n            }\n        }\n        if (!compatibleUpgradeDeclarations.isEmpty()) {\n"
+                },
+                {
+                  "oldText": "    public enum LifecycleStartRefExpectation { EXPECTED_ZERO }\n\n    public enum LifecycleState { ACTIVE }\n",
+                  "newText": "    public enum LifecycleStartRefExpectation { EXPECTED_ZERO }\n\n    public enum LifecycleAbandonAncestry { NONE }\n\n    public enum LifecycleAbandonGate { NONE }\n\n    public enum LifecycleAbandonRefScope { SOURCE_ONLY }\n\n    public enum LifecycleAbandonCommitDisposition { RETAIN }\n\n    public enum LifecycleAbandonPullRequestDisposition { SEPARATE_DECISION }\n\n    public enum LifecycleAbandonRefResult { ZERO }\n\n    public enum LifecycleState { ACTIVE, ABANDONED }\n"
+                },
+                {
+                  "oldText": "    public record LifecycleTransitionDeclaration(\n",
+                  "newText": "    public record LifecycleAbandonDeclaration(\n            LifecycleOperation operation,\n            LifecycleSourceClass lifecycleClass,\n            LifecycleInstanceMapping instanceMapping,\n            SourceDisposition sourceDisposition) {\n        public LifecycleAbandonDeclaration {\n            Objects.requireNonNull(operation, \"operation\");\n            Objects.requireNonNull(lifecycleClass, \"lifecycleClass\");\n            requireRefMappingPrefix(lifecycleClass.refPrefix(), \"lifecycleClass.refPrefix\", \"refs/heads/\", true);\n            Objects.requireNonNull(instanceMapping, \"instanceMapping\");\n            Objects.requireNonNull(sourceDisposition, \"sourceDisposition\");\n            if (sourceDisposition != SourceDisposition.DELETE) {\n                throw new IllegalArgumentException(\"sourceDisposition must be DELETE\");\n            }\n        }\n\n        public LifecycleAbandonAncestry ancestry() {\n            return LifecycleAbandonAncestry.NONE;\n        }\n\n        public LifecycleAbandonGate gate() {\n            return LifecycleAbandonGate.NONE;\n        }\n\n        public LifecycleAbandonRefScope refScope() {\n            return LifecycleAbandonRefScope.SOURCE_ONLY;\n        }\n\n        public LifecycleAbandonCommitDisposition commitDisposition() {\n            return LifecycleAbandonCommitDisposition.RETAIN;\n        }\n\n        public LifecycleAbandonPullRequestDisposition pullRequestDisposition() {\n            return LifecycleAbandonPullRequestDisposition.SEPARATE_DECISION;\n        }\n\n        private String sourceRef(String instance) {\n            return requireExactRef(lifecycleClass.refPrefix() + instance, \"sourceRef\");\n        }\n    }\n\n    public record LifecycleAbandonFacts(\n            LifecycleOperation operation,\n            String instance,\n            String expectedLifecycleSnapshotId,\n            String currentLifecycleSnapshotId,\n            LifecycleState currentLifecycleState,\n            String sourceRef,\n            String expectedSourceObjectId,\n            Optional<String> currentSourceObjectId) {\n        public LifecycleAbandonFacts {\n            Objects.requireNonNull(operation, \"operation\");\n            Objects.requireNonNull(instance, \"instance\");\n            requireText(expectedLifecycleSnapshotId, \"expectedLifecycleSnapshotId\");\n            requireText(currentLifecycleSnapshotId, \"currentLifecycleSnapshotId\");\n            Objects.requireNonNull(currentLifecycleState, \"currentLifecycleState\");\n            requireExactRef(sourceRef, \"sourceRef\");\n            requireText(expectedSourceObjectId, \"expectedSourceObjectId\");\n            currentSourceObjectId = Objects.requireNonNull(currentSourceObjectId, \"currentSourceObjectId\");\n            currentSourceObjectId.ifPresent(objectId -> requireText(objectId, \"currentSourceObjectId\"));\n        }\n    }\n\n    public record LifecycleTransitionDeclaration(\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_TDAb2wVLBNBp82hpgPuWWaYL|fc_02d7c5ed30225081016a5674749f0c81918ca3faff31dcfb58",
+      "name": "edit",
+      "content": "Found 2 occurrences of edits[1] in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java. Each oldText must be unique. Please provide more context to make it unique.",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "The attempted transaction was rejected because one match was not unique and changed nothing. I’ll retry with uniquely bounded blocks.",
+      "tool_calls": [
+        {
+          "id": "call_NSaITzduGoxc7sh2x8h1lUOt|fc_02d7c5ed30225081016a5674a193f08191acdb0c5f225be332",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+              "edits": [
+                {
+                  "oldText": "    private static LifecycleStartAuthorization deniedLifecycleStart(Diagnostic diagnostic) {\n        return new LifecycleStartAuthorization(\n                Decision.DENY,\n                List.of(diagnostic),\n                new LifecycleStartEffectPlan(List.of(), Optional.empty()));\n    }\n\n    public LifecycleAuthorization authorizeLifecycleTransition(LifecycleFacts facts) {\n",
+                  "newText": "    private static LifecycleStartAuthorization deniedLifecycleStart(Diagnostic diagnostic) {\n        return new LifecycleStartAuthorization(\n                Decision.DENY,\n                List.of(diagnostic),\n                new LifecycleStartEffectPlan(List.of(), Optional.empty()));\n    }\n\n    public LifecycleAbandonAuthorization authorizeLifecycleAbandon(LifecycleAbandonFacts facts) {\n        Objects.requireNonNull(facts, \"facts\");\n        List<LifecycleAbandonDeclaration> candidates = snapshot.lifecycleAbandonDeclarations();\n        if (candidates.isEmpty()) {\n            return deniedLifecycleAbandon(\n                    LIFECYCLE_ABANDON_NOT_DECLARED, new LifecycleAbandonExplanation(List.of()));\n        }\n        candidates = candidates.stream()\n                .filter(declaration -> declaration.operation().equals(facts.operation()))\n                .toList();\n        if (candidates.isEmpty()) {\n            return deniedLifecycleAbandon(\n                    LIFECYCLE_ABANDON_OPERATION_NOT_DECLARED, new LifecycleAbandonExplanation(List.of()));\n        }\n        if (!isCanonicalSingleRefSegment(facts.instance())) {\n            return deniedLifecycleAbandon(\n                    LIFECYCLE_ABANDON_INSTANCE_INVALID, new LifecycleAbandonExplanation(List.of()));\n        }\n\n        LifecycleAbandonDeclaration declaration = candidates.getFirst();\n        if (!declaration.sourceRef(facts.instance()).equals(facts.sourceRef())) {\n            return deniedLifecycleAbandon(\n                    LIFECYCLE_ABANDON_SOURCE_NOT_DECLARED, new LifecycleAbandonExplanation(List.of()));\n        }\n\n        LifecycleAbandonExplanation explanation = lifecycleAbandonExplanation(declaration, facts);\n        List<Diagnostic> diagnostics = new ArrayList<>();\n        if (!facts.expectedLifecycleSnapshotId().equals(facts.currentLifecycleSnapshotId())) {\n            diagnostics.add(LIFECYCLE_ABANDON_SNAPSHOT_MISMATCH);\n        }\n        if (facts.currentLifecycleState() != LifecycleState.ACTIVE) {\n            diagnostics.add(LIFECYCLE_ABANDON_NOT_ACTIVE);\n        }\n        if (facts.currentSourceObjectId().isEmpty()) {\n            diagnostics.add(LIFECYCLE_ABANDON_SOURCE_MISSING);\n        } else if (!facts.expectedSourceObjectId().equals(facts.currentSourceObjectId().orElseThrow())) {\n            diagnostics.add(LIFECYCLE_ABANDON_SOURCE_STALE);\n        }\n        if (!diagnostics.isEmpty()) {\n            return new LifecycleAbandonAuthorization(\n                    Decision.DENY,\n                    diagnostics,\n                    new LifecycleAbandonEffectPlan(List.of(), Optional.empty()),\n                    explanation);\n        }\n\n        LifecycleAbandonRefDeleteEffect refDelete = new LifecycleAbandonRefDeleteEffect(\n                facts.sourceRef(), facts.expectedSourceObjectId(), LifecycleAbandonRefResult.ZERO);\n        LifecycleAbandonStateTransition stateTransition = new LifecycleAbandonStateTransition(\n                facts.expectedLifecycleSnapshotId(),\n                facts.operation(),\n                facts.instance(),\n                facts.sourceRef(),\n                LifecycleState.ACTIVE,\n                LifecycleState.ABANDONED);\n        return new LifecycleAbandonAuthorization(\n                Decision.ALLOW,\n                List.of(LIFECYCLE_ABANDON_AUTHORIZED),\n                new LifecycleAbandonEffectPlan(List.of(refDelete), Optional.of(stateTransition)),\n                explanation);\n    }\n\n    private static LifecycleAbandonAuthorization deniedLifecycleAbandon(\n            Diagnostic diagnostic, LifecycleAbandonExplanation explanation) {\n        return new LifecycleAbandonAuthorization(\n                Decision.DENY,\n                List.of(diagnostic),\n                new LifecycleAbandonEffectPlan(List.of(), Optional.empty()),\n                explanation);\n    }\n\n    private static LifecycleAbandonExplanation lifecycleAbandonExplanation(\n            LifecycleAbandonDeclaration declaration, LifecycleAbandonFacts facts) {\n        return new LifecycleAbandonExplanation(List.of(\n                new ExplanationFact(\"operation\", declaration.operation().name()),\n                new ExplanationFact(\"lifecycle.class.name\", declaration.lifecycleClass().name()),\n                new ExplanationFact(\"lifecycle.class.refPrefix\", declaration.lifecycleClass().refPrefix()),\n                new ExplanationFact(\"instance.mapping\", declaration.instanceMapping().name()),\n                new ExplanationFact(\"instance.value\", facts.instance()),\n                new ExplanationFact(\"source.ref\", facts.sourceRef()),\n                new ExplanationFact(\"source.disposition\", declaration.sourceDisposition().name()),\n                new ExplanationFact(\"snapshot.expectedId\", facts.expectedLifecycleSnapshotId()),\n                new ExplanationFact(\"snapshot.state.from\", LifecycleState.ACTIVE.name()),\n                new ExplanationFact(\"snapshot.state.to\", LifecycleState.ABANDONED.name()),\n                new ExplanationFact(\"ancestry\", declaration.ancestry().name()),\n                new ExplanationFact(\"gate\", declaration.gate().name()),\n                new ExplanationFact(\"ref.scope\", declaration.refScope().name()),\n                new ExplanationFact(\"commit.disposition\", declaration.commitDisposition().name()),\n                new ExplanationFact(\n                        \"pullRequest.disposition\", declaration.pullRequestDisposition().name())));\n    }\n\n    public LifecycleAuthorization authorizeLifecycleTransition(LifecycleFacts facts) {\n"
+                },
+                {
+                  "oldText": "    private static Map<String, String> normalizedFields(\n            String schemaId,\n            String compilerId,\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,\n            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,\n            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,\n            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,\n            List<LifecycleStartDeclaration> lifecycleStartDeclarations) {\n",
+                  "newText": "    private static Map<String, String> normalizedFields(\n            String schemaId,\n            String compilerId,\n            List<Rule> rules,\n            Optional<BootstrapDeclaration> bootstrapDeclaration,\n            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,\n            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,\n            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,\n            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,\n            List<LifecycleStartDeclaration> lifecycleStartDeclarations,\n            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {\n"
+                },
+                {
+                  "oldText": "        if (!compatibleUpgradeDeclarations.isEmpty()) {\n",
+                  "newText": "        if (!lifecycleAbandonDeclarations.isEmpty()) {\n            fields.put(\"lifecycle.abandon.count\", Integer.toString(lifecycleAbandonDeclarations.size()));\n            for (int index = 0; index < lifecycleAbandonDeclarations.size(); index++) {\n                LifecycleAbandonDeclaration declaration = lifecycleAbandonDeclarations.get(index);\n                String prefix = \"lifecycle.abandon.\" + index + \".\";\n                fields.put(prefix + \"operation\", declaration.operation().name());\n                fields.put(prefix + \"lifecycleClass.name\", declaration.lifecycleClass().name());\n                fields.put(prefix + \"lifecycleClass.refPrefix\", declaration.lifecycleClass().refPrefix());\n                fields.put(prefix + \"instanceMapping\", declaration.instanceMapping().name());\n                fields.put(prefix + \"sourceDisposition\", declaration.sourceDisposition().name());\n                fields.put(prefix + \"ancestry\", declaration.ancestry().name());\n                fields.put(prefix + \"gate\", declaration.gate().name());\n                fields.put(prefix + \"refScope\", declaration.refScope().name());\n                fields.put(prefix + \"commitDisposition\", declaration.commitDisposition().name());\n                fields.put(prefix + \"pullRequestDisposition\", declaration.pullRequestDisposition().name());\n            }\n        }\n        if (!compatibleUpgradeDeclarations.isEmpty()) {\n"
+                },
+                {
+                  "oldText": "    public enum LifecycleStartRefExpectation { EXPECTED_ZERO }\n\n    public enum LifecycleState { ACTIVE }\n",
+                  "newText": "    public enum LifecycleStartRefExpectation { EXPECTED_ZERO }\n\n    public enum LifecycleAbandonAncestry { NONE }\n\n    public enum LifecycleAbandonGate { NONE }\n\n    public enum LifecycleAbandonRefScope { SOURCE_ONLY }\n\n    public enum LifecycleAbandonCommitDisposition { RETAIN }\n\n    public enum LifecycleAbandonPullRequestDisposition { SEPARATE_DECISION }\n\n    public enum LifecycleAbandonRefResult { ZERO }\n\n    public enum LifecycleState { ACTIVE, ABANDONED }\n"
+                },
+                {
+                  "oldText": "    public record LifecycleTransitionDeclaration(\n",
+                  "newText": "    public record LifecycleAbandonDeclaration(\n            LifecycleOperation operation,\n            LifecycleSourceClass lifecycleClass,\n            LifecycleInstanceMapping instanceMapping,\n            SourceDisposition sourceDisposition) {\n        public LifecycleAbandonDeclaration {\n            Objects.requireNonNull(operation, \"operation\");\n            Objects.requireNonNull(lifecycleClass, \"lifecycleClass\");\n            requireRefMappingPrefix(lifecycleClass.refPrefix(), \"lifecycleClass.refPrefix\", \"refs/heads/\", true);\n            Objects.requireNonNull(instanceMapping, \"instanceMapping\");\n            Objects.requireNonNull(sourceDisposition, \"sourceDisposition\");\n            if (sourceDisposition != SourceDisposition.DELETE) {\n                throw new IllegalArgumentException(\"sourceDisposition must be DELETE\");\n            }\n        }\n\n        public LifecycleAbandonAncestry ancestry() {\n            return LifecycleAbandonAncestry.NONE;\n        }\n\n        public LifecycleAbandonGate gate() {\n            return LifecycleAbandonGate.NONE;\n        }\n\n        public LifecycleAbandonRefScope refScope() {\n            return LifecycleAbandonRefScope.SOURCE_ONLY;\n        }\n\n        public LifecycleAbandonCommitDisposition commitDisposition() {\n            return LifecycleAbandonCommitDisposition.RETAIN;\n        }\n\n        public LifecycleAbandonPullRequestDisposition pullRequestDisposition() {\n            return LifecycleAbandonPullRequestDisposition.SEPARATE_DECISION;\n        }\n\n        private String sourceRef(String instance) {\n            return requireExactRef(lifecycleClass.refPrefix() + instance, \"sourceRef\");\n        }\n    }\n\n    public record LifecycleAbandonFacts(\n            LifecycleOperation operation,\n            String instance,\n            String expectedLifecycleSnapshotId,\n            String currentLifecycleSnapshotId,\n            LifecycleState currentLifecycleState,\n            String sourceRef,\n            String expectedSourceObjectId,\n            Optional<String> currentSourceObjectId) {\n        public LifecycleAbandonFacts {\n            Objects.requireNonNull(operation, \"operation\");\n            Objects.requireNonNull(instance, \"instance\");\n            requireText(expectedLifecycleSnapshotId, \"expectedLifecycleSnapshotId\");\n            requireText(currentLifecycleSnapshotId, \"currentLifecycleSnapshotId\");\n            Objects.requireNonNull(currentLifecycleState, \"currentLifecycleState\");\n            requireExactRef(sourceRef, \"sourceRef\");\n            requireText(expectedSourceObjectId, \"expectedSourceObjectId\");\n            currentSourceObjectId = Objects.requireNonNull(currentSourceObjectId, \"currentSourceObjectId\");\n            currentSourceObjectId.ifPresent(objectId -> requireText(objectId, \"currentSourceObjectId\"));\n        }\n    }\n\n    public record LifecycleTransitionDeclaration(\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_NSaITzduGoxc7sh2x8h1lUOt|fc_02d7c5ed30225081016a5674a193f08191acdb0c5f225be332",
+      "name": "edit",
+      "content": "Successfully replaced 5 block(s) in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll add the remaining pure authorization, explanation, effect, state-transition, and value types.",
+      "tool_calls": [
+        {
+          "id": "call_nDbGMtW6biA8zBugqg4WjbkI|fc_02d7c5ed30225081016a5674fd5dd48191a7be4e5aa26981fd",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+              "edits": [
+                {
+                  "oldText": "            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,\n            List<LifecycleStartDeclaration> lifecycleStartDeclarations) {\n        public Snapshot {\n",
+                  "newText": "            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,\n            List<LifecycleStartDeclaration> lifecycleStartDeclarations,\n            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {\n        public Snapshot {\n"
+                },
+                {
+                  "oldText": "            lifecycleStartDeclarations = List.copyOf(Objects.requireNonNull(\n                    lifecycleStartDeclarations, \"lifecycleStartDeclarations\"));\n",
+                  "newText": "            lifecycleStartDeclarations = List.copyOf(Objects.requireNonNull(\n                    lifecycleStartDeclarations, \"lifecycleStartDeclarations\"));\n            lifecycleAbandonDeclarations = List.copyOf(Objects.requireNonNull(\n                    lifecycleAbandonDeclarations, \"lifecycleAbandonDeclarations\"));\n"
+                },
+                {
+                  "oldText": "                    compatibleUpgradeDeclarations,\n                    List.of(),\n                    List.of());\n",
+                  "newText": "                    compatibleUpgradeDeclarations,\n                    List.of(),\n                    List.of(),\n                    List.of());\n"
+                },
+                {
+                  "oldText": "                    lifecycleTransitionDeclarations,\n                    List.of(),\n                    List.of(),\n                    List.of());\n",
+                  "newText": "                    lifecycleTransitionDeclarations,\n                    List.of(),\n                    List.of(),\n                    List.of(),\n                    List.of());\n"
+                },
+                {
+                  "oldText": "                    List.of(),\n                    List.of(),\n                    List.of(),\n                    List.of());\n        }\n    }\n\n    public record Diagnostic",
+                  "newText": "                    List.of(),\n                    List.of(),\n                    List.of(),\n                    List.of(),\n                    List.of());\n        }\n    }\n\n    public record Diagnostic"
+                },
+                {
+                  "oldText": "    public record LifecycleAuthorization(\n            Decision decision, List<Diagnostic> diagnostics, LifecycleEffectPlan effectPlan) {\n",
+                  "newText": "    public record LifecycleAbandonRefDeleteEffect(\n            String sourceRef,\n            String expectedSourceObjectId,\n            LifecycleAbandonRefResult resultingRef) {\n        public LifecycleAbandonRefDeleteEffect {\n            requireExactRef(sourceRef, \"sourceRef\");\n            requireText(expectedSourceObjectId, \"expectedSourceObjectId\");\n            Objects.requireNonNull(resultingRef, \"resultingRef\");\n            if (resultingRef != LifecycleAbandonRefResult.ZERO) {\n                throw new IllegalArgumentException(\"resultingRef must be ZERO\");\n            }\n        }\n    }\n\n    public record LifecycleAbandonStateTransition(\n            String lifecycleSnapshotId,\n            LifecycleOperation operation,\n            String instance,\n            String lifecycleRef,\n            LifecycleState fromState,\n            LifecycleState toState) {\n        public LifecycleAbandonStateTransition {\n            requireText(lifecycleSnapshotId, \"lifecycleSnapshotId\");\n            Objects.requireNonNull(operation, \"operation\");\n            requireSingleRefSegment(instance, \"instance\");\n            requireExactRef(lifecycleRef, \"lifecycleRef\");\n            Objects.requireNonNull(fromState, \"fromState\");\n            Objects.requireNonNull(toState, \"toState\");\n            if (fromState != LifecycleState.ACTIVE || toState != LifecycleState.ABANDONED) {\n                throw new IllegalArgumentException(\"state transition must be ACTIVE to ABANDONED\");\n            }\n        }\n    }\n\n    public record LifecycleAbandonEffectPlan(\n            List<LifecycleAbandonRefDeleteEffect> refDeletes,\n            Optional<LifecycleAbandonStateTransition> stateTransition) {\n        public LifecycleAbandonEffectPlan {\n            refDeletes = List.copyOf(Objects.requireNonNull(refDeletes, \"refDeletes\"));\n            refDeletes.forEach(refDelete -> Objects.requireNonNull(refDelete, \"refDelete\"));\n            stateTransition = Objects.requireNonNull(stateTransition, \"stateTransition\");\n            if (refDeletes.size() > 1) {\n                throw new IllegalArgumentException(\"refDeletes must contain at most one ref deletion\");\n            }\n            if (refDeletes.isEmpty() != stateTransition.isEmpty()) {\n                throw new IllegalArgumentException(\n                        \"stateTransition must be present exactly when a ref deletion is present\");\n            }\n            if (stateTransition.isPresent()\n                    && !refDeletes.getFirst().sourceRef().equals(stateTransition.orElseThrow().lifecycleRef())) {\n                throw new IllegalArgumentException(\n                        \"ref deletion and state transition must identify the same lifecycle ref\");\n            }\n        }\n    }\n\n    public record LifecycleAbandonExplanation(List<ExplanationFact> facts) {\n        public LifecycleAbandonExplanation {\n            List<ExplanationFact> suppliedFacts = Objects.requireNonNull(facts, \"facts\");\n            if (suppliedFacts.size() > 16) {\n                throw new IllegalArgumentException(\"facts must contain at most sixteen explanation facts\");\n            }\n            facts = suppliedFacts.stream()\n                    .map(fact -> Objects.requireNonNull(fact, \"fact\"))\n                    .sorted()\n                    .distinct()\n                    .toList();\n        }\n    }\n\n    public record LifecycleAbandonAuthorization(\n            Decision decision,\n            List<Diagnostic> diagnostics,\n            LifecycleAbandonEffectPlan effectPlan,\n            LifecycleAbandonExplanation explanation) {\n        public LifecycleAbandonAuthorization {\n            Objects.requireNonNull(decision, \"decision\");\n            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, \"diagnostics\"));\n            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, \"diagnostic\"));\n            Objects.requireNonNull(effectPlan, \"effectPlan\");\n            Objects.requireNonNull(explanation, \"explanation\");\n            if ((decision == Decision.ALLOW) != !effectPlan.refDeletes().isEmpty()) {\n                throw new IllegalArgumentException(\"decision must agree with lifecycle abandonment effect plan\");\n            }\n        }\n    }\n\n    public record LifecycleAuthorization(\n            Decision decision, List<Diagnostic> diagnostics, LifecycleEffectPlan effectPlan) {\n"
+                },
+                {
+                  "oldText": "    private static String requireRefMappingPrefix(\n",
+                  "newText": "    private static void validateLifecycleAbandonDeclarations(List<LifecycleAbandonDeclaration> declarations) {\n        for (int leftIndex = 0; leftIndex < declarations.size(); leftIndex++) {\n            LifecycleAbandonDeclaration left = declarations.get(leftIndex);\n            for (int rightIndex = leftIndex + 1; rightIndex < declarations.size(); rightIndex++) {\n                LifecycleAbandonDeclaration right = declarations.get(rightIndex);\n                if (left.operation().equals(right.operation())) {\n                    throw new IllegalArgumentException(\"lifecycle abandonment operations must be unique\");\n                }\n                if (left.lifecycleClass().name().equals(right.lifecycleClass().name())) {\n                    throw new IllegalArgumentException(\"lifecycle abandonment classes must be unique\");\n                }\n                if (left.lifecycleClass().refPrefix().startsWith(right.lifecycleClass().refPrefix())\n                        || right.lifecycleClass().refPrefix().startsWith(left.lifecycleClass().refPrefix())) {\n                    throw new IllegalArgumentException(\"lifecycle abandonment source prefixes must not overlap\");\n                }\n            }\n        }\n    }\n\n    private static String requireRefMappingPrefix(\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_nDbGMtW6biA8zBugqg4WjbkI|fc_02d7c5ed30225081016a5674fd5dd48191a7be4e5aa26981fd",
+      "name": "edit",
+      "content": "Successfully replaced 7 block(s) in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll run the focused example as the first GREEN candidate.",
+      "tool_calls": [
+        {
+          "id": "call_weaxF332n5XXfkpPq4Tdexu5|fc_02d7c5ed30225081016a56752b9928819188c5cc59ab074e94",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment --report <temp>/req-gov-029-green-candidate.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_weaxF332n5XXfkpPq4Tdexu5|fc_02d7c5ed30225081016a56752b9928819188c5cc59ab074e94",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompiled 12 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment (it canonicalizes and authorizes only one exact active lifecycle abandonment)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Focused GREEN passes. I’ll complete composition so lifecycle-start and abandonment declarations share one v2 snapshot.",
+      "tool_calls": [
+        {
+          "id": "call_JQ05KczrkXorzRUFuPtqIBCv|fc_02d7c5ed30225081016a56754fe904819181880770ff3a97e0",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+              "edits": [
+                {
+                  "oldText": "    public static CompiledPolicy withLifecycleStarts(\n            List<Rule> rules, List<LifecycleStartDeclaration> lifecycleStartDeclarations) {\n        return new CompiledPolicy(\n                rules,\n                Optional.empty(),\n                Optional.empty(),\n                List.of(),\n                List.of(),\n                List.of(),\n                lifecycleStartDeclarations,\n                List.of(),\n                true);\n    }\n\n    public static CompiledPolicy withLifecycleAbandons(\n            List<Rule> rules, List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {\n        return new CompiledPolicy(\n                rules,\n                Optional.empty(),\n                Optional.empty(),\n                List.of(),\n                List.of(),\n                List.of(),\n                List.of(),\n                lifecycleAbandonDeclarations,\n                true);\n    }\n",
+                  "newText": "    public static CompiledPolicy withLifecycleStarts(\n            List<Rule> rules, List<LifecycleStartDeclaration> lifecycleStartDeclarations) {\n        return withLifecycleDeclarations(rules, lifecycleStartDeclarations, List.of());\n    }\n\n    public static CompiledPolicy withLifecycleAbandons(\n            List<Rule> rules, List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {\n        return withLifecycleDeclarations(rules, List.of(), lifecycleAbandonDeclarations);\n    }\n\n    public static CompiledPolicy withLifecycleDeclarations(\n            List<Rule> rules,\n            List<LifecycleStartDeclaration> lifecycleStartDeclarations,\n            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {\n        return new CompiledPolicy(\n                rules,\n                Optional.empty(),\n                Optional.empty(),\n                List.of(),\n                List.of(),\n                List.of(),\n                lifecycleStartDeclarations,\n                lifecycleAbandonDeclarations,\n                true);\n    }\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_JQ05KczrkXorzRUFuPtqIBCv|fc_02d7c5ed30225081016a56754fe904819181880770ff3a97e0",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll make the compositional start-plus-abandon snapshot assertion explicit in the same example.",
+      "tool_calls": [
+        {
+          "id": "call_ZqBOiztLSIXJwkgpbKuPSUtQ|fc_02d7c5ed30225081016a5675629e0c81919a721e18b37daa2e",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+              "edits": [
+                {
+                  "oldText": "        CompiledPolicy forward = CompiledPolicy.withLifecycleAbandons(\n                List.of(), List.of(release, feature));\n        CompiledPolicy reordered = CompiledPolicy.withLifecycleAbandons(\n                List.of(), List.of(feature, release));\n        CompiledPolicy changedPrefix = CompiledPolicy.withLifecycleAbandons(\n                List.of(), List.of(\n                        feature,\n                        new LifecycleAbandonDeclaration(\n                                release.operation(),\n                                new LifecycleSourceClass(\"stabilization\", \"refs/heads/stabilization/\"),\n                                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,\n                                SourceDisposition.DELETE)));\n\n        shouldEqual(forward.snapshot(), reordered.snapshot());\n",
+                  "newText": "        LifecycleStartDeclaration featureStart = startDeclaration(\n                \"start-feature\", \"refs/heads/develop\", \"refs/heads/feature/\");\n        CompiledPolicy forward = CompiledPolicy.withLifecycleDeclarations(\n                List.of(), List.of(featureStart), List.of(release, feature));\n        CompiledPolicy reordered = CompiledPolicy.withLifecycleDeclarations(\n                List.of(), List.of(featureStart), List.of(feature, release));\n        CompiledPolicy changedPrefix = CompiledPolicy.withLifecycleDeclarations(\n                List.of(), List.of(featureStart), List.of(\n                        feature,\n                        new LifecycleAbandonDeclaration(\n                                release.operation(),\n                                new LifecycleSourceClass(\"stabilization\", \"refs/heads/stabilization/\"),\n                                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,\n                                SourceDisposition.DELETE)));\n\n        shouldEqual(forward.snapshot(), reordered.snapshot());\n"
+                },
+                {
+                  "oldText": "        shouldEqual(forward.snapshot().lifecycleAbandonDeclarations(), List.of(feature, release));\n",
+                  "newText": "        shouldEqual(forward.snapshot().lifecycleStartDeclarations(), List.of(featureStart));\n        shouldEqual(forward.snapshot().lifecycleAbandonDeclarations(), List.of(feature, release));\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ZqBOiztLSIXJwkgpbKuPSUtQ|fc_02d7c5ed30225081016a5675629e0c81919a721e18b37daa2e",
+      "name": "edit",
+      "content": "Successfully replaced 2 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll rerun the final focused example after compositional completion.",
+      "tool_calls": [
+        {
+          "id": "call_wfHM1ueZTy6FKV95NsydnonS|fc_02d7c5ed30225081016a56757a0e6c819188ad98e5cd87c904",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment --report <temp>/req-gov-029-focused-green.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_wfHM1ueZTy6FKV95NsydnonS|fc_02d7c5ed30225081016a56757a0e6c819188ad98e5cd87c904",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompiled 12 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment (it canonicalizes and authorizes only one exact active lifecycle abandonment)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll verify every CompiledPolicy behavior.",
+      "tool_calls": [
+        {
+          "id": "call_CI4fBeS0yACyGjL9pGagj2wM|fc_02d7c5ed30225081016a56757fc01081918cfc15a1e2035822",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --report <temp>/req-gov-029-compiled-policy-green.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_CI4fBeS0yACyGjL9pGagj2wM|fc_02d7c5ed30225081016a56757fc01081918cfc15a1e2035822",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompilation up to date (12 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed (it compiles and evaluates bounded rules deterministically and fails closed)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics (it canonicalizes and checks the declared bootstrap snapshot as policy semantics)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration (it canonicalizes and authorizes only complete pull request merge facts that satisfy the declaration)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids (it canonicalizes and authorizes a declared lifecycle transition with exact effect ids)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_one_exact_compound_lifecycle_completion_plan (it canonicalizes and authorizes one exact compound lifecycle completion plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_a_declared_hotfix_reintegration_target_and_authorizes_only_the_exact_atomic_plan (it resolves a declared hotfix reintegration target and authorizes only the exact atomic plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one (it authorizes only an exact bound direct compatible upgrade and pins revision n plus one)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan (it canonicalizes and authorizes only one exact declared lifecycle start plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment (it canonicalizes and authorizes only one exact active lifecycle abandonment)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_composes_all_policy_declarations_in_one_semantic_snapshot (it composes all policy declarations in one semantic snapshot)\nExamples: 10 total, 10 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll verify the full domain suite under the required Java 21 profile.",
+      "tool_calls": [
+        {
+          "id": "call_lTmIhaQMW97pGnwWt1UmcclV|fc_02d7c5ed30225081016a56758b64808191a5084ef2b4c0f412",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter progress --report <temp>/req-gov-029-domain-green-java21.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_lTmIhaQMW97pGnwWt1UmcclV|fc_02d7c5ed30225081016a56758b64808191a5084ef2b4c0f412",
+      "name": "bash",
+      "content": "Found 6 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nspec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec describes works.magrathea.git.repository.governance.domain.GovernanceLimitSet; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java\nspec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec describes works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/NextSchemaCapabilityCompleteness.java\nspec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec describes record works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuity.java\nspec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec describes record works.magrathea.git.repository.governance.domain.ProfileSelection; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java\nspec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec describes works.magrathea.git.repository.governance.domain.SemanticPolicyHash; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java\nCompilation up to date (12 source file(s), target/javaspec-classes).\nExamples: 15 total, 15 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll verify the owned domain module through Maven.",
+      "tool_calls": [
+        {
+          "id": "call_a5yM2Yu7hPq6DdZzCYWphTlr|fc_02d7c5ed30225081016a56759844c481918d65356c36051297",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -pl repository-governance-domain verify -Dstyle.color=never",
+              "timeout": 300
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_a5yM2Yu7hPq6DdZzCYWphTlr|fc_02d7c5ed30225081016a56759844c481918d65356c36051297",
+      "name": "bash",
+      "content": "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:<maven-home>/wrapper/dists/apache-maven-3.9.11/a2d47e15/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ----------< works.magrathea.git:repository-governance-domain >----------\n[INFO] Building Magrathea Git :: repository-governance-domain 0.1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ repository-governance-domain ---\n[INFO] skip non existing resourceDirectory <workspace>/repository-governance-domain/src/main/resources\n[INFO] \n[INFO] --- compiler:3.15.0:compile (default-compile) @ repository-governance-domain ---\n[INFO] Recompiling the module because of changed source code.\n[INFO] Compiling 6 source files with javac [debug parameters release 21] to target/classes\n[INFO] \n[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ repository-governance-domain ---\n[INFO] javaspec: generated support for 6 specification(s) in <workspace>/repository-governance-domain/target/generated-sources/javaspec.\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ repository-governance-domain ---\n[INFO] skip non existing resourceDirectory <workspace>/repository-governance-domain/src/test/resources\n[INFO] \n[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ repository-governance-domain ---\n[INFO] Recompiling the module because of changed dependency.\n[INFO] Compiling 12 source files with javac [debug parameters release 21] to target/test-classes\n[INFO] \n[INFO] --- surefire:3.5.4:test (default-test) @ repository-governance-domain ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] \n[INFO] --- jar:3.4.1:jar (default-jar) @ repository-governance-domain ---\n[INFO] Building jar: <workspace>/repository-governance-domain/target/repository-governance-domain-0.1.0-SNAPSHOT.jar\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  2.194 s\n[INFO] Finished at: 2026-07-14T19:44:59+02:00\n[INFO] ------------------------------------------------------------------------\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll verify the affected five-project governance reactor.",
+      "tool_calls": [
+        {
+          "id": "call_8l98MDaQ58tTwMat04S0RyJd|fc_02d7c5ed30225081016a56759fbe74819193b575b897342dba",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -pl repository-governance-reactive-infrastructure -am verify -Dstyle.color=never",
+              "timeout": 600
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8l98MDaQ58tTwMat04S0RyJd|fc_02d7c5ed30225081016a56759fbe74819193b575b897342dba",
+      "name": "bash",
+      "content": "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:<maven-home>/wrapper/dists/apache-maven-3.9.11/a2d47e15/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\n[INFO] Scanning for projects...\n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Build Order:\n[INFO] \n[INFO] Magrathea Git                                                      [pom]\n[INFO] Magrathea Git :: repository-governance-domain                      [jar]\n[INFO] repository-governance-reactive-repository-application              [jar]\n[INFO] repository-governance-reactive-application                         [jar]\n[INFO] repository-governance-reactive-infrastructure                      [jar]\n[INFO] \n[INFO] --------------< works.magrathea.git:magrathea-git-parent >--------------\n[INFO] Building Magrathea Git 0.1.0-SNAPSHOT                              [1/5]\n[INFO]   from pom.xml\n[INFO] --------------------------------[ pom ]---------------------------------\n[INFO] \n[INFO] ----------< works.magrathea.git:repository-governance-domain >----------\n[INFO] Building Magrathea Git :: repository-governance-domain 0.1.0-SNAPSHOT [2/5]\n[INFO]   from repository-governance-domain/pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ repository-governance-domain ---\n[INFO] skip non existing resourceDirectory <workspace>/repository-governance-domain/src/main/resources\n[INFO] \n[INFO] --- compiler:3.15.0:compile (default-compile) @ repository-governance-domain ---\n[INFO] Nothing to compile - all classes are up to date.\n[INFO] \n[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ repository-governance-domain ---\n[INFO] javaspec: generated support for 6 specification(s) in <workspace>/repository-governance-domain/target/generated-sources/javaspec.\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ repository-governance-domain ---\n[INFO] skip non existing resourceDirectory <workspace>/repository-governance-domain/src/test/resources\n[INFO] \n[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ repository-governance-domain ---\n[INFO] Nothing to compile - all classes are up to date.\n[INFO] \n[INFO] --- surefire:3.5.4:test (default-test) @ repository-governance-domain ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] \n[INFO] --- jar:3.4.1:jar (default-jar) @ repository-governance-domain ---\n[INFO] \n[INFO] --< works.magrathea.git:repository-governance-reactive-repository-application >--\n[INFO] Building repository-governance-reactive-repository-application 0.1.0-SNAPSHOT [3/5]\n[INFO]   from repository-governance-reactive-repository-application/pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ repository-governance-reactive-repository-application ---\n[INFO] skip non existing resourceDirectory <workspace>/repository-governance-reactive-repository-application/src/main/resources\n[INFO] \n[INFO] --- compiler:3.15.0:compile (default-compile) @ repository-governance-reactive-repository-application ---\n[INFO] Nothing to compile - all classes are up to date.\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ repository-governance-reactive-repository-application ---\n[INFO] skip non existing resourceDirectory <workspace>/repository-governance-reactive-repository-application/src/test/resources\n[INFO] \n[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ repository-governance-reactive-repository-application ---\n[INFO] No sources to compile\n[INFO] \n[INFO] --- surefire:3.5.4:test (default-test) @ repository-governance-reactive-repository-application ---\n[INFO] No tests to run.\n[INFO] \n[INFO] --- jar:3.4.1:jar (default-jar) @ repository-governance-reactive-repository-application ---\n[INFO] \n[INFO] ---< works.magrathea.git:repository-governance-reactive-application >---\n[INFO] Building repository-governance-reactive-application 0.1.0-SNAPSHOT [4/5]\n[INFO]   from repository-governance-reactive-application/pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ repository-governance-reactive-application ---\n[INFO] skip non existing resourceDirectory <workspace>/repository-governance-reactive-application/src/main/resources\n[INFO] \n[INFO] --- compiler:3.15.0:compile (default-compile) @ repository-governance-reactive-application ---\n[INFO] Nothing to compile - all classes are up to date.\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ repository-governance-reactive-application ---\n[INFO] skip non existing resourceDirectory <workspace>/repository-governance-reactive-application/src/test/resources\n[INFO] \n[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ repository-governance-reactive-application ---\n[INFO] No sources to compile\n[INFO] \n[INFO] --- surefire:3.5.4:test (default-test) @ repository-governance-reactive-application ---\n[INFO] No tests to run.\n[INFO] \n[INFO] --- jar:3.4.1:jar (default-jar) @ repository-governance-reactive-application ---\n[INFO] \n[INFO] --< works.magrathea.git:repository-governance-reactive-infrastructure >--\n[INFO] Building repository-governance-reactive-infrastructure 0.1.0-SNAPSHOT [5/5]\n[INFO]   from repository-governance-reactive-infrastructure/pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ repository-governance-reactive-infrastructure ---\n[INFO] Copying 3 resources from src/main/resources to target/classes\n[INFO] \n[INFO] --- compiler:3.15.0:compile (default-compile) @ repository-governance-reactive-infrastructure ---\n[INFO] Nothing to compile - all classes are up to date.\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ repository-governance-reactive-infrastructure ---\n[INFO] skip non existing resourceDirectory <workspace>/repository-governance-reactive-infrastructure/src/test/resources\n[INFO] \n[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ repository-governance-reactive-infrastructure ---\n[INFO] No sources to compile\n[INFO] \n[INFO] --- surefire:3.5.4:test (default-test) @ repository-governance-reactive-infrastructure ---\n[INFO] No tests to run.\n[INFO] \n[INFO] --- jar:3.4.1:jar (default-jar) @ repository-governance-reactive-infrastructure ---\n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Summary for Magrathea Git 0.1.0-SNAPSHOT:\n[INFO] \n[INFO] Magrathea Git ...................................... SUCCESS [  0.001 s]\n[INFO] Magrathea Git :: repository-governance-domain ...... SUCCESS [  1.195 s]\n[INFO] repository-governance-reactive-repository-application SUCCESS [  0.050 s]\n[INFO] repository-governance-reactive-application ......... SUCCESS [  0.047 s]\n[INFO] repository-governance-reactive-infrastructure ...... SUCCESS [  0.043 s]\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  1.485 s\n[INFO] Finished at: 2026-07-14T19:45:06+02:00\n[INFO] ------------------------------------------------------------------------\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll scan the owned module with RefactorKit.",
+      "tool_calls": [
+        {
+          "id": "call_AMXNPdJ3QcKjj29juY3zVLCw|fc_02d7c5ed30225081016a5675a867908191a754e49a978e19e0",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "refactorkit scan repository-governance-domain",
+              "timeout": 300
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_AMXNPdJ3QcKjj29juY3zVLCw|fc_02d7c5ed30225081016a5675a867908191a754e49a978e19e0",
+      "name": "bash",
+      "content": "Project : <workspace>/repository-governance-domain\nFiles   : 18\nModules : 1\nSnapshot: d3d4ddff8964e77a0f71ff1b84432efb1395712937f367161f3dde8d6788ed9f\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll check owned-module structural diagnostics.",
+      "tool_calls": [
+        {
+          "id": "call_YPkpttf4LNtLGk3JXQwoMTav|fc_02d7c5ed30225081016a5675ab406881918c39058fb5523d5d",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "refactorkit diagnostics repository-governance-domain",
+              "timeout": 300
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_YPkpttf4LNtLGk3JXQwoMTav|fc_02d7c5ed30225081016a5675ab406881918c39058fb5523d5d",
+      "name": "bash",
+      "content": "No diagnostics.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll capture final hashes for both authorized source paths.",
+      "tool_calls": [
+        {
+          "id": "call_Y93TlsZ5oTYMkYgOKcp9jQcU|fc_02d7c5ed30225081016a5675be208081918288174f299c7835",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Y93TlsZ5oTYMkYgOKcp9jQcU|fc_02d7c5ed30225081016a5675be208081918288174f299c7835",
+      "name": "bash",
+      "content": "c3cb67d9ba147e89a185f0eb0ead72fc92d03590a51fc88d5515719902158ad6  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n3c2e49cd9dc3220d92fe5f687f445b5456cde0faa5d5fffa6a39ab24ce4703bb  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll run the final diff whitespace/error check.",
+      "tool_calls": [
+        {
+          "id": "call_WMCBGufpJ8HmfqPcjszAKwrE|fc_02d7c5ed30225081016a5675c0c088819197ef673f44f61656",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --check"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_WMCBGufpJ8HmfqPcjszAKwrE|fc_02d7c5ed30225081016a5675c0c088819197ef673f44f61656",
+      "name": "bash",
+      "content": "(no output)",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll materialize the cumulative allowed-path diff without changing source.",
+      "tool_calls": [
+        {
+          "id": "call_NchCPvE4z0ABf7gdN7vf3PlX|fc_02d7c5ed30225081016a5675c77edc8191a7d5583880e1e2bf",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff -- repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java > <temp>/req-gov-029-final-allowed-files.patch"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_NchCPvE4z0ABf7gdN7vf3PlX|fc_02d7c5ed30225081016a5675c77edc8191a7d5583880e1e2bf",
+      "name": "bash",
+      "content": "(no output)",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll hash the cumulative allowed-path diff supplied to the workflow.",
+      "tool_calls": [
+        {
+          "id": "call_P0iJDjAefMyfEqDu7EjxisGI|fc_02d7c5ed30225081016a5675cf79208191a0b36772c2c5cf40",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum <temp>/req-gov-029-final-allowed-files.patch"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_P0iJDjAefMyfEqDu7EjxisGI|fc_02d7c5ed30225081016a5675cf79208191a0b36772c2c5cf40",
+      "name": "bash",
+      "content": "9c0e118f3514cd69a98e1fa79ed77eef5697b65d1b1b58ccb221d83b9a205f63  <temp>/req-gov-029-final-allowed-files.patch\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll resolve the final committed HEAD tree while preserving the dirty worktree.",
+      "tool_calls": [
+        {
+          "id": "call_ci62cv55ed60eDLDwaleU8yA|fc_02d7c5ed30225081016a5675d46334819191d97bd0015e2cd3",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git rev-parse HEAD HEAD^{tree}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ci62cv55ed60eDLDwaleU8yA|fc_02d7c5ed30225081016a5675d46334819191d97bd0015e2cd3",
+      "name": "bash",
+      "content": "e69c550346994c53553bc5ebba87b1fb92356130\n43b9da067d209f5c7883fc63b687c0a5ba530b69\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll produce the final focused JavaSpec report in the module target directory.",
+      "tool_calls": [
+        {
+          "id": "call_9RRTMGaUfQrqelOrLnKaW0Tl|fc_02d7c5ed30225081016a5675e697dc81919ab9c078fa20482d",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment --report target/req-gov-029-final-report.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9RRTMGaUfQrqelOrLnKaW0Tl|fc_02d7c5ed30225081016a5675e697dc81919ab9c078fa20482d",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nCompilation up to date (12 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment (it canonicalizes and authorizes only one exact active lifecycle abandonment)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll bind the final focused report hash.",
+      "tool_calls": [
+        {
+          "id": "call_xZnThAepFb500Pwv0dvKkv0f|fc_02d7c5ed30225081016a56760043a48191ab8ac5fbd3ee792e",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/target/req-gov-029-final-report.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_xZnThAepFb500Pwv0dvKkv0f|fc_02d7c5ed30225081016a56760043a48191ab8ac5fbd3ee792e",
+      "name": "bash",
+      "content": "1b64fe66a0952b064be72bd0b17b013519e4b5703f7f39384cf5b55eca0d09e0  repository-governance-domain/target/req-gov-029-final-report.json\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Implemented and validated the pure-domain lifecycle-abandonment slice. The existing-subject missing-member RED preceded production edits. Final verification passes focused 1/1, CompiledPolicy 10/10, domain and module 15/15, the affected five-project reactor, RefactorKit scan/diagnostics, and diff check. Only the two authorized CompiledPolicy paths changed; the sealed final committed Git tree is 43b9da067d209f5c7883fc63b687c0a5ba530b69, with dirty work preserved."
+    }
+  ]
+}

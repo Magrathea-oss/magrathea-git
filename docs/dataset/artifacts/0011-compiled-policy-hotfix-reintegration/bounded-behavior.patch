@@ -1,0 +1,780 @@
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+@@ -77,6 +77,16 @@
+             "GOV-LIFECYCLE-022", "Required atomic lifecycle ref updates are unavailable.");
+     private static final Diagnostic LIFECYCLE_COMPLETION_AUTHORIZED = new Diagnostic(
+             "GOV-LIFECYCLE-023", "Lifecycle completion facts authorize the exact compound effect plan.");
++    private static final Diagnostic LIFECYCLE_COMPLETION_ORIGIN_OBJECT_ID_MISSING = new Diagnostic(
++            "GOV-LIFECYCLE-024", "The recorded lifecycle completion origin object ID is required.");
++    private static final Diagnostic LIFECYCLE_REINTEGRATION_FACTS_MISSING = new Diagnostic(
++            "GOV-LIFECYCLE-025", "Current lifecycle reintegration facts are required.");
++    private static final Diagnostic LIFECYCLE_REINTEGRATION_STALE = new Diagnostic(
++            "GOV-LIFECYCLE-026", "Lifecycle reintegration facts are stale.");
++    private static final Diagnostic LIFECYCLE_REINTEGRATION_MULTIPLE = new Diagnostic(
++            "GOV-LIFECYCLE-027", "Lifecycle reintegration has multiple current active refs.");
++    private static final Diagnostic LIFECYCLE_REINTEGRATION_AMBIGUOUS = new Diagnostic(
++            "GOV-LIFECYCLE-028", "Lifecycle reintegration state is ambiguous.");
+     private static final Diagnostic UPGRADE_NOT_DECLARED = new Diagnostic(
+             "GOV-UPGRADE-001", "The candidate policy declares no compatible upgrade edge.");
+     private static final Diagnostic UPGRADE_FAMILY_MISMATCH = new Diagnostic(
+@@ -131,6 +141,21 @@
+             .thenComparingInt(LifecycleCompletionDeclaration::minimumApprovals)
+             .thenComparing(LifecycleCompletionDeclaration::requiredChecks, CompiledPolicy::compareTextLists)
+             .thenComparing(LifecycleCompletionDeclaration::integrations, CompiledPolicy::compareIntegrations)
++            .thenComparing(declaration -> declaration.reintegration()
++                    .map(value -> value.integration().value())
++                    .orElse(""))
++            .thenComparing(declaration -> declaration.reintegration()
++                    .map(value -> value.selector().name())
++                    .orElse(""))
++            .thenComparing(declaration -> declaration.reintegration()
++                    .map(LifecycleReintegrationDeclaration::fallbackTargetRef)
++                    .orElse(""))
++            .thenComparing(declaration -> declaration.reintegration()
++                    .map(value -> value.activeSourceClass().name())
++                    .orElse(""))
++            .thenComparing(declaration -> declaration.reintegration()
++                    .map(value -> value.activeSourceClass().refPrefix())
++                    .orElse(""))
+             .thenComparing(declaration -> declaration.tag().exactPrefix())
+             .thenComparing(declaration -> declaration.tag().instanceMapping().name())
+             .thenComparing(declaration -> declaration.tag().form().name())
+@@ -445,8 +470,20 @@
+         }
+ 
+         LifecycleCompletionDeclaration declaration = candidates.getFirst();
+-        LifecycleCompletionExplanation explanation = lifecycleCompletionExplanation(declaration, facts.instance());
++        LifecycleReintegrationResolution reintegration = resolveReintegration(declaration, facts);
++        LifecycleCompletionExplanation explanation = lifecycleCompletionExplanation(declaration, facts, reintegration);
+         List<Diagnostic> diagnostics = new ArrayList<>();
++        if (declaration.reintegration().isPresent() && facts.recordedOriginObjectId().isEmpty()) {
++            diagnostics.add(LIFECYCLE_COMPLETION_ORIGIN_OBJECT_ID_MISSING);
++        }
++        reintegration.diagnostic().ifPresent(diagnostics::add);
++        if (!diagnostics.isEmpty()) {
++            return new LifecycleCompletionAuthorization(
++                    Decision.DENY,
++                    diagnostics,
++                    new LifecycleCompletionEffectPlan(List.of(), Optional.empty()),
++                    explanation);
++        }
+         if (!facts.expectedSourceObjectId().equals(facts.currentSourceObjectId())) {
+             diagnostics.add(LIFECYCLE_COMPLETION_SOURCE_STALE);
+         }
+@@ -457,7 +494,8 @@
+         boolean exactIntegrations = declaration.integrations().size() == facts.integrations().size()
+                 && declaration.integrations().stream().allMatch(expected -> facts.integrations().stream()
+                         .anyMatch(actual -> expected.id().equals(actual.id())
+-                                && expected.exactTargetRef().equals(actual.targetRef())));
++                                && resolvedIntegrationTarget(declaration, expected, reintegration)
++                                        .equals(actual.targetRef())));
+         if (!exactIntegrations) {
+             diagnostics.add(LIFECYCLE_COMPLETION_INTEGRATIONS_MISMATCH);
+         } else if (facts.integrations().stream()
+@@ -496,7 +534,7 @@
+                     .orElseThrow();
+             effects.add(new LifecycleIntegrationIntent(
+                     integration.id(),
+-                    integration.exactTargetRef(),
++                    resolvedIntegrationTarget(declaration, integration, reintegration),
+                     state.expectedTargetObjectId(),
+                     facts.sourceRef(),
+                     facts.expectedSourceObjectId(),
+@@ -516,6 +554,57 @@
+                 explanation);
+     }
+ 
++    private static LifecycleReintegrationResolution resolveReintegration(
++            LifecycleCompletionDeclaration declaration, LifecycleCompletionFacts facts) {
++        if (declaration.reintegration().isEmpty()) {
++            return new LifecycleReintegrationResolution(Optional.empty(), Optional.empty(), "");
++        }
++        LifecycleReintegrationDeclaration reintegration = declaration.reintegration().orElseThrow();
++        if (facts.reintegrationFacts().isEmpty()) {
++            return new LifecycleReintegrationResolution(
++                    Optional.empty(), Optional.of(LIFECYCLE_REINTEGRATION_FACTS_MISSING), "MISSING");
++        }
++        LifecycleReintegrationFacts selectorFacts = facts.reintegrationFacts().orElseThrow();
++        if (selectorFacts.selector() != reintegration.selector()) {
++            return new LifecycleReintegrationResolution(
++                    Optional.empty(), Optional.of(LIFECYCLE_REINTEGRATION_AMBIGUOUS), "AMBIGUOUS");
++        }
++        if (!selectorFacts.expectedLifecycleSnapshotId().equals(selectorFacts.currentLifecycleSnapshotId())) {
++            return new LifecycleReintegrationResolution(
++                    Optional.empty(), Optional.of(LIFECYCLE_REINTEGRATION_STALE), "STALE");
++        }
++        if (selectorFacts.currentActiveRefs().size() > 1) {
++            return new LifecycleReintegrationResolution(
++                    Optional.empty(), Optional.of(LIFECYCLE_REINTEGRATION_MULTIPLE), "MULTIPLE");
++        }
++        if (selectorFacts.declaredActiveRef().isEmpty() && selectorFacts.currentActiveRefs().isEmpty()) {
++            return new LifecycleReintegrationResolution(
++                    Optional.of(reintegration.fallbackTargetRef()),
++                    Optional.empty(),
++                    reintegration.fallbackTargetRef());
++        }
++        if (selectorFacts.declaredActiveRef().isPresent()
++                && selectorFacts.currentActiveRefs().size() == 1
++                && selectorFacts.declaredActiveRef().orElseThrow()
++                        .equals(selectorFacts.currentActiveRefs().getFirst())
++                && reintegration.activeSourceClass().includes(selectorFacts.currentActiveRefs().getFirst())) {
++            String selectedRef = selectorFacts.currentActiveRefs().getFirst();
++            return new LifecycleReintegrationResolution(Optional.of(selectedRef), Optional.empty(), selectedRef);
++        }
++        return new LifecycleReintegrationResolution(
++                Optional.empty(), Optional.of(LIFECYCLE_REINTEGRATION_AMBIGUOUS), "AMBIGUOUS");
++    }
++
++    private static String resolvedIntegrationTarget(
++            LifecycleCompletionDeclaration declaration,
++            LifecycleIntegrationDeclaration integration,
++            LifecycleReintegrationResolution reintegration) {
++        return declaration.reintegration()
++                .filter(value -> value.integration().equals(integration.id()))
++                .flatMap(ignored -> reintegration.selectedTargetRef())
++                .orElse(integration.exactTargetRef());
++    }
++
+     private static LifecycleCompletionAuthorization deniedLifecycleCompletion(
+             Diagnostic diagnostic, LifecycleCompletionExplanation explanation) {
+         return new LifecycleCompletionAuthorization(
+@@ -526,13 +615,18 @@
+     }
+ 
+     private static LifecycleCompletionExplanation lifecycleCompletionExplanation(
+-            LifecycleCompletionDeclaration declaration, LifecycleInstance instance) {
++            LifecycleCompletionDeclaration declaration,
++            LifecycleCompletionFacts suppliedFacts,
++            LifecycleReintegrationResolution reintegrationResolution) {
++        LifecycleInstance instance = suppliedFacts.instance();
+         List<ExplanationFact> facts = new ArrayList<>();
+         facts.add(new ExplanationFact("operation", declaration.operation().name()));
+         facts.add(new ExplanationFact("instance.mapping", declaration.instanceMapping().name()));
+         facts.add(new ExplanationFact("instance.value", instance.value()));
+         facts.add(new ExplanationFact("source.ref", declaration.sourceRef(instance)));
+         facts.add(new ExplanationFact("origin.ref", declaration.permittedOriginRef()));
++        suppliedFacts.recordedOriginObjectId()
++                .ifPresent(objectId -> facts.add(new ExplanationFact("origin.objectId", objectId)));
+         facts.add(new ExplanationFact("origin.ancestry", declaration.originAncestry().name()));
+         facts.add(new ExplanationFact(
+                 "gates.minimumApprovals", Integer.toString(declaration.minimumApprovals())));
+@@ -541,6 +635,15 @@
+                 "integration." + integration.id().value(),
+                 integration.exactTargetRef() + "|" + integration.mergeStrategy().name()
+                         + "|" + LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND.name())));
++        declaration.reintegration().ifPresent(reintegration -> {
++            facts.add(new ExplanationFact("reintegration.selector", reintegration.selector().name()));
++            facts.add(new ExplanationFact("reintegration.fallbackRef", reintegration.fallbackTargetRef()));
++            facts.add(new ExplanationFact(
++                    "reintegration.activeClass.name", reintegration.activeSourceClass().name()));
++            facts.add(new ExplanationFact(
++                    "reintegration.activeClass.refPrefix", reintegration.activeSourceClass().refPrefix()));
++            facts.add(new ExplanationFact("reintegration.selection", reintegrationResolution.explanationValue()));
++        });
+         facts.add(new ExplanationFact("tag.ref", declaration.tagRef(instance)));
+         facts.add(new ExplanationFact("tag.form", declaration.tag().form().name()));
+         facts.add(new ExplanationFact("tag.signing", declaration.tag().signing().name()));
+@@ -735,6 +838,15 @@
+                     fields.put(integrationPrefix + "exactTargetRef", integration.exactTargetRef());
+                     fields.put(integrationPrefix + "mergeStrategy", integration.mergeStrategy().name());
+                 }
++                declaration.reintegration().ifPresent(reintegration -> {
++                    fields.put(prefix + "reintegration.integration", reintegration.integration().value());
++                    fields.put(prefix + "reintegration.selector", reintegration.selector().name());
++                    fields.put(prefix + "reintegration.fallbackTargetRef", reintegration.fallbackTargetRef());
++                    fields.put(prefix + "reintegration.activeSourceClass.name",
++                            reintegration.activeSourceClass().name());
++                    fields.put(prefix + "reintegration.activeSourceClass.refPrefix",
++                            reintegration.activeSourceClass().refPrefix());
++                });
+                 fields.put(prefix + "tag.exactPrefix", declaration.tag().exactPrefix());
+                 fields.put(prefix + "tag.instanceMapping", declaration.tag().instanceMapping().name());
+                 fields.put(prefix + "tag.form", declaration.tag().form().name());
+@@ -782,6 +894,8 @@
+     public enum LifecycleTagSigning { UNSIGNED }
+ 
+     public enum LifecycleParentOrder { TARGET_FIRST_SOURCE_SECOND }
++
++    public enum LifecycleReintegrationSelector { ACTIVE_RELEASE_ELSE_DEVELOP }
+ 
+     public enum BootstrapViolation {
+         BOOTSTRAP_NOT_DECLARED,
+@@ -998,6 +1112,21 @@
+         }
+     }
+ 
++    public record LifecycleReintegrationDeclaration(
++            LifecycleIntegrationId integration,
++            LifecycleReintegrationSelector selector,
++            String fallbackTargetRef,
++            LifecycleSourceClass activeSourceClass) {
++        public LifecycleReintegrationDeclaration {
++            Objects.requireNonNull(integration, "integration");
++            Objects.requireNonNull(selector, "selector");
++            requireExactRef(fallbackTargetRef, "fallbackTargetRef");
++            Objects.requireNonNull(activeSourceClass, "activeSourceClass");
++            requireRefMappingPrefix(
++                    activeSourceClass.refPrefix(), "activeSourceClass.refPrefix", "refs/heads/", true);
++        }
++    }
++
+     public record LifecycleTagDeclaration(
+             String exactPrefix,
+             LifecycleInstanceMapping instanceMapping,
+@@ -1024,7 +1153,8 @@
+             List<LifecycleIntegrationDeclaration> integrations,
+             LifecycleTagDeclaration tag,
+             SourceDisposition sourceDisposition,
+-            AtomicityRequirement atomicity) {
++            AtomicityRequirement atomicity,
++            Optional<LifecycleReintegrationDeclaration> reintegration) {
+         public LifecycleCompletionDeclaration {
+             Objects.requireNonNull(operation, "operation");
+             Objects.requireNonNull(sourceClass, "sourceClass");
+@@ -1059,6 +1189,18 @@
+                 throw new IllegalArgumentException("integration target refs must be unique");
+             }
+             integrations = suppliedIntegrations.stream().sorted(CANONICAL_INTEGRATION_ORDER).toList();
++            reintegration = Objects.requireNonNull(reintegration, "reintegration");
++            reintegration.ifPresent(selection -> {
++                LifecycleIntegrationDeclaration selectedIntegration = suppliedIntegrations.stream()
++                        .filter(integration -> integration.id().equals(selection.integration()))
++                        .findFirst()
++                        .orElseThrow(() -> new IllegalArgumentException(
++                                "reintegration integration must be declared"));
++                if (!selectedIntegration.exactTargetRef().equals(selection.fallbackTargetRef())) {
++                    throw new IllegalArgumentException(
++                            "reintegration fallback target must match the declared integration target");
++                }
++            });
+             Objects.requireNonNull(tag, "tag");
+             if (tag.instanceMapping() != instanceMapping) {
+                 throw new IllegalArgumentException("tag and source instance mappings must match");
+@@ -1074,6 +1216,33 @@
+             if (atomicity != AtomicityRequirement.REQUIRED) {
+                 throw new IllegalArgumentException("atomicity must be REQUIRED");
+             }
++        }
++
++        public LifecycleCompletionDeclaration(
++                LifecycleOperation operation,
++                LifecycleSourceClass sourceClass,
++                LifecycleInstanceMapping instanceMapping,
++                String permittedOriginRef,
++                LifecycleOriginAncestry originAncestry,
++                int minimumApprovals,
++                List<String> requiredChecks,
++                List<LifecycleIntegrationDeclaration> integrations,
++                LifecycleTagDeclaration tag,
++                SourceDisposition sourceDisposition,
++                AtomicityRequirement atomicity) {
++            this(
++                    operation,
++                    sourceClass,
++                    instanceMapping,
++                    permittedOriginRef,
++                    originAncestry,
++                    minimumApprovals,
++                    requiredChecks,
++                    integrations,
++                    tag,
++                    sourceDisposition,
++                    atomicity,
++                    Optional.empty());
+         }
+ 
+         private String sourceRef(LifecycleInstance instance) {
+@@ -1095,6 +1264,29 @@
+             requireExactRef(targetRef, "targetRef");
+             requireText(expectedTargetObjectId, "expectedTargetObjectId");
+             requireText(currentTargetObjectId, "currentTargetObjectId");
++        }
++    }
++
++    public record LifecycleReintegrationFacts(
++            LifecycleReintegrationSelector selector,
++            String expectedLifecycleSnapshotId,
++            String currentLifecycleSnapshotId,
++            Optional<String> declaredActiveRef,
++            List<String> currentActiveRefs) {
++        public LifecycleReintegrationFacts {
++            Objects.requireNonNull(selector, "selector");
++            requireText(expectedLifecycleSnapshotId, "expectedLifecycleSnapshotId");
++            requireText(currentLifecycleSnapshotId, "currentLifecycleSnapshotId");
++            declaredActiveRef = Objects.requireNonNull(declaredActiveRef, "declaredActiveRef");
++            declaredActiveRef.ifPresent(ref -> requireExactRef(ref, "declaredActiveRef"));
++            List<String> suppliedCurrentActiveRefs = Objects.requireNonNull(
++                            currentActiveRefs, "currentActiveRefs").stream()
++                    .map(ref -> requireExactRef(ref, "currentActiveRef"))
++                    .toList();
++            if (suppliedCurrentActiveRefs.size() > 4) {
++                throw new IllegalArgumentException("currentActiveRefs must contain at most four refs");
++            }
++            currentActiveRefs = suppliedCurrentActiveRefs.stream().sorted().distinct().toList();
+         }
+     }
+ 
+@@ -1112,7 +1304,9 @@
+             String tagRef,
+             boolean tagExpectedAbsent,
+             boolean tagCurrentlyAbsent,
+-            boolean atomicRefUpdatesSupported) {
++            boolean atomicRefUpdatesSupported,
++            Optional<String> recordedOriginObjectId,
++            Optional<LifecycleReintegrationFacts> reintegrationFacts) {
+         public LifecycleCompletionFacts {
+             Objects.requireNonNull(operation, "operation");
+             Objects.requireNonNull(instance, "instance");
+@@ -1148,6 +1342,66 @@
+                             .thenComparing(LifecycleIntegrationState::targetRef))
+                     .toList();
+             requireExactRef(tagRef, "tagRef");
++            recordedOriginObjectId = Objects.requireNonNull(recordedOriginObjectId, "recordedOriginObjectId");
++            recordedOriginObjectId.ifPresent(objectId -> requireText(objectId, "recordedOriginObjectId"));
++            reintegrationFacts = Objects.requireNonNull(reintegrationFacts, "reintegrationFacts");
++        }
++
++        public LifecycleCompletionFacts(
++                LifecycleOperation operation,
++                LifecycleInstance instance,
++                String sourceRef,
++                String expectedSourceObjectId,
++                String currentSourceObjectId,
++                String recordedOriginRef,
++                boolean originIsAncestorOfSource,
++                int currentApprovals,
++                List<String> successfulChecks,
++                List<LifecycleIntegrationState> integrations,
++                String tagRef,
++                boolean tagExpectedAbsent,
++                boolean tagCurrentlyAbsent,
++                boolean atomicRefUpdatesSupported) {
++            this(
++                    operation,
++                    instance,
++                    sourceRef,
++                    expectedSourceObjectId,
++                    currentSourceObjectId,
++                    recordedOriginRef,
++                    originIsAncestorOfSource,
++                    currentApprovals,
++                    successfulChecks,
++                    integrations,
++                    tagRef,
++                    tagExpectedAbsent,
++                    tagCurrentlyAbsent,
++                    atomicRefUpdatesSupported,
++                    Optional.empty(),
++                    Optional.empty());
++        }
++    }
++
++    private record LifecycleReintegrationResolution(
++            Optional<String> selectedTargetRef,
++            Optional<Diagnostic> diagnostic,
++            String explanationValue) {
++        private LifecycleReintegrationResolution {
++            selectedTargetRef = Objects.requireNonNull(selectedTargetRef, "selectedTargetRef");
++            selectedTargetRef.ifPresent(ref -> requireExactRef(ref, "selectedTargetRef"));
++            diagnostic = Objects.requireNonNull(diagnostic, "diagnostic");
++            Objects.requireNonNull(explanationValue, "explanationValue");
++            if (selectedTargetRef.isEmpty() && diagnostic.isEmpty()) {
++                if (!explanationValue.isEmpty()) {
++                    throw new IllegalArgumentException("absent reintegration must have no explanation value");
++                }
++            } else {
++                requireText(explanationValue, "explanationValue");
++                if (selectedTargetRef.isPresent() == diagnostic.isPresent()) {
++                    throw new IllegalArgumentException(
++                            "reintegration resolution must contain either a target or a diagnostic");
++                }
++            }
+         }
+     }
+ 
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+@@ -43,6 +43,9 @@
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationFacts;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationSelector;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionEffect;
+@@ -717,6 +720,267 @@
+                 true)), IllegalArgumentException.class);
+     }
+ 
++    public void it_resolves_a_declared_hotfix_reintegration_target_and_authorizes_only_the_exact_atomic_plan() {
++        LifecycleOperation finishHotfix = new LifecycleOperation("finish-hotfix");
++        LifecycleSourceClass hotfixClass = new LifecycleSourceClass("hotfix", "refs/heads/hotfix/");
++        LifecycleSourceClass releaseClass = new LifecycleSourceClass("release", "refs/heads/release/");
++        LifecycleIntegrationId production = new LifecycleIntegrationId("production");
++        LifecycleIntegrationId reintegration = new LifecycleIntegrationId("reintegration");
++        LifecycleIntegrationDeclaration mainIntegration = new LifecycleIntegrationDeclaration(
++                production, "refs/heads/main", MergeStrategy.MERGE_COMMIT);
++        LifecycleIntegrationDeclaration developFallback = new LifecycleIntegrationDeclaration(
++                reintegration, "refs/heads/develop", MergeStrategy.MERGE_COMMIT);
++        LifecycleTagDeclaration hotfixTag = new LifecycleTagDeclaration(
++                "refs/tags/v",
++                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
++                LifecycleTagForm.ANNOTATED,
++                LifecycleTagSigning.UNSIGNED,
++                production);
++        LifecycleReintegrationDeclaration selector = new LifecycleReintegrationDeclaration(
++                reintegration,
++                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
++                "refs/heads/develop",
++                releaseClass);
++        LifecycleCompletionDeclaration forwardDeclaration = new LifecycleCompletionDeclaration(
++                finishHotfix,
++                hotfixClass,
++                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
++                "refs/heads/main",
++                LifecycleOriginAncestry.REQUIRED,
++                2,
++                List.of("security", "build", "build"),
++                List.of(mainIntegration, developFallback),
++                hotfixTag,
++                SourceDisposition.DELETE,
++                AtomicityRequirement.REQUIRED,
++                Optional.of(selector));
++        LifecycleCompletionDeclaration canonicalDeclaration = new LifecycleCompletionDeclaration(
++                finishHotfix,
++                hotfixClass,
++                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
++                "refs/heads/main",
++                LifecycleOriginAncestry.REQUIRED,
++                2,
++                List.of("build", "security"),
++                List.of(developFallback, mainIntegration),
++                hotfixTag,
++                SourceDisposition.DELETE,
++                AtomicityRequirement.REQUIRED,
++                Optional.of(selector));
++        CompiledPolicy forward = CompiledPolicy.withLifecycleCompletions(
++                List.of(), List.of(forwardDeclaration, canonicalDeclaration));
++        CompiledPolicy canonical = CompiledPolicy.withLifecycleCompletions(
++                List.of(), List.of(canonicalDeclaration));
++        CompiledPolicy changedActiveClass = CompiledPolicy.withLifecycleCompletions(
++                List.of(), List.of(new LifecycleCompletionDeclaration(
++                        finishHotfix,
++                        hotfixClass,
++                        LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
++                        "refs/heads/main",
++                        LifecycleOriginAncestry.REQUIRED,
++                        2,
++                        List.of("build", "security"),
++                        List.of(developFallback, mainIntegration),
++                        hotfixTag,
++                        SourceDisposition.DELETE,
++                        AtomicityRequirement.REQUIRED,
++                        Optional.of(new LifecycleReintegrationDeclaration(
++                                reintegration,
++                                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
++                                "refs/heads/develop",
++                                new LifecycleSourceClass("support", "refs/heads/support/"))))));
++
++        shouldEqual(forward.snapshot(), canonical.snapshot());
++        shouldEqual(forward.snapshot().lifecycleCompletionDeclarations(), List.of(canonicalDeclaration));
++        shouldEqual(forward.snapshot().semanticHash(), canonical.snapshot().semanticHash());
++        shouldEqual(forward.snapshot().semanticHash().equals(changedActiveClass.snapshot().semanticHash()), false);
++
++        LifecycleInstance instance = new LifecycleInstance("1.2.1");
++        LifecycleIntegrationState mainState = new LifecycleIntegrationState(
++                production, "refs/heads/main", "M1", "M1");
++        LifecycleIntegrationState developState = new LifecycleIntegrationState(
++                reintegration, "refs/heads/develop", "D1", "D1");
++        LifecycleReintegrationFacts noActiveRelease = new LifecycleReintegrationFacts(
++                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
++                "L1",
++                "L1",
++                Optional.empty(),
++                List.of());
++        LifecycleCompletionFacts noActiveReleaseFacts = hotfixFacts(
++                finishHotfix,
++                instance,
++                List.of(developState, mainState),
++                Optional.of("M0"),
++                Optional.of(noActiveRelease));
++        shouldEqual(forward.authorizeLifecycleCompletion(noActiveReleaseFacts), new LifecycleCompletionAuthorization(
++                Decision.ALLOW,
++                List.of(new Diagnostic(
++                        "GOV-LIFECYCLE-023",
++                        "Lifecycle completion facts authorize the exact compound effect plan.")),
++                hotfixPlan("refs/heads/develop", "D1"),
++                hotfixExplanation("refs/heads/develop")));
++
++        LifecycleIntegrationState releaseState = new LifecycleIntegrationState(
++                reintegration, "refs/heads/release/1.3.0", "R3", "R3");
++        LifecycleReintegrationFacts oneActiveRelease = new LifecycleReintegrationFacts(
++                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
++                "L2",
++                "L2",
++                Optional.of("refs/heads/release/1.3.0"),
++                List.of("refs/heads/release/1.3.0"));
++        LifecycleCompletionFacts oneActiveReleaseFacts = hotfixFacts(
++                finishHotfix,
++                instance,
++                List.of(releaseState, mainState),
++                Optional.of("M0"),
++                Optional.of(oneActiveRelease));
++        shouldEqual(canonical.authorizeLifecycleCompletion(oneActiveReleaseFacts), new LifecycleCompletionAuthorization(
++                Decision.ALLOW,
++                List.of(new Diagnostic(
++                        "GOV-LIFECYCLE-023",
++                        "Lifecycle completion facts authorize the exact compound effect plan.")),
++                hotfixPlan("refs/heads/release/1.3.0", "R3"),
++                hotfixExplanation("refs/heads/release/1.3.0")));
++
++        shouldEqual(forward.authorizeLifecycleCompletion(hotfixFacts(
++                        finishHotfix,
++                        instance,
++                        List.of(developState, mainState),
++                        Optional.empty(),
++                        Optional.of(noActiveRelease))),
++                deniedCompletion(
++                        "GOV-LIFECYCLE-024",
++                        "The recorded lifecycle completion origin object ID is required.",
++                        hotfixExplanation("refs/heads/develop", Optional.empty())));
++        shouldEqual(forward.authorizeLifecycleCompletion(hotfixFacts(
++                        finishHotfix,
++                        instance,
++                        List.of(developState, mainState),
++                        Optional.of("M0"),
++                        Optional.empty())),
++                deniedCompletion(
++                        "GOV-LIFECYCLE-025",
++                        "Current lifecycle reintegration facts are required.",
++                        hotfixExplanation("MISSING")));
++        shouldEqual(forward.authorizeLifecycleCompletion(hotfixFacts(
++                        finishHotfix,
++                        instance,
++                        List.of(developState, mainState),
++                        Optional.of("M0"),
++                        Optional.of(new LifecycleReintegrationFacts(
++                                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
++                                "L1",
++                                "L2",
++                                Optional.empty(),
++                                List.of())))),
++                deniedCompletion(
++                        "GOV-LIFECYCLE-026",
++                        "Lifecycle reintegration facts are stale.",
++                        hotfixExplanation("STALE")));
++        shouldEqual(forward.authorizeLifecycleCompletion(hotfixFacts(
++                        finishHotfix,
++                        instance,
++                        List.of(developState, mainState),
++                        Optional.of("M0"),
++                        Optional.of(new LifecycleReintegrationFacts(
++                                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
++                                "L1",
++                                "L1",
++                                Optional.of("refs/heads/release/1.3.0"),
++                                List.of("refs/heads/release/1.3.0", "refs/heads/release/1.4.0"))))),
++                deniedCompletion(
++                        "GOV-LIFECYCLE-027",
++                        "Lifecycle reintegration has multiple current active refs.",
++                        hotfixExplanation("MULTIPLE")));
++        shouldEqual(forward.authorizeLifecycleCompletion(hotfixFacts(
++                        finishHotfix,
++                        instance,
++                        List.of(developState, mainState),
++                        Optional.of("M0"),
++                        Optional.of(new LifecycleReintegrationFacts(
++                                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
++                                "L1",
++                                "L1",
++                                Optional.of("refs/heads/release/1.3.0"),
++                                List.of("refs/heads/release/1.4.0"))))),
++                deniedCompletion(
++                        "GOV-LIFECYCLE-028",
++                        "Lifecycle reintegration state is ambiguous.",
++                        hotfixExplanation("AMBIGUOUS")));
++        shouldEqual(forward.authorizeLifecycleCompletion(new LifecycleCompletionFacts(
++                        noActiveReleaseFacts.operation(),
++                        noActiveReleaseFacts.instance(),
++                        noActiveReleaseFacts.sourceRef(),
++                        noActiveReleaseFacts.expectedSourceObjectId(),
++                        noActiveReleaseFacts.currentSourceObjectId(),
++                        noActiveReleaseFacts.recordedOriginRef(),
++                        false,
++                        noActiveReleaseFacts.currentApprovals(),
++                        noActiveReleaseFacts.successfulChecks(),
++                        noActiveReleaseFacts.integrations(),
++                        noActiveReleaseFacts.tagRef(),
++                        noActiveReleaseFacts.tagExpectedAbsent(),
++                        noActiveReleaseFacts.tagCurrentlyAbsent(),
++                        noActiveReleaseFacts.atomicRefUpdatesSupported(),
++                        noActiveReleaseFacts.recordedOriginObjectId(),
++                        noActiveReleaseFacts.reintegrationFacts())),
++                deniedCompletion(
++                        "GOV-LIFECYCLE-015",
++                        "Required lifecycle origin ancestry is not satisfied.",
++                        hotfixExplanation("refs/heads/develop")));
++
++        shouldEqual(constructionFailure(() -> new LifecycleReintegrationDeclaration(
++                new LifecycleIntegrationId("missing"),
++                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
++                "refs/heads/develop",
++                releaseClass)), null);
++        shouldEqual(constructionFailure(() -> new LifecycleCompletionDeclaration(
++                finishHotfix,
++                hotfixClass,
++                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
++                "refs/heads/main",
++                LifecycleOriginAncestry.REQUIRED,
++                2,
++                List.of("build", "security"),
++                List.of(developFallback, mainIntegration),
++                hotfixTag,
++                SourceDisposition.DELETE,
++                AtomicityRequirement.REQUIRED,
++                Optional.of(new LifecycleReintegrationDeclaration(
++                        new LifecycleIntegrationId("missing"),
++                        LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
++                        "refs/heads/develop",
++                        releaseClass)))), IllegalArgumentException.class);
++        shouldEqual(constructionFailure(() -> new LifecycleCompletionDeclaration(
++                finishHotfix,
++                hotfixClass,
++                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
++                "refs/heads/main",
++                LifecycleOriginAncestry.REQUIRED,
++                2,
++                List.of("build", "security"),
++                List.of(developFallback, mainIntegration),
++                hotfixTag,
++                SourceDisposition.DELETE,
++                AtomicityRequirement.REQUIRED,
++                Optional.of(new LifecycleReintegrationDeclaration(
++                        reintegration,
++                        LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
++                        "refs/heads/integration",
++                        releaseClass)))), IllegalArgumentException.class);
++        shouldEqual(constructionFailure(() -> new LifecycleReintegrationFacts(
++                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
++                "L1",
++                "L1",
++                Optional.empty(),
++                List.of(
++                        "refs/heads/release/1",
++                        "refs/heads/release/2",
++                        "refs/heads/release/3",
++                        "refs/heads/release/4",
++                        "refs/heads/release/5"))), IllegalArgumentException.class);
++    }
++
+     public void it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one() {
+         Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+         RequiredRef main = new RequiredRef("refs/heads/main");
+@@ -901,6 +1165,103 @@
+                 .equals(new CompiledPolicy(List.of(denyDevelop), bootstrap, merge).snapshot().semanticHash()), false);
+     }
+ 
++    private LifecycleCompletionFacts hotfixFacts(
++            LifecycleOperation operation,
++            LifecycleInstance instance,
++            List<LifecycleIntegrationState> integrations,
++            Optional<String> recordedOriginObjectId,
++            Optional<LifecycleReintegrationFacts> reintegrationFacts) {
++        return new LifecycleCompletionFacts(
++                operation,
++                instance,
++                "refs/heads/hotfix/1.2.1",
++                "H1",
++                "H1",
++                "refs/heads/main",
++                true,
++                2,
++                List.of("security", "build", "build"),
++                integrations,
++                "refs/tags/v1.2.1",
++                true,
++                true,
++                true,
++                recordedOriginObjectId,
++                reintegrationFacts);
++    }
++
++    private LifecycleCompletionEffectPlan hotfixPlan(String reintegrationTargetRef, String reintegrationObjectId) {
++        return new LifecycleCompletionEffectPlan(List.of(
++                new LifecycleIntegrationIntent(
++                        new LifecycleIntegrationId("production"),
++                        "refs/heads/main",
++                        "M1",
++                        "refs/heads/hotfix/1.2.1",
++                        "H1",
++                        MergeStrategy.MERGE_COMMIT,
++                        LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND),
++                new LifecycleIntegrationIntent(
++                        new LifecycleIntegrationId("reintegration"),
++                        reintegrationTargetRef,
++                        reintegrationObjectId,
++                        "refs/heads/hotfix/1.2.1",
++                        "H1",
++                        MergeStrategy.MERGE_COMMIT,
++                        LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND),
++                new LifecycleAnnotatedTagIntent(
++                        "refs/tags/v1.2.1",
++                        LifecycleTagForm.ANNOTATED,
++                        LifecycleTagSigning.UNSIGNED,
++                        new LifecycleIntegrationId("production")),
++                new LifecycleSourceDeleteIntent("refs/heads/hotfix/1.2.1", "H1")),
++                Optional.of(AtomicityRequirement.REQUIRED));
++    }
++
++    private LifecycleCompletionExplanation hotfixExplanation(String selection) {
++        return hotfixExplanation(selection, Optional.of("M0"));
++    }
++
++    private LifecycleCompletionExplanation hotfixExplanation(
++            String selection, Optional<String> recordedOriginObjectId) {
++        List<ExplanationFact> facts = new java.util.ArrayList<>(List.of(
++                new ExplanationFact("operation", "finish-hotfix"),
++                new ExplanationFact("instance.mapping", "EXACT_SINGLE_SEGMENT_SUFFIX"),
++                new ExplanationFact("instance.value", "1.2.1"),
++                new ExplanationFact("source.ref", "refs/heads/hotfix/1.2.1"),
++                new ExplanationFact("origin.ref", "refs/heads/main"),
++                new ExplanationFact("origin.ancestry", "REQUIRED"),
++                new ExplanationFact("gates.minimumApprovals", "2"),
++                new ExplanationFact("gates.requiredChecks", "build,security"),
++                new ExplanationFact(
++                        "integration.production",
++                        "refs/heads/main|MERGE_COMMIT|TARGET_FIRST_SOURCE_SECOND"),
++                new ExplanationFact(
++                        "integration.reintegration",
++                        "refs/heads/develop|MERGE_COMMIT|TARGET_FIRST_SOURCE_SECOND"),
++                new ExplanationFact("reintegration.selector", "ACTIVE_RELEASE_ELSE_DEVELOP"),
++                new ExplanationFact("reintegration.fallbackRef", "refs/heads/develop"),
++                new ExplanationFact("reintegration.activeClass.name", "release"),
++                new ExplanationFact("reintegration.activeClass.refPrefix", "refs/heads/release/"),
++                new ExplanationFact("reintegration.selection", selection),
++                new ExplanationFact("tag.ref", "refs/tags/v1.2.1"),
++                new ExplanationFact("tag.form", "ANNOTATED"),
++                new ExplanationFact("tag.signing", "UNSIGNED"),
++                new ExplanationFact("tag.targetIntegration", "production"),
++                new ExplanationFact("source.disposition", "DELETE"),
++                new ExplanationFact("atomicity", "REQUIRED")));
++        recordedOriginObjectId.ifPresent(objectId -> facts.add(new ExplanationFact("origin.objectId", objectId)));
++        return new LifecycleCompletionExplanation(facts);
++    }
++
++    private LifecycleCompletionAuthorization deniedCompletion(
++            String code, String message, LifecycleCompletionExplanation explanation) {
++        return new LifecycleCompletionAuthorization(
++                Decision.DENY,
++                List.of(new Diagnostic(code, message)),
++                new LifecycleCompletionEffectPlan(List.of(), Optional.empty()),
++                explanation);
++    }
++
+     private CompatibleUpgradeAuthorization deniedUpgrade(String code, String message) {
+         return new CompatibleUpgradeAuthorization(
+                 Decision.DENY, List.of(new Diagnostic(code, message)), new CompatibleUpgradeEffectPlan(List.of()));

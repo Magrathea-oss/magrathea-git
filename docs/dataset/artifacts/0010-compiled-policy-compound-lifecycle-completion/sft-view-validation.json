@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "episodeId": "0010-compiled-policy-compound-lifecycle-completion",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0010-compiled-policy-compound-lifecycle-completion.messages.json",
+    "sha256": "ce5073a7c81ea16f8d810a09ad93c8e5fbbd62a46d8a5febe94f1d719ea9c4b6",
+    "byteSize": 115353,
+    "messageCount": 39,
+    "toolCallResultPairCount": 18
+  },
+  "immutableSources": {
+    "rawEpisodeSha256": "36c92a3533e6fcd764bca1d05132e91a111f9cf6102d2e44e5aa7ecbf740c337",
+    "eventsSha256": "6b1d9c9b1b4d170566ba616ad75507d88ac0df35ba945bccfb24416a4db40e59",
+    "eventCount": 370,
+    "finalEventHash": "9224bd0a13802faefc45b1566fcf7574acf1d510e3844208b05e1b44e91bb62c"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "requirementIds": [
+      "REQ-GOV-001",
+      "REQ-GOV-006",
+      "REQ-GOV-007",
+      "REQ-GOV-008",
+      "REQ-GOV-013",
+      "REQ-GOV-014",
+      "REQ-GOV-015",
+      "REQ-GOV-026"
+    ],
+    "subjects": [
+      "works.magrathea.git.repository.governance.domain.ProfileSelection",
+      "works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity",
+      "works.magrathea.git.repository.governance.domain.SemanticPolicyHash",
+      "works.magrathea.git.repository.governance.domain.CompiledPolicy"
+    ],
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion"
+    ],
+    "reason": "Episode 0010 continues the same CompiledPolicy and SemanticPolicyHash lineage from episode 0009; keep the unified governance-domain subject and commit-ancestry family together to prevent train/evaluation leakage."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Raw episode validates against the installed workflow-owned V2 schema."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 370 links/hashes and events, metadata, sealed patch, bounded patch, and raw source hashes were recomputed."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 18 retained tool results immediately follow matching real structured calls with exact IDs and names."
+    },
+    {
+      "name": "chronology",
+      "status": "PASS",
+      "evidence": "Fingerprint, initial preservation boundary, Java 21 baseline, pre-hashes, complete spec edit, missing-member RED, four exact production edits, GREEN, no-pending check, broad verification, and final exact scope ascend chronologically."
+    },
+    {
+      "name": "existingSubjectBoundary",
+      "status": "PASS",
+      "evidence": "CompiledPolicy and its specification existed at the initial boundary; productionCreationMode is NOT_APPLICABLE_EXISTING_SUBJECT and no describe/generation is invented."
+    },
+    {
+      "name": "exactEdits",
+      "status": "PASS",
+      "evidence": "Complete real arguments for the three-block specification edit and all four bounded production edits are retained."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Java 21 domain baseline 9/9 and the complete specification edit precede meaningful missing-member RED; all production edits precede focused 1/1 and domain 10/10."
+    },
+    {
+      "name": "noPendingGeneration",
+      "status": "PASS",
+      "evidence": "Candidate retains the exact line: Dry-run found no pending generation/update work."
+    },
+    {
+      "name": "broadVerification",
+      "status": "PASS",
+      "evidence": "Candidate retains module 10-test BUILD SUCCESS and all-26-module reactor SUCCESS evidence."
+    },
+    {
+      "name": "scopeAndPreservation",
+      "status": "PASS",
+      "evidence": "Final status, hashes, numstat, seal changedFiles, and bounded patch prove exactly two authorized Java changes while preserving all pre-existing documentation and feature changes."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one new JavaSpec example expresses one coherent compound lifecycle-completion authorization boundary."
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "evidence": "REQ-GOV-015 is explicitly partial and gherkinScenarioCompletion=false."
+    },
+    {
+      "name": "privacyAndSecrets",
+      "status": "PASS",
+      "evidence": "No private root, hostname, credential, reward, or RL state remains in candidate messages."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Episode 0010 remains in the unified governance-domain ProfileSelection/SemanticPolicyHash/CompiledPolicy lineage."
+    },
+    {
+      "name": "sftOutputMinimization",
+      "status": "PASS",
+      "evidence": "Discovery, help, repeated giant diffs, duplicate subject GREEN, diagnostics-only work, report correction noise, wiki writes, and the large final handoff are omitted."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack contract validator passed."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "note": "Mechanical gates and lean-output checks pass. Final CURATED_SFT requires separate curator approval of candidate SHA-256 ce5073a7c81ea16f8d810a09ad93c8e5fbbd62a46d8a5febe94f1d719ea9c4b6."
+}

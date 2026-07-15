@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "independent-curation-rejection-overlay-v1",
+  "overlayId": "0010-security-rejection-6cd9a0ad",
+  "overlayType": "CURATION_REJECTION_AND_CORRECTION_REQUEST",
+  "appendOnly": true,
+  "episodeId": "0010-compiled-policy-compound-lifecycle-completion",
+  "sourceCaptureMode": "RAW_EVENT_STREAM",
+  "datasetWriterStatus": "ACCEPTED_RAW",
+  "effectiveCurationStatus": "SECURITY_REJECTED",
+  "supersedesEffectiveCurationStatus": "CURATED_SFT_CANDIDATE",
+  "sourceEpisode": {
+    "path": "docs/dataset/raw/v2/0010-compiled-policy-compound-lifecycle-completion.json",
+    "sha256": "36c92a3533e6fcd764bca1d05132e91a111f9cf6102d2e44e5aa7ecbf740c337",
+    "byteSize": 28420,
+    "retainedUnmodified": true
+  },
+  "reviewedArtifacts": [
+    {
+      "artifactId": "0010-rejected-sft-candidate",
+      "path": "docs/dataset/curated/sft-candidates/0010-compiled-policy-compound-lifecycle-completion.messages.json",
+      "sha256": "ce5073a7c81ea16f8d810a09ad93c8e5fbbd62a46d8a5febe94f1d719ea9c4b6",
+      "byteSize": 115353,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0010-rejected-sft-validation",
+      "path": "docs/dataset/artifacts/0010-compiled-policy-compound-lifecycle-completion/sft-view-validation.json",
+      "sha256": "935a4087a8fbf2e11e248350551dae8d53fd9810ab3942cdd59f39113b6b6c41",
+      "byteSize": 5991,
+      "retainedUnmodified": true
+    }
+  ],
+  "sourceTrace": {
+    "traceId": "5f325b9f-37e4-4ee5-b818-9b69932eef7d",
+    "eventsPath": "docs/dataset/artifacts/0010-compiled-policy-compound-lifecycle-completion/events.jsonl",
+    "eventsSha256": "6b1d9c9b1b4d170566ba616ad75507d88ac0df35ba945bccfb24416a4db40e59",
+    "sealPath": "docs/dataset/artifacts/0010-compiled-policy-compound-lifecycle-completion/seal.json",
+    "sealSha256": "3a62e324588d377c41f515bd41b70b0f510e20a2d85b3c519d9d89bc98790123",
+    "finalEventHash": "9224bd0a13802faefc45b1566fcf7574acf1d510e3844208b05e1b44e91bb62c"
+  },
+  "curatorDecision": {
+    "reviewer": "dataset-curator",
+    "traceId": "6cd9a0ad-c643-4d7c-909e-485368fbff4a",
+    "promptVersion": "bdd-java-dataset-curator-v2",
+    "curatorStatus": "SECURITY_REJECTED",
+    "sftEligibility": "NOT_CURATED",
+    "requiresCorrectedCandidate": true,
+    "requiresFreshIndependentReview": true
+  },
+  "blockingFindings": [
+    "messages[29].content retained private /tmp/pi-bash-43e70b8b17ec7850.log in an irrelevant [Showing lines ... Full output: ...] harness trailer, failing privacy and leanness."
+  ],
+  "correctionRequest": {
+    "scope": "DERIVED_SFT_CANDIDATE_AND_VALIDATION_ONLY",
+    "requiredAction": "Derive a separately identifiable corrected candidate from the immutable raw event stream, remove the entire truncation trailer from messages[29].content while retaining reactor evidence through BUILD SUCCESS, regenerate validation, and require a fresh independent curator review.",
+    "rejectedCandidateMustRemainImmutable": true,
+    "rejectedValidationMustRemainImmutable": true,
+    "rawEpisodeMustRemainImmutable": true
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion"
+    ]
+  },
+  "effectiveEligibility": {
+    "sftEligibility": "NOT_CURATED",
+    "rlEligibility": "NOT_ELIGIBLE",
+    "preferenceEligibility": "NOT_ELIGIBLE",
+    "evaluationEligibility": "NOT_ELIGIBLE",
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false
+  },
+  "validation": {
+    "sourceHashBindings": "PASS",
+    "curatorDecisionBinding": "PASS",
+    "rawEvidenceUnmodified": "PASS",
+    "rejectedCandidatePreserved": "PASS",
+    "rejectedValidationPreserved": "PASS"
+  },
+  "reason": "The exact reviewed candidate and validation are durably SECURITY_REJECTED and NOT_CURATED. The accepted immutable JavaSpec raw episode remains source evidence; only a separately hashed corrected candidate may proceed to fresh independent review."
+}

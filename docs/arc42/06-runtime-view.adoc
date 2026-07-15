@@ -1,7 +1,7 @@
 = 6. Runtime View
 :toc:
 
-Status: *planned / Gherkin-informed with fourteen implementation-informed flows*. `REQ-NS-001`, `REQ-GOV-001` exact selection/pending creation, `REQ-GOV-002/003` initial bundled catalog loading/compilation, `REQ-GOV-004` immutable profile publication, `REQ-GOV-005` non-enforcing customization, `REQ-GOV-006` R1 family-continuity denial, `REQ-GOV-007` exact compatible-upgrade activation, `REQ-GOV-008..011` bootstrap behavior, `REQ-GOV-012` raw protected-main denial, `REQ-GOV-013` typed protected-main PR merge, `REQ-GOV-014` typed Git Flow finish-feature, `REQ-GOV-018` projection rebuild after restart, `REQ-GOV-025` unsafe-YAML rejection, and bounded exact-match `REQ-GOV-026` compilation/evaluation are implemented-and-validated. The first strict Git Flow profile is an initial runtime slice, not the final scope boundary. `REQ-GOV-028..040` define accepted final-scope runtime behavior for full Git Flow and bounded variants through generic typed deterministic public primitives, but all remain `@needs-review` / `not-implemented`.
+Status: *planned / Gherkin-informed with twenty implementation-informed flows*. `REQ-NS-001`, `REQ-GOV-001..018`, and `REQ-GOV-025..029` are implemented-and-validated within the bounded flows described below. The first strict Git Flow profile is an initial runtime slice, not the final scope boundary. The runtime semantics for `REQ-GOV-030..040` are accepted planning and remain `not-implemented`.
 
 == Nested Repository Creation and Listing (`REQ-NS-001`)
 
@@ -25,7 +25,20 @@ The validated Cucumber flow executes all eight unsafe-input examples:
 . The caller receives one stable sanitized diagnostic from `GOV-YAML-001` through `GOV-YAML-008`, without leaking parser internals or attacker-controlled content.
 . Acceptance spies verify that `ProfileVersionPublicationPort` and `ActiveProfileBindingPort` each receive zero calls on every rejection.
 
-Focused Cucumber validation passed 8 scenarios/40 steps, and the full Maven `verify` reactor passed. This flow ends in rejection: it supplies no evidence for accepted publication, compilation/evaluation, activation, persistence, `REQ-GOV-026`, or `REQ-GOV-027`.
+Focused Cucumber validation passed 8 scenarios/40 steps, and the full Maven `verify` reactor passed. This flow ends in rejection: it supplies no evidence for accepted publication, compilation/evaluation, activation, persistence, or the separately validated `REQ-GOV-026/027` boundaries.
+
+== Next-Schema Completeness and Publication Rejection (`REQ-GOV-017`)
+
+The validated Cucumber flow executes through the real publication and persistence boundary:
+
+. Schema-v1 input follows its unchanged strict parser/compiler behavior and cannot express next-schema capabilities.
+. `StrictNextSchemaYamlParser` strictly parses generic schema-v2 YAML and normalizes only exact presence and decision facts into a finite registry; it does not compile future workflow semantics.
+. Pure `NextSchemaCapabilityCompleteness` evaluates the normalized facts without YAML/framework/profile-family coupling. It represents enabled and disabled capability decisions without fabricating a future operation.
+. Incomplete candidates return canonical sanitized `GOV-COMPLETE-001..004` diagnostics in schema/path/code order. The all-enabled/no-choice case produces exactly 48 omissions, below the cap of 64.
+. `PublishProfileVersionUseCase` rejects incompleteness before any immutable publication or binding side effect. The acceptance fixture verifies no Governance Git version, catalog or binding mutation, and no stale candidate after a projection rebuild.
+. A complete schema-v2 candidate proceeds only when every enabled primitive has an implemented semantic compiler. Generic feature/release/hotfix lifecycle start is now supported by `REQ-GOV-028`; an enabled unsupported future primitive still returns `GOV-SCHEMA-UNSUPPORTED`.
+
+Trace `a3df1c5c-4408-4dd8-881e-86ba2edc51fc` records meaningful RED followed by focused GREEN. Its promotion checkpoint passed the then-current focused, acceptance, JavaSpec, governance-reactor, full-reactor, BDD, and diff checks. No new C4 dynamic view is required because this is an in-process firewall inside the existing publication sequence.
 
 == Initial Bundled Profile Catalog (`REQ-GOV-002` and `REQ-GOV-003`)
 
@@ -93,7 +106,52 @@ The validated Cucumber flow passes equivalent strict YAML inputs through the pub
 . Evaluation applies explicit deny precedence; no match fails closed. Diagnostics and effect plans remain stable.
 . Publication and projection rebuild persist and recover the canonical compiled fields rather than reinterpreting source order.
 
-Focused Cucumber validation passed 1 scenario/6 steps; the repository-governance JavaSpec suite now passes 9/9, including `CompiledPolicySpec` 6/6 after compatible-upgrade semantics were added. `REQ-GOV-025/004/018` regressions and the full reactor passed. This slice does not implement `REQ-GOV-027` resource bounds, broader Git Flow/protected-main lifecycle semantics, broad matcher language, catalog integration, or Git mutation enforcement.
+Focused Cucumber validation passed 1 scenario/6 steps; the latest repository-governance domain JavaSpec suite passes 15/15 after lifecycle-start and fixed-`DELETE` abandonment behavior were added. `REQ-GOV-025/004/018` regressions and the full reactor passed. This slice does not itself implement resource bounds, broader Git Flow/protected-main lifecycle semantics, broad matcher language, catalog integration, or Git mutation enforcement; `REQ-GOV-027` separately validates only the resource boundary.
+
+== Immutable Governance Resource Admission (`REQ-GOV-027`)
+
+Default Structurizr view: `GovernanceResourceAdmission`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+Status: *implemented-and-validated below transport boundaries; chosen values not production-load validated*.
+
+. The public boundary pins explicit immutable `gov-limits-v1` and semantic hash `sha256:5f74eba2b6ed89d878ccbf834ea9615ae8842ac331492957df54d2d0da8af9bc` as compiler/evaluation and audit input.
+. For publication, bounded UTF-8 and YAML event inspection occurs before hostile input reaches strict compilation. All 17 deterministic counters are complete; exact maxima allow, one-over rejects, and multiple excesses select the first canonical bound.
+. For repository decisions, the fact adapter counts the complete command, ref, active-lifecycle, unique-commit, and parent-edge snapshot in canonical order, stopping safely at limit+1. Saturation, deadline, cancellation, reservation failure, or incomplete acquisition never yields partial facts or a canonical allow/deny.
+. Deterministic publication excess returns `REJECTED`; deterministic mutation excess returns `DENIED_RESOURCE_BOUND`; transient operational failure returns `RETRYABLE_RESOURCE_UNAVAILABLE` outside the canonical policy decision.
+. Before any allowed mutation, orchestration reauthorizes and reacquires current complete facts. Every non-allowed outcome leaves the real local bare-Git ref snapshot unchanged.
+. SQLite durably reloads only bounded sanitized set/hash/bound/limit/safe-counter/context/outcome evidence; hostile text, elapsed timing, and partial evidence are absent.
+
+Focused Cucumber passes 6 scenarios/60 normalized Gherkin steps (72 executions including hooks), JavaSpec passes 13/13, and final normal acceptance passes exactly 37 scenarios/313 normalized Gherkin steps without duplicates after runner discovery was corrected by renaming `ReqGov027AcceptanceTest`. The affected reactor, full `./mvnw verify`, BDD validator, and diff checks pass. Story trace `35037390-1cd8-4485-abf0-d0458762a4f9` and correction trace `643fc8e0-363f-4548-b228-aa1bd863ed27` preserve the evidence. External admission may be lower; semantic changes require a new named set. No `REQ-GOV-028` lifecycle-start behavior follows from this resource evidence; that behavior is separately validated below. No production capacity/performance validation or `REQ-GOV-029..040` behavior is claimed.
+
+== Start a Lifecycle Ref (`REQ-GOV-028`)
+
+Default Structurizr view: `StartLifecycle`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+Status: *implemented-and-validated Story BDD vertical slice below SSH/network boundaries*.
+
+. A typed start command pins the stable repository, `start-feature`, `start-release`, or `start-hotfix`, one nonempty canonical instance segment, accepted binding/profile hash, exact origin object ID, expected-absent destination, idempotency key, and operation fingerprint.
+. Generic public schema-v2 declarations map feature and release to `develop` and hotfix to `main`, with exact `feature/`, `release/`, and `hotfix/` destination prefixes. They pass through the common completeness, compiler, semantic-hash, persistence, immutable publication, and Governance Git rebuild path without profile-family dispatch.
+. `StartLifecycleUseCase` resolves exactly one declared operation and segment mapping, then reauthorizes the actor and re-reads the current binding/profile, lifecycle state, origin ref/object, and destination absence immediately before execution. A stale origin, present destination, changed profile/binding, conflicting lifecycle, or invalid mapping denies the complete start.
+. `SqliteLifecycleStartStore` writes durable intent before Git. It preserves exact fingerprinted intent/completion and an immutable `ACTIVE` snapshot containing the origin ref/object and created destination ref/object. Same-key/same-fingerprint replay returns the recorded outcome; a conflicting fingerprint denies; an open intent returns `RECOVERY_REQUIRED` without another Git effect.
+. `LocalBareLifecycleStartAdapter` runs blocking JGit on a bounded scheduler and applies one expected-zero compare-and-swap that creates only the destination ref at the existing origin commit. Postchecks verify the destination and prove the object, tag, and every other ref inventory unchanged.
+. Durable completion follows ref and lifecycle-state verification. This contract has no review/check gates and no maximum active-instance count. Git ref creation and SQLite intent/completion are not one transaction.
+
+Focused `ReqGov028AcceptanceTest` passes 3 scenarios, 42 concrete Gherkin steps, plus 3 hooks (45 executions). At that checkpoint, `CompiledPolicy` JavaSpec passed 9/9 and repository-governance domain JavaSpec passed 14/14. Story trace `a2ec7637-5bd6-4949-b887-cc2b338f587d` retains the lifecycle-start evidence. No family dispatch, gate, active-instance maximum, cross-store atomicity, or `REQ-GOV-029`+ behavior follows from that slice.
+
+== Abandon Active Lifecycle (`REQ-GOV-029`)
+
+Default Structurizr view: `AbandonLifecycle`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+Status: *implemented-and-validated Story BDD vertical slice below SSH/network boundaries*.
+
+. A typed abandonment command pins the stable repository, one feature/release/hotfix lifecycle instance, fixed `DELETE`, accepted binding/profile hash, immutable `ACTIVE` snapshot, exact source ref/object ID, idempotency key, and operation fingerprint.
+. The generic public schema-v2 declaration passes through the common completeness, compiler, semantic-hash, persistence, immutable publication, and Governance Git rebuild path without profile-family dispatch.
+. `AbandonLifecycleUseCase` resolves the exact declared operation, then reauthorizes the actor and re-reads current binding/profile, lifecycle state, source ref, and source object ID immediately before execution. Changed authorization, binding/profile, lifecycle snapshot, source ref, or source ID denies the complete operation.
+. `SqliteLifecycleAbandonStore` writes durable intent before Git and preserves exact fingerprinted completion, the `ABANDONED` transition, and distinct audit evidence. Same-key/same-fingerprint replay returns the recorded outcome; a conflicting fingerprint denies; an open intent returns `RECOVERY_REQUIRED` without another Git effect.
+. `LocalBareLifecycleAbandonAdapter` runs blocking JGit on a bounded scheduler and expected-ID-deletes only the configured source ref. Postchecks prove production, development, tags, objects, and every other ref unchanged. The deleted tip remains readable and follows ordinary unreachable-object retention and garbage collection.
+. Durable completion follows ref and lifecycle-state verification. The operation performs no integration and has no ancestry/review/check gates or pull-request-disposition semantics. Git ref deletion and SQLite intent/completion are not one transaction.
+
+Focused `ReqGov029AcceptanceTest` passes 1 scenario, 12 concrete Gherkin steps, plus 1 hook (13 executions). `CompiledPolicy` JavaSpec passes 10/10 and repository-governance domain JavaSpec passes 15/15. Final normal acceptance passes 41 scenarios/367 concrete Gherkin steps (383 executions including 16 hooks). The affected governance reactor, full `./mvnw verify`, BDD validator, and diff checks pass. Story trace `08589606-4b90-4b53-bf06-dbdace009c32` and post-promotion trace `a49920d2-86a3-4e43-99d9-460d7e2913fa` retain the evidence. No `REQ-GOV-030`+ behavior is claimed.
 
 == Governance Projection Rebuild after Restart (`REQ-GOV-018`)
 
@@ -109,19 +167,13 @@ Focused Cucumber validation passed 1 scenario/8 steps, and the full Maven `verif
 
 == SSH Clone or Fetch
 
-[plantuml,ssh-fetch-runtime,svg]
-----
-include::../c4/export/plantuml-structurizr/structurizr-SshFetch.puml[]
-----
+Default Structurizr view: `SshFetch`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
 
 Key invariant: validate exact username, authenticate key to principal, strictly parse command, resolve canonical repository identity, authorize read, and only then advertise refs or run upload-pack. Repository execution leaves SSH/reactive event loops for bounded resources.
 
 == SSH Push
 
-[plantuml,ssh-push-runtime,svg]
-----
-include::../c4/export/plantuml-structurizr/structurizr-SshPush.puml[]
-----
+Default Structurizr view: `SshPush`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
 
 Key invariant: receive-pack starts only after authentication, canonical resolution, and authorization. Mutation admission resolves and verifies the exact active binding revision/hash and compiled snapshot, then evaluates connectivity, size/resource, expected-old-ID, profile rules, and every ref command plus the complete command set. Git Flow has no privileged path: when selected it is compiled from first-party YAML by the same engine. Missing, stale, corrupt, or unverifiable policy state fails closed. Any derived projection remains outside ref acceptance. The task-named command-set admission/denial portion is implemented by `REQ-GOV-012`; SSH authentication, command parsing, pack protocol/network integration, and allowed mutation execution remain planned.
 
@@ -139,10 +191,7 @@ Focused Cucumber validation passed 4 scenarios/32 steps. This validates denial-o
 
 == Pull Request Merge
 
-[plantuml,pull-request-merge-runtime,svg]
-----
-include::../c4/export/plantuml-structurizr/structurizr-PullRequestMerge.puml[]
-----
+Default Structurizr view: `PullRequestMerge`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
 
 Key invariant: reload PR, approvals/checks, current source/target tips, actor authorization, and exact active policy binding; evaluate the typed server command through Repository Governance; then conditionally update the target only if expected IDs still match. A server command is not a bypass. SQLite, hosted Git refs, Governance Git, and audit cannot commit atomically, so idempotency, durable intent where needed, and reconciliation are required.
 
@@ -165,7 +214,44 @@ The validated Cucumber flow executes a generic typed lifecycle transition agains
 . The adapter verifies the retained feature ref and resulting refs against `KEEP`; the use case confirms the same current compiled profile and resulting conformance.
 . `SqliteFeatureFinishStore` durably persists and reloads the exact completion/audit facts.
 
-Focused Cucumber passes 1 scenario/9 steps; the implemented-only acceptance run passes 28 scenarios/200 steps; repository-governance JavaSpec passes 9/9; and the full reactor passes. `REQ-GOV-015..017`, broad pull-request behavior, and SSH/network E2E remain absent.
+Focused Cucumber passes 1 scenario/9 steps; the current repository-governance domain JavaSpec suite passes 15/15; and the full reactor passes. `REQ-GOV-015/016` have separate validated runtimes below; `REQ-GOV-017` has the separate validated publication runtime above; broad pull-request behavior and SSH/network E2E remain implementation-absent.
+
+== Git Flow Release Finish (`REQ-GOV-015`)
+
+Default Structurizr view: `FinishRelease`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+Status: *implemented-and-validated Story BDD vertical slice below SSH/network boundaries*.
+
+. Reactive `FinishReleaseUseCase` resolves and verifies the command's accepted exact binding revision/family/version/hash against the current authoritative binding and immutable persisted compiled profile; it reloads the `ACTIVE` release source/origin, approvals, `build`/`security` gates, current permission, source/target/tag state, ancestry, and storage atomic capability.
+. `CompiledPolicy` authorizes only the exact compound plan: independent target-first/source-second `MERGE_COMMIT` effects into `main` and `develop`, unsigned annotated `v1.2.0` targeting the `main` result, deletion of `release/1.2.0`, and `REQUIRED` four-ref atomicity.
+. `SqliteReleaseFinishStore` durably writes the request fingerprint and exact intent on `governance-release-sqlite`. After intent, the use case immediately repeats exact policy/state/Git authorization and rejects any changed binding, plan, explanation, lifecycle fact, ref, gate, or permission.
+. `LocalBareReleaseFinishAdapter` runs on `governance-release-hosted-git`, creates two independent merge commits plus the annotated tag object, then uses one atomic reftable expected-ID `BatchRefUpdate` for `main`, `develop`, tag creation, and source deletion.
+. The adapter and use case verify target/source parent order, both-parent ancestry, resulting target refs, tag target, source absence, atomic result, and unchanged compiled profile. SQLite records `COMPLETED`, marks the lifecycle `FINISHED`, and preserves parents, IDs, tag, explanation, and outcome.
+. After store restart, replay with the same idempotency key and fingerprint returns the completed outcome without another Git effect.
+
+Story-driven trace `abb41d59-82e3-46c4-aa93-07cf47d1f8fa` records meaningful undefined-step RED followed by focused GREEN. Historical post-promotion trace `3f3e7e36-4029-4a24-a0ee-c8f1a7088cbb` records focused `REQ-GOV-015` PASS (1 scenario/15 steps), then-current implemented-only PASS (29 scenarios/215 steps, including `REQ-GOV-014/015`), affected governance-reactor PASS, full 26-module `./mvnw verify` PASS, and `git diff --check` PASS. Latest aggregate evidence after `REQ-GOV-029` is 41 scenarios/367 concrete Gherkin steps (383 executions including 16 hooks) and full `./mvnw verify`.
+
+Generic strict public-YAML authoring and bundled-catalog syntax for release and hotfix `lifecycleCompletions` are now implemented and validated by `REQ-GOV-016`. The one Git ref batch is atomic, but Git and SQLite are not: a crash after the Git batch succeeds and before SQLite completion can leave an open durable intent. Automated reconciliation and an operator procedure remain *actionable* follow-ups. This slice is not SSH/network E2E; the separately validated hotfix flow below shares its generic lifecycle-completion boundary but does not establish broader workflow semantics.
+
+== Git Flow Hotfix Finish (`REQ-GOV-016`)
+
+Default Structurizr view: `FinishHotfix`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+Status: *implemented-and-validated Story BDD vertical slice below SSH/network boundaries*.
+
+. The actor submits opaque hotfix instance `1.2.1` with an idempotency key and operation fingerprint. `FinishHotfixUseCase` resolves exact refs `refs/heads/hotfix/1.2.1` and `refs/tags/v1.2.1`, the recorded production-main origin object ID, current main and hotfix tips, current lifecycle snapshot, current review/gate facts, and storage atomic capability.
+. Repository Governance strictly resolves `ACTIVE_RELEASE_ELSE_DEVELOP`: no active release selects `refs/heads/develop`; exactly one declaration selects only its exact active-release ref when that ref and expected ID are present and current; multiple, stale, missing, or ambiguous state denies the entire command without effects.
+. Before intent and again immediately before Git execution, orchestration validates current actor authorization; exact profile family/version/hash/binding revision; the unchanged lifecycle snapshot and selected target; two approvals; passing `build` and `security`; atomic capability; expected IDs; source ancestry from the exact recorded production-main origin; and complete candidate conformance to that same profile.
+. `SqliteHotfixFinishStore` durably records the exact request fingerprint and intent before Git on its bounded scheduler. A completed same-key/same-fingerprint replay returns the stored result without another Git effect. A fingerprint mismatch denies, and any open intent fails closed as `RECOVERY_REQUIRED` with no Git effect.
+. `LocalBareHotfixFinishAdapter` runs real JGit on its bounded scheduler and independently materializes `MERGE_COMMIT` results with parent order `[current main, hotfix tip]` and `[current selected reintegration target, hotfix tip]`, plus an unsigned annotated tag targeting the resulting main commit.
+. One `REQUIRED` atomic reftable expected-ID compare-and-swap updates main, updates the selected reintegration target, creates the expected-absent tag, and deletes the expected hotfix source; all four refs change or none do. The adapter and use case verify exact refs/parents/ancestry/tag/source absence, atomic outcome, and complete same-profile conformance before SQLite completion.
+. The returned explanation is bounded, deterministic, and ordered over exact mappings, origin/ancestry, selector input/result, approvals/gates, merge parent choices, tag form/target, source deletion, expected IDs, atomicity, conformance, and outcome.
+
+The common strict compiler accepts public YAML `lifecycleCompletions` for both release and hotfix completion. The bundled `magrathea:git-flow` declarations participate in canonical semantic hashing, persistence, and projection rebuild through generic public primitives without profile-family dispatch or a private evaluator.
+
+Story implementation trace `e3973593-a77a-4c5d-89fa-2b32ea0d29ab` records meaningful undefined-step RED followed by focused GREEN. The historical `REQ-GOV-016` promotion checkpoint recorded focused PASS (1 scenario/19 steps), then-current implemented-only PASS (30 scenarios/234 steps), JavaSpec 11/11, governance-reactor PASS, full 26-project `./mvnw verify` PASS, and `git diff --check` PASS. Latest aggregate evidence after `REQ-GOV-029` is 41 scenarios/367 concrete Gherkin steps (383 executions including 16 hooks); the repository-governance domain JavaSpec suite passes 15/15.
+
+Git objects/refs and SQLite remain separate transaction domains: the atomic four-ref Git update cannot atomically commit with SQLite completion. Automatic reconciliation and an operator procedure remain *absent/actionable*. Broader planning choices are accepted and remain not implemented. This flow makes no general selector, topology, disposition, signing, release/hotfix-concurrency, conformance-query, legal-action-query, or explanation implementation claim; its fixed explanation and selector stay behind the `REQ-GOV-014..016` schema firewall.
 
 == Exact Governance Selection during Repository Creation (`REQ-GOV-001`)
 
@@ -182,27 +268,34 @@ Focused Cucumber validation passed 1 scenario/8 steps, the governance regression
 
 == Repository Policy Bootstrap
 
-[plantuml,repository-policy-bootstrap-runtime,svg]
-----
-include::../c4/export/plantuml-structurizr/structurizr-RepositoryPolicyBootstrap.puml[]
-----
+Default Structurizr view: `RepositoryPolicyBootstrap`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
 
 Before writability, creation deliberately selects a profile family and exact version/hash, enters provisioning, and executes the profile's typed idempotent bootstrap against an expected uninitialized state. `REQ-GOV-008..011` implement the same generic compiled path. Classic and protected-main YAML declare `INITIALIZE refs/heads/main` with `REQUIRED` atomicity; Git Flow declares `INITIALIZE` with exact `refs/heads/main` and `refs/heads/develop`, also `REQUIRED`. Operation, exact refs, and atomicity participate in the canonical compiled snapshot, semantic hash, persistence, and rebuild. Protected-main's ordinary exact-main mutation rule remains `DENY`; the immutable `CompiledPolicy` authorizes only each declared bootstrap at the real seed, without profile-family hardcoding. After exact binding/hash/pending checks, the application preflights hosted-storage atomic capability. On repository-format-v1 reftable storage, JGit reports `performsAtomicTransactions()` and executes Git Flow's two expected-zero commands in one atomic `BatchRefUpdate` at a real seed. Exact command results, complete snapshot/no-conflict state, ordinary policy, provenance, idempotency, and writability are verified. Unsupported required atomicity fails before mutation, leaves no refs and remains non-writable, with no classic or policy-disabled fallback. Same-key replay returns the durable result; a different later initialization is rejected. Focused Cucumber passes 2 scenarios/17 steps for `REQ-GOV-010/011`. Raw protected-main denial is separately validated at the task-named command-set boundary under `REQ-GOV-012`; typed protected-main PR merge is separately validated under `REQ-GOV-013`. Allowed raw mutation execution and SSH/network E2E remain absent.
 
-== Planned Full Git Flow and Bounded-Variant Runtime (`REQ-GOV-028..040`)
+== Planned Remaining Full Git Flow and Bounded-Variant Runtime (`REQ-GOV-030..040`)
 
-The final target uses the existing runtime participants rather than a separate workflow engine or plugin host:
+Status: *accepted planning / not implemented*. Lifecycle start and fixed-`DELETE` abandonment are separately implemented above; this section covers only the remaining capabilities. The final target uses the existing runtime participants rather than a separate workflow engine or plugin host:
 
 . An actor or client submits a typed operation or side-effect-free query through the existing adapter/application boundary.
-. Repository Governance resolves the exact immutable profile/binding and complete current facts, then evaluates only generic public primitives.
-. Identity and Access, Namespace Catalog, Code Review, and Git Repository Service supply current authorization, stable repository identities, review/trust facts, and exact object/ref/tag state as required.
-. A bounded deterministic effect plan is either denied without mutation or executed through Git Repository Service with expected object IDs and atomicity appropriate to the declared topology.
-. Conformance, legal-next-action, explanation, and audit results identify the exact profile/hash, stable reasons, ordered effects, and relevant object IDs without leaking secrets.
+. Repository Governance resolves the exact immutable profile/binding, `gov-limits-v1`, and complete current facts, then evaluates only generic public primitives.
+. Identity and Access, Namespace Catalog, Code Review, and Git Repository Service supply current authorization, stable repository identities, review facts, and exact object/ref/tag state. Trust facts exist only when the optional installation capability is available.
+. A bounded deterministic effect plan is either denied without mutation or executed through Git Repository Service with expected object IDs and the profile-fixed topology/disposition/interaction. Deterministic limit excess denies; transient saturation or incomplete facts returns retryable/incomplete rather than a partial allow.
+. Conformance/legal-action queries return truth only from a complete snapshot; caller-parameterized starts are templates, not currently legal actions. Canonical explanation v1 uses RFC 8785 JCS over redacted stable facts/effects, with operational metadata outside the canonical payload.
 
-This participant flow covers typed start/abandonment, support maintenance, merge topology, source disposition, controlled disposable-ref rebuild, signed-tag trust, release/hotfix concurrency, authorized cross-repository integration, public-engine parity, conformance/legal-action queries, deterministic explanation, and post-R1 family migration. `REQ-GOV-014..016` remain authoritative for finish-feature, finish-release, and finish-hotfix behavior. `REQ-GOV-040` is post-R1 and does not enable family switching in R1. Exact semantics for all thirteen new requirements remain `@needs-review`; no runtime implementation or validation is claimed. Scripts, arbitrary expressions, executable hooks or plugins, external filesystem/network access, and unbounded matchers remain permanently prohibited.
+Implemented typed start and fixed-`DELETE` abandonment are described above and are not generalized here. Planned support maintenance initially affects only support/tag/source refs. `MERGE_COMMIT`, merge-result `SQUASH`, or `FAST_FORWARD_ONLY` and `KEEP|DELETE` are fixed by the profile. Disposable rebuild resets to one existing reviewed tip. Release/hotfix interaction has three choices and defaults the next first-party profile to active-release reintegration. Signing is installation-optional: the current profile is `UNSIGNED`, unavailable `SIGNED_REQUIRED` fails preflight without downgrade, and no backend or key-custody/trust flow is selected.
+
+Default Structurizr view: `PlannedCrossRepositoryTransfer`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+D36 accepts only distinct hosted stable repository IDs. Exact authorized missing objects move through target operation quarantine under pack/object/delta and D27 bounds; strict validation precedes promotion and a target-only expected-ID CAS. Source refs/tags never transfer or change; a failed target CAS can leave only audited unreachable objects for cleanup.
+
+Default Structurizr view: `PlannedMigrationRecovery`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+D40 persists `PREPARED` plus a mandatory mutation fence, applies hosted-Git refs and a protected nonadvertised marker atomically, logical-CAS-appends the target Governance Git binding, verifies conformance, then completes/unfences. A startup/scheduled reconciler may cancel before Git, complete or exactly compensate before target binding, and otherwise quarantine; after target binding it never silently restores the old family. This is recoverable atomicity to Magrathea-mediated users, not a transaction across SQLite, hosted Git, and Governance Git. It is post-R1 and does not implement family switching now.
+
+`REQ-GOV-014..016` remain authoritative fixed schema-v1 implemented slices and do not generalize any next-version primitive. `REQ-GOV-017` supplies completeness and compiler-gated publication; `REQ-GOV-028` supplies only lifecycle start and `REQ-GOV-029` only fixed-`DELETE` abandonment as described above. Every D30..D40 capability remains `@not-implemented`. Scripts, arbitrary expressions, executable hooks or plugins, external filesystem/network access, and unbounded matchers remain permanently prohibited.
 
 == Scenario Coverage and Remaining Gaps
 
-The backlog specifies SSH authentication and key failure, strict command/path rejection, baseline protected-ref and stale push rejection, stale-tip and revoked-permission PR merge rejection, SQLite event-loop isolation, restart durability, and exhausted write-contention handling. Only the nested repository creation/listing, exact governance selection/pending creation, initial bundled profile catalog, immutable profile publication, non-enforcing profile customization, R1 profile-family continuity request, exact same-family compatible-upgrade activation, classic/protected-main/Git Flow repository bootstrap and required-atomicity preflight, raw protected-main command-set denial, typed protected-main PR merge, typed Git Flow finish-feature, governance projection rebuild, unsafe-YAML rejection, and bounded exact-match policy compilation/evaluation flows above have runtime validation. The dynamic diagrams remain representative planned architectural flows rather than a diagram per scenario; see xref:appendix-requirements.adoc[the requirements appendix] for the complete mapping.
+The backlog specifies SSH authentication and key failure, strict command/path rejection, baseline protected-ref and stale push rejection, stale-tip and revoked-permission PR merge rejection, SQLite event-loop isolation, restart durability, and exhausted write-contention handling. Only the nested repository creation/listing, exact governance selection/pending creation, initial bundled profile catalog, immutable profile publication, non-enforcing profile customization, R1 profile-family continuity request, exact same-family compatible-upgrade activation, classic/protected-main/Git Flow repository bootstrap and required-atomicity preflight, raw protected-main command-set denial, typed protected-main PR merge, typed Git Flow finish-feature, finish-release, finish-hotfix, lifecycle start and fixed-`DELETE` lifecycle abandonment, governance projection rebuild, unsafe-YAML rejection, bounded exact-match policy compilation/evaluation, and immutable resource-admission flows above have runtime validation. The dynamic diagrams remain representative planned architectural flows rather than a diagram per scenario; see xref:appendix-requirements.adoc[the requirements appendix] for the complete mapping.
 
-Repository provisioning recovery, group moves/redirects, generic scheduler saturation, cancellation, storage exhaustion, and quantified recovery/capacity behavior still lack agreed executable scenarios. Declarative governance, profile-specific bootstrap, same-family upgrade, conformance, fail-closed cache/store recovery, configured bound enforcement, full Git Flow, and bounded variants have planned Gherkin coverage under `REQ-GOV-001..040`, but—apart from `REQ-GOV-001` exact selection/pending creation, `REQ-GOV-002/003` bundled catalog loading/compilation, `REQ-GOV-004` immutable publication, `REQ-GOV-005` non-enforcing customization/publication without rebinding, `REQ-GOV-006` family-continuity denial before mutation, `REQ-GOV-007` exact direct acknowledged/conformant revision-7-to-8 activation, `REQ-GOV-008..011` generic declared bootstrap and fail-closed atomicity preflight, `REQ-GOV-012` denial-only raw command-set admission, `REQ-GOV-013` typed protected-main PR merge, `REQ-GOV-014` typed Git Flow finish-feature, `REQ-GOV-018` projection rebuild, `REQ-GOV-025` rejection, and the bounded exact-match `REQ-GOV-026` slice—still lack runtime implementation and scenario validation. `ProfileSelection` and `ProfileFamilyContinuity` retain focused pure-domain evidence and repository-governance JavaSpec passes 9/9. `REQ-GOV-015..017`, allowed raw mutation execution, broader `REQ-PR-001..006`, and SSH/network E2E remain absent. Fine-grained tagged decisions and measurable thresholds remain open. Status: *actionable*, owner: implementation/product workflow with `arc42` and `c4model` synchronization after evidence exists.
+Repository provisioning recovery, group moves/redirects, generic scheduler saturation, cancellation, storage exhaustion, and quantified recovery/capacity behavior still lack agreed executable scenarios. Declarative governance, profile-specific bootstrap, same-family upgrade, conformance, fail-closed cache/store recovery, full Git Flow, and bounded variants have Gherkin coverage under `REQ-GOV-001..040`; the implemented runtime boundary is limited to `REQ-GOV-001..018` and `REQ-GOV-025..029` as described above. The remaining governance capabilities still lack runtime implementation and scenario validation. `ProfileSelection`, `ProfileFamilyContinuity`, `NextSchemaCapabilityCompleteness`, `GovernanceLimitSet`, and lifecycle start/abandonment `CompiledPolicy` behavior retain focused pure-domain evidence; repository-governance domain JavaSpec passes 15/15 and `CompiledPolicy` passes 10/10. `REQ-GOV-015/016` have the Story-BDD runtime evidence described above; `REQ-GOV-016` supplies shared public-YAML authoring/catalog syntax for release and hotfix completion. Both retain the non-atomic Git/SQLite boundary, and automatic crash reconciliation remains absent/actionable. `REQ-GOV-017` has the bounded completeness/publication evidence above; allowed raw mutation execution, broader `REQ-PR-001..006`, and SSH/network E2E remain absent. The D27 semantics and `gov-limits-v1` boundary are implemented-and-validated as stated above; production capacity/load validation of the selected values and broader operational objectives remain open. D28 lifecycle start and D29 fixed-`DELETE` abandonment are implemented-and-validated only at the exact boundaries above. D30..D40 implementation and executable evidence remain absent. Status: *actionable*, owner: implementation/product workflow for remaining capabilities and R1 operational reconciliation; ARC42 and C4 are synchronized through the accepted planning package without claiming implementation.

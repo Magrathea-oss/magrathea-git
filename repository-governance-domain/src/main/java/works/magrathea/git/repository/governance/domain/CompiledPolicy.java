@@ -11,6 +11,8 @@ import java.util.Optional;
 public final class CompiledPolicy {
     private static final String SCHEMA_ID = "magrathea.repository-governance.policy/v1";
     private static final String COMPILER_ID = "magrathea.repository-governance.compiler/v1";
+    private static final String NEXT_SCHEMA_ID = "magrathea.repository-governance.policy/v2";
+    private static final String NEXT_COMPILER_ID = "magrathea.repository-governance.compiler/v2";
     private static final Diagnostic NO_MATCH = new Diagnostic(
             "GOV-POLICY-001", "No policy rule matched the complete input facts.");
     private static final Diagnostic DENY_MATCH = new Diagnostic(
@@ -31,6 +33,46 @@ public final class CompiledPolicy {
             "GOV-MERGE-006", "Required pull-request checks have not succeeded.");
     private static final Diagnostic MERGE_AUTHORIZED = new Diagnostic(
             "GOV-MERGE-007", "Pull-request merge facts satisfy the policy declaration.");
+    private static final Diagnostic LIFECYCLE_START_NOT_DECLARED = new Diagnostic(
+            "GOV-LIFECYCLE-START-001", "No lifecycle start is declared by the policy.");
+    private static final Diagnostic LIFECYCLE_START_OPERATION_NOT_DECLARED = new Diagnostic(
+            "GOV-LIFECYCLE-START-002", "The lifecycle start operation is not declared by the policy.");
+    private static final Diagnostic LIFECYCLE_START_INSTANCE_INVALID = new Diagnostic(
+            "GOV-LIFECYCLE-START-003", "The lifecycle start instance is not one canonical Git-ref segment.");
+    private static final Diagnostic LIFECYCLE_START_ORIGIN_NOT_DECLARED = new Diagnostic(
+            "GOV-LIFECYCLE-START-004", "The lifecycle start origin ref is not the exact declared origin.");
+    private static final Diagnostic LIFECYCLE_START_DESTINATION_MISMATCH = new Diagnostic(
+            "GOV-LIFECYCLE-START-005", "The lifecycle start destination does not match the declared instance mapping.");
+    private static final Diagnostic LIFECYCLE_START_ORIGIN_STALE = new Diagnostic(
+            "GOV-LIFECYCLE-START-006", "The lifecycle start origin is not at its expected current object ID.");
+    private static final Diagnostic LIFECYCLE_START_DESTINATION_NOT_EXPECTED_ABSENT = new Diagnostic(
+            "GOV-LIFECYCLE-START-007", "The lifecycle start destination must be expected absent.");
+    private static final Diagnostic LIFECYCLE_START_DESTINATION_PRESENT = new Diagnostic(
+            "GOV-LIFECYCLE-START-008", "The lifecycle start destination is currently present.");
+    private static final Diagnostic LIFECYCLE_START_AUTHORIZED = new Diagnostic(
+            "GOV-LIFECYCLE-START-009",
+            "Lifecycle start facts authorize one expected-zero ref creation and ACTIVE snapshot.");
+    private static final Diagnostic LIFECYCLE_ABANDON_NOT_DECLARED = new Diagnostic(
+            "GOV-LIFECYCLE-ABANDON-001", "No lifecycle abandonment is declared by the policy.");
+    private static final Diagnostic LIFECYCLE_ABANDON_OPERATION_NOT_DECLARED = new Diagnostic(
+            "GOV-LIFECYCLE-ABANDON-002", "The lifecycle abandonment operation is not declared by the policy.");
+    private static final Diagnostic LIFECYCLE_ABANDON_INSTANCE_INVALID = new Diagnostic(
+            "GOV-LIFECYCLE-ABANDON-003",
+            "The lifecycle abandonment instance is not one canonical Git-ref segment.");
+    private static final Diagnostic LIFECYCLE_ABANDON_SOURCE_NOT_DECLARED = new Diagnostic(
+            "GOV-LIFECYCLE-ABANDON-004", "The lifecycle instance does not map to the exact declared source ref.");
+    private static final Diagnostic LIFECYCLE_ABANDON_SNAPSHOT_MISMATCH = new Diagnostic(
+            "GOV-LIFECYCLE-ABANDON-005",
+            "The current lifecycle snapshot does not match the expected snapshot identity.");
+    private static final Diagnostic LIFECYCLE_ABANDON_NOT_ACTIVE = new Diagnostic(
+            "GOV-LIFECYCLE-ABANDON-006", "Lifecycle abandonment requires the current snapshot to be ACTIVE.");
+    private static final Diagnostic LIFECYCLE_ABANDON_SOURCE_MISSING = new Diagnostic(
+            "GOV-LIFECYCLE-ABANDON-007", "The declared lifecycle source ref is currently missing.");
+    private static final Diagnostic LIFECYCLE_ABANDON_SOURCE_STALE = new Diagnostic(
+            "GOV-LIFECYCLE-ABANDON-008", "The lifecycle source is not at its expected current object ID.");
+    private static final Diagnostic LIFECYCLE_ABANDON_AUTHORIZED = new Diagnostic(
+            "GOV-LIFECYCLE-ABANDON-009",
+            "Lifecycle abandonment facts authorize one expected-ID source deletion and ACTIVE-to-ABANDONED transition.");
     private static final Diagnostic LIFECYCLE_NOT_DECLARED = new Diagnostic(
             "GOV-LIFECYCLE-001", "No lifecycle transition is declared by the policy.");
     private static final Diagnostic LIFECYCLE_OPERATION_NOT_DECLARED = new Diagnostic(
@@ -49,6 +91,44 @@ public final class CompiledPolicy {
             "GOV-LIFECYCLE-008", "The lifecycle merge strategy is not declared.");
     private static final Diagnostic LIFECYCLE_AUTHORIZED = new Diagnostic(
             "GOV-LIFECYCLE-009", "Lifecycle facts satisfy a declared transition.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_NOT_DECLARED = new Diagnostic(
+            "GOV-LIFECYCLE-010", "No compound lifecycle completion is declared by the policy.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_OPERATION_NOT_DECLARED = new Diagnostic(
+            "GOV-LIFECYCLE-011", "The lifecycle completion operation is not declared by the policy.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_SOURCE_NOT_DECLARED = new Diagnostic(
+            "GOV-LIFECYCLE-012", "The lifecycle instance does not map to the exact declared source ref.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_ORIGIN_NOT_PERMITTED = new Diagnostic(
+            "GOV-LIFECYCLE-013", "The recorded lifecycle completion origin ref is not permitted.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_SOURCE_STALE = new Diagnostic(
+            "GOV-LIFECYCLE-014", "The lifecycle source is not at its expected current object ID.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_ANCESTRY_MISSING = new Diagnostic(
+            "GOV-LIFECYCLE-015", "Required lifecycle origin ancestry is not satisfied.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_INTEGRATIONS_MISMATCH = new Diagnostic(
+            "GOV-LIFECYCLE-016", "Lifecycle completion facts do not contain the exact declared integration set.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_INTEGRATION_STALE = new Diagnostic(
+            "GOV-LIFECYCLE-017", "A lifecycle integration is not at its expected current object ID.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_APPROVALS_INSUFFICIENT = new Diagnostic(
+            "GOV-LIFECYCLE-018", "The current lifecycle completion approval count is insufficient.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_CHECKS_MISSING = new Diagnostic(
+            "GOV-LIFECYCLE-019", "Required lifecycle completion checks have not succeeded.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_TAG_MISMATCH = new Diagnostic(
+            "GOV-LIFECYCLE-020", "The lifecycle instance does not map to the exact declared tag ref.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_TAG_NOT_ABSENT = new Diagnostic(
+            "GOV-LIFECYCLE-021", "The lifecycle completion tag must be expected and currently absent.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_ATOMICITY_UNAVAILABLE = new Diagnostic(
+            "GOV-LIFECYCLE-022", "Required atomic lifecycle ref updates are unavailable.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_AUTHORIZED = new Diagnostic(
+            "GOV-LIFECYCLE-023", "Lifecycle completion facts authorize the exact compound effect plan.");
+    private static final Diagnostic LIFECYCLE_COMPLETION_ORIGIN_OBJECT_ID_MISSING = new Diagnostic(
+            "GOV-LIFECYCLE-024", "The recorded lifecycle completion origin object ID is required.");
+    private static final Diagnostic LIFECYCLE_REINTEGRATION_FACTS_MISSING = new Diagnostic(
+            "GOV-LIFECYCLE-025", "Current lifecycle reintegration facts are required.");
+    private static final Diagnostic LIFECYCLE_REINTEGRATION_STALE = new Diagnostic(
+            "GOV-LIFECYCLE-026", "Lifecycle reintegration facts are stale.");
+    private static final Diagnostic LIFECYCLE_REINTEGRATION_MULTIPLE = new Diagnostic(
+            "GOV-LIFECYCLE-027", "Lifecycle reintegration has multiple current active refs.");
+    private static final Diagnostic LIFECYCLE_REINTEGRATION_AMBIGUOUS = new Diagnostic(
+            "GOV-LIFECYCLE-028", "Lifecycle reintegration state is ambiguous.");
     private static final Diagnostic UPGRADE_NOT_DECLARED = new Diagnostic(
             "GOV-UPGRADE-001", "The candidate policy declares no compatible upgrade edge.");
     private static final Diagnostic UPGRADE_FAMILY_MISMATCH = new Diagnostic(
@@ -79,6 +159,17 @@ public final class CompiledPolicy {
             .comparingInt((Rule rule) -> rule.effect() == RuleEffect.DENY ? 0 : 1)
             .thenComparing(rule -> rule.matcher().branch())
             .thenComparing(rule -> rule.matcher().path().orElse(""));
+    private static final Comparator<LifecycleStartDeclaration> CANONICAL_LIFECYCLE_START_ORDER = Comparator
+            .comparing((LifecycleStartDeclaration declaration) -> declaration.operation().name())
+            .thenComparing(LifecycleStartDeclaration::exactOriginRef)
+            .thenComparing(LifecycleStartDeclaration::destinationPrefix)
+            .thenComparing(declaration -> declaration.instanceMapping().name());
+    private static final Comparator<LifecycleAbandonDeclaration> CANONICAL_LIFECYCLE_ABANDON_ORDER = Comparator
+            .comparing((LifecycleAbandonDeclaration declaration) -> declaration.operation().name())
+            .thenComparing(declaration -> declaration.lifecycleClass().name())
+            .thenComparing(declaration -> declaration.lifecycleClass().refPrefix())
+            .thenComparing(declaration -> declaration.instanceMapping().name())
+            .thenComparing(declaration -> declaration.sourceDisposition().name());
     private static final Comparator<LifecycleTransitionDeclaration> CANONICAL_LIFECYCLE_ORDER = Comparator
             .comparing((LifecycleTransitionDeclaration declaration) -> declaration.operation().name())
             .thenComparing(declaration -> declaration.sourceClass().name())
@@ -89,6 +180,42 @@ public final class CompiledPolicy {
             .thenComparingInt(LifecycleTransitionDeclaration::minimumApprovals)
             .thenComparing(LifecycleTransitionDeclaration::requiredChecks, CompiledPolicy::compareTextLists)
             .thenComparing(declaration -> declaration.sourceDisposition().name());
+    private static final Comparator<LifecycleIntegrationDeclaration> CANONICAL_INTEGRATION_ORDER = Comparator
+            .comparing(LifecycleIntegrationDeclaration::id)
+            .thenComparing(LifecycleIntegrationDeclaration::exactTargetRef)
+            .thenComparing(declaration -> declaration.mergeStrategy().name());
+    private static final Comparator<LifecycleCompletionDeclaration> CANONICAL_COMPLETION_ORDER = Comparator
+            .comparing((LifecycleCompletionDeclaration declaration) -> declaration.operation().name())
+            .thenComparing(declaration -> declaration.sourceClass().name())
+            .thenComparing(declaration -> declaration.sourceClass().refPrefix())
+            .thenComparing(declaration -> declaration.instanceMapping().name())
+            .thenComparing(LifecycleCompletionDeclaration::permittedOriginRef)
+            .thenComparing(declaration -> declaration.originAncestry().name())
+            .thenComparingInt(LifecycleCompletionDeclaration::minimumApprovals)
+            .thenComparing(LifecycleCompletionDeclaration::requiredChecks, CompiledPolicy::compareTextLists)
+            .thenComparing(LifecycleCompletionDeclaration::integrations, CompiledPolicy::compareIntegrations)
+            .thenComparing(declaration -> declaration.reintegration()
+                    .map(value -> value.integration().value())
+                    .orElse(""))
+            .thenComparing(declaration -> declaration.reintegration()
+                    .map(value -> value.selector().name())
+                    .orElse(""))
+            .thenComparing(declaration -> declaration.reintegration()
+                    .map(LifecycleReintegrationDeclaration::fallbackTargetRef)
+                    .orElse(""))
+            .thenComparing(declaration -> declaration.reintegration()
+                    .map(value -> value.activeSourceClass().name())
+                    .orElse(""))
+            .thenComparing(declaration -> declaration.reintegration()
+                    .map(value -> value.activeSourceClass().refPrefix())
+                    .orElse(""))
+            .thenComparing(declaration -> declaration.tag().exactPrefix())
+            .thenComparing(declaration -> declaration.tag().instanceMapping().name())
+            .thenComparing(declaration -> declaration.tag().form().name())
+            .thenComparing(declaration -> declaration.tag().signing().name())
+            .thenComparing(declaration -> declaration.tag().targetIntegration())
+            .thenComparing(declaration -> declaration.sourceDisposition().name())
+            .thenComparing(declaration -> declaration.atomicity().name());
     private static final Comparator<CompatibleUpgradeDeclaration> CANONICAL_UPGRADE_ORDER = Comparator
             .comparing(CompatibleUpgradeDeclaration::sourceVersion)
             .thenComparing(CompatibleUpgradeDeclaration::sourceSemanticHash)
@@ -151,6 +278,43 @@ public final class CompiledPolicy {
                 compatibleUpgradeDeclarations);
     }
 
+    public static CompiledPolicy withLifecycleCompletions(
+            List<Rule> rules, List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations) {
+        return new CompiledPolicy(
+                rules,
+                Optional.empty(),
+                Optional.empty(),
+                List.of(),
+                List.of(),
+                lifecycleCompletionDeclarations);
+    }
+
+    public static CompiledPolicy withLifecycleStarts(
+            List<Rule> rules, List<LifecycleStartDeclaration> lifecycleStartDeclarations) {
+        return withLifecycleDeclarations(rules, lifecycleStartDeclarations, List.of());
+    }
+
+    public static CompiledPolicy withLifecycleAbandons(
+            List<Rule> rules, List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {
+        return withLifecycleDeclarations(rules, List.of(), lifecycleAbandonDeclarations);
+    }
+
+    public static CompiledPolicy withLifecycleDeclarations(
+            List<Rule> rules,
+            List<LifecycleStartDeclaration> lifecycleStartDeclarations,
+            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {
+        return new CompiledPolicy(
+                rules,
+                Optional.empty(),
+                Optional.empty(),
+                List.of(),
+                List.of(),
+                List.of(),
+                lifecycleStartDeclarations,
+                lifecycleAbandonDeclarations,
+                true);
+    }
+
     public CompiledPolicy(
             List<Rule> rules,
             Optional<BootstrapDeclaration> bootstrapDeclaration,
@@ -170,6 +334,44 @@ public final class CompiledPolicy {
             Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
             List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
             List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations) {
+        this(
+                rules,
+                bootstrapDeclaration,
+                pullRequestMergeDeclaration,
+                lifecycleTransitionDeclarations,
+                compatibleUpgradeDeclarations,
+                List.of());
+    }
+
+    public CompiledPolicy(
+            List<Rule> rules,
+            Optional<BootstrapDeclaration> bootstrapDeclaration,
+            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations) {
+        this(
+                rules,
+                bootstrapDeclaration,
+                pullRequestMergeDeclaration,
+                lifecycleTransitionDeclarations,
+                compatibleUpgradeDeclarations,
+                lifecycleCompletionDeclarations,
+                List.of(),
+                List.of(),
+                false);
+    }
+
+    private CompiledPolicy(
+            List<Rule> rules,
+            Optional<BootstrapDeclaration> bootstrapDeclaration,
+            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
+            List<LifecycleStartDeclaration> lifecycleStartDeclarations,
+            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
+            boolean nextSchema) {
         List<Rule> canonicalRules = Objects.requireNonNull(rules, "rules").stream()
                 .sorted(CANONICAL_RULE_ORDER)
                 .distinct()
@@ -188,20 +390,52 @@ public final class CompiledPolicy {
                 .sorted(CANONICAL_UPGRADE_ORDER)
                 .distinct()
                 .toList();
+        List<LifecycleCompletionDeclaration> canonicalLifecycleCompletions = Objects.requireNonNull(
+                        lifecycleCompletionDeclarations, "lifecycleCompletionDeclarations").stream()
+                .map(declaration -> Objects.requireNonNull(declaration, "lifecycleCompletionDeclaration"))
+                .sorted(CANONICAL_COMPLETION_ORDER)
+                .distinct()
+                .toList();
+        List<LifecycleStartDeclaration> suppliedLifecycleStarts = Objects.requireNonNull(
+                        lifecycleStartDeclarations, "lifecycleStartDeclarations").stream()
+                .map(declaration -> Objects.requireNonNull(declaration, "lifecycleStartDeclaration"))
+                .toList();
+        validateLifecycleStartDeclarations(suppliedLifecycleStarts);
+        List<LifecycleStartDeclaration> canonicalLifecycleStarts = suppliedLifecycleStarts.stream()
+                .sorted(CANONICAL_LIFECYCLE_START_ORDER)
+                .toList();
+        List<LifecycleAbandonDeclaration> suppliedLifecycleAbandons = Objects.requireNonNull(
+                        lifecycleAbandonDeclarations, "lifecycleAbandonDeclarations").stream()
+                .map(declaration -> Objects.requireNonNull(declaration, "lifecycleAbandonDeclaration"))
+                .toList();
+        validateLifecycleAbandonDeclarations(suppliedLifecycleAbandons);
+        List<LifecycleAbandonDeclaration> canonicalLifecycleAbandons = suppliedLifecycleAbandons.stream()
+                .sorted(CANONICAL_LIFECYCLE_ABANDON_ORDER)
+                .toList();
+        String schemaId = nextSchema ? NEXT_SCHEMA_ID : SCHEMA_ID;
+        String compilerId = nextSchema ? NEXT_COMPILER_ID : COMPILER_ID;
         snapshot = new Snapshot(
-                SCHEMA_ID,
-                COMPILER_ID,
+                schemaId,
+                compilerId,
                 new SemanticPolicyHash(normalizedFields(
+                        schemaId,
+                        compilerId,
                         canonicalRules,
                         bootstrapDeclaration,
                         pullRequestMergeDeclaration,
                         canonicalLifecycleTransitions,
-                        canonicalCompatibleUpgrades)).value(),
+                        canonicalCompatibleUpgrades,
+                        canonicalLifecycleCompletions,
+                        canonicalLifecycleStarts,
+                        canonicalLifecycleAbandons)).value(),
                 canonicalRules,
                 bootstrapDeclaration,
                 pullRequestMergeDeclaration,
                 canonicalLifecycleTransitions,
-                canonicalCompatibleUpgrades);
+                canonicalCompatibleUpgrades,
+                canonicalLifecycleCompletions,
+                canonicalLifecycleStarts,
+                canonicalLifecycleAbandons);
     }
 
     public Snapshot snapshot() {
@@ -260,6 +494,162 @@ public final class CompiledPolicy {
     private static PullRequestMergeAuthorization deniedMerge(Diagnostic diagnostic) {
         return new PullRequestMergeAuthorization(
                 Decision.DENY, List.of(diagnostic), new MergeEffectPlan(List.of()));
+    }
+
+    public LifecycleStartAuthorization authorizeLifecycleStart(LifecycleStartFacts facts) {
+        Objects.requireNonNull(facts, "facts");
+        List<LifecycleStartDeclaration> candidates = snapshot.lifecycleStartDeclarations();
+        if (candidates.isEmpty()) {
+            return deniedLifecycleStart(LIFECYCLE_START_NOT_DECLARED);
+        }
+        candidates = candidates.stream()
+                .filter(declaration -> declaration.operation().equals(facts.operation()))
+                .toList();
+        if (candidates.isEmpty()) {
+            return deniedLifecycleStart(LIFECYCLE_START_OPERATION_NOT_DECLARED);
+        }
+        if (!isCanonicalSingleRefSegment(facts.instance())) {
+            return deniedLifecycleStart(LIFECYCLE_START_INSTANCE_INVALID);
+        }
+
+        LifecycleStartDeclaration declaration = candidates.getFirst();
+        List<Diagnostic> diagnostics = new ArrayList<>();
+        if (!declaration.exactOriginRef().equals(facts.originRef())) {
+            diagnostics.add(LIFECYCLE_START_ORIGIN_NOT_DECLARED);
+        }
+        if (!declaration.destinationRef(facts.instance()).equals(facts.destinationRef())) {
+            diagnostics.add(LIFECYCLE_START_DESTINATION_MISMATCH);
+        }
+        if (!facts.expectedOriginObjectId().equals(facts.currentOriginObjectId())) {
+            diagnostics.add(LIFECYCLE_START_ORIGIN_STALE);
+        }
+        if (!facts.destinationExpectedAbsent()) {
+            diagnostics.add(LIFECYCLE_START_DESTINATION_NOT_EXPECTED_ABSENT);
+        }
+        if (!facts.destinationCurrentlyAbsent()) {
+            diagnostics.add(LIFECYCLE_START_DESTINATION_PRESENT);
+        }
+        if (!diagnostics.isEmpty()) {
+            return new LifecycleStartAuthorization(
+                    Decision.DENY,
+                    diagnostics,
+                    new LifecycleStartEffectPlan(List.of(), Optional.empty()));
+        }
+
+        LifecycleStartRefCreateEffect refCreate = new LifecycleStartRefCreateEffect(
+                facts.destinationRef(),
+                LifecycleStartRefExpectation.EXPECTED_ZERO,
+                facts.expectedOriginObjectId());
+        LifecycleStartSnapshotPlan lifecycleSnapshot = new LifecycleStartSnapshotPlan(
+                facts.operation(),
+                facts.instance(),
+                facts.destinationRef(),
+                LifecycleState.ACTIVE,
+                facts.originRef(),
+                facts.expectedOriginObjectId());
+        return new LifecycleStartAuthorization(
+                Decision.ALLOW,
+                List.of(LIFECYCLE_START_AUTHORIZED),
+                new LifecycleStartEffectPlan(List.of(refCreate), Optional.of(lifecycleSnapshot)));
+    }
+
+    private static LifecycleStartAuthorization deniedLifecycleStart(Diagnostic diagnostic) {
+        return new LifecycleStartAuthorization(
+                Decision.DENY,
+                List.of(diagnostic),
+                new LifecycleStartEffectPlan(List.of(), Optional.empty()));
+    }
+
+    public LifecycleAbandonAuthorization authorizeLifecycleAbandon(LifecycleAbandonFacts facts) {
+        Objects.requireNonNull(facts, "facts");
+        List<LifecycleAbandonDeclaration> candidates = snapshot.lifecycleAbandonDeclarations();
+        if (candidates.isEmpty()) {
+            return deniedLifecycleAbandon(
+                    LIFECYCLE_ABANDON_NOT_DECLARED, new LifecycleAbandonExplanation(List.of()));
+        }
+        candidates = candidates.stream()
+                .filter(declaration -> declaration.operation().equals(facts.operation()))
+                .toList();
+        if (candidates.isEmpty()) {
+            return deniedLifecycleAbandon(
+                    LIFECYCLE_ABANDON_OPERATION_NOT_DECLARED, new LifecycleAbandonExplanation(List.of()));
+        }
+        if (!isCanonicalSingleRefSegment(facts.instance())) {
+            return deniedLifecycleAbandon(
+                    LIFECYCLE_ABANDON_INSTANCE_INVALID, new LifecycleAbandonExplanation(List.of()));
+        }
+
+        LifecycleAbandonDeclaration declaration = candidates.getFirst();
+        if (!declaration.sourceRef(facts.instance()).equals(facts.sourceRef())) {
+            return deniedLifecycleAbandon(
+                    LIFECYCLE_ABANDON_SOURCE_NOT_DECLARED, new LifecycleAbandonExplanation(List.of()));
+        }
+
+        LifecycleAbandonExplanation explanation = lifecycleAbandonExplanation(declaration, facts);
+        List<Diagnostic> diagnostics = new ArrayList<>();
+        if (!facts.expectedLifecycleSnapshotId().equals(facts.currentLifecycleSnapshotId())) {
+            diagnostics.add(LIFECYCLE_ABANDON_SNAPSHOT_MISMATCH);
+        }
+        if (facts.currentLifecycleState() != LifecycleState.ACTIVE) {
+            diagnostics.add(LIFECYCLE_ABANDON_NOT_ACTIVE);
+        }
+        if (facts.currentSourceObjectId().isEmpty()) {
+            diagnostics.add(LIFECYCLE_ABANDON_SOURCE_MISSING);
+        } else if (!facts.expectedSourceObjectId().equals(facts.currentSourceObjectId().orElseThrow())) {
+            diagnostics.add(LIFECYCLE_ABANDON_SOURCE_STALE);
+        }
+        if (!diagnostics.isEmpty()) {
+            return new LifecycleAbandonAuthorization(
+                    Decision.DENY,
+                    diagnostics,
+                    new LifecycleAbandonEffectPlan(List.of(), Optional.empty()),
+                    explanation);
+        }
+
+        LifecycleAbandonRefDeleteEffect refDelete = new LifecycleAbandonRefDeleteEffect(
+                facts.sourceRef(), facts.expectedSourceObjectId(), LifecycleAbandonRefResult.ZERO);
+        LifecycleAbandonStateTransition stateTransition = new LifecycleAbandonStateTransition(
+                facts.expectedLifecycleSnapshotId(),
+                facts.operation(),
+                facts.instance(),
+                facts.sourceRef(),
+                LifecycleState.ACTIVE,
+                LifecycleState.ABANDONED);
+        return new LifecycleAbandonAuthorization(
+                Decision.ALLOW,
+                List.of(LIFECYCLE_ABANDON_AUTHORIZED),
+                new LifecycleAbandonEffectPlan(List.of(refDelete), Optional.of(stateTransition)),
+                explanation);
+    }
+
+    private static LifecycleAbandonAuthorization deniedLifecycleAbandon(
+            Diagnostic diagnostic, LifecycleAbandonExplanation explanation) {
+        return new LifecycleAbandonAuthorization(
+                Decision.DENY,
+                List.of(diagnostic),
+                new LifecycleAbandonEffectPlan(List.of(), Optional.empty()),
+                explanation);
+    }
+
+    private static LifecycleAbandonExplanation lifecycleAbandonExplanation(
+            LifecycleAbandonDeclaration declaration, LifecycleAbandonFacts facts) {
+        return new LifecycleAbandonExplanation(List.of(
+                new ExplanationFact("operation", declaration.operation().name()),
+                new ExplanationFact("lifecycle.class.name", declaration.lifecycleClass().name()),
+                new ExplanationFact("lifecycle.class.refPrefix", declaration.lifecycleClass().refPrefix()),
+                new ExplanationFact("instance.mapping", declaration.instanceMapping().name()),
+                new ExplanationFact("instance.value", facts.instance()),
+                new ExplanationFact("source.ref", facts.sourceRef()),
+                new ExplanationFact("source.disposition", declaration.sourceDisposition().name()),
+                new ExplanationFact("snapshot.expectedId", facts.expectedLifecycleSnapshotId()),
+                new ExplanationFact("snapshot.state.from", LifecycleState.ACTIVE.name()),
+                new ExplanationFact("snapshot.state.to", LifecycleState.ABANDONED.name()),
+                new ExplanationFact("ancestry", declaration.ancestry().name()),
+                new ExplanationFact("gate", declaration.gate().name()),
+                new ExplanationFact("ref.scope", declaration.refScope().name()),
+                new ExplanationFact("commit.disposition", declaration.commitDisposition().name()),
+                new ExplanationFact(
+                        "pullRequest.disposition", declaration.pullRequestDisposition().name())));
     }
 
     public LifecycleAuthorization authorizeLifecycleTransition(LifecycleFacts facts) {
@@ -329,6 +719,220 @@ public final class CompiledPolicy {
     private static LifecycleAuthorization deniedLifecycle(Diagnostic diagnostic) {
         return new LifecycleAuthorization(
                 Decision.DENY, List.of(diagnostic), new LifecycleEffectPlan(List.of()));
+    }
+
+    public LifecycleCompletionAuthorization authorizeLifecycleCompletion(LifecycleCompletionFacts facts) {
+        Objects.requireNonNull(facts, "facts");
+        List<LifecycleCompletionDeclaration> candidates = snapshot.lifecycleCompletionDeclarations();
+        if (candidates.isEmpty()) {
+            return deniedLifecycleCompletion(
+                    LIFECYCLE_COMPLETION_NOT_DECLARED, new LifecycleCompletionExplanation(List.of()));
+        }
+        candidates = candidates.stream()
+                .filter(declaration -> declaration.operation().equals(facts.operation()))
+                .toList();
+        if (candidates.isEmpty()) {
+            return deniedLifecycleCompletion(
+                    LIFECYCLE_COMPLETION_OPERATION_NOT_DECLARED, new LifecycleCompletionExplanation(List.of()));
+        }
+        candidates = candidates.stream()
+                .filter(declaration -> declaration.sourceRef(facts.instance()).equals(facts.sourceRef()))
+                .toList();
+        if (candidates.isEmpty()) {
+            return deniedLifecycleCompletion(
+                    LIFECYCLE_COMPLETION_SOURCE_NOT_DECLARED, new LifecycleCompletionExplanation(List.of()));
+        }
+        candidates = candidates.stream()
+                .filter(declaration -> declaration.permittedOriginRef().equals(facts.recordedOriginRef()))
+                .toList();
+        if (candidates.isEmpty()) {
+            return deniedLifecycleCompletion(
+                    LIFECYCLE_COMPLETION_ORIGIN_NOT_PERMITTED, new LifecycleCompletionExplanation(List.of()));
+        }
+
+        LifecycleCompletionDeclaration declaration = candidates.getFirst();
+        LifecycleReintegrationResolution reintegration = resolveReintegration(declaration, facts);
+        LifecycleCompletionExplanation explanation = lifecycleCompletionExplanation(declaration, facts, reintegration);
+        List<Diagnostic> diagnostics = new ArrayList<>();
+        if (declaration.reintegration().isPresent() && facts.recordedOriginObjectId().isEmpty()) {
+            diagnostics.add(LIFECYCLE_COMPLETION_ORIGIN_OBJECT_ID_MISSING);
+        }
+        reintegration.diagnostic().ifPresent(diagnostics::add);
+        if (!diagnostics.isEmpty()) {
+            return new LifecycleCompletionAuthorization(
+                    Decision.DENY,
+                    diagnostics,
+                    new LifecycleCompletionEffectPlan(List.of(), Optional.empty()),
+                    explanation);
+        }
+        if (!facts.expectedSourceObjectId().equals(facts.currentSourceObjectId())) {
+            diagnostics.add(LIFECYCLE_COMPLETION_SOURCE_STALE);
+        }
+        if (declaration.originAncestry() == LifecycleOriginAncestry.REQUIRED
+                && !facts.originIsAncestorOfSource()) {
+            diagnostics.add(LIFECYCLE_COMPLETION_ANCESTRY_MISSING);
+        }
+        boolean exactIntegrations = declaration.integrations().size() == facts.integrations().size()
+                && declaration.integrations().stream().allMatch(expected -> facts.integrations().stream()
+                        .anyMatch(actual -> expected.id().equals(actual.id())
+                                && resolvedIntegrationTarget(declaration, expected, reintegration)
+                                        .equals(actual.targetRef())));
+        if (!exactIntegrations) {
+            diagnostics.add(LIFECYCLE_COMPLETION_INTEGRATIONS_MISMATCH);
+        } else if (facts.integrations().stream()
+                .anyMatch(state -> !state.expectedTargetObjectId().equals(state.currentTargetObjectId()))) {
+            diagnostics.add(LIFECYCLE_COMPLETION_INTEGRATION_STALE);
+        }
+        if (facts.currentApprovals() < declaration.minimumApprovals()) {
+            diagnostics.add(LIFECYCLE_COMPLETION_APPROVALS_INSUFFICIENT);
+        }
+        if (!facts.successfulChecks().containsAll(declaration.requiredChecks())) {
+            diagnostics.add(LIFECYCLE_COMPLETION_CHECKS_MISSING);
+        }
+        if (!declaration.tagRef(facts.instance()).equals(facts.tagRef())) {
+            diagnostics.add(LIFECYCLE_COMPLETION_TAG_MISMATCH);
+        }
+        if (!facts.tagExpectedAbsent() || !facts.tagCurrentlyAbsent()) {
+            diagnostics.add(LIFECYCLE_COMPLETION_TAG_NOT_ABSENT);
+        }
+        if (declaration.atomicity() == AtomicityRequirement.REQUIRED
+                && !facts.atomicRefUpdatesSupported()) {
+            diagnostics.add(LIFECYCLE_COMPLETION_ATOMICITY_UNAVAILABLE);
+        }
+        if (!diagnostics.isEmpty()) {
+            return new LifecycleCompletionAuthorization(
+                    Decision.DENY,
+                    diagnostics,
+                    new LifecycleCompletionEffectPlan(List.of(), Optional.empty()),
+                    explanation);
+        }
+
+        List<LifecycleCompletionEffect> effects = new ArrayList<>();
+        for (LifecycleIntegrationDeclaration integration : declaration.integrations()) {
+            LifecycleIntegrationState state = facts.integrations().stream()
+                    .filter(candidate -> candidate.id().equals(integration.id()))
+                    .findFirst()
+                    .orElseThrow();
+            effects.add(new LifecycleIntegrationIntent(
+                    integration.id(),
+                    resolvedIntegrationTarget(declaration, integration, reintegration),
+                    state.expectedTargetObjectId(),
+                    facts.sourceRef(),
+                    facts.expectedSourceObjectId(),
+                    integration.mergeStrategy(),
+                    LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND));
+        }
+        effects.add(new LifecycleAnnotatedTagIntent(
+                facts.tagRef(),
+                declaration.tag().form(),
+                declaration.tag().signing(),
+                declaration.tag().targetIntegration()));
+        effects.add(new LifecycleSourceDeleteIntent(facts.sourceRef(), facts.expectedSourceObjectId()));
+        return new LifecycleCompletionAuthorization(
+                Decision.ALLOW,
+                List.of(LIFECYCLE_COMPLETION_AUTHORIZED),
+                new LifecycleCompletionEffectPlan(effects, Optional.of(declaration.atomicity())),
+                explanation);
+    }
+
+    private static LifecycleReintegrationResolution resolveReintegration(
+            LifecycleCompletionDeclaration declaration, LifecycleCompletionFacts facts) {
+        if (declaration.reintegration().isEmpty()) {
+            return new LifecycleReintegrationResolution(Optional.empty(), Optional.empty(), "");
+        }
+        LifecycleReintegrationDeclaration reintegration = declaration.reintegration().orElseThrow();
+        if (facts.reintegrationFacts().isEmpty()) {
+            return new LifecycleReintegrationResolution(
+                    Optional.empty(), Optional.of(LIFECYCLE_REINTEGRATION_FACTS_MISSING), "MISSING");
+        }
+        LifecycleReintegrationFacts selectorFacts = facts.reintegrationFacts().orElseThrow();
+        if (selectorFacts.selector() != reintegration.selector()) {
+            return new LifecycleReintegrationResolution(
+                    Optional.empty(), Optional.of(LIFECYCLE_REINTEGRATION_AMBIGUOUS), "AMBIGUOUS");
+        }
+        if (!selectorFacts.expectedLifecycleSnapshotId().equals(selectorFacts.currentLifecycleSnapshotId())) {
+            return new LifecycleReintegrationResolution(
+                    Optional.empty(), Optional.of(LIFECYCLE_REINTEGRATION_STALE), "STALE");
+        }
+        if (selectorFacts.currentActiveRefs().size() > 1) {
+            return new LifecycleReintegrationResolution(
+                    Optional.empty(), Optional.of(LIFECYCLE_REINTEGRATION_MULTIPLE), "MULTIPLE");
+        }
+        if (selectorFacts.declaredActiveRef().isEmpty() && selectorFacts.currentActiveRefs().isEmpty()) {
+            return new LifecycleReintegrationResolution(
+                    Optional.of(reintegration.fallbackTargetRef()),
+                    Optional.empty(),
+                    reintegration.fallbackTargetRef());
+        }
+        if (selectorFacts.declaredActiveRef().isPresent()
+                && selectorFacts.currentActiveRefs().size() == 1
+                && selectorFacts.declaredActiveRef().orElseThrow()
+                        .equals(selectorFacts.currentActiveRefs().getFirst())
+                && reintegration.activeSourceClass().includes(selectorFacts.currentActiveRefs().getFirst())) {
+            String selectedRef = selectorFacts.currentActiveRefs().getFirst();
+            return new LifecycleReintegrationResolution(Optional.of(selectedRef), Optional.empty(), selectedRef);
+        }
+        return new LifecycleReintegrationResolution(
+                Optional.empty(), Optional.of(LIFECYCLE_REINTEGRATION_AMBIGUOUS), "AMBIGUOUS");
+    }
+
+    private static String resolvedIntegrationTarget(
+            LifecycleCompletionDeclaration declaration,
+            LifecycleIntegrationDeclaration integration,
+            LifecycleReintegrationResolution reintegration) {
+        return declaration.reintegration()
+                .filter(value -> value.integration().equals(integration.id()))
+                .flatMap(ignored -> reintegration.selectedTargetRef())
+                .orElse(integration.exactTargetRef());
+    }
+
+    private static LifecycleCompletionAuthorization deniedLifecycleCompletion(
+            Diagnostic diagnostic, LifecycleCompletionExplanation explanation) {
+        return new LifecycleCompletionAuthorization(
+                Decision.DENY,
+                List.of(diagnostic),
+                new LifecycleCompletionEffectPlan(List.of(), Optional.empty()),
+                explanation);
+    }
+
+    private static LifecycleCompletionExplanation lifecycleCompletionExplanation(
+            LifecycleCompletionDeclaration declaration,
+            LifecycleCompletionFacts suppliedFacts,
+            LifecycleReintegrationResolution reintegrationResolution) {
+        LifecycleInstance instance = suppliedFacts.instance();
+        List<ExplanationFact> facts = new ArrayList<>();
+        facts.add(new ExplanationFact("operation", declaration.operation().name()));
+        facts.add(new ExplanationFact("instance.mapping", declaration.instanceMapping().name()));
+        facts.add(new ExplanationFact("instance.value", instance.value()));
+        facts.add(new ExplanationFact("source.ref", declaration.sourceRef(instance)));
+        facts.add(new ExplanationFact("origin.ref", declaration.permittedOriginRef()));
+        suppliedFacts.recordedOriginObjectId()
+                .ifPresent(objectId -> facts.add(new ExplanationFact("origin.objectId", objectId)));
+        facts.add(new ExplanationFact("origin.ancestry", declaration.originAncestry().name()));
+        facts.add(new ExplanationFact(
+                "gates.minimumApprovals", Integer.toString(declaration.minimumApprovals())));
+        facts.add(new ExplanationFact("gates.requiredChecks", String.join(",", declaration.requiredChecks())));
+        declaration.integrations().forEach(integration -> facts.add(new ExplanationFact(
+                "integration." + integration.id().value(),
+                integration.exactTargetRef() + "|" + integration.mergeStrategy().name()
+                        + "|" + LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND.name())));
+        declaration.reintegration().ifPresent(reintegration -> {
+            facts.add(new ExplanationFact("reintegration.selector", reintegration.selector().name()));
+            facts.add(new ExplanationFact("reintegration.fallbackRef", reintegration.fallbackTargetRef()));
+            facts.add(new ExplanationFact(
+                    "reintegration.activeClass.name", reintegration.activeSourceClass().name()));
+            facts.add(new ExplanationFact(
+                    "reintegration.activeClass.refPrefix", reintegration.activeSourceClass().refPrefix()));
+            facts.add(new ExplanationFact("reintegration.selection", reintegrationResolution.explanationValue()));
+        });
+        facts.add(new ExplanationFact("tag.ref", declaration.tagRef(instance)));
+        facts.add(new ExplanationFact("tag.form", declaration.tag().form().name()));
+        facts.add(new ExplanationFact("tag.signing", declaration.tag().signing().name()));
+        facts.add(new ExplanationFact(
+                "tag.targetIntegration", declaration.tag().targetIntegration().value()));
+        facts.add(new ExplanationFact("source.disposition", declaration.sourceDisposition().name()));
+        facts.add(new ExplanationFact("atomicity", declaration.atomicity().name()));
+        return new LifecycleCompletionExplanation(facts);
     }
 
     public CompatibleUpgradeAuthorization authorizeCompatibleUpgrade(CompatibleUpgradeFacts facts) {
@@ -429,14 +1033,19 @@ public final class CompiledPolicy {
     }
 
     private static Map<String, String> normalizedFields(
+            String schemaId,
+            String compilerId,
             List<Rule> rules,
             Optional<BootstrapDeclaration> bootstrapDeclaration,
             Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
             List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
-            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations) {
+            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
+            List<LifecycleStartDeclaration> lifecycleStartDeclarations,
+            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {
         Map<String, String> fields = new LinkedHashMap<>();
-        fields.put("schema.id", SCHEMA_ID);
-        fields.put("compiler.id", COMPILER_ID);
+        fields.put("schema.id", schemaId);
+        fields.put("compiler.id", compilerId);
         fields.put("rule.count", Integer.toString(rules.size()));
         for (int index = 0; index < rules.size(); index++) {
             Rule rule = rules.get(index);
@@ -488,6 +1097,80 @@ public final class CompiledPolicy {
                 fields.put(prefix + "sourceDisposition", declaration.sourceDisposition().name());
             }
         }
+        if (!lifecycleCompletionDeclarations.isEmpty()) {
+            fields.put("lifecycle.completion.count", Integer.toString(lifecycleCompletionDeclarations.size()));
+            for (int index = 0; index < lifecycleCompletionDeclarations.size(); index++) {
+                LifecycleCompletionDeclaration declaration = lifecycleCompletionDeclarations.get(index);
+                String prefix = "lifecycle.completion." + index + ".";
+                fields.put(prefix + "operation", declaration.operation().name());
+                fields.put(prefix + "sourceClass.name", declaration.sourceClass().name());
+                fields.put(prefix + "sourceClass.refPrefix", declaration.sourceClass().refPrefix());
+                fields.put(prefix + "instanceMapping", declaration.instanceMapping().name());
+                fields.put(prefix + "permittedOriginRef", declaration.permittedOriginRef());
+                fields.put(prefix + "originAncestry", declaration.originAncestry().name());
+                fields.put(prefix + "minimumApprovals", Integer.toString(declaration.minimumApprovals()));
+                fields.put(prefix + "requiredCheck.count", Integer.toString(declaration.requiredChecks().size()));
+                for (int checkIndex = 0; checkIndex < declaration.requiredChecks().size(); checkIndex++) {
+                    fields.put(prefix + "requiredCheck." + checkIndex, declaration.requiredChecks().get(checkIndex));
+                }
+                fields.put(prefix + "integration.count", Integer.toString(declaration.integrations().size()));
+                for (int integrationIndex = 0;
+                        integrationIndex < declaration.integrations().size();
+                        integrationIndex++) {
+                    LifecycleIntegrationDeclaration integration = declaration.integrations().get(integrationIndex);
+                    String integrationPrefix = prefix + "integration." + integrationIndex + ".";
+                    fields.put(integrationPrefix + "id", integration.id().value());
+                    fields.put(integrationPrefix + "exactTargetRef", integration.exactTargetRef());
+                    fields.put(integrationPrefix + "mergeStrategy", integration.mergeStrategy().name());
+                }
+                declaration.reintegration().ifPresent(reintegration -> {
+                    fields.put(prefix + "reintegration.integration", reintegration.integration().value());
+                    fields.put(prefix + "reintegration.selector", reintegration.selector().name());
+                    fields.put(prefix + "reintegration.fallbackTargetRef", reintegration.fallbackTargetRef());
+                    fields.put(prefix + "reintegration.activeSourceClass.name",
+                            reintegration.activeSourceClass().name());
+                    fields.put(prefix + "reintegration.activeSourceClass.refPrefix",
+                            reintegration.activeSourceClass().refPrefix());
+                });
+                fields.put(prefix + "tag.exactPrefix", declaration.tag().exactPrefix());
+                fields.put(prefix + "tag.instanceMapping", declaration.tag().instanceMapping().name());
+                fields.put(prefix + "tag.form", declaration.tag().form().name());
+                fields.put(prefix + "tag.signing", declaration.tag().signing().name());
+                fields.put(prefix + "tag.targetIntegration", declaration.tag().targetIntegration().value());
+                fields.put(prefix + "sourceDisposition", declaration.sourceDisposition().name());
+                fields.put(prefix + "atomicity", declaration.atomicity().name());
+            }
+        }
+        if (!lifecycleStartDeclarations.isEmpty()) {
+            fields.put("lifecycle.start.count", Integer.toString(lifecycleStartDeclarations.size()));
+            for (int index = 0; index < lifecycleStartDeclarations.size(); index++) {
+                LifecycleStartDeclaration declaration = lifecycleStartDeclarations.get(index);
+                String prefix = "lifecycle.start." + index + ".";
+                fields.put(prefix + "operation", declaration.operation().name());
+                fields.put(prefix + "exactOriginRef", declaration.exactOriginRef());
+                fields.put(prefix + "destinationPrefix", declaration.destinationPrefix());
+                fields.put(prefix + "instanceMapping", declaration.instanceMapping().name());
+                fields.put(prefix + "reviewGate", declaration.reviewGate().name());
+                fields.put(prefix + "activeInstanceMaximum", declaration.activeInstanceMaximum().name());
+            }
+        }
+        if (!lifecycleAbandonDeclarations.isEmpty()) {
+            fields.put("lifecycle.abandon.count", Integer.toString(lifecycleAbandonDeclarations.size()));
+            for (int index = 0; index < lifecycleAbandonDeclarations.size(); index++) {
+                LifecycleAbandonDeclaration declaration = lifecycleAbandonDeclarations.get(index);
+                String prefix = "lifecycle.abandon." + index + ".";
+                fields.put(prefix + "operation", declaration.operation().name());
+                fields.put(prefix + "lifecycleClass.name", declaration.lifecycleClass().name());
+                fields.put(prefix + "lifecycleClass.refPrefix", declaration.lifecycleClass().refPrefix());
+                fields.put(prefix + "instanceMapping", declaration.instanceMapping().name());
+                fields.put(prefix + "sourceDisposition", declaration.sourceDisposition().name());
+                fields.put(prefix + "ancestry", declaration.ancestry().name());
+                fields.put(prefix + "gate", declaration.gate().name());
+                fields.put(prefix + "refScope", declaration.refScope().name());
+                fields.put(prefix + "commitDisposition", declaration.commitDisposition().name());
+                fields.put(prefix + "pullRequestDisposition", declaration.pullRequestDisposition().name());
+            }
+        }
         if (!compatibleUpgradeDeclarations.isEmpty()) {
             fields.put("compatibleUpgrade.count", Integer.toString(compatibleUpgradeDeclarations.size()));
             for (int index = 0; index < compatibleUpgradeDeclarations.size(); index++) {
@@ -515,7 +1198,39 @@ public final class CompiledPolicy {
 
     public enum MergeStrategy { MERGE_COMMIT, SQUASH, REBASE }
 
-    public enum SourceDisposition { KEEP }
+    public enum SourceDisposition { KEEP, DELETE }
+
+    public enum LifecycleInstanceMapping { EXACT_SINGLE_SEGMENT_SUFFIX }
+
+    public enum LifecycleStartReviewGate { NONE }
+
+    public enum LifecycleStartActiveInstanceMaximum { NONE }
+
+    public enum LifecycleStartRefExpectation { EXPECTED_ZERO }
+
+    public enum LifecycleAbandonAncestry { NONE }
+
+    public enum LifecycleAbandonGate { NONE }
+
+    public enum LifecycleAbandonRefScope { SOURCE_ONLY }
+
+    public enum LifecycleAbandonCommitDisposition { RETAIN }
+
+    public enum LifecycleAbandonPullRequestDisposition { SEPARATE_DECISION }
+
+    public enum LifecycleAbandonRefResult { ZERO }
+
+    public enum LifecycleState { ACTIVE, ABANDONED }
+
+    public enum LifecycleOriginAncestry { REQUIRED }
+
+    public enum LifecycleTagForm { ANNOTATED }
+
+    public enum LifecycleTagSigning { UNSIGNED }
+
+    public enum LifecycleParentOrder { TARGET_FIRST_SOURCE_SECOND }
+
+    public enum LifecycleReintegrationSelector { ACTIVE_RELEASE_ELSE_DEVELOP }
 
     public enum BootstrapViolation {
         BOOTSTRAP_NOT_DECLARED,
@@ -674,6 +1389,113 @@ public final class CompiledPolicy {
         }
     }
 
+    public record LifecycleStartDeclaration(
+            LifecycleOperation operation,
+            String exactOriginRef,
+            String destinationPrefix,
+            LifecycleInstanceMapping instanceMapping) {
+        public LifecycleStartDeclaration {
+            Objects.requireNonNull(operation, "operation");
+            requireExactRef(exactOriginRef, "exactOriginRef");
+            requireRefMappingPrefix(destinationPrefix, "destinationPrefix", "refs/heads/", true);
+            Objects.requireNonNull(instanceMapping, "instanceMapping");
+        }
+
+        public LifecycleStartReviewGate reviewGate() {
+            return LifecycleStartReviewGate.NONE;
+        }
+
+        public LifecycleStartActiveInstanceMaximum activeInstanceMaximum() {
+            return LifecycleStartActiveInstanceMaximum.NONE;
+        }
+
+        private String destinationRef(String instance) {
+            return requireExactRef(destinationPrefix + instance, "destinationRef");
+        }
+    }
+
+    public record LifecycleStartFacts(
+            LifecycleOperation operation,
+            String instance,
+            String originRef,
+            String expectedOriginObjectId,
+            String currentOriginObjectId,
+            String destinationRef,
+            boolean destinationExpectedAbsent,
+            boolean destinationCurrentlyAbsent) {
+        public LifecycleStartFacts {
+            Objects.requireNonNull(operation, "operation");
+            Objects.requireNonNull(instance, "instance");
+            requireExactRef(originRef, "originRef");
+            requireText(expectedOriginObjectId, "expectedOriginObjectId");
+            requireText(currentOriginObjectId, "currentOriginObjectId");
+            requireExactRef(destinationRef, "destinationRef");
+        }
+    }
+
+    public record LifecycleAbandonDeclaration(
+            LifecycleOperation operation,
+            LifecycleSourceClass lifecycleClass,
+            LifecycleInstanceMapping instanceMapping,
+            SourceDisposition sourceDisposition) {
+        public LifecycleAbandonDeclaration {
+            Objects.requireNonNull(operation, "operation");
+            Objects.requireNonNull(lifecycleClass, "lifecycleClass");
+            requireRefMappingPrefix(lifecycleClass.refPrefix(), "lifecycleClass.refPrefix", "refs/heads/", true);
+            Objects.requireNonNull(instanceMapping, "instanceMapping");
+            Objects.requireNonNull(sourceDisposition, "sourceDisposition");
+            if (sourceDisposition != SourceDisposition.DELETE) {
+                throw new IllegalArgumentException("sourceDisposition must be DELETE");
+            }
+        }
+
+        public LifecycleAbandonAncestry ancestry() {
+            return LifecycleAbandonAncestry.NONE;
+        }
+
+        public LifecycleAbandonGate gate() {
+            return LifecycleAbandonGate.NONE;
+        }
+
+        public LifecycleAbandonRefScope refScope() {
+            return LifecycleAbandonRefScope.SOURCE_ONLY;
+        }
+
+        public LifecycleAbandonCommitDisposition commitDisposition() {
+            return LifecycleAbandonCommitDisposition.RETAIN;
+        }
+
+        public LifecycleAbandonPullRequestDisposition pullRequestDisposition() {
+            return LifecycleAbandonPullRequestDisposition.SEPARATE_DECISION;
+        }
+
+        private String sourceRef(String instance) {
+            return requireExactRef(lifecycleClass.refPrefix() + instance, "sourceRef");
+        }
+    }
+
+    public record LifecycleAbandonFacts(
+            LifecycleOperation operation,
+            String instance,
+            String expectedLifecycleSnapshotId,
+            String currentLifecycleSnapshotId,
+            LifecycleState currentLifecycleState,
+            String sourceRef,
+            String expectedSourceObjectId,
+            Optional<String> currentSourceObjectId) {
+        public LifecycleAbandonFacts {
+            Objects.requireNonNull(operation, "operation");
+            Objects.requireNonNull(instance, "instance");
+            requireText(expectedLifecycleSnapshotId, "expectedLifecycleSnapshotId");
+            requireText(currentLifecycleSnapshotId, "currentLifecycleSnapshotId");
+            Objects.requireNonNull(currentLifecycleState, "currentLifecycleState");
+            requireExactRef(sourceRef, "sourceRef");
+            requireText(expectedSourceObjectId, "expectedSourceObjectId");
+            currentSourceObjectId = Objects.requireNonNull(currentSourceObjectId, "currentSourceObjectId");
+            currentSourceObjectId.ifPresent(objectId -> requireText(objectId, "currentSourceObjectId"));
+        }
+    }
+
     public record LifecycleTransitionDeclaration(
             LifecycleOperation operation,
             LifecycleSourceClass sourceClass,
@@ -698,6 +1520,353 @@ public final class CompiledPolicy {
                     .distinct()
                     .toList();
             Objects.requireNonNull(sourceDisposition, "sourceDisposition");
+        }
+    }
+
+    public record LifecycleInstance(String value) {
+        public LifecycleInstance {
+            requireSingleRefSegment(value, "value");
+        }
+    }
+
+    public record LifecycleIntegrationId(String value) implements Comparable<LifecycleIntegrationId> {
+        public LifecycleIntegrationId {
+            requireSingleRefSegment(value, "value");
+        }
+
+        @Override
+        public int compareTo(LifecycleIntegrationId other) {
+            return value.compareTo(Objects.requireNonNull(other, "other").value);
+        }
+    }
+
+    public record LifecycleIntegrationDeclaration(
+            LifecycleIntegrationId id,
+            String exactTargetRef,
+            MergeStrategy mergeStrategy) {
+        public LifecycleIntegrationDeclaration {
+            Objects.requireNonNull(id, "id");
+            requireExactRef(exactTargetRef, "exactTargetRef");
+            Objects.requireNonNull(mergeStrategy, "mergeStrategy");
+            if (mergeStrategy != MergeStrategy.MERGE_COMMIT) {
+                throw new IllegalArgumentException("mergeStrategy must be MERGE_COMMIT");
+            }
+        }
+    }
+
+    public record LifecycleReintegrationDeclaration(
+            LifecycleIntegrationId integration,
+            LifecycleReintegrationSelector selector,
+            String fallbackTargetRef,
+            LifecycleSourceClass activeSourceClass) {
+        public LifecycleReintegrationDeclaration {
+            Objects.requireNonNull(integration, "integration");
+            Objects.requireNonNull(selector, "selector");
+            requireExactRef(fallbackTargetRef, "fallbackTargetRef");
+            Objects.requireNonNull(activeSourceClass, "activeSourceClass");
+            requireRefMappingPrefix(
+                    activeSourceClass.refPrefix(), "activeSourceClass.refPrefix", "refs/heads/", true);
+        }
+    }
+
+    public record LifecycleTagDeclaration(
+            String exactPrefix,
+            LifecycleInstanceMapping instanceMapping,
+            LifecycleTagForm form,
+            LifecycleTagSigning signing,
+            LifecycleIntegrationId targetIntegration) {
+        public LifecycleTagDeclaration {
+            requireRefMappingPrefix(exactPrefix, "exactPrefix", "refs/tags/", false);
+            Objects.requireNonNull(instanceMapping, "instanceMapping");
+            Objects.requireNonNull(form, "form");
+            Objects.requireNonNull(signing, "signing");
+            Objects.requireNonNull(targetIntegration, "targetIntegration");
+        }
+    }
+
+    public record LifecycleCompletionDeclaration(
+            LifecycleOperation operation,
+            LifecycleSourceClass sourceClass,
+            LifecycleInstanceMapping instanceMapping,
+            String permittedOriginRef,
+            LifecycleOriginAncestry originAncestry,
+            int minimumApprovals,
+            List<String> requiredChecks,
+            List<LifecycleIntegrationDeclaration> integrations,
+            LifecycleTagDeclaration tag,
+            SourceDisposition sourceDisposition,
+            AtomicityRequirement atomicity,
+            Optional<LifecycleReintegrationDeclaration> reintegration) {
+        public LifecycleCompletionDeclaration {
+            Objects.requireNonNull(operation, "operation");
+            Objects.requireNonNull(sourceClass, "sourceClass");
+            requireRefMappingPrefix(sourceClass.refPrefix(), "sourceClass.refPrefix", "refs/heads/", true);
+            Objects.requireNonNull(instanceMapping, "instanceMapping");
+            requireExactRef(permittedOriginRef, "permittedOriginRef");
+            Objects.requireNonNull(originAncestry, "originAncestry");
+            if (minimumApprovals < 0) {
+                throw new IllegalArgumentException("minimumApprovals must not be negative");
+            }
+            requiredChecks = Objects.requireNonNull(requiredChecks, "requiredChecks").stream()
+                    .map(check -> requireText(check, "requiredCheck"))
+                    .sorted()
+                    .distinct()
+                    .toList();
+            List<LifecycleIntegrationDeclaration> suppliedIntegrations = Objects.requireNonNull(
+                            integrations, "integrations").stream()
+                    .map(integration -> Objects.requireNonNull(integration, "integration"))
+                    .toList();
+            if (suppliedIntegrations.size() != 2) {
+                throw new IllegalArgumentException("integrations must contain exactly two integrations");
+            }
+            if (suppliedIntegrations.stream().map(LifecycleIntegrationDeclaration::id).distinct().count()
+                    != suppliedIntegrations.size()) {
+                throw new IllegalArgumentException("integration ids must be unique");
+            }
+            if (suppliedIntegrations.stream()
+                            .map(LifecycleIntegrationDeclaration::exactTargetRef)
+                            .distinct()
+                            .count()
+                    != suppliedIntegrations.size()) {
+                throw new IllegalArgumentException("integration target refs must be unique");
+            }
+            integrations = suppliedIntegrations.stream().sorted(CANONICAL_INTEGRATION_ORDER).toList();
+            reintegration = Objects.requireNonNull(reintegration, "reintegration");
+            reintegration.ifPresent(selection -> {
+                LifecycleIntegrationDeclaration selectedIntegration = suppliedIntegrations.stream()
+                        .filter(integration -> integration.id().equals(selection.integration()))
+                        .findFirst()
+                        .orElseThrow(() -> new IllegalArgumentException(
+                                "reintegration integration must be declared"));
+                if (!selectedIntegration.exactTargetRef().equals(selection.fallbackTargetRef())) {
+                    throw new IllegalArgumentException(
+                            "reintegration fallback target must match the declared integration target");
+                }
+            });
+            Objects.requireNonNull(tag, "tag");
+            if (tag.instanceMapping() != instanceMapping) {
+                throw new IllegalArgumentException("tag and source instance mappings must match");
+            }
+            if (integrations.stream().noneMatch(integration -> integration.id().equals(tag.targetIntegration()))) {
+                throw new IllegalArgumentException("tag target integration must be declared");
+            }
+            Objects.requireNonNull(sourceDisposition, "sourceDisposition");
+            if (sourceDisposition != SourceDisposition.DELETE) {
+                throw new IllegalArgumentException("sourceDisposition must be DELETE");
+            }
+            Objects.requireNonNull(atomicity, "atomicity");
+            if (atomicity != AtomicityRequirement.REQUIRED) {
+                throw new IllegalArgumentException("atomicity must be REQUIRED");
+            }
+        }
+
+        public LifecycleCompletionDeclaration(
+                LifecycleOperation operation,
+                LifecycleSourceClass sourceClass,
+                LifecycleInstanceMapping instanceMapping,
+                String permittedOriginRef,
+                LifecycleOriginAncestry originAncestry,
+                int minimumApprovals,
+                List<String> requiredChecks,
+                List<LifecycleIntegrationDeclaration> integrations,
+                LifecycleTagDeclaration tag,
+                SourceDisposition sourceDisposition,
+                AtomicityRequirement atomicity) {
+            this(
+                    operation,
+                    sourceClass,
+                    instanceMapping,
+                    permittedOriginRef,
+                    originAncestry,
+                    minimumApprovals,
+                    requiredChecks,
+                    integrations,
+                    tag,
+                    sourceDisposition,
+                    atomicity,
+                    Optional.empty());
+        }
+
+        private String sourceRef(LifecycleInstance instance) {
+            return requireExactRef(sourceClass.refPrefix() + instance.value(), "sourceRef");
+        }
+
+        private String tagRef(LifecycleInstance instance) {
+            return requireExactRef(tag.exactPrefix() + instance.value(), "tagRef");
+        }
+    }
+
+    public record LifecycleIntegrationState(
+            LifecycleIntegrationId id,
+            String targetRef,
+            String expectedTargetObjectId,
+            String currentTargetObjectId) {
+        public LifecycleIntegrationState {
+            Objects.requireNonNull(id, "id");
+            requireExactRef(targetRef, "targetRef");
+            requireText(expectedTargetObjectId, "expectedTargetObjectId");
+            requireText(currentTargetObjectId, "currentTargetObjectId");
+        }
+    }
+
+    public record LifecycleReintegrationFacts(
+            LifecycleReintegrationSelector selector,
+            String expectedLifecycleSnapshotId,
+            String currentLifecycleSnapshotId,
+            Optional<String> declaredActiveRef,
+            List<String> currentActiveRefs) {
+        public LifecycleReintegrationFacts {
+            Objects.requireNonNull(selector, "selector");
+            requireText(expectedLifecycleSnapshotId, "expectedLifecycleSnapshotId");
+            requireText(currentLifecycleSnapshotId, "currentLifecycleSnapshotId");
+            declaredActiveRef = Objects.requireNonNull(declaredActiveRef, "declaredActiveRef");
+            declaredActiveRef.ifPresent(ref -> requireExactRef(ref, "declaredActiveRef"));
+            List<String> suppliedCurrentActiveRefs = Objects.requireNonNull(
+                            currentActiveRefs, "currentActiveRefs").stream()
+                    .map(ref -> requireExactRef(ref, "currentActiveRef"))
+                    .toList();
+            if (suppliedCurrentActiveRefs.size() > 4) {
+                throw new IllegalArgumentException("currentActiveRefs must contain at most four refs");
+            }
+            currentActiveRefs = suppliedCurrentActiveRefs.stream().sorted().distinct().toList();
+        }
+    }
+
+    public record LifecycleCompletionFacts(
+            LifecycleOperation operation,
+            LifecycleInstance instance,
+            String sourceRef,
+            String expectedSourceObjectId,
+            String currentSourceObjectId,
+            String recordedOriginRef,
+            boolean originIsAncestorOfSource,
+            int currentApprovals,
+            List<String> successfulChecks,
+            List<LifecycleIntegrationState> integrations,
+            String tagRef,
+            boolean tagExpectedAbsent,
+            boolean tagCurrentlyAbsent,
+            boolean atomicRefUpdatesSupported,
+            Optional<String> recordedOriginObjectId,
+            Optional<LifecycleReintegrationFacts> reintegrationFacts) {
+        public LifecycleCompletionFacts {
+            Objects.requireNonNull(operation, "operation");
+            Objects.requireNonNull(instance, "instance");
+            requireExactRef(sourceRef, "sourceRef");
+            requireText(expectedSourceObjectId, "expectedSourceObjectId");
+            requireText(currentSourceObjectId, "currentSourceObjectId");
+            requireExactRef(recordedOriginRef, "recordedOriginRef");
+            if (currentApprovals < 0) {
+                throw new IllegalArgumentException("currentApprovals must not be negative");
+            }
+            successfulChecks = Objects.requireNonNull(successfulChecks, "successfulChecks").stream()
+                    .map(check -> requireText(check, "successfulCheck"))
+                    .sorted()
+                    .distinct()
+                    .toList();
+            List<LifecycleIntegrationState> suppliedIntegrations = Objects.requireNonNull(
+                            integrations, "integrations").stream()
+                    .map(integration -> Objects.requireNonNull(integration, "integration"))
+                    .toList();
+            if (suppliedIntegrations.size() > 4) {
+                throw new IllegalArgumentException("integrations must contain at most four integrations");
+            }
+            if (suppliedIntegrations.stream().map(LifecycleIntegrationState::id).distinct().count()
+                    != suppliedIntegrations.size()) {
+                throw new IllegalArgumentException("integration state ids must be unique");
+            }
+            if (suppliedIntegrations.stream().map(LifecycleIntegrationState::targetRef).distinct().count()
+                    != suppliedIntegrations.size()) {
+                throw new IllegalArgumentException("integration state target refs must be unique");
+            }
+            integrations = suppliedIntegrations.stream()
+                    .sorted(Comparator.comparing(LifecycleIntegrationState::id)
+                            .thenComparing(LifecycleIntegrationState::targetRef))
+                    .toList();
+            requireExactRef(tagRef, "tagRef");
+            recordedOriginObjectId = Objects.requireNonNull(recordedOriginObjectId, "recordedOriginObjectId");
+            recordedOriginObjectId.ifPresent(objectId -> requireText(objectId, "recordedOriginObjectId"));
+            reintegrationFacts = Objects.requireNonNull(reintegrationFacts, "reintegrationFacts");
+        }
+
+        public LifecycleCompletionFacts(
+                LifecycleOperation operation,
+                LifecycleInstance instance,
+                String sourceRef,
+                String expectedSourceObjectId,
+                String currentSourceObjectId,
+                String recordedOriginRef,
+                boolean originIsAncestorOfSource,
+                int currentApprovals,
+                List<String> successfulChecks,
+                List<LifecycleIntegrationState> integrations,
+                String tagRef,
+                boolean tagExpectedAbsent,
+                boolean tagCurrentlyAbsent,
+                boolean atomicRefUpdatesSupported) {
+            this(
+                    operation,
+                    instance,
+                    sourceRef,
+                    expectedSourceObjectId,
+                    currentSourceObjectId,
+                    recordedOriginRef,
+                    originIsAncestorOfSource,
+                    currentApprovals,
+                    successfulChecks,
+                    integrations,
+                    tagRef,
+                    tagExpectedAbsent,
+                    tagCurrentlyAbsent,
+                    atomicRefUpdatesSupported,
+                    Optional.empty(),
+                    Optional.empty());
+        }
+    }
+
+    private record LifecycleReintegrationResolution(
+            Optional<String> selectedTargetRef,
+            Optional<Diagnostic> diagnostic,
+            String explanationValue) {
+        private LifecycleReintegrationResolution {
+            selectedTargetRef = Objects.requireNonNull(selectedTargetRef, "selectedTargetRef");
+            selectedTargetRef.ifPresent(ref -> requireExactRef(ref, "selectedTargetRef"));
+            diagnostic = Objects.requireNonNull(diagnostic, "diagnostic");
+            Objects.requireNonNull(explanationValue, "explanationValue");
+            if (selectedTargetRef.isEmpty() && diagnostic.isEmpty()) {
+                if (!explanationValue.isEmpty()) {
+                    throw new IllegalArgumentException("absent reintegration must have no explanation value");
+                }
+            } else {
+                requireText(explanationValue, "explanationValue");
+                if (selectedTargetRef.isPresent() == diagnostic.isPresent()) {
+                    throw new IllegalArgumentException(
+                            "reintegration resolution must contain either a target or a diagnostic");
+                }
+            }
+        }
+    }
+
+    public record ExplanationFact(String name, String value) implements Comparable<ExplanationFact> {
+        public ExplanationFact {
+            requireText(name, "name");
+            requireText(value, "value");
+        }
+
+        @Override
+        public int compareTo(ExplanationFact other) {
+            int nameComparison = name.compareTo(Objects.requireNonNull(other, "other").name);
+            return nameComparison != 0 ? nameComparison : value.compareTo(other.value);
+        }
+    }
+
+    public record LifecycleCompletionExplanation(List<ExplanationFact> facts) {
+        public LifecycleCompletionExplanation {
+            facts = Objects.requireNonNull(facts, "facts").stream()
+                    .map(fact -> Objects.requireNonNull(fact, "fact"))
+                    .sorted()
+                    .distinct()
+                    .toList();
         }
     }
 
@@ -824,7 +1993,10 @@ public final class CompiledPolicy {
             Optional<BootstrapDeclaration> bootstrapDeclaration,
             Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
             List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
-            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations) {
+            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
+            List<LifecycleStartDeclaration> lifecycleStartDeclarations,
+            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {
         public Snapshot {
             requireText(schemaId, "schemaId");
             requireText(compilerId, "compilerId");
@@ -837,6 +2009,35 @@ public final class CompiledPolicy {
                     lifecycleTransitionDeclarations, "lifecycleTransitionDeclarations"));
             compatibleUpgradeDeclarations = List.copyOf(Objects.requireNonNull(
                     compatibleUpgradeDeclarations, "compatibleUpgradeDeclarations"));
+            lifecycleCompletionDeclarations = List.copyOf(Objects.requireNonNull(
+                    lifecycleCompletionDeclarations, "lifecycleCompletionDeclarations"));
+            lifecycleStartDeclarations = List.copyOf(Objects.requireNonNull(
+                    lifecycleStartDeclarations, "lifecycleStartDeclarations"));
+            lifecycleAbandonDeclarations = List.copyOf(Objects.requireNonNull(
+                    lifecycleAbandonDeclarations, "lifecycleAbandonDeclarations"));
+        }
+
+        public Snapshot(
+                String schemaId,
+                String compilerId,
+                String semanticHash,
+                List<Rule> canonicalRules,
+                Optional<BootstrapDeclaration> bootstrapDeclaration,
+                Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+                List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+                List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations) {
+            this(
+                    schemaId,
+                    compilerId,
+                    semanticHash,
+                    canonicalRules,
+                    bootstrapDeclaration,
+                    pullRequestMergeDeclaration,
+                    lifecycleTransitionDeclarations,
+                    compatibleUpgradeDeclarations,
+                    List.of(),
+                    List.of(),
+                    List.of());
         }
 
         public Snapshot(
@@ -855,6 +2056,9 @@ public final class CompiledPolicy {
                     bootstrapDeclaration,
                     pullRequestMergeDeclaration,
                     lifecycleTransitionDeclarations,
+                    List.of(),
+                    List.of(),
+                    List.of(),
                     List.of());
         }
 
@@ -872,6 +2076,9 @@ public final class CompiledPolicy {
                     canonicalRules,
                     bootstrapDeclaration,
                     pullRequestMergeDeclaration,
+                    List.of(),
+                    List.of(),
+                    List.of(),
                     List.of(),
                     List.of());
         }
@@ -942,6 +2149,162 @@ public final class CompiledPolicy {
         }
     }
 
+    public record LifecycleStartRefCreateEffect(
+            String destinationRef,
+            LifecycleStartRefExpectation expectedDestination,
+            String resultingObjectId) {
+        public LifecycleStartRefCreateEffect {
+            requireExactRef(destinationRef, "destinationRef");
+            Objects.requireNonNull(expectedDestination, "expectedDestination");
+            requireText(resultingObjectId, "resultingObjectId");
+        }
+    }
+
+    public record LifecycleStartSnapshotPlan(
+            LifecycleOperation operation,
+            String instance,
+            String lifecycleRef,
+            LifecycleState state,
+            String exactOriginRef,
+            String exactOriginObjectId) {
+        public LifecycleStartSnapshotPlan {
+            Objects.requireNonNull(operation, "operation");
+            requireSingleRefSegment(instance, "instance");
+            requireExactRef(lifecycleRef, "lifecycleRef");
+            Objects.requireNonNull(state, "state");
+            requireExactRef(exactOriginRef, "exactOriginRef");
+            requireText(exactOriginObjectId, "exactOriginObjectId");
+        }
+    }
+
+    public record LifecycleStartEffectPlan(
+            List<LifecycleStartRefCreateEffect> refCreates,
+            Optional<LifecycleStartSnapshotPlan> lifecycleSnapshot) {
+        public LifecycleStartEffectPlan {
+            refCreates = List.copyOf(Objects.requireNonNull(refCreates, "refCreates"));
+            refCreates.forEach(refCreate -> Objects.requireNonNull(refCreate, "refCreate"));
+            lifecycleSnapshot = Objects.requireNonNull(lifecycleSnapshot, "lifecycleSnapshot");
+            if (refCreates.size() > 1) {
+                throw new IllegalArgumentException("refCreates must contain at most one ref creation");
+            }
+            if (refCreates.isEmpty() != lifecycleSnapshot.isEmpty()) {
+                throw new IllegalArgumentException(
+                        "lifecycleSnapshot must be present exactly when a ref creation is present");
+            }
+            if (lifecycleSnapshot.isPresent()) {
+                LifecycleStartSnapshotPlan snapshotPlan = lifecycleSnapshot.orElseThrow();
+                LifecycleStartRefCreateEffect refCreate = refCreates.getFirst();
+                if (!refCreate.destinationRef().equals(snapshotPlan.lifecycleRef())
+                        || !refCreate.resultingObjectId().equals(snapshotPlan.exactOriginObjectId())) {
+                    throw new IllegalArgumentException(
+                            "ref creation and lifecycle snapshot must identify the same ref and origin object");
+                }
+            }
+        }
+    }
+
+    public record LifecycleStartAuthorization(
+            Decision decision,
+            List<Diagnostic> diagnostics,
+            LifecycleStartEffectPlan effectPlan) {
+        public LifecycleStartAuthorization {
+            Objects.requireNonNull(decision, "decision");
+            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
+            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
+            Objects.requireNonNull(effectPlan, "effectPlan");
+            if ((decision == Decision.ALLOW) != !effectPlan.refCreates().isEmpty()) {
+                throw new IllegalArgumentException("decision must agree with lifecycle start effect plan");
+            }
+        }
+    }
+
+    public record LifecycleAbandonRefDeleteEffect(
+            String sourceRef,
+            String expectedSourceObjectId,
+            LifecycleAbandonRefResult resultingRef) {
+        public LifecycleAbandonRefDeleteEffect {
+            requireExactRef(sourceRef, "sourceRef");
+            requireText(expectedSourceObjectId, "expectedSourceObjectId");
+            Objects.requireNonNull(resultingRef, "resultingRef");
+            if (resultingRef != LifecycleAbandonRefResult.ZERO) {
+                throw new IllegalArgumentException("resultingRef must be ZERO");
+            }
+        }
+    }
+
+    public record LifecycleAbandonStateTransition(
+            String lifecycleSnapshotId,
+            LifecycleOperation operation,
+            String instance,
+            String lifecycleRef,
+            LifecycleState fromState,
+            LifecycleState toState) {
+        public LifecycleAbandonStateTransition {
+            requireText(lifecycleSnapshotId, "lifecycleSnapshotId");
+            Objects.requireNonNull(operation, "operation");
+            requireSingleRefSegment(instance, "instance");
+            requireExactRef(lifecycleRef, "lifecycleRef");
+            Objects.requireNonNull(fromState, "fromState");
+            Objects.requireNonNull(toState, "toState");
+            if (fromState != LifecycleState.ACTIVE || toState != LifecycleState.ABANDONED) {
+                throw new IllegalArgumentException("state transition must be ACTIVE to ABANDONED");
+            }
+        }
+    }
+
+    public record LifecycleAbandonEffectPlan(
+            List<LifecycleAbandonRefDeleteEffect> refDeletes,
+            Optional<LifecycleAbandonStateTransition> stateTransition) {
+        public LifecycleAbandonEffectPlan {
+            refDeletes = List.copyOf(Objects.requireNonNull(refDeletes, "refDeletes"));
+            refDeletes.forEach(refDelete -> Objects.requireNonNull(refDelete, "refDelete"));
+            stateTransition = Objects.requireNonNull(stateTransition, "stateTransition");
+            if (refDeletes.size() > 1) {
+                throw new IllegalArgumentException("refDeletes must contain at most one ref deletion");
+            }
+            if (refDeletes.isEmpty() != stateTransition.isEmpty()) {
+                throw new IllegalArgumentException(
+                        "stateTransition must be present exactly when a ref deletion is present");
+            }
+            if (stateTransition.isPresent()
+                    && !refDeletes.getFirst().sourceRef().equals(stateTransition.orElseThrow().lifecycleRef())) {
+                throw new IllegalArgumentException(
+                        "ref deletion and state transition must identify the same lifecycle ref");
+            }
+        }
+    }
+
+    public record LifecycleAbandonExplanation(List<ExplanationFact> facts) {
+        public LifecycleAbandonExplanation {
+            List<ExplanationFact> suppliedFacts = Objects.requireNonNull(facts, "facts");
+            if (suppliedFacts.size() > 16) {
+                throw new IllegalArgumentException("facts must contain at most sixteen explanation facts");
+            }
+            facts = suppliedFacts.stream()
+                    .map(fact -> Objects.requireNonNull(fact, "fact"))
+                    .sorted()
+                    .distinct()
+                    .toList();
+        }
+    }
+
+    public record LifecycleAbandonAuthorization(
+            Decision decision,
+            List<Diagnostic> diagnostics,
+            LifecycleAbandonEffectPlan effectPlan,
+            LifecycleAbandonExplanation explanation) {
+        public LifecycleAbandonAuthorization {
+            Objects.requireNonNull(decision, "decision");
+            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
+            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
+            Objects.requireNonNull(effectPlan, "effectPlan");
+            Objects.requireNonNull(explanation, "explanation");
+            if ((decision == Decision.ALLOW) != !effectPlan.refDeletes().isEmpty()) {
+                throw new IllegalArgumentException("decision must agree with lifecycle abandonment effect plan");
+            }
+        }
+    }
+
     public record LifecycleAuthorization(
             Decision decision, List<Diagnostic> diagnostics, LifecycleEffectPlan effectPlan) {
         public LifecycleAuthorization {
@@ -951,6 +2314,85 @@ public final class CompiledPolicy {
             Objects.requireNonNull(effectPlan, "effectPlan");
             if ((decision == Decision.ALLOW) != !effectPlan.transitions().isEmpty()) {
                 throw new IllegalArgumentException("decision must agree with lifecycle effect plan");
+            }
+        }
+    }
+
+    public sealed interface LifecycleCompletionEffect
+            permits LifecycleIntegrationIntent, LifecycleAnnotatedTagIntent, LifecycleSourceDeleteIntent {}
+
+    public record LifecycleIntegrationIntent(
+            LifecycleIntegrationId id,
+            String targetRef,
+            String expectedTargetObjectId,
+            String sourceRef,
+            String expectedSourceObjectId,
+            MergeStrategy mergeStrategy,
+            LifecycleParentOrder parentOrder) implements LifecycleCompletionEffect {
+        public LifecycleIntegrationIntent {
+            Objects.requireNonNull(id, "id");
+            requireExactRef(targetRef, "targetRef");
+            requireText(expectedTargetObjectId, "expectedTargetObjectId");
+            requireExactRef(sourceRef, "sourceRef");
+            requireText(expectedSourceObjectId, "expectedSourceObjectId");
+            Objects.requireNonNull(mergeStrategy, "mergeStrategy");
+            Objects.requireNonNull(parentOrder, "parentOrder");
+        }
+    }
+
+    public record LifecycleAnnotatedTagIntent(
+            String tagRef,
+            LifecycleTagForm form,
+            LifecycleTagSigning signing,
+            LifecycleIntegrationId targetIntegration) implements LifecycleCompletionEffect {
+        public LifecycleAnnotatedTagIntent {
+            requireExactRef(tagRef, "tagRef");
+            Objects.requireNonNull(form, "form");
+            Objects.requireNonNull(signing, "signing");
+            Objects.requireNonNull(targetIntegration, "targetIntegration");
+        }
+    }
+
+    public record LifecycleSourceDeleteIntent(
+            String sourceRef,
+            String expectedSourceObjectId) implements LifecycleCompletionEffect {
+        public LifecycleSourceDeleteIntent {
+            requireExactRef(sourceRef, "sourceRef");
+            requireText(expectedSourceObjectId, "expectedSourceObjectId");
+        }
+    }
+
+    public record LifecycleCompletionEffectPlan(
+            List<LifecycleCompletionEffect> effects,
+            Optional<AtomicityRequirement> atomicity) {
+        public LifecycleCompletionEffectPlan {
+            effects = List.copyOf(Objects.requireNonNull(effects, "effects"));
+            effects.forEach(effect -> Objects.requireNonNull(effect, "effect"));
+            atomicity = Objects.requireNonNull(atomicity, "atomicity");
+            if (effects.isEmpty() != atomicity.isEmpty()) {
+                throw new IllegalArgumentException("atomicity must be present exactly when effects are present");
+            }
+            atomicity.ifPresent(requirement -> {
+                if (requirement != AtomicityRequirement.REQUIRED) {
+                    throw new IllegalArgumentException("effect plan atomicity must be REQUIRED");
+                }
+            });
+        }
+    }
+
+    public record LifecycleCompletionAuthorization(
+            Decision decision,
+            List<Diagnostic> diagnostics,
+            LifecycleCompletionEffectPlan effectPlan,
+            LifecycleCompletionExplanation explanation) {
+        public LifecycleCompletionAuthorization {
+            Objects.requireNonNull(decision, "decision");
+            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
+            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
+            Objects.requireNonNull(effectPlan, "effectPlan");
+            Objects.requireNonNull(explanation, "explanation");
+            if ((decision == Decision.ALLOW) != !effectPlan.effects().isEmpty()) {
+                throw new IllegalArgumentException("decision must agree with lifecycle completion effect plan");
             }
         }
     }
@@ -1013,6 +2455,117 @@ public final class CompiledPolicy {
             }
         }
         return Integer.compare(left.size(), right.size());
+    }
+
+    private static int compareIntegrations(
+            List<LifecycleIntegrationDeclaration> left,
+            List<LifecycleIntegrationDeclaration> right) {
+        int sharedSize = Math.min(left.size(), right.size());
+        for (int index = 0; index < sharedSize; index++) {
+            int comparison = CANONICAL_INTEGRATION_ORDER.compare(left.get(index), right.get(index));
+            if (comparison != 0) {
+                return comparison;
+            }
+        }
+        return Integer.compare(left.size(), right.size());
+    }
+
+    private static void validateLifecycleStartDeclarations(List<LifecycleStartDeclaration> declarations) {
+        for (int leftIndex = 0; leftIndex < declarations.size(); leftIndex++) {
+            LifecycleStartDeclaration left = declarations.get(leftIndex);
+            for (int rightIndex = leftIndex + 1; rightIndex < declarations.size(); rightIndex++) {
+                LifecycleStartDeclaration right = declarations.get(rightIndex);
+                if (left.operation().equals(right.operation())) {
+                    throw new IllegalArgumentException("lifecycle start operations must be unique");
+                }
+                if (left.destinationPrefix().startsWith(right.destinationPrefix())
+                        || right.destinationPrefix().startsWith(left.destinationPrefix())) {
+                    throw new IllegalArgumentException("lifecycle start destination prefixes must not overlap");
+                }
+            }
+        }
+    }
+
+    private static void validateLifecycleAbandonDeclarations(List<LifecycleAbandonDeclaration> declarations) {
+        for (int leftIndex = 0; leftIndex < declarations.size(); leftIndex++) {
+            LifecycleAbandonDeclaration left = declarations.get(leftIndex);
+            for (int rightIndex = leftIndex + 1; rightIndex < declarations.size(); rightIndex++) {
+                LifecycleAbandonDeclaration right = declarations.get(rightIndex);
+                if (left.operation().equals(right.operation())) {
+                    throw new IllegalArgumentException("lifecycle abandonment operations must be unique");
+                }
+                if (left.lifecycleClass().name().equals(right.lifecycleClass().name())) {
+                    throw new IllegalArgumentException("lifecycle abandonment classes must be unique");
+                }
+                if (left.lifecycleClass().refPrefix().startsWith(right.lifecycleClass().refPrefix())
+                        || right.lifecycleClass().refPrefix().startsWith(left.lifecycleClass().refPrefix())) {
+                    throw new IllegalArgumentException("lifecycle abandonment source prefixes must not overlap");
+                }
+            }
+        }
+    }
+
+    private static String requireRefMappingPrefix(
+            String value, String name, String namespace, boolean trailingSlashRequired) {
+        requireText(value, name);
+        if (!value.startsWith(namespace)
+                || (trailingSlashRequired && !value.endsWith("/"))
+                || value.contains("//")
+                || value.contains("..")
+                || value.contains("@{")
+                || value.indexOf('\\') >= 0
+                || value.chars().anyMatch(character -> Character.isWhitespace(character)
+                        || Character.isISOControl(character))) {
+            throw new IllegalArgumentException(name + " must be a valid exact ref mapping prefix");
+        }
+        requireExactRef(value + "instance", name + ".candidateRef");
+        return value;
+    }
+
+    private static String requireExactRef(String value, String name) {
+        requireText(value, name);
+        boolean invalidComponent = false;
+        for (String component : value.split("/", -1)) {
+            if (!isValidRefComponent(component)) {
+                invalidComponent = true;
+                break;
+            }
+        }
+        if (!value.startsWith("refs/")
+                || value.endsWith("/")
+                || value.contains("//")
+                || value.contains("..")
+                || value.contains("@{")
+                || invalidComponent) {
+            throw new IllegalArgumentException(name + " must be a valid exact ref");
+        }
+        return value;
+    }
+
+    private static String requireSingleRefSegment(String value, String name) {
+        if (!isCanonicalSingleRefSegment(value)) {
+            throw new IllegalArgumentException(name + " must be one bounded ref segment");
+        }
+        return value;
+    }
+
+    private static boolean isCanonicalSingleRefSegment(String value) {
+        return value != null && value.length() <= 128 && isValidRefComponent(value);
+    }
+
+    private static boolean isValidRefComponent(String value) {
+        return value != null
+                && !value.isEmpty()
+                && !value.startsWith(".")
+                && !value.endsWith(".")
+                && !value.endsWith(".lock")
+                && !value.contains("..")
+                && !value.contains("@{")
+                && value.indexOf('/') < 0
+                && value.chars().noneMatch(character -> Character.isWhitespace(character)
+                        || Character.isISOControl(character)
+                        || character == 0x7f
+                        || "~^:?*[\\".indexOf(character) >= 0);
     }
 
     private static void requireProfileSelection(ProfileSelection selection, String name) {

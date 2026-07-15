@@ -1,0 +1,12 @@
+# Evidence summary — 0011-compiled-policy-hotfix-reintegration
+
+- **Target:** `spec-driven` pure-domain JavaSpec existing-subject extension for partial `REQ-GOV-016` support.
+- **Capture:** sealed `RAW_EVENT_STREAM`, trace `e65fd491-d715-4a85-89c1-e4ec6f1462b7`, 262 events, complete independently recomputed hash chain.
+- **Executable provenance:** JavaSpec `1.0.0-RC4-dev-3790931`, JAR SHA-256 `c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b`, captured before baseline.
+- **Boundary:** `CompiledPolicy` and its JavaSpec already existed and were dirty from the prior authorized continuation; no repeated `describe` or `run --generate` was required. Initial and final full status snapshots are byte-identical.
+- **RED:** after the new hotfix-reintegration example, focused compilation failed on absent reintegration declaration/facts/selector members and extended completion facts. A non-weakening explanation expectation refinement followed before production editing.
+- **Behavior:** canonical `ACTIVE_RELEASE_ELSE_DEVELOP` declarations select declared develop when no active release exists or one exact current declared active-release ref; missing, stale, multiple, and ambiguous states deny with no effects. Authorized facts emit exact main/reintegration merge intents, production tag, source deletion, and required atomicity.
+- **GREEN:** after one captured lambda-capture compilation correction, focused JavaSpec 1/1, complete `CompiledPolicy` 8/8, full domain 11/11, module 11 tests, and the affected five-project governance reactor passed; RefactorKit reported no diagnostics and `git diff --check` passed.
+- **Scope:** exact sealed edits and reconstructed pre/post images prove only `repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java` (+260/-6) and `repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java` (+361/-0) changed for this behavior. The full sealed worktree patch remains immutable preservation evidence and is not the behavior delta.
+- **Reports:** focused `db71ed8f34c5e0f0a135b3fd1e1059065729657564365bb5bce5772d784e695c`, subject `583c60caa725c1b63487cb6e5e05d8a44117d488e3356f6944a403197eb0f9d2`, domain `3b9e5ea4a2b158b0eb2f0be5b983b861b1b8c6789f9fbeabc502584e58b6da11`.
+- **Curation:** `CURATED_SFT_CANDIDATE` only. Independent read-only dataset-curator approval of exact hashes is required for `CURATED_SFT`.

@@ -3,70 +3,105 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
   !identifiers hierarchical
 
   model {
-    collaborator = person "Collaborator" "Develops software, works with repositories and nested groups, and collaborates through pull requests."
-    administrator = person "Administrator" "Operates the self-hosted server and administers principals, SSH keys, memberships, groups, and repositories."
-    gitClient = softwareSystem "Git Client" "External Git command-line client or compatible developer tool that speaks the Git smart protocol over SSH." "External"
+    collaborator = person "Collaborator" "Develops software and collaborates through repositories, groups, and pull requests."
+    administrator = person "Administrator" "Operates the server and administers identities, access, groups, and repositories."
+    gitClient = softwareSystem "Git Client" "External developer tool that uses the Git smart protocol over SSH." "External"
 
-    magrathea = softwareSystem "Magrathea Git" "A self-hosted Git collaboration system with namespace governance, repository policy, SSH transport, code review, and browser workflows. Generic bounded public YAML bootstrap fields participate in canonical snapshots, semantic hashes, persistence, and rebuild. Classic, Git Flow, and protected-main profiles use the same family-neutral engine. Exact binding, hash, storage capability, pending state, resulting refs, provenance, and idempotency checks precede repository writability." {
-      identityAccess = container "Identity and Access" "Owns principals, SSH public keys, memberships, grants, roles, and current authorization decisions. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. The fixed SSH username 'git' is transport routing data; the accepted public key identifies the principal." "Java 21 bounded context; Spring Boot 4 integration" "Bounded Context"
+    magrathea = softwareSystem "Magrathea Git" "Self-hosted Git collaboration with governed repositories, SSH transport, code review, and browser workflows." {
+      identityAccess = container "Identity and Access" "Owns principals, SSH keys, memberships, grants, roles, and current authorization decisions." "Java 21 bounded context; Spring Boot 4 integration" "Bounded Context"
 
-      namespaceCatalog = container "Namespace Catalog" "Owns stable catalog identity, canonical path, immutable lifetime governance family, and repository write state. Creation atomically stores the catalog row and GOVERNANCE_BOOTSTRAP_PENDING before private Governance Git binding revision one. Declared bootstrap later changes only a verified pending repository to GOVERNANCE_WRITABLE in the same SQLite transaction that records successful provenance; failures leave it non-writable." "Java 21; Reactor; Xerial SQLite JDBC" "Bounded Context" {
-        namespaceCatalogService = component "Namespace Catalog Service" "Implements hierarchy/repository commands and group repository queries, creates stable repository identities and canonical paths, and provides the governed pending creation/query path without duplicating canonical-path policy." "Java 21; Reactor Mono/Flux"
-        governedRepositoryCreation = component "Governed Repository Creation Use Case" "Authorizes creation through a port, resolves the exact installed family/version/semantic hash, delegates canonical catalog creation, persists immutable lifetime family with GOVERNANCE_BOOTSTRAP_PENDING before requesting authoritative binding revision one, and never marks the repository writable. The SQLite/Governance Git saga is intentionally non-atomic; failure after the SQLite commit remains pending and non-writable." "Java 21; Reactor Mono"
-        repositoryGovernanceQuery = component "Repository Governance Query" "Joins canonical-path SQLite metadata with authoritative private Governance Git binding and exposes immutable lifetime family, exact version, semantic hash, binding revision, pending write state, and writable=false while rejecting family conflict." "Java 21; Reactor Mono"
-        governanceAuthorityPorts = component "Installed Profile and Binding Authority Ports" "Resolves an exact installed profile and creates or resolves an exact immutable repository binding without exposing Governance Git mechanics." "Java interfaces; Reactor Mono"
-        namespaceCatalogCommandPort = component "Catalog Command Repository Port" "Defines hierarchy/repository writes plus atomic same-SQLite creation of the catalog row and governed pending metadata." "Java interface; Reactor Mono"
-        namespaceCatalogQueryPort = component "Catalog Query Repository Port" "Defines repository listing and canonical-path lookup of governed lifetime/write-state metadata." "Java interface; Reactor Flux/Mono"
-        sqliteNamespaceCatalogAdapter = component "SQLite Namespace Catalog Adapter" "Implements command/query ports against one real SQLite database. Governed creation commits catalog and governance metadata in one local transaction; a CHECK constraint permits only GOVERNANCE_BOOTSTRAP_PENDING and a trigger protects lifetime-family immutability. Every blocking JDBC unit runs on a dedicated namespace-catalog bounded-elastic Scheduler." "Xerial SQLite JDBC; Reactor bounded-elastic Scheduler"
+      namespaceCatalog = container "Namespace Catalog" "Owns stable repository identity, canonical paths, lifetime governance family, and write state." "Java 21; Reactor; Xerial SQLite JDBC" "Bounded Context" {
+        namespaceCatalogService = component "Namespace Catalog Service" "Handles hierarchy and repository commands, queries, stable identities, and canonical paths." "Java 21; Reactor Mono/Flux"
+        governedRepositoryCreation = component "Governed Repository Creation Use Case" "Creates pending governed repositories with stable identity and an immutable governance family." "Java 21; Reactor Mono"
+        repositoryGovernanceQuery = component "Repository Governance Query" "Joins catalog metadata with the authoritative profile binding for governance queries." "Java 21; Reactor Mono"
+        governanceAuthorityPorts = component "Installed Profile and Binding Authority Ports" "Resolves installed profiles and creates or reads immutable repository bindings." "Java interfaces; Reactor Mono"
+        namespaceCatalogCommandPort = component "Catalog Command Repository Port" "Defines hierarchy, repository, and atomic governed-pending writes." "Java interface; Reactor Mono"
+        namespaceCatalogQueryPort = component "Catalog Query Repository Port" "Defines repository listing and governed metadata lookup by canonical path." "Java interface; Reactor Flux/Mono"
+        sqliteNamespaceCatalogAdapter = component "SQLite Namespace Catalog Adapter" "Persists catalog and governed-pending metadata atomically in SQLite." "Xerial SQLite JDBC; bounded Reactor scheduler"
       }
 
-      gitRepository = container "Git Repository Service" "Owns hosted Git objects and refs, repository bootstrap, upload-pack and receive-pack execution, repository queries, diffs, and conditional ref mutation. Exact bootstrap reports concrete atomic-ref transaction capability before mutation, applies declared refs with expected-zero commands in one atomic batch only when supported, rejects unexpected pre-existing refs, verifies the complete ref snapshot, and isolates blocking Git/filesystem work on a dedicated bounded-elastic scheduler." "Java 21; Reactor; JGit 7.3.0.202506031305-r" "Bounded Context" {
-        hostedRepositoryBootstrapPort = component "Hosted Repository Bootstrap Port" "Profile-family-neutral task boundary that reports concrete repository atomic-ref transaction capability before mutation and performs exact compare-and-set initialization from a typed declaration and exact seed commit." "Java interface; Reactor Mono"
-        localBareHostedRepositoryBootstrapAdapter = component "Local Bare Hosted Repository Bootstrap Adapter" "Creates or opens a real repository-format-v1 reftable-backed local bare repository, reports RefDatabase.performsAtomicTransactions(), rechecks that capability before mutation, creates a real deterministic seed commit, applies expected-zero ReceiveCommands with BatchRefUpdate atomic=true, rejects unexpected pre-existing refs, and verifies the complete ref result. Blocking work runs on a dedicated hosted-repository-git bounded-elastic scheduler." "JGit 7.3.0.202506031305-r; reftable; filesystem; Reactor bounded-elastic Scheduler"
+      gitRepository = container "Git Repository Service" "Owns hosted Git objects, refs, protocol execution, repository bootstrap, and conditional ref mutations." "Java 21; Reactor; JGit 7.3.0.202506031305-r" "Bounded Context" {
+        hostedRepositoryBootstrapPort = component "Hosted Repository Bootstrap Port" "Reports atomic-ref capability and initializes exact refs from a typed declaration." "Java interface; Reactor Mono"
+        localBareHostedRepositoryBootstrapAdapter = component "Local Bare Hosted Repository Bootstrap Adapter" "Initializes reftable repositories with an expected-zero atomic ref batch." "JGit 7.3.0.202506031305-r; reftable; filesystem; bounded Reactor scheduler"
+        lifecycleStartGitPorts = component "Lifecycle Start Hosted Git Ports" "Inspects lifecycle-start Git state and creates one validated destination ref." "Java interfaces; Reactor Mono"
+        localBareLifecycleStartAdapter = component "Local Bare Lifecycle Start Adapter" "Creates one expected-absent lifecycle ref at an existing origin commit." "JGit 7.3.0.202506031305-r; reftable; filesystem; bounded Reactor scheduler"
+        lifecycleAbandonGitPorts = component "Lifecycle Abandon Hosted Git Ports" "Inspects abandonment state and deletes one validated source ref." "Java interfaces; Reactor Mono"
+        localBareLifecycleAbandonAdapter = component "Local Bare Lifecycle Abandon Adapter" "Deletes one expected source ref while preserving other refs and objects." "JGit 7.3.0.202506031305-r; reftable; filesystem; bounded Reactor scheduler"
+        releaseFinishGitPorts = component "Release Finish Hosted Git Ports" "Inspects release state and executes a validated compound release ref update." "Java interfaces; Reactor Mono"
+        localBareReleaseFinishAdapter = component "Local Bare Release Finish Adapter" "Atomically merges release work, tags the result, and deletes the source ref." "JGit 7.3.0.202506031305-r; reftable; filesystem; bounded Reactor scheduler"
+        hotfixFinishGitPorts = component "Hotfix Finish Hosted Git Ports" "Inspects hotfix state and executes a selector-resolved compound ref update." "Java interfaces; Reactor Mono"
+        localBareHotfixFinishAdapter = component "Local Bare Hotfix Finish Adapter" "Atomically merges hotfix work, tags the result, and deletes the source ref." "JGit 7.3.0.202506031305-r; reftable; filesystem; bounded Reactor scheduler"
+        crossRepositoryObjectTransfer = component "Hosted Cross-Repository Object Transfer Quarantine" "Transfers an authorized bounded object closure through target quarantine without copying refs." "Typed Git ports; bounded JGit scheduler" "Component,Planned"
+        fencedMigrationGitPort = component "Fenced Migration Hosted Git Port" "Applies exact migration ref effects with a protected marker and safe recovery operations." "Java interface; Reactor Mono; bounded JGit scheduler" "Component,Planned"
       }
 
-      repositoryGovernance = container "Repository Governance" "Owns immutable policy profiles, repository bindings, strict policy compilation, deterministic evaluation, governance authority, mutable non-enforcing profile-authoring drafts, and disposable projections. Immutable published source/version/hash and current bindings remain authoritative in private Governance Git; current customization authorization and draft lineage, edited YAML, publication intent, and DRAFT/PUBLISHED state live in SQLite. The public YAML schema accepts a bounded bootstrap declaration containing operation, exact refs, and atomicity. CompiledPolicy canonicalizes declarations into the snapshot and semantic hash and fails closed on incomplete, conflicting, or non-atomic facts. Customization publication delegates to the strict immutable publication path and never changes the current binding. The family-neutral bootstrap path pins the exact binding, profile, and hash; preflights declared atomicity against reported storage capability before ref mutation; requires durable pending state; verifies the complete result; persists idempotency and provenance; and activates writability only after verification." "Java 21; Reactor; SnakeYAML Engine 3.0.1; JGit 7.3.0.202506031305-r; Xerial SQLite JDBC" "Bounded Context,Accepted Direction" {
-        initialProfileCatalog = component "Initial Profile Catalog" "ViewInitialProfileCatalogUseCase returns an immutable catalog in the fixed order magrathea:git-flow 1.0.0, magrathea:protected-main-via-pr 1.0.0, and magrathea:classic 1.0.0. Every entry is selected=false and exposes identity and semantic hash from its compiled snapshot. This does not bind a profile to a repository." "Java 21 records; Reactor Flux/Mono"
-        bundledPolicyProfileLoader = component "Classpath Bundled Policy Profile Loader" "Loads three bundled English YAML 1.0.0 resources sequentially in catalog order on a dedicated governance-bundled-policy bounded-elastic scheduler. Each artifact must pass the existing public PolicyYamlValidator/StrictPolicyYamlValidator normalization and CompiledPolicy/SemanticPolicyHash path, match its descriptor identity, and share the fixed schema/compiler identities. The Git Flow artifact declares INITIALIZE for exact refs/heads/main and refs/heads/develop with REQUIRED atomicity; the bundled artifacts remain bounded baselines rather than broader lifecycle enforcement." "Java 21; Reactor bounded-elastic Scheduler; classpath YAML resources"
-        profileSelection = component "Profile Selection" "Immutable Java 21 record preserving the exact profile family, version, and semantic hash supplied at repository creation." "Java 21 record"
-        semanticPolicyHash = component "Semantic Policy Hash" "Computes deterministic SHA-256 from lexical-key-ordered normalized fields with length-delimited UTF-8 framing. CompiledPolicy supplies canonical exact rules, optional canonical bootstrap operation/atomicity/exact refs, and fixed schema/compiler identities." "Java 21; JDK SHA-256, UTF-8, big-endian framing"
-        publicPolicyAuthoringService = component "Public Policy Authoring Service" "Validates a candidate before sequencing profile publication and binding. A rejected candidate returns the validator's stable sanitized diagnostic and makes zero calls to both side-effect ports. It is separate from the REQ-GOV-004 explicit-version publication use case." "Java 21; Reactor Mono"
-        publishProfileVersionUseCase = component "Publish Profile Version Use Case" "Validates the strict candidate, requires YAML identity to match the command's explicit family and new version, uses the domain-compiled snapshot semantic hash, persists canonical compiled fields, and delegates one immutable CAS-backed publication." "Java 21; Reactor Mono"
-        profileCustomizationUseCases = component "Profile Customization Use Cases" "Starts replay-safe non-enforcing drafts only after current authorization, exact current-binding resolution, and immutable source/version/hash/revision resolution. A stable draft ID preserves lineage. Publication durably prepares edited YAML and an explicit unused target identity/version, delegates the existing strict Publish Profile Version path to create a new semantic hash, marks the draft PUBLISHED, and never writes a repository binding. The same-family path therefore creates a new immutable version/hash without replacing its lineage source." "Java 21; Reactor Mono"
-        sqliteProfileCustomizationStore = component "SQLite Profile Customization Store" "Implements current profile-author authorization and mutable draft persistence. Draft rows retain stable ID, repository/author, immutable lineage family/version/hash/source revision, original and edited YAML, idempotency and publication intent, DRAFT/PUBLISHED status, and an enforced non-enforcing invariant. Blocking JDBC runs on a dedicated governance-customization-sqlite bounded-elastic scheduler." "Xerial SQLite JDBC; Reactor bounded-elastic Scheduler"
-        strictPolicyYamlValidator = component "Strict Policy YAML Validator" "The public SnakeYAML Engine entry point uses strict settings and a closed vocabulary, accepts exact matcher shorthand/mappings and a bounded bootstrap mapping with operation, exact refs, and atomicity, and compiles all semantics through CompiledPolicy. Unsafe, malformed, incomplete, and unsupported candidates fail closed. Blocking parsing runs on a dedicated governance-yaml bounded-elastic scheduler." "SnakeYAML Engine 3.0.1; dedicated Reactor bounded-elastic Scheduler"
-        profileVersionPublicationPort = component "Rejection-Safety Publication Port" "Publication is sequenced only after validation and receives zero calls on the validated rejection path. This boundary is distinct from immutable profile persistence ports." "Java interface; Reactor Mono"
-        activeProfileBindingPort = component "Rejection-Safety Binding Port" "Binding follows successful validation/publication and receives zero calls on the validated rejection path. This boundary is distinct from initial-binding persistence ports." "Java interface; Reactor Mono"
-        rebuildGovernanceProjectionsUseCase = component "Rebuild Governance Projections Use Case" "Loads the complete authoritative profile and binding revision set after restart, orders it deterministically, verifies supported governance-authority-v1 and normalized-policy-v1 markers, reconstructs CompiledPolicy from canonical persisted fields and recomputes its semantic hash, requires unique profile identities, contiguous binding revisions, and exact profile/hash bindings, and only then requests complete disposable projection replacement." "Java 21; Reactor Mono"
-        governanceProjectionRebuildPorts = component "Governance Projection Rebuild Ports" "LoadGovernanceAuthorityForProjectionRebuildPort separates complete private-authority enumeration from orchestration; ReplaceDisposableGovernanceProjectionsPort and ResolveDisposableGovernanceProjectionPort separate atomic replacement and query-visible projected reads from filesystem mechanics." "Java interfaces; Reactor Mono"
-        policyCompilerEvaluator = component "Bounded Exact Policy Compiler and Evaluator" "CompiledPolicy canonicalizes exact rules and the optional typed bootstrap declaration into one semantic snapshot/hash. Bootstrap conformance requires the declared operation, exactly the declared refs, unborn expected objects, one exact seed result, and required atomic execution; missing, extra, conflicting, wrong-operation, and non-atomic candidates fail closed. Typed bootstrap and ordinary mutation evaluation remain distinct semantics of the same immutable policy: protected main initializes once from expected zero while its ordinary exact rule remains DENY. Ordinary exact rules retain deny precedence and fail-closed no-match behavior." "Pure Java 21 domain component"
-        initializeGovernedRepositoryUseCase = component "Initialize Governed Repository Use Case" "Authorizes, resolves and pins the exact active binding/profile/hash, decodes persisted compiled fields, preflights the declaration's atomicity against reported hosted-storage capability before the pending guard and any ref mutation, delegates the compiled declaration's one typed initialization, checks exact resulting snapshot conformance, and requests activation only after verification. Same-key exact-request retries replay safely; mismatched replay and different-key later initialization are rejected. Unsupported required capability fails closed before initialization, preserves non-writability, and never dispatches to a fallback profile or policy-disabled path." "Java 21; Reactor Mono"
-        bootstrapProvenancePort = component "Bootstrap Provenance and Activation Port" "Durable lookup by repository/idempotency key, pending-state guard, verified provenance plus activation in one transaction, and failure evidence without writability." "Java interface; Reactor Mono"
-        sqliteBootstrapProvenanceStore = component "SQLite Bootstrap Provenance Store" "Requires durable GOVERNANCE_BOOTSTRAP_PENDING before a new attempt and stores repository, actor, binding identity, seed, resulting refs, idempotency key, and outcome. A successful transaction records VERIFIED_WRITABLE and changes pending metadata to GOVERNANCE_WRITABLE; exact same-key replay returns the durable result, while a different later key cannot pass the pending guard; failed outcomes preserve non-writability. Blocking JDBC runs on a dedicated bounded-elastic scheduler." "Xerial SQLite JDBC; Reactor bounded-elastic Scheduler"
-        workflowProfileRepositoryPort = component "Immutable Profile Version Ports" "PublishImmutableProfileVersionPort and ResolvePublishedProfileVersionPort expose explicit immutable family/version/source/hash persistence without leaking Git refs, trees, commits, or object IDs." "Java interfaces; Reactor Mono"
-        workflowBindingRepositoryPort = component "Initial Binding Revision Ports" "CreateInitialRepositoryProfileBindingPort and ResolveCurrentRepositoryProfileBindingPort persist and resolve binding revision one, pin exact family/version/hash, and reject rebinding." "Java interfaces; Reactor Mono"
-        localGitGovernanceStoreAdapter = component "Local Bare Governance Git Store" "Creates or opens one private local bare repository and stores immutable profile source/manifests with canonical compiled exact-rule fields and compatibility metadata plus exact hash and binding revision manifests, preserves commit history, resolves the introducing revision for an exact customization source, rejects overwrite/rebinding, and updates refs with expected-old-object compare-and-set. For rebuild it deterministically enumerates authoritative profile and binding manifests and rejects path/record identity inconsistencies. All JGit/filesystem calls run on a dedicated governance-git bounded-elastic scheduler." "JGit 7.3.0.202506031305-r; filesystem; dedicated Reactor bounded-elastic Scheduler"
-        policyProjections = component "Local Filesystem Governance Projection Store" "Writes deterministically ordered disposable profile snapshots, binding revision/current views, and a reproducible manifest to a staging generation, then replaces the complete projection directory with move-and-rollback handling. Reads and replacement run on a dedicated governance-projection bounded-elastic scheduler. The projections can be deleted and rebuilt from private Governance Git authority; they are not authority." "Local filesystem; dedicated Reactor bounded-elastic Scheduler"
+      repositoryGovernance = container "Repository Governance" "Owns policy profiles, bindings, compilation, evaluation, resource admission, and lifecycle orchestration." "Java 21; Reactor; SnakeYAML Engine 3.0.1; JGit 7.3.0.202506031305-r" "Bounded Context,Accepted Direction" {
+        initialProfileCatalog = component "Initial Profile Catalog" "Returns the immutable, initially unselected profile catalog in fixed order." "Java 21 records; Reactor Flux/Mono"
+        bundledPolicyProfileLoader = component "Classpath Bundled Policy Profile Loader" "Loads bundled YAML profiles through strict validation and canonical compilation." "Java 21; bounded Reactor scheduler; classpath YAML resources"
+        profileSelection = component "Profile Selection" "Preserves the exact profile family, version, and semantic hash selected at creation." "Java 21 record"
+        semanticPolicyHash = component "Semantic Policy Hash" "Hashes the complete canonical policy snapshot with deterministic SHA-256 framing." "Java 21; JDK SHA-256, UTF-8, big-endian framing"
+        publicPolicyAuthoringService = component "Public Policy Authoring Service" "Validates policy candidates before any publication or binding side effect." "Java 21; Reactor Mono"
+        publishProfileVersionUseCase = component "Publish Profile Version Use Case" "Validates and publishes one immutable profile version with canonical compiled fields." "Java 21; Reactor Mono"
+        profileCustomizationUseCases = component "Profile Customization Use Cases" "Manages authorized non-enforcing drafts and publishes edited profiles without rebinding." "Java 21; Reactor Mono"
+        sqliteProfileCustomizationStore = component "SQLite Profile Customization Store" "Stores profile-author grants, draft lineage, edited YAML, intent, and draft status." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        strictPolicyYamlValidator = component "Strict Policy YAML Validator" "Strictly parses the closed policy vocabulary and compiles only supported declarations." "SnakeYAML Engine 3.0.1; bounded Reactor scheduler"
+        nextSchemaCapabilityCompleteness = component "Next-Schema Capability Completeness" "Validates complete and consistent schema-v2 capability decisions in canonical order." "Pure Java 21 domain component"
+        governanceLimitSet = component "Immutable Governance Limit Set" "Defines immutable named semantic limits, canonical bound order, and deadlines." "Pure Java 21 domain component"
+        governanceResourceBoundary = component "Governance Resource Boundary" "Maps complete resource observations to canonical decisions and sanitized audit records." "Java 21; Reactor Mono"
+        boundedPolicyPublicationService = component "Bounded Policy Publication Service" "Bounds untrusted policy input before strict validation and immutable publication." "Java 21; Reactor Mono"
+        boundedPolicyCompilationInspector = component "Bounded Policy Compilation Inspector" "Caps policy parsing, compilation, allocation, diagnostics, output, and deadline work." "SnakeYAML Engine 3.0.1; bounded Reactor scheduler"
+        boundedRepositoryMutationService = component "Bounded Repository Mutation Service" "Requires complete bounded facts, policy allowance, and execution-time reauthorization." "Java 21; Reactor Mono"
+        boundedRepositoryFactCounterAdapter = component "Bounded Repository Fact Counter Adapter" "Counts repository facts in canonical order and never exposes partial snapshots." "Java 21; bounded Reactor scheduler"
+        sqliteGovernanceResourceAuditStore = component "SQLite Governance Resource Audit Store" "Persists bounded sanitized resource results without hostile input or partial data." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        profileVersionPublicationPort = component "Rejection-Safety Publication Port" "Publishes only validated profile versions; rejection produces no call." "Java interface; Reactor Mono"
+        activeProfileBindingPort = component "Rejection-Safety Binding Port" "Binds only successfully validated and published profiles; rejection produces no call." "Java interface; Reactor Mono"
+        rebuildGovernanceProjectionsUseCase = component "Rebuild Governance Projections Use Case" "Verifies authoritative profiles and bindings before replacing disposable projections." "Java 21; Reactor Mono"
+        governanceProjectionRebuildPorts = component "Governance Projection Rebuild Ports" "Separates authoritative enumeration, atomic projection replacement, and projected reads." "Java interfaces; Reactor Mono"
+        policyCompilerEvaluator = component "Bounded Exact Policy Compiler and Evaluator" "Canonicalizes and evaluates exact policy declarations; incomplete or stale facts fail closed." "Pure Java 21 domain component"
+        startLifecycleUseCase = component "Start Lifecycle Use Case" "Reauthorizes and journals one generic lifecycle ref creation with replay safety." "Java 21; Reactor Mono"
+        lifecycleStartStateJournalPorts = component "Lifecycle Start Authorization and Journal Ports" "Provides lifecycle-start authorization, snapshots, replay, intent, and completion boundaries." "Java interfaces; Reactor Mono"
+        sqliteLifecycleStartStore = component "SQLite Lifecycle Start Store" "Stores lifecycle-start authorization, intent, evidence, completion, and ACTIVE snapshot." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        abandonLifecycleUseCase = component "Abandon Lifecycle Use Case" "Reauthorizes and journals one fixed-DELETE lifecycle abandonment with replay safety." "Java 21; Reactor Mono"
+        lifecycleAbandonStateJournalPorts = component "Lifecycle Abandon Authorization and Journal Ports" "Provides abandonment authorization, snapshots, replay, transition, audit, and completion." "Java interfaces; Reactor Mono"
+        sqliteLifecycleAbandonStore = component "SQLite Lifecycle Abandon Store" "Stores abandonment intent, evidence, audit, completion, and the ABANDONED transition." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        finishReleaseUseCase = component "Finish Release Use Case" "Revalidates and journals atomic release integration, tagging, and source deletion." "Java 21; Reactor Mono"
+        releaseFinishStateJournalPorts = component "Release Finish State and Journal Ports" "Provides release state, current authorization, replay, intent, and completion boundaries." "Java interfaces; Reactor Mono"
+        sqliteReleaseFinishStore = component "SQLite Release Finish Store" "Stores release lifecycle, gates, permission, intent, completion, and exact evidence." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        finishHotfixUseCase = component "Finish Hotfix Use Case" "Revalidates and journals selector-resolved hotfix integration, tagging, and source deletion." "Java 21; Reactor Mono"
+        hotfixFinishStateJournalPorts = component "Hotfix Finish State and Journal Ports" "Provides hotfix identity, lifecycle, selector, authorization, replay, and journal boundaries." "Java interfaces; Reactor Mono"
+        sqliteHotfixFinishStore = component "SQLite Hotfix Finish Store" "Stores hotfix lifecycle, selector, gates, permission, intent, completion, and evidence." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        optionalSigningTrustCapability = component "Optional Signing and Trust Capability Boundary" "Defines optional signing and trust verification ports without selecting a backend." "Typed signing and trust ports" "Component,Planned"
+        migrationCoordinator = component "Fenced Profile Migration Coordinator" "Coordinates a fenced profile migration across SQLite, hosted Git, and Governance Git." "Java 21; Reactor Mono" "Component,Planned"
+        migrationFenceRecoveryState = component "Migration Fence and Recovery State Boundary" "Owns durable migration intent, mutation fence, recovery evidence, and quarantine state." "Java interfaces; Reactor Mono" "Component,Planned"
+        migrationBindingRevisionPort = component "Migration Binding Revision Port" "Appends the exact authorized target binding revision by logical compare-and-set." "Java interface; Reactor Mono" "Component,Planned"
+        migrationRecoveryReconciler = component "Startup and Scheduled Migration Reconciler" "Reconciles open migrations without restoring an obsolete authoritative policy family." "Java 21 scheduled service; bounded adapters" "Component,Planned"
+        initializeGovernedRepositoryUseCase = component "Initialize Governed Repository Use Case" "Pins policy authority, checks storage capability, initializes refs, and activates after verification." "Java 21; Reactor Mono"
+        bootstrapProvenancePort = component "Bootstrap Provenance and Activation Port" "Provides idempotency lookup, pending guard, provenance, activation, and failure evidence." "Java interface; Reactor Mono"
+        sqliteBootstrapProvenanceStore = component "SQLite Bootstrap Provenance Store" "Stores bootstrap evidence and activates a verified pending repository atomically." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        workflowProfileRepositoryPort = component "Immutable Profile Version Ports" "Publishes and resolves immutable profile source, version, hash, and compiled fields." "Java interfaces; Reactor Mono"
+        workflowBindingRepositoryPort = component "Initial Binding Revision Ports" "Creates binding revision one and resolves the current immutable repository binding." "Java interfaces; Reactor Mono"
+        localGitGovernanceStoreAdapter = component "Local Bare Governance Git Store" "Stores authoritative profile and binding history in a private bare Git repository." "JGit 7.3.0.202506031305-r; filesystem; bounded Reactor scheduler"
+        policyProjections = component "Local Filesystem Governance Projection Store" "Rebuilds disposable filesystem projections from private Governance Git authority." "Local filesystem; bounded Reactor scheduler"
       }
 
-      sshTransport = container "SSH Transport" "Embedded restricted SSH endpoint. Accepts public-key authentication for the fixed username 'git', permits only upload-pack and receive-pack exec requests, and delegates identity, canonical path resolution, authorization, and Git execution. Embedded SSH library and port topology remain to be selected." "Java 21 embedded SSH endpoint; library TBD" "Bounded Context"
+      sshTransport = container "SSH Transport" "Restricts SSH to public-key Git upload-pack and receive-pack requests without a shell." "Java 21 embedded SSH endpoint" "Bounded Context"
 
-      codeReview = container "Code Review" "Owns pull request identity and lifecycle, discussion/review state, observed source and target tips, mergeability, policy orchestration, and merge audit. Separates task-specific command handling from use-case query handling through behavior-focused persistence ports. Git remains authoritative for branches and commits." "Java 21 bounded context; Spring Boot 4 integration" "Bounded Context"
+      codeReview = container "Code Review" "Owns pull requests, review state, mergeability, policy orchestration, and merge audit." "Java 21 bounded context; Spring Boot 4 integration" "Bounded Context"
 
-      browserFrontend = container "Browser Frontend" "Provides an original GitHub-familiar application shell and repository Policy route. It makes no default profile selection, preserves immutable profile identity view contracts, invalidates previews when relevant revisions change, renders explicit loading/unavailable/empty states, and depends on injectable browser ports." "React 19.2.7; TypeScript 6.0.2; Vite 8.1.4; independently built static assets" {
-        frontendShell = component "Application Shell and Routes" "Original GitHub-familiar navigation and route boundaries preserve group and repository context and expose the Policy route while data access remains behind browser ports." "React 19.2.7; React Router 7.18.1; TypeScript 6.0.2"
-        repositoryPolicyUi = component "Repository Policy UI" "Renders the profile catalog, exact identity summary, preview panel, and honest loading, unavailable, and empty states." "React 19.2.7; accessible TypeScript components"
-        repositoryPolicyState = component "Repository Policy State and Contracts" "Immutable view contracts preserve exact family/version/semantic-hash identity, selection starts unselected, exact catalog matching is required, local preview requests bind nothing, and revision changes mark preview state stale." "TypeScript 6.0.2 immutable contracts and pure functions"
-        repositoryPolicyPorts = component "Repository Policy Browser Ports" "Injectable catalog, preview, command, and history boundaries isolate browser adapters from UI state and components." "TypeScript interfaces"
+      browserFrontend = container "Browser Frontend" "Provides the browser shell and repository Policy experience through injectable ports." "React 19.2.7; TypeScript 6.0.2; Vite 8.1.4; independently built static assets" {
+        frontendShell = component "Application Shell and Routes" "Preserves group and repository context across original application routes." "React 19.2.7; React Router 7.18.1; TypeScript 6.0.2"
+        repositoryPolicyUi = component "Repository Policy UI" "Renders profile identity, policy previews, and explicit loading, empty, and error states." "React 19.2.7; accessible TypeScript components"
+        repositoryPolicyState = component "Repository Policy State and Contracts" "Defines immutable policy identity, selection, preview, and staleness contracts." "TypeScript 6.0.2 immutable contracts and pure functions"
+        repositoryPolicyPorts = component "Repository Policy Browser Ports" "Defines injectable catalog, preview, command, and history boundaries for browser adapters." "TypeScript interfaces"
       }
 
-      webExperience = container "Web Experience BFF" "Reactive web/API orchestration for repositories, trees, commits, diffs, nested groups, SSH-key management, pull requests, and governance. It delegates authorization to Identity and Access. It exposes authenticated backend APIs through browser adapters and remains independent of static frontend packaging." "Spring Boot 4 reactive web orchestration; Java 21" "Bounded Context"
+      webExperience = container "Web Experience BFF" "Orchestrates authenticated reactive APIs for repository, collaboration, and governance workflows." "Spring Boot 4 reactive web orchestration; Java 21" "Bounded Context"
 
-      metadataStore = container "SQLite Metadata Database" "Stores catalog rows, identities, permissions, pull requests, audit records, immutable lifetime governance family, pending/writable state, durable bootstrap provenance/idempotency, current profile-customization author authorization, and mutable non-enforcing customization drafts with lineage, edited YAML, publication intent, and DRAFT/PUBLISHED state. Governed creation starts pending. Only a transaction that stores VERIFIED_WRITABLE provenance may activate GOVERNANCE_WRITABLE; FAILED_CLOSED evidence leaves pending state unchanged. Immutable published profiles and current bindings remain in private Governance Git. The stores cannot share one atomic transaction." "SQLite via synchronous Xerial JDBC; WAL-backed durable volume" "Database"
+      metadataStore = container "SQLite Metadata Database" "Stores catalog, access, collaboration, governance audit, lifecycle, journal, and recovery metadata." "SQLite via synchronous Xerial JDBC; WAL-backed durable volume" "Database"
 
-      governanceGitStore = container "Private Governance Git Store" "An application-owned local bare Git repository authoritative for immutable profile sources, versions, semantic hashes, source-introducing revisions, canonical compiled fields, compatibility metadata, and current repository binding revisions. JGit commits preserve history and ref updates use expected-old-object compare-and-set. Mutable customization drafts cannot enforce and do not replace this authority. Complete profile and binding records are enumerated after restart, compiled policies are reconstructed and verified, and disposable projections are replaced deterministically. It is internal infrastructure, not hosted repository storage, and has no tenant-facing clone or service route." "Private local bare Git repository; JGit 7.3.0.202506031305-r; filesystem" "Database"
+      governanceGitStore = container "Private Governance Git Store" "Authoritative private Git store for immutable profiles, semantic hashes, and binding revisions." "Private local bare Git repository; JGit 7.3.0.202506031305-r; filesystem" "Database"
 
-      bareRepositoryStore = container "Hosted Bare-Repository Storage" "Stores repository-format-v1 reftable-backed hosted bare repositories, Git objects, and refs on a durable filesystem volume. Repository directories derive from stable repository identity; storage access is mediated by the Git Repository Service." "Local filesystem; JGit reftable-backed bare repository" "Database"
+      bareRepositoryStore = container "Hosted Bare-Repository Storage" "Durable reftable-backed storage for hosted repositories, Git objects, and refs." "Local filesystem; JGit reftable-backed bare repository" "Database"
     }
 
     collaborator -> magrathea.browserFrontend.frontendShell "Navigates the application shell and repository Policy experience" "Browser interaction"
@@ -74,85 +109,163 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     collaborator -> gitClient "Runs clone, fetch, and push commands"
     gitClient -> magrathea.sshTransport "Clones, fetches, and pushes using the fixed SSH username 'git'" "Git smart protocol over SSH"
     administrator -> magrathea.browserFrontend.frontendShell "Navigates the administration experience" "Browser interaction"
-    administrator -> magrathea.webExperience "Administers identities, SSH keys, memberships, groups, and repositories through backend APIs" "HTTPS"
+    administrator -> magrathea.webExperience "Administers identities, SSH keys, memberships, groups, and repositories" "HTTPS"
 
     magrathea.browserFrontend.frontendShell -> magrathea.browserFrontend.repositoryPolicyUi "Routes repository Policy navigation while retaining repository context"
     magrathea.browserFrontend.repositoryPolicyUi -> magrathea.browserFrontend.repositoryPolicyState "Uses immutable identity, selection, preview, and honest view-state contracts"
-    magrathea.browserFrontend.frontendShell -> magrathea.browserFrontend.repositoryPolicyPorts "Injects the optional catalog boundary into the Policy route; absence is rendered honestly"
-    magrathea.browserFrontend.repositoryPolicyPorts -> magrathea.webExperience "Calls authenticated backend APIs through a browser adapter" "Protocol not selected"
+    magrathea.browserFrontend.frontendShell -> magrathea.browserFrontend.repositoryPolicyPorts "Injects the catalog boundary; absence remains explicit"
+    magrathea.browserFrontend.repositoryPolicyPorts -> magrathea.webExperience "Calls authenticated backend APIs through a browser adapter" "Browser adapter"
 
-    magrathea.webExperience -> magrathea.identityAccess "Authenticates web sessions and requests authorization decisions" "In-process application port initially"
-    magrathea.webExperience -> magrathea.namespaceCatalog "Uses group hierarchy, canonical repository routes, and catalog lifecycle use cases" "In-process application port initially"
-    magrathea.webExperience -> magrathea.gitRepository "Queries refs, commits, trees, blobs, and diffs through bounded blocking adapters" "In-process application port initially"
-    magrathea.webExperience -> magrathea.repositoryGovernance "Uses the repository Policy panel to list exact profiles, preview and explain policies, submit authorized governance commands, and inspect conformance and history" "In-process application port initially"
-    magrathea.webExperience -> magrathea.codeReview "Uses pull request, discussion, review, and merge use cases" "In-process application port initially"
+    magrathea.webExperience -> magrathea.identityAccess "Authenticates web sessions and requests authorization decisions" "In-process application port"
+    magrathea.webExperience -> magrathea.namespaceCatalog "Uses hierarchy, canonical repository routes, and catalog lifecycle use cases" "In-process application port"
+    magrathea.webExperience -> magrathea.gitRepository "Queries refs, commits, trees, blobs, and diffs through bounded blocking adapters" "In-process application port"
+    magrathea.webExperience -> magrathea.repositoryGovernance "Lists profiles, previews policy, submits commands, and inspects history" "In-process application port"
+    magrathea.webExperience -> magrathea.codeReview "Uses pull request, discussion, review, and merge use cases" "In-process application port"
 
-    magrathea.sshTransport -> magrathea.identityAccess "Maps an accepted public key to a principal and requests current repository/ref authorization" "In-process application port initially"
-    magrathea.sshTransport -> magrathea.namespaceCatalog "Resolves a validated canonical namespace/repository path to stable repository identity" "In-process application port initially"
-    magrathea.sshTransport -> magrathea.gitRepository "Dispatches authorized upload-pack or receive-pack sessions without invoking a shell" "Git service application port and byte streams"
-    magrathea.gitRepository -> magrathea.identityAccess "Reauthorizes current permission for each proposed ref mutation at execution time, and reports the outcome for audit" "In-process application port initially"
+    magrathea.sshTransport -> magrathea.identityAccess "Maps the accepted key to a principal and requests current authorization" "In-process application port"
+    magrathea.sshTransport -> magrathea.namespaceCatalog "Resolves a canonical path to stable repository identity" "In-process application port"
+    magrathea.sshTransport -> magrathea.gitRepository "Dispatches authorized upload-pack or receive-pack without a shell" "Git service application port and byte streams"
+    magrathea.gitRepository -> magrathea.identityAccess "Reauthorizes each proposed ref mutation and reports its outcome" "In-process application port"
 
-    magrathea.namespaceCatalog -> magrathea.gitRepository "Requests hosted bare-repository provisioning and general Git operations through application ports; governed bootstrap uses the narrower Repository Governance path" "In-process application ports"
-    magrathea.namespaceCatalog -> magrathea.repositoryGovernance "During governed creation resolves the exact installed profile and creates binding revision one; later family-neutral bootstrap verifies declared hosted initialization before activating SQLite writability" "In-process application ports"
-    magrathea.gitRepository -> magrathea.repositoryGovernance "Requests deterministic policy decisions for complete Magrathea-mediated ref command sets using an exact binding revision/hash and current ref/object facts" "In-process application port initially"
-    magrathea.codeReview -> magrathea.identityAccess "Reauthorizes pull request and target-ref mutations at execution time" "In-process application port initially"
-    magrathea.codeReview -> magrathea.namespaceCatalog "Resolves stable source and target repository identities and lifecycle state" "In-process application port initially"
-    magrathea.codeReview -> magrathea.gitRepository "Reads tips and diffs and requests a conditional merge/ref update using expected object IDs" "In-process application port initially"
-    magrathea.codeReview -> magrathea.repositoryGovernance "Requests an execution-time decision for an exact pull-request or lifecycle mutation using current approval, check, actor, binding, and ref facts" "In-process application port initially"
-    magrathea.repositoryGovernance -> magrathea.identityAccess "Requests identity/access decisions and platform capability facts for governance commands; dedicated SQLite state supplies current profile-customization author grants, and policy YAML cannot invent principals or bypass authorization" "In-process application port initially"
+    magrathea.namespaceCatalog -> magrathea.gitRepository "Requests repository provisioning and general Git operations" "In-process application ports"
+    magrathea.namespaceCatalog -> magrathea.repositoryGovernance "Creates binding revision one and verifies bootstrap before activation" "In-process application ports"
+    magrathea.gitRepository -> magrathea.repositoryGovernance "Requests policy decisions for exact commands and current Git facts" "In-process application port"
+    magrathea.codeReview -> magrathea.identityAccess "Reauthorizes pull request and target-ref mutations at execution" "In-process application port"
+    magrathea.codeReview -> magrathea.namespaceCatalog "Resolves stable source and target repository identities and lifecycle state" "In-process application port"
+    magrathea.codeReview -> magrathea.gitRepository "Reads tips and diffs and requests expected-ID ref updates" "In-process application port"
+    magrathea.codeReview -> magrathea.repositoryGovernance "Requests mutation decisions from current review, actor, binding, and ref facts" "In-process application port"
+    magrathea.repositoryGovernance -> magrathea.identityAccess "Requests identity, authorization, and platform capability decisions" "In-process application port"
 
-    magrathea.identityAccess -> magrathea.metadataStore "Uses replaceable command-repository and authorization-query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries" "Synchronous Xerial JDBC on a dedicated bounded database scheduler"
-    magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.identityAccess "Requests repository-creation authorization through a dedicated port" "Reactor Mono; adapter not selected"
-    magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.namespaceCatalog.governanceAuthorityPorts "Resolves the exact installed family/version/hash and requests authoritative binding revision one" "Reactor Mono"
-    magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.namespaceCatalog.namespaceCatalogService "Delegates stable identity and canonical-path creation with immutable lifetime family and pending write state" "Reactor Mono"
+    magrathea.identityAccess -> magrathea.metadataStore "Uses behavior-focused command and authorization query adapters" "SQLite/JDBC on bounded scheduler"
+    magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.identityAccess "Requests repository-creation authorization" "Reactive application port"
+    magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.namespaceCatalog.governanceAuthorityPorts "Resolves the installed profile and creates binding revision one" "Reactor Mono"
+    magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.namespaceCatalog.namespaceCatalogService "Creates stable identity, canonical path, lifetime family, and pending state" "Reactor Mono"
     magrathea.namespaceCatalog.repositoryGovernanceQuery -> magrathea.namespaceCatalog.namespaceCatalogQueryPort "Finds governed catalog metadata by canonical path" "Reactor Mono"
-    magrathea.namespaceCatalog.repositoryGovernanceQuery -> magrathea.namespaceCatalog.governanceAuthorityPorts "Resolves authoritative binding version, semantic hash, and revision" "Reactor Mono"
-    magrathea.namespaceCatalog.namespaceCatalogService -> magrathea.namespaceCatalog.namespaceCatalogCommandPort "Creates hierarchy, repository, and governed pending rows through the command port" "Reactor Mono"
+    magrathea.namespaceCatalog.repositoryGovernanceQuery -> magrathea.namespaceCatalog.governanceAuthorityPorts "Resolves authoritative binding version, hash, and revision" "Reactor Mono"
+    magrathea.namespaceCatalog.namespaceCatalogService -> magrathea.namespaceCatalog.namespaceCatalogCommandPort "Creates hierarchy, repository, and governed-pending rows" "Reactor Mono"
     magrathea.namespaceCatalog.namespaceCatalogService -> magrathea.namespaceCatalog.namespaceCatalogQueryPort "Lists repositories and resolves governed metadata through the query port" "Reactor Flux/Mono"
     magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.namespaceCatalog.namespaceCatalogCommandPort "Implements group, repository, and transactional governed pending writes"
     magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.namespaceCatalog.namespaceCatalogQueryPort "Implements group repository and governed canonical-path reads"
-    magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.metadataStore "Stores the catalog row plus immutable lifetime family and GOVERNANCE_BOOTSTRAP_PENDING in one local SQLite transaction; queries expose pending metadata" "Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler"
-    magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.namespaceCatalog.governanceAuthorityPorts "Implements REQ-GOV-001 installed-profile resolution and exact binding revision-one create/resolve boundaries" "Reactor Mono; JGit/filesystem on dedicated governance-git Scheduler"
-    magrathea.codeReview -> magrathea.metadataStore "Uses replaceable pull-request command and purpose-specific query adapters behind behavior-focused ports; shared-store updates are immediately visible to queries" "Synchronous Xerial JDBC on a dedicated bounded database scheduler"
+    magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.metadataStore "Stores catalog, lifetime family, and pending state in one transaction" "SQLite/JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.namespaceCatalog.governanceAuthorityPorts "Implements installed-profile and binding-revision authority" "Reactive port; JGit on bounded scheduler"
+    magrathea.codeReview -> magrathea.metadataStore "Uses behavior-focused pull-request command and query adapters" "SQLite/JDBC on bounded scheduler"
     magrathea.repositoryGovernance.initialProfileCatalog -> magrathea.repositoryGovernance.bundledPolicyProfileLoader "Loads the immutable initially unselected catalog in its fixed descriptor order" "Reactor Flux/Mono"
-    magrathea.repositoryGovernance.bundledPolicyProfileLoader -> magrathea.repositoryGovernance.strictPolicyYamlValidator "Passes every bundled YAML artifact through the existing public strict validation and normalization path" "Reactor Mono; classpath read on dedicated governance-bundled-policy Scheduler, blocking parse on dedicated governance-yaml Scheduler"
-    magrathea.repositoryGovernance.publicPolicyAuthoringService -> magrathea.repositoryGovernance.strictPolicyYamlValidator "Validates untrusted policy YAML before any publication or binding side effect" "Reactor Mono; blocking parse on dedicated governance-yaml Scheduler"
+    magrathea.repositoryGovernance.bundledPolicyProfileLoader -> magrathea.repositoryGovernance.strictPolicyYamlValidator "Validates and normalizes each bundled YAML profile" "Reactive port; classpath and parsing on bounded schedulers"
+    magrathea.repositoryGovernance.publicPolicyAuthoringService -> magrathea.repositoryGovernance.strictPolicyYamlValidator "Validates untrusted policy YAML before any publication or binding side effect" "Reactive port; parsing on bounded scheduler"
     magrathea.repositoryGovernance.publicPolicyAuthoringService -> magrathea.repositoryGovernance.profileVersionPublicationPort "Invokes only after validation passes; zero calls on the validated rejection path" "Reactor Mono"
-    magrathea.repositoryGovernance.publicPolicyAuthoringService -> magrathea.repositoryGovernance.activeProfileBindingPort "Invokes only after validation and publication pass; zero calls on the validated rejection path" "Reactor Mono"
-    magrathea.repositoryGovernance.publishProfileVersionUseCase -> magrathea.repositoryGovernance.strictPolicyYamlValidator "Strictly validates exact identity and obtains one domain-compiled canonical snapshot" "Reactor Mono; blocking parse on dedicated governance-yaml Scheduler"
-    magrathea.repositoryGovernance.profileCustomizationUseCases -> magrathea.repositoryGovernance.sqliteProfileCustomizationStore "Reauthorizes against current author grants and durably starts, resolves, prepares, and completes non-enforcing drafts" "Reactor Mono; blocking JDBC on dedicated governance-customization-sqlite Scheduler"
-    magrathea.repositoryGovernance.profileCustomizationUseCases -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Resolves the exact current binding as immutable lineage input; never creates or changes a binding" "Reactor Mono"
-    magrathea.repositoryGovernance.profileCustomizationUseCases -> magrathea.repositoryGovernance.localGitGovernanceStoreAdapter "Resolves the exact immutable published source, semantic hash, and source-introducing revision" "Reactor Mono; JGit/filesystem on dedicated governance-git Scheduler"
-    magrathea.repositoryGovernance.profileCustomizationUseCases -> magrathea.repositoryGovernance.publishProfileVersionUseCase "Delegates prepared edited YAML with an explicit unused identity/version through strict CompiledPolicy publication, then marks only the draft PUBLISHED" "Reactor Mono"
-    magrathea.repositoryGovernance.sqliteProfileCustomizationStore -> magrathea.metadataStore "Stores current customization authorization and mutable non-enforcing draft lineage, edited YAML, publication intent/hash, and DRAFT/PUBLISHED state" "Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler"
-    magrathea.repositoryGovernance.strictPolicyYamlValidator -> magrathea.repositoryGovernance.policyCompilerEvaluator "Compiles exact branch scalar shorthand and branch/path mappings through the same bounded domain engine" "In-process Java call"
-    magrathea.repositoryGovernance.policyCompilerEvaluator -> magrathea.repositoryGovernance.semanticPolicyHash "Hashes canonical exact rules with fixed schema and compiler identities" "In-process Java call"
-    magrathea.repositoryGovernance.publishProfileVersionUseCase -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Publishes one explicit immutable family/version/source/hash with canonical compiled rules and optional bootstrap declaration after validation" "Reactor Mono"
-    magrathea.repositoryGovernance.initializeGovernedRepositoryUseCase -> magrathea.identityAccess "Requests bootstrap authorization through a dedicated port" "Synchronous authorization port"
-    magrathea.repositoryGovernance.initializeGovernedRepositoryUseCase -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Resolves and pins the exact repository binding revision, family, version, and semantic hash" "Reactor Mono"
-    magrathea.repositoryGovernance.initializeGovernedRepositoryUseCase -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Resolves the exact immutable profile and reconstructs its complete compiled snapshot" "Reactor Mono"
-    magrathea.repositoryGovernance.initializeGovernedRepositoryUseCase -> magrathea.repositoryGovernance.policyCompilerEvaluator "Requires ordinary-rule allowance and verifies the complete expected-unborn-to-seed bootstrap snapshot" "In-process Java call"
-    magrathea.repositoryGovernance.initializeGovernedRepositoryUseCase -> magrathea.gitRepository.hostedRepositoryBootstrapPort "Preflights concrete atomic-ref transaction capability, then requests typed initialization with exact refs, required atomicity, and exact seed commit only when supported" "Reactor Mono"
-    magrathea.gitRepository.localBareHostedRepositoryBootstrapAdapter -> magrathea.gitRepository.hostedRepositoryBootstrapPort "Implements capability reporting, capability recheck, exact expected-zero atomic initialization, and complete ref snapshot evidence"
-    magrathea.gitRepository.localBareHostedRepositoryBootstrapAdapter -> magrathea.bareRepositoryStore "Creates the reftable-backed repository and real seed commit, atomically creates declared refs, and reads the complete refs snapshot" "JGit/filesystem on dedicated hosted-repository-git Scheduler"
-    magrathea.repositoryGovernance.initializeGovernedRepositoryUseCase -> magrathea.repositoryGovernance.bootstrapProvenancePort "Looks up durable idempotency, records failed-closed evidence, or records verified provenance and activates" "Reactor Mono"
-    magrathea.repositoryGovernance.sqliteBootstrapProvenanceStore -> magrathea.repositoryGovernance.bootstrapProvenancePort "Implements durable idempotency, provenance, failure recording, and transactional activation"
-    magrathea.repositoryGovernance.sqliteBootstrapProvenanceStore -> magrathea.metadataStore "Stores bootstrap evidence and changes pending to writable only in the verified-success transaction" "Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler"
-    magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Implements immutable profile publish and resolve ports without exposing Git mechanics"
-    magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Implements initial binding create and current binding resolve ports with immutable revisions"
-    magrathea.repositoryGovernance.rebuildGovernanceProjectionsUseCase -> magrathea.repositoryGovernance.governanceProjectionRebuildPorts "Loads the complete authority and replaces projections only after all records verify" "Reactor Mono"
-    magrathea.repositoryGovernance.rebuildGovernanceProjectionsUseCase -> magrathea.repositoryGovernance.policyCompilerEvaluator "Reconstructs rules and optional bootstrap operation/exact refs/atomicity, then recomputes the complete semantic hash" "In-process Java call"
-    magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.repositoryGovernance.governanceProjectionRebuildPorts "Implements complete authoritative profile and binding enumeration after restart"
-    magrathea.repositoryGovernance.policyProjections -> magrathea.repositoryGovernance.governanceProjectionRebuildPorts "Implements atomic deterministic filesystem replacement and projected profile/binding reads"
-    magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.governanceGitStore "Reads and writes authoritative source, manifest, hash, and binding revision records using expected-old-object CAS" "JGit/filesystem access on dedicated governance-git Scheduler"
+    magrathea.repositoryGovernance.publicPolicyAuthoringService -> magrathea.repositoryGovernance.activeProfileBindingPort "Binds only after validation and publication succeed" "Reactor Mono"
+    magrathea.repositoryGovernance.publishProfileVersionUseCase -> magrathea.repositoryGovernance.strictPolicyYamlValidator "Validates supported schema declarations before persistence" "Reactive port; parsing on bounded scheduler"
+    magrathea.repositoryGovernance.profileCustomizationUseCases -> magrathea.repositoryGovernance.sqliteProfileCustomizationStore "Reauthorizes and manages non-enforcing profile drafts" "Reactive port; JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.profileCustomizationUseCases -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Resolves immutable binding lineage without changing it" "Reactor Mono"
+    magrathea.repositoryGovernance.profileCustomizationUseCases -> magrathea.repositoryGovernance.localGitGovernanceStoreAdapter "Resolves published source, semantic hash, and source revision" "Reactive port; JGit on bounded scheduler"
+    magrathea.repositoryGovernance.profileCustomizationUseCases -> magrathea.repositoryGovernance.publishProfileVersionUseCase "Publishes prepared draft YAML as a new immutable profile version" "Reactor Mono"
+    magrathea.repositoryGovernance.sqliteProfileCustomizationStore -> magrathea.metadataStore "Stores author grants, draft lineage, edited YAML, intent, and status" "SQLite/JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.strictPolicyYamlValidator -> magrathea.repositoryGovernance.nextSchemaCapabilityCompleteness "Passes normalized schema-v2 presence and decision facts" "In-process Java call"
+    magrathea.repositoryGovernance.strictPolicyYamlValidator -> magrathea.repositoryGovernance.policyCompilerEvaluator "Compiles supported declarations through the family-neutral engine" "In-process Java call"
+    magrathea.repositoryGovernance.policyCompilerEvaluator -> magrathea.repositoryGovernance.semanticPolicyHash "Hashes the complete canonical semantic snapshot" "In-process Java call"
+    magrathea.repositoryGovernance.publishProfileVersionUseCase -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Publishes validated immutable source, hash, and compiled fields" "Reactor Mono"
+    magrathea.repositoryGovernance.boundedPolicyPublicationService -> magrathea.repositoryGovernance.boundedPolicyCompilationInspector "Inspects untrusted policy input before strict validation" "Reactor Mono; bounded scheduler"
+    magrathea.repositoryGovernance.boundedPolicyCompilationInspector -> magrathea.repositoryGovernance.governanceLimitSet "Uses the named semantic bounds, canonical order, and parse/compile deadline" "In-process Java call"
+    magrathea.repositoryGovernance.boundedPolicyPublicationService -> magrathea.repositoryGovernance.governanceResourceBoundary "Submits only bounded observations or typed operational unavailability" "Reactor Mono"
+    magrathea.repositoryGovernance.governanceResourceBoundary -> magrathea.repositoryGovernance.governanceLimitSet "Selects the canonical first excess and maps the context-specific resource result" "In-process Java call"
+    magrathea.repositoryGovernance.boundedPolicyPublicationService -> magrathea.repositoryGovernance.strictPolicyYamlValidator "Delegates only after bounded inspection is and resource-allowed" "Reactor Mono"
+    magrathea.repositoryGovernance.boundedPolicyPublicationService -> magrathea.repositoryGovernance.profileVersionPublicationPort "Publishes only after bounded inspection and strict validation" "Reactor Mono"
+    magrathea.repositoryGovernance.boundedRepositoryMutationService -> magrathea.repositoryGovernance.boundedRepositoryFactCounterAdapter "Acquires complete repository facts before evaluation and mutation" "Reactor Mono; bounded scheduler"
+    magrathea.repositoryGovernance.boundedRepositoryFactCounterAdapter -> magrathea.repositoryGovernance.governanceLimitSet "Stops each canonical fact source at limit plus one" "In-process Java call"
+    magrathea.repositoryGovernance.boundedRepositoryMutationService -> magrathea.repositoryGovernance.governanceResourceBoundary "Submits complete facts or typed operational unavailability" "Reactor Mono"
+    magrathea.repositoryGovernance.boundedRepositoryMutationService -> magrathea.repositoryGovernance.policyCompilerEvaluator "Requests policy decisions only for complete resource-allowed facts" "In-process Java call"
+    magrathea.repositoryGovernance.boundedRepositoryMutationService -> magrathea.identityAccess "Reauthorizes the mutation at execution after policy allowance" "Typed application port"
+    magrathea.repositoryGovernance.boundedRepositoryMutationService -> magrathea.gitRepository "Delegates only after reauthorization and a second complete preflight" "Typed mutation port"
+    magrathea.repositoryGovernance.governanceResourceBoundary -> magrathea.repositoryGovernance.sqliteGovernanceResourceAuditStore "Appends a bounded sanitized record for each non-allowed resource result" "Reactor Mono"
+    magrathea.repositoryGovernance.sqliteGovernanceResourceAuditStore -> magrathea.metadataStore "Persists and reloads bounded sanitized resource audit records" "SQLite/JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.publishProfileVersionUseCase -> magrathea.repositoryGovernance.optionalSigningTrustCapability "Rejects required signing when capability or material is unavailable" "Typed capability port"
+    magrathea.repositoryGovernance.startLifecycleUseCase -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Revalidates the exact binding before intent and hosted Git" "Reactor Mono"
+    magrathea.repositoryGovernance.startLifecycleUseCase -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Revalidates the compiled profile before intent and hosted Git" "Reactor Mono"
+    magrathea.repositoryGovernance.startLifecycleUseCase -> magrathea.repositoryGovernance.policyCompilerEvaluator "Requires the same family-neutral one-ref start plan" "In-process Java call"
+    magrathea.repositoryGovernance.startLifecycleUseCase -> magrathea.repositoryGovernance.lifecycleStartStateJournalPorts "Reauthorizes, resolves replay, journals intent, and records ACTIVE completion" "Reactor Mono"
+    magrathea.repositoryGovernance.startLifecycleUseCase -> magrathea.repositoryGovernance.sqliteLifecycleStartStore "Checks authorization, lifecycle absence, fingerprint, replay, and intent" "Reactive port; JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.sqliteLifecycleStartStore -> magrathea.repositoryGovernance.lifecycleStartStateJournalPorts "Implements authorization, ACTIVE snapshots, replay, intent, and completion"
+    magrathea.repositoryGovernance.sqliteLifecycleStartStore -> magrathea.metadataStore "Stores start permission, intent, evidence, completion, and ACTIVE snapshot" "SQLite/JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.startLifecycleUseCase -> magrathea.gitRepository.lifecycleStartGitPorts "Inspects inventories and requests one expected-zero destination creation" "Reactor Mono"
+    magrathea.repositoryGovernance.startLifecycleUseCase -> magrathea.gitRepository.localBareLifecycleStartAdapter "Creates one destination and verifies unchanged objects and other refs" "Reactive port; JGit on bounded scheduler"
+    magrathea.gitRepository.localBareLifecycleStartAdapter -> magrathea.gitRepository.lifecycleStartGitPorts "Implements lifecycle-start inspection and expected-zero execution"
+    magrathea.gitRepository.localBareLifecycleStartAdapter -> magrathea.bareRepositoryStore "Creates only the absent destination at the existing origin" "JGit/filesystem on bounded scheduler"
+    magrathea.repositoryGovernance.abandonLifecycleUseCase -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Revalidates the exact binding before intent and hosted Git" "Reactor Mono"
+    magrathea.repositoryGovernance.abandonLifecycleUseCase -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Revalidates the compiled schema-v2 profile before intent and hosted Git" "Reactor Mono"
+    magrathea.repositoryGovernance.abandonLifecycleUseCase -> magrathea.repositoryGovernance.policyCompilerEvaluator "Requires the same fixed-DELETE plan and ABANDONED transition" "In-process Java call"
+    magrathea.repositoryGovernance.abandonLifecycleUseCase -> magrathea.repositoryGovernance.lifecycleAbandonStateJournalPorts "Reauthorizes, resolves replay, and journals transition and completion" "Reactor Mono"
+    magrathea.repositoryGovernance.abandonLifecycleUseCase -> magrathea.repositoryGovernance.sqliteLifecycleAbandonStore "Checks authorization, snapshot, profile, source, fingerprint, replay, and intent" "Reactive port; JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.sqliteLifecycleAbandonStore -> magrathea.repositoryGovernance.lifecycleAbandonStateJournalPorts "Implements authorization, snapshots, replay, transition, audit, and completion"
+    magrathea.repositoryGovernance.sqliteLifecycleAbandonStore -> magrathea.metadataStore "Stores abandonment permission, intent, evidence, transition, and audit" "SQLite/JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.abandonLifecycleUseCase -> magrathea.gitRepository.lifecycleAbandonGitPorts "Inspects inventories and requests one expected-ID source deletion" "Reactor Mono"
+    magrathea.repositoryGovernance.abandonLifecycleUseCase -> magrathea.gitRepository.localBareLifecycleAbandonAdapter "Deletes one source and verifies other refs, objects, and deleted tip" "Reactive port; JGit on bounded scheduler"
+    magrathea.gitRepository.localBareLifecycleAbandonAdapter -> magrathea.gitRepository.lifecycleAbandonGitPorts "Implements source inspection and validated expected-ID deletion"
+    magrathea.gitRepository.localBareLifecycleAbandonAdapter -> magrathea.bareRepositoryStore "Deletes only the expected source and preserves other refs and objects" "JGit/filesystem on bounded scheduler"
+    magrathea.repositoryGovernance.finishReleaseUseCase -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Revalidates the exact binding around intent and after hosted Git" "Reactor Mono"
+    magrathea.repositoryGovernance.finishReleaseUseCase -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Revalidates the compiled profile around intent and after hosted Git" "Reactor Mono"
+    magrathea.repositoryGovernance.finishReleaseUseCase -> magrathea.repositoryGovernance.policyCompilerEvaluator "Requires the exact generic release-completion plan and explanation" "In-process Java call"
+    magrathea.repositoryGovernance.finishReleaseUseCase -> magrathea.repositoryGovernance.releaseFinishStateJournalPorts "Loads release state, gates, permission, replay, intent, and completion" "Reactor Mono"
+    magrathea.repositoryGovernance.finishReleaseUseCase -> magrathea.repositoryGovernance.sqliteReleaseFinishStore "Checks current state around intent and records FINISHED and COMPLETED" "Reactive port; JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.sqliteReleaseFinishStore -> magrathea.repositoryGovernance.releaseFinishStateJournalPorts "Implements release state, authorization, replay, intent, and completion"
+    magrathea.repositoryGovernance.sqliteReleaseFinishStore -> magrathea.metadataStore "Stores release lifecycle, gates, permission, intent, completion, and evidence" "SQLite/JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.finishReleaseUseCase -> magrathea.gitRepository.releaseFinishGitPorts "Inspects hosted facts and executes the reauthorized release plan" "Reactor Mono"
+    magrathea.repositoryGovernance.finishReleaseUseCase -> magrathea.gitRepository.localBareReleaseFinishAdapter "Requests and verifies the validated four-ref release transaction" "Reactive port; JGit on bounded scheduler"
+    magrathea.gitRepository.localBareReleaseFinishAdapter -> magrathea.gitRepository.releaseFinishGitPorts "Implements release-Git inspection and validated compound execution"
+    magrathea.gitRepository.localBareReleaseFinishAdapter -> magrathea.bareRepositoryStore "Creates release merges and tag, then atomically updates four refs" "JGit/filesystem on bounded scheduler"
+    magrathea.repositoryGovernance.finishHotfixUseCase -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Revalidates the exact binding around intent and after hosted Git" "Reactor Mono"
+    magrathea.repositoryGovernance.finishHotfixUseCase -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Revalidates the compiled profile around intent and after hosted Git" "Reactor Mono"
+    magrathea.repositoryGovernance.finishHotfixUseCase -> magrathea.repositoryGovernance.policyCompilerEvaluator "Resolves the selector and requires the exact hotfix-completion plan" "In-process Java call"
+    magrathea.repositoryGovernance.finishHotfixUseCase -> magrathea.repositoryGovernance.hotfixFinishStateJournalPorts "Loads identity, hotfix state, selector, gates, replay, intent, and completion" "Reactor Mono"
+    magrathea.repositoryGovernance.finishHotfixUseCase -> magrathea.repositoryGovernance.sqliteHotfixFinishStore "Checks identity and state around intent and records FINISHED and COMPLETED" "Reactive port; JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.sqliteHotfixFinishStore -> magrathea.repositoryGovernance.hotfixFinishStateJournalPorts "Implements identity, hotfix state, authorization, replay, and journal boundaries"
+    magrathea.repositoryGovernance.sqliteHotfixFinishStore -> magrathea.metadataStore "Stores hotfix lifecycle, selector, gates, permission, intent, and evidence" "SQLite/JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.finishHotfixUseCase -> magrathea.gitRepository.hotfixFinishGitPorts "Inspects hosted facts and executes the selector-resolved hotfix plan" "Reactor Mono"
+    magrathea.repositoryGovernance.finishHotfixUseCase -> magrathea.gitRepository.localBareHotfixFinishAdapter "Requests and verifies the validated four-ref hotfix transaction" "Reactive port; JGit on bounded scheduler"
+    magrathea.gitRepository.localBareHotfixFinishAdapter -> magrathea.gitRepository.hotfixFinishGitPorts "Implements hotfix-Git inspection and validated compound execution"
+    magrathea.gitRepository.localBareHotfixFinishAdapter -> magrathea.bareRepositoryStore "Creates hotfix merges and tag, then atomically updates four refs" "JGit/filesystem on bounded scheduler"
+    magrathea.codeReview -> magrathea.gitRepository.crossRepositoryObjectTransfer "Submits contribution, review, source-tip, and target-tip facts" "Typed application port"
+    magrathea.gitRepository.crossRepositoryObjectTransfer -> magrathea.namespaceCatalog "Resolves distinct hosted identities and rejects external locators" "In-process application port"
+    magrathea.gitRepository.crossRepositoryObjectTransfer -> magrathea.identityAccess "Reauthorizes source-read and target-merge permissions" "In-process application port"
+    magrathea.gitRepository.crossRepositoryObjectTransfer -> magrathea.repositoryGovernance.policyCompilerEvaluator "Requests a bounded merge plan from current review, auth, ref, and object facts" "In-process Java call"
+    magrathea.gitRepository.crossRepositoryObjectTransfer -> magrathea.bareRepositoryStore "Transfers the bounded source closure through target quarantine" "JGit/filesystem on bounded scheduler"
+    magrathea.webExperience -> magrathea.repositoryGovernance.migrationCoordinator "Submits an acknowledged post-R1 profile-family migration command" "Typed application port"
+    magrathea.repositoryGovernance.migrationCoordinator -> magrathea.identityAccess "Reauthorizes the actor and exact migration capability" "In-process application port"
+    magrathea.repositoryGovernance.migrationCoordinator -> magrathea.repositoryGovernance.policyCompilerEvaluator "Validates the migration edge, snapshot, effect plan, and target conformance" "In-process Java call"
+    magrathea.repositoryGovernance.migrationCoordinator -> magrathea.repositoryGovernance.migrationFenceRecoveryState "Persists PREPARED and the fence, then records completion or quarantine" "Reactor Mono"
+    magrathea.repositoryGovernance.migrationCoordinator -> magrathea.gitRepository.fencedMigrationGitPort "Stages bounded objects and applies exact marked ref effects" "Reactor Mono"
+    magrathea.repositoryGovernance.migrationCoordinator -> magrathea.repositoryGovernance.migrationBindingRevisionPort "Appends the target binding by logical compare-and-set" "Reactor Mono"
+    magrathea.repositoryGovernance.migrationRecoveryReconciler -> magrathea.repositoryGovernance.migrationFenceRecoveryState "Scans open intents and records completion, abandonment, or quarantine" "Reactor Mono"
+    magrathea.repositoryGovernance.migrationRecoveryReconciler -> magrathea.gitRepository.fencedMigrationGitPort "Completes or safely inverts pre-binding marked Git state" "Reactor Mono"
+    magrathea.repositoryGovernance.migrationRecoveryReconciler -> magrathea.repositoryGovernance.migrationBindingRevisionPort "Completes only the preauthorized binding append" "Reactor Mono"
+    magrathea.repositoryGovernance.migrationFenceRecoveryState -> magrathea.metadataStore "Stores the fence, intent, plans, recovery evidence, and quarantine state" "JDBC on bounded scheduler"
+    magrathea.gitRepository -> magrathea.repositoryGovernance.migrationFenceRecoveryState "Checks the fence and rejects mediated mutations while it is open" "Typed admission port"
+    magrathea.gitRepository.fencedMigrationGitPort -> magrathea.bareRepositoryStore "Applies or inspects exact protected-marker ref transactions" "JGit/filesystem on bounded scheduler"
+    magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.repositoryGovernance.migrationBindingRevisionPort "Implements migration binding append and resolution with Governance Git CAS" "Reactive port; JGit on bounded scheduler"
+    magrathea.repositoryGovernance.initializeGovernedRepositoryUseCase -> magrathea.identityAccess "Requests bootstrap authorization" "Synchronous authorization port"
+    magrathea.repositoryGovernance.initializeGovernedRepositoryUseCase -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Resolves and pins the exact binding revision, family, version, and hash" "Reactor Mono"
+    magrathea.repositoryGovernance.initializeGovernedRepositoryUseCase -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Resolves the immutable profile and reconstructs its compiled snapshot" "Reactor Mono"
+    magrathea.repositoryGovernance.initializeGovernedRepositoryUseCase -> magrathea.repositoryGovernance.policyCompilerEvaluator "Requires policy allowance and verifies the expected bootstrap snapshot" "In-process Java call"
+    magrathea.repositoryGovernance.initializeGovernedRepositoryUseCase -> magrathea.gitRepository.hostedRepositoryBootstrapPort "Checks atomic-ref capability and requests exact typed initialization" "Reactor Mono"
+    magrathea.gitRepository.localBareHostedRepositoryBootstrapAdapter -> magrathea.gitRepository.hostedRepositoryBootstrapPort "Implements capability checks, atomic initialization, and snapshot evidence"
+    magrathea.gitRepository.localBareHostedRepositoryBootstrapAdapter -> magrathea.bareRepositoryStore "Creates the seed commit and declared refs atomically" "JGit/filesystem on bounded scheduler"
+    magrathea.repositoryGovernance.initializeGovernedRepositoryUseCase -> magrathea.repositoryGovernance.bootstrapProvenancePort "Resolves replay and records failure or verified provenance and activation" "Reactor Mono"
+    magrathea.repositoryGovernance.sqliteBootstrapProvenanceStore -> magrathea.repositoryGovernance.bootstrapProvenancePort "Implements idempotency, provenance, failure evidence, and activation"
+    magrathea.repositoryGovernance.sqliteBootstrapProvenanceStore -> magrathea.metadataStore "Stores bootstrap evidence and atomically changes pending to writable" "SQLite/JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Implements immutable profile publication and resolution"
+    magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Implements initial binding creation and current binding resolution"
+    magrathea.repositoryGovernance.rebuildGovernanceProjectionsUseCase -> magrathea.repositoryGovernance.governanceProjectionRebuildPorts "Loads complete authority and replaces only fully verified projections" "Reactor Mono"
+    magrathea.repositoryGovernance.rebuildGovernanceProjectionsUseCase -> magrathea.repositoryGovernance.policyCompilerEvaluator "Reconstructs persisted declarations and recomputes semantic hashes" "In-process Java call"
+    magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.repositoryGovernance.governanceProjectionRebuildPorts "Implements authoritative profile and binding enumeration after restart"
+    magrathea.repositoryGovernance.policyProjections -> magrathea.repositoryGovernance.governanceProjectionRebuildPorts "Implements atomic projection replacement and projected reads"
+    magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.governanceGitStore "Reads and writes authoritative profile and binding records with CAS" "JGit/filesystem access on dedicated governance-git Scheduler"
     magrathea.repositoryGovernance.policyCompilerEvaluator -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Resolves immutable profiles for Git mutation evaluation"
-    magrathea.repositoryGovernance.policyCompilerEvaluator -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Resolves exact active binding revisions for Git mutation evaluation"
-    magrathea.repositoryGovernance.policyCompilerEvaluator -> magrathea.repositoryGovernance.policyProjections "Consumes verified projected profile and binding views while treating private Governance Git as authority"
-    magrathea.repositoryGovernance -> magrathea.metadataStore "Stores mutable non-enforcing customization authoring/authorization state and records durable intent/outbox and security/policy-decision audit separately from bootstrap provenance and authoritative profile/binding history" "Synchronous JDBC on a dedicated bounded database scheduler"
+    magrathea.repositoryGovernance.policyCompilerEvaluator -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Resolves active binding revisions for Git mutation evaluation"
+    magrathea.repositoryGovernance.policyCompilerEvaluator -> magrathea.repositoryGovernance.policyProjections "Consumes verified projections while Governance Git remains authoritative"
+    magrathea.repositoryGovernance -> magrathea.metadataStore "Stores mutable authorization, journal, audit, and customization state" "JDBC on bounded scheduler"
 
     deploymentEnvironment "Production - Single Node" {
-      deploymentNode "Single Application Host" "One operator-managed node hosts the application process and durable volumes; bounded contexts remain separable despite co-deployment." "Server operating system TBD" {
-        deploymentNode "Magrathea Git Application Process" "One executable Spring Boot process co-deploys the seven backend contexts. Separate dedicated bounded-elastic schedulers isolate hosted JGit, governance JGit, YAML parsing, projections, customization JDBC, catalog JDBC, and provenance JDBC. Co-deployment is an optimization, not a merger of bounded-context ownership." "Java 21 JVM; Spring Boot 4 target; Reactor dedicated bounded-elastic schedulers" {
+      deploymentNode "Single Application Host" "Operator-managed host for the application process and durable data volumes." "Server operating system TBD" {
+        deploymentNode "Magrathea Git Application Process" "Co-deploys seven backend contexts while preserving bounded-context ownership." "Java 21 JVM; Spring Boot 4 target; Reactor dedicated bounded-elastic schedulers" {
           containerInstance magrathea.identityAccess
           containerInstance magrathea.namespaceCatalog
           containerInstance magrathea.gitRepository
@@ -162,15 +275,15 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
           containerInstance magrathea.webExperience
         }
 
-        deploymentNode "Durable Metadata Volume" "Contains the SQLite database for catalog identity, canonical paths, immutable lifetime governance family, pending/writable state, permissions, collaboration metadata, audit, durable bootstrap provenance/idempotency, current customization author grants, and mutable non-enforcing customization drafts. Verified provenance and activation share one SQLite transaction; immutable published profiles and current bindings remain in separate private Governance Git." "Local durable filesystem/volume; SQLite database, WAL, and SHM files" {
+        deploymentNode "Durable Metadata Volume" "Durable SQLite storage for catalog, access, collaboration, governance, and lifecycle state." "Local durable filesystem/volume; SQLite database, WAL, and SHM files" {
           containerInstance magrathea.metadataStore
         }
 
-        deploymentNode "Private Governance Volume" "Contains the application-owned bare Governance Git repository, including canonical compiled policy fields. The volume is private, non-hosted, non-cataloged, and protected by restrictive filesystem ownership and path handling." "Private filesystem/volume; bare Git repository" "Accepted Direction" {
+        deploymentNode "Private Governance Volume" "Private volume for authoritative profile and binding history in Governance Git." "Private filesystem/volume; bare Git repository" "Accepted Direction" {
           containerInstance magrathea.governanceGitStore
         }
 
-        deploymentNode "Durable Hosted Repository Volume" "Contains tenant hosted repository-format-v1 reftable-backed bare Git repositories and their objects and refs. Filesystem hardening, backup/restore, capacity management, and fencing protect repository integrity." "Durable filesystem/volume; JGit reftable-backed bare repositories" {
+        deploymentNode "Durable Hosted Repository Volume" "Durable reftable-backed storage for hosted Git objects and refs." "Durable filesystem/volume; JGit reftable-backed bare repositories" {
           containerInstance magrathea.bareRepositoryStore
         }
       }
@@ -180,7 +293,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
   views {
     systemContext magrathea "SystemContext" {
       title "C1 System Context: Magrathea Git"
-      description "Magrathea Git is a self-hosted Git collaboration system used by collaborators and administrators through browser workflows and by Git clients through the smart protocol over SSH. Internal containers are intentionally hidden."
+      description "Shows collaborators, administrators, and external Git clients interacting with Magrathea Git as a black box."
       include collaborator
       include administrator
       include gitClient
@@ -190,7 +303,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
 
     container magrathea "Containers" {
       title "C2 Containers: Magrathea Git"
-      description "Bounded contexts separate identity and access, namespace catalog, Git repository operations, repository governance, SSH transport, code review, and web orchestration. Browser presentation, SQLite application metadata, private governance authority, and hosted repository storage have explicit boundaries. Repository bootstrap spans governance orchestration, Git ref creation, and transactional provenance without claiming cross-store atomicity."
+      description "Shows bounded contexts, browser presentation, metadata, governance authority, and hosted Git storage with separate ownership."
       include collaborator
       include administrator
       include gitClient
@@ -210,7 +323,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
 
     component magrathea.namespaceCatalog "NamespaceCatalogComponents" {
       title "C3 Namespace Catalog: Canonical Creation and Exact Governance Selection"
-      description "Governed creation stores canonical identity, immutable lifetime governance family, and GOVERNANCE_BOOTSTRAP_PENDING before binding revision one. Bootstrap provenance requires pending state and changes metadata to GOVERNANCE_WRITABLE only in the same SQLite transaction as VERIFIED_WRITABLE provenance. Git stores remain separate; failed bootstrap leaves the repository pending."
+      description "Shows governed creation, canonical identity, pending write state, exact profile binding, and transactional catalog persistence."
       include magrathea.identityAccess
       include magrathea.namespaceCatalog.governedRepositoryCreation
       include magrathea.namespaceCatalog.repositoryGovernanceQuery
@@ -227,7 +340,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
 
     component magrathea.browserFrontend "BrowserFrontendComponents" {
       title "C3 Browser Frontend: Shell and Repository Policy"
-      description "The React/TypeScript frontend provides an original GitHub-familiar shell, repository Policy route, UI components, immutable state contracts, deliberate no-default selection, revision-based stale-preview handling, explicit loading/unavailable/empty states, and injectable browser ports."
+      description "Shows the browser shell, repository Policy UI, immutable state contracts, and injectable backend ports."
       include collaborator
       include administrator
       include magrathea.browserFrontend.frontendShell
@@ -239,18 +352,31 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     }
 
     component magrathea.gitRepository "GitRepositoryComponents" {
-      title "C3 Git Repository Service: Capability-Checked Declared Bootstrap"
-      description "The Git Repository Service owns hosted repository provisioning and operations. Its profile-family-neutral bootstrap boundary reports concrete atomic-ref transaction capability before mutation. The adapter creates a repository-format-v1 reftable-backed repository and deterministic seed commit, rechecks capability, applies the compiled declaration's exact refs with expected-zero commands in one atomic batch, rejects unexpected pre-existing refs, and verifies the complete ref snapshot."
+      title "C3 Git Repository Service: Bootstrap and Lifecycle Ref Effects"
+      description "Shows exact bootstrap and lifecycle ref effects, capability checks, compare-and-set updates, and hosted storage boundaries."
       include magrathea.repositoryGovernance.initializeGovernedRepositoryUseCase
+      include magrathea.repositoryGovernance.startLifecycleUseCase
+      include magrathea.repositoryGovernance.abandonLifecycleUseCase
+      include magrathea.repositoryGovernance.finishReleaseUseCase
+      include magrathea.repositoryGovernance.finishHotfixUseCase
       include magrathea.gitRepository.hostedRepositoryBootstrapPort
       include magrathea.gitRepository.localBareHostedRepositoryBootstrapAdapter
+      include magrathea.gitRepository.lifecycleStartGitPorts
+      include magrathea.gitRepository.localBareLifecycleStartAdapter
+      include magrathea.gitRepository.lifecycleAbandonGitPorts
+      include magrathea.gitRepository.localBareLifecycleAbandonAdapter
+      include magrathea.gitRepository.releaseFinishGitPorts
+      include magrathea.gitRepository.localBareReleaseFinishAdapter
+      include magrathea.gitRepository.hotfixFinishGitPorts
+      include magrathea.gitRepository.localBareHotfixFinishAdapter
       include magrathea.bareRepositoryStore
       autoLayout lr
     }
 
     component magrathea.repositoryGovernance "RepositoryGovernanceComponents" {
-      title "C3 Repository Governance: Exact Binding, Catalog, Publication, Compilation, and Rebuild"
-      description "Repository Governance keeps immutable published source/version/hash and current bindings authoritative in private Governance Git while SQLite holds current customization authorization and mutable non-enforcing draft lineage, edited YAML, publication intent, and DRAFT/PUBLISHED state. Customization publication delegates to strict CompiledPolicy immutable publication and does not rebind. Exact binding, storage-capability preflight, and fail-closed evaluation are shared across profile families; typed bootstrap and ordinary mutation remain distinct semantics of the same immutable policy."
+      title "C3 Repository Governance: Exact Authority, Generic Compilation, and Durable Lifecycle Orchestration"
+      description "Shows profile authority, canonical compilation, resource admission, lifecycle orchestration, journals, and disposable projections."
+
       include magrathea.repositoryGovernance.initialProfileCatalog
       include magrathea.repositoryGovernance.bundledPolicyProfileLoader
       include magrathea.repositoryGovernance.profileSelection
@@ -260,11 +386,39 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       include magrathea.repositoryGovernance.profileCustomizationUseCases
       include magrathea.repositoryGovernance.sqliteProfileCustomizationStore
       include magrathea.repositoryGovernance.strictPolicyYamlValidator
+      include magrathea.repositoryGovernance.nextSchemaCapabilityCompleteness
+      include magrathea.repositoryGovernance.governanceLimitSet
+      include magrathea.repositoryGovernance.governanceResourceBoundary
+      include magrathea.repositoryGovernance.boundedPolicyPublicationService
+      include magrathea.repositoryGovernance.boundedPolicyCompilationInspector
+      include magrathea.repositoryGovernance.boundedRepositoryMutationService
+      include magrathea.repositoryGovernance.boundedRepositoryFactCounterAdapter
+      include magrathea.repositoryGovernance.sqliteGovernanceResourceAuditStore
       include magrathea.repositoryGovernance.profileVersionPublicationPort
       include magrathea.repositoryGovernance.activeProfileBindingPort
       include magrathea.repositoryGovernance.rebuildGovernanceProjectionsUseCase
       include magrathea.repositoryGovernance.governanceProjectionRebuildPorts
       include magrathea.repositoryGovernance.policyCompilerEvaluator
+      include magrathea.repositoryGovernance.startLifecycleUseCase
+      include magrathea.repositoryGovernance.lifecycleStartStateJournalPorts
+      include magrathea.repositoryGovernance.sqliteLifecycleStartStore
+      include magrathea.gitRepository.lifecycleStartGitPorts
+      include magrathea.gitRepository.localBareLifecycleStartAdapter
+      include magrathea.repositoryGovernance.abandonLifecycleUseCase
+      include magrathea.repositoryGovernance.lifecycleAbandonStateJournalPorts
+      include magrathea.repositoryGovernance.sqliteLifecycleAbandonStore
+      include magrathea.gitRepository.lifecycleAbandonGitPorts
+      include magrathea.gitRepository.localBareLifecycleAbandonAdapter
+      include magrathea.repositoryGovernance.finishReleaseUseCase
+      include magrathea.repositoryGovernance.releaseFinishStateJournalPorts
+      include magrathea.repositoryGovernance.sqliteReleaseFinishStore
+      include magrathea.gitRepository.releaseFinishGitPorts
+      include magrathea.gitRepository.localBareReleaseFinishAdapter
+      include magrathea.repositoryGovernance.finishHotfixUseCase
+      include magrathea.repositoryGovernance.hotfixFinishStateJournalPorts
+      include magrathea.repositoryGovernance.sqliteHotfixFinishStore
+      include magrathea.gitRepository.hotfixFinishGitPorts
+      include magrathea.gitRepository.localBareHotfixFinishAdapter
       include magrathea.repositoryGovernance.initializeGovernedRepositoryUseCase
       include magrathea.repositoryGovernance.bootstrapProvenancePort
       include magrathea.repositoryGovernance.sqliteBootstrapProvenanceStore
@@ -278,74 +432,252 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       autoLayout lr
     }
 
+    component magrathea.repositoryGovernance "GovernanceResourceBoundComponents" {
+      title "C3 Repository Governance: Semantic Resource Admission"
+      description "Shows bounded policy inspection and repository-fact admission before validation, evaluation, publication, or mutation."
+      include magrathea.repositoryGovernance.governanceLimitSet
+      include magrathea.repositoryGovernance.governanceResourceBoundary
+      include magrathea.repositoryGovernance.boundedPolicyPublicationService
+      include magrathea.repositoryGovernance.boundedPolicyCompilationInspector
+      include magrathea.repositoryGovernance.boundedRepositoryMutationService
+      include magrathea.repositoryGovernance.boundedRepositoryFactCounterAdapter
+      include magrathea.repositoryGovernance.sqliteGovernanceResourceAuditStore
+      include magrathea.repositoryGovernance.strictPolicyYamlValidator
+      include magrathea.repositoryGovernance.profileVersionPublicationPort
+      include magrathea.repositoryGovernance.policyCompilerEvaluator
+      include magrathea.identityAccess
+      include magrathea.gitRepository
+      include magrathea.metadataStore
+      autoLayout lr
+    }
+
+    component magrathea.gitRepository "PlannedGitRepositorySafetyComponents" {
+      title "C3 Git Repository Service: Cross-Repository Quarantine and Fenced Migration"
+      description "Shows quarantined cross-repository transfer and fenced migration Git boundaries without cross-store atomicity claims."
+      include magrathea.gitRepository.crossRepositoryObjectTransfer
+      include magrathea.gitRepository.fencedMigrationGitPort
+      include magrathea.namespaceCatalog
+      include magrathea.identityAccess
+      include magrathea.codeReview
+      include magrathea.repositoryGovernance.policyCompilerEvaluator
+      include magrathea.repositoryGovernance.migrationFenceRecoveryState
+      include magrathea.bareRepositoryStore
+      autoLayout lr
+    }
+
+    component magrathea.repositoryGovernance "PlannedRepositoryGovernanceCapabilities" {
+      title "C3 Repository Governance: Optional Signing and Fenced Migration Recovery"
+      description "Shows optional signing ports and fenced migration coordination, recovery state, binding updates, and reconciliation."
+      include magrathea.repositoryGovernance.publishProfileVersionUseCase
+      include magrathea.repositoryGovernance.optionalSigningTrustCapability
+      include magrathea.repositoryGovernance.migrationCoordinator
+      include magrathea.repositoryGovernance.migrationFenceRecoveryState
+      include magrathea.repositoryGovernance.migrationBindingRevisionPort
+      include magrathea.repositoryGovernance.migrationRecoveryReconciler
+      include magrathea.repositoryGovernance.policyCompilerEvaluator
+      include magrathea.repositoryGovernance.localGitGovernanceStoreAdapter
+      include magrathea.gitRepository.fencedMigrationGitPort
+      include magrathea.identityAccess
+      include magrathea.webExperience
+      include magrathea.metadataStore
+      include magrathea.governanceGitStore
+      autoLayout lr
+    }
+
+    dynamic magrathea.repositoryGovernance "GovernanceResourceAdmission" {
+      title "Runtime: Bounded Governance Publication and Mutation Admission"
+      description "Bounds policy input and repository facts before side effects; non-allowed results produce only sanitized durable audit."
+      magrathea.repositoryGovernance.boundedPolicyPublicationService -> magrathea.repositoryGovernance.boundedPolicyCompilationInspector "Inspect the untrusted policy candidate within semantic limits"
+      magrathea.repositoryGovernance.boundedPolicyPublicationService -> magrathea.repositoryGovernance.governanceResourceBoundary "Submit complete inspection facts or typed unavailability"
+      magrathea.repositoryGovernance.governanceResourceBoundary -> magrathea.repositoryGovernance.sqliteGovernanceResourceAuditStore "Record a sanitized audit for each non-allowed result"
+      magrathea.repositoryGovernance.boundedPolicyPublicationService -> magrathea.repositoryGovernance.strictPolicyYamlValidator "Perform strict validation after resource allowance"
+      magrathea.repositoryGovernance.boundedPolicyPublicationService -> magrathea.repositoryGovernance.profileVersionPublicationPort "Publish only after strict validation succeeds"
+      magrathea.repositoryGovernance.boundedRepositoryMutationService -> magrathea.repositoryGovernance.boundedRepositoryFactCounterAdapter "Acquire each repository fact source within semantic limits"
+      magrathea.repositoryGovernance.boundedRepositoryMutationService -> magrathea.repositoryGovernance.governanceResourceBoundary "Submit complete facts or typed unavailability"
+      magrathea.repositoryGovernance.boundedRepositoryMutationService -> magrathea.repositoryGovernance.policyCompilerEvaluator "Evaluate policy only from complete allowed facts"
+      magrathea.repositoryGovernance.boundedRepositoryMutationService -> magrathea.identityAccess "Reauthorize the mutation at execution time"
+      magrathea.repositoryGovernance.boundedRepositoryMutationService -> magrathea.repositoryGovernance.boundedRepositoryFactCounterAdapter "Reacquire complete current facts before mutation"
+      magrathea.repositoryGovernance.boundedRepositoryMutationService -> magrathea.gitRepository "Delegate only after reauthorization and the second preflight"
+      magrathea.repositoryGovernance.sqliteGovernanceResourceAuditStore -> magrathea.metadataStore "Persist and reload sanitized resource audit records"
+      autoLayout lr
+    }
+
     dynamic magrathea "RepositoryPolicyBootstrap" {
       title "Runtime: Capability-Checked Verified Repository Bootstrap"
-      description "A family-neutral request pins actor, repository, exact binding/profile/hash, seed commit, and idempotency key. For a new attempt, concrete storage capability is checked before the pending-state guard and any hosted ref mutation. Required atomicity without support fails closed with no ref creation, activation, or profile/policy fallback. Otherwise the pending state gates an expected-zero atomic Git update, and complete result plus provenance are verified before one SQLite activation transaction. Exact same-key replay returns the durable result; mismatched replay or a different later key is rejected."
-      magrathea.webExperience -> magrathea.repositoryGovernance "1. Adapt an exact bootstrap request"
-      magrathea.repositoryGovernance -> magrathea.identityAccess "2. Authorize the actor for this repository"
-      magrathea.repositoryGovernance -> magrathea.governanceGitStore "3. Resolve and pin the exact binding/profile/hash and reconstruct canonical typed bootstrap semantics"
-      magrathea.repositoryGovernance -> magrathea.metadataStore "4. Replay an exact durable same-key result or continue with a new attempt"
-      magrathea.repositoryGovernance -> magrathea.gitRepository "5. Inspect concrete hosted repository capabilities; fail closed if required atomic ref transactions cannot be guaranteed"
-      magrathea.repositoryGovernance -> magrathea.metadataStore "6. Require GOVERNANCE_BOOTSTRAP_PENDING before ref mutation"
-      magrathea.repositoryGovernance -> magrathea.gitRepository "7. Request the compiled INITIALIZE declaration's exact refs, REQUIRED atomicity, and exact seed without family-specific branching"
-      magrathea.gitRepository -> magrathea.bareRepositoryStore "8. Recheck capability, apply expected-zero ReceiveCommands atomically on reftable storage, and return the complete refs snapshot"
-      magrathea.repositoryGovernance -> magrathea.metadataStore "9. After exact result conformance, atomically record provenance/idempotency and change pending to writable; different later initialization and failures remain non-writable"
+      description "Pins exact policy authority, checks atomic-ref capability, initializes expected refs, verifies conformance, and activates atomically."
+      magrathea.webExperience -> magrathea.repositoryGovernance "1. Adapt the exact bootstrap request"
+      magrathea.repositoryGovernance -> magrathea.identityAccess "2. Authorize repository bootstrap"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "3. Resolve binding, profile, hash, and bootstrap declaration"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "4. Resolve durable replay or begin a new attempt"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "5. Check hosted atomic-ref capability"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "6. Require the pending write state"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "7. Request exact declared ref initialization"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "8. Atomically create expected refs and return the snapshot"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "9. Record provenance and activate the repository atomically"
+      autoLayout lr
+    }
+
+    dynamic magrathea "StartLifecycle" {
+      title "Runtime: Reauthorized Generic Lifecycle Start"
+      description "Revalidates exact authority and Git state around durable intent, creates one destination ref, and records an ACTIVE snapshot."
+      magrathea.repositoryGovernance -> magrathea.metadataStore "1. Resolve replay, conflicts, open intent, and lifecycle absence"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "2. Resolve binding and verify the compiled profile"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "3. Resolve authorization and lifecycle absence"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "4. Inspect origin, destination, refs, and objects"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "5. Persist the exact request as durable intent"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "6. Revalidate binding and compiled profile"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "7. Reauthorize and recheck lifecycle absence"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "8. Reinspect Git state and revalidate the plan"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "9. Request one expected-zero destination creation"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "10. Create the destination and verify unchanged inventories"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "11. Verify object IDs, compare-and-set evidence, and inventories"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "12. Commit completion and the ACTIVE snapshot atomically"
+      autoLayout lr
+    }
+
+    dynamic magrathea "AbandonLifecycle" {
+      title "Runtime: Reauthorized Generic Lifecycle Abandonment"
+      description "Revalidates exact authority and Git state around durable intent, deletes one source ref, and records ABANDONED evidence."
+      magrathea.repositoryGovernance -> magrathea.metadataStore "1. Resolve replay, conflicts, and open intent"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "2. Resolve binding and verify abandonment declarations"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "3. Resolve authorization and load the ACTIVE snapshot"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "4. Inspect source ref, refs, and objects"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "5. Persist the exact request as durable intent"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "6. Revalidate binding and compiled profile"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "7. Reauthorize and reload the ACTIVE snapshot"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "8. Reinspect Git state and revalidate the deletion plan"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "9. Request one expected-ID source deletion"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "10. Delete the source and verify other refs and objects"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "11. Verify deletion evidence and deleted-tip readability"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "12. Commit completion, transition, and audit atomically"
+      autoLayout lr
+    }
+
+    dynamic magrathea "FinishRelease" {
+      title "Runtime: Reauthorized Atomic Release Finish"
+      description "Revalidates release facts around durable intent, atomically updates integration refs and tag, then records completion."
+      magrathea.repositoryGovernance -> magrathea.metadataStore "1. Resolve replay, conflicts, and journal absence"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "2. Resolve binding and verify the compiled profile"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "3. Load ACTIVE release, gates, and permission"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "4. Inspect refs, ancestry, tag state, and atomic capability"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "5. Persist the exact request as durable intent"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "6. Revalidate binding and compiled profile"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "7. Reload lifecycle, gates, and permission"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "8. Reinspect Git state and revalidate the effect plan"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "9. Request the validated four-ref atomic update"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "10. Create merge and tag objects, then update refs atomically"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "11. Verify IDs, topology, ancestry, tag, deletion, and atomicity"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "12. Confirm the same binding and compiled profile after Git"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "13. Commit FINISHED and COMPLETED atomically"
+      autoLayout lr
+    }
+
+    dynamic magrathea "FinishHotfix" {
+      title "Runtime: Reauthorized Selector-Resolved Atomic Hotfix Finish"
+      description "Resolves the reintegration target, revalidates hotfix facts, atomically updates refs and tag, then records completion."
+      magrathea.repositoryGovernance -> magrathea.metadataStore "1. Resolve identity, replay, conflicts, and open intent"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "2. Resolve binding and verify the compiled profile"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "3. Load ACTIVE hotfix, gates, permission, and selector inputs"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "4. Inspect Git state and resolve the reintegration target"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "5. Persist the exact request and selected target as intent"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "6. Revalidate identity, lifecycle, gates, and permission"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "7. Revalidate binding and compiled profile"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "8. Reinspect Git state, selector result, and effect plan"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "9. Request the validated four-ref atomic update"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "10. Create merge and tag objects, then update refs atomically"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "11. Verify IDs, topology, ancestry, tag, deletion, and atomicity"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "12. Revalidate stable repository identity after Git"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "13. Confirm binding, profile, and conformance after Git"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "14. Commit FINISHED and COMPLETED atomically"
+      autoLayout lr
+    }
+
+    dynamic magrathea "PlannedCrossRepositoryTransfer" {
+      title "Runtime: Quarantined Hosted Cross-Repository Object Transfer"
+      description "Transfers only an authorized missing object closure through target quarantine, then conditionally updates the target ref."
+      magrathea.codeReview -> magrathea.gitRepository "Submit exact hosted repositories, review, and tip facts"
+      magrathea.gitRepository -> magrathea.namespaceCatalog "Resolve distinct stable hosted-repository identities"
+      magrathea.gitRepository -> magrathea.identityAccess "Reauthorize source read and target merge permissions"
+      magrathea.gitRepository -> magrathea.repositoryGovernance "Resolve the exact bounded merge plan"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "Copy the bounded missing closure into target quarantine"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "Validate integrity, types, connectivity, and exact closure"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "Conditionally update only the target ref and audit cleanup"
+      autoLayout lr
+    }
+
+    dynamic magrathea "PlannedMigrationRecovery" {
+      title "Runtime: Fenced Cross-Store Profile Migration and Recovery"
+      description "Coordinates a fenced migration across SQLite, hosted Git, and Governance Git with bounded reconciliation."
+      magrathea.webExperience -> magrathea.repositoryGovernance "Submit a migration command pinned to exact authority and intent"
+      magrathea.repositoryGovernance -> magrathea.identityAccess "Reauthorize and validate the exact migration plan"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "Persist PREPARED intent and the mutation fence atomically"
+      magrathea.gitRepository -> magrathea.repositoryGovernance "Deny mediated mutations while the fence is open"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "Stage bounded objects and request exact marked ref effects"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "Apply and verify one atomic hosted-ref transaction"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "Append the target binding by logical compare-and-set"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "Verify conformance and record COMPLETED evidence"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "Remove only the verified migration marker"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "Release the fence after verified completion"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "Load open migration intents at startup and on schedule"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "Complete or safely invert pre-binding Git state"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "Complete or verify the preauthorized binding"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "Complete, abandon, or retain a quarantined fence"
       autoLayout lr
     }
 
     dynamic magrathea "SshFetch" {
       title "Runtime: SSH Fetch / Clone"
-      description "SSH Transport validates the fixed username and strict upload-pack command without a shell; key identity, canonical repository resolution, and read authorization precede ref advertisement or object transfer."
+      description "Authenticates the fixed SSH user, resolves canonical repository identity, authorizes read access, and runs upload-pack without a shell."
       collaborator -> gitClient "1. Run clone or fetch"
-      gitClient -> magrathea.sshTransport "2. Connect as 'git' and request git-upload-pack for a repository path" "Git smart protocol over SSH"
-      magrathea.sshTransport -> magrathea.identityAccess "3. Authenticate the public key and map it to a principal" "In-process application port initially"
-      magrathea.identityAccess -> magrathea.metadataStore "4. Read active key and principal data through a purpose-specific query port" "Synchronous Xerial JDBC on a dedicated bounded database scheduler"
-      magrathea.sshTransport -> magrathea.namespaceCatalog "5. Parse the allowlisted command and resolve a canonical path to repository identity" "In-process application port initially"
-      magrathea.namespaceCatalog -> magrathea.metadataStore "6. Read canonical namespace and repository catalog data through a purpose-specific query port" "Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler"
-      magrathea.sshTransport -> magrathea.identityAccess "7. Authorize repository discovery/read for the current principal" "In-process application port initially"
-      magrathea.sshTransport -> magrathea.gitRepository "8. Start the authorized upload-pack session on bounded blocking resources" "Git service application port and byte streams"
-      magrathea.gitRepository -> magrathea.bareRepositoryStore "9. Read refs, objects, and packs from the bare repository"
+      gitClient -> magrathea.sshTransport "2. Connect as git and request upload-pack" "Git smart protocol over SSH"
+      magrathea.sshTransport -> magrathea.identityAccess "3. Authenticate the SSH key and resolve the principal" "In-process application port"
+      magrathea.identityAccess -> magrathea.metadataStore "4. Read active key and principal data" "SQLite/JDBC on bounded scheduler"
+      magrathea.sshTransport -> magrathea.namespaceCatalog "5. Resolve the canonical repository identity" "In-process application port"
+      magrathea.namespaceCatalog -> magrathea.metadataStore "6. Read canonical catalog data" "SQLite/JDBC on bounded scheduler"
+      magrathea.sshTransport -> magrathea.identityAccess "7. Authorize repository discovery and read access" "In-process application port"
+      magrathea.sshTransport -> magrathea.gitRepository "8. Start the authorized upload-pack session" "Git service application port and byte streams"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "9. Read hosted refs, objects, and packs"
       autoLayout lr
     }
 
     dynamic magrathea "SshPush" {
       title "Runtime: SSH Push"
-      description "SSH Transport validates the fixed username and strict receive-pack command without a shell. Starting receive-pack does not authorize a ref change. Git Repository Service validates quarantined objects and complete proposed commands, reauthorizes, pins the exact active binding revision/hash, and requests a deterministic Repository Governance decision using current facts. Missing, stale, corrupt, or inconsistent policy facts fail closed; accepted updates still require expected-old-ID and atomic ref checks, outcome audit, and reconciliation."
+      description "Authenticates receive-pack, evaluates complete commands against current policy, and applies only authorized expected-ID updates."
       collaborator -> gitClient "1. Run push"
-      gitClient -> magrathea.sshTransport "2. Connect as 'git' and request git-receive-pack for a repository path" "Git smart protocol over SSH"
-      magrathea.sshTransport -> magrathea.identityAccess "3. Authenticate the public key and map it to a principal" "In-process application port initially"
-      magrathea.identityAccess -> magrathea.metadataStore "4. Read active key and principal data through a purpose-specific query port" "Synchronous Xerial JDBC on a dedicated bounded database scheduler"
-      magrathea.sshTransport -> magrathea.namespaceCatalog "5. Parse the allowlisted command and resolve a canonical path to stable hosted-repository identity" "In-process application port initially"
-      magrathea.namespaceCatalog -> magrathea.metadataStore "6. Read canonical namespace and hosted-repository catalog data through a purpose-specific query port" "Synchronous Xerial SQLite JDBC on a dedicated bounded-elastic Scheduler"
-      magrathea.sshTransport -> magrathea.identityAccess "7. Authorize starting receive-pack for the current principal and repository" "In-process application port initially"
-      magrathea.sshTransport -> magrathea.gitRepository "8. Start receive-pack processing on bounded blocking resources; ref updates remain unauthorized" "Git service application port and byte streams"
-      magrathea.gitRepository -> magrathea.identityAccess "9. Reauthorize current permission and load actor capability facts for the proposed mutation" "In-process application port initially"
-      magrathea.identityAccess -> magrathea.metadataStore "10. Read current grants and authorization inputs through purpose-specific query ports" "Synchronous Xerial JDBC on a dedicated bounded database scheduler"
-      magrathea.gitRepository -> magrathea.repositoryGovernance "11. Evaluate the complete validated command set against the exact active binding revision/hash and current ref/object facts" "In-process application port initially"
-      magrathea.gitRepository -> magrathea.bareRepositoryStore "12. If accepted, atomically apply hosted ref updates only while expected old IDs still match"
-      magrathea.gitRepository -> magrathea.repositoryGovernance "13. Report the mutation outcome for policy-decision audit and reconciliation" "In-process application port initially"
-      magrathea.repositoryGovernance -> magrathea.metadataStore "14. Record durable policy-decision audit and cross-store intent outcome separately from Governance Git history" "Synchronous JDBC on a dedicated bounded database scheduler"
+      gitClient -> magrathea.sshTransport "2. Connect as git and request receive-pack" "Git smart protocol over SSH"
+      magrathea.sshTransport -> magrathea.identityAccess "3. Authenticate the SSH key and resolve the principal" "In-process application port"
+      magrathea.identityAccess -> magrathea.metadataStore "4. Read active key and principal data" "SQLite/JDBC on bounded scheduler"
+      magrathea.sshTransport -> magrathea.namespaceCatalog "5. Resolve the stable hosted-repository identity" "In-process application port"
+      magrathea.namespaceCatalog -> magrathea.metadataStore "6. Read canonical hosted-repository catalog data" "SQLite/JDBC on bounded scheduler"
+      magrathea.sshTransport -> magrathea.identityAccess "7. Authorize starting receive-pack" "In-process application port"
+      magrathea.sshTransport -> magrathea.gitRepository "8. Start receive-pack without authorizing ref updates" "Git service application port and byte streams"
+      magrathea.gitRepository -> magrathea.identityAccess "9. Reauthorize the proposed mutation" "In-process application port"
+      magrathea.identityAccess -> magrathea.metadataStore "10. Read current grants and authorization facts" "SQLite/JDBC on bounded scheduler"
+      magrathea.gitRepository -> magrathea.repositoryGovernance "11. Evaluate complete commands against current policy" "In-process application port"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "12. Atomically apply updates while expected IDs match"
+      magrathea.gitRepository -> magrathea.repositoryGovernance "13. Report the mutation outcome for audit and reconciliation" "In-process application port"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "14. Record durable policy-decision and intent outcomes" "JDBC on bounded scheduler"
       autoLayout lr
     }
 
     dynamic magrathea "PullRequestMerge" {
       title "Runtime: Pull Request Merge"
-      description "Code Review reloads exact pull-request, approval, check, actor, binding, and tip facts. Repository Governance evaluates the same immutable compiled policy used for receive-pack, and Git Repository Service applies the resulting conditional mutation only with matching expected object IDs. SQLite, Governance Git, hosted Git storage, and audit cannot share one atomic transaction, so durable intent, idempotency, and reconciliation are required."
-      collaborator -> magrathea.webExperience "1. Request merge from the pull request page" "HTTPS"
-      magrathea.webExperience -> magrathea.codeReview "2. Invoke the merge pull request use case for the authenticated principal" "In-process application port initially"
-      magrathea.codeReview -> magrathea.metadataStore "3. Reload pull request lifecycle, exact source/target tips, approvals, checks, and durable intent state" "Synchronous Xerial JDBC on a dedicated bounded database scheduler"
-      magrathea.codeReview -> magrathea.identityAccess "4. Reauthorize pull request merge and target-ref mutation at execution time" "In-process application port initially"
-      magrathea.codeReview -> magrathea.namespaceCatalog "5. Resolve stable source and target hosted-repository identities and current lifecycle state" "In-process application port initially"
-      magrathea.codeReview -> magrathea.repositoryGovernance "6. Evaluate the exact server-mediated merge proposal against the active binding revision/hash and current gate, actor, and ref facts" "In-process application port initially"
-      magrathea.codeReview -> magrathea.gitRepository "7. Request only the accepted conditional merge/ref proposal using exact expected object IDs" "In-process application port initially"
-      magrathea.gitRepository -> magrathea.bareRepositoryStore "8. Re-read objects and atomically update the hosted target ref only if expected IDs still match"
-      magrathea.codeReview -> magrathea.metadataStore "9. Record merged lifecycle state, durable intent completion, and immutable merge audit data" "Synchronous Xerial JDBC on a dedicated bounded database scheduler"
+      description "Revalidates review, policy, authorization, and tip facts before a conditional expected-ID merge update and durable audit."
+      collaborator -> magrathea.webExperience "1. Request pull request merge" "HTTPS"
+      magrathea.webExperience -> magrathea.codeReview "2. Invoke the authenticated merge use case" "In-process application port"
+      magrathea.codeReview -> magrathea.metadataStore "3. Reload pull request, tips, gates, and intent state" "SQLite/JDBC on bounded scheduler"
+      magrathea.codeReview -> magrathea.identityAccess "4. Reauthorize merge and target-ref mutation" "In-process application port"
+      magrathea.codeReview -> magrathea.namespaceCatalog "5. Resolve stable repository identities and lifecycle state" "In-process application port"
+      magrathea.codeReview -> magrathea.repositoryGovernance "6. Evaluate the exact merge proposal against current policy" "In-process application port"
+      magrathea.codeReview -> magrathea.gitRepository "7. Request the accepted expected-ID merge update" "In-process application port"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "8. Update the target only while expected IDs match"
+      magrathea.codeReview -> magrathea.metadataStore "9. Record merged state, intent completion, and audit" "SQLite/JDBC on bounded scheduler"
       autoLayout lr
     }
 
     deployment magrathea "Production - Single Node" "SingleNodeDeployment" {
       title "Deployment: Single-Node MVP"
-      description "Seven backend bounded contexts are co-deployed in one Java 21/Spring Boot 4 process while retaining separate ownership. SQLite metadata, private Governance Git, reftable-backed hosted bare Git, and disposable projections use distinct stores. SQLite customization authoring is mutable and non-enforcing; immutable profiles and current bindings remain authoritative in private Governance Git. Dedicated bounded-elastic schedulers isolate blocking JDBC, JGit, filesystem, and YAML work. Required hosted-ref atomicity is capability-checked before mutation. Cross-store atomicity is not claimed; repository activation follows verified Git mutation and transactional SQLite provenance."
+      description "Co-deploys seven backend contexts while keeping SQLite metadata, Governance Git, and hosted repositories in distinct durable stores."
       include *
       autoLayout lr
     }
@@ -376,6 +708,11 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       element "Deployment Node" {
         background #e6eef5
         color #1f2933
+      }
+      element "Planned" {
+        background #fff2cc
+        color #5f4b00
+        stroke #b38f00
       }
     }
 

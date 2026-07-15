@@ -1,5 +1,4 @@
-# Git Flow profile with typed coupled initialization and one declared feature completion transition.
-# Release and hotfix lifecycle enforcement remains outside this bounded profile slice.
+# Git Flow profile with typed initialization and declared lifecycle completion primitives.
 apiVersion: magrathea.repository-governance.policy/v1
 kind: RepositoryPolicy
 metadata:
@@ -26,6 +25,66 @@ policy:
         - build
         - security
       sourceDisposition: keep
+  lifecycleCompletions:
+    - operation: finish-release
+      sourceClass:
+        name: release
+        refPrefix: refs/heads/release/
+      instanceMapping: exact_single_segment_suffix
+      permittedOriginRef: refs/heads/develop
+      originAncestry: required
+      minimumApprovals: 2
+      requiredChecks:
+        - build
+        - security
+      integrations:
+        - id: production
+          targetRef: refs/heads/main
+          mergeStrategy: merge_commit
+        - id: development
+          targetRef: refs/heads/develop
+          mergeStrategy: merge_commit
+      tag:
+        exactPrefix: refs/tags/v
+        instanceMapping: exact_single_segment_suffix
+        form: annotated
+        signing: unsigned
+        targetIntegration: production
+      sourceDisposition: delete
+      atomicity: required
+    - operation: finish-hotfix
+      sourceClass:
+        name: hotfix
+        refPrefix: refs/heads/hotfix/
+      instanceMapping: exact_single_segment_suffix
+      permittedOriginRef: refs/heads/main
+      originAncestry: required
+      minimumApprovals: 2
+      requiredChecks:
+        - build
+        - security
+      integrations:
+        - id: production
+          targetRef: refs/heads/main
+          mergeStrategy: merge_commit
+        - id: reintegration
+          targetRef: refs/heads/develop
+          mergeStrategy: merge_commit
+      reintegration:
+        integration: reintegration
+        selector: active_release_else_develop
+        fallbackTargetRef: refs/heads/develop
+        activeSourceClass:
+          name: release
+          refPrefix: refs/heads/release/
+      tag:
+        exactPrefix: refs/tags/v
+        instanceMapping: exact_single_segment_suffix
+        form: annotated
+        signing: unsigned
+        targetIntegration: production
+      sourceDisposition: delete
+      atomicity: required
   rules:
     - effect: allow
       matcher:

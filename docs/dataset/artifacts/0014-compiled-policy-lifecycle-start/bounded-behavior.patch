@@ -1,0 +1,749 @@
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+@@ -46,6 +46,16 @@
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationFacts;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationSelector;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartActiveInstanceMaximum;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartAuthorization;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartEffectPlan;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartFacts;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartRefCreateEffect;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartRefExpectation;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartReviewGate;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartSnapshotPlan;
++import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleState;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionEffect;
+@@ -1130,6 +1140,141 @@
+                 current.family(), current, 7, candidate, null, conformance)), NullPointerException.class);
+     }
+ 
++    public void it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan() {
++        LifecycleStartDeclaration feature = startDeclaration(
++                "start-feature", "refs/heads/develop", "refs/heads/feature/");
++        LifecycleStartDeclaration release = startDeclaration(
++                "start-release", "refs/heads/develop", "refs/heads/release/");
++        LifecycleStartDeclaration hotfix = startDeclaration(
++                "start-hotfix", "refs/heads/main", "refs/heads/hotfix/");
++        CompiledPolicy forward = CompiledPolicy.withLifecycleStarts(
++                List.of(), List.of(release, hotfix, feature));
++        CompiledPolicy reordered = CompiledPolicy.withLifecycleStarts(
++                List.of(), List.of(feature, hotfix, release));
++        CompiledPolicy changedPrefix = CompiledPolicy.withLifecycleStarts(
++                List.of(), List.of(
++                        feature,
++                        hotfix,
++                        startDeclaration("start-release", "refs/heads/develop", "refs/heads/stabilize/")));
++
++        shouldEqual(forward.snapshot(), reordered.snapshot());
++        shouldEqual(forward.snapshot().schemaId(), "magrathea.repository-governance.policy/v2");
++        shouldEqual(forward.snapshot().compilerId(), "magrathea.repository-governance.compiler/v2");
++        shouldEqual(forward.snapshot().lifecycleStartDeclarations(), List.of(feature, hotfix, release));
++        shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());
++        shouldEqual(forward.snapshot().semanticHash().equals(changedPrefix.snapshot().semanticHash()), false);
++        shouldEqual(feature.reviewGate(), LifecycleStartReviewGate.NONE);
++        shouldEqual(feature.activeInstanceMaximum(), LifecycleStartActiveInstanceMaximum.NONE);
++
++        shouldEqual(
++                forward.authorizeLifecycleStart(startFacts(
++                        feature, "navigation", "refs/heads/feature/navigation", "1111111", "1111111", true, true)),
++                allowedStart(feature, "navigation", "refs/heads/feature/navigation", "1111111"));
++        shouldEqual(
++                forward.authorizeLifecycleStart(startFacts(
++                        release, "2.0.0", "refs/heads/release/2.0.0", "2222222", "2222222", true, true)),
++                allowedStart(release, "2.0.0", "refs/heads/release/2.0.0", "2222222"));
++        shouldEqual(
++                forward.authorizeLifecycleStart(startFacts(
++                        hotfix, "1.9.1", "refs/heads/hotfix/1.9.1", "3333333", "3333333", true, true)),
++                allowedStart(hotfix, "1.9.1", "refs/heads/hotfix/1.9.1", "3333333"));
++
++        LifecycleStartFacts validFeature = startFacts(
++                feature, "navigation", "refs/heads/feature/navigation", "1111111", "1111111", true, true);
++        shouldEqual(new CompiledPolicy(List.of()).authorizeLifecycleStart(validFeature), deniedStart(
++                "GOV-LIFECYCLE-START-001", "No lifecycle start is declared by the policy."));
++        shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(
++                        new LifecycleOperation("start-support"),
++                        validFeature.instance(),
++                        validFeature.originRef(),
++                        validFeature.expectedOriginObjectId(),
++                        validFeature.currentOriginObjectId(),
++                        validFeature.destinationRef(),
++                        validFeature.destinationExpectedAbsent(),
++                        validFeature.destinationCurrentlyAbsent())),
++                deniedStart(
++                        "GOV-LIFECYCLE-START-002",
++                        "The lifecycle start operation is not declared by the policy."));
++        for (String invalid : List.of(
++                "", ".", "..", ".hidden", "name.", "name.lock", "path/escape", "path\\escape",
++                "bad..name", "bad@{name", "bad name", "bad~name", "bad^name", "bad:name", "bad?name",
++                "bad*name", "bad[name", "bad\u0001name")) {
++            shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(
++                            feature.operation(),
++                            invalid,
++                            feature.exactOriginRef(),
++                            "1111111",
++                            "1111111",
++                            "refs/heads/feature/candidate",
++                            true,
++                            true)),
++                    deniedStart(
++                            "GOV-LIFECYCLE-START-003",
++                            "The lifecycle start instance is not one canonical Git-ref segment."));
++        }
++        shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(
++                        feature.operation(),
++                        "navigation",
++                        "refs/heads/main",
++                        "1111111",
++                        "1111111",
++                        "refs/heads/feature/navigation",
++                        true,
++                        true)),
++                deniedStart(
++                        "GOV-LIFECYCLE-START-004",
++                        "The lifecycle start origin ref is not the exact declared origin."));
++        shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(
++                        feature.operation(),
++                        "navigation",
++                        feature.exactOriginRef(),
++                        "1111111",
++                        "1111111",
++                        "refs/heads/feature/other",
++                        true,
++                        true)),
++                deniedStart(
++                        "GOV-LIFECYCLE-START-005",
++                        "The lifecycle start destination does not match the declared instance mapping."));
++        shouldEqual(forward.authorizeLifecycleStart(new LifecycleStartFacts(
++                        feature.operation(),
++                        "navigation",
++                        feature.exactOriginRef(),
++                        "1111111",
++                        "stale-origin",
++                        "refs/heads/feature/navigation",
++                        false,
++                        false)),
++                new LifecycleStartAuthorization(
++                        Decision.DENY,
++                        List.of(
++                                new Diagnostic(
++                                        "GOV-LIFECYCLE-START-006",
++                                        "The lifecycle start origin is not at its expected current object ID."),
++                                new Diagnostic(
++                                        "GOV-LIFECYCLE-START-007",
++                                        "The lifecycle start destination must be expected absent."),
++                                new Diagnostic(
++                                        "GOV-LIFECYCLE-START-008",
++                                        "The lifecycle start destination is currently present.")),
++                        new LifecycleStartEffectPlan(List.of(), Optional.empty())));
++
++        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleStarts(
++                List.of(), List.of(feature, feature))), IllegalArgumentException.class);
++        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleStarts(
++                List.of(), List.of(feature, startDeclaration(
++                        "start-feature", "refs/heads/main", "refs/heads/experiment/")))),
++                IllegalArgumentException.class);
++        shouldEqual(constructionFailure(() -> CompiledPolicy.withLifecycleStarts(
++                List.of(), List.of(feature, startDeclaration(
++                        "start-experiment", "refs/heads/develop", "refs/heads/feature/nested/")))),
++                IllegalArgumentException.class);
++        shouldEqual(constructionFailure(() -> startDeclaration(
++                "start-feature", "develop", "refs/heads/feature/")), IllegalArgumentException.class);
++        shouldEqual(constructionFailure(() -> startDeclaration(
++                "start-feature", "refs/heads/develop", "feature/")), IllegalArgumentException.class);
++    }
++
+     public void it_composes_all_policy_declarations_in_one_semantic_snapshot() {
+         Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+         BootstrapDeclaration bootstrap = new BootstrapDeclaration(
+@@ -1163,6 +1308,65 @@
+         shouldEqual(composed.snapshot().lifecycleTransitionDeclarations(), List.of(finishFeature));
+         shouldEqual(composed.snapshot().semanticHash()
+                 .equals(new CompiledPolicy(List.of(denyDevelop), bootstrap, merge).snapshot().semanticHash()), false);
++    }
++
++    private LifecycleStartDeclaration startDeclaration(
++            String operation, String originRef, String destinationPrefix) {
++        return new LifecycleStartDeclaration(
++                new LifecycleOperation(operation),
++                originRef,
++                destinationPrefix,
++                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX);
++    }
++
++    private LifecycleStartFacts startFacts(
++            LifecycleStartDeclaration declaration,
++            String instance,
++            String destinationRef,
++            String expectedOriginObjectId,
++            String currentOriginObjectId,
++            boolean destinationExpectedAbsent,
++            boolean destinationCurrentlyAbsent) {
++        return new LifecycleStartFacts(
++                declaration.operation(),
++                instance,
++                declaration.exactOriginRef(),
++                expectedOriginObjectId,
++                currentOriginObjectId,
++                destinationRef,
++                destinationExpectedAbsent,
++                destinationCurrentlyAbsent);
++    }
++
++    private LifecycleStartAuthorization allowedStart(
++            LifecycleStartDeclaration declaration,
++            String instance,
++            String destinationRef,
++            String originObjectId) {
++        return new LifecycleStartAuthorization(
++                Decision.ALLOW,
++                List.of(new Diagnostic(
++                        "GOV-LIFECYCLE-START-009",
++                        "Lifecycle start facts authorize one expected-zero ref creation and ACTIVE snapshot.")),
++                new LifecycleStartEffectPlan(
++                        List.of(new LifecycleStartRefCreateEffect(
++                                destinationRef,
++                                LifecycleStartRefExpectation.EXPECTED_ZERO,
++                                originObjectId)),
++                        Optional.of(new LifecycleStartSnapshotPlan(
++                                declaration.operation(),
++                                instance,
++                                destinationRef,
++                                LifecycleState.ACTIVE,
++                                declaration.exactOriginRef(),
++                                originObjectId))));
++    }
++
++    private LifecycleStartAuthorization deniedStart(String code, String message) {
++        return new LifecycleStartAuthorization(
++                Decision.DENY,
++                List.of(new Diagnostic(code, message)),
++                new LifecycleStartEffectPlan(List.of(), Optional.empty()));
+     }
+ 
+     private LifecycleCompletionFacts hotfixFacts(
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+@@ -11,6 +11,8 @@
+ public final class CompiledPolicy {
+     private static final String SCHEMA_ID = "magrathea.repository-governance.policy/v1";
+     private static final String COMPILER_ID = "magrathea.repository-governance.compiler/v1";
++    private static final String NEXT_SCHEMA_ID = "magrathea.repository-governance.policy/v2";
++    private static final String NEXT_COMPILER_ID = "magrathea.repository-governance.compiler/v2";
+     private static final Diagnostic NO_MATCH = new Diagnostic(
+             "GOV-POLICY-001", "No policy rule matched the complete input facts.");
+     private static final Diagnostic DENY_MATCH = new Diagnostic(
+@@ -31,6 +33,25 @@
+             "GOV-MERGE-006", "Required pull-request checks have not succeeded.");
+     private static final Diagnostic MERGE_AUTHORIZED = new Diagnostic(
+             "GOV-MERGE-007", "Pull-request merge facts satisfy the policy declaration.");
++    private static final Diagnostic LIFECYCLE_START_NOT_DECLARED = new Diagnostic(
++            "GOV-LIFECYCLE-START-001", "No lifecycle start is declared by the policy.");
++    private static final Diagnostic LIFECYCLE_START_OPERATION_NOT_DECLARED = new Diagnostic(
++            "GOV-LIFECYCLE-START-002", "The lifecycle start operation is not declared by the policy.");
++    private static final Diagnostic LIFECYCLE_START_INSTANCE_INVALID = new Diagnostic(
++            "GOV-LIFECYCLE-START-003", "The lifecycle start instance is not one canonical Git-ref segment.");
++    private static final Diagnostic LIFECYCLE_START_ORIGIN_NOT_DECLARED = new Diagnostic(
++            "GOV-LIFECYCLE-START-004", "The lifecycle start origin ref is not the exact declared origin.");
++    private static final Diagnostic LIFECYCLE_START_DESTINATION_MISMATCH = new Diagnostic(
++            "GOV-LIFECYCLE-START-005", "The lifecycle start destination does not match the declared instance mapping.");
++    private static final Diagnostic LIFECYCLE_START_ORIGIN_STALE = new Diagnostic(
++            "GOV-LIFECYCLE-START-006", "The lifecycle start origin is not at its expected current object ID.");
++    private static final Diagnostic LIFECYCLE_START_DESTINATION_NOT_EXPECTED_ABSENT = new Diagnostic(
++            "GOV-LIFECYCLE-START-007", "The lifecycle start destination must be expected absent.");
++    private static final Diagnostic LIFECYCLE_START_DESTINATION_PRESENT = new Diagnostic(
++            "GOV-LIFECYCLE-START-008", "The lifecycle start destination is currently present.");
++    private static final Diagnostic LIFECYCLE_START_AUTHORIZED = new Diagnostic(
++            "GOV-LIFECYCLE-START-009",
++            "Lifecycle start facts authorize one expected-zero ref creation and ACTIVE snapshot.");
+     private static final Diagnostic LIFECYCLE_NOT_DECLARED = new Diagnostic(
+             "GOV-LIFECYCLE-001", "No lifecycle transition is declared by the policy.");
+     private static final Diagnostic LIFECYCLE_OPERATION_NOT_DECLARED = new Diagnostic(
+@@ -117,6 +138,11 @@
+             .comparingInt((Rule rule) -> rule.effect() == RuleEffect.DENY ? 0 : 1)
+             .thenComparing(rule -> rule.matcher().branch())
+             .thenComparing(rule -> rule.matcher().path().orElse(""));
++    private static final Comparator<LifecycleStartDeclaration> CANONICAL_LIFECYCLE_START_ORDER = Comparator
++            .comparing((LifecycleStartDeclaration declaration) -> declaration.operation().name())
++            .thenComparing(LifecycleStartDeclaration::exactOriginRef)
++            .thenComparing(LifecycleStartDeclaration::destinationPrefix)
++            .thenComparing(declaration -> declaration.instanceMapping().name());
+     private static final Comparator<LifecycleTransitionDeclaration> CANONICAL_LIFECYCLE_ORDER = Comparator
+             .comparing((LifecycleTransitionDeclaration declaration) -> declaration.operation().name())
+             .thenComparing(declaration -> declaration.sourceClass().name())
+@@ -236,6 +262,19 @@
+                 lifecycleCompletionDeclarations);
+     }
+ 
++    public static CompiledPolicy withLifecycleStarts(
++            List<Rule> rules, List<LifecycleStartDeclaration> lifecycleStartDeclarations) {
++        return new CompiledPolicy(
++                rules,
++                Optional.empty(),
++                Optional.empty(),
++                List.of(),
++                List.of(),
++                List.of(),
++                lifecycleStartDeclarations,
++                true);
++    }
++
+     public CompiledPolicy(
+             List<Rule> rules,
+             Optional<BootstrapDeclaration> bootstrapDeclaration,
+@@ -271,6 +310,26 @@
+             List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+             List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+             List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations) {
++        this(
++                rules,
++                bootstrapDeclaration,
++                pullRequestMergeDeclaration,
++                lifecycleTransitionDeclarations,
++                compatibleUpgradeDeclarations,
++                lifecycleCompletionDeclarations,
++                List.of(),
++                false);
++    }
++
++    private CompiledPolicy(
++            List<Rule> rules,
++            Optional<BootstrapDeclaration> bootstrapDeclaration,
++            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
++            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
++            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
++            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
++            List<LifecycleStartDeclaration> lifecycleStartDeclarations,
++            boolean nextSchema) {
+         List<Rule> canonicalRules = Objects.requireNonNull(rules, "rules").stream()
+                 .sorted(CANONICAL_RULE_ORDER)
+                 .distinct()
+@@ -295,22 +354,36 @@
+                 .sorted(CANONICAL_COMPLETION_ORDER)
+                 .distinct()
+                 .toList();
++        List<LifecycleStartDeclaration> suppliedLifecycleStarts = Objects.requireNonNull(
++                        lifecycleStartDeclarations, "lifecycleStartDeclarations").stream()
++                .map(declaration -> Objects.requireNonNull(declaration, "lifecycleStartDeclaration"))
++                .toList();
++        validateLifecycleStartDeclarations(suppliedLifecycleStarts);
++        List<LifecycleStartDeclaration> canonicalLifecycleStarts = suppliedLifecycleStarts.stream()
++                .sorted(CANONICAL_LIFECYCLE_START_ORDER)
++                .toList();
++        String schemaId = nextSchema ? NEXT_SCHEMA_ID : SCHEMA_ID;
++        String compilerId = nextSchema ? NEXT_COMPILER_ID : COMPILER_ID;
+         snapshot = new Snapshot(
+-                SCHEMA_ID,
+-                COMPILER_ID,
++                schemaId,
++                compilerId,
+                 new SemanticPolicyHash(normalizedFields(
++                        schemaId,
++                        compilerId,
+                         canonicalRules,
+                         bootstrapDeclaration,
+                         pullRequestMergeDeclaration,
+                         canonicalLifecycleTransitions,
+                         canonicalCompatibleUpgrades,
+-                        canonicalLifecycleCompletions)).value(),
++                        canonicalLifecycleCompletions,
++                        canonicalLifecycleStarts)).value(),
+                 canonicalRules,
+                 bootstrapDeclaration,
+                 pullRequestMergeDeclaration,
+                 canonicalLifecycleTransitions,
+                 canonicalCompatibleUpgrades,
+-                canonicalLifecycleCompletions);
++                canonicalLifecycleCompletions,
++                canonicalLifecycleStarts);
+     }
+ 
+     public Snapshot snapshot() {
+@@ -369,6 +442,70 @@
+     private static PullRequestMergeAuthorization deniedMerge(Diagnostic diagnostic) {
+         return new PullRequestMergeAuthorization(
+                 Decision.DENY, List.of(diagnostic), new MergeEffectPlan(List.of()));
++    }
++
++    public LifecycleStartAuthorization authorizeLifecycleStart(LifecycleStartFacts facts) {
++        Objects.requireNonNull(facts, "facts");
++        List<LifecycleStartDeclaration> candidates = snapshot.lifecycleStartDeclarations();
++        if (candidates.isEmpty()) {
++            return deniedLifecycleStart(LIFECYCLE_START_NOT_DECLARED);
++        }
++        candidates = candidates.stream()
++                .filter(declaration -> declaration.operation().equals(facts.operation()))
++                .toList();
++        if (candidates.isEmpty()) {
++            return deniedLifecycleStart(LIFECYCLE_START_OPERATION_NOT_DECLARED);
++        }
++        if (!isCanonicalSingleRefSegment(facts.instance())) {
++            return deniedLifecycleStart(LIFECYCLE_START_INSTANCE_INVALID);
++        }
++
++        LifecycleStartDeclaration declaration = candidates.getFirst();
++        List<Diagnostic> diagnostics = new ArrayList<>();
++        if (!declaration.exactOriginRef().equals(facts.originRef())) {
++            diagnostics.add(LIFECYCLE_START_ORIGIN_NOT_DECLARED);
++        }
++        if (!declaration.destinationRef(facts.instance()).equals(facts.destinationRef())) {
++            diagnostics.add(LIFECYCLE_START_DESTINATION_MISMATCH);
++        }
++        if (!facts.expectedOriginObjectId().equals(facts.currentOriginObjectId())) {
++            diagnostics.add(LIFECYCLE_START_ORIGIN_STALE);
++        }
++        if (!facts.destinationExpectedAbsent()) {
++            diagnostics.add(LIFECYCLE_START_DESTINATION_NOT_EXPECTED_ABSENT);
++        }
++        if (!facts.destinationCurrentlyAbsent()) {
++            diagnostics.add(LIFECYCLE_START_DESTINATION_PRESENT);
++        }
++        if (!diagnostics.isEmpty()) {
++            return new LifecycleStartAuthorization(
++                    Decision.DENY,
++                    diagnostics,
++                    new LifecycleStartEffectPlan(List.of(), Optional.empty()));
++        }
++
++        LifecycleStartRefCreateEffect refCreate = new LifecycleStartRefCreateEffect(
++                facts.destinationRef(),
++                LifecycleStartRefExpectation.EXPECTED_ZERO,
++                facts.expectedOriginObjectId());
++        LifecycleStartSnapshotPlan lifecycleSnapshot = new LifecycleStartSnapshotPlan(
++                facts.operation(),
++                facts.instance(),
++                facts.destinationRef(),
++                LifecycleState.ACTIVE,
++                facts.originRef(),
++                facts.expectedOriginObjectId());
++        return new LifecycleStartAuthorization(
++                Decision.ALLOW,
++                List.of(LIFECYCLE_START_AUTHORIZED),
++                new LifecycleStartEffectPlan(List.of(refCreate), Optional.of(lifecycleSnapshot)));
++    }
++
++    private static LifecycleStartAuthorization deniedLifecycleStart(Diagnostic diagnostic) {
++        return new LifecycleStartAuthorization(
++                Decision.DENY,
++                List.of(diagnostic),
++                new LifecycleStartEffectPlan(List.of(), Optional.empty()));
+     }
+ 
+     public LifecycleAuthorization authorizeLifecycleTransition(LifecycleFacts facts) {
+@@ -752,15 +889,18 @@
+     }
+ 
+     private static Map<String, String> normalizedFields(
++            String schemaId,
++            String compilerId,
+             List<Rule> rules,
+             Optional<BootstrapDeclaration> bootstrapDeclaration,
+             Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+             List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+             List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+-            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations) {
++            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
++            List<LifecycleStartDeclaration> lifecycleStartDeclarations) {
+         Map<String, String> fields = new LinkedHashMap<>();
+-        fields.put("schema.id", SCHEMA_ID);
+-        fields.put("compiler.id", COMPILER_ID);
++        fields.put("schema.id", schemaId);
++        fields.put("compiler.id", compilerId);
+         fields.put("rule.count", Integer.toString(rules.size()));
+         for (int index = 0; index < rules.size(); index++) {
+             Rule rule = rules.get(index);
+@@ -856,6 +996,19 @@
+                 fields.put(prefix + "atomicity", declaration.atomicity().name());
+             }
+         }
++        if (!lifecycleStartDeclarations.isEmpty()) {
++            fields.put("lifecycle.start.count", Integer.toString(lifecycleStartDeclarations.size()));
++            for (int index = 0; index < lifecycleStartDeclarations.size(); index++) {
++                LifecycleStartDeclaration declaration = lifecycleStartDeclarations.get(index);
++                String prefix = "lifecycle.start." + index + ".";
++                fields.put(prefix + "operation", declaration.operation().name());
++                fields.put(prefix + "exactOriginRef", declaration.exactOriginRef());
++                fields.put(prefix + "destinationPrefix", declaration.destinationPrefix());
++                fields.put(prefix + "instanceMapping", declaration.instanceMapping().name());
++                fields.put(prefix + "reviewGate", declaration.reviewGate().name());
++                fields.put(prefix + "activeInstanceMaximum", declaration.activeInstanceMaximum().name());
++            }
++        }
+         if (!compatibleUpgradeDeclarations.isEmpty()) {
+             fields.put("compatibleUpgrade.count", Integer.toString(compatibleUpgradeDeclarations.size()));
+             for (int index = 0; index < compatibleUpgradeDeclarations.size(); index++) {
+@@ -886,6 +1039,14 @@
+     public enum SourceDisposition { KEEP, DELETE }
+ 
+     public enum LifecycleInstanceMapping { EXACT_SINGLE_SEGMENT_SUFFIX }
++
++    public enum LifecycleStartReviewGate { NONE }
++
++    public enum LifecycleStartActiveInstanceMaximum { NONE }
++
++    public enum LifecycleStartRefExpectation { EXPECTED_ZERO }
++
++    public enum LifecycleState { ACTIVE }
+ 
+     public enum LifecycleOriginAncestry { REQUIRED }
+ 
+@@ -1051,6 +1212,50 @@
+ 
+         private boolean includes(String sourceRef) {
+             return sourceRef.startsWith(refPrefix) && sourceRef.length() > refPrefix.length();
++        }
++    }
++
++    public record LifecycleStartDeclaration(
++            LifecycleOperation operation,
++            String exactOriginRef,
++            String destinationPrefix,
++            LifecycleInstanceMapping instanceMapping) {
++        public LifecycleStartDeclaration {
++            Objects.requireNonNull(operation, "operation");
++            requireExactRef(exactOriginRef, "exactOriginRef");
++            requireRefMappingPrefix(destinationPrefix, "destinationPrefix", "refs/heads/", true);
++            Objects.requireNonNull(instanceMapping, "instanceMapping");
++        }
++
++        public LifecycleStartReviewGate reviewGate() {
++            return LifecycleStartReviewGate.NONE;
++        }
++
++        public LifecycleStartActiveInstanceMaximum activeInstanceMaximum() {
++            return LifecycleStartActiveInstanceMaximum.NONE;
++        }
++
++        private String destinationRef(String instance) {
++            return requireExactRef(destinationPrefix + instance, "destinationRef");
++        }
++    }
++
++    public record LifecycleStartFacts(
++            LifecycleOperation operation,
++            String instance,
++            String originRef,
++            String expectedOriginObjectId,
++            String currentOriginObjectId,
++            String destinationRef,
++            boolean destinationExpectedAbsent,
++            boolean destinationCurrentlyAbsent) {
++        public LifecycleStartFacts {
++            Objects.requireNonNull(operation, "operation");
++            Objects.requireNonNull(instance, "instance");
++            requireExactRef(originRef, "originRef");
++            requireText(expectedOriginObjectId, "expectedOriginObjectId");
++            requireText(currentOriginObjectId, "currentOriginObjectId");
++            requireExactRef(destinationRef, "destinationRef");
+         }
+     }
+ 
+@@ -1552,7 +1757,8 @@
+             Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+             List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+             List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+-            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations) {
++            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
++            List<LifecycleStartDeclaration> lifecycleStartDeclarations) {
+         public Snapshot {
+             requireText(schemaId, "schemaId");
+             requireText(compilerId, "compilerId");
+@@ -1567,6 +1773,8 @@
+                     compatibleUpgradeDeclarations, "compatibleUpgradeDeclarations"));
+             lifecycleCompletionDeclarations = List.copyOf(Objects.requireNonNull(
+                     lifecycleCompletionDeclarations, "lifecycleCompletionDeclarations"));
++            lifecycleStartDeclarations = List.copyOf(Objects.requireNonNull(
++                    lifecycleStartDeclarations, "lifecycleStartDeclarations"));
+         }
+ 
+         public Snapshot(
+@@ -1587,6 +1795,7 @@
+                     pullRequestMergeDeclaration,
+                     lifecycleTransitionDeclarations,
+                     compatibleUpgradeDeclarations,
++                    List.of(),
+                     List.of());
+         }
+ 
+@@ -1607,6 +1816,7 @@
+                     pullRequestMergeDeclaration,
+                     lifecycleTransitionDeclarations,
+                     List.of(),
++                    List.of(),
+                     List.of());
+         }
+ 
+@@ -1626,6 +1836,7 @@
+                     pullRequestMergeDeclaration,
+                     List.of(),
+                     List.of(),
++                    List.of(),
+                     List.of());
+         }
+     }
+@@ -1695,6 +1906,75 @@
+         }
+     }
+ 
++    public record LifecycleStartRefCreateEffect(
++            String destinationRef,
++            LifecycleStartRefExpectation expectedDestination,
++            String resultingObjectId) {
++        public LifecycleStartRefCreateEffect {
++            requireExactRef(destinationRef, "destinationRef");
++            Objects.requireNonNull(expectedDestination, "expectedDestination");
++            requireText(resultingObjectId, "resultingObjectId");
++        }
++    }
++
++    public record LifecycleStartSnapshotPlan(
++            LifecycleOperation operation,
++            String instance,
++            String lifecycleRef,
++            LifecycleState state,
++            String exactOriginRef,
++            String exactOriginObjectId) {
++        public LifecycleStartSnapshotPlan {
++            Objects.requireNonNull(operation, "operation");
++            requireSingleRefSegment(instance, "instance");
++            requireExactRef(lifecycleRef, "lifecycleRef");
++            Objects.requireNonNull(state, "state");
++            requireExactRef(exactOriginRef, "exactOriginRef");
++            requireText(exactOriginObjectId, "exactOriginObjectId");
++        }
++    }
++
++    public record LifecycleStartEffectPlan(
++            List<LifecycleStartRefCreateEffect> refCreates,
++            Optional<LifecycleStartSnapshotPlan> lifecycleSnapshot) {
++        public LifecycleStartEffectPlan {
++            refCreates = List.copyOf(Objects.requireNonNull(refCreates, "refCreates"));
++            refCreates.forEach(refCreate -> Objects.requireNonNull(refCreate, "refCreate"));
++            lifecycleSnapshot = Objects.requireNonNull(lifecycleSnapshot, "lifecycleSnapshot");
++            if (refCreates.size() > 1) {
++                throw new IllegalArgumentException("refCreates must contain at most one ref creation");
++            }
++            if (refCreates.isEmpty() != lifecycleSnapshot.isEmpty()) {
++                throw new IllegalArgumentException(
++                        "lifecycleSnapshot must be present exactly when a ref creation is present");
++            }
++            if (lifecycleSnapshot.isPresent()) {
++                LifecycleStartSnapshotPlan snapshotPlan = lifecycleSnapshot.orElseThrow();
++                LifecycleStartRefCreateEffect refCreate = refCreates.getFirst();
++                if (!refCreate.destinationRef().equals(snapshotPlan.lifecycleRef())
++                        || !refCreate.resultingObjectId().equals(snapshotPlan.exactOriginObjectId())) {
++                    throw new IllegalArgumentException(
++                            "ref creation and lifecycle snapshot must identify the same ref and origin object");
++                }
++            }
++        }
++    }
++
++    public record LifecycleStartAuthorization(
++            Decision decision,
++            List<Diagnostic> diagnostics,
++            LifecycleStartEffectPlan effectPlan) {
++        public LifecycleStartAuthorization {
++            Objects.requireNonNull(decision, "decision");
++            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
++            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
++            Objects.requireNonNull(effectPlan, "effectPlan");
++            if ((decision == Decision.ALLOW) != !effectPlan.refCreates().isEmpty()) {
++                throw new IllegalArgumentException("decision must agree with lifecycle start effect plan");
++            }
++        }
++    }
++
+     public record LifecycleAuthorization(
+             Decision decision, List<Diagnostic> diagnostics, LifecycleEffectPlan effectPlan) {
+         public LifecycleAuthorization {
+@@ -1860,6 +2140,22 @@
+         return Integer.compare(left.size(), right.size());
+     }
+ 
++    private static void validateLifecycleStartDeclarations(List<LifecycleStartDeclaration> declarations) {
++        for (int leftIndex = 0; leftIndex < declarations.size(); leftIndex++) {
++            LifecycleStartDeclaration left = declarations.get(leftIndex);
++            for (int rightIndex = leftIndex + 1; rightIndex < declarations.size(); rightIndex++) {
++                LifecycleStartDeclaration right = declarations.get(rightIndex);
++                if (left.operation().equals(right.operation())) {
++                    throw new IllegalArgumentException("lifecycle start operations must be unique");
++                }
++                if (left.destinationPrefix().startsWith(right.destinationPrefix())
++                        || right.destinationPrefix().startsWith(left.destinationPrefix())) {
++                    throw new IllegalArgumentException("lifecycle start destination prefixes must not overlap");
++                }
++            }
++        }
++    }
++
+     private static String requireRefMappingPrefix(
+             String value, String name, String namespace, boolean trailingSlashRequired) {
+         requireText(value, name);
+@@ -1879,33 +2175,48 @@
+ 
+     private static String requireExactRef(String value, String name) {
+         requireText(value, name);
++        boolean invalidComponent = false;
++        for (String component : value.split("/", -1)) {
++            if (!isValidRefComponent(component)) {
++                invalidComponent = true;
++                break;
++            }
++        }
+         if (!value.startsWith("refs/")
+                 || value.endsWith("/")
+                 || value.contains("//")
+                 || value.contains("..")
+                 || value.contains("@{")
+-                || value.indexOf('\\') >= 0
+-                || value.chars().anyMatch(character -> Character.isWhitespace(character)
+-                        || Character.isISOControl(character))) {
++                || invalidComponent) {
+             throw new IllegalArgumentException(name + " must be a valid exact ref");
+         }
+         return value;
+     }
+ 
+     private static String requireSingleRefSegment(String value, String name) {
+-        requireText(value, name);
+-        if (value.length() > 128
+-                || value.equals(".")
+-                || value.equals("..")
+-                || value.indexOf('/') >= 0
+-                || value.indexOf('\\') >= 0
+-                || value.contains("..")
+-                || value.contains("@{")
+-                || value.chars().anyMatch(character -> Character.isWhitespace(character)
+-                        || Character.isISOControl(character))) {
++        if (!isCanonicalSingleRefSegment(value)) {
+             throw new IllegalArgumentException(name + " must be one bounded ref segment");
+         }
+         return value;
++    }
++
++    private static boolean isCanonicalSingleRefSegment(String value) {
++        return value != null && value.length() <= 128 && isValidRefComponent(value);
++    }
++
++    private static boolean isValidRefComponent(String value) {
++        return value != null
++                && !value.isEmpty()
++                && !value.startsWith(".")
++                && !value.endsWith(".")
++                && !value.endsWith(".lock")
++                && !value.contains("..")
++                && !value.contains("@{")
++                && value.indexOf('/') < 0
++                && value.chars().noneMatch(character -> Character.isWhitespace(character)
++                        || Character.isISOControl(character)
++                        || character == 0x7f
++                        || "~^:?*[\\".indexOf(character) >= 0);
+     }
+ 
+     private static void requireProfileSelection(ProfileSelection selection, String name) {

@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "episodeId": "0011-compiled-policy-hotfix-reintegration",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0011-compiled-policy-hotfix-reintegration.messages.json",
+    "sha256": "36797b562029dc5af8bd34623f818f70c6e8c33f64a1c6c448f207cc85d38e76",
+    "byteSize": 103517,
+    "messageCount": 41,
+    "toolCallResultPairCount": 19
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0011-compiled-policy-hotfix-reintegration.json",
+    "rawEpisodeSha256": "bf9961e8842ebe8d149d329dd51ac0ce73798dc393ddbbf63628ab143f56a581",
+    "eventsPath": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/events.jsonl",
+    "eventsSha256": "707b19e9adb5e57aefa05f09e8398a7a0d423c44dd17535ee39397037ffed68f",
+    "eventCount": 262,
+    "sealPath": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/seal.json",
+    "sealSha256": "a320212054c9a89c3b94bd77ec466a802f6dee5b9b6ff4b86e78383cca7ff945",
+    "finalEventHash": "507ccd9bbd5bc5473214ff005e1cc6297acafbc8fe22df1fe0e2aa1d3857af6c",
+    "traceValidationPath": "docs/dataset/artifacts/0011-compiled-policy-hotfix-reintegration/trace-validation.json",
+    "traceValidationSha256": "6b3afa8c1950b5306e813c58d2267bacd9b94c56880c5654973353f0baa635d7"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "requirementIds": [
+      "REQ-GOV-001",
+      "REQ-GOV-006",
+      "REQ-GOV-007",
+      "REQ-GOV-008",
+      "REQ-GOV-013",
+      "REQ-GOV-014",
+      "REQ-GOV-015",
+      "REQ-GOV-016",
+      "REQ-GOV-026"
+    ],
+    "subjects": [
+      "works.magrathea.git.repository.governance.domain.ProfileSelection",
+      "works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity",
+      "works.magrathea.git.repository.governance.domain.SemanticPolicyHash",
+      "works.magrathea.git.repository.governance.domain.CompiledPolicy"
+    ],
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration"
+    ],
+    "reason": "Episode 0011 continues the same CompiledPolicy lifecycle-completion and SemanticPolicyHash lineage from episode 0010; keep the unified governance-domain subject and commit ancestry together to prevent train/evaluation leakage."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "The raw episode validates with jsonschema against the installed workflow-owned bdd-java-episode-v2.schema.json."
+    },
+    {
+      "name": "candidateStructuralSchema",
+      "status": "PASS",
+      "evidence": "41 messages contain paired structured calls and tool observations."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 262 zero-rooted event links and events/metadata/sealed-patch hashes were recomputed."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 19 retained tool results immediately follow matching unique structured calls."
+    },
+    {
+      "name": "chronology",
+      "status": "PASS",
+      "evidence": "Fingerprint, baseline, pre-hashes, specification, missing-member RED, non-weakening refinement, production edits, captured compile correction, focused/subject/domain GREEN, module/reactor verification, scope, and hashes remain ordered."
+    },
+    {
+      "name": "existingSubjectBoundary",
+      "status": "PASS",
+      "evidence": "CompiledPolicy and its JavaSpec existed at the dirty episode-0010 continuation boundary; describe/generation is not invented."
+    },
+    {
+      "name": "exactEdits",
+      "status": "PASS",
+      "evidence": "All five real edit calls are retained with complete bounded arguments."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Baseline 7/7 and specification-first missing-member RED precede production edits; the lambda-capture failure and correction precede focused 1/1, subject 8/8, and domain 11/11."
+    },
+    {
+      "name": "broadVerification",
+      "status": "PASS",
+      "evidence": "Candidate retains module 11-test BUILD SUCCESS and affected five-project reactor BUILD SUCCESS evidence."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Reconstructed exact pre/post files and bounded patch prove only two authorized paths (+260/-6, +361/-0)."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one new JavaSpec example expresses one coherent selector and exact hotfix effect-plan boundary."
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "evidence": "REQ-GOV-016 is explicitly partial and gherkinScenarioCompletion=false."
+    },
+    {
+      "name": "privacyAndSecrets",
+      "status": "PASS",
+      "evidence": "A full-document scan found no trace ID, host identifier, private absolute path, harness trailer, credential, reward, or RL state."
+    },
+    {
+      "name": "workflowOwnedCandidateValidator",
+      "status": "PASS",
+      "evidence": "validate-sft-candidate.py returned PASS with 41 messages and no SFT-HARNESS-TRAILER-001 or SFT-PRIVATE-PATH-001 finding."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Episode 0011 remains in the unified profile-selection/CompiledPolicy governance-domain lineage."
+    },
+    {
+      "name": "sftOutputMinimization",
+      "status": "PASS",
+      "evidence": "Broad discovery, source reads, repeated cumulative diffs, diagnostics/wiki output, unsupported tooling probe, report metadata, and final handoff are omitted."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "note": "Mechanical, privacy, pairing, hash, scope, and lineage gates pass. Final CURATED_SFT requires independent dataset-curator review of candidate SHA-256 36797b562029dc5af8bd34623f818f70c6e8c33f64a1c6c448f207cc85d38e76."
+}

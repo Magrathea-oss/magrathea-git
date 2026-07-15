@@ -9,14 +9,14 @@ Each scenario has one stable `@REQ-*` identifier, a functional and/or non-functi
 As derived from the current feature tags:
 
 - **74 unique requirements**
-- **18 `@implemented-and-validated`**: `REQ-GOV-001`, `REQ-GOV-002`, `REQ-GOV-003`, `REQ-GOV-004`, `REQ-GOV-005`, `REQ-GOV-006`, `REQ-GOV-007`, `REQ-GOV-008`, `REQ-GOV-009`, `REQ-GOV-010`, `REQ-GOV-011`, `REQ-GOV-012`, `REQ-GOV-013`, `REQ-GOV-014`, `REQ-GOV-018`, `REQ-GOV-025`, `REQ-GOV-026`, `REQ-NS-001`
-- **56 `@not-implemented`**: every other requirement listed below
+- **24 `@implemented-and-validated`**: `REQ-GOV-001`, `REQ-GOV-002`, `REQ-GOV-003`, `REQ-GOV-004`, `REQ-GOV-005`, `REQ-GOV-006`, `REQ-GOV-007`, `REQ-GOV-008`, `REQ-GOV-009`, `REQ-GOV-010`, `REQ-GOV-011`, `REQ-GOV-012`, `REQ-GOV-013`, `REQ-GOV-014`, `REQ-GOV-015`, `REQ-GOV-016`, `REQ-GOV-017`, `REQ-GOV-018`, `REQ-GOV-025`, `REQ-GOV-026`, `REQ-GOV-027`, `REQ-GOV-028`, `REQ-GOV-029`, `REQ-NS-001`
+- **50 `@not-implemented`**: every other requirement listed below
 
 | Feature file | `@implemented-and-validated` IDs | `@not-implemented` IDs |
 | --- | --- | --- |
-| `declarative-policy-yaml-safety.feature` | `REQ-GOV-025`–`REQ-GOV-026` | `REQ-GOV-027` |
-| `full-git-flow-and-bounded-workflow-variants.feature` | — | `REQ-GOV-028`–`REQ-GOV-040` |
-| `git-flow-profile-lifecycle.feature` | `REQ-GOV-014` | `REQ-GOV-015`–`REQ-GOV-017` |
+| `declarative-policy-yaml-safety.feature` | `REQ-GOV-025`–`REQ-GOV-027` | — |
+| `full-git-flow-and-bounded-workflow-variants.feature` | `REQ-GOV-028`–`REQ-GOV-029` | `REQ-GOV-030`–`REQ-GOV-040` |
+| `git-flow-profile-lifecycle.feature` | `REQ-GOV-014`–`REQ-GOV-017` | — |
 | `github-familiar-original-web-navigation.feature` | — | `REQ-WEB-001`–`REQ-WEB-003` |
 | `governance-git-operational-boundaries.feature` | `REQ-GOV-018` | `REQ-GOV-019`–`REQ-GOV-020` |
 | `nested-groups-and-inherited-permissions.feature` | `REQ-NS-001` | `REQ-NS-002`–`REQ-NS-003` |

@@ -2,7 +2,7 @@
 
 Magrathea Git is an incrementally implemented, self-hosted Git collaboration server built with Java 21 and Spring Boot. Its intended product scope includes nested groups, repository governance, pull requests, restricted Git fetch/push over SSH as the fixed user `git`, an original GitHub-familiar web experience, and full Git Flow plus meaningful bounded workflow variants expressed through generic typed deterministic public primitives.
 
-> **Headline status:** 18 of 74 executable Gherkin requirements are **implemented-and-validated**; 56 are **not implemented**. The validated requirements are `REQ-NS-001`, `REQ-GOV-001`–`014`, `REQ-GOV-018`, and `REQ-GOV-025`–`026`. The first strict Git Flow profile is an implemented initial slice, not the final scope boundary. `REQ-GOV-028`–`REQ-GOV-040` are accepted final scope for full Git Flow and bounded variants, but remain `@needs-review` and `@not-implemented`; scripts, arbitrary expressions, executable plugins or hooks, external filesystem/network access, and unbounded matchers remain permanently prohibited. See the [requirements appendix](docs/arc42/appendix-requirements.adoc) for exact scope and evidence.
+> **Headline status:** 24 of 74 executable Gherkin requirements are **implemented-and-validated**; 50 are **not implemented**, with zero `needs-review`. The validated set is `REQ-NS-001`, `REQ-GOV-001`–`018`, and `REQ-GOV-025`–`029`. `REQ-GOV-029` validates generic fixed-`DELETE` lifecycle abandonment with current-fact revalidation, durable `ABANDONED` evidence, and expected-ID deletion of only the configured source ref; it adds no ancestry/gates, pull-request disposition, cross-store atomicity, or `REQ-GOV-030`+ behavior. See the [requirements appendix](docs/arc42/appendix-requirements.adoc) for exact scope and evidence.
 >
 > **Security status:** the first authoritative OWASP Dependency-Check baseline is **blocked** by incomplete vulnerability-feed loading. The offline zero-finding diagnostic is not a clean result; see the [baseline analysis](security/reports/dependency-check/baseline-analysis.md).
 
@@ -28,5 +28,5 @@ Dependency security scanning is opt-in and requires a complete vulnerability fee
 - [ARC42 architecture hub](docs/arc42/index.adoc)
 - [Executable requirements appendix](docs/arc42/appendix-requirements.adoc)
 - [Gherkin backlog](src/test/resources/features/README.md)
-- [C4 System Context](docs/c4/export/plantuml-structurizr/structurizr-SystemContext.puml)
-- [C4 model source](docs/c4/workspace.dsl)
+- [C4 model and default-view workflow](docs/arc42/index.adoc#c4-viewing-workflow)
+- [Authoritative Structurizr workspace](docs/c4/workspace.dsl)

@@ -1,0 +1,574 @@
+{
+  "schemaVersion": "derived-sft-messages-v1",
+  "episodeId": "0013-governance-limit-set",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "coverage": {
+    "requirementId": "REQ-GOV-027",
+    "classification": "PARTIAL_PURE_DOMAIN_SUPPORT",
+    "behavior": "GovernanceLimitSet deterministically classifies complete bounded observations and typed transient unavailability under immutable gov-limits-v1.",
+    "gherkinScenario": "Enforce the immutable gov-limits-v1 policy-engine bounds",
+    "gherkinScenarioCompletion": false,
+    "note": "Only the pure-domain immutable limit policy is proven; public YAML/parser, scheduler, application, adapter, persistence, Story BDD, documentation synchronization, and integration remain excluded."
+  },
+  "derivationPolicy": {
+    "chronology": "ascending immutable source chronology; commentary is bounded to information available at each retained action",
+    "toolCalls": "real tool names, call IDs, and complete bounded arguments; only the private Maven root is replaced with a neutral placeholder",
+    "toolResults": "every retained result follows a structured matching call; exact causally relevant output is retained",
+    "removed": [
+      "trace identifiers and source-event metadata",
+      "private workspace, Maven, wiki, trajectory, and temporary paths",
+      "host and runtime metadata",
+      "harness truncation trailers",
+      "broad requirement/wiki/source discovery and source reads",
+      "wrong-root fingerprint attempt",
+      "repeated status, diff, generation-report, and source inspections",
+      "wiki output and final implementation handoff"
+    ],
+    "hiddenReasoningIncluded": false
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "requirementIds": [
+      "REQ-GOV-001",
+      "REQ-GOV-006",
+      "REQ-GOV-007",
+      "REQ-GOV-008",
+      "REQ-GOV-013",
+      "REQ-GOV-014",
+      "REQ-GOV-015",
+      "REQ-GOV-016",
+      "REQ-GOV-017",
+      "REQ-GOV-026",
+      "REQ-GOV-027"
+    ],
+    "subjects": [
+      "works.magrathea.git.repository.governance.domain.ProfileSelection",
+      "works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity",
+      "works.magrathea.git.repository.governance.domain.SemanticPolicyHash",
+      "works.magrathea.git.repository.governance.domain.CompiledPolicy",
+      "works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness",
+      "works.magrathea.git.repository.governance.domain.GovernanceLimitSet"
+    ],
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set"
+    ],
+    "reason": "Episode 0013 adds a new pure-domain limit-set subject inside the same dirty governance-domain commit ancestry and verification family; keep it with all prior governance-domain episodes to prevent train/evaluation leakage."
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Implement one new-subject pure-domain JavaSpec behavior with exact pre-baseline executable fingerprinting, a Java 21 baseline, mandatory javaspec describe authoring, meaningful no-write RED, javaspec run --generate as the first production creator, the smallest coherent GREEN, and focused/domain/reactor verification. Preserve unrelated dirty work and exclude YAML, scheduler, JGit, Reactor, application, adapter, persistence, documentation, and dataset concerns."
+    },
+    {
+      "role": "user",
+      "content": "For partial REQ-GOV-027, introduce immutable gov-limits-v1 with an exact canonical semantic hash, 17 deterministic limits, three operational deadlines, exact binary byte units, and stable bound IDs. Exact maxima must be allowed; one-over must be REJECTED for publication and DENIED_RESOURCE_BOUND for mutation; multiple excesses must select the first canonical bound. Saturation, deadline, cancellation, and reservation failure must be RETRYABLE_RESOURCE_UNAVAILABLE with no elapsed or partial evidence. Require complete usage and a different versioned set for changed semantics."
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll capture the exact executable fingerprint from the governance module before the authoritative baseline.",
+      "tool_calls": [
+        {
+          "id": "call_rX2Zl5aa59E6iFI4Kfxu7yFu|fc_0649a825992f3593016a563d59e7608194a4ae1358b28d6b23",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec --launcher-fingerprint",
+              "timeout": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_rX2Zl5aa59E6iFI4Kfxu7yFu|fc_0649a825992f3593016a563d59e7608194a4ae1358b28d6b23",
+      "name": "bash",
+      "content": "javaspec.launcher.version=1.0.0-RC4-dev-3790931\njavaspec.launcher.jar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar\njavaspec.launcher.sha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll establish the Java 21 domain baseline before authoring the absent subject.",
+      "tool_calls": [
+        {
+          "id": "call_Lz8Zddp5D0xcvxUSGnEqpMyu|fc_0649a825992f3593016a563d87e1d88194815f6e17d2d5384e",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/req-gov-027-baseline.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Lz8Zddp5D0xcvxUSGnEqpMyu|fc_0649a825992f3593016a563d87e1d88194815f6e17d2d5384e",
+      "name": "bash",
+      "content": "Found 5 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nspec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec describes works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/NextSchemaCapabilityCompleteness.java\nspec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec describes record works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuity.java\nspec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec describes record works.magrathea.git.repository.governance.domain.ProfileSelection; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java\nspec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec describes works.magrathea.git.repository.governance.domain.SemanticPolicyHash; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java\nCompiled 10 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed (it compiles and evaluates bounded rules deterministically and fails closed)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics (it canonicalizes and checks the declared bootstrap snapshot as policy semantics)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration (it canonicalizes and authorizes only complete pull request merge facts that satisfy the declaration)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids (it canonicalizes and authorizes a declared lifecycle transition with exact effect ids)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_one_exact_compound_lifecycle_completion_plan (it canonicalizes and authorizes one exact compound lifecycle completion plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_a_declared_hotfix_reintegration_target_and_authorizes_only_the_exact_atomic_plan (it resolves a declared hotfix reintegration target and authorizes only the exact atomic plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one (it authorizes only an exact bound direct compatible upgrade and pins revision n plus one)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_composes_all_policy_declarations_in_one_semantic_snapshot (it composes all policy declarations in one semantic snapshot)\n  PASSED spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec#it_validates_next_schema_capability_completeness_in_canonical_bounded_order (it validates next schema capability completeness in canonical bounded order)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec#it_authorizes_only_a_selection_from_the_repository_lifetime_family_in_r1 (it authorizes only a selection from the repository lifetime family in r1)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec#it_exposes_the_exact_profile_selection_supplied_at_repository_creation (it exposes the exact profile selection supplied at repository creation)\n  PASSED spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec#it_computes_the_same_canonical_hash_regardless_of_field_iteration_order (it computes the same canonical hash regardless of field iteration order)\nExamples: 12 total, 12 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Both subject paths are absent, so the first authoring action is javaspec describe; production must remain absent.",
+      "tool_calls": [
+        {
+          "id": "call_AB0TbBqIgfoHuO70xhabYfI4|fc_0649a825992f3593016a563daa3c288194b2d15a227a749dff",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec describe works.magrathea.git.repository.governance.domain.GovernanceLimitSet",
+              "timeout": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_AB0TbBqIgfoHuO70xhabYfI4|fc_0649a825992f3593016a563daa3c288194b2d15a227a749dff",
+      "name": "bash",
+      "content": "Generated specification support: target/generated-sources/javaspec/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpecSupport.java\nGenerated specification: src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java\nSpecification class: spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\nDescribed class: works.magrathea.git.repository.governance.domain.GovernanceLimitSet\nNo production class was generated. Run `javaspec run` to continue the PHPSpec-style workflow.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll replace only the generated example with one table-driven immutable limit-set behavior.",
+      "tool_calls": [
+        {
+          "id": "call_HChwfszwMdEYXJinbXcfulMS|fc_0649a825992f3593016a563de3200c81948d355f01623028a4",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java",
+              "edits": [
+                {
+                  "oldText": "package spec.works.magrathea.git.repository.governance.domain;\n\nimport works.magrathea.git.repository.governance.domain.GovernanceLimitSet;\n\npublic class GovernanceLimitSetSpec extends GovernanceLimitSetSpecSupport {\n    public void it_is_initializable() {\n        shouldHaveType(GovernanceLimitSet.class);\n    }\n}\n",
+                  "newText": "package spec.works.magrathea.git.repository.governance.domain;\n\nimport java.util.EnumMap;\nimport java.util.LinkedHashMap;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.Optional;\nimport java.util.OptionalLong;\nimport works.magrathea.git.repository.governance.domain.GovernanceLimitSet;\nimport works.magrathea.git.repository.governance.domain.GovernanceLimitSet.Assessment;\nimport works.magrathea.git.repository.governance.domain.GovernanceLimitSet.Bound;\nimport works.magrathea.git.repository.governance.domain.GovernanceLimitSet.Context;\nimport works.magrathea.git.repository.governance.domain.GovernanceLimitSet.Evidence;\nimport works.magrathea.git.repository.governance.domain.GovernanceLimitSet.Limit;\nimport works.magrathea.git.repository.governance.domain.GovernanceLimitSet.Operation;\nimport works.magrathea.git.repository.governance.domain.GovernanceLimitSet.Outcome;\nimport works.magrathea.git.repository.governance.domain.GovernanceLimitSet.Unavailability;\nimport works.magrathea.git.repository.governance.domain.GovernanceLimitSet.Unit;\nimport works.magrathea.git.repository.governance.domain.GovernanceLimitSet.Usage;\n\npublic class GovernanceLimitSetSpec extends GovernanceLimitSetSpecSupport {\n    public void it_classifies_complete_resource_observations_under_immutable_gov_limits_v1() {\n        GovernanceLimitSet limits = GovernanceLimitSet.v1();\n        List<Limit> expectedLimits = List.of(\n                limit(Bound.YAML_UTF8_BYTES, 256L * 1024L, Unit.BYTES),\n                limit(Bound.PARSED_NODES, 8_192L, Unit.COUNT),\n                limit(Bound.NESTING_DEPTH, 32L, Unit.DEPTH),\n                limit(Bound.SCALAR_UTF8_BYTES, 16L * 1024L, Unit.BYTES),\n                limit(Bound.MATCHERS, 1_024L, Unit.COUNT),\n                limit(Bound.TYPED_DECLARATIONS, 64L, Unit.COUNT),\n                limit(Bound.REQUIRED_CHECKS_PER_DECLARATION, 32L, Unit.COUNT),\n                limit(Bound.DISTINCT_CHECK_REFERENCES, 256L, Unit.COUNT),\n                limit(Bound.RECEIVE_PACK_COMMANDS, 256L, Unit.COUNT),\n                limit(Bound.REFS_SCANNED, 10_000L, Unit.COUNT),\n                limit(Bound.ACTIVE_LIFECYCLE_RECORDS, 256L, Unit.COUNT),\n                limit(Bound.UNIQUE_COMMITS, 100_000L, Unit.COUNT),\n                limit(Bound.PARENT_EDGES, 200_000L, Unit.COUNT),\n                limit(Bound.ACCOUNTED_ALLOCATION_BYTES, 32L * 1024L * 1024L, Unit.BYTES),\n                limit(Bound.DIAGNOSTICS, 64L, Unit.COUNT),\n                limit(Bound.DIAGNOSTIC_UTF8_BYTES, 1_024L, Unit.BYTES),\n                limit(Bound.ENCODED_OUTPUT_BYTES, 16L * 1024L, Unit.BYTES),\n                limit(Bound.PARSE_COMPILE_DEADLINE_MILLIS, 2_000L, Unit.MILLISECONDS),\n                limit(Bound.PURE_EVALUATION_DEADLINE_MILLIS, 250L, Unit.MILLISECONDS),\n                limit(Bound.FACT_ACQUISITION_DEADLINE_MILLIS, 5_000L, Unit.MILLISECONDS));\n\n        shouldEqual(limits.id(), \"gov-limits-v1\");\n        shouldEqual(limits.limits(), expectedLimits);\n        shouldEqual(\n                limits.semanticHash(),\n                \"sha256:c0b0ec23239eb938b7610c86beb9040e2314cc723097472d9864a6f8ecee9947\");\n        shouldEqual(limits.canonicalForm(), expectedCanonicalForm());\n\n        Usage exactMaxima = usageAtDeterministicMaxima(limits);\n        for (Context context : Context.values()) {\n            shouldEqual(\n                    limits.assess(context, exactMaxima),\n                    new Assessment(Outcome.ALLOWED, Optional.empty()));\n        }\n\n        for (Limit deterministicLimit : limits.deterministicLimits()) {\n            Usage oneOver = withObserved(\n                    exactMaxima, deterministicLimit.bound(), deterministicLimit.maximum() + 1L);\n            assertExcess(\n                    limits,\n                    Context.PUBLICATION,\n                    oneOver,\n                    Outcome.REJECTED,\n                    deterministicLimit);\n            assertExcess(\n                    limits,\n                    Context.MUTATION,\n                    oneOver,\n                    Outcome.DENIED_RESOURCE_BOUND,\n                    deterministicLimit);\n        }\n\n        Map<Bound, Long> multipleExcesses = new LinkedHashMap<>(exactMaxima.observedCounters());\n        multipleExcesses.put(Bound.PARENT_EDGES, 200_001L);\n        multipleExcesses.put(Bound.PARSED_NODES, 8_193L);\n        multipleExcesses.put(Bound.YAML_UTF8_BYTES, 256L * 1024L + 1L);\n        Assessment canonicalFirst = limits.assess(\n                Context.MUTATION, Usage.complete(multipleExcesses));\n        shouldEqual(canonicalFirst.outcome(), Outcome.DENIED_RESOURCE_BOUND);\n        shouldEqual(\n                canonicalFirst.evidence(),\n                Optional.of(evidence(limits, expectedLimits.getFirst(), 256L * 1024L + 1L)));\n\n        Map<Unavailability, Operation> transientCases = Map.of(\n                Unavailability.SCHEDULER_SATURATION, Operation.PARSE_COMPILE,\n                Unavailability.DEADLINE_EXPIRED, Operation.PURE_EVALUATION,\n                Unavailability.CANCELLED_BEFORE_COMPLETE_FACTS, Operation.FACT_ACQUISITION,\n                Unavailability.ALLOCATION_RESERVATION_FAILED, Operation.FACT_ACQUISITION);\n        for (Context context : Context.values()) {\n            transientCases.forEach((failure, operation) -> {\n                Assessment retryable = limits.unavailable(context, operation, failure);\n                shouldEqual(retryable.outcome(), Outcome.RETRYABLE_RESOURCE_UNAVAILABLE);\n                shouldEqual(retryable.evidence().orElseThrow().limitSetId(), limits.id());\n                shouldEqual(retryable.evidence().orElseThrow().limitSetHash(), limits.semanticHash());\n                shouldEqual(retryable.evidence().orElseThrow().observedCounter(), OptionalLong.empty());\n            });\n        }\n\n        String unchangedV1Hash = limits.semanticHash();\n        Map<Bound, Long> externalAdmission = new EnumMap<>(limits.maxima());\n        externalAdmission.put(Bound.YAML_UTF8_BYTES, 128L * 1024L);\n        shouldEqual(limits.maximum(Bound.YAML_UTF8_BYTES), 256L * 1024L);\n        shouldEqual(limits.semanticHash(), unchangedV1Hash);\n        expectIllegalArgument(() -> GovernanceLimitSet.versioned(\"gov-limits-v1\", externalAdmission));\n        GovernanceLimitSet v2 = GovernanceLimitSet.versioned(\"gov-limits-v2\", externalAdmission);\n        shouldEqual(v2.id(), \"gov-limits-v2\");\n        shouldEqual(v2.maximum(Bound.YAML_UTF8_BYTES), 128L * 1024L);\n        shouldEqual(v2.semanticHash().equals(unchangedV1Hash), false);\n        expectUnsupported(() -> limits.maxima().put(Bound.YAML_UTF8_BYTES, 1L));\n    }\n\n    private Limit limit(Bound bound, long maximum, Unit unit) {\n        return new Limit(bound, maximum, unit);\n    }\n\n    private Usage usageAtDeterministicMaxima(GovernanceLimitSet limits) {\n        Map<Bound, Long> observed = new EnumMap<>(Bound.class);\n        limits.deterministicLimits().forEach(limit -> observed.put(limit.bound(), limit.maximum()));\n        return Usage.complete(observed);\n    }\n\n    private Usage withObserved(Usage usage, Bound bound, long observed) {\n        Map<Bound, Long> changed = new EnumMap<>(usage.observedCounters());\n        changed.put(bound, observed);\n        return Usage.complete(changed);\n    }\n\n    private void assertExcess(\n            GovernanceLimitSet limits,\n            Context context,\n            Usage usage,\n            Outcome expectedOutcome,\n            Limit exceeded) {\n        Assessment assessment = limits.assess(context, usage);\n        shouldEqual(assessment.outcome(), expectedOutcome);\n        shouldEqual(\n                assessment.evidence(),\n                Optional.of(evidence(\n                        limits, exceeded, usage.observedCounters().get(exceeded.bound()))));\n    }\n\n    private Evidence evidence(GovernanceLimitSet limits, Limit exceeded, long observed) {\n        return new Evidence(\n                limits.id(),\n                limits.semanticHash(),\n                exceeded.bound().stableId(),\n                exceeded.maximum(),\n                OptionalLong.of(observed));\n    }\n\n    private void expectIllegalArgument(Runnable action) {\n        try {\n            action.run();\n            throw new AssertionError(\"Expected an IllegalArgumentException.\");\n        } catch (IllegalArgumentException expected) {\n            shouldEqual(expected.getMessage().isBlank(), false);\n        }\n    }\n\n    private void expectUnsupported(Runnable action) {\n        try {\n            action.run();\n            throw new AssertionError(\"Expected an UnsupportedOperationException.\");\n        } catch (UnsupportedOperationException expected) {\n            shouldEqual(true, true);\n        }\n    }\n\n    private String expectedCanonicalForm() {\n        return \"\"\"\n                gov-limits-v1\n                GOV-LIMIT-YAML-UTF8-BYTES|262144|BYTES\n                GOV-LIMIT-PARSED-NODES|8192|COUNT\n                GOV-LIMIT-NESTING-DEPTH|32|DEPTH\n                GOV-LIMIT-SCALAR-UTF8-BYTES|16384|BYTES\n                GOV-LIMIT-MATCHERS|1024|COUNT\n                GOV-LIMIT-TYPED-DECLARATIONS|64|COUNT\n                GOV-LIMIT-REQUIRED-CHECKS-PER-DECLARATION|32|COUNT\n                GOV-LIMIT-DISTINCT-CHECK-REFERENCES|256|COUNT\n                GOV-LIMIT-RECEIVE-PACK-COMMANDS|256|COUNT\n                GOV-LIMIT-REFS-SCANNED|10000|COUNT\n                GOV-LIMIT-ACTIVE-LIFECYCLE-RECORDS|256|COUNT\n                GOV-LIMIT-UNIQUE-COMMITS|100000|COUNT\n                GOV-LIMIT-PARENT-EDGES|200000|COUNT\n                GOV-LIMIT-ACCOUNTED-ALLOCATION-BYTES|33554432|BYTES\n                GOV-LIMIT-DIAGNOSTICS|64|COUNT\n                GOV-LIMIT-DIAGNOSTIC-UTF8-BYTES|1024|BYTES\n                GOV-LIMIT-ENCODED-OUTPUT-BYTES|16384|BYTES\n                GOV-LIMIT-PARSE-COMPILE-DEADLINE-MILLIS|2000|MILLISECONDS\n                GOV-LIMIT-PURE-EVALUATION-DEADLINE-MILLIS|250|MILLISECONDS\n                GOV-LIMIT-FACT-ACQUISITION-DEADLINE-MILLIS|5000|MILLISECONDS\n                \"\"\";\n    }\n}\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_HChwfszwMdEYXJinbXcfulMS|fc_0649a825992f3593016a563de3200c81948d355f01623028a4",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "The specification is authored while production is absent. I’ll run the focused example without generation to establish a no-write RED.",
+      "tool_calls": [
+        {
+          "id": "call_PErzfJP6B0O0NZ0n2XcDZFG5|fc_0649a825992f3593016a563e191634819499cb6cd7a7331b93",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.repository.governance.domain.GovernanceLimitSet --example it_classifies_complete_resource_observations_under_immutable_gov_limits_v1 --report target/req-gov-027-red-pre-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_PErzfJP6B0O0NZ0n2XcDZFG5|fc_0649a825992f3593016a563e191634819499cb6cd7a7331b93",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec describes missing class works.magrathea.git.repository.governance.domain.GovernanceLimitSet.\nSpec file: src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java\nTarget path: src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java\nDo you want me to create works.magrathea.git.repository.governance.domain.GovernanceLimitSet for you? [Y/n]\nNo production files were written.\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll dry-run generation to verify the proposed skeleton while keeping production absent.",
+      "tool_calls": [
+        {
+          "id": "call_5h5jEuQR2XwpS1nbmzuAwhnH|fc_0649a825992f3593016a563e1e92c48194938fe244d63c6493",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --dry-run --profile java21 --formatter pretty --class works.magrathea.git.repository.governance.domain.GovernanceLimitSet --example it_classifies_complete_resource_observations_under_immutable_gov_limits_v1 --generation-report target/req-gov-027-generation-dry-run.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5h5jEuQR2XwpS1nbmzuAwhnH|fc_0649a825992f3593016a563e1e92c48194938fe244d63c6493",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec describes missing class works.magrathea.git.repository.governance.domain.GovernanceLimitSet.\nSpec file: src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java\nTarget path: src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java\nWould generate class skeleton: src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java\nDry-run found pending generation/update work; no files were written.\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll let javaspec run --generate be the first creator of production and require the resulting missing-member RED.",
+      "tool_calls": [
+        {
+          "id": "call_a3Vcv9d1OVflKJVj20V0GW1u|fc_0649a825992f3593016a563e233f308194b5fe16afae25d048",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.repository.governance.domain.GovernanceLimitSet --example it_classifies_complete_resource_observations_under_immutable_gov_limits_v1 --report target/req-gov-027-red-generated.json --generation-report target/req-gov-027-generation-applied.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_a3Vcv9d1OVflKJVj20V0GW1u|fc_0649a825992f3593016a563e233f308194b5fe16afae25d048",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec describes missing class works.magrathea.git.repository.governance.domain.GovernanceLimitSet.\nSpec file: src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java\nTarget path: src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java\nGenerated class skeleton: src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java\nCompilation failed:\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:10:75: error: cannot find symbol   symbol:   class Assessment   location: class works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:11:75: error: cannot find symbol   symbol:   class Bound   location: class works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:12:75: error: cannot find symbol   symbol:   class Context   location: class works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:13:75: error: cannot find symbol   symbol:   class Evidence   location: class works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:14:75: error: cannot find symbol   symbol:   class Limit   location: class works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:15:75: error: cannot find symbol   symbol:   class Operation   location: class works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:16:75: error: cannot find symbol   symbol:   class Outcome   location: class works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:17:75: error: cannot find symbol   symbol:   class Unavailability   location: class works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:18:75: error: cannot find symbol   symbol:   class Unit   location: class works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:19:75: error: cannot find symbol   symbol:   class Usage   location: class works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:116:25: error: cannot find symbol   symbol:   class Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:116:52: error: cannot find symbol   symbol:   class Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:116:13: error: cannot find symbol   symbol:   class Limit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:120:13: error: cannot find symbol   symbol:   class Usage   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:126:32: error: cannot find symbol   symbol:   class Usage   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:126:45: error: cannot find symbol   symbol:   class Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:126:13: error: cannot find symbol   symbol:   class Usage   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:134:13: error: cannot find symbol   symbol:   class Context   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:135:13: error: cannot find symbol   symbol:   class Usage   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:136:13: error: cannot find symbol   symbol:   class Outcome   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:137:13: error: cannot find symbol   symbol:   class Limit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:146:58: error: cannot find symbol   symbol:   class Limit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:146:13: error: cannot find symbol   symbol:   class Evidence   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:23:55: error: cannot find symbol   symbol:   method v1()   location: class works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:24:14: error: cannot find symbol   symbol:   class Limit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:25:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:25:60: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:26:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:26:51: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:27:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:27:49: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:28:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:28:61: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:29:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:29:47: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:30:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:30:54: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:31:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:31:67: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:32:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:32:62: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:33:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:33:58: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:34:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:34:52: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:35:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:35:61: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:36:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:36:55: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:37:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:37:53: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:38:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:38:78: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:39:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:39:47: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:40:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:40:60: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:41:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:41:64: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:42:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:42:68: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:43:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:43:68: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:44:23: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:44:71: error: cannot find symbol   symbol:   variable Unit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:46:27: error: cannot find symbol   symbol:   method id()   location: variable limits of type works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:47:27: error: cannot find symbol   symbol:   method limits()   location: variable limits of type works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:49:23: error: cannot find symbol   symbol:   method semanticHash()   location: variable limits of type works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:51:27: error: cannot find symbol   symbol:   method canonicalForm()   location: variable limits of type works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:53:9: error: cannot find symbol   symbol:   class Usage   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:54:32: error: cannot find symbol   symbol:   variable Context   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:54:14: error: cannot find symbol   symbol:   class Context   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:57:25: error: cannot find symbol   symbol:   class Assessment   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:57:36: error: cannot find symbol   symbol:   variable Outcome   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:60:47: error: cannot find symbol   symbol:   method deterministicLimits()   location: variable limits of type works.magrathea.git.repository.governance.domain.GovernanceLimitSet\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:60:14: error: cannot find symbol   symbol:   class Limit   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:61:13: error: cannot find symbol   symbol:   class Usage   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:65:21: error: cannot find symbol   symbol:   variable Context   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:67:21: error: cannot find symbol   symbol:   variable Outcome   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:71:21: error: cannot find symbol   symbol:   variable Context   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:73:21: error: cannot find symbol   symbol:   variable Outcome   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:77:13: error: cannot find symbol   symbol:   class Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:78:30: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:79:30: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:80:30: error: cannot find symbol   symbol:   variable Bound   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:81:9: error: cannot find symbol   symbol:   class Assessment   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:82:17: error: cannot find symbol   symbol:   variable Context   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:82:35: error: cannot find symbol   symbol:   variable Usage   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:83:47: error: cannot find symbol   symbol:   variable Outcome   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:88:13: error: cannot find symbol   symbol:   class Unavailability   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:88:29: error: cannot find symbol   symbol:   class Operation   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:89:17: error: cannot find symbol   symbol:   variable Unavailability   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:89:54: error: cannot find symbol   symbol:   variable Operation   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:90:17: error: cannot find symbol   symbol:   variable Unavailability   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:90:50: error: cannot find symbol   symbol:   variable Operation   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:91:17: error: cannot find symbol   symbol:   variable Unavailability   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:91:65: error: cannot find symbol   symbol:   variable Operation   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:92:17: error: cannot find symbol   symbol:   variable Unavailability   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:92:63: error: cannot find symbol   symbol:   variable Operation   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java:93:32: error: cannot find symbol   symbol:   variable Context   location: class spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "Before implementation, I’ll independently calculate the semantic digest for the exact canonical limit text.",
+      "tool_calls": [
+        {
+          "id": "call_EkF1QzHtugVaNRr45eWqoaW1|fc_0649a825992f3593016a563e338aa481948adbc3a6907d5f66",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "python3 - <<'PY'\nimport hashlib\ns='''gov-limits-v1\nGOV-LIMIT-YAML-UTF8-BYTES|262144|BYTES\nGOV-LIMIT-PARSED-NODES|8192|COUNT\nGOV-LIMIT-NESTING-DEPTH|32|DEPTH\nGOV-LIMIT-SCALAR-UTF8-BYTES|16384|BYTES\nGOV-LIMIT-MATCHERS|1024|COUNT\nGOV-LIMIT-TYPED-DECLARATIONS|64|COUNT\nGOV-LIMIT-REQUIRED-CHECKS-PER-DECLARATION|32|COUNT\nGOV-LIMIT-DISTINCT-CHECK-REFERENCES|256|COUNT\nGOV-LIMIT-RECEIVE-PACK-COMMANDS|256|COUNT\nGOV-LIMIT-REFS-SCANNED|10000|COUNT\nGOV-LIMIT-ACTIVE-LIFECYCLE-RECORDS|256|COUNT\nGOV-LIMIT-UNIQUE-COMMITS|100000|COUNT\nGOV-LIMIT-PARENT-EDGES|200000|COUNT\nGOV-LIMIT-ACCOUNTED-ALLOCATION-BYTES|33554432|BYTES\nGOV-LIMIT-DIAGNOSTICS|64|COUNT\nGOV-LIMIT-DIAGNOSTIC-UTF8-BYTES|1024|BYTES\nGOV-LIMIT-ENCODED-OUTPUT-BYTES|16384|BYTES\nGOV-LIMIT-PARSE-COMPILE-DEADLINE-MILLIS|2000|MILLISECONDS\nGOV-LIMIT-PURE-EVALUATION-DEADLINE-MILLIS|250|MILLISECONDS\nGOV-LIMIT-FACT-ACQUISITION-DEADLINE-MILLIS|5000|MILLISECONDS\n'''\nprint('sha256:' + hashlib.sha256(s.encode()).hexdigest())\nPY"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_EkF1QzHtugVaNRr45eWqoaW1|fc_0649a825992f3593016a563e338aa481948adbc3a6907d5f66",
+      "name": "bash",
+      "content": "sha256:5f74eba2b6ed89d878ccbf834ea9615ae8842ac331492957df54d2d0da8af9bc\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll update only the expected digest in the specification to the independently calculated value.",
+      "tool_calls": [
+        {
+          "id": "call_CbVAtebrZ7XATwokHZADy6vu|fc_0649a825992f3593016a563e3d2b408194ac43220e58503095",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java",
+              "edits": [
+                {
+                  "oldText": "sha256:c0b0ec23239eb938b7610c86beb9040e2314cc723097472d9864a6f8ecee9947",
+                  "newText": "sha256:5f74eba2b6ed89d878ccbf834ea9615ae8842ac331492957df54d2d0da8af9bc"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_CbVAtebrZ7XATwokHZADy6vu|fc_0649a825992f3593016a563e3d2b408194ac43220e58503095",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "The generated shell is structurally RED. I’ll replace only its empty body with the smallest coherent immutable domain implementation.",
+      "tool_calls": [
+        {
+          "id": "call_wSTOlX3UE0dHVEwn9i3ewOva|fc_0649a825992f3593016a563e5b8b548194a5299732c855e873",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java",
+              "edits": [
+                {
+                  "oldText": "package works.magrathea.git.repository.governance.domain;\n\npublic class GovernanceLimitSet { }\n",
+                  "newText": "package works.magrathea.git.repository.governance.domain;\n\nimport java.nio.charset.StandardCharsets;\nimport java.security.MessageDigest;\nimport java.security.NoSuchAlgorithmException;\nimport java.util.EnumMap;\nimport java.util.HexFormat;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.Objects;\nimport java.util.Optional;\nimport java.util.OptionalLong;\nimport java.util.regex.Pattern;\n\n/** Immutable semantic resource bounds for repository-governance decisions. */\npublic final class GovernanceLimitSet {\n    private static final String V1_ID = \"gov-limits-v1\";\n    private static final Pattern VERSIONED_ID =\n            Pattern.compile(\"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?-v[1-9][0-9]*\");\n    private static final Map<Bound, Long> V1_MAXIMA = v1Maxima();\n    private static final GovernanceLimitSet V1 = new GovernanceLimitSet(V1_ID, V1_MAXIMA);\n\n    private final String id;\n    private final List<Limit> limits;\n    private final List<Limit> deterministicLimits;\n    private final Map<Bound, Long> maxima;\n    private final String canonicalForm;\n    private final String semanticHash;\n\n    private GovernanceLimitSet(String id, Map<Bound, Long> suppliedMaxima) {\n        this.id = requireVersionedId(id);\n        Objects.requireNonNull(suppliedMaxima, \"suppliedMaxima\");\n        if (!suppliedMaxima.keySet().equals(java.util.Set.of(Bound.values()))) {\n            throw new IllegalArgumentException(\"Every semantic bound must have exactly one maximum.\");\n        }\n\n        EnumMap<Bound, Long> copiedMaxima = new EnumMap<>(Bound.class);\n        for (Bound bound : Bound.values()) {\n            Long maximum = Objects.requireNonNull(\n                    suppliedMaxima.get(bound), \"Maximum for \" + bound.stableId());\n            if (maximum <= 0L) {\n                throw new IllegalArgumentException(\n                        \"Maximum for \" + bound.stableId() + \" must be positive.\");\n            }\n            copiedMaxima.put(bound, maximum);\n        }\n        if (V1_ID.equals(id) && !copiedMaxima.equals(V1_MAXIMA)) {\n            throw new IllegalArgumentException(\n                    \"Changed semantic limits require a different named limit-set version.\");\n        }\n\n        maxima = Map.copyOf(copiedMaxima);\n        limits = java.util.Arrays.stream(Bound.values())\n                .map(bound -> new Limit(bound, copiedMaxima.get(bound), bound.unit()))\n                .toList();\n        deterministicLimits = limits.stream()\n                .filter(limit -> limit.bound().deterministic())\n                .toList();\n        canonicalForm = canonicalize(id, limits);\n        semanticHash = sha256(canonicalForm);\n    }\n\n    public static GovernanceLimitSet v1() {\n        return V1;\n    }\n\n    public static GovernanceLimitSet versioned(String id, Map<Bound, Long> maxima) {\n        return new GovernanceLimitSet(id, maxima);\n    }\n\n    public String id() {\n        return id;\n    }\n\n    public List<Limit> limits() {\n        return limits;\n    }\n\n    public List<Limit> deterministicLimits() {\n        return deterministicLimits;\n    }\n\n    public Map<Bound, Long> maxima() {\n        return maxima;\n    }\n\n    public long maximum(Bound bound) {\n        Objects.requireNonNull(bound, \"bound\");\n        return maxima.get(bound);\n    }\n\n    public String canonicalForm() {\n        return canonicalForm;\n    }\n\n    public String semanticHash() {\n        return semanticHash;\n    }\n\n    public Assessment assess(Context context, Usage usage) {\n        Objects.requireNonNull(context, \"context\");\n        Objects.requireNonNull(usage, \"usage\");\n        for (Limit limit : deterministicLimits) {\n            long observed = usage.observedCounters().get(limit.bound());\n            if (observed > limit.maximum()) {\n                Outcome outcome = switch (context) {\n                    case PUBLICATION -> Outcome.REJECTED;\n                    case MUTATION -> Outcome.DENIED_RESOURCE_BOUND;\n                };\n                return new Assessment(\n                        outcome,\n                        Optional.of(evidence(limit, OptionalLong.of(observed))));\n            }\n        }\n        return new Assessment(Outcome.ALLOWED, Optional.empty());\n    }\n\n    public Assessment unavailable(\n            Context context, Operation operation, Unavailability unavailability) {\n        Objects.requireNonNull(context, \"context\");\n        Objects.requireNonNull(operation, \"operation\");\n        Objects.requireNonNull(unavailability, \"unavailability\");\n        Bound bound = unavailability == Unavailability.ALLOCATION_RESERVATION_FAILED\n                ? Bound.ACCOUNTED_ALLOCATION_BYTES\n                : operation.deadlineBound();\n        return new Assessment(\n                Outcome.RETRYABLE_RESOURCE_UNAVAILABLE,\n                Optional.of(evidence(limit(bound), OptionalLong.empty())));\n    }\n\n    private Evidence evidence(Limit limit, OptionalLong observed) {\n        return new Evidence(\n                id,\n                semanticHash,\n                limit.bound().stableId(),\n                limit.maximum(),\n                observed);\n    }\n\n    private Limit limit(Bound bound) {\n        return limits.get(bound.ordinal());\n    }\n\n    private static String canonicalize(String id, List<Limit> limits) {\n        StringBuilder canonical = new StringBuilder(id).append('\\n');\n        limits.forEach(limit -> canonical\n                .append(limit.bound().stableId())\n                .append('|')\n                .append(limit.maximum())\n                .append('|')\n                .append(limit.unit())\n                .append('\\n'));\n        return canonical.toString();\n    }\n\n    private static String sha256(String canonicalForm) {\n        try {\n            byte[] digest = MessageDigest.getInstance(\"SHA-256\")\n                    .digest(canonicalForm.getBytes(StandardCharsets.UTF_8));\n            return \"sha256:\" + HexFormat.of().formatHex(digest);\n        } catch (NoSuchAlgorithmException exception) {\n            throw new IllegalStateException(\"SHA-256 is unavailable\", exception);\n        }\n    }\n\n    private static String requireVersionedId(String id) {\n        Objects.requireNonNull(id, \"id\");\n        if (!VERSIONED_ID.matcher(id).matches()) {\n            throw new IllegalArgumentException(\"Limit-set ID must be a stable versioned name.\");\n        }\n        return id;\n    }\n\n    private static Map<Bound, Long> v1Maxima() {\n        EnumMap<Bound, Long> maxima = new EnumMap<>(Bound.class);\n        maxima.put(Bound.YAML_UTF8_BYTES, 256L * 1024L);\n        maxima.put(Bound.PARSED_NODES, 8_192L);\n        maxima.put(Bound.NESTING_DEPTH, 32L);\n        maxima.put(Bound.SCALAR_UTF8_BYTES, 16L * 1024L);\n        maxima.put(Bound.MATCHERS, 1_024L);\n        maxima.put(Bound.TYPED_DECLARATIONS, 64L);\n        maxima.put(Bound.REQUIRED_CHECKS_PER_DECLARATION, 32L);\n        maxima.put(Bound.DISTINCT_CHECK_REFERENCES, 256L);\n        maxima.put(Bound.RECEIVE_PACK_COMMANDS, 256L);\n        maxima.put(Bound.REFS_SCANNED, 10_000L);\n        maxima.put(Bound.ACTIVE_LIFECYCLE_RECORDS, 256L);\n        maxima.put(Bound.UNIQUE_COMMITS, 100_000L);\n        maxima.put(Bound.PARENT_EDGES, 200_000L);\n        maxima.put(Bound.ACCOUNTED_ALLOCATION_BYTES, 32L * 1024L * 1024L);\n        maxima.put(Bound.DIAGNOSTICS, 64L);\n        maxima.put(Bound.DIAGNOSTIC_UTF8_BYTES, 1_024L);\n        maxima.put(Bound.ENCODED_OUTPUT_BYTES, 16L * 1024L);\n        maxima.put(Bound.PARSE_COMPILE_DEADLINE_MILLIS, 2_000L);\n        maxima.put(Bound.PURE_EVALUATION_DEADLINE_MILLIS, 250L);\n        maxima.put(Bound.FACT_ACQUISITION_DEADLINE_MILLIS, 5_000L);\n        return Map.copyOf(maxima);\n    }\n\n    public enum Context {\n        PUBLICATION,\n        MUTATION\n    }\n\n    public enum Outcome {\n        ALLOWED,\n        REJECTED,\n        DENIED_RESOURCE_BOUND,\n        RETRYABLE_RESOURCE_UNAVAILABLE\n    }\n\n    public enum Operation {\n        PARSE_COMPILE(Bound.PARSE_COMPILE_DEADLINE_MILLIS),\n        PURE_EVALUATION(Bound.PURE_EVALUATION_DEADLINE_MILLIS),\n        FACT_ACQUISITION(Bound.FACT_ACQUISITION_DEADLINE_MILLIS);\n\n        private final Bound deadlineBound;\n\n        Operation(Bound deadlineBound) {\n            this.deadlineBound = deadlineBound;\n        }\n\n        private Bound deadlineBound() {\n            return deadlineBound;\n        }\n    }\n\n    public enum Unavailability {\n        SCHEDULER_SATURATION,\n        DEADLINE_EXPIRED,\n        CANCELLED_BEFORE_COMPLETE_FACTS,\n        ALLOCATION_RESERVATION_FAILED\n    }\n\n    public enum Unit {\n        BYTES,\n        COUNT,\n        DEPTH,\n        MILLISECONDS\n    }\n\n    public enum Bound {\n        YAML_UTF8_BYTES(\"GOV-LIMIT-YAML-UTF8-BYTES\", Unit.BYTES, true),\n        PARSED_NODES(\"GOV-LIMIT-PARSED-NODES\", Unit.COUNT, true),\n        NESTING_DEPTH(\"GOV-LIMIT-NESTING-DEPTH\", Unit.DEPTH, true),\n        SCALAR_UTF8_BYTES(\"GOV-LIMIT-SCALAR-UTF8-BYTES\", Unit.BYTES, true),\n        MATCHERS(\"GOV-LIMIT-MATCHERS\", Unit.COUNT, true),\n        TYPED_DECLARATIONS(\"GOV-LIMIT-TYPED-DECLARATIONS\", Unit.COUNT, true),\n        REQUIRED_CHECKS_PER_DECLARATION(\n                \"GOV-LIMIT-REQUIRED-CHECKS-PER-DECLARATION\", Unit.COUNT, true),\n        DISTINCT_CHECK_REFERENCES(\n                \"GOV-LIMIT-DISTINCT-CHECK-REFERENCES\", Unit.COUNT, true),\n        RECEIVE_PACK_COMMANDS(\"GOV-LIMIT-RECEIVE-PACK-COMMANDS\", Unit.COUNT, true),\n        REFS_SCANNED(\"GOV-LIMIT-REFS-SCANNED\", Unit.COUNT, true),\n        ACTIVE_LIFECYCLE_RECORDS(\n                \"GOV-LIMIT-ACTIVE-LIFECYCLE-RECORDS\", Unit.COUNT, true),\n        UNIQUE_COMMITS(\"GOV-LIMIT-UNIQUE-COMMITS\", Unit.COUNT, true),\n        PARENT_EDGES(\"GOV-LIMIT-PARENT-EDGES\", Unit.COUNT, true),\n        ACCOUNTED_ALLOCATION_BYTES(\n                \"GOV-LIMIT-ACCOUNTED-ALLOCATION-BYTES\", Unit.BYTES, true),\n        DIAGNOSTICS(\"GOV-LIMIT-DIAGNOSTICS\", Unit.COUNT, true),\n        DIAGNOSTIC_UTF8_BYTES(\"GOV-LIMIT-DIAGNOSTIC-UTF8-BYTES\", Unit.BYTES, true),\n        ENCODED_OUTPUT_BYTES(\"GOV-LIMIT-ENCODED-OUTPUT-BYTES\", Unit.BYTES, true),\n        PARSE_COMPILE_DEADLINE_MILLIS(\n                \"GOV-LIMIT-PARSE-COMPILE-DEADLINE-MILLIS\", Unit.MILLISECONDS, false),\n        PURE_EVALUATION_DEADLINE_MILLIS(\n                \"GOV-LIMIT-PURE-EVALUATION-DEADLINE-MILLIS\", Unit.MILLISECONDS, false),\n        FACT_ACQUISITION_DEADLINE_MILLIS(\n                \"GOV-LIMIT-FACT-ACQUISITION-DEADLINE-MILLIS\", Unit.MILLISECONDS, false);\n\n        private final String stableId;\n        private final Unit unit;\n        private final boolean deterministic;\n\n        Bound(String stableId, Unit unit, boolean deterministic) {\n            this.stableId = stableId;\n            this.unit = unit;\n            this.deterministic = deterministic;\n        }\n\n        public String stableId() {\n            return stableId;\n        }\n\n        public Unit unit() {\n            return unit;\n        }\n\n        private boolean deterministic() {\n            return deterministic;\n        }\n    }\n\n    public record Limit(Bound bound, long maximum, Unit unit) {\n        public Limit {\n            Objects.requireNonNull(bound, \"bound\");\n            Objects.requireNonNull(unit, \"unit\");\n            if (maximum <= 0L) {\n                throw new IllegalArgumentException(\"Limit maximum must be positive.\");\n            }\n            if (unit != bound.unit()) {\n                throw new IllegalArgumentException(\"Limit unit must match its bound.\");\n            }\n        }\n    }\n\n    public record Usage(Map<Bound, Long> observedCounters) {\n        public Usage {\n            Objects.requireNonNull(observedCounters, \"observedCounters\");\n            java.util.Set<Bound> deterministicBounds = java.util.Arrays.stream(Bound.values())\n                    .filter(Bound::deterministic)\n                    .collect(java.util.stream.Collectors.toUnmodifiableSet());\n            if (!observedCounters.keySet().equals(deterministicBounds)) {\n                throw new IllegalArgumentException(\n                        \"Complete usage must contain every deterministic bound and no others.\");\n            }\n            EnumMap<Bound, Long> copied = new EnumMap<>(Bound.class);\n            observedCounters.forEach((bound, observed) -> {\n                Objects.requireNonNull(bound, \"bound\");\n                Objects.requireNonNull(observed, \"observed\");\n                if (observed < 0L) {\n                    throw new IllegalArgumentException(\"Observed counters cannot be negative.\");\n                }\n                copied.put(bound, observed);\n            });\n            observedCounters = Map.copyOf(copied);\n        }\n\n        public static Usage complete(Map<Bound, Long> observedCounters) {\n            return new Usage(observedCounters);\n        }\n    }\n\n    public record Evidence(\n            String limitSetId,\n            String limitSetHash,\n            String boundId,\n            long configuredLimit,\n            OptionalLong observedCounter) {\n        public Evidence {\n            Objects.requireNonNull(limitSetId, \"limitSetId\");\n            Objects.requireNonNull(limitSetHash, \"limitSetHash\");\n            Objects.requireNonNull(boundId, \"boundId\");\n            Objects.requireNonNull(observedCounter, \"observedCounter\");\n            if (configuredLimit <= 0L) {\n                throw new IllegalArgumentException(\"Configured limit must be positive.\");\n            }\n            if (observedCounter.isPresent() && observedCounter.getAsLong() < 0L) {\n                throw new IllegalArgumentException(\"Observed counter cannot be negative.\");\n            }\n        }\n    }\n\n    public record Assessment(Outcome outcome, Optional<Evidence> evidence) {\n        public Assessment {\n            Objects.requireNonNull(outcome, \"outcome\");\n            Objects.requireNonNull(evidence, \"evidence\");\n            if ((outcome == Outcome.ALLOWED) == evidence.isPresent()) {\n                throw new IllegalArgumentException(\n                        \"Allowed assessments have no bound evidence; all other outcomes require it.\");\n            }\n        }\n    }\n}\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_wSTOlX3UE0dHVEwn9i3ewOva|fc_0649a825992f3593016a563e5b8b548194a5299732c855e873",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Review identified two evidence assertions to tighten without changing production: transient bound metadata and incomplete-use rejection.",
+      "tool_calls": [
+        {
+          "id": "call_jBSTPsA7SzYuQLyu4BxcvrSc|fc_0649a825992f3593016a563ee783008194b4b8a8de5dda6d8c",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java",
+              "edits": [
+                {
+                  "oldText": "        shouldEqual(limits.canonicalForm(), expectedCanonicalForm());\n\n        Usage exactMaxima = usageAtDeterministicMaxima(limits);\n",
+                  "newText": "        shouldEqual(limits.canonicalForm(), expectedCanonicalForm());\n        shouldEqual(\n                java.util.Arrays.stream(Evidence.class.getRecordComponents())\n                        .map(java.lang.reflect.RecordComponent::getName)\n                        .toList(),\n                List.of(\n                        \"limitSetId\",\n                        \"limitSetHash\",\n                        \"boundId\",\n                        \"configuredLimit\",\n                        \"observedCounter\"));\n        shouldEqual(\n                List.of(Outcome.values()),\n                List.of(\n                        Outcome.ALLOWED,\n                        Outcome.REJECTED,\n                        Outcome.DENIED_RESOURCE_BOUND,\n                        Outcome.RETRYABLE_RESOURCE_UNAVAILABLE));\n\n        Usage exactMaxima = usageAtDeterministicMaxima(limits);\n"
+                },
+                {
+                  "oldText": "                shouldEqual(retryable.evidence().orElseThrow().limitSetId(), limits.id());\n                shouldEqual(retryable.evidence().orElseThrow().limitSetHash(), limits.semanticHash());\n                shouldEqual(retryable.evidence().orElseThrow().observedCounter(), OptionalLong.empty());\n            });\n        }\n\n        String unchangedV1Hash = limits.semanticHash();\n",
+                  "newText": "                Evidence retryableEvidence = retryable.evidence().orElseThrow();\n                Bound expectedBound = failure == Unavailability.ALLOCATION_RESERVATION_FAILED\n                        ? Bound.ACCOUNTED_ALLOCATION_BYTES\n                        : switch (operation) {\n                            case PARSE_COMPILE -> Bound.PARSE_COMPILE_DEADLINE_MILLIS;\n                            case PURE_EVALUATION -> Bound.PURE_EVALUATION_DEADLINE_MILLIS;\n                            case FACT_ACQUISITION -> Bound.FACT_ACQUISITION_DEADLINE_MILLIS;\n                        };\n                shouldEqual(retryableEvidence.limitSetId(), limits.id());\n                shouldEqual(retryableEvidence.limitSetHash(), limits.semanticHash());\n                shouldEqual(retryableEvidence.boundId(), expectedBound.stableId());\n                shouldEqual(retryableEvidence.configuredLimit(), limits.maximum(expectedBound));\n                shouldEqual(retryableEvidence.observedCounter(), OptionalLong.empty());\n            });\n        }\n        expectIllegalArgument(() -> Usage.complete(Map.of()));\n\n        String unchangedV1Hash = limits.semanticHash();\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_jBSTPsA7SzYuQLyu4BxcvrSc|fc_0649a825992f3593016a563ee783008194b4b8a8de5dda6d8c",
+      "name": "edit",
+      "content": "Successfully replaced 2 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll rerun the tightened focused example under Java 21.",
+      "tool_calls": [
+        {
+          "id": "call_AewwjrmGpjcwoTyrfmmkHq1K|fc_0649a825992f3593016a563f045da881948e4210a65de11ffc",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.repository.governance.domain.GovernanceLimitSet --example it_classifies_complete_resource_observations_under_immutable_gov_limits_v1 --report target/req-gov-027-green-focused.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_AewwjrmGpjcwoTyrfmmkHq1K|fc_0649a825992f3593016a563f045da881948e4210a65de11ffc",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec describes works.magrathea.git.repository.governance.domain.GovernanceLimitSet; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java\nCompiled 12 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec#it_classifies_complete_resource_observations_under_immutable_gov_limits_v1 (it classifies complete resource observations under immutable gov limits v1)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll verify the complete GovernanceLimitSet subject.",
+      "tool_calls": [
+        {
+          "id": "call_j77Go7d0MCTivwcQDZh24muB|fc_0649a825992f3593016a563f0809808194aaf6cfdcbb5eaa95",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.repository.governance.domain.GovernanceLimitSet --report target/req-gov-027-green-subject.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_j77Go7d0MCTivwcQDZh24muB|fc_0649a825992f3593016a563f0809808194aaf6cfdcbb5eaa95",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec describes works.magrathea.git.repository.governance.domain.GovernanceLimitSet; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java\nCompilation up to date (12 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec#it_classifies_complete_resource_observations_under_immutable_gov_limits_v1 (it classifies complete resource observations under immutable gov limits v1)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll verify all pure-domain JavaSpecs.",
+      "tool_calls": [
+        {
+          "id": "call_50xpuoSsiBkIkmAxQOMLPSSz|fc_0649a825992f3593016a563f0c85588194a87599465e17f444",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/req-gov-027-green-domain.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_50xpuoSsiBkIkmAxQOMLPSSz|fc_0649a825992f3593016a563f0c85588194a87599465e17f444",
+      "name": "bash",
+      "content": "Found 6 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nspec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec describes works.magrathea.git.repository.governance.domain.GovernanceLimitSet; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java\nspec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec describes works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/NextSchemaCapabilityCompleteness.java\nspec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec describes record works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuity.java\nspec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec describes record works.magrathea.git.repository.governance.domain.ProfileSelection; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java\nspec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec describes works.magrathea.git.repository.governance.domain.SemanticPolicyHash; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java\nCompilation up to date (12 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed (it compiles and evaluates bounded rules deterministically and fails closed)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics (it canonicalizes and checks the declared bootstrap snapshot as policy semantics)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration (it canonicalizes and authorizes only complete pull request merge facts that satisfy the declaration)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids (it canonicalizes and authorizes a declared lifecycle transition with exact effect ids)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_one_exact_compound_lifecycle_completion_plan (it canonicalizes and authorizes one exact compound lifecycle completion plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_a_declared_hotfix_reintegration_target_and_authorizes_only_the_exact_atomic_plan (it resolves a declared hotfix reintegration target and authorizes only the exact atomic plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one (it authorizes only an exact bound direct compatible upgrade and pins revision n plus one)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_composes_all_policy_declarations_in_one_semantic_snapshot (it composes all policy declarations in one semantic snapshot)\n  PASSED spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec#it_classifies_complete_resource_observations_under_immutable_gov_limits_v1 (it classifies complete resource observations under immutable gov limits v1)\n  PASSED spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec#it_validates_next_schema_capability_completeness_in_canonical_bounded_order (it validates next schema capability completeness in canonical bounded order)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec#it_authorizes_only_a_selection_from_the_repository_lifetime_family_in_r1 (it authorizes only a selection from the repository lifetime family in r1)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec#it_exposes_the_exact_profile_selection_supplied_at_repository_creation (it exposes the exact profile selection supplied at repository creation)\n  PASSED spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec#it_computes_the_same_canonical_hash_regardless_of_field_iteration_order (it computes the same canonical hash regardless of field iteration order)\nExamples: 13 total, 13 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll verify the governance-domain Maven module.",
+      "tool_calls": [
+        {
+          "id": "call_AxrD4RS5DiGY88lymIhHNX8g|fc_0649a825992f3593016a563f14ef8c8194909fe47364b9d094",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -pl repository-governance-domain verify -Dstyle.color=never > repository-governance-domain/target/req-gov-027-module-verify.log 2>&1; status=$?; tail -n 25 repository-governance-domain/target/req-gov-027-module-verify.log; exit $status",
+              "timeout": 300
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_AxrD4RS5DiGY88lymIhHNX8g|fc_0649a825992f3593016a563f14ef8c8194909fe47364b9d094",
+      "name": "bash",
+      "content": "[INFO] Running spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec\n[INFO] Running spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] \n[INFO] --- jar:3.4.1:jar (default-jar) @ repository-governance-domain ---\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  1.786 s\n[INFO] Finished at: 2026-07-14T15:52:24+02:00\n[INFO] ------------------------------------------------------------------------\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll run structural diagnostics on the affected Java module.",
+      "tool_calls": [
+        {
+          "id": "call_RO9FnCWrKPh3YUdmkIt6pwnN|fc_0649a825992f3593016a563f1d67e081949a9790b79f6f370b",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "refactorkit diagnostics repository-governance-domain",
+              "timeout": 300
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_RO9FnCWrKPh3YUdmkIt6pwnN|fc_0649a825992f3593016a563f1d67e081949a9790b79f6f370b",
+      "name": "bash",
+      "content": "No diagnostics.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll run the affected governance and acceptance reactor verification.",
+      "tool_calls": [
+        {
+          "id": "call_On6hD69qmuwsyayhPJarmd6s|fc_0649a825992f3593016a563f22f3b88194a7adddfbc5bfc627",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -pl repository-governance-domain,repository-governance-reactive-repository-application,repository-governance-reactive-application,repository-governance-reactive-infrastructure,acceptance-tests -am verify -Dstyle.color=never > repository-governance-domain/target/req-gov-027-affected-reactor-verify.log 2>&1; status=$?; tail -n 45 repository-governance-domain/target/req-gov-027-affected-reactor-verify.log; exit $status",
+              "timeout": 1200
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_On6hD69qmuwsyayhPJarmd6s|fc_0649a825992f3593016a563f22f3b88194a7adddfbc5bfc627",
+      "name": "bash",
+      "content": "0m 0.16s\n[WARNING] Tests run: 120, Failures: 0, Errors: 0, Skipped: 119, Time elapsed: 0.019 s -- in works.magrathea.git.acceptance.ReqNs001AcceptanceTest\n[INFO] \n[INFO] Results:\n[INFO] \n[WARNING] Tests run: 1320, Failures: 0, Errors: 0, Skipped: 1289\n[INFO] \n[INFO] \n[INFO] --- jar:3.4.1:jar (default-jar) @ acceptance-tests ---\n[WARNING] JAR will be empty - no content was marked for inclusion!\n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Summary for Magrathea Git 0.1.0-SNAPSHOT:\n[INFO] \n[INFO] Magrathea Git ...................................... SUCCESS [  0.001 s]\n[INFO] Magrathea Git :: identity-access-domain ............ SUCCESS [  0.357 s]\n[INFO] Magrathea Git :: identity-access-reactive-repository-application SUCCESS [  0.027 s]\n[INFO] Magrathea Git :: identity-access-reactive-application SUCCESS [  0.020 s]\n[INFO] Magrathea Git :: identity-access-reactive-infrastructure SUCCESS [  0.024 s]\n[INFO] Magrathea Git :: namespace-catalog-domain .......... SUCCESS [  0.485 s]\n[INFO] Magrathea Git :: namespace-catalog-reactive-repository-application SUCCESS [  0.024 s]\n[INFO] Magrathea Git :: namespace-catalog-reactive-application SUCCESS [  0.019 s]\n[INFO] Magrathea Git :: namespace-catalog-reactive-infrastructure SUCCESS [  0.015 s]\n[INFO] Magrathea Git :: git-repository-domain ............. SUCCESS [  0.012 s]\n[INFO] Magrathea Git :: git-repository-reactive-repository-application SUCCESS [  0.013 s]\n[INFO] Magrathea Git :: git-repository-reactive-application SUCCESS [  0.011 s]\n[INFO] Magrathea Git :: git-repository-reactive-infrastructure SUCCESS [  0.031 s]\n[INFO] Magrathea Git :: repository-governance-domain ...... SUCCESS [  0.698 s]\n[INFO] repository-governance-reactive-repository-application SUCCESS [  0.038 s]\n[INFO] repository-governance-reactive-application ......... SUCCESS [  0.025 s]\n[INFO] repository-governance-reactive-infrastructure ...... SUCCESS [  0.028 s]\n[INFO] Magrathea Git :: code-review-domain ................ SUCCESS [  0.012 s]\n[INFO] Magrathea Git :: code-review-reactive-repository-application SUCCESS [  0.014 s]\n[INFO] Magrathea Git :: code-review-reactive-application .. SUCCESS [  0.011 s]\n[INFO] Magrathea Git :: code-review-reactive-infrastructure SUCCESS [  0.013 s]\n[INFO] Magrathea Git :: ssh-transport-reactive-application  SUCCESS [  0.011 s]\n[INFO] Magrathea Git :: ssh-transport-reactive-infrastructure SUCCESS [  0.019 s]\n[INFO] Magrathea Git :: web-experience-adapter ............ SUCCESS [  0.077 s]\n[INFO] Magrathea Git :: bootstrap-application ............. SUCCESS [  0.091 s]\n[INFO] Magrathea Git :: acceptance-tests .................. SUCCESS [  2.765 s]\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  5.007 s\n[INFO] Finished at: 2026-07-14T15:52:42+02:00\n[INFO] ------------------------------------------------------------------------\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "All verification is green. I’ll capture the final product/report hashes and require a clean diff check.",
+      "tool_calls": [
+        {
+          "id": "call_FJW0gLaAi88kIDcZIvuvfpFy|fc_0649a825992f3593016a563f42cd4c819498353b46f9e89969",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --check"
+            }
+          }
+        },
+        {
+          "id": "call_NevTuJlt6EDOa0ywwv8GWsKl|fc_0649a825992f3593016a563f42d3508194a8791346cfc11c76",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java"
+            }
+          }
+        },
+        {
+          "id": "call_4BlFw4pFPSfmt5fwOukqZZcq|fc_0649a825992f3593016a563f42d35881948f9a99f8c58dcfb5",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/target/req-gov-027-baseline.json repository-governance-domain/target/req-gov-027-green-focused.json repository-governance-domain/target/req-gov-027-green-subject.json repository-governance-domain/target/req-gov-027-green-domain.json repository-governance-domain/target/req-gov-027-generation-dry-run.json repository-governance-domain/target/req-gov-027-generation-applied.json repository-governance-domain/target/req-gov-027-generation-final.json repository-governance-domain/target/req-gov-027-module-verify.log repository-governance-domain/target/req-gov-027-affected-reactor-verify.log"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_NevTuJlt6EDOa0ywwv8GWsKl|fc_0649a825992f3593016a563f42d3508194a8791346cfc11c76",
+      "name": "bash",
+      "content": "94673627d81d8c7aca52976a05a4f26728e2373646bacd8060de2b0dd34edb72  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java\n42c30435f372f289beaccf966debb2c6fa35b22667d3e8bacfc51937feeffc75  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_4BlFw4pFPSfmt5fwOukqZZcq|fc_0649a825992f3593016a563f42d35881948f9a99f8c58dcfb5",
+      "name": "bash",
+      "content": "4a41eb732bcc005270bc39ce80dec7d858d709c52c679ae12fe8fb43145cef18  repository-governance-domain/target/req-gov-027-baseline.json\n37502505a30e17ba01b5f6b52465882f22af3525957d52f3f860b424824db48f  repository-governance-domain/target/req-gov-027-green-focused.json\n64fdc1f7f54749d679e46e9c5668895b6512d7ae747e2c2c5ed236ec59c4d7f5  repository-governance-domain/target/req-gov-027-green-subject.json\n5fc53598b4570e7b211d777478fa22d98c3b6b3a3e71f177fd9c0dcccacdd147  repository-governance-domain/target/req-gov-027-green-domain.json\nc9a40588b66a8e468e2e41cf09fa16d49c16e88fc81a0a48756e1334fdd7e474  repository-governance-domain/target/req-gov-027-generation-dry-run.json\nf6315810b05a3e60531e91903e399aa56d71b8b00a6a77e2596257cdb0e4fe5a  repository-governance-domain/target/req-gov-027-generation-applied.json\n5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea  repository-governance-domain/target/req-gov-027-generation-final.json\n32df1815198aceaa7483a57cfd54aff4614ac45c2cbf02ae2e02f706e15e21f8  repository-governance-domain/target/req-gov-027-module-verify.log\nb3322c0ef83645ddb45aa7f2a36384b423d0fbae09152dedd639416a183e7a23  repository-governance-domain/target/req-gov-027-affected-reactor-verify.log\n",
+      "is_error": false
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_FJW0gLaAi88kIDcZIvuvfpFy|fc_0649a825992f3593016a563f42cd4c819498353b46f9e89969",
+      "name": "bash",
+      "content": "(no output)",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Implemented and validated the pure-domain GovernanceLimitSet slice: focused and subject JavaSpec 1/1, domain 13/13, Maven domain 13 tests, affected reactor BUILD SUCCESS, no diagnostics, and diff check passed. Only the generated production subject and specification changed; public integration remains separate."
+    }
+  ]
+}

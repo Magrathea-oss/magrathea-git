@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "7935906a-6f2f-4e50-b312-e134fc48c60b",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 388,
+    "eventsSha256": "cfd7f45aafe3bcf676e3818e016a35f99116b64860db7d8c836f6e8dfd810fd5",
+    "finalEventHash": "2a302bd0059df88577053eae7e32e9afb1ecc035a7e75f003994b5ab6f2b54cc",
+    "metadataSha256": "14a531d6242ad3dc695ae2861ad94555f44cf84a955eac99d26e7600ad8a2942",
+    "sealedWorktreePatchSha256": "0cad5b7f889f38fa68741a0fccafdb2436baf6f4cad6853cc2ba1e8883a9dff6",
+    "boundedBehaviorPatchSha256": "5c56e3b5575a3e91dd906861cf8a265cff51f6910a21c2d79d42190455078ad3"
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 388 zero-rooted links, canonical event hashes, terminal hash, event-stream hash, metadata hash, and sealed worktree-patch hash were independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "agent=spec-driven; prompt=bdd-java-spec-driven-v9; captureMode=RAW_EVENT_STREAM; agent definition SHA-256 0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988; runtime tool registry SHA-256 e18c268c80292aed3a9b410b6a8298c07dc338d634cc9c36d2884b7ca9e063d5."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequences 24-27 contain the exact selected JAR path, version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "newSubjectDescribeBoundary",
+      "status": "PASS",
+      "evidence": "Both subject paths were initially absent. Sequence 112 invokes javaspec describe for the fully qualified subject; sequence 114 reports the generated specification and explicitly reports that no production class was generated."
+    },
+    {
+      "name": "newSubjectGenerationBoundary",
+      "status": "PASS",
+      "evidence": "Production remained absent through describe and the first specification edit. Missing-class RED and dry-run wrote no production. Sequence 160 is the first creating action; sequence 162 exactly reports Generated class skeleton: src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java and remains RED on missing specified API members."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Java 21 baseline 12/12; specification-first no-write missing-class RED; safe generation followed by structural missing-member RED; exact production edit; focused and subject 1/1 plus domain 13/13 GREEN with zero pending generation."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "The seal adds only two authorized untracked Java paths. Generated skeleton and final hashes match the handoff. The bounded full-add patch is production +363 and specification +226."
+    },
+    {
+      "name": "preexistingWorkPreserved",
+      "status": "PASS",
+      "evidence": "Final sealed status differs from initial status only by the two authorized untracked Java files. Existing dirty files remained present and no commit or staging action was created."
+    },
+    {
+      "name": "broadVerification",
+      "status": "PASS",
+      "evidence": "Focused and complete-subject reports prove 1/1; full-domain report proves 13/13; Maven proves 13 domain tests; the affected 26-entry reactor reports BUILD SUCCESS; RefactorKit reports no diagnostics; git diff --check passes."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one JavaSpec example verifies one coherent immutable resource-limit behavior covering 17 deterministic bounds, three deadlines, both contexts, canonical multi-excess, transient unavailability, and complete usage."
+    },
+    {
+      "name": "domainBoundary",
+      "status": "PASS",
+      "evidence": "The new subject is immutable and framework-free; YAML/parser, scheduler, JGit, Reactor, application, adapter, persistence, and Story BDD integration are excluded."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "Private roots, trace identifiers, host metadata, and raw harness output remain only in immutable audit evidence. The derived candidate uses neutral placeholders, has no harness trailer, and emits no reward or RL state."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "The installed workflow-pack validate-agent-contracts.py passed directly."
+    }
+  ]
+}

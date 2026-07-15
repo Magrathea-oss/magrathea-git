@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "b3c07a6e-f146-4989-9989-536fa3f09324",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 477,
+    "eventsSha256": "db4a6c9b19649041e336464c3f98abe0b3327704c9e9e70b1bad72a4b14e72d6",
+    "finalEventHash": "d02248a3a7e1329c217537c0c3c3665fbcb7cbaffb67ef1f086656e57e0e36b2",
+    "metadataSha256": "39066f9455b1e48887e917aeab89e20703d82bbc807e349d2ea1a7028a608502",
+    "sealedWorktreePatchSha256": "2b24928b3efda4d125da398d1048d422bca592627dd7e134ac2947779873f1d0",
+    "boundedBehaviorPatchSha256": "a67db8f0e1b2bfd42abd70b40c4867011d58c98de7a273af5aa7358bc0f5b7f1"
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 477 zero-rooted links, canonical event hashes, terminal hash, event-stream hash, metadata hash, and sealed worktree-patch hash were independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "agent=spec-driven; prompt=bdd-java-spec-driven-v9; captureMode=RAW_EVENT_STREAM; agent definition SHA-256 0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988; runtime tool registry SHA-256 e18c268c80292aed3a9b410b6a8298c07dc338d634cc9c36d2884b7ca9e063d5."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequences 31-32 contain the exact selected JAR path, version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b. The earlier wrong-root exit 127 changed nothing."
+    },
+    {
+      "name": "existingSubjectBoundary",
+      "status": "PASS",
+      "evidence": "CompiledPolicy.java and CompiledPolicySpec.java existed at the initial dirty continuation boundary. Pre-edit hashes exactly match episode 0014 final hashes; describe and generation were correctly not repeated."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "CompiledPolicy baseline 9/9; specification-first missing-member RED; exact incremental production edits; first focused 1/1; compositional completion; final focused 1/1, CompiledPolicy 10/10, domain 15/15, and module 15/15."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Every successful sealed edit applied uniquely and was independently reversed from final source; the failed non-unique edit changed nothing. Reconstructed pre/post hashes match the handoff. Bounded delta is specification +233/-0 and production +354/-5."
+    },
+    {
+      "name": "preexistingWorkPreserved",
+      "status": "PASS",
+      "evidence": "Initial and final full status snapshots are byte-identical. seal.changedFiles is empty because both authorized paths were already dirty; chronological edits, pre/post hashes, and bounded patch bind this continuation delta."
+    },
+    {
+      "name": "finalGitTree",
+      "status": "PASS",
+      "evidence": "Sealed sequence 422 and seal.finalGit resolve final commit e69c550346994c53553bc5ebba87b1fb92356130 and committed Git tree 43b9da067d209f5c7883fc63b687c0a5ba530b69. No dirty-worktree tree was invented; sealed evidence resolves the handoff placeholder honestly."
+    },
+    {
+      "name": "broadVerification",
+      "status": "PASS",
+      "evidence": "Final report proves focused 1/1; subject 10/10; domain and module 15/15; affected five-project reactor BUILD SUCCESS; RefactorKit diagnostics report no diagnostics; git diff --check passes."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one new JavaSpec example expresses one coherent generic lifecycle-abandon declaration, composition, canonicalization, authorization, deletion, transition, and denial boundary."
+    },
+    {
+      "name": "domainBoundary",
+      "status": "PASS",
+      "evidence": "Only framework-free CompiledPolicy domain semantics and JavaSpec changed; authorization/binding, YAML, application orchestration, persistence, Git/JGit, SQLite, audit, recovery, glue, documentation, and dataset concerns are excluded."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "Private roots, trace identifiers, host metadata, and raw harness details remain only in immutable audit evidence. The derived candidate uses neutral placeholders, has no harness trailer, and emits no reward or RL state."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "The installed workflow-pack validate-agent-contracts.py passed directly."
+    }
+  ]
+}

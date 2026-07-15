@@ -113,7 +113,9 @@ public final class InitialGovernanceCatalogSteps {
                     snapshot.canonicalRules(),
                     snapshot.bootstrapDeclaration(),
                     snapshot.pullRequestMergeDeclaration(),
-                    snapshot.lifecycleTransitionDeclarations());
+                    snapshot.lifecycleTransitionDeclarations(),
+                    snapshot.compatibleUpgradeDeclarations(),
+                    snapshot.lifecycleCompletionDeclarations());
             requireEqual(snapshot, publicPolicy.snapshot(),
                     "snapshot determined only by public declarations for " + entry.family());
         }
