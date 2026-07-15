@@ -1,0 +1,76 @@
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationHash.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationHash.java
+new file mode 100644
+index 0000000..acb4cf6
+--- /dev/null
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationHash.java
+@@ -0,0 +1,34 @@
++package works.magrathea.git.repository.governance.domain;
++
++import java.security.MessageDigest;
++import java.security.NoSuchAlgorithmException;
++import java.util.HexFormat;
++
++public final class CanonicalExplanationHash {
++    private final String value;
++
++    public CanonicalExplanationHash(byte[] canonicalBytes) {
++        if (canonicalBytes == null) {
++            throw new InvalidCanonicalBytes();
++        }
++        value = "sha256:" + HexFormat.of().formatHex(sha256().digest(canonicalBytes));
++    }
++
++    public String value() {
++        return value;
++    }
++
++    private static MessageDigest sha256() {
++        try {
++            return MessageDigest.getInstance("SHA-256");
++        } catch (NoSuchAlgorithmException exception) {
++            throw new IllegalStateException("SHA-256 is unavailable.", exception);
++        }
++    }
++
++    public static final class InvalidCanonicalBytes extends IllegalArgumentException {
++        public InvalidCanonicalBytes() {
++            super("Canonical explanation bytes must not be null.");
++        }
++    }
++}
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationHashSpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationHashSpec.java
+new file mode 100644
+index 0000000..ee3de85
+--- /dev/null
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationHashSpec.java
+@@ -0,0 +1,30 @@
++package spec.works.magrathea.git.repository.governance.domain;
++
++import works.magrathea.git.repository.governance.domain.CanonicalExplanationHash;
++
++public class CanonicalExplanationHashSpec extends CanonicalExplanationHashSpecSupport {
++    public void it_computes_the_canonical_explanation_hash_from_canonical_utf8_bytes() {
++        byte[] canonicalBytes = {0x61, 0x62, 0x63};
++        byte[] equalCanonicalBytes = canonicalBytes.clone();
++        byte[] changedCanonicalBytes = {0x61, 0x62, 0x64};
++        String expected = "sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
++
++        beConstructedWith(canonicalBytes);
++        value().shouldReturn(expected);
++        shouldEqual(new CanonicalExplanationHash(equalCanonicalBytes).value(), expected);
++        shouldNotEqual(new CanonicalExplanationHash(changedCanonicalBytes).value(), expected);
++
++        RuntimeException failure = constructionFailure(null);
++        shouldEqual(failure.getClass(), CanonicalExplanationHash.InvalidCanonicalBytes.class);
++        shouldEqual(failure.getMessage(), "Canonical explanation bytes must not be null.");
++    }
++
++    private RuntimeException constructionFailure(byte[] canonicalBytes) {
++        try {
++            new CanonicalExplanationHash(canonicalBytes);
++            throw new AssertionError("Expected an invalid canonical explanation bytes error.");
++        } catch (RuntimeException failure) {
++            return failure;
++        }
++    }
++}

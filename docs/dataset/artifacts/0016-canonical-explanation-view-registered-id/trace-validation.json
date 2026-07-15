@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "473ef307-4c07-4166-8646-a2eb804ac38a",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 497,
+    "eventsSha256": "728c3cfab321e84aa96aee34338703a5b285a294d4bc757bd4f324e68136f203",
+    "finalEventHash": "1e8afb0718afc87f590993b65f2389dea6e0e8b4425412f607bbeb76518b7302",
+    "metadataSha256": "0e0750a01d545e9f132b64c548769ec0bf6dba9feabfcd463328bdf86fd8bbe7",
+    "sealedWorktreePatchSha256": "190ae2f6a8e81b86a4fee1504c357482409798493fdab74e592fac8ff30a2e7b",
+    "boundedBehaviorPatchSha256": "959ff2202c6d6f1ab6bb06054fea4aada5a719ca58d8bba1600281b49c42824c"
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 497 zero-rooted links, canonical hashes, terminal hash, and sealed source hashes independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "spec-driven; bdd-java-spec-driven-v9; RAW_EVENT_STREAM; tool registry e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequence 25-26 contains exact JAR, version, and required SHA-256."
+    },
+    {
+      "name": "newSubjectBoundary",
+      "status": "PASS",
+      "evidence": "Paths absent; describe created initial spec/no production; spec edit preceded production; dry-run wrote nothing; first production creator was call_7TYo5mSGTbsu6inqutZVRcD2|fc_0e94671963a991ff016a57655adad88195b69c4e6b1b5d6df3 with exact Generated record skeleton output."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Baseline 15/15; generated-skeleton expectation RED 0/1; focused GREEN 1/1; final focused 1/1 and domain/module 16/16."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two authorized paths added; final source hashes and sealed bounded patch agree."
+    },
+    {
+      "name": "preexistingWorkPreserved",
+      "status": "PASS",
+      "evidence": "Final status equals initial status plus exactly the two authorized paths."
+    },
+    {
+      "name": "finalGitTree",
+      "status": "PASS",
+      "evidence": "Commit and committed HEAD tree unchanged; no synthetic dirty tree claimed."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one example specifies exact audit-v1 acceptance and stable typed rejection."
+    },
+    {
+      "name": "domainBoundary",
+      "status": "PASS",
+      "evidence": "Only framework-free domain value and JavaSpec; Story/application/infrastructure/docs excluded."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "Candidate neutralizes private roots, has no harness trailer, reward, or RL state."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed validate-agent-contracts.py passed directly."
+    }
+  ]
+}

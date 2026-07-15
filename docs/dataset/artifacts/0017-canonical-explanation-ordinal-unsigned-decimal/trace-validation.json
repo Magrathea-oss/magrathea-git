@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "43fc1540-34c6-4189-833f-ae5a330cf045",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 305,
+    "eventsSha256": "2f526938f123d4aaf4ffae086464f360ecca100bec95e6a7c1751cee72f558dd",
+    "finalEventHash": "88c22837383d3e8dd35b469098017b09280f39b56aee77ff9787cf9b7915371d",
+    "metadataSha256": "89619177eb734124f7015d4d92a55907d491a80de1994a30cf3fdc458c2e7171",
+    "sealedWorktreePatchSha256": "7b5efe3fe93d5ef0ccc7786a38961b12701a84a9c68c860551b796e7e49dab82",
+    "boundedBehaviorPatchSha256": "9476aeb2058fccebaee900d56c1c465ac3ec681ad1e202adbfa0e63ce3d1ac75"
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 305 zero-rooted links, canonical hashes, terminal hash, and sealed source hashes independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "spec-driven; bdd-java-spec-driven-v9; RAW_EVENT_STREAM; tool registry e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequences 31-32 contain exact selected JAR, launcher version, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "newSubjectBoundary",
+      "status": "PASS",
+      "evidence": "Both paths absent; describe created the initial spec and no production; the spec edit preceded production; dry-run wrote nothing; first production creator was call_Z1NopKWNvV4r9yobO0vxarw4|fc_0a80235ebe7990a0016a576f432a9481959abbc714adbc8776 with exact Generated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java output."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Authoritative Java 21 baseline 16/16; generated empty record produced meaningful compilation RED; focused GREEN 1/1; complete domain/module 17/17; Maven BUILD SUCCESS."
+    },
+    {
+      "name": "generationCompletion",
+      "status": "PASS",
+      "evidence": "Generated skeleton was directly read and hashed; later dry-run explicitly found no pending generation/update work. Its separate executable-spec classpath diagnostic is non-authoritative; focused/full compiled runs passed."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two authorized paths added; final hashes are b8e7a961fa24f42822474131758a51d9bd214dca44aa279e5b2b2dc59f4b23b8 and c3ce41df8810c9d65aed1b7e7546b1809ee83842133798890f9990fca3a69563; exact bounded patch agrees."
+    },
+    {
+      "name": "preexistingWorkPreserved",
+      "status": "PASS",
+      "evidence": "Final sealed status equals initial unrelated work plus exactly the two authorized ordinal paths."
+    },
+    {
+      "name": "finalGitTree",
+      "status": "PASS",
+      "evidence": "Commit and committed HEAD tree remained unchanged; no synthetic dirty-worktree tree is claimed."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one JavaSpec example covers canonical unsigned-decimal acceptance, exact text preservation, and one stable typed rejection."
+    },
+    {
+      "name": "domainBoundary",
+      "status": "PASS",
+      "evidence": "Only a framework-free pure-domain record and JavaSpec were added; Story/application/infrastructure/docs work is excluded."
+    },
+    {
+      "name": "reportArtifacts",
+      "status": "WARN",
+      "evidence": "Requested JSON report paths were not emitted by the launcher. Complete commands, exit states, and causally relevant console outputs remain sealed and are the verification evidence."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "Derived candidate neutralizes private roots and temporary paths and contains no harness trailer, reward, or RL state."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    }
+  ]
+}

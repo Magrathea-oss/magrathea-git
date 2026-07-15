@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "6e6e6b6b-1ece-4e19-9aab-933da617a7a2",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 263,
+    "eventsSha256": "99609448ad5b983823aac161f3d282a68f3f21b39ae458c074c45877ba7fda0e",
+    "finalEventHash": "4216b44467959426bd73fbf054048a78ba24c6145acac706cca84327e9a69275",
+    "metadataSha256": "bc0fca576338a2d3d2d5a2309e7974acdafac92ed5bd5d3269250bdf6de1a5c0",
+    "sealedWorktreePatchSha256": "bc04776c5ac193f9f9c901f0484c45548d27b163d744a2c124036a7c789dfbc9",
+    "boundedBehaviorPatchSha256": "fa6311f6023be7b69514bde52fad55de1dd1eb33070c61ffd96b863f9962d81d"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "generationToolCallId": "call_CsBogs0NYv9OL4ImGtI1sRJC|fc_03b518ed3f5e7683016a57798f38ec81919035f9421d1de998",
+    "generationOutputLine": "Generated class skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationHash.java",
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationHash.java"
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 263 zero-rooted links, canonical hashes, terminal hash, and sealed source hashes independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "spec-driven; bdd-java-spec-driven-v9; RAW_EVENT_STREAM; tool registry e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequences 25-26 contain exact selected JAR, launcher version, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "newSubjectBoundary",
+      "status": "PASS",
+      "evidence": "Both paths absent; describe created the initial spec and no production; spec edit preceded production; dry-run wrote nothing; first production creator was call_CsBogs0NYv9OL4ImGtI1sRJC|fc_03b518ed3f5e7683016a57798f38ec81919035f9421d1de998 with exact Generated class skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationHash.java output."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Authoritative Java 21 baseline 17/17; generated skeleton produced meaningful InvalidCanonicalBytes compilation RED; focused GREEN 1/1; complete domain/module 18/18; Maven BUILD SUCCESS."
+    },
+    {
+      "name": "generationCompletion",
+      "status": "PASS",
+      "evidence": "Generation report records TYPE_SKELETON APPLIED; generated skeleton was read; final reports record zero pending generation work/stubs."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two authorized paths added; final hashes dbd9a1bc893f1e88625bbe6ebf31f48776563701b95fb978aec462175db0c4df and 11fde02daf2d4ff50d80e245eef3b1fdd1931c2219b997236922f048aff450bb agree with source and bounded patch."
+    },
+    {
+      "name": "preexistingWorkPreserved",
+      "status": "PASS",
+      "evidence": "Final sealed status equals initial unrelated work plus exactly the two authorized CanonicalExplanationHash paths."
+    },
+    {
+      "name": "finalGitTree",
+      "status": "PASS",
+      "evidence": "Commit and committed HEAD tree remained unchanged; no synthetic dirty-worktree tree is claimed."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one JavaSpec example covers direct canonical-byte SHA-256 identity, equal/changed bytes, exact lowercase framing, and stable null rejection."
+    },
+    {
+      "name": "domainBoundary",
+      "status": "PASS",
+      "evidence": "Only a framework-free pure-domain value and JavaSpec were added; Story/application/infrastructure/docs behavior is excluded."
+    },
+    {
+      "name": "machineReports",
+      "status": "PASS",
+      "evidence": "Focused/full JavaSpec and generation reports exist, are read in the trace, and their final SHA-256 values are sealed."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "Derived candidate neutralizes the selected JAR root and excludes report host metadata, private paths, harness trailers, rewards, and RL state."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "473ef307-4c07-4166-8646-a2eb804ac38a",
+  "startedAt": "2026-07-15T10:44:05.547Z",
+  "sealedAt": "2026-07-15T10:53:17.283Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 497,
+  "finalEventHash": "1e8afb0718afc87f590993b65f2389dea6e0e8b4425412f607bbeb76518b7302",
+  "eventsSha256": "728c3cfab321e84aa96aee34338703a5b285a294d4bc757bd4f324e68136f203",
+  "metadataSha256": "0e0750a01d545e9f132b64c548769ec0bf6dba9feabfcd463328bdf86fd8bbe7",
+  "patchSha256": "190ae2f6a8e81b86a4fee1504c357482409798493fdab74e592fac8ff30a2e7b",
+  "changedFiles": [
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java",
+      "status": "untracked"
+    },
+    {
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java",
+      "status": "untracked"
+    }
+  ],
+  "initialGit": {
+    "head": "9fb8b304941d5f00c720ed7702b093dbb6fd69dd",
+    "tree": "f014050f6f73b468760dff25b63870327716a535",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 5321431b45f9e607bf855546d5563a0397c89d45 5321431b45f9e607bf855546d5563a0397c89d45 docs/adr/0008-evaluate-optional-repository-git-flow-governance.md\n1 .M N... 100644 100644 100644 9488453dbe1f42f0628096314305c33f0ba1cb88 9488453dbe1f42f0628096314305c33f0ba1cb88 docs/arc42/04-solution-strategy.adoc\n1 .M N... 100644 100644 100644 fa8ae87459509f42b2f815b19b03158dc444e0dd fa8ae87459509f42b2f815b19b03158dc444e0dd docs/arc42/08-crosscutting-concepts.adoc\n1 .M N... 100644 100644 100644 27573c6e2b0a321fe3af83d15ee6218d57ad21c1 27573c6e2b0a321fe3af83d15ee6218d57ad21c1 docs/arc42/09-architecture-decisions.adoc\n1 .M N... 100644 100644 100644 bda5256b47a5da45c026186e9115570cd99e1c07 bda5256b47a5da45c026186e9115570cd99e1c07 docs/arc42/10-quality-requirements.adoc\n1 .M N... 100644 100644 100644 76945f7225c3c0a7ef60e926d7a2e44d107419e6 76945f7225c3c0a7ef60e926d7a2e44d107419e6 docs/arc42/11-risks-and-technical-debt.adoc\n1 .M N... 100644 100644 100644 42d99e328678858c294cf9f22bb337b1f25daf31 42d99e328678858c294cf9f22bb337b1f25daf31 docs/arc42/12-glossary.adoc\n1 .M N... 100644 100644 100644 4c1d81d39c33fcbe8e6a824f8e5a9d9477fb056e 4c1d81d39c33fcbe8e6a824f8e5a9d9477fb056e docs/arc42/appendix-requirements.adoc\n1 .M N... 100644 100644 100644 230d7cdaa223e7dc41f34ae5f2a80ea29bd2a3a0 230d7cdaa223e7dc41f34ae5f2a80ea29bd2a3a0 src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/CanonicalGovernanceExplanationAcceptanceHarness.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/CanonicalGovernanceExplanationSteps.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqGov039AcceptanceIT.java"
+  },
+  "finalGit": {
+    "head": "9fb8b304941d5f00c720ed7702b093dbb6fd69dd",
+    "tree": "f014050f6f73b468760dff25b63870327716a535",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 5321431b45f9e607bf855546d5563a0397c89d45 5321431b45f9e607bf855546d5563a0397c89d45 docs/adr/0008-evaluate-optional-repository-git-flow-governance.md\n1 .M N... 100644 100644 100644 9488453dbe1f42f0628096314305c33f0ba1cb88 9488453dbe1f42f0628096314305c33f0ba1cb88 docs/arc42/04-solution-strategy.adoc\n1 .M N... 100644 100644 100644 fa8ae87459509f42b2f815b19b03158dc444e0dd fa8ae87459509f42b2f815b19b03158dc444e0dd docs/arc42/08-crosscutting-concepts.adoc\n1 .M N... 100644 100644 100644 27573c6e2b0a321fe3af83d15ee6218d57ad21c1 27573c6e2b0a321fe3af83d15ee6218d57ad21c1 docs/arc42/09-architecture-decisions.adoc\n1 .M N... 100644 100644 100644 bda5256b47a5da45c026186e9115570cd99e1c07 bda5256b47a5da45c026186e9115570cd99e1c07 docs/arc42/10-quality-requirements.adoc\n1 .M N... 100644 100644 100644 76945f7225c3c0a7ef60e926d7a2e44d107419e6 76945f7225c3c0a7ef60e926d7a2e44d107419e6 docs/arc42/11-risks-and-technical-debt.adoc\n1 .M N... 100644 100644 100644 42d99e328678858c294cf9f22bb337b1f25daf31 42d99e328678858c294cf9f22bb337b1f25daf31 docs/arc42/12-glossary.adoc\n1 .M N... 100644 100644 100644 4c1d81d39c33fcbe8e6a824f8e5a9d9477fb056e 4c1d81d39c33fcbe8e6a824f8e5a9d9477fb056e docs/arc42/appendix-requirements.adoc\n1 .M N... 100644 100644 100644 230d7cdaa223e7dc41f34ae5f2a80ea29bd2a3a0 230d7cdaa223e7dc41f34ae5f2a80ea29bd2a3a0 src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/CanonicalGovernanceExplanationAcceptanceHarness.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/CanonicalGovernanceExplanationSteps.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqGov039AcceptanceIT.java\n? repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\n? repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java"
+  }
+}

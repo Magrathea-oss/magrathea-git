@@ -1,0 +1,739 @@
+{
+  "schemaVersion": "derived-sft-messages-v1",
+  "episodeId": "0016-canonical-explanation-view-registered-id",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "coverage": {
+    "requirementId": "REQ-GOV-039",
+    "sliceId": "REQ-GOV-039-SPEC-001",
+    "classification": "PARTIAL_PURE_DOMAIN_SUPPORT",
+    "behavior": "Accept exactly audit-v1 and reject every other input with stable InvalidViewId.",
+    "gherkinScenario": "Produce the bounded audit-v1 RFC 8785 governance explanation contract",
+    "gherkinScenarioCompletion": false,
+    "note": "Serialization/canonicalization/hashing/overflow/orchestration/integration excluded."
+  },
+  "derivationPolicy": {
+    "chronology": "ascending immutable source chronology",
+    "sourceToolStartSequences": [
+      25,
+      115,
+      121,
+      127,
+      133,
+      157,
+      163,
+      193,
+      205,
+      211,
+      253,
+      283,
+      289,
+      313,
+      319,
+      349,
+      391,
+      403,
+      427,
+      433,
+      439,
+      445,
+      451,
+      457,
+      463,
+      469
+    ],
+    "toolCalls": "real names, IDs, and complete bounded arguments",
+    "toolResults": "matching real results; broad output reduced to causally relevant exact lines",
+    "removed": [
+      "discovery",
+      "repetition",
+      "private roots",
+      "host metadata",
+      "harness trailers",
+      "raw final handoff"
+    ],
+    "hiddenReasoningIncluded": false
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "generationToolCallId": "call_7TYo5mSGTbsu6inqutZVRcD2|fc_0e94671963a991ff016a57655adad88195b69c4e6b1b5d6df3",
+    "generationOutputLine": "Generated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java",
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id"
+    ],
+    "subjects": [
+      "ProfileSelection",
+      "ProfileFamilyContinuity",
+      "SemanticPolicyHash",
+      "CompiledPolicy",
+      "NextSchemaCapabilityCompleteness",
+      "GovernanceLimitSet",
+      "CanonicalExplanationView"
+    ],
+    "reason": "Same governance-domain repository, accumulated verification, dirty-worktree, and commit-ancestry family; grouping prevents leakage."
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Implement one new-subject pure-domain JavaSpec behavior with exact pre-baseline fingerprinting, strict describe/run --generate creation boundaries, meaningful RED, smallest GREEN, focused/domain/module verification, and preservation of unrelated dirty work."
+    },
+    {
+      "role": "user",
+      "content": "For REQ-GOV-039-SPEC-001, create CanonicalExplanationView accepting exactly audit-v1 and rejecting null, blank, or other IDs with stable InvalidViewId. Exclude JSON, canonicalization, hashing, overflow, sidecar, orchestration, and acceptance glue."
+    },
+    {
+      "role": "assistant",
+      "content": "Bind the exact JavaSpec executable before baseline.",
+      "tool_calls": [
+        {
+          "id": "call_uliiZPKfVHial1AMimGq40vq|fc_0e94671963a991ff016a576489968c8195979f0488459ea35a",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "bin/javaspec --launcher-fingerprint"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_uliiZPKfVHial1AMimGq40vq|fc_0e94671963a991ff016a576489968c8195979f0488459ea35a",
+      "name": "bash",
+      "content": "javaspec.launcher.version=1.0.0-RC4-dev-3790931\njavaspec.launcher.jar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar\njavaspec.launcher.sha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Prove both new-subject paths absent.",
+      "tool_calls": [
+        {
+          "id": "call_AIbUvEpQTCgm3OAYeXRk9nSx|fc_0e94671963a991ff016a5764cf72488195a17cef3f9050bca3",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "test ! -e repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java && test ! -e repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java && printf 'CanonicalExplanationView production and specification paths are absent.\\n'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_AIbUvEpQTCgm3OAYeXRk9nSx|fc_0e94671963a991ff016a5764cf72488195a17cef3f9050bca3",
+      "name": "bash",
+      "content": "CanonicalExplanationView production and specification paths are absent.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind initial commit and tree.",
+      "tool_calls": [
+        {
+          "id": "call_lAplN1MuejeB73o38aQZoGMG|fc_0e94671963a991ff016a5764d401a48195853974d37a88d693",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git rev-parse HEAD && git rev-parse 'HEAD^{tree}'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_lAplN1MuejeB73o38aQZoGMG|fc_0e94671963a991ff016a5764d401a48195853974d37a88d693",
+      "name": "bash",
+      "content": "9fb8b304941d5f00c720ed7702b093dbb6fd69dd\nf014050f6f73b468760dff25b63870327716a535\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Establish the Java 21 domain baseline.",
+      "tool_calls": [
+        {
+          "id": "call_gBLwpzH8tQpUOJoD2TKHEv5O|fc_0e94671963a991ff016a5764db437c81959c1ae1b81868e938",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/req-gov-039-baseline-report.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_gBLwpzH8tQpUOJoD2TKHEv5O|fc_0e94671963a991ff016a5764db437c81959c1ae1b81868e938",
+      "name": "bash",
+      "content": "Examples: 15 total, 15 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Use describe as the first authoring action; production remains absent.",
+      "tool_calls": [
+        {
+          "id": "call_7B8rBXN71z3dE6bZ5qMXs7rV|fc_0e94671963a991ff016a5764e98030819599e8b017f37e1814",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec describe works.magrathea.git.repository.governance.domain.CanonicalExplanationView"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_7B8rBXN71z3dE6bZ5qMXs7rV|fc_0e94671963a991ff016a5764e98030819599e8b017f37e1814",
+      "name": "bash",
+      "content": "Generated specification support: target/generated-sources/javaspec/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpecSupport.java\nGenerated specification: src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java\nSpecification class: spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec\nDescribed class: works.magrathea.git.repository.governance.domain.CanonicalExplanationView\nNo production class was generated. Run `javaspec run` to continue the PHPSpec-style workflow.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Hash the described spec skeleton.",
+      "tool_calls": [
+        {
+          "id": "call_hItSAYMBpHcXbs7WuKiWC5VQ|fc_0e94671963a991ff016a576529b47c8195bbcf1453f998f3bf",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_hItSAYMBpHcXbs7WuKiWC5VQ|fc_0e94671963a991ff016a576529b47c8195bbcf1453f998f3bf",
+      "name": "bash",
+      "content": "f1eee4ce3bdaf7d8111cd3361398a36a2a4e19632bf43ecde771df52697df09d  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Replace the placeholder with one exact-ID behavior.",
+      "tool_calls": [
+        {
+          "id": "call_tj3SLm5EZGkOKfdWMvyb3VnF|fc_0e94671963a991ff016a5765312e348195be46bbbfbef302b6",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java",
+              "edits": [
+                {
+                  "oldText": "    public void it_is_initializable() {\n        shouldHaveType(CanonicalExplanationView.class);\n    }\n",
+                  "newText": "    public void it_represents_only_the_registered_audit_v1_view() {\n        String registeredViewId = \"audit-v1\";\n\n        shouldBeARecord();\n        beConstructedWith(registeredViewId);\n        id().shouldReturn(registeredViewId);\n\n        for (String rejectedViewId : new String[] {null, \"\", \" \", \"audit-v2\"}) {\n            RuntimeException failure = constructionFailure(rejectedViewId);\n            shouldEqual(failure.getClass().getSimpleName(), \"InvalidViewId\");\n            shouldEqual(failure.getMessage(), \"Canonical explanation view ID must be audit-v1.\");\n        }\n    }\n\n    private RuntimeException constructionFailure(String viewId) {\n        try {\n            new CanonicalExplanationView(viewId);\n            throw new AssertionError(\"Expected an invalid view ID error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_tj3SLm5EZGkOKfdWMvyb3VnF|fc_0e94671963a991ff016a5765312e348195be46bbbfbef302b6",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Dry-run the focused spec without writes.",
+      "tool_calls": [
+        {
+          "id": "call_yoMsRyK3ZyjtL99l65T4d4MH|fc_0e94671963a991ff016a57655332bc819590871c163be3261e",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --dry-run --compile --profile java21 --formatter pretty --class works.magrathea.git.repository.governance.domain.CanonicalExplanationView --example it_represents_only_the_registered_audit_v1_view --generation-report target/req-gov-039-dry-run-generation.json --report target/req-gov-039-dry-run-report.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_yoMsRyK3ZyjtL99l65T4d4MH|fc_0e94671963a991ff016a57655332bc819590871c163be3261e",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nWould update specification support: target/generated-sources/javaspec/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpecSupport.java\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec describes missing record works.magrathea.git.repository.governance.domain.CanonicalExplanationView.\nSpec file: src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java\nTarget path: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\nWould generate record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\nDry-run found pending generation/update work; no files were written.\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "Let run --generate first create production and retain executable RED.",
+      "tool_calls": [
+        {
+          "id": "call_7TYo5mSGTbsu6inqutZVRcD2|fc_0e94671963a991ff016a57655adad88195b69c4e6b1b5d6df3",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.repository.governance.domain.CanonicalExplanationView --example it_represents_only_the_registered_audit_v1_view --generation-report target/req-gov-039-red-generation.json --report target/req-gov-039-red-report.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_7TYo5mSGTbsu6inqutZVRcD2|fc_0e94671963a991ff016a57655adad88195b69c4e6b1b5d6df3",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nUpdated specification support: target/generated-sources/javaspec/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpecSupport.java\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec describes missing record works.magrathea.git.repository.governance.domain.CanonicalExplanationView.\nSpec file: src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java\nTarget path: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\nGenerated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\nCompiled 14 source file(s) to target/javaspec-classes.\nExample results:\n  FAILED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec#it_represents_only_the_registered_audit_v1_view (it represents only the registered audit v1 view): Assertion failed - java.lang.AssertionError: Expected an invalid view ID error.\nExamples: 1 total, 0 passed, 1 failed, 0 broken, 0 skipped, 0 pending.\nFailed examples:\n  FAILED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec#it_represents_only_the_registered_audit_v1_view (it represents only the registered audit v1 view): Assertion failed - java.lang.AssertionError: Expected an invalid view ID error.\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "Inspect the generated production skeleton.",
+      "tool_calls": [
+        {
+          "id": "call_BWrcIj4xazbnhNsG52mRJ1o4|fc_0e94671963a991ff016a576563cfe8819597c26226600a84ac",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_BWrcIj4xazbnhNsG52mRJ1o4|fc_0e94671963a991ff016a576563cfe8819597c26226600a84ac",
+      "name": "read",
+      "content": "package works.magrathea.git.repository.governance.domain;\n\npublic record CanonicalExplanationView(String id) { }\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Verify applied generation and no pending stubs.",
+      "tool_calls": [
+        {
+          "id": "call_WBP0yaPozhSHKZAltQwHq49Y|fc_0e94671963a991ff016a576585bcb081959848d49b88f9414e",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "repository-governance-domain/target/req-gov-039-red-generation.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_WBP0yaPozhSHKZAltQwHq49Y|fc_0e94671963a991ff016a576585bcb081959848d49b88f9414e",
+      "name": "read",
+      "content": "{\n  \"schemaVersion\": 1,\n  \"outcome\": \"FAILED\",\n  \"exitCode\": 1,\n  \"proceed\": true,\n  \"actions\": [\n    {\"kind\": \"SPEC_SUPPORT\", \"path\": \"spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpecSupport.java\", \"status\": \"APPLIED\"},\n    {\"kind\": \"TYPE_SKELETON\", \"path\": \"works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\", \"status\": \"APPLIED\"}\n  ],\n  \"appliedWrites\": 2,\n  \"pendingGenerationWork\": 0,\n  \"pendingStubs\": []\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind the spec before its construction refactor.",
+      "tool_calls": [
+        {
+          "id": "call_8Vb4KvbFCDAi8ZD54BgpRa2G|fc_0e94671963a991ff016a57659ed5588195aca8d3b976b6278a",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8Vb4KvbFCDAi8ZD54BgpRa2G|fc_0e94671963a991ff016a57659ed5588195aca8d3b976b6278a",
+      "name": "bash",
+      "content": "5f766fd4ec1d28ba3f0054b1a9e284c3ce32ade28878d838b1de68fe220efc7b  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Use direct construction for the invariant-bearing record.",
+      "tool_calls": [
+        {
+          "id": "call_Ucf3TSfGbYg0RycKUd4QqTAj|fc_0e94671963a991ff016a5765a155e4819596ca46616c5a1771",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java",
+              "edits": [
+                {
+                  "oldText": "        shouldBeARecord();\n        beConstructedWith(registeredViewId);\n        id().shouldReturn(registeredViewId);\n",
+                  "newText": "        shouldBeARecord();\n        CanonicalExplanationView view = new CanonicalExplanationView(registeredViewId);\n        shouldEqual(view.id(), registeredViewId);\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Ucf3TSfGbYg0RycKUd4QqTAj|fc_0e94671963a991ff016a5765a155e4819596ca46616c5a1771",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind the generated production skeleton.",
+      "tool_calls": [
+        {
+          "id": "call_1CDhDJrR1c2mfBc3xptroiO2|fc_0e94671963a991ff016a5765ae56d48195acebcc979b41b517",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1CDhDJrR1c2mfBc3xptroiO2|fc_0e94671963a991ff016a5765ae56d48195acebcc979b41b517",
+      "name": "bash",
+      "content": "3a37b8707db22a77f68910c7f31b0f3c6314a0a2bedef11db3e760e6bb638625  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Implement exact equality and one stable error.",
+      "tool_calls": [
+        {
+          "id": "call_aVurNGgnjwWQT0cJDFMWtYAR|fc_0e94671963a991ff016a5765b8e1cc8195855f728d34f7eab7",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java",
+              "edits": [
+                {
+                  "oldText": "public record CanonicalExplanationView(String id) { }\n",
+                  "newText": "public record CanonicalExplanationView(String id) {\n    private static final String REGISTERED_V1_ID = \"audit-v1\";\n\n    public CanonicalExplanationView {\n        if (!REGISTERED_V1_ID.equals(id)) {\n            throw new InvalidViewId();\n        }\n    }\n\n    public static final class InvalidViewId extends IllegalArgumentException {\n        public InvalidViewId() {\n            super(\"Canonical explanation view ID must be audit-v1.\");\n        }\n    }\n}\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_aVurNGgnjwWQT0cJDFMWtYAR|fc_0e94671963a991ff016a5765b8e1cc8195855f728d34f7eab7",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Regenerate support and run focused GREEN.",
+      "tool_calls": [
+        {
+          "id": "call_skrM3akWAmzkILt5rTYjMBPg|fc_0e94671963a991ff016a5765ca459c819584b5b40cafedacba",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.repository.governance.domain.CanonicalExplanationView --example it_represents_only_the_registered_audit_v1_view --generation-report target/req-gov-039-green-generation.json --report target/req-gov-039-green-report.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_skrM3akWAmzkILt5rTYjMBPg|fc_0e94671963a991ff016a5765ca459c819584b5b40cafedacba",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nUpdated specification support: target/generated-sources/javaspec/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpecSupport.java\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec describes record works.magrathea.git.repository.governance.domain.CanonicalExplanationView; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\nCompiled 14 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec#it_represents_only_the_registered_audit_v1_view (it represents only the registered audit v1 view)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Retain the exact production new-file patch.",
+      "tool_calls": [
+        {
+          "id": "call_BdlqSxyoTuuwvYe9fY1hs6UI|fc_0e94671963a991ff016a5765e9e1f08195b14fc96fa0e6e543",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --no-index -- /dev/null repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java; status=$?; test \"$status\" -eq 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_BdlqSxyoTuuwvYe9fY1hs6UI|fc_0e94671963a991ff016a5765e9e1f08195b14fc96fa0e6e543",
+      "name": "bash",
+      "content": "diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\nnew file mode 100644\nindex 0000000..903bbf9\n--- /dev/null\n+++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\n@@ -0,0 +1,17 @@\n+package works.magrathea.git.repository.governance.domain;\n+\n+public record CanonicalExplanationView(String id) {\n+    private static final String REGISTERED_V1_ID = \"audit-v1\";\n+\n+    public CanonicalExplanationView {\n+        if (!REGISTERED_V1_ID.equals(id)) {\n+            throw new InvalidViewId();\n+        }\n+    }\n+\n+    public static final class InvalidViewId extends IllegalArgumentException {\n+        public InvalidViewId() {\n+            super(\"Canonical explanation view ID must be audit-v1.\");\n+        }\n+    }\n+}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind the exact public error type.",
+      "tool_calls": [
+        {
+          "id": "call_h6dj5eoekBLoBM2Jy0oNeqVG|fc_0e94671963a991ff016a5765f6256481958bc9d2548baff328",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java",
+              "edits": [
+                {
+                  "oldText": "            shouldEqual(failure.getClass().getSimpleName(), \"InvalidViewId\");\n",
+                  "newText": "            shouldEqual(failure.getClass(), CanonicalExplanationView.InvalidViewId.class);\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_h6dj5eoekBLoBM2Jy0oNeqVG|fc_0e94671963a991ff016a5765f6256481958bc9d2548baff328",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Re-run focused behavior after refactor.",
+      "tool_calls": [
+        {
+          "id": "call_mNGFLDJr0KMkAckEFry2vyXI|fc_0e94671963a991ff016a57660443248195a87cbabd7bcfe59e",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.repository.governance.domain.CanonicalExplanationView --example it_represents_only_the_registered_audit_v1_view --report target/req-gov-039-refactor-report.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_mNGFLDJr0KMkAckEFry2vyXI|fc_0e94671963a991ff016a57660443248195a87cbabd7bcfe59e",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec describes record works.magrathea.git.repository.governance.domain.CanonicalExplanationView; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\nCompiled 14 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec#it_represents_only_the_registered_audit_v1_view (it represents only the registered audit v1 view)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Verify the complete domain suite.",
+      "tool_calls": [
+        {
+          "id": "call_lkH3yDP9Jd498v3ct6FQu0PC|fc_0e94671963a991ff016a576609d7588195acdb7d5d82307df5",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/req-gov-039-final-spec-report.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_lkH3yDP9Jd498v3ct6FQu0PC|fc_0e94671963a991ff016a576609d7588195acdb7d5d82307df5",
+      "name": "bash",
+      "content": "Examples: 16 total, 16 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Run affected Maven verification.",
+      "tool_calls": [
+        {
+          "id": "call_qZ8GP8YzkBAnOtPGxZKqi6xA|fc_0e94671963a991ff016a576610b2688195bb197ffe83dfb04c",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -pl repository-governance-domain -am verify -Dstyle.color=never",
+              "timeout": 240
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_qZ8GP8YzkBAnOtPGxZKqi6xA|fc_0e94671963a991ff016a576610b2688195bb197ffe83dfb04c",
+      "name": "bash",
+      "content": "[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0\n[INFO] Magrathea Git :: repository-governance-domain ...... SUCCESS [  1.723 s]\n[INFO] BUILD SUCCESS\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind final source hashes.",
+      "tool_calls": [
+        {
+          "id": "call_w2eEE4JkJAYdv1Y88Wmdavde|fc_0e94671963a991ff016a576618fef481958c1ea89cfedff898",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_w2eEE4JkJAYdv1Y88Wmdavde|fc_0e94671963a991ff016a576618fef481958c1ea89cfedff898",
+      "name": "bash",
+      "content": "6b20474c73cb69def14255c3538ba52734e7da3b7594af33cea64895f5bfb3c1  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\na25f2aaf68fddf43c9683ba26cbc34a025c6682a328f979b70aa20179d94057b  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind report hashes.",
+      "tool_calls": [
+        {
+          "id": "call_5ZPUhKE2cKMqFs2UeIMr8Dqs|fc_0e94671963a991ff016a57661cec5c81958a9b57d370115cd2",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/target/req-gov-039-baseline-report.json repository-governance-domain/target/req-gov-039-dry-run-generation.json repository-governance-domain/target/req-gov-039-red-generation.json repository-governance-domain/target/req-gov-039-red-report.json repository-governance-domain/target/req-gov-039-green-generation.json repository-governance-domain/target/req-gov-039-green-report.json repository-governance-domain/target/req-gov-039-refactor-report.json repository-governance-domain/target/req-gov-039-final-spec-report.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5ZPUhKE2cKMqFs2UeIMr8Dqs|fc_0e94671963a991ff016a57661cec5c81958a9b57d370115cd2",
+      "name": "bash",
+      "content": "150520fed1d41f9df7d23c64c06ab394ba2a80fd3680bf49b9730865d2c698a2  repository-governance-domain/target/req-gov-039-baseline-report.json\n28a4c25c476c61834f827315eb29288019db2a6d274864f88cc9fa4555718aef  repository-governance-domain/target/req-gov-039-dry-run-generation.json\n58693f660daeb84d9bb36d6bfa7e274d2b7012c9bb19df0912fee5782f444313  repository-governance-domain/target/req-gov-039-red-generation.json\n3ea3cb424ca35e15f389687d5388cf999a0bfaccc94bd5e139581046575d70c4  repository-governance-domain/target/req-gov-039-red-report.json\n6ecc41d38fccf6673cbdbb93dfbeffef12134380a72dc635a0280e6be837b083  repository-governance-domain/target/req-gov-039-green-generation.json\nb332e0064d224d6a68e3665a42fc04ef345b7aa38ce28fb8ce5424294a90825a  repository-governance-domain/target/req-gov-039-green-report.json\n9d7c880520ee7966b90ab10d67faff4a6202594d99bb4f19e8727733447cd76e  repository-governance-domain/target/req-gov-039-refactor-report.json\n085a8b2a07bfc71fb33004ba2e3bd5b35d104be4e4eb23c0c5d8ebdb4400fd95  repository-governance-domain/target/req-gov-039-final-spec-report.json\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Confirm final commit/tree.",
+      "tool_calls": [
+        {
+          "id": "call_gwHEiwReh86T2LooOWhaBEpO|fc_0e94671963a991ff016a576626855081959f5759763656c250",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git rev-parse HEAD && git rev-parse 'HEAD^{tree}'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_gwHEiwReh86T2LooOWhaBEpO|fc_0e94671963a991ff016a576626855081959f5759763656c250",
+      "name": "bash",
+      "content": "9fb8b304941d5f00c720ed7702b093dbb6fd69dd\nf014050f6f73b468760dff25b63870327716a535\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Verify scope and preservation.",
+      "tool_calls": [
+        {
+          "id": "call_Ni1dEgeG2ar0mCG7RePEaifk|fc_0e94671963a991ff016a57662bffac8195a6b92a180485ba15",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git status --porcelain=v2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Ni1dEgeG2ar0mCG7RePEaifk|fc_0e94671963a991ff016a57662bffac8195a6b92a180485ba15",
+      "name": "bash",
+      "content": "1 .M N... 100644 100644 100644 5321431b45f9e607bf855546d5563a0397c89d45 5321431b45f9e607bf855546d5563a0397c89d45 docs/adr/0008-evaluate-optional-repository-git-flow-governance.md\n1 .M N... 100644 100644 100644 9488453dbe1f42f0628096314305c33f0ba1cb88 9488453dbe1f42f0628096314305c33f0ba1cb88 docs/arc42/04-solution-strategy.adoc\n1 .M N... 100644 100644 100644 fa8ae87459509f42b2f815b19b03158dc444e0dd fa8ae87459509f42b2f815b19b03158dc444e0dd docs/arc42/08-crosscutting-concepts.adoc\n1 .M N... 100644 100644 100644 27573c6e2b0a321fe3af83d15ee6218d57ad21c1 27573c6e2b0a321fe3af83d15ee6218d57ad21c1 docs/arc42/09-architecture-decisions.adoc\n1 .M N... 100644 100644 100644 bda5256b47a5da45c026186e9115570cd99e1c07 bda5256b47a5da45c026186e9115570cd99e1c07 docs/arc42/10-quality-requirements.adoc\n1 .M N... 100644 100644 100644 76945f7225c3c0a7ef60e926d7a2e44d107419e6 76945f7225c3c0a7ef60e926d7a2e44d107419e6 docs/arc42/11-risks-and-technical-debt.adoc\n1 .M N... 100644 100644 100644 42d99e328678858c294cf9f22bb337b1f25daf31 42d99e328678858c294cf9f22bb337b1f25daf31 docs/arc42/12-glossary.adoc\n1 .M N... 100644 100644 100644 4c1d81d39c33fcbe8e6a824f8e5a9d9477fb056e 4c1d81d39c33fcbe8e6a824f8e5a9d9477fb056e docs/arc42/appendix-requirements.adoc\n1 .M N... 100644 100644 100644 230d7cdaa223e7dc41f34ae5f2a80ea29bd2a3a0 230d7cdaa223e7dc41f34ae5f2a80ea29bd2a3a0 src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/CanonicalGovernanceExplanationAcceptanceHarness.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/CanonicalGovernanceExplanationSteps.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqGov039AcceptanceIT.java\n? repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\n? repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Retain the exact final specification patch.",
+      "tool_calls": [
+        {
+          "id": "call_PGnTKBECkmq9KFSebMILP7ew|fc_0e94671963a991ff016a57663400ac81959833e5a79a2d3fd6",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --no-index -- /dev/null repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java; status=$?; test \"$status\" -eq 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_PGnTKBECkmq9KFSebMILP7ew|fc_0e94671963a991ff016a57663400ac81959833e5a79a2d3fd6",
+      "name": "bash",
+      "content": "diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java\nnew file mode 100644\nindex 0000000..a50d116\n--- /dev/null\n+++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java\n@@ -0,0 +1,28 @@\n+package spec.works.magrathea.git.repository.governance.domain;\n+\n+import works.magrathea.git.repository.governance.domain.CanonicalExplanationView;\n+\n+public class CanonicalExplanationViewSpec extends CanonicalExplanationViewSpecSupport {\n+    public void it_represents_only_the_registered_audit_v1_view() {\n+        String registeredViewId = \"audit-v1\";\n+\n+        shouldBeARecord();\n+        CanonicalExplanationView view = new CanonicalExplanationView(registeredViewId);\n+        shouldEqual(view.id(), registeredViewId);\n+\n+        for (String rejectedViewId : new String[] {null, \"\", \" \", \"audit-v2\"}) {\n+            RuntimeException failure = constructionFailure(rejectedViewId);\n+            shouldEqual(failure.getClass(), CanonicalExplanationView.InvalidViewId.class);\n+            shouldEqual(failure.getMessage(), \"Canonical explanation view ID must be audit-v1.\");\n+        }\n+    }\n+\n+    private RuntimeException constructionFailure(String viewId) {\n+        try {\n+            new CanonicalExplanationView(viewId);\n+            throw new AssertionError(\"Expected an invalid view ID error.\");\n+        } catch (RuntimeException failure) {\n+            return failure;\n+        }\n+    }\n+}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Implemented-and-validated partial REQ-GOV-039 support: exact audit-v1 acceptance, stable InvalidViewId rejection, strict generated-skeleton RED/GREEN evidence, domain 16/16, Maven BUILD SUCCESS, exact hashes, and preserved unrelated work. Independent curation remains required."
+    }
+  ]
+}

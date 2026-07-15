@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0016-canonical-explanation-view-registered-id",
+  "parentEpisodeId": null,
+  "continuationId": "canonical-explanation-view-registered-id",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+    "initialCommit": "9fb8b304941d5f00c720ed7702b093dbb6fd69dd",
+    "initialTree": "f014050f6f73b468760dff25b63870327716a535",
+    "finalCommit": "9fb8b304941d5f00c720ed7702b093dbb6fd69dd",
+    "finalTree": "f014050f6f73b468760dff25b63870327716a535",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-3790931",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-3790931; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Initial unrelated Gherkin/docs/Cucumber work preserved; final status adds only the two authorized CanonicalExplanationView paths.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement exactly REQ-GOV-039-SPEC-001: accept only audit-v1 and reject other IDs with stable InvalidViewId.",
+    "requirements": [
+      "REQ-GOV-039",
+      "ADR-0008-D39"
+    ],
+    "requirementIds": [
+      "REQ-GOV-039"
+    ],
+    "scenarioIds": [
+      "REQ-GOV-039-SPEC-001",
+      "Produce the bounded audit-v1 RFC 8785 governance explanation contract"
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java",
+      "repository-governance-domain/target/** (ignored evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "One sealed pure-domain new-subject JavaSpec behavior with exact executable provenance, strict generation boundary, meaningful RED, smallest GREEN, authorized scope, preserved work, and broad GREEN.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 497 zero-rooted links, canonical hashes, terminal hash, and sealed source hashes independently recomputed."
+      },
+      {
+        "name": "agentAndPrompt",
+        "status": "PASS",
+        "evidence": "spec-driven; bdd-java-spec-driven-v9; RAW_EVENT_STREAM; tool registry e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Pre-baseline sequence 25-26 contains exact JAR, version, and required SHA-256."
+      },
+      {
+        "name": "newSubjectBoundary",
+        "status": "PASS",
+        "evidence": "Paths absent; describe created initial spec/no production; spec edit preceded production; dry-run wrote nothing; first production creator was call_7TYo5mSGTbsu6inqutZVRcD2|fc_0e94671963a991ff016a57655adad88195b69c4e6b1b5d6df3 with exact Generated record skeleton output."
+      },
+      {
+        "name": "redGreen",
+        "status": "PASS",
+        "evidence": "Baseline 15/15; generated-skeleton expectation RED 0/1; focused GREEN 1/1; final focused 1/1 and domain/module 16/16."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly two authorized paths added; final source hashes and sealed bounded patch agree."
+      },
+      {
+        "name": "preexistingWorkPreserved",
+        "status": "PASS",
+        "evidence": "Final status equals initial status plus exactly the two authorized paths."
+      },
+      {
+        "name": "finalGitTree",
+        "status": "PASS",
+        "evidence": "Commit and committed HEAD tree unchanged; no synthetic dirty tree claimed."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "Exactly one example specifies exact audit-v1 acceptance and stable typed rejection."
+      },
+      {
+        "name": "domainBoundary",
+        "status": "PASS",
+        "evidence": "Only framework-free domain value and JavaSpec; Story/application/infrastructure/docs excluded."
+      },
+      {
+        "name": "privacyAndRl",
+        "status": "PASS",
+        "evidence": "Candidate neutralizes private roots, has no harness trailer, reward, or RL state."
+      },
+      {
+        "name": "agentContracts",
+        "status": "PASS",
+        "evidence": "Installed validate-agent-contracts.py passed directly."
+      },
+      {
+        "name": "workflowOwnedSchema",
+        "status": "PASS",
+        "evidence": "Installed V2 schema SHA-256 af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7."
+      },
+      {
+        "name": "candidateMechanicalValidation",
+        "status": "PASS",
+        "evidence": "Chronology, pairing, privacy, and lineage passed; independent curation pending."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward or RL state."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 26,
+      "timestamp": "2026-07-15T10:44:25.048Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "bin/javaspec --launcher-fingerprint"
+      },
+      "result": "Exact version/JAR/SHA-256.",
+      "exitCode": 0,
+      "summary": "Executable provenance captured before baseline."
+    },
+    {
+      "sequence": 116,
+      "timestamp": "2026-07-15T10:45:35.640Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "test ! -e repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java && test ! -e repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java && printf 'CanonicalExplanationView production and specification paths are absent.\\n'"
+      },
+      "result": "Absent.",
+      "exitCode": 0,
+      "summary": "Both paths absent."
+    },
+    {
+      "sequence": 128,
+      "timestamp": "2026-07-15T10:45:50.743Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/req-gov-039-baseline-report.json",
+        "timeout": 120
+      },
+      "result": "15/15.",
+      "exitCode": 0,
+      "summary": "Pre-authoring baseline passed."
+    },
+    {
+      "sequence": 134,
+      "timestamp": "2026-07-15T10:46:01.651Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec describe works.magrathea.git.repository.governance.domain.CanonicalExplanationView"
+      },
+      "result": "Generated spec; no production.",
+      "exitCode": 0,
+      "summary": "Describe created spec and no production."
+    },
+    {
+      "sequence": 164,
+      "timestamp": "2026-07-15T10:47:18.162Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java",
+        "edits": [
+          {
+            "oldText": "    public void it_is_initializable() {\n        shouldHaveType(CanonicalExplanationView.class);\n    }\n",
+            "newText": "    public void it_represents_only_the_registered_audit_v1_view() {\n        String registeredViewId = \"audit-v1\";\n\n        shouldBeARecord();\n        beConstructedWith(registeredViewId);\n        id().shouldReturn(registeredViewId);\n\n        for (String rejectedViewId : new String[] {null, \"\", \" \", \"audit-v2\"}) {\n            RuntimeException failure = constructionFailure(rejectedViewId);\n            shouldEqual(failure.getClass().getSimpleName(), \"InvalidViewId\");\n            shouldEqual(failure.getMessage(), \"Canonical explanation view ID must be audit-v1.\");\n        }\n    }\n\n    private RuntimeException constructionFailure(String viewId) {\n        try {\n            new CanonicalExplanationView(viewId);\n            throw new AssertionError(\"Expected an invalid view ID error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n"
+          }
+        ]
+      },
+      "result": "One exact spec edit.",
+      "exitCode": 0,
+      "summary": "Semantic spec authored first."
+    },
+    {
+      "sequence": 194,
+      "timestamp": "2026-07-15T10:47:48.155Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --dry-run --compile --profile java21 --formatter pretty --class works.magrathea.git.repository.governance.domain.CanonicalExplanationView --example it_represents_only_the_registered_audit_v1_view --generation-report target/req-gov-039-dry-run-generation.json --report target/req-gov-039-dry-run-report.json",
+        "timeout": 120
+      },
+      "result": "Exit 1; no writes.",
+      "exitCode": 1,
+      "summary": "Dry-run proposed exact record without writes."
+    },
+    {
+      "sequence": 206,
+      "timestamp": "2026-07-15T10:47:57.882Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.repository.governance.domain.CanonicalExplanationView --example it_represents_only_the_registered_audit_v1_view --generation-report target/req-gov-039-red-generation.json --report target/req-gov-039-red-report.json",
+        "timeout": 120
+      },
+      "result": "Generated exact skeleton; 0/1, zero pending.",
+      "exitCode": 1,
+      "summary": "Generation first created production and expectation RED."
+    },
+    {
+      "sequence": 254,
+      "timestamp": "2026-07-15T10:48:38.020Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "repository-governance-domain/target/req-gov-039-red-generation.json"
+      },
+      "result": "TYPE_SKELETON APPLIED; zero pending.",
+      "exitCode": 0,
+      "summary": "Generation complete."
+    },
+    {
+      "sequence": 290,
+      "timestamp": "2026-07-15T10:49:07.631Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java",
+        "edits": [
+          {
+            "oldText": "        shouldBeARecord();\n        beConstructedWith(registeredViewId);\n        id().shouldReturn(registeredViewId);\n",
+            "newText": "        shouldBeARecord();\n        CanonicalExplanationView view = new CanonicalExplanationView(registeredViewId);\n        shouldEqual(view.id(), registeredViewId);\n"
+          }
+        ]
+      },
+      "result": "One exact spec edit.",
+      "exitCode": 0,
+      "summary": "Direct-construction spec refactor applied."
+    },
+    {
+      "sequence": 320,
+      "timestamp": "2026-07-15T10:49:32.200Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java",
+        "edits": [
+          {
+            "oldText": "public record CanonicalExplanationView(String id) { }\n",
+            "newText": "public record CanonicalExplanationView(String id) {\n    private static final String REGISTERED_V1_ID = \"audit-v1\";\n\n    public CanonicalExplanationView {\n        if (!REGISTERED_V1_ID.equals(id)) {\n            throw new InvalidViewId();\n        }\n    }\n\n    public static final class InvalidViewId extends IllegalArgumentException {\n        public InvalidViewId() {\n            super(\"Canonical explanation view ID must be audit-v1.\");\n        }\n    }\n}\n"
+          }
+        ]
+      },
+      "result": "One exact production edit.",
+      "exitCode": 0,
+      "summary": "Smallest production invariant applied."
+    },
+    {
+      "sequence": 350,
+      "timestamp": "2026-07-15T10:49:49.350Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.repository.governance.domain.CanonicalExplanationView --example it_represents_only_the_registered_audit_v1_view --generation-report target/req-gov-039-green-generation.json --report target/req-gov-039-green-report.json",
+        "timeout": 120
+      },
+      "result": "1/1.",
+      "exitCode": 0,
+      "summary": "Focused GREEN."
+    },
+    {
+      "sequence": 404,
+      "timestamp": "2026-07-15T10:50:31.203Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java",
+        "edits": [
+          {
+            "oldText": "            shouldEqual(failure.getClass().getSimpleName(), \"InvalidViewId\");\n",
+            "newText": "            shouldEqual(failure.getClass(), CanonicalExplanationView.InvalidViewId.class);\n"
+          }
+        ]
+      },
+      "result": "One exact spec edit.",
+      "exitCode": 0,
+      "summary": "Exact error type assertion applied."
+    },
+    {
+      "sequence": 428,
+      "timestamp": "2026-07-15T10:50:46.935Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.repository.governance.domain.CanonicalExplanationView --example it_represents_only_the_registered_audit_v1_view --report target/req-gov-039-refactor-report.json",
+        "timeout": 120
+      },
+      "result": "1/1.",
+      "exitCode": 0,
+      "summary": "Final focused GREEN."
+    },
+    {
+      "sequence": 434,
+      "timestamp": "2026-07-15T10:50:51.295Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/req-gov-039-final-spec-report.json",
+        "timeout": 120
+      },
+      "result": "16/16.",
+      "exitCode": 0,
+      "summary": "Complete domain suite GREEN."
+    },
+    {
+      "sequence": 440,
+      "timestamp": "2026-07-15T10:51:00.482Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain -am verify -Dstyle.color=never",
+        "timeout": 240
+      },
+      "result": "16 tests; BUILD SUCCESS.",
+      "exitCode": 0,
+      "summary": "Maven verification GREEN."
+    },
+    {
+      "sequence": 446,
+      "timestamp": "2026-07-15T10:51:06.026Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java"
+      },
+      "result": "6b20474c73cb69def14255c3538ba52734e7da3b7594af33cea64895f5bfb3c1; a25f2aaf68fddf43c9683ba26cbc34a025c6682a328f979b70aa20179d94057b.",
+      "exitCode": 0,
+      "summary": "Final source hashes captured."
+    },
+    {
+      "sequence": 458,
+      "timestamp": "2026-07-15T10:51:20.017Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git rev-parse HEAD && git rev-parse 'HEAD^{tree}'"
+      },
+      "result": "9fb8b304... / f014050f....",
+      "exitCode": 0,
+      "summary": "Final commit/tree unchanged."
+    },
+    {
+      "sequence": 464,
+      "timestamp": "2026-07-15T10:51:24.407Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2"
+      },
+      "result": "Initial entries plus two authorized paths.",
+      "exitCode": 0,
+      "summary": "Final scope preserves unrelated work."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/bounded-behavior.patch",
+      "sha256": "959ff2202c6d6f1ab6bb06054fea4aada5a719ca58d8bba1600281b49c42824c",
+      "byteSize": 2685,
+      "description": "Exact two-file new-subject delta from sealed observations."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "sealed launcher/boundary/RED/GREEN sequence",
+        "exitCode": 0,
+        "summary": "Fingerprint; absence; describe; generate RED; focused/domain GREEN."
+      },
+      {
+        "command": "./mvnw -pl repository-governance-domain -am verify -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "16 tests and BUILD SUCCESS."
+      },
+      {
+        "command": "independent schema/hash/privacy/pairing/scope/contracts",
+        "exitCode": 0,
+        "summary": "All mechanical gates passed."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/trace-validation.json",
+        "sha256": "b894c7ed45f196c4a544dd499888f73566d7af2fc7a1eb5e25fe41e0dcc867eb",
+        "mediaType": "application/json",
+        "byteSize": 3066,
+        "description": "Independent trace validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/bounded-behavior.patch",
+        "sha256": "959ff2202c6d6f1ab6bb06054fea4aada5a719ca58d8bba1600281b49c42824c",
+        "mediaType": "text/x-patch",
+        "byteSize": 2685,
+        "description": "Exact bounded delta."
+      },
+      {
+        "path": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/evidence-summary.md",
+        "sha256": "98c154fb9da3c7ca199e3a61def5c496ad7c737107a0b5f210196eaeef11ed8d",
+        "mediaType": "text/markdown",
+        "byteSize": 1673,
+        "description": "Evidence summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/resume-capsule.md",
+        "sha256": "c036f26501d7bbfa41b2f435da08420c447f20663a1090dc5602ef334372ea40",
+        "mediaType": "text/markdown",
+        "byteSize": 1246,
+        "description": "Resume capsule."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "CanonicalExplanationView accepts exactly audit-v1 and rejects all other inputs with stable public InvalidViewId."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": null,
+    "peakContextTokens": 73813,
+    "totalInputTokens": 120134,
+    "cachedInputTokens": 3213824,
+    "outputTokens": 15106,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 82
+  },
+  "curation": {
+    "status": "CURATED_SFT_CANDIDATE",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "Independent dataset-curator approval required.",
+      "REQ-GOV-039 remains partial; serialization, canonicalization, hashing, overflow/sidecar, orchestration, persistence/audit, docs, and acceptance integration excluded.",
+      "Direct-construction spec refactor preceded production edit to support null-rejecting record invariant.",
+      "First GREEN was followed by exact-error-type spec refactor and full re-verification.",
+      "Authorized files remain untracked; exact content bound by sealed events, hashes, and patch.",
+      "No RL sidecar or reward."
+    ],
+    "sftEligibility": {
+      "status": "CANDIDATE",
+      "reason": "Mechanically valid RAW_EVENT_STREAM JavaSpec behavior; independent curation remains required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No independent evaluation approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/events.jsonl",
+      "sha256": "728c3cfab321e84aa96aee34338703a5b285a294d4bc757bd4f324e68136f203",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 1306313,
+      "description": "Immutable raw events."
+    },
+    {
+      "path": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/metadata.json",
+      "sha256": "0e0750a01d545e9f132b64c548769ec0bf6dba9feabfcd463328bdf86fd8bbe7",
+      "mediaType": "application/json",
+      "byteSize": 3923,
+      "description": "Trajectory metadata."
+    },
+    {
+      "path": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/seal.json",
+      "sha256": "05b7904ed6e98ea874eb49ea4ffa91bc566609b47b273dc6f70dcf8b750a04ab",
+      "mediaType": "application/json",
+      "byteSize": 5087,
+      "description": "Seal manifest."
+    },
+    {
+      "path": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/sealed-worktree.patch",
+      "sha256": "190ae2f6a8e81b86a4fee1504c357482409798493fdab74e592fac8ff30a2e7b",
+      "mediaType": "text/x-patch",
+      "byteSize": 75767,
+      "description": "Full immutable sealed patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/bounded-behavior.patch",
+      "sha256": "959ff2202c6d6f1ab6bb06054fea4aada5a719ca58d8bba1600281b49c42824c",
+      "mediaType": "text/x-patch",
+      "byteSize": 2685,
+      "description": "Exact bounded delta."
+    },
+    {
+      "path": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/trace-validation.json",
+      "sha256": "b894c7ed45f196c4a544dd499888f73566d7af2fc7a1eb5e25fe41e0dcc867eb",
+      "mediaType": "application/json",
+      "byteSize": 3066,
+      "description": "Independent validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/evidence-summary.md",
+      "sha256": "98c154fb9da3c7ca199e3a61def5c496ad7c737107a0b5f210196eaeef11ed8d",
+      "mediaType": "text/markdown",
+      "byteSize": 1673,
+      "description": "Evidence summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/resume-capsule.md",
+      "sha256": "c036f26501d7bbfa41b2f435da08420c447f20663a1090dc5602ef334372ea40",
+      "mediaType": "text/markdown",
+      "byteSize": 1246,
+      "description": "Resume capsule."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "9fb8b304941d5f00c720ed7702b093dbb6fd69dd",
+    "currentTree": "f014050f6f73b468760dff25b63870327716a535",
+    "requirementIds": [
+      "REQ-GOV-039"
+    ],
+    "scenarioIds": [
+      "REQ-GOV-039-SPEC-001"
+    ],
+    "currentBehavior": "Accept exactly audit-v1; reject null/empty/blank/other IDs with stable public InvalidViewId.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java",
+        "sha256": "6b20474c73cb69def14255c3538ba52734e7da3b7594af33cea64895f5bfb3c1",
+        "byteSize": 513
+      },
+      {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java",
+        "sha256": "a25f2aaf68fddf43c9683ba26cbc34a025c6682a328f979b70aa20179d94057b",
+        "byteSize": 1176
+      }
+    ],
+    "lastVerifiedResult": "Focused 1/1, complete domain/module 16/16, Maven BUILD SUCCESS, zero pending.",
+    "lastFailureOrStop": "Meaningful generated-skeleton expectation RED, 1 failed and zero pending.",
+    "unresolvedWork": [
+      "Independent dataset-curator review.",
+      "Serialization, canonicalization, hashing, overflow/sidecar, orchestration, persistence/audit, documentation, acceptance integration."
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java",
+      "docs/dataset/**"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-3790931; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b",
+    "nextPermittedAction": "Parent delegates read-only dataset-curator review of exact hashes and unified governance-domain partition family; preserve unrelated work."
+  }
+}

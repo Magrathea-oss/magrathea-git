@@ -1,0 +1,57 @@
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java
+new file mode 100644
+index 0000000..903bbf9
+--- /dev/null
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java
+@@ -0,0 +1,17 @@
++package works.magrathea.git.repository.governance.domain;
++
++public record CanonicalExplanationView(String id) {
++    private static final String REGISTERED_V1_ID = "audit-v1";
++
++    public CanonicalExplanationView {
++        if (!REGISTERED_V1_ID.equals(id)) {
++            throw new InvalidViewId();
++        }
++    }
++
++    public static final class InvalidViewId extends IllegalArgumentException {
++        public InvalidViewId() {
++            super("Canonical explanation view ID must be audit-v1.");
++        }
++    }
++}
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java
+new file mode 100644
+index 0000000..a50d116
+--- /dev/null
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java
+@@ -0,0 +1,28 @@
++package spec.works.magrathea.git.repository.governance.domain;
++
++import works.magrathea.git.repository.governance.domain.CanonicalExplanationView;
++
++public class CanonicalExplanationViewSpec extends CanonicalExplanationViewSpecSupport {
++    public void it_represents_only_the_registered_audit_v1_view() {
++        String registeredViewId = "audit-v1";
++
++        shouldBeARecord();
++        CanonicalExplanationView view = new CanonicalExplanationView(registeredViewId);
++        shouldEqual(view.id(), registeredViewId);
++
++        for (String rejectedViewId : new String[] {null, "", " ", "audit-v2"}) {
++            RuntimeException failure = constructionFailure(rejectedViewId);
++            shouldEqual(failure.getClass(), CanonicalExplanationView.InvalidViewId.class);
++            shouldEqual(failure.getMessage(), "Canonical explanation view ID must be audit-v1.");
++        }
++    }
++
++    private RuntimeException constructionFailure(String viewId) {
++        try {
++            new CanonicalExplanationView(viewId);
++            throw new AssertionError("Expected an invalid view ID error.");
++        } catch (RuntimeException failure) {
++            return failure;
++        }
++    }
++}

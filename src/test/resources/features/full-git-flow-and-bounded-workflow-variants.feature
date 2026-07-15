@@ -171,24 +171,28 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
     And policy evaluation itself performs no transfer, filesystem, network, script, or shell work
 
   @REQ-GOV-037 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario Outline: Give custom profiles semantic parity for every advanced public primitive
-    Given a bundled profile and a custom profile declare semantically equivalent <advanced primitive>
+  Scenario Outline: Give custom profiles semantic parity through the shared public primitive path
+    Given a bundled profile and a custom profile declare a semantically equivalent <public primitive>
     And the common compiler produces the same canonical public primitive model under the same schema, compiler, gov-limits-v1, and referenced immutable trust hashes
     And any referenced trust snapshot is visible and permitted to the custom publisher rather than defined or imported during evaluation
-    When both profiles are evaluated against identical complete facts
-    Then their decision code, stable diagnostic bytes and ordering, effect plan, and canonical explanation are byte-equal
+    When both profiles are evaluated against identical complete facts for the same "audit-v1" redacted view
+    Then their decision code, stable diagnostic bytes and ordering, effect plan, and RFC 8785 canonical "semanticResult" bytes and "semanticResultHash" are byte-equal
+    And profile family, version, semantic hash, binding revision, and provenance remain outside "semanticResult", so their different "context" values and whole-view hashes do not violate semantic parity
     And provenance may affect only publication authority, catalog placement, support, and update recommendations
     And the bundled profile has no private field, default, precedence, evaluator, adapter, trust source, or bypass
-
-    Examples:
-      | advanced primitive                       |
-      | lifecycle start and abandonment          |
+    And later parity vectors remain deferred until these separately specified public primitives are implemented and validated:
+      | deferred public primitive                |
       | support-line maintenance                 |
       | merge topology and source disposition    |
       | controlled disposable-ref rebuild        |
       | signed-tag trust                         |
       | release and hotfix concurrency           |
       | authorized cross-repository integration  |
+
+    Examples:
+      | public primitive                         |
+      | implemented lifecycle start              |
+      | implemented fixed-DELETE abandonment     |
 
   @REQ-GOV-038 @functional-requirement @non-functional-requirement @not-implemented
   Scenario: Report complete conformance and principal-specific legal actions without mutation
@@ -210,26 +214,59 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
     And any basis revision change makes the returned snapshot token stale, and a later mutation always revalidates current facts
 
   @REQ-GOV-039 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: Produce a bounded RFC 8785 canonical governance explanation
-    Given the canonical media type is "application/vnd.magrathea.governance-explanation.v1+json"
-    And the explanation view is redacted before canonicalization
-    When the same typed workflow request is explained from the same complete decision facts
-    Then RFC 8785 JSON Canonicalization Scheme produces identical canonical bytes
-    And the canonical payload contains:
-      | required semantic evidence                                      |
-      | explanation schema, compiler, policy schema, and limit-set IDs  |
-      | profile family, version, semantic hash, and binding revision    |
-      | decision, typed request kind, and request fingerprint           |
-      | stable principal ID and authorization revision                  |
-      | repository snapshot token and only relevant object IDs and facts |
-      | matched public primitive IDs and stable reason IDs              |
-      | ordered transaction groups and effects                          |
-    And reason arrays order platform reasons before profile reasons and then by reason-catalog ordinal, affected-fact kind, and canonical fact ID
-    And effects order by transaction group, dependency order, effect kind, and canonical ref
-    And human or localized messages, wall clock, correlation or trace IDs, host, process, and transport metadata remain in a noncanonical envelope
-    And each redacted view has its own canonical payload and view hash without revealing secrets, credentials, private key material, pack bytes, or unrelated facts
-    And exceeding the explanation bounds fails closed with a canonical resource-bound explanation containing counts and the limit but no partial ALLOW plan
-    And the fixed ordered explanation of REQ-GOV-016 remains valid only for that operation and does not implement this general format
+  Scenario: Produce the bounded audit-v1 RFC 8785 governance explanation contract
+    Given "audit-v1" is the only v1 redacted view
+    And the canonical payload alone has media type "application/vnd.magrathea.governance-explanation.v1+json"
+    And redaction removes unreadable and unrelated facts before validation, ordering, canonicalization, and hashing
+    When the same typed workflow request is explained from the same complete decision facts and the same authorized "audit-v1" projection
+    Then the closed payload has exactly these root members and nesting:
+      | root member         | exact value shape                                              |
+      | context             | an object containing the authorized decision basis            |
+      | semanticResult      | an object containing only decision, matches, reasons, and effects |
+      | semanticResultHash  | a string containing the hash of semanticResult                 |
+    And "context" has exactly these members and nested members:
+      | member      | exact shape and string-scalar members                                      |
+      | view        | an object with id                                                        |
+      | format      | an object with explanationSchemaId, compilerId, policySchemaId, limitSetId |
+      | profile     | an object with family, version, semanticHash                             |
+      | binding     | an object with revision                                                  |
+      | request     | an object with kind, fingerprint, and an evidence array of name/value objects |
+      | principal   | an object with id, authorizationRevision                                |
+      | repository  | an object with snapshotToken and a relevantFacts array of kind/id/value objects |
+    And "view.id" is "audit-v1"
+    And "repository.relevantFacts" contains only relevant object IDs and facts
+    And "semanticResult" has exactly these members and nested members:
+      | member               | exact shape and string-scalar members                                      |
+      | decision             | one string                                                                 |
+      | matchedPrimitiveIds  | an array of public primitive ID strings                                    |
+      | reasons              | an array of source/id/catalogOrdinal/affectedFactKind/canonicalFactId objects |
+      | transactionGroups    | an array of objects with id, ordinal, and effects                           |
+    And every "transactionGroups.effects" entry has exactly id, dependencyIds, kind, canonicalRef, and a name/value evidence array
+    And every leaf is a valid Unicode string; numbers, booleans, nulls, unknown members, duplicate object names, duplicate IDs, duplicate evidence names, and duplicate complete entries are rejected
+    And RFC 8785 JSON Canonicalization Scheme emits UTF-8 bytes without whitespace, preserving strings without Unicode normalization and rejecting lone surrogates, NaN, and Infinity
+    And every array has this deterministic total order, using RFC 8785 UTF-16 code-unit string comparison for each textual tie-breaker:
+      | array                    | total order                                                                                                 |
+      | request evidence         | name                                                                                                        |
+      | repository relevant facts | kind, id                                                                                                  |
+      | matched primitive IDs   | primitive ID                                                                                                |
+      | reasons                 | PLATFORM before PROFILE, numeric catalogOrdinal, affectedFactKind, canonicalFactId, reason id              |
+      | transaction groups      | numeric ordinal, group id                                                                                   |
+      | dependency IDs          | dependency effect id                                                                                        |
+      | effects within a group  | topological dependency layer, kind, canonicalRef, effect id                                                 |
+      | effect evidence         | name                                                                                                        |
+    And ordinals are canonical unsigned-decimal strings with no leading zero except "0"
+    And an effect dependency must name one different effect in the same group; an unknown, repeated, self, cross-group, or cyclic dependency rejects the explanation before any canonical payload, hash, sidecar, or partial ALLOW plan is released
+    And identical complete inputs produce byte-identical RFC 8785 payloads independent of map, set, traversal, insertion, locale, host, or process order
+    And "semanticResultHash" is "sha256:" followed by lowercase hexadecimal SHA-256 of the RFC 8785 UTF-8 bytes of the exact "semanticResult" object before that hash is attached
+    And the external "viewHash" is "sha256:" followed by lowercase hexadecimal SHA-256 of the complete canonical payload bytes and is never a member of that payload
+    And profile family, version, semantic hash, binding revision, principal, authorization revision, repository snapshot token, and format identities affect "context" and "viewHash" but not "semanticResult" or "semanticResultHash"
+    And the complete canonical payload may contain at most 16,384 UTF-8 bytes
+    And a candidate observed at 16,385 bytes is replaced rather than truncated by a canonical "DENIED_RESOURCE_BOUND" audit-v1 payload that identifies "gov-limits-v1", "GOV-LIMIT-ENCODED-OUTPUT-BYTES", configured limit "16384", and observed lower bound "16385"
+    And that bounded replacement contains no candidate reasons or effects, no partial ALLOW plan, fits within 16,384 bytes, and has hashes computed by the same rules
+    And human or localized messages, wall clock, correlation or trace IDs, host, process, and transport metadata may appear only in a separate noncanonical sidecar envelope associated by the external "viewHash"
+    And neither payload nor sidecar reveals secrets, credentials, private key material, pack bytes, unreadable facts, or unrelated facts
+    And changing, omitting, or losing the sidecar changes neither canonical bytes nor either canonical hash and cannot change authorization, decision, reasons, or effects
+    And the fixed ordered explanation of REQ-GOV-016 remains valid only for that operation and does not implement or claim this general format
 
   @REQ-GOV-040 @functional-requirement @non-functional-requirement @not-implemented
   Scenario: Migrate post-R1 under a durable fence with recoverable atomicity

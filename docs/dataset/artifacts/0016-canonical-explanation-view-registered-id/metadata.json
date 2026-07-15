@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "473ef307-4c07-4166-8646-a2eb804ac38a",
+  "parentTraceId": null,
+  "startedAt": "2026-07-15T10:44:05.547Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Implement exactly the first pure-domain behavior slice needed for REQ-GOV-039 after the established Story-BDD RED. Scope one behavior only: represent the canonical explanation view as a domain value that accepts exactly the registered v1 view ID `audit-v1` and rejects any other or blank/null view ID with a stable domain error; do not implement JSON structure, ordering, canonicalization, hashing, overflow, sidecar, application orchestration, or acceptance glue yet. Work only in repository-governance-domain. Follow the installed javaspec generated-skeleton and sealed-trajectory rules exactly: confirm raw capture, capture `bin/javaspec --launcher-fingerprint`, baseline, use `javaspec describe` because the production subject/spec are absent, let `javaspec run --generate` create the initial production/spec skeleton, establish one meaningful RED example, make the smallest GREEN change, optionally refactor, verify after each phase, and stop. Use Java 21 naturally. Do not edit Gherkin, Cucumber files, application/infrastructure, Maven, docs, or dataset artifacts. Return complete provenance/hashes/commands and the sealed-trajectory handoff fields required by dataset-writer; do not call dataset-writer yourself.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-15T09:26:33.817Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "9fb8b304941d5f00c720ed7702b093dbb6fd69dd",
+    "tree": "f014050f6f73b468760dff25b63870327716a535",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 5321431b45f9e607bf855546d5563a0397c89d45 5321431b45f9e607bf855546d5563a0397c89d45 docs/adr/0008-evaluate-optional-repository-git-flow-governance.md\n1 .M N... 100644 100644 100644 9488453dbe1f42f0628096314305c33f0ba1cb88 9488453dbe1f42f0628096314305c33f0ba1cb88 docs/arc42/04-solution-strategy.adoc\n1 .M N... 100644 100644 100644 fa8ae87459509f42b2f815b19b03158dc444e0dd fa8ae87459509f42b2f815b19b03158dc444e0dd docs/arc42/08-crosscutting-concepts.adoc\n1 .M N... 100644 100644 100644 27573c6e2b0a321fe3af83d15ee6218d57ad21c1 27573c6e2b0a321fe3af83d15ee6218d57ad21c1 docs/arc42/09-architecture-decisions.adoc\n1 .M N... 100644 100644 100644 bda5256b47a5da45c026186e9115570cd99e1c07 bda5256b47a5da45c026186e9115570cd99e1c07 docs/arc42/10-quality-requirements.adoc\n1 .M N... 100644 100644 100644 76945f7225c3c0a7ef60e926d7a2e44d107419e6 76945f7225c3c0a7ef60e926d7a2e44d107419e6 docs/arc42/11-risks-and-technical-debt.adoc\n1 .M N... 100644 100644 100644 42d99e328678858c294cf9f22bb337b1f25daf31 42d99e328678858c294cf9f22bb337b1f25daf31 docs/arc42/12-glossary.adoc\n1 .M N... 100644 100644 100644 4c1d81d39c33fcbe8e6a824f8e5a9d9477fb056e 4c1d81d39c33fcbe8e6a824f8e5a9d9477fb056e docs/arc42/appendix-requirements.adoc\n1 .M N... 100644 100644 100644 230d7cdaa223e7dc41f34ae5f2a80ea29bd2a3a0 230d7cdaa223e7dc41f34ae5f2a80ea29bd2a3a0 src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/CanonicalGovernanceExplanationAcceptanceHarness.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/CanonicalGovernanceExplanationSteps.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqGov039AcceptanceIT.java"
+  }
+}

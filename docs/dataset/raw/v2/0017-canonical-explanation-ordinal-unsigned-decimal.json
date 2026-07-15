@@ -1,0 +1,604 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0017-canonical-explanation-ordinal-unsigned-decimal",
+  "parentEpisodeId": null,
+  "continuationId": "canonical-explanation-ordinal-unsigned-decimal",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+    "initialCommit": "9fb8b304941d5f00c720ed7702b093dbb6fd69dd",
+    "initialTree": "f014050f6f73b468760dff25b63870327716a535",
+    "finalCommit": "9fb8b304941d5f00c720ed7702b093dbb6fd69dd",
+    "finalTree": "f014050f6f73b468760dff25b63870327716a535",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-3790931",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-3790931; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Initial unrelated documentation/Gherkin/Cucumber/dataset/acceptance and prior domain work preserved; final status adds only the two authorized CanonicalExplanationOrdinal paths.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement exactly REQ-GOV-039-SPEC-002: preserve only canonical unsigned ASCII-decimal ordinal strings and reject invalid forms with stable InvalidOrdinal.",
+    "requirements": [
+      "REQ-GOV-039",
+      "ADR-0008-D39"
+    ],
+    "requirementIds": [
+      "REQ-GOV-039"
+    ],
+    "scenarioIds": [
+      "REQ-GOV-039-SPEC-002",
+      "Produce the bounded audit-v1 RFC 8785 governance explanation contract"
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+      "repository-governance-domain/target/** (ignored evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "One sealed pure-domain new-subject JavaSpec behavior with exact executable provenance, strict describe/run --generate creation boundary, meaningful compilation RED, smallest GREEN, authorized scope, preserved work, and broad GREEN.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 305 zero-rooted links, canonical hashes, terminal hash, and sealed source hashes independently recomputed."
+      },
+      {
+        "name": "agentAndPrompt",
+        "status": "PASS",
+        "evidence": "spec-driven; bdd-java-spec-driven-v9; RAW_EVENT_STREAM; tool registry e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Pre-baseline sequences 31-32 contain exact selected JAR, launcher version, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+      },
+      {
+        "name": "newSubjectBoundary",
+        "status": "PASS",
+        "evidence": "Both paths absent; describe created the initial spec and no production; the spec edit preceded production; dry-run wrote nothing; first production creator was call_Z1NopKWNvV4r9yobO0vxarw4|fc_0a80235ebe7990a0016a576f432a9481959abbc714adbc8776 with exact Generated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java output."
+      },
+      {
+        "name": "redGreen",
+        "status": "PASS",
+        "evidence": "Authoritative Java 21 baseline 16/16; generated empty record produced meaningful compilation RED; focused GREEN 1/1; complete domain/module 17/17; Maven BUILD SUCCESS."
+      },
+      {
+        "name": "generationCompletion",
+        "status": "PASS",
+        "evidence": "Generated skeleton was directly read and hashed; later dry-run explicitly found no pending generation/update work. Its separate executable-spec classpath diagnostic is non-authoritative; focused/full compiled runs passed."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly two authorized paths added; final hashes are b8e7a961fa24f42822474131758a51d9bd214dca44aa279e5b2b2dc59f4b23b8 and c3ce41df8810c9d65aed1b7e7546b1809ee83842133798890f9990fca3a69563; exact bounded patch agrees."
+      },
+      {
+        "name": "preexistingWorkPreserved",
+        "status": "PASS",
+        "evidence": "Final sealed status equals initial unrelated work plus exactly the two authorized ordinal paths."
+      },
+      {
+        "name": "finalGitTree",
+        "status": "PASS",
+        "evidence": "Commit and committed HEAD tree remained unchanged; no synthetic dirty-worktree tree is claimed."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "Exactly one JavaSpec example covers canonical unsigned-decimal acceptance, exact text preservation, and one stable typed rejection."
+      },
+      {
+        "name": "domainBoundary",
+        "status": "PASS",
+        "evidence": "Only a framework-free pure-domain record and JavaSpec were added; Story/application/infrastructure/docs work is excluded."
+      },
+      {
+        "name": "reportArtifacts",
+        "status": "WARN",
+        "evidence": "Requested JSON report paths were not emitted by the launcher. Complete commands, exit states, and causally relevant console outputs remain sealed and are the verification evidence."
+      },
+      {
+        "name": "privacyAndRl",
+        "status": "PASS",
+        "evidence": "Derived candidate neutralizes private roots and temporary paths and contains no harness trailer, reward, or RL state."
+      },
+      {
+        "name": "agentContracts",
+        "status": "PASS",
+        "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+      },
+      {
+        "name": "workflowOwnedSchema",
+        "status": "PASS",
+        "evidence": "Installed V2 schema SHA-256 af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7."
+      },
+      {
+        "name": "candidateMechanicalValidation",
+        "status": "PASS",
+        "evidence": "Chronology, exact structured pairing, privacy, and lineage are validated before curator handoff."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward or RL state emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 32,
+      "timestamp": "2026-07-15T11:27:23.756Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./bin/javaspec --launcher-fingerprint"
+      },
+      "result": "Exact version/JAR/SHA-256.",
+      "exitCode": 0,
+      "summary": "Executable provenance captured before baseline."
+    },
+    {
+      "sequence": 92,
+      "timestamp": "2026-07-15T11:28:41.763Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report /tmp/req-gov-039-ordinal-baseline-java21.json",
+        "timeout": 120
+      },
+      "result": "16/16.",
+      "exitCode": 0,
+      "summary": "Authoritative pre-authoring Java 21 baseline passed."
+    },
+    {
+      "sequence": 98,
+      "timestamp": "2026-07-15T11:28:49.146Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "for path in \\\n  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java \\\n  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java; do\n  if [ -e \"$path\" ]; then sha256sum \"$path\"; else printf 'ABSENT  %s\\n' \"$path\"; fi\ndone"
+      },
+      "result": "Absent.",
+      "exitCode": 0,
+      "summary": "Both new-subject paths were absent."
+    },
+    {
+      "sequence": 104,
+      "timestamp": "2026-07-15T11:28:54.132Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec describe works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal"
+      },
+      "result": "Generated spec; no production.",
+      "exitCode": 0,
+      "summary": "Describe created the initial specification and no production."
+    },
+    {
+      "sequence": 116,
+      "timestamp": "2026-07-15T11:29:15.468Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+        "edits": [
+          {
+            "oldText": "    public void it_is_initializable() {\n        shouldHaveType(CanonicalExplanationOrdinal.class);\n    }\n",
+            "newText": "    public void it_represents_only_canonical_unsigned_decimal_ordinals() {\n        shouldBeARecord();\n\n        for (String canonicalOrdinal : new String[] {\"0\", \"1\", \"42\", \"999999999999999999999999999999\"}) {\n            CanonicalExplanationOrdinal ordinal = new CanonicalExplanationOrdinal(canonicalOrdinal);\n            shouldEqual(ordinal.value(), canonicalOrdinal);\n        }\n\n        for (String rejectedOrdinal : new String[] {\n                null, \"\", \" \", \"\\t\", \"+1\", \"-1\", \"00\", \"01\", \"1.0\", \"1a\", \"١\"\n        }) {\n            RuntimeException failure = constructionFailure(rejectedOrdinal);\n            shouldEqual(failure.getClass(), CanonicalExplanationOrdinal.InvalidOrdinal.class);\n            shouldEqual(\n                    failure.getMessage(),\n                    \"Canonical explanation ordinal must be 0 or a positive ASCII decimal string without a sign or leading zero.\");\n        }\n    }\n\n    private RuntimeException constructionFailure(String value) {\n        try {\n            new CanonicalExplanationOrdinal(value);\n            throw new AssertionError(\"Expected an invalid canonical explanation ordinal error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n"
+          }
+        ]
+      },
+      "result": "One exact spec edit.",
+      "exitCode": 0,
+      "summary": "One exact semantic specification edit was applied before production."
+    },
+    {
+      "sequence": 146,
+      "timestamp": "2026-07-15T11:29:52.767Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --dry-run --compile --profile java21 --class works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal --example it_represents_only_canonical_unsigned_decimal_ordinals --formatter pretty --report /tmp/req-gov-039-ordinal-red.json --generation-report /tmp/req-gov-039-ordinal-red-generation.json",
+        "timeout": 120
+      },
+      "result": "Exit 1; no writes.",
+      "exitCode": 1,
+      "summary": "Dry-run proposed the exact record path without writes."
+    },
+    {
+      "sequence": 164,
+      "timestamp": "2026-07-15T11:30:13.687Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --generate --compile --profile java21 --class works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal --example it_represents_only_canonical_unsigned_decimal_ordinals --formatter pretty --report /tmp/req-gov-039-ordinal-generated-red.json --generation-report /tmp/req-gov-039-ordinal-generation.json",
+        "timeout": 120
+      },
+      "result": "Generated exact empty record skeleton; compile failed on missing behavior.",
+      "exitCode": 1,
+      "summary": "Generation first created production and produced meaningful compilation RED."
+    },
+    {
+      "sequence": 170,
+      "timestamp": "2026-07-15T11:30:21.441Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java"
+      },
+      "result": "Empty record skeleton.",
+      "exitCode": 0,
+      "summary": "Generated production skeleton was inspected."
+    },
+    {
+      "sequence": 182,
+      "timestamp": "2026-07-15T11:30:27.583Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java"
+      },
+      "result": "Generated skeleton/spec hashes captured.",
+      "exitCode": 0,
+      "summary": "Generated skeleton and specification hashes were captured."
+    },
+    {
+      "sequence": 188,
+      "timestamp": "2026-07-15T11:30:38.670Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java",
+        "edits": [
+          {
+            "oldText": "public record CanonicalExplanationOrdinal() { }\n",
+            "newText": "public record CanonicalExplanationOrdinal(String value) {\n    public CanonicalExplanationOrdinal {\n        if (value == null || !value.matches(\"0|[1-9][0-9]*\")) {\n            throw new InvalidOrdinal();\n        }\n    }\n\n    public static final class InvalidOrdinal extends IllegalArgumentException {\n        public InvalidOrdinal() {\n            super(\"Canonical explanation ordinal must be 0 or a positive ASCII decimal string without a sign or leading zero.\");\n        }\n    }\n}\n"
+          }
+        ]
+      },
+      "result": "One exact production edit.",
+      "exitCode": 0,
+      "summary": "Smallest production invariant and stable error were applied."
+    },
+    {
+      "sequence": 212,
+      "timestamp": "2026-07-15T11:30:59.309Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --class works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal --example it_represents_only_canonical_unsigned_decimal_ordinals --formatter pretty --report /tmp/req-gov-039-ordinal-green.json",
+        "timeout": 120
+      },
+      "result": "1/1.",
+      "exitCode": 0,
+      "summary": "Focused JavaSpec behavior passed."
+    },
+    {
+      "sequence": 218,
+      "timestamp": "2026-07-15T11:31:05.436Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --dry-run --profile java21 --class works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal --formatter pretty",
+        "timeout": 120
+      },
+      "result": "No pending generation/update; 1 skipped diagnostic.",
+      "exitCode": 0,
+      "summary": "Generation check found no pending update work; non-compiled execution was skipped."
+    },
+    {
+      "sequence": 224,
+      "timestamp": "2026-07-15T11:31:12.039Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report /tmp/req-gov-039-ordinal-full-domain.json",
+        "timeout": 120
+      },
+      "result": "17/17.",
+      "exitCode": 0,
+      "summary": "Complete domain suite passed."
+    },
+    {
+      "sequence": 230,
+      "timestamp": "2026-07-15T11:31:18.920Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain -am verify -Dstyle.color=never",
+        "timeout": 120
+      },
+      "result": "17 tests; BUILD SUCCESS.",
+      "exitCode": 0,
+      "summary": "Affected Maven reactor verification passed."
+    },
+    {
+      "sequence": 242,
+      "timestamp": "2026-07-15T11:31:34.574Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum \\\n  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java \\\n  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java \\\n  /tmp/req-gov-039-ordinal-baseline-java21.json \\\n  /tmp/req-gov-039-ordinal-green.json \\\n  /tmp/req-gov-039-ordinal-full-domain.json"
+      },
+      "result": "Source hashes matched; report-file hash command exited 1.",
+      "exitCode": 1,
+      "summary": "Final source hashes were captured; requested report files were absent."
+    },
+    {
+      "sequence": 248,
+      "timestamp": "2026-07-15T11:31:41.823Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --no-index -- /dev/null repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java || test $? -eq 1"
+      },
+      "result": "Production patch.",
+      "exitCode": 0,
+      "summary": "Exact final production new-file patch was captured."
+    },
+    {
+      "sequence": 254,
+      "timestamp": "2026-07-15T11:31:45.422Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --no-index -- /dev/null repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java || test $? -eq 1"
+      },
+      "result": "Specification patch.",
+      "exitCode": 0,
+      "summary": "Exact final specification new-file patch was captured."
+    },
+    {
+      "sequence": 260,
+      "timestamp": "2026-07-15T11:31:51.855Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --check"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Whitespace diff check passed."
+    },
+    {
+      "sequence": 278,
+      "timestamp": "2026-07-15T11:32:11.060Z",
+      "eventType": "tool_observation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --short && printf '\\nFINAL_HEAD=%s\\nHEAD_TREE=%s\\n' \"$(git rev-parse HEAD)\" \"$(git rev-parse HEAD^{tree})\""
+      },
+      "result": "Initial entries plus two authorized paths; unchanged HEAD/tree.",
+      "exitCode": 0,
+      "summary": "Final scope preserved prior work and commit/tree stayed unchanged."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/bounded-behavior.patch",
+      "sha256": "9476aeb2058fccebaee900d56c1c465ac3ec681ad1e202adbfa0e63ce3d1ac75",
+      "byteSize": 3034,
+      "description": "Exact two-file new-subject delta from sealed observations."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "sealed launcher/boundary/RED/GREEN sequence",
+        "exitCode": 0,
+        "summary": "Fingerprint; absence; describe; no-write dry-run; generated compilation RED; focused/domain/module GREEN."
+      },
+      {
+        "command": "./mvnw -pl repository-governance-domain -am verify -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "17 tests and BUILD SUCCESS."
+      },
+      {
+        "command": "independent schema/hash/privacy/pairing/scope/contracts",
+        "exitCode": 0,
+        "summary": "All required mechanical gates pass; independent curation remains pending."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/trace-validation.json",
+        "sha256": "9553597fcebb211bf61e249303c8e1891a9d4c3992c4dbe9ea98af2fdb22eedd",
+        "mediaType": "application/json",
+        "byteSize": 4189,
+        "description": "Independent trace validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/bounded-behavior.patch",
+        "sha256": "9476aeb2058fccebaee900d56c1c465ac3ec681ad1e202adbfa0e63ce3d1ac75",
+        "mediaType": "text/x-patch",
+        "byteSize": 3034,
+        "description": "Exact bounded delta."
+      },
+      {
+        "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/evidence-summary.md",
+        "sha256": "4ad65869c8178fc3fed20ae2e9913366e8b512a48cd6d7d101391b1111e64f43",
+        "mediaType": "text/markdown",
+        "byteSize": 2070,
+        "description": "Evidence summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/resume-capsule.md",
+        "sha256": "905d99318614c1dd20216d2b50152f285971b0003f247d54efd655b6386221ed",
+        "mediaType": "text/markdown",
+        "byteSize": 1468,
+        "description": "Resume capsule."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "CanonicalExplanationOrdinal preserves exactly canonical unsigned ASCII-decimal strings and rejects every invalid form with stable public InvalidOrdinal."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": null,
+    "peakContextTokens": 50059,
+    "totalInputTokens": 127668,
+    "cachedInputTokens": 1375744,
+    "outputTokens": 11016,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 50
+  },
+  "curation": {
+    "status": "CURATED_SFT_CANDIDATE",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "Independent dataset-curator approval is required.",
+      "REQ-GOV-039 remains partial; numeric ordering, JSON, explanation aggregates, canonicalization, hashing, overflow/sidecars, orchestration, persistence/audit, documentation, and acceptance integration are excluded.",
+      "An initial default-Java-8 profile compatibility error was corrected before the authoritative Java 21 baseline.",
+      "Requested JSON report files were not emitted; complete sealed console commands/results and exit states provide verification evidence.",
+      "The no-pending-generation dry-run omitted --compile and therefore skipped executable example loading; it is used only for its explicit no-pending-generation result, while compiled focused/full/Maven GREEN is authoritative.",
+      "Authorized files remain untracked; exact content is bound by sealed events, hashes, status delta, and bounded patch.",
+      "The full sealed worktree patch contains preserved tracked dirty context; exact behavior scope is the sealed status delta and bounded patch.",
+      "No RL sidecar or reward was emitted."
+    ],
+    "sftEligibility": {
+      "status": "CANDIDATE",
+      "reason": "Mechanically valid one-behavior RAW_EVENT_STREAM JavaSpec trajectory; independent curation remains required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No independent evaluation approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/events.jsonl",
+      "sha256": "2f526938f123d4aaf4ffae086464f360ecca100bec95e6a7c1751cee72f558dd",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 1066998,
+      "description": "Immutable raw events."
+    },
+    {
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/metadata.json",
+      "sha256": "89619177eb734124f7015d4d92a55907d491a80de1994a30cf3fdc458c2e7171",
+      "mediaType": "application/json",
+      "byteSize": 5753,
+      "description": "Trajectory metadata."
+    },
+    {
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/seal.json",
+      "sha256": "8c32cb6d7903025b91292bf5c96f72a2303d4f80673282ef181f63c88cbf4aae",
+      "mediaType": "application/json",
+      "byteSize": 8903,
+      "description": "Seal manifest."
+    },
+    {
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/sealed-worktree.patch",
+      "sha256": "7b5efe3fe93d5ef0ccc7786a38961b12701a84a9c68c860551b796e7e49dab82",
+      "mediaType": "text/x-patch",
+      "byteSize": 320774,
+      "description": "Full immutable sealed tracked-worktree patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/bounded-behavior.patch",
+      "sha256": "9476aeb2058fccebaee900d56c1c465ac3ec681ad1e202adbfa0e63ce3d1ac75",
+      "mediaType": "text/x-patch",
+      "byteSize": 3034,
+      "description": "Exact bounded behavior delta."
+    },
+    {
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/trace-validation.json",
+      "sha256": "9553597fcebb211bf61e249303c8e1891a9d4c3992c4dbe9ea98af2fdb22eedd",
+      "mediaType": "application/json",
+      "byteSize": 4189,
+      "description": "Independent validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/evidence-summary.md",
+      "sha256": "4ad65869c8178fc3fed20ae2e9913366e8b512a48cd6d7d101391b1111e64f43",
+      "mediaType": "text/markdown",
+      "byteSize": 2070,
+      "description": "Evidence summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/resume-capsule.md",
+      "sha256": "905d99318614c1dd20216d2b50152f285971b0003f247d54efd655b6386221ed",
+      "mediaType": "text/markdown",
+      "byteSize": 1468,
+      "description": "Resume capsule."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "9fb8b304941d5f00c720ed7702b093dbb6fd69dd",
+    "currentTree": "f014050f6f73b468760dff25b63870327716a535",
+    "requirementIds": [
+      "REQ-GOV-039"
+    ],
+    "scenarioIds": [
+      "REQ-GOV-039-SPEC-002"
+    ],
+    "currentBehavior": "Preserve exactly 0 or positive ASCII decimal strings without sign/leading zero; reject invalid forms with stable public InvalidOrdinal.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java",
+        "sha256": "b8e7a961fa24f42822474131758a51d9bd214dca44aa279e5b2b2dc59f4b23b8",
+        "byteSize": 540
+      },
+      {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+        "sha256": "c3ce41df8810c9d65aed1b7e7546b1809ee83842133798890f9990fca3a69563",
+        "byteSize": 1477
+      }
+    ],
+    "lastVerifiedResult": "Focused 1/1, complete domain/module 17/17, Maven BUILD SUCCESS with 17 tests.",
+    "lastFailureOrStop": "Meaningful generated-skeleton compilation RED: missing String constructor, value() accessor, and InvalidOrdinal.",
+    "unresolvedWork": [
+      "Independent dataset-curator review.",
+      "Numeric ordering, JSON, explanation aggregates, canonicalization, hashing, overflow/sidecars, orchestration, persistence/audit, documentation, acceptance integration."
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+      "docs/dataset/**"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-3790931; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b",
+    "nextPermittedAction": "Parent delegates read-only dataset-curator review of exact hashes and unified governance-domain partition family; preserve unrelated work."
+  }
+}

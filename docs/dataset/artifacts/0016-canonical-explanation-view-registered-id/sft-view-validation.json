@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "validationId": "0016",
+  "episodeId": "0016-canonical-explanation-view-registered-id",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0016-canonical-explanation-view-registered-id.messages.json",
+    "sha256": "1d50f38ec47fe472ecb67602d156a8910186d469fea3547b02fa223398f70aee",
+    "byteSize": 41565,
+    "messageCount": 55,
+    "toolCallResultPairCount": 26
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0016-canonical-explanation-view-registered-id.json",
+    "rawEpisodeSha256": "6a3e26770b33f77cf5a648f129bdceb26a47992d7620c32be5b2335ad890f900",
+    "eventsPath": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/events.jsonl",
+    "eventsSha256": "728c3cfab321e84aa96aee34338703a5b285a294d4bc757bd4f324e68136f203",
+    "eventCount": 497,
+    "sealPath": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/seal.json",
+    "sealSha256": "05b7904ed6e98ea874eb49ea4ffa91bc566609b47b273dc6f70dcf8b750a04ab",
+    "finalEventHash": "1e8afb0718afc87f590993b65f2389dea6e0e8b4425412f607bbeb76518b7302",
+    "traceValidationPath": "docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/trace-validation.json",
+    "traceValidationSha256": "b894c7ed45f196c4a544dd499888f73566d7af2fc7a1eb5e25fe41e0dcc867eb"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "generationToolCallId": "call_7TYo5mSGTbsu6inqutZVRcD2|fc_0e94671963a991ff016a57655adad88195b69c4e6b1b5d6df3",
+    "generationOutputLine": "Generated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java",
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id"
+    ],
+    "subjects": [
+      "ProfileSelection",
+      "ProfileFamilyContinuity",
+      "SemanticPolicyHash",
+      "CompiledPolicy",
+      "NextSchemaCapabilityCompleteness",
+      "GovernanceLimitSet",
+      "CanonicalExplanationView"
+    ],
+    "reason": "Same governance-domain repository, accumulated verification, dirty-worktree, and commit-ancestry family; grouping prevents leakage."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Validated with jsonschema against installed workflow-owned V2 schema SHA-256 af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 497 zero-rooted event links and canonical hashes recomputed; terminal/events/metadata/seal/patch hashes agree."
+    },
+    {
+      "name": "strictNewSubjectBoundary",
+      "status": "PASS",
+      "evidence": "Absence, describe-created spec/no production, spec-first edit, no-write dry-run, and first production creation by exact run --generate call/output all pass."
+    },
+    {
+      "name": "sourceChronology",
+      "status": "PASS",
+      "evidence": "Retained source tool-start order is [25, 115, 121, 127, 133, 157, 163, 193, 205, 211, 253, 283, 289, 313, 319, 349, 391, 403, 427, 433, 439, 445, 451, 457, 463, 469]."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "Exactly 26 unique structured calls have immediately following matching tool results."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Fingerprint precedes 15/15 baseline; strict generation produces expectation RED 0/1; production edit precedes focused 1/1; final domain/module 16/16."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Only the two authorized new Java paths were added; final hashes and exact bounded patch agree."
+    },
+    {
+      "name": "preexistingWorkPreserved",
+      "status": "PASS",
+      "evidence": "Final sealed status equals initial unrelated work plus exactly the two authorized paths."
+    },
+    {
+      "name": "privacy",
+      "status": "PASS",
+      "evidence": "Candidate has no private absolute path, hostname, trace location, credential, harness trailer, reward, or RL state."
+    },
+    {
+      "name": "workflowOwnedCandidateValidator",
+      "status": "PASS",
+      "evidence": "validate-sft-candidate.py returned PASS with 55 messages and no blocking finding."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Episode is grouped with the unified governance-domain repository/subject/commit-ancestry family."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "requiresIndependentReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "note": "Mechanical schema, hash, strict generation boundary, chronology, pairing, privacy, scope, preservation, RED/GREEN, and lineage gates pass. Final CURATED_SFT requires independent dataset-curator review of exact hashes."
+}

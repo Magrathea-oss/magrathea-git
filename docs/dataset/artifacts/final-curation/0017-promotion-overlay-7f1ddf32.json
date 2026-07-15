@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "independent-curator-decision-v1",
+  "entryType": "finalCurationPromotion",
+  "overlayId": "0017-sft-promotion-7f1ddf32",
+  "appendOnly": true,
+  "episodeId": "0017-canonical-explanation-ordinal-unsigned-decimal",
+  "captureMode": "RAW_EVENT_STREAM",
+  "datasetWriterStatus": "ACCEPTED_RAW",
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "promotionScope": "SFT_CANDIDATE_ONLY",
+  "curatorTraceId": "7f1ddf32-9444-4e30-9cc0-d1fc51c1c2e4",
+  "curatorStatus": "APPROVED",
+  "requestedEffectiveCurationStatus": "CURATED_SFT",
+  "promotion": "CURATED_SFT",
+  "effectiveCurationStatus": "CURATED_SFT",
+  "blockingFindings": [],
+  "nonBlockingFindings": [
+    "Approval covers only REQ-GOV-039-SPEC-002.",
+    "Requested JSON reports were absent; sealed console evidence was accepted.",
+    "Preference and evaluation remain NOT_ELIGIBLE."
+  ],
+  "reviewedRequirementSliceIds": [
+    "REQ-GOV-039-SPEC-002"
+  ],
+  "curationStatus": "CURATED_SFT",
+  "trainingEligibility": "CURATED_SFT",
+  "sftEligibility": "CURATED_SFT",
+  "javaspecEligibility": "ELIGIBLE",
+  "preferenceEligibility": "NOT_ELIGIBLE",
+  "evaluationEligibility": "NOT_ELIGIBLE",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "partitionFamilyKey": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+  "reviewedArtifacts": [
+    {
+      "artifactId": "0017-raw-episode",
+      "type": "RAW_V2_EPISODE",
+      "path": "docs/dataset/raw/v2/0017-canonical-explanation-ordinal-unsigned-decimal.json",
+      "sha256": "873a256fbbcbb9b63dd24ef10507cc382fc119c564ff549f8e4e0c30c664c848",
+      "byteSize": 29218,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0017-sft-candidate",
+      "type": "SFT_MESSAGES_VIEW",
+      "path": "docs/dataset/curated/sft-candidates/0017-canonical-explanation-ordinal-unsigned-decimal.messages.json",
+      "sha256": "f3c9539318cc4c98814b1242f8b926ac2844d322df7354b837ec54974b508d44",
+      "byteSize": 42646,
+      "curationStatus": "CURATED_SFT"
+    },
+    {
+      "artifactId": "0017-trace-validation",
+      "type": "TRACE_VALIDATION",
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/trace-validation.json",
+      "sha256": "9553597fcebb211bf61e249303c8e1891a9d4c3992c4dbe9ea98af2fdb22eedd",
+      "byteSize": 4189,
+      "status": "PASS"
+    },
+    {
+      "artifactId": "0017-sft-validation",
+      "type": "DERIVED_VIEW_VALIDATION",
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/sft-view-validation.json",
+      "sha256": "eba822bc2fbfb54c05f57be0d3d0bf54c0c1b382b249e0643549beb9a00b9e1b",
+      "byteSize": 6638,
+      "status": "PASS"
+    },
+    {
+      "artifactId": "0017-events",
+      "type": "SEALED_EVENT_STREAM",
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/events.jsonl",
+      "sha256": "2f526938f123d4aaf4ffae086464f360ecca100bec95e6a7c1751cee72f558dd",
+      "byteSize": 1066998
+    },
+    {
+      "artifactId": "0017-metadata",
+      "type": "TRAJECTORY_METADATA",
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/metadata.json",
+      "sha256": "89619177eb734124f7015d4d92a55907d491a80de1994a30cf3fdc458c2e7171",
+      "byteSize": 5753
+    },
+    {
+      "artifactId": "0017-seal",
+      "type": "TRAJECTORY_SEAL",
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/seal.json",
+      "sha256": "8c32cb6d7903025b91292bf5c96f72a2303d4f80673282ef181f63c88cbf4aae",
+      "byteSize": 8903
+    },
+    {
+      "artifactId": "0017-sealed-worktree-patch",
+      "type": "SEALED_WORKTREE_PATCH",
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/sealed-worktree.patch",
+      "sha256": "7b5efe3fe93d5ef0ccc7786a38961b12701a84a9c68c860551b796e7e49dab82",
+      "byteSize": 320774
+    },
+    {
+      "artifactId": "0017-bounded-behavior-patch",
+      "type": "BOUNDED_BEHAVIOR_PATCH",
+      "path": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/bounded-behavior.patch",
+      "sha256": "9476aeb2058fccebaee900d56c1c465ac3ec681ad1e202adbfa0e63ce3d1ac75",
+      "byteSize": 3034
+    },
+    {
+      "artifactId": "0017-source-manifest-line",
+      "type": "MANIFEST_ENTRY",
+      "path": "docs/dataset/manifest.jsonl",
+      "lineNumber": 43,
+      "sha256": "33bcc2070d40c1c1bf4b217eea5de7096c12dbb687a3b8fc3cf9b777d1e705bf",
+      "hashIncludesLineTerminator": true,
+      "entryType": "rawV2",
+      "retainedUnmodified": true
+    }
+  ],
+  "immutableSourceEvidence": {
+    "rawEpisode": {
+      "path": "docs/dataset/raw/v2/0017-canonical-explanation-ordinal-unsigned-decimal.json",
+      "sha256": "873a256fbbcbb9b63dd24ef10507cc382fc119c564ff549f8e4e0c30c664c848",
+      "byteSize": 29218,
+      "retainedUnmodified": true
+    },
+    "trace": {
+      "traceId": "43fc1540-34c6-4189-833f-ae5a330cf045",
+      "eventsPath": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/events.jsonl",
+      "eventsSha256": "2f526938f123d4aaf4ffae086464f360ecca100bec95e6a7c1751cee72f558dd",
+      "eventsByteSize": 1066998,
+      "metadataPath": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/metadata.json",
+      "metadataSha256": "89619177eb734124f7015d4d92a55907d491a80de1994a30cf3fdc458c2e7171",
+      "metadataByteSize": 5753,
+      "sealPath": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/seal.json",
+      "sealSha256": "8c32cb6d7903025b91292bf5c96f72a2303d4f80673282ef181f63c88cbf4aae",
+      "sealByteSize": 8903,
+      "sealedWorktreePatchPath": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/sealed-worktree.patch",
+      "sealedWorktreePatchSha256": "7b5efe3fe93d5ef0ccc7786a38961b12701a84a9c68c860551b796e7e49dab82",
+      "sealedWorktreePatchByteSize": 320774,
+      "boundedPatchPath": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/bounded-behavior.patch",
+      "boundedPatchSha256": "9476aeb2058fccebaee900d56c1c465ac3ec681ad1e202adbfa0e63ce3d1ac75",
+      "boundedPatchByteSize": 3034,
+      "traceValidationPath": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/trace-validation.json",
+      "traceValidationSha256": "9553597fcebb211bf61e249303c8e1891a9d4c3992c4dbe9ea98af2fdb22eedd",
+      "traceValidationByteSize": 4189,
+      "traceValidationStatus": "PASS",
+      "sftValidationPath": "docs/dataset/artifacts/0017-canonical-explanation-ordinal-unsigned-decimal/sft-view-validation.json",
+      "sftValidationSha256": "eba822bc2fbfb54c05f57be0d3d0bf54c0c1b382b249e0643549beb9a00b9e1b",
+      "sftValidationByteSize": 6638,
+      "sftValidationStatus": "PASS",
+      "eventCount": 305,
+      "finalEventHash": "88c22837383d3e8dd35b469098017b09280f39b56aee77ff9787cf9b7915371d"
+    },
+    "sourceManifest": {
+      "path": "docs/dataset/manifest.jsonl",
+      "lineNumber": 43,
+      "lineSha256": "33bcc2070d40c1c1bf4b217eea5de7096c12dbb687a3b8fc3cf9b777d1e705bf",
+      "hashIncludesLineTerminator": true,
+      "entryType": "rawV2",
+      "retainedUnmodified": true
+    }
+  },
+  "independentReview": {
+    "agent": "dataset-curator",
+    "readOnly": true,
+    "traceId": "7f1ddf32-9444-4e30-9cc0-d1fc51c1c2e4",
+    "curatorStatus": "APPROVED",
+    "promotionScope": "SFT_CANDIDATE_ONLY",
+    "reviewedRequirementSliceIds": [
+      "REQ-GOV-039-SPEC-002"
+    ],
+    "reviewedCandidateSha256": "f3c9539318cc4c98814b1242f8b926ac2844d322df7354b837ec54974b508d44",
+    "reviewedRawEpisodeSha256": "873a256fbbcbb9b63dd24ef10507cc382fc119c564ff549f8e4e0c30c664c848",
+    "reviewedTraceValidationSha256": "9553597fcebb211bf61e249303c8e1891a9d4c3992c4dbe9ea98af2fdb22eedd",
+    "reviewedSftValidationSha256": "eba822bc2fbfb54c05f57be0d3d0bf54c0c1b382b249e0643549beb9a00b9e1b",
+    "reviewedEventsSha256": "2f526938f123d4aaf4ffae086464f360ecca100bec95e6a7c1751cee72f558dd",
+    "reviewedMetadataSha256": "89619177eb734124f7015d4d92a55907d491a80de1994a30cf3fdc458c2e7171",
+    "reviewedSealSha256": "8c32cb6d7903025b91292bf5c96f72a2303d4f80673282ef181f63c88cbf4aae",
+    "reviewedSealedWorktreePatchSha256": "7b5efe3fe93d5ef0ccc7786a38961b12701a84a9c68c860551b796e7e49dab82",
+    "reviewedBoundedPatchSha256": "9476aeb2058fccebaee900d56c1c465ac3ec681ad1e202adbfa0e63ce3d1ac75",
+    "reviewedManifestLineSha256": "33bcc2070d40c1c1bf4b217eea5de7096c12dbb687a3b8fc3cf9b777d1e705bf",
+    "reviewedEventCount": 305,
+    "reviewedFinalEventHash": "88c22837383d3e8dd35b469098017b09280f39b56aee77ff9787cf9b7915371d",
+    "blockingFindings": [],
+    "nonBlockingFindings": [
+      "Approval covers only REQ-GOV-039-SPEC-002.",
+      "Requested JSON reports were absent; sealed console evidence was accepted.",
+      "Preference and evaluation remain NOT_ELIGIBLE."
+    ],
+    "decisionBinding": "PASS"
+  },
+  "supersedes": {
+    "entryType": "rawV2",
+    "path": "docs/dataset/manifest.jsonl",
+    "lineNumber": 43,
+    "lineSha256": "33bcc2070d40c1c1bf4b217eea5de7096c12dbb687a3b8fc3cf9b777d1e705bf",
+    "hashIncludesLineTerminator": true,
+    "candidateSha256": "f3c9539318cc4c98814b1242f8b926ac2844d322df7354b837ec54974b508d44",
+    "validationSha256": "eba822bc2fbfb54c05f57be0d3d0bf54c0c1b382b249e0643549beb9a00b9e1b",
+    "traceValidationSha256": "9553597fcebb211bf61e249303c8e1891a9d4c3992c4dbe9ea98af2fdb22eedd",
+    "scope": "Curation status only for REQ-GOV-039-SPEC-002; candidate, raw episode, validations, patches, partition family, sealed evidence, prior artifacts, and product files remain unchanged."
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 17,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal"
+    ]
+  },
+  "statusOnlyPersistence": {
+    "contentModified": false,
+    "rawEpisodeModified": false,
+    "candidateModified": false,
+    "traceValidationModified": false,
+    "sftValidationModified": false,
+    "sealedArtifactsModified": false,
+    "priorArtifactsModified": false,
+    "productFilesModified": false,
+    "manifestAction": "APPEND_ONLY"
+  },
+  "validation": {
+    "curatorDecisionBinding": "PASS",
+    "candidateHashAndPrivacy": "PASS",
+    "sftValidationHashAndStatus": "PASS",
+    "rawEpisodeHashAndSchema": "PASS",
+    "sealedSourceHashes": "PASS",
+    "eventHashChain": "PASS",
+    "traceValidationHashAndStatus": "PASS",
+    "boundedPatchHash": "PASS",
+    "sealedWorktreePatchHash": "PASS",
+    "sourceManifestLineHash": "PASS",
+    "promotionScope": "PASS",
+    "requirementSliceScope": "PASS",
+    "partitionFamily": "PASS",
+    "agentContracts": "PASS",
+    "diffCheck": "PASS"
+  },
+  "reason": "Independent read-only curator trace 7f1ddf32-9444-4e30-9cc0-d1fc51c1c2e4 approved exact candidate SHA-256 f3c9539318cc4c98814b1242f8b926ac2844d322df7354b837ec54974b508d44 for REQ-GOV-039-SPEC-002 with no blocking findings. This append-only overlay promotes only that immutable JavaSpec SFT candidate to CURATED_SFT. Missing JSON reports are accepted because the sealed console commands, results, and exit states are complete. Preference and evaluation remain NOT_ELIGIBLE, no reward or RL sidecar is emitted, the 17-member governance-domain lineage remains an indivisible train/evaluation family, and raw, candidate, validation, patch, sealed evidence, prior artifacts, and product files remain unchanged."
+}

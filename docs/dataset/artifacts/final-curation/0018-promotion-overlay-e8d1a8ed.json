@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "independent-curator-decision-v1",
+  "entryType": "finalCurationPromotion",
+  "overlayId": "0018-sft-promotion-e8d1a8ed",
+  "appendOnly": true,
+  "episodeId": "0018-canonical-explanation-hash-sha256",
+  "captureMode": "RAW_EVENT_STREAM",
+  "datasetWriterStatus": "ACCEPTED_RAW",
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "promotionScope": "SFT_CANDIDATE_ONLY",
+  "curatorTraceId": "e8d1a8ed-2d6c-4a84-b188-f817f8f52a98",
+  "curatorStatus": "APPROVED",
+  "requestedEffectiveCurationStatus": "CURATED_SFT",
+  "promotion": "CURATED_SFT",
+  "effectiveCurationStatus": "CURATED_SFT",
+  "blockingFindings": [],
+  "nonBlockingFindings": [
+    "Approval covers only REQ-GOV-039-SPEC-003.",
+    "The initial environment detour is acceptable because the authoritative Java 21 baseline and verification are complete.",
+    "The authorized product and specification files remain untracked, but their exact content and scope are bound by the sealed evidence."
+  ],
+  "reviewedRequirementSliceIds": [
+    "REQ-GOV-039-SPEC-003"
+  ],
+  "curationStatus": "CURATED_SFT",
+  "trainingEligibility": "CURATED_SFT",
+  "sftEligibility": "CURATED_SFT",
+  "javaspecEligibility": "ELIGIBLE",
+  "preferenceEligibility": "NOT_ELIGIBLE",
+  "evaluationEligibility": "NOT_ELIGIBLE",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "partitionFamilyKey": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+  "reviewedArtifacts": [
+    {
+      "artifactId": "0018-raw-episode",
+      "type": "RAW_V2_EPISODE",
+      "path": "docs/dataset/raw/v2/0018-canonical-explanation-hash-sha256.json",
+      "sha256": "76fe058d713fbab7ff9bd035272b1175068048fb98df3878c3732b496af70a1d",
+      "byteSize": 30922,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0018-sft-candidate",
+      "type": "SFT_MESSAGES_VIEW",
+      "path": "docs/dataset/curated/sft-candidates/0018-canonical-explanation-hash-sha256.messages.json",
+      "sha256": "2c3b9a33d08d0b653f91ffe0618f5b5ba220706d44ce559f5556389abe836892",
+      "byteSize": 41623,
+      "curationStatus": "CURATED_SFT"
+    },
+    {
+      "artifactId": "0018-trace-validation",
+      "type": "TRACE_VALIDATION",
+      "path": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/trace-validation.json",
+      "sha256": "b3be5e3c181783a60f776fbd56e57d9a06d918f11da426eec907695ed310f0f7",
+      "byteSize": 4613,
+      "status": "PASS"
+    },
+    {
+      "artifactId": "0018-sft-validation",
+      "type": "DERIVED_VIEW_VALIDATION",
+      "path": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/sft-view-validation.json",
+      "sha256": "0c75d3e1c896f880ba165945145232dae733997238dad2465465960b01ca90c1",
+      "byteSize": 7434,
+      "status": "PASS"
+    },
+    {
+      "artifactId": "0018-events",
+      "type": "SEALED_EVENT_STREAM",
+      "path": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/events.jsonl",
+      "sha256": "99609448ad5b983823aac161f3d282a68f3f21b39ae458c074c45877ba7fda0e",
+      "byteSize": 1160936
+    },
+    {
+      "artifactId": "0018-metadata",
+      "type": "TRAJECTORY_METADATA",
+      "path": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/metadata.json",
+      "sha256": "bc0fca576338a2d3d2d5a2309e7974acdafac92ed5bd5d3269250bdf6de1a5c0",
+      "byteSize": 7029
+    },
+    {
+      "artifactId": "0018-seal",
+      "type": "TRAJECTORY_SEAL",
+      "path": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/seal.json",
+      "sha256": "5164775bf8f0f5108d674ea6c84dec83ead65ccf8819b2d9942aa6343862dd67",
+      "byteSize": 11685
+    },
+    {
+      "artifactId": "0018-sealed-worktree-patch",
+      "type": "SEALED_WORKTREE_PATCH",
+      "path": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/sealed-worktree.patch",
+      "sha256": "bc04776c5ac193f9f9c901f0484c45548d27b163d744a2c124036a7c789dfbc9",
+      "byteSize": 343933
+    },
+    {
+      "artifactId": "0018-bounded-behavior-patch",
+      "type": "BOUNDED_BEHAVIOR_PATCH",
+      "path": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/bounded-behavior.patch",
+      "sha256": "fa6311f6023be7b69514bde52fad55de1dd1eb33070c61ffd96b863f9962d81d",
+      "byteSize": 3512
+    },
+    {
+      "artifactId": "0018-source-manifest-line",
+      "type": "MANIFEST_ENTRY",
+      "path": "docs/dataset/manifest.jsonl",
+      "lineNumber": 45,
+      "sha256": "c57606960acfd2df885c4a52c6cfb64b143ef9ab6d5ad56e4d4e20958cea72aa",
+      "hashIncludesLineTerminator": true,
+      "entryType": "rawV2",
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0018-production-subject",
+      "type": "JAVA_PRODUCTION_SOURCE",
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationHash.java",
+      "sha256": "dbd9a1bc893f1e88625bbe6ebf31f48776563701b95fb978aec462175db0c4df",
+      "byteSize": 1041,
+      "gitStatusAtSeal": "untracked",
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0018-javaspec-specification",
+      "type": "JAVASPEC_SPECIFICATION_SOURCE",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationHashSpec.java",
+      "sha256": "11fde02daf2d4ff50d80e245eef3b1fdd1931c2219b997236922f048aff450bb",
+      "byteSize": 1456,
+      "gitStatusAtSeal": "untracked",
+      "retainedUnmodified": true
+    }
+  ],
+  "immutableSourceEvidence": {
+    "rawEpisode": {
+      "path": "docs/dataset/raw/v2/0018-canonical-explanation-hash-sha256.json",
+      "sha256": "76fe058d713fbab7ff9bd035272b1175068048fb98df3878c3732b496af70a1d",
+      "byteSize": 30922,
+      "retainedUnmodified": true
+    },
+    "trace": {
+      "traceId": "6e6e6b6b-1ece-4e19-9aab-933da617a7a2",
+      "eventsPath": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/events.jsonl",
+      "eventsSha256": "99609448ad5b983823aac161f3d282a68f3f21b39ae458c074c45877ba7fda0e",
+      "eventsByteSize": 1160936,
+      "metadataPath": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/metadata.json",
+      "metadataSha256": "bc0fca576338a2d3d2d5a2309e7974acdafac92ed5bd5d3269250bdf6de1a5c0",
+      "metadataByteSize": 7029,
+      "sealPath": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/seal.json",
+      "sealSha256": "5164775bf8f0f5108d674ea6c84dec83ead65ccf8819b2d9942aa6343862dd67",
+      "sealByteSize": 11685,
+      "sealedWorktreePatchPath": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/sealed-worktree.patch",
+      "sealedWorktreePatchSha256": "bc04776c5ac193f9f9c901f0484c45548d27b163d744a2c124036a7c789dfbc9",
+      "sealedWorktreePatchByteSize": 343933,
+      "boundedPatchPath": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/bounded-behavior.patch",
+      "boundedPatchSha256": "fa6311f6023be7b69514bde52fad55de1dd1eb33070c61ffd96b863f9962d81d",
+      "boundedPatchByteSize": 3512,
+      "traceValidationPath": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/trace-validation.json",
+      "traceValidationSha256": "b3be5e3c181783a60f776fbd56e57d9a06d918f11da426eec907695ed310f0f7",
+      "traceValidationByteSize": 4613,
+      "traceValidationStatus": "PASS",
+      "sftValidationPath": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/sft-view-validation.json",
+      "sftValidationSha256": "0c75d3e1c896f880ba165945145232dae733997238dad2465465960b01ca90c1",
+      "sftValidationByteSize": 7434,
+      "sftValidationStatus": "PASS",
+      "eventCount": 263,
+      "finalEventHash": "4216b44467959426bd73fbf054048a78ba24c6145acac706cca84327e9a69275"
+    },
+    "sourceManifest": {
+      "path": "docs/dataset/manifest.jsonl",
+      "lineNumber": 45,
+      "lineSha256": "c57606960acfd2df885c4a52c6cfb64b143ef9ab6d5ad56e4d4e20958cea72aa",
+      "hashIncludesLineTerminator": true,
+      "entryType": "rawV2",
+      "retainedUnmodified": true
+    },
+    "productAndSpecification": {
+      "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationHash.java",
+      "productionSha256": "dbd9a1bc893f1e88625bbe6ebf31f48776563701b95fb978aec462175db0c4df",
+      "productionByteSize": 1041,
+      "specificationPath": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationHashSpec.java",
+      "specificationSha256": "11fde02daf2d4ff50d80e245eef3b1fdd1931c2219b997236922f048aff450bb",
+      "specificationByteSize": 1456,
+      "gitStatusAtSeal": "untracked",
+      "retainedUnmodified": true
+    }
+  },
+  "independentReview": {
+    "agent": "dataset-curator",
+    "readOnly": true,
+    "traceId": "e8d1a8ed-2d6c-4a84-b188-f817f8f52a98",
+    "curatorStatus": "APPROVED",
+    "promotionScope": "SFT_CANDIDATE_ONLY",
+    "reviewedRequirementSliceIds": [
+      "REQ-GOV-039-SPEC-003"
+    ],
+    "reviewedCandidateSha256": "2c3b9a33d08d0b653f91ffe0618f5b5ba220706d44ce559f5556389abe836892",
+    "reviewedRawEpisodeSha256": "76fe058d713fbab7ff9bd035272b1175068048fb98df3878c3732b496af70a1d",
+    "reviewedTraceValidationSha256": "b3be5e3c181783a60f776fbd56e57d9a06d918f11da426eec907695ed310f0f7",
+    "reviewedSftValidationSha256": "0c75d3e1c896f880ba165945145232dae733997238dad2465465960b01ca90c1",
+    "reviewedEventsSha256": "99609448ad5b983823aac161f3d282a68f3f21b39ae458c074c45877ba7fda0e",
+    "reviewedMetadataSha256": "bc0fca576338a2d3d2d5a2309e7974acdafac92ed5bd5d3269250bdf6de1a5c0",
+    "reviewedSealSha256": "5164775bf8f0f5108d674ea6c84dec83ead65ccf8819b2d9942aa6343862dd67",
+    "reviewedSealedWorktreePatchSha256": "bc04776c5ac193f9f9c901f0484c45548d27b163d744a2c124036a7c789dfbc9",
+    "reviewedBoundedPatchSha256": "fa6311f6023be7b69514bde52fad55de1dd1eb33070c61ffd96b863f9962d81d",
+    "reviewedManifestLineSha256": "c57606960acfd2df885c4a52c6cfb64b143ef9ab6d5ad56e4d4e20958cea72aa",
+    "reviewedProductionSha256": "dbd9a1bc893f1e88625bbe6ebf31f48776563701b95fb978aec462175db0c4df",
+    "reviewedSpecificationSha256": "11fde02daf2d4ff50d80e245eef3b1fdd1931c2219b997236922f048aff450bb",
+    "reviewedEventCount": 263,
+    "reviewedFinalEventHash": "4216b44467959426bd73fbf054048a78ba24c6145acac706cca84327e9a69275",
+    "blockingFindings": [],
+    "nonBlockingFindings": [
+      "Approval covers only REQ-GOV-039-SPEC-003.",
+      "The initial environment detour is acceptable because the authoritative Java 21 baseline and verification are complete.",
+      "The authorized product and specification files remain untracked, but their exact content and scope are bound by the sealed evidence."
+    ],
+    "decisionBinding": "PASS"
+  },
+  "supersedes": {
+    "entryType": "rawV2",
+    "path": "docs/dataset/manifest.jsonl",
+    "lineNumber": 45,
+    "lineSha256": "c57606960acfd2df885c4a52c6cfb64b143ef9ab6d5ad56e4d4e20958cea72aa",
+    "hashIncludesLineTerminator": true,
+    "candidateSha256": "2c3b9a33d08d0b653f91ffe0618f5b5ba220706d44ce559f5556389abe836892",
+    "validationSha256": "0c75d3e1c896f880ba165945145232dae733997238dad2465465960b01ca90c1",
+    "traceValidationSha256": "b3be5e3c181783a60f776fbd56e57d9a06d918f11da426eec907695ed310f0f7",
+    "scope": "Curation status only for REQ-GOV-039-SPEC-003; candidate, raw episode, validations, patches, partition family, sealed evidence, prior artifacts, product files, and specification files remain unchanged."
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 18,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256"
+    ]
+  },
+  "statusOnlyPersistence": {
+    "contentModified": false,
+    "rawEpisodeModified": false,
+    "candidateModified": false,
+    "traceValidationModified": false,
+    "sftValidationModified": false,
+    "sealedArtifactsModified": false,
+    "priorArtifactsModified": false,
+    "productFilesModified": false,
+    "specificationFilesModified": false,
+    "manifestAction": "APPEND_ONLY"
+  },
+  "validation": {
+    "curatorDecisionBinding": "PASS",
+    "candidateHashAndPrivacy": "PASS",
+    "sftValidationHashAndStatus": "PASS",
+    "rawEpisodeHashAndSchema": "PASS",
+    "sealedSourceHashes": "PASS",
+    "eventHashChain": "PASS",
+    "traceValidationHashAndStatus": "PASS",
+    "boundedPatchHash": "PASS",
+    "sealedWorktreePatchHash": "PASS",
+    "sourceManifestLineHash": "PASS",
+    "productAndSpecificationHashes": "PASS",
+    "promotionScope": "PASS",
+    "requirementSliceScope": "PASS",
+    "partitionFamily": "PASS",
+    "agentContracts": "PASS",
+    "diffCheck": "PASS"
+  },
+  "reason": "Independent read-only curator trace e8d1a8ed-2d6c-4a84-b188-f817f8f52a98 approved exact candidate SHA-256 2c3b9a33d08d0b653f91ffe0618f5b5ba220706d44ce559f5556389abe836892 for REQ-GOV-039-SPEC-003 with no blocking findings. This append-only overlay promotes only that immutable JavaSpec SFT candidate to CURATED_SFT. The initial environment detour is acceptable, and the untracked product and specification files are exactly bound by sealed hashes and scope. Preference and evaluation remain NOT_ELIGIBLE, no reward or RL sidecar is emitted, the 18-member governance-domain lineage remains an indivisible train/evaluation family, and raw, candidate, validation, patch, sealed evidence, prior artifacts, product files, and specification files remain unchanged."
+}

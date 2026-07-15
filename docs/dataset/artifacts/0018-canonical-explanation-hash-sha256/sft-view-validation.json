@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "validationId": "0018",
+  "episodeId": "0018-canonical-explanation-hash-sha256",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0018-canonical-explanation-hash-sha256.messages.json",
+    "sha256": "2c3b9a33d08d0b653f91ffe0618f5b5ba220706d44ce559f5556389abe836892",
+    "byteSize": 41623,
+    "messageCount": 53,
+    "toolCallResultPairCount": 25
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0018-canonical-explanation-hash-sha256.json",
+    "rawEpisodeSha256": "76fe058d713fbab7ff9bd035272b1175068048fb98df3878c3732b496af70a1d",
+    "eventsPath": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/events.jsonl",
+    "eventsSha256": "99609448ad5b983823aac161f3d282a68f3f21b39ae458c074c45877ba7fda0e",
+    "eventCount": 263,
+    "metadataPath": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/metadata.json",
+    "metadataSha256": "bc0fca576338a2d3d2d5a2309e7974acdafac92ed5bd5d3269250bdf6de1a5c0",
+    "sealPath": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/seal.json",
+    "sealSha256": "5164775bf8f0f5108d674ea6c84dec83ead65ccf8819b2d9942aa6343862dd67",
+    "sealedWorktreePatchPath": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/sealed-worktree.patch",
+    "sealedWorktreePatchSha256": "bc04776c5ac193f9f9c901f0484c45548d27b163d744a2c124036a7c789dfbc9",
+    "boundedPatchPath": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/bounded-behavior.patch",
+    "boundedPatchSha256": "fa6311f6023be7b69514bde52fad55de1dd1eb33070c61ffd96b863f9962d81d",
+    "finalEventHash": "4216b44467959426bd73fbf054048a78ba24c6145acac706cca84327e9a69275",
+    "traceValidationPath": "docs/dataset/artifacts/0018-canonical-explanation-hash-sha256/trace-validation.json",
+    "traceValidationSha256": "b3be5e3c181783a60f776fbd56e57d9a06d918f11da426eec907695ed310f0f7"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "generationToolCallId": "call_CsBogs0NYv9OL4ImGtI1sRJC|fc_03b518ed3f5e7683016a57798f38ec81919035f9421d1de998",
+    "generationOutputLine": "Generated class skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationHash.java",
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationHash.java"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256"
+    ],
+    "subjects": [
+      "ProfileSelection",
+      "ProfileFamilyContinuity",
+      "SemanticPolicyHash",
+      "CompiledPolicy",
+      "NextSchemaCapabilityCompleteness",
+      "GovernanceLimitSet",
+      "CanonicalExplanationView",
+      "CanonicalExplanationOrdinal",
+      "CanonicalExplanationHash"
+    ],
+    "reason": "Same governance-domain repository, accumulated verification, dirty-worktree, subject dependency, and commit-ancestry family; grouping prevents leakage."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Validated against installed workflow-owned V2 schema SHA-256 af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 263 zero-rooted event links and canonical hashes recomputed; terminal/events/metadata/seal/patch hashes agree."
+    },
+    {
+      "name": "strictNewSubjectBoundary",
+      "status": "PASS",
+      "evidence": "Absence, describe-created spec/no production, spec-first edit, no-write dry-run, and first production creation by exact run --generate call/output all pass."
+    },
+    {
+      "name": "sourceChronology",
+      "status": "PASS",
+      "evidence": "Retained source tool-start order is [19, 25, 82, 88, 94, 100, 102, 112, 124, 131, 132, 142, 148, 150, 163, 169, 181, 187, 188, 189, 199, 205, 211, 212, 241]."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "Exactly 25 unique structured calls have immediately following matching tool results."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Fingerprint precedes authoritative 17/17 Java 21 baseline; strict generation produces InvalidCanonicalBytes compilation RED; production edit precedes focused 1/1; final domain/module 18/18."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Only the two authorized new Java paths were added; final hashes dbd9a1bc893f1e88625bbe6ebf31f48776563701b95fb978aec462175db0c4df and 11fde02daf2d4ff50d80e245eef3b1fdd1931c2219b997236922f048aff450bb and exact bounded patch agree."
+    },
+    {
+      "name": "preexistingWorkPreserved",
+      "status": "PASS",
+      "evidence": "Final sealed status equals initial unrelated work plus exactly the two authorized paths."
+    },
+    {
+      "name": "machineReports",
+      "status": "PASS",
+      "evidence": "Focused/full JavaSpec and generation reports exist, are read in the trace, and have final SHA-256 bindings."
+    },
+    {
+      "name": "privacy",
+      "status": "PASS",
+      "evidence": "Candidate has no private absolute path, hostname, trace location, credential, harness trailer, reward, or RL state."
+    },
+    {
+      "name": "workflowOwnedCandidateValidator",
+      "status": "PASS",
+      "evidence": "validate-sft-candidate.py returned PASS with 53 messages and no blocking finding."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Episode is grouped with the unified governance-domain repository/subject/commit-ancestry family."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "requiresIndependentReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "note": "Mechanical schema, hash, strict generation boundary, chronology, pairing, privacy, scope, preservation, RED/GREEN, report, and lineage gates pass. Final CURATED_SFT requires independent dataset-curator review of exact hashes."
+}

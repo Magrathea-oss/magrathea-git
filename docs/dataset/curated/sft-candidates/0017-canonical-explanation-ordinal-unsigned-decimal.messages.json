@@ -1,0 +1,634 @@
+{
+  "schemaVersion": "derived-sft-messages-v1",
+  "episodeId": "0017-canonical-explanation-ordinal-unsigned-decimal",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "coverage": {
+    "requirementId": "REQ-GOV-039",
+    "sliceId": "REQ-GOV-039-SPEC-002",
+    "classification": "PARTIAL_PURE_DOMAIN_SUPPORT",
+    "behavior": "Preserve exactly canonical unsigned ASCII-decimal ordinal strings and reject invalid forms with stable InvalidOrdinal.",
+    "gherkinScenario": "Produce the bounded audit-v1 RFC 8785 governance explanation contract",
+    "gherkinScenarioCompletion": false,
+    "note": "Numeric ordering, JSON, aggregates, canonicalization, hashing, overflow/sidecars, orchestration, and integration excluded."
+  },
+  "derivationPolicy": {
+    "chronology": "ascending immutable source chronology",
+    "sourceToolStartSequences": [
+      31,
+      37,
+      91,
+      97,
+      103,
+      109,
+      115,
+      139,
+      145,
+      163,
+      169,
+      181,
+      187,
+      211,
+      217,
+      223,
+      229,
+      241,
+      247,
+      253,
+      259,
+      277
+    ],
+    "toolCalls": "real names, IDs, and complete bounded arguments with private roots neutralized",
+    "toolResults": "matching real results; broad output reduced only to causally relevant exact lines",
+    "removed": [
+      "discovery",
+      "repetition",
+      "private roots",
+      "temporary private roots",
+      "host metadata",
+      "harness trailers",
+      "raw final handoff"
+    ],
+    "hiddenReasoningIncluded": false
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "generationToolCallId": "call_Z1NopKWNvV4r9yobO0vxarw4|fc_0a80235ebe7990a0016a576f432a9481959abbc714adbc8776",
+    "generationOutputLine": "Generated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java",
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal"
+    ],
+    "subjects": [
+      "ProfileSelection",
+      "ProfileFamilyContinuity",
+      "SemanticPolicyHash",
+      "CompiledPolicy",
+      "NextSchemaCapabilityCompleteness",
+      "GovernanceLimitSet",
+      "CanonicalExplanationView",
+      "CanonicalExplanationOrdinal"
+    ],
+    "reason": "Same governance-domain repository, accumulated verification, dirty-worktree, and commit-ancestry family; grouping prevents leakage."
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Implement one new-subject pure-domain JavaSpec behavior with exact pre-baseline fingerprinting, strict describe/run --generate boundaries, meaningful RED, smallest GREEN, broad verification, and preservation of unrelated dirty work."
+    },
+    {
+      "role": "user",
+      "content": "For REQ-GOV-039-SPEC-002, create CanonicalExplanationOrdinal preserving exactly 0 or positive ASCII decimal strings without a sign or leading zero and rejecting all invalid forms with stable InvalidOrdinal. Exclude numeric ordering, JSON, aggregates, canonicalization, hashing, overflow/sidecars, orchestration, acceptance glue, and CanonicalExplanationView changes."
+    },
+    {
+      "role": "assistant",
+      "content": "Bind the exact JavaSpec executable before baseline.",
+      "tool_calls": [
+        {
+          "id": "call_xDQ5V8ZfZH6D4OzLwx9k5xh5|fc_0a80235ebe7990a0016a576e9b51588195b9ec6074fa746772",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./bin/javaspec --launcher-fingerprint"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_xDQ5V8ZfZH6D4OzLwx9k5xh5|fc_0a80235ebe7990a0016a576e9b51588195b9ec6074fa746772",
+      "name": "bash",
+      "content": "javaspec.launcher.version=1.0.0-RC4-dev-3790931\njavaspec.launcher.jar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar\njavaspec.launcher.sha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind initial dirty scope, commit, and committed tree.",
+      "tool_calls": [
+        {
+          "id": "call_ObQWYnv6b5AxrkjkZxgp6XUe|fc_0a80235ebe7990a0016a576ea016488195aeac2ec0d66568c9",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short --branch && printf '\\nHEAD=%s\\nTREE=%s\\n' \"$(git rev-parse HEAD)\" \"$(git rev-parse HEAD^{tree})\""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ObQWYnv6b5AxrkjkZxgp6XUe|fc_0a80235ebe7990a0016a576ea016488195aeac2ec0d66568c9",
+      "name": "bash",
+      "content": "## master\n M docs/adr/0008-evaluate-optional-repository-git-flow-governance.md\n M docs/arc42/04-solution-strategy.adoc\n M docs/arc42/05-building-block-view.adoc\n M docs/arc42/06-runtime-view.adoc\n M docs/arc42/08-crosscutting-concepts.adoc\n M docs/arc42/09-architecture-decisions.adoc\n M docs/arc42/10-quality-requirements.adoc\n M docs/arc42/11-risks-and-technical-debt.adoc\n M docs/arc42/12-glossary.adoc\n M docs/arc42/appendix-requirements.adoc\n M docs/arc42/index.adoc\n M docs/dataset/manifest.jsonl\n M src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/CanonicalGovernanceExplanationAcceptanceHarness.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/CanonicalGovernanceExplanationSteps.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqGov039AcceptanceIT.java\n?? docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/\n?? docs/dataset/artifacts/final-curation/0016-promotion-overlay-3807cd63.json\n?? docs/dataset/curated/sft-candidates/0016-canonical-explanation-view-registered-id.messages.json\n?? docs/dataset/raw/v2/0016-canonical-explanation-view-registered-id.json\n?? repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\n?? repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java\n\nHEAD=9fb8b304941d5f00c720ed7702b093dbb6fd69dd\nTREE=f014050f6f73b468760dff25b63870327716a535\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Establish the authoritative Java 21 domain baseline.",
+      "tool_calls": [
+        {
+          "id": "call_rjGUqHkfCfvSKO1CL41tluvL|fc_0a80235ebe7990a0016a576ee86fb48195a1e020a6c31c8804",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report <temp>/req-gov-039-ordinal-baseline-java21.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_rjGUqHkfCfvSKO1CL41tluvL|fc_0a80235ebe7990a0016a576ee86fb48195a1e020a6c31c8804",
+      "name": "bash",
+      "content": "Examples: 16 total, 16 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Prove both new-subject paths absent.",
+      "tool_calls": [
+        {
+          "id": "call_mIhsuR2DGiqQXocT7MEvcIzt|fc_0a80235ebe7990a0016a576eefc4e08195a46b006aafc6d254",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "for path in \\\n  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java \\\n  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java; do\n  if [ -e \"$path\" ]; then sha256sum \"$path\"; else printf 'ABSENT  %s\\n' \"$path\"; fi\ndone"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_mIhsuR2DGiqQXocT7MEvcIzt|fc_0a80235ebe7990a0016a576eefc4e08195a46b006aafc6d254",
+      "name": "bash",
+      "content": "ABSENT  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java\nABSENT  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Use describe as the first authoring action; production must remain absent.",
+      "tool_calls": [
+        {
+          "id": "call_4Uy28Q95VmXjFWqpfbRFr5Ga|fc_0a80235ebe7990a0016a576ef51f288195ac35a16f61753694",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec describe works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_4Uy28Q95VmXjFWqpfbRFr5Ga|fc_0a80235ebe7990a0016a576ef51f288195ac35a16f61753694",
+      "name": "bash",
+      "content": "Generated specification support: target/generated-sources/javaspec/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpecSupport.java\nGenerated specification: src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java\nSpecification class: spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec\nDescribed class: works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal\nNo production class was generated. Run `javaspec run` to continue the PHPSpec-style workflow.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Inspect the generated specification skeleton.",
+      "tool_calls": [
+        {
+          "id": "call_IGjKmHZ1DCu7ZiOi5UZfBhU3|fc_0a80235ebe7990a0016a576efc78848195818f3ecc8969471b",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_IGjKmHZ1DCu7ZiOi5UZfBhU3|fc_0a80235ebe7990a0016a576efc78848195818f3ecc8969471b",
+      "name": "read",
+      "content": "package spec.works.magrathea.git.repository.governance.domain;\n\nimport works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal;\n\npublic class CanonicalExplanationOrdinalSpec extends CanonicalExplanationOrdinalSpecSupport {\n    public void it_is_initializable() {\n        shouldHaveType(CanonicalExplanationOrdinal.class);\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Replace the placeholder with one canonical unsigned-decimal behavior.",
+      "tool_calls": [
+        {
+          "id": "call_FldjIKPjyIDtejb3THjVeBL7|fc_0a80235ebe7990a0016a576f0672208195baa7ffa28460b489",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+              "edits": [
+                {
+                  "oldText": "    public void it_is_initializable() {\n        shouldHaveType(CanonicalExplanationOrdinal.class);\n    }\n",
+                  "newText": "    public void it_represents_only_canonical_unsigned_decimal_ordinals() {\n        shouldBeARecord();\n\n        for (String canonicalOrdinal : new String[] {\"0\", \"1\", \"42\", \"999999999999999999999999999999\"}) {\n            CanonicalExplanationOrdinal ordinal = new CanonicalExplanationOrdinal(canonicalOrdinal);\n            shouldEqual(ordinal.value(), canonicalOrdinal);\n        }\n\n        for (String rejectedOrdinal : new String[] {\n                null, \"\", \" \", \"\\t\", \"+1\", \"-1\", \"00\", \"01\", \"1.0\", \"1a\", \"١\"\n        }) {\n            RuntimeException failure = constructionFailure(rejectedOrdinal);\n            shouldEqual(failure.getClass(), CanonicalExplanationOrdinal.InvalidOrdinal.class);\n            shouldEqual(\n                    failure.getMessage(),\n                    \"Canonical explanation ordinal must be 0 or a positive ASCII decimal string without a sign or leading zero.\");\n        }\n    }\n\n    private RuntimeException constructionFailure(String value) {\n        try {\n            new CanonicalExplanationOrdinal(value);\n            throw new AssertionError(\"Expected an invalid canonical explanation ordinal error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_FldjIKPjyIDtejb3THjVeBL7|fc_0a80235ebe7990a0016a576f0672208195baa7ffa28460b489",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Retain the complete pre-production specification patch.",
+      "tool_calls": [
+        {
+          "id": "call_0I6oD89N4TQzTcpNbfOa23dJ|fc_0a80235ebe7990a0016a576f251de081958fb76de2215b17d2",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --no-index -- /dev/null repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java || test $? -eq 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0I6oD89N4TQzTcpNbfOa23dJ|fc_0a80235ebe7990a0016a576f251de081958fb76de2215b17d2",
+      "name": "bash",
+      "content": "diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java\nnew file mode 100644\nindex 0000000..943680f\n--- /dev/null\n+++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java\n@@ -0,0 +1,33 @@\n+package spec.works.magrathea.git.repository.governance.domain;\n+\n+import works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal;\n+\n+public class CanonicalExplanationOrdinalSpec extends CanonicalExplanationOrdinalSpecSupport {\n+    public void it_represents_only_canonical_unsigned_decimal_ordinals() {\n+        shouldBeARecord();\n+\n+        for (String canonicalOrdinal : new String[] {\"0\", \"1\", \"42\", \"999999999999999999999999999999\"}) {\n+            CanonicalExplanationOrdinal ordinal = new CanonicalExplanationOrdinal(canonicalOrdinal);\n+            shouldEqual(ordinal.value(), canonicalOrdinal);\n+        }\n+\n+        for (String rejectedOrdinal : new String[] {\n+                null, \"\", \" \", \"\\t\", \"+1\", \"-1\", \"00\", \"01\", \"1.0\", \"1a\", \"١\"\n+        }) {\n+            RuntimeException failure = constructionFailure(rejectedOrdinal);\n+            shouldEqual(failure.getClass(), CanonicalExplanationOrdinal.InvalidOrdinal.class);\n+            shouldEqual(\n+                    failure.getMessage(),\n+                    \"Canonical explanation ordinal must be 0 or a positive ASCII decimal string without a sign or leading zero.\");\n+        }\n+    }\n+\n+    private RuntimeException constructionFailure(String value) {\n+        try {\n+            new CanonicalExplanationOrdinal(value);\n+            throw new AssertionError(\"Expected an invalid canonical explanation ordinal error.\");\n+        } catch (RuntimeException failure) {\n+            return failure;\n+        }\n+    }\n+}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Dry-run the selected example without writes.",
+      "tool_calls": [
+        {
+          "id": "call_BmgsSWcMTL3WgxnrTMJCEEB1|fc_0a80235ebe7990a0016a576f2e3bc481959cc2b0e3dad7debd",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --dry-run --compile --profile java21 --class works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal --example it_represents_only_canonical_unsigned_decimal_ordinals --formatter pretty --report <temp>/req-gov-039-ordinal-red.json --generation-report <temp>/req-gov-039-ordinal-red-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_BmgsSWcMTL3WgxnrTMJCEEB1|fc_0a80235ebe7990a0016a576f2e3bc481959cc2b0e3dad7debd",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec describes missing record works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal.\nSpec file: src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java\nTarget path: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java\nWould generate record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java\nDry-run found pending generation/update work; no files were written.\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "Let run --generate first create production and retain compilation RED.",
+      "tool_calls": [
+        {
+          "id": "call_Z1NopKWNvV4r9yobO0vxarw4|fc_0a80235ebe7990a0016a576f432a9481959abbc714adbc8776",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --generate --compile --profile java21 --class works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal --example it_represents_only_canonical_unsigned_decimal_ordinals --formatter pretty --report <temp>/req-gov-039-ordinal-generated-red.json --generation-report <temp>/req-gov-039-ordinal-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Z1NopKWNvV4r9yobO0vxarw4|fc_0a80235ebe7990a0016a576f432a9481959abbc714adbc8776",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec describes missing record works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal.\nSpec file: src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java\nTarget path: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java\nGenerated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java\nCompilation failed:\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java:10:51: error: constructor CanonicalExplanationOrdinal in record works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal cannot be applied to given types;   required: no arguments   found:    java.lang.String   reason: actual and formal argument lists differ in length\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java:11:32: error: cannot find symbol   symbol:   method value()   location: variable ordinal of type works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java:18:72: error: cannot find symbol   symbol:   class InvalidOrdinal   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java:27:13: error: constructor CanonicalExplanationOrdinal in record works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal cannot be applied to given types;   required: no arguments   found:    java.lang.String   reason: actual and formal argument lists differ in length\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "Inspect the generated empty record skeleton.",
+      "tool_calls": [
+        {
+          "id": "call_8VNhf2cdw5ARPZ567K5864zF|fc_0a80235ebe7990a0016a576f4bba3c81959009ad78c067a3e5",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8VNhf2cdw5ARPZ567K5864zF|fc_0a80235ebe7990a0016a576f4bba3c81959009ad78c067a3e5",
+      "name": "read",
+      "content": "package works.magrathea.git.repository.governance.domain;\n\npublic record CanonicalExplanationOrdinal() { }\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind the generated skeleton and semantic specification hashes.",
+      "tool_calls": [
+        {
+          "id": "call_rE1EPepUV4yPph9xdGYeVkjS|fc_0a80235ebe7990a0016a576f5309888195b14891156bf24c5b",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_rE1EPepUV4yPph9xdGYeVkjS|fc_0a80235ebe7990a0016a576f5309888195b14891156bf24c5b",
+      "name": "bash",
+      "content": "bb644b18851868f6159d4182dce0887600e841825561b923cb494ceb08d718c7  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java\nc3ce41df8810c9d65aed1b7e7546b1809ee83842133798890f9990fca3a69563  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Implement the smallest invariant and one stable typed error.",
+      "tool_calls": [
+        {
+          "id": "call_sTXuAutkXD4wvD0ePjtaPooK|fc_0a80235ebe7990a0016a576f5caa3081958fac10e8f3529957",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java",
+              "edits": [
+                {
+                  "oldText": "public record CanonicalExplanationOrdinal() { }\n",
+                  "newText": "public record CanonicalExplanationOrdinal(String value) {\n    public CanonicalExplanationOrdinal {\n        if (value == null || !value.matches(\"0|[1-9][0-9]*\")) {\n            throw new InvalidOrdinal();\n        }\n    }\n\n    public static final class InvalidOrdinal extends IllegalArgumentException {\n        public InvalidOrdinal() {\n            super(\"Canonical explanation ordinal must be 0 or a positive ASCII decimal string without a sign or leading zero.\");\n        }\n    }\n}\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_sTXuAutkXD4wvD0ePjtaPooK|fc_0a80235ebe7990a0016a576f5caa3081958fac10e8f3529957",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Run the focused compiled GREEN.",
+      "tool_calls": [
+        {
+          "id": "call_5VBzeWMXw9rHuojV63cYKJ8W|fc_0a80235ebe7990a0016a576f70ede08195bb9b88522490ee80",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --class works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal --example it_represents_only_canonical_unsigned_decimal_ordinals --formatter pretty --report <temp>/req-gov-039-ordinal-green.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5VBzeWMXw9rHuojV63cYKJ8W|fc_0a80235ebe7990a0016a576f70ede08195bb9b88522490ee80",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec describes record works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java\nCompiled 16 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_represents_only_canonical_unsigned_decimal_ordinals (it represents only canonical unsigned decimal ordinals)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Check that no generation/update work remains.",
+      "tool_calls": [
+        {
+          "id": "call_wV7fbElMAl1YNBOGL0os03i5|fc_0a80235ebe7990a0016a576f77fa3c819580aea55e28a4a28e",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --dry-run --profile java21 --class works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal --formatter pretty",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_wV7fbElMAl1YNBOGL0os03i5|fc_0a80235ebe7990a0016a576f77fa3c819580aea55e28a4a28e",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec describes record works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java\nDry-run found no pending generation/update work.\nExample results:\n  SKIPPED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_represents_only_canonical_unsigned_decimal_ordinals (it represents only canonical unsigned decimal ordinals): Specification class not found: spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec. The specification source was discovered, but the compiled specification class is not available to the runner classloader. Compile the spec/test sources and add the compiled output and required dependencies to the javaspec classpath.\nExamples: 1 total, 0 passed, 0 failed, 0 broken, 1 skipped, 0 pending.\nExecution diagnostics:\n  - Specification spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec is not executable (source: src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java): Specification class not found: spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec. The specification source was discovered, but the compiled specification class is not available to the runner classloader. Compile the spec/test sources and add the compiled output and required dependencies to the javaspec classpath.\n  - No explicit classpath entries were provided; javaspec used the current process classloader. Use --classpath or --classpath-file with compiled test/spec output and dependencies (for Maven, include target/test-classes and target/classes).\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Verify the complete Java 21 domain suite.",
+      "tool_calls": [
+        {
+          "id": "call_VPPCfjCT2LWAOrYo9alVlWhG|fc_0a80235ebe7990a0016a576f7eafdc81958a186ef18d68050b",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report <temp>/req-gov-039-ordinal-full-domain.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_VPPCfjCT2LWAOrYo9alVlWhG|fc_0a80235ebe7990a0016a576f7eafdc81958a186ef18d68050b",
+      "name": "bash",
+      "content": "Examples: 17 total, 17 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Run affected Maven reactor verification.",
+      "tool_calls": [
+        {
+          "id": "call_3d0M5KLc5NjwUdGbqL9iJN6x|fc_0a80235ebe7990a0016a576f82aa688195ae3af9559f68afd4",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -pl repository-governance-domain -am verify -Dstyle.color=never",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_3d0M5KLc5NjwUdGbqL9iJN6x|fc_0a80235ebe7990a0016a576f82aa688195ae3af9559f68afd4",
+      "name": "bash",
+      "content": "[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0\n[INFO] Magrathea Git :: repository-governance-domain ...... SUCCESS [  2.112 s]\n[INFO] BUILD SUCCESS\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind final source hashes and expose absent requested reports.",
+      "tool_calls": [
+        {
+          "id": "call_gSpqNbV4SnvJAw2rBWiLTDWO|fc_0a80235ebe7990a0016a576f94ed3081958af72bef6e5e03b6",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum \\\n  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java \\\n  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java \\\n  <temp>/req-gov-039-ordinal-baseline-java21.json \\\n  <temp>/req-gov-039-ordinal-green.json \\\n  <temp>/req-gov-039-ordinal-full-domain.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_gSpqNbV4SnvJAw2rBWiLTDWO|fc_0a80235ebe7990a0016a576f94ed3081958af72bef6e5e03b6",
+      "name": "bash",
+      "content": "b8e7a961fa24f42822474131758a51d9bd214dca44aa279e5b2b2dc59f4b23b8  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java\nc3ce41df8810c9d65aed1b7e7546b1809ee83842133798890f9990fca3a69563  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java\nsha256sum: <temp>/req-gov-039-ordinal-baseline-java21.json: File o directory non esistente\nsha256sum: <temp>/req-gov-039-ordinal-green.json: File o directory non esistente\nsha256sum: <temp>/req-gov-039-ordinal-full-domain.json: File o directory non esistente\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "Retain the exact final production patch.",
+      "tool_calls": [
+        {
+          "id": "call_iVAOwX5oA6hBi8l2OC0EnrH4|fc_0a80235ebe7990a0016a576f9d20d8819597d050c8f5739b05",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --no-index -- /dev/null repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java || test $? -eq 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_iVAOwX5oA6hBi8l2OC0EnrH4|fc_0a80235ebe7990a0016a576f9d20d8819597d050c8f5739b05",
+      "name": "bash",
+      "content": "diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java\nnew file mode 100644\nindex 0000000..3f34570\n--- /dev/null\n+++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java\n@@ -0,0 +1,15 @@\n+package works.magrathea.git.repository.governance.domain;\n+\n+public record CanonicalExplanationOrdinal(String value) {\n+    public CanonicalExplanationOrdinal {\n+        if (value == null || !value.matches(\"0|[1-9][0-9]*\")) {\n+            throw new InvalidOrdinal();\n+        }\n+    }\n+\n+    public static final class InvalidOrdinal extends IllegalArgumentException {\n+        public InvalidOrdinal() {\n+            super(\"Canonical explanation ordinal must be 0 or a positive ASCII decimal string without a sign or leading zero.\");\n+        }\n+    }\n+}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Retain the exact final specification patch.",
+      "tool_calls": [
+        {
+          "id": "call_CEnhhebmcefVe5xgi8IDKTTS|fc_0a80235ebe7990a0016a576fa050c88195b018a0e7bff60a9c",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --no-index -- /dev/null repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java || test $? -eq 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_CEnhhebmcefVe5xgi8IDKTTS|fc_0a80235ebe7990a0016a576fa050c88195b018a0e7bff60a9c",
+      "name": "bash",
+      "content": "diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java\nnew file mode 100644\nindex 0000000..943680f\n--- /dev/null\n+++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java\n@@ -0,0 +1,33 @@\n+package spec.works.magrathea.git.repository.governance.domain;\n+\n+import works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal;\n+\n+public class CanonicalExplanationOrdinalSpec extends CanonicalExplanationOrdinalSpecSupport {\n+    public void it_represents_only_canonical_unsigned_decimal_ordinals() {\n+        shouldBeARecord();\n+\n+        for (String canonicalOrdinal : new String[] {\"0\", \"1\", \"42\", \"999999999999999999999999999999\"}) {\n+            CanonicalExplanationOrdinal ordinal = new CanonicalExplanationOrdinal(canonicalOrdinal);\n+            shouldEqual(ordinal.value(), canonicalOrdinal);\n+        }\n+\n+        for (String rejectedOrdinal : new String[] {\n+                null, \"\", \" \", \"\\t\", \"+1\", \"-1\", \"00\", \"01\", \"1.0\", \"1a\", \"١\"\n+        }) {\n+            RuntimeException failure = constructionFailure(rejectedOrdinal);\n+            shouldEqual(failure.getClass(), CanonicalExplanationOrdinal.InvalidOrdinal.class);\n+            shouldEqual(\n+                    failure.getMessage(),\n+                    \"Canonical explanation ordinal must be 0 or a positive ASCII decimal string without a sign or leading zero.\");\n+        }\n+    }\n+\n+    private RuntimeException constructionFailure(String value) {\n+        try {\n+            new CanonicalExplanationOrdinal(value);\n+            throw new AssertionError(\"Expected an invalid canonical explanation ordinal error.\");\n+        } catch (RuntimeException failure) {\n+            return failure;\n+        }\n+    }\n+}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Check all tracked diffs for whitespace errors.",
+      "tool_calls": [
+        {
+          "id": "call_GY4yfY2bn6gBcHUxfnTkcUIX|fc_0a80235ebe7990a0016a576fa791488195806b436dd198efa5",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --check"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_GY4yfY2bn6gBcHUxfnTkcUIX|fc_0a80235ebe7990a0016a576fa791488195806b436dd198efa5",
+      "name": "bash",
+      "content": "(no output)",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Verify final scope preservation and unchanged HEAD/tree.",
+      "tool_calls": [
+        {
+          "id": "call_3UreGjov5R3IP2JcWxHMyjWq|fc_0a80235ebe7990a0016a576fb9db88819597b7a8378138e3e2",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short && printf '\\nFINAL_HEAD=%s\\nHEAD_TREE=%s\\n' \"$(git rev-parse HEAD)\" \"$(git rev-parse HEAD^{tree})\""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_3UreGjov5R3IP2JcWxHMyjWq|fc_0a80235ebe7990a0016a576fb9db88819597b7a8378138e3e2",
+      "name": "bash",
+      "content": " M docs/adr/0008-evaluate-optional-repository-git-flow-governance.md\n M docs/arc42/04-solution-strategy.adoc\n M docs/arc42/05-building-block-view.adoc\n M docs/arc42/06-runtime-view.adoc\n M docs/arc42/08-crosscutting-concepts.adoc\n M docs/arc42/09-architecture-decisions.adoc\n M docs/arc42/10-quality-requirements.adoc\n M docs/arc42/11-risks-and-technical-debt.adoc\n M docs/arc42/12-glossary.adoc\n M docs/arc42/appendix-requirements.adoc\n M docs/arc42/index.adoc\n M docs/dataset/manifest.jsonl\n M src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/CanonicalGovernanceExplanationAcceptanceHarness.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/CanonicalGovernanceExplanationSteps.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqGov039AcceptanceIT.java\n?? docs/dataset/artifacts/0016-canonical-explanation-view-registered-id/\n?? docs/dataset/artifacts/final-curation/0016-promotion-overlay-3807cd63.json\n?? docs/dataset/curated/sft-candidates/0016-canonical-explanation-view-registered-id.messages.json\n?? docs/dataset/raw/v2/0016-canonical-explanation-view-registered-id.json\n?? repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java\n?? repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\n?? repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java\n?? repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java\n\nFINAL_HEAD=9fb8b304941d5f00c720ed7702b093dbb6fd69dd\nHEAD_TREE=f014050f6f73b468760dff25b63870327716a535\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Implemented-and-validated partial REQ-GOV-039 support: exact canonical unsigned-decimal preservation, stable InvalidOrdinal rejection, strict generated-skeleton compilation RED/GREEN evidence, focused 1/1, domain 17/17, Maven BUILD SUCCESS, exact hashes, and preserved unrelated work. Independent curation remains required."
+    }
+  ]
+}
