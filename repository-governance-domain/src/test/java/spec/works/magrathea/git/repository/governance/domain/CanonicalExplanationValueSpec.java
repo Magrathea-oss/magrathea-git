@@ -68,10 +68,64 @@ public class CanonicalExplanationValueSpec extends CanonicalExplanationValueSpec
         }
     }
 
+    public void it_constructs_ordered_canonical_json_arrays_and_rejects_null_input_with_one_stable_error() {
+        CanonicalExplanationValue nestedObject = CanonicalExplanationValue.object(List.of(
+                new CanonicalExplanationValue.Member(
+                        new CanonicalExplanationText("b"),
+                        CanonicalExplanationValue.text(new CanonicalExplanationText("object"))),
+                new CanonicalExplanationValue.Member(
+                        new CanonicalExplanationText("a"),
+                        CanonicalExplanationValue.array(List.of(
+                                CanonicalExplanationValue.text(new CanonicalExplanationText("nested")),
+                                CanonicalExplanationValue.object(List.of()))))));
+        List<CanonicalExplanationValue> orderedElements = new ArrayList<>(List.of(
+                CanonicalExplanationValue.text(new CanonicalExplanationText("first")),
+                nestedObject,
+                CanonicalExplanationValue.array(List.of(
+                        CanonicalExplanationValue.text(new CanonicalExplanationText("last"))))));
+
+        CanonicalExplanationValue array = CanonicalExplanationValue.array(orderedElements);
+        orderedElements.clear();
+        byte[] expectedBytes = "[\"first\",{\"a\":[\"nested\",{}],\"b\":\"object\"},[\"last\"]]"
+                .getBytes(StandardCharsets.UTF_8);
+        byte[] exposedBytes = array.canonicalJsonBytes();
+        shouldEqual(Arrays.equals(exposedBytes, expectedBytes), true);
+        shouldEqual(Arrays.equals(
+                CanonicalExplanationValue.array(List.of()).canonicalJsonBytes(),
+                "[]".getBytes(StandardCharsets.UTF_8)), true);
+
+        exposedBytes[0] = '!';
+        shouldEqual(Arrays.equals(array.canonicalJsonBytes(), expectedBytes), true);
+
+        RuntimeException[] failures = {nullArrayElementsFailure(), nullArrayElementFailure()};
+        for (RuntimeException failure : failures) {
+            shouldEqual(failure.getClass(), CanonicalExplanationValue.InvalidArrayValue.class);
+            shouldEqual(failure.getMessage(), "Canonical explanation array elements must be non-null.");
+        }
+    }
+
     private RuntimeException nullTextFailure() {
         try {
             CanonicalExplanationValue.text(null);
             throw new AssertionError("Expected an invalid canonical explanation text value error.");
+        } catch (RuntimeException failure) {
+            return failure;
+        }
+    }
+
+    private RuntimeException nullArrayElementsFailure() {
+        try {
+            CanonicalExplanationValue.array(null);
+            throw new AssertionError("Expected an invalid canonical explanation array error.");
+        } catch (RuntimeException failure) {
+            return failure;
+        }
+    }
+
+    private RuntimeException nullArrayElementFailure() {
+        try {
+            CanonicalExplanationValue.array(Arrays.asList((CanonicalExplanationValue) null));
+            throw new AssertionError("Expected an invalid canonical explanation array error.");
         } catch (RuntimeException failure) {
             return failure;
         }

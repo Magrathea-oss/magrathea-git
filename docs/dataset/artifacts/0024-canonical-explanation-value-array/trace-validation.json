@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "6a53476f-187d-46ba-a36d-cf207ae20d70",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 167,
+    "eventsSha256": "296ad8e93b3ce1cc2516f525e3c57b1b02a237496dbd3386f06bbfbd9029c286",
+    "finalEventHash": "7998762f1cf7c1afff734e503c569d4d456c757388b35b4401e7c6a1f80d19c5",
+    "metadataSha256": "c3b4c343662248ab63fd470932855f946d5aae5202542cefe43025a5b2455e34",
+    "sealSha256": "efc54b133f6ff663ebc3de2411032b4a353efea8a3407a7bf3b73c953ebb4cf2",
+    "sealedWorktreePatchStatus": "PRESENT_EXACT_BOUNDED_BEHAVIOR_DELTA",
+    "sealedWorktreePatchSha256": "ccdb68419a0507655232b18cafd3e0c914ace1c5a71394995808203d48a638c1",
+    "boundedBehaviorPatchSha256": "ccdb68419a0507655232b18cafd3e0c914ace1c5a71394995808203d48a638c1"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT",
+    "manualProductionShellBeforeGeneration": false,
+    "reason": "Both existing subject paths were completely read and hashed before the first specification edit."
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 167 zero-rooted links, source file hashes, seal bindings, and final event hash independently recomputed."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "spec-driven, bdd-java-spec-driven-v9, bdd-java, RAW_EVENT_STREAM, and exact tool-registry fingerprint agree."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline result contains selected JAR path, version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "initialAndFinalBoundary",
+      "status": "PASS",
+      "evidence": "Initial Git status is clean at commit 13f5f91d/tree 16e04484; the final temporary-index worktree tree is 481630f2 and the commit is unchanged."
+    },
+    {
+      "name": "prePostReconstruction",
+      "status": "PASS",
+      "evidence": "Complete sealed preimages plus exact edit arguments uniquely reconstruct production 2af8ce9c... and JavaSpec a7eaa8d4... postimages."
+    },
+    {
+      "name": "redGreenChronology",
+      "status": "PASS",
+      "evidence": "Baseline 2/2; one specification edit; missing-member compilation RED; one production edit; focused 1/1, subject 3/3, domain 24/24, Maven 24 tests GREEN."
+    },
+    {
+      "name": "oneBehaviorScope",
+      "status": "PASS",
+      "evidence": "One focused array-value example covers caller order, recursive safe-value bytes, defensive boundaries, and one stable null-invalid error; excluded behaviors are absent."
+    },
+    {
+      "name": "changedFilesAndPatch",
+      "status": "PASS",
+      "evidence": "Seal lists exactly the production and JavaSpec paths; authentic 6,334-byte patch is the exact reversible bounded delta with 85 insertions and no deletions."
+    },
+    {
+      "name": "reports",
+      "status": "PASS",
+      "evidence": "Focused machine report is hash-bound and reports 1/1; Maven log digest is hash-bound and reports 24 tests with BUILD SUCCESS."
+    },
+    {
+      "name": "duplicateAbsence",
+      "status": "PASS",
+      "evidence": "Trace ID, events hash, patch hash, and slice ID were absent from the prior 59-line manifest and all prior dataset artifacts."
+    },
+    {
+      "name": "candidateChronologyAndPairing",
+      "status": "PASS",
+      "evidence": "17 unique exact calls/results retain sequences [25, 31, 49, 50, 64, 70, 76, 82, 88, 94, 100, 106, 112, 118, 124, 130, 136]; parallel preimage read completion order is preserved."
+    },
+    {
+      "name": "candidatePrivacy",
+      "status": "PASS",
+      "evidence": "Installed validator passes 36 messages; private Maven root is neutralized and the hostname-bearing report plus all harness trailers are excluded."
+    },
+    {
+      "name": "workflowOwnedSchema",
+      "status": "PASS",
+      "evidence": "Episode validates against the installed workflow-owned bdd-java-episode-v2 schema."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed pack validate-agent-contracts.py returned PASS."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward or RL state artifact was emitted."
+    }
+  ]
+}

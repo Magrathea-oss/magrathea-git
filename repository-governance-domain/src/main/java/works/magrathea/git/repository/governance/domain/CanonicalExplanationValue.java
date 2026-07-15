@@ -22,6 +22,31 @@ public final class CanonicalExplanationValue {
         return new CanonicalExplanationValue(text);
     }
 
+    public static CanonicalExplanationValue array(List<CanonicalExplanationValue> elements) {
+        if (elements == null) {
+            throw new InvalidArrayValue();
+        }
+
+        List<CanonicalExplanationValue> copiedElements = new ArrayList<>(elements.size());
+        for (CanonicalExplanationValue element : elements) {
+            if (element == null) {
+                throw new InvalidArrayValue();
+            }
+            copiedElements.add(element);
+        }
+
+        ByteArrayOutputStream canonicalJson = new ByteArrayOutputStream();
+        canonicalJson.write('[');
+        for (int index = 0; index < copiedElements.size(); index++) {
+            if (index > 0) {
+                canonicalJson.write(',');
+            }
+            canonicalJson.writeBytes(copiedElements.get(index).canonicalJsonBytes());
+        }
+        canonicalJson.write(']');
+        return new CanonicalExplanationValue(canonicalJson.toByteArray());
+    }
+
     public static CanonicalExplanationValue object(List<Member> members) {
         if (members == null) {
             throw new InvalidObjectValue();
@@ -63,6 +88,12 @@ public final class CanonicalExplanationValue {
             if (name == null || value == null) {
                 throw new InvalidObjectValue();
             }
+        }
+    }
+
+    public static final class InvalidArrayValue extends IllegalArgumentException {
+        public InvalidArrayValue() {
+            super("Canonical explanation array elements must be non-null.");
         }
     }
 

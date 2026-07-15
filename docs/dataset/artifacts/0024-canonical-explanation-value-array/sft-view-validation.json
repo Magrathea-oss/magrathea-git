@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "validationId": "0024-canonical-explanation-value-array",
+  "episodeId": "0024-canonical-explanation-value-array",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0024-canonical-explanation-value-array.messages.json",
+    "sha256": "80ab476c9df264f3a1d1af80bd6fe436a66f4ec5b2da90313c06f94ce8dab35c",
+    "byteSize": 64381,
+    "messageCount": 36,
+    "toolCallResultPairCount": 17
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0024-canonical-explanation-value-array.json",
+    "rawEpisodeSha256": "e49334e29350009159b3e5f26db1c6161fa4fdec4432a03e3671431321730539",
+    "eventsPath": "docs/dataset/artifacts/0024-canonical-explanation-value-array/events.jsonl",
+    "eventsSha256": "296ad8e93b3ce1cc2516f525e3c57b1b02a237496dbd3386f06bbfbd9029c286",
+    "eventCount": 167,
+    "metadataPath": "docs/dataset/artifacts/0024-canonical-explanation-value-array/metadata.json",
+    "metadataSha256": "c3b4c343662248ab63fd470932855f946d5aae5202542cefe43025a5b2455e34",
+    "sealPath": "docs/dataset/artifacts/0024-canonical-explanation-value-array/seal.json",
+    "sealSha256": "efc54b133f6ff663ebc3de2411032b4a353efea8a3407a7bf3b73c953ebb4cf2",
+    "sealedWorktreePatchPath": "docs/dataset/artifacts/0024-canonical-explanation-value-array/sealed-worktree.patch",
+    "sealedWorktreePatchSha256": "ccdb68419a0507655232b18cafd3e0c914ace1c5a71394995808203d48a638c1",
+    "sealedWorktreePatchStatus": "PRESENT_EXACT_BOUNDED_BEHAVIOR_DELTA",
+    "boundedPatchPath": "docs/dataset/artifacts/0024-canonical-explanation-value-array/bounded-behavior.patch",
+    "boundedPatchSha256": "ccdb68419a0507655232b18cafd3e0c914ace1c5a71394995808203d48a638c1",
+    "traceValidationPath": "docs/dataset/artifacts/0024-canonical-explanation-value-array/trace-validation.json",
+    "traceValidationSha256": "982eecd6e6b93550ca0840c2f6f7a2403d253b04fd5b45326062718cb162f7c2",
+    "finalEventHash": "7998762f1cf7c1afff734e503c569d4d456c757388b35b4401e7c6a1f80d19c5"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT",
+    "manualProductionShellBeforeGeneration": false,
+    "reason": "Existing-subject continuation with complete pre-edit reads and hashes."
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 24,
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16",
+      "0020-canonical-explanation-json-utf8",
+      "0021-canonical-explanation-utf16-order",
+      "0022-canonical-explanation-value-text",
+      "0023-canonical-explanation-value-object",
+      "0024-canonical-explanation-value-array"
+    ]
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Installed workflow-owned V2 schema validates the raw episode."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 167 links, source hashes, seal bindings, and final event hash agree."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "Clean initial Git boundary and complete preimages/hashes precede editing; no repeated generation."
+    },
+    {
+      "name": "sourceChronology",
+      "status": "PASS",
+      "evidence": "Retained starts are [25, 31, 49, 50, 64, 70, 76, 82, 88, 94, 100, 106, 112, 118, 124, 130, 136]; parallel preimage completion order remains exact."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "Exactly 17 unique structured calls have exactly 17 matching complete real results."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Baseline 2/2; focused compilation RED; focused 1/1; subject 3/3; domain 24/24; Maven 24 tests BUILD SUCCESS."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exact two-file delta; reconstructed pre/post hashes and final temporary-index tree agree."
+    },
+    {
+      "name": "oneBehaviorScope",
+      "status": "PASS",
+      "evidence": "Candidate contains only the canonical array-value behavior and its stable null-invalid boundary."
+    },
+    {
+      "name": "privacy",
+      "status": "PASS",
+      "evidence": "Installed validator found no SFT-HARNESS-TRAILER-001 or SFT-PRIVATE-PATH-001; hostname-bearing report is omitted."
+    },
+    {
+      "name": "duplicateAbsence",
+      "status": "PASS",
+      "evidence": "No prior trace, source hash, patch hash, slice ID, episode, candidate, or manifest entry duplicated this trajectory."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Unified repository/domain/continuation/commit-ancestry family now contains episodes 0001 through 0024."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed agent-contract validator returned PASS."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "requiresFreshIndependentReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "note": "Mechanical gates pass; independent dataset-curator review is still required."
+}

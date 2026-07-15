@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "6a53476f-187d-46ba-a36d-cf207ae20d70",
+  "parentTraceId": null,
+  "startedAt": "2026-07-15T19:35:55.959Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Implement exactly one pure-domain JavaSpec continuation slice for existing subject CanonicalExplanationValue under REQ-GOV-039: canonical JSON array value construction. Follow strict continuation RED-GREEN discipline and stop after this one behavior. Raw capture and exact javaspec launcher fingerprint must be confirmed before any production edit; return a complete dataset handoff for the sealed trajectory. Do not modify documentation, Gherkin, application/infrastructure code, or dataset files.\n\nApproved behavior boundary:\n- Add CanonicalExplanationValue.array(List<CanonicalExplanationValue> elements).\n- Accept an empty finite array and a supplied ordered finite sequence of already-safe CanonicalExplanationValue elements.\n- Preserve supplied array element order exactly; RFC 8785 canonicalizes object member names but does not reorder arrays. Higher-level REQ-GOV-039 aggregate builders remain responsible for the feature's semantic total ordering before constructing this value.\n- Recursively emit compact whitespace-free canonical JSON UTF-8 bytes using existing text/object/array value bytes, including nested arrays and objects.\n- Defensively consume the input sequence so later caller mutation cannot affect the value, and continue returning defensive output byte copies.\n- Reject a null list or any null element with one stable public nested InvalidArrayValue error/message.\n- Do not add sorting, duplicate rejection, parsing, raw-byte construction, aggregate schema/field constraints, IDs/evidence/dependency rules, semanticResult/view hash roles, output bounds/replacement, sidecar, or application behavior.\n\nTest classification: Spec BDD with javaspec, one focused example added to the existing CanonicalExplanationValueSpec. Establish a meaningful RED caused by absent array behavior before changing production. Implement the smallest coherent GREEN change. Verify the focused example, entire CanonicalExplanationValue subject, all Java 21 domain specs, and the affected Maven module. Keep generated artifacts/comments English. Baseline is clean commit 13f5f91daafa9662127a97bf628f5acc0e3295de. Return exact RED/GREEN commands/outcomes, changed files, pre/post hashes, launcher fingerprint, prompt/workflow/tool provenance, and exclusions; do not commit.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-15T09:26:33.817Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "13f5f91daafa9662127a97bf628f5acc0e3295de",
+    "tree": "16e04484d47c3b47cd91677a1cf470145f764185",
+    "statusPorcelainV2": ""
+  }
+}

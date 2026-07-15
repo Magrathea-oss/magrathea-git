@@ -1,0 +1,121 @@
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java
+index 0ab36d9..bd48de5 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java
+@@ -22,6 +22,31 @@ public final class CanonicalExplanationValue {
+         return new CanonicalExplanationValue(text);
+     }
+ 
++    public static CanonicalExplanationValue array(List<CanonicalExplanationValue> elements) {
++        if (elements == null) {
++            throw new InvalidArrayValue();
++        }
++
++        List<CanonicalExplanationValue> copiedElements = new ArrayList<>(elements.size());
++        for (CanonicalExplanationValue element : elements) {
++            if (element == null) {
++                throw new InvalidArrayValue();
++            }
++            copiedElements.add(element);
++        }
++
++        ByteArrayOutputStream canonicalJson = new ByteArrayOutputStream();
++        canonicalJson.write('[');
++        for (int index = 0; index < copiedElements.size(); index++) {
++            if (index > 0) {
++                canonicalJson.write(',');
++            }
++            canonicalJson.writeBytes(copiedElements.get(index).canonicalJsonBytes());
++        }
++        canonicalJson.write(']');
++        return new CanonicalExplanationValue(canonicalJson.toByteArray());
++    }
++
+     public static CanonicalExplanationValue object(List<Member> members) {
+         if (members == null) {
+             throw new InvalidObjectValue();
+@@ -66,6 +91,12 @@ public final class CanonicalExplanationValue {
+         }
+     }
+ 
++    public static final class InvalidArrayValue extends IllegalArgumentException {
++        public InvalidArrayValue() {
++            super("Canonical explanation array elements must be non-null.");
++        }
++    }
++
+     public static final class InvalidObjectValue extends IllegalArgumentException {
+         public InvalidObjectValue() {
+             super("Canonical explanation object members, names, and values must be non-null, with unique names.");
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java
+index 41a65d5..f2e0175 100644
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java
+@@ -68,6 +68,42 @@ public class CanonicalExplanationValueSpec extends CanonicalExplanationValueSpec
+         }
+     }
+ 
++    public void it_constructs_ordered_canonical_json_arrays_and_rejects_null_input_with_one_stable_error() {
++        CanonicalExplanationValue nestedObject = CanonicalExplanationValue.object(List.of(
++                new CanonicalExplanationValue.Member(
++                        new CanonicalExplanationText("b"),
++                        CanonicalExplanationValue.text(new CanonicalExplanationText("object"))),
++                new CanonicalExplanationValue.Member(
++                        new CanonicalExplanationText("a"),
++                        CanonicalExplanationValue.array(List.of(
++                                CanonicalExplanationValue.text(new CanonicalExplanationText("nested")),
++                                CanonicalExplanationValue.object(List.of()))))));
++        List<CanonicalExplanationValue> orderedElements = new ArrayList<>(List.of(
++                CanonicalExplanationValue.text(new CanonicalExplanationText("first")),
++                nestedObject,
++                CanonicalExplanationValue.array(List.of(
++                        CanonicalExplanationValue.text(new CanonicalExplanationText("last"))))));
++
++        CanonicalExplanationValue array = CanonicalExplanationValue.array(orderedElements);
++        orderedElements.clear();
++        byte[] expectedBytes = "[\"first\",{\"a\":[\"nested\",{}],\"b\":\"object\"},[\"last\"]]"
++                .getBytes(StandardCharsets.UTF_8);
++        byte[] exposedBytes = array.canonicalJsonBytes();
++        shouldEqual(Arrays.equals(exposedBytes, expectedBytes), true);
++        shouldEqual(Arrays.equals(
++                CanonicalExplanationValue.array(List.of()).canonicalJsonBytes(),
++                "[]".getBytes(StandardCharsets.UTF_8)), true);
++
++        exposedBytes[0] = '!';
++        shouldEqual(Arrays.equals(array.canonicalJsonBytes(), expectedBytes), true);
++
++        RuntimeException[] failures = {nullArrayElementsFailure(), nullArrayElementFailure()};
++        for (RuntimeException failure : failures) {
++            shouldEqual(failure.getClass(), CanonicalExplanationValue.InvalidArrayValue.class);
++            shouldEqual(failure.getMessage(), "Canonical explanation array elements must be non-null.");
++        }
++    }
++
+     private RuntimeException nullTextFailure() {
+         try {
+             CanonicalExplanationValue.text(null);
+@@ -77,6 +113,24 @@ public class CanonicalExplanationValueSpec extends CanonicalExplanationValueSpec
+         }
+     }
+ 
++    private RuntimeException nullArrayElementsFailure() {
++        try {
++            CanonicalExplanationValue.array(null);
++            throw new AssertionError("Expected an invalid canonical explanation array error.");
++        } catch (RuntimeException failure) {
++            return failure;
++        }
++    }
++
++    private RuntimeException nullArrayElementFailure() {
++        try {
++            CanonicalExplanationValue.array(Arrays.asList((CanonicalExplanationValue) null));
++            throw new AssertionError("Expected an invalid canonical explanation array error.");
++        } catch (RuntimeException failure) {
++            return failure;
++        }
++    }
++
+     private RuntimeException nullObjectMembersFailure() {
+         try {
+             CanonicalExplanationValue.object(null);
