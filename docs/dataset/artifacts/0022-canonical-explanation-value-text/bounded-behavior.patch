@@ -1,0 +1,70 @@
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java
+new file mode 100644
+index 0000000..06d1661
+--- /dev/null
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java
+@@ -0,0 +1,26 @@
++package works.magrathea.git.repository.governance.domain;
++
++public final class CanonicalExplanationValue {
++    private final byte[] canonicalJsonBytes;
++
++    private CanonicalExplanationValue(CanonicalExplanationText text) {
++        canonicalJsonBytes = text.canonicalJsonBytes();
++    }
++
++    public static CanonicalExplanationValue text(CanonicalExplanationText text) {
++        if (text == null) {
++            throw new InvalidTextValue();
++        }
++        return new CanonicalExplanationValue(text);
++    }
++
++    public byte[] canonicalJsonBytes() {
++        return canonicalJsonBytes.clone();
++    }
++
++    public static final class InvalidTextValue extends IllegalArgumentException {
++        public InvalidTextValue() {
++            super("Canonical explanation text value must be non-null.");
++        }
++    }
++}
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java
+new file mode 100644
+index 0000000..b61d064
+--- /dev/null
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java
+@@ -0,0 +1,32 @@
++package spec.works.magrathea.git.repository.governance.domain;
++
++import java.util.Arrays;
++import works.magrathea.git.repository.governance.domain.CanonicalExplanationText;
++import works.magrathea.git.repository.governance.domain.CanonicalExplanationValue;
++
++public class CanonicalExplanationValueSpec extends CanonicalExplanationValueSpecSupport {
++    public void it_represents_validated_text_as_defensive_canonical_json_utf_8_bytes_and_rejects_null() {
++        CanonicalExplanationText text = new CanonicalExplanationText("before\n\"\\\ud83d\ude00after");
++        byte[] expectedBytes = text.canonicalJsonBytes();
++
++        CanonicalExplanationValue value = CanonicalExplanationValue.text(text);
++        byte[] exposedBytes = value.canonicalJsonBytes();
++        shouldEqual(Arrays.equals(exposedBytes, expectedBytes), true);
++
++        exposedBytes[0] = '!';
++        shouldEqual(Arrays.equals(value.canonicalJsonBytes(), expectedBytes), true);
++
++        RuntimeException failure = nullTextFailure();
++        shouldEqual(failure.getClass(), CanonicalExplanationValue.InvalidTextValue.class);
++        shouldEqual(failure.getMessage(), "Canonical explanation text value must be non-null.");
++    }
++
++    private RuntimeException nullTextFailure() {
++        try {
++            CanonicalExplanationValue.text(null);
++            throw new AssertionError("Expected an invalid canonical explanation text value error.");
++        } catch (RuntimeException failure) {
++            return failure;
++        }
++    }
++}

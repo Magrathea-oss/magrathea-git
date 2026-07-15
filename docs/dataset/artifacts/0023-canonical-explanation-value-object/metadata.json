@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "60d6f17a-a3bf-45c2-8060-ed6c871ccb15",
+  "parentTraceId": null,
+  "startedAt": "2026-07-15T17:00:58.924Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Implement exactly one continuation behavior for existing REQ-GOV-039 `CanonicalExplanationValue`: add canonical JSON object construction. Approved API may be `object(List<Member>)` with an immutable nested/public `Member(CanonicalExplanationText name, CanonicalExplanationValue value)`. It must accept an unordered finite list including empty; reject null list, null member/name/value, or duplicate exact member names with one stable object-domain error; defensively copy input; sort members by `CanonicalExplanationText` RFC UTF-16 order; emit `{}` or comma-separated quoted-name:value bytes with no whitespace; recursively use only existing safe CanonicalExplanationValue bytes and return defensive copies. One behavior only. Do not add arrays, schema-specific allowed-member sets, size bounds, parsing/raw bytes, hashes, aggregate explanation, overflow, sidecar, application, or acceptance. Work only CanonicalExplanationValue.java/spec. Continuation javaspec raw capture/fingerprint/baseline, exactly one new example, meaningful RED before production edit, smallest GREEN, subject/domain/module verify and stop. No other files; do not describe/generate existing subject. Return dataset provenance, no dataset-writer call.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-15T09:26:33.817Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "ac3682c9bd5493e0bf4c8b00f51aa66253b74518",
+    "tree": "92b4200a005aa0531e9e64b28a6e5b58744bd2fa",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 60e773155c2de033fc9919936cf7130f33808ac3 60e773155c2de033fc9919936cf7130f33808ac3 docs/adr/0008-evaluate-optional-repository-git-flow-governance.md\n1 .M N... 100644 100644 100644 04956bfdd7e863f688fb9876e4219579c4b56846 04956bfdd7e863f688fb9876e4219579c4b56846 docs/arc42/04-solution-strategy.adoc\n1 .M N... 100644 100644 100644 2f38c7f20b8482d6bab484a4dea507ebd3e10be4 2f38c7f20b8482d6bab484a4dea507ebd3e10be4 docs/arc42/05-building-block-view.adoc\n1 .M N... 100644 100644 100644 009930ea7c46ae1218240aa584c2c0d823995d35 009930ea7c46ae1218240aa584c2c0d823995d35 docs/arc42/06-runtime-view.adoc\n1 .M N... 100644 100644 100644 578bf7c113b5893c19f734a70fe901e272185c42 578bf7c113b5893c19f734a70fe901e272185c42 docs/arc42/08-crosscutting-concepts.adoc\n1 .M N... 100644 100644 100644 02828b2362398de516aae468bd0d477247355432 02828b2362398de516aae468bd0d477247355432 docs/arc42/09-architecture-decisions.adoc\n1 .M N... 100644 100644 100644 070d2aaa34cf5625ee6b7f8ee03a0ddc7783eaa5 070d2aaa34cf5625ee6b7f8ee03a0ddc7783eaa5 docs/arc42/10-quality-requirements.adoc\n1 .M N... 100644 100644 100644 9149dfaad4917b735b2e6fcbfca3e2b2ae1402cb 9149dfaad4917b735b2e6fcbfca3e2b2ae1402cb docs/arc42/11-risks-and-technical-debt.adoc\n1 .M N... 100644 100644 100644 9c3881f31638ed3556a6ed77c87c3871193a7d8d 9c3881f31638ed3556a6ed77c87c3871193a7d8d docs/arc42/12-glossary.adoc\n1 .M N... 100644 100644 100644 38fec3f7b69a267fdd80b7921f634f8bf5a91b8c 38fec3f7b69a267fdd80b7921f634f8bf5a91b8c docs/arc42/appendix-requirements.adoc\n1 .M N... 100644 100644 100644 29a2ef4a8337999f9c637e98a3036d6f604f619b 29a2ef4a8337999f9c637e98a3036d6f604f619b docs/arc42/index.adoc\n1 .M N... 100644 100644 100644 740cd2142ad2c1218900e3d95f47a1185e856614 740cd2142ad2c1218900e3d95f47a1185e856614 docs/dataset/manifest.jsonl\n? docs/dataset/artifacts/0022-canonical-explanation-value-text/bounded-behavior.patch\n? docs/dataset/artifacts/0022-canonical-explanation-value-text/events.jsonl\n? docs/dataset/artifacts/0022-canonical-explanation-value-text/evidence-summary.md\n? docs/dataset/artifacts/0022-canonical-explanation-value-text/metadata.json\n? docs/dataset/artifacts/0022-canonical-explanation-value-text/resume-capsule.md\n? docs/dataset/artifacts/0022-canonical-explanation-value-text/seal.json\n? docs/dataset/artifacts/0022-canonical-explanation-value-text/sft-view-validation.json\n? docs/dataset/artifacts/0022-canonical-explanation-value-text/trace-validation.json\n? docs/dataset/artifacts/final-curation/0022-promotion-overlay-ec80ec57.json\n? docs/dataset/curated/sft-candidates/0022-canonical-explanation-value-text.messages.json\n? docs/dataset/raw/v2/0022-canonical-explanation-value-text.json\n? repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java\n? repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java"
+  }
+}

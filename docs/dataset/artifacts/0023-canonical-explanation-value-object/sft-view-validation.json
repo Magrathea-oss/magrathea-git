@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "validationId": "0023-canonical-explanation-value-object",
+  "episodeId": "0023-canonical-explanation-value-object",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0023-canonical-explanation-value-object.messages.json",
+    "sha256": "e91b77518e796afec37ae790a162d28e87a35c26ba10104fa13067632016a9d0",
+    "byteSize": 80899,
+    "messageCount": 59,
+    "toolCallResultPairCount": 28
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0023-canonical-explanation-value-object.json",
+    "rawEpisodeSha256": "72038e06cf3de71b10c65f9ac6e5fbbd8af838b45b99a86da0a64edca3068ffd",
+    "eventsPath": "docs/dataset/artifacts/0023-canonical-explanation-value-object/events.jsonl",
+    "eventsSha256": "92545af26abcc0c574f78ee878efeec10d11e10c3251427b614f4510e27414c4",
+    "eventCount": 248,
+    "metadataPath": "docs/dataset/artifacts/0023-canonical-explanation-value-object/metadata.json",
+    "metadataSha256": "5acfe66c74950ee16d19f53e4d39564f999714c626c56a0402ca4703631c5cd0",
+    "sealPath": "docs/dataset/artifacts/0023-canonical-explanation-value-object/seal.json",
+    "sealSha256": "58b89202300b36be17fd5a90b9d10dc37ec415982c6f44837df76c09def12091",
+    "sealedWorktreePatchPath": "docs/dataset/artifacts/0023-canonical-explanation-value-object/sealed-worktree.patch",
+    "sealedWorktreePatchSha256": "12f347bb82d786bf89572b71ec556e9b54f9876ee92e3c5c0c2e267762e4ddbb",
+    "sealedWorktreePatchStatus": "PRESENT_PROVENANCE_ONLY_EXCLUDES_UNTRACKED_CONTINUATION_DELTA",
+    "boundedPatchPath": "docs/dataset/artifacts/0023-canonical-explanation-value-object/bounded-behavior.patch",
+    "boundedPatchSha256": "b751357d42fec80caf9a0d75e9da81034b42538be179afd3dc5871fbe4341b9e",
+    "traceValidationPath": "docs/dataset/artifacts/0023-canonical-explanation-value-object/trace-validation.json",
+    "traceValidationSha256": "7017068b3fb99d5e85b0e77fa3bdb690dda206acfb0ab4ffcd0eeb8edd22d346",
+    "finalEventHash": "2925013f44f600f9cb0bb92d62e66d6449f772e65d7b6764e75f8e38ca6a5328"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT",
+    "manualProductionShellBeforeGeneration": false,
+    "reason": "Existing-subject continuation."
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16",
+      "0020-canonical-explanation-json-utf8",
+      "0021-canonical-explanation-utf16-order",
+      "0022-canonical-explanation-value-text",
+      "0023-canonical-explanation-value-object"
+    ]
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Installed workflow-owned V2 schema required."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 248 links and source hashes agree."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "Complete preimages/hashes; no repeated generation."
+    },
+    {
+      "name": "sourceChronology",
+      "status": "PASS",
+      "evidence": "Exact retained order [19, 25, 40, 41, 61, 67, 73, 85, 91, 97, 109, 115, 121, 133, 139, 145, 151, 157, 169, 175, 181, 182, 190, 196, 202, 214, 220, 226]."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "Exactly 28 complete real pairs."
+    },
+    {
+      "name": "causalFailureRetention",
+      "status": "PASS",
+      "evidence": "Fingerprint, RED, and Java profile failures precede corrections."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Baseline 1/1; focused RED; focused 1/1; subject 2/2; domain 23/23; Maven/diagnostics pass."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exact two-file delta and hashes agree."
+    },
+    {
+      "name": "sealedPatchDisclosure",
+      "status": "PASS",
+      "evidence": "Provenance-only harness patch distinguished from bounded source delta."
+    },
+    {
+      "name": "privacy",
+      "status": "PASS",
+      "evidence": "No private path, trailer, credential, reward, or RL state in messages."
+    },
+    {
+      "name": "workflowOwnedCandidateValidator",
+      "status": "PASS",
+      "evidence": "Installed validator required for 59 messages."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Unified family through episode 0023."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed pack validator required."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "requiresFreshIndependentReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "note": "Mechanical gates pass; independent curation is still required."
+}

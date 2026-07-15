@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "60d6f17a-a3bf-45c2-8060-ed6c871ccb15",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 248,
+    "eventsSha256": "92545af26abcc0c574f78ee878efeec10d11e10c3251427b614f4510e27414c4",
+    "finalEventHash": "2925013f44f600f9cb0bb92d62e66d6449f772e65d7b6764e75f8e38ca6a5328",
+    "metadataSha256": "5acfe66c74950ee16d19f53e4d39564f999714c626c56a0402ca4703631c5cd0",
+    "sealSha256": "58b89202300b36be17fd5a90b9d10dc37ec415982c6f44837df76c09def12091",
+    "sealedWorktreePatchStatus": "PRESENT_PROVENANCE_ONLY_EXCLUDES_UNTRACKED_CONTINUATION_DELTA",
+    "sealedWorktreePatchSha256": "12f347bb82d786bf89572b71ec556e9b54f9876ee92e3c5c0c2e267762e4ddbb",
+    "boundedBehaviorPatchSha256": "b751357d42fec80caf9a0d75e9da81034b42538be179afd3dc5871fbe4341b9e"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT",
+    "manualProductionShellBeforeGeneration": false,
+    "reason": "Existing subject with complete pre-edit evidence."
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 248 zero-rooted links and sealed hashes independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "spec-driven v9 RAW_EVENT_STREAM under bdd-java with exact tool registry."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Failed root attempt retained before corrected exact pre-baseline fingerprint."
+    },
+    {
+      "name": "generationBoundary",
+      "status": "NOT_APPLICABLE",
+      "evidence": "Existing subject with complete pre-edit reads/hashes; no repeated generation."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Subject 1/1 baseline; spec edit; missing-member RED; production edit; focused 1/1, subject 2/2, Java 21 domain 23/23 and Maven GREEN."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exact two-file preimages, edits, postimages, and hashes agree."
+    },
+    {
+      "name": "sealedWorktreePatch",
+      "status": "WARN",
+      "evidence": "Authentic patch contains unrelated tracked state and excludes already-untracked source delta."
+    },
+    {
+      "name": "preexistingWorkPreserved",
+      "status": "PASS",
+      "evidence": "Initial/final status and commit/tree are unchanged; episode 0022 is untouched."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one example covers one canonical object-value behavior and invalid-state boundary."
+    },
+    {
+      "name": "domainBoundary",
+      "status": "PASS",
+      "evidence": "Pure-domain class and JavaSpec only."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "Neutral candidate paths; no trailers, reward, or RL state."
+    },
+    {
+      "name": "candidateMechanicalValidation",
+      "status": "PASS",
+      "evidence": "59 messages and 28 exact pairs require installed validation."
+    },
+    {
+      "name": "workflowOwnedSchema",
+      "status": "PASS",
+      "evidence": "Installed V2 schema used directly."
+    },
+    {
+      "name": "candidateChronologyAndPairing",
+      "status": "PASS",
+      "evidence": "28 unique calls/results in source order [19, 25, 40, 41, 61, 67, 73, 85, 91, 97, 109, 115, 121, 133, 139, 145, 151, 157, 169, 175, 181, 182, 190, 196, 202, 214, 220, 226]."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward or RL state."
+    }
+  ]
+}

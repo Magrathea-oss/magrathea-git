@@ -1,0 +1,818 @@
+{
+  "schemaVersion": "derived-sft-messages-v1",
+  "episodeId": "0023-canonical-explanation-value-object",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "coverage": {
+    "requirementId": "REQ-GOV-039",
+    "sliceId": "REQ-GOV-039-canonical-explanation-object",
+    "classification": "PARTIAL_PURE_DOMAIN_SUPPORT",
+    "behavior": "Canonical JSON objects from immutable validated names and safe nested values with exact UTF-16 ordering and defensive boundaries.",
+    "gherkinScenario": "Produce the bounded audit-v1 RFC 8785 governance explanation contract",
+    "gherkinScenarioCompletion": false,
+    "note": "Arrays, parsing/raw bytes, aggregate schema/JCS, bounds, hashes, sidecars, orchestration, persistence/audit, and acceptance remain excluded."
+  },
+  "derivationPolicy": {
+    "chronology": "ascending immutable chronology retaining both command corrections and specification-first RED",
+    "sourceToolStartSequences": [
+      19,
+      25,
+      40,
+      41,
+      61,
+      67,
+      73,
+      85,
+      91,
+      97,
+      109,
+      115,
+      121,
+      133,
+      139,
+      145,
+      151,
+      157,
+      169,
+      175,
+      181,
+      182,
+      190,
+      196,
+      202,
+      214,
+      220,
+      226
+    ],
+    "toolCalls": "real names, IDs, and complete bounded arguments",
+    "toolResults": "matching complete real results with private roots neutralized",
+    "removed": [
+      "wiki activity",
+      "trace-path inspection",
+      "blocked documentation search",
+      "CLI help",
+      "unrelated tracked diff output",
+      "raw handoff",
+      "private roots",
+      "harness trailers"
+    ],
+    "hiddenReasoningIncluded": false
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT",
+    "manualProductionShellBeforeGeneration": false,
+    "reason": "Both subject paths existed and were completely read and hashed before editing."
+  },
+  "patchProvenance": {
+    "sealedWorktreePatchStatus": "PRESENT_PROVENANCE_ONLY_EXCLUDES_UNTRACKED_CONTINUATION_DELTA",
+    "sealPatchSha256": "12f347bb82d786bf89572b71ec556e9b54f9876ee92e3c5c0c2e267762e4ddbb",
+    "boundedPatchSourceSequences": [
+      40,
+      41,
+      67,
+      91,
+      97,
+      109,
+      121,
+      133,
+      181,
+      182,
+      190,
+      214,
+      220,
+      226
+    ],
+    "boundedPatchSha256": "b751357d42fec80caf9a0d75e9da81034b42538be179afd3dc5871fbe4341b9e",
+    "note": "Authentic harness patch is unrelated tracked-state provenance; bounded patch reconstructs the already-untracked source delta."
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16",
+      "0020-canonical-explanation-json-utf8",
+      "0021-canonical-explanation-utf16-order",
+      "0022-canonical-explanation-value-text",
+      "0023-canonical-explanation-value-object"
+    ]
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Implement one existing-subject pure-domain JavaSpec continuation with exact pre-baseline executable provenance, specification-first RED, smallest GREEN, preserved prior work, and broad verification."
+    },
+    {
+      "role": "user",
+      "content": "For REQ-GOV-039, add only canonical JSON object construction to existing CanonicalExplanationValue. object(List<Member>) accepts empty/unordered finite members; rejects null list/member/name/value or duplicate exact names with stable InvalidObjectValue; defensively copies inputs/outputs; orders names by CanonicalExplanationText unsigned UTF-16 order; and recursively emits whitespace-free canonical JSON using validated name bytes and existing safe value bytes. Exclude arrays, parsing/raw bytes, schema-specific members, bounds, hashes, sidecars, application/infrastructure, and acceptance. Do not repeat describe or generation for this existing subject."
+    },
+    {
+      "role": "assistant",
+      "content": "Attempt to fingerprint JavaSpec from the repository root before any baseline.",
+      "tool_calls": [
+        {
+          "id": "call_llEs7PFeER1UpNnUxslHZdpX|fc_0d3e6a855f2b6ccb016a57bce248e081919fcfc52d9c48ad44",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "../bin/javaspec --launcher-fingerprint",
+              "timeout": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_llEs7PFeER1UpNnUxslHZdpX|fc_0d3e6a855f2b6ccb016a57bce248e081919fcfc52d9c48ad44",
+      "name": "bash",
+      "content": "/bin/bash: riga 1: ../bin/javaspec: File o directory non esistente\n\n\nCommand exited with code 127",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "Correct the working directory and bind the exact JavaSpec executable.",
+      "tool_calls": [
+        {
+          "id": "call_xY9WwHJNg5n9ZK7IqG0eQWS1|fc_0d3e6a855f2b6ccb016a57bce74a0c8191978e4594755f707a",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec --launcher-fingerprint",
+              "timeout": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_xY9WwHJNg5n9ZK7IqG0eQWS1|fc_0d3e6a855f2b6ccb016a57bce74a0c8191978e4594755f707a",
+      "name": "bash",
+      "content": "javaspec.launcher.version=1.0.0-RC4-dev-3790931\njavaspec.launcher.jar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar\njavaspec.launcher.sha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Read the complete existing production subject.",
+      "tool_calls": [
+        {
+          "id": "call_fez9GpE7krCNglqhlV9uIMgK|fc_0d3e6a855f2b6ccb016a57bcf1fe748191911ff260b7d42769",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_fez9GpE7krCNglqhlV9uIMgK|fc_0d3e6a855f2b6ccb016a57bcf1fe748191911ff260b7d42769",
+      "name": "read",
+      "content": "package works.magrathea.git.repository.governance.domain;\n\npublic final class CanonicalExplanationValue {\n    private final byte[] canonicalJsonBytes;\n\n    private CanonicalExplanationValue(CanonicalExplanationText text) {\n        canonicalJsonBytes = text.canonicalJsonBytes();\n    }\n\n    public static CanonicalExplanationValue text(CanonicalExplanationText text) {\n        if (text == null) {\n            throw new InvalidTextValue();\n        }\n        return new CanonicalExplanationValue(text);\n    }\n\n    public byte[] canonicalJsonBytes() {\n        return canonicalJsonBytes.clone();\n    }\n\n    public static final class InvalidTextValue extends IllegalArgumentException {\n        public InvalidTextValue() {\n            super(\"Canonical explanation text value must be non-null.\");\n        }\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Read the complete existing JavaSpec.",
+      "tool_calls": [
+        {
+          "id": "call_rAkVE3B7PeW9U5K2p8LSH5iz|fc_0d3e6a855f2b6ccb016a57bcf1fe8881918fe44376279395a6",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_rAkVE3B7PeW9U5K2p8LSH5iz|fc_0d3e6a855f2b6ccb016a57bcf1fe8881918fe44376279395a6",
+      "name": "read",
+      "content": "package spec.works.magrathea.git.repository.governance.domain;\n\nimport java.util.Arrays;\nimport works.magrathea.git.repository.governance.domain.CanonicalExplanationText;\nimport works.magrathea.git.repository.governance.domain.CanonicalExplanationValue;\n\npublic class CanonicalExplanationValueSpec extends CanonicalExplanationValueSpecSupport {\n    public void it_represents_validated_text_as_defensive_canonical_json_utf_8_bytes_and_rejects_null() {\n        CanonicalExplanationText text = new CanonicalExplanationText(\"before\\n\\\"\\\\\\ud83d\\ude00after\");\n        byte[] expectedBytes = text.canonicalJsonBytes();\n\n        CanonicalExplanationValue value = CanonicalExplanationValue.text(text);\n        byte[] exposedBytes = value.canonicalJsonBytes();\n        shouldEqual(Arrays.equals(exposedBytes, expectedBytes), true);\n\n        exposedBytes[0] = '!';\n        shouldEqual(Arrays.equals(value.canonicalJsonBytes(), expectedBytes), true);\n\n        RuntimeException failure = nullTextFailure();\n        shouldEqual(failure.getClass(), CanonicalExplanationValue.InvalidTextValue.class);\n        shouldEqual(failure.getMessage(), \"Canonical explanation text value must be non-null.\");\n    }\n\n    private RuntimeException nullTextFailure() {\n        try {\n            CanonicalExplanationValue.text(null);\n            throw new AssertionError(\"Expected an invalid canonical explanation text value error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind the authorized paths and untracked continuation status.",
+      "tool_calls": [
+        {
+          "id": "call_Tp3346CRQFKwg0Gsjo6vNeIn|fc_0d3e6a855f2b6ccb016a57bcfd398c819191151209cb0db586",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short -- repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Tp3346CRQFKwg0Gsjo6vNeIn|fc_0d3e6a855f2b6ccb016a57bcfd398c819191151209cb0db586",
+      "name": "bash",
+      "content": "?? repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java\n?? repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Hash both pre-edit files.",
+      "tool_calls": [
+        {
+          "id": "call_7SpdCHyGhqIgIfeJAaakfW31|fc_0d3e6a855f2b6ccb016a57bd01ec048191abe3557f1cb6d6bd",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_7SpdCHyGhqIgIfeJAaakfW31|fc_0d3e6a855f2b6ccb016a57bd01ec048191abe3557f1cb6d6bd",
+      "name": "bash",
+      "content": "925ecfcc2d31ebe2465c5de0e4139a140cbf44d49c6cb4851c016b8da6aff197  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java\n51478bc168d05d8b36d32ba5c482ab4c7ec94bc9bcf6032df09c9489931b7165  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Read the validated text dependency supplying canonical name bytes and ordering.",
+      "tool_calls": [
+        {
+          "id": "call_xDPAa3yRHra1RyPeOtZkc0Ch|fc_0d3e6a855f2b6ccb016a57bd05a9d48191ba50142712c01bde",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_xDPAa3yRHra1RyPeOtZkc0Ch|fc_0d3e6a855f2b6ccb016a57bd05a9d48191ba50142712c01bde",
+      "name": "read",
+      "content": "package works.magrathea.git.repository.governance.domain;\n\nimport java.nio.charset.StandardCharsets;\n\npublic record CanonicalExplanationText(String value) implements Comparable<CanonicalExplanationText> {\n    public CanonicalExplanationText {\n        if (value == null || !isWellFormedUtf16(value)) {\n            throw new InvalidText();\n        }\n    }\n\n    @Override\n    public int compareTo(CanonicalExplanationText other) {\n        return value.compareTo(other.value);\n    }\n\n    public byte[] canonicalJsonBytes() {\n        StringBuilder canonicalJson = new StringBuilder(value.length() + 2).append('\"');\n        for (int index = 0; index < value.length(); index++) {\n            char codeUnit = value.charAt(index);\n            switch (codeUnit) {\n                case '\"' -> canonicalJson.append(\"\\\\\\\"\");\n                case '\\\\' -> canonicalJson.append(\"\\\\\\\\\");\n                case '\\b' -> canonicalJson.append(\"\\\\b\");\n                case '\\t' -> canonicalJson.append(\"\\\\t\");\n                case '\\n' -> canonicalJson.append(\"\\\\n\");\n                case '\\f' -> canonicalJson.append(\"\\\\f\");\n                case '\\r' -> canonicalJson.append(\"\\\\r\");\n                default -> {\n                    if (codeUnit <= 0x1f) {\n                        canonicalJson.append(\"\\\\u00\")\n                                .append(Character.forDigit(codeUnit >>> 4, 16))\n                                .append(Character.forDigit(codeUnit & 0x0f, 16));\n                    } else {\n                        canonicalJson.append(codeUnit);\n                    }\n                }\n            }\n        }\n        return canonicalJson.append('\"').toString().getBytes(StandardCharsets.UTF_8);\n    }\n\n    private static boolean isWellFormedUtf16(String value) {\n        for (int index = 0; index < value.length(); index++) {\n            char codeUnit = value.charAt(index);\n            if (Character.isHighSurrogate(codeUnit)) {\n                if (++index == value.length() || !Character.isLowSurrogate(value.charAt(index))) {\n                    return false;\n                }\n            } else if (Character.isLowSurrogate(codeUnit)) {\n                return false;\n            }\n        }\n        return true;\n    }\n\n    public static final class InvalidText extends IllegalArgumentException {\n        public InvalidText() {\n            super(\"Canonical explanation text must be non-null and contain only well-formed UTF-16.\");\n        }\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Establish the complete subject baseline.",
+      "tool_calls": [
+        {
+          "id": "call_aE30QOZC5mhKIfi2mymcTbkg|fc_0d3e6a855f2b6ccb016a57bd1f20808191a2e19e44eac35302",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_aE30QOZC5mhKIfi2mymcTbkg|fc_0d3e6a855f2b6ccb016a57bd1f20808191a2e19e44eac35302",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec describes works.magrathea.git.repository.governance.domain.CanonicalExplanationValue; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java\nCompilation up to date (22 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_represents_validated_text_as_defensive_canonical_json_utf_8_bytes_and_rejects_null (it represents validated text as defensive canonical json utf 8 bytes and rejects null)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Copy exact preimages before editing.",
+      "tool_calls": [
+        {
+          "id": "call_kCHgC7AGVSKvuLqhZn6zwy4f|fc_0d3e6a855f2b6ccb016a57bd403024819184498e9017358c77",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cp repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java <temp>/CanonicalExplanationValue.java.pre-object && cp repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java <temp>/CanonicalExplanationValueSpec.java.pre-object"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_kCHgC7AGVSKvuLqhZn6zwy4f|fc_0d3e6a855f2b6ccb016a57bd403024819184498e9017358c77",
+      "name": "bash",
+      "content": "(no output)",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Add exactly one object-value specification example.",
+      "tool_calls": [
+        {
+          "id": "call_HtKUhc7J19GTYUpirE7O68AU|fc_0d3e6a855f2b6ccb016a57bd4e75e081919d199f4a59863ef3",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java",
+              "edits": [
+                {
+                  "oldText": "import java.util.Arrays;\n",
+                  "newText": "import java.nio.charset.StandardCharsets;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.List;\n"
+                },
+                {
+                  "oldText": "    private RuntimeException nullTextFailure() {\n",
+                  "newText": "    public void it_constructs_canonical_json_objects_and_rejects_invalid_members_with_one_stable_error() {\n        CanonicalExplanationValue nested = CanonicalExplanationValue.object(List.of(\n                new CanonicalExplanationValue.Member(\n                        new CanonicalExplanationText(\"z\"),\n                        CanonicalExplanationValue.text(new CanonicalExplanationText(\"nested\")))));\n        List<CanonicalExplanationValue.Member> unorderedMembers = new ArrayList<>(List.of(\n                new CanonicalExplanationValue.Member(\n                        new CanonicalExplanationText(\"\\ue000\"),\n                        CanonicalExplanationValue.text(new CanonicalExplanationText(\"bmp\"))),\n                new CanonicalExplanationValue.Member(\n                        new CanonicalExplanationText(\"\\ud83d\\ude00\"),\n                        CanonicalExplanationValue.text(new CanonicalExplanationText(\"astral\"))),\n                new CanonicalExplanationValue.Member(new CanonicalExplanationText(\"a\"), nested),\n                new CanonicalExplanationValue.Member(\n                        new CanonicalExplanationText(\"q\\\"\\n\"),\n                        CanonicalExplanationValue.text(new CanonicalExplanationText(\"escaped-name\")))));\n\n        CanonicalExplanationValue object = CanonicalExplanationValue.object(unorderedMembers);\n        unorderedMembers.clear();\n        byte[] expectedBytes = (\"{\\\"a\\\":{\\\"z\\\":\\\"nested\\\"},\\\"q\\\\\\\"\\\\n\\\":\\\"escaped-name\\\",\"\n                + \"\\\"\\ud83d\\ude00\\\":\\\"astral\\\",\\\"\\ue000\\\":\\\"bmp\\\"}\").getBytes(StandardCharsets.UTF_8);\n        byte[] exposedBytes = object.canonicalJsonBytes();\n        shouldEqual(Arrays.equals(exposedBytes, expectedBytes), true);\n        shouldEqual(Arrays.equals(\n                CanonicalExplanationValue.object(List.of()).canonicalJsonBytes(),\n                \"{}\".getBytes(StandardCharsets.UTF_8)), true);\n\n        exposedBytes[0] = '!';\n        shouldEqual(Arrays.equals(object.canonicalJsonBytes(), expectedBytes), true);\n\n        RuntimeException[] failures = {\n                nullObjectMembersFailure(),\n                nullMemberFailure(),\n                nullMemberNameFailure(),\n                nullMemberValueFailure(),\n                duplicateMemberNameFailure()\n        };\n        for (RuntimeException failure : failures) {\n            shouldEqual(failure.getClass(), CanonicalExplanationValue.InvalidObjectValue.class);\n            shouldEqual(failure.getMessage(),\n                    \"Canonical explanation object members, names, and values must be non-null, with unique names.\");\n        }\n    }\n\n    private RuntimeException nullTextFailure() {\n"
+                },
+                {
+                  "oldText": "    }\n}\n",
+                  "newText": "    }\n\n    private RuntimeException nullObjectMembersFailure() {\n        try {\n            CanonicalExplanationValue.object(null);\n            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n\n    private RuntimeException nullMemberFailure() {\n        try {\n            CanonicalExplanationValue.object(Arrays.asList((CanonicalExplanationValue.Member) null));\n            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n\n    private RuntimeException nullMemberNameFailure() {\n        try {\n            new CanonicalExplanationValue.Member(\n                    null, CanonicalExplanationValue.text(new CanonicalExplanationText(\"value\")));\n            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n\n    private RuntimeException nullMemberValueFailure() {\n        try {\n            new CanonicalExplanationValue.Member(new CanonicalExplanationText(\"name\"), null);\n            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n\n    private RuntimeException duplicateMemberNameFailure() {\n        try {\n            CanonicalExplanationValue value = CanonicalExplanationValue.text(new CanonicalExplanationText(\"value\"));\n            CanonicalExplanationValue.object(List.of(\n                    new CanonicalExplanationValue.Member(new CanonicalExplanationText(\"same\"), value),\n                    new CanonicalExplanationValue.Member(new CanonicalExplanationText(\"same\"), value)));\n            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n}\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_HtKUhc7J19GTYUpirE7O68AU|fc_0d3e6a855f2b6ccb016a57bd4e75e081919d199f4a59863ef3",
+      "name": "edit",
+      "content": "Successfully replaced 3 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Inspect the specification-only preimage delta.",
+      "tool_calls": [
+        {
+          "id": "call_CWnvLZEI39ApWSB8RD7yqDAo|fc_0d3e6a855f2b6ccb016a57bd676e1081918609b9e98852c5f5",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "diff -u <temp>/CanonicalExplanationValueSpec.java.pre-object repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java || true"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_CWnvLZEI39ApWSB8RD7yqDAo|fc_0d3e6a855f2b6ccb016a57bd676e1081918609b9e98852c5f5",
+      "name": "bash",
+      "content": "--- <temp>/CanonicalExplanationValueSpec.java.pre-object\t2026-07-15 19:02:56.679012375 +0200\n+++ repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java\t2026-07-15 19:03:28.174981324 +0200\n@@ -1,6 +1,9 @@\n package spec.works.magrathea.git.repository.governance.domain;\n \n+import java.nio.charset.StandardCharsets;\n+import java.util.ArrayList;\n import java.util.Arrays;\n+import java.util.List;\n import works.magrathea.git.repository.governance.domain.CanonicalExplanationText;\n import works.magrathea.git.repository.governance.domain.CanonicalExplanationValue;\n \n@@ -21,6 +24,50 @@\n         shouldEqual(failure.getMessage(), \"Canonical explanation text value must be non-null.\");\n     }\n \n+    public void it_constructs_canonical_json_objects_and_rejects_invalid_members_with_one_stable_error() {\n+        CanonicalExplanationValue nested = CanonicalExplanationValue.object(List.of(\n+                new CanonicalExplanationValue.Member(\n+                        new CanonicalExplanationText(\"z\"),\n+                        CanonicalExplanationValue.text(new CanonicalExplanationText(\"nested\")))));\n+        List<CanonicalExplanationValue.Member> unorderedMembers = new ArrayList<>(List.of(\n+                new CanonicalExplanationValue.Member(\n+                        new CanonicalExplanationText(\"\\ue000\"),\n+                        CanonicalExplanationValue.text(new CanonicalExplanationText(\"bmp\"))),\n+                new CanonicalExplanationValue.Member(\n+                        new CanonicalExplanationText(\"\\ud83d\\ude00\"),\n+                        CanonicalExplanationValue.text(new CanonicalExplanationText(\"astral\"))),\n+                new CanonicalExplanationValue.Member(new CanonicalExplanationText(\"a\"), nested),\n+                new CanonicalExplanationValue.Member(\n+                        new CanonicalExplanationText(\"q\\\"\\n\"),\n+                        CanonicalExplanationValue.text(new CanonicalExplanationText(\"escaped-name\")))));\n+\n+        CanonicalExplanationValue object = CanonicalExplanationValue.object(unorderedMembers);\n+        unorderedMembers.clear();\n+        byte[] expectedBytes = (\"{\\\"a\\\":{\\\"z\\\":\\\"nested\\\"},\\\"q\\\\\\\"\\\\n\\\":\\\"escaped-name\\\",\"\n+                + \"\\\"\\ud83d\\ude00\\\":\\\"astral\\\",\\\"\\ue000\\\":\\\"bmp\\\"}\").getBytes(StandardCharsets.UTF_8);\n+        byte[] exposedBytes = object.canonicalJsonBytes();\n+        shouldEqual(Arrays.equals(exposedBytes, expectedBytes), true);\n+        shouldEqual(Arrays.equals(\n+                CanonicalExplanationValue.object(List.of()).canonicalJsonBytes(),\n+                \"{}\".getBytes(StandardCharsets.UTF_8)), true);\n+\n+        exposedBytes[0] = '!';\n+        shouldEqual(Arrays.equals(object.canonicalJsonBytes(), expectedBytes), true);\n+\n+        RuntimeException[] failures = {\n+                nullObjectMembersFailure(),\n+                nullMemberFailure(),\n+                nullMemberNameFailure(),\n+                nullMemberValueFailure(),\n+                duplicateMemberNameFailure()\n+        };\n+        for (RuntimeException failure : failures) {\n+            shouldEqual(failure.getClass(), CanonicalExplanationValue.InvalidObjectValue.class);\n+            shouldEqual(failure.getMessage(),\n+                    \"Canonical explanation object members, names, and values must be non-null, with unique names.\");\n+        }\n+    }\n+\n     private RuntimeException nullTextFailure() {\n         try {\n             CanonicalExplanationValue.text(null);\n@@ -28,5 +75,54 @@\n         } catch (RuntimeException failure) {\n             return failure;\n         }\n+    }\n+\n+    private RuntimeException nullObjectMembersFailure() {\n+        try {\n+            CanonicalExplanationValue.object(null);\n+            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n+        } catch (RuntimeException failure) {\n+            return failure;\n+        }\n+    }\n+\n+    private RuntimeException nullMemberFailure() {\n+        try {\n+            CanonicalExplanationValue.object(Arrays.asList((CanonicalExplanationValue.Member) null));\n+            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n+        } catch (RuntimeException failure) {\n+            return failure;\n+        }\n+    }\n+\n+    private RuntimeException nullMemberNameFailure() {\n+        try {\n+            new CanonicalExplanationValue.Member(\n+                    null, CanonicalExplanationValue.text(new CanonicalExplanationText(\"value\")));\n+            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n+        } catch (RuntimeException failure) {\n+            return failure;\n+        }\n+    }\n+\n+    private RuntimeException nullMemberValueFailure() {\n+        try {\n+            new CanonicalExplanationValue.Member(new CanonicalExplanationText(\"name\"), null);\n+            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n+        } catch (RuntimeException failure) {\n+            return failure;\n+        }\n+    }\n+\n+    private RuntimeException duplicateMemberNameFailure() {\n+        try {\n+            CanonicalExplanationValue value = CanonicalExplanationValue.text(new CanonicalExplanationText(\"value\"));\n+            CanonicalExplanationValue.object(List.of(\n+                    new CanonicalExplanationValue.Member(new CanonicalExplanationText(\"same\"), value),\n+                    new CanonicalExplanationValue.Member(new CanonicalExplanationText(\"same\"), value)));\n+            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n+        } catch (RuntimeException failure) {\n+            return failure;\n+        }\n     }\n }\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Run the new example for a meaningful missing-member RED.",
+      "tool_calls": [
+        {
+          "id": "call_1dzllvp5SjwDLAiUuEsNgX8c|fc_0d3e6a855f2b6ccb016a57bd6a24f88191b1f950d8b1bab53b",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue --example it_constructs_canonical_json_objects_and_rejects_invalid_members_with_one_stable_error",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1dzllvp5SjwDLAiUuEsNgX8c|fc_0d3e6a855f2b6ccb016a57bd6a24f88191b1f950d8b1bab53b",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec describes works.magrathea.git.repository.governance.domain.CanonicalExplanationValue; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java\nCompilation failed:\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java:29:46: error: cannot find symbol   symbol:   class Member   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java:32:39: error: cannot find symbol   symbol:   class Member   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java:33:46: error: cannot find symbol   symbol:   class Member   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java:36:46: error: cannot find symbol   symbol:   class Member   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java:39:46: error: cannot find symbol   symbol:   class Member   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java:40:46: error: cannot find symbol   symbol:   class Member   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java:51:42: error: cannot find symbol   symbol:   method object(java.util.List<java.lang.Object>)   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java:65:70: error: cannot find symbol   symbol:   class InvalidObjectValue   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java:82:38: error: cannot find symbol   symbol:   method object(<nulltype>)   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java:91:86: error: cannot find symbol   symbol:   class Member   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java:100:42: error: cannot find symbol   symbol:   class Member   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java:110:42: error: cannot find symbol   symbol:   class Member   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java:121:50: error: cannot find symbol   symbol:   class Member   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java:122:50: error: cannot find symbol   symbol:   class Member   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "Apply the smallest specified production behavior.",
+      "tool_calls": [
+        {
+          "id": "call_oJ43X57xmaETXPDfT4fWZ0Qf|fc_0d3e6a855f2b6ccb016a57bd7ad72481918f6fe3b6d6c34145",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java",
+              "edits": [
+                {
+                  "oldText": "package works.magrathea.git.repository.governance.domain;\n\n",
+                  "newText": "package works.magrathea.git.repository.governance.domain;\n\nimport java.io.ByteArrayOutputStream;\nimport java.util.ArrayList;\nimport java.util.List;\n\n"
+                },
+                {
+                  "oldText": "    private CanonicalExplanationValue(CanonicalExplanationText text) {\n        canonicalJsonBytes = text.canonicalJsonBytes();\n    }\n",
+                  "newText": "    private CanonicalExplanationValue(CanonicalExplanationText text) {\n        this(text.canonicalJsonBytes());\n    }\n\n    private CanonicalExplanationValue(byte[] canonicalJsonBytes) {\n        this.canonicalJsonBytes = canonicalJsonBytes.clone();\n    }\n"
+                },
+                {
+                  "oldText": "    public byte[] canonicalJsonBytes() {\n        return canonicalJsonBytes.clone();\n    }\n\n",
+                  "newText": "    public static CanonicalExplanationValue object(List<Member> members) {\n        if (members == null) {\n            throw new InvalidObjectValue();\n        }\n\n        List<Member> sortedMembers = new ArrayList<>(members.size());\n        for (Member member : members) {\n            if (member == null) {\n                throw new InvalidObjectValue();\n            }\n            sortedMembers.add(member);\n        }\n        sortedMembers.sort((left, right) -> left.name().compareTo(right.name()));\n\n        ByteArrayOutputStream canonicalJson = new ByteArrayOutputStream();\n        canonicalJson.write('{');\n        for (int index = 0; index < sortedMembers.size(); index++) {\n            Member member = sortedMembers.get(index);\n            if (index > 0) {\n                if (member.name().equals(sortedMembers.get(index - 1).name())) {\n                    throw new InvalidObjectValue();\n                }\n                canonicalJson.write(',');\n            }\n            canonicalJson.writeBytes(member.name().canonicalJsonBytes());\n            canonicalJson.write(':');\n            canonicalJson.writeBytes(member.value().canonicalJsonBytes());\n        }\n        canonicalJson.write('}');\n        return new CanonicalExplanationValue(canonicalJson.toByteArray());\n    }\n\n    public byte[] canonicalJsonBytes() {\n        return canonicalJsonBytes.clone();\n    }\n\n    public record Member(CanonicalExplanationText name, CanonicalExplanationValue value) {\n        public Member {\n            if (name == null || value == null) {\n                throw new InvalidObjectValue();\n            }\n        }\n    }\n\n"
+                },
+                {
+                  "oldText": "    public static final class InvalidTextValue extends IllegalArgumentException {\n",
+                  "newText": "    public static final class InvalidObjectValue extends IllegalArgumentException {\n        public InvalidObjectValue() {\n            super(\"Canonical explanation object members, names, and values must be non-null, with unique names.\");\n        }\n    }\n\n    public static final class InvalidTextValue extends IllegalArgumentException {\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_oJ43X57xmaETXPDfT4fWZ0Qf|fc_0d3e6a855f2b6ccb016a57bd7ad72481918f6fe3b6d6c34145",
+      "name": "edit",
+      "content": "Successfully replaced 4 block(s) in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Inspect the exact production preimage delta.",
+      "tool_calls": [
+        {
+          "id": "call_aadvtIywM07uXr2tezPv34ca|fc_0d3e6a855f2b6ccb016a57bd895cbc8191bb04ce9d378ce9f1",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "diff -u <temp>/CanonicalExplanationValue.java.pre-object repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java || true"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_aadvtIywM07uXr2tezPv34ca|fc_0d3e6a855f2b6ccb016a57bd895cbc8191bb04ce9d378ce9f1",
+      "name": "bash",
+      "content": "--- <temp>/CanonicalExplanationValue.java.pre-object\t2026-07-15 19:02:56.678572678 +0200\n+++ repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java\t2026-07-15 19:04:03.362213857 +0200\n@@ -1,10 +1,18 @@\n package works.magrathea.git.repository.governance.domain;\n \n+import java.io.ByteArrayOutputStream;\n+import java.util.ArrayList;\n+import java.util.List;\n+\n public final class CanonicalExplanationValue {\n     private final byte[] canonicalJsonBytes;\n \n     private CanonicalExplanationValue(CanonicalExplanationText text) {\n-        canonicalJsonBytes = text.canonicalJsonBytes();\n+        this(text.canonicalJsonBytes());\n+    }\n+\n+    private CanonicalExplanationValue(byte[] canonicalJsonBytes) {\n+        this.canonicalJsonBytes = canonicalJsonBytes.clone();\n     }\n \n     public static CanonicalExplanationValue text(CanonicalExplanationText text) {\n@@ -14,10 +22,56 @@\n         return new CanonicalExplanationValue(text);\n     }\n \n+    public static CanonicalExplanationValue object(List<Member> members) {\n+        if (members == null) {\n+            throw new InvalidObjectValue();\n+        }\n+\n+        List<Member> sortedMembers = new ArrayList<>(members.size());\n+        for (Member member : members) {\n+            if (member == null) {\n+                throw new InvalidObjectValue();\n+            }\n+            sortedMembers.add(member);\n+        }\n+        sortedMembers.sort((left, right) -> left.name().compareTo(right.name()));\n+\n+        ByteArrayOutputStream canonicalJson = new ByteArrayOutputStream();\n+        canonicalJson.write('{');\n+        for (int index = 0; index < sortedMembers.size(); index++) {\n+            Member member = sortedMembers.get(index);\n+            if (index > 0) {\n+                if (member.name().equals(sortedMembers.get(index - 1).name())) {\n+                    throw new InvalidObjectValue();\n+                }\n+                canonicalJson.write(',');\n+            }\n+            canonicalJson.writeBytes(member.name().canonicalJsonBytes());\n+            canonicalJson.write(':');\n+            canonicalJson.writeBytes(member.value().canonicalJsonBytes());\n+        }\n+        canonicalJson.write('}');\n+        return new CanonicalExplanationValue(canonicalJson.toByteArray());\n+    }\n+\n     public byte[] canonicalJsonBytes() {\n         return canonicalJsonBytes.clone();\n     }\n \n+    public record Member(CanonicalExplanationText name, CanonicalExplanationValue value) {\n+        public Member {\n+            if (name == null || value == null) {\n+                throw new InvalidObjectValue();\n+            }\n+        }\n+    }\n+\n+    public static final class InvalidObjectValue extends IllegalArgumentException {\n+        public InvalidObjectValue() {\n+            super(\"Canonical explanation object members, names, and values must be non-null, with unique names.\");\n+        }\n+    }\n+\n     public static final class InvalidTextValue extends IllegalArgumentException {\n         public InvalidTextValue() {\n             super(\"Canonical explanation text value must be non-null.\");\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Run the focused behavior after production editing.",
+      "tool_calls": [
+        {
+          "id": "call_HDk4yuLgjJOWaCThzMRNcgD5|fc_0d3e6a855f2b6ccb016a57bd906a1481918ba56a8fb64cff26",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue --example it_constructs_canonical_json_objects_and_rejects_invalid_members_with_one_stable_error",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_HDk4yuLgjJOWaCThzMRNcgD5|fc_0d3e6a855f2b6ccb016a57bd906a1481918ba56a8fb64cff26",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec describes works.magrathea.git.repository.governance.domain.CanonicalExplanationValue; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java\nCompiled 22 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_constructs_canonical_json_objects_and_rejects_invalid_members_with_one_stable_error (it constructs canonical json objects and rejects invalid members with one stable error)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Verify the complete subject.",
+      "tool_calls": [
+        {
+          "id": "call_Z6sIxaWqJp1KimO8Dt2PIIu3|fc_0d3e6a855f2b6ccb016a57bd99309c819195f52ff431c508aa",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Z6sIxaWqJp1KimO8Dt2PIIu3|fc_0d3e6a855f2b6ccb016a57bd99309c819195f52ff431c508aa",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec describes works.magrathea.git.repository.governance.domain.CanonicalExplanationValue; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java\nCompilation up to date (22 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_represents_validated_text_as_defensive_canonical_json_utf_8_bytes_and_rejects_null (it represents validated text as defensive canonical json utf 8 bytes and rejects null)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_constructs_canonical_json_objects_and_rejects_invalid_members_with_one_stable_error (it constructs canonical json objects and rejects invalid members with one stable error)\nExamples: 2 total, 2 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Attempt the complete domain suite with the launcher default profile.",
+      "tool_calls": [
+        {
+          "id": "call_L46jv28yrlVaBZNJWpB9XXbT|fc_0d3e6a855f2b6ccb016a57bd9cb61881918229983f289fbb38",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_L46jv28yrlVaBZNJWpB9XXbT|fc_0d3e6a855f2b6ccb016a57bd9cb61881918229983f289fbb38",
+      "name": "bash",
+      "content": "Found 11 specification(s) in src/test/java.\nProfile compatibility error: record requires Java 17 but target profile is Java 8\nSelected profile: java8 (Java 8)\nSpec/type: spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec -> record works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal\nViolations:\n  - spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec -> record works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal: type kind: record requires Java 17 but target profile is Java 8\n  - spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec -> record works.magrathea.git.repository.governance.domain.CanonicalExplanationText: type kind: record requires Java 17 but target profile is Java 8\n  - spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec -> record works.magrathea.git.repository.governance.domain.CanonicalExplanationView: type kind: record requires Java 17 but target profile is Java 8\n  - spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec -> record works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity: type kind: record requires Java 17 but target profile is Java 8\n  - spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec -> record works.magrathea.git.repository.governance.domain.ProfileSelection: type kind: record requires Java 17 but target profile is Java 8\n\n\nCommand exited with code 64",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "Correct the profile and run the authoritative Java 21 domain suite.",
+      "tool_calls": [
+        {
+          "id": "call_wC7NAW7Nkrk6ATjK88LLqgcb|fc_0d3e6a855f2b6ccb016a57bda46acc8191b5dd70cb0775e907",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --profile java21",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_wC7NAW7Nkrk6ATjK88LLqgcb|fc_0d3e6a855f2b6ccb016a57bda46acc8191b5dd70cb0775e907",
+      "name": "bash",
+      "content": "Found 11 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationHashSpec describes works.magrathea.git.repository.governance.domain.CanonicalExplanationHash; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationHash.java\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec describes record works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinal; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinal.java\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec describes record works.magrathea.git.repository.governance.domain.CanonicalExplanationText; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec describes works.magrathea.git.repository.governance.domain.CanonicalExplanationValue; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec describes record works.magrathea.git.repository.governance.domain.CanonicalExplanationView; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationView.java\nspec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec describes works.magrathea.git.repository.governance.domain.CompiledPolicy; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\nspec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec describes works.magrathea.git.repository.governance.domain.GovernanceLimitSet; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/GovernanceLimitSet.java\nspec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec describes works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/NextSchemaCapabilityCompleteness.java\nspec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec describes record works.magrathea.git.repository.governance.domain.ProfileFamilyContinuity; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuity.java\nspec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec describes record works.magrathea.git.repository.governance.domain.ProfileSelection; type exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/ProfileSelection.java\nspec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec describes works.magrathea.git.repository.governance.domain.SemanticPolicyHash; class exists.\nSource file: src/main/java/works/magrathea/git/repository/governance/domain/SemanticPolicyHash.java\nCompilation up to date (22 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationHashSpec#it_computes_the_canonical_explanation_hash_from_canonical_utf8_bytes (it computes the canonical explanation hash from canonical utf8 bytes)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_represents_only_canonical_unsigned_decimal_ordinals (it represents only canonical unsigned decimal ordinals)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_preserves_well_formed_utf_16_without_normalization_and_rejects_every_other_input (it preserves well formed utf 16 without normalization and rejects every other input)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_exposes_the_canonical_json_string_as_defensive_utf_8_bytes (it exposes the canonical json string as defensive utf 8 bytes)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_orders_values_by_unsigned_lexicographic_utf_16_code_units (it orders values by unsigned lexicographic utf 16 code units)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_represents_validated_text_as_defensive_canonical_json_utf_8_bytes_and_rejects_null (it represents validated text as defensive canonical json utf 8 bytes and rejects null)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_constructs_canonical_json_objects_and_rejects_invalid_members_with_one_stable_error (it constructs canonical json objects and rejects invalid members with one stable error)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec#it_represents_only_the_registered_audit_v1_view (it represents only the registered audit v1 view)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed (it compiles and evaluates bounded rules deterministically and fails closed)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics (it canonicalizes and checks the declared bootstrap snapshot as policy semantics)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration (it canonicalizes and authorizes only complete pull request merge facts that satisfy the declaration)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids (it canonicalizes and authorizes a declared lifecycle transition with exact effect ids)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_one_exact_compound_lifecycle_completion_plan (it canonicalizes and authorizes one exact compound lifecycle completion plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_a_declared_hotfix_reintegration_target_and_authorizes_only_the_exact_atomic_plan (it resolves a declared hotfix reintegration target and authorizes only the exact atomic plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one (it authorizes only an exact bound direct compatible upgrade and pins revision n plus one)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan (it canonicalizes and authorizes only one exact declared lifecycle start plan)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment (it canonicalizes and authorizes only one exact active lifecycle abandonment)\n  PASSED spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_composes_all_policy_declarations_in_one_semantic_snapshot (it composes all policy declarations in one semantic snapshot)\n  PASSED spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec#it_classifies_complete_resource_observations_under_immutable_gov_limits_v1 (it classifies complete resource observations under immutable gov limits v1)\n  PASSED spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec#it_validates_next_schema_capability_completeness_in_canonical_bounded_order (it validates next schema capability completeness in canonical bounded order)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec#it_authorizes_only_a_selection_from_the_repository_lifetime_family_in_r1 (it authorizes only a selection from the repository lifetime family in r1)\n  PASSED spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec#it_exposes_the_exact_profile_selection_supplied_at_repository_creation (it exposes the exact profile selection supplied at repository creation)\n  PASSED spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec#it_computes_the_same_canonical_hash_regardless_of_field_iteration_order (it computes the same canonical hash regardless of field iteration order)\nExamples: 23 total, 23 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Verify the affected Maven module.",
+      "tool_calls": [
+        {
+          "id": "call_NXvbl0QJKilBbgYnA9rEBzi2|fc_0d3e6a855f2b6ccb016a57bdb051548191ad0ccc0d3bfac29f",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -q -pl repository-governance-domain verify",
+              "timeout": 240
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_NXvbl0QJKilBbgYnA9rEBzi2|fc_0d3e6a855f2b6ccb016a57bdb051548191ad0ccc0d3bfac29f",
+      "name": "bash",
+      "content": "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:<maven-home>/wrapper/dists/apache-maven-3.9.11/a2d47e15/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Run structural Java diagnostics.",
+      "tool_calls": [
+        {
+          "id": "call_08mmwvU0T167diRlrJkHDHdV|fc_0d3e6a855f2b6ccb016a57bdb872a08191b06c4ce05ddd9f83",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "refactorkit diagnostics repository-governance-domain",
+              "timeout": 240
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_08mmwvU0T167diRlrJkHDHdV|fc_0d3e6a855f2b6ccb016a57bdb872a08191b06c4ce05ddd9f83",
+      "name": "bash",
+      "content": "No diagnostics.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Read complete final production.",
+      "tool_calls": [
+        {
+          "id": "call_YMiKQIU8pAEiwW4lVAmfNTgC|fc_0d3e6a855f2b6ccb016a57bdc2d1808191852cbe2011e78249",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_YMiKQIU8pAEiwW4lVAmfNTgC|fc_0d3e6a855f2b6ccb016a57bdc2d1808191852cbe2011e78249",
+      "name": "read",
+      "content": "package works.magrathea.git.repository.governance.domain;\n\nimport java.io.ByteArrayOutputStream;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic final class CanonicalExplanationValue {\n    private final byte[] canonicalJsonBytes;\n\n    private CanonicalExplanationValue(CanonicalExplanationText text) {\n        this(text.canonicalJsonBytes());\n    }\n\n    private CanonicalExplanationValue(byte[] canonicalJsonBytes) {\n        this.canonicalJsonBytes = canonicalJsonBytes.clone();\n    }\n\n    public static CanonicalExplanationValue text(CanonicalExplanationText text) {\n        if (text == null) {\n            throw new InvalidTextValue();\n        }\n        return new CanonicalExplanationValue(text);\n    }\n\n    public static CanonicalExplanationValue object(List<Member> members) {\n        if (members == null) {\n            throw new InvalidObjectValue();\n        }\n\n        List<Member> sortedMembers = new ArrayList<>(members.size());\n        for (Member member : members) {\n            if (member == null) {\n                throw new InvalidObjectValue();\n            }\n            sortedMembers.add(member);\n        }\n        sortedMembers.sort((left, right) -> left.name().compareTo(right.name()));\n\n        ByteArrayOutputStream canonicalJson = new ByteArrayOutputStream();\n        canonicalJson.write('{');\n        for (int index = 0; index < sortedMembers.size(); index++) {\n            Member member = sortedMembers.get(index);\n            if (index > 0) {\n                if (member.name().equals(sortedMembers.get(index - 1).name())) {\n                    throw new InvalidObjectValue();\n                }\n                canonicalJson.write(',');\n            }\n            canonicalJson.writeBytes(member.name().canonicalJsonBytes());\n            canonicalJson.write(':');\n            canonicalJson.writeBytes(member.value().canonicalJsonBytes());\n        }\n        canonicalJson.write('}');\n        return new CanonicalExplanationValue(canonicalJson.toByteArray());\n    }\n\n    public byte[] canonicalJsonBytes() {\n        return canonicalJsonBytes.clone();\n    }\n\n    public record Member(CanonicalExplanationText name, CanonicalExplanationValue value) {\n        public Member {\n            if (name == null || value == null) {\n                throw new InvalidObjectValue();\n            }\n        }\n    }\n\n    public static final class InvalidObjectValue extends IllegalArgumentException {\n        public InvalidObjectValue() {\n            super(\"Canonical explanation object members, names, and values must be non-null, with unique names.\");\n        }\n    }\n\n    public static final class InvalidTextValue extends IllegalArgumentException {\n        public InvalidTextValue() {\n            super(\"Canonical explanation text value must be non-null.\");\n        }\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Read complete final JavaSpec.",
+      "tool_calls": [
+        {
+          "id": "call_8GxLKPpn4UhFqu0afEG7n3QI|fc_0d3e6a855f2b6ccb016a57bdc2d1a08191aa210b3947477b50",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8GxLKPpn4UhFqu0afEG7n3QI|fc_0d3e6a855f2b6ccb016a57bdc2d1a08191aa210b3947477b50",
+      "name": "read",
+      "content": "package spec.works.magrathea.git.repository.governance.domain;\n\nimport java.nio.charset.StandardCharsets;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.List;\nimport works.magrathea.git.repository.governance.domain.CanonicalExplanationText;\nimport works.magrathea.git.repository.governance.domain.CanonicalExplanationValue;\n\npublic class CanonicalExplanationValueSpec extends CanonicalExplanationValueSpecSupport {\n    public void it_represents_validated_text_as_defensive_canonical_json_utf_8_bytes_and_rejects_null() {\n        CanonicalExplanationText text = new CanonicalExplanationText(\"before\\n\\\"\\\\\\ud83d\\ude00after\");\n        byte[] expectedBytes = text.canonicalJsonBytes();\n\n        CanonicalExplanationValue value = CanonicalExplanationValue.text(text);\n        byte[] exposedBytes = value.canonicalJsonBytes();\n        shouldEqual(Arrays.equals(exposedBytes, expectedBytes), true);\n\n        exposedBytes[0] = '!';\n        shouldEqual(Arrays.equals(value.canonicalJsonBytes(), expectedBytes), true);\n\n        RuntimeException failure = nullTextFailure();\n        shouldEqual(failure.getClass(), CanonicalExplanationValue.InvalidTextValue.class);\n        shouldEqual(failure.getMessage(), \"Canonical explanation text value must be non-null.\");\n    }\n\n    public void it_constructs_canonical_json_objects_and_rejects_invalid_members_with_one_stable_error() {\n        CanonicalExplanationValue nested = CanonicalExplanationValue.object(List.of(\n                new CanonicalExplanationValue.Member(\n                        new CanonicalExplanationText(\"z\"),\n                        CanonicalExplanationValue.text(new CanonicalExplanationText(\"nested\")))));\n        List<CanonicalExplanationValue.Member> unorderedMembers = new ArrayList<>(List.of(\n                new CanonicalExplanationValue.Member(\n                        new CanonicalExplanationText(\"\\ue000\"),\n                        CanonicalExplanationValue.text(new CanonicalExplanationText(\"bmp\"))),\n                new CanonicalExplanationValue.Member(\n                        new CanonicalExplanationText(\"\\ud83d\\ude00\"),\n                        CanonicalExplanationValue.text(new CanonicalExplanationText(\"astral\"))),\n                new CanonicalExplanationValue.Member(new CanonicalExplanationText(\"a\"), nested),\n                new CanonicalExplanationValue.Member(\n                        new CanonicalExplanationText(\"q\\\"\\n\"),\n                        CanonicalExplanationValue.text(new CanonicalExplanationText(\"escaped-name\")))));\n\n        CanonicalExplanationValue object = CanonicalExplanationValue.object(unorderedMembers);\n        unorderedMembers.clear();\n        byte[] expectedBytes = (\"{\\\"a\\\":{\\\"z\\\":\\\"nested\\\"},\\\"q\\\\\\\"\\\\n\\\":\\\"escaped-name\\\",\"\n                + \"\\\"\\ud83d\\ude00\\\":\\\"astral\\\",\\\"\\ue000\\\":\\\"bmp\\\"}\").getBytes(StandardCharsets.UTF_8);\n        byte[] exposedBytes = object.canonicalJsonBytes();\n        shouldEqual(Arrays.equals(exposedBytes, expectedBytes), true);\n        shouldEqual(Arrays.equals(\n                CanonicalExplanationValue.object(List.of()).canonicalJsonBytes(),\n                \"{}\".getBytes(StandardCharsets.UTF_8)), true);\n\n        exposedBytes[0] = '!';\n        shouldEqual(Arrays.equals(object.canonicalJsonBytes(), expectedBytes), true);\n\n        RuntimeException[] failures = {\n                nullObjectMembersFailure(),\n                nullMemberFailure(),\n                nullMemberNameFailure(),\n                nullMemberValueFailure(),\n                duplicateMemberNameFailure()\n        };\n        for (RuntimeException failure : failures) {\n            shouldEqual(failure.getClass(), CanonicalExplanationValue.InvalidObjectValue.class);\n            shouldEqual(failure.getMessage(),\n                    \"Canonical explanation object members, names, and values must be non-null, with unique names.\");\n        }\n    }\n\n    private RuntimeException nullTextFailure() {\n        try {\n            CanonicalExplanationValue.text(null);\n            throw new AssertionError(\"Expected an invalid canonical explanation text value error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n\n    private RuntimeException nullObjectMembersFailure() {\n        try {\n            CanonicalExplanationValue.object(null);\n            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n\n    private RuntimeException nullMemberFailure() {\n        try {\n            CanonicalExplanationValue.object(Arrays.asList((CanonicalExplanationValue.Member) null));\n            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n\n    private RuntimeException nullMemberNameFailure() {\n        try {\n            new CanonicalExplanationValue.Member(\n                    null, CanonicalExplanationValue.text(new CanonicalExplanationText(\"value\")));\n            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n\n    private RuntimeException nullMemberValueFailure() {\n        try {\n            new CanonicalExplanationValue.Member(new CanonicalExplanationText(\"name\"), null);\n            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n\n    private RuntimeException duplicateMemberNameFailure() {\n        try {\n            CanonicalExplanationValue value = CanonicalExplanationValue.text(new CanonicalExplanationText(\"value\"));\n            CanonicalExplanationValue.object(List.of(\n                    new CanonicalExplanationValue.Member(new CanonicalExplanationText(\"same\"), value),\n                    new CanonicalExplanationValue.Member(new CanonicalExplanationText(\"same\"), value)));\n            throw new AssertionError(\"Expected an invalid canonical explanation object error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Hash final authorized files.",
+      "tool_calls": [
+        {
+          "id": "call_8gBOU6GXtk4Vrdm0tt547IVg|fc_0d3e6a855f2b6ccb016a57bdcc5a988191b59dd366242150a9",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8gBOU6GXtk4Vrdm0tt547IVg|fc_0d3e6a855f2b6ccb016a57bdcc5a988191b59dd366242150a9",
+      "name": "bash",
+      "content": "b4f59f01439240095162b3cdb5b0d196043a786e7e9403b697402ca9d3861ebb  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java\nf46b4e9e010d302193e71a41b2605393983bff75d64c332c57c23b4b1d7b907d  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind final commit and tree.",
+      "tool_calls": [
+        {
+          "id": "call_n2RQnW28uqDBLQtmhHMUSBe2|fc_0d3e6a855f2b6ccb016a57bdcea6908191b81795a8e716ba64",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "printf 'commit=%s\\ntree=%s\\n' \"$(git rev-parse HEAD)\" \"$(git rev-parse 'HEAD^{tree}')\""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_n2RQnW28uqDBLQtmhHMUSBe2|fc_0d3e6a855f2b6ccb016a57bdcea6908191b81795a8e716ba64",
+      "name": "bash",
+      "content": "commit=ac3682c9bd5493e0bf4c8b00f51aa66253b74518\ntree=92b4200a005aa0531e9e64b28a6e5b58744bd2fa\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Inspect final status and preservation.",
+      "tool_calls": [
+        {
+          "id": "call_d8dTmx0Icd9yilpoRTnTVdCP|fc_0d3e6a855f2b6ccb016a57bdd1f50c8191ab6810c4f8b2ea52",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_d8dTmx0Icd9yilpoRTnTVdCP|fc_0d3e6a855f2b6ccb016a57bdd1f50c8191ab6810c4f8b2ea52",
+      "name": "bash",
+      "content": " M docs/adr/0008-evaluate-optional-repository-git-flow-governance.md\n M docs/arc42/04-solution-strategy.adoc\n M docs/arc42/05-building-block-view.adoc\n M docs/arc42/06-runtime-view.adoc\n M docs/arc42/08-crosscutting-concepts.adoc\n M docs/arc42/09-architecture-decisions.adoc\n M docs/arc42/10-quality-requirements.adoc\n M docs/arc42/11-risks-and-technical-debt.adoc\n M docs/arc42/12-glossary.adoc\n M docs/arc42/appendix-requirements.adoc\n M docs/arc42/index.adoc\n M docs/dataset/manifest.jsonl\n?? docs/dataset/artifacts/0022-canonical-explanation-value-text/\n?? docs/dataset/artifacts/final-curation/0022-promotion-overlay-ec80ec57.json\n?? docs/dataset/curated/sft-candidates/0022-canonical-explanation-value-text.messages.json\n?? docs/dataset/raw/v2/0022-canonical-explanation-value-text.json\n?? repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java\n?? repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Check the specification delta for whitespace errors.",
+      "tool_calls": [
+        {
+          "id": "call_EZ6DXIw5OKOsB528N9pHYjlJ|fc_0d3e6a855f2b6ccb016a57bddf052c81918f1b475c48804daf",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --no-index --check <temp>/CanonicalExplanationValueSpec.java.pre-object repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java; status=$?; test \"$status\" -le 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_EZ6DXIw5OKOsB528N9pHYjlJ|fc_0d3e6a855f2b6ccb016a57bddf052c81918f1b475c48804daf",
+      "name": "bash",
+      "content": "(no output)",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Check the production delta for whitespace errors.",
+      "tool_calls": [
+        {
+          "id": "call_MBmqNJFAqrf1E86cvp8aQC5a|fc_0d3e6a855f2b6ccb016a57bde3d88481919f77bd20cc53706a",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --no-index --check <temp>/CanonicalExplanationValue.java.pre-object repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java; status=$?; test \"$status\" -le 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_MBmqNJFAqrf1E86cvp8aQC5a|fc_0d3e6a855f2b6ccb016a57bde3d88481919f77bd20cc53706a",
+      "name": "bash",
+      "content": "(no output)",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Hash both exact preimage diffs.",
+      "tool_calls": [
+        {
+          "id": "call_RoJ10cbPvKiMxXg2MCBg2FwV|fc_0d3e6a855f2b6ccb016a57be09e81481919ef7dda8ff23072e",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "printf 'productionPatchSha256='; diff -u <temp>/CanonicalExplanationValue.java.pre-object repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java | sha256sum | cut -d' ' -f1; printf 'specPatchSha256='; diff -u <temp>/CanonicalExplanationValueSpec.java.pre-object repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java | sha256sum | cut -d' ' -f1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_RoJ10cbPvKiMxXg2MCBg2FwV|fc_0d3e6a855f2b6ccb016a57be09e81481919ef7dda8ff23072e",
+      "name": "bash",
+      "content": "productionPatchSha256=828ea765f5acd8ad557264216407b3808dc23b1cba8a51d308d19cae709426a6\nspecPatchSha256=83c58acdc22fda083e673b1406bedcdc64e230e094c118fb06b55e652acbb35e\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Implemented exactly one canonical object-value continuation. The missing-member RED preceded production editing; focused 1/1, subject 2/2, Java 21 domain 23/23, Maven verification, diagnostics, final hashes, and bounded checks pass. Broader value kinds and application behavior remain excluded."
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "288c6de2-0541-452c-903e-9be28ca81d3e",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 296,
+    "eventsSha256": "f367847c27f16ba7b0fa887f3ea6a163c1d1f0537e955e446b4d3ea9023128ba",
+    "finalEventHash": "ac8b00c28e488f6b8e65441c6cc8586180223b25c34c7496f5d794d3961585cc",
+    "metadataSha256": "973513cfedb6590fbb5957256cff35214ed5c71fe6839bb275f2f9b15c4edd3f",
+    "sealSha256": "13b06d07a7e990702dd8ef2f06b5f41d0a4f2fa11a974f4b574f68a792f61b72",
+    "sealedWorktreePatchStatus": "ABSENT_UNTRACKED_NEW_FILES_DISCLOSED",
+    "sealedWorktreePatchSha256": null,
+    "boundedBehaviorPatchSha256": "cd0658bedc5b08cb5de8e44bd6435b16ec59e07063d9cd35e2901da207e836e0"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "describeToolCallId": "call_gytjcN1x5aNkFFfFlay6ViBI|fc_046148713d91fc35016a57b35fbc908191a9a2ec72073dff03",
+    "generationToolCallId": "call_PVCbG1TxuFYhth7U3792rymI|fc_046148713d91fc35016a57b395ada48191954cb0ad0fe8f602",
+    "generationCommand": "cd repository-governance-domain && ../bin/javaspec run --generate --compile --formatter pretty --profile java21 --class works.magrathea.git.repository.governance.domain.CanonicalExplanationValue --example it_represents_validated_text_as_defensive_canonical_json_utf_8_bytes_and_rejects_null --report target/canonical-explanation-value-red.json --generation-report target/canonical-explanation-value-generation.json",
+    "generationOutputLine": "Generated class skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java",
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java",
+    "manualProductionShellBeforeGeneration": false
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 296 zero-rooted links, recursively key-sorted canonical hashes, terminal hash, and sealed events/metadata hashes independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "spec-driven; bdd-java-spec-driven-v9; RAW_EVENT_STREAM; workflow bdd-java; tool registry e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "The root-level sequence 25 command failed before corrected pre-baseline sequence 31 captured the exact selected JAR, launcher version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "cleanInitialBoundary",
+      "status": "PASS",
+      "evidence": "Metadata initial Git status is empty at commit ac3682c9bd5493e0bf4c8b00f51aa66253b74518 and tree 92b4200a005aa0531e9e64b28a6e5b58744bd2fa; sequence 97 reports both subject paths ABSENT."
+    },
+    {
+      "name": "describeBoundary",
+      "status": "PASS",
+      "evidence": "Sequence 103 javaspec describe generated the initial specification and explicitly reported no production class. It precedes the first specification edit at sequence 115."
+    },
+    {
+      "name": "generationBoundary",
+      "status": "PASS",
+      "evidence": "Production remained absent after the specification edit at sequence 139; sequence 145 was a no-write dry-run; sequence 151 run --generate was the first creator and emitted the exact matching Generated class skeleton line. Sequence 157 reads the generated one-line class shell."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Java 21 domain baseline passed 21/21; one specification edit preceded generation; the generated skeleton failed compilation on absent text, canonicalJsonBytes, and InvalidTextValue; one production edit preceded focused 1/1, subject 1/1, domain 22/22, and Maven module 22/22 GREEN."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Final status contains exactly the two authorized new untracked paths; commit/tree are unchanged; production/specification hashes are 925ecf...197 and 51478b...165; the dependency hash d27abd...a82d is unchanged."
+    },
+    {
+      "name": "sealedWorktreePatch",
+      "status": "WARN",
+      "evidence": "The seal correctly records patchSha256 null and no worktree.patch for two new untracked files. The bounded patch is separately derived byte-for-byte from sealed no-index outputs 235 and 241 and is never represented as a harness patch."
+    },
+    {
+      "name": "reportEvidence",
+      "status": "PASS",
+      "evidence": "Generation report shows exactly one TYPE_SKELETON APPLIED and zero pending stubs; focused/domain console and machine reports agree; report hashes are sealed at sequence 286."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one JavaSpec example covers one typed canonical text-value boundary behavior: accepted validated text, exact defensive canonical bytes, and stable null rejection."
+    },
+    {
+      "name": "domainBoundary",
+      "status": "PASS",
+      "evidence": "Only one framework-free pure-domain class and its JavaSpec were created; Story, application, infrastructure, documentation, and acceptance behavior are excluded."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "The candidate neutralizes private Maven/workspace roots and excludes raw trace paths, wiki activity, host metadata, harness trailers, rewards, and RL state."
+    },
+    {
+      "name": "candidateChronologyAndPairing",
+      "status": "PASS",
+      "evidence": "21 unique structured calls and matching results occur in ascending source-start order [25,31,37,85,97,103,109,115,139,145,151,157,181,205,217,223,229,235,241,247,262], retaining strict authoring/generation causality."
+    },
+    {
+      "name": "workflowOwnedCandidateValidator",
+      "status": "PASS",
+      "evidence": "Installed validate-sft-candidate.py passed 45 messages with no privacy or harness-trailer finding."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    },
+    {
+      "name": "workflowOwnedSchema",
+      "status": "PASS",
+      "evidence": "Installed V2 schema SHA-256 af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward or RL state emitted."
+    }
+  ]
+}

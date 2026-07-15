@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "288c6de2-0541-452c-903e-9be28ca81d3e",
+  "parentTraceId": null,
+  "startedAt": "2026-07-15T16:19:31.433Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Continue REQ-GOV-039 from clean commit ac3682c with exactly one pure-domain behavior slice. Introduce new immutable `CanonicalExplanationValue` as the safe canonical JSON value carrier. First behavior only: `CanonicalExplanationValue.text(CanonicalExplanationText)` accepts a non-null validated text value, exposes exactly that text's canonical quoted JSON UTF-8 bytes, returns defensive byte copies, and rejects null with one stable domain error. This creates the typed value boundary needed for later objects/arrays; do not add object/array factories, arbitrary raw-byte construction, parsing, schema members, ordering, duplicates, hashes, overflow, sidecar, application, or acceptance. Work only in repository-governance-domain. Subject/spec absent: raw capture/fingerprint/baseline, javaspec describe, run --generate production skeleton, one meaningful RED, smallest GREEN, subject/domain/module verify, stop. Do not edit CanonicalExplanationText or other files. Return sealed dataset provenance, do not invoke dataset-writer.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-15T09:26:33.817Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "ac3682c9bd5493e0bf4c8b00f51aa66253b74518",
+    "tree": "92b4200a005aa0531e9e64b28a6e5b58744bd2fa",
+    "statusPorcelainV2": ""
+  }
+}

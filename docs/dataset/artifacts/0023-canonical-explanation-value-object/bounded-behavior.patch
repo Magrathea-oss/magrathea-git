@@ -1,0 +1,196 @@
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java
+@@ -1,6 +1,9 @@
+ package spec.works.magrathea.git.repository.governance.domain;
+ 
++import java.nio.charset.StandardCharsets;
++import java.util.ArrayList;
+ import java.util.Arrays;
++import java.util.List;
+ import works.magrathea.git.repository.governance.domain.CanonicalExplanationText;
+ import works.magrathea.git.repository.governance.domain.CanonicalExplanationValue;
+ 
+@@ -21,6 +24,50 @@
+         shouldEqual(failure.getMessage(), "Canonical explanation text value must be non-null.");
+     }
+ 
++    public void it_constructs_canonical_json_objects_and_rejects_invalid_members_with_one_stable_error() {
++        CanonicalExplanationValue nested = CanonicalExplanationValue.object(List.of(
++                new CanonicalExplanationValue.Member(
++                        new CanonicalExplanationText("z"),
++                        CanonicalExplanationValue.text(new CanonicalExplanationText("nested")))));
++        List<CanonicalExplanationValue.Member> unorderedMembers = new ArrayList<>(List.of(
++                new CanonicalExplanationValue.Member(
++                        new CanonicalExplanationText("\ue000"),
++                        CanonicalExplanationValue.text(new CanonicalExplanationText("bmp"))),
++                new CanonicalExplanationValue.Member(
++                        new CanonicalExplanationText("\ud83d\ude00"),
++                        CanonicalExplanationValue.text(new CanonicalExplanationText("astral"))),
++                new CanonicalExplanationValue.Member(new CanonicalExplanationText("a"), nested),
++                new CanonicalExplanationValue.Member(
++                        new CanonicalExplanationText("q\"\n"),
++                        CanonicalExplanationValue.text(new CanonicalExplanationText("escaped-name")))));
++
++        CanonicalExplanationValue object = CanonicalExplanationValue.object(unorderedMembers);
++        unorderedMembers.clear();
++        byte[] expectedBytes = ("{\"a\":{\"z\":\"nested\"},\"q\\\"\\n\":\"escaped-name\","
++                + "\"\ud83d\ude00\":\"astral\",\"\ue000\":\"bmp\"}").getBytes(StandardCharsets.UTF_8);
++        byte[] exposedBytes = object.canonicalJsonBytes();
++        shouldEqual(Arrays.equals(exposedBytes, expectedBytes), true);
++        shouldEqual(Arrays.equals(
++                CanonicalExplanationValue.object(List.of()).canonicalJsonBytes(),
++                "{}".getBytes(StandardCharsets.UTF_8)), true);
++
++        exposedBytes[0] = '!';
++        shouldEqual(Arrays.equals(object.canonicalJsonBytes(), expectedBytes), true);
++
++        RuntimeException[] failures = {
++                nullObjectMembersFailure(),
++                nullMemberFailure(),
++                nullMemberNameFailure(),
++                nullMemberValueFailure(),
++                duplicateMemberNameFailure()
++        };
++        for (RuntimeException failure : failures) {
++            shouldEqual(failure.getClass(), CanonicalExplanationValue.InvalidObjectValue.class);
++            shouldEqual(failure.getMessage(),
++                    "Canonical explanation object members, names, and values must be non-null, with unique names.");
++        }
++    }
++
+     private RuntimeException nullTextFailure() {
+         try {
+             CanonicalExplanationValue.text(null);
+@@ -29,4 +76,53 @@
+             return failure;
+         }
+     }
++
++    private RuntimeException nullObjectMembersFailure() {
++        try {
++            CanonicalExplanationValue.object(null);
++            throw new AssertionError("Expected an invalid canonical explanation object error.");
++        } catch (RuntimeException failure) {
++            return failure;
++        }
++    }
++
++    private RuntimeException nullMemberFailure() {
++        try {
++            CanonicalExplanationValue.object(Arrays.asList((CanonicalExplanationValue.Member) null));
++            throw new AssertionError("Expected an invalid canonical explanation object error.");
++        } catch (RuntimeException failure) {
++            return failure;
++        }
++    }
++
++    private RuntimeException nullMemberNameFailure() {
++        try {
++            new CanonicalExplanationValue.Member(
++                    null, CanonicalExplanationValue.text(new CanonicalExplanationText("value")));
++            throw new AssertionError("Expected an invalid canonical explanation object error.");
++        } catch (RuntimeException failure) {
++            return failure;
++        }
++    }
++
++    private RuntimeException nullMemberValueFailure() {
++        try {
++            new CanonicalExplanationValue.Member(new CanonicalExplanationText("name"), null);
++            throw new AssertionError("Expected an invalid canonical explanation object error.");
++        } catch (RuntimeException failure) {
++            return failure;
++        }
++    }
++
++    private RuntimeException duplicateMemberNameFailure() {
++        try {
++            CanonicalExplanationValue value = CanonicalExplanationValue.text(new CanonicalExplanationText("value"));
++            CanonicalExplanationValue.object(List.of(
++                    new CanonicalExplanationValue.Member(new CanonicalExplanationText("same"), value),
++                    new CanonicalExplanationValue.Member(new CanonicalExplanationText("same"), value)));
++            throw new AssertionError("Expected an invalid canonical explanation object error.");
++        } catch (RuntimeException failure) {
++            return failure;
++        }
++    }
+ }
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationValue.java
+@@ -1,10 +1,18 @@
+ package works.magrathea.git.repository.governance.domain;
++
++import java.io.ByteArrayOutputStream;
++import java.util.ArrayList;
++import java.util.List;
+ 
+ public final class CanonicalExplanationValue {
+     private final byte[] canonicalJsonBytes;
+ 
+     private CanonicalExplanationValue(CanonicalExplanationText text) {
+-        canonicalJsonBytes = text.canonicalJsonBytes();
++        this(text.canonicalJsonBytes());
++    }
++
++    private CanonicalExplanationValue(byte[] canonicalJsonBytes) {
++        this.canonicalJsonBytes = canonicalJsonBytes.clone();
+     }
+ 
+     public static CanonicalExplanationValue text(CanonicalExplanationText text) {
+@@ -14,8 +22,54 @@
+         return new CanonicalExplanationValue(text);
+     }
+ 
++    public static CanonicalExplanationValue object(List<Member> members) {
++        if (members == null) {
++            throw new InvalidObjectValue();
++        }
++
++        List<Member> sortedMembers = new ArrayList<>(members.size());
++        for (Member member : members) {
++            if (member == null) {
++                throw new InvalidObjectValue();
++            }
++            sortedMembers.add(member);
++        }
++        sortedMembers.sort((left, right) -> left.name().compareTo(right.name()));
++
++        ByteArrayOutputStream canonicalJson = new ByteArrayOutputStream();
++        canonicalJson.write('{');
++        for (int index = 0; index < sortedMembers.size(); index++) {
++            Member member = sortedMembers.get(index);
++            if (index > 0) {
++                if (member.name().equals(sortedMembers.get(index - 1).name())) {
++                    throw new InvalidObjectValue();
++                }
++                canonicalJson.write(',');
++            }
++            canonicalJson.writeBytes(member.name().canonicalJsonBytes());
++            canonicalJson.write(':');
++            canonicalJson.writeBytes(member.value().canonicalJsonBytes());
++        }
++        canonicalJson.write('}');
++        return new CanonicalExplanationValue(canonicalJson.toByteArray());
++    }
++
+     public byte[] canonicalJsonBytes() {
+         return canonicalJsonBytes.clone();
++    }
++
++    public record Member(CanonicalExplanationText name, CanonicalExplanationValue value) {
++        public Member {
++            if (name == null || value == null) {
++                throw new InvalidObjectValue();
++            }
++        }
++    }
++
++    public static final class InvalidObjectValue extends IllegalArgumentException {
++        public InvalidObjectValue() {
++            super("Canonical explanation object members, names, and values must be non-null, with unique names.");
++        }
+     }
+ 
+     public static final class InvalidTextValue extends IllegalArgumentException {
