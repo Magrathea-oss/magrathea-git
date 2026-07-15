@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "final-curation-manifest-correction-v1",
+  "entryType": "finalCurationManifestCorrection",
+  "correctionId": "0020-promotion-reviewed-artifact-id-19492ea3",
+  "appendOnly": true,
+  "episodeId": "0020-canonical-explanation-json-utf8",
+  "curatorTraceId": "19492ea3-c6ab-4e2d-8f6d-798f30f82ddb",
+  "correctionScope": "REVIEWED_ARTIFACT_ID_ALIAS_ONLY",
+  "promotionOverlay": {
+    "path": "docs/dataset/artifacts/final-curation/0020-promotion-overlay-19492ea3.json",
+    "sha256": "f21890e7e23c5175946d8ffb16e189756d3ac34733ddc78706f54f22791676fe",
+    "byteSize": 17283,
+    "retainedUnmodified": true
+  },
+  "promotionManifestEntry": {
+    "path": "docs/dataset/manifest.jsonl",
+    "lineNumber": 52,
+    "lineSha256": "58f275a537ed4c060b2f1e5ffefc27d6d870060f651dd4463115022a81ac88c0",
+    "hashIncludesLineTerminator": true,
+    "retainedUnmodified": true
+  },
+  "correction": {
+    "persistedArtifactIdAlias": "0020-source-manifest-line",
+    "exactCuratorReviewedArtifactId": "0020-source-manifest-line-51",
+    "artifactType": "MANIFEST_ENTRY",
+    "path": "docs/dataset/manifest.jsonl",
+    "lineNumber": 51,
+    "sha256": "27f51193773437355b00e04d958ec97d214ae48f6bf546281ad48a1acd971be8",
+    "hashIncludesLineTerminator": true,
+    "reason": "The promotion overlay retained the exact reviewed manifest line, line number, and hash but shortened the curator-provided artifact identifier. This append-only correction preserves the overlay and promotion line while binding the exact reviewed artifact identifier from the sealed curator decision."
+  },
+  "effectiveCurationStatus": "CURATED_SFT",
+  "promotionScope": "SFT_CANDIDATE_ONLY",
+  "candidateSha256": "9b1a4cb566e2f989b610720dd1a3610aae35576c74764c5eab21927c424a9fcd",
+  "sftValidationSha256": "f1a4825a8a613485b64b983434fab152a5558c90a1d38e07e55b9d950514f499",
+  "rawEpisodeSha256": "2fb638d616b8d602a62186d3425fc0440038e55ea9fc046afbfd14e5b9d2d647",
+  "partitionFamilyKey": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+  "partitionMemberCount": 20,
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "preferenceEligibility": "NOT_ELIGIBLE",
+  "evaluationEligibility": "NOT_ELIGIBLE",
+  "statusOnlyPersistence": {
+    "promotionOverlayModified": false,
+    "promotionManifestEntryModified": false,
+    "rawEpisodeModified": false,
+    "candidateModified": false,
+    "validationsModified": false,
+    "sealedArtifactsModified": false,
+    "boundedPatchModified": false,
+    "productFilesModified": false,
+    "specificationFilesModified": false,
+    "episode0019Modified": false,
+    "partitionFamilyModified": false,
+    "effectiveCurationStatusModified": false,
+    "manifestAction": "APPEND_ONLY"
+  }
+}

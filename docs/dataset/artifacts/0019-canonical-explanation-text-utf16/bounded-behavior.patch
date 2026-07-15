@@ -1,0 +1,78 @@
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java
+new file mode 100644
+index 0000000..15c29b3
+--- /dev/null
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java
+@@ -0,0 +1,29 @@
++package works.magrathea.git.repository.governance.domain;
++
++public record CanonicalExplanationText(String value) {
++    public CanonicalExplanationText {
++        if (value == null || !isWellFormedUtf16(value)) {
++            throw new InvalidText();
++        }
++    }
++
++    private static boolean isWellFormedUtf16(String value) {
++        for (int index = 0; index < value.length(); index++) {
++            char codeUnit = value.charAt(index);
++            if (Character.isHighSurrogate(codeUnit)) {
++                if (++index == value.length() || !Character.isLowSurrogate(value.charAt(index))) {
++                    return false;
++                }
++            } else if (Character.isLowSurrogate(codeUnit)) {
++                return false;
++            }
++        }
++        return true;
++    }
++
++    public static final class InvalidText extends IllegalArgumentException {
++        public InvalidText() {
++            super("Canonical explanation text must be non-null and contain only well-formed UTF-16.");
++        }
++    }
++}
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java
+new file mode 100644
+index 0000000..6d56f17
+--- /dev/null
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java
+@@ -0,0 +1,37 @@
++package spec.works.magrathea.git.repository.governance.domain;
++
++import works.magrathea.git.repository.governance.domain.CanonicalExplanationText;
++
++public class CanonicalExplanationTextSpec extends CanonicalExplanationTextSpecSupport {
++    public void it_preserves_well_formed_utf_16_without_normalization_and_rejects_every_other_input() {
++        shouldBeARecord();
++
++        String composed = "\u00e9";
++        String decomposed = "e\u0301";
++        for (String validText : new String[] {"", "plain text", "\ud83d\ude00", composed, decomposed}) {
++            CanonicalExplanationText text = new CanonicalExplanationText(validText);
++            shouldEqual(text.value(), validText);
++        }
++        shouldNotEqual(new CanonicalExplanationText(composed).value(),
++                new CanonicalExplanationText(decomposed).value());
++
++        for (String rejectedText : new String[] {
++                null, "\ud800", "\udc00", "\ud800A", "A\udc00", "\udc00\ud800", "\ud800\ud800\udc00"
++        }) {
++            RuntimeException failure = constructionFailure(rejectedText);
++            shouldEqual(failure.getClass(), CanonicalExplanationText.InvalidText.class);
++            shouldEqual(
++                    failure.getMessage(),
++                    "Canonical explanation text must be non-null and contain only well-formed UTF-16.");
++        }
++    }
++
++    private RuntimeException constructionFailure(String value) {
++        try {
++            new CanonicalExplanationText(value);
++            throw new AssertionError("Expected an invalid canonical explanation text error.");
++        } catch (RuntimeException failure) {
++            return failure;
++        }
++    }
++}

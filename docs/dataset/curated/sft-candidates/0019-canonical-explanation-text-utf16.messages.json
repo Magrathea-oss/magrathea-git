@@ -1,0 +1,649 @@
+{
+  "schemaVersion": "derived-sft-messages-v1",
+  "episodeId": "0019-canonical-explanation-text-utf16",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "coverage": {
+    "requirementId": "REQ-GOV-039",
+    "sliceId": "REQ-GOV-039-SPEC-004",
+    "classification": "PARTIAL_PURE_DOMAIN_SUPPORT",
+    "behavior": "Preserve non-null well-formed UTF-16 strings exactly without normalization; reject null/lone/misordered surrogates with stable InvalidText.",
+    "gherkinScenario": "Produce the bounded audit-v1 RFC 8785 governance explanation contract",
+    "gherkinScenarioCompletion": false,
+    "note": "JSON/JCS, field rules, aggregates, ordering, hashing integration, overflow/sidecars, orchestration, and integration are excluded."
+  },
+  "derivationPolicy": {
+    "chronology": "ascending immutable source tool-start chronology",
+    "sourceToolStartSequences": [
+      19,
+      25,
+      115,
+      127,
+      133,
+      139,
+      157,
+      181,
+      187,
+      193,
+      199,
+      200,
+      211,
+      217,
+      241,
+      247,
+      253,
+      259,
+      265,
+      296,
+      307,
+      313
+    ],
+    "toolCalls": "real names, IDs, and complete bounded arguments",
+    "toolResults": "matching real results; broad output reduced only to causally relevant exact lines",
+    "removed": [
+      "discovery",
+      "repetition",
+      "private roots",
+      "temporary paths",
+      "host metadata",
+      "harness trailers",
+      "raw final handoff"
+    ],
+    "hiddenReasoningIncluded": false
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "generationToolCallId": "call_8H5kuTZ0Nct33swURzy6k7Eu|fc_02f47fd21d19c418016a578996be1881918dcee079ebae81a0",
+    "generationOutputLine": "Generated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java",
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java"
+  },
+  "patchProvenance": {
+    "sealedWorktreePatchStatus": "ABSENT_DISCLOSED",
+    "sealPatchSha256": null,
+    "boundedPatchSourceSequences": [
+      242,
+      248
+    ],
+    "boundedPatchSha256": "e0ed935449189015b9ef0f6dc8e7a219d5e334490f2d95d3f18112de8bc8c031",
+    "note": "No sealed patch is claimed; complete final new-file diffs are direct sealed tool observations."
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16"
+    ],
+    "subjects": [
+      "ProfileSelection",
+      "ProfileFamilyContinuity",
+      "SemanticPolicyHash",
+      "CompiledPolicy",
+      "NextSchemaCapabilityCompleteness",
+      "GovernanceLimitSet",
+      "CanonicalExplanationView",
+      "CanonicalExplanationOrdinal",
+      "CanonicalExplanationHash",
+      "CanonicalExplanationText"
+    ],
+    "reason": "Same governance-domain repository, accumulated verification, subject dependency, REQ-GOV-039 family, and commit ancestry; grouping prevents leakage."
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Implement one new-subject pure-domain JavaSpec behavior with exact pre-baseline fingerprinting, strict describe/run --generate boundaries, meaningful RED, smallest GREEN, broad verification, and preservation of unrelated state."
+    },
+    {
+      "role": "user",
+      "content": "For REQ-GOV-039-SPEC-004, create CanonicalExplanationText. Accept any non-null Java String with well-formed UTF-16; preserve the exact code-unit sequence without normalization, including empty, composed/decomposed, and supplementary strings. Reject null and lone/misordered surrogates with stable InvalidText. Exclude JSON escaping/JCS, field-specific rules, aggregate schema, ordering, hashing integration, overflow/sidecars, application, and acceptance behavior."
+    },
+    {
+      "role": "assistant",
+      "content": "Bind the exact JavaSpec executable before baseline.",
+      "tool_calls": [
+        {
+          "id": "call_zEBjqDuYHhj4QnXYLjh1RhND|fc_02f47fd21d19c418016a5788e70c3c81918ed2da52ed92886f",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec --launcher-fingerprint",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_zEBjqDuYHhj4QnXYLjh1RhND|fc_02f47fd21d19c418016a5788e70c3c81918ed2da52ed92886f",
+      "name": "bash",
+      "content": "javaspec.launcher.version=1.0.0-RC4-dev-3790931\njavaspec.launcher.jar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar\njavaspec.launcher.sha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind the initial clean commit and committed tree.",
+      "tool_calls": [
+        {
+          "id": "call_G3mXnPRcU3m84RpsLPSslvN0|fc_02f47fd21d19c418016a5788ea60d88191acaf068cd75b1f9d",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short && git rev-parse HEAD && git rev-parse HEAD^{tree}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_G3mXnPRcU3m84RpsLPSslvN0|fc_02f47fd21d19c418016a5788ea60d88191acaf068cd75b1f9d",
+      "name": "bash",
+      "content": "4971e72357a13a3c9643567be408f252ad04e0e5\n5f0cc559b025056be63b3a8e02939eef545beab0\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Establish the authoritative Java 21 domain baseline.",
+      "tool_calls": [
+        {
+          "id": "call_rJVUTuFvEd2J9NcN0cvA2nMz|fc_02f47fd21d19c418016a57892223948191b809d55267f89125",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --profile java21",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_rJVUTuFvEd2J9NcN0cvA2nMz|fc_02f47fd21d19c418016a57892223948191b809d55267f89125",
+      "name": "bash",
+      "content": "Examples: 18 total, 18 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Prove both new-subject paths absent.",
+      "tool_calls": [
+        {
+          "id": "call_wI7oev1noORh5uy1cAif1nYb|fc_02f47fd21d19c418016a57892cc0e081918eb3853be824c8e4",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "test ! -e repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java && test ! -e repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java && printf 'production=ABSENT\\nspecification=ABSENT\\n'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_wI7oev1noORh5uy1cAif1nYb|fc_02f47fd21d19c418016a57892cc0e081918eb3853be824c8e4",
+      "name": "bash",
+      "content": "production=ABSENT\nspecification=ABSENT\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Create the initial specification with describe and no production.",
+      "tool_calls": [
+        {
+          "id": "call_yeKduc78NjNBwrmZamBceQJH|fc_02f47fd21d19c418016a578934e74c8191a2ec60f41efcbcfd",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec describe works.magrathea.git.repository.governance.domain.CanonicalExplanationText",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_yeKduc78NjNBwrmZamBceQJH|fc_02f47fd21d19c418016a578934e74c8191a2ec60f41efcbcfd",
+      "name": "bash",
+      "content": "Generated specification support: target/generated-sources/javaspec/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpecSupport.java\nGenerated specification: src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java\nSpecification class: spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec\nDescribed class: works.magrathea.git.repository.governance.domain.CanonicalExplanationText\nNo production class was generated. Run `javaspec run` to continue the PHPSpec-style workflow.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Inspect the generated initial specification.",
+      "tool_calls": [
+        {
+          "id": "call_JuttXXxA4sTtt84DlCBV0pLq|fc_02f47fd21d19c418016a57893775248191a5fbbfec3f7215f5",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_JuttXXxA4sTtt84DlCBV0pLq|fc_02f47fd21d19c418016a57893775248191a5fbbfec3f7215f5",
+      "name": "read",
+      "content": "package spec.works.magrathea.git.repository.governance.domain;\n\nimport works.magrathea.git.repository.governance.domain.CanonicalExplanationText;\n\npublic class CanonicalExplanationTextSpec extends CanonicalExplanationTextSpecSupport {\n    public void it_is_initializable() {\n        shouldHaveType(CanonicalExplanationText.class);\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Replace the generated smoke example with the one UTF-16 domain invariant.",
+      "tool_calls": [
+        {
+          "id": "call_39YWC8Baf9SBUUZsqoRkL6CF|fc_02f47fd21d19c418016a57896f49448191b022205bd4e12ab3",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java",
+              "edits": [
+                {
+                  "oldText": "    public void it_is_initializable() {\n        shouldHaveType(CanonicalExplanationText.class);\n    }\n",
+                  "newText": "    public void it_preserves_well_formed_utf_16_without_normalization_and_rejects_every_other_input() {\n        shouldBeARecord();\n\n        String composed = \"\\u00e9\";\n        String decomposed = \"e\\u0301\";\n        for (String validText : new String[] {\"\", \"plain text\", \"\\ud83d\\ude00\", composed, decomposed}) {\n            CanonicalExplanationText text = new CanonicalExplanationText(validText);\n            shouldEqual(text.value(), validText);\n        }\n        shouldNotEqual(new CanonicalExplanationText(composed).value(),\n                new CanonicalExplanationText(decomposed).value());\n\n        for (String rejectedText : new String[] {\n                null, \"\\ud800\", \"\\udc00\", \"\\ud800A\", \"A\\udc00\", \"\\udc00\\ud800\", \"\\ud800\\ud800\\udc00\"\n        }) {\n            RuntimeException failure = constructionFailure(rejectedText);\n            shouldEqual(failure.getClass(), CanonicalExplanationText.InvalidText.class);\n            shouldEqual(\n                    failure.getMessage(),\n                    \"Canonical explanation text must be non-null and contain only well-formed UTF-16.\");\n        }\n    }\n\n    private RuntimeException constructionFailure(String value) {\n        try {\n            new CanonicalExplanationText(value);\n            throw new AssertionError(\"Expected an invalid canonical explanation text error.\");\n        } catch (RuntimeException failure) {\n            return failure;\n        }\n    }\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_39YWC8Baf9SBUUZsqoRkL6CF|fc_02f47fd21d19c418016a57896f49448191b022205bd4e12ab3",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Confirm only the specification exists before generation.",
+      "tool_calls": [
+        {
+          "id": "call_aeUkT75cXe6AvwQwc099I2eL|fc_02f47fd21d19c418016a57898a50188191b0262f695a6e3a62",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_aeUkT75cXe6AvwQwc099I2eL|fc_02f47fd21d19c418016a57898a50188191b0262f695a6e3a62",
+      "name": "bash",
+      "content": "?? repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Establish a no-write structural RED.",
+      "tool_calls": [
+        {
+          "id": "call_4iU5lenwtwiF4j66NRQhIeSj|fc_02f47fd21d19c418016a578990c6f88191af089427068ea89e",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --dry-run --compile --formatter pretty --profile java21 --class works.magrathea.git.repository.governance.domain.CanonicalExplanationText",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_4iU5lenwtwiF4j66NRQhIeSj|fc_02f47fd21d19c418016a578990c6f88191af089427068ea89e",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec describes missing record works.magrathea.git.repository.governance.domain.CanonicalExplanationText.\nSpec file: src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java\nTarget path: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java\nWould generate record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java\nDry-run found pending generation/update work; no files were written.\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "Generate production for the first time and retain the meaningful compilation RED.",
+      "tool_calls": [
+        {
+          "id": "call_8H5kuTZ0Nct33swURzy6k7Eu|fc_02f47fd21d19c418016a578996be1881918dcee079ebae81a0",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --generate --compile --formatter pretty --profile java21 --class works.magrathea.git.repository.governance.domain.CanonicalExplanationText --report target/javaspec-canonical-explanation-text-red.json --generation-report target/javaspec-canonical-explanation-text-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8H5kuTZ0Nct33swURzy6k7Eu|fc_02f47fd21d19c418016a578996be1881918dcee079ebae81a0",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec describes missing record works.magrathea.git.repository.governance.domain.CanonicalExplanationText.\nSpec file: src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java\nTarget path: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java\nGenerated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java\nCompilation failed:\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java:12:45: error: constructor CanonicalExplanationText in record works.magrathea.git.repository.governance.domain.CanonicalExplanationText cannot be applied to given types;   required: no arguments   found:    java.lang.String   reason: actual and formal argument lists differ in length\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java:13:29: error: cannot find symbol   symbol:   method value()   location: variable text of type works.magrathea.git.repository.governance.domain.CanonicalExplanationText\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java:15:24: error: constructor CanonicalExplanationText in record works.magrathea.git.repository.governance.domain.CanonicalExplanationText cannot be applied to given types;   required: no arguments   found:    java.lang.String   reason: actual and formal argument lists differ in length\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java:16:17: error: constructor CanonicalExplanationText in record works.magrathea.git.repository.governance.domain.CanonicalExplanationText cannot be applied to given types;   required: no arguments   found:    java.lang.String   reason: actual and formal argument lists differ in length\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java:22:69: error: cannot find symbol   symbol:   class InvalidText   location: class works.magrathea.git.repository.governance.domain.CanonicalExplanationText\n  src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java:31:13: error: constructor CanonicalExplanationText in record works.magrathea.git.repository.governance.domain.CanonicalExplanationText cannot be applied to given types;   required: no arguments   found:    java.lang.String   reason: actual and formal argument lists differ in length\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "Inspect the generated production skeleton.",
+      "tool_calls": [
+        {
+          "id": "call_wbADQTbXQ4Ykq1RDIjCf2VW0|fc_02f47fd21d19c418016a57899cb6108191ace2822743e288b4",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_wbADQTbXQ4Ykq1RDIjCf2VW0|fc_02f47fd21d19c418016a57899cb6108191ace2822743e288b4",
+      "name": "read",
+      "content": "package works.magrathea.git.repository.governance.domain;\n\npublic record CanonicalExplanationText() { }\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Inspect the generation report proving the applied skeleton.",
+      "tool_calls": [
+        {
+          "id": "call_OgAAHfapk3mixOInDX9tjsiJ|fc_02f47fd21d19c418016a57899cb6348191825fb971a2bea506",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "repository-governance-domain/target/javaspec-canonical-explanation-text-generation.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_OgAAHfapk3mixOInDX9tjsiJ|fc_02f47fd21d19c418016a57899cb6348191825fb971a2bea506",
+      "name": "read",
+      "content": "{\n  \"schemaVersion\": 1,\n  \"outcome\": \"FAILED\",\n  \"exitCode\": 1,\n  \"proceed\": true,\n  \"actions\": [\n    {\"kind\": \"TYPE_SKELETON\", \"path\": \"works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java\", \"status\": \"APPLIED\"}\n  ],\n  \"appliedWrites\": 1,\n  \"pendingGenerationWork\": 0,\n  \"pendingStubs\": []\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind the generated skeleton and specification hashes before production editing.",
+      "tool_calls": [
+        {
+          "id": "call_iD3ubn5qbDoLqw0ij3IKW8Ma|fc_02f47fd21d19c418016a5789a67958819185374cc0d9c96481",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_iD3ubn5qbDoLqw0ij3IKW8Ma|fc_02f47fd21d19c418016a5789a67958819185374cc0d9c96481",
+      "name": "bash",
+      "content": "768922bda591182c2558e22dae104da4b8a6a098e6108cb0be638564423e0f91  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java\n3fb0d6855de2f92f0a5dfa8d43872811f251964a5e7147ee0ec989a29016cba9  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Implement the smallest coherent UTF-16 validity and preservation behavior.",
+      "tool_calls": [
+        {
+          "id": "call_inzslLnWi23ORxhNtceC4kjK|fc_02f47fd21d19c418016a5789aeeda081918653d5e9062b7bed",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java",
+              "edits": [
+                {
+                  "oldText": "public record CanonicalExplanationText() { }\n",
+                  "newText": "public record CanonicalExplanationText(String value) {\n    public CanonicalExplanationText {\n        if (value == null || !isWellFormedUtf16(value)) {\n            throw new InvalidText();\n        }\n    }\n\n    private static boolean isWellFormedUtf16(String value) {\n        for (int index = 0; index < value.length(); index++) {\n            char codeUnit = value.charAt(index);\n            if (Character.isHighSurrogate(codeUnit)) {\n                if (++index == value.length() || !Character.isLowSurrogate(value.charAt(index))) {\n                    return false;\n                }\n            } else if (Character.isLowSurrogate(codeUnit)) {\n                return false;\n            }\n        }\n        return true;\n    }\n\n    public static final class InvalidText extends IllegalArgumentException {\n        public InvalidText() {\n            super(\"Canonical explanation text must be non-null and contain only well-formed UTF-16.\");\n        }\n    }\n}\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_inzslLnWi23ORxhNtceC4kjK|fc_02f47fd21d19c418016a5789aeeda081918653d5e9062b7bed",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Capture the complete final production delta as a sealed no-index observation.",
+      "tool_calls": [
+        {
+          "id": "call_oNOvUrhWku3OmZb8TagaOqcB|fc_02f47fd21d19c418016a5789c0ef2c8191a6f465d2bad2784f",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --no-index -- /dev/null repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java || test $? -eq 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_oNOvUrhWku3OmZb8TagaOqcB|fc_02f47fd21d19c418016a5789c0ef2c8191a6f465d2bad2784f",
+      "name": "bash",
+      "content": "diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java\nnew file mode 100644\nindex 0000000..15c29b3\n--- /dev/null\n+++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java\n@@ -0,0 +1,29 @@\n+package works.magrathea.git.repository.governance.domain;\n+\n+public record CanonicalExplanationText(String value) {\n+    public CanonicalExplanationText {\n+        if (value == null || !isWellFormedUtf16(value)) {\n+            throw new InvalidText();\n+        }\n+    }\n+\n+    private static boolean isWellFormedUtf16(String value) {\n+        for (int index = 0; index < value.length(); index++) {\n+            char codeUnit = value.charAt(index);\n+            if (Character.isHighSurrogate(codeUnit)) {\n+                if (++index == value.length() || !Character.isLowSurrogate(value.charAt(index))) {\n+                    return false;\n+                }\n+            } else if (Character.isLowSurrogate(codeUnit)) {\n+                return false;\n+            }\n+        }\n+        return true;\n+    }\n+\n+    public static final class InvalidText extends IllegalArgumentException {\n+        public InvalidText() {\n+            super(\"Canonical explanation text must be non-null and contain only well-formed UTF-16.\");\n+        }\n+    }\n+}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Capture the complete final specification delta as a sealed no-index observation.",
+      "tool_calls": [
+        {
+          "id": "call_pDVuIMi9wR5GSUhRl7gWY5T8|fc_02f47fd21d19c418016a5789c2f200819185f167ff651a97c5",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --no-index -- /dev/null repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java || test $? -eq 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_pDVuIMi9wR5GSUhRl7gWY5T8|fc_02f47fd21d19c418016a5789c2f200819185f167ff651a97c5",
+      "name": "bash",
+      "content": "diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java\nnew file mode 100644\nindex 0000000..6d56f17\n--- /dev/null\n+++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java\n@@ -0,0 +1,37 @@\n+package spec.works.magrathea.git.repository.governance.domain;\n+\n+import works.magrathea.git.repository.governance.domain.CanonicalExplanationText;\n+\n+public class CanonicalExplanationTextSpec extends CanonicalExplanationTextSpecSupport {\n+    public void it_preserves_well_formed_utf_16_without_normalization_and_rejects_every_other_input() {\n+        shouldBeARecord();\n+\n+        String composed = \"\\u00e9\";\n+        String decomposed = \"e\\u0301\";\n+        for (String validText : new String[] {\"\", \"plain text\", \"\\ud83d\\ude00\", composed, decomposed}) {\n+            CanonicalExplanationText text = new CanonicalExplanationText(validText);\n+            shouldEqual(text.value(), validText);\n+        }\n+        shouldNotEqual(new CanonicalExplanationText(composed).value(),\n+                new CanonicalExplanationText(decomposed).value());\n+\n+        for (String rejectedText : new String[] {\n+                null, \"\\ud800\", \"\\udc00\", \"\\ud800A\", \"A\\udc00\", \"\\udc00\\ud800\", \"\\ud800\\ud800\\udc00\"\n+        }) {\n+            RuntimeException failure = constructionFailure(rejectedText);\n+            shouldEqual(failure.getClass(), CanonicalExplanationText.InvalidText.class);\n+            shouldEqual(\n+                    failure.getMessage(),\n+                    \"Canonical explanation text must be non-null and contain only well-formed UTF-16.\");\n+        }\n+    }\n+\n+    private RuntimeException constructionFailure(String value) {\n+        try {\n+            new CanonicalExplanationText(value);\n+            throw new AssertionError(\"Expected an invalid canonical explanation text error.\");\n+        } catch (RuntimeException failure) {\n+            return failure;\n+        }\n+    }\n+}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Verify the focused behavior GREEN.",
+      "tool_calls": [
+        {
+          "id": "call_59Jp01o7Qqljew905sepxHO4|fc_02f47fd21d19c418016a5789caa27c8191b9fea10eb276b155",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --profile java21 --class works.magrathea.git.repository.governance.domain.CanonicalExplanationText --example it_preserves_well_formed_utf_16_without_normalization_and_rejects_every_other_input --report target/javaspec-canonical-explanation-text-green.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_59Jp01o7Qqljew905sepxHO4|fc_02f47fd21d19c418016a5789caa27c8191b9fea10eb276b155",
+      "name": "bash",
+      "content": "PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_preserves_well_formed_utf_16_without_normalization_and_rejects_every_other_input\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Verify the complete domain JavaSpec suite.",
+      "tool_calls": [
+        {
+          "id": "call_U6hQtbQuQLaBniN1jrD8P6rk|fc_02f47fd21d19c418016a5789d20b1c8191a787aea53993c721",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --profile java21 --report target/javaspec-domain-green.json --generation-report target/javaspec-domain-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_U6hQtbQuQLaBniN1jrD8P6rk|fc_02f47fd21d19c418016a5789d20b1c8191a787aea53993c721",
+      "name": "bash",
+      "content": "PASSED spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_preserves_well_formed_utf_16_without_normalization_and_rejects_every_other_input\nExamples: 19 total, 19 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Verify the affected Maven reactor.",
+      "tool_calls": [
+        {
+          "id": "call_OP6u72J52rkAv6fKNslVh6hi|fc_02f47fd21d19c418016a5789d6bb50819185aa436840aaa634",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -pl repository-governance-domain -am verify -Dstyle.color=never",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_OP6u72J52rkAv6fKNslVh6hi|fc_02f47fd21d19c418016a5789d6bb50819185aa436840aaa634",
+      "name": "bash",
+      "content": "[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0\n[INFO] Magrathea Git ...................................... SUCCESS\n[INFO] Magrathea Git :: repository-governance-domain ...... SUCCESS\n[INFO] BUILD SUCCESS\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Verify no generation work or stubs remain.",
+      "tool_calls": [
+        {
+          "id": "call_qL8drKZSnN7NZRhXQ01H546N|fc_02f47fd21d19c418016a5789f0098881918ba18ef13e18efc0",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "repository-governance-domain/target/javaspec-domain-generation.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_qL8drKZSnN7NZRhXQ01H546N|fc_02f47fd21d19c418016a5789f0098881918ba18ef13e18efc0",
+      "name": "read",
+      "content": "{\n  \"schemaVersion\": 1,\n  \"outcome\": \"NO_CHANGES\",\n  \"exitCode\": 0,\n  \"proceed\": true,\n  \"actions\": [],\n  \"appliedWrites\": 0,\n  \"pendingGenerationWork\": 0,\n  \"pendingStubs\": []\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind final source and report hashes.",
+      "tool_calls": [
+        {
+          "id": "call_7xCyWDJnYoVMm3gqahTjVuPi|fc_02f47fd21d19c418016a5789faa40881918dab3fab38bc6a1b",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java repository-governance-domain/target/javaspec-canonical-explanation-text-generation.json repository-governance-domain/target/javaspec-canonical-explanation-text-green.json repository-governance-domain/target/javaspec-domain-generation.json repository-governance-domain/target/javaspec-domain-green.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_7xCyWDJnYoVMm3gqahTjVuPi|fc_02f47fd21d19c418016a5789faa40881918dab3fab38bc6a1b",
+      "name": "bash",
+      "content": "36a5d0ba218e3e6d97c5c15f000ea7b655c58525f437a19c1fbd0c07029a13f9  repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java\n3fb0d6855de2f92f0a5dfa8d43872811f251964a5e7147ee0ec989a29016cba9  repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java\nb451f12b619749da84a98d3029f0fad5f1ee9d385489d9849d8e1b33fc10e51c  repository-governance-domain/target/javaspec-canonical-explanation-text-generation.json\n5c33dfe48e1ffa1f43245f1dbdf74525955695756b343d27964af8fce28ddd06  repository-governance-domain/target/javaspec-canonical-explanation-text-green.json\n5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea  repository-governance-domain/target/javaspec-domain-generation.json\n960399d747443ddeab2d2cc3b793a71a3561d9af461af8b2c8ece4ebdbf7d63d  repository-governance-domain/target/javaspec-domain-green.json\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Bind final scope, commit, and committed tree.",
+      "tool_calls": [
+        {
+          "id": "call_oP5GwBCn6yP1gJR0h3IGKUSV|fc_02f47fd21d19c418016a578a0c1ce08191995895a8b8320fa2",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short && git rev-parse HEAD && git rev-parse HEAD^{tree}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_oP5GwBCn6yP1gJR0h3IGKUSV|fc_02f47fd21d19c418016a578a0c1ce08191995895a8b8320fa2",
+      "name": "bash",
+      "content": "?? repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java\n?? repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java\n4971e72357a13a3c9643567be408f252ad04e0e5\n5f0cc559b025056be63b3a8e02939eef545beab0\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Implemented and validated REQ-GOV-039-SPEC-004. CanonicalExplanationText preserves every accepted UTF-16 code-unit sequence exactly and rejects null/lone/misordered surrogates with stable InvalidText. Focused JavaSpec is 1/1, the domain suite is 19/19, and the affected Maven reactor passes 19 tests. Only the production record and its JavaSpec were added."
+    }
+  ]
+}

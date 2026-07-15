@@ -1,0 +1,328 @@
+{
+  "schemaVersion": "independent-curator-decision-v1",
+  "entryType": "finalCurationPromotion",
+  "overlayId": "0019-sft-promotion-2e0d6169",
+  "appendOnly": true,
+  "episodeId": "0019-canonical-explanation-text-utf16",
+  "captureMode": "RAW_EVENT_STREAM",
+  "datasetWriterStatus": "ACCEPTED_RAW",
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "promotionScope": "SFT_CANDIDATE_ONLY",
+  "curatorTraceId": "2e0d6169-4644-4346-b802-fc365948319f",
+  "curatorStatus": "APPROVED",
+  "requestedEffectiveCurationStatus": "CURATED_SFT",
+  "supersedesEffectiveCurationStatus": "CURATED_SFT_CANDIDATE",
+  "promotion": "CURATED_SFT",
+  "effectiveCurationStatus": "CURATED_SFT",
+  "blockingFindings": [],
+  "nonBlockingFindings": [
+    "Approval covers only REQ-GOV-039-SPEC-004; the Gherkin scenario remains incomplete.",
+    "The absent harness worktree patch is disclosed; the exact two-file patch reconstructs byte-for-byte from sealed results 242 and 248.",
+    "The initial Java 8 compatibility failure is correctly retained before the authoritative Java 21 baseline."
+  ],
+  "reviewedRequirementSliceIds": [
+    "REQ-GOV-039-SPEC-004"
+  ],
+  "curationStatus": "CURATED_SFT",
+  "trainingEligibility": "CURATED_SFT",
+  "sftEligibility": "CURATED_SFT",
+  "javaspecEligibility": "ELIGIBLE",
+  "preferenceEligibility": "NOT_ELIGIBLE",
+  "evaluationEligibility": "NOT_ELIGIBLE",
+  "rlEligibility": "NOT_ELIGIBLE",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "partitionFamilyKey": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+  "reviewedArtifacts": [
+    {
+      "artifactId": "0019-corrected-sft-candidate-e8368c00",
+      "type": "SFT_MESSAGES_VIEW_CORRECTED",
+      "path": "docs/dataset/curated/sft-candidates/0019-canonical-explanation-text-utf16.corrected-e8368c00.messages.json",
+      "sha256": "21297477e474b9a145018e472423bae593c7eb3d6689e9e1fe99d8a886d58b1d",
+      "byteSize": 42786,
+      "curationStatus": "CURATED_SFT"
+    },
+    {
+      "artifactId": "0019-corrected-sft-validation-e8368c00",
+      "type": "DERIVED_VIEW_VALIDATION_CORRECTED",
+      "path": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/sft-view-validation.corrected-e8368c00.json",
+      "sha256": "abe38ea301d2950d5cbc2bc65a5bca35da049732fe7872abb0ab71de086bb483",
+      "byteSize": 9453,
+      "status": "PASS"
+    },
+    {
+      "artifactId": "0019-raw-episode",
+      "type": "RAW_V2_EPISODE",
+      "path": "docs/dataset/raw/v2/0019-canonical-explanation-text-utf16.json",
+      "sha256": "eb17c4cb7b484f6cf2dc833e368c13f04e1372cb29ba5879c6c112f840896f19",
+      "byteSize": 30117,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0019-events",
+      "type": "SEALED_EVENT_STREAM",
+      "path": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/events.jsonl",
+      "sha256": "9c35aecd0784a78bdc029bd57a3848eede4b74ffbb078dfb237ae625278cc152",
+      "byteSize": 1331307,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0019-metadata",
+      "type": "TRAJECTORY_METADATA",
+      "path": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/metadata.json",
+      "sha256": "d579a61ffeae78849fc3a9b020b00206a27ea4263a2c218608d8f8d345937637",
+      "byteSize": 2198,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0019-seal",
+      "type": "TRAJECTORY_SEAL",
+      "path": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/seal.json",
+      "sha256": "01d167f0d491b480a5f8ca5600042fb00848690fbca1f1eeccf006d786788455",
+      "byteSize": 1511,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0019-bounded-behavior-patch",
+      "type": "BOUNDED_BEHAVIOR_PATCH_FROM_SEALED_EVENTS",
+      "path": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/bounded-behavior.patch",
+      "sha256": "e0ed935449189015b9ef0f6dc8e7a219d5e334490f2d95d3f18112de8bc8c031",
+      "byteSize": 3693,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0019-trace-validation",
+      "type": "TRACE_VALIDATION",
+      "path": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/trace-validation.json",
+      "sha256": "29d3b4aacc2180b00805c931f7ec1a92eb673abccb940ef9f265078d132761ea",
+      "byteSize": 4895,
+      "status": "PASS",
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0019-source-manifest-correction-line",
+      "type": "MANIFEST_ENTRY",
+      "path": "docs/dataset/manifest.jsonl",
+      "lineNumber": 49,
+      "sha256": "36c168af237239028bfee934ca3383385b688809b86fb4a858468c5e799c99f6",
+      "hashIncludesLineTerminator": true,
+      "entryType": "derivedSftCorrection",
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0019-production-subject",
+      "type": "JAVA_PRODUCTION_SOURCE",
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java",
+      "sha256": "36a5d0ba218e3e6d97c5c15f000ea7b655c58525f437a19c1fbd0c07029a13f9",
+      "byteSize": 1015,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0019-javaspec-specification",
+      "type": "JAVASPEC_SPECIFICATION_SOURCE",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java",
+      "sha256": "3fb0d6855de2f92f0a5dfa8d43872811f251964a5e7147ee0ec989a29016cba9",
+      "byteSize": 1661,
+      "retainedUnmodified": true
+    }
+  ],
+  "immutableSourceEvidence": {
+    "rawEpisode": {
+      "path": "docs/dataset/raw/v2/0019-canonical-explanation-text-utf16.json",
+      "sha256": "eb17c4cb7b484f6cf2dc833e368c13f04e1372cb29ba5879c6c112f840896f19",
+      "byteSize": 30117,
+      "retainedUnmodified": true
+    },
+    "trace": {
+      "traceId": "65c75af6-0eec-4a4f-bea4-628b584064d2",
+      "eventsPath": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/events.jsonl",
+      "eventsSha256": "9c35aecd0784a78bdc029bd57a3848eede4b74ffbb078dfb237ae625278cc152",
+      "eventsByteSize": 1331307,
+      "metadataPath": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/metadata.json",
+      "metadataSha256": "d579a61ffeae78849fc3a9b020b00206a27ea4263a2c218608d8f8d345937637",
+      "metadataByteSize": 2198,
+      "sealPath": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/seal.json",
+      "sealSha256": "01d167f0d491b480a5f8ca5600042fb00848690fbca1f1eeccf006d786788455",
+      "sealByteSize": 1511,
+      "sealedWorktreePatchStatus": "ABSENT_DISCLOSED",
+      "sealedWorktreePatchSha256": null,
+      "boundedPatchPath": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/bounded-behavior.patch",
+      "boundedPatchSha256": "e0ed935449189015b9ef0f6dc8e7a219d5e334490f2d95d3f18112de8bc8c031",
+      "boundedPatchByteSize": 3693,
+      "traceValidationPath": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/trace-validation.json",
+      "traceValidationSha256": "29d3b4aacc2180b00805c931f7ec1a92eb673abccb940ef9f265078d132761ea",
+      "traceValidationByteSize": 4895,
+      "traceValidationStatus": "PASS",
+      "sftValidationPath": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/sft-view-validation.corrected-e8368c00.json",
+      "sftValidationSha256": "abe38ea301d2950d5cbc2bc65a5bca35da049732fe7872abb0ab71de086bb483",
+      "sftValidationByteSize": 9453,
+      "sftValidationStatus": "PASS",
+      "eventCount": 337,
+      "finalEventHash": "d0b9425580e4b1a2f91cf122a2b27da3dc03ff8b60e0acc79117f2d3f4c67590"
+    },
+    "sourceManifest": {
+      "path": "docs/dataset/manifest.jsonl",
+      "lineNumber": 49,
+      "lineSha256": "36c168af237239028bfee934ca3383385b688809b86fb4a858468c5e799c99f6",
+      "hashIncludesLineTerminator": true,
+      "entryType": "derivedSftCorrection",
+      "retainedUnmodified": true
+    },
+    "productAndSpecification": {
+      "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java",
+      "productionSha256": "36a5d0ba218e3e6d97c5c15f000ea7b655c58525f437a19c1fbd0c07029a13f9",
+      "productionByteSize": 1015,
+      "specificationPath": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java",
+      "specificationSha256": "3fb0d6855de2f92f0a5dfa8d43872811f251964a5e7147ee0ec989a29016cba9",
+      "specificationByteSize": 1661,
+      "retainedUnmodified": true
+    }
+  },
+  "independentReview": {
+    "agent": "dataset-curator",
+    "readOnly": true,
+    "traceId": "2e0d6169-4644-4346-b802-fc365948319f",
+    "curatorStatus": "APPROVED",
+    "decisionScope": "SFT_CANDIDATE_ONLY",
+    "reviewedRequirementSliceIds": [
+      "REQ-GOV-039-SPEC-004"
+    ],
+    "reviewedCandidateSha256": "21297477e474b9a145018e472423bae593c7eb3d6689e9e1fe99d8a886d58b1d",
+    "reviewedSftValidationSha256": "abe38ea301d2950d5cbc2bc65a5bca35da049732fe7872abb0ab71de086bb483",
+    "reviewedRawEpisodeSha256": "eb17c4cb7b484f6cf2dc833e368c13f04e1372cb29ba5879c6c112f840896f19",
+    "reviewedEventsSha256": "9c35aecd0784a78bdc029bd57a3848eede4b74ffbb078dfb237ae625278cc152",
+    "reviewedMetadataSha256": "d579a61ffeae78849fc3a9b020b00206a27ea4263a2c218608d8f8d345937637",
+    "reviewedSealSha256": "01d167f0d491b480a5f8ca5600042fb00848690fbca1f1eeccf006d786788455",
+    "reviewedBoundedPatchSha256": "e0ed935449189015b9ef0f6dc8e7a219d5e334490f2d95d3f18112de8bc8c031",
+    "reviewedTraceValidationSha256": "29d3b4aacc2180b00805c931f7ec1a92eb673abccb940ef9f265078d132761ea",
+    "reviewedManifestLineSha256": "36c168af237239028bfee934ca3383385b688809b86fb4a858468c5e799c99f6",
+    "reviewedProductionSha256": "36a5d0ba218e3e6d97c5c15f000ea7b655c58525f437a19c1fbd0c07029a13f9",
+    "reviewedSpecificationSha256": "3fb0d6855de2f92f0a5dfa8d43872811f251964a5e7147ee0ec989a29016cba9",
+    "reviewedOriginalRejectedCandidateSha256": "4097df15405ac4424fad2adbb60357daa120df20d01463a1199a25dc65647334",
+    "reviewedOriginalRejectedValidationSha256": "71b212cc971fe4cb80d7e0f225c7f37108eee81ecae6ebdb3757cb04fb2267db",
+    "reviewedRejectionOverlaySha256": "f3e1188845d6e3399f3f473cb12533314cf409989a3d340b303e71829d78a2d6",
+    "reviewedEventCount": 337,
+    "reviewedFinalEventHash": "d0b9425580e4b1a2f91cf122a2b27da3dc03ff8b60e0acc79117f2d3f4c67590",
+    "blockingFindings": [],
+    "nonBlockingFindings": [
+      "Approval covers only REQ-GOV-039-SPEC-004; the Gherkin scenario remains incomplete.",
+      "The absent harness worktree patch is disclosed; the exact two-file patch reconstructs byte-for-byte from sealed results 242 and 248.",
+      "The initial Java 8 compatibility failure is correctly retained before the authoritative Java 21 baseline."
+    ],
+    "decisionBinding": "PASS"
+  },
+  "priorRejectionPreservation": {
+    "overlay": {
+      "path": "docs/dataset/artifacts/final-curation/0019-rejection-overlay-e8368c00.json",
+      "sha256": "f3e1188845d6e3399f3f473cb12533314cf409989a3d340b303e71829d78a2d6",
+      "byteSize": 9619,
+      "retainedUnmodified": true
+    },
+    "rejectedCandidate": {
+      "path": "docs/dataset/curated/sft-candidates/0019-canonical-explanation-text-utf16.messages.json",
+      "sha256": "4097df15405ac4424fad2adbb60357daa120df20d01463a1199a25dc65647334",
+      "byteSize": 38494,
+      "retainedUnmodified": true,
+      "curationStatus": "QUALITY_REJECTED",
+      "sftEligibility": "NOT_CURATED"
+    },
+    "rejectedValidation": {
+      "path": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/sft-view-validation.json",
+      "sha256": "71b212cc971fe4cb80d7e0f225c7f37108eee81ecae6ebdb3757cb04fb2267db",
+      "byteSize": 7746,
+      "retainedUnmodified": true,
+      "curationStatus": "QUALITY_REJECTED",
+      "sftEligibility": "NOT_CURATED"
+    },
+    "manifestRejection": {
+      "path": "docs/dataset/manifest.jsonl",
+      "lineNumber": 48,
+      "lineSha256": "228dd24e5191018207c8a90259fa7cd26fe7c8afc5fc0d6657f0b0793aef384f",
+      "hashIncludesLineTerminator": true,
+      "retainedUnmodified": true
+    },
+    "scope": "The original rejection remains authoritative and immutable for the exact rejected candidate and rejected validation. This promotion applies only to the separately hashed corrected candidate and corrected validation."
+  },
+  "supersedes": {
+    "entryType": "derivedSftCorrection",
+    "path": "docs/dataset/manifest.jsonl",
+    "lineNumber": 49,
+    "lineSha256": "36c168af237239028bfee934ca3383385b688809b86fb4a858468c5e799c99f6",
+    "hashIncludesLineTerminator": true,
+    "priorEffectiveCurationStatus": "CURATED_SFT_CANDIDATE",
+    "candidateSha256": "21297477e474b9a145018e472423bae593c7eb3d6689e9e1fe99d8a886d58b1d",
+    "validationSha256": "abe38ea301d2950d5cbc2bc65a5bca35da049732fe7872abb0ab71de086bb483",
+    "traceValidationSha256": "29d3b4aacc2180b00805c931f7ec1a92eb673abccb940ef9f265078d132761ea",
+    "scope": "Curation status only for the corrected candidate and corrected validation; the original rejection remains authoritative for its exact rejected candidate and validation, and all raw, sealed, patch, source, validation, partition, and prior manifest evidence remains unchanged."
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 19,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16"
+    ]
+  },
+  "statusOnlyPersistence": {
+    "contentModified": false,
+    "rawEpisodeModified": false,
+    "correctedCandidateModified": false,
+    "correctedValidationModified": false,
+    "rejectedArtifactsModified": false,
+    "traceValidationModified": false,
+    "sealedArtifactsModified": false,
+    "boundedPatchModified": false,
+    "productFilesModified": false,
+    "specificationFilesModified": false,
+    "partitionFamilyModified": false,
+    "promotionEmitted": true,
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false,
+    "manifestAction": "APPEND_ONLY"
+  },
+  "validation": {
+    "curatorDecisionBinding": "PASS",
+    "correctedCandidateHashAndPrivacy": "PASS",
+    "correctedValidationHashAndStatus": "PASS",
+    "rawEpisodeHashAndSchema": "PASS",
+    "sealedSourceHashes": "PASS",
+    "eventHashChain": "PASS",
+    "sourceReconstructionAndBoundedPatch": "PASS",
+    "launcherCommitTreeAndGenerationBoundary": "PASS",
+    "meaningfulRedAndFocusedBroadGreen": "PASS",
+    "singlePureDomainBehavior": "PASS",
+    "toolPairing": "PASS",
+    "sourceChronology": "PASS",
+    "parallelCallFidelity": "PASS",
+    "privacyAndHarnessTrailers": "PASS",
+    "traceValidationHashAndStatus": "PASS",
+    "sourceManifestLineHash": "PASS",
+    "productAndSpecificationHashes": "PASS",
+    "priorRejectionPreservation": "PASS",
+    "promotionScope": "PASS",
+    "requirementSliceScope": "PASS",
+    "partitionFamily": "PASS"
+  },
+  "reason": "Fresh independent read-only curator trace 2e0d6169-4644-4346-b802-fc365948319f approved corrected candidate SHA-256 21297477e474b9a145018e472423bae593c7eb3d6689e9e1fe99d8a886d58b1d with corrected validation SHA-256 abe38ea301d2950d5cbc2bc65a5bca35da049732fe7872abb0ab71de086bb483 PASS for REQ-GOV-039-SPEC-004. This append-only status overlay promotes only that immutable corrected JavaSpec SFT candidate from CURATED_SFT_CANDIDATE to CURATED_SFT. The original QUALITY_REJECTED candidate, validation, rejection overlay, and manifest rejection remain immutable historical evidence. Preference, evaluation, and RL remain ineligible, no reward or RL sidecar is emitted, and the indivisible 19-member partition remains preserved."
+}

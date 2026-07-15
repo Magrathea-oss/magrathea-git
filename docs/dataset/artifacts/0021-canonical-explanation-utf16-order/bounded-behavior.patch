@@ -1,0 +1,45 @@
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java
+@@ -50,6 +50,18 @@ public class CanonicalExplanationTextSpec extends CanonicalExplanationTextSpecSu
+         shouldEqual(Arrays.equals(text.canonicalJsonBytes(), expectedBytes), true);
+     }
+ 
++    public void it_orders_values_by_unsigned_lexicographic_utf_16_code_units() {
++        CanonicalExplanationText value = new CanonicalExplanationText("same");
++        Comparable<CanonicalExplanationText> naturalOrder = value;
++
++        shouldEqual(naturalOrder.compareTo(new CanonicalExplanationText("same")), 0);
++        shouldEqual(new CanonicalExplanationText("a").compareTo(new CanonicalExplanationText("aa")) < 0, true);
++        shouldEqual(new CanonicalExplanationText("Z").compareTo(new CanonicalExplanationText("a")) < 0, true);
++        shouldEqual(new CanonicalExplanationText("e\u0301").compareTo(new CanonicalExplanationText("\u00e9")) < 0, true);
++        shouldEqual(new CanonicalExplanationText("\ud800\udc00").compareTo(new CanonicalExplanationText("\ue000")) < 0, true);
++        shouldEqual(new CanonicalExplanationText("\uffff").compareTo(new CanonicalExplanationText("\u0001")) > 0, true);
++    }
++
+     private RuntimeException constructionFailure(String value) {
+         try {
+             new CanonicalExplanationText(value);
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java
+@@ -2,13 +2,18 @@ package works.magrathea.git.repository.governance.domain;
+ 
+ import java.nio.charset.StandardCharsets;
+ 
+-public record CanonicalExplanationText(String value) {
++public record CanonicalExplanationText(String value) implements Comparable<CanonicalExplanationText> {
+     public CanonicalExplanationText {
+         if (value == null || !isWellFormedUtf16(value)) {
+             throw new InvalidText();
+         }
+     }
+ 
++    @Override
++    public int compareTo(CanonicalExplanationText other) {
++        return value.compareTo(other.value);
++    }
++
+     public byte[] canonicalJsonBytes() {
+         StringBuilder canonicalJson = new StringBuilder(value.length() + 2).append('"');
+         for (int index = 0; index < value.length(); index++) {

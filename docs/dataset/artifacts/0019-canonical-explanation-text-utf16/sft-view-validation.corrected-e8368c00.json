@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "validationId": "0019-corrected-e8368c00",
+  "episodeId": "0019-canonical-explanation-text-utf16",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0019-canonical-explanation-text-utf16.corrected-e8368c00.messages.json",
+    "sha256": "21297477e474b9a145018e472423bae593c7eb3d6689e9e1fe99d8a886d58b1d",
+    "byteSize": 42786,
+    "messageCount": 49,
+    "toolCallResultPairCount": 24
+  },
+  "rejectionOverlay": {
+    "path": "docs/dataset/artifacts/final-curation/0019-rejection-overlay-e8368c00.json",
+    "sha256": "f3e1188845d6e3399f3f473cb12533314cf409989a3d340b303e71829d78a2d6",
+    "byteSize": 9619,
+    "curatorTraceId": "e8368c00-7118-4185-b042-2ca55e6ce434",
+    "curatorStatus": "QUALITY_REJECTED",
+    "sftEligibility": "NOT_CURATED"
+  },
+  "supersededDerivedView": {
+    "candidatePath": "docs/dataset/curated/sft-candidates/0019-canonical-explanation-text-utf16.messages.json",
+    "candidateSha256": "4097df15405ac4424fad2adbb60357daa120df20d01463a1199a25dc65647334",
+    "candidateByteSize": 38494,
+    "validationPath": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/sft-view-validation.json",
+    "validationSha256": "71b212cc971fe4cb80d7e0f225c7f37108eee81ecae6ebdb3757cb04fb2267db",
+    "validationByteSize": 7746,
+    "retainedUnmodified": true,
+    "effectiveDerivationStatus": "QUALITY_REJECTED",
+    "reason": "Independent curator rejected only the prior SFT view for omitted causal chronology and loss of one member of a parallel call group. The rejected candidate and validation remain immutable historical evidence."
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0019-canonical-explanation-text-utf16.json",
+    "rawEpisodeSha256": "eb17c4cb7b484f6cf2dc833e368c13f04e1372cb29ba5879c6c112f840896f19",
+    "rawEpisodeByteSize": 30117,
+    "traceId": "65c75af6-0eec-4a4f-bea4-628b584064d2",
+    "eventsPath": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/events.jsonl",
+    "eventsSha256": "9c35aecd0784a78bdc029bd57a3848eede4b74ffbb078dfb237ae625278cc152",
+    "eventsByteSize": 1331307,
+    "eventCount": 337,
+    "metadataPath": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/metadata.json",
+    "metadataSha256": "d579a61ffeae78849fc3a9b020b00206a27ea4263a2c218608d8f8d345937637",
+    "metadataByteSize": 2198,
+    "sealPath": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/seal.json",
+    "sealSha256": "01d167f0d491b480a5f8ca5600042fb00848690fbca1f1eeccf006d786788455",
+    "sealByteSize": 1511,
+    "finalEventHash": "d0b9425580e4b1a2f91cf122a2b27da3dc03ff8b60e0acc79117f2d3f4c67590",
+    "sealedWorktreePatchStatus": "ABSENT_DISCLOSED",
+    "sealedWorktreePatchSha256": null,
+    "boundedPatchPath": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/bounded-behavior.patch",
+    "boundedPatchSha256": "e0ed935449189015b9ef0f6dc8e7a219d5e334490f2d95d3f18112de8bc8c031",
+    "boundedPatchByteSize": 3693,
+    "boundedPatchSourceSequences": [242, 248],
+    "traceValidationPath": "docs/dataset/artifacts/0019-canonical-explanation-text-utf16/trace-validation.json",
+    "traceValidationSha256": "29d3b4aacc2180b00805c931f7ec1a92eb673abccb940ef9f265078d132761ea",
+    "traceValidationByteSize": 4895
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "generationToolCallId": "call_8H5kuTZ0Nct33swURzy6k7Eu|fc_02f47fd21d19c418016a578996be1881918dcee079ebae81a0",
+    "generationOutputLine": "Generated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java",
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java"
+  },
+  "sourceChronology": {
+    "retainedEventSequences": [19, 20, 25, 26, 109, 110, 115, 116, 127, 128, 133, 134, 139, 140, 157, 158, 181, 182, 187, 188, 193, 194, 199, 200, 201, 202, 203, 204, 211, 212, 217, 218, 241, 242, 247, 248, 253, 254, 259, 260, 265, 266, 296, 298, 307, 308, 313, 314],
+    "baselineCorrection": "Sequences 109-110 retain the default-Java-8 compatibility failure before sequence 115 starts the explicit Java-21 correction.",
+    "parallelGroup": "One assistant message contains starts 199, 200, and 201; matching tool observations follow in sealed completion order 202, 203, and 204.",
+    "missingReportObservation": "Sequence 202 is retained as the matching ENOENT error for call 201; only /home/paperboy/workspace/magrathea-git is replaced by <workspace>."
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16"
+    ]
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Validated with jsonschema 4.26.0 against installed workflow-owned bdd-java-episode-v2.schema.json SHA-256 af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 337 zero-rooted event links and canonical hashes were recomputed; terminal, events, metadata, seal, raw, trace-validation, and bounded-patch hashes agree with immutable bindings."
+    },
+    {
+      "name": "rejectedArtifactPreservation",
+      "status": "PASS",
+      "evidence": "Rejected candidate SHA-256 4097df15405ac4424fad2adbb60357daa120df20d01463a1199a25dc65647334, rejected validation SHA-256 71b212cc971fe4cb80d7e0f225c7f37108eee81ecae6ebdb3757cb04fb2267db, rejection overlay, raw episode, seal, trace validation, bounded patch, product, and specification remain unchanged."
+    },
+    {
+      "name": "sourceChronology",
+      "status": "PASS",
+      "evidence": "Every retained action and observation is in ascending sealed event order, including 109-110 before 115 and calls 199-201 before results 202-204."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "Exactly 24 unique structured calls have 24 later matching results with identical call IDs and tool names; complete bounded call arguments equal the sealed tool-start arguments."
+    },
+    {
+      "name": "parallelCallFidelity",
+      "status": "PASS",
+      "evidence": "The corrected candidate preserves a single three-call assistant group for source starts 199, 200, and 201 and emits the three matched results in sealed order 202, 203, and 204."
+    },
+    {
+      "name": "causalBaselineFailure",
+      "status": "PASS",
+      "evidence": "The initial default Java 8 compatibility failure and exit code 64 are retained before temporally bounded commentary and the successful Java 21 baseline."
+    },
+    {
+      "name": "privacyAndHarnessTrailers",
+      "status": "PASS",
+      "evidence": "The missing-report ENOENT retains its exact relative suffix with only the private workspace root replaced by <workspace>; no private absolute path or harness trailer remains."
+    },
+    {
+      "name": "workflowOwnedCandidateValidator",
+      "status": "PASS",
+      "evidence": "Installed validate-sft-candidate.py returned PASS for 49 messages with no SFT-HARNESS-TRAILER-001 or SFT-PRIVATE-PATH-001 finding."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly for the workflow root and project root."
+    },
+    {
+      "name": "noSelfPromotion",
+      "status": "PASS",
+      "evidence": "The corrected artifact remains CURATED_SFT_CANDIDATE awaiting fresh independent review; no CURATED_SFT promotion, reward, preference, evaluation, or RL sidecar is emitted."
+    }
+  ],
+  "readyForFreshIndependentCuratorReview": true,
+  "requiresFreshIndependentReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_FRESH_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "note": "The separately named corrected candidate passes installed privacy/trailer validation, raw schema, sealed hash-chain, source chronology, parallel-call fidelity, exact call/result pairing, immutable binding, partition, and agent-contract checks. Final CURATED_SFT requires a new independent dataset-curator trajectory reviewing the exact fresh candidate and validation hashes."
+}

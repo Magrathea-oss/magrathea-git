@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "65c75af6-0eec-4a4f-bea4-628b584064d2",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 337,
+    "eventsSha256": "9c35aecd0784a78bdc029bd57a3848eede4b74ffbb078dfb237ae625278cc152",
+    "finalEventHash": "d0b9425580e4b1a2f91cf122a2b27da3dc03ff8b60e0acc79117f2d3f4c67590",
+    "metadataSha256": "d579a61ffeae78849fc3a9b020b00206a27ea4263a2c218608d8f8d345937637",
+    "sealSha256": "01d167f0d491b480a5f8ca5600042fb00848690fbca1f1eeccf006d786788455",
+    "sealedWorktreePatchStatus": "ABSENT_DISCLOSED",
+    "sealedWorktreePatchSha256": null,
+    "boundedBehaviorPatchSha256": "e0ed935449189015b9ef0f6dc8e7a219d5e334490f2d95d3f18112de8bc8c031"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "generationToolCallId": "call_8H5kuTZ0Nct33swURzy6k7Eu|fc_02f47fd21d19c418016a578996be1881918dcee079ebae81a0",
+    "generationOutputLine": "Generated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java",
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java"
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 337 zero-rooted links, canonical hashes, terminal hash, and sealed events/metadata hashes independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "spec-driven; bdd-java-spec-driven-v9; RAW_EVENT_STREAM; workflow bdd-java; tool registry e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequences 19-20 contain exact selected JAR, launcher version, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "newSubjectBoundary",
+      "status": "PASS",
+      "evidence": "Both paths absent; describe created spec and no production; exact spec edit preceded production; dry-run wrote nothing; first production creator was the recorded run --generate call with exact Generated record skeleton output."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Authoritative Java 21 baseline 18/18; generated empty-record compilation RED; focused GREEN 1/1; complete domain/module 19/19; Maven BUILD SUCCESS."
+    },
+    {
+      "name": "generationCompletion",
+      "status": "PASS",
+      "evidence": "Generation report records TYPE_SKELETON APPLIED; generated skeleton was read and hashed; final report records NO_CHANGES with zero pending generation work/stubs."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two initially absent authorized paths were added; final hashes 36a5d0ba...13f9 and 3fb0d685...cba9 agree with sealed source observations, current files, final status, and complete no-index diff outputs."
+    },
+    {
+      "name": "sealedWorktreePatch",
+      "status": "WARN",
+      "evidence": "seal.patchSha256 is null and no harness worktree.patch exists. No sealed patch is claimed. For these two new files only, sealed sequences 242 and 248 directly contain complete no-index diffs; sequence 128 proves both absent; exact create/edit/read/hash/status evidence independently closes the delta."
+    },
+    {
+      "name": "preexistingWorkPreserved",
+      "status": "PASS",
+      "evidence": "Initial status was clean; final sealed status contains exactly the two authorized untracked paths."
+    },
+    {
+      "name": "finalGitTree",
+      "status": "PASS",
+      "evidence": "Commit and committed HEAD tree remained unchanged; no synthetic dirty-worktree tree is claimed."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one JavaSpec example covers the single UTF-16 preservation/validity invariant and stable domain error."
+    },
+    {
+      "name": "domainBoundary",
+      "status": "PASS",
+      "evidence": "Only a framework-free pure-domain record and JavaSpec were added; Story/application/infrastructure/docs behavior is excluded."
+    },
+    {
+      "name": "machineReports",
+      "status": "PASS",
+      "evidence": "Focused/full JavaSpec and generation reports exist, are read in the trace, and have final SHA-256 bindings."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "Derived candidate neutralizes the selected JAR root and excludes report host metadata, private paths, harness trailers, rewards, and RL state."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    }
+  ]
+}

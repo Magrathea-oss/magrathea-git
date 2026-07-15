@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "65c75af6-0eec-4a4f-bea4-628b584064d2",
+  "parentTraceId": null,
+  "startedAt": "2026-07-15T13:19:18.509Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Continue REQ-GOV-039 from clean commit 4971e72 with exactly one pure-domain behavior slice. Add new value `CanonicalExplanationText`: it accepts any non-null Java String whose UTF-16 is well-formed (every high surrogate immediately paired with a low surrogate and no unpaired low surrogate), preserves the exact code-unit sequence without Unicode normalization—including empty string and canonically equivalent composed/decomposed text—and rejects null or any lone/misordered surrogate with one stable domain error. This value supports the approved RFC 8785 string-leaf contract only; do not implement JSON escaping/JCS, field-specific nonblank/length rules, aggregate schema, collection ordering, duplicates, dependencies, hashing integration, overflow, sidecar, application, or acceptance behavior. Work only in repository-governance-domain. Subject/spec are absent: follow raw capture, launcher fingerprint, baseline, javaspec describe then run --generate, one meaningful RED, smallest GREEN, full domain/module verification, and stop. Use Java 21 naturally. Do not edit existing domain types, Gherkin, Cucumber, other modules, docs, Maven, or dataset. Return complete sealed-trajectory dataset handoff provenance; do not invoke dataset-writer.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-15T09:26:33.817Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "4971e72357a13a3c9643567be408f252ad04e0e5",
+    "tree": "5f0cc559b025056be63b3a8e02939eef545beab0",
+    "statusPorcelainV2": ""
+  }
+}

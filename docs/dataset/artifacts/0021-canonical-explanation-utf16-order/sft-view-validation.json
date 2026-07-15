@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "validationId": "0021-canonical-explanation-utf16-order",
+  "episodeId": "0021-canonical-explanation-utf16-order",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0021-canonical-explanation-utf16-order.messages.json",
+    "sha256": "eea8f2df6a7c36d40ccf3ec0cfceb04f24d7f9df220e98d34e45796f6b105a95",
+    "byteSize": 55422,
+    "messageCount": 45,
+    "toolCallResultPairCount": 21
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0021-canonical-explanation-utf16-order.json",
+    "rawEpisodeSha256": "09bccb336f4876e33c23735d2be1a938f6dbc7d8ca3afe6b5bc71c88c0d5ac41",
+    "eventsPath": "docs/dataset/artifacts/0021-canonical-explanation-utf16-order/events.jsonl",
+    "eventsSha256": "330eaf8c4637a5b73011f01a485c1b186ca67ee982236bcfbe9ff919e69e0300",
+    "eventCount": 214,
+    "metadataPath": "docs/dataset/artifacts/0021-canonical-explanation-utf16-order/metadata.json",
+    "metadataSha256": "f66c88361d31f51f9f0f57301341506af68fe053bce123ea2027d5117a8e06a7",
+    "sealPath": "docs/dataset/artifacts/0021-canonical-explanation-utf16-order/seal.json",
+    "sealSha256": "6a04a7723f3b52f5dc7613ce3c5dc04c6c7aa0dc5f3d12d70c4f2705a02a3d52",
+    "sealedWorktreePatchPath": "docs/dataset/artifacts/0021-canonical-explanation-utf16-order/sealed-worktree.patch",
+    "sealedWorktreePatchSha256": "787ed576a2279d05b0c0b9038c560baba8aad6c01bb61c0bd911dc281356665d",
+    "boundedPatchPath": "docs/dataset/artifacts/0021-canonical-explanation-utf16-order/bounded-behavior.patch",
+    "boundedPatchSha256": "847c24f9a6b5e18e27b0d2b43930512bccd8a3b7cab938233545e8c44d819548",
+    "traceValidationPath": "docs/dataset/artifacts/0021-canonical-explanation-utf16-order/trace-validation.json",
+    "traceValidationSha256": "dab5f62c120dd30329df02bb61f11e775ae60d8ee32f99c42f9b7861924be5e0",
+    "finalEventHash": "52dbbbbdb63a722fcef327cdde40f2c919c2784a7052992dd84af326e9f80b71"
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:governance-domain-profile-selection-compiled-policy-lineage",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16",
+      "0020-canonical-explanation-json-utf8",
+      "0021-canonical-explanation-utf16-order"
+    ]
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Raw episode validates against installed workflow-owned V2 schema SHA-256 af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 214 zero-rooted links and recursively key-sorted canonical hashes recomputed; terminal, event-stream, metadata, seal, and patch hashes agree."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "Existing files are bound by sealed complete pre-reads, copied preimages, and hashes; no describe or generation occurs."
+    },
+    {
+      "name": "sourceChronology",
+      "status": "PASS",
+      "evidence": "Retained source tool-start order is exactly [25,31,49,55,61,73,85,91,97,109,115,121,127,133,139,145,151,157,168,174,192]."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "Exactly 21 unique structured calls have 21 matching tool results; real call IDs, names, and complete arguments match sealed starts."
+    },
+    {
+      "name": "causalFailureRetention",
+      "status": "PASS",
+      "evidence": "Root-level fingerprint failure remains before corrected executable provenance; Java 8 compatibility failure remains before corrected Java 21 baselines; missing Comparable/compareTo RED remains before production editing."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Java 21 subject/domain/reactor baselines; spec-first missing-contract RED; focused 1/1; subject 3/3; domain 21/21; affected reactor GREEN."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Sealed pre/post hashes, copied preimages, and exact edits reconstruct the two-file bounded patch; reverse dry-run succeeds; unrelated status is preserved."
+    },
+    {
+      "name": "sealedPatchDisclosure",
+      "status": "PASS",
+      "evidence": "Candidate and raw episode clearly distinguish the authentic unrelated tracked-state harness patch from the reconstructed untracked-file behavior delta."
+    },
+    {
+      "name": "transportRecovery",
+      "status": "PASS",
+      "evidence": "Provider WebSocket interruption is excluded as harness noise from messages but disclosed in raw episode; no source edit followed it before domain/reactor/final-hash verification."
+    },
+    {
+      "name": "privacy",
+      "status": "PASS",
+      "evidence": "Private Maven roots are neutralized; no private absolute path, trace path, hostname, transport stack path, harness trailer, credential, reward, or RL state remains in messages."
+    },
+    {
+      "name": "workflowOwnedCandidateValidator",
+      "status": "PASS",
+      "evidence": "validate-sft-candidate.py returned PASS with 45 messages and no SFT-HARNESS-TRAILER-001 or SFT-PRIVATE-PATH-001 finding."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Candidate is grouped with the unified governance-domain subject/continuation/commit-ancestry family through episode 0021."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "requiresFreshIndependentReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "note": "Mechanical chronology, causal failures and corrections, pairing, privacy, schema, hash, scope, transport-recovery disclosure, patch disclosure, and partition gates pass. Final CURATED_SFT requires an independent dataset-curator review of the exact candidate and source hashes."
+}

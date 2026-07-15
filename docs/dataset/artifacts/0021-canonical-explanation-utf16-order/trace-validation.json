@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "671f1792-f72b-44fa-8831-df4f475448cb",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 214,
+    "eventsSha256": "330eaf8c4637a5b73011f01a485c1b186ca67ee982236bcfbe9ff919e69e0300",
+    "finalEventHash": "52dbbbbdb63a722fcef327cdde40f2c919c2784a7052992dd84af326e9f80b71",
+    "metadataSha256": "f66c88361d31f51f9f0f57301341506af68fe053bce123ea2027d5117a8e06a7",
+    "sealSha256": "6a04a7723f3b52f5dc7613ce3c5dc04c6c7aa0dc5f3d12d70c4f2705a02a3d52",
+    "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_SNAPSHOT_EXCLUDES_UNTRACKED_CONTINUATION_DELTA",
+    "sealedWorktreePatchSha256": "787ed576a2279d05b0c0b9038c560baba8aad6c01bb61c0bd911dc281356665d",
+    "boundedBehaviorPatchSha256": "847c24f9a6b5e18e27b0d2b43930512bccd8a3b7cab938233545e8c44d819548"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT",
+    "reason": "Both CanonicalExplanationText files existed at the sealed continuation boundary with complete pre-edit reads and exact hashes; describe and run --generate were correctly not repeated."
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 214 zero-rooted links, recursively key-sorted canonical hashes, terminal hash, and sealed events/metadata/patch hashes independently recomputed."
+    },
+    {
+      "name": "agentAndPrompt",
+      "status": "PASS",
+      "evidence": "spec-driven; bdd-java-spec-driven-v9; RAW_EVENT_STREAM; workflow bdd-java; tool registry e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "The root-level sequence 25 command failed before the corrected pre-baseline sequence 31 fingerprint captured exact selected JAR, launcher version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "Complete sealed reads at sequences 55 and 61 plus sequence 73 hashes bind existing production/specification state to 5d45ed7d...1b55 and 0e38b2f2...c787. No describe or run --generate action appears."
+    },
+    {
+      "name": "nonAuthoritativeCorrections",
+      "status": "PASS",
+      "evidence": "Chronology preserves root-level fingerprint exit 127 before corrected fingerprint, and Java 8 default-profile exit 64 before authoritative Java 21 subject/domain/module baselines."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Authoritative Java 21 subject 2/2, domain 20/20, and reactor baselines passed; one spec edit precedes missing Comparable/compareTo compilation RED; one production edit precedes focused 1/1, subject 3/3, domain 21/21, and reactor GREEN."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Complete sealed pre-reads, copied preimages, exact edit calls, and final hashes reconstruct only the two authorized files; pre hashes 5d45...1b55 / 0e38...c787 and post hashes d27a...a82d / 22d1...b99 agree. Bounded patch reverse dry-run succeeds."
+    },
+    {
+      "name": "sealedWorktreePatch",
+      "status": "WARN",
+      "evidence": "The authentic harness patch snapshots unrelated tracked dirty paths and excludes both authorized paths because they were untracked at both boundaries. It is retained as provenance only and is not claimed as the behavior delta."
+    },
+    {
+      "name": "preexistingWorkPreserved",
+      "status": "PASS",
+      "evidence": "Seal initialGit and finalGit statusPorcelainV2 are byte-identical; commit and committed tree remain unchanged; episodes 0019 and 0020 and unrelated dirty paths remain present."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one new JavaSpec example covers one natural unsigned lexicographic UTF-16 code-unit ordering behavior."
+    },
+    {
+      "name": "domainBoundary",
+      "status": "PASS",
+      "evidence": "Only the existing framework-free pure-domain record and its JavaSpec were edited; Story, application, infrastructure, documentation, and acceptance behavior are excluded."
+    },
+    {
+      "name": "transportRecovery",
+      "status": "WARN",
+      "evidence": "A provider WebSocket interruption occurred after subject 3/3 GREEN. The trace resumed without source edits and completed domain 21/21, reactor, final hashes, and successful handoff."
+    },
+    {
+      "name": "privacyAndRl",
+      "status": "PASS",
+      "evidence": "The candidate neutralizes private Maven roots and excludes raw trace paths, wiki activity, host metadata, transport stack paths, harness trailers, reward, and RL state."
+    },
+    {
+      "name": "candidateChronologyAndPairing",
+      "status": "PASS",
+      "evidence": "21 unique structured calls and matching results occur in ascending source-start order [25,31,49,55,61,73,85,91,97,109,115,121,127,133,139,145,151,157,168,174,192], retaining both failed commands before correction."
+    },
+    {
+      "name": "workflowOwnedCandidateValidator",
+      "status": "PASS",
+      "evidence": "Installed validate-sft-candidate.py passed 45 messages with no privacy or harness-trailer finding."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    },
+    {
+      "name": "workflowOwnedSchema",
+      "status": "PASS",
+      "evidence": "Installed V2 schema SHA-256 af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward or RL state emitted."
+    }
+  ]
+}

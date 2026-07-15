@@ -1,0 +1,84 @@
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java
+@@ -1,5 +1,7 @@
+ package spec.works.magrathea.git.repository.governance.domain;
+ 
++import java.nio.charset.StandardCharsets;
++import java.util.Arrays;
+ import works.magrathea.git.repository.governance.domain.CanonicalExplanationText;
+ 
+ public class CanonicalExplanationTextSpec extends CanonicalExplanationTextSpecSupport {
+@@ -26,6 +28,28 @@ public class CanonicalExplanationTextSpec extends CanonicalExplanationTextSpecSu
+         }
+     }
+ 
++    public void it_exposes_the_canonical_json_string_as_defensive_utf_8_bytes() {
++        StringBuilder controls = new StringBuilder(32);
++        for (int control = 0; control <= 0x1f; control++) {
++            controls.append((char) control);
++        }
++        String value = "before\"\\" + controls + "\u2028\u2029\ud83d\ude00\u00e9e\u0301after";
++        String expected = "\"before\\\"\\\\"
++                + "\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007"
++                + "\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f"
++                + "\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017"
++                + "\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f"
++                + "\u2028\u2029\ud83d\ude00\u00e9e\u0301after\"";
++        byte[] expectedBytes = expected.getBytes(StandardCharsets.UTF_8);
++
++        CanonicalExplanationText text = new CanonicalExplanationText(value);
++        byte[] exposedBytes = text.canonicalJsonBytes();
++        shouldEqual(Arrays.equals(exposedBytes, expectedBytes), true);
++
++        exposedBytes[0] = '!';
++        shouldEqual(Arrays.equals(text.canonicalJsonBytes(), expectedBytes), true);
++    }
++
+     private RuntimeException constructionFailure(String value) {
+         try {
+             new CanonicalExplanationText(value);
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationText.java
+@@ -1,5 +1,7 @@
+ package works.magrathea.git.repository.governance.domain;
+ 
++import java.nio.charset.StandardCharsets;
++
+ public record CanonicalExplanationText(String value) {
+     public CanonicalExplanationText {
+         if (value == null || !isWellFormedUtf16(value)) {
+@@ -7,6 +9,32 @@ public record CanonicalExplanationText(String value) {
+         }
+     }
+ 
++    public byte[] canonicalJsonBytes() {
++        StringBuilder canonicalJson = new StringBuilder(value.length() + 2).append('"');
++        for (int index = 0; index < value.length(); index++) {
++            char codeUnit = value.charAt(index);
++            switch (codeUnit) {
++                case '"' -> canonicalJson.append("\\\"");
++                case '\\' -> canonicalJson.append("\\\\");
++                case '\b' -> canonicalJson.append("\\b");
++                case '\t' -> canonicalJson.append("\\t");
++                case '\n' -> canonicalJson.append("\\n");
++                case '\f' -> canonicalJson.append("\\f");
++                case '\r' -> canonicalJson.append("\\r");
++                default -> {
++                    if (codeUnit <= 0x1f) {
++                        canonicalJson.append("\\u00")
++                                .append(Character.forDigit(codeUnit >>> 4, 16))
++                                .append(Character.forDigit(codeUnit & 0x0f, 16));
++                    } else {
++                        canonicalJson.append(codeUnit);
++                    }
++                }
++            }
++        }
++        return canonicalJson.append('"').toString().getBytes(StandardCharsets.UTF_8);
++    }
++
+     private static boolean isWellFormedUtf16(String value) {
+         for (int index = 0; index < value.length(); index++) {
+             char codeUnit = value.charAt(index);
