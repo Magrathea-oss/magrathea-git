@@ -266,6 +266,140 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
     And human or localized messages, wall clock, correlation or trace IDs, host, process, and transport metadata may appear only in a separate noncanonical sidecar envelope associated by the external "viewHash"
     And neither payload nor sidecar reveals secrets, credentials, private key material, pack bytes, unreadable facts, or unrelated facts
     And changing, omitting, or losing the sidecar changes neither canonical bytes nor either canonical hash and cannot change authorization, decision, reasons, or effects
+    And canonical scalars are validated after the authorized redaction projection and before duplicate checks, ordering, canonicalization, or hashing under these exact rules:
+      | scalar category                  | exact contract |
+      | every canonical string           | non-null well-formed Unicode is preserved by code unit exactly as supplied, without trimming, case folding, Unicode normalization, locale conversion, percent decoding, path normalization, or generic toString conversion |
+      | every scalar unless stricter     | at most 16,384 unescaped UTF-8 bytes under gov-limits-v1 SCALAR_UTF8_BYTES, while JSON escaping may be larger and the complete encoded payload limit applies independently |
+      | opaque identifier                | a nonempty exact string whose registered owning type may impose a stronger grammar; this covers view, format, profile, primitive, group, effect, principal, evidence, fact, and reason-local IDs unless a closed catalog fixes the value |
+      | enum-like value or stable code   | one exact ASCII member of its closed versioned catalog, with unknown values, aliases, case variants, and localized spellings invalid; this covers decision, request, effect and fact kinds, reason source, and registered reason and bound codes |
+      | SHA-256 value                    | exactly sha256: followed by 64 lowercase ASCII hexadecimal digits; this covers profile semanticHash, request fingerprint, repository snapshotToken, semanticResultHash, and external viewHash |
+      | ordinal or revision              | ASCII 0 or a nonzero digit followed by ASCII digits, compared by digit count and then ASCII digits without implementation-width integer parsing; normal binding and authorization revisions are positive, 0 is reserved for bounded replacement, and catalog and group ordinals may be 0 |
+      | mandatory effect canonicalRef    | either the empty string for a registered REF_FORBIDDEN non-ref effect, or one exact full refs/... name for a registered REF_REQUIRED ref effect; a required empty ref or forbidden nonempty ref is invalid and no pseudo-ref sentinel exists |
+      | full canonical ref grammar       | nonempty components with no leading or trailing dot component, .lock suffix, two adjacent dots, "@{" sequence, empty component, trailing slash, whitespace, controls or DEL, or any tilde, caret, colon, question mark, asterisk, opening bracket, or reverse solidus |
+      | registered evidence or fact value | may be empty and otherwise preserves exact text; its known name or kind selects exactly TEXT, IDENTIFIER, CODE, HASH, ORDINAL, CANONICAL_REF, or BOOLEAN_STRING with only the strings "true" or "false" |
+      | human or localized text          | has no canonical scalar category; messages, remediation prose, stack or error text, clocks, and transport, trace, host, or process values are forbidden from the canonical payload |
+    And object IDs retain their registered evidence or fact codec rather than being silently coerced to SHA-256 values
+    And absence is an explicit registered code such as "ABSENT", never an omitted member, and an unknown evidence name, fact kind, or codec mismatch is schema-invalid
+    And no input collection is deduplicated, and exact identity uses preserved code units without normalized equivalence:
+      | collection                  | identity whose repetition is rejected even when the remaining value differs |
+      | object members              | member name |
+      | request evidence            | name within the request |
+      | effect evidence             | name within that effect; the same name may be used by another effect |
+      | repository relevant facts   | kind and id; the same id under a different kind is allowed |
+      | matched primitive IDs       | exact primitive ID |
+      | reasons                     | source, id, affectedFactKind, and canonicalFactId; the same source-local reason may apply to different canonical facts |
+      | transaction groups          | group id across the result; ordinals need not be unique because group id is the tie-breaker |
+      | effects                     | effect id across the complete semantic result, not merely one group |
+      | dependency IDs              | exact dependency id within its owning effect |
+    And after closed-schema construction every array also rejects two byte-equal complete entries, and every identity or complete-entry collision is rejected rather than deduplicated
+    And reason catalogs have these exact namespace and ordinal semantics:
+      | reason source | selected immutable namespace and derived ordinal |
+      | PLATFORM      | the platform reason catalog; catalogOrdinal is the reason's zero-based catalog position |
+      | PROFILE       | the canonical public-primitive reason catalog emitted by the common compiler; catalogOrdinal is the reason's zero-based catalog position |
+    And PROFILE means neither profile family, publisher, provenance, YAML insertion order, nor private bundled behavior
+    And source and id form the compound reason namespace, an id and derived catalogOrdinal mismatch is invalid, and semantically equivalent bundled and custom public models produce the same PROFILE reason IDs and ordinals
+    And the v1 platform limit-reason prefix follows GovernanceLimitSet.Bound order, so "GOV-LIMIT-ENCODED-OUTPUT-BYTES" has PLATFORM catalogOrdinal "16"
+    And duplicate validation precedes graph validation, and every dependency names a globally unique different effect in the same group and occurs only once in its owning effect
+    And unknown, self, or cross-group dependencies are rejected before cycle detection
+    And an effect with no dependencies has topological layer 0, every other effect has 1 plus the maximum layer of its dependencies, and effects then sort by layer, kind, canonicalRef, and id
+    And canonical construction returns the first applicable failure in this stable precedence:
+      | precedence | stable code             | first-failure category |
+      | 1          | GOV-EXPLANATION-001     | closed schema, scalar lexical or size, catalog, codec, redaction projection, or required-member invalidity |
+      | 2          | GOV-EXPLANATION-002     | duplicate object name, collection identity, dependency id, or complete entry |
+      | 3          | GOV-EXPLANATION-003     | unknown, self, or cross-group dependency |
+      | 4          | GOV-EXPLANATION-004     | dependency cycle |
+      | 5          | GOV-EXPLANATION-005     | canonical byte or hash construction failure, including inability to construct the bounded replacement |
+    And any such failure returns public "EXPLANATION_UNAVAILABLE" with only that stable code and releases no canonical payload, semanticResultHash, external viewHash, sidecar, partial ALLOW, or executable effect plan
+    And the underlying policy decision remains internal and unreleased, a mutation maps that result to "DENIED_EXPLANATION_UNAVAILABLE" and executes no effect, and a side-effect-free completeness query maps it to "INCOMPLETE"
+    And encoded-output overflow is the sole canonical replacement exception to that fail-closed release rule and suppresses every candidate effect
+    And every otherwise-valid candidate follows this exact complete-payload boundary behavior:
+      | candidate canonical UTF-8 byte count | released behavior |
+      | 16,384                               | release the unchanged candidate and its hashes |
+      | 16,385                               | release the bounded replacement with observedLowerBound 16385 |
+      | any value larger than 16,385         | release the same bounded replacement with observedLowerBound 16385 rather than reveal the exact size |
+    And candidate counting saturates immediately after byte 16,385 and the replacement preserves only these candidate bindings:
+      | preserved binding |
+      | profile.semanticHash |
+      | request.fingerprint |
+      | repository.snapshotToken |
+    And the replacement context substitutes every other candidate context value exactly as follows:
+      | replacement field                       | exact value |
+      | view.id                                 | audit-v1 |
+      | format.explanationSchemaId              | magrathea.repository-governance.explanation/audit-v1 |
+      | format.limitSetId                       | gov-limits-v1 |
+      | format.compilerId                       | bounded-replacement |
+      | format.policySchemaId                   | bounded-replacement |
+      | profile.family                          | bounded-replacement |
+      | profile.version                         | bounded-replacement |
+      | binding.revision                        | 0 |
+      | principal.id                            | bounded-replacement |
+      | principal.authorizationRevision         | 0 |
+      | request.kind                            | CANONICAL_EXPLANATION_ENCODING |
+      | repository.relevantFacts                | empty array |
+    And the reserved "bounded-replacement" values and revision "0" are legal only in that replacement shape
+    And the replacement request evidence contains exactly these four entries in canonical name order:
+      | name               | value |
+      | boundId            | GOV-LIMIT-ENCODED-OUTPUT-BYTES |
+      | configuredLimit    | 16384 |
+      | limitSetId         | gov-limits-v1 |
+      | observedLowerBound | 16385 |
+    And its exact semanticResult is defined by these closed fields and values:
+      | semanticResult field | exact value |
+      | decision             | DENIED_RESOURCE_BOUND |
+      | matchedPrimitiveIds  | empty array |
+      | reasons              | exactly one PLATFORM reason whose id and canonicalFactId are GOV-LIMIT-ENCODED-OUTPUT-BYTES, catalogOrdinal is 16, and affectedFactKind is LIMIT_BOUND |
+      | transactionGroups    | empty array |
+    And no candidate primitive match, reason, group, effect, dependency, evidence entry, or relevant fact survives the replacement
+    And the replacement semanticResultHash is exactly "sha256:f76229484eb623039a10b6b6d2991a8e1d5e0d2d1c3f4d1bb5ba85cccf8502c5"
+    And this fixed-width replacement vector defines the exact RFC 8785 result:
+      | preserved field           | exact value |
+      | profile.semanticHash      | sha256:1111111111111111111111111111111111111111111111111111111111111111 |
+      | request.fingerprint       | sha256:2222222222222222222222222222222222222222222222222222222222222222 |
+      | repository.snapshotToken | sha256:3333333333333333333333333333333333333333333333333333333333333333 |
+      | canonical payload bytes   | 1336 |
+      | external viewHash         | sha256:6a25030ced10e138339b834da5c26a2ceabaf7dbe51daeb005bed19f979a9b8e |
+    And every valid bounded replacement is exactly 1,336 UTF-8 bytes because its only preserved values are fixed-width lowercase SHA-256 strings
+    And a released canonical explanation is one atomic protocol-neutral tuple:
+      | tuple member       | exact released value |
+      | payload media type | application/vnd.magrathea.governance-explanation.v1+json |
+      | payload bytes      | the exact complete RFC 8785 canonical UTF-8 bytes without wrapping or reconstruction |
+      | response metadata  | mandatory externally observable viewHash over those delivered bytes, carried in a transport-native header or metadata field named viewHash |
+    And payload bytes and external viewHash pass one atomic release gate, while the optional sidecar is outside that gate and viewHash is never inserted into the payload
+    And the optional sidecar has media type "application/vnd.magrathea.governance-explanation-sidecar.v1+json" and exactly these root fields:
+      | root field | exact shape |
+      | viewHash   | a SHA-256 string claiming association with one canonical tuple |
+      | messages   | an array of closed message entries |
+      | metadata   | an array of closed metadata entries |
+    And each sidecar message has exactly the string fields reasonSource, reasonId, locale, and text and may reference only a reason present in the associated canonical result
+    And each sidecar metadata entry has exactly the string fields kind, name, and value, with kind selected from this closed catalog:
+      | allowed metadata kind |
+      | WALL_CLOCK |
+      | CORRELATION_ID |
+      | TRACE_ID |
+      | HOST |
+      | PROCESS |
+      | TRANSPORT |
+    And unknown sidecar root or entry fields and non-string leaves are rejected
+    And the sidecar is optional, mutable, replaceable, localizable, lossy, and independently redacted; it may be absent at creation, delivered later, changed, deleted, or omitted when unavailable or when its delivery cap of 16,384 UTF-8 bytes or lower would be exceeded
+    And a sidecar viewHash mismatch makes only the sidecar unusable, without invalidating or changing the canonical tuple
+    And messages come only from released stable reason IDs, metadata comes only from allowlisted operational sources, and neither representation contains exception dumps or arbitrary input echoes
+    And D39 requires neither sidecar persistence nor a particular canonical-artifact storage engine or retention period, although another durable-audit requirement may impose one
+    And complete typed decision facts are acquired before explanation, and a missing, stale, cancelled, or unavailable required fact returns the owning operation's retryable or incomplete result rather than a partial canonical ALLOW
+    And the authorized projection includes a fact only when it is readable to the view principal and is consumed by a matched primitive or platform bound or is required to interpret an emitted effect
+    And request evidence is included only when its registered name is decision-relevant for that request kind and authorized for the view
+    And an unreadable or unrelated fact or evidence entry is omitted without a placeholder, count, hash, sidecar echo, or other arbitrary input echo
+    And a reason that would identify an omitted fact is omitted or replaced by a separately cataloged nonrevealing reason and never points to an absent hidden fact
+    And if the remaining projection cannot truthfully support the emitted decision and effects, construction fails with "GOV-EXPLANATION-001" rather than release a misleading explanation
+    And canonical mapping accepts only these closed typed sources and renderings:
+      | typed source | canonical rendering |
+      | exact text or identifier | the exact preserved string |
+      | exact enum member | its exact closed-catalog ASCII name |
+      | ordinal or revision | its canonical unsigned-decimal string |
+      | SHA-256 value | its exact lowercase sha256 string |
+      | canonical ref | its exact validated full ref or registered empty non-ref value |
+      | registered evidence or fact | the string produced by its declared codec |
+    And there is no canonical input path through a generic JSON tree, reflection, map iteration, locale formatting, implicit null, boolean or number JSON leaf, arbitrary toString conversion, or any other non-string value
+    And the complete construction sequence is redaction, identity checks, graph validation, total ordering, RFC 8785 canonicalization, semanticResultHash construction and attachment, complete-payload hashing and size gating, then atomic release
     And the fixed ordered explanation of REQ-GOV-016 remains valid only for that operation and does not implement or claim this general format
 
   @REQ-GOV-040 @functional-requirement @non-functional-requirement @not-implemented
