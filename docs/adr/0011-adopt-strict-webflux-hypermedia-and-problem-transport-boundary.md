@@ -3,7 +3,7 @@
 ## Status
 Accepted
 
-Architecture state: Planned. This decision records the approved EARLY pre-code API transport baseline. It is not implemented, and no production-behavior or semantic-validation evidence is claimed.
+Architecture evidence state: Partially implementation-informed. This LATE evidence refresh leaves the Accepted decision unchanged. [REQ-AUTH-002 and REQ-AUTH-003](../../src/test/resources/features/stateless-local-and-oidc-security.feature) now provide implemented-and-validated evidence for the LOCAL discovery, credential-exchange, and bearer-admission transport slices. The broader API contract and operational behavior remain partial.
 
 ## Context
 Magrathea Git needs one discoverable HTTP API contract without moving domain rules, authorization policy, or blocking work into inbound adapters. The contract must remain compatible with the reactive orchestration selected by ADR 0001 and the blocking-work isolation required by ADR 0003.
@@ -33,9 +33,9 @@ Restrict Jakarta Validation 3.1 to transport DTO shape: requiredness, lexical sy
 ## Consequences
 The API has one reactive transport model, a discoverable link contract, a consistent safe error contract, and an explicit division between transport validation, domain meaning, state conflicts, and security policy. Clients can evolve by following authorized links without receiving a promise that link presence grants access.
 
-Representation assembly and problem mapping require deliberate consistency. Every mutation still incurs current authorization and precondition checks. Bounded scheduler capacity, rejection behavior, and event-loop availability need executable operational validation before implementation can be described as complete.
+Representation assembly and problem mapping require deliberate consistency. Every mutation still incurs current authorization and precondition checks. REQ-AUTH-003 now validates the LOCAL bearer-admission security filter over live-socket production WebFlux requests and validates bounded token-signature/profile work and SQLite principal resolution. It does not validate scheduler saturation, controlled overload, or event-loop availability; those remain explicit [REQ-REACTIVE-001](../../src/test/resources/features/stateless-local-and-oidc-security.feature) gaps.
 
-This decision does not implement the API. It does not establish route, DTO, assembler, validator, security-filter, or end-to-end behavior evidence.
+The implementation evidence is limited to the named authentication slices. Broader routes, DTO validation, authorized hypermedia affordances, mutation reauthorization, concealment mappings, and `REQ-API-001..003` remain outside this evidence boundary.
 
 ## Alternatives Considered
 - Spring MVC or a mixed MVC/WebFlux runtime: rejected because it weakens the strict reactive boundary and introduces ambiguous threading and session behavior.
@@ -60,7 +60,15 @@ Decision basis checked on 2026-07-16:
 - `/home/paperboy/.llm-wiki/wiki/sources/SRC-2026-07-16-029.md` — IANA Media Types registry observation
 - `/home/paperboy/.llm-wiki/wiki/sources/SRC-2026-07-16-030.md` — expired JSON HAL Internet-Draft status
 
-No implementation or executable validation evidence exists for this planned baseline.
+Implementation evidence refreshed and checked on 2026-07-17:
+
+- The production [security assembly](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationConfiguration.java) remains WebFlux-only and uses `NoOpServerSecurityContextRepository`. A no-credential live-socket `GET /api` remains anonymous REQ-AUTH-002 HAL discovery. Any presented Authorization, `access_token` query, or `access_token` cookie credential enters admission; only an Authorization Bearer token is an accepted carrier.
+- The [REQ-AUTH-003 live-socket harness](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalBearerAdmissionAcceptanceHarness.java) sends successful and rejected HTTP requests to the actual production Spring Boot WebFlux listener. A valid bearer reaches the production `/api` handler; rejected credentials receive one generic no-store `application/problem+json` 401 with `WWW-Authenticate: Bearer`. A later no-credential request remains anonymous and byte-equivalent to the original discovery response, providing request-scoped, non-persistent-context evidence.
+- Blocking token signature/profile validation runs on the finite `local-access-validation-*` scheduler in the production [decoder](../../identity-access-reactive-infrastructure/src/main/java/works/magrathea/git/identity/access/infrastructure/LocalAccessTokenDecoder.java). Durable current-principal lookup runs on the separately bounded `local-login-sqlite-*` scheduler in the production [SQLite repository](../../identity-access-reactive-infrastructure/src/main/java/works/magrathea/git/identity/access/infrastructure/SqliteLocalCredentialExchangeRepository.java). This establishes bounded scheduling configuration and observed functional use, not saturation behavior.
+- `./mvnw -pl acceptance-tests -am -Dtest=ReqAuth001AcceptanceTest,ReqAuth002AcceptanceIT,ReqAuth003AcceptanceIT -Dsurefire.failIfNoSpecifiedTests=false test -Dstyle.color=never` passes REQ-AUTH-001 and REQ-AUTH-002 regressions and all 12/12 REQ-AUTH-003 scenario-outline examples: 168 concrete Gherkin steps and 180 executions including 12 hooks. Captured log SHA-256: `0e6b59223c488eeef1ed7033fa0a53f34b8cadcd97ff5c2370e0d0e69dd4daea`.
+- `./mvnw -pl bootstrap-application dependency:tree -Dscope=test -Dstyle.color=never -Dincludes=org.springframework:spring-webmvc,jakarta.servlet:jakarta.servlet-api,javax.servlet:javax.servlet-api,org.springframework.boot:spring-boot-starter-web,org.springframework.security:spring-security-oauth2-client,org.springframework.boot:spring-boot-starter-oauth2-client,org.springframework.security:spring-security-oauth2-authorization-server,org.springframework.boot:spring-boot-starter-oauth2-authorization-server,org.springframework.security:spring-security-oauth2-resource-server,org.springframework.security:spring-security-oauth2-jose,org.springframework:spring-webflux,org.springframework.boot:spring-boot-starter-webflux` reports WebFlux, OAuth2 Resource Server, and JOSE only from that selected set: no Spring MVC, Jakarta/Javax Servlet API, OAuth client, or OAuth authorization server. Captured log SHA-256: `ef96d470c0d26dfe9c7b7da3654d77d43bd4b0ad31b9ef898962244ff10a51a9`.
+- `./mvnw verify -Dstyle.color=never` passes all 26 reactor projects with 2,250 acceptance-test reports, zero failures, zero errors, and 2,202 skipped. Captured log SHA-256: `95e656583da927297c8fc2e1bba0ff4d97ac89b8be65fbf60064cc4ee4ebf630`.
+- [ARC42 chapter 9](../arc42/09-architecture-decisions.adoc) was reread for lifecycle and evidence consistency. Its owner-maintained index is not changed by this ADR-body refresh. Startup trust validation (`REQ-SEC-001`), reactive saturation (`REQ-REACTIVE-001`), OIDC (`REQ-AUTH-004`), and recovery (`REQ-AUTH-005`) remain explicit gaps.
 
 ## Related ADRs
 - [ADR 0001](0001-platform-and-product-architecture-constraints.md)

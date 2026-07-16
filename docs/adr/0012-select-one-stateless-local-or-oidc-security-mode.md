@@ -3,7 +3,7 @@
 ## Status
 Accepted
 
-Architecture state: Planned. This decision records the approved EARLY pre-code authentication-mode baseline. It is not implemented, and no production-behavior or semantic-validation evidence is claimed.
+Architecture evidence state: Partially implementation-informed. This LATE evidence refresh leaves the Accepted decision unchanged. [REQ-AUTH-002 and REQ-AUTH-003](../../src/test/resources/features/stateless-local-and-oidc-security.feature) now provide implemented-and-validated production evidence for LOCAL credential exchange and stateless bearer admission. OIDC mode, fail-before-bind startup trust validation, and broader authorization remain planned.
 
 ## Context
 Magrathea Git needs a secure default for a single self-hosted installation and an external identity-provider option without combining incompatible trust roots. A session-based browser login, disabled-security mode, or partially configured resource server would make authentication behavior dependent on deployment accidents rather than one explicit security contract.
@@ -60,7 +60,7 @@ Every deployment has one explicit authentication trust root, and every protected
 
 Strict startup checks can make the service unavailable when issuer metadata, keys, TLS material, permissions, or installation state cannot be established. That is intentional fail-closed behavior. OIDC deployments must obtain provider-specific issuer, audience, RFC 9068 token profile, algorithm, lifetime, external-binding, certificate, and public-origin values before an OIDC or non-loopback slice can proceed.
 
-This decision does not implement filters, decoders, token issuance, login, TLS bootstrap, identity binding, or startup validation.
+The LOCAL slice now implements and validates credential exchange, token issuance, the bearer filter/decoder, durable immutable-principal resolution, and a request-scoped non-persistent security context. This evidence does not implement or validate OIDC, direct-TLS bootstrap, complete mode exclusivity and inactive-mode rejection before listener bind, signing-key rotation, recovery, or broader current-state authorization.
 
 ## Alternatives Considered
 - A `NONE` or disabled-security mode: rejected because it creates an unauthenticated production path.
@@ -84,7 +84,16 @@ Decision basis checked on 2026-07-16:
 - `/home/paperboy/.llm-wiki/wiki/sources/SRC-2026-07-16-011.md` — RFC 8725
 - `/home/paperboy/.llm-wiki/wiki/sources/SRC-2026-07-16-015.md` — Spring Security reactive resource-server guidance
 
-No implementation or executable validation evidence exists for this planned baseline.
+Implementation evidence refreshed and checked on 2026-07-17:
+
+- For [REQ-AUTH-003](../../src/test/resources/features/stateless-local-and-oidc-security.feature), every successful or rejected credential-bearing request is a live-socket HTTP `GET /api` against the actual production Spring Boot WebFlux listener. The separate anonymous request with no Authorization header, `access_token` query parameter, or `access_token` cookie remains REQ-AUTH-002 discovery and does not invoke credential admission.
+- The production [bearer converter and security chain](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationConfiguration.java) route any Authorization/query/cookie credential presentation into admission, accept only the Authorization Bearer carrier, and reject query and cookie carriers. `NoOpServerSecurityContextRepository`, disabled HTTP Basic/form login/logout/request cache, and the acceptance check that a subsequent no-credential request remains anonymous provide evidence against a persistent context or alternate path.
+- The production [current-key decoder](../../identity-access-reactive-infrastructure/src/main/java/works/magrathea/git/identity/access/infrastructure/LocalAccessTokenDecoder.java) verifies a real ES256 signature against only the current installation P-256 public key and opaque `kid`. It requires exactly header set `{alg,typ,kid}` with `typ=magrathea-local-access+jwt` and exactly claim set `{iss,sub,aud,iat,nbf,exp,jti}`; exact installation issuer, one installation API audience, and canonical immutable-administrator UUID subject; integer dates with `nbf=iat`; exactly 900 seconds from `iat` to `exp`; 30-second future and expiry skew; and a canonical unpadded base64url `jti` decoding to at least 16 bytes. Missing, additional, malformed, non-current, wrong-signature, wrong-algorithm, and role/permission/scope-grant variants fail before admission.
+- The production [authentication manager](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalBearerAuthenticationManager.java) resolves a validated subject through the application port and durable SQLite current-principal lookup before creating an authority-free request principal. The acceptance harness deletes the active login binding and proves the same otherwise-valid token is then rejected with the generic `application/problem+json` 401 and `WWW-Authenticate: Bearer` response.
+- Signature/profile work runs on the bounded `local-access-validation-*` scheduler; SQLite principal resolution runs on the separate bounded `local-login-sqlite-*` scheduler. This is not REQ-REACTIVE-001 saturation or event-loop-availability evidence.
+- `./mvnw -pl acceptance-tests -am -Dtest=ReqAuth001AcceptanceTest,ReqAuth002AcceptanceIT,ReqAuth003AcceptanceIT -Dsurefire.failIfNoSpecifiedTests=false test -Dstyle.color=never` passes the REQ-AUTH-001/002 regressions and all 12/12 REQ-AUTH-003 examples: 168 concrete Gherkin steps / 180 executions including hooks. `./mvnw verify -Dstyle.color=never` then passes all 26 projects with 2,250 acceptance-test reports and zero failures or errors.
+- The selected strict runtime dependency tree contains Spring WebFlux, OAuth2 Resource Server, and JOSE but no Spring MVC, Jakarta/Javax Servlet API, OAuth client, or OAuth authorization server. [ARC42 chapter 9](../arc42/09-architecture-decisions.adoc) was reread but remains owned by the ARC42 workflow.
+- Explicit gaps remain: fail-before-bind startup and trust validation under `REQ-SEC-001`; reactive saturation under `REQ-REACTIVE-001`; OIDC admission under `REQ-AUTH-004`; and offline recovery under `REQ-AUTH-005`.
 
 ## Related ADRs
 - [ADR 0001](0001-platform-and-product-architecture-constraints.md)

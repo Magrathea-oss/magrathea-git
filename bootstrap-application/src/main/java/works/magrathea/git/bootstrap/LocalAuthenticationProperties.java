@@ -15,7 +15,12 @@ public record LocalAuthenticationProperties(
         UUID installationId,
         Capacity sqlite,
         Capacity credentialVerification,
-        Capacity signing) {
+        Capacity signing,
+        Capacity tokenValidation) {
+
+    Capacity effectiveTokenValidation() {
+        return tokenValidation == null ? signing : tokenValidation;
+    }
 
     public record Capacity(int threadCap, int queueCap) {
         public Capacity {

@@ -24,12 +24,13 @@ import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.identity.access.domain.LocalLoginAttemptKey;
 import works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter;
+import works.magrathea.git.identity.access.repository.application.LocalBearerPrincipalRepository;
 import works.magrathea.git.identity.access.repository.application.LocalCredentialExchangeRepository;
 import works.magrathea.git.identity.access.repository.application.LocalCredentialRecord;
 
 /** Owner-only SQLite credential lookup and durable exact-pair rolling limiter adapter. */
 public final class SqliteLocalCredentialExchangeRepository
-        implements LocalCredentialExchangeRepository, AutoCloseable {
+        implements LocalCredentialExchangeRepository, LocalBearerPrincipalRepository, AutoCloseable {
 
     private static final Duration WINDOW = Duration.ofMinutes(15);
     private static final Set<PosixFilePermission> OWNER_FILE_PERMISSIONS = Set.of(
@@ -56,6 +57,12 @@ public final class SqliteLocalCredentialExchangeRepository
     @Override
     public Mono<Optional<LocalCredentialRecord>> findByExactUsername(String username) {
         return Mono.fromCallable(() -> findCredential(username)).subscribeOn(scheduler);
+    }
+
+    @Override
+    public Mono<Optional<UUID>> findActiveImmutableAdministrator(UUID claimedPrincipalId) {
+        return Mono.fromCallable(() -> findAdministrator(claimedPrincipalId))
+                .subscribeOn(scheduler);
     }
 
     @Override
@@ -103,6 +110,29 @@ public final class SqliteLocalCredentialExchangeRepository
                         UUID.fromString(result.getString("principal_id")),
                         result.getString("username"),
                         result.getString("credential_phc")));
+            }
+        } catch (SQLException | IllegalArgumentException failure) {
+            throw new LocalAdministratorInfrastructureException(failure);
+        }
+    }
+
+    private Optional<UUID> findAdministrator(UUID claimedPrincipalId) {
+        validateDatabaseFile();
+        try (Connection connection = open();
+                PreparedStatement statement = connection.prepareStatement("""
+                        SELECT principal.principal_id
+                        FROM local_principal principal
+                        JOIN local_login login
+                          ON login.principal_id = principal.principal_id
+                        WHERE principal.installation_slot = 1
+                          AND principal.principal_kind = 'LOCAL_ADMIN'
+                          AND principal.principal_id = ?
+                        """)) {
+            statement.setString(1, claimedPrincipalId.toString());
+            try (ResultSet result = statement.executeQuery()) {
+                return result.next()
+                        ? Optional.of(UUID.fromString(result.getString("principal_id")))
+                        : Optional.empty();
             }
         } catch (SQLException | IllegalArgumentException failure) {
             throw new LocalAdministratorInfrastructureException(failure);

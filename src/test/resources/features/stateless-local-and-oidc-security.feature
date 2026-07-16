@@ -54,23 +54,37 @@ Business Need: Protect each installation with one explicit stateless authenticat
     And the exchange creates or accepts no "HttpSession", authentication cookie, refresh token, or server-side bearer-token session
     And the installation exposes no OAuth authorization, token, browser-login, callback, or OpenID Provider endpoint
 
-  @REQ-AUTH-003 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario Outline: Authenticate every protected request through the bearer-only stateless boundary
-    Given "LOCAL" mode has no persistent security context from a prior request
-    When a protected request to "/api" presents <credential>
-    Then the request is <outcome>
-    And an accepted request validates the complete local access-token profile before resolving current authorization
+  @REQ-AUTH-003 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario Outline: Apply local bearer admission at the exact "/api" credential-presentation boundary
+    Given "LOCAL" mode is configured for installation "8eaa35a0-9cf0-45b9-862f-14d3cb90f9a1"
+    And its immutable local administrator principal is "86bbc59a-fdb8-47f7-9254-ece0389a637d"
+    And the local access-token profile requires exactly header member set "{alg,typ,kid}" and no other header member, with a trusted ES256 signature under the current opaque "kid" and exact type "magrathea-local-access+jwt"
+    And it requires exactly claim member set "{iss,sub,aud,iat,nbf,exp,jti}" and no other claim member, with the exact installation issuer, administrator subject, and installation API audience
+    And "jti" is a canonical unpadded base64url value that decodes to at least 16 bytes, while issuance randomness remains REQ-AUTH-002 behavior
+    And "iat" and "nbf" may not be more than the configured 30 seconds in the future, "nbf" equals "iat", "exp" is exactly 15 minutes after "iat", and the token contains no role or permission grant
+    And "LOCAL" mode has no persistent security context from a prior request
+    And an anonymous real production WebFlux HTTP GET request to "/api" with no Authorization header, "access_token" query parameter, or "access_token" cookie remains REQ-AUTH-002 discovery behavior and does not invoke this credential-presentation boundary
+    When a real production WebFlux HTTP GET request to "/api" presents <credential> through <carrier>
+    Then that credential presentation invokes local bearer admission rather than anonymous discovery
+    And the request is <outcome>
+    And only an admitted bearer resolves immutable local principal "86bbc59a-fdb8-47f7-9254-ece0389a637d" before current server authorization
     And a rejected request fails closed with a generic 401 and a standards-compliant "WWW-Authenticate" challenge
     And no "HttpSession", authentication cookie, refresh token, query token, server bearer-token session, or alternate authentication path is created or accepted
 
     Examples:
-      | credential                                                        | outcome                                      |
-      | a current valid access token in the Authorization Bearer header   | admitted for current authorization           |
-      | an expired access token in the Authorization Bearer header        | rejected before principal admission          |
-      | an access token for another installation audience                 | rejected before principal admission          |
-      | a token whose type is not "magrathea-local-access+jwt"            | rejected before principal admission          |
-      | a valid access token only in a query parameter                     | rejected before principal admission          |
-      | a valid access token only in a cookie                              | rejected before principal admission          |
+      | credential                                                                                                                                      | carrier                            | outcome                             |
+      | a current valid access token                                                                                                                    | the Authorization Bearer header    | admitted for current authorization  |
+      | an access token expired beyond the configured 30-second skew                                                                                    | the Authorization Bearer header    | rejected before principal admission |
+      | a token with a different issuer, another or additional installation audience, or a different or malformed administrator subject                | the Authorization Bearer header    | rejected before principal admission |
+      | a token whose type is not "magrathea-local-access+jwt"                                                                                          | the Authorization Bearer header    | rejected before principal admission |
+      | a valid access token                                                                                                                            | the "access_token" query parameter | rejected before principal admission |
+      | a valid access token                                                                                                                            | the "access_token" cookie          | rejected before principal admission |
+      | a token with an untrusted signature, a non-current or unknown "kid", or ES384 as an unconfigured algorithm                                    | the Authorization Bearer header    | rejected before principal admission |
+      | a token missing any member of the exact required claim set                                                                                      | the Authorization Bearer header    | rejected before principal admission |
+      | a token whose "jti" is malformed base64url or canonically decodes to fewer than 16 bytes                                                       | the Authorization Bearer header    | rejected before principal admission |
+      | a token whose "iat" or "nbf" exceeds the 30-second future skew, whose "nbf" differs from "iat", or whose lifetime is not exactly 15 minutes | the Authorization Bearer header    | rejected before principal admission |
+      | a token carrying a role, permission, or scope grant                                                                                             | the Authorization Bearer header    | rejected before principal admission |
+      | a token containing an arbitrary extra header member or claim member                                                                             | the Authorization Bearer header    | rejected before principal admission |
 
   @REQ-AUTH-004 @functional-requirement @non-functional-requirement @not-implemented
   Scenario Outline: Admit an external principal only through a completely validated exact access-token binding

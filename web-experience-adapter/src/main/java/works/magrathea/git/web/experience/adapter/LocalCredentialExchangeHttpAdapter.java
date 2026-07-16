@@ -56,6 +56,15 @@ public final class LocalCredentialExchangeHttpAdapter {
     }
 
     private Mono<ServerResponse> discover(ServerRequest request) {
+        if (request.headers().firstHeader(HttpHeaders.AUTHORIZATION) == null) {
+            return discoveryRepresentation();
+        }
+        return request.principal()
+                .flatMap(ignored -> discoveryRepresentation())
+                .switchIfEmpty(problem(HttpStatus.UNAUTHORIZED, null));
+    }
+
+    private Mono<ServerResponse> discoveryRepresentation() {
         Map<String, Object> relation = new LinkedHashMap<>();
         relation.put("href", exchangeUri.toASCIIString());
         relation.put("templated", false);

@@ -1,5 +1,6 @@
 package works.magrathea.git.bootstrap;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.util.Objects;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -7,21 +8,35 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.security.authentication.ReactiveAuthenticationManager;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
+import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
+import org.springframework.security.oauth2.server.resource.BearerTokenErrors;
+import org.springframework.security.oauth2.server.resource.web.server.authentication.ServerBearerTokenAuthenticationConverter;
+import org.springframework.security.web.server.ServerAuthenticationEntryPoint;
 import org.springframework.security.web.server.SecurityWebFilterChain;
+import org.springframework.security.web.server.authentication.ServerAuthenticationConverter;
+import org.springframework.security.web.server.authentication.ServerAuthenticationEntryPointFailureHandler;
 import org.springframework.security.web.server.context.NoOpServerSecurityContextRepository;
 import org.springframework.web.reactive.function.server.RouterFunction;
 import org.springframework.web.reactive.function.server.ServerResponse;
+import reactor.core.publisher.Mono;
 import works.magrathea.git.identity.access.application.ExchangeLocalCredentialUseCase;
+import works.magrathea.git.identity.access.application.LocalBearerPrincipalResolutionService;
 import works.magrathea.git.identity.access.application.LocalCredentialExchangeService;
+import works.magrathea.git.identity.access.application.ResolveLocalBearerPrincipalUseCase;
 import works.magrathea.git.identity.access.infrastructure.Argon2idLocalCredentialVerifier;
 import works.magrathea.git.identity.access.infrastructure.Es256LocalAccessTokenIssuer;
 import works.magrathea.git.identity.access.infrastructure.InstallationSigningKeyStore;
+import works.magrathea.git.identity.access.infrastructure.LocalAccessTokenDecoder;
 import works.magrathea.git.identity.access.infrastructure.SqliteLocalCredentialExchangeRepository;
 import works.magrathea.git.web.experience.adapter.LocalCredentialExchangeHttpAdapter;
 
-/** Production runtime assembly for the REQ-AUTH-002 LOCAL credential-exchange slice. */
+/** Production runtime assembly for REQ-AUTH-002 exchange and REQ-AUTH-003 admission. */
 @Configuration(proxyBeanMethods = false)
 @EnableConfigurationProperties(LocalAuthenticationProperties.class)
 @ConditionalOnProperty(
@@ -82,6 +97,64 @@ public class LocalAuthenticationConfiguration {
     }
 
     @Bean
+    ResolveLocalBearerPrincipalUseCase resolveLocalBearerPrincipalUseCase(
+            SqliteLocalCredentialExchangeRepository repository) {
+        return new LocalBearerPrincipalResolutionService(repository);
+    }
+
+    @Bean
+    LocalBearerAuthenticationManager localBearerAuthenticationManager(
+            LocalAuthenticationProperties properties,
+            InstallationSigningKeyStore signingKeyStore,
+            Clock localAuthenticationClock,
+            ResolveLocalBearerPrincipalUseCase principalResolver) {
+        LocalAccessTokenDecoder decoder = new LocalAccessTokenDecoder(
+                properties.installationId(),
+                signingKeyStore,
+                localAuthenticationClock,
+                properties.effectiveTokenValidation().threadCap(),
+                properties.effectiveTokenValidation().queueCap());
+        return new LocalBearerAuthenticationManager(decoder, principalResolver);
+    }
+
+    @Bean
+    ServerAuthenticationConverter localBearerTokenConverter() {
+        ServerBearerTokenAuthenticationConverter authorizationHeader =
+                new ServerBearerTokenAuthenticationConverter();
+        authorizationHeader.setAllowFormEncodedBodyParameter(false);
+        authorizationHeader.setAllowUriQueryParameter(false);
+        return exchange -> {
+            boolean queryPresented = exchange.getRequest()
+                    .getQueryParams()
+                    .containsKey("access_token");
+            boolean cookiePresented = exchange.getRequest()
+                    .getCookies()
+                    .containsKey("access_token");
+            if (queryPresented || cookiePresented) {
+                return Mono.error(new OAuth2AuthenticationException(
+                        BearerTokenErrors.invalidRequest("Bearer token carrier is not allowed")));
+            }
+            return authorizationHeader.convert(exchange);
+        };
+    }
+
+    @Bean
+    ServerAuthenticationEntryPoint localBearerAuthenticationEntryPoint() {
+        byte[] body = ("{\"type\":\"urn:magrathea-git:problem:authentication-failed\","
+                        + "\"title\":\"Unauthorized\",\"status\":401}")
+                .getBytes(StandardCharsets.UTF_8);
+        return (exchange, denied) -> {
+            var response = exchange.getResponse();
+            response.setStatusCode(HttpStatus.UNAUTHORIZED);
+            response.getHeaders().setContentType(MediaType.APPLICATION_PROBLEM_JSON);
+            response.getHeaders().setContentLength(body.length);
+            response.getHeaders().setCacheControl("no-store");
+            response.getHeaders().set(HttpHeaders.WWW_AUTHENTICATE, "Bearer");
+            return response.writeWith(Mono.just(response.bufferFactory().wrap(body)));
+        };
+    }
+
+    @Bean
     LocalCredentialExchangeHttpAdapter localCredentialExchangeHttpAdapter(
             ExchangeLocalCredentialUseCase useCase,
             LocalAuthenticationProperties properties) {
@@ -95,7 +168,11 @@ public class LocalAuthenticationConfiguration {
     }
 
     @Bean
-    SecurityWebFilterChain statelessLocalCredentialExchangeSecurity(ServerHttpSecurity http) {
+    SecurityWebFilterChain statelessLocalCredentialExchangeSecurity(
+            ServerHttpSecurity http,
+            ReactiveAuthenticationManager localBearerAuthenticationManager,
+            ServerAuthenticationConverter localBearerTokenConverter,
+            ServerAuthenticationEntryPoint localBearerAuthenticationEntryPoint) {
         return http.authorizeExchange(exchanges -> exchanges
                         .pathMatchers(HttpMethod.GET, LocalCredentialExchangeHttpAdapter.DISCOVERY_PATH)
                         .permitAll()
@@ -103,13 +180,19 @@ public class LocalAuthenticationConfiguration {
                         .permitAll()
                         .anyExchange()
                         .denyAll())
+                .oauth2ResourceServer(resourceServer -> resourceServer
+                        .bearerTokenConverter(localBearerTokenConverter)
+                        .authenticationEntryPoint(localBearerAuthenticationEntryPoint)
+                        .authenticationFailureHandler(
+                                new ServerAuthenticationEntryPointFailureHandler(
+                                        localBearerAuthenticationEntryPoint))
+                        .jwt(jwt -> jwt.authenticationManager(
+                                localBearerAuthenticationManager)))
                 .exceptionHandling(exceptions -> exceptions.authenticationEntryPoint(
                         (exchange, denied) -> {
-                            exchange.getResponse().setStatusCode(
-                                    org.springframework.http.HttpStatus.UNAUTHORIZED);
+                            exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
                             exchange.getResponse().getHeaders().set(
-                                    org.springframework.http.HttpHeaders.WWW_AUTHENTICATE,
-                                    "Bearer");
+                                    HttpHeaders.WWW_AUTHENTICATE, "Bearer");
                             return exchange.getResponse().setComplete();
                         }))
                 .securityContextRepository(NoOpServerSecurityContextRepository.getInstance())
