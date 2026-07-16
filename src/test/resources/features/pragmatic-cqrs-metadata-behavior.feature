@@ -15,13 +15,17 @@ Feature: Separate metadata commands from queries without distributed CQRS
     Then the query result includes repository "engineering/platform/road-runner"
     And the result reports no projection lag between that command commit and the query
 
-  @REQ-CQRS-002 @non-functional-requirement @not-implemented
-  Scenario: Command and query responsibilities remain distinct
-    Given repository metadata commands and queries use the Phase 1 metadata store
-    When the application accepts a state-changing repository request
-    Then a task-named command responsibility owns authorization, invariants, and the transaction
-    And repository queries use a side-effect-free query responsibility
-    And the query responsibility is not an alternate mutation path
+  @REQ-CQRS-002 @non-functional-requirement @implemented-and-validated
+  Scenario: A read-authorized repository query cannot change command-owned metadata
+    Given the group "engineering/platform" exists
+    And principal "alice" may perform the task "Create Repository" in "engineering/platform"
+    And principal "bob" may query repositories in "engineering/platform"
+    When "alice" submits a state-changing request to create repository "engineering/platform/road-runner"
+    Then the state change is committed only by the authorized task-named "Create Repository" command transaction
+    And that transaction creates exactly repository "engineering/platform/road-runner"
+    When "bob" performs the read-authorized repository query for "engineering/platform"
+    Then the query result includes repository "engineering/platform/road-runner"
+    And the complete repository metadata state is identical before and after the query, with nothing created, changed, or deleted
 
   @REQ-CQRS-003 @non-functional-requirement @not-implemented
   Scenario: Phase 1 CQRS does not require distributed projection infrastructure

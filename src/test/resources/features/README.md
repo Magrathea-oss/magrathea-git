@@ -9,8 +9,8 @@ Each scenario has one stable `@REQ-*` identifier, a functional and/or non-functi
 As derived from the current feature tags:
 
 - **74 unique requirements**
-- **25 `@implemented-and-validated`**: `REQ-CQRS-001`, `REQ-GOV-001`, `REQ-GOV-002`, `REQ-GOV-003`, `REQ-GOV-004`, `REQ-GOV-005`, `REQ-GOV-006`, `REQ-GOV-007`, `REQ-GOV-008`, `REQ-GOV-009`, `REQ-GOV-010`, `REQ-GOV-011`, `REQ-GOV-012`, `REQ-GOV-013`, `REQ-GOV-014`, `REQ-GOV-015`, `REQ-GOV-016`, `REQ-GOV-017`, `REQ-GOV-018`, `REQ-GOV-025`, `REQ-GOV-026`, `REQ-GOV-027`, `REQ-GOV-028`, `REQ-GOV-029`, `REQ-NS-001`
-- **49 `@not-implemented`**: every other requirement listed below
+- **26 `@implemented-and-validated`**: `REQ-CQRS-001`, `REQ-CQRS-002`, `REQ-GOV-001`, `REQ-GOV-002`, `REQ-GOV-003`, `REQ-GOV-004`, `REQ-GOV-005`, `REQ-GOV-006`, `REQ-GOV-007`, `REQ-GOV-008`, `REQ-GOV-009`, `REQ-GOV-010`, `REQ-GOV-011`, `REQ-GOV-012`, `REQ-GOV-013`, `REQ-GOV-014`, `REQ-GOV-015`, `REQ-GOV-016`, `REQ-GOV-017`, `REQ-GOV-018`, `REQ-GOV-025`, `REQ-GOV-026`, `REQ-GOV-027`, `REQ-GOV-028`, `REQ-GOV-029`, `REQ-NS-001`
+- **48 `@not-implemented`**: every other requirement listed below
 
 | Feature file | `@implemented-and-validated` IDs | `@not-implemented` IDs |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ As derived from the current feature tags:
 | `github-familiar-original-web-navigation.feature` | — | `REQ-WEB-001`–`REQ-WEB-003` |
 | `governance-git-operational-boundaries.feature` | `REQ-GOV-018` | `REQ-GOV-019`–`REQ-GOV-020` |
 | `nested-groups-and-inherited-permissions.feature` | `REQ-NS-001` | `REQ-NS-002`–`REQ-NS-003` |
-| `pragmatic-cqrs-metadata-behavior.feature` | `REQ-CQRS-001` | `REQ-CQRS-002`–`REQ-CQRS-003` |
+| `pragmatic-cqrs-metadata-behavior.feature` | `REQ-CQRS-001`–`REQ-CQRS-002` | `REQ-CQRS-003` |
 | `pull-request-lifecycle-and-safe-merge.feature` | — | `REQ-PR-001`–`REQ-PR-006` |
 | `push-authorization-and-protected-default-branch.feature` | — | `REQ-PUSH-001`–`REQ-PUSH-005` |
 | `repository-creation-and-browsing.feature` | — | `REQ-REPO-001`–`REQ-REPO-003` |
