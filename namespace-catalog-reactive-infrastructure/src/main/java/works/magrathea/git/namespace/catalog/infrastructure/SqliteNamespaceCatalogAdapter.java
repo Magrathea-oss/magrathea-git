@@ -96,16 +96,23 @@ public final class SqliteNamespaceCatalogAdapter
     @Override
     public Mono<RepositoryRow> createRepository(RepositoryRow repository) {
         return blocking(() -> {
-            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
-                    INSERT INTO catalog_repository(repository_id, group_path, name, canonical_path)
-                    VALUES (?, ?, ?, ?)
-                    """)) {
-                statement.setString(1, repository.repositoryId().toString());
-                statement.setString(2, repository.groupPath().canonicalPath());
-                statement.setString(3, repository.name());
-                statement.setString(4, repository.canonicalPath().canonicalPath());
-                statement.executeUpdate();
-                return repository;
+            try (Connection connection = open()) {
+                connection.setAutoCommit(false);
+                try (PreparedStatement statement = connection.prepareStatement("""
+                        INSERT INTO catalog_repository(repository_id, group_path, name, canonical_path)
+                        VALUES (?, ?, ?, ?)
+                        """)) {
+                    statement.setString(1, repository.repositoryId().toString());
+                    statement.setString(2, repository.groupPath().canonicalPath());
+                    statement.setString(3, repository.name());
+                    statement.setString(4, repository.canonicalPath().canonicalPath());
+                    statement.executeUpdate();
+                    connection.commit();
+                    return repository;
+                } catch (SQLException failure) {
+                    connection.rollback();
+                    throw failure;
+                }
             }
         });
     }

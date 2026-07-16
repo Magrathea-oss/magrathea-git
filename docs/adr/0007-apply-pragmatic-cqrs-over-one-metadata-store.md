@@ -3,7 +3,9 @@
 ## Status
 Accepted
 
-ADR 0009 narrows the physical-store scope for authoritative immutable Repository Governance profile versions and binding revisions. That accepted exception is planned and is not yet implemented or semantically validated.
+Architecture state: Partial. [REQ-CQRS-001](../../src/test/resources/features/pragmatic-cqrs-metadata-behavior.feature) is `implemented-and-validated` for one authorized create-command commit followed by an immediate authorized query through distinct application responsibilities over the same durable file-backed SQLite authority, with `NO_PROJECTION_LAG`. REQ-CQRS-002 and REQ-CQRS-003 remain `@not-implemented`; this evidence does not establish the broader separation and infrastructure-exclusion contracts.
+
+ADR 0009 narrows the physical-store scope for authoritative immutable Repository Governance profile versions and binding revisions. That accepted exception is partially implemented and semantically validated only for the bounded governance slices recorded in ADR 0009; it does not establish a generic physical command/query-store split.
 
 ## Context
 Command use cases such as repository creation, permission changes, pull-request transitions, and merges enforce intent, authorization, invariants, concurrency, and transaction boundaries. Query use cases such as namespace listings, repository summaries, authorization lookups, and pull-request detail need use-case-shaped results and different optimization paths.
@@ -44,6 +46,12 @@ Portability is semantic and test-backed; it does not promise that schemas or que
 - `/home/paperboy/.llm-wiki/wiki/concepts/cqrs-command-query-responsibility-segregation.md`
 - `/home/paperboy/.llm-wiki/wiki/concepts/persistence-port-portability.md`
 - `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-domain-research-and-mvp-model.md`
+
+Implementation evidence refreshed and checked on 2026-07-16:
+
+- [REQ-CQRS-001](../../src/test/resources/features/pragmatic-cqrs-metadata-behavior.feature) is `implemented-and-validated`. Distinct task-named [`CreateRepositoryForAuthorizedPrincipalUseCase`](../../namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/CreateRepositoryForAuthorizedPrincipalUseCase.java) and side-effect-free [`QueryRepositoriesForAuthorizedPrincipalUseCase`](../../namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/QueryRepositoriesForAuthorizedPrincipalUseCase.java) paths use separate command/query ports backed by the same real file-backed [`SqliteNamespaceCatalogAdapter`](../../namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteNamespaceCatalogAdapter.java). The committed repository is immediately visible with `NO_PROJECTION_LAG`.
+- `./mvnw -pl acceptance-tests -am -Dtest=ReqCqrs001AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test -Dstyle.color=never` passes across the 26-project reactor; the focused Cucumber runner passes 1 scenario and 11 steps.
+- The current executable inventory is 25/74 `implemented-and-validated` and 49/74 not implemented, with zero `needs-review`. REQ-CQRS-002 and REQ-CQRS-003 remain outside this validated slice.
 
 ## Related ADRs
 - [ADR 0002](0002-organize-as-co-deployed-bounded-contexts.md)

@@ -3,13 +3,17 @@ Feature: Separate metadata commands from queries without distributed CQRS
   Phase 1 needs explicit command intent and side-effect-free query behavior,
   while both responsibilities use one immediately consistent SQLite metadata store.
 
-  @REQ-CQRS-001 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: A successful command is immediately visible to an authorized query
-    Given principal "alice" may create repositories in "engineering/platform"
-    When the Create Repository command for "engineering/platform/road-runner" succeeds
-    And "alice" immediately queries repositories in "engineering/platform"
-    Then the query includes "road-runner"
-    And no projection lag is reported
+  @REQ-CQRS-001 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: An authorized create command is immediately visible to an authorized query
+    Given the group "engineering/platform" exists
+    And principal "alice" may create repositories in "engineering/platform"
+    And principal "alice" may query repositories in "engineering/platform"
+    And repository command and query responsibilities use the same durable SQLite metadata database as their authority
+    When "alice" submits the Create Repository command for "engineering/platform/road-runner"
+    And the authorized command transaction commits successfully
+    And "alice" immediately performs the authorized repository query for "engineering/platform"
+    Then the query result includes repository "engineering/platform/road-runner"
+    And the result reports no projection lag between that command commit and the query
 
   @REQ-CQRS-002 @non-functional-requirement @not-implemented
   Scenario: Command and query responsibilities remain distinct
