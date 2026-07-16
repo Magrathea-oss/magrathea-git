@@ -1,0 +1,50 @@
+diff --git a/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java b/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java
+--- a/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java
++++ b/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java
+@@ -37,6 +37,10 @@
+         return new LocalLoginRollingLimiter(key, retained.subList(firstRetained, retained.size()));
+     }
+ 
++    public LocalLoginRollingLimiter recordSuccessfulAuthentication() {
++        return forKey(key);
++    }
++
+     public AttemptDecision decisionAt(Instant attemptAt) {
+         Objects.requireNonNull(attemptAt);
+         Instant windowStart = attemptAt.minus(ROLLING_WINDOW);
+diff --git a/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java b/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java
+--- a/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java
++++ b/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java
+@@ -23,4 +23,32 @@
+ 
+         shouldEqual(decision, new LocalLoginRollingLimiter.Limited(600));
+     }
++
++    public void it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter() {
++        LocalLoginAttemptKey key =
++                new LocalLoginAttemptKey(
++                        new DirectRemoteIpAddress("2001:db8::60"), "local.admin");
++        Instant firstFailureAt = Instant.parse("2026-07-16T12:00:00Z");
++        LocalLoginRollingLimiter limiterWithFourFailures = LocalLoginRollingLimiter.forKey(key);
++
++        for (int minute = 0; minute < 4; minute++) {
++            limiterWithFourFailures =
++                    limiterWithFourFailures.recordFailureAt(
++                            firstFailureAt.plus(Duration.ofMinutes(minute)));
++        }
++
++        LocalLoginRollingLimiter clearedLimiter =
++                limiterWithFourFailures.recordSuccessfulAuthentication();
++        Instant immediateAttemptAt = firstFailureAt.plus(Duration.ofMinutes(4));
++
++        shouldNotEqual(clearedLimiter, limiterWithFourFailures);
++        shouldEqual(
++                clearedLimiter.decisionAt(immediateAttemptAt),
++                new LocalLoginRollingLimiter.Allowed());
++        shouldEqual(
++                limiterWithFourFailures
++                        .recordFailureAt(immediateAttemptAt)
++                        .decisionAt(immediateAttemptAt),
++                new LocalLoginRollingLimiter.Limited(660));
++    }
+ }

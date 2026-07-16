@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "validationId": "0030-local-login-rolling-limiter-sixth-attempt",
+  "episodeId": "0030-local-login-rolling-limiter-sixth-attempt",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0030-local-login-rolling-limiter-sixth-attempt.messages.json",
+    "sha256": "d4c9d4e98a3abc609d1a8e95cf581381a22b2e41ad90d0b97b573c607455b672",
+    "mediaType": "application/json",
+    "byteSize": 63768,
+    "messageCount": 54,
+    "roleCounts": {
+      "system": 1,
+      "user": 1,
+      "assistant": 26,
+      "tool": 26
+    },
+    "toolCallResultPairCount": 26,
+    "multiCallAssistantGroupSizes": []
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0030-local-login-rolling-limiter-sixth-attempt.json",
+    "rawEpisodeSha256": "aea72388c82bb5e142ce223f7a54a1455b1e516d4b95736ec61fac23cdfabd09",
+    "eventsPath": "docs/dataset/artifacts/0030-local-login-rolling-limiter-sixth-attempt/events.jsonl",
+    "eventsSha256": "58c75ec4b13d5a27808a4f071db6c8daa6f1b63bf65ad3eb9fac6b5317d81013",
+    "eventCount": 275,
+    "metadataPath": "docs/dataset/artifacts/0030-local-login-rolling-limiter-sixth-attempt/metadata.json",
+    "metadataSha256": "14a551a8c804fb739b51675d35be1e835c526717732d47ec47f65f5742a3a948",
+    "sealPath": "docs/dataset/artifacts/0030-local-login-rolling-limiter-sixth-attempt/seal.json",
+    "sealSha256": "f58679c34421e8fd412b2583be1a23293c199c80cd948e25a0c6b471941f7d8e",
+    "sealedWorktreePatchPath": "docs/dataset/artifacts/0030-local-login-rolling-limiter-sixth-attempt/sealed-worktree.patch",
+    "sealedWorktreePatchSha256": "86de0344b1f6c523331b59fc6f1685ec9c6fd19ff4a7d48fa4afae4387432dfa",
+    "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_TRACKED_STORY_AND_DATASET_DIFFS_ONLY",
+    "boundedPatchPath": "docs/dataset/artifacts/0030-local-login-rolling-limiter-sixth-attempt/bounded-behavior.patch",
+    "boundedPatchSha256": "0c42f4e34d597388e7010ddf55099ff5845ce6c5774ff8fc39b9d6fd607bd6ff",
+    "traceValidationPath": "docs/dataset/artifacts/0030-local-login-rolling-limiter-sixth-attempt/trace-validation.json",
+    "traceValidationSha256": "6946aa0a952785a284901e866324757f87766a600b4f61469867ffd0f25cfe87",
+    "finalEventHash": "91b132cad0c386a32823322588be168d5a0958f1266156fb37faf734f05ccf5f"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "describeToolCallId": "call_0CHhm7AZNJ5DWPxwQMUsx86I|fc_0e8bef853247754d016a591cba6ed481919457804b5c46b7dd",
+    "generationToolCallId": "call_JDZZPxUbu3WNZb8QSqUTPBbt|fc_0e8bef853247754d016a591d01c1848191b825bae1ba071fd2",
+    "generationCommand": "cd identity-access-domain && ../bin/javaspec run --generate --compile --profile java21 --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window --formatter pretty --report target/javaspec-generated-red.json --generation-report target/javaspec-generated-red-generation.json",
+    "generatedOutputLine": "Generated class skeleton: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java",
+    "productionPath": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java",
+    "manualProductionShellBeforeGeneration": false
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 30,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16",
+      "0020-canonical-explanation-json-utf8",
+      "0021-canonical-explanation-utf16-order",
+      "0022-canonical-explanation-value-text",
+      "0023-canonical-explanation-value-object",
+      "0024-canonical-explanation-value-array",
+      "0025-canonical-explanation-evidence-array",
+      "0026-canonical-explanation-identifier",
+      "0027-canonical-explanation-hash-text-admission",
+      "0028-direct-remote-ip-address-canonical-ipv6-identity",
+      "0029-local-login-attempt-key-pair-identity",
+      "0030-local-login-rolling-limiter-sixth-attempt"
+    ],
+    "reason": "LocalLoginRollingLimiter consumes LocalLoginAttemptKey and DirectRemoteIpAddress in the same REQ-AUTH-002 and repository commit-ancestry lineage; repository-level grouping prevents train/evaluation leakage."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Installed workflow-owned V2 schema validates the raw episode directly."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 275 zero-rooted links, events/metadata/patch hashes, seal bindings, terminal event hash, and supplied seal SHA-256 agree."
+    },
+    {
+      "name": "strictNewSubjectBoundary",
+      "status": "PASS",
+      "evidence": "Both paths absent; describe created spec/support only; production remained absent through the spec edit and no-write RED; exact generation call first created production with required output."
+    },
+    {
+      "name": "sourceChronology",
+      "status": "PASS",
+      "evidence": "Exact source assistant sequences [18, 24, 90, 96, 102, 108, 114, 126, 132, 144, 150, 156, 162, 168, 174, 180, 186, 192, 198, 204, 210, 216, 222, 228, 240, 246] are retained; every call precedes its matching result."
+    },
+    {
+      "name": "sourceAssistantTextFidelity",
+      "status": "PASS",
+      "evidence": "Every retained assistant content equals source text exactly; no post-hoc assistant narrative was introduced."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "Exactly 26 unique structured calls have matching complete real results; names, IDs, arguments, order, and is_error values agree."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Java 21 baseline 2/2; no-write missing-production RED; exact generation and missing-member compilation RED; focused 1/1; domain 3/3; module and affected-reactor verify exit 0; zero pending."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two authorized untracked files; final postimages and hashes agree with sealed reads; bounded patch is reversible."
+    },
+    {
+      "name": "oneBehaviorScope",
+      "status": "PASS",
+      "evidence": "One JavaSpec example covers only five failures and the sixth-attempt Limited(600) decision for one pair key."
+    },
+    {
+      "name": "preexistingWorkPreservation",
+      "status": "PASS",
+      "evidence": "Prior Story, acceptance, dataset, address, and attempt-key state remain outside changedFiles and bounded patch."
+    },
+    {
+      "name": "installedPrivacyValidator",
+      "status": "PASS",
+      "evidence": "Workflow-owned validate-sft-candidate.py passed all 54 messages; no blocking harness-trailer or private-path finding."
+    },
+    {
+      "name": "duplicateAbsence",
+      "status": "PASS",
+      "evidence": "No prior trace, postimage pair, slice ID, episode, candidate, or manifest entry duplicates this trajectory."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Repository/commit-ancestry family groups episodes 0001 through 0030 as indivisible for train/evaluation partitioning."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "requiresFreshIndependentReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "preferenceArtifactEmitted": false,
+  "evaluationArtifactEmitted": false,
+  "note": "Mechanical gates pass; independent dataset-curator review is still required and no self-promotion was performed."
+}

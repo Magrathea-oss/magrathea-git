@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "e934bf70-58b9-4bbb-8ab3-1dc501e751b2",
+  "startedAt": "2026-07-16T16:37:28.295Z",
+  "sealedAt": "2026-07-16T16:44:35.738Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 293,
+  "finalEventHash": "72124a466d47a53228bb14e161e9d5e59be73e8619fef4aac6e4e07152cd7c43",
+  "eventsSha256": "ef3cd48c148c7f35afd2745a13bbbaa794840f3daff9a0fff16950af9c0f166f",
+  "metadataSha256": "773aac45f632d6d7e7890e5fe8afdfd7011ce54c688c72410bf25ca19ff22004",
+  "patchSha256": "fb1d31ed4557a81dc5bb9e9773a4ffa3ce50bb5bea4d8772e4aa2f4a0bc6b80f",
+  "changedFiles": [
+    {
+      "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java",
+      "status": "untracked"
+    },
+    {
+      "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java",
+      "status": "untracked"
+    }
+  ],
+  "initialGit": {
+    "head": "ec82b033c9a9d691b2b6b27c65566f07f241d12c",
+    "tree": "9f4978d3d085b295b2698fb776fbc25f8f79626d",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 645f93ecaed9b45bb1ddaf1e30a4e0a61dd967b6 645f93ecaed9b45bb1ddaf1e30a4e0a61dd967b6 src/test/resources/features/stateless-local-and-oidc-security.feature\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeAcceptanceHarness.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeSteps.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth002AcceptanceIT.java"
+  },
+  "finalGit": {
+    "head": "ec82b033c9a9d691b2b6b27c65566f07f241d12c",
+    "tree": "9f4978d3d085b295b2698fb776fbc25f8f79626d",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 645f93ecaed9b45bb1ddaf1e30a4e0a61dd967b6 645f93ecaed9b45bb1ddaf1e30a4e0a61dd967b6 src/test/resources/features/stateless-local-and-oidc-security.feature\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeAcceptanceHarness.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeSteps.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth002AcceptanceIT.java\n? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\n? identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java"
+  }
+}

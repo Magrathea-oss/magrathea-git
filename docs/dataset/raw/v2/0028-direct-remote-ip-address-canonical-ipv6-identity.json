@@ -1,0 +1,669 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0028-direct-remote-ip-address-canonical-ipv6-identity",
+  "parentEpisodeId": null,
+  "continuationId": "direct-remote-ip-address-canonical-ipv6-identity",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+    "initialCommit": "ec82b033c9a9d691b2b6b27c65566f07f241d12c",
+    "initialTree": "9f4978d3d085b295b2698fb776fbc25f8f79626d",
+    "finalCommit": "ec82b033c9a9d691b2b6b27c65566f07f241d12c",
+    "finalTree": "7a82d72de768fbb81a321ff0e59a8da0718dadf5",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-3790931",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-3790931; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 authoritative",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Initial and final worktree preserve unrelated Story RED; exactly two authorized untracked domain Java files were added. HEAD remained unchanged. Product-only temporary-index tree 7a82d72de768fbb81a321ff0e59a8da0718dadf5.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement exactly ONE pure-domain Spec-BDD slice supporting REQ-AUTH-002 in `identity-access-domain`: a canonical direct remote IP identity value object that treats textual IPv6 forms `2001:db8::44` and `2001:0db8:0:0:0:0:0:44` as the same value/key, without consulting Forwarded headers. Scope only parsing/canonical identity/equality for one valid direct IP behavior; do not implement limiter, username pair, token profile, application/infra/adapters, Cucumber, feature, docs, or POM. Follow the generated-skeleton javaspec RED→GREEN rule exactly: production subject/spec initially absent, start with `javaspec describe`, run `javaspec --generate`, capture fingerprint and meaningful RED, smallest GREEN, verify and stop. Prefer an immutable Java 21 type; reject no additional behaviors in this slice. Return full sealed-trajectory-ready provenance and leave work uncommitted.",
+    "requirements": [
+      "REQ-AUTH-002",
+      "ADR-0013"
+    ],
+    "requirementIds": [
+      "REQ-AUTH-002"
+    ],
+    "scenarioIds": [
+      "REQ-AUTH-002-SPEC-001",
+      "Discover and exchange a local credential under the durable stateless login policy"
+    ],
+    "allowedFiles": [
+      "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java",
+      "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java",
+      "identity-access-domain/target/** (ignored verification evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "One sealed pure-domain new-subject JavaSpec RAW_EVENT_STREAM with exact RC4 provenance, strict describe/generate boundaries, meaningful missing-production and generated-member RED, one production edit, focused/domain/Maven GREEN, exact postimages and bounded patch, disclosed unrelated Story state, schema-valid structure, privacy-safe candidate, and repository-level partition grouping.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 293 zero-rooted canonical links, source hashes, metadata/seal bindings, and terminal hash independently recomputed."
+      },
+      {
+        "name": "agentPromptWorkflow",
+        "status": "PASS",
+        "evidence": "spec-driven, bdd-java-spec-driven-v9, bdd-java, RAW_EVENT_STREAM, and runtime tool-registry fingerprint e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d agree."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Sequences 30-37 bind the exact selected JAR path, launcher 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b before baseline."
+      },
+      {
+        "name": "initialDirtyBoundary",
+        "status": "PASS",
+        "evidence": "Initial commit ec82b033/tree 9f4978d3 had only disclosed pre-existing Story RED changes; both authorized domain paths were absent."
+      },
+      {
+        "name": "describeBoundary",
+        "status": "PASS",
+        "evidence": "Describe call at sequence 84 created the initial JavaSpec and support only; result sequence 87 explicitly reported no production class. Production remained absent through the first specification edit and semantic RED."
+      },
+      {
+        "name": "generationBoundary",
+        "status": "PASS",
+        "evidence": "Production remained absent at sequences 99, 141, 159, and 168. Generation call call_dqkZxTbo97Rf0N1lzc90D8E1|fc_0ab309f9b71c185e016a59098051a4819195d219a3e92ee77b first created it and result sequence 174 contains the exact Generated record skeleton output line."
+      },
+      {
+        "name": "redGreenChronology",
+        "status": "PASS",
+        "evidence": "Zero-spec JavaSpec and Maven baselines passed; one specification edit; corrected Java 21 missing-production RED; zero-write dry-run; generated missing-member RED; one production edit; focused/domain 1/1 and module/reactor exit 0."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly two authorized untracked Java files changed. Final reads equal sealed postimages d16a4a10... and f26318b9...; exact bounded no-index patch and product-only synthetic tree agree."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "Exactly one public JavaSpec example covers canonical identity/equality for the two approved valid direct IPv6 texts; invalid inputs, IPv4, headers, limiter, application, infrastructure, and Story behavior remain excluded."
+      },
+      {
+        "name": "preexistingStoryPreservation",
+        "status": "PASS",
+        "evidence": "The initial and final status preserve the same feature modification and three acceptance files. They are excluded from seal.changedFiles and the bounded patch."
+      },
+      {
+        "name": "sealedPatchDisclosure",
+        "status": "WARN",
+        "evidence": "The authentic 5,432-byte sealed worktree patch contains only the pre-existing tracked Story feature diff because Git worktree patch capture excludes untracked files. It is retained separately; the sealed final no-index output and current postimages produce the exact bounded two-file behavior patch."
+      },
+      {
+        "name": "correctedIncidents",
+        "status": "WARN",
+        "evidence": "A wrong-root fingerprint exited 127, two broad discovery calls were harness-blocked without writes, and the first selected RED used default Java 8. Exact fingerprint and Java 21 commands corrected these before production creation."
+      },
+      {
+        "name": "duplicateAbsence",
+        "status": "PASS",
+        "evidence": "Trace ID, event hash, postimage pair, slice ID, episode ID, and candidate were absent from the prior 69-line manifest/dataset."
+      },
+      {
+        "name": "candidateChronologyAndPairing",
+        "status": "PASS",
+        "evidence": "All retained structured calls precede their sealed-order results; multi-call groups remain grouped; real IDs, names, bounded arguments, result content, and is_error values are preserved after derived-only path neutralization."
+      },
+      {
+        "name": "candidatePrivacy",
+        "status": "PASS",
+        "evidence": "Private Maven roots are neutralized and harness trailers, raw trajectory paths, wiki content, and private final handoff paths are excluded."
+      },
+      {
+        "name": "workflowOwnedSchema",
+        "status": "PASS",
+        "evidence": "Raw episode is prepared for direct validation against the installed workflow-owned V2 schema."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 15,
+      "timestamp": "2026-07-16T16:37:42.634Z",
+      "eventType": "initial_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "capture trace availability, git status, HEAD, and tree"
+      },
+      "result": "HEAD ec82b033..., tree 9f4978d3..., disclosed pre-existing Story RED only; behavior paths absent.",
+      "exitCode": 0,
+      "summary": "Initial commit/tree and dirty unrelated scope captured."
+    },
+    {
+      "sequence": 37,
+      "timestamp": "2026-07-16T16:38:01.859Z",
+      "eventType": "launcher_fingerprint",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec --launcher-fingerprint",
+        "timeout": 30
+      },
+      "result": "Exact selected JAR path, launcher 1.0.0-RC4-dev-3790931, and SHA-256 c365d433... captured.",
+      "exitCode": 0,
+      "summary": "Exact pre-baseline JavaSpec executable bound."
+    },
+    {
+      "sequence": 75,
+      "timestamp": "2026-07-16T16:38:31.763Z",
+      "eventType": "baseline_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --formatter pretty --report target/javaspec-baseline.json",
+        "timeout": 120
+      },
+      "result": "No specifications found; exit 0.",
+      "exitCode": 0,
+      "summary": "Authoritative zero-spec baseline passed."
+    },
+    {
+      "sequence": 81,
+      "timestamp": "2026-07-16T16:38:36.454Z",
+      "eventType": "baseline_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -q -pl identity-access-domain verify -Dstyle.color=never",
+        "timeout": 180
+      },
+      "result": "Identity-access-domain Maven baseline exited 0.",
+      "exitCode": 0,
+      "summary": "Unchanged module baseline passed."
+    },
+    {
+      "sequence": 87,
+      "timestamp": "2026-07-16T16:38:43.548Z",
+      "eventType": "describe",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec describe works.magrathea.git.identity.access.domain.DirectRemoteIpAddress",
+        "timeout": 60
+      },
+      "result": "Generated specification and support; explicitly no production class generated.",
+      "exitCode": 0,
+      "summary": "Describe created the initial JavaSpec only."
+    },
+    {
+      "sequence": 99,
+      "timestamp": "2026-07-16T16:38:53.199Z",
+      "eventType": "post_describe_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java\nif test -e identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java; then echo PRODUCTION_PRESENT; else echo PRODUCTION_ABSENT; fi\ngit diff --check\ngit diff --stat\ngit diff -- identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java",
+        "timeout": 30
+      },
+      "result": "Generated spec hash f4d50b7f...; production absent.",
+      "exitCode": 0,
+      "summary": "Production remained absent after describe."
+    },
+    {
+      "sequence": 123,
+      "timestamp": "2026-07-16T16:39:52.871Z",
+      "eventType": "specification_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java",
+        "edits": [
+          {
+            "oldText": "public class DirectRemoteIpAddressSpec extends DirectRemoteIpAddressSpecSupport {\n    public void it_is_initializable() {\n        shouldHaveType(DirectRemoteIpAddress.class);\n    }\n}\n",
+            "newText": "public class DirectRemoteIpAddressSpec extends DirectRemoteIpAddressSpecSupport {\n    public void it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts() {\n        DirectRemoteIpAddress compressed = new DirectRemoteIpAddress(\"2001:db8::44\");\n        DirectRemoteIpAddress expanded =\n                new DirectRemoteIpAddress(\"2001:0db8:0:0:0:0:0:44\");\n\n        shouldBeARecord();\n        shouldEqual(compressed.canonicalKey(), \"2001:db8::44\");\n        shouldEqual(expanded.canonicalKey(), compressed.canonicalKey());\n        shouldEqual(expanded, compressed);\n    }\n}\n"
+          }
+        ]
+      },
+      "result": "One bounded replacement authored exactly one public JavaSpec example.",
+      "exitCode": 0,
+      "summary": "One canonical-equivalent IPv6 identity behavior specified first."
+    },
+    {
+      "sequence": 135,
+      "timestamp": "2026-07-16T16:40:04.050Z",
+      "eventType": "profile_correction",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --formatter pretty --class works.magrathea.git.identity.access.domain.DirectRemoteIpAddress --example it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts --report target/direct-remote-ip-red.json --generation-report target/direct-remote-ip-red-generation.json",
+        "timeout": 120
+      },
+      "result": "Default Java 8 profile rejected record requirement; no production write.",
+      "exitCode": 64,
+      "summary": "Non-semantic profile stop retained before corrected Java 21 RED."
+    },
+    {
+      "sequence": 141,
+      "timestamp": "2026-07-16T16:40:10.391Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.DirectRemoteIpAddress --example it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts --report target/direct-remote-ip-red.json --generation-report target/direct-remote-ip-red-generation.json",
+        "timeout": 120
+      },
+      "result": "Missing production record; exactly one skeleton proposed; no files written; exit 1.",
+      "exitCode": 1,
+      "summary": "Meaningful pre-generation missing-production RED established."
+    },
+    {
+      "sequence": 159,
+      "timestamp": "2026-07-16T16:40:23.524Z",
+      "eventType": "generation_dry_run",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --dry-run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.DirectRemoteIpAddress --example it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts --generation-report target/direct-remote-ip-dry-run-generation.json",
+        "timeout": 120
+      },
+      "result": "Exactly one intended production skeleton write proposed; zero writes; exit 1.",
+      "exitCode": 1,
+      "summary": "No-write generation preview remained bounded."
+    },
+    {
+      "sequence": 168,
+      "timestamp": "2026-07-16T16:40:29.552Z",
+      "eventType": "pre_generation_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "if test -e identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java; then echo PRODUCTION_PRESENT; else echo PRODUCTION_ABSENT; fi\nsha256sum identity-access-domain/target/direct-remote-ip-dry-run-generation.json",
+        "timeout": 30
+      },
+      "result": "Production absent; dry-run report hash 695b44fb....",
+      "exitCode": 0,
+      "summary": "Production absence reconfirmed immediately before generation."
+    },
+    {
+      "sequence": 174,
+      "timestamp": "2026-07-16T16:40:37.009Z",
+      "eventType": "generation_and_red",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "toolCallId": "call_dqkZxTbo97Rf0N1lzc90D8E1|fc_0ab309f9b71c185e016a59098051a4819195d219a3e92ee77b",
+        "command": "cd identity-access-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.DirectRemoteIpAddress --example it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts --report target/direct-remote-ip-generated-red.json --generation-report target/direct-remote-ip-generation.json",
+        "timeout": 120
+      },
+      "result": "Generated record skeleton at the exact expected path; compilation failed for absent String constructor/canonicalKey accessor.",
+      "exitCode": 1,
+      "summary": "JavaSpec first created production and established generated missing-member RED."
+    },
+    {
+      "sequence": 189,
+      "timestamp": "2026-07-16T16:40:46.516Z",
+      "eventType": "generated_preimage_hash",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java\ngit diff --check\ngit diff --stat\ngit status --short -- identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java",
+        "timeout": 30
+      },
+      "result": "Generated production skeleton 3554bdd5... and authored spec f26318b9... captured; exactly two behavior paths untracked.",
+      "exitCode": 0,
+      "summary": "Generated production preimage bound before implementation."
+    },
+    {
+      "sequence": 195,
+      "timestamp": "2026-07-16T16:40:54.295Z",
+      "eventType": "jdk_behavior_probe",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "jshell <<'EOF'\nimport java.net.*;\nSystem.out.println(InetAddress.getByName(\"2001:db8::44\").getHostAddress());\nSystem.out.println(InetAddress.getByName(\"2001:0db8:0:0:0:0:0:44\").getHostAddress());\nEOF",
+        "timeout": 30
+      },
+      "result": "Both approved literals parsed to equal expanded JDK host text, motivating byte-based canonical compression.",
+      "exitCode": 0,
+      "summary": "Observable JDK behavior informed the minimal canonical renderer."
+    },
+    {
+      "sequence": 201,
+      "timestamp": "2026-07-16T16:41:29.398Z",
+      "eventType": "production_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java",
+        "edits": [
+          {
+            "oldText": "public record DirectRemoteIpAddress() { }\n",
+            "newText": "import java.net.Inet6Address;\nimport java.net.InetAddress;\nimport java.net.UnknownHostException;\n\npublic record DirectRemoteIpAddress(String canonicalKey) {\n\n    public DirectRemoteIpAddress {\n        canonicalKey = canonicalizeIpv6Literal(canonicalKey);\n    }\n\n    private static String canonicalizeIpv6Literal(String text) {\n        if (text == null || text.indexOf(':') < 0) {\n            throw new IllegalArgumentException(\"A direct remote IPv6 address is required.\");\n        }\n\n        try {\n            InetAddress parsed = InetAddress.getByName(text);\n            if (!(parsed instanceof Inet6Address)) {\n                throw new IllegalArgumentException(\"A direct remote IPv6 address is required.\");\n            }\n            return compress(parsed.getAddress());\n        } catch (UnknownHostException invalidAddress) {\n            throw new IllegalArgumentException(\n                    \"A direct remote IPv6 address is required.\", invalidAddress);\n        }\n    }\n\n    private static String compress(byte[] address) {\n        int[] groups = new int[8];\n        for (int index = 0; index < groups.length; index++) {\n            groups[index] =\n                    Byte.toUnsignedInt(address[index * 2]) << 8\n                            | Byte.toUnsignedInt(address[index * 2 + 1]);\n        }\n\n        int longestStart = -1;\n        int longestLength = 1;\n        for (int start = 0; start < groups.length; ) {\n            if (groups[start] != 0) {\n                start++;\n                continue;\n            }\n            int end = start;\n            while (end < groups.length && groups[end] == 0) {\n                end++;\n            }\n            if (end - start > longestLength) {\n                longestStart = start;\n                longestLength = end - start;\n            }\n            start = end;\n        }\n\n        StringBuilder canonical = new StringBuilder();\n        for (int index = 0; index < groups.length; index++) {\n            if (index == longestStart) {\n                canonical.append(\"::\");\n                index += longestLength - 1;\n            } else {\n                if (index > 0 && index != longestStart + longestLength) {\n                    canonical.append(':');\n                }\n                canonical.append(Integer.toHexString(groups[index]));\n            }\n        }\n        return canonical.toString();\n    }\n}\n"
+          }
+        ]
+      },
+      "result": "One bounded replacement changed only the generated empty record skeleton.",
+      "exitCode": 0,
+      "summary": "Smallest coherent immutable GREEN implementation applied."
+    },
+    {
+      "sequence": 213,
+      "timestamp": "2026-07-16T16:41:44.817Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.DirectRemoteIpAddress --example it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts --report target/direct-remote-ip-green.json --generation-report target/direct-remote-ip-green-generation.json",
+        "timeout": 120
+      },
+      "result": "Focused example passed 1/1 with zero pending.",
+      "exitCode": 0,
+      "summary": "Focused behavior GREEN."
+    },
+    {
+      "sequence": 222,
+      "timestamp": "2026-07-16T16:41:48.710Z",
+      "eventType": "generation_completion",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/target/direct-remote-ip-green-generation.json"
+      },
+      "result": "NO_CHANGES, appliedWrites 0, pendingGenerationWork 0, pendingStubs empty.",
+      "exitCode": 0,
+      "summary": "Final generation completeness confirmed."
+    },
+    {
+      "sequence": 228,
+      "timestamp": "2026-07-16T16:41:56.856Z",
+      "eventType": "final_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/identity-access-domain-javaspec-green.json --generation-report target/identity-access-domain-javaspec-green-generation.json",
+        "timeout": 120
+      },
+      "result": "Complete identity-access-domain JavaSpec passed 1/1 with zero pending.",
+      "exitCode": 0,
+      "summary": "Complete domain behavior GREEN."
+    },
+    {
+      "sequence": 234,
+      "timestamp": "2026-07-16T16:42:01.865Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -q -pl identity-access-domain verify -Dstyle.color=never",
+        "timeout": 180
+      },
+      "result": "Affected module Maven verify exited 0.",
+      "exitCode": 0,
+      "summary": "Affected module verification passed."
+    },
+    {
+      "sequence": 258,
+      "timestamp": "2026-07-16T16:42:24.979Z",
+      "eventType": "final_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -q -pl identity-access-domain -am verify -Dstyle.color=never",
+        "timeout": 240
+      },
+      "result": "Affected reactor Maven verify exited 0.",
+      "exitCode": 0,
+      "summary": "Affected reactor verification passed."
+    },
+    {
+      "sequence": 264,
+      "timestamp": "2026-07-16T16:42:39.986Z",
+      "eventType": "final_scope_hashes_and_patch",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --check\ngit diff --stat\ngit diff -- identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java\nprintf '\\nUNTRACKED_PRODUCTION_PATCH\\n'\ngit diff --no-index -- /dev/null identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java || test $? -eq 1\nprintf '\\nUNTRACKED_SPEC_PATCH\\n'\ngit diff --no-index -- /dev/null identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java || test $? -eq 1\nprintf '\\nFINAL_STATUS\\n'\ngit status --short\nprintf '\\nHEAD_AND_TREE\\n'\ngit rev-parse HEAD\ngit rev-parse HEAD^{tree}\nprintf '\\nPOST_EDIT_HASHES\\n'\nsha256sum identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java\nprintf '\\nREPORT_HASHES\\n'\nsha256sum identity-access-domain/target/direct-remote-ip-red-generation.json identity-access-domain/target/direct-remote-ip-dry-run-generation.json identity-access-domain/target/direct-remote-ip-generation.json identity-access-domain/target/direct-remote-ip-green.json identity-access-domain/target/direct-remote-ip-green-generation.json identity-access-domain/target/identity-access-domain-javaspec-green.json identity-access-domain/target/identity-access-domain-javaspec-green-generation.json",
+        "timeout": 60
+      },
+      "result": "Exact two-file no-index patches, final hashes d16a4a10.../f26318b9..., unchanged HEAD/tree, report hashes, and unrelated Story status captured.",
+      "exitCode": 0,
+      "summary": "Final bounded scope, postimages, patch, and provenance bound."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/bounded-behavior.patch",
+      "sha256": "4f23833ae928eda5344983fb24ac6cc6c2cc4cce5bfe06af052eaf27252aadf0",
+      "byteSize": 4079,
+      "description": "Exact reversible two-new-file behavior delta reconstructed from sealed final no-index output and cross-checked against current postimages."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec --launcher-fingerprint",
+        "exitCode": 0,
+        "summary": "Exact selected JAR path, version, and SHA-256 captured before baseline."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --formatter pretty --report target/javaspec-baseline.json",
+        "exitCode": 0,
+        "summary": "Zero-spec JavaSpec baseline passed."
+      },
+      {
+        "command": "./mvnw -q -pl identity-access-domain verify -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "Unchanged Maven module baseline passed."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.DirectRemoteIpAddress --example it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts --report target/direct-remote-ip-red.json --generation-report target/direct-remote-ip-red-generation.json",
+        "exitCode": 1,
+        "summary": "Meaningful Java 21 missing-production RED with zero writes."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.DirectRemoteIpAddress --example it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts --report target/direct-remote-ip-generated-red.json --generation-report target/direct-remote-ip-generation.json",
+        "exitCode": 1,
+        "summary": "Exact skeleton generated, followed by missing-constructor/accessor compilation RED."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.DirectRemoteIpAddress --example it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts --report target/direct-remote-ip-green.json --generation-report target/direct-remote-ip-green-generation.json",
+        "exitCode": 0,
+        "summary": "Focused behavior 1/1 GREEN, zero pending."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/identity-access-domain-javaspec-green.json --generation-report target/identity-access-domain-javaspec-green-generation.json",
+        "exitCode": 0,
+        "summary": "Complete identity-access-domain JavaSpec 1/1 GREEN, zero pending."
+      },
+      {
+        "command": "./mvnw -q -pl identity-access-domain verify -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "Affected module verification passed."
+      },
+      {
+        "command": "./mvnw -q -pl identity-access-domain -am verify -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "Affected reactor verification passed."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/trace-validation.json",
+        "sha256": "d38f2b946e6ec39384a2a97a61825cfdaad704a8c574307d4e968e377c50c0e9",
+        "mediaType": "application/json",
+        "byteSize": 6586,
+        "description": "Independent hash-chain, chronology, generation-boundary, scope, pairing, and privacy validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/bounded-behavior.patch",
+        "sha256": "4f23833ae928eda5344983fb24ac6cc6c2cc4cce5bfe06af052eaf27252aadf0",
+        "mediaType": "text/x-patch",
+        "byteSize": 4079,
+        "description": "Exact reversible two-new-file behavior delta from sealed final no-index output."
+      },
+      {
+        "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/evidence-summary.md",
+        "sha256": "4078020c9b9c96ce4360f1234ee6a1f51ee41fc6065a82040353377fd0a71ba4",
+        "mediaType": "text/markdown",
+        "byteSize": 2211,
+        "description": "Evidence summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/resume-capsule.md",
+        "sha256": "a502f048f5f4ceabe00688a1507a8557d38ce46b8c324a7e1ded1cc67d31cd8b",
+        "mediaType": "text/markdown",
+        "byteSize": 2144,
+        "description": "Resume capsule."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "DirectRemoteIpAddress gives the two approved equivalent valid direct IPv6 texts one compressed lowercase canonical key and equal immutable record identity without Forwarded-header inputs."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": null,
+    "peakContextTokens": 77724,
+    "totalInputTokens": 91556,
+    "cachedInputTokens": 1448960,
+    "outputTokens": 15827,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 34
+  },
+  "curation": {
+    "status": "CURATED_SFT_CANDIDATE",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "Independent dataset-curator approval is required.",
+      "REQ-AUTH-002 remains partial: limiter, exact username/IP pairing, durable store, tokens, Forwarded handling, application/infrastructure/adapters, persistence, and acceptance are excluded.",
+      "Invalid-input and IPv4 behavior are intentionally unspecified by this one-valid-behavior slice.",
+      "The authentic sealed worktree patch contains only pre-existing tracked Story feature work because both behavior files are untracked; exact sealed no-index output, final reads, hashes, and bounded patch close the behavior boundary.",
+      "Wrong-root fingerprint and default-Java-8 attempts remain immutable raw; both were no-write and corrected before production creation.",
+      "No reward, RL sidecar, preference artifact, evaluation case, or final curation approval was emitted."
+    ],
+    "sftEligibility": {
+      "status": "CANDIDATE",
+      "reason": "Mechanically valid privacy-safe chronological RAW_EVENT_STREAM JavaSpec behavior with exact executable provenance, strict new-subject boundaries, meaningful RED/GREEN, one implementation edit, exact postimages/patch, pairing, and repository-level partition grouping; independent curation remains required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No independent evaluation approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/events.jsonl",
+      "sha256": "ef3cd48c148c7f35afd2745a13bbbaa794840f3daff9a0fff16950af9c0f166f",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 1472056,
+      "description": "Immutable sealed event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/metadata.json",
+      "sha256": "773aac45f632d6d7e7890e5fe8afdfd7011ce54c688c72410bf25ca19ff22004",
+      "mediaType": "application/json",
+      "byteSize": 2312,
+      "description": "Immutable trajectory metadata."
+    },
+    {
+      "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/seal.json",
+      "sha256": "e16bd7083d6235492ff338089e6666ba7f6fafcdf299ed657d0ab1a5111a3fe9",
+      "mediaType": "application/json",
+      "byteSize": 2485,
+      "description": "Immutable trajectory seal."
+    },
+    {
+      "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/sealed-worktree.patch",
+      "sha256": "fb1d31ed4557a81dc5bb9e9773a4ffa3ce50bb5bea4d8772e4aa2f4a0bc6b80f",
+      "mediaType": "text/x-patch",
+      "byteSize": 5432,
+      "description": "Authentic sealed Git worktree patch containing only the pre-existing tracked Story feature delta; retained for seal binding."
+    },
+    {
+      "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/bounded-behavior.patch",
+      "sha256": "4f23833ae928eda5344983fb24ac6cc6c2cc4cce5bfe06af052eaf27252aadf0",
+      "mediaType": "text/x-patch",
+      "byteSize": 4079,
+      "description": "Exact reversible two-new-file behavior delta from sealed final no-index output."
+    },
+    {
+      "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/trace-validation.json",
+      "sha256": "d38f2b946e6ec39384a2a97a61825cfdaad704a8c574307d4e968e377c50c0e9",
+      "mediaType": "application/json",
+      "byteSize": 6586,
+      "description": "Independent hash-chain, chronology, generation-boundary, scope, pairing, and privacy validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/evidence-summary.md",
+      "sha256": "4078020c9b9c96ce4360f1234ee6a1f51ee41fc6065a82040353377fd0a71ba4",
+      "mediaType": "text/markdown",
+      "byteSize": 2211,
+      "description": "Evidence summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/resume-capsule.md",
+      "sha256": "a502f048f5f4ceabe00688a1507a8557d38ce46b8c324a7e1ded1cc67d31cd8b",
+      "mediaType": "text/markdown",
+      "byteSize": 2144,
+      "description": "Resume capsule."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "ec82b033c9a9d691b2b6b27c65566f07f241d12c",
+    "currentTree": "7a82d72de768fbb81a321ff0e59a8da0718dadf5",
+    "requirementIds": [
+      "REQ-AUTH-002"
+    ],
+    "scenarioIds": [
+      "REQ-AUTH-002-SPEC-001"
+    ],
+    "currentBehavior": "Canonical equivalent valid direct IPv6 text identity: both approved forms produce canonicalKey 2001:db8::44 and equal immutable DirectRemoteIpAddress record values.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java",
+        "sha256": "d16a4a1084b82e99fc97e46d44d0e6090cadcf07d002df9082f3b2489d97e825",
+        "byteSize": 2422
+      },
+      {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java",
+        "sha256": "f26318b9dd3987215040900608fbcd030fd0df9a7c048c313a771067a457dfee",
+        "byteSize": 710
+      }
+    ],
+    "lastVerifiedResult": "Focused JavaSpec 1/1, complete domain JavaSpec 1/1, module and affected reactor exit 0; zero pending generation work/stubs.",
+    "lastFailureOrStop": "Generated empty record lacked String constructor and canonicalKey accessor; meaningful compilation RED preceded the sole production edit.",
+    "unresolvedWork": [
+      "Independent dataset-curator review.",
+      "Remaining REQ-AUTH-002 domain, Story, application, infrastructure, persistence, and acceptance behavior."
+    ],
+    "allowedFiles": [
+      "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java",
+      "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java",
+      "docs/dataset/**"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-3790931; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b",
+    "nextPermittedAction": "Parent delegates read-only independent review of exact episode-0028 raw, candidate, validations, source hashes, generation boundary, bounded patch, and repository-level partition family."
+  }
+}

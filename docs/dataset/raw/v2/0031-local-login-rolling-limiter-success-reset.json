@@ -1,0 +1,655 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0031-local-login-rolling-limiter-success-reset",
+  "parentEpisodeId": "0030-local-login-rolling-limiter-sixth-attempt",
+  "continuationId": "local-login-rolling-limiter-success-reset",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+    "initialCommit": "ec82b033c9a9d691b2b6b27c65566f07f241d12c",
+    "initialTree": "9f4978d3d085b295b2698fb776fbc25f8f79626d",
+    "finalCommit": "ec82b033c9a9d691b2b6b27c65566f07f241d12c",
+    "finalTree": "9f4978d3d085b295b2698fb776fbc25f8f79626d",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-3790931",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-3790931; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 authoritative",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Prior Story, dataset episodes 0028-0030, and prerequisite domain state were preserved. Exactly two already-untracked authorized limiter files changed by content; HEAD/tree and Git status paths stayed unchanged.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement exactly ONE continuation Spec-BDD slice on existing LocalLoginRollingLimiter: successful authentication clears all counted failures for that limiter pair, so a limiter with four failures returns a new cleared limiter whose immediate decision is Allowed; preserve immutability of the prior value. Add one javaspec RED example, meaningful RED, smallest GREEN, verify, stop. Do not implement persistence, other-pair orchestration, HTTP/token, or additional validation. Follow continuation rules, capture provenance, leave uncommitted, request dataset.",
+    "requirements": [
+      "REQ-AUTH-002",
+      "ADR-0013"
+    ],
+    "requirementIds": [
+      "REQ-AUTH-002"
+    ],
+    "scenarioIds": [
+      "REQ-AUTH-002-local-login-rolling-limiter-success-reset",
+      "Discover and exchange a local credential under the durable stateless login policy"
+    ],
+    "allowedFiles": [
+      "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java",
+      "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java",
+      "identity-access-domain/target/** (ignored evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "One sealed pure-domain continuation JavaSpec RAW_EVENT_STREAM with exact executable provenance, matching prerequisite preimages, meaningful missing-member RED, one production edit, disclosed bounded fixture correction, complete GREEN, exact postimages, privacy-safe candidate, and grouped partition family.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 296 zero-rooted canonical event links, source hashes, seal bindings, supplied seal SHA-256, and terminal hash independently recomputed."
+      },
+      {
+        "name": "agentPromptWorkflow",
+        "status": "PASS",
+        "evidence": "spec-driven, bdd-java-spec-driven-v9, bdd-java, RAW_EVENT_STREAM, and runtime tool-registry fingerprint e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d agree."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Pre-baseline result sequence 32 binds the exact selected JAR path, version, and SHA-256."
+      },
+      {
+        "name": "continuationBoundary",
+        "status": "PASS",
+        "evidence": "Existing subject/spec preimage hashes match episode 0030 postimages; repeated describe/generate was correctly omitted."
+      },
+      {
+        "name": "redGreenChronology",
+        "status": "PASS",
+        "evidence": "Baseline 1/1; one added example; missing-member RED; one production edit; disclosed fixture correction; focused 1/1, subject 2/2, domain 4/4, zero pending, module and full-reactor GREEN."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly two authorized existing untracked files changed between sealed pre/postimages; final hashes 808b8f0f.../bf3a1775...; reversible bounded patch 020f546e...."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "One added example demonstrates successful-authentication clearing and prior-value preservation."
+      },
+      {
+        "name": "fixtureCorrection",
+        "status": "WARN",
+        "evidence": "Initial post-production run was construction-broken by unsupported IPv4; one bounded fixture-only change selected supported IPv6 without weakening assertions."
+      },
+      {
+        "name": "selectiveReactorIncident",
+        "status": "WARN",
+        "evidence": "Selective -amd failed only from acceptance classpath omission after identity modules passed; complete reactor then passed 2,250 tests with zero failures/errors."
+      },
+      {
+        "name": "sealedPatchDisclosure",
+        "status": "WARN",
+        "evidence": "Authentic patch contains pre-existing tracked Story/dataset state and excludes already-untracked behavior; exact sealed pre/postimages close scope."
+      },
+      {
+        "name": "candidateChronologyAndPairing",
+        "status": "PASS",
+        "evidence": "Derived view retains complete selected source assistant groups and every structured call precedes its matching complete result."
+      },
+      {
+        "name": "candidatePrivacy",
+        "status": "PASS",
+        "evidence": "Derived outputs neutralize private Maven roots and remove harness truncation trailers; trajectory paths, wiki output, and final handoff are omitted."
+      },
+      {
+        "name": "workflowOwnedSchema",
+        "status": "PASS",
+        "evidence": "Raw episode validates against the installed workflow-owned V2 schema."
+      },
+      {
+        "name": "agentContracts",
+        "status": "PASS",
+        "evidence": "Installed workflow-pack agent-contract validator passed directly."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 32,
+      "timestamp": "2026-07-16T18:35:57.427Z",
+      "eventType": "launcher_fingerprint",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec --launcher-fingerprint"
+      },
+      "result": "Exact selected JAR path/version/SHA captured.",
+      "exitCode": 0,
+      "summary": "Executable bound before baseline."
+    },
+    {
+      "sequence": 38,
+      "timestamp": "2026-07-16T18:36:01.125Z",
+      "eventType": "initial_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --short && printf 'HEAD=' && git rev-parse HEAD && printf 'TREE=' && git rev-parse HEAD^{tree}"
+      },
+      "result": "HEAD ec82b033..., tree 9f4978d3..., prior dirty state disclosed.",
+      "exitCode": 0,
+      "summary": "Initial boundary captured."
+    },
+    {
+      "sequence": 46,
+      "timestamp": "2026-07-16T18:36:06.919Z",
+      "eventType": "production_preimage",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java"
+      },
+      "result": "Complete existing production source captured.",
+      "exitCode": 0,
+      "summary": "Continuation production preimage observed."
+    },
+    {
+      "sequence": 48,
+      "timestamp": "2026-07-16T18:36:06.919Z",
+      "eventType": "specification_preimage",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java"
+      },
+      "result": "Complete existing one-example specification captured.",
+      "exitCode": 0,
+      "summary": "Continuation specification preimage observed."
+    },
+    {
+      "sequence": 86,
+      "timestamp": "2026-07-16T18:36:47.754Z",
+      "eventType": "baseline_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --report target/javaspec-baseline-report.json"
+      },
+      "result": "Existing limiter example passed 1/1.",
+      "exitCode": 0,
+      "summary": "Focused subject baseline passed."
+    },
+    {
+      "sequence": 92,
+      "timestamp": "2026-07-16T18:36:53.453Z",
+      "eventType": "preimage_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java"
+      },
+      "result": "Hashes 1b146181... and 590ff744....",
+      "exitCode": 0,
+      "summary": "Pre-edit continuation state bound."
+    },
+    {
+      "sequence": 116,
+      "timestamp": "2026-07-16T18:37:25.720Z",
+      "eventType": "specification_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java",
+        "change": "append one immutable successful-authentication clearing example"
+      },
+      "result": "One bounded replacement.",
+      "exitCode": 0,
+      "summary": "Behavior specified before production change."
+    },
+    {
+      "sequence": 140,
+      "timestamp": "2026-07-16T18:37:49.320Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter --report target/javaspec-red-report.json"
+      },
+      "result": "Compilation failed only because recordSuccessfulAuthentication() was absent; example not executed.",
+      "exitCode": 1,
+      "summary": "Meaningful missing-production-member RED."
+    },
+    {
+      "sequence": 146,
+      "timestamp": "2026-07-16T18:37:56.199Z",
+      "eventType": "production_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java",
+        "change": "add immutable successful-authentication reset transition"
+      },
+      "result": "One bounded replacement.",
+      "exitCode": 0,
+      "summary": "Smallest coherent production change."
+    },
+    {
+      "sequence": 170,
+      "timestamp": "2026-07-16T18:38:07.667Z",
+      "eventType": "construction_failure",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter --report target/javaspec-green-selected-report.json"
+      },
+      "result": "Production compiled; example BROKEN while constructing unsupported IPv4 prerequisite.",
+      "exitCode": 1,
+      "summary": "Fixture construction incident disclosed."
+    },
+    {
+      "sequence": 182,
+      "timestamp": "2026-07-16T18:38:27.187Z",
+      "eventType": "fixture_correction",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java",
+        "change": "replace unsupported IPv4 fixture with supported IPv6 fixture"
+      },
+      "result": "One bounded replacement.",
+      "exitCode": 0,
+      "summary": "Fixture corrected without changing behavior assertions."
+    },
+    {
+      "sequence": 206,
+      "timestamp": "2026-07-16T18:38:39.591Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter --report target/javaspec-green-selected-report.json"
+      },
+      "result": "Selected example passed 1/1.",
+      "exitCode": 0,
+      "summary": "Focused behavior GREEN."
+    },
+    {
+      "sequence": 212,
+      "timestamp": "2026-07-16T18:38:44.338Z",
+      "eventType": "subject_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --report target/javaspec-green-subject-report.json"
+      },
+      "result": "Complete limiter subject passed 2/2.",
+      "exitCode": 0,
+      "summary": "Complete subject GREEN."
+    },
+    {
+      "sequence": 218,
+      "timestamp": "2026-07-16T18:38:48.517Z",
+      "eventType": "domain_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/javaspec-green-domain-report.json"
+      },
+      "result": "Complete domain passed 4/4.",
+      "exitCode": 0,
+      "summary": "Complete domain GREEN."
+    },
+    {
+      "sequence": 230,
+      "timestamp": "2026-07-16T18:38:58.520Z",
+      "eventType": "generation_completion",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --dry-run --compile --profile java21 --constructor-policy preserve --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --generation-report target/javaspec-generation-check.json"
+      },
+      "result": "Dry-run compile found no pending generation/update work; two examples skipped.",
+      "exitCode": 0,
+      "summary": "Generation state complete."
+    },
+    {
+      "sequence": 236,
+      "timestamp": "2026-07-16T18:39:05.825Z",
+      "eventType": "module_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl identity-access-domain -am verify -Dstyle.color=never"
+      },
+      "result": "Affected module/upstream reactor BUILD SUCCESS.",
+      "exitCode": 0,
+      "summary": "Module verification passed."
+    },
+    {
+      "sequence": 248,
+      "timestamp": "2026-07-16T18:39:25.494Z",
+      "eventType": "selective_reactor_incident",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl identity-access-domain -am -amd verify -Dstyle.color=never"
+      },
+      "result": "Identity modules succeeded; acceptance-tests failed from omitted unrelated classpath dependencies.",
+      "exitCode": 1,
+      "summary": "Selective reactor limitation disclosed."
+    },
+    {
+      "sequence": 254,
+      "timestamp": "2026-07-16T18:39:42.736Z",
+      "eventType": "full_reactor_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw verify -Dstyle.color=never"
+      },
+      "result": "Full reactor BUILD SUCCESS; 2,250 tests, zero failures/errors.",
+      "exitCode": 0,
+      "summary": "Authoritative broad verification passed."
+    },
+    {
+      "sequence": 261,
+      "timestamp": "2026-07-16T18:39:51.251Z",
+      "eventType": "final_production_postimage",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java"
+      },
+      "result": "Complete final production source captured.",
+      "exitCode": 0,
+      "summary": "Production postimage observed."
+    },
+    {
+      "sequence": 262,
+      "timestamp": "2026-07-16T18:39:51.251Z",
+      "eventType": "final_specification_postimage",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java"
+      },
+      "result": "Complete final two-example specification captured.",
+      "exitCode": 0,
+      "summary": "Specification postimage observed."
+    },
+    {
+      "sequence": 269,
+      "timestamp": "2026-07-16T18:39:55.825Z",
+      "eventType": "final_scope_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --check && sha256sum identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java && printf 'HEAD=' && git rev-parse HEAD && printf 'TREE=' && git rev-parse HEAD^{tree}"
+      },
+      "result": "Final hashes 808b8f0f.../bf3a1775...; unchanged HEAD/tree.",
+      "exitCode": 0,
+      "summary": "Final scope and provenance bound."
+    },
+    {
+      "sequence": 275,
+      "timestamp": "2026-07-16T18:39:59.305Z",
+      "eventType": "final_status",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --short"
+      },
+      "result": "Same status-path set as entry; authorized limiter paths remain within pre-existing untracked directories.",
+      "exitCode": 0,
+      "summary": "No unexpected status-path addition observed."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0031-local-login-rolling-limiter-success-reset/bounded-behavior.patch",
+      "sha256": "020f546ef8b912b8a4c46f70f96c39bf25e510dfe6579d6acba4dab51819dd32",
+      "byteSize": 2846,
+      "description": "Exact reversible two-file continuation delta reconstructed from sealed pre/postimage reads."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec --launcher-fingerprint",
+        "exitCode": 0,
+        "summary": "Exact executable bound."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --report target/javaspec-baseline-report.json",
+        "exitCode": 0,
+        "summary": "Baseline 1/1."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter --report target/javaspec-red-report.json",
+        "exitCode": 1,
+        "summary": "Missing-production-member RED."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter --report target/javaspec-green-selected-report.json",
+        "exitCode": 1,
+        "summary": "Construction-only broken run from unsupported IPv4 fixture."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter --report target/javaspec-green-selected-report.json",
+        "exitCode": 0,
+        "summary": "Focused 1/1."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --report target/javaspec-green-subject-report.json",
+        "exitCode": 0,
+        "summary": "Subject 2/2."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/javaspec-green-domain-report.json",
+        "exitCode": 0,
+        "summary": "Domain 4/4."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --dry-run --compile --profile java21 --constructor-policy preserve --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --generation-report target/javaspec-generation-check.json",
+        "exitCode": 0,
+        "summary": "No pending generation/update work."
+      },
+      {
+        "command": "./mvnw -pl identity-access-domain -am verify -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "Module/upstream verify passed."
+      },
+      {
+        "command": "./mvnw -pl identity-access-domain -am -amd verify -Dstyle.color=never",
+        "exitCode": 1,
+        "summary": "Selective downstream acceptance classpath incident after identity success."
+      },
+      {
+        "command": "./mvnw verify -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "Full reactor passed; 2,250 tests, zero failures/errors."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0031-local-login-rolling-limiter-success-reset/trace-validation.json",
+        "sha256": "379a54ab5d4146c81918546d531448b714149d2bc54f9d72afc2e5055b6693c4",
+        "mediaType": "application/json",
+        "byteSize": 4829,
+        "description": "Trace validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0031-local-login-rolling-limiter-success-reset/bounded-behavior.patch",
+        "sha256": "020f546ef8b912b8a4c46f70f96c39bf25e510dfe6579d6acba4dab51819dd32",
+        "mediaType": "text/x-patch",
+        "byteSize": 2846,
+        "description": "Exact reversible continuation delta between sealed pre/postimages."
+      },
+      {
+        "path": "docs/dataset/artifacts/0031-local-login-rolling-limiter-success-reset/evidence-summary.md",
+        "sha256": "130fcbe5f41e02d53c86a6dff9389d47f73707f7b3058f9dc92ed6ba8bae45ee",
+        "mediaType": "text/markdown",
+        "byteSize": 2049,
+        "description": "Evidence summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0031-local-login-rolling-limiter-success-reset/resume-capsule.md",
+        "sha256": "d371a3c297a00d396621b13d6d2494500a1b20ade15d651f49ddbc1268b8e59c",
+        "mediaType": "text/markdown",
+        "byteSize": 1763,
+        "description": "Resume capsule."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "Successful authentication returns a distinct cleared immutable limiter while the prior four-failure limiter remains unchanged."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": null,
+    "peakContextTokens": 67417,
+    "totalInputTokens": 84913,
+    "cachedInputTokens": 1602560,
+    "outputTokens": 8748,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 46
+  },
+  "curation": {
+    "status": "CURATED_SFT_CANDIDATE",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "Independent dataset-curator approval is required; dataset-writer did not self-approve.",
+      "REQ-AUTH-002 remains partial; persistence, cross-pair orchestration, HTTP/token behavior, and other excluded behavior remain unresolved.",
+      "Initial post-production execution was broken by an unsupported IPv4 fixture; the fixture-only IPv6 correction and subsequent complete GREEN are retained.",
+      "Selective -amd verification failed from acceptance classpath omission; the subsequent complete reactor passed.",
+      "Authentic sealed patch contains pre-existing tracked state and excludes already-untracked behavior; sealed pre/postimages and bounded patch close scope.",
+      "No reward, RL, preference, evaluation, or final curation artifact was emitted."
+    ],
+    "sftEligibility": {
+      "status": "CANDIDATE",
+      "reason": "Mechanically valid privacy-safe RAW_EVENT_STREAM JavaSpec continuation with complete provenance, meaningful RED/GREEN, exact edits/pre/postimages/patch, disclosed corrections/incidents, and grouped lineage; independent curation remains required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No independent evaluation approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0031-local-login-rolling-limiter-success-reset/events.jsonl",
+      "sha256": "af532e6251dab31c7180fd31f68d5c7d1dda43f4fae3e3c86e5caf1d2c410dcc",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 1517183,
+      "description": "Immutable sealed event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0031-local-login-rolling-limiter-success-reset/metadata.json",
+      "sha256": "014ed1c4c8d4bbb838ea4bc0857d1769070cce6475496604529cbc79c2d0b806",
+      "mediaType": "application/json",
+      "byteSize": 6417,
+      "description": "Immutable trajectory metadata."
+    },
+    {
+      "path": "docs/dataset/artifacts/0031-local-login-rolling-limiter-success-reset/seal.json",
+      "sha256": "b54609592571a8d9fec26e688c90d809b2ed5c99d864dd0f17c93c25a715968c",
+      "mediaType": "application/json",
+      "byteSize": 10765,
+      "description": "Immutable trajectory seal."
+    },
+    {
+      "path": "docs/dataset/artifacts/0031-local-login-rolling-limiter-success-reset/sealed-worktree.patch",
+      "sha256": "4492204f462a08fe3a713988ae4a230be0fda3207892c9dab90e057266d0a4f6",
+      "mediaType": "text/x-patch",
+      "byteSize": 113488,
+      "description": "Authentic seal-bound tracked worktree patch retained for seal binding."
+    },
+    {
+      "path": "docs/dataset/artifacts/0031-local-login-rolling-limiter-success-reset/bounded-behavior.patch",
+      "sha256": "020f546ef8b912b8a4c46f70f96c39bf25e510dfe6579d6acba4dab51819dd32",
+      "mediaType": "text/x-patch",
+      "byteSize": 2846,
+      "description": "Exact reversible continuation delta between sealed pre/postimages."
+    },
+    {
+      "path": "docs/dataset/artifacts/0031-local-login-rolling-limiter-success-reset/trace-validation.json",
+      "sha256": "379a54ab5d4146c81918546d531448b714149d2bc54f9d72afc2e5055b6693c4",
+      "mediaType": "application/json",
+      "byteSize": 4829,
+      "description": "Trace validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0031-local-login-rolling-limiter-success-reset/evidence-summary.md",
+      "sha256": "130fcbe5f41e02d53c86a6dff9389d47f73707f7b3058f9dc92ed6ba8bae45ee",
+      "mediaType": "text/markdown",
+      "byteSize": 2049,
+      "description": "Evidence summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0031-local-login-rolling-limiter-success-reset/resume-capsule.md",
+      "sha256": "d371a3c297a00d396621b13d6d2494500a1b20ade15d651f49ddbc1268b8e59c",
+      "mediaType": "text/markdown",
+      "byteSize": 1763,
+      "description": "Resume capsule."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "ec82b033c9a9d691b2b6b27c65566f07f241d12c",
+    "currentTree": "9f4978d3d085b295b2698fb776fbc25f8f79626d",
+    "requirementIds": [
+      "REQ-AUTH-002"
+    ],
+    "scenarioIds": [
+      "REQ-AUTH-002-local-login-rolling-limiter-success-reset"
+    ],
+    "currentBehavior": "After four failures, successful authentication returns a distinct empty limiter with an immediate Allowed decision; the prior value still reaches Limited(660) when a fifth failure is immutably recorded.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java",
+        "sha256": "808b8f0fc09d2fa0a7e6179d94e1e1baf156de8fd7ab27057342b7485770dff3",
+        "byteSize": 2830
+      },
+      {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java",
+        "sha256": "bf3a177523586ef66f4261fb9aeb911dfef228561ce7cc3f7a780cda85a2634d",
+        "byteSize": 2557
+      }
+    ],
+    "lastVerifiedResult": "Focused 1/1, subject 2/2, domain 4/4, zero pending generation work, module and full-reactor verify passed; full reactor 2,250 tests with zero failures/errors.",
+    "lastFailureOrStop": "Missing recordSuccessfulAuthentication() compilation RED; later construction-only IPv4 fixture failure corrected to supported IPv6 before GREEN.",
+    "unresolvedWork": [
+      "Independent dataset-curator review.",
+      "Remaining REQ-AUTH-002 behavior."
+    ],
+    "allowedFiles": [
+      "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java",
+      "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java",
+      "docs/dataset/**"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-3790931; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b",
+    "nextPermittedAction": "Parent delegates read-only independent review of episode 0031 and exact artifacts."
+  }
+}

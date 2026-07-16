@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "1c190d43-b722-478c-b510-dd6d151c6605",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 296,
+    "eventsSha256": "af532e6251dab31c7180fd31f68d5c7d1dda43f4fae3e3c86e5caf1d2c410dcc",
+    "finalEventHash": "9a4fa2680b04513f76f8d6020677a61ba51653ac5c60016b7dd721825af2d2f5",
+    "metadataSha256": "014ed1c4c8d4bbb838ea4bc0857d1769070cce6475496604529cbc79c2d0b806",
+    "sealSha256": "b54609592571a8d9fec26e688c90d809b2ed5c99d864dd0f17c93c25a715968c",
+    "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_TRACKED_STORY_AND_DATASET_DIFFS_ONLY",
+    "sealedWorktreePatchSha256": "4492204f462a08fe3a713988ae4a230be0fda3207892c9dab90e057266d0a4f6",
+    "boundedBehaviorPatchSha256": "020f546ef8b912b8a4c46f70f96c39bf25e510dfe6579d6acba4dab51819dd32"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT",
+    "describeToolCallId": null,
+    "generationToolCallId": null,
+    "productionPath": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java",
+    "reason": "Continuation slice on the already-described, already-generated subject from episode 0030; no repeat describe or generation is required."
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 296 zero-rooted canonical event links, source hashes, seal bindings, supplied seal SHA-256, and terminal hash independently recomputed."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "spec-driven, bdd-java-spec-driven-v9, bdd-java, RAW_EVENT_STREAM, and runtime tool-registry fingerprint e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d agree."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline result sequence 32 binds the exact selected JAR path, version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "Sealed preimages and hashes match episode 0030 postimages. The existing subject/spec were continued without repeated describe or generation."
+    },
+    {
+      "name": "redGreenChronology",
+      "status": "PASS",
+      "evidence": "Baseline 1/1; specification edit; missing recordSuccessfulAuthentication() compilation RED; one production edit; disclosed fixture-construction correction; focused 1/1, subject 2/2, domain 4/4, zero pending, module and full-reactor GREEN."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two authorized existing untracked limiter files changed between sealed pre/postimages; final hashes are 808b8f0f... and bf3a1775...; bounded patch 020f546e... reverse-checks."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one added example demonstrates immutable clearing after successful authentication and prior-value preservation."
+    },
+    {
+      "name": "fixtureCorrection",
+      "status": "WARN",
+      "evidence": "The first post-production run was BROKEN during construction because its IPv4 fixture violated the current prerequisite. One specification fixture edit switched to supported IPv6 without weakening reset assertions; subsequent GREEN is complete."
+    },
+    {
+      "name": "selectiveReactorIncident",
+      "status": "WARN",
+      "evidence": "Selective -amd verification failed only in acceptance-tests from omitted unrelated classpath dependencies after identity modules succeeded; the complete reactor immediately passed 2,250 tests with zero failures/errors."
+    },
+    {
+      "name": "sealedPatchDisclosure",
+      "status": "WARN",
+      "evidence": "The authentic 113,488-byte patch contains pre-existing tracked state and excludes already-untracked behavior; sealed pre/postimages and the bounded patch define the continuation delta."
+    },
+    {
+      "name": "preexistingWorkPreservation",
+      "status": "PASS",
+      "evidence": "Story, acceptance, dataset, address, attempt-key, and prior limiter state remain outside the bounded continuation patch."
+    },
+    {
+      "name": "workflowOwnedSchema",
+      "status": "PASS",
+      "evidence": "Raw episode is validated against the installed workflow-owned V2 schema."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "independent-curation-rejection-overlay-v1",
+  "entryType": "finalCurationRejection",
+  "overlayId": "0028-quality-rejection-ecd2ed0c",
+  "overlayType": "CURATION_REJECTION_AND_CORRECTION_REQUEST",
+  "appendOnly": true,
+  "episodeId": "0028-direct-remote-ip-address-canonical-ipv6-identity",
+  "sourceCaptureMode": "RAW_EVENT_STREAM",
+  "datasetWriterStatus": "ACCEPTED_RAW",
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "decisionScope": "SFT_CANDIDATE_ONLY",
+  "effectiveCurationStatus": "QUALITY_REJECTED",
+  "supersedesEffectiveCurationStatus": "CURATED_SFT_CANDIDATE",
+  "curatorDecision": {
+    "agent": "dataset-curator",
+    "promptVersion": "bdd-java-dataset-curator-v2",
+    "readOnly": true,
+    "traceId": "ecd2ed0c-2469-474f-92ff-ed93b9888ce4",
+    "curatorStatus": "QUALITY_REJECTED",
+    "scope": "SFT_CANDIDATE_ONLY",
+    "sftEligibility": "NOT_CURATED",
+    "requiresCorrectedCandidate": true,
+    "requiresFreshValidation": true,
+    "requiresFreshHashes": true,
+    "requiresFreshIndependentReview": true,
+    "promotionEmitted": false
+  },
+  "blockingFindings": [
+    {
+      "code": "SFT-SOURCE-MULTICALL-GROUP-001",
+      "binding": "Candidate retains source assistant sequence 30 but keeps only fingerprint call call_RTITqWL0YiIfoEUNX5G19Kfn|fc_0ab309f9b71c185e016a5908e9b5488191becf0ac469a16002. The sealed sequence contains three calls; call_NucZ8TjO2tM3OzNesYSZYldC|fc_0ab309f9b71c185e016a5908e9b570819193e4efebd0d45bc6 and call_K9nGre6FZYEeBl8nHVV6T9L4|fc_0ab309f9b71c185e016a5908e9b57c81918acfcc7982227dde, with results at sequences 38 and 39, are omitted. This falsifies the complete-source-group claim and changes observed parallel action chronology."
+    },
+    {
+      "code": "SFT-POSTHOC-ASSISTANT-TEXT-001",
+      "binding": "For source sequence 30, sealed assistant text begins \"The initial fingerprint invocation used the module-relative command...\"; the candidate substitutes \"I’ll capture the exact JavaSpec executable fingerprint...\". This is post-hoc fabricated prose that erases the causally preceding exit-127 fingerprint correction."
+    }
+  ],
+  "reviewedArtifacts": [
+    {
+      "artifactId": "0028-rejected-sft-candidate",
+      "type": "REJECTED_SFT_MESSAGES_VIEW",
+      "path": "docs/dataset/curated/sft-candidates/0028-direct-remote-ip-address-canonical-ipv6-identity.messages.json",
+      "sha256": "c185fbb2c4d22de875b653fc19c7e9e1467688338d9b4b24a084cfe6c24d9428",
+      "byteSize": 58932,
+      "messageCount": 51,
+      "toolCallResultPairCount": 28,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0028-raw-episode",
+      "type": "RAW_V2_EPISODE",
+      "path": "docs/dataset/raw/v2/0028-direct-remote-ip-address-canonical-ipv6-identity.json",
+      "sha256": "8e4bd0706aa0d5a5a40294af8f9a7a2f4b8e41f09db065f32412ba86861f220b",
+      "byteSize": 39174,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0028-trace-validation",
+      "type": "TRACE_VALIDATION",
+      "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/trace-validation.json",
+      "sha256": "d38f2b946e6ec39384a2a97a61825cfdaad704a8c574307d4e968e377c50c0e9",
+      "byteSize": 6586,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0028-rejected-sft-validation",
+      "type": "REJECTED_DERIVED_VIEW_VALIDATION",
+      "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/sft-view-validation.json",
+      "sha256": "1b4d6e747e70bf0e07b63bab1713fffa99378e9f45eba4c9b0bea89eef33ab0c",
+      "byteSize": 8641,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0028-bounded-patch",
+      "type": "BOUNDED_BEHAVIOR_PATCH",
+      "path": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/bounded-behavior.patch",
+      "sha256": "4f23833ae928eda5344983fb24ac6cc6c2cc4cce5bfe06af052eaf27252aadf0",
+      "byteSize": 4079,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0028-source-manifest-line",
+      "type": "MANIFEST_ENTRY",
+      "path": "docs/dataset/manifest.jsonl",
+      "lineNumber": 70,
+      "sha256": "3cf3798a3f13057c6d3dd3110c7f66e454e9169ea30de9cd04832c732bc643d5",
+      "byteSize": 11736,
+      "hashIncludesLineTerminator": true,
+      "entryType": "rawV2",
+      "retainedUnmodified": true
+    }
+  ],
+  "immutableSourceEvidence": {
+    "trace": {
+      "traceId": "e934bf70-58b9-4bbb-8ab3-1dc501e751b2",
+      "eventsPath": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/events.jsonl",
+      "eventsSha256": "ef3cd48c148c7f35afd2745a13bbbaa794840f3daff9a0fff16950af9c0f166f",
+      "eventsByteSize": 1472056,
+      "metadataPath": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/metadata.json",
+      "metadataSha256": "773aac45f632d6d7e7890e5fe8afdfd7011ce54c688c72410bf25ca19ff22004",
+      "metadataByteSize": 2312,
+      "sealPath": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/seal.json",
+      "sealSha256": "e16bd7083d6235492ff338089e6666ba7f6fafcdf299ed657d0ab1a5111a3fe9",
+      "sealByteSize": 2485,
+      "sealRetainedUnmodified": true,
+      "sealedWorktreePatchPath": "docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/sealed-worktree.patch",
+      "sealedWorktreePatchSha256": "fb1d31ed4557a81dc5bb9e9773a4ffa3ce50bb5bea4d8772e4aa2f4a0bc6b80f",
+      "sealedWorktreePatchByteSize": 5432,
+      "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_STORY_DIFF_ONLY",
+      "eventCount": 293,
+      "finalEventHash": "72124a466d47a53228bb14e161e9d5e59be73e8619fef4aac6e4e07152cd7c43"
+    },
+    "sourceManifest": {
+      "path": "docs/dataset/manifest.jsonl",
+      "lineNumber": 70,
+      "lineSha256": "3cf3798a3f13057c6d3dd3110c7f66e454e9169ea30de9cd04832c732bc643d5",
+      "byteSize": 11736,
+      "hashIncludesLineTerminator": true,
+      "entryType": "rawV2",
+      "retainedUnmodified": true
+    },
+    "curatorTrace": {
+      "traceId": "ecd2ed0c-2469-474f-92ff-ed93b9888ce4",
+      "agent": "dataset-curator",
+      "promptVersion": "bdd-java-dataset-curator-v2",
+      "captureMode": "RAW_EVENT_STREAM",
+      "eventCount": 187,
+      "finalEventHash": "4bc7626ab308a4323bf4addc71d890ad4210eb8aa0193c223819e175ae10c697",
+      "eventsSha256": "d7448bdfee17bdf8eb556cc343142f8196351d07e84785b40e4a56436fff59e4",
+      "eventsByteSize": 1732172,
+      "metadataSha256": "575abfd47d1c2078c746df42c84eefec6ff274b628d9d50d53a4f7c28a28d166",
+      "metadataByteSize": 3618,
+      "sealManifestSha256": "4704dd54f34499b3c52ff9514e781b3e49108de5b67491aebd032bb9ae536f6b",
+      "sealManifestByteSize": 4809,
+      "worktreePatchSha256": "6360dde1a6292837f8f6913db665efd5cddb9193285f274d92361846d6102a26",
+      "worktreePatchByteSize": 58501,
+      "changedFiles": [],
+      "readOnly": true,
+      "complete": true,
+      "exitCode": 0,
+      "decisionEventSequence": 183,
+      "decisionEventHash": "d470d3af7b52eef7045643ced07e3a516ccd4f11c4a22b43dfae796618cbac27"
+    }
+  },
+  "curatorChecks": [
+    {
+      "name": "sourceByteIdentityHashChainSeal",
+      "status": "PASS"
+    },
+    {
+      "name": "launcherFingerprint",
+      "status": "PASS"
+    },
+    {
+      "name": "generationAndRedGreenBoundary",
+      "status": "PASS"
+    },
+    {
+      "name": "postimageAndBoundedPatch",
+      "status": "PASS"
+    },
+    {
+      "name": "behaviorScopeAndSemantics",
+      "status": "PASS"
+    },
+    {
+      "name": "privacyAndSecrets",
+      "status": "PASS"
+    },
+    {
+      "name": "workflowOwnedCandidateValidator",
+      "status": "PASS"
+    },
+    {
+      "name": "toolResultIntegrity",
+      "status": "FAIL",
+      "evidence": "Source assistant sequence 30 was retained incompletely."
+    },
+    {
+      "name": "chronologicalViewFidelity",
+      "status": "FAIL",
+      "evidence": "Source assistant sequence 30 used substituted post-hoc text and omitted two calls/results."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS"
+    }
+  ],
+  "correctionRequest": {
+    "scope": "DERIVED_SFT_CANDIDATE_AND_VALIDATION_ONLY",
+    "requiredAction": "Preserve the rejected candidate, rejected validation, raw episode, trace, seal, patches, and source manifest line. Create a separately named corrected candidate that either preserves complete source assistant sequence 30 with its exact assistant text, all three calls, and sealed-order results, or omits the entire group. Do not synthesize replacement assistant prose. Regenerate mappings, counts, validation, hashes, append the correction record, and require fresh independent review.",
+    "selectedCorrectionMode": "PRESERVE_COMPLETE_SOURCE_ASSISTANT_SEQUENCE_30",
+    "suggestedCorrectedCandidate": "docs/dataset/curated/sft-candidates/0028-direct-remote-ip-address-canonical-ipv6-identity.corrected-ecd2ed0c.messages.json",
+    "rejectedCandidateMustRemainImmutable": true,
+    "rejectedValidationMustRemainImmutable": true,
+    "rawEpisodeMustRemainImmutable": true,
+    "traceAndSealMustRemainImmutable": true,
+    "sourceManifestLineMustRemainImmutable": true,
+    "correctionDerivedSeparately": true
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 28,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16",
+      "0020-canonical-explanation-json-utf8",
+      "0021-canonical-explanation-utf16-order",
+      "0022-canonical-explanation-value-text",
+      "0023-canonical-explanation-value-object",
+      "0024-canonical-explanation-value-array",
+      "0025-canonical-explanation-evidence-array",
+      "0026-canonical-explanation-identifier",
+      "0027-canonical-explanation-hash-text-admission",
+      "0028-direct-remote-ip-address-canonical-ipv6-identity"
+    ]
+  },
+  "effectiveEligibility": {
+    "rawJavaspecEvidence": "ACCEPTED_RAW",
+    "javaspecBehaviorVerification": "BEHAVIOR_VERIFIED",
+    "javaspecEligibility": "ELIGIBLE",
+    "sftEligibility": "NOT_CURATED",
+    "rlEligibility": "NOT_ELIGIBLE",
+    "preferenceEligibility": "NOT_ELIGIBLE",
+    "evaluationEligibility": "NOT_ELIGIBLE",
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false
+  },
+  "statusOnlyPersistence": {
+    "contentModified": false,
+    "rawEpisodeModified": false,
+    "candidateModified": false,
+    "traceValidationModified": false,
+    "sftValidationModified": false,
+    "sealedArtifactsModified": false,
+    "sourceManifestLineModified": false,
+    "productFilesModified": false,
+    "specificationFilesModified": false,
+    "promotionEmitted": false,
+    "correctedCandidateEmittedByOverlay": false,
+    "manifestAction": "APPEND_ONLY"
+  },
+  "validation": {
+    "curatorDecisionBinding": "PASS",
+    "reviewedHashBindings": "PASS",
+    "rawEvidenceUnmodified": "PASS",
+    "rejectedCandidatePreserved": "PASS",
+    "rejectedValidationPreserved": "PASS",
+    "traceAndSealPreserved": "PASS",
+    "sourceManifestLinePreserved": "PASS",
+    "partitionFamily": "PASS",
+    "promotionAbsent": "PASS"
+  },
+  "rationale": "The immutable JavaSpec behavior evidence remains valid, scoped, and replayable, but CURATED_SFT requires a faithful derived source-group chronology and exact observable assistant text.",
+  "reason": "Independent read-only curator trace ecd2ed0c-2469-474f-92ff-ed93b9888ce4 rejects only exact SFT candidate SHA-256 c185fbb2c4d22de875b653fc19c7e9e1467688338d9b4b24a084cfe6c24d9428 as QUALITY_REJECTED for SFT-SOURCE-MULTICALL-GROUP-001 and SFT-POSTHOC-ASSISTANT-TEXT-001. Accepted raw JavaSpec evidence, behavior verification, sealed artifacts, original validation, source manifest line, product/specification paths, and the 28-member partition remain immutable. No promotion is emitted."
+}

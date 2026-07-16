@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "dc619e4b-528e-496a-8044-53e387d72243",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 266,
+    "eventsSha256": "2421dc1c4a962dd5e0daad3da787a9936bfeba45e6107c27b2bf46ce8a4cc09e",
+    "finalEventHash": "2107ea2ba99d1e8c896f5194fe8a3f9ca9cf02cfe80115cff49f4147559c0365",
+    "metadataSha256": "7ee1eb28a979b5654ecaa6670b30b77d097bce3099d9e4676caa1c1b5c819d85",
+    "sealSha256": "91f3003140437ad5eb95960067d0dca425815f139c2f33d4b18c3ee3e13cb658",
+    "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_TRACKED_STORY_AND_DATASET_DIFFS_ONLY",
+    "sealedWorktreePatchSha256": "d5a022e533c541b3e9b045a2d685555bb74a73eec1c3e5dd9518bde288daa7f3",
+    "boundedBehaviorPatchSha256": "f4559fd65b18498815dd4ab22b397ade444188ef02603c14c8791f7cc5574508"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "describeToolCallId": "call_AJ3YOHwzNOrUakYO6mjDweUS|fc_0f212969d6191e27016a5914da65ec81918d9c2471918ec1e8",
+    "generationToolCallId": "call_YD9tw0vS7jUwQXbSxOsMkLTX|fc_0f212969d6191e27016a59151460b081919f4ff8e6b71cb805",
+    "generationCommand": "cd identity-access-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginAttemptKey --example it_uses_canonical_direct_address_and_exact_username_as_pair_identity --report target/local-login-attempt-key-generation-run-report.json --generation-report target/local-login-attempt-key-generation.json",
+    "generatedOutputLine": "Generated record skeleton: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java",
+    "productionPath": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java",
+    "manualProductionShellBeforeGeneration": false
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 266 zero-rooted canonical event links, source file hashes, metadata/seal bindings, and terminal hash independently recomputed."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "spec-driven, bdd-java-spec-driven-v9, bdd-java, RAW_EVENT_STREAM, and runtime tool-registry fingerprint e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d agree."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Corrected pre-baseline result sequence 27 binds the exact selected JAR path, launcher 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "initialDirtyBoundary",
+      "status": "PASS",
+      "evidence": "Initial commit ec82b033/tree 9f4978d3 disclosed prior Story, dataset episode 0028, and DirectRemoteIpAddress state; both LocalLoginAttemptKey paths were absent at sequence 54."
+    },
+    {
+      "name": "describeBoundary",
+      "status": "PASS",
+      "evidence": "Describe result sequence 90 created the initial JavaSpec and support only and explicitly reported no production class. Dry-run result 135 still described production as missing after both specification edits."
+    },
+    {
+      "name": "generationBoundary",
+      "status": "PASS",
+      "evidence": "Generation call call_YD9tw0vS7jUwQXbSxOsMkLTX|fc_0f212969d6191e27016a59151460b081919f4ff8e6b71cb805 first created production; result sequence 150 contains the exact Generated record skeleton output line."
+    },
+    {
+      "name": "redGreenChronology",
+      "status": "PASS",
+      "evidence": "Existing domain baseline passed 1/1 under Java 21; no-write missing-production RED preceded generation; generated zero-component record produced constructor compilation RED; one production edit preceded focused 1/1, complete 2/2, Maven test, and Maven verify GREEN."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Seal changedFiles lists exactly the two authorized LocalLoginAttemptKey Java files. Final reads and hashes 62fc46fb.../375c7bfe..., reversible bounded patch f4559fd6..., and cumulative product-only synthetic tree 71bf2118... agree."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one public JavaSpec example covers immutable pair identity for canonical-equivalent direct address values and exact username case distinction; validation, counting, windows, tokens, and non-domain layers remain excluded."
+    },
+    {
+      "name": "preexistingWorkPreservation",
+      "status": "PASS",
+      "evidence": "Initial Story, acceptance, dataset episode 0028, and DirectRemoteIpAddress files remain outside seal.changedFiles and the bounded behavior patch."
+    },
+    {
+      "name": "sealedPatchDisclosure",
+      "status": "WARN",
+      "evidence": "The authentic 80,210-byte worktree patch contains pre-existing tracked Story/dataset diffs and excludes untracked behavior files. It is retained only for seal binding; exact sealed no-index outputs and postimages define the bounded behavior patch."
+    },
+    {
+      "name": "correctedIncidents",
+      "status": "WARN",
+      "evidence": "A repository-root fingerprint exited 127 and an unprofiled baseline selected Java 8 and exited 64; both were no-write and corrected before describe. Expected runner reports were absent when compilation stopped before report creation."
+    },
+    {
+      "name": "duplicateAbsence",
+      "status": "PASS",
+      "evidence": "Trace ID, LocalLoginAttemptKey postimage pair, episode ID, slice ID, and candidate were absent from the prior 73-line manifest/dataset."
+    },
+    {
+      "name": "candidateChronologyAndPairing",
+      "status": "PASS",
+      "evidence": "All 24 retained real structured calls follow exact source assistant text, every selected multi-call group is complete, and all calls precede matching sealed-order results."
+    },
+    {
+      "name": "candidatePrivacy",
+      "status": "PASS",
+      "evidence": "Private Maven roots are neutralized in derived tool outputs; raw trajectory paths, private final handoff paths, wiki content, and harness trailers are excluded."
+    },
+    {
+      "name": "workflowOwnedSchema",
+      "status": "PASS",
+      "evidence": "Raw episode is prepared for direct validation against the installed workflow-owned V2 schema."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+    }
+  ]
+}

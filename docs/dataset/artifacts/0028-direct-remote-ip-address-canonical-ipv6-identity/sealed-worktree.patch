@@ -1,0 +1,49 @@
+diff --git a/src/test/resources/features/stateless-local-and-oidc-security.feature b/src/test/resources/features/stateless-local-and-oidc-security.feature
+index 645f93e..d0df72e 100644
+--- a/src/test/resources/features/stateless-local-and-oidc-security.feature
++++ b/src/test/resources/features/stateless-local-and-oidc-security.feature
+@@ -17,10 +17,16 @@ Business Need: Protect each installation with one explicit stateless authenticat
+     Then initialization fails closed without changing the existing principal or credential
+ 
+   @REQ-AUTH-002 @functional-requirement @non-functional-requirement @not-implemented
+-  Scenario: Exchange a valid local credential for an exact bounded installation access token
+-    Given installation "8eaa35a0-9cf0-45b9-862f-14d3cb90f9a1" has local administrator principal "86bbc59a-fdb8-47f7-9254-ece0389a637d"
++  Scenario: Discover and exchange a local credential under the durable stateless login policy
++    Given "LOCAL" mode is configured with public origin "https://git.example.test"
++    And installation "8eaa35a0-9cf0-45b9-862f-14d3cb90f9a1" has local administrator principal "86bbc59a-fdb8-47f7-9254-ece0389a637d"
+     And username "local.admin" has a valid secret stored only as an Argon2id v19 PHC credential with a random 16-byte salt, 32-byte output, "m=65536", "t=3", and "p=1"
+-    When "local.admin" authenticates with that exact valid credential
++    When an anonymous client makes a real HTTP GET request to "/api"
++    Then the successful response has media type "application/hal+json"
++    And its HAL links advertise one non-templated "urn:magrathea-git:rel:local-credential-exchange" relation at the configured public origin
++    And the client can obtain the exchange target without constructing or already knowing its path
++    When the client follows that exact target with a real HTTP POST whose media type is "application/json"
++    And the JSON object contains string members "username" and "secret" carrying "local.admin" and that exact valid secret
+     Then the secret and rejected secret values appear in no persisted value, log, token, or response
+     And the response contains one bearer access token with header "alg=ES256", "typ=magrathea-local-access+jwt", and an opaque random key-version "kid"
+     And the token claim "iss" is "urn:magrathea-git:installation:8eaa35a0-9cf0-45b9-862f-14d3cb90f9a1"
+@@ -29,6 +35,24 @@ Business Need: Protect each installation with one explicit stateless authenticat
+     And "iat" is an integer, "nbf" equals "iat", and "exp" is exactly 15 minutes after "iat"
+     And "jti" is random with at least 128 bits of entropy
+     And the token contains no role or permission grant
++    And the successful HTTP response has media type "application/hal+json" and represents the credential-exchange result as HAL
++    When two actual JSON exchanges from direct remote IP address "192.0.2.40" supply the same wrong password in the "secret" member, one for "local.admin" and one for unknown username "missing.admin"
++    Then both actual HTTP responses are indistinguishable generic 401 responses in status, headers, media type, body shape, and body content
++    And the known username is checked by an Argon2id verification against its stored PHC credential
++    And the unknown username triggers a dummy Argon2id verification with the same accepted cost profile
++    When five wrong-password exchanges for exact case-sensitive username "local.admin" arrive within a rolling 15-minute window from direct remote addresses "2001:db8::44" and "2001:0db8:0:0:0:0:0:44", which identify the same canonical IP address
++    And every exchange carries different spoofed "Forwarded" and "X-Forwarded-For" client addresses
++    Then all five responses are generic 401 responses and consume the allowance for the one exact pair ("2001:db8::44", "local.admin")
++    And failures for username "LOCAL.ADMIN" or canonical direct remote IP address "2001:db8::45" are counted only for their independent exact pairs
++    When the durable limiter store is closed, all in-memory limiter state is discarded, and the store is independently reopened before another exchange for ("2001:db8::44", "local.admin")
++    Then the sixth and every later attempt for that pair receives the same generic 429 response until the oldest counted failure leaves the rolling window
++    And each generic 429 has a "Retry-After" header denoting the remaining delay until that oldest failure leaves the window
++    And neither reopening the store nor changing a forwarded address resets or partitions the direct-address pair
++    When exact pair ("192.0.2.60", "local.admin") has four counted failures and then supplies the valid credential before reaching its limit
++    Then authentication succeeds and durably clears only the failures for pair ("192.0.2.60", "local.admin")
++    And neither the valid nor a rejected secret is copied from the inbound JSON into a URI, HTTP header, HAL link, persisted value, log, token, or response
++    And the exchange creates or accepts no "HttpSession", authentication cookie, refresh token, or server-side bearer-token session
++    And the installation exposes no OAuth authorization, token, browser-login, callback, or OpenID Provider endpoint
+ 
+   @REQ-AUTH-003 @functional-requirement @non-functional-requirement @not-implemented
+   Scenario Outline: Authenticate every protected request through the bearer-only stateless boundary

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "1523dc00-0325-44e1-bcd4-a1e6d2a6cf57",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 275,
+    "eventsSha256": "58c75ec4b13d5a27808a4f071db6c8daa6f1b63bf65ad3eb9fac6b5317d81013",
+    "finalEventHash": "91b132cad0c386a32823322588be168d5a0958f1266156fb37faf734f05ccf5f",
+    "metadataSha256": "14a551a8c804fb739b51675d35be1e835c526717732d47ec47f65f5742a3a948",
+    "sealSha256": "f58679c34421e8fd412b2583be1a23293c199c80cd948e25a0c6b471941f7d8e",
+    "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_TRACKED_STORY_AND_DATASET_DIFFS_ONLY",
+    "sealedWorktreePatchSha256": "86de0344b1f6c523331b59fc6f1685ec9c6fd19ff4a7d48fa4afae4387432dfa",
+    "boundedBehaviorPatchSha256": "0c42f4e34d597388e7010ddf55099ff5845ce6c5774ff8fc39b9d6fd607bd6ff"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "describeToolCallId": "call_0CHhm7AZNJ5DWPxwQMUsx86I|fc_0e8bef853247754d016a591cba6ed481919457804b5c46b7dd",
+    "generationToolCallId": "call_JDZZPxUbu3WNZb8QSqUTPBbt|fc_0e8bef853247754d016a591d01c1848191b825bae1ba071fd2",
+    "generationCommand": "cd identity-access-domain && ../bin/javaspec run --generate --compile --profile java21 --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window --formatter pretty --report target/javaspec-generated-red.json --generation-report target/javaspec-generated-red-generation.json",
+    "generatedOutputLine": "Generated class skeleton: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java",
+    "productionPath": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java",
+    "manualProductionShellBeforeGeneration": false
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 275 zero-rooted canonical event links, source hashes, seal bindings, supplied seal SHA-256, and terminal hash independently recomputed."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "spec-driven, bdd-java-spec-driven-v9, bdd-java, RAW_EVENT_STREAM, and runtime tool-registry fingerprint e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d agree."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline result sequence 21 binds the exact selected JAR path, version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "newSubjectBoundary",
+      "status": "PASS",
+      "evidence": "Both paths absent at sequence 105; describe created spec/support only; production absent at sequence 129 and through dry-run RED; generation sequence 165 first created production with exact output."
+    },
+    {
+      "name": "redGreenChronology",
+      "status": "PASS",
+      "evidence": "Java 21 baseline 2/2; no-write and generated missing-member RED; one production edit; focused 1/1, complete 3/3, module and affected-reactor verify, zero pending."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two authorized limiter files; final hashes 1b146181d3dd3f7b4c9a13639dbe861e1f3cecff1e1bf1c38854064550c3c30e/590ff7444cd343dd6ec34597de3db0be1ae8772864008b2f96ad32d1bda56983; bounded patch 0c42f4e34d597388e7010ddf55099ff5845ce6c5774ff8fc39b9d6fd607bd6ff."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one example demonstrates five controlled failures and the sixth-attempt Limited(600) decision for one key."
+    },
+    {
+      "name": "preexistingWorkPreservation",
+      "status": "PASS",
+      "evidence": "Prior Story, acceptance, dataset, address, and attempt-key state remains outside seal.changedFiles and bounded patch."
+    },
+    {
+      "name": "sealedPatchDisclosure",
+      "status": "WARN",
+      "evidence": "The authentic 102,373-byte patch contains pre-existing tracked state and excludes untracked behavior; sealed postimages define the bounded patch."
+    },
+    {
+      "name": "correctedInvocation",
+      "status": "WARN",
+      "evidence": "An unprofiled Java 8 baseline exited 64 without examples and was corrected before subject authoring."
+    },
+    {
+      "name": "candidateChronologyAndPairing",
+      "status": "PASS",
+      "evidence": "Derived view retains 26 real structured calls before matching complete results."
+    },
+    {
+      "name": "candidatePrivacy",
+      "status": "PASS",
+      "evidence": "Derived outputs neutralize private Maven roots and omit trajectory paths, wiki output, final handoff, and harness trailers."
+    },
+    {
+      "name": "workflowOwnedSchema",
+      "status": "PASS",
+      "evidence": "Raw episode is validated against the installed workflow-owned V2 schema."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "validationId": "0032-direct-remote-ip-address-direct-ipv4-literal",
+  "episodeId": "0032-direct-remote-ip-address-direct-ipv4-literal",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0032-direct-remote-ip-address-direct-ipv4-literal.messages.json",
+    "sha256": "ed0f96ba707d9502278f4157a98618768b0e2be6a422c91ae01ee7d90b350746",
+    "mediaType": "application/json",
+    "byteSize": 50199,
+    "messageCount": 40,
+    "roleCounts": {
+      "system": 1,
+      "user": 1,
+      "assistant": 19,
+      "tool": 19
+    },
+    "toolCallResultPairCount": 19,
+    "multiCallAssistantGroupSizes": []
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0032-direct-remote-ip-address-direct-ipv4-literal.json",
+    "rawEpisodeSha256": "ba6cfa92aed91d9d7914d0bcb07a3316ef1fb4843875d77664e33a8546d95617",
+    "eventsPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/events.jsonl",
+    "eventsSha256": "57e9f53e5ec0a9f599b600d75eb0871ecb76d4a5849f18f7855fd84c14f02e66",
+    "eventCount": 215,
+    "metadataPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/metadata.json",
+    "metadataSha256": "38b3c5d5457bc747cf1247753920eccc8d2cc7280c1964b8f68484cb7b9a3549",
+    "sealPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/seal.json",
+    "sealSha256": "9dd067c7897e81b01d7b5951ddbb82273b1680471e3dcb04e12eb36ec4c59bd7",
+    "sealedWorktreePatchPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/sealed-worktree.patch",
+    "sealedWorktreePatchSha256": "bd42f2d20a6be3886c632ea18ec1f993345616fa0e779824502854c85f9d3398",
+    "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_TRACKED_STORY_AND_DATASET_DIFFS_ONLY",
+    "boundedPatchPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/bounded-behavior.patch",
+    "boundedPatchSha256": "7702f26d8a3c0024881d79f398b9ad5a2cdfa3cc7eec1f04feedb5ea36b7e818",
+    "traceValidationPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/trace-validation.json",
+    "traceValidationSha256": "d5bc608b1a9b9fe18cd674b90a922f73914abb7b9b42ee5547e2eb91108e25cb",
+    "finalEventHash": "1d13e4dde724e9a964de568f3d40f769e57f6289354a4445ff095c8554d8d3d6"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT",
+    "describeToolCallId": null,
+    "generationToolCallId": null,
+    "productionPath": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java",
+    "reason": "Continuation of the already-described and JavaSpec-generated episode-0028 subject."
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 32,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16",
+      "0020-canonical-explanation-json-utf8",
+      "0021-canonical-explanation-utf16-order",
+      "0022-canonical-explanation-value-text",
+      "0023-canonical-explanation-value-object",
+      "0024-canonical-explanation-value-array",
+      "0025-canonical-explanation-evidence-array",
+      "0026-canonical-explanation-identifier",
+      "0027-canonical-explanation-hash-text-admission",
+      "0028-direct-remote-ip-address-canonical-ipv6-identity",
+      "0029-local-login-attempt-key-pair-identity",
+      "0030-local-login-rolling-limiter-sixth-attempt",
+      "0031-local-login-rolling-limiter-success-reset",
+      "0032-direct-remote-ip-address-direct-ipv4-literal"
+    ],
+    "reason": "The IPv4 continuation shares the DirectRemoteIpAddress subject, REQ-AUTH-002 prerequisites, repository, and commit ancestry; repository-level grouping prevents train/evaluation leakage."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Installed workflow-owned V2 schema validates the raw episode directly."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 215 zero-rooted links, events/metadata/patch hashes, seal bindings, terminal event hash, and supplied seal SHA-256 agree."
+    },
+    {
+      "name": "continuationDiscipline",
+      "status": "PASS",
+      "evidence": "Episode-0028 postimages equal this trace's preimages; no repeated describe or generation was required."
+    },
+    {
+      "name": "sourceChronology",
+      "status": "PASS",
+      "evidence": "Exact selected assistant sequences [18, 42, 48, 66, 90, 96, 102, 108, 120, 126, 132, 144, 150, 156, 162, 168, 174, 180, 186] are retained; every call precedes its matching result."
+    },
+    {
+      "name": "sourceAssistantTextFidelity",
+      "status": "PASS",
+      "evidence": "Every retained assistant content equals source text exactly; no post-hoc assistant narrative was introduced."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "Exactly 19 unique structured calls have matching complete source text results; names, IDs, arguments, order, and is_error values agree."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Corrected baseline 1/1; one specification edit; constructor-level RED; one production edit; focused 1/1, subject 2/2, zero pending generation work/stubs, and affected-reactor GREEN."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two authorized existing untracked files changed by content; the bounded patch applies forward and reverse and final postimage hashes agree."
+    },
+    {
+      "name": "oneBehaviorScope",
+      "status": "PASS",
+      "evidence": "One added JavaSpec example covers only strict literal 192.0.2.40 acceptance and unchanged canonical key without hostname/DNS interpretation."
+    },
+    {
+      "name": "incidentFidelity",
+      "status": "PASS",
+      "evidence": "The no-write wrong-working-directory baseline failure and corrected pre-edit baseline are preserved rather than hidden."
+    },
+    {
+      "name": "installedPrivacyValidator",
+      "status": "PASS",
+      "evidence": "Workflow-owned validate-sft-candidate.py passed all 40 messages; private machine roots and harness trailers are absent."
+    },
+    {
+      "name": "duplicateAbsence",
+      "status": "PASS",
+      "evidence": "No prior trace, slice ID, episode, candidate path, or final postimage pair duplicates this trajectory."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Repository/commit-ancestry family groups episodes 0001 through 0032 as indivisible for train/evaluation partitioning."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "requiresFreshIndependentReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "preferenceArtifactEmitted": false,
+  "evaluationArtifactEmitted": false,
+  "note": "Mechanical gates pass; independent dataset-curator review is still required and no self-promotion was performed."
+}

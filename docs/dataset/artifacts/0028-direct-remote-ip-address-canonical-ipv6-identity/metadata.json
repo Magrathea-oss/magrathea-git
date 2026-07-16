@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "e934bf70-58b9-4bbb-8ab3-1dc501e751b2",
+  "parentTraceId": null,
+  "startedAt": "2026-07-16T16:37:28.295Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Implement exactly ONE pure-domain Spec-BDD slice supporting REQ-AUTH-002 in `identity-access-domain`: a canonical direct remote IP identity value object that treats textual IPv6 forms `2001:db8::44` and `2001:0db8:0:0:0:0:0:44` as the same value/key, without consulting Forwarded headers. Scope only parsing/canonical identity/equality for one valid direct IP behavior; do not implement limiter, username pair, token profile, application/infra/adapters, Cucumber, feature, docs, or POM. Follow the generated-skeleton javaspec RED→GREEN rule exactly: production subject/spec initially absent, start with `javaspec describe`, run `javaspec --generate`, capture fingerprint and meaningful RED, smallest GREEN, verify and stop. Prefer an immutable Java 21 type; reject no additional behaviors in this slice. Return full sealed-trajectory-ready provenance and leave work uncommitted.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-15T09:26:33.817Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "ec82b033c9a9d691b2b6b27c65566f07f241d12c",
+    "tree": "9f4978d3d085b295b2698fb776fbc25f8f79626d",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 645f93ecaed9b45bb1ddaf1e30a4e0a61dd967b6 645f93ecaed9b45bb1ddaf1e30a4e0a61dd967b6 src/test/resources/features/stateless-local-and-oidc-security.feature\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeAcceptanceHarness.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeSteps.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth002AcceptanceIT.java"
+  }
+}

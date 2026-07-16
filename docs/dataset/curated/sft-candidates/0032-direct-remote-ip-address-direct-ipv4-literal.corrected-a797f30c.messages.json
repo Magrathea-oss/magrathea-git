@@ -1,0 +1,815 @@
+{
+  "schemaVersion": "derived-sft-messages-v1",
+  "episodeId": "0032-direct-remote-ip-address-direct-ipv4-literal",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "coverage": {
+    "requirementId": "REQ-AUTH-002",
+    "sliceId": "REQ-AUTH-002-direct-ipv4-literal",
+    "classification": "PARTIAL_PURE_DOMAIN_SUPPORT",
+    "behavior": "DirectRemoteIpAddress accepts strict direct IPv4 literal 192.0.2.40, preserves canonical key 192.0.2.40, and uses no hostname/DNS interpretation for IPv4.",
+    "gherkinScenario": "Discover and exchange a local credential under the durable stateless login policy",
+    "gherkinScenarioCompletion": false,
+    "note": "Invalid-input matrices, alternate IPv4 spellings, Forwarded handling, limiter/application/HTTP, persistence, and acceptance remain excluded."
+  },
+  "derivationPolicy": {
+    "chronology": "Ascending sealed chronology from launcher fingerprint and continuation preimages through corrected baseline, one specification edit, meaningful RED, one production edit, focused/subject/reactor GREEN, final postimages, scope, and hashes.",
+    "sourceAssistantMessageSequences": [
+      18,
+      42,
+      48,
+      66,
+      90,
+      96,
+      102,
+      108,
+      120,
+      126,
+      132,
+      144,
+      150,
+      156,
+      162,
+      168,
+      174,
+      180,
+      186
+    ],
+    "sourceToolStartSequences": [
+      19,
+      43,
+      49,
+      67,
+      91,
+      97,
+      103,
+      109,
+      121,
+      127,
+      133,
+      145,
+      151,
+      157,
+      163,
+      169,
+      175,
+      181,
+      187
+    ],
+    "sourceResultSequences": [
+      20,
+      44,
+      50,
+      68,
+      92,
+      98,
+      104,
+      110,
+      122,
+      128,
+      134,
+      146,
+      152,
+      158,
+      164,
+      170,
+      176,
+      182,
+      188
+    ],
+    "retainedSourceGroups": [
+      {
+        "assistantSequence": 18,
+        "toolStartSequences": [
+          19
+        ],
+        "resultSequences": [
+          20
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 42,
+        "toolStartSequences": [
+          43
+        ],
+        "resultSequences": [
+          44
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 48,
+        "toolStartSequences": [
+          49
+        ],
+        "resultSequences": [
+          50
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 66,
+        "toolStartSequences": [
+          67
+        ],
+        "resultSequences": [
+          68
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 90,
+        "toolStartSequences": [
+          91
+        ],
+        "resultSequences": [
+          92
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 96,
+        "toolStartSequences": [
+          97
+        ],
+        "resultSequences": [
+          98
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 102,
+        "toolStartSequences": [
+          103
+        ],
+        "resultSequences": [
+          104
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 108,
+        "toolStartSequences": [
+          109
+        ],
+        "resultSequences": [
+          110
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 120,
+        "toolStartSequences": [
+          121
+        ],
+        "resultSequences": [
+          122
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 126,
+        "toolStartSequences": [
+          127
+        ],
+        "resultSequences": [
+          128
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 132,
+        "toolStartSequences": [
+          133
+        ],
+        "resultSequences": [
+          134
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 144,
+        "toolStartSequences": [
+          145
+        ],
+        "resultSequences": [
+          146
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 150,
+        "toolStartSequences": [
+          151
+        ],
+        "resultSequences": [
+          152
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 156,
+        "toolStartSequences": [
+          157
+        ],
+        "resultSequences": [
+          158
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 162,
+        "toolStartSequences": [
+          163
+        ],
+        "resultSequences": [
+          164
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 168,
+        "toolStartSequences": [
+          169
+        ],
+        "resultSequences": [
+          170
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 174,
+        "toolStartSequences": [
+          175
+        ],
+        "resultSequences": [
+          176
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 180,
+        "toolStartSequences": [
+          181
+        ],
+        "resultSequences": [
+          182
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 186,
+        "toolStartSequences": [
+          187
+        ],
+        "resultSequences": [
+          188
+        ],
+        "callCount": 1
+      }
+    ],
+    "toolCalls": "Real names, IDs, and bounded arguments; every retained source assistant call precedes its source result.",
+    "toolResults": "Matching complete source text results with source isError values preserved; private Maven roots and report hostname are neutralized only in this derived view.",
+    "removed": [
+      "wiki activity",
+      "requirements/documentation discovery",
+      "CLI help",
+      "target inventory",
+      "raw trajectory-path inspection",
+      "redundant untracked diff checks",
+      "private final handoff paths",
+      "harness trailers"
+    ],
+    "hiddenReasoningIncluded": false,
+    "sanitization": [
+      "private Maven repository root -> <maven-repository>",
+      "private Maven home root -> <maven-home>",
+      "container report hostname -> <host>"
+    ]
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT",
+    "describeToolCallId": null,
+    "generationToolCallId": null,
+    "productionPath": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java",
+    "reason": "Continuation of the already-described and JavaSpec-generated DirectRemoteIpAddress subject from episode 0028."
+  },
+  "patchProvenance": {
+    "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_TRACKED_STORY_AND_DATASET_DIFFS_ONLY",
+    "sealedWorktreePatchSha256": "bd42f2d20a6be3886c632ea18ec1f993345616fa0e779824502854c85f9d3398",
+    "boundedPatchSha256": "7702f26d8a3c0024881d79f398b9ad5a2cdfa3cc7eec1f04feedb5ea36b7e818",
+    "note": "Authentic seal-bound patch contains pre-existing tracked state; sealed existing-subject pre/postimages and the reversible bounded patch define this continuation delta."
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 32,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16",
+      "0020-canonical-explanation-json-utf8",
+      "0021-canonical-explanation-utf16-order",
+      "0022-canonical-explanation-value-text",
+      "0023-canonical-explanation-value-object",
+      "0024-canonical-explanation-value-array",
+      "0025-canonical-explanation-evidence-array",
+      "0026-canonical-explanation-identifier",
+      "0027-canonical-explanation-hash-text-admission",
+      "0028-direct-remote-ip-address-canonical-ipv6-identity",
+      "0029-local-login-attempt-key-pair-identity",
+      "0030-local-login-rolling-limiter-sixth-attempt",
+      "0031-local-login-rolling-limiter-success-reset",
+      "0032-direct-remote-ip-address-direct-ipv4-literal"
+    ],
+    "reason": "Same DirectRemoteIpAddress subject, REQ-AUTH-002 prerequisite lineage, repository, and commit ancestry; repository-level grouping prevents train/evaluation leakage."
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Implement one continuation pure-domain JavaSpec behavior with exact pre-baseline executable provenance, meaningful RED, the smallest coherent GREEN, and broad verification. Preserve existing subject history; do not repeat new-subject describe or generation."
+    },
+    {
+      "role": "user",
+      "content": "Delegated agent: spec-driven\n\nTask:\nImplement exactly ONE continuation Spec-BDD behavior on existing `DirectRemoteIpAddress` for REQ-AUTH-002: an ordinary direct IPv4 literal `192.0.2.40` is accepted and its canonical key is exactly `192.0.2.40`, without hostname/DNS interpretation. Add one javaspec RED example, meaningful RED, smallest GREEN (literal parser only), verify and stop. Do not add broader invalid-input matrices, IPv4 alternate spellings, forwarded headers, limiter/application/HTTP. Follow continuation rules, capture provenance, leave uncommitted, request dataset."
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_ZUTefUpiMeQAD0hyIF6ZYZc9|fc_0d7a0ef99716c557016a592b54a1b081919307ca998ca0d948",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./bin/javaspec --launcher-fingerprint",
+              "timeout": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ZUTefUpiMeQAD0hyIF6ZYZc9|fc_0d7a0ef99716c557016a592b54a1b081919307ca998ca0d948",
+      "name": "bash",
+      "content": "javaspec.launcher.version=1.0.0-RC4-dev-3790931\njavaspec.launcher.jar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar\njavaspec.launcher.sha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_uHfjWA5Zqf412trtGSKK78IP|fc_0d7a0ef99716c557016a592b63658c81918b2cffb2dbcba1ea",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_uHfjWA5Zqf412trtGSKK78IP|fc_0d7a0ef99716c557016a592b63658c81918b2cffb2dbcba1ea",
+      "name": "read",
+      "content": "package works.magrathea.git.identity.access.domain;\n\nimport java.net.Inet6Address;\nimport java.net.InetAddress;\nimport java.net.UnknownHostException;\n\npublic record DirectRemoteIpAddress(String canonicalKey) {\n\n    public DirectRemoteIpAddress {\n        canonicalKey = canonicalizeIpv6Literal(canonicalKey);\n    }\n\n    private static String canonicalizeIpv6Literal(String text) {\n        if (text == null || text.indexOf(':') < 0) {\n            throw new IllegalArgumentException(\"A direct remote IPv6 address is required.\");\n        }\n\n        try {\n            InetAddress parsed = InetAddress.getByName(text);\n            if (!(parsed instanceof Inet6Address)) {\n                throw new IllegalArgumentException(\"A direct remote IPv6 address is required.\");\n            }\n            return compress(parsed.getAddress());\n        } catch (UnknownHostException invalidAddress) {\n            throw new IllegalArgumentException(\n                    \"A direct remote IPv6 address is required.\", invalidAddress);\n        }\n    }\n\n    private static String compress(byte[] address) {\n        int[] groups = new int[8];\n        for (int index = 0; index < groups.length; index++) {\n            groups[index] =\n                    Byte.toUnsignedInt(address[index * 2]) << 8\n                            | Byte.toUnsignedInt(address[index * 2 + 1]);\n        }\n\n        int longestStart = -1;\n        int longestLength = 1;\n        for (int start = 0; start < groups.length; ) {\n            if (groups[start] != 0) {\n                start++;\n                continue;\n            }\n            int end = start;\n            while (end < groups.length && groups[end] == 0) {\n                end++;\n            }\n            if (end - start > longestLength) {\n                longestStart = start;\n                longestLength = end - start;\n            }\n            start = end;\n        }\n\n        StringBuilder canonical = new StringBuilder();\n        for (int index = 0; index < groups.length; index++) {\n            if (index == longestStart) {\n                canonical.append(\"::\");\n                index += longestLength - 1;\n            } else {\n                if (index > 0 && index != longestStart + longestLength) {\n                    canonical.append(':');\n                }\n                canonical.append(Integer.toHexString(groups[index]));\n            }\n        }\n        return canonical.toString();\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_axB4o6Zih9UUA36AyUukYxK7|fc_0d7a0ef99716c557016a592b6620488191b56f605eaf50bbc2",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_axB4o6Zih9UUA36AyUukYxK7|fc_0d7a0ef99716c557016a592b6620488191b56f605eaf50bbc2",
+      "name": "read",
+      "content": "package spec.works.magrathea.git.identity.access.domain;\n\nimport works.magrathea.git.identity.access.domain.DirectRemoteIpAddress;\n\npublic class DirectRemoteIpAddressSpec extends DirectRemoteIpAddressSpecSupport {\n    public void it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts() {\n        DirectRemoteIpAddress compressed = new DirectRemoteIpAddress(\"2001:db8::44\");\n        DirectRemoteIpAddress expanded =\n                new DirectRemoteIpAddress(\"2001:0db8:0:0:0:0:0:44\");\n\n        shouldBeARecord();\n        shouldEqual(compressed.canonicalKey(), \"2001:db8::44\");\n        shouldEqual(expanded.canonicalKey(), compressed.canonicalKey());\n        shouldEqual(expanded, compressed);\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Admission: REQ-AUTH-002 and ADR 0013 authorize exact canonical direct-IP identity. This slice adds one externally observable value-object result: constructing `DirectRemoteIpAddress(\"192.0.2.40\")` yields canonical key `192.0.2.40`. It is pure-domain owned, does not expose parser mechanics, preserves invalid-state exclusion, and excludes DNS/hostname behavior by using a literal-only parser. Allowed edits are only the existing subject and its existing javaspec.",
+      "tool_calls": [
+        {
+          "id": "call_k6fksfPjTuZ1zkrgPC41WqyP|fc_0d7a0ef99716c557016a592b7908248191a3f826b89533af0a",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java && printf '%s\\n' '--- trace metadata ---' && grep -E 'tool|fingerprint|model|prompt' \"$MULTI_AGENT_TRACE_METADATA_PATH\" | head -n 80",
+              "timeout": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_k6fksfPjTuZ1zkrgPC41WqyP|fc_0d7a0ef99716c557016a592b7908248191a3f826b89533af0a",
+      "name": "bash",
+      "content": "d16a4a1084b82e99fc97e46d44d0e6090cadcf07d002df9082f3b2489d97e825  identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\nf26318b9dd3987215040900608fbcd030fd0df9a7c048c313a771067a457dfee  identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java\n--- trace metadata ---\n  \"promptVersion\": \"bdd-java-spec-driven-v9\",\n  \"modelLock\": {\n    \"model\": \"gpt-5.6-sol\",\n  \"toolRegistryFingerprint\": \"e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d\",\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Baseline will run only the existing `DirectRemoteIpAddress` specification under Java 21 before any edit; no `describe` is used because this is a continuation slice.",
+      "tool_calls": [
+        {
+          "id": "call_M9ts2yCuuyWjKL6PkJ5V53yG|fc_0d7a0ef99716c557016a592b8c102c81918a08f05f69a25fe3",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "../bin/javaspec run --compile --formatter pretty --profile java21 --class works.magrathea.git.identity.access.domain.DirectRemoteIpAddress --report target/direct-remote-ipv4-baseline.json --generation-report target/direct-remote-ipv4-baseline-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_M9ts2yCuuyWjKL6PkJ5V53yG|fc_0d7a0ef99716c557016a592b8c102c81918a08f05f69a25fe3",
+      "name": "bash",
+      "content": "/bin/bash: riga 1: ../bin/javaspec: File o directory non esistente\n\n\nCommand exited with code 127",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_urGVFsb9uPFVJ5KAHGnKwPsy|fc_0d7a0ef99716c557016a592b9193408191be5b37b91eddace2",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --formatter pretty --profile java21 --class works.magrathea.git.identity.access.domain.DirectRemoteIpAddress --report target/direct-remote-ipv4-baseline.json --generation-report target/direct-remote-ipv4-baseline-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_urGVFsb9uPFVJ5KAHGnKwPsy|fc_0d7a0ef99716c557016a592b9193408191be5b37b91eddace2",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec describes record works.magrathea.git.identity.access.domain.DirectRemoteIpAddress; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\nCompilation up to date (7 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts (it uses one canonical identity for equivalent direct ipv6 texts)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_PcdOUnqFo3nsFcE9DbNOGQoZ|fc_0d7a0ef99716c557016a592b9488e0819187efd66f33f0dea3",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/target/direct-remote-ipv4-baseline-generation.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_PcdOUnqFo3nsFcE9DbNOGQoZ|fc_0d7a0ef99716c557016a592b9488e0819187efd66f33f0dea3",
+      "name": "read",
+      "content": "{\n  \"schemaVersion\": 1,\n  \"outcome\": \"NO_CHANGES\",\n  \"exitCode\": 0,\n  \"proceed\": true,\n  \"actions\": [],\n  \"appliedWrites\": 0,\n  \"pendingGenerationWork\": 0,\n  \"pendingStubs\": []\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "The baseline is GREEN (1/1, zero pending stubs). I’ll add one example asserting only the approved IPv4 result; it does not introduce alternate spellings or invalid-input cases.",
+      "tool_calls": [
+        {
+          "id": "call_ND0ZUcRcdZXSlhSSOuJnQ5dK|fc_0d7a0ef99716c557016a592b9d12588191be4a18e0a00b4940",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java",
+              "edits": [
+                {
+                  "oldText": "        shouldEqual(expanded, compressed);\n    }\n}",
+                  "newText": "        shouldEqual(expanded, compressed);\n    }\n\n    public void it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key() {\n        DirectRemoteIpAddress address = new DirectRemoteIpAddress(\"192.0.2.40\");\n\n        shouldEqual(address.canonicalKey(), \"192.0.2.40\");\n    }\n}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ND0ZUcRcdZXSlhSSOuJnQ5dK|fc_0d7a0ef99716c557016a592b9d12588191be4a18e0a00b4940",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Because both continuation files are still untracked from the preceding slice, Git’s ordinary diff omits them; status confirms no newly touched path outside the allowed spec. The selected new example should now produce a constructor-level RED against the IPv6-only implementation.",
+      "tool_calls": [
+        {
+          "id": "call_OY8E0yVdD6GbjrGih4Ay7IlA|fc_0d7a0ef99716c557016a592bac483c8191a17b9ca9d77fe238",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --formatter pretty --profile java21 --stop-on-failure --class works.magrathea.git.identity.access.domain.DirectRemoteIpAddress --example it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key --report target/direct-remote-ipv4-red.json --generation-report target/direct-remote-ipv4-red-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_OY8E0yVdD6GbjrGih4Ay7IlA|fc_0d7a0ef99716c557016a592bac483c8191a17b9ca9d77fe238",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec describes record works.magrathea.git.identity.access.domain.DirectRemoteIpAddress; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\nCompiled 7 source file(s) to target/javaspec-classes.\nExample results:\n  BROKEN spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key (it preserves an ordinary direct ipv4 literal as its canonical key): Example method threw an unexpected throwable - java.lang.IllegalArgumentException: A direct remote IPv6 address is required.\nExamples: 1 total, 0 passed, 0 failed, 1 broken, 0 skipped, 0 pending.\nBroken examples:\n  BROKEN spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key (it preserves an ordinary direct ipv4 literal as its canonical key): Example method threw an unexpected throwable - java.lang.IllegalArgumentException: A direct remote IPv6 address is required.\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_YJPb8FR8kOyHljzAB3KtRD3a|fc_0d7a0ef99716c557016a592bb327e48191af52781a480bc805",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/target/direct-remote-ipv4-red.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_YJPb8FR8kOyHljzAB3KtRD3a|fc_0d7a0ef99716c557016a592bb327e48191af52781a480bc805",
+      "name": "read",
+      "content": "{\n  \"schemaVersion\": 1,\n  \"metadata\": {\n    \"timestamp\": \"2026-07-16T19:06:22.694302520Z\",\n    \"hostname\": \"<host>\",\n    \"time\": 0,\n    \"properties\": {\n      \"javaspec.report.schemaVersion\": \"1\",\n      \"javaspec.report.tool\": \"javaspec\"\n    }\n  },\n  \"summary\": {\n    \"total\": 1,\n    \"passed\": 0,\n    \"failed\": 0,\n    \"broken\": 1,\n    \"skipped\": 0,\n    \"pending\": 0,\n    \"successful\": false\n  },\n  \"specs\": [\n    {\n      \"name\": \"spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec\",\n      \"id\": \"spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec\",\n      \"stableId\": \"spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec\",\n      \"sourceFile\": \"src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java\",\n      \"executable\": true,\n      \"notExecutableReason\": \"\",\n      \"summary\": {\n        \"total\": 1,\n        \"passed\": 0,\n        \"failed\": 0,\n        \"broken\": 1,\n        \"skipped\": 0,\n        \"pending\": 0,\n        \"successful\": false\n      },\n      \"examples\": [\n        {\n          \"specName\": \"spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec\",\n          \"id\": \"spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key\",\n          \"stableId\": \"spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key\",\n          \"fullName\": \"spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key\",\n          \"method\": \"it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key\",\n          \"displayName\": \"it preserves an ordinary direct ipv4 literal as its canonical key\",\n          \"sourceOrderIndex\": 1,\n          \"source\": {\n            \"file\": \"src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java\",\n            \"line\": 17\n          },\n          \"status\": \"BROKEN\",\n          \"detail\": \"Example method threw an unexpected throwable\",\n          \"failure\": {\n            \"throwableClassName\": \"java.lang.IllegalArgumentException\",\n            \"message\": \"A direct remote IPv6 address is required.\",\n            \"stackTrace\": [\n              \"works.magrathea.git.identity.access.domain.DirectRemoteIpAddress.canonicalizeIpv6Literal(DirectRemoteIpAddress.java:15)\",\n              \"works.magrathea.git.identity.access.domain.DirectRemoteIpAddress.<init>(DirectRemoteIpAddress.java:10)\",\n              \"spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec.it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key(DirectRemoteIpAddressSpec.java:18)\",\n              \"java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\",\n              \"java.base/java.lang.reflect.Method.invoke(Method.java:580)\",\n              \"io.github.jvmspec.runner.SpecRunner.invoke(SpecRunner.java:385)\",\n              \"io.github.jvmspec.runner.SpecRunner.runExample(SpecRunner.java:193)\",\n              \"io.github.jvmspec.runner.SpecRunner.runSpec(SpecRunner.java:106)\",\n              \"io.github.jvmspec.runner.SpecRunner.run(SpecRunner.java:63)\",\n              \"io.github.jvmspec.cli.RunCommandHandler.executePipeline(RunCommandHandler.java:244)\",\n              \"io.github.jvmspec.cli.RunCommandHandler.execute(RunCommandHandler.java:50)\",\n              \"io.github.jvmspec.cli.Main.run(Main.java:67)\",\n              \"io.github.jvmspec.cli.Main.main(Main.java:25)\"\n            ]\n          },\n          \"exampleDataRows\": []\n        }\n      ]\n    }\n  ]\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "RED is meaningful and classified `CONSTRUCTION_FAILURE`: the selected example is BROKEN because the existing constructor rejects `192.0.2.40` as non-IPv6. GREEN will dispatch dot-form input to a strict ASCII dotted-decimal parser that returns the literal unchanged; it never calls hostname resolution. Existing IPv6 behavior remains on its current path.",
+      "tool_calls": [
+        {
+          "id": "call_HRGqzNWW3SccC2bsJcgqVDSY|fc_0d7a0ef99716c557016a592bd1db6081919ee7e7e74789bb8d",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java",
+              "edits": [
+                {
+                  "oldText": "    public DirectRemoteIpAddress {\n        canonicalKey = canonicalizeIpv6Literal(canonicalKey);\n    }\n\n    private static String canonicalizeIpv6Literal(String text) {",
+                  "newText": "    public DirectRemoteIpAddress {\n        canonicalKey = canonicalizeIpLiteral(canonicalKey);\n    }\n\n    private static String canonicalizeIpLiteral(String text) {\n        if (text != null && text.indexOf(':') >= 0) {\n            return canonicalizeIpv6Literal(text);\n        }\n        return canonicalizeIpv4Literal(text);\n    }\n\n    private static String canonicalizeIpv4Literal(String text) {\n        if (text == null\n                || !text.matches(\"(0|[1-9][0-9]{0,2})(\\\\.(0|[1-9][0-9]{0,2})){3}\")) {\n            throw new IllegalArgumentException(\"A direct remote IPv4 address is required.\");\n        }\n\n        for (String octet : text.split(\"\\\\.\")) {\n            if (Integer.parseInt(octet) > 255) {\n                throw new IllegalArgumentException(\"A direct remote IPv4 address is required.\");\n            }\n        }\n        return text;\n    }\n\n    private static String canonicalizeIpv6Literal(String text) {"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_HRGqzNWW3SccC2bsJcgqVDSY|fc_0d7a0ef99716c557016a592bd1db6081919ee7e7e74789bb8d",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_uIPj0FCNk895Rq4nszsJe4rs|fc_0d7a0ef99716c557016a592beb071c8191af2e4023dbc9b971",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --formatter pretty --profile java21 --class works.magrathea.git.identity.access.domain.DirectRemoteIpAddress --example it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key --report target/direct-remote-ipv4-green-selected.json --generation-report target/direct-remote-ipv4-green-selected-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_uIPj0FCNk895Rq4nszsJe4rs|fc_0d7a0ef99716c557016a592beb071c8191af2e4023dbc9b971",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec describes record works.magrathea.git.identity.access.domain.DirectRemoteIpAddress; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\nCompiled 7 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key (it preserves an ordinary direct ipv4 literal as its canonical key)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_Q63ttO52lWLXKd4IWFshcvkP|fc_0d7a0ef99716c557016a592bf20300819181e44c01f30d3245",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --formatter pretty --profile java21 --class works.magrathea.git.identity.access.domain.DirectRemoteIpAddress --report target/direct-remote-ipv4-green-complete.json --generation-report target/direct-remote-ipv4-green-complete-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Q63ttO52lWLXKd4IWFshcvkP|fc_0d7a0ef99716c557016a592bf20300819181e44c01f30d3245",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec describes record works.magrathea.git.identity.access.domain.DirectRemoteIpAddress; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\nCompilation up to date (7 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts (it uses one canonical identity for equivalent direct ipv6 texts)\n  PASSED spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key (it preserves an ordinary direct ipv4 literal as its canonical key)\nExamples: 2 total, 2 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_dIeowzwdTsqF6iuIGyyaJeO9|fc_0d7a0ef99716c557016a592bf88f2c819196ad0b4d908b3522",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/target/direct-remote-ipv4-green-complete-generation.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_dIeowzwdTsqF6iuIGyyaJeO9|fc_0d7a0ef99716c557016a592bf88f2c819196ad0b4d908b3522",
+      "name": "read",
+      "content": "{\n  \"schemaVersion\": 1,\n  \"outcome\": \"NO_CHANGES\",\n  \"exitCode\": 0,\n  \"proceed\": true,\n  \"actions\": [],\n  \"appliedWrites\": 0,\n  \"pendingGenerationWork\": 0,\n  \"pendingStubs\": []\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_Wo5jlVNIBioipj1NHXW4UwEx|fc_0d7a0ef99716c557016a592bffe3dc8191a3737406e2e8eec9",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -q -pl identity-access-domain -am verify",
+              "timeout": 240
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Wo5jlVNIBioipj1NHXW4UwEx|fc_0d7a0ef99716c557016a592bffe3dc8191a3737406e2e8eec9",
+      "name": "bash",
+      "content": "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:<maven-home>/wrapper/dists/apache-maven-3.9.11/a2d47e15/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_yiWCD8BlsHVTJJLIn8s3CuWW|fc_0d7a0ef99716c557016a592c0d4a3081919d7255af1c71f659",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_yiWCD8BlsHVTJJLIn8s3CuWW|fc_0d7a0ef99716c557016a592c0d4a3081919d7255af1c71f659",
+      "name": "read",
+      "content": "package works.magrathea.git.identity.access.domain;\n\nimport java.net.Inet6Address;\nimport java.net.InetAddress;\nimport java.net.UnknownHostException;\n\npublic record DirectRemoteIpAddress(String canonicalKey) {\n\n    public DirectRemoteIpAddress {\n        canonicalKey = canonicalizeIpLiteral(canonicalKey);\n    }\n\n    private static String canonicalizeIpLiteral(String text) {\n        if (text != null && text.indexOf(':') >= 0) {\n            return canonicalizeIpv6Literal(text);\n        }\n        return canonicalizeIpv4Literal(text);\n    }\n\n    private static String canonicalizeIpv4Literal(String text) {\n        if (text == null\n                || !text.matches(\"(0|[1-9][0-9]{0,2})(\\\\.(0|[1-9][0-9]{0,2})){3}\")) {\n            throw new IllegalArgumentException(\"A direct remote IPv4 address is required.\");\n        }\n\n        for (String octet : text.split(\"\\\\.\")) {\n            if (Integer.parseInt(octet) > 255) {\n                throw new IllegalArgumentException(\"A direct remote IPv4 address is required.\");\n            }\n        }\n        return text;\n    }\n\n    private static String canonicalizeIpv6Literal(String text) {\n        if (text == null || text.indexOf(':') < 0) {\n            throw new IllegalArgumentException(\"A direct remote IPv6 address is required.\");\n        }\n\n        try {\n            InetAddress parsed = InetAddress.getByName(text);\n            if (!(parsed instanceof Inet6Address)) {\n                throw new IllegalArgumentException(\"A direct remote IPv6 address is required.\");\n            }\n            return compress(parsed.getAddress());\n        } catch (UnknownHostException invalidAddress) {\n            throw new IllegalArgumentException(\n                    \"A direct remote IPv6 address is required.\", invalidAddress);\n        }\n    }\n\n    private static String compress(byte[] address) {\n        int[] groups = new int[8];\n        for (int index = 0; index < groups.length; index++) {\n            groups[index] =\n                    Byte.toUnsignedInt(address[index * 2]) << 8\n                            | Byte.toUnsignedInt(address[index * 2 + 1]);\n        }\n\n        int longestStart = -1;\n        int longestLength = 1;\n        for (int start = 0; start < groups.length; ) {\n            if (groups[start] != 0) {\n                start++;\n                continue;\n            }\n            int end = start;\n            while (end < groups.length && groups[end] == 0) {\n                end++;\n            }\n            if (end - start > longestLength) {\n                longestStart = start;\n                longestLength = end - start;\n            }\n            start = end;\n        }\n\n        StringBuilder canonical = new StringBuilder();\n        for (int index = 0; index < groups.length; index++) {\n            if (index == longestStart) {\n                canonical.append(\"::\");\n                index += longestLength - 1;\n            } else {\n                if (index > 0 && index != longestStart + longestLength) {\n                    canonical.append(':');\n                }\n                canonical.append(Integer.toHexString(groups[index]));\n            }\n        }\n        return canonical.toString();\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_qtTWP07ZWKkzXu4vcuyOSTI4|fc_0d7a0ef99716c557016a592c112c088191bef6c85375daefc9",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_qtTWP07ZWKkzXu4vcuyOSTI4|fc_0d7a0ef99716c557016a592c112c088191bef6c85375daefc9",
+      "name": "read",
+      "content": "package spec.works.magrathea.git.identity.access.domain;\n\nimport works.magrathea.git.identity.access.domain.DirectRemoteIpAddress;\n\npublic class DirectRemoteIpAddressSpec extends DirectRemoteIpAddressSpecSupport {\n    public void it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts() {\n        DirectRemoteIpAddress compressed = new DirectRemoteIpAddress(\"2001:db8::44\");\n        DirectRemoteIpAddress expanded =\n                new DirectRemoteIpAddress(\"2001:0db8:0:0:0:0:0:44\");\n\n        shouldBeARecord();\n        shouldEqual(compressed.canonicalKey(), \"2001:db8::44\");\n        shouldEqual(expanded.canonicalKey(), compressed.canonicalKey());\n        shouldEqual(expanded, compressed);\n    }\n\n    public void it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key() {\n        DirectRemoteIpAddress address = new DirectRemoteIpAddress(\"192.0.2.40\");\n\n        shouldEqual(address.canonicalKey(), \"192.0.2.40\");\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "GREEN is established: selected example 1/1, complete subject specification 2/2, zero pending stubs, and affected reactor verification passes. I’m performing final provenance/hash and worktree inspection without committing or touching dataset files.",
+      "tool_calls": [
+        {
+          "id": "call_Er9akAF4NXBENsil9BxjIaQA|fc_0d7a0ef99716c557016a592c2caaf88191a7f9755a36770cb7",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --check && git diff --stat && git diff -- identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java && printf '%s\\n' '--- allowed-path status ---' && git status --short -- identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java && printf '%s\\n' '--- full status ---' && git status --short",
+              "timeout": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Er9akAF4NXBENsil9BxjIaQA|fc_0d7a0ef99716c557016a592c2caaf88191a7f9755a36770cb7",
+      "name": "bash",
+      "content": " docs/dataset/manifest.jsonl                        | 10 ++++++++\n .../stateless-local-and-oidc-security.feature      | 30 +++++++++++++++++++---\n 2 files changed, 37 insertions(+), 3 deletions(-)\n--- allowed-path status ---\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\n?? identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java\n--- full status ---\n M docs/dataset/manifest.jsonl\n M src/test/resources/features/stateless-local-and-oidc-security.feature\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeAcceptanceHarness.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeSteps.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth002AcceptanceIT.java\n?? docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/\n?? docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/\n?? docs/dataset/artifacts/0030-local-login-rolling-limiter-sixth-attempt/\n?? docs/dataset/artifacts/0031-local-login-rolling-limiter-success-reset/\n?? docs/dataset/artifacts/final-curation/0028-promotion-overlay-a45f4dcd.json\n?? docs/dataset/artifacts/final-curation/0028-rejection-overlay-ecd2ed0c.json\n?? docs/dataset/artifacts/final-curation/0029-promotion-overlay-ebe350e0.json\n?? docs/dataset/artifacts/final-curation/0030-promotion-overlay-af4d9cd5.json\n?? docs/dataset/artifacts/final-curation/0031-promotion-overlay-22014e7b.json\n?? docs/dataset/curated/sft-candidates/0028-direct-remote-ip-address-canonical-ipv6-identity.corrected-ecd2ed0c.messages.json\n?? docs/dataset/curated/sft-candidates/0028-direct-remote-ip-address-canonical-ipv6-identity.messages.json\n?? docs/dataset/curated/sft-candidates/0029-local-login-attempt-key-pair-identity.messages.json\n?? docs/dataset/curated/sft-candidates/0030-local-login-rolling-limiter-sixth-attempt.messages.json\n?? docs/dataset/curated/sft-candidates/0031-local-login-rolling-limiter-success-reset.messages.json\n?? docs/dataset/raw/v2/0028-direct-remote-ip-address-canonical-ipv6-identity.json\n?? docs/dataset/raw/v2/0029-local-login-attempt-key-pair-identity.json\n?? docs/dataset/raw/v2/0030-local-login-rolling-limiter-sixth-attempt.json\n?? docs/dataset/raw/v2/0031-local-login-rolling-limiter-success-reset.json\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\n?? identity-access-domain/src/test/\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_qdZzdfTtnqr81ghuo2RHnHAf|fc_0d7a0ef99716c557016a592c31d9508191a6cbb65cbcdcad42",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java identity-access-domain/target/direct-remote-ipv4-baseline.json identity-access-domain/target/direct-remote-ipv4-red.json identity-access-domain/target/direct-remote-ipv4-green-selected.json identity-access-domain/target/direct-remote-ipv4-green-complete.json identity-access-domain/target/direct-remote-ipv4-green-complete-generation.json && git rev-parse HEAD HEAD^{tree}",
+              "timeout": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_qdZzdfTtnqr81ghuo2RHnHAf|fc_0d7a0ef99716c557016a592c31d9508191a6cbb65cbcdcad42",
+      "name": "bash",
+      "content": "adbf2339a1d803a379cc810064de6df6a0061454b30cd3fcfa01dd5c39087bfb  identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\n2b7de23f3511432beedd3a634362882d1786269b27348161993aaae578acc548  identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java\n22ce82851c5e8551f547cac2989fc3d8dcd9cd9f78849e38d2474df8088ac97e  identity-access-domain/target/direct-remote-ipv4-baseline.json\n72a68b26e2bae3b261c8fce6ac0ba8b3ee01ba2c6b23aa8da0c126f53df9618e  identity-access-domain/target/direct-remote-ipv4-red.json\nb098e763a3de083c766a9d5eaec423db7994ba9daf2fe5eb35e1c7ee44458cbd  identity-access-domain/target/direct-remote-ipv4-green-selected.json\nc5e159ca2ae90cb0b1f6046142a83e0a8aaccb45852a816db68e8abd8bec18e7  identity-access-domain/target/direct-remote-ipv4-green-complete.json\n5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea  identity-access-domain/target/direct-remote-ipv4-green-complete-generation.json\nec82b033c9a9d691b2b6b27c65566f07f241d12c\n9f4978d3d085b295b2698fb776fbc25f8f79626d\n",
+      "is_error": false
+    }
+  ]
+}

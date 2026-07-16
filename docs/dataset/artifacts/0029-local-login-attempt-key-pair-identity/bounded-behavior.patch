@@ -1,0 +1,40 @@
+diff --git a/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java b/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java
+new file mode 100644
+index 0000000..79cc792
+--- /dev/null
++++ b/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java
+@@ -0,0 +1,4 @@
++package works.magrathea.git.identity.access.domain;
++
++public record LocalLoginAttemptKey(
++        DirectRemoteIpAddress directRemoteIpAddress, String username) {}
+diff --git a/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginAttemptKeySpec.java b/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginAttemptKeySpec.java
+new file mode 100644
+index 0000000..62dc87b
+--- /dev/null
++++ b/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginAttemptKeySpec.java
+@@ -0,0 +1,24 @@
++package spec.works.magrathea.git.identity.access.domain;
++
++import works.magrathea.git.identity.access.domain.DirectRemoteIpAddress;
++import works.magrathea.git.identity.access.domain.LocalLoginAttemptKey;
++
++public class LocalLoginAttemptKeySpec extends LocalLoginAttemptKeySpecSupport {
++    public void it_uses_canonical_direct_address_and_exact_username_as_pair_identity() {
++        DirectRemoteIpAddress compressedAddress =
++                new DirectRemoteIpAddress("2001:db8::44");
++        DirectRemoteIpAddress expandedAddress =
++                new DirectRemoteIpAddress("2001:0db8:0:0:0:0:0:44");
++
++        LocalLoginAttemptKey compressedPair =
++                new LocalLoginAttemptKey(compressedAddress, "local.admin");
++        LocalLoginAttemptKey equivalentPair =
++                new LocalLoginAttemptKey(expandedAddress, "local.admin");
++        LocalLoginAttemptKey caseDistinctPair =
++                new LocalLoginAttemptKey(compressedAddress, "LOCAL.ADMIN");
++
++        shouldBeARecord();
++        shouldEqual(equivalentPair, compressedPair);
++        shouldNotEqual(caseDistinctPair, compressedPair);
++    }
++}

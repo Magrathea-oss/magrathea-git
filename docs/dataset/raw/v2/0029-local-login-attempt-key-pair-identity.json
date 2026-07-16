@@ -1,0 +1,648 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0029-local-login-attempt-key-pair-identity",
+  "parentEpisodeId": "0028-direct-remote-ip-address-canonical-ipv6-identity",
+  "continuationId": "local-login-attempt-key-pair-identity",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+    "initialCommit": "ec82b033c9a9d691b2b6b27c65566f07f241d12c",
+    "initialTree": "9f4978d3d085b295b2698fb776fbc25f8f79626d",
+    "finalCommit": "ec82b033c9a9d691b2b6b27c65566f07f241d12c",
+    "finalTree": "71bf211877f0268398ff08ab37c86072cf967278",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-3790931",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-3790931; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 authoritative",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Initial/final worktree preserves prior Story, dataset episode 0028, and DirectRemoteIpAddress state. Exactly two authorized LocalLoginAttemptKey Java files were added; HEAD remained unchanged. Cumulative product-only synthetic tree 71bf211877f0268398ff08ab37c86072cf967278.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement exactly ONE next pure-domain Spec-BDD slice supporting REQ-AUTH-002 in `identity-access-domain`: an immutable local login-attempt key whose identity is the pair `(DirectRemoteIpAddress, exact case-sensitive username)`. One example must prove equivalent canonical IP values share a pair for identical `local.admin`, while `LOCAL.ADMIN` is a distinct pair. Do not implement validation grammar, limiter window/counting, token profile, app/infra/adapters/Cucumber/docs/POM. Subject/spec initially absent: follow javaspec describe → generated skeleton → meaningful RED → smallest GREEN exactly and stop. Capture launcher fingerprint/provenance, leave uncommitted, request dataset recording.",
+    "requirements": [
+      "REQ-AUTH-002",
+      "ADR-0013"
+    ],
+    "requirementIds": [
+      "REQ-AUTH-002"
+    ],
+    "scenarioIds": [
+      "REQ-AUTH-002-local-login-attempt-key",
+      "Discover and exchange a local credential under the durable stateless login policy"
+    ],
+    "allowedFiles": [
+      "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java",
+      "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginAttemptKeySpec.java",
+      "identity-access-domain/target/** (ignored verification evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "One sealed pure-domain new-subject JavaSpec RAW_EVENT_STREAM with exact RC4 provenance, strict describe/generate boundaries, meaningful no-write and generated-constructor RED, one production edit, focused/domain/Maven GREEN, exact postimages and bounded patch, preserved prior Story/dataset/domain state, schema-valid structure, privacy-safe exact-source candidate, and repository-level partition grouping.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 266 zero-rooted canonical event links, source file hashes, metadata/seal bindings, and terminal hash independently recomputed."
+      },
+      {
+        "name": "agentPromptWorkflow",
+        "status": "PASS",
+        "evidence": "spec-driven, bdd-java-spec-driven-v9, bdd-java, RAW_EVENT_STREAM, and runtime tool-registry fingerprint e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d agree."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Corrected pre-baseline result sequence 27 binds the exact selected JAR path, launcher 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+      },
+      {
+        "name": "initialDirtyBoundary",
+        "status": "PASS",
+        "evidence": "Initial commit ec82b033/tree 9f4978d3 disclosed prior Story, dataset episode 0028, and DirectRemoteIpAddress state; both LocalLoginAttemptKey paths were absent at sequence 54."
+      },
+      {
+        "name": "describeBoundary",
+        "status": "PASS",
+        "evidence": "Describe result sequence 90 created the initial JavaSpec and support only and explicitly reported no production class. Dry-run result 135 still described production as missing after both specification edits."
+      },
+      {
+        "name": "generationBoundary",
+        "status": "PASS",
+        "evidence": "Generation call call_YD9tw0vS7jUwQXbSxOsMkLTX|fc_0f212969d6191e27016a59151460b081919f4ff8e6b71cb805 first created production; result sequence 150 contains the exact Generated record skeleton output line."
+      },
+      {
+        "name": "redGreenChronology",
+        "status": "PASS",
+        "evidence": "Existing domain baseline passed 1/1 under Java 21; no-write missing-production RED preceded generation; generated zero-component record produced constructor compilation RED; one production edit preceded focused 1/1, complete 2/2, Maven test, and Maven verify GREEN."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Seal changedFiles lists exactly the two authorized LocalLoginAttemptKey Java files. Final reads and hashes 62fc46fb.../375c7bfe..., reversible bounded patch f4559fd6..., and cumulative product-only synthetic tree 71bf2118... agree."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "Exactly one public JavaSpec example covers immutable pair identity for canonical-equivalent direct address values and exact username case distinction; validation, counting, windows, tokens, and non-domain layers remain excluded."
+      },
+      {
+        "name": "preexistingWorkPreservation",
+        "status": "PASS",
+        "evidence": "Initial Story, acceptance, dataset episode 0028, and DirectRemoteIpAddress files remain outside seal.changedFiles and the bounded behavior patch."
+      },
+      {
+        "name": "sealedPatchDisclosure",
+        "status": "WARN",
+        "evidence": "The authentic 80,210-byte worktree patch contains pre-existing tracked Story/dataset diffs and excludes untracked behavior files. It is retained only for seal binding; exact sealed no-index outputs and postimages define the bounded behavior patch."
+      },
+      {
+        "name": "correctedIncidents",
+        "status": "WARN",
+        "evidence": "A repository-root fingerprint exited 127 and an unprofiled baseline selected Java 8 and exited 64; both were no-write and corrected before describe. Expected runner reports were absent when compilation stopped before report creation."
+      },
+      {
+        "name": "duplicateAbsence",
+        "status": "PASS",
+        "evidence": "Trace ID, LocalLoginAttemptKey postimage pair, episode ID, slice ID, and candidate were absent from the prior 73-line manifest/dataset."
+      },
+      {
+        "name": "candidateChronologyAndPairing",
+        "status": "PASS",
+        "evidence": "All 24 retained real structured calls follow exact source assistant text, every selected multi-call group is complete, and all calls precede matching sealed-order results."
+      },
+      {
+        "name": "candidatePrivacy",
+        "status": "PASS",
+        "evidence": "Private Maven roots are neutralized in derived tool outputs; raw trajectory paths, private final handoff paths, wiki content, and harness trailers are excluded."
+      },
+      {
+        "name": "workflowOwnedSchema",
+        "status": "PASS",
+        "evidence": "Raw episode is prepared for direct validation against the installed workflow-owned V2 schema."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 27,
+      "timestamp": "2026-07-16T17:28:00.826Z",
+      "eventType": "launcher_fingerprint",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec --launcher-fingerprint",
+        "timeout": 120
+      },
+      "result": "Exact selected JAR path, launcher 1.0.0-RC4-dev-3790931, and SHA-256 c365d433... captured.",
+      "exitCode": 0,
+      "summary": "Exact pre-baseline JavaSpec executable bound after a no-write wrong-root correction."
+    },
+    {
+      "sequence": 33,
+      "timestamp": "2026-07-16T17:28:06.900Z",
+      "eventType": "initial_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status, HEAD/tree, and relevant-path discovery",
+        "timeout": 120
+      },
+      "result": "HEAD ec82b033..., tree 9f4978d3..., disclosed pre-existing Story/dataset/DirectRemoteIpAddress state.",
+      "exitCode": 0,
+      "summary": "Initial commit/tree and unrelated dirty boundary captured."
+    },
+    {
+      "sequence": 54,
+      "timestamp": "2026-07-16T17:28:19.361Z",
+      "eventType": "new_subject_absence",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "enumerate module files and test LocalLoginAttemptKey production/spec existence"
+      },
+      "result": "Both LocalLoginAttemptKey production and specification paths absent.",
+      "exitCode": 0,
+      "summary": "New-subject pre-authoring absence established."
+    },
+    {
+      "sequence": 78,
+      "timestamp": "2026-07-16T17:28:48.243Z",
+      "eventType": "profile_correction",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --formatter pretty --report target/javaspec-baseline-report.json",
+        "timeout": 120
+      },
+      "result": "Default Java 8 profile rejected existing Java 21 record; no writes; exit 64.",
+      "exitCode": 64,
+      "summary": "Non-semantic baseline profile stop retained before correction."
+    },
+    {
+      "sequence": 84,
+      "timestamp": "2026-07-16T17:28:52.978Z",
+      "eventType": "baseline_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/javaspec-baseline-report.json",
+        "timeout": 120
+      },
+      "result": "Existing DirectRemoteIpAddress JavaSpec passed 1/1 with zero pending.",
+      "exitCode": 0,
+      "summary": "Authoritative Java 21 domain baseline passed."
+    },
+    {
+      "sequence": 90,
+      "timestamp": "2026-07-16T17:28:59.399Z",
+      "eventType": "describe",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "toolCallId": "call_AJ3YOHwzNOrUakYO6mjDweUS|fc_0f212969d6191e27016a5914da65ec81918d9c2471918ec1e8",
+        "command": "cd identity-access-domain && ../bin/javaspec describe works.magrathea.git.identity.access.domain.LocalLoginAttemptKey",
+        "timeout": 120
+      },
+      "result": "Generated specification/support and explicitly no production class.",
+      "exitCode": 0,
+      "summary": "Describe created the initial JavaSpec only."
+    },
+    {
+      "sequence": 111,
+      "timestamp": "2026-07-16T17:29:22.330Z",
+      "eventType": "specification_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginAttemptKeySpec.java",
+        "change": "replace generated placeholder with one pair-identity example"
+      },
+      "result": "One bounded replacement authored the behavior example.",
+      "exitCode": 0,
+      "summary": "Canonical address and exact username pair identity specified first."
+    },
+    {
+      "sequence": 123,
+      "timestamp": "2026-07-16T17:29:30.505Z",
+      "eventType": "specification_import_correction",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginAttemptKeySpec.java",
+        "change": "add DirectRemoteIpAddress import"
+      },
+      "result": "One bounded import replacement completed the specification source.",
+      "exitCode": 0,
+      "summary": "No production path existed during the specification-only correction."
+    },
+    {
+      "sequence": 135,
+      "timestamp": "2026-07-16T17:29:42.793Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --dry-run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginAttemptKey --example it_uses_canonical_direct_address_and_exact_username_as_pair_identity --report target/local-login-attempt-key-red-report.json --generation-report target/local-login-attempt-key-red-generation.json",
+        "timeout": 120
+      },
+      "result": "Missing production record; exactly one skeleton proposed; zero writes; exit 1.",
+      "exitCode": 1,
+      "summary": "Meaningful no-write missing-production RED established after specification edits."
+    },
+    {
+      "sequence": 150,
+      "timestamp": "2026-07-16T17:29:57.915Z",
+      "eventType": "generation_and_red",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "toolCallId": "call_YD9tw0vS7jUwQXbSxOsMkLTX|fc_0f212969d6191e27016a59151460b081919f4ff8e6b71cb805",
+        "command": "cd identity-access-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginAttemptKey --example it_uses_canonical_direct_address_and_exact_username_as_pair_identity --report target/local-login-attempt-key-generation-run-report.json --generation-report target/local-login-attempt-key-generation.json",
+        "timeout": 120
+      },
+      "result": "Generated exact record skeleton; compilation failed because zero-component record lacked the required pair constructor; exit 1.",
+      "exitCode": 1,
+      "summary": "JavaSpec first created production and established generated constructor RED."
+    },
+    {
+      "sequence": 168,
+      "timestamp": "2026-07-16T17:30:09.790Z",
+      "eventType": "generated_preimage_hash",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "capture no-index patches and generated production SHA-256",
+        "timeout": 120
+      },
+      "result": "Generated production skeleton hash 37af4d19... and one-example specification captured.",
+      "exitCode": 0,
+      "summary": "Generated production preimage bound before implementation."
+    },
+    {
+      "sequence": 174,
+      "timestamp": "2026-07-16T17:30:20.097Z",
+      "eventType": "production_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java",
+        "change": "replace empty component list with DirectRemoteIpAddress and String components"
+      },
+      "result": "One bounded replacement changed only the generated record declaration.",
+      "exitCode": 0,
+      "summary": "Smallest coherent immutable GREEN implementation applied."
+    },
+    {
+      "sequence": 186,
+      "timestamp": "2026-07-16T17:30:29.470Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginAttemptKey --example it_uses_canonical_direct_address_and_exact_username_as_pair_identity --report target/local-login-attempt-key-green-report.json --generation-report target/local-login-attempt-key-green-generation.json",
+        "timeout": 120
+      },
+      "result": "Focused example passed 1/1 with zero pending.",
+      "exitCode": 0,
+      "summary": "Focused behavior GREEN."
+    },
+    {
+      "sequence": 195,
+      "timestamp": "2026-07-16T17:30:32.947Z",
+      "eventType": "generation_completion",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/target/local-login-attempt-key-green-generation.json"
+      },
+      "result": "NO_CHANGES, appliedWrites 0, pendingGenerationWork 0, pendingStubs empty.",
+      "exitCode": 0,
+      "summary": "Generation completeness confirmed."
+    },
+    {
+      "sequence": 201,
+      "timestamp": "2026-07-16T17:30:38.169Z",
+      "eventType": "final_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/javaspec-complete-report.json --generation-report target/javaspec-complete-generation.json",
+        "timeout": 120
+      },
+      "result": "Complete identity-access-domain JavaSpec passed 2/2 with zero pending.",
+      "exitCode": 0,
+      "summary": "Complete domain behavior GREEN."
+    },
+    {
+      "sequence": 213,
+      "timestamp": "2026-07-16T17:30:52.386Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -q -pl identity-access-domain test",
+        "timeout": 240
+      },
+      "result": "Affected module Maven test exited 0.",
+      "exitCode": 0,
+      "summary": "Affected module tests passed."
+    },
+    {
+      "sequence": 219,
+      "timestamp": "2026-07-16T17:30:59.467Z",
+      "eventType": "final_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -q -pl identity-access-domain verify",
+        "timeout": 240
+      },
+      "result": "Affected module Maven verify exited 0.",
+      "exitCode": 0,
+      "summary": "Affected module verification passed."
+    },
+    {
+      "sequence": 231,
+      "timestamp": "2026-07-16T17:31:08.859Z",
+      "eventType": "final_production_postimage",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java"
+      },
+      "result": "Complete final two-component record source captured.",
+      "exitCode": 0,
+      "summary": "Final production postimage observed."
+    },
+    {
+      "sequence": 232,
+      "timestamp": "2026-07-16T17:31:08.859Z",
+      "eventType": "final_specification_postimage",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginAttemptKeySpec.java"
+      },
+      "result": "Complete final one-example JavaSpec source captured.",
+      "exitCode": 0,
+      "summary": "Final specification postimage observed."
+    },
+    {
+      "sequence": 240,
+      "timestamp": "2026-07-16T17:31:22.236Z",
+      "eventType": "final_scope_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "patch hygiene, allowed status, SHA-256 postimages, HEAD/tree, and full status",
+        "timeout": 120
+      },
+      "result": "Final hashes 62fc46fb.../375c7bfe..., unchanged HEAD/tree, clean patch checks, and preserved unrelated status captured.",
+      "exitCode": 0,
+      "summary": "Final bounded scope, postimages, and provenance bound."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/bounded-behavior.patch",
+      "sha256": "f4559fd65b18498815dd4ab22b397ade444188ef02603c14c8791f7cc5574508",
+      "byteSize": 2157,
+      "description": "Exact reversible two-new-file behavior delta reconstructed from sealed no-index output and matching postimages."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec --launcher-fingerprint",
+        "exitCode": 0,
+        "summary": "Exact selected JAR path, version, and SHA-256 captured before baseline."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/javaspec-baseline-report.json",
+        "exitCode": 0,
+        "summary": "Existing JavaSpec baseline passed 1/1."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --dry-run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginAttemptKey --example it_uses_canonical_direct_address_and_exact_username_as_pair_identity --report target/local-login-attempt-key-red-report.json --generation-report target/local-login-attempt-key-red-generation.json",
+        "exitCode": 1,
+        "summary": "No-write missing-production RED with exactly one proposed skeleton."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginAttemptKey --example it_uses_canonical_direct_address_and_exact_username_as_pair_identity --report target/local-login-attempt-key-generation-run-report.json --generation-report target/local-login-attempt-key-generation.json",
+        "exitCode": 1,
+        "summary": "Exact skeleton generated, followed by pair-constructor compilation RED."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginAttemptKey --example it_uses_canonical_direct_address_and_exact_username_as_pair_identity --report target/local-login-attempt-key-green-report.json --generation-report target/local-login-attempt-key-green-generation.json",
+        "exitCode": 0,
+        "summary": "Focused behavior 1/1 GREEN, zero pending."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/javaspec-complete-report.json --generation-report target/javaspec-complete-generation.json",
+        "exitCode": 0,
+        "summary": "Complete domain JavaSpec 2/2 GREEN, zero pending."
+      },
+      {
+        "command": "./mvnw -q -pl identity-access-domain test",
+        "exitCode": 0,
+        "summary": "Affected module tests passed."
+      },
+      {
+        "command": "./mvnw -q -pl identity-access-domain verify",
+        "exitCode": 0,
+        "summary": "Affected module verification passed."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/trace-validation.json",
+        "sha256": "27a52ca5037310d0d9afbd28cf5d4d5028306362216c8badafe1919ec3408c8e",
+        "mediaType": "application/json",
+        "byteSize": 6631,
+        "description": "Trace validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/bounded-behavior.patch",
+        "sha256": "f4559fd65b18498815dd4ab22b397ade444188ef02603c14c8791f7cc5574508",
+        "mediaType": "text/x-patch",
+        "byteSize": 2157,
+        "description": "Bounded behavior patch."
+      },
+      {
+        "path": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/evidence-summary.md",
+        "sha256": "4feb0b71ff6bbddb296277f383439babd357b8653f86ec49b626a35e7f1d7410",
+        "mediaType": "text/markdown",
+        "byteSize": 2274,
+        "description": "Evidence summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/resume-capsule.md",
+        "sha256": "1ef3f4f41ba8209d10e522f9635a0ca72b018f4af7066c2823f3a5e79e003437",
+        "mediaType": "text/markdown",
+        "byteSize": 2402,
+        "description": "Resume capsule."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "LocalLoginAttemptKey is an immutable two-component record whose equality uses canonical direct-address value identity and exact case-sensitive username identity."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": null,
+    "peakContextTokens": 35930,
+    "totalInputTokens": 91699,
+    "cachedInputTokens": 679424,
+    "outputTokens": 8771,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 38
+  },
+  "curation": {
+    "status": "CURATED_SFT_CANDIDATE",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "Independent dataset-curator approval is required.",
+      "REQ-AUTH-002 remains partial: username validation, limiter counting/window/durability, tokens, Forwarded handling, application/infrastructure/adapters, persistence, and acceptance are excluded.",
+      "The authentic sealed worktree patch contains pre-existing tracked Story/dataset state and excludes untracked behavior files; exact sealed no-index outputs, final reads, hashes, and bounded patch close the behavior boundary.",
+      "Wrong-root fingerprint and default-Java-8 baseline attempts remain immutable raw; both were no-write and corrected before subject authoring/production creation.",
+      "No reward, RL sidecar, preference artifact, evaluation case, or final curation approval was emitted."
+    ],
+    "sftEligibility": {
+      "status": "CANDIDATE",
+      "reason": "Mechanically valid privacy-safe chronological RAW_EVENT_STREAM JavaSpec behavior with exact source assistant text, complete selected multi-call groups, executable provenance, strict new-subject boundaries, meaningful RED/GREEN, one production edit, exact postimages/patch, and repository-level grouping; independent curation remains required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No independent evaluation approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/events.jsonl",
+      "sha256": "2421dc1c4a962dd5e0daad3da787a9936bfeba45e6107c27b2bf46ce8a4cc09e",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 588481,
+      "description": "Immutable sealed event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/metadata.json",
+      "sha256": "7ee1eb28a979b5654ecaa6670b30b77d097bce3099d9e4676caa1c1b5c819d85",
+      "mediaType": "application/json",
+      "byteSize": 3986,
+      "description": "Immutable trajectory metadata."
+    },
+    {
+      "path": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/seal.json",
+      "sha256": "91f3003140437ad5eb95960067d0dca425815f139c2f33d4b18c3ee3e13cb658",
+      "mediaType": "application/json",
+      "byteSize": 6187,
+      "description": "Immutable trajectory seal."
+    },
+    {
+      "path": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/sealed-worktree.patch",
+      "sha256": "d5a022e533c541b3e9b045a2d685555bb74a73eec1c3e5dd9518bde288daa7f3",
+      "mediaType": "text/x-patch",
+      "byteSize": 80210,
+      "description": "Authentic sealed Git worktree patch containing pre-existing tracked Story/dataset state; retained only for seal binding."
+    },
+    {
+      "path": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/bounded-behavior.patch",
+      "sha256": "f4559fd65b18498815dd4ab22b397ade444188ef02603c14c8791f7cc5574508",
+      "mediaType": "text/x-patch",
+      "byteSize": 2157,
+      "description": "Exact reversible two-new-file behavior delta reconstructed from sealed no-index outputs and matching postimages."
+    },
+    {
+      "path": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/trace-validation.json",
+      "sha256": "27a52ca5037310d0d9afbd28cf5d4d5028306362216c8badafe1919ec3408c8e",
+      "mediaType": "application/json",
+      "byteSize": 6631,
+      "description": "Independent hash-chain, generation-boundary, chronology, scope, pairing, and privacy validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/evidence-summary.md",
+      "sha256": "4feb0b71ff6bbddb296277f383439babd357b8653f86ec49b626a35e7f1d7410",
+      "mediaType": "text/markdown",
+      "byteSize": 2274,
+      "description": "Evidence summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/resume-capsule.md",
+      "sha256": "1ef3f4f41ba8209d10e522f9635a0ca72b018f4af7066c2823f3a5e79e003437",
+      "mediaType": "text/markdown",
+      "byteSize": 2402,
+      "description": "Resume capsule."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "ec82b033c9a9d691b2b6b27c65566f07f241d12c",
+    "currentTree": "71bf211877f0268398ff08ab37c86072cf967278",
+    "requirementIds": [
+      "REQ-AUTH-002"
+    ],
+    "scenarioIds": [
+      "REQ-AUTH-002-local-login-attempt-key"
+    ],
+    "currentBehavior": "Immutable LocalLoginAttemptKey pair identity over canonical DirectRemoteIpAddress and exact case-sensitive username; equivalent addresses with local.admin compare equal while LOCAL.ADMIN is distinct.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java",
+        "sha256": "d16a4a1084b82e99fc97e46d44d0e6090cadcf07d002df9082f3b2489d97e825",
+        "byteSize": 2422
+      },
+      {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java",
+        "sha256": "f26318b9dd3987215040900608fbcd030fd0df9a7c048c313a771067a457dfee",
+        "byteSize": 710
+      },
+      {
+        "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java",
+        "sha256": "62fc46fbe19191d513a1100abdc0542edf386708662d59a66affdf4e1f16737b",
+        "byteSize": 162
+      },
+      {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginAttemptKeySpec.java",
+        "sha256": "375c7bfe6f2f240199b759cc1b71cde7644f9a5e6832e872128e34d073869777",
+        "byteSize": 1113
+      }
+    ],
+    "lastVerifiedResult": "Focused JavaSpec 1/1, complete identity-access-domain JavaSpec 2/2, Maven test/verify exit 0, zero pending generation work/stubs.",
+    "lastFailureOrStop": "Generated empty record lacked the required (DirectRemoteIpAddress, String) constructor; compilation RED preceded the sole production edit.",
+    "unresolvedWork": [
+      "Independent dataset-curator review.",
+      "Remaining REQ-AUTH-002 domain, Story, application, infrastructure, persistence, and acceptance behavior."
+    ],
+    "allowedFiles": [
+      "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java",
+      "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginAttemptKeySpec.java",
+      "docs/dataset/**"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-3790931; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b",
+    "nextPermittedAction": "Parent delegates read-only independent review of exact episode-0029 raw, candidate, validations, source hashes, generation boundary, bounded patch, and repository-level partition family."
+  }
+}

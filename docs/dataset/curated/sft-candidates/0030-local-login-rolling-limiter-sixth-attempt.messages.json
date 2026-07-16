@@ -1,0 +1,1058 @@
+{
+  "schemaVersion": "derived-sft-messages-v1",
+  "episodeId": "0030-local-login-rolling-limiter-sixth-attempt",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "coverage": {
+    "requirementId": "REQ-AUTH-002",
+    "sliceId": "REQ-AUTH-002-local-login-rolling-limiter-sixth-attempt",
+    "classification": "PARTIAL_PURE_DOMAIN_SUPPORT",
+    "behavior": "Failures at 12:00–12:04 for one pair key produce Limited(600 remaining whole seconds) for the 12:05 sixth attempt.",
+    "gherkinScenario": "Discover and exchange a local credential under the durable stateless login policy",
+    "gherkinScenarioCompletion": false,
+    "note": "Excluded and non-domain behavior remains unresolved."
+  },
+  "derivationPolicy": {
+    "chronology": "Ascending sealed chronology from fingerprint and baseline through describe/generate, RED/GREEN, final postimages, and hashes.",
+    "sourceAssistantMessageSequences": [
+      18,
+      24,
+      90,
+      96,
+      102,
+      108,
+      114,
+      126,
+      132,
+      144,
+      150,
+      156,
+      162,
+      168,
+      174,
+      180,
+      186,
+      192,
+      198,
+      204,
+      210,
+      216,
+      222,
+      228,
+      240,
+      246
+    ],
+    "sourceToolStartSequences": [
+      19,
+      25,
+      91,
+      97,
+      103,
+      109,
+      115,
+      127,
+      133,
+      145,
+      151,
+      157,
+      163,
+      169,
+      175,
+      181,
+      187,
+      193,
+      199,
+      205,
+      211,
+      217,
+      223,
+      229,
+      241,
+      247
+    ],
+    "sourceResultSequences": [
+      21,
+      27,
+      93,
+      99,
+      105,
+      111,
+      117,
+      129,
+      135,
+      147,
+      153,
+      159,
+      165,
+      171,
+      177,
+      183,
+      189,
+      195,
+      201,
+      207,
+      213,
+      219,
+      225,
+      231,
+      243,
+      249
+    ],
+    "retainedSourceGroups": [
+      {
+        "assistantSequence": 18,
+        "toolStartSequences": [
+          19
+        ],
+        "resultSequences": [
+          21
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 24,
+        "toolStartSequences": [
+          25
+        ],
+        "resultSequences": [
+          27
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 90,
+        "toolStartSequences": [
+          91
+        ],
+        "resultSequences": [
+          93
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 96,
+        "toolStartSequences": [
+          97
+        ],
+        "resultSequences": [
+          99
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 102,
+        "toolStartSequences": [
+          103
+        ],
+        "resultSequences": [
+          105
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 108,
+        "toolStartSequences": [
+          109
+        ],
+        "resultSequences": [
+          111
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 114,
+        "toolStartSequences": [
+          115
+        ],
+        "resultSequences": [
+          117
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 126,
+        "toolStartSequences": [
+          127
+        ],
+        "resultSequences": [
+          129
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 132,
+        "toolStartSequences": [
+          133
+        ],
+        "resultSequences": [
+          135
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 144,
+        "toolStartSequences": [
+          145
+        ],
+        "resultSequences": [
+          147
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 150,
+        "toolStartSequences": [
+          151
+        ],
+        "resultSequences": [
+          153
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 156,
+        "toolStartSequences": [
+          157
+        ],
+        "resultSequences": [
+          159
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 162,
+        "toolStartSequences": [
+          163
+        ],
+        "resultSequences": [
+          165
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 168,
+        "toolStartSequences": [
+          169
+        ],
+        "resultSequences": [
+          171
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 174,
+        "toolStartSequences": [
+          175
+        ],
+        "resultSequences": [
+          177
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 180,
+        "toolStartSequences": [
+          181
+        ],
+        "resultSequences": [
+          183
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 186,
+        "toolStartSequences": [
+          187
+        ],
+        "resultSequences": [
+          189
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 192,
+        "toolStartSequences": [
+          193
+        ],
+        "resultSequences": [
+          195
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 198,
+        "toolStartSequences": [
+          199
+        ],
+        "resultSequences": [
+          201
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 204,
+        "toolStartSequences": [
+          205
+        ],
+        "resultSequences": [
+          207
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 210,
+        "toolStartSequences": [
+          211
+        ],
+        "resultSequences": [
+          213
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 216,
+        "toolStartSequences": [
+          217
+        ],
+        "resultSequences": [
+          219
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 222,
+        "toolStartSequences": [
+          223
+        ],
+        "resultSequences": [
+          225
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 228,
+        "toolStartSequences": [
+          229
+        ],
+        "resultSequences": [
+          231
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 240,
+        "toolStartSequences": [
+          241
+        ],
+        "resultSequences": [
+          243
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 246,
+        "toolStartSequences": [
+          247
+        ],
+        "resultSequences": [
+          249
+        ],
+        "callCount": 1
+      }
+    ],
+    "toolCalls": "Real source names, IDs, and bounded arguments; complete selected groups retained.",
+    "toolResults": "Complete source results with isError preserved; only private Maven roots and harness trailers removed.",
+    "removed": [
+      "wiki activity",
+      "broad requirement/documentation reads",
+      "CLI help",
+      "trajectory-path inspection",
+      "private final handoff paths",
+      "harness trailers"
+    ],
+    "hiddenReasoningIncluded": false
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "describeToolCallId": "call_0CHhm7AZNJ5DWPxwQMUsx86I|fc_0e8bef853247754d016a591cba6ed481919457804b5c46b7dd",
+    "generationToolCallId": "call_JDZZPxUbu3WNZb8QSqUTPBbt|fc_0e8bef853247754d016a591d01c1848191b825bae1ba071fd2",
+    "generationCommand": "cd identity-access-domain && ../bin/javaspec run --generate --compile --profile java21 --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window --formatter pretty --report target/javaspec-generated-red.json --generation-report target/javaspec-generated-red-generation.json",
+    "generatedOutputLine": "Generated class skeleton: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java",
+    "productionPath": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java",
+    "manualProductionShellBeforeGeneration": false
+  },
+  "patchProvenance": {
+    "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_TRACKED_STORY_AND_DATASET_DIFFS_ONLY",
+    "sealedWorktreePatchSha256": "86de0344b1f6c523331b59fc6f1685ec9c6fd19ff4a7d48fa4afae4387432dfa",
+    "boundedPatchSha256": "0c42f4e34d597388e7010ddf55099ff5845ce6c5774ff8fc39b9d6fd607bd6ff",
+    "note": "Sealed patch retains prior tracked state; bounded patch derives from sealed postimages."
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 30,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16",
+      "0020-canonical-explanation-json-utf8",
+      "0021-canonical-explanation-utf16-order",
+      "0022-canonical-explanation-value-text",
+      "0023-canonical-explanation-value-object",
+      "0024-canonical-explanation-value-array",
+      "0025-canonical-explanation-evidence-array",
+      "0026-canonical-explanation-identifier",
+      "0027-canonical-explanation-hash-text-admission",
+      "0028-direct-remote-ip-address-canonical-ipv6-identity",
+      "0029-local-login-attempt-key-pair-identity",
+      "0030-local-login-rolling-limiter-sixth-attempt"
+    ],
+    "reason": "LocalLoginRollingLimiter consumes LocalLoginAttemptKey and DirectRemoteIpAddress in the same REQ-AUTH-002 and repository commit-ancestry lineage; repository-level grouping prevents train/evaluation leakage."
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Implement one new-subject pure-domain JavaSpec behavior with exact pre-baseline executable provenance, strict describe/generate boundaries, meaningful RED, the smallest coherent GREEN, and broad verification."
+    },
+    {
+      "role": "user",
+      "content": "For REQ-AUTH-002-local-login-rolling-limiter-sixth-attempt, add an immutable bounded LocalLoginRollingLimiter for one LocalLoginAttemptKey. In one JavaSpec example, record five controlled failures inside 15 minutes and prove the sixth-attempt decision is Limited with the remaining whole-second delay. Exclude separate expiry, clearing, persistence, isolation, invalid input, application/infrastructure/HTTP/token behavior, Cucumber, features, docs, and POMs. The subject/spec are absent: use describe, author the spec, capture RED, and make run --generate the first creator of production."
+    },
+    {
+      "role": "assistant",
+      "content": "Raw capture is present. I’ll now fingerprint the project launcher before any baseline execution or edits.",
+      "tool_calls": [
+        {
+          "id": "call_JOpgXEMtqZl3a606ygK2D6UQ|fc_0e8bef853247754d016a591c64a6a081918a1d1069554a2c7d",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec --launcher-fingerprint"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_JOpgXEMtqZl3a606ygK2D6UQ|fc_0e8bef853247754d016a591c64a6a081918a1d1069554a2c7d",
+      "name": "bash",
+      "content": "javaspec.launcher.version=1.0.0-RC4-dev-3790931\njavaspec.launcher.jar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar\njavaspec.launcher.sha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll establish provenance and verify the delegated slice is layered on the expected uncommitted prerequisite without touching it.",
+      "tool_calls": [
+        {
+          "id": "call_9oubD8DNDJjgcfP0i3jerFF2|fc_0e8bef853247754d016a591c69b0848191a825a29a3722981d",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short && printf 'HEAD=%s\\nTREE=%s\\n' \"$(git rev-parse HEAD)\" \"$(git rev-parse HEAD^{tree})\""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9oubD8DNDJjgcfP0i3jerFF2|fc_0e8bef853247754d016a591c69b0848191a825a29a3722981d",
+      "name": "bash",
+      "content": " M docs/dataset/manifest.jsonl\n M src/test/resources/features/stateless-local-and-oidc-security.feature\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeAcceptanceHarness.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeSteps.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth002AcceptanceIT.java\n?? docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/\n?? docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/\n?? docs/dataset/artifacts/final-curation/0028-promotion-overlay-a45f4dcd.json\n?? docs/dataset/artifacts/final-curation/0028-rejection-overlay-ecd2ed0c.json\n?? docs/dataset/artifacts/final-curation/0029-promotion-overlay-ebe350e0.json\n?? docs/dataset/curated/sft-candidates/0028-direct-remote-ip-address-canonical-ipv6-identity.corrected-ecd2ed0c.messages.json\n?? docs/dataset/curated/sft-candidates/0028-direct-remote-ip-address-canonical-ipv6-identity.messages.json\n?? docs/dataset/curated/sft-candidates/0029-local-login-attempt-key-pair-identity.messages.json\n?? docs/dataset/raw/v2/0028-direct-remote-ip-address-canonical-ipv6-identity.json\n?? docs/dataset/raw/v2/0029-local-login-attempt-key-pair-identity.json\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java\n?? identity-access-domain/src/test/\nHEAD=ec82b033c9a9d691b2b6b27c65566f07f241d12c\nTREE=9f4978d3d085b295b2698fb776fbc25f8f79626d\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "The CLI supports exact class/example filters and deterministic reports. I’ll run the complete current domain specification as the green baseline.",
+      "tool_calls": [
+        {
+          "id": "call_gaWa5cxeB8RImqynjiBACnXi|fc_0e8bef853247754d016a591c9b83f0819180a3d32958dfbe3e",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --formatter pretty --report target/javaspec-baseline.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_gaWa5cxeB8RImqynjiBACnXi|fc_0e8bef853247754d016a591c9b83f0819180a3d32958dfbe3e",
+      "name": "bash",
+      "content": "Found 2 specification(s) in src/test/java.\nProfile compatibility error: record requires Java 17 but target profile is Java 8\nSelected profile: java8 (Java 8)\nSpec/type: spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec -> record works.magrathea.git.identity.access.domain.DirectRemoteIpAddress\nViolations:\n  - spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec -> record works.magrathea.git.identity.access.domain.DirectRemoteIpAddress: type kind: record requires Java 17 but target profile is Java 8\n  - spec.works.magrathea.git.identity.access.domain.LocalLoginAttemptKeySpec -> record works.magrathea.git.identity.access.domain.LocalLoginAttemptKey: type kind: record requires Java 17 but target profile is Java 8\n\n\nCommand exited with code 64",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "The first invocation selected the CLI’s Java 8 default and was configuration-invalid for the existing Java 21 records; it did not execute examples. I’ll rerun the same baseline with the project’s Java 21 profile.",
+      "tool_calls": [
+        {
+          "id": "call_lHExuiDfsKvkJtU3sWFAoRIM|fc_0e8bef853247754d016a591ca1d0e8819185c3a890179cc2be",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/javaspec-baseline-java21.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_lHExuiDfsKvkJtU3sWFAoRIM|fc_0e8bef853247754d016a591ca1d0e8819185c3a890179cc2be",
+      "name": "bash",
+      "content": "Found 2 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec describes record works.magrathea.git.identity.access.domain.DirectRemoteIpAddress; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\nspec.works.magrathea.git.identity.access.domain.LocalLoginAttemptKeySpec describes record works.magrathea.git.identity.access.domain.LocalLoginAttemptKey; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java\nCompilation up to date (5 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts (it uses one canonical identity for equivalent direct ipv6 texts)\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginAttemptKeySpec#it_uses_canonical_direct_address_and_exact_username_as_pair_identity (it uses canonical direct address and exact username as pair identity)\nExamples: 2 total, 2 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Baseline is green (2/2). The admitted API is `LocalLoginRollingLimiter.forKey(key)`, immutable `recordFailureAt(instant)`, and `decisionAt(instant)` returning a typed limited decision with `retryAfterSeconds`; one limiter instance owns one pair and retains at most five counted instants. I’ll confirm both new paths are absent, then `describe` must be the first authoring action.",
+      "tool_calls": [
+        {
+          "id": "call_P0SYczF3hKSSYmqIPPuYnKHU|fc_0e8bef853247754d016a591cb784e08191a6c47e0ca6c961fc",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "test ! -e identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java && test ! -e identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java && printf 'production=ABSENT\\nspecification=ABSENT\\n'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_P0SYczF3hKSSYmqIPPuYnKHU|fc_0e8bef853247754d016a591cb784e08191a6c47e0ca6c961fc",
+      "name": "bash",
+      "content": "production=ABSENT\nspecification=ABSENT\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_0CHhm7AZNJ5DWPxwQMUsx86I|fc_0e8bef853247754d016a591cba6ed481919457804b5c46b7dd",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec describe works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0CHhm7AZNJ5DWPxwQMUsx86I|fc_0e8bef853247754d016a591cba6ed481919457804b5c46b7dd",
+      "name": "bash",
+      "content": "Generated specification support: target/generated-sources/javaspec/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpecSupport.java\nGenerated specification: src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java\nSpecification class: spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec\nDescribed class: works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter\nNo production class was generated. Run `javaspec run` to continue the PHPSpec-style workflow.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "`describe` created only the specification and generated support, as required; production remains absent. I’ll inspect both generated files before adding the single example.",
+      "tool_calls": [
+        {
+          "id": "call_F29fruhv9K1JBgs8VFdUWyBi|fc_0e8bef853247754d016a591cbe98c88191a725e22d77a6ad8b",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_F29fruhv9K1JBgs8VFdUWyBi|fc_0e8bef853247754d016a591cbe98c88191a725e22d77a6ad8b",
+      "name": "read",
+      "content": "package spec.works.magrathea.git.identity.access.domain;\n\nimport works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter;\n\npublic class LocalLoginRollingLimiterSpec extends LocalLoginRollingLimiterSpecSupport {\n    public void it_is_initializable() {\n        shouldHaveType(LocalLoginRollingLimiter.class);\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "The skeleton is coherent. Before the bounded example edit, I’ll record its pre-image hash; the production path is still absent.",
+      "tool_calls": [
+        {
+          "id": "call_bGC3t1gg5TiwYeMne42FzJfe|fc_0e8bef853247754d016a591cd2f8cc8191858bdd74d9209be9",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java && test ! -e identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java && echo 'LocalLoginRollingLimiter.java ABSENT'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_bGC3t1gg5TiwYeMne42FzJfe|fc_0e8bef853247754d016a591cd2f8cc8191858bdd74d9209be9",
+      "name": "bash",
+      "content": "ebbbc667dc4432589409656bbba206b72d89dcdffdce67fbea0f43ce07e81fd7  identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java\nLocalLoginRollingLimiter.java ABSENT\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll replace the placeholder with exactly one externally meaningful example: five controlled failures, then the sixth-attempt decision is a typed 600-second limitation.",
+      "tool_calls": [
+        {
+          "id": "call_6gj54SR5E0vcY9chPqPPPImc|fc_0e8bef853247754d016a591cd77e0c8191879ccb2c2e70b6c4",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java",
+              "edits": [
+                {
+                  "oldText": "import works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter;\n\npublic class LocalLoginRollingLimiterSpec extends LocalLoginRollingLimiterSpecSupport {\n    public void it_is_initializable() {\n        shouldHaveType(LocalLoginRollingLimiter.class);\n    }\n}",
+                  "newText": "import java.time.Duration;\nimport java.time.Instant;\nimport works.magrathea.git.identity.access.domain.DirectRemoteIpAddress;\nimport works.magrathea.git.identity.access.domain.LocalLoginAttemptKey;\nimport works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter;\n\npublic class LocalLoginRollingLimiterSpec extends LocalLoginRollingLimiterSpecSupport {\n    public void it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window() {\n        LocalLoginAttemptKey key =\n                new LocalLoginAttemptKey(\n                        new DirectRemoteIpAddress(\"2001:db8::44\"), \"local.admin\");\n        Instant firstFailureAt = Instant.parse(\"2026-07-16T12:00:00Z\");\n        LocalLoginRollingLimiter limiter = LocalLoginRollingLimiter.forKey(key);\n\n        for (int minute = 0; minute < 5; minute++) {\n            limiter = limiter.recordFailureAt(firstFailureAt.plus(Duration.ofMinutes(minute)));\n        }\n\n        LocalLoginRollingLimiter.AttemptDecision decision =\n                limiter.decisionAt(firstFailureAt.plus(Duration.ofMinutes(5)));\n\n        shouldEqual(decision, new LocalLoginRollingLimiter.Limited(600));\n    }\n}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_6gj54SR5E0vcY9chPqPPPImc|fc_0e8bef853247754d016a591cd77e0c8191879ccb2c2e70b6c4",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Because the new specification is untracked, ordinary `git diff` cannot display it; the tracked diff shown is pre-existing parent-owned work. I’ll inspect the new file as a no-index patch and confirm status.",
+      "tool_calls": [
+        {
+          "id": "call_daspZotEx7XdB0DKm32qgAyB|fc_0e8bef853247754d016a591ce837bc81919197acd2ddb70bd6",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --no-index -- /dev/null identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java; code=$?; test \"$code\" -eq 1; git status --short -- identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_daspZotEx7XdB0DKm32qgAyB|fc_0e8bef853247754d016a591ce837bc81919197acd2ddb70bd6",
+      "name": "bash",
+      "content": "diff --git a/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java b/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java\nnew file mode 100644\nindex 0000000..bb74c20\n--- /dev/null\n+++ b/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java\n@@ -0,0 +1,26 @@\n+package spec.works.magrathea.git.identity.access.domain;\n+\n+import java.time.Duration;\n+import java.time.Instant;\n+import works.magrathea.git.identity.access.domain.DirectRemoteIpAddress;\n+import works.magrathea.git.identity.access.domain.LocalLoginAttemptKey;\n+import works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter;\n+\n+public class LocalLoginRollingLimiterSpec extends LocalLoginRollingLimiterSpecSupport {\n+    public void it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window() {\n+        LocalLoginAttemptKey key =\n+                new LocalLoginAttemptKey(\n+                        new DirectRemoteIpAddress(\"2001:db8::44\"), \"local.admin\");\n+        Instant firstFailureAt = Instant.parse(\"2026-07-16T12:00:00Z\");\n+        LocalLoginRollingLimiter limiter = LocalLoginRollingLimiter.forKey(key);\n+\n+        for (int minute = 0; minute < 5; minute++) {\n+            limiter = limiter.recordFailureAt(firstFailureAt.plus(Duration.ofMinutes(minute)));\n+        }\n+\n+        LocalLoginRollingLimiter.AttemptDecision decision =\n+                limiter.decisionAt(firstFailureAt.plus(Duration.ofMinutes(5)));\n+\n+        shouldEqual(decision, new LocalLoginRollingLimiter.Limited(600));\n+    }\n+}\n?? identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll now execute the selected example in dry-run mode before generation. The expected meaningful structural RED is the approved subject/API being absent from the committed production baseline.",
+      "tool_calls": [
+        {
+          "id": "call_wYd3F8URmBMBT8SBYNHcEYei|fc_0e8bef853247754d016a591cf199848191b54786471cd2e491",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --dry-run --compile --profile java21 --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window --formatter pretty --report target/javaspec-red.json --generation-report target/javaspec-red-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_wYd3F8URmBMBT8SBYNHcEYei|fc_0e8bef853247754d016a591cf199848191b54786471cd2e491",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec describes missing class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter.\nSpec file: src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java\nTarget path: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nWould generate class skeleton: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nDry-run found pending generation/update work; no files were written.\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "RED is meaningful and structural: the selected specification identifies the missing production class and exact pending skeleton path; no files were written. I’ll inspect the deterministic generation report before applying generation.",
+      "tool_calls": [
+        {
+          "id": "call_uticMZdm99ZI6lS5CUtAkc1O|fc_0e8bef853247754d016a591cf82834819181616e855b84331a",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/target/javaspec-red-generation.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_uticMZdm99ZI6lS5CUtAkc1O|fc_0e8bef853247754d016a591cf82834819181616e855b84331a",
+      "name": "read",
+      "content": "{\n  \"schemaVersion\": 1,\n  \"outcome\": \"PLANNED\",\n  \"exitCode\": 1,\n  \"proceed\": false,\n  \"actions\": [\n    {\"kind\": \"TYPE_SKELETON\", \"path\": \"works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\", \"status\": \"PROPOSED\"}\n  ],\n  \"appliedWrites\": 0,\n  \"pendingGenerationWork\": 1,\n  \"pendingStubs\": []\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "The plan contains exactly one `TYPE_SKELETON` write at the allowed production path and no other work. I’ll apply generation through the project launcher and capture its exact skeleton output.",
+      "tool_calls": [
+        {
+          "id": "call_JDZZPxUbu3WNZb8QSqUTPBbt|fc_0e8bef853247754d016a591d01c1848191b825bae1ba071fd2",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --generate --compile --profile java21 --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window --formatter pretty --report target/javaspec-generated-red.json --generation-report target/javaspec-generated-red-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_JDZZPxUbu3WNZb8QSqUTPBbt|fc_0e8bef853247754d016a591d01c1848191b825bae1ba071fd2",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec describes missing class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter.\nSpec file: src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java\nTarget path: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nGenerated class skeleton: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nCompilation failed:\n  src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java:15:68: error: cannot find symbol   symbol:   method forKey(works.magrathea.git.identity.access.domain.LocalLoginAttemptKey)   location: class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter\n  src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java:18:30: error: cannot find symbol   symbol:   method recordFailureAt(java.time.Instant)   location: variable limiter of type works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter\n  src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java:21:33: error: cannot find symbol   symbol:   class AttemptDecision   location: class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter\n  src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java:22:24: error: cannot find symbol   symbol:   method decisionAt(java.time.Instant)   location: variable limiter of type works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter\n  src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java:24:59: error: cannot find symbol   symbol:   class Limited   location: class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "Generation created the expected skeleton and the selected example remains RED on the exact missing domain API members. I’ll inspect the generated production pre-image before the GREEN edit.",
+      "tool_calls": [
+        {
+          "id": "call_pRnSHC6K2b2F6SLLq1ukxLJi|fc_0e8bef853247754d016a591d06ac4c8191bf5e41c529212292",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_pRnSHC6K2b2F6SLLq1ukxLJi|fc_0e8bef853247754d016a591d06ac4c8191bf5e41c529212292",
+      "name": "read",
+      "content": "package works.magrathea.git.identity.access.domain;\n\npublic class LocalLoginRollingLimiter { }\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_9oLubs5Nb1kbzuqLBj3gk8ar|fc_0e8bef853247754d016a591d090e408191b41aeaef7df19510",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/target/javaspec-generated-red-generation.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9oLubs5Nb1kbzuqLBj3gk8ar|fc_0e8bef853247754d016a591d090e408191b41aeaef7df19510",
+      "name": "read",
+      "content": "{\n  \"schemaVersion\": 1,\n  \"outcome\": \"FAILED\",\n  \"exitCode\": 1,\n  \"proceed\": true,\n  \"actions\": [\n    {\"kind\": \"TYPE_SKELETON\", \"path\": \"works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\", \"status\": \"APPLIED\"}\n  ],\n  \"appliedWrites\": 1,\n  \"pendingGenerationWork\": 0,\n  \"pendingStubs\": []\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "The generated class is a valid empty skeleton, and the report confirms one applied write with zero pending stubs. I’ll record both pre-GREEN hashes.",
+      "tool_calls": [
+        {
+          "id": "call_ZA7FMQ0jLKXuKWjolpIntZEf|fc_0e8bef853247754d016a591d0ce7848191802bc5311b610e20",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ZA7FMQ0jLKXuKWjolpIntZEf|fc_0e8bef853247754d016a591d0ce7848191802bc5311b610e20",
+      "name": "bash",
+      "content": "d30c4a9df5be212765a2985c7b15dc6746c3b92110c9671483b3120e9d195a22  identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\n590ff7444cd343dd6ec34597de3db0be1ae8772864008b2f96ad32d1bda56983  identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "GREEN will be one final immutable class: one key, an unmodifiable list capped at five instants, explicit `Instant` inputs, a 15-minute rolling count, and sealed `Allowed`/`Limited` decisions. No persistence, clearing, cross-key behavior, or transport logic will be added.",
+      "tool_calls": [
+        {
+          "id": "call_S7WoYwWTJUbLQoJ00njaDgUr|fc_0e8bef853247754d016a591d2870648191aa0ea9afefa40c6c",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java",
+              "edits": [
+                {
+                  "oldText": "package works.magrathea.git.identity.access.domain;\n\npublic class LocalLoginRollingLimiter { }\n",
+                  "newText": "package works.magrathea.git.identity.access.domain;\n\nimport java.time.Duration;\nimport java.time.Instant;\nimport java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.List;\nimport java.util.Objects;\n\npublic final class LocalLoginRollingLimiter {\n    private static final int FAILURE_LIMIT = 5;\n    private static final Duration ROLLING_WINDOW = Duration.ofMinutes(15);\n\n    private final LocalLoginAttemptKey key;\n    private final List<Instant> countedFailures;\n\n    private LocalLoginRollingLimiter(\n            LocalLoginAttemptKey key, List<Instant> countedFailures) {\n        this.key = Objects.requireNonNull(key);\n        this.countedFailures = List.copyOf(countedFailures);\n    }\n\n    public static LocalLoginRollingLimiter forKey(LocalLoginAttemptKey key) {\n        return new LocalLoginRollingLimiter(key, List.of());\n    }\n\n    public LocalLoginRollingLimiter recordFailureAt(Instant failureAt) {\n        Objects.requireNonNull(failureAt);\n        Instant windowStart = failureAt.minus(ROLLING_WINDOW);\n        List<Instant> retained =\n                countedFailures.stream()\n                        .filter(recordedAt -> recordedAt.isAfter(windowStart))\n                        .collect(ArrayList::new, ArrayList::add, ArrayList::addAll);\n        retained.add(failureAt);\n        retained.sort(Comparator.naturalOrder());\n        int firstRetained = Math.max(0, retained.size() - FAILURE_LIMIT);\n        return new LocalLoginRollingLimiter(key, retained.subList(firstRetained, retained.size()));\n    }\n\n    public AttemptDecision decisionAt(Instant attemptAt) {\n        Objects.requireNonNull(attemptAt);\n        Instant windowStart = attemptAt.minus(ROLLING_WINDOW);\n        List<Instant> failuresInWindow =\n                countedFailures.stream()\n                        .filter(recordedAt -> recordedAt.isAfter(windowStart))\n                        .filter(recordedAt -> !recordedAt.isAfter(attemptAt))\n                        .sorted()\n                        .toList();\n        if (failuresInWindow.size() < FAILURE_LIMIT) {\n            return new Allowed();\n        }\n\n        Instant oldestLeavesAt = failuresInWindow.getFirst().plus(ROLLING_WINDOW);\n        long retryAfterSeconds = Duration.between(attemptAt, oldestLeavesAt).toSeconds();\n        return new Limited(retryAfterSeconds);\n    }\n\n    public sealed interface AttemptDecision permits Allowed, Limited {}\n\n    public record Allowed() implements AttemptDecision {}\n\n    public record Limited(long retryAfterSeconds) implements AttemptDecision {\n        public Limited {\n            if (retryAfterSeconds <= 0) {\n                throw new IllegalArgumentException(\"Retry delay must be positive.\");\n            }\n        }\n    }\n}\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_S7WoYwWTJUbLQoJ00njaDgUr|fc_0e8bef853247754d016a591d2870648191aa0ea9afefa40c6c",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "The smallest coherent implementation is in place. I’ll now run the required patch hygiene commands and display both untracked allowed files explicitly.",
+      "tool_calls": [
+        {
+          "id": "call_bVNyf6KE3YUShdkI9AVVLhyP|fc_0e8bef853247754d016a591d34dc848191a1e8a5cd0dd76e34",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --check && git diff --stat && git diff -- identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java; for path in identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java; do git diff --no-index --check -- /dev/null \"$path\"; code=$?; test \"$code\" -eq 0 || test \"$code\" -eq 1; done; git status --short -- identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_bVNyf6KE3YUShdkI9AVVLhyP|fc_0e8bef853247754d016a591d34dc848191a1e8a5cd0dd76e34",
+      "name": "bash",
+      "content": " docs/dataset/manifest.jsonl                        |  6 +++++\n .../stateless-local-and-oidc-security.feature      | 30 +++++++++++++++++++---\n 2 files changed, 33 insertions(+), 3 deletions(-)\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\n?? identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Patch hygiene passes; only the two allowed slice paths are new. I’ll run the selected example for GREEN.",
+      "tool_calls": [
+        {
+          "id": "call_5vTXw8r01NHyvz3p4hSxJvFW|fc_0e8bef853247754d016a591d478c5881919a9ea70a7a03ef7d",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window --formatter pretty --report target/javaspec-green-selected.json --generation-report target/javaspec-green-selected-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5vTXw8r01NHyvz3p4hSxJvFW|fc_0e8bef853247754d016a591d478c5881919a9ea70a7a03ef7d",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec describes works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter; class exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nCompiled 7 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec#it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window (it limits the sixth attempt for the pair until the oldest failure leaves the window)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Selected GREEN passes 1/1. I’ll verify the generation report confirms no pending work or stubs.",
+      "tool_calls": [
+        {
+          "id": "call_mJIx74YPfuBqfQVuHWmkoEkk|fc_0e8bef853247754d016a591d4b844c8191ab54c489d1ce2628",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/target/javaspec-green-selected-generation.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_mJIx74YPfuBqfQVuHWmkoEkk|fc_0e8bef853247754d016a591d4b844c8191ab54c489d1ce2628",
+      "name": "read",
+      "content": "{\n  \"schemaVersion\": 1,\n  \"outcome\": \"NO_CHANGES\",\n  \"exitCode\": 0,\n  \"proceed\": true,\n  \"actions\": [],\n  \"appliedWrites\": 0,\n  \"pendingGenerationWork\": 0,\n  \"pendingStubs\": []\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "No generation work or stubs remain. I’ll run the complete identity-access domain specification next.",
+      "tool_calls": [
+        {
+          "id": "call_g7pZgUf2ImYRqhdMjKAFNErp|fc_0e8bef853247754d016a591d528fec81918aa5cad923126a3e",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/javaspec-green-complete.json --generation-report target/javaspec-green-complete-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_g7pZgUf2ImYRqhdMjKAFNErp|fc_0e8bef853247754d016a591d528fec81918aa5cad923126a3e",
+      "name": "bash",
+      "content": "Found 3 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec describes record works.magrathea.git.identity.access.domain.DirectRemoteIpAddress; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\nspec.works.magrathea.git.identity.access.domain.LocalLoginAttemptKeySpec describes record works.magrathea.git.identity.access.domain.LocalLoginAttemptKey; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java\nspec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec describes works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter; class exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nCompilation up to date (7 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts (it uses one canonical identity for equivalent direct ipv6 texts)\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginAttemptKeySpec#it_uses_canonical_direct_address_and_exact_username_as_pair_identity (it uses canonical direct address and exact username as pair identity)\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec#it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window (it limits the sixth attempt for the pair until the oldest failure leaves the window)\nExamples: 3 total, 3 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "The complete javaspec suite passes 3/3. I’ll now run the affected Maven module verification.",
+      "tool_calls": [
+        {
+          "id": "call_pcCmNItTkO2tuoJd8q29DK3M|fc_0e8bef853247754d016a591d567a948191827ef901d104c844",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -q -pl identity-access-domain verify",
+              "timeout": 240
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_pcCmNItTkO2tuoJd8q29DK3M|fc_0e8bef853247754d016a591d567a948191827ef901d104c844",
+      "name": "bash",
+      "content": "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:<maven-wrapper>/dists/apache-maven-3.9.11/a2d47e15/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Module verification passes. I’ll inspect the final production and specification files in full before final provenance capture.",
+      "tool_calls": [
+        {
+          "id": "call_Yv3OCGqcBSaIvop95ZNKoiwi|fc_0e8bef853247754d016a591d6a25a8819196016b98dc35a8f5",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Yv3OCGqcBSaIvop95ZNKoiwi|fc_0e8bef853247754d016a591d6a25a8819196016b98dc35a8f5",
+      "name": "read",
+      "content": "package works.magrathea.git.identity.access.domain;\n\nimport java.time.Duration;\nimport java.time.Instant;\nimport java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.List;\nimport java.util.Objects;\n\npublic final class LocalLoginRollingLimiter {\n    private static final int FAILURE_LIMIT = 5;\n    private static final Duration ROLLING_WINDOW = Duration.ofMinutes(15);\n\n    private final LocalLoginAttemptKey key;\n    private final List<Instant> countedFailures;\n\n    private LocalLoginRollingLimiter(\n            LocalLoginAttemptKey key, List<Instant> countedFailures) {\n        this.key = Objects.requireNonNull(key);\n        this.countedFailures = List.copyOf(countedFailures);\n    }\n\n    public static LocalLoginRollingLimiter forKey(LocalLoginAttemptKey key) {\n        return new LocalLoginRollingLimiter(key, List.of());\n    }\n\n    public LocalLoginRollingLimiter recordFailureAt(Instant failureAt) {\n        Objects.requireNonNull(failureAt);\n        Instant windowStart = failureAt.minus(ROLLING_WINDOW);\n        List<Instant> retained =\n                countedFailures.stream()\n                        .filter(recordedAt -> recordedAt.isAfter(windowStart))\n                        .collect(ArrayList::new, ArrayList::add, ArrayList::addAll);\n        retained.add(failureAt);\n        retained.sort(Comparator.naturalOrder());\n        int firstRetained = Math.max(0, retained.size() - FAILURE_LIMIT);\n        return new LocalLoginRollingLimiter(key, retained.subList(firstRetained, retained.size()));\n    }\n\n    public AttemptDecision decisionAt(Instant attemptAt) {\n        Objects.requireNonNull(attemptAt);\n        Instant windowStart = attemptAt.minus(ROLLING_WINDOW);\n        List<Instant> failuresInWindow =\n                countedFailures.stream()\n                        .filter(recordedAt -> recordedAt.isAfter(windowStart))\n                        .filter(recordedAt -> !recordedAt.isAfter(attemptAt))\n                        .sorted()\n                        .toList();\n        if (failuresInWindow.size() < FAILURE_LIMIT) {\n            return new Allowed();\n        }\n\n        Instant oldestLeavesAt = failuresInWindow.getFirst().plus(ROLLING_WINDOW);\n        long retryAfterSeconds = Duration.between(attemptAt, oldestLeavesAt).toSeconds();\n        return new Limited(retryAfterSeconds);\n    }\n\n    public sealed interface AttemptDecision permits Allowed, Limited {}\n\n    public record Allowed() implements AttemptDecision {}\n\n    public record Limited(long retryAfterSeconds) implements AttemptDecision {\n        public Limited {\n            if (retryAfterSeconds <= 0) {\n                throw new IllegalArgumentException(\"Retry delay must be positive.\");\n            }\n        }\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_wblnRm48Yd45kgWHJxu0kwIV|fc_0e8bef853247754d016a591d6f387c81918c504f9b70bedf06",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_wblnRm48Yd45kgWHJxu0kwIV|fc_0e8bef853247754d016a591d6f387c81918c504f9b70bedf06",
+      "name": "read",
+      "content": "package spec.works.magrathea.git.identity.access.domain;\n\nimport java.time.Duration;\nimport java.time.Instant;\nimport works.magrathea.git.identity.access.domain.DirectRemoteIpAddress;\nimport works.magrathea.git.identity.access.domain.LocalLoginAttemptKey;\nimport works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter;\n\npublic class LocalLoginRollingLimiterSpec extends LocalLoginRollingLimiterSpecSupport {\n    public void it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window() {\n        LocalLoginAttemptKey key =\n                new LocalLoginAttemptKey(\n                        new DirectRemoteIpAddress(\"2001:db8::44\"), \"local.admin\");\n        Instant firstFailureAt = Instant.parse(\"2026-07-16T12:00:00Z\");\n        LocalLoginRollingLimiter limiter = LocalLoginRollingLimiter.forKey(key);\n\n        for (int minute = 0; minute < 5; minute++) {\n            limiter = limiter.recordFailureAt(firstFailureAt.plus(Duration.ofMinutes(minute)));\n        }\n\n        LocalLoginRollingLimiter.AttemptDecision decision =\n                limiter.decisionAt(firstFailureAt.plus(Duration.ofMinutes(5)));\n\n        shouldEqual(decision, new LocalLoginRollingLimiter.Limited(600));\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Harness metadata supplies tool registry fingerprint `e173…057d` and confirms raw capture. I’ll run the affected reactor verification (`-am`) as the final executable check.",
+      "tool_calls": [
+        {
+          "id": "call_2vEaOhWwSCOmizHjAXpqg2fc|fc_0e8bef853247754d016a591d83579c81919b3ac1b252f605ec",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -q -pl identity-access-domain -am verify",
+              "timeout": 300
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2vEaOhWwSCOmizHjAXpqg2fc|fc_0e8bef853247754d016a591d83579c81919b3ac1b252f605ec",
+      "name": "bash",
+      "content": "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:<maven-wrapper>/dists/apache-maven-3.9.11/a2d47e15/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Affected reactor verification passes. I’ll capture final hashes, Git provenance, and bounded status now; no commit or staging will be performed.",
+      "tool_calls": [
+        {
+          "id": "call_N7wMstOsIeqmKbrW6bToBh5Q|fc_0e8bef853247754d016a591d90305c81918165e77c0b49d94a",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "printf 'HEAD=%s\\nTREE=%s\\n' \"$(git rev-parse HEAD)\" \"$(git rev-parse HEAD^{tree})\"; sha256sum identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java identity-access-domain/target/javaspec-red-generation.json identity-access-domain/target/javaspec-generated-red-generation.json identity-access-domain/target/javaspec-green-selected.json identity-access-domain/target/javaspec-green-selected-generation.json identity-access-domain/target/javaspec-green-complete.json; printf '%s\\n' '--- bounded status ---'; git status --short -- identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java; printf '%s\\n' '--- full status ---'; git status --short"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_N7wMstOsIeqmKbrW6bToBh5Q|fc_0e8bef853247754d016a591d90305c81918165e77c0b49d94a",
+      "name": "bash",
+      "content": "HEAD=ec82b033c9a9d691b2b6b27c65566f07f241d12c\nTREE=9f4978d3d085b295b2698fb776fbc25f8f79626d\n1b146181d3dd3f7b4c9a13639dbe861e1f3cecff1e1bf1c38854064550c3c30e  identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\n590ff7444cd343dd6ec34597de3db0be1ae8772864008b2f96ad32d1bda56983  identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java\n03fa4c971cca3bbd2ef444add512f93b4f232d248eb7d72f714f1779f6b8c0d1  identity-access-domain/target/javaspec-red-generation.json\n513de510ccab868a4e3504677cda8d927844b50d74f621cd54aaa7b0cc733968  identity-access-domain/target/javaspec-generated-red-generation.json\naa8421eab52054c5f6c7085472372abeedb7b59ccc5eb1d244b045fb8d73eccd  identity-access-domain/target/javaspec-green-selected.json\n5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea  identity-access-domain/target/javaspec-green-selected-generation.json\nccd65ca6e694157f47381d74fc4123a0058c6fdcf8ff0680dc6487e84bd62f67  identity-access-domain/target/javaspec-green-complete.json\n--- bounded status ---\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\n?? identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java\n--- full status ---\n M docs/dataset/manifest.jsonl\n M src/test/resources/features/stateless-local-and-oidc-security.feature\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeAcceptanceHarness.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeSteps.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth002AcceptanceIT.java\n?? docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/\n?? docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/\n?? docs/dataset/artifacts/final-curation/0028-promotion-overlay-a45f4dcd.json\n?? docs/dataset/artifacts/final-curation/0028-rejection-overlay-ecd2ed0c.json\n?? docs/dataset/artifacts/final-curation/0029-promotion-overlay-ebe350e0.json\n?? docs/dataset/curated/sft-candidates/0028-direct-remote-ip-address-canonical-ipv6-identity.corrected-ecd2ed0c.messages.json\n?? docs/dataset/curated/sft-candidates/0028-direct-remote-ip-address-canonical-ipv6-identity.messages.json\n?? docs/dataset/curated/sft-candidates/0029-local-login-attempt-key-pair-identity.messages.json\n?? docs/dataset/raw/v2/0028-direct-remote-ip-address-canonical-ipv6-identity.json\n?? docs/dataset/raw/v2/0029-local-login-attempt-key-pair-identity.json\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\n?? identity-access-domain/src/test/\n",
+      "is_error": false
+    }
+  ]
+}

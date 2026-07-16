@@ -1,0 +1,98 @@
+diff --git a/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java b/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java
+new file mode 100644
+index 0000000..41655ca
+--- /dev/null
++++ b/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java
+@@ -0,0 +1,70 @@
++package works.magrathea.git.identity.access.domain;
++
++import java.net.Inet6Address;
++import java.net.InetAddress;
++import java.net.UnknownHostException;
++
++public record DirectRemoteIpAddress(String canonicalKey) {
++
++    public DirectRemoteIpAddress {
++        canonicalKey = canonicalizeIpv6Literal(canonicalKey);
++    }
++
++    private static String canonicalizeIpv6Literal(String text) {
++        if (text == null || text.indexOf(':') < 0) {
++            throw new IllegalArgumentException("A direct remote IPv6 address is required.");
++        }
++
++        try {
++            InetAddress parsed = InetAddress.getByName(text);
++            if (!(parsed instanceof Inet6Address)) {
++                throw new IllegalArgumentException("A direct remote IPv6 address is required.");
++            }
++            return compress(parsed.getAddress());
++        } catch (UnknownHostException invalidAddress) {
++            throw new IllegalArgumentException(
++                    "A direct remote IPv6 address is required.", invalidAddress);
++        }
++    }
++
++    private static String compress(byte[] address) {
++        int[] groups = new int[8];
++        for (int index = 0; index < groups.length; index++) {
++            groups[index] =
++                    Byte.toUnsignedInt(address[index * 2]) << 8
++                            | Byte.toUnsignedInt(address[index * 2 + 1]);
++        }
++
++        int longestStart = -1;
++        int longestLength = 1;
++        for (int start = 0; start < groups.length; ) {
++            if (groups[start] != 0) {
++                start++;
++                continue;
++            }
++            int end = start;
++            while (end < groups.length && groups[end] == 0) {
++                end++;
++            }
++            if (end - start > longestLength) {
++                longestStart = start;
++                longestLength = end - start;
++            }
++            start = end;
++        }
++
++        StringBuilder canonical = new StringBuilder();
++        for (int index = 0; index < groups.length; index++) {
++            if (index == longestStart) {
++                canonical.append("::");
++                index += longestLength - 1;
++            } else {
++                if (index > 0 && index != longestStart + longestLength) {
++                    canonical.append(':');
++                }
++                canonical.append(Integer.toHexString(groups[index]));
++            }
++        }
++        return canonical.toString();
++    }
++}
+diff --git a/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java b/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java
+new file mode 100644
+index 0000000..db64602
+--- /dev/null
++++ b/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java
+@@ -0,0 +1,16 @@
++package spec.works.magrathea.git.identity.access.domain;
++
++import works.magrathea.git.identity.access.domain.DirectRemoteIpAddress;
++
++public class DirectRemoteIpAddressSpec extends DirectRemoteIpAddressSpecSupport {
++    public void it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts() {
++        DirectRemoteIpAddress compressed = new DirectRemoteIpAddress("2001:db8::44");
++        DirectRemoteIpAddress expanded =
++                new DirectRemoteIpAddress("2001:0db8:0:0:0:0:0:44");
++
++        shouldBeARecord();
++        shouldEqual(compressed.canonicalKey(), "2001:db8::44");
++        shouldEqual(expanded.canonicalKey(), compressed.canonicalKey());
++        shouldEqual(expanded, compressed);
++    }
++}

@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "validationId": "0029-local-login-attempt-key-pair-identity",
+  "episodeId": "0029-local-login-attempt-key-pair-identity",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0029-local-login-attempt-key-pair-identity.messages.json",
+    "sha256": "e4406a649f4cb4d482afcae203a2d680ff195037cc70ffe6fff23fc4bdd84b8d",
+    "mediaType": "application/json",
+    "byteSize": 58056,
+    "messageCount": 48,
+    "roleCounts": {
+      "system": 1,
+      "user": 1,
+      "assistant": 22,
+      "tool": 24
+    },
+    "toolCallResultPairCount": 24,
+    "multiCallAssistantGroupSizes": [
+      2,
+      2
+    ]
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0029-local-login-attempt-key-pair-identity.json",
+    "rawEpisodeSha256": "6e4d561d2eca862939774bc1a30c6592dabbdaac68afcd7c791a36fa265dabe1",
+    "eventsPath": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/events.jsonl",
+    "eventsSha256": "2421dc1c4a962dd5e0daad3da787a9936bfeba45e6107c27b2bf46ce8a4cc09e",
+    "eventCount": 266,
+    "metadataPath": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/metadata.json",
+    "metadataSha256": "7ee1eb28a979b5654ecaa6670b30b77d097bce3099d9e4676caa1c1b5c819d85",
+    "sealPath": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/seal.json",
+    "sealSha256": "91f3003140437ad5eb95960067d0dca425815f139c2f33d4b18c3ee3e13cb658",
+    "sealedWorktreePatchPath": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/sealed-worktree.patch",
+    "sealedWorktreePatchSha256": "d5a022e533c541b3e9b045a2d685555bb74a73eec1c3e5dd9518bde288daa7f3",
+    "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_TRACKED_STORY_AND_DATASET_DIFFS_ONLY",
+    "boundedPatchPath": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/bounded-behavior.patch",
+    "boundedPatchSha256": "f4559fd65b18498815dd4ab22b397ade444188ef02603c14c8791f7cc5574508",
+    "traceValidationPath": "docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/trace-validation.json",
+    "traceValidationSha256": "27a52ca5037310d0d9afbd28cf5d4d5028306362216c8badafe1919ec3408c8e",
+    "finalEventHash": "2107ea2ba99d1e8c896f5194fe8a3f9ca9cf02cfe80115cff49f4147559c0365"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "describeToolCallId": "call_AJ3YOHwzNOrUakYO6mjDweUS|fc_0f212969d6191e27016a5914da65ec81918d9c2471918ec1e8",
+    "generationToolCallId": "call_YD9tw0vS7jUwQXbSxOsMkLTX|fc_0f212969d6191e27016a59151460b081919f4ff8e6b71cb805",
+    "generationCommand": "cd identity-access-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginAttemptKey --example it_uses_canonical_direct_address_and_exact_username_as_pair_identity --report target/local-login-attempt-key-generation-run-report.json --generation-report target/local-login-attempt-key-generation.json",
+    "generatedOutputLine": "Generated record skeleton: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java",
+    "productionPath": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java",
+    "manualProductionShellBeforeGeneration": false
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 29,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16",
+      "0020-canonical-explanation-json-utf8",
+      "0021-canonical-explanation-utf16-order",
+      "0022-canonical-explanation-value-text",
+      "0023-canonical-explanation-value-object",
+      "0024-canonical-explanation-value-array",
+      "0025-canonical-explanation-evidence-array",
+      "0026-canonical-explanation-identifier",
+      "0027-canonical-explanation-hash-text-admission",
+      "0028-direct-remote-ip-address-canonical-ipv6-identity",
+      "0029-local-login-attempt-key-pair-identity"
+    ],
+    "reason": "LocalLoginAttemptKey consumes DirectRemoteIpAddress in the same REQ-AUTH-002 and repository commit-ancestry lineage; repository-level grouping prevents train/evaluation leakage."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Installed workflow-owned V2 schema validates the raw episode directly."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 266 zero-rooted links, events/metadata/patch hashes, seal bindings, final event hash, and supplied seal SHA-256 agree."
+    },
+    {
+      "name": "strictNewSubjectBoundary",
+      "status": "PASS",
+      "evidence": "Both subject paths were absent; describe created spec/support only; production remained absent through both specification edits and no-write RED; exact generation call first created production with required output."
+    },
+    {
+      "name": "sourceChronology",
+      "status": "PASS",
+      "evidence": "Exact source assistant sequences [18, 24, 30, 51, 75, 81, 87, 93, 102, 108, 120, 132, 147, 165, 171, 177, 183, 189, 198, 210, 216, 237] are retained; every selected complete multi-call group precedes sealed-order results."
+    },
+    {
+      "name": "sourceAssistantTextFidelity",
+      "status": "PASS",
+      "evidence": "Every retained assistant content field equals its source assistant text exactly, including empty source text; no post-hoc assistant narrative was introduced."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "Exactly 24 unique structured calls have matching complete real results; names, IDs, arguments, source order, and is_error values agree."
+    },
+    {
+      "name": "multiCallGroupFidelity",
+      "status": "PASS",
+      "evidence": "Selected source assistant sequences 93 and 189 retain both calls and both sealed-order results; no selected source group is split."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Java 21 baseline 1/1; no-write missing-production RED; exact generation and constructor compilation RED; focused 1/1; complete domain 2/2; Maven test/verify exit 0; zero pending."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two authorized untracked Java files; complete final reads/hashes agree with sealed evidence; bounded patch reverses cleanly and cumulative synthetic tree is 71bf211877f0268398ff08ab37c86072cf967278."
+    },
+    {
+      "name": "oneBehaviorScope",
+      "status": "PASS",
+      "evidence": "One JavaSpec example covers only pair identity from canonical direct-address values and exact username case sensitivity."
+    },
+    {
+      "name": "preexistingWorkPreservation",
+      "status": "PASS",
+      "evidence": "Prior Story, acceptance, dataset episode 0028, and DirectRemoteIpAddress state remain outside changedFiles and bounded patch."
+    },
+    {
+      "name": "installedPrivacyValidator",
+      "status": "PASS",
+      "evidence": "Workflow-owned validate-sft-candidate.py passed all 48 messages; no SFT-HARNESS-TRAILER-001 or SFT-PRIVATE-PATH-001 finding."
+    },
+    {
+      "name": "duplicateAbsence",
+      "status": "PASS",
+      "evidence": "No prior trace, postimage pair, slice ID, episode, candidate, or manifest entry duplicates this trajectory."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Repository/commit-ancestry family groups episodes 0001 through 0029 as indivisible for train/evaluation partitioning."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "requiresFreshIndependentReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "preferenceArtifactEmitted": false,
+  "evaluationArtifactEmitted": false,
+  "note": "Mechanical gates pass; independent dataset-curator review is still required and no self-promotion was performed."
+}

@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "independent-curator-decision-v1",
+  "entryType": "finalCurationPromotion",
+  "overlayId": "0032-corrected-sft-promotion-5b24a92f",
+  "appendOnly": true,
+  "episodeId": "0032-direct-remote-ip-address-direct-ipv4-literal",
+  "captureMode": "RAW_EVENT_STREAM",
+  "datasetWriterStatus": "ACCEPTED_RAW",
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "promotionScope": "CORRECTED_SFT_CANDIDATE_ONLY",
+  "curatorTraceId": "5b24a92f-ea2c-4d7c-90ea-4b482fa789fb",
+  "curatorStatus": "APPROVED",
+  "decisionBinding": "trace:5b24a92f-ea2c-4d7c-90ea-4b482fa789fb|candidate:87638da77a3a23892ee2cc27922efc5787978ccce71c16f44fddf1c801b97375|raw:ba6cfa92aed91d9d7914d0bcb07a3316ef1fb4843875d77664e33a8546d95617|seal:9dd067c7897e81b01d7b5951ddbb82273b1680471e3dcb04e12eb36ec4c59bd7|status:APPROVED",
+  "requestedEffectiveCurationStatus": "CURATED_SFT",
+  "supersedesEffectiveCurationStatus": "CURATED_SFT_CANDIDATE",
+  "promotion": "CURATED_SFT",
+  "effectiveCurationStatus": "CURATED_SFT",
+  "blockingFindings": [],
+  "nonBlockingFindings": [
+    "Approval covers only the corrected candidate; the original candidate remains durably SECURITY_REJECTED.",
+    "REQ-AUTH-002 and the referenced Gherkin scenario remain incomplete outside this pure-domain slice.",
+    "No RL sidecar or reward is approved or emitted."
+  ],
+  "reviewedRequirementSliceIds": [
+    "REQ-AUTH-002-direct-ipv4-literal"
+  ],
+  "curationStatus": "CURATED_SFT",
+  "trainingEligibility": "CURATED_SFT",
+  "sftEligibility": "CURATED_SFT",
+  "javaspecEligibility": "ELIGIBLE",
+  "preferenceEligibility": "NOT_ELIGIBLE",
+  "evaluationEligibility": "NOT_ELIGIBLE",
+  "rlEligibility": "NOT_ELIGIBLE",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "preferenceArtifactEmitted": false,
+  "evaluationArtifactEmitted": false,
+  "partitionFamilyKey": "magrathea-git:repository-commit-ancestry-family",
+  "reviewedArtifacts": [
+    {
+      "artifactId": "0032-corrected-sft-candidate-a797f30c",
+      "type": "SFT_MESSAGES_VIEW_CORRECTED",
+      "path": "docs/dataset/curated/sft-candidates/0032-direct-remote-ip-address-direct-ipv4-literal.corrected-a797f30c.messages.json",
+      "sha256": "87638da77a3a23892ee2cc27922efc5787978ccce71c16f44fddf1c801b97375",
+      "byteSize": 50204,
+      "messageCount": 40,
+      "roleCounts": {
+        "system": 1,
+        "user": 1,
+        "assistant": 19,
+        "tool": 19
+      },
+      "toolCallResultPairCount": 19,
+      "curationStatus": "CURATED_SFT"
+    },
+    {
+      "artifactId": "0032-raw-episode",
+      "type": "RAW_V2_EPISODE",
+      "path": "docs/dataset/raw/v2/0032-direct-remote-ip-address-direct-ipv4-literal.json",
+      "sha256": "ba6cfa92aed91d9d7914d0bcb07a3316ef1fb4843875d77664e33a8546d95617",
+      "byteSize": 31204,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0032-source-seal",
+      "type": "TRAJECTORY_SEAL",
+      "path": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/seal.json",
+      "sha256": "9dd067c7897e81b01d7b5951ddbb82273b1680471e3dcb04e12eb36ec4c59bd7",
+      "byteSize": 12919,
+      "retainedUnmodified": true
+    }
+  ],
+  "promotedArtifact": {
+    "artifactId": "0032-corrected-sft-candidate-a797f30c",
+    "type": "SFT_MESSAGES_VIEW_CORRECTED",
+    "path": "docs/dataset/curated/sft-candidates/0032-direct-remote-ip-address-direct-ipv4-literal.corrected-a797f30c.messages.json",
+    "sha256": "87638da77a3a23892ee2cc27922efc5787978ccce71c16f44fddf1c801b97375",
+    "byteSize": 50204,
+    "messageCount": 40,
+    "roleCounts": {
+      "system": 1,
+      "user": 1,
+      "assistant": 19,
+      "tool": 19
+    },
+    "toolCallResultPairCount": 19
+  },
+  "validation": {
+    "artifactId": "0032-corrected-sft-validation-a797f30c",
+    "path": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/sft-view-validation.corrected-a797f30c.json",
+    "sha256": "82fbfecbfd07f65aeb182d1ed3ff3a49ef6eae56432db37322e91247f0bd2634",
+    "byteSize": 9496,
+    "status": "PASS",
+    "workflowOwnedValidator": "PASS",
+    "recursiveWholeCandidatePrivacy": "PASS"
+  },
+  "traceValidation": {
+    "artifactId": "0032-trace-validation",
+    "path": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/trace-validation.json",
+    "sha256": "d5bc608b1a9b9fe18cd674b90a922f73914abb7b9b42ee5547e2eb91108e25cb",
+    "byteSize": 4790,
+    "status": "PASS_WITH_WARNING"
+  },
+  "independentReview": {
+    "agent": "dataset-curator",
+    "promptVersion": "bdd-java-dataset-curator-v2",
+    "readOnly": true,
+    "separateTrajectory": true,
+    "projectFilesModified": false,
+    "traceId": "5b24a92f-ea2c-4d7c-90ea-4b482fa789fb",
+    "curatorStatus": "APPROVED",
+    "decisionScope": "CORRECTED_SFT_CANDIDATE_ONLY",
+    "decisionBinding": "trace:5b24a92f-ea2c-4d7c-90ea-4b482fa789fb|candidate:87638da77a3a23892ee2cc27922efc5787978ccce71c16f44fddf1c801b97375|raw:ba6cfa92aed91d9d7914d0bcb07a3316ef1fb4843875d77664e33a8546d95617|seal:9dd067c7897e81b01d7b5951ddbb82273b1680471e3dcb04e12eb36ec4c59bd7|status:APPROVED",
+    "reviewedRequirementSliceIds": [
+      "REQ-AUTH-002-direct-ipv4-literal"
+    ],
+    "reviewedArtifactIds": [
+      "0032-corrected-sft-candidate-a797f30c",
+      "0032-raw-episode",
+      "0032-source-seal"
+    ],
+    "reviewedCandidateSha256": "87638da77a3a23892ee2cc27922efc5787978ccce71c16f44fddf1c801b97375",
+    "reviewedRawEpisodeSha256": "ba6cfa92aed91d9d7914d0bcb07a3316ef1fb4843875d77664e33a8546d95617",
+    "reviewedSealSha256": "9dd067c7897e81b01d7b5951ddbb82273b1680471e3dcb04e12eb36ec4c59bd7",
+    "partitionFamilyKey": "magrathea-git:repository-commit-ancestry-family",
+    "blockingFindings": [],
+    "correctionRequest": null
+  },
+  "decisionHandoff": {
+    "source": "bdd-java-planner",
+    "bindingSupplied": true,
+    "bindingHashComponentsVerifiedAgainstWorkspace": true,
+    "curatorTrajectoryArtifactCopiedIntoDataset": false
+  },
+  "source": {
+    "rawEpisode": {
+      "path": "docs/dataset/raw/v2/0032-direct-remote-ip-address-direct-ipv4-literal.json",
+      "sha256": "ba6cfa92aed91d9d7914d0bcb07a3316ef1fb4843875d77664e33a8546d95617",
+      "byteSize": 31204,
+      "retainedUnmodified": true
+    },
+    "trace": {
+      "traceId": "8381d8a0-5d85-43bc-b12b-a2448fb325b2",
+      "eventsPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/events.jsonl",
+      "eventsSha256": "57e9f53e5ec0a9f599b600d75eb0871ecb76d4a5849f18f7855fd84c14f02e66",
+      "eventsByteSize": 640638,
+      "metadataPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/metadata.json",
+      "metadataSha256": "38b3c5d5457bc747cf1247753920eccc8d2cc7280c1964b8f68484cb7b9a3549",
+      "metadataByteSize": 7479,
+      "sealPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/seal.json",
+      "sealSha256": "9dd067c7897e81b01d7b5951ddbb82273b1680471e3dcb04e12eb36ec4c59bd7",
+      "sealByteSize": 12919,
+      "sealedWorktreePatchPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/sealed-worktree.patch",
+      "sealedWorktreePatchSha256": "bd42f2d20a6be3886c632ea18ec1f993345616fa0e779824502854c85f9d3398",
+      "sealedWorktreePatchByteSize": 131030,
+      "boundedPatchPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/bounded-behavior.patch",
+      "boundedPatchSha256": "7702f26d8a3c0024881d79f398b9ad5a2cdfa3cc7eec1f04feedb5ea36b7e818",
+      "boundedPatchByteSize": 1949,
+      "traceValidationPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/trace-validation.json",
+      "traceValidationSha256": "d5bc608b1a9b9fe18cd674b90a922f73914abb7b9b42ee5547e2eb91108e25cb",
+      "traceValidationByteSize": 4790,
+      "sftValidationPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/sft-view-validation.corrected-a797f30c.json",
+      "sftValidationSha256": "82fbfecbfd07f65aeb182d1ed3ff3a49ef6eae56432db37322e91247f0bd2634",
+      "sftValidationByteSize": 9496,
+      "sftValidationStatus": "PASS",
+      "eventCount": 215,
+      "finalEventHash": "1d13e4dde724e9a964de568f3d40f769e57f6289354a4445ff095c8554d8d3d6"
+    },
+    "sourceManifest": {
+      "path": "docs/dataset/manifest.jsonl",
+      "rawLineNumber": 80,
+      "rawLineSha256": "04760e82d96864aeecceba5a7ee143ed9c8eaf0926473dbdecbaf3ea556ad41b",
+      "rejectionLineNumber": 81,
+      "rejectionLineSha256": "7532387c747b4ebae7500b177b126f6abcd8870968f328a85d1204fc19c01020",
+      "correctionLineNumber": 82,
+      "correctionLineSha256": "1caf4c23a593c5de2a07237a8a821f90e6c7866380835898fa552f15d5357e3d",
+      "hashIncludesLineTerminator": true,
+      "retainedUnmodified": true
+    }
+  },
+  "priorRejectionPreservation": {
+    "status": "PRESERVED",
+    "overlay": {
+      "path": "docs/dataset/artifacts/final-curation/0032-rejection-overlay-a797f30c.json",
+      "sha256": "3c39102e33f57aceb41f148fe357bfe0713ce620b37ceafd76cbd093de0741a1",
+      "byteSize": 12923,
+      "retainedUnmodified": true
+    },
+    "rejectedCandidate": {
+      "path": "docs/dataset/curated/sft-candidates/0032-direct-remote-ip-address-direct-ipv4-literal.messages.json",
+      "sha256": "ed0f96ba707d9502278f4157a98618768b0e2be6a422c91ae01ee7d90b350746",
+      "byteSize": 50199,
+      "curationStatus": "SECURITY_REJECTED",
+      "sftEligibility": "NOT_CURATED",
+      "retainedUnmodified": true
+    },
+    "rejectedValidation": {
+      "path": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/sft-view-validation.json",
+      "sha256": "1272fe13c302b06fbf475be46ca287f35e8ca8de71075f487aefe8342605b241",
+      "byteSize": 8591,
+      "curationStatus": "SECURITY_REJECTED",
+      "sftEligibility": "NOT_CURATED",
+      "retainedUnmodified": true
+    },
+    "manifestRejection": {
+      "path": "docs/dataset/manifest.jsonl",
+      "lineNumber": 81,
+      "lineSha256": "7532387c747b4ebae7500b177b126f6abcd8870968f328a85d1204fc19c01020",
+      "hashIncludesLineTerminator": true,
+      "retainedUnmodified": true
+    },
+    "scope": "The SECURITY_REJECTED decision remains authoritative for the exact original candidate and validation. This promotion applies only to the separately hashed corrected candidate."
+  },
+  "supersedes": {
+    "entryType": "correctedSftCandidate",
+    "path": "docs/dataset/manifest.jsonl",
+    "lineNumber": 82,
+    "lineSha256": "1caf4c23a593c5de2a07237a8a821f90e6c7866380835898fa552f15d5357e3d",
+    "hashIncludesLineTerminator": true,
+    "priorEffectiveCurationStatus": "CURATED_SFT_CANDIDATE",
+    "candidateSha256": "87638da77a3a23892ee2cc27922efc5787978ccce71c16f44fddf1c801b97375",
+    "validationSha256": "82fbfecbfd07f65aeb182d1ed3ff3a49ef6eae56432db37322e91247f0bd2634",
+    "traceValidationSha256": "d5bc608b1a9b9fe18cd674b90a922f73914abb7b9b42ee5547e2eb91108e25cb",
+    "scope": "Curation status only for the corrected candidate and corrected validation; the original rejection and all raw, sealed, product, specification, Story, partition, and prior manifest evidence remain unchanged."
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 32,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY"
+  },
+  "priorManifestBytes": {
+    "status": "PRESERVED",
+    "path": "docs/dataset/manifest.jsonl",
+    "lineCount": 82,
+    "byteSize": 561000,
+    "sha256": "1d5740a205d36ebec682cb536bad99a5cd56256b5966593b8c0c2ffe1adae6d2",
+    "rawLine80Sha256": "04760e82d96864aeecceba5a7ee143ed9c8eaf0926473dbdecbaf3ea556ad41b",
+    "rejectionLine81Sha256": "7532387c747b4ebae7500b177b126f6abcd8870968f328a85d1204fc19c01020",
+    "correctionLine82Sha256": "1caf4c23a593c5de2a07237a8a821f90e6c7866380835898fa552f15d5357e3d",
+    "hashIncludesFinalLineTerminator": true
+  },
+  "statusOnlyPersistence": {
+    "contentModified": false,
+    "rawEpisodeModified": false,
+    "correctedCandidateModified": false,
+    "correctedValidationModified": false,
+    "rejectedArtifactsModified": false,
+    "traceValidationModified": false,
+    "sealedArtifactsModified": false,
+    "boundedPatchModified": false,
+    "productFilesModified": false,
+    "specificationFilesModified": false,
+    "storyFilesModified": false,
+    "partitionFamilyModified": false,
+    "promotionEmitted": true,
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false,
+    "preferenceArtifactEmitted": false,
+    "evaluationArtifactEmitted": false,
+    "manifestAction": "APPEND_ONLY"
+  },
+  "validationChecks": {
+    "curatorDecisionBinding": "PASS",
+    "correctedCandidateHashAndPrivacy": "PASS",
+    "correctedValidationHashAndStatus": "PASS",
+    "rawEpisodeHash": "PASS",
+    "sourceSealHash": "PASS",
+    "priorRejectionPreservation": "PASS",
+    "promotionScope": "PASS",
+    "partitionFamily": "PASS",
+    "rewardAndRlExclusion": "PASS"
+  },
+  "reason": "Fresh independent curator approval trace 5b24a92f-ea2c-4d7c-90ea-4b482fa789fb promotes only corrected candidate SHA-256 87638da77a3a23892ee2cc27922efc5787978ccce71c16f44fddf1c801b97375, bound to raw episode SHA-256 ba6cfa92aed91d9d7914d0bcb07a3316ef1fb4843875d77664e33a8546d95617 and seal SHA-256 9dd067c7897e81b01d7b5951ddbb82273b1680471e3dcb04e12eb36ec4c59bd7, from CURATED_SFT_CANDIDATE to CURATED_SFT. The exact original candidate, validation, rejection overlay, and manifest rejection remain immutable SECURITY_REJECTED historical evidence. No reward or RL sidecar is emitted."
+}

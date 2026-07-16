@@ -11,7 +11,16 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     oidcIssuer = softwareSystem "OIDC Issuer" "External identity authority that issues RFC 9068 access tokens and publishes HTTPS metadata and JWKS." "External,Planned"
 
     magrathea = softwareSystem "Magrathea Git" "Self-hosted Git collaboration with governed repositories, SSH transport, code review, and browser workflows." {
-      identityAccess = container "Identity and Access" "Owns principals, SSH keys, memberships, grants, roles, and current authorization decisions." "Java 21 bounded context; Spring Boot 4 integration" "Bounded Context"
+      identityAccess = container "Identity and Access" "Owns principals, credentials, login limits, SSH keys, memberships, grants, roles, tokens, and current authorization decisions." "Java 21 bounded context; Spring Boot 4 integration" "Bounded Context" {
+        localCredentialExchangeService = component "Local Credential Exchange Service" "Orchestrates exact-pair admission, credential verification, durable failure state, and local access-token issuance." "Java 21; Reactor Mono"
+        localCredentialExchangeRepositoryPort = component "Local Credential Exchange Repository Port" "Defines exact username lookup and durable exact-pair limiter operations." "Java interface; Reactor Mono"
+        localCredentialVerificationPort = component "Local Credential Verification Port" "Defines stored-PHC and cost-matched dummy credential verification." "Java interface; Reactor Mono"
+        localAccessTokenIssuingPort = component "Local Access Token Issuing Port" "Defines installation-scoped signed access-token issuance." "Java interface; Reactor Mono"
+        sqliteLocalCredentialExchangeRepository = component "SQLite Credential and Login-Limiter Adapter" "Loads exact local credentials and atomically maintains rolling failures for each direct-address and username pair." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        argon2idLocalCredentialVerifier = component "Argon2id Local Credential Verifier" "Verifies stored or dummy Argon2id credentials on dedicated bounded capacity." "Spring Security Crypto; bounded Reactor scheduler"
+        es256LocalAccessTokenIssuer = component "ES256 Local Access-Token Issuer" "Signs compact installation-scoped access tokens with the active P-256 key version." "Nimbus JOSE + JWT; bounded Reactor scheduler"
+        installationSigningKeyAdapter = component "Installation Signing-Key Adapter" "Loads or atomically creates one owner-only P-256 signing-key version without following symlinks." "Java Cryptography Architecture; local filesystem"
+      }
 
       namespaceCatalog = container "Namespace Catalog" "Owns stable repository identity, canonical paths, lifetime governance family, and write state." "Java 21; Reactor; Xerial SQLite JDBC" "Bounded Context" {
         namespaceCatalogService = component "Namespace Catalog Service" "Handles hierarchy and repository commands, queries, stable identities, and canonical paths." "Java 21; Reactor Mono/Flux"
@@ -98,11 +107,13 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         repositoryPolicyPorts = component "Repository Policy Browser Ports" "Defines injectable catalog, preview, command, and history boundaries for browser adapters." "TypeScript interfaces"
       }
 
-      webExperience = container "Web Experience API" "Exposes the stateless reactive HAL API for repository, collaboration, governance, and administration workflows." "Java 21; Spring Boot 4 WebFlux; OAuth 2 resource server" "Bounded Context,Planned"
+      webExperience = container "Web Experience API" "Exposes the stateless reactive HAL API for repository, collaboration, governance, and administration workflows." "Java 21; Spring Boot 4 WebFlux; OAuth 2 resource server" "Bounded Context" {
+        localCredentialExchangeHttpAdapter = component "Local Credential Exchange HTTP Adapter" "Publishes HAL discovery, extracts direct-peer JSON credentials, delegates once, and maps stable success or problem responses." "Java 21; Spring WebFlux functional routing"
+      }
 
       metadataStore = container "SQLite Metadata Database" "Stores catalog, access, collaboration, governance audit, lifecycle, journal, and recovery metadata." "SQLite via synchronous Xerial JDBC; WAL-backed durable volume" "Database"
 
-      installationKeyStore = container "Installation Signing-Key Store" "Stores owner-only local ES256 private keys and bounded predecessor public keys for one installation." "Owner-only local filesystem; PKCS#8 and public keys" "Database,Planned"
+      installationKeyStore = container "Installation Signing-Key Store" "Stores one owner-only installation P-256 private and public signing-key pair for local ES256 access tokens." "Owner-only local filesystem; atomic no-symlink binary key material" "Database"
 
       governanceGitStore = container "Private Governance Git Store" "Authoritative private Git store for immutable profiles, semantic hashes, and binding revisions." "Private local bare Git repository; JGit 7.3.0.202506031305-r; filesystem" "Database"
 
@@ -117,7 +128,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       tags "Planned"
     }
     administrator -> magrathea.browserFrontend.frontendShell "Navigates the administration experience" "Browser interaction"
-    administrator -> magrathea.webExperience "Administers identities, SSH keys, memberships, groups, and repositories" "HTTPS"
+    administrator -> magrathea.webExperience.localCredentialExchangeHttpAdapter "Discovers and submits local credentials" "HTTPS; HAL+JSON"
     installationOperator -> magrathea.identityAccess "Performs offline one-shot enrollment and recovery while service is stopped" "OS-local operation; exclusive data lock" {
       tags "Planned"
     }
@@ -132,9 +143,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       tags "Planned"
     }
 
-    magrathea.webExperience -> magrathea.identityAccess "Authenticates every bearer request and requests current authorization decisions" "In-process application port" {
-      tags "Planned"
-    }
+    magrathea.webExperience.localCredentialExchangeHttpAdapter -> magrathea.identityAccess.localCredentialExchangeService "Delegates direct-peer credential exchanges" "Reactor Mono"
     magrathea.webExperience -> magrathea.namespaceCatalog "Uses hierarchy, canonical repository routes, and catalog lifecycle use cases" "In-process application port"
     magrathea.webExperience -> magrathea.gitRepository "Queries refs, commits, trees, blobs, and diffs through bounded blocking adapters" "In-process application port"
     magrathea.webExperience -> magrathea.repositoryGovernance "Lists profiles, previews policy, submits commands, and inspects history" "In-process application port"
@@ -154,11 +163,20 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.codeReview -> magrathea.repositoryGovernance "Requests mutation decisions from current review, actor, binding, and ref facts" "In-process application port"
     magrathea.repositoryGovernance -> magrathea.identityAccess "Requests identity, authorization, and platform capability decisions" "In-process application port"
 
+    magrathea.identityAccess.localCredentialExchangeService -> magrathea.identityAccess.localCredentialExchangeRepositoryPort "Uses durable credential lookup and exact-pair limiter operations" "Reactor Mono"
+    magrathea.identityAccess.localCredentialExchangeService -> magrathea.identityAccess.sqliteLocalCredentialExchangeRepository "Checks, registers, and clears durable exact-pair login state" "Reactive port; JDBC on bounded scheduler"
+    magrathea.identityAccess.sqliteLocalCredentialExchangeRepository -> magrathea.identityAccess.localCredentialExchangeRepositoryPort "Implements credential lookup and exact-pair limiter operations"
+    magrathea.identityAccess.localCredentialExchangeService -> magrathea.identityAccess.localCredentialVerificationPort "Requests stored or dummy credential verification" "Reactor Mono"
+    magrathea.identityAccess.localCredentialExchangeService -> magrathea.identityAccess.argon2idLocalCredentialVerifier "Verifies the presented secret on dedicated bounded capacity" "Reactive port; Argon2id"
+    magrathea.identityAccess.argon2idLocalCredentialVerifier -> magrathea.identityAccess.localCredentialVerificationPort "Implements stored-PHC and dummy verification"
+    magrathea.identityAccess.localCredentialExchangeService -> magrathea.identityAccess.localAccessTokenIssuingPort "Requests a local access token only after successful verification" "Reactor Mono"
+    magrathea.identityAccess.localCredentialExchangeService -> magrathea.identityAccess.es256LocalAccessTokenIssuer "Issues an installation-scoped token after successful verification" "Reactive port; ES256"
+    magrathea.identityAccess.es256LocalAccessTokenIssuer -> magrathea.identityAccess.localAccessTokenIssuingPort "Implements compact signed access-token issuance"
+    magrathea.identityAccess.es256LocalAccessTokenIssuer -> magrathea.identityAccess.installationSigningKeyAdapter "Acquires the active P-256 signing material" "In-process Java call"
+    magrathea.identityAccess.installationSigningKeyAdapter -> magrathea.installationKeyStore "Loads or atomically creates owner-only signing material" "Atomic filesystem I/O"
+    magrathea.identityAccess.sqliteLocalCredentialExchangeRepository -> magrathea.metadataStore "Stores credentials and exact-pair rolling failure state" "SQLite/JDBC on bounded scheduler"
     magrathea.identityAccess -> magrathea.metadataStore "Uses behavior-focused command and authorization query adapters" "SQLite/JDBC on bounded scheduler"
     magrathea.identityAccess -> oidcIssuer "Validates issuer metadata and retrieves trusted signing keys" "HTTPS; OIDC discovery and JWKS" {
-      tags "Planned"
-    }
-    magrathea.identityAccess -> magrathea.installationKeyStore "Issues and validates local tokens and rotates installation signing keys" "Atomic filesystem I/O on bounded scheduler" {
       tags "Planned"
     }
     magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.identityAccess "Requests repository-creation authorization" "Reactive application port"
@@ -299,12 +317,12 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
           containerInstance magrathea.webExperience
         }
 
-        deploymentNode "Owner-Only Installation Data Directory" "Provides OS-local custody and exclusive offline locking for installation data and signing material." "Owner-only local filesystem directory or equivalent ACL" "Planned" {
+        deploymentNode "Owner-Only Installation Data Directory" "Provides OS-local custody for installation metadata and signing material." "Owner-only local filesystem directory or equivalent ACL" {
           deploymentNode "Durable Metadata Volume" "Durable SQLite storage for catalog, access, collaboration, governance, and lifecycle state." "Local durable filesystem/volume; SQLite database, WAL, and SHM files" {
             containerInstance magrathea.metadataStore
           }
 
-          deploymentNode "Installation Signing-Key Volume" "Owner-only local custody for active private keys and bounded predecessor public keys." "Local filesystem; atomic no-symlink key operations" "Planned" {
+          deploymentNode "Installation Signing-Key Volume" "Owner-only local custody for one active P-256 private and public key pair." "Local filesystem; atomic no-symlink key operations" {
             containerInstance magrathea.installationKeyStore
           }
         }
@@ -355,6 +373,33 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       include magrathea.installationKeyStore
       include magrathea.governanceGitStore
       include magrathea.bareRepositoryStore
+      autoLayout lr
+    }
+
+    component magrathea.identityAccess "IdentityAccessComponents" {
+      title "C3 Identity and Access: Local Credential Exchange"
+      description "Shows durable exact-pair admission, Argon2id verification, and ES256 issuance with owner-only installation signing material."
+      include administrator
+      include magrathea.webExperience.localCredentialExchangeHttpAdapter
+      include magrathea.identityAccess.localCredentialExchangeService
+      include magrathea.identityAccess.localCredentialExchangeRepositoryPort
+      include magrathea.identityAccess.localCredentialVerificationPort
+      include magrathea.identityAccess.localAccessTokenIssuingPort
+      include magrathea.identityAccess.sqliteLocalCredentialExchangeRepository
+      include magrathea.identityAccess.argon2idLocalCredentialVerifier
+      include magrathea.identityAccess.es256LocalAccessTokenIssuer
+      include magrathea.identityAccess.installationSigningKeyAdapter
+      include magrathea.metadataStore
+      include magrathea.installationKeyStore
+      autoLayout lr
+    }
+
+    component magrathea.webExperience "WebExperienceComponents" {
+      title "C3 Web Experience API: Local Credential Exchange"
+      description "Shows anonymous HAL discovery and the thin WebFlux adapter delegating direct-peer credential exchange to Identity and Access."
+      include administrator
+      include magrathea.webExperience.localCredentialExchangeHttpAdapter
+      include magrathea.identityAccess.localCredentialExchangeService
       autoLayout lr
     }
 
@@ -518,6 +563,20 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       include magrathea.webExperience
       include magrathea.metadataStore
       include magrathea.governanceGitStore
+      autoLayout lr
+    }
+
+    dynamic magrathea.identityAccess "LocalCredentialExchange" {
+      title "Runtime: Durable Stateless Local Credential Exchange"
+      description "After WebFlux delegation, loads signing material, admits an exact direct-address and username pair, verifies Argon2id, and issues ES256 only after success."
+      magrathea.identityAccess.installationSigningKeyAdapter -> magrathea.installationKeyStore "1. Load or atomically create owner-only P-256 signing material"
+      magrathea.identityAccess.es256LocalAccessTokenIssuer -> magrathea.identityAccess.installationSigningKeyAdapter "2. Acquire the active key version for ES256 issuance"
+      magrathea.identityAccess.localCredentialExchangeService -> magrathea.identityAccess.sqliteLocalCredentialExchangeRepository "3. Check the exact-pair limit and load the exact username"
+      magrathea.identityAccess.sqliteLocalCredentialExchangeRepository -> magrathea.metadataStore "4. Read durable credential and counted failure state"
+      magrathea.identityAccess.localCredentialExchangeService -> magrathea.identityAccess.argon2idLocalCredentialVerifier "5. Verify the stored PHC or a cost-matched dummy credential"
+      magrathea.identityAccess.localCredentialExchangeService -> magrathea.identityAccess.sqliteLocalCredentialExchangeRepository "6. Atomically register failure or clear only the successful pair"
+      magrathea.identityAccess.sqliteLocalCredentialExchangeRepository -> magrathea.metadataStore "7. Persist exact-pair limiter state"
+      magrathea.identityAccess.localCredentialExchangeService -> magrathea.identityAccess.es256LocalAccessTokenIssuer "8. Issue an installation-scoped access token after success"
       autoLayout lr
     }
 

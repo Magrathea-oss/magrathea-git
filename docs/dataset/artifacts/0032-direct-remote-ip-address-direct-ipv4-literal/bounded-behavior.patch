@@ -1,0 +1,45 @@
+--- a/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java
++++ b/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java
+@@ -7,7 +7,28 @@
+ public record DirectRemoteIpAddress(String canonicalKey) {
+ 
+     public DirectRemoteIpAddress {
+-        canonicalKey = canonicalizeIpv6Literal(canonicalKey);
++        canonicalKey = canonicalizeIpLiteral(canonicalKey);
++    }
++
++    private static String canonicalizeIpLiteral(String text) {
++        if (text != null && text.indexOf(':') >= 0) {
++            return canonicalizeIpv6Literal(text);
++        }
++        return canonicalizeIpv4Literal(text);
++    }
++
++    private static String canonicalizeIpv4Literal(String text) {
++        if (text == null
++                || !text.matches("(0|[1-9][0-9]{0,2})(\\.(0|[1-9][0-9]{0,2})){3}")) {
++            throw new IllegalArgumentException("A direct remote IPv4 address is required.");
++        }
++
++        for (String octet : text.split("\\.")) {
++            if (Integer.parseInt(octet) > 255) {
++                throw new IllegalArgumentException("A direct remote IPv4 address is required.");
++            }
++        }
++        return text;
+     }
+ 
+     private static String canonicalizeIpv6Literal(String text) {
+--- a/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java
++++ b/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java
+@@ -13,4 +13,10 @@
+         shouldEqual(expanded.canonicalKey(), compressed.canonicalKey());
+         shouldEqual(expanded, compressed);
+     }
++
++    public void it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key() {
++        DirectRemoteIpAddress address = new DirectRemoteIpAddress("192.0.2.40");
++
++        shouldEqual(address.canonicalKey(), "192.0.2.40");
++    }
+ }

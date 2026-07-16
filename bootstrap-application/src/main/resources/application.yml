@@ -1,5 +1,7 @@
-# Status: config-only. These values reserve independently tunable blocking-workload
-# boundaries; no scheduler, database, Git, or SSH behavior is implemented yet.
+# Status: Generic execution capacities remain config-only.
+# LOCAL credential exchange is implemented, deliberately requires explicit
+# magrathea.local-authentication.* runtime properties, and remains disabled unless
+# explicitly enabled until REQ-SEC-001 startup validation exists.
 magrathea:
   execution:
     metadata:

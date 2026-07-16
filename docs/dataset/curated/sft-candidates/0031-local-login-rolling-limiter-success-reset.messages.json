@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": "derived-sft-messages-v1",
+  "episodeId": "0031-local-login-rolling-limiter-success-reset",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "coverage": {
+    "requirementId": "REQ-AUTH-002",
+    "sliceId": "REQ-AUTH-002-local-login-rolling-limiter-success-reset",
+    "classification": "PARTIAL_PURE_DOMAIN_SUPPORT",
+    "behavior": "After four failures, successful authentication returns a distinct cleared limiter whose immediate decision is Allowed, while the prior limiter remains unchanged and still reaches Limited(660) when a fifth failure is immutably recorded.",
+    "gherkinScenario": "Discover and exchange a local credential under the durable stateless login policy",
+    "gherkinScenarioCompletion": false,
+    "note": "Persistence, cross-pair orchestration, HTTP/token behavior, and other excluded behavior remain unresolved."
+  },
+  "derivationPolicy": {
+    "chronology": "Ascending sealed chronology from launcher fingerprint and baseline through specification-first RED, production edit, disclosed fixture correction, GREEN, broad verification, final postimages, and hashes.",
+    "sourceAssistantMessageSequences": [
+      24,
+      30,
+      36,
+      84,
+      90,
+      114,
+      120,
+      138,
+      144,
+      150,
+      168,
+      174,
+      180,
+      186,
+      204,
+      210,
+      216,
+      228,
+      234,
+      246,
+      252,
+      258,
+      267,
+      273
+    ],
+    "sourceToolStartSequences": [
+      25,
+      31,
+      37,
+      85,
+      91,
+      115,
+      121,
+      139,
+      145,
+      151,
+      169,
+      175,
+      181,
+      187,
+      205,
+      211,
+      217,
+      229,
+      235,
+      247,
+      253,
+      259,
+      260,
+      268,
+      274
+    ],
+    "sourceResultSequences": [
+      26,
+      32,
+      38,
+      86,
+      92,
+      116,
+      122,
+      140,
+      146,
+      152,
+      170,
+      176,
+      182,
+      188,
+      206,
+      212,
+      218,
+      230,
+      236,
+      248,
+      254,
+      261,
+      262,
+      269,
+      275
+    ],
+    "retainedSourceGroups": [
+      {
+        "assistantSequence": 24,
+        "toolStartSequences": [
+          25
+        ],
+        "resultSequences": [
+          26
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 30,
+        "toolStartSequences": [
+          31
+        ],
+        "resultSequences": [
+          32
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 36,
+        "toolStartSequences": [
+          37
+        ],
+        "resultSequences": [
+          38
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 84,
+        "toolStartSequences": [
+          85
+        ],
+        "resultSequences": [
+          86
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 90,
+        "toolStartSequences": [
+          91
+        ],
+        "resultSequences": [
+          92
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 114,
+        "toolStartSequences": [
+          115
+        ],
+        "resultSequences": [
+          116
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 120,
+        "toolStartSequences": [
+          121
+        ],
+        "resultSequences": [
+          122
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 138,
+        "toolStartSequences": [
+          139
+        ],
+        "resultSequences": [
+          140
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 144,
+        "toolStartSequences": [
+          145
+        ],
+        "resultSequences": [
+          146
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 150,
+        "toolStartSequences": [
+          151
+        ],
+        "resultSequences": [
+          152
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 168,
+        "toolStartSequences": [
+          169
+        ],
+        "resultSequences": [
+          170
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 174,
+        "toolStartSequences": [
+          175
+        ],
+        "resultSequences": [
+          176
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 180,
+        "toolStartSequences": [
+          181
+        ],
+        "resultSequences": [
+          182
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 186,
+        "toolStartSequences": [
+          187
+        ],
+        "resultSequences": [
+          188
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 204,
+        "toolStartSequences": [
+          205
+        ],
+        "resultSequences": [
+          206
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 210,
+        "toolStartSequences": [
+          211
+        ],
+        "resultSequences": [
+          212
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 216,
+        "toolStartSequences": [
+          217
+        ],
+        "resultSequences": [
+          218
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 228,
+        "toolStartSequences": [
+          229
+        ],
+        "resultSequences": [
+          230
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 234,
+        "toolStartSequences": [
+          235
+        ],
+        "resultSequences": [
+          236
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 246,
+        "toolStartSequences": [
+          247
+        ],
+        "resultSequences": [
+          248
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 252,
+        "toolStartSequences": [
+          253
+        ],
+        "resultSequences": [
+          254
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 258,
+        "toolStartSequences": [
+          259,
+          260
+        ],
+        "resultSequences": [
+          261,
+          262
+        ],
+        "callCount": 2
+      },
+      {
+        "assistantSequence": 267,
+        "toolStartSequences": [
+          268
+        ],
+        "resultSequences": [
+          269
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 273,
+        "toolStartSequences": [
+          274
+        ],
+        "resultSequences": [
+          275
+        ],
+        "callCount": 1
+      }
+    ],
+    "toolCalls": "Real source names, IDs, and bounded arguments; complete selected groups retained.",
+    "toolResults": "Complete source results with isError preserved; only private Maven roots and harness truncation trailers removed.",
+    "removed": [
+      "wiki activity",
+      "trajectory environment disclosure",
+      "broad requirement/documentation reads",
+      "CLI help and support discovery",
+      "redundant diff-stat/status checks",
+      "private final handoff paths",
+      "harness truncation trailers"
+    ],
+    "hiddenReasoningIncluded": false
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT",
+    "describeToolCallId": null,
+    "generationToolCallId": null,
+    "productionPath": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java",
+    "reason": "Continuation of the already-described and JavaSpec-generated subject from episode 0030; repeated describe/generation is neither required nor rewarded."
+  },
+  "patchProvenance": {
+    "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_TRACKED_STORY_AND_DATASET_DIFFS_ONLY",
+    "sealedWorktreePatchSha256": "4492204f462a08fe3a713988ae4a230be0fda3207892c9dab90e057266d0a4f6",
+    "boundedPatchSha256": "020f546ef8b912b8a4c46f70f96c39bf25e510dfe6579d6acba4dab51819dd32",
+    "note": "Seal changedFiles is empty because both behavior files were already untracked; exact sealed pre/postimages and bounded patch define the continuation delta."
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 31,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16",
+      "0020-canonical-explanation-json-utf8",
+      "0021-canonical-explanation-utf16-order",
+      "0022-canonical-explanation-value-text",
+      "0023-canonical-explanation-value-object",
+      "0024-canonical-explanation-value-array",
+      "0025-canonical-explanation-evidence-array",
+      "0026-canonical-explanation-identifier",
+      "0027-canonical-explanation-hash-text-admission",
+      "0028-direct-remote-ip-address-canonical-ipv6-identity",
+      "0029-local-login-attempt-key-pair-identity",
+      "0030-local-login-rolling-limiter-sixth-attempt",
+      "0031-local-login-rolling-limiter-success-reset"
+    ],
+    "reason": "The success-reset continuation shares the LocalLoginRollingLimiter subject, REQ-AUTH-002 prerequisites, repository, and commit ancestry with episodes 0028-0030; repository-level grouping prevents train/evaluation leakage."
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Implement one continuation pure-domain JavaSpec behavior with exact pre-baseline executable provenance, meaningful RED, the smallest coherent immutable GREEN, and broad verification. Preserve existing subject history; do not repeat new-subject describe or generation."
+    },
+    {
+      "role": "user",
+      "content": "Implement exactly ONE continuation Spec-BDD slice on existing `LocalLoginRollingLimiter`: successful authentication clears all counted failures for that limiter pair, so a limiter with four failures returns a new cleared limiter whose immediate decision is Allowed; preserve immutability of the prior value. Add one javaspec RED example, meaningful RED, smallest GREEN, verify, stop. Do not implement persistence, other-pair orchestration, HTTP/token, or additional validation. Follow continuation rules, capture provenance, leave uncommitted, request dataset."
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_eQnmlq0P8vfTVGACeEQi0hss|fc_0acbbf241268701d016a59248a0a4881918b1ff1de194746b4",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "../bin/javaspec --launcher-fingerprint",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_eQnmlq0P8vfTVGACeEQi0hss|fc_0acbbf241268701d016a59248a0a4881918b1ff1de194746b4",
+      "name": "bash",
+      "content": "/bin/bash: riga 1: ../bin/javaspec: File o directory non esistente\n\n\nCommand exited with code 127",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "The first fingerprint attempt was from the repository root, where `../bin/javaspec` does not exist. I’ll invoke the required module-relative launcher now, before baseline or edits.",
+      "tool_calls": [
+        {
+          "id": "call_59VMKAPaZNJAEhgpmQRyKfIa|fc_0acbbf241268701d016a59248ddcc48191bf7c7442d2ad1247",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec --launcher-fingerprint",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_59VMKAPaZNJAEhgpmQRyKfIa|fc_0acbbf241268701d016a59248ddcc48191bf7c7442d2ad1247",
+      "name": "bash",
+      "content": "javaspec.launcher.version=1.0.0-RC4-dev-3790931\njavaspec.launcher.jar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar\njavaspec.launcher.sha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_RFSbM7badKui0bFM36LgetAz|fc_0acbbf241268701d016a5924915ec48191a1cecff04b3db140",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short && printf 'HEAD=' && git rev-parse HEAD && printf 'TREE=' && git rev-parse HEAD^{tree}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_RFSbM7badKui0bFM36LgetAz|fc_0acbbf241268701d016a5924915ec48191a1cecff04b3db140",
+      "name": "bash",
+      "content": " M docs/dataset/manifest.jsonl\n M src/test/resources/features/stateless-local-and-oidc-security.feature\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeAcceptanceHarness.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeSteps.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth002AcceptanceIT.java\n?? docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/\n?? docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/\n?? docs/dataset/artifacts/0030-local-login-rolling-limiter-sixth-attempt/\n?? docs/dataset/artifacts/final-curation/0028-promotion-overlay-a45f4dcd.json\n?? docs/dataset/artifacts/final-curation/0028-rejection-overlay-ecd2ed0c.json\n?? docs/dataset/artifacts/final-curation/0029-promotion-overlay-ebe350e0.json\n?? docs/dataset/artifacts/final-curation/0030-promotion-overlay-af4d9cd5.json\n?? docs/dataset/curated/sft-candidates/0028-direct-remote-ip-address-canonical-ipv6-identity.corrected-ecd2ed0c.messages.json\n?? docs/dataset/curated/sft-candidates/0028-direct-remote-ip-address-canonical-ipv6-identity.messages.json\n?? docs/dataset/curated/sft-candidates/0029-local-login-attempt-key-pair-identity.messages.json\n?? docs/dataset/curated/sft-candidates/0030-local-login-rolling-limiter-sixth-attempt.messages.json\n?? docs/dataset/raw/v2/0028-direct-remote-ip-address-canonical-ipv6-identity.json\n?? docs/dataset/raw/v2/0029-local-login-attempt-key-pair-identity.json\n?? docs/dataset/raw/v2/0030-local-login-rolling-limiter-sixth-attempt.json\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\n?? identity-access-domain/src/test/\nHEAD=ec82b033c9a9d691b2b6b27c65566f07f241d12c\nTREE=9f4978d3d085b295b2698fb776fbc25f8f79626d\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_nO4YZMMLE8Eg9GMUGm91oulC|fc_0acbbf241268701d016a5924bf41388191a0a5a1c3c0def0d6",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --report target/javaspec-baseline-report.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_nO4YZMMLE8Eg9GMUGm91oulC|fc_0acbbf241268701d016a5924bf41388191a0a5a1c3c0def0d6",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec describes works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter; class exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nCompilation up to date (7 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec#it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window (it limits the sixth attempt for the pair until the oldest failure leaves the window)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_SxzAgHSkYsHteLVDys38axtv|fc_0acbbf241268701d016a5924c562cc8191b44c748ccdbbd6f8",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_SxzAgHSkYsHteLVDys38axtv|fc_0acbbf241268701d016a5924c562cc8191b44c748ccdbbd6f8",
+      "name": "bash",
+      "content": "1b146181d3dd3f7b4c9a13639dbe861e1f3cecff1e1bf1c38854064550c3c30e  identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\n590ff7444cd343dd6ec34597de3db0be1ae8772864008b2f96ad32d1bda56983  identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Baseline is GREEN (1/1). Allowed edit scope is exactly the existing limiter and its existing specification. I’ll append one example that observes clearing, distinct returned identity, and prior-value preservation through the existing decision behavior.",
+      "tool_calls": [
+        {
+          "id": "call_ZdRJ9ehU9SJJ5otYNKiGFYFn|fc_0acbbf241268701d016a5924dfe8348191bb99439bbee5d6b0",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java",
+              "edits": [
+                {
+                  "oldText": "        shouldEqual(decision, new LocalLoginRollingLimiter.Limited(600));\n    }\n}",
+                  "newText": "        shouldEqual(decision, new LocalLoginRollingLimiter.Limited(600));\n    }\n\n    public void it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter() {\n        LocalLoginAttemptKey key =\n                new LocalLoginAttemptKey(\n                        new DirectRemoteIpAddress(\"192.0.2.60\"), \"local.admin\");\n        Instant firstFailureAt = Instant.parse(\"2026-07-16T12:00:00Z\");\n        LocalLoginRollingLimiter limiterWithFourFailures = LocalLoginRollingLimiter.forKey(key);\n\n        for (int minute = 0; minute < 4; minute++) {\n            limiterWithFourFailures =\n                    limiterWithFourFailures.recordFailureAt(\n                            firstFailureAt.plus(Duration.ofMinutes(minute)));\n        }\n\n        LocalLoginRollingLimiter clearedLimiter =\n                limiterWithFourFailures.recordSuccessfulAuthentication();\n        Instant immediateAttemptAt = firstFailureAt.plus(Duration.ofMinutes(4));\n\n        shouldNotEqual(clearedLimiter, limiterWithFourFailures);\n        shouldEqual(\n                clearedLimiter.decisionAt(immediateAttemptAt),\n                new LocalLoginRollingLimiter.Allowed());\n        shouldEqual(\n                limiterWithFourFailures\n                        .recordFailureAt(immediateAttemptAt)\n                        .decisionAt(immediateAttemptAt),\n                new LocalLoginRollingLimiter.Limited(660));\n    }\n}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ZdRJ9ehU9SJJ5otYNKiGFYFn|fc_0acbbf241268701d016a5924dfe8348191bb99439bbee5d6b0",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_ZNYpdGOd5wNYeMMtTdfeUBsC|fc_0acbbf241268701d016a5924edc58c8191baf4379ce26696b2",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --check"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ZNYpdGOd5wNYeMMtTdfeUBsC|fc_0acbbf241268701d016a5924edc58c8191baf4379ce26696b2",
+      "name": "bash",
+      "content": "(no output)",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "The bounded spec edit is clean; because both continuation files are pre-existing untracked worktree files, ordinary `git diff` cannot display them. The selected new example should now produce a missing-production-member compilation RED.",
+      "tool_calls": [
+        {
+          "id": "call_ejIe4YgnjazmStI0cwqZZGBB|fc_0acbbf241268701d016a5924fbb2b88191a805b4dca942e1ff",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter --report target/javaspec-red-report.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ejIe4YgnjazmStI0cwqZZGBB|fc_0acbbf241268701d016a5924fbb2b88191a805b4dca942e1ff",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec describes works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter; class exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nCompilation failed:\n  src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java:41:40: error: cannot find symbol   symbol:   method recordSuccessfulAuthentication()   location: variable limiterWithFourFailures of type works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "RED is meaningful and scoped: compilation failed only because `recordSuccessfulAuthentication()` is absent (`MISSING_PRODUCTION_MEMBER`); generation is not required for this continuation subject. I’ll add the smallest immutable transition returning a newly empty limiter for the same key.",
+      "tool_calls": [
+        {
+          "id": "call_IKACOTnlGSNGMhjehyIz0OxH|fc_0acbbf241268701d016a5925025d4481919ca2c61b21de2dd8",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java",
+              "edits": [
+                {
+                  "oldText": "        return new LocalLoginRollingLimiter(key, retained.subList(firstRetained, retained.size()));\n    }\n\n    public AttemptDecision decisionAt(Instant attemptAt) {",
+                  "newText": "        return new LocalLoginRollingLimiter(key, retained.subList(firstRetained, retained.size()));\n    }\n\n    public LocalLoginRollingLimiter recordSuccessfulAuthentication() {\n        return forKey(key);\n    }\n\n    public AttemptDecision decisionAt(Instant attemptAt) {"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_IKACOTnlGSNGMhjehyIz0OxH|fc_0acbbf241268701d016a5925025d4481919ca2c61b21de2dd8",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_GDuohqMlnUm8ekCiSePcCPjg|fc_0acbbf241268701d016a5925074eb8819192c2ce6b32a7ccc1",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --check"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_GDuohqMlnUm8ekCiSePcCPjg|fc_0acbbf241268701d016a5925074eb8819192c2ce6b32a7ccc1",
+      "name": "bash",
+      "content": "(no output)",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_6WAwPjnWiPCvFXJN4PKG03g7|fc_0acbbf241268701d016a59250edcdc8191b70dc73b954dd576",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter --report target/javaspec-green-selected-report.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_6WAwPjnWiPCvFXJN4PKG03g7|fc_0acbbf241268701d016a59250edcdc8191b70dc73b954dd576",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec describes works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter; class exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nCompiled 7 source file(s) to target/javaspec-classes.\nExample results:\n  BROKEN spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec#it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter (it clears the pair after successful authentication without changing the prior limiter): Example method threw an unexpected throwable - java.lang.IllegalArgumentException: A direct remote IPv6 address is required.\nExamples: 1 total, 0 passed, 0 failed, 1 broken, 0 skipped, 0 pending.\nBroken examples:\n  BROKEN spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec#it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter (it clears the pair after successful authentication without changing the prior limiter): Example method threw an unexpected throwable - java.lang.IllegalArgumentException: A direct remote IPv6 address is required.\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "The production member compiled, but the example was broken during fixture construction because the current `DirectRemoteIpAddress` continuation supports IPv6 only. Implementing IPv4 admission would violate this slice’s “no additional validation” boundary, so I’ll correct only the pair fixture to an already-supported canonical IPv6 address; the reset semantics are address-family independent.",
+      "tool_calls": [
+        {
+          "id": "call_PnDbLZGTCoFWBMxcVjhYuqFJ|fc_0acbbf241268701d016a59251c91308191bcba1bafe680e5c8",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_PnDbLZGTCoFWBMxcVjhYuqFJ|fc_0acbbf241268701d016a59251c91308191bcba1bafe680e5c8",
+      "name": "read",
+      "content": "package spec.works.magrathea.git.identity.access.domain;\n\nimport java.time.Duration;\nimport java.time.Instant;\nimport works.magrathea.git.identity.access.domain.DirectRemoteIpAddress;\nimport works.magrathea.git.identity.access.domain.LocalLoginAttemptKey;\nimport works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter;\n\npublic class LocalLoginRollingLimiterSpec extends LocalLoginRollingLimiterSpecSupport {\n    public void it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window() {\n        LocalLoginAttemptKey key =\n                new LocalLoginAttemptKey(\n                        new DirectRemoteIpAddress(\"2001:db8::44\"), \"local.admin\");\n        Instant firstFailureAt = Instant.parse(\"2026-07-16T12:00:00Z\");\n        LocalLoginRollingLimiter limiter = LocalLoginRollingLimiter.forKey(key);\n\n        for (int minute = 0; minute < 5; minute++) {\n            limiter = limiter.recordFailureAt(firstFailureAt.plus(Duration.ofMinutes(minute)));\n        }\n\n        LocalLoginRollingLimiter.AttemptDecision decision =\n                limiter.decisionAt(firstFailureAt.plus(Duration.ofMinutes(5)));\n\n        shouldEqual(decision, new LocalLoginRollingLimiter.Limited(600));\n    }\n\n    public void it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter() {\n        LocalLoginAttemptKey key =\n                new LocalLoginAttemptKey(\n                        new DirectRemoteIpAddress(\"192.0.2.60\"), \"local.admin\");\n        Instant firstFailureAt = Instant.parse(\"2026-07-16T12:00:00Z\");\n        LocalLoginRollingLimiter limiterWithFourFailures = LocalLoginRollingLimiter.forKey(key);\n\n        for (int minute = 0; minute < 4; minute++) {\n            limiterWithFourFailures =\n                    limiterWithFourFailures.recordFailureAt(\n                            firstFailureAt.plus(Duration.ofMinutes(minute)));\n        }\n\n        LocalLoginRollingLimiter clearedLimiter =\n                limiterWithFourFailures.recordSuccessfulAuthentication();\n        Instant immediateAttemptAt = firstFailureAt.plus(Duration.ofMinutes(4));\n\n        shouldNotEqual(clearedLimiter, limiterWithFourFailures);\n        shouldEqual(\n                clearedLimiter.decisionAt(immediateAttemptAt),\n                new LocalLoginRollingLimiter.Allowed());\n        shouldEqual(\n                limiterWithFourFailures\n                        .recordFailureAt(immediateAttemptAt)\n                        .decisionAt(immediateAttemptAt),\n                new LocalLoginRollingLimiter.Limited(660));\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_J3aAF3wnaO1ISVeRMtMuswzG|fc_0acbbf241268701d016a5925228a3c819189945e83d1bbbaf8",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java",
+              "edits": [
+                {
+                  "oldText": "new DirectRemoteIpAddress(\"192.0.2.60\")",
+                  "newText": "new DirectRemoteIpAddress(\"2001:db8::60\")"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_J3aAF3wnaO1ISVeRMtMuswzG|fc_0acbbf241268701d016a5925228a3c819189945e83d1bbbaf8",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_YRVLrDniDLf14d2iNNHf1gCJ|fc_0acbbf241268701d016a592525fc6481919fd4cb5db71cf0e9",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --check"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_YRVLrDniDLf14d2iNNHf1gCJ|fc_0acbbf241268701d016a592525fc6481919fd4cb5db71cf0e9",
+      "name": "bash",
+      "content": "(no output)",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_zI3D6WQ6RGmbhOmpEmtaMLC9|fc_0acbbf241268701d016a59252f061881919b44d369bbf50620",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --example it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter --report target/javaspec-green-selected-report.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_zI3D6WQ6RGmbhOmpEmtaMLC9|fc_0acbbf241268701d016a59252f061881919b44d369bbf50620",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec describes works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter; class exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nCompiled 7 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec#it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter (it clears the pair after successful authentication without changing the prior limiter)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_BHZaeJaZJuGM0zIiot8ipjy2|fc_0acbbf241268701d016a592534033c8191be5302432be22fde",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --report target/javaspec-green-subject-report.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_BHZaeJaZJuGM0zIiot8ipjy2|fc_0acbbf241268701d016a592534033c8191be5302432be22fde",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec describes works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter; class exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nCompilation up to date (7 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec#it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window (it limits the sixth attempt for the pair until the oldest failure leaves the window)\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec#it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter (it clears the pair after successful authentication without changing the prior limiter)\nExamples: 2 total, 2 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_t9bkWzH4PXMo9BnHFAk35nqg|fc_0acbbf241268701d016a5925383dbc8191b018820b312f2142",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/javaspec-green-domain-report.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_t9bkWzH4PXMo9BnHFAk35nqg|fc_0acbbf241268701d016a5925383dbc8191b018820b312f2142",
+      "name": "bash",
+      "content": "Found 3 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec describes record works.magrathea.git.identity.access.domain.DirectRemoteIpAddress; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\nspec.works.magrathea.git.identity.access.domain.LocalLoginAttemptKeySpec describes record works.magrathea.git.identity.access.domain.LocalLoginAttemptKey; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java\nspec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec describes works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter; class exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nCompilation up to date (7 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts (it uses one canonical identity for equivalent direct ipv6 texts)\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginAttemptKeySpec#it_uses_canonical_direct_address_and_exact_username_as_pair_identity (it uses canonical direct address and exact username as pair identity)\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec#it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window (it limits the sixth attempt for the pair until the oldest failure leaves the window)\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec#it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter (it clears the pair after successful authentication without changing the prior limiter)\nExamples: 4 total, 4 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_R7FlgMtDa6a41djUiN4s2KHR|fc_0acbbf241268701d016a592542305481919984f1c5cdbbfce4",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --dry-run --compile --profile java21 --constructor-policy preserve --class works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter --generation-report target/javaspec-generation-check.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_R7FlgMtDa6a41djUiN4s2KHR|fc_0acbbf241268701d016a592542305481919984f1c5cdbbfce4",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec describes works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter; class exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nDry-run found no pending generation/update work.\nExamples: 2 total, 0 passed, 0 failed, 0 broken, 2 skipped, 0 pending.\nExecution diagnostics:\n  - Specification spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec is not executable (source: src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java): Specification class not found: spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec. The specification source was discovered, but the compiled specification class is not available to the runner classloader. Compile the spec/test sources and add the compiled output and required dependencies to the javaspec classpath.\n  - No explicit classpath entries were provided; javaspec used the current process classloader. Use --classpath or --classpath-file with compiled test/spec output and dependencies (for Maven, include target/test-classes and target/classes).\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_2CpErfoZ0LLXZw3H6NYeVKji|fc_0acbbf241268701d016a5925488dac819189da662006b6588e",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -pl identity-access-domain -am verify -Dstyle.color=never",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2CpErfoZ0LLXZw3H6NYeVKji|fc_0acbbf241268701d016a5925488dac819189da662006b6588e",
+      "name": "bash",
+      "content": "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:<maven-wrapper>/dists/apache-maven-3.9.11/a2d47e15/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\n[INFO] Scanning for projects...\n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Build Order:\n[INFO] \n[INFO] Magrathea Git                                                      [pom]\n[INFO] Magrathea Git :: identity-access-domain                            [jar]\n[INFO] \n[INFO] --------------< works.magrathea.git:magrathea-git-parent >--------------\n[INFO] Building Magrathea Git 0.1.0-SNAPSHOT                              [1/2]\n[INFO]   from pom.xml\n[INFO] --------------------------------[ pom ]---------------------------------\n[INFO] \n[INFO] -------------< works.magrathea.git:identity-access-domain >-------------\n[INFO] Building Magrathea Git :: identity-access-domain 0.1.0-SNAPSHOT    [2/2]\n[INFO]   from identity-access-domain/pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ identity-access-domain ---\n[INFO] skip non existing resourceDirectory <workspace>/identity-access-domain/src/main/resources\n[INFO] \n[INFO] --- compiler:3.15.0:compile (default-compile) @ identity-access-domain ---\n[INFO] Recompiling the module because of changed source code.\n[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/classes\n[INFO] \n[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ identity-access-domain ---\n[INFO] javaspec: generated support for 3 specification(s) in <workspace>/identity-access-domain/target/generated-sources/javaspec.\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ identity-access-domain ---\n[INFO] skip non existing resourceDirectory <workspace>/identity-access-domain/src/test/resources\n[INFO] \n[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ identity-access-domain ---\n[INFO] Recompiling the module because of changed dependency.\n[INFO] Compiling 6 source files with javac [debug parameters release 21] to target/test-classes\n[INFO] \n[INFO] --- surefire:3.5.4:test (default-test) @ identity-access-domain ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec\n[INFO] Running spec.works.magrathea.git.identity.access.domain.LocalLoginAttemptKeySpec\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in spec.works.magrathea.git.identity.access.domain.LocalLoginAttemptKeySpec\n[INFO] Running spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec\n[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] \n[INFO] --- jar:3.4.1:jar (default-jar) @ identity-access-domain ---\n[INFO] Building jar: <workspace>/identity-access-domain/target/identity-access-domain-0.1.0-SNAPSHOT.jar\n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Summary for Magrathea Git 0.1.0-SNAPSHOT:\n[INFO] \n[INFO] Magrathea Git ...................................... SUCCESS [  0.001 s]\n[INFO] Magrathea Git :: identity-access-domain ............ SUCCESS [  1.152 s]\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  1.316 s\n[INFO] Finished at: 2026-07-16T20:39:05+02:00\n[INFO] ------------------------------------------------------------------------\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_8lUj86Gv8hdelzPdcdwMrzSE|fc_0acbbf241268701d016a592557d8648191a44b4b7450e84fb2",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -pl identity-access-domain -am -amd verify -Dstyle.color=never",
+              "timeout": 180
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8lUj86Gv8hdelzPdcdwMrzSE|fc_0acbbf241268701d016a592557d8648191a44b4b7450e84fb2",
+      "name": "bash",
+      "content": "  ✔ Then publication is REJECTED and mutation is DENIED_RESOURCE_BOUND                                                                                                       # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.deterministicResultsAreClosed()\n  ✔ And the result identifies one stable bound ID, the configured limit, and the observed counter where safe                                                                 # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.stableBoundEvidenceIsDurable()\n  ✔ And it exposes no elapsed timing, partial match, partial compilation, partial conformance, or partial allow                                                              # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.noPartialOutputIsExposed()\n  ✔ And no repository ref changes                                                                                                                                            # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.noRepositoryRefChanges()\n  ✔ And operators may lower external admission or concurrency limits, but changing a semantic limit requires a new named limit-set version                                   # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.immutableSemanticLimits()\n\n@UC-DECLARATIVE-POLICY-ENGINE @REQ-GOV-027 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario Outline: Enforce the immutable gov-limits-v1 policy-engine bounds                                                                                                   # classpath:features/declarative-policy-yaml-safety.feature:67\n  ✔ Given \"gov-limits-v1\" and its semantic hash are part of the complete compiler or evaluation input and audit evidence                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.immutableLimitInput(java.lang.String)\n  ✔ And its hard cardinality, size, and work maxima are:                                                                                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.hardMaxima(io.cucumber.datatable.DataTable)\n      | bounded input or work                          | hard maximum                                   |\n      | UTF-8 YAML                                     | 256 KiB                                        |\n      | parsed nodes                                   | 8,192                                          |\n      | nesting depth                                  | 32                                             |\n      | any scalar                                     | 16 KiB                                         |\n      | matchers                                       | 1,024                                          |\n      | typed lifecycle and transition declarations    | 64 total                                       |\n      | required checks                                | 32 per declaration                             |\n      | distinct check references                      | 256 per profile                                |\n      | receive-pack commands                          | 256                                            |\n      | refs scanned per snapshot                      | 10,000                                         |\n      | active lifecycle records scanned per snapshot  | 256                                            |\n      | graph work                                     | 100,000 unique commits or 200,000 parent edges |\n      | deterministically accounted request allocation | 32 MiB                                         |\n      | diagnostics                                    | 64, each at most 1 KiB                         |\n      | encoded diagnostics or explanation             | 16 KiB total                                   |\n  ✔ And its operational deadlines are 2 seconds for parse plus compile, 250 milliseconds for pure evaluation, and 5 seconds for bounded Git, ref, and graph fact acquisition # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.operationalDeadlines(int,int,int)\n  ✔ And the engine encounters deterministic excess of accounted allocation or bounded output size                                                                            # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.boundedCondition(java.lang.String)\n  ✔ When the public engine attempts publication or a repository decision                                                                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.attemptPublicOperations()\n  ✔ Then publication is REJECTED and mutation is DENIED_RESOURCE_BOUND                                                                                                       # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.deterministicResultsAreClosed()\n  ✔ And the result identifies one stable bound ID, the configured limit, and the observed counter where safe                                                                 # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.stableBoundEvidenceIsDurable()\n  ✔ And it exposes no elapsed timing, partial match, partial compilation, partial conformance, or partial allow                                                              # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.noPartialOutputIsExposed()\n  ✔ And no repository ref changes                                                                                                                                            # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.noRepositoryRefChanges()\n  ✔ And operators may lower external admission or concurrency limits, but changing a semantic limit requires a new named limit-set version                                   # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.immutableSemanticLimits()\n\n@UC-DECLARATIVE-POLICY-ENGINE @REQ-GOV-027 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario Outline: Enforce the immutable gov-limits-v1 policy-engine bounds                                                                                                   # classpath:features/declarative-policy-yaml-safety.feature:68\n  ✔ Given \"gov-limits-v1\" and its semantic hash are part of the complete compiler or evaluation input and audit evidence                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.immutableLimitInput(java.lang.String)\n  ✔ And its hard cardinality, size, and work maxima are:                                                                                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.hardMaxima(io.cucumber.datatable.DataTable)\n      | bounded input or work                          | hard maximum                                   |\n      | UTF-8 YAML                                     | 256 KiB                                        |\n      | parsed nodes                                   | 8,192                                          |\n      | nesting depth                                  | 32                                             |\n      | any scalar                                     | 16 KiB                                         |\n      | matchers                                       | 1,024                                          |\n      | typed lifecycle and transition declarations    | 64 total                                       |\n      | required checks                                | 32 per declaration                             |\n      | distinct check references                      | 256 per profile                                |\n      | receive-pack commands                          | 256                                            |\n      | refs scanned per snapshot                      | 10,000                                         |\n      | active lifecycle records scanned per snapshot  | 256                                            |\n      | graph work                                     | 100,000 unique commits or 200,000 parent edges |\n      | deterministically accounted request allocation | 32 MiB                                         |\n      | diagnostics                                    | 64, each at most 1 KiB                         |\n      | encoded diagnostics or explanation             | 16 KiB total                                   |\n  ✔ And its operational deadlines are 2 seconds for parse plus compile, 250 milliseconds for pure evaluation, and 5 seconds for bounded Git, ref, and graph fact acquisition # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.operationalDeadlines(int,int,int)\n  ✔ And the engine encounters scheduler saturation, deadline expiry, cancellation before complete facts, or inability to reserve an allowed allocation                       # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.boundedCondition(java.lang.String)\n  ✔ When the public engine attempts publication or a repository decision                                                                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.attemptPublicOperations()\n  ✔ Then the operational result is RETRYABLE_RESOURCE_UNAVAILABLE rather than a canonical policy allow or deny                                                               # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.operationalResultIsRetryable()\n  ✔ And the result identifies one stable bound ID, the configured limit, and the observed counter where safe                                                                 # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.stableBoundEvidenceIsDurable()\n  ✔ And it exposes no elapsed timing, partial match, partial compilation, partial conformance, or partial allow                                                              # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.noPartialOutputIsExposed()\n  ✔ And no repository ref changes                                                                                                                                            # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.noRepositoryRefChanges()\n  ✔ And operators may lower external admission or concurrency limits, but changing a semantic limit requires a new named limit-set version                                   # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.immutableSemanticLimits()\n\n6 scenarios (6 passed)\n72 steps (72 passed)\n0m 0.196s\n[WARNING] Tests run: 155, Failures: 0, Errors: 0, Skipped: 149, Time elapsed: 0.199 s -- in works.magrathea.git.acceptance.ReqGov027AcceptanceTest\n[INFO] Running works.magrathea.git.acceptance.ReqGov028AcceptanceTest\n\n@UC-BOUNDED-WORKFLOW-VARIANTS @REQ-GOV-028 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario Outline: Start one lifecycle ref from its exact declared origin                                                                                                                 # classpath:features/full-git-flow-and-bounded-workflow-variants.feature:27\n  ✔ Given repository \"engineering/platform/road-runner\" is bound to profile hash \"sha256:git-flow-v2\"                                                                                    # works.magrathea.git.acceptance.LifecycleStartSteps.repositoryIsBoundToProfileHash(java.lang.String,java.lang.String)\n  ✔ And typed operation \"start-feature\" maps one nonempty canonical instance segment \"navigation\" to exact prefix \"feature/\"                                                             # works.magrathea.git.acceptance.LifecycleStartSteps.typedOperationMapsInstanceToPrefix(java.lang.String,java.lang.String,java.lang.String)\n  ✔ And its exact origin ref \"develop\" is at object ID \"1111111111111111111111111111111111111111\"                                                                                        # works.magrathea.git.acceptance.LifecycleStartSteps.exactOriginRefIsAtObjectId(java.lang.String,java.lang.String)\n  ✔ And destination ref \"feature/navigation\" is expected to be absent                                                                                                                    # works.magrathea.git.acceptance.LifecycleStartSteps.destinationRefIsExpectedAbsent(java.lang.String)\n  ✔ When authorized principal \"alice\" starts that instance with the repository, operation, binding, profile hash, expected object IDs, idempotency key, and operation fingerprint pinned # works.magrathea.git.acceptance.LifecycleStartSteps.authorizedPrincipalStartsInstance(java.lang.String)\n  ✔ Then execution reauthorizes \"alice\" and re-reads the binding, origin, and destination                                                                                                # works.magrathea.git.acceptance.LifecycleStartSteps.executionReauthorizesAndReloads(java.lang.String)\n  ✔ And a stale origin or present destination denies the complete start                                                                                                                  # works.magrathea.git.acceptance.LifecycleStartSteps.staleOriginOrPresentDestinationDenies()\n  ✔ And durable intent precedes an expected-zero compare-and-swap that creates only \"feature/navigation\" at the existing origin commit                                                   # works.magrathea.git.acceptance.LifecycleStartSteps.intentPrecedesExpectedZero(java.lang.String)\n  ✔ And no commit, tag, other object, or other ref is created or changed                                                                                                                 # works.magrathea.git.acceptance.LifecycleStartSteps.noOtherGitEffects()\n  ✔ And an immutable lifecycle snapshot records the exact origin ref and object ID with state ACTIVE                                                                                     # works.magrathea.git.acceptance.LifecycleStartSteps.immutableActiveSnapshot()\n  ✔ And durable completion follows verification of the resulting ref and lifecycle state                                                                                                 # works.magrathea.git.acceptance.LifecycleStartSteps.completionFollowsVerification()\n  ✔ And the same key and fingerprint replay the recorded outcome, a conflicting fingerprint is denied, and an open intent returns \"RECOVERY_REQUIRED\"                                    # works.magrathea.git.acceptance.LifecycleStartSteps.replayConflictAndOpenIntent(java.lang.String)\n  ✔ And this start contract imposes no maximum active-instance count and requires no review gate                                                                                         # works.magrathea.git.acceptance.LifecycleStartSteps.noMaximumAndNoReview()\n  ✔ And it does not claim atomicity between lifecycle records and Git refs                                                                                                               # works.magrathea.git.acceptance.LifecycleStartSteps.noCrossStoreAtomicityClaim()\n\n@UC-BOUNDED-WORKFLOW-VARIANTS @REQ-GOV-028 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario Outline: Start one lifecycle ref from its exact declared origin                                                                                                                 # classpath:features/full-git-flow-and-bounded-workflow-variants.feature:28\n  ✔ Given repository \"engineering/platform/road-runner\" is bound to profile hash \"sha256:git-flow-v2\"                                                                                    # works.magrathea.git.acceptance.LifecycleStartSteps.repositoryIsBoundToProfileHash(java.lang.String,java.lang.String)\n  ✔ And typed operation \"start-release\" maps one nonempty canonical instance segment \"2.0.0\" to exact prefix \"release/\"                                                                  # works.magrathea.git.acceptance.LifecycleStartSteps.typedOperationMapsInstanceToPrefix(java.lang.String,java.lang.String,java.lang.String)\n  ✔ And its exact origin ref \"develop\" is at object ID \"2222222222222222222222222222222222222222\"                                                                                        # works.magrathea.git.acceptance.LifecycleStartSteps.exactOriginRefIsAtObjectId(java.lang.String,java.lang.String)\n  ✔ And destination ref \"release/2.0.0\" is expected to be absent                                                                                                                         # works.magrathea.git.acceptance.LifecycleStartSteps.destinationRefIsExpectedAbsent(java.lang.String)\n  ✔ When authorized principal \"alice\" starts that instance with the repository, operation, binding, profile hash, expected object IDs, idempotency key, and operation fingerprint pinned # works.magrathea.git.acceptance.LifecycleStartSteps.authorizedPrincipalStartsInstance(java.lang.String)\n  ✔ Then execution reauthorizes \"alice\" and re-reads the binding, origin, and destination                                                                                                # works.magrathea.git.acceptance.LifecycleStartSteps.executionReauthorizesAndReloads(java.lang.String)\n  ✔ And a stale origin or present destination denies the complete start                                                                                                                  # works.magrathea.git.acceptance.LifecycleStartSteps.staleOriginOrPresentDestinationDenies()\n  ✔ And durable intent precedes an expected-zero compare-and-swap that creates only \"release/2.0.0\" at the existing origin commit                                                        # works.magrathea.git.acceptance.LifecycleStartSteps.intentPrecedesExpectedZero(java.lang.String)\n  ✔ And no commit, tag, other object, or other ref is created or changed                                                                                                                 # works.magrathea.git.acceptance.LifecycleStartSteps.noOtherGitEffects()\n  ✔ And an immutable lifecycle snapshot records the exact origin ref and object ID with state ACTIVE                                                                                     # works.magrathea.git.acceptance.LifecycleStartSteps.immutableActiveSnapshot()\n  ✔ And durable completion follows verification of the resulting ref and lifecycle state                                                                                                 # works.magrathea.git.acceptance.LifecycleStartSteps.completionFollowsVerification()\n  ✔ And the same key and fingerprint replay the recorded outcome, a conflicting fingerprint is denied, and an open intent returns \"RECOVERY_REQUIRED\"                                    # works.magrathea.git.acceptance.LifecycleStartSteps.replayConflictAndOpenIntent(java.lang.String)\n  ✔ And this start contract imposes no maximum active-instance count and requires no review gate                                                                                         # works.magrathea.git.acceptance.LifecycleStartSteps.noMaximumAndNoReview()\n  ✔ And it does not claim atomicity between lifecycle records and Git refs                                                                                                               # works.magrathea.git.acceptance.LifecycleStartSteps.noCrossStoreAtomicityClaim()\n\n@UC-BOUNDED-WORKFLOW-VARIANTS @REQ-GOV-028 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario Outline: Start one lifecycle ref from its exact declared origin                                                                                                                 # classpath:features/full-git-flow-and-bounded-workflow-variants.feature:29\n  ✔ Given repository \"engineering/platform/road-runner\" is bound to profile hash \"sha256:git-flow-v2\"                                                                                    # works.magrathea.git.acceptance.LifecycleStartSteps.repositoryIsBoundToProfileHash(java.lang.String,java.lang.String)\n  ✔ And typed operation \"start-hotfix\" maps one nonempty canonical instance segment \"1.9.1\" to exact prefix \"hotfix/\"                                                                    # works.magrathea.git.acceptance.LifecycleStartSteps.typedOperationMapsInstanceToPrefix(java.lang.String,java.lang.String,java.lang.String)\n  ✔ And its exact origin ref \"main\" is at object ID \"3333333333333333333333333333333333333333\"                                                                                           # works.magrathea.git.acceptance.LifecycleStartSteps.exactOriginRefIsAtObjectId(java.lang.String,java.lang.String)\n  ✔ And destination ref \"hotfix/1.9.1\" is expected to be absent                                                                                                                          # works.magrathea.git.acceptance.LifecycleStartSteps.destinationRefIsExpectedAbsent(java.lang.String)\n  ✔ When authorized principal \"alice\" starts that instance with the repository, operation, binding, profile hash, expected object IDs, idempotency key, and operation fingerprint pinned # works.magrathea.git.acceptance.LifecycleStartSteps.authorizedPrincipalStartsInstance(java.lang.String)\n  ✔ Then execution reauthorizes \"alice\" and re-reads the binding, origin, and destination                                                                                                # works.magrathea.git.acceptance.LifecycleStartSteps.executionReauthorizesAndReloads(java.lang.String)\n  ✔ And a stale origin or present destination denies the complete start                                                                                                                  # works.magrathea.git.acceptance.LifecycleStartSteps.staleOriginOrPresentDestinationDenies()\n  ✔ And durable intent precedes an expected-zero compare-and-swap that creates only \"hotfix/1.9.1\" at the existing origin commit                                                         # works.magrathea.git.acceptance.LifecycleStartSteps.intentPrecedesExpectedZero(java.lang.String)\n  ✔ And no commit, tag, other object, or other ref is created or changed                                                                                                                 # works.magrathea.git.acceptance.LifecycleStartSteps.noOtherGitEffects()\n  ✔ And an immutable lifecycle snapshot records the exact origin ref and object ID with state ACTIVE                                                                                     # works.magrathea.git.acceptance.LifecycleStartSteps.immutableActiveSnapshot()\n  ✔ And durable completion follows verification of the resulting ref and lifecycle state                                                                                                 # works.magrathea.git.acceptance.LifecycleStartSteps.completionFollowsVerification()\n  ✔ And the same key and fingerprint replay the recorded outcome, a conflicting fingerprint is denied, and an open intent returns \"RECOVERY_REQUIRED\"                                    # works.magrathea.git.acceptance.LifecycleStartSteps.replayConflictAndOpenIntent(java.lang.String)\n  ✔ And this start contract imposes no maximum active-instance count and requires no review gate                                                                                         # works.magrathea.git.acceptance.LifecycleStartSteps.noMaximumAndNoReview()\n  ✔ And it does not claim atomicity between lifecycle records and Git refs                                                                                                               # works.magrathea.git.acceptance.LifecycleStartSteps.noCrossStoreAtomicityClaim()\n\n3 scenarios (3 passed)\n45 steps (45 passed)\n0m 0.225s\n[WARNING] Tests run: 155, Failures: 0, Errors: 0, Skipped: 152, Time elapsed: 0.228 s -- in works.magrathea.git.acceptance.ReqGov028AcceptanceTest\n[INFO] Running works.magrathea.git.acceptance.ReqGov029AcceptanceTest\n\n@UC-BOUNDED-WORKFLOW-VARIANTS @REQ-GOV-029 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario: Abandon exactly one active lifecycle ref without integrating it                                                                          # classpath:features/full-git-flow-and-bounded-workflow-variants.feature:32\n  ✔ Given active feature lifecycle \"navigation\" identifies source ref \"feature/navigation\" at object ID \"4444444444444444444444444444444444444444\" # works.magrathea.git.acceptance.LifecycleAbandonSteps.activeFeatureLifecycleIdentifiesSource(java.lang.String,java.lang.String,java.lang.String)\n  ✔ And its profile enables the separate typed abandonment operation with fixed disposition DELETE                                                 # works.magrathea.git.acceptance.LifecycleAbandonSteps.profileEnablesTypedAbandonment()\n  ✔ And the request pins that lifecycle record, source ref and object ID, binding and profile hash, idempotency key, and operation fingerprint     # works.magrathea.git.acceptance.LifecycleAbandonSteps.requestPinsExactFacts()\n  ✔ When authorized principal \"alice\" abandons the lifecycle                                                                                       # works.magrathea.git.acceptance.LifecycleAbandonSteps.authorizedPrincipalAbandonsLifecycle(java.lang.String)\n  ✔ Then execution reauthorizes \"alice\", re-reads every pinned fact, and records durable intent before Git execution                               # works.magrathea.git.acceptance.LifecycleAbandonSteps.executionReloadsAndPersistsIntent(java.lang.String)\n  ✔ And only \"feature/navigation\" is atomically deleted from its expected object ID                                                                # works.magrathea.git.acceptance.LifecycleAbandonSteps.onlySourceIsDeleted(java.lang.String)\n  ✔ And production, development, and tag refs remain unchanged                                                                                     # works.magrathea.git.acceptance.LifecycleAbandonSteps.protectedRefsRemainUnchanged()\n  ✔ And the lifecycle is marked ABANDONED and audited distinctly from FINISHED only after the deletion is verified                                 # works.magrathea.git.acceptance.LifecycleAbandonSteps.lifecycleIsAbandonedAndAudited()\n  ✔ And abandonment requires no ancestry, approval, or check gate beyond authorization for abandonment                                             # works.magrathea.git.acceptance.LifecycleAbandonSteps.abandonmentHasNoExtraGate()\n  ✔ And the same key and fingerprint replay the result, a conflicting fingerprint is denied, and an open intent returns \"RECOVERY_REQUIRED\"        # works.magrathea.git.acceptance.LifecycleAbandonSteps.replayConflictOpenAndRestart(java.lang.String)\n  ✔ And pull-request disposition remains a separate Code Review decision                                                                           # works.magrathea.git.acceptance.LifecycleAbandonSteps.pullRequestDispositionIsSeparate()\n  ✔ And deleting the ref does not erase commits; ordinary unreachable-object retention and garbage collection still apply                          # works.magrathea.git.acceptance.LifecycleAbandonSteps.deletingRefRetainsCommit()\n\n1 scenarios (1 passed)\n13 steps (13 passed)\n0m 0.157s\n[WARNING] Tests run: 155, Failures: 0, Errors: 0, Skipped: 154, Time elapsed: 0.159 s -- in works.magrathea.git.acceptance.ReqGov029AcceptanceTest\n[INFO] Running works.magrathea.git.acceptance.ReqNs001AcceptanceTest\n\n@UC-NAMESPACE-ORGANIZATION @REQ-NS-001 @functional-requirement @implemented-and-validated\nScenario: Create a repository below several subgroup levels                                                 # classpath:features/nested-groups-and-inherited-permissions.feature:7\n  ✔ Given the group \"engineering\" contains the subgroup \"platform\"                                          # works.magrathea.git.acceptance.NamespaceCatalogSteps.groupContainsSubgroup(java.lang.String,java.lang.String)\n  ✔ And the subgroup \"engineering/platform\" contains the subgroup \"security\"                                # works.magrathea.git.acceptance.NamespaceCatalogSteps.groupContainsSubgroup(java.lang.String,java.lang.String)\n  ✔ When an authorized collaborator creates the repository \"key-service\" in \"engineering/platform/security\" # works.magrathea.git.acceptance.NamespaceCatalogSteps.authorizedCollaboratorCreatesRepository(java.lang.String,java.lang.String)\n  ✔ Then the repository has the canonical path \"engineering/platform/security/key-service\"                  # works.magrathea.git.acceptance.NamespaceCatalogSteps.repositoryHasCanonicalPath(java.lang.String)\n  ✔ And it is listed in the \"engineering/platform/security\" group                                           # works.magrathea.git.acceptance.NamespaceCatalogSteps.repositoryIsListedInGroup(java.lang.String)\n\n1 scenarios (1 passed)\n7 steps (7 passed)\n0m 0.15s\n[WARNING] Tests run: 155, Failures: 0, Errors: 0, Skipped: 154, Time elapsed: 0.017 s -- in works.magrathea.git.acceptance.ReqNs001AcceptanceTest\n[INFO] Running works.magrathea.git.acceptance.ReqSqlite001AcceptanceTest\n\n@UC-SQLITE-OPERATIONS @REQ-SQLITE-001 @non-functional-requirement @implemented-and-validated\nScenario: A held SQLite metadata query leaves its reactive event loop available                                                                                                # classpath:features/sqlite-operational-boundaries.feature:7\n  ✔ Given the production SQLite namespace catalog adapter uses the bounded database executor named \"namespace-catalog-sqlite\" with a thread cap of 1 and a queue capacity of 8 # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.productionAdapterUsesBoundedDatabaseExecutor(java.lang.String,int,int)\n  ✔ And a controllable JDBC boundary records connection-open and query operations and pauses connection opening until explicitly released                                      # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.controllableJdbcBoundaryRecordsAndPauses()\n  ✔ And a named single-thread reactive event-loop scheduler \"metadata-event-loop\" is available                                                                                 # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.namedSingleThreadEventLoopIsAvailable(java.lang.String)\n  ✔ When an application metadata query for group \"engineering/platform\" is subscribed from \"metadata-event-loop\"                                                               # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.applicationMetadataQueryIsSubscribed(java.lang.String,java.lang.String)\n  ✔ And the JDBC boundary confirms that connection opening is paused on the designated database-executor thread                                                                # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.jdbcBoundaryConfirmsPausedConnectionOpening()\n  ✔ And an independently scheduled heartbeat completes on the same event-loop thread before the JDBC boundary is released                                                      # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.heartbeatCompletesBeforeJdbcRelease()\n  ✔ And the JDBC boundary releases the held connection opening                                                                                                                 # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.jdbcBoundaryReleasesConnectionOpening()\n  ✔ Then the application metadata query completes successfully                                                                                                                 # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.applicationMetadataQueryCompletesSuccessfully()\n  ✔ And the query subscription and heartbeat completion were observed on the same \"metadata-event-loop\" thread                                                                 # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.queryAndHeartbeatUseSameEventLoopThread(java.lang.String)\n  ✔ And every recorded JDBC connection-open and query operation ran only on the one designated \"namespace-catalog-sqlite\" database-executor thread                             # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.everyJdbcOperationUsesOneDatabaseWorker(java.lang.String)\n  ✔ And no recorded JDBC operation ran on the event-loop thread                                                                                                                # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.noJdbcOperationUsesEventLoopThread()\n\n1 scenarios (1 passed)\n12 steps (12 passed)\n0m 0.21s\n[WARNING] Tests run: 155, Failures: 0, Errors: 0, Skipped: 154, Time elapsed: 0.024 s -- in works.magrathea.git.acceptance.ReqSqlite001AcceptanceTest\n[INFO] Running works.magrathea.git.acceptance.ReqSqlite002AcceptanceTest\n\n@UC-SQLITE-OPERATIONS @REQ-SQLITE-002 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario: A committed repository retains its stable identity across a single-node restart                                                                                                                                                                     # classpath:features/sqlite-operational-boundaries.feature:21\n  ✔ Given a first single-node catalog uses production command application use cases and a production adapter against a newly created file-backed SQLite database                                                                                              # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.firstNodeUsesProductionCommandApplicationAndAdapter()\n  ✔ And the first node's catalog service creates hierarchy \"engineering/platform\" as catalog setup before any authorized command                                                                                                                              # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.firstNodeCatalogCreatesHierarchy(java.lang.String)\n  ✘ And on the first node principal \"alice\" is authorized only for the task-named \"Create Repository\" command in \"engineering/platform\"                                                                                                                       # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.firstNodeAuthorizesOnlyTaskNamedRepositoryCreation(java.lang.String,java.lang.String,java.lang.String)\n        java.lang.NoClassDefFoundError: works/magrathea/git/namespace/catalog/application/CreateRepositoryForAuthorizedPrincipalUseCase\n        \tat works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.firstNodeAuthorizesOnlyTaskNamedRepositoryCreation(SqliteRestartDurabilitySteps.java:98)\n        \tat ✽.on the first node principal \"alice\" is authorized only for the task-named \"Create Repository\" command in \"engineering/platform\"(classpath:features/sqlite-operational-boundaries.feature:24)\n        Caused by: java.lang.ClassNotFoundException: works.magrathea.git.namespace.catalog.application.CreateRepositoryForAuthorizedPrincipalUseCase\n        \tat java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:580)\n        \tat java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)\n        \t... 2 more\n  ↷ When \"alice\" submits that authorized command to create repository \"engineering/platform/road-runner\"                                                                                                                                                      # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.principalCreatesRepositoryThroughAuthorizedCommand(java.lang.String,java.lang.String)\n  ↷ Then the committed result records the repository's exact UUID and canonical path \"engineering/platform/road-runner\"                                                                                                                                       # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.committedResultRecordsExactIdentity(java.lang.String)\n  ↷ When the first node's adapter and database schedulers are closed and disposed and all of its application and authorization objects are discarded                                                                                                          # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.closeAndDiscardFirstNode()\n  ↷ And a second single-node catalog is independently assembled as a fresh-process simulation with a new production adapter, application query use case, and independently reconstructed query authorization for \"alice\" against the exact same database file # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.independentlyAssembleSecondNode(java.lang.String)\n  ↷ And solely because the second node's query contract requires a preceding-commit observation to determine visibility status, that node reconstructs the observation from the expected repository UUID and canonical path retained by the test oracle       # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.reconstructPrecedingCommitFromValueOracle()\n  ↷ And \"alice\" performs the authorized repository query for \"engineering/platform\" through the second node                                                                                                                                                   # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.principalQueriesThroughSecondNode(java.lang.String,java.lang.String)\n  ↷ Then the query includes exactly one repository with the same UUID and canonical path \"engineering/platform/road-runner\" recorded before the restart                                                                                                       # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.queryIncludesExactlySameRepository(java.lang.String)\n  ↷ And no first-node object crosses the restart boundary; only installation-configuration values, the database-file path, and the expected repository UUID and canonical path are retained by the test oracle                                                # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.noFirstNodeObjectCrossesRestartBoundary()\n\nFailed scenarios:\n  1) A committed repository retains its stable identity across a single-node restart # classpath:features/sqlite-operational-boundaries.feature:21\n       java.lang.NoClassDefFoundError: works/magrathea/git/namespace/catalog/application/CreateRepositoryForAuthorizedPrincipalUseCase\n       \tat works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.firstNodeAuthorizesOnlyTaskNamedRepositoryCreation(SqliteRestartDurabilitySteps.java:98)\n       \tat ✽.on the first node principal \"alice\" is authorized only for the task-named \"Create Repository\" command in \"engineering/platform\"(classpath:features/sqlite-operational-boundaries.feature:24)\n       Caused by: java.lang.ClassNotFoundException: works.magrathea.git.namespace.catalog.application.CreateRepositoryForAuthorizedPrincipalUseCase\n       \tat java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:580)\n       \tat java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)\n       \t... 2 more\n\n\n1 scenarios (1 failed)\n12 steps (3 passed, 8 skipped, 1 failed)\n0m 0.14s\n[ERROR] Tests run: 155, Failures: 0, Errors: 1, Skipped: 154, Time elapsed: 0.017 s <<< FAILURE! -- in works.magrathea.git.acceptance.ReqSqlite002AcceptanceTest\n[ERROR] works.magrathea.git.acceptance.ReqSqlite002AcceptanceTest.A committed repository retains its stable identity across a single-node restart -- Time elapsed: 0.007 s <<< ERROR!\njava.lang.NoClassDefFoundError: works/magrathea/git/namespace/catalog/application/CreateRepositoryForAuthorizedPrincipalUseCase\n\tat works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.firstNodeAuthorizesOnlyTaskNamedRepositoryCreation(SqliteRestartDurabilitySteps.java:98)\n\tat ✽.on the first node principal \"alice\" is authorized only for the task-named \"Create Repository\" command in \"engineering/platform\"(classpath:features/sqlite-operational-boundaries.feature:24)\nCaused by: java.lang.ClassNotFoundException: works.magrathea.git.namespace.catalog.application.CreateRepositoryForAuthorizedPrincipalUseCase\n\tat java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:580)\n\tat java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)\n\t... 2 more\n\n[INFO] Running works.magrathea.git.acceptance.ReqSqlite003AcceptanceTest\n\n@UC-SQLITE-OPERATIONS @REQ-SQLITE-003 @non-functional-requirement @implemented-and-validated\nScenario: Exhausted SQLite writer contention returns a bounded diagnostic without metadata changes                                                                                                                       # classpath:features/sqlite-operational-boundaries.feature:35\n  ✘ Given the production namespace catalog adapter and command use case use a real file-backed SQLite database containing group \"engineering/platform\" and baseline repository \"engineering/platform/coyote\"             # works.magrathea.git.acceptance.SqliteWriterContentionSteps.productionCatalogContainsBaselineRepository(java.lang.String,java.lang.String)\n        java.lang.NoSuchMethodError: 'void works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter.<init>(java.lang.String, int, int, int)'\n        \tat works.magrathea.git.acceptance.SqliteWriterContentionSteps.productionCatalogContainsBaselineRepository(SqliteWriterContentionSteps.java:74)\n        \tat ✽.the production namespace catalog adapter and command use case use a real file-backed SQLite database containing group \"engineering/platform\" and baseline repository \"engineering/platform/coyote\"(classpath:features/sqlite-operational-boundaries.feature:36)\n  ↷ And the adapter has an explicit SQLite busy timeout of 50 milliseconds with no adapter or application retry after that policy is exhausted                                                                           # works.magrathea.git.acceptance.SqliteWriterContentionSteps.adapterHasExplicitBusyTimeout(int)\n  ↷ And principal \"alice\" is authorized only for the task-named \"Create Repository\" command in \"engineering/platform\"                                                                                                    # works.magrathea.git.acceptance.SqliteWriterContentionSteps.principalIsAuthorizedOnlyForCreateRepository(java.lang.String,java.lang.String,java.lang.String)\n  ↷ And an independent database connection has acquired and holds the SQLite writer lock until explicitly released                                                                                                       # works.magrathea.git.acceptance.SqliteWriterContentionSteps.independentConnectionHoldsWriterLock()\n  ↷ When \"alice\" submits the production authorized command to create repository \"engineering/platform/road-runner\" while the writer lock remains held                                                                    # works.magrathea.git.acceptance.SqliteWriterContentionSteps.principalSubmitsCreateWhileWriterLockIsHeld(java.lang.String,java.lang.String)\n  ↷ Then the command terminates after the configured contention policy is exhausted without returning a committed-success result                                                                                         # works.magrathea.git.acceptance.SqliteWriterContentionSteps.commandTerminatesWithoutCommittedSuccess()\n  ↷ And its terminal signal carries a stable typed operational outcome with sanitized operation identifier \"create-repository\", contention category \"SQLITE_BUSY_OR_LOCKED\", and configured busy timeout 50 milliseconds # works.magrathea.git.acceptance.SqliteWriterContentionSteps.terminalSignalCarriesTypedOperationalOutcome(java.lang.String,java.lang.String,int)\n  ↷ And the operational outcome contains neither SQL text nor the database file path                                                                                                                                     # works.magrathea.git.acceptance.SqliteWriterContentionSteps.operationalOutcomeIsSanitized()\n  ↷ When the independent connection releases the writer lock and a fresh direct-authority metadata snapshot is read                                                                                                      # works.magrathea.git.acceptance.SqliteWriterContentionSteps.releaseWriterLockAndReadFreshSnapshot()\n  ↷ Then repository \"engineering/platform/road-runner\" is absent and the complete metadata snapshot is identical to the baseline                                                                                         # works.magrathea.git.acceptance.SqliteWriterContentionSteps.attemptedRepositoryIsAbsentAndSnapshotIsUnchanged(java.lang.String)\n  ↷ And the attempted transaction was rolled back without any partial repository or associated metadata row                                                                                                              # works.magrathea.git.acceptance.SqliteWriterContentionSteps.attemptedTransactionWasFullyRolledBack()\n\nFailed scenarios:\n  1) Exhausted SQLite writer contention returns a bounded diagnostic without metadata changes # classpath:features/sqlite-operational-boundaries.feature:35\n       java.lang.NoSuchMethodError: 'void works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter.<init>(java.lang.String, int, int, int)'\n       \tat works.magrathea.git.acceptance.SqliteWriterContentionSteps.productionCatalogContainsBaselineRepository(SqliteWriterContentionSteps.java:74)\n       \tat ✽.the production namespace catalog adapter and command use case use a real file-backed SQLite database containing group \"engineering/platform\" and baseline repository \"engineering/platform/coyote\"(classpath:features/sqlite-operational-boundaries.feature:36)\n\n\n1 scenarios (1 failed)\n12 steps (1 passed, 10 skipped, 1 failed)\n0m 0.13s\n[ERROR] Tests run: 155, Failures: 0, Errors: 1, Skipped: 154, Time elapsed: 0.015 s <<< FAILURE! -- in works.magrathea.git.acceptance.ReqSqlite003AcceptanceTest\n[ERROR] works.magrathea.git.acceptance.ReqSqlite003AcceptanceTest.Exhausted SQLite writer contention returns a bounded diagnostic without metadata changes -- Time elapsed: 0.005 s <<< ERROR!\njava.lang.NoSuchMethodError: 'void works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter.<init>(java.lang.String, int, int, int)'\n\tat works.magrathea.git.acceptance.SqliteWriterContentionSteps.productionCatalogContainsBaselineRepository(SqliteWriterContentionSteps.java:74)\n\tat ✽.the production namespace catalog adapter and command use case use a real file-backed SQLite database containing group \"engineering/platform\" and baseline repository \"engineering/platform/coyote\"(classpath:features/sqlite-operational-boundaries.feature:36)\n\n[INFO] \n[INFO] Results:\n[INFO] \n[ERROR] Errors: \n[ERROR]   ReqCqrs001AcceptanceTest.An authorized create command is immediately visible to an authorized query » NoClassDefFound works/magrathea/git/namespace/catalog/application/CreateRepositoryForAuthorizedPrincipalUseCase\n[ERROR]   ReqCqrs002AcceptanceTest.A read-authorized repository query cannot change command-owned metadata » NoClassDefFound works/magrathea/git/namespace/catalog/application/CreateRepositoryForAuthorizedPrincipalUseCase\n[ERROR]   ReqCqrs003AcceptanceTest.An authorized Phase 1 query succeeds without distributed projection infrastructure » NoClassDefFound works/magrathea/git/namespace/catalog/application/CreateRepositoryForAuthorizedPrincipalUseCase\n[ERROR]   ReqSqlite002AcceptanceTest.A committed repository retains its stable identity across a single-node restart » NoClassDefFound works/magrathea/git/namespace/catalog/application/CreateRepositoryForAuthorizedPrincipalUseCase\n[ERROR]   ReqSqlite003AcceptanceTest.Exhausted SQLite writer contention returns a bounded diagnostic without metadata changes » NoSuchMethod 'void works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter.<init>(java.lang.String, int, int, int)'\n[INFO] \n[ERROR] Tests run: 2250, Failures: 0, Errors: 5, Skipped: 2202\n[INFO] \n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Summary for Magrathea Git 0.1.0-SNAPSHOT:\n[INFO] \n[INFO] Magrathea Git ...................................... SUCCESS [  0.001 s]\n[INFO] Magrathea Git :: identity-access-domain ............ SUCCESS [  0.899 s]\n[INFO] Magrathea Git :: identity-access-reactive-repository-application SUCCESS [  0.024 s]\n[INFO] Magrathea Git :: identity-access-reactive-application SUCCESS [  0.016 s]\n[INFO] Magrathea Git :: identity-access-reactive-infrastructure SUCCESS [  0.030 s]\n[INFO] Magrathea Git :: ssh-transport-reactive-application  SUCCESS [  0.027 s]\n[INFO] Magrathea Git :: ssh-transport-reactive-infrastructure SUCCESS [  0.022 s]\n[INFO] Magrathea Git :: web-experience-adapter ............ SUCCESS [  0.087 s]\n[INFO] Magrathea Git :: bootstrap-application ............. SUCCESS [  0.121 s]\n[INFO] Magrathea Git :: acceptance-tests .................. FAILURE [  4.171 s]\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  5.562 s\n[INFO] Finished at: 2026-07-16T20:39:25+02:00\n[INFO] ------------------------------------------------------------------------\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project acceptance-tests: \n[ERROR] \n[ERROR] See <workspace>/acceptance-tests/target/surefire-reports for the individual test results.\n[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n[ERROR] \n[ERROR] After correcting the problems, you can resume the build with the command\n[ERROR]   mvn <args> -rf :acceptance-tests\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "The domain module is GREEN. The selective downstream reactor command failed only in `acceptance-tests` because Maven omitted unrelated namespace dependencies, producing `NoClassDefFoundError`/`NoSuchMethodError`; identity modules themselves succeeded. I’ll run the complete reactor once to remove that selective-reactor classpath artifact, without changing code.",
+      "tool_calls": [
+        {
+          "id": "call_wRkZG5NZHVv2TxQqZSRRhwBe|fc_0acbbf241268701d016a5925676d7c8191b2d9671496df503b",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw verify -Dstyle.color=never",
+              "timeout": 180
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_wRkZG5NZHVv2TxQqZSRRhwBe|fc_0acbbf241268701d016a5925676d7c8191b2d9671496df503b",
+      "name": "bash",
+      "content": "      | encoded diagnostics or explanation             | 16 KiB total                                   |\n  ✔ And its operational deadlines are 2 seconds for parse plus compile, 250 milliseconds for pure evaluation, and 5 seconds for bounded Git, ref, and graph fact acquisition # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.operationalDeadlines(int,int,int)\n  ✔ And the engine encounters deterministic excess of a command, ref, or lifecycle-record maximum                                                                            # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.boundedCondition(java.lang.String)\n  ✔ When the public engine attempts publication or a repository decision                                                                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.attemptPublicOperations()\n  ✔ Then publication is REJECTED and mutation is DENIED_RESOURCE_BOUND                                                                                                       # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.deterministicResultsAreClosed()\n  ✔ And the result identifies one stable bound ID, the configured limit, and the observed counter where safe                                                                 # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.stableBoundEvidenceIsDurable()\n  ✔ And it exposes no elapsed timing, partial match, partial compilation, partial conformance, or partial allow                                                              # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.noPartialOutputIsExposed()\n  ✔ And no repository ref changes                                                                                                                                            # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.noRepositoryRefChanges()\n  ✔ And operators may lower external admission or concurrency limits, but changing a semantic limit requires a new named limit-set version                                   # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.immutableSemanticLimits()\n\n@UC-DECLARATIVE-POLICY-ENGINE @REQ-GOV-027 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario Outline: Enforce the immutable gov-limits-v1 policy-engine bounds                                                                                                   # classpath:features/declarative-policy-yaml-safety.feature:66\n  ✔ Given \"gov-limits-v1\" and its semantic hash are part of the complete compiler or evaluation input and audit evidence                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.immutableLimitInput(java.lang.String)\n  ✔ And its hard cardinality, size, and work maxima are:                                                                                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.hardMaxima(io.cucumber.datatable.DataTable)\n      | bounded input or work                          | hard maximum                                   |\n      | UTF-8 YAML                                     | 256 KiB                                        |\n      | parsed nodes                                   | 8,192                                          |\n      | nesting depth                                  | 32                                             |\n      | any scalar                                     | 16 KiB                                         |\n      | matchers                                       | 1,024                                          |\n      | typed lifecycle and transition declarations    | 64 total                                       |\n      | required checks                                | 32 per declaration                             |\n      | distinct check references                      | 256 per profile                                |\n      | receive-pack commands                          | 256                                            |\n      | refs scanned per snapshot                      | 10,000                                         |\n      | active lifecycle records scanned per snapshot  | 256                                            |\n      | graph work                                     | 100,000 unique commits or 200,000 parent edges |\n      | deterministically accounted request allocation | 32 MiB                                         |\n      | diagnostics                                    | 64, each at most 1 KiB                         |\n      | encoded diagnostics or explanation             | 16 KiB total                                   |\n  ✔ And its operational deadlines are 2 seconds for parse plus compile, 250 milliseconds for pure evaluation, and 5 seconds for bounded Git, ref, and graph fact acquisition # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.operationalDeadlines(int,int,int)\n  ✔ And the engine encounters deterministic excess of a commit or parent-edge graph-work maximum                                                                             # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.boundedCondition(java.lang.String)\n  ✔ When the public engine attempts publication or a repository decision                                                                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.attemptPublicOperations()\n  ✔ Then publication is REJECTED and mutation is DENIED_RESOURCE_BOUND                                                                                                       # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.deterministicResultsAreClosed()\n  ✔ And the result identifies one stable bound ID, the configured limit, and the observed counter where safe                                                                 # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.stableBoundEvidenceIsDurable()\n  ✔ And it exposes no elapsed timing, partial match, partial compilation, partial conformance, or partial allow                                                              # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.noPartialOutputIsExposed()\n  ✔ And no repository ref changes                                                                                                                                            # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.noRepositoryRefChanges()\n  ✔ And operators may lower external admission or concurrency limits, but changing a semantic limit requires a new named limit-set version                                   # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.immutableSemanticLimits()\n\n@UC-DECLARATIVE-POLICY-ENGINE @REQ-GOV-027 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario Outline: Enforce the immutable gov-limits-v1 policy-engine bounds                                                                                                   # classpath:features/declarative-policy-yaml-safety.feature:67\n  ✔ Given \"gov-limits-v1\" and its semantic hash are part of the complete compiler or evaluation input and audit evidence                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.immutableLimitInput(java.lang.String)\n  ✔ And its hard cardinality, size, and work maxima are:                                                                                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.hardMaxima(io.cucumber.datatable.DataTable)\n      | bounded input or work                          | hard maximum                                   |\n      | UTF-8 YAML                                     | 256 KiB                                        |\n      | parsed nodes                                   | 8,192                                          |\n      | nesting depth                                  | 32                                             |\n      | any scalar                                     | 16 KiB                                         |\n      | matchers                                       | 1,024                                          |\n      | typed lifecycle and transition declarations    | 64 total                                       |\n      | required checks                                | 32 per declaration                             |\n      | distinct check references                      | 256 per profile                                |\n      | receive-pack commands                          | 256                                            |\n      | refs scanned per snapshot                      | 10,000                                         |\n      | active lifecycle records scanned per snapshot  | 256                                            |\n      | graph work                                     | 100,000 unique commits or 200,000 parent edges |\n      | deterministically accounted request allocation | 32 MiB                                         |\n      | diagnostics                                    | 64, each at most 1 KiB                         |\n      | encoded diagnostics or explanation             | 16 KiB total                                   |\n  ✔ And its operational deadlines are 2 seconds for parse plus compile, 250 milliseconds for pure evaluation, and 5 seconds for bounded Git, ref, and graph fact acquisition # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.operationalDeadlines(int,int,int)\n  ✔ And the engine encounters deterministic excess of accounted allocation or bounded output size                                                                            # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.boundedCondition(java.lang.String)\n  ✔ When the public engine attempts publication or a repository decision                                                                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.attemptPublicOperations()\n  ✔ Then publication is REJECTED and mutation is DENIED_RESOURCE_BOUND                                                                                                       # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.deterministicResultsAreClosed()\n  ✔ And the result identifies one stable bound ID, the configured limit, and the observed counter where safe                                                                 # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.stableBoundEvidenceIsDurable()\n  ✔ And it exposes no elapsed timing, partial match, partial compilation, partial conformance, or partial allow                                                              # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.noPartialOutputIsExposed()\n  ✔ And no repository ref changes                                                                                                                                            # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.noRepositoryRefChanges()\n  ✔ And operators may lower external admission or concurrency limits, but changing a semantic limit requires a new named limit-set version                                   # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.immutableSemanticLimits()\n\n@UC-DECLARATIVE-POLICY-ENGINE @REQ-GOV-027 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario Outline: Enforce the immutable gov-limits-v1 policy-engine bounds                                                                                                   # classpath:features/declarative-policy-yaml-safety.feature:68\n  ✔ Given \"gov-limits-v1\" and its semantic hash are part of the complete compiler or evaluation input and audit evidence                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.immutableLimitInput(java.lang.String)\n  ✔ And its hard cardinality, size, and work maxima are:                                                                                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.hardMaxima(io.cucumber.datatable.DataTable)\n      | bounded input or work                          | hard maximum                                   |\n      | UTF-8 YAML                                     | 256 KiB                                        |\n      | parsed nodes                                   | 8,192                                          |\n      | nesting depth                                  | 32                                             |\n      | any scalar                                     | 16 KiB                                         |\n      | matchers                                       | 1,024                                          |\n      | typed lifecycle and transition declarations    | 64 total                                       |\n      | required checks                                | 32 per declaration                             |\n      | distinct check references                      | 256 per profile                                |\n      | receive-pack commands                          | 256                                            |\n      | refs scanned per snapshot                      | 10,000                                         |\n      | active lifecycle records scanned per snapshot  | 256                                            |\n      | graph work                                     | 100,000 unique commits or 200,000 parent edges |\n      | deterministically accounted request allocation | 32 MiB                                         |\n      | diagnostics                                    | 64, each at most 1 KiB                         |\n      | encoded diagnostics or explanation             | 16 KiB total                                   |\n  ✔ And its operational deadlines are 2 seconds for parse plus compile, 250 milliseconds for pure evaluation, and 5 seconds for bounded Git, ref, and graph fact acquisition # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.operationalDeadlines(int,int,int)\n  ✔ And the engine encounters scheduler saturation, deadline expiry, cancellation before complete facts, or inability to reserve an allowed allocation                       # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.boundedCondition(java.lang.String)\n  ✔ When the public engine attempts publication or a repository decision                                                                                                     # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.attemptPublicOperations()\n  ✔ Then the operational result is RETRYABLE_RESOURCE_UNAVAILABLE rather than a canonical policy allow or deny                                                               # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.operationalResultIsRetryable()\n  ✔ And the result identifies one stable bound ID, the configured limit, and the observed counter where safe                                                                 # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.stableBoundEvidenceIsDurable()\n  ✔ And it exposes no elapsed timing, partial match, partial compilation, partial conformance, or partial allow                                                              # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.noPartialOutputIsExposed()\n  ✔ And no repository ref changes                                                                                                                                            # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.noRepositoryRefChanges()\n  ✔ And operators may lower external admission or concurrency limits, but changing a semantic limit requires a new named limit-set version                                   # works.magrathea.git.acceptance.GovernanceResourceBoundsSteps.immutableSemanticLimits()\n\n6 scenarios (6 passed)\n72 steps (72 passed)\n0m 0.181s\n[WARNING] Tests run: 155, Failures: 0, Errors: 0, Skipped: 149, Time elapsed: 0.184 s -- in works.magrathea.git.acceptance.ReqGov027AcceptanceTest\n[INFO] Running works.magrathea.git.acceptance.ReqGov028AcceptanceTest\n\n@UC-BOUNDED-WORKFLOW-VARIANTS @REQ-GOV-028 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario Outline: Start one lifecycle ref from its exact declared origin                                                                                                                 # classpath:features/full-git-flow-and-bounded-workflow-variants.feature:27\n  ✔ Given repository \"engineering/platform/road-runner\" is bound to profile hash \"sha256:git-flow-v2\"                                                                                    # works.magrathea.git.acceptance.LifecycleStartSteps.repositoryIsBoundToProfileHash(java.lang.String,java.lang.String)\n  ✔ And typed operation \"start-feature\" maps one nonempty canonical instance segment \"navigation\" to exact prefix \"feature/\"                                                             # works.magrathea.git.acceptance.LifecycleStartSteps.typedOperationMapsInstanceToPrefix(java.lang.String,java.lang.String,java.lang.String)\n  ✔ And its exact origin ref \"develop\" is at object ID \"1111111111111111111111111111111111111111\"                                                                                        # works.magrathea.git.acceptance.LifecycleStartSteps.exactOriginRefIsAtObjectId(java.lang.String,java.lang.String)\n  ✔ And destination ref \"feature/navigation\" is expected to be absent                                                                                                                    # works.magrathea.git.acceptance.LifecycleStartSteps.destinationRefIsExpectedAbsent(java.lang.String)\n  ✔ When authorized principal \"alice\" starts that instance with the repository, operation, binding, profile hash, expected object IDs, idempotency key, and operation fingerprint pinned # works.magrathea.git.acceptance.LifecycleStartSteps.authorizedPrincipalStartsInstance(java.lang.String)\n  ✔ Then execution reauthorizes \"alice\" and re-reads the binding, origin, and destination                                                                                                # works.magrathea.git.acceptance.LifecycleStartSteps.executionReauthorizesAndReloads(java.lang.String)\n  ✔ And a stale origin or present destination denies the complete start                                                                                                                  # works.magrathea.git.acceptance.LifecycleStartSteps.staleOriginOrPresentDestinationDenies()\n  ✔ And durable intent precedes an expected-zero compare-and-swap that creates only \"feature/navigation\" at the existing origin commit                                                   # works.magrathea.git.acceptance.LifecycleStartSteps.intentPrecedesExpectedZero(java.lang.String)\n  ✔ And no commit, tag, other object, or other ref is created or changed                                                                                                                 # works.magrathea.git.acceptance.LifecycleStartSteps.noOtherGitEffects()\n  ✔ And an immutable lifecycle snapshot records the exact origin ref and object ID with state ACTIVE                                                                                     # works.magrathea.git.acceptance.LifecycleStartSteps.immutableActiveSnapshot()\n  ✔ And durable completion follows verification of the resulting ref and lifecycle state                                                                                                 # works.magrathea.git.acceptance.LifecycleStartSteps.completionFollowsVerification()\n  ✔ And the same key and fingerprint replay the recorded outcome, a conflicting fingerprint is denied, and an open intent returns \"RECOVERY_REQUIRED\"                                    # works.magrathea.git.acceptance.LifecycleStartSteps.replayConflictAndOpenIntent(java.lang.String)\n  ✔ And this start contract imposes no maximum active-instance count and requires no review gate                                                                                         # works.magrathea.git.acceptance.LifecycleStartSteps.noMaximumAndNoReview()\n  ✔ And it does not claim atomicity between lifecycle records and Git refs                                                                                                               # works.magrathea.git.acceptance.LifecycleStartSteps.noCrossStoreAtomicityClaim()\n\n@UC-BOUNDED-WORKFLOW-VARIANTS @REQ-GOV-028 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario Outline: Start one lifecycle ref from its exact declared origin                                                                                                                 # classpath:features/full-git-flow-and-bounded-workflow-variants.feature:28\n  ✔ Given repository \"engineering/platform/road-runner\" is bound to profile hash \"sha256:git-flow-v2\"                                                                                    # works.magrathea.git.acceptance.LifecycleStartSteps.repositoryIsBoundToProfileHash(java.lang.String,java.lang.String)\n  ✔ And typed operation \"start-release\" maps one nonempty canonical instance segment \"2.0.0\" to exact prefix \"release/\"                                                                  # works.magrathea.git.acceptance.LifecycleStartSteps.typedOperationMapsInstanceToPrefix(java.lang.String,java.lang.String,java.lang.String)\n  ✔ And its exact origin ref \"develop\" is at object ID \"2222222222222222222222222222222222222222\"                                                                                        # works.magrathea.git.acceptance.LifecycleStartSteps.exactOriginRefIsAtObjectId(java.lang.String,java.lang.String)\n  ✔ And destination ref \"release/2.0.0\" is expected to be absent                                                                                                                         # works.magrathea.git.acceptance.LifecycleStartSteps.destinationRefIsExpectedAbsent(java.lang.String)\n  ✔ When authorized principal \"alice\" starts that instance with the repository, operation, binding, profile hash, expected object IDs, idempotency key, and operation fingerprint pinned # works.magrathea.git.acceptance.LifecycleStartSteps.authorizedPrincipalStartsInstance(java.lang.String)\n  ✔ Then execution reauthorizes \"alice\" and re-reads the binding, origin, and destination                                                                                                # works.magrathea.git.acceptance.LifecycleStartSteps.executionReauthorizesAndReloads(java.lang.String)\n  ✔ And a stale origin or present destination denies the complete start                                                                                                                  # works.magrathea.git.acceptance.LifecycleStartSteps.staleOriginOrPresentDestinationDenies()\n  ✔ And durable intent precedes an expected-zero compare-and-swap that creates only \"release/2.0.0\" at the existing origin commit                                                        # works.magrathea.git.acceptance.LifecycleStartSteps.intentPrecedesExpectedZero(java.lang.String)\n  ✔ And no commit, tag, other object, or other ref is created or changed                                                                                                                 # works.magrathea.git.acceptance.LifecycleStartSteps.noOtherGitEffects()\n  ✔ And an immutable lifecycle snapshot records the exact origin ref and object ID with state ACTIVE                                                                                     # works.magrathea.git.acceptance.LifecycleStartSteps.immutableActiveSnapshot()\n  ✔ And durable completion follows verification of the resulting ref and lifecycle state                                                                                                 # works.magrathea.git.acceptance.LifecycleStartSteps.completionFollowsVerification()\n  ✔ And the same key and fingerprint replay the recorded outcome, a conflicting fingerprint is denied, and an open intent returns \"RECOVERY_REQUIRED\"                                    # works.magrathea.git.acceptance.LifecycleStartSteps.replayConflictAndOpenIntent(java.lang.String)\n  ✔ And this start contract imposes no maximum active-instance count and requires no review gate                                                                                         # works.magrathea.git.acceptance.LifecycleStartSteps.noMaximumAndNoReview()\n  ✔ And it does not claim atomicity between lifecycle records and Git refs                                                                                                               # works.magrathea.git.acceptance.LifecycleStartSteps.noCrossStoreAtomicityClaim()\n\n@UC-BOUNDED-WORKFLOW-VARIANTS @REQ-GOV-028 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario Outline: Start one lifecycle ref from its exact declared origin                                                                                                                 # classpath:features/full-git-flow-and-bounded-workflow-variants.feature:29\n  ✔ Given repository \"engineering/platform/road-runner\" is bound to profile hash \"sha256:git-flow-v2\"                                                                                    # works.magrathea.git.acceptance.LifecycleStartSteps.repositoryIsBoundToProfileHash(java.lang.String,java.lang.String)\n  ✔ And typed operation \"start-hotfix\" maps one nonempty canonical instance segment \"1.9.1\" to exact prefix \"hotfix/\"                                                                    # works.magrathea.git.acceptance.LifecycleStartSteps.typedOperationMapsInstanceToPrefix(java.lang.String,java.lang.String,java.lang.String)\n  ✔ And its exact origin ref \"main\" is at object ID \"3333333333333333333333333333333333333333\"                                                                                           # works.magrathea.git.acceptance.LifecycleStartSteps.exactOriginRefIsAtObjectId(java.lang.String,java.lang.String)\n  ✔ And destination ref \"hotfix/1.9.1\" is expected to be absent                                                                                                                          # works.magrathea.git.acceptance.LifecycleStartSteps.destinationRefIsExpectedAbsent(java.lang.String)\n  ✔ When authorized principal \"alice\" starts that instance with the repository, operation, binding, profile hash, expected object IDs, idempotency key, and operation fingerprint pinned # works.magrathea.git.acceptance.LifecycleStartSteps.authorizedPrincipalStartsInstance(java.lang.String)\n  ✔ Then execution reauthorizes \"alice\" and re-reads the binding, origin, and destination                                                                                                # works.magrathea.git.acceptance.LifecycleStartSteps.executionReauthorizesAndReloads(java.lang.String)\n  ✔ And a stale origin or present destination denies the complete start                                                                                                                  # works.magrathea.git.acceptance.LifecycleStartSteps.staleOriginOrPresentDestinationDenies()\n  ✔ And durable intent precedes an expected-zero compare-and-swap that creates only \"hotfix/1.9.1\" at the existing origin commit                                                         # works.magrathea.git.acceptance.LifecycleStartSteps.intentPrecedesExpectedZero(java.lang.String)\n  ✔ And no commit, tag, other object, or other ref is created or changed                                                                                                                 # works.magrathea.git.acceptance.LifecycleStartSteps.noOtherGitEffects()\n  ✔ And an immutable lifecycle snapshot records the exact origin ref and object ID with state ACTIVE                                                                                     # works.magrathea.git.acceptance.LifecycleStartSteps.immutableActiveSnapshot()\n  ✔ And durable completion follows verification of the resulting ref and lifecycle state                                                                                                 # works.magrathea.git.acceptance.LifecycleStartSteps.completionFollowsVerification()\n  ✔ And the same key and fingerprint replay the recorded outcome, a conflicting fingerprint is denied, and an open intent returns \"RECOVERY_REQUIRED\"                                    # works.magrathea.git.acceptance.LifecycleStartSteps.replayConflictAndOpenIntent(java.lang.String)\n  ✔ And this start contract imposes no maximum active-instance count and requires no review gate                                                                                         # works.magrathea.git.acceptance.LifecycleStartSteps.noMaximumAndNoReview()\n  ✔ And it does not claim atomicity between lifecycle records and Git refs                                                                                                               # works.magrathea.git.acceptance.LifecycleStartSteps.noCrossStoreAtomicityClaim()\n\n3 scenarios (3 passed)\n45 steps (45 passed)\n0m 0.227s\n[WARNING] Tests run: 155, Failures: 0, Errors: 0, Skipped: 152, Time elapsed: 0.230 s -- in works.magrathea.git.acceptance.ReqGov028AcceptanceTest\n[INFO] Running works.magrathea.git.acceptance.ReqGov029AcceptanceTest\n\n@UC-BOUNDED-WORKFLOW-VARIANTS @REQ-GOV-029 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario: Abandon exactly one active lifecycle ref without integrating it                                                                          # classpath:features/full-git-flow-and-bounded-workflow-variants.feature:32\n  ✔ Given active feature lifecycle \"navigation\" identifies source ref \"feature/navigation\" at object ID \"4444444444444444444444444444444444444444\" # works.magrathea.git.acceptance.LifecycleAbandonSteps.activeFeatureLifecycleIdentifiesSource(java.lang.String,java.lang.String,java.lang.String)\n  ✔ And its profile enables the separate typed abandonment operation with fixed disposition DELETE                                                 # works.magrathea.git.acceptance.LifecycleAbandonSteps.profileEnablesTypedAbandonment()\n  ✔ And the request pins that lifecycle record, source ref and object ID, binding and profile hash, idempotency key, and operation fingerprint     # works.magrathea.git.acceptance.LifecycleAbandonSteps.requestPinsExactFacts()\n  ✔ When authorized principal \"alice\" abandons the lifecycle                                                                                       # works.magrathea.git.acceptance.LifecycleAbandonSteps.authorizedPrincipalAbandonsLifecycle(java.lang.String)\n  ✔ Then execution reauthorizes \"alice\", re-reads every pinned fact, and records durable intent before Git execution                               # works.magrathea.git.acceptance.LifecycleAbandonSteps.executionReloadsAndPersistsIntent(java.lang.String)\n  ✔ And only \"feature/navigation\" is atomically deleted from its expected object ID                                                                # works.magrathea.git.acceptance.LifecycleAbandonSteps.onlySourceIsDeleted(java.lang.String)\n  ✔ And production, development, and tag refs remain unchanged                                                                                     # works.magrathea.git.acceptance.LifecycleAbandonSteps.protectedRefsRemainUnchanged()\n  ✔ And the lifecycle is marked ABANDONED and audited distinctly from FINISHED only after the deletion is verified                                 # works.magrathea.git.acceptance.LifecycleAbandonSteps.lifecycleIsAbandonedAndAudited()\n  ✔ And abandonment requires no ancestry, approval, or check gate beyond authorization for abandonment                                             # works.magrathea.git.acceptance.LifecycleAbandonSteps.abandonmentHasNoExtraGate()\n  ✔ And the same key and fingerprint replay the result, a conflicting fingerprint is denied, and an open intent returns \"RECOVERY_REQUIRED\"        # works.magrathea.git.acceptance.LifecycleAbandonSteps.replayConflictOpenAndRestart(java.lang.String)\n  ✔ And pull-request disposition remains a separate Code Review decision                                                                           # works.magrathea.git.acceptance.LifecycleAbandonSteps.pullRequestDispositionIsSeparate()\n  ✔ And deleting the ref does not erase commits; ordinary unreachable-object retention and garbage collection still apply                          # works.magrathea.git.acceptance.LifecycleAbandonSteps.deletingRefRetainsCommit()\n\n1 scenarios (1 passed)\n13 steps (13 passed)\n0m 0.159s\n[WARNING] Tests run: 155, Failures: 0, Errors: 0, Skipped: 154, Time elapsed: 0.163 s -- in works.magrathea.git.acceptance.ReqGov029AcceptanceTest\n[INFO] Running works.magrathea.git.acceptance.ReqNs001AcceptanceTest\n\n@UC-NAMESPACE-ORGANIZATION @REQ-NS-001 @functional-requirement @implemented-and-validated\nScenario: Create a repository below several subgroup levels                                                 # classpath:features/nested-groups-and-inherited-permissions.feature:7\n  ✔ Given the group \"engineering\" contains the subgroup \"platform\"                                          # works.magrathea.git.acceptance.NamespaceCatalogSteps.groupContainsSubgroup(java.lang.String,java.lang.String)\n  ✔ And the subgroup \"engineering/platform\" contains the subgroup \"security\"                                # works.magrathea.git.acceptance.NamespaceCatalogSteps.groupContainsSubgroup(java.lang.String,java.lang.String)\n  ✔ When an authorized collaborator creates the repository \"key-service\" in \"engineering/platform/security\" # works.magrathea.git.acceptance.NamespaceCatalogSteps.authorizedCollaboratorCreatesRepository(java.lang.String,java.lang.String)\n  ✔ Then the repository has the canonical path \"engineering/platform/security/key-service\"                  # works.magrathea.git.acceptance.NamespaceCatalogSteps.repositoryHasCanonicalPath(java.lang.String)\n  ✔ And it is listed in the \"engineering/platform/security\" group                                           # works.magrathea.git.acceptance.NamespaceCatalogSteps.repositoryIsListedInGroup(java.lang.String)\n\n1 scenarios (1 passed)\n7 steps (7 passed)\n0m 0.14s\n[WARNING] Tests run: 155, Failures: 0, Errors: 0, Skipped: 154, Time elapsed: 0.017 s -- in works.magrathea.git.acceptance.ReqNs001AcceptanceTest\n[INFO] Running works.magrathea.git.acceptance.ReqSqlite001AcceptanceTest\n\n@UC-SQLITE-OPERATIONS @REQ-SQLITE-001 @non-functional-requirement @implemented-and-validated\nScenario: A held SQLite metadata query leaves its reactive event loop available                                                                                                # classpath:features/sqlite-operational-boundaries.feature:7\n  ✔ Given the production SQLite namespace catalog adapter uses the bounded database executor named \"namespace-catalog-sqlite\" with a thread cap of 1 and a queue capacity of 8 # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.productionAdapterUsesBoundedDatabaseExecutor(java.lang.String,int,int)\n  ✔ And a controllable JDBC boundary records connection-open and query operations and pauses connection opening until explicitly released                                      # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.controllableJdbcBoundaryRecordsAndPauses()\n  ✔ And a named single-thread reactive event-loop scheduler \"metadata-event-loop\" is available                                                                                 # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.namedSingleThreadEventLoopIsAvailable(java.lang.String)\n  ✔ When an application metadata query for group \"engineering/platform\" is subscribed from \"metadata-event-loop\"                                                               # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.applicationMetadataQueryIsSubscribed(java.lang.String,java.lang.String)\n  ✔ And the JDBC boundary confirms that connection opening is paused on the designated database-executor thread                                                                # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.jdbcBoundaryConfirmsPausedConnectionOpening()\n  ✔ And an independently scheduled heartbeat completes on the same event-loop thread before the JDBC boundary is released                                                      # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.heartbeatCompletesBeforeJdbcRelease()\n  ✔ And the JDBC boundary releases the held connection opening                                                                                                                 # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.jdbcBoundaryReleasesConnectionOpening()\n  ✔ Then the application metadata query completes successfully                                                                                                                 # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.applicationMetadataQueryCompletesSuccessfully()\n  ✔ And the query subscription and heartbeat completion were observed on the same \"metadata-event-loop\" thread                                                                 # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.queryAndHeartbeatUseSameEventLoopThread(java.lang.String)\n  ✔ And every recorded JDBC connection-open and query operation ran only on the one designated \"namespace-catalog-sqlite\" database-executor thread                             # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.everyJdbcOperationUsesOneDatabaseWorker(java.lang.String)\n  ✔ And no recorded JDBC operation ran on the event-loop thread                                                                                                                # works.magrathea.git.acceptance.SqliteReactiveIsolationSteps.noJdbcOperationUsesEventLoopThread()\n\n1 scenarios (1 passed)\n12 steps (12 passed)\n0m 0.17s\n[WARNING] Tests run: 155, Failures: 0, Errors: 0, Skipped: 154, Time elapsed: 0.020 s -- in works.magrathea.git.acceptance.ReqSqlite001AcceptanceTest\n[INFO] Running works.magrathea.git.acceptance.ReqSqlite002AcceptanceTest\n\n@UC-SQLITE-OPERATIONS @REQ-SQLITE-002 @functional-requirement @non-functional-requirement @implemented-and-validated\nScenario: A committed repository retains its stable identity across a single-node restart                                                                                                                                                                     # classpath:features/sqlite-operational-boundaries.feature:21\n  ✔ Given a first single-node catalog uses production command application use cases and a production adapter against a newly created file-backed SQLite database                                                                                              # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.firstNodeUsesProductionCommandApplicationAndAdapter()\n  ✔ And the first node's catalog service creates hierarchy \"engineering/platform\" as catalog setup before any authorized command                                                                                                                              # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.firstNodeCatalogCreatesHierarchy(java.lang.String)\n  ✔ And on the first node principal \"alice\" is authorized only for the task-named \"Create Repository\" command in \"engineering/platform\"                                                                                                                       # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.firstNodeAuthorizesOnlyTaskNamedRepositoryCreation(java.lang.String,java.lang.String,java.lang.String)\n  ✔ When \"alice\" submits that authorized command to create repository \"engineering/platform/road-runner\"                                                                                                                                                      # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.principalCreatesRepositoryThroughAuthorizedCommand(java.lang.String,java.lang.String)\n  ✔ Then the committed result records the repository's exact UUID and canonical path \"engineering/platform/road-runner\"                                                                                                                                       # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.committedResultRecordsExactIdentity(java.lang.String)\n  ✔ When the first node's adapter and database schedulers are closed and disposed and all of its application and authorization objects are discarded                                                                                                          # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.closeAndDiscardFirstNode()\n  ✔ And a second single-node catalog is independently assembled as a fresh-process simulation with a new production adapter, application query use case, and independently reconstructed query authorization for \"alice\" against the exact same database file # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.independentlyAssembleSecondNode(java.lang.String)\n  ✔ And solely because the second node's query contract requires a preceding-commit observation to determine visibility status, that node reconstructs the observation from the expected repository UUID and canonical path retained by the test oracle       # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.reconstructPrecedingCommitFromValueOracle()\n  ✔ And \"alice\" performs the authorized repository query for \"engineering/platform\" through the second node                                                                                                                                                   # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.principalQueriesThroughSecondNode(java.lang.String,java.lang.String)\n  ✔ Then the query includes exactly one repository with the same UUID and canonical path \"engineering/platform/road-runner\" recorded before the restart                                                                                                       # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.queryIncludesExactlySameRepository(java.lang.String)\n  ✔ And no first-node object crosses the restart boundary; only installation-configuration values, the database-file path, and the expected repository UUID and canonical path are retained by the test oracle                                                # works.magrathea.git.acceptance.SqliteRestartDurabilitySteps.noFirstNodeObjectCrossesRestartBoundary()\n\n1 scenarios (1 passed)\n12 steps (12 passed)\n0m 0.16s\n[WARNING] Tests run: 155, Failures: 0, Errors: 0, Skipped: 154, Time elapsed: 0.018 s -- in works.magrathea.git.acceptance.ReqSqlite002AcceptanceTest\n[INFO] Running works.magrathea.git.acceptance.ReqSqlite003AcceptanceTest\n\n@UC-SQLITE-OPERATIONS @REQ-SQLITE-003 @non-functional-requirement @implemented-and-validated\nScenario: Exhausted SQLite writer contention returns a bounded diagnostic without metadata changes                                                                                                                       # classpath:features/sqlite-operational-boundaries.feature:35\n  ✔ Given the production namespace catalog adapter and command use case use a real file-backed SQLite database containing group \"engineering/platform\" and baseline repository \"engineering/platform/coyote\"             # works.magrathea.git.acceptance.SqliteWriterContentionSteps.productionCatalogContainsBaselineRepository(java.lang.String,java.lang.String)\n  ✔ And the adapter has an explicit SQLite busy timeout of 50 milliseconds with no adapter or application retry after that policy is exhausted                                                                           # works.magrathea.git.acceptance.SqliteWriterContentionSteps.adapterHasExplicitBusyTimeout(int)\n  ✔ And principal \"alice\" is authorized only for the task-named \"Create Repository\" command in \"engineering/platform\"                                                                                                    # works.magrathea.git.acceptance.SqliteWriterContentionSteps.principalIsAuthorizedOnlyForCreateRepository(java.lang.String,java.lang.String,java.lang.String)\n  ✔ And an independent database connection has acquired and holds the SQLite writer lock until explicitly released                                                                                                       # works.magrathea.git.acceptance.SqliteWriterContentionSteps.independentConnectionHoldsWriterLock()\n  ✔ When \"alice\" submits the production authorized command to create repository \"engineering/platform/road-runner\" while the writer lock remains held                                                                    # works.magrathea.git.acceptance.SqliteWriterContentionSteps.principalSubmitsCreateWhileWriterLockIsHeld(java.lang.String,java.lang.String)\n  ✔ Then the command terminates after the configured contention policy is exhausted without returning a committed-success result                                                                                         # works.magrathea.git.acceptance.SqliteWriterContentionSteps.commandTerminatesWithoutCommittedSuccess()\n  ✔ And its terminal signal carries a stable typed operational outcome with sanitized operation identifier \"create-repository\", contention category \"SQLITE_BUSY_OR_LOCKED\", and configured busy timeout 50 milliseconds # works.magrathea.git.acceptance.SqliteWriterContentionSteps.terminalSignalCarriesTypedOperationalOutcome(java.lang.String,java.lang.String,int)\n  ✔ And the operational outcome contains neither SQL text nor the database file path                                                                                                                                     # works.magrathea.git.acceptance.SqliteWriterContentionSteps.operationalOutcomeIsSanitized()\n  ✔ When the independent connection releases the writer lock and a fresh direct-authority metadata snapshot is read                                                                                                      # works.magrathea.git.acceptance.SqliteWriterContentionSteps.releaseWriterLockAndReadFreshSnapshot()\n  ✔ Then repository \"engineering/platform/road-runner\" is absent and the complete metadata snapshot is identical to the baseline                                                                                         # works.magrathea.git.acceptance.SqliteWriterContentionSteps.attemptedRepositoryIsAbsentAndSnapshotIsUnchanged(java.lang.String)\n  ✔ And the attempted transaction was rolled back without any partial repository or associated metadata row                                                                                                              # works.magrathea.git.acceptance.SqliteWriterContentionSteps.attemptedTransactionWasFullyRolledBack()\n\n1 scenarios (1 passed)\n12 steps (12 passed)\n0m 0.76s\n[WARNING] Tests run: 155, Failures: 0, Errors: 0, Skipped: 154, Time elapsed: 0.078 s -- in works.magrathea.git.acceptance.ReqSqlite003AcceptanceTest\n[INFO] \n[INFO] Results:\n[INFO] \n[WARNING] Tests run: 2250, Failures: 0, Errors: 0, Skipped: 2202\n[INFO] \n[INFO] \n[INFO] --- jar:3.4.1:jar (default-jar) @ acceptance-tests ---\n[WARNING] JAR will be empty - no content was marked for inclusion!\n[INFO] ------------------------------------------------------------------------\n[INFO] Reactor Summary for Magrathea Git 0.1.0-SNAPSHOT:\n[INFO] \n[INFO] Magrathea Git ...................................... SUCCESS [  0.001 s]\n[INFO] Magrathea Git :: identity-access-domain ............ SUCCESS [  0.924 s]\n[INFO] Magrathea Git :: identity-access-reactive-repository-application SUCCESS [  0.022 s]\n[INFO] Magrathea Git :: identity-access-reactive-application SUCCESS [  0.019 s]\n[INFO] Magrathea Git :: identity-access-reactive-infrastructure SUCCESS [  0.026 s]\n[INFO] Magrathea Git :: namespace-catalog-domain .......... SUCCESS [  0.329 s]\n[INFO] Magrathea Git :: namespace-catalog-reactive-repository-application SUCCESS [  0.014 s]\n[INFO] Magrathea Git :: namespace-catalog-reactive-application SUCCESS [  0.023 s]\n[INFO] Magrathea Git :: namespace-catalog-reactive-infrastructure SUCCESS [  0.014 s]\n[INFO] Magrathea Git :: git-repository-domain ............. SUCCESS [  0.010 s]\n[INFO] Magrathea Git :: git-repository-reactive-repository-application SUCCESS [  0.010 s]\n[INFO] Magrathea Git :: git-repository-reactive-application SUCCESS [  0.012 s]\n[INFO] Magrathea Git :: git-repository-reactive-infrastructure SUCCESS [  0.021 s]\n[INFO] Magrathea Git :: repository-governance-domain ...... SUCCESS [  1.043 s]\n[INFO] repository-governance-reactive-repository-application SUCCESS [  0.042 s]\n[INFO] repository-governance-reactive-application ......... SUCCESS [  0.035 s]\n[INFO] repository-governance-reactive-infrastructure ...... SUCCESS [  0.031 s]\n[INFO] Magrathea Git :: code-review-domain ................ SUCCESS [  0.010 s]\n[INFO] Magrathea Git :: code-review-reactive-repository-application SUCCESS [  0.011 s]\n[INFO] Magrathea Git :: code-review-reactive-application .. SUCCESS [  0.010 s]\n[INFO] Magrathea Git :: code-review-reactive-infrastructure SUCCESS [  0.012 s]\n[INFO] Magrathea Git :: ssh-transport-reactive-application  SUCCESS [  0.013 s]\n[INFO] Magrathea Git :: ssh-transport-reactive-infrastructure SUCCESS [  0.016 s]\n[INFO] Magrathea Git :: web-experience-adapter ............ SUCCESS [  0.074 s]\n[INFO] Magrathea Git :: bootstrap-application ............. SUCCESS [  0.101 s]\n[INFO] Magrathea Git :: acceptance-tests .................. SUCCESS [  4.198 s]\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  7.195 s\n[INFO] Finished at: 2026-07-16T20:39:42+02:00\n[INFO] ------------------------------------------------------------------------\n\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_RYBAM0YUXsBrlflNMtMvQjkT|fc_0acbbf241268701d016a592577f7708191b681e0d6d408edaa",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java"
+            }
+          }
+        },
+        {
+          "id": "call_21bgPw385i6lHrapfUIuNzZl|fc_0acbbf241268701d016a592577f7888191a38aae25df0468f2",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_RYBAM0YUXsBrlflNMtMvQjkT|fc_0acbbf241268701d016a592577f7708191b681e0d6d408edaa",
+      "name": "read",
+      "content": "package works.magrathea.git.identity.access.domain;\n\nimport java.time.Duration;\nimport java.time.Instant;\nimport java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.List;\nimport java.util.Objects;\n\npublic final class LocalLoginRollingLimiter {\n    private static final int FAILURE_LIMIT = 5;\n    private static final Duration ROLLING_WINDOW = Duration.ofMinutes(15);\n\n    private final LocalLoginAttemptKey key;\n    private final List<Instant> countedFailures;\n\n    private LocalLoginRollingLimiter(\n            LocalLoginAttemptKey key, List<Instant> countedFailures) {\n        this.key = Objects.requireNonNull(key);\n        this.countedFailures = List.copyOf(countedFailures);\n    }\n\n    public static LocalLoginRollingLimiter forKey(LocalLoginAttemptKey key) {\n        return new LocalLoginRollingLimiter(key, List.of());\n    }\n\n    public LocalLoginRollingLimiter recordFailureAt(Instant failureAt) {\n        Objects.requireNonNull(failureAt);\n        Instant windowStart = failureAt.minus(ROLLING_WINDOW);\n        List<Instant> retained =\n                countedFailures.stream()\n                        .filter(recordedAt -> recordedAt.isAfter(windowStart))\n                        .collect(ArrayList::new, ArrayList::add, ArrayList::addAll);\n        retained.add(failureAt);\n        retained.sort(Comparator.naturalOrder());\n        int firstRetained = Math.max(0, retained.size() - FAILURE_LIMIT);\n        return new LocalLoginRollingLimiter(key, retained.subList(firstRetained, retained.size()));\n    }\n\n    public LocalLoginRollingLimiter recordSuccessfulAuthentication() {\n        return forKey(key);\n    }\n\n    public AttemptDecision decisionAt(Instant attemptAt) {\n        Objects.requireNonNull(attemptAt);\n        Instant windowStart = attemptAt.minus(ROLLING_WINDOW);\n        List<Instant> failuresInWindow =\n                countedFailures.stream()\n                        .filter(recordedAt -> recordedAt.isAfter(windowStart))\n                        .filter(recordedAt -> !recordedAt.isAfter(attemptAt))\n                        .sorted()\n                        .toList();\n        if (failuresInWindow.size() < FAILURE_LIMIT) {\n            return new Allowed();\n        }\n\n        Instant oldestLeavesAt = failuresInWindow.getFirst().plus(ROLLING_WINDOW);\n        long retryAfterSeconds = Duration.between(attemptAt, oldestLeavesAt).toSeconds();\n        return new Limited(retryAfterSeconds);\n    }\n\n    public sealed interface AttemptDecision permits Allowed, Limited {}\n\n    public record Allowed() implements AttemptDecision {}\n\n    public record Limited(long retryAfterSeconds) implements AttemptDecision {\n        public Limited {\n            if (retryAfterSeconds <= 0) {\n                throw new IllegalArgumentException(\"Retry delay must be positive.\");\n            }\n        }\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_21bgPw385i6lHrapfUIuNzZl|fc_0acbbf241268701d016a592577f7888191a38aae25df0468f2",
+      "name": "read",
+      "content": "package spec.works.magrathea.git.identity.access.domain;\n\nimport java.time.Duration;\nimport java.time.Instant;\nimport works.magrathea.git.identity.access.domain.DirectRemoteIpAddress;\nimport works.magrathea.git.identity.access.domain.LocalLoginAttemptKey;\nimport works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter;\n\npublic class LocalLoginRollingLimiterSpec extends LocalLoginRollingLimiterSpecSupport {\n    public void it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window() {\n        LocalLoginAttemptKey key =\n                new LocalLoginAttemptKey(\n                        new DirectRemoteIpAddress(\"2001:db8::44\"), \"local.admin\");\n        Instant firstFailureAt = Instant.parse(\"2026-07-16T12:00:00Z\");\n        LocalLoginRollingLimiter limiter = LocalLoginRollingLimiter.forKey(key);\n\n        for (int minute = 0; minute < 5; minute++) {\n            limiter = limiter.recordFailureAt(firstFailureAt.plus(Duration.ofMinutes(minute)));\n        }\n\n        LocalLoginRollingLimiter.AttemptDecision decision =\n                limiter.decisionAt(firstFailureAt.plus(Duration.ofMinutes(5)));\n\n        shouldEqual(decision, new LocalLoginRollingLimiter.Limited(600));\n    }\n\n    public void it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter() {\n        LocalLoginAttemptKey key =\n                new LocalLoginAttemptKey(\n                        new DirectRemoteIpAddress(\"2001:db8::60\"), \"local.admin\");\n        Instant firstFailureAt = Instant.parse(\"2026-07-16T12:00:00Z\");\n        LocalLoginRollingLimiter limiterWithFourFailures = LocalLoginRollingLimiter.forKey(key);\n\n        for (int minute = 0; minute < 4; minute++) {\n            limiterWithFourFailures =\n                    limiterWithFourFailures.recordFailureAt(\n                            firstFailureAt.plus(Duration.ofMinutes(minute)));\n        }\n\n        LocalLoginRollingLimiter clearedLimiter =\n                limiterWithFourFailures.recordSuccessfulAuthentication();\n        Instant immediateAttemptAt = firstFailureAt.plus(Duration.ofMinutes(4));\n\n        shouldNotEqual(clearedLimiter, limiterWithFourFailures);\n        shouldEqual(\n                clearedLimiter.decisionAt(immediateAttemptAt),\n                new LocalLoginRollingLimiter.Allowed());\n        shouldEqual(\n                limiterWithFourFailures\n                        .recordFailureAt(immediateAttemptAt)\n                        .decisionAt(immediateAttemptAt),\n                new LocalLoginRollingLimiter.Limited(660));\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_npGd7KB4kwkKuQrtMlAP1Pf0|fc_0acbbf241268701d016a59257b51cc8191b43991d3bd915be0",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git diff --check && sha256sum identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java && printf 'HEAD=' && git rev-parse HEAD && printf 'TREE=' && git rev-parse HEAD^{tree}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_npGd7KB4kwkKuQrtMlAP1Pf0|fc_0acbbf241268701d016a59257b51cc8191b43991d3bd915be0",
+      "name": "bash",
+      "content": "808b8f0fc09d2fa0a7e6179d94e1e1baf156de8fd7ab27057342b7485770dff3  identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nbf3a177523586ef66f4261fb9aeb911dfef228561ce7cc3f7a780cda85a2634d  identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java\nHEAD=ec82b033c9a9d691b2b6b27c65566f07f241d12c\nTREE=9f4978d3d085b295b2698fb776fbc25f8f79626d\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_uCo1msvlwqxHCUzdBSQUKh5o|fc_0acbbf241268701d016a59257fe5c081918eabfa515ec2d29a",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_uCo1msvlwqxHCUzdBSQUKh5o|fc_0acbbf241268701d016a59257fe5c081918eabfa515ec2d29a",
+      "name": "bash",
+      "content": " M docs/dataset/manifest.jsonl\n M src/test/resources/features/stateless-local-and-oidc-security.feature\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeAcceptanceHarness.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeSteps.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth002AcceptanceIT.java\n?? docs/dataset/artifacts/0028-direct-remote-ip-address-canonical-ipv6-identity/\n?? docs/dataset/artifacts/0029-local-login-attempt-key-pair-identity/\n?? docs/dataset/artifacts/0030-local-login-rolling-limiter-sixth-attempt/\n?? docs/dataset/artifacts/final-curation/0028-promotion-overlay-a45f4dcd.json\n?? docs/dataset/artifacts/final-curation/0028-rejection-overlay-ecd2ed0c.json\n?? docs/dataset/artifacts/final-curation/0029-promotion-overlay-ebe350e0.json\n?? docs/dataset/artifacts/final-curation/0030-promotion-overlay-af4d9cd5.json\n?? docs/dataset/curated/sft-candidates/0028-direct-remote-ip-address-canonical-ipv6-identity.corrected-ecd2ed0c.messages.json\n?? docs/dataset/curated/sft-candidates/0028-direct-remote-ip-address-canonical-ipv6-identity.messages.json\n?? docs/dataset/curated/sft-candidates/0029-local-login-attempt-key-pair-identity.messages.json\n?? docs/dataset/curated/sft-candidates/0030-local-login-rolling-limiter-sixth-attempt.messages.json\n?? docs/dataset/raw/v2/0028-direct-remote-ip-address-canonical-ipv6-identity.json\n?? docs/dataset/raw/v2/0029-local-login-attempt-key-pair-identity.json\n?? docs/dataset/raw/v2/0030-local-login-rolling-limiter-sixth-attempt.json\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\n?? identity-access-domain/src/test/\n",
+      "is_error": false
+    }
+  ]
+}

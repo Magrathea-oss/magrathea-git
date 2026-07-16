@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "8381d8a0-5d85-43bc-b12b-a2448fb325b2",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 215,
+    "eventsSha256": "57e9f53e5ec0a9f599b600d75eb0871ecb76d4a5849f18f7855fd84c14f02e66",
+    "finalEventHash": "1d13e4dde724e9a964de568f3d40f769e57f6289354a4445ff095c8554d8d3d6",
+    "metadataSha256": "38b3c5d5457bc747cf1247753920eccc8d2cc7280c1964b8f68484cb7b9a3549",
+    "sealSha256": "9dd067c7897e81b01d7b5951ddbb82273b1680471e3dcb04e12eb36ec4c59bd7",
+    "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_TRACKED_STORY_AND_DATASET_DIFFS_ONLY",
+    "sealedWorktreePatchSha256": "bd42f2d20a6be3886c632ea18ec1f993345616fa0e779824502854c85f9d3398",
+    "boundedBehaviorPatchSha256": "7702f26d8a3c0024881d79f398b9ad5a2cdfa3cc7eec1f04feedb5ea36b7e818"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT",
+    "describeToolCallId": null,
+    "generationToolCallId": null,
+    "productionPath": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java",
+    "reason": "Continuation on the already-described and JavaSpec-generated DirectRemoteIpAddress subject from episode 0028; no repeat describe or generation is required."
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 215 zero-rooted canonical event links, source hashes, seal bindings, supplied seal SHA-256, and terminal hash independently recomputed."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "spec-driven, bdd-java-spec-driven-v9, bdd-java, RAW_EVENT_STREAM, and runtime tool-registry fingerprint e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d agree."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline result sequence 20 binds the exact selected JAR path, version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "Sealed preimage hashes d16a4a10... and f26318b9... match episode 0028 postimages. Existing subject/spec were continued without repeat describe or generation."
+    },
+    {
+      "name": "redGreenChronology",
+      "status": "PASS",
+      "evidence": "Corrected baseline 1/1; one specification edit; meaningful constructor-level RED; one production edit; focused 1/1, subject 2/2, zero pending generation work/stubs, and affected reactor GREEN."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two authorized existing untracked files changed by content between sealed pre/postimages; final hashes adbf2339... and 2b7de23f...; bounded patch applies forward and reverse."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one added example demonstrates acceptance and unchanged canonical key for strict literal 192.0.2.40; alternate spellings, invalid matrix, Forwarded, limiter, application, and HTTP behavior are excluded."
+    },
+    {
+      "name": "noDnsPath",
+      "status": "PASS",
+      "evidence": "The sole production edit routes non-colon text to regex/octet-range parsing and returns it unchanged; the IPv4 path contains no InetAddress or resolver call."
+    },
+    {
+      "name": "wrongRootBaselineIncident",
+      "status": "WARN",
+      "evidence": "A first baseline call exited 127 from the repository root without writes. The corrected module-relative pre-edit baseline passed before specification editing."
+    },
+    {
+      "name": "sealedPatchDisclosure",
+      "status": "WARN",
+      "evidence": "The authentic 131,030-byte worktree patch contains pre-existing tracked Story/dataset state and excludes already-untracked behavior; sealed pre/postimages plus the bounded patch define this delta."
+    },
+    {
+      "name": "preexistingWorkPreservation",
+      "status": "PASS",
+      "evidence": "Story, acceptance, prior dataset, attempt-key, limiter, and prior IPv6 state remain outside the bounded continuation patch."
+    },
+    {
+      "name": "workflowOwnedSchema",
+      "status": "PASS",
+      "evidence": "Raw episode is prepared for direct validation against the installed workflow-owned V2 schema."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+    }
+  ]
+}

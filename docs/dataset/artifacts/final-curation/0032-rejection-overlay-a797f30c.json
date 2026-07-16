@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "independent-curation-rejection-overlay-v1",
+  "entryType": "finalCurationRejection",
+  "overlayId": "0032-security-rejection-a797f30c",
+  "overlayType": "CURATION_REJECTION_AND_CORRECTION_REQUEST",
+  "appendOnly": true,
+  "episodeId": "0032-direct-remote-ip-address-direct-ipv4-literal",
+  "sourceCaptureMode": "RAW_EVENT_STREAM",
+  "datasetWriterStatus": "ACCEPTED_RAW",
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "decisionScope": "EXACT_SFT_CANDIDATE_ONLY",
+  "effectiveCurationStatus": "SECURITY_REJECTED",
+  "supersedesEffectiveCurationStatus": "CURATED_SFT_CANDIDATE",
+  "decisionBinding": "trace:a797f30c-8ca3-49a5-914f-740118899729|candidate:ed0f96ba707d9502278f4157a98618768b0e2be6a422c91ae01ee7d90b350746|raw:ba6cfa92aed91d9d7914d0bcb07a3316ef1fb4843875d77664e33a8546d95617|seal:9dd067c7897e81b01d7b5951ddbb82273b1680471e3dcb04e12eb36ec4c59bd7|status:SECURITY_REJECTED",
+  "curatorDecision": {
+    "agent": "dataset-curator",
+    "promptVersion": "bdd-java-dataset-curator-v2",
+    "readOnly": true,
+    "traceId": "a797f30c-8ca3-49a5-914f-740118899729",
+    "curatorStatus": "SECURITY_REJECTED",
+    "scope": "EXACT_SFT_CANDIDATE_ONLY",
+    "trainingEligibility": "NOT_ELIGIBLE",
+    "sftEligibility": "NOT_CURATED",
+    "requiresCorrectedCandidate": true,
+    "requiresFreshValidation": true,
+    "requiresFreshHashes": true,
+    "requiresFreshIndependentReview": true,
+    "promotionEmitted": false
+  },
+  "blockingFindings": [
+    {
+      "code": "SFT-PRIVATE-PATH-001",
+      "evidence": [
+        "$.derivationPolicy.sanitization[0]",
+        "$.derivationPolicy.sanitization[1]"
+      ],
+      "binding": "The exact reviewed derived candidate reproduces two literal private Unix home paths in top-level derivationPolicy.sanitization metadata. The installed validator passed because it scans only $.messages; a recursive scan of the whole candidate failed."
+    }
+  ],
+  "reviewedArtifacts": [
+    {
+      "artifactId": "sft-candidate",
+      "type": "REJECTED_SFT_MESSAGES_VIEW",
+      "path": "docs/dataset/curated/sft-candidates/0032-direct-remote-ip-address-direct-ipv4-literal.messages.json",
+      "sha256": "ed0f96ba707d9502278f4157a98618768b0e2be6a422c91ae01ee7d90b350746",
+      "byteSize": 50199,
+      "messageCount": 40,
+      "roleCounts": {
+        "system": 1,
+        "user": 1,
+        "assistant": 19,
+        "tool": 19
+      },
+      "toolCallResultPairCount": 19,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "raw-episode",
+      "type": "RAW_V2_EPISODE",
+      "path": "docs/dataset/raw/v2/0032-direct-remote-ip-address-direct-ipv4-literal.json",
+      "sha256": "ba6cfa92aed91d9d7914d0bcb07a3316ef1fb4843875d77664e33a8546d95617",
+      "byteSize": 31204,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "bounded-behavior-patch",
+      "type": "BOUNDED_BEHAVIOR_PATCH",
+      "path": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/bounded-behavior.patch",
+      "sha256": "7702f26d8a3c0024881d79f398b9ad5a2cdfa3cc7eec1f04feedb5ea36b7e818",
+      "byteSize": 1949,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "sealed-worktree-patch",
+      "type": "SEALED_WORKTREE_PATCH_PREEXISTING_TRACKED_ONLY",
+      "path": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/sealed-worktree.patch",
+      "sha256": "bd42f2d20a6be3886c632ea18ec1f993345616fa0e779824502854c85f9d3398",
+      "byteSize": 131030,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "sft-view-validation",
+      "type": "REJECTED_DERIVED_VIEW_VALIDATION",
+      "path": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/sft-view-validation.json",
+      "sha256": "1272fe13c302b06fbf475be46ca287f35e8ca8de71075f487aefe8342605b241",
+      "byteSize": 8591,
+      "retainedUnmodified": true,
+      "scopeGap": "The recorded installed validator result covers $.messages only and does not establish whole-candidate privacy."
+    }
+  ],
+  "immutableSourceEvidence": {
+    "rawEpisode": {
+      "path": "docs/dataset/raw/v2/0032-direct-remote-ip-address-direct-ipv4-literal.json",
+      "sha256": "ba6cfa92aed91d9d7914d0bcb07a3316ef1fb4843875d77664e33a8546d95617",
+      "byteSize": 31204,
+      "retainedUnmodified": true
+    },
+    "trace": {
+      "traceId": "8381d8a0-5d85-43bc-b12b-a2448fb325b2",
+      "eventsPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/events.jsonl",
+      "eventsSha256": "57e9f53e5ec0a9f599b600d75eb0871ecb76d4a5849f18f7855fd84c14f02e66",
+      "eventsByteSize": 640638,
+      "metadataPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/metadata.json",
+      "metadataSha256": "38b3c5d5457bc747cf1247753920eccc8d2cc7280c1964b8f68484cb7b9a3549",
+      "metadataByteSize": 7479,
+      "sealPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/seal.json",
+      "sealSha256": "9dd067c7897e81b01d7b5951ddbb82273b1680471e3dcb04e12eb36ec4c59bd7",
+      "sealByteSize": 12919,
+      "sealedWorktreePatchPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/sealed-worktree.patch",
+      "sealedWorktreePatchSha256": "bd42f2d20a6be3886c632ea18ec1f993345616fa0e779824502854c85f9d3398",
+      "sealedWorktreePatchByteSize": 131030,
+      "boundedPatchPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/bounded-behavior.patch",
+      "boundedPatchSha256": "7702f26d8a3c0024881d79f398b9ad5a2cdfa3cc7eec1f04feedb5ea36b7e818",
+      "boundedPatchByteSize": 1949,
+      "traceValidationPath": "docs/dataset/artifacts/0032-direct-remote-ip-address-direct-ipv4-literal/trace-validation.json",
+      "traceValidationSha256": "d5bc608b1a9b9fe18cd674b90a922f73914abb7b9b42ee5547e2eb91108e25cb",
+      "traceValidationByteSize": 4790,
+      "eventCount": 215,
+      "finalEventHash": "1d13e4dde724e9a964de568f3d40f769e57f6289354a4445ff095c8554d8d3d6",
+      "retainedUnmodified": true
+    },
+    "sourceManifest": {
+      "path": "docs/dataset/manifest.jsonl",
+      "lineNumber": 80,
+      "lineSha256": "04760e82d96864aeecceba5a7ee143ed9c8eaf0926473dbdecbaf3ea556ad41b",
+      "lineByteSize": 11828,
+      "hashIncludesLineTerminator": true,
+      "entryType": "rawV2",
+      "retainedUnmodified": true
+    }
+  },
+  "independentReview": {
+    "agent": "dataset-curator",
+    "promptVersion": "bdd-java-dataset-curator-v2",
+    "readOnly": true,
+    "separateTrajectory": true,
+    "projectFilesModified": false,
+    "traceId": "a797f30c-8ca3-49a5-914f-740118899729",
+    "curatorStatus": "SECURITY_REJECTED",
+    "decisionScope": "EXACT_SFT_CANDIDATE_ONLY",
+    "decisionBinding": "trace:a797f30c-8ca3-49a5-914f-740118899729|candidate:ed0f96ba707d9502278f4157a98618768b0e2be6a422c91ae01ee7d90b350746|raw:ba6cfa92aed91d9d7914d0bcb07a3316ef1fb4843875d77664e33a8546d95617|seal:9dd067c7897e81b01d7b5951ddbb82273b1680471e3dcb04e12eb36ec4c59bd7|status:SECURITY_REJECTED",
+    "reviewedArtifactIds": [
+      "sft-candidate",
+      "raw-episode",
+      "bounded-behavior-patch",
+      "sealed-worktree-patch",
+      "sft-view-validation"
+    ],
+    "reviewedCandidateSha256": "ed0f96ba707d9502278f4157a98618768b0e2be6a422c91ae01ee7d90b350746",
+    "reviewedRawEpisodeSha256": "ba6cfa92aed91d9d7914d0bcb07a3316ef1fb4843875d77664e33a8546d95617",
+    "reviewedBoundedPatchSha256": "7702f26d8a3c0024881d79f398b9ad5a2cdfa3cc7eec1f04feedb5ea36b7e818",
+    "reviewedSealedWorktreePatchSha256": "bd42f2d20a6be3886c632ea18ec1f993345616fa0e779824502854c85f9d3398",
+    "reviewedSftValidationSha256": "1272fe13c302b06fbf475be46ca287f35e8ca8de71075f487aefe8342605b241",
+    "reviewedEventsSha256": "57e9f53e5ec0a9f599b600d75eb0871ecb76d4a5849f18f7855fd84c14f02e66",
+    "reviewedSealSha256": "9dd067c7897e81b01d7b5951ddbb82273b1680471e3dcb04e12eb36ec4c59bd7",
+    "partitionFamilyKey": "magrathea-git:repository-commit-ancestry-family"
+  },
+  "curatorTrajectoryEvidence": {
+    "traceId": "a797f30c-8ca3-49a5-914f-740118899729",
+    "captureMode": "RAW_EVENT_STREAM",
+    "agent": "dataset-curator",
+    "promptVersion": "bdd-java-dataset-curator-v2",
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 224,
+    "finalEventHash": "aa7761ccad5fa858aa9ef516501dc24ff23f495302b41ad1cee7a1252101bcdf",
+    "eventsSha256": "bc3f5d39bc007b36b525ad9dc282bd686285793627bdfc34450ba7e3c8251231",
+    "eventsByteSize": 1544611,
+    "metadataSha256": "df4dce86b829bd18bf6809449c227df9ccccb5f13985d71f5884e5470859359d",
+    "metadataByteSize": 8481,
+    "sealManifestSha256": "ae01f65107f7633de76c6912e94d3b9bc81e2ab15b3cf534445c0392fd764a1d",
+    "sealManifestByteSize": 14983,
+    "worktreePatchSha256": "d9f86a3fbc218a5de09d2f3463744e3ef88860f302a33ea4cde8e852fd8a98b9",
+    "worktreePatchByteSize": 142859,
+    "changedFiles": [],
+    "readOnly": true,
+    "decisionEventSequence": 219,
+    "decisionEventHash": "da93d93909293370752211d587879ac2d1b4218b0a336156f906d5d75cecc024"
+  },
+  "curatorChecks": [
+    {
+      "name": "sourceHashChain",
+      "status": "PASS"
+    },
+    {
+      "name": "toolChronologyAndCandidateSourceFidelity",
+      "status": "PASS"
+    },
+    {
+      "name": "rawSchemaAndAgentContracts",
+      "status": "PASS"
+    },
+    {
+      "name": "continuationRedGreenSingleBehaviorAndNoDnsFidelity",
+      "status": "PASS"
+    },
+    {
+      "name": "patchPostimagesPartialCoverageAndPartitionGrouping",
+      "status": "PASS"
+    },
+    {
+      "name": "installedMessagePrivacyValidator",
+      "status": "PASS_WITH_SCOPE_GAP",
+      "evidence": "The installed validator scans only $.messages."
+    },
+    {
+      "name": "wholeCandidatePrivacy",
+      "status": "FAIL",
+      "evidence": "SFT-PRIVATE-PATH-001 at $.derivationPolicy.sanitization[0] and [1]."
+    }
+  ],
+  "correctionRequest": {
+    "owner": "dataset-writer",
+    "scope": "DERIVED_SFT_CANDIDATE_AND_VALIDATION_ONLY",
+    "requiredAction": "Preserve the exact rejected candidate and create a separately named corrected candidate that removes the two literal source paths from derivationPolicy.sanitization, recursively privacy-scan the whole candidate, rerun validation, publish fresh hashes, and request a fresh independent curator trajectory.",
+    "selectedCorrectionMode": "REPLACE_PRIVATE_SANITIZATION_SOURCE_PATHS_WITH_GENERIC_DESCRIPTIONS",
+    "correctedCandidatePath": "docs/dataset/curated/sft-candidates/0032-direct-remote-ip-address-direct-ipv4-literal.corrected-a797f30c.messages.json",
+    "rejectedCandidateMustRemainImmutable": true,
+    "rejectedValidationMustRemainImmutable": true,
+    "rawEpisodeMustRemainImmutable": true,
+    "traceSealAndPatchesMustRemainImmutable": true,
+    "productSpecificationAndStoryMustRemainImmutable": true,
+    "correctionDerivedSeparately": true,
+    "freshIndependentReviewRequired": true
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 32,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY"
+  },
+  "effectiveEligibility": {
+    "rawJavaspecEvidence": "ACCEPTED_RAW",
+    "javaspecBehaviorVerification": "BEHAVIOR_VERIFIED",
+    "javaspecEligibility": "ELIGIBLE",
+    "sftEligibility": "NOT_CURATED",
+    "trainingEligibility": "NOT_ELIGIBLE",
+    "rlEligibility": "NOT_ELIGIBLE",
+    "preferenceEligibility": "NOT_ELIGIBLE",
+    "evaluationEligibility": "NOT_ELIGIBLE",
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false
+  },
+  "statusOnlyPersistence": {
+    "rawEpisodeModified": false,
+    "rejectedCandidateModified": false,
+    "rejectedValidationModified": false,
+    "traceValidationModified": false,
+    "sealedArtifactsModified": false,
+    "patchesModified": false,
+    "productFilesModified": false,
+    "specificationFilesModified": false,
+    "storyFilesModified": false,
+    "promotionEmitted": false,
+    "manifestAction": "APPEND_ONLY"
+  },
+  "validation": {
+    "curatorDecisionBinding": "PASS",
+    "reviewedHashBindings": "PASS",
+    "rawEvidenceUnmodified": "PASS",
+    "rejectedCandidatePreserved": "PASS",
+    "rejectedValidationPreserved": "PASS",
+    "traceSealAndPatchesPreserved": "PASS",
+    "sourceManifestLinePreserved": "PASS",
+    "partitionFamily": "PASS",
+    "promotionAbsent": "PASS"
+  },
+  "reason": "Independent read-only curator trace a797f30c-8ca3-49a5-914f-740118899729 rejects only exact SFT candidate SHA-256 ed0f96ba707d9502278f4157a98618768b0e2be6a422c91ae01ee7d90b350746 as SECURITY_REJECTED for SFT-PRIVATE-PATH-001 at top-level derivationPolicy.sanitization[0] and [1]. Accepted raw JavaSpec evidence and behavior verification remain valid. The rejected candidate, raw episode, sealed trace, patches, product, specification, Story artifacts, and 32-member partition remain immutable; no promotion is emitted."
+}
