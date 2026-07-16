@@ -9,11 +9,13 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
+import works.magrathea.git.namespace.catalog.application.NamespaceCatalogOperationalException;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
@@ -25,13 +27,35 @@ import works.magrathea.git.namespace.catalog.repository.application.RepositoryRo
 public final class SqliteNamespaceCatalogAdapter
         implements NamespaceCatalogCommandRepository, NamespaceCatalogQueryRepository, AutoCloseable {
 
+    public static final int DEFAULT_BUSY_TIMEOUT_MILLISECONDS = 5_000;
+
+    private static final int SQLITE_BUSY = 5;
+    private static final int SQLITE_LOCKED = 6;
+
     private final String jdbcUrl;
+    private final int busyTimeoutMilliseconds;
     private final Scheduler blockingScheduler;
 
     public SqliteNamespaceCatalogAdapter(String jdbcUrl, int threadCap, int queueCap) {
-        this.jdbcUrl = jdbcUrl;
+        this(jdbcUrl, threadCap, queueCap, DEFAULT_BUSY_TIMEOUT_MILLISECONDS);
+    }
+
+    public SqliteNamespaceCatalogAdapter(
+            String jdbcUrl,
+            int threadCap,
+            int queueCap,
+            int busyTimeoutMilliseconds) {
+        this.jdbcUrl = Objects.requireNonNull(jdbcUrl, "jdbcUrl");
+        if (busyTimeoutMilliseconds <= 0) {
+            throw new IllegalArgumentException("busyTimeoutMilliseconds must be positive");
+        }
+        this.busyTimeoutMilliseconds = busyTimeoutMilliseconds;
         this.blockingScheduler = Schedulers.newBoundedElastic(
                 threadCap, queueCap, "namespace-catalog-sqlite");
+    }
+
+    public int busyTimeoutMilliseconds() {
+        return busyTimeoutMilliseconds;
     }
 
     public Mono<Void> initialize() {
@@ -110,7 +134,12 @@ public final class SqliteNamespaceCatalogAdapter
                     connection.commit();
                     return repository;
                 } catch (SQLException failure) {
-                    connection.rollback();
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    if (isSqliteBusyOrLocked(failure)) {
+                        throw NamespaceCatalogOperationalException
+                                .sqliteBusyOrLockedDuringCreateRepository(
+                                        busyTimeoutMilliseconds, failure);
+                    }
                     throw failure;
                 }
             }
@@ -211,10 +240,43 @@ public final class SqliteNamespaceCatalogAdapter
 
     private Connection open() throws SQLException {
         Connection connection = DriverManager.getConnection(jdbcUrl);
-        try (Statement statement = connection.createStatement()) {
-            statement.execute("PRAGMA foreign_keys = ON");
+        try {
+            try (Statement statement = connection.createStatement()) {
+                statement.execute("PRAGMA busy_timeout = " + busyTimeoutMilliseconds);
+                statement.execute("PRAGMA foreign_keys = ON");
+            }
+            return connection;
+        } catch (SQLException failure) {
+            try {
+                connection.close();
+            } catch (SQLException closeFailure) {
+                failure.addSuppressed(closeFailure);
+            }
+            throw failure;
         }
-        return connection;
+    }
+
+    private static void rollbackPreservingOriginalFailure(
+            Connection connection, SQLException originalFailure) {
+        try {
+            connection.rollback();
+        } catch (SQLException rollbackFailure) {
+            originalFailure.addSuppressed(rollbackFailure);
+        }
+    }
+
+    private static boolean isSqliteBusyOrLocked(SQLException failure) {
+        for (SQLException current = failure; current != null; current = current.getNextException()) {
+            int primaryResultCode = current.getErrorCode() & 0xff;
+            if (primaryResultCode == SQLITE_BUSY || primaryResultCode == SQLITE_LOCKED) {
+                return true;
+            }
+            String sqlState = current.getSQLState();
+            if ("SQLITE_BUSY".equals(sqlState) || "SQLITE_LOCKED".equals(sqlState)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private <T> Mono<T> blocking(SqlCallable<T> work) {

@@ -31,10 +31,16 @@ Feature: Operate SQLite safely behind reactive application boundaries
     Then the query includes exactly one repository with the same UUID and canonical path "engineering/platform/road-runner" recorded before the restart
     And no first-node object crosses the restart boundary; only installation-configuration values, the database-file path, and the expected repository UUID and canonical path are retained by the test oracle
 
-  @REQ-SQLITE-003 @non-functional-requirement @not-implemented
-  Scenario: Exhausted write-contention handling does not report a false success
-    Given SQLite cannot grant the writer lock within the configured contention policy
-    When a metadata command attempts to commit
-    Then the command does not report success
-    And no partial metadata change from that command is visible
-    And the contention outcome is available to operational diagnostics
+  @REQ-SQLITE-003 @non-functional-requirement @implemented-and-validated
+  Scenario: Exhausted SQLite writer contention returns a bounded diagnostic without metadata changes
+    Given the production namespace catalog adapter and command use case use a real file-backed SQLite database containing group "engineering/platform" and baseline repository "engineering/platform/coyote"
+    And the adapter has an explicit SQLite busy timeout of 50 milliseconds with no adapter or application retry after that policy is exhausted
+    And principal "alice" is authorized only for the task-named "Create Repository" command in "engineering/platform"
+    And an independent database connection has acquired and holds the SQLite writer lock until explicitly released
+    When "alice" submits the production authorized command to create repository "engineering/platform/road-runner" while the writer lock remains held
+    Then the command terminates after the configured contention policy is exhausted without returning a committed-success result
+    And its terminal signal carries a stable typed operational outcome with sanitized operation identifier "create-repository", contention category "SQLITE_BUSY_OR_LOCKED", and configured busy timeout 50 milliseconds
+    And the operational outcome contains neither SQL text nor the database file path
+    When the independent connection releases the writer lock and a fresh direct-authority metadata snapshot is read
+    Then repository "engineering/platform/road-runner" is absent and the complete metadata snapshot is identical to the baseline
+    And the attempted transaction was rolled back without any partial repository or associated metadata row
