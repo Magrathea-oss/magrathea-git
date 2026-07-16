@@ -3,7 +3,7 @@ Business Need: Protect each installation with one explicit stateless authenticat
   A local installation has one offline-enrolled administrator, while an OIDC installation trusts one configured issuer.
   Both modes resolve immutable local principal identity and leave current authorization to the server.
 
-  @REQ-AUTH-001 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-AUTH-001 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Initialize exactly one local administrator through the offline OS-local boundary
     Given a fresh installation is configured for "LOCAL" mode
     And the service is stopped and the owner-only installation data directory is exclusively locked

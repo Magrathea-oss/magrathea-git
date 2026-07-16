@@ -50,6 +50,8 @@ public final class LocalAdministratorInitializationSteps {
     private static final int INFRASTRUCTURE_UNAVAILABLE = 4;
 
     private final ProductionBootstrapHarness bootstrap = new ProductionBootstrapHarness();
+    private final ProductionWebSurfaceHarness productionWebSurface =
+            new ProductionWebSurfaceHarness();
     private Path dataDirectory;
     private char[] validSecret;
     private String[] commandArguments;
@@ -243,13 +245,29 @@ public final class LocalAdministratorInitializationSteps {
     }
 
     @Then("no HTTP bootstrap, self-registration, or online initialization endpoint exists")
-    public void initializationDoesNotEnterTheOnlineBoundary() {
+    public void initializationDoesNotEnterTheOnlineBoundary() throws SQLException {
         assertFalse(webStartupEntered.get(), "A local initialization invocation entered web startup");
         assertEquals(
                 "Local administrator initialized.\n",
                 firstOutput.toString(StandardCharsets.UTF_8).replace("\r\n", "\n"),
                 "The command response is not the stable sanitized outcome");
         assertEquals("", firstError.toString(StandardCharsets.UTF_8), "Initialization emitted an error detail");
+
+        StoredAdministratorBytes beforeProbes = readStoredAdministratorBytes();
+        productionWebSurface.assertNoOnlineAdministratorSurface(dataDirectory);
+        StoredAdministratorBytes afterProbes = readStoredAdministratorBytes();
+        assertArrayEquals(
+                beforeProbes.principalId(),
+                afterProbes.principalId(),
+                "Production HTTP probes changed the persisted principal ID bytes");
+        assertArrayEquals(
+                beforeProbes.username(),
+                afterProbes.username(),
+                "Production HTTP probes changed the persisted exact login bytes");
+        assertArrayEquals(
+                beforeProbes.credentialPhc(),
+                afterProbes.credentialPhc(),
+                "Production HTTP probes changed the persisted PHC credential bytes");
     }
 
     @When("the operator repeats initialization for the same installation")
@@ -412,6 +430,28 @@ public final class LocalAdministratorInitializationSteps {
         }
     }
 
+    private StoredAdministratorBytes readStoredAdministratorBytes() throws SQLException {
+        try (Connection connection = open();
+                Statement statement = connection.createStatement();
+                ResultSet result = statement.executeQuery("""
+                        SELECT p.principal_id, l.username, l.credential_phc
+                        FROM local_principal p
+                        JOIN local_login l ON l.principal_id = p.principal_id
+                        """)) {
+            if (!result.next()) {
+                throw new AssertionError("The local administrator bytes were not persisted");
+            }
+            StoredAdministratorBytes stored = new StoredAdministratorBytes(
+                    result.getBytes("principal_id"),
+                    result.getBytes("username"),
+                    result.getBytes("credential_phc"));
+            if (result.next()) {
+                throw new AssertionError("More than one local administrator was persisted");
+            }
+            return stored;
+        }
+    }
+
     private int count(String sql) throws SQLException {
         try (Connection connection = open();
                 Statement statement = connection.createStatement();
@@ -473,6 +513,15 @@ public final class LocalAdministratorInitializationSteps {
         }
     }
 
+    private static void assertArrayEquals(byte[] expected, byte[] actual, String message) {
+        if (!Arrays.equals(expected, actual)) {
+            throw new AssertionError(message);
+        }
+    }
+
     private record StoredAdministrator(String principalId, String username, String credentialPhc) {
+    }
+
+    private record StoredAdministratorBytes(byte[] principalId, byte[] username, byte[] credentialPhc) {
     }
 }
