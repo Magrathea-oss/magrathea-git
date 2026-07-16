@@ -3,6 +3,8 @@
 ## Status
 Accepted
 
+Architecture evidence state: Partial. [REQ-SQLITE-002](../../src/test/resources/features/sqlite-operational-boundaries.feature) is `implemented-and-validated` for stable Namespace Catalog repository identity across the validation-only fresh-process simulation described below. This bounded evidence does not complete the SQLite compatibility or operational spike.
+
 ## Context
 Application metadata and Git repository state have different consistency and access requirements. A database transaction cannot atomically commit SQLite changes together with JGit/filesystem object and ref changes. Treating either store as authoritative for all state would duplicate or distort the Git model.
 
@@ -44,6 +46,14 @@ Each datum has one declared authority, and failure recovery is designed rather t
 - `/home/paperboy/.llm-wiki/wiki/concepts/persistence-port-portability.md`
 - `/home/paperboy/.llm-wiki/wiki/concepts/git-repository-model.md`
 - `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-domain-research-and-mvp-model.md`
+
+Implementation evidence refreshed and checked on 2026-07-16:
+
+- [REQ-SQLITE-002](../../src/test/resources/features/sqlite-operational-boundaries.feature) is `implemented-and-validated` by validation-only evidence over a real newly created file-backed SQLite database. A first production [`SqliteNamespaceCatalogAdapter`](../../namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteNamespaceCatalogAdapter.java) and production application services create the `engineering/platform` hierarchy as setup and then create one authorized repository through the task-named [`CreateRepositoryForAuthorizedPrincipalUseCase`](../../namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/CreateRepositoryForAuthorizedPrincipalUseCase.java). The committed result retains the repository's exact UUID and canonical path.
+- The first adapter is publicly closed, its database schedulers are disposed, and its adapter, application, authorization, command, and result objects are discarded. A second independently assembled production adapter, [`QueryRepositoriesForAuthorizedPrincipalUseCase`](../../namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/QueryRepositoriesForAuthorizedPrincipalUseCase.java), and independently reconstructed read authorization use the same database file. Only because the query contract requires a preceding-commit observation to determine visibility status, the second node reconstructs that observation from the expected UUID and canonical path retained by the test oracle. The authorized query returns exactly one repository with the same UUID and path and reports `NO_PROJECTION_LAG`.
+- No first-node object crosses the simulated restart boundary; only installation-configuration values, the database-file path, and the expected UUID/path oracle values are retained. The validation uses public production contracts and no reflection or private implementation coupling.
+- Focused validation passes 1 scenario with 12 executions. SQLite/CQRS regressions and the full reactor pass; acceptance verification reports 1,848 tests with zero failures or errors. The current Gherkin inventory is 29/74 `implemented-and-validated` and 45/74 not implemented, with zero `needs-review`.
+- This is a fresh-process simulation, not evidence of an operating-system or JVM restart or full production bootstrap. It does not validate migrations, persistence of authorization or wider governance state, backup/restore, crash consistency, or [REQ-SQLITE-003](../../src/test/resources/features/sqlite-operational-boundaries.feature).
 
 ## Related ADRs
 - [ADR 0009](0009-persist-repository-governance-in-private-local-git.md)
