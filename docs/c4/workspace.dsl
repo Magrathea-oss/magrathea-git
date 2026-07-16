@@ -5,7 +5,10 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
   model {
     collaborator = person "Collaborator" "Develops software and collaborates through repositories, groups, and pull requests."
     administrator = person "Administrator" "Operates the server and administers identities, access, groups, and repositories."
+    installationOperator = person "Installation Operator" "Controls the local operating-system account and performs installation enrollment and recovery." "Planned"
     gitClient = softwareSystem "Git Client" "External developer tool that uses the Git smart protocol over SSH." "External"
+    apiClient = softwareSystem "API Client" "External command-line or integration client that discovers and follows the HTTP API." "External,Planned"
+    oidcIssuer = softwareSystem "OIDC Issuer" "External identity authority that issues RFC 9068 access tokens and publishes HTTPS metadata and JWKS." "External,Planned"
 
     magrathea = softwareSystem "Magrathea Git" "Self-hosted Git collaboration with governed repositories, SSH transport, code review, and browser workflows." {
       identityAccess = container "Identity and Access" "Owns principals, SSH keys, memberships, grants, roles, and current authorization decisions." "Java 21 bounded context; Spring Boot 4 integration" "Bounded Context"
@@ -95,9 +98,11 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         repositoryPolicyPorts = component "Repository Policy Browser Ports" "Defines injectable catalog, preview, command, and history boundaries for browser adapters." "TypeScript interfaces"
       }
 
-      webExperience = container "Web Experience BFF" "Orchestrates authenticated reactive APIs for repository, collaboration, and governance workflows." "Spring Boot 4 reactive web orchestration; Java 21" "Bounded Context"
+      webExperience = container "Web Experience API" "Exposes the stateless reactive HAL API for repository, collaboration, governance, and administration workflows." "Java 21; Spring Boot 4 WebFlux; OAuth 2 resource server" "Bounded Context,Planned"
 
       metadataStore = container "SQLite Metadata Database" "Stores catalog, access, collaboration, governance audit, lifecycle, journal, and recovery metadata." "SQLite via synchronous Xerial JDBC; WAL-backed durable volume" "Database"
+
+      installationKeyStore = container "Installation Signing-Key Store" "Stores owner-only local ES256 private keys and bounded predecessor public keys for one installation." "Owner-only local filesystem; PKCS#8 and public keys" "Database,Planned"
 
       governanceGitStore = container "Private Governance Git Store" "Authoritative private Git store for immutable profiles, semantic hashes, and binding revisions." "Private local bare Git repository; JGit 7.3.0.202506031305-r; filesystem" "Database"
 
@@ -108,15 +113,28 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     collaborator -> magrathea.webExperience "Submits browser requests through the backend presentation context" "HTTPS"
     collaborator -> gitClient "Runs clone, fetch, and push commands"
     gitClient -> magrathea.sshTransport "Clones, fetches, and pushes using the fixed SSH username 'git'" "Git smart protocol over SSH"
+    apiClient -> magrathea.webExperience "Discovers resources, follows authorized links, and submits bearer credentials" "HTTPS; HAL+JSON; OAuth 2 bearer token" {
+      tags "Planned"
+    }
     administrator -> magrathea.browserFrontend.frontendShell "Navigates the administration experience" "Browser interaction"
     administrator -> magrathea.webExperience "Administers identities, SSH keys, memberships, groups, and repositories" "HTTPS"
+    installationOperator -> magrathea.identityAccess "Performs offline one-shot enrollment and recovery while service is stopped" "OS-local operation; exclusive data lock" {
+      tags "Planned"
+    }
 
     magrathea.browserFrontend.frontendShell -> magrathea.browserFrontend.repositoryPolicyUi "Routes repository Policy navigation while retaining repository context"
     magrathea.browserFrontend.repositoryPolicyUi -> magrathea.browserFrontend.repositoryPolicyState "Uses immutable identity, selection, preview, and honest view-state contracts"
     magrathea.browserFrontend.frontendShell -> magrathea.browserFrontend.repositoryPolicyPorts "Injects the catalog boundary; absence remains explicit"
-    magrathea.browserFrontend.repositoryPolicyPorts -> magrathea.webExperience "Calls authenticated backend APIs through a browser adapter" "Browser adapter"
+    magrathea.browserFrontend.repositoryPolicyPorts -> magrathea.webExperience "Discovers and follows authorized API links through the browser adapter" "HTTPS; HAL+JSON; OAuth 2 bearer token" {
+      tags "Planned"
+    }
+    magrathea.browserFrontend -> oidcIssuer "Obtains API access tokens as an OAuth public client with PKCE" "HTTPS; OAuth 2 Authorization Code; PKCE S256" {
+      tags "Planned"
+    }
 
-    magrathea.webExperience -> magrathea.identityAccess "Authenticates web sessions and requests authorization decisions" "In-process application port"
+    magrathea.webExperience -> magrathea.identityAccess "Authenticates every bearer request and requests current authorization decisions" "In-process application port" {
+      tags "Planned"
+    }
     magrathea.webExperience -> magrathea.namespaceCatalog "Uses hierarchy, canonical repository routes, and catalog lifecycle use cases" "In-process application port"
     magrathea.webExperience -> magrathea.gitRepository "Queries refs, commits, trees, blobs, and diffs through bounded blocking adapters" "In-process application port"
     magrathea.webExperience -> magrathea.repositoryGovernance "Lists profiles, previews policy, submits commands, and inspects history" "In-process application port"
@@ -137,6 +155,12 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.repositoryGovernance -> magrathea.identityAccess "Requests identity, authorization, and platform capability decisions" "In-process application port"
 
     magrathea.identityAccess -> magrathea.metadataStore "Uses behavior-focused command and authorization query adapters" "SQLite/JDBC on bounded scheduler"
+    magrathea.identityAccess -> oidcIssuer "Validates issuer metadata and retrieves trusted signing keys" "HTTPS; OIDC discovery and JWKS" {
+      tags "Planned"
+    }
+    magrathea.identityAccess -> magrathea.installationKeyStore "Issues and validates local tokens and rotates installation signing keys" "Atomic filesystem I/O on bounded scheduler" {
+      tags "Planned"
+    }
     magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.identityAccess "Requests repository-creation authorization" "Reactive application port"
     magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.namespaceCatalog.governanceAuthorityPorts "Resolves the installed profile and creates binding revision one" "Reactor Mono"
     magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.namespaceCatalog.namespaceCatalogService "Creates stable identity, canonical path, lifetime family, and pending state" "Reactor Mono"
@@ -275,8 +299,14 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
           containerInstance magrathea.webExperience
         }
 
-        deploymentNode "Durable Metadata Volume" "Durable SQLite storage for catalog, access, collaboration, governance, and lifecycle state." "Local durable filesystem/volume; SQLite database, WAL, and SHM files" {
-          containerInstance magrathea.metadataStore
+        deploymentNode "Owner-Only Installation Data Directory" "Provides OS-local custody and exclusive offline locking for installation data and signing material." "Owner-only local filesystem directory or equivalent ACL" "Planned" {
+          deploymentNode "Durable Metadata Volume" "Durable SQLite storage for catalog, access, collaboration, governance, and lifecycle state." "Local durable filesystem/volume; SQLite database, WAL, and SHM files" {
+            containerInstance magrathea.metadataStore
+          }
+
+          deploymentNode "Installation Signing-Key Volume" "Owner-only local custody for active private keys and bounded predecessor public keys." "Local filesystem; atomic no-symlink key operations" "Planned" {
+            containerInstance magrathea.installationKeyStore
+          }
         }
 
         deploymentNode "Private Governance Volume" "Private volume for authoritative profile and binding history in Governance Git." "Private filesystem/volume; bare Git repository" "Accepted Direction" {
@@ -293,20 +323,26 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
   views {
     systemContext magrathea "SystemContext" {
       title "C1 System Context: Magrathea Git"
-      description "Shows collaborators, administrators, and external Git clients interacting with Magrathea Git as a black box."
+      description "Shows users, an installation operator, and external Git, API, and identity systems around Magrathea Git."
       include collaborator
       include administrator
+      include installationOperator
       include gitClient
+      include apiClient
+      include oidcIssuer
       include magrathea
       autoLayout lr
     }
 
     container magrathea "Containers" {
       title "C2 Containers: Magrathea Git"
-      description "Shows bounded contexts, browser presentation, metadata, governance authority, and hosted Git storage with separate ownership."
+      description "Shows bounded contexts, API and identity trust boundaries, browser presentation, and separately owned durable stores."
       include collaborator
       include administrator
+      include installationOperator
       include gitClient
+      include apiClient
+      include oidcIssuer
       include magrathea.identityAccess
       include magrathea.namespaceCatalog
       include magrathea.gitRepository
@@ -316,6 +352,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       include magrathea.browserFrontend
       include magrathea.webExperience
       include magrathea.metadataStore
+      include magrathea.installationKeyStore
       include magrathea.governanceGitStore
       include magrathea.bareRepositoryStore
       autoLayout lr
@@ -677,7 +714,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
 
     deployment magrathea "Production - Single Node" "SingleNodeDeployment" {
       title "Deployment: Single-Node MVP"
-      description "Co-deploys seven backend contexts while keeping SQLite metadata, Governance Git, and hosted repositories in distinct durable stores."
+      description "Co-deploys seven backend contexts while isolating metadata, installation keys, governance authority, and hosted repositories in durable stores."
       include *
       autoLayout lr
     }
@@ -713,6 +750,10 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         background #fff2cc
         color #5f4b00
         stroke #b38f00
+      }
+      relationship "Planned" {
+        color #b38f00
+        dashed true
       }
     }
 

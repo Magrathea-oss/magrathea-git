@@ -8,9 +8,11 @@ Each scenario has one stable `@REQ-*` identifier, a functional and/or non-functi
 
 As derived from the current feature tags:
 
-- **74 unique requirements**
+- **18 feature files**
+- **84 unique requirements**
 - **30 `@implemented-and-validated`**: `REQ-CQRS-001`, `REQ-CQRS-002`, `REQ-CQRS-003`, `REQ-GOV-001`, `REQ-GOV-002`, `REQ-GOV-003`, `REQ-GOV-004`, `REQ-GOV-005`, `REQ-GOV-006`, `REQ-GOV-007`, `REQ-GOV-008`, `REQ-GOV-009`, `REQ-GOV-010`, `REQ-GOV-011`, `REQ-GOV-012`, `REQ-GOV-013`, `REQ-GOV-014`, `REQ-GOV-015`, `REQ-GOV-016`, `REQ-GOV-017`, `REQ-GOV-018`, `REQ-GOV-025`, `REQ-GOV-026`, `REQ-GOV-027`, `REQ-GOV-028`, `REQ-GOV-029`, `REQ-NS-001`, `REQ-SQLITE-001`, `REQ-SQLITE-002`, `REQ-SQLITE-003`
-- **44 `@not-implemented`**: every other requirement listed below
+- **54 `@not-implemented`**: every other requirement listed below
+- **0 requirements with a `needs-review` status**
 
 | Feature file | `@implemented-and-validated` IDs | `@not-implemented` IDs |
 | --- | --- | --- |
@@ -27,6 +29,8 @@ As derived from the current feature tags:
 | `repository-governance-profile-lifecycle.feature` | `REQ-GOV-001`–`REQ-GOV-007` | — |
 | `repository-policy-bootstrap-and-protected-main.feature` | `REQ-GOV-008`–`REQ-GOV-013` | — |
 | `repository-policy-panel.feature` | — | `REQ-GOV-021`–`REQ-GOV-024` |
+| `rest-hal-api-and-safe-problems.feature` | — | `REQ-API-001`–`REQ-API-003` |
 | `restricted-ssh-git-services.feature` | — | `REQ-SSH-SVC-001`–`REQ-SSH-SVC-004` |
 | `sqlite-operational-boundaries.feature` | `REQ-SQLITE-001`–`REQ-SQLITE-003` | — |
 | `ssh-public-key-identity.feature` | — | `REQ-SSH-ID-001`–`REQ-SSH-ID-004` |
+| `stateless-local-and-oidc-security.feature` | — | `REQ-AUTH-001`–`REQ-AUTH-005`, `REQ-REACTIVE-001`, `REQ-SEC-001` |

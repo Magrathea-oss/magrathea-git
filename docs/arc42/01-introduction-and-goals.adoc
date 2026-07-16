@@ -65,7 +65,7 @@ Measurable targets remain unresolved. Draft scenarios appear in xref:10-quality-
 The architecture does not infer answers to:
 
 . The target users and operating environment (personal/team/enterprise, expected users, repositories, storage, concurrent Git sessions, and availability objectives).
-. The web login/bootstrap mechanism used to create principals and manage SSH keys.
+. The operator workflow for external identity bindings and SSH-key management. Local-administrator initialization and recovery are confirmed as one-shot OS-local stopped-service operations with no HTTP bootstrap endpoint; the accepted security architecture remains planned, not implemented.
 . Namespace visibility, inherited membership, local override, repository/group slug collision, move, and redirect semantics.
 . MVP pull-request policy: same-repository branches only, merge-commit-only, review requirements, and protected-default-branch behavior.
 . Deployment, backup/restore, retention, audit, privacy, compliance, accessibility, browser, and localization requirements.
