@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "993ae6b3-f856-47c6-bfd6-e104c72722e1",
+  "parentTraceId": null,
+  "startedAt": "2026-07-16T06:01:57.351Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Implement exactly one continuation behavior on existing pure-domain subject CanonicalExplanationHash for ambiguity-complete REQ-GOV-039: admit an externally supplied canonical SHA-256 scalar for context/hash fields. Strict one-example RED-GREEN; confirm raw capture and launcher fingerprint before edits; do not repeat describe/generation for existing subject. Modify only CanonicalExplanationHash.java and its existing JavaSpec. Do not change docs/Gherkin/application/infrastructure/dataset or commit.\n\nApproved behavior:\n- Add a named factory (choose the clearest domain API) accepting CanonicalExplanationText and representing it only when its exact preserved text is `sha256:` followed by exactly 64 lowercase ASCII hexadecimal digits.\n- Accept no trim/case conversion/normalization. Reject null, missing/wrong prefix, wrong length, uppercase hex, non-ASCII/non-hex, whitespace, or any other form through one stable public nested error distinct from InvalidCanonicalBytes.\n- Preserve the exact supplied canonical hash value and expose it via existing `value()`.\n- Expose the supplied hash as a CanonicalExplanationValue text scalar through existing canonical JSON behavior, without recomputing/double-hashing it.\n- Keep the existing byte-hashing constructor behavior unchanged.\n- This slice is generic SHA-256 scalar admission only. Do not assign semanticResultHash/viewHash/profile/fingerprint/snapshot roles, build aggregates, change equality, add parsing from raw String/JSON, bounds/replacement, sidecar, runtime, or Story behavior.\n\nTest classification: one new focused JavaSpec example in CanonicalExplanationHashSpec. Establish meaningful RED before production change, then focused example, subject, all Java 21 domain specs, and affected Maven module/reactor. Baseline clean commit a33b317. Return full sealed-dataset-ready handoff with commands/outcomes, pre/post hashes, launcher/workflow/tool provenance, reports, and exclusions.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-15T09:26:33.817Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "a33b317815f77c41898ba91045d684cf650c962f",
+    "tree": "4b3cd525f714af73c7195f1b16e798bfb1a943ca",
+    "statusPorcelainV2": ""
+  }
+}

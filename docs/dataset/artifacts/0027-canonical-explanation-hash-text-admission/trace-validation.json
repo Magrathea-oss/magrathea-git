@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "993ae6b3-f856-47c6-bfd6-e104c72722e1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 242,
+    "eventsSha256": "ea495abeeed9245ee254e692b4e92d17c6bd11ef9808a6477879607fa4615ef3",
+    "finalEventHash": "42d1a858978a640639e406dc69d5dce8c3a42ee5b410afe0bdddccbdce88dbe2",
+    "metadataSha256": "92879c9ff382a29ceaccc8699d332736e89663a75e2474aebf4df082be34b4ef",
+    "sealSha256": "78d6c5901b06fc2a7a071866fc3aaf41fa7b2abd435323555c2008e9b326658e",
+    "sealedWorktreePatchStatus": "PRESENT_EXACT_BOUNDED_BEHAVIOR_DELTA",
+    "sealedWorktreePatchSha256": "f74d22a10f96e14164a5b7fc4c3f3917d12aa7486a61aaa5dfc9696d251b67c8",
+    "boundedBehaviorPatchSha256": "f74d22a10f96e14164a5b7fc4c3f3917d12aa7486a61aaa5dfc9696d251b67c8"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT",
+    "manualProductionShellBeforeGeneration": false,
+    "reason": "Both existing subject paths were completely read and hash-bound before the first specification edit; describe/generation was not repeated."
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 242 zero-rooted canonical links, source file hashes, seal bindings, and final event hash independently recomputed."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "spec-driven, bdd-java-spec-driven-v9, bdd-java, RAW_EVENT_STREAM, and tool registry e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d agree."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Sequences 13-14 bind the exact selected JAR path, launcher 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b before baseline."
+    },
+    {
+      "name": "initialAndFinalBoundary",
+      "status": "PASS",
+      "evidence": "Initial worktree is clean at a33b3178/tree 4b3cd525; complete subject/specification reads and hashes precede editing; final temporary-index tree is 3c991a09 with unchanged HEAD."
+    },
+    {
+      "name": "prePostReconstruction",
+      "status": "PASS",
+      "evidence": "Complete sealed preimages plus exact specification and production edit arguments reconstruct production d636fed6... and JavaSpec dd46972c... byte-for-byte."
+    },
+    {
+      "name": "redGreenChronology",
+      "status": "PASS",
+      "evidence": "Corrected baseline 1/1; one specification edit; missing-member compilation RED; one production edit; preserve-policy no-write recovery; focused 1/1, subject 2/2, domain 27/27, module/reactor exit 0."
+    },
+    {
+      "name": "disclosedNoWriteNoise",
+      "status": "WARN",
+      "evidence": "Repository-root ../bin baseline exited 127; the first post-edit GREEN stopped at a constructor-policy prompt; a POM-addressing verification form was harness-blocked. None wrote source files, and corrected commands are chronologically retained."
+    },
+    {
+      "name": "oneBehaviorScope",
+      "status": "PASS",
+      "evidence": "Exactly one new public JavaSpec example covers exact lowercase ASCII SHA-256 text admission, preservation/projection, stable invalidity, and unchanged byte hashing; excluded roles and aggregate/runtime concerns are absent."
+    },
+    {
+      "name": "changedFilesAndPatch",
+      "status": "PASS",
+      "evidence": "Seal lists exactly the two authorized tracked paths; authentic 5,891-byte patch is byte-identical to current git diff and the bounded patch, with 64 insertions and no deletions."
+    },
+    {
+      "name": "duplicateAbsence",
+      "status": "PASS",
+      "evidence": "Trace ID, events hash, patch hash, postimage pair, slice ID, and episode ID were absent from prior docs/dataset bytes."
+    },
+    {
+      "name": "rawToolPairing",
+      "status": "PASS",
+      "evidence": "All 43 raw tool calls have exact assistant/start/end/message-result pairing."
+    },
+    {
+      "name": "candidateChronologyAndPairing",
+      "status": "PASS",
+      "evidence": "22 unique exact structured call/result pairs retain ascending starts [13, 19, 31, 32, 88, 94, 100, 106, 124, 130, 148, 154, 160, 166, 172, 178, 184, 190, 196, 202, 208, 220]; source parallel group [31, 32] precedes sealed-order results; is_error is preserved."
+    },
+    {
+      "name": "candidatePrivacy",
+      "status": "PASS",
+      "evidence": "Private Maven root is neutralized; trace/wiki/private-path content and harness trailers are excluded."
+    },
+    {
+      "name": "workflowOwnedSchema",
+      "status": "PASS",
+      "evidence": "Raw episode is prepared for direct validation against the installed workflow-owned V2 schema."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed pack validate-agent-contracts.py returned PASS."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward or RL state artifact is emitted."
+    }
+  ]
+}
