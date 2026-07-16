@@ -27,6 +27,7 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.namespace.catalog.application.AuthorizedCreateRepositoryCommand;
 import works.magrathea.git.namespace.catalog.application.AuthorizedRepositoryQuery;
+import works.magrathea.git.namespace.catalog.application.AuthorizeRepositoryQueryPort;
 import works.magrathea.git.namespace.catalog.application.CommittedRepositoryCreation;
 import works.magrathea.git.namespace.catalog.application.CreateRepositoryForAuthorizedPrincipalUseCase;
 import works.magrathea.git.namespace.catalog.application.NamespaceCatalogService;
@@ -48,7 +49,9 @@ public final class PragmaticCqrsMetadataSteps {
     private final List<String> observations = new ArrayList<>();
     private Path database;
     private SqliteNamespaceCatalogAdapter authority;
+    private SqliteNamespaceCatalogAdapter queryAuthority;
     private RecordingNamespaceCatalogPort observedAuthority;
+    private RecordingNamespaceCatalogQueryPort observedQueryAuthority;
     private NamespaceCatalogService catalog;
     private CreateRepositoryForAuthorizedPrincipalUseCase createRepository;
     private QueryRepositoriesForAuthorizedPrincipalUseCase queryRepositories;
@@ -58,10 +61,17 @@ public final class PragmaticCqrsMetadataSteps {
     private MetadataSnapshot afterQuery;
     private int createAuthorizationChecks;
     private int queryAuthorizationChecks;
+    private int queryInvocationsBeforeAuthorizedQuery;
+    private int commandInvocationsBeforeAuthorizedQuery;
+    private int createAuthorizationChecksBeforeAuthorizedQuery;
+    private int queryAuthorizationChecksBeforeAuthorizedQuery;
+    private boolean authorizedQueryCompleted;
+    private String authorizedQueryPrincipal;
+    private String authorizedQueryGroupPath;
     private String requestingPrincipal;
     private String requestedRepository;
 
-    @Before("@REQ-CQRS-001 or @REQ-CQRS-002")
+    @Before("@REQ-CQRS-001 or @REQ-CQRS-002 or @REQ-CQRS-003")
     public void startDurableAuthority() throws IOException {
         database = Files.createTempFile("req-cqrs-", ".sqlite");
         authority = new SqliteNamespaceCatalogAdapter("jdbc:sqlite:" + database, 1, 16);
@@ -85,8 +95,11 @@ public final class PragmaticCqrsMetadataSteps {
                 observedAuthority);
     }
 
-    @After("@REQ-CQRS-001 or @REQ-CQRS-002")
+    @After("@REQ-CQRS-001 or @REQ-CQRS-002 or @REQ-CQRS-003")
     public void stopDurableAuthority() throws IOException {
+        if (queryAuthority != null) {
+            queryAuthority.close();
+        }
         if (authority != null) {
             authority.close();
         }
@@ -126,6 +139,109 @@ public final class PragmaticCqrsMetadataSteps {
                 || queryRepositories == null) {
             throw new AssertionError("Distinct responsibilities do not share a real file-backed SQLite authority");
         }
+    }
+
+    @Given("the authorized Phase {int} command responsibility has committed repository {string} to one file-backed SQLite metadata database")
+    public void authorizedPhaseCommandCommittedRepository(int phase, String canonicalPath) {
+        assertPhaseOne(phase);
+        requestingPrincipal = "alice";
+        requestedRepository = canonicalPath;
+        int separator = canonicalPath.lastIndexOf('/');
+        committedCreation = createRepository.execute(new AuthorizedCreateRepositoryCommand(
+                        requestingPrincipal,
+                        path(canonicalPath.substring(0, separator)),
+                        canonicalPath.substring(separator + 1)))
+                .block();
+
+        assertEquals(1, createAuthorizationChecks, "Create Repository authorization checks");
+        assertEquals(1, observedAuthority.createRepositoryInvocations, "Create Repository command invocations");
+        assertEquals(1, observedAuthority.committedCreateTransactions, "committed Create Repository transactions");
+        assertOrdered(
+                "authorize-create:" + requestingPrincipal + ":Create Repository:" + canonicalPath,
+                "command-create:" + canonicalPath,
+                "command-commit:" + canonicalPath);
+        if (committedCreation == null || !canonicalPath.equals(committedCreation.canonicalPath())) {
+            throw new AssertionError("The authorized Create Repository command did not commit the requested repository");
+        }
+    }
+
+    @Given("the Phase {int} query responsibility uses that same database file as its authority")
+    public void phaseQueryUsesSameDatabaseFile(int phase) {
+        assertPhaseOne(phase);
+        queryAuthority = new SqliteNamespaceCatalogAdapter("jdbc:sqlite:" + database, 1, 16);
+        observedQueryAuthority = new RecordingNamespaceCatalogQueryPort(queryAuthority, observations);
+        AuthorizeRepositoryQueryPort authorization = (principalId, groupPath) -> {
+            queryAuthorizationChecks++;
+            observations.add("authorize-query:" + principalId + ":" + groupPath.canonicalPath());
+            return queryPermissions.contains(permission(principalId, groupPath.canonicalPath()));
+        };
+        queryRepositories = new QueryRepositoriesForAuthorizedPrincipalUseCase(
+                authorization,
+                observedQueryAuthority);
+    }
+
+    @Given("no messaging service, projection checkpoint store, or projection worker is available")
+    public void projectionInfrastructureIsUnavailable() {
+        if (queryAuthority == null
+                || queryAuthority == authority
+                || observedQueryAuthority == null
+                || queryRepositories == null) {
+            throw new AssertionError(
+                    "Phase 1 query must be wired only to authorization and a separately opened same-file SQLite query repository");
+        }
+    }
+
+    @When("{string} performs the authorized repository query for {string}")
+    public void principalPerformsAuthorizedRepositoryQuery(String principalId, String groupPath) {
+        createAuthorizationChecksBeforeAuthorizedQuery = createAuthorizationChecks;
+        commandInvocationsBeforeAuthorizedQuery = observedAuthority.commandInvocations;
+        queryAuthorizationChecksBeforeAuthorizedQuery = queryAuthorizationChecks;
+        queryInvocationsBeforeAuthorizedQuery = observedQueryAuthority.repositoryQueryInvocations;
+        authorizedQueryPrincipal = principalId;
+        authorizedQueryGroupPath = groupPath;
+        if (!queryPermissions.contains(permission(principalId, groupPath))
+                || createPermissions.contains(permission(principalId, groupPath))) {
+            throw new AssertionError("Query authorization must be independent from command authorization");
+        }
+
+        queryResult = queryRepositories.execute(
+                        new AuthorizedRepositoryQuery(principalId, path(groupPath), committedCreation))
+                .block();
+        authorizedQueryCompleted = queryResult != null;
+    }
+
+    @Then("the query succeeds and includes repository {string}")
+    public void successfulQueryIncludesRepository(String canonicalPath) {
+        if (queryResult == null || queryResult.repositories().stream()
+                .noneMatch(repository -> canonicalPath.equals(repository.canonicalPath()))) {
+            throw new AssertionError("Authorized query did not retrieve the committed repository: " + queryResult);
+        }
+    }
+
+    @Then("it completes without publishing a message, opening a message subscription, reading or writing a projection checkpoint, starting a projection worker, polling for projection progress, or waiting for projection lag")
+    public void queryCompletesWithoutProjectionInfrastructure() {
+        if (!authorizedQueryCompleted) {
+            throw new AssertionError("The directly wired Phase 1 query did not complete successfully");
+        }
+        assertEquals(
+                queryAuthorizationChecksBeforeAuthorizedQuery + 1,
+                queryAuthorizationChecks,
+                "query authorization checks");
+        assertEquals(
+                queryInvocationsBeforeAuthorizedQuery + 1,
+                observedQueryAuthority.repositoryQueryInvocations,
+                "one-shot separate query-side SQLite repository invocations");
+        assertEquals(
+                createAuthorizationChecksBeforeAuthorizedQuery,
+                createAuthorizationChecks,
+                "create authorization checks during query");
+        assertEquals(
+                commandInvocationsBeforeAuthorizedQuery,
+                observedAuthority.commandInvocations,
+                "command invocations during query");
+        assertOrdered(
+                "authorize-query:" + authorizedQueryPrincipal + ":" + authorizedQueryGroupPath,
+                "query-repositories:" + authorizedQueryGroupPath);
     }
 
     @When("{string} submits the Create Repository command for {string}")
@@ -360,6 +476,12 @@ public final class PragmaticCqrsMetadataSteps {
         return '"' + identifier.replace("\"", "\"\"") + '"';
     }
 
+    private static void assertPhaseOne(int phase) {
+        if (phase != 1) {
+            throw new AssertionError("Unexpected CQRS phase: " + phase);
+        }
+    }
+
     private static NamespacePath path(String canonicalPath) {
         return new NamespacePath(List.copyOf(Arrays.asList(canonicalPath.split("/"))));
     }
@@ -369,6 +491,34 @@ public final class PragmaticCqrsMetadataSteps {
     }
 
     private record MetadataSnapshot(byte[] canonicalBytes, List<String> values) {
+    }
+
+    private static final class RecordingNamespaceCatalogQueryPort implements NamespaceCatalogQueryRepository {
+
+        private final NamespaceCatalogQueryRepository queries;
+        private final List<String> observations;
+        private int repositoryQueryInvocations;
+
+        private RecordingNamespaceCatalogQueryPort(
+                NamespaceCatalogQueryRepository queries,
+                List<String> observations) {
+            this.queries = queries;
+            this.observations = observations;
+        }
+
+        @Override
+        public Flux<RepositoryRow> findRepositoriesIn(NamespacePath groupPath) {
+            return Flux.defer(() -> {
+                repositoryQueryInvocations++;
+                observations.add("query-repositories:" + groupPath.canonicalPath());
+                return queries.findRepositoriesIn(groupPath);
+            });
+        }
+
+        @Override
+        public Mono<GovernedRepositoryMetadataRow> findGovernanceByCanonicalPath(String canonicalPath) {
+            return Mono.defer(() -> queries.findGovernanceByCanonicalPath(canonicalPath));
+        }
     }
 
     private static final class RecordingNamespaceCatalogPort

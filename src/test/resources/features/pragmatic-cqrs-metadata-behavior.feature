@@ -27,9 +27,14 @@ Feature: Separate metadata commands from queries without distributed CQRS
     Then the query result includes repository "engineering/platform/road-runner"
     And the complete repository metadata state is identical before and after the query, with nothing created, changed, or deleted
 
-  @REQ-CQRS-003 @non-functional-requirement @not-implemented
-  Scenario: Phase 1 CQRS does not require distributed projection infrastructure
-    Given command and query responsibilities are configured for Phase 1
-    When committed repository metadata is queried
-    Then command and query responsibilities read their state from one SQLite database
-    And the result does not depend on messaging or an asynchronously updated projection
+  @REQ-CQRS-003 @non-functional-requirement @implemented-and-validated
+  Scenario: An authorized Phase 1 query succeeds without distributed projection infrastructure
+    Given the group "engineering/platform" exists
+    And principal "alice" may create repositories in "engineering/platform"
+    And principal "bob" may query repositories in "engineering/platform"
+    And the authorized Phase 1 command responsibility has committed repository "engineering/platform/road-runner" to one file-backed SQLite metadata database
+    And the Phase 1 query responsibility uses that same database file as its authority
+    And no messaging service, projection checkpoint store, or projection worker is available
+    When "bob" performs the authorized repository query for "engineering/platform"
+    Then the query succeeds and includes repository "engineering/platform/road-runner"
+    And it completes without publishing a message, opening a message subscription, reading or writing a projection checkpoint, starting a projection worker, polling for projection progress, or waiting for projection lag
