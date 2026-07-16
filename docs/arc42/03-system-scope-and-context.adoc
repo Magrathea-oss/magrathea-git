@@ -46,6 +46,6 @@ Outside the boundary or deferred:
 
 == Open Interfaces
 
-The HTTPS API/authentication shape is accepted in ADR-0011 through ADR-0013 and remains planned. Deployment-specific OIDC issuer/audience/binding values, direct-TLS certificate/private key and public origin, browser OAuth-client integration, and concrete offline operator commands remain actionable before their slices. SSH library and port, host-key custody, Git protocol capability/version policy, and public clone URL shape remain *needs-review*. See xref:../adr/0006-embed-java-ssh-endpoint.md[ADR-0006].
+The HTTPS API/authentication shape is accepted in ADR-0011 through ADR-0013 and remains incomplete. The packaged `local-admin init` command provides a partial offline `REQ-AUTH-001` foundation without adding a network actor or interface; the complete production HTTP route registry/server and its absence-of-bootstrap-route evidence remain missing. Deployment-specific OIDC issuer/audience/binding values, direct-TLS certificate/private key and public origin, browser OAuth-client integration, and the remaining offline recovery operations remain actionable before their slices. SSH library and port, host-key custody, Git protocol capability/version policy, and public clone URL shape remain *needs-review*. See xref:../adr/0006-embed-java-ssh-endpoint.md[ADR-0006].
 
 The authoritative model source is xref:../c4/workspace.dsl[docs/c4/workspace.dsl].

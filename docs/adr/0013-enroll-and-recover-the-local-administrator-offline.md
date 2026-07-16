@@ -3,7 +3,7 @@
 ## Status
 Accepted
 
-Architecture state: Planned. This decision records the approved EARLY pre-code local-administrator, credential, and installation-signing-key baseline. It is not implemented, and no production-behavior or semantic-validation evidence is claimed.
+Architecture evidence state: Partial and implementation-informed. This LATE evidence refresh leaves the Accepted decision unchanged. The packaged offline initialization slice of [REQ-AUTH-001](../../src/test/resources/features/stateless-local-and-oidc-security.feature) has production-behavior and focused semantic-validation evidence, but its authoritative Gherkin deliberately retains `@not-implemented` and the observed architecture state remains `partial`. The complete production HTTP route registry/server does not exist, so the available web-startup-callback bypass evidence cannot prove the absence of bootstrap, self-registration, or online-initialization routes under the completion policy. Login, token issuance and validation, signing-key lifecycle, rotation, recovery, and the remaining decision scope are still planned.
 
 ## Context
 `LOCAL` mode needs an initial administrator without a default password, network bootstrap race, hidden emergency account, or dependency on an external identity provider. The same installation must issue short-lived stateless API credentials and provide an operator recovery path that can invalidate credentials after password or signing-key compromise.
@@ -64,9 +64,9 @@ A fresh installation has no remotely exploitable bootstrap window and no known d
 
 The OS account and owner-only data directory become explicit high-value trust boundaries. Operators must protect backups, permissions, exclusive offline access, and recovery procedures. Rotation briefly requires old public verification material; emergency recovery deliberately trades continuity for immediate invalidation of all local tokens.
 
-Argon2id, filesystem, and key work require bounded worker capacity and overload behavior. Enrollment, login, issuance, rotation, restart, and recovery need Story-BDD and operational validation before implementation can be described as complete.
+Argon2id, filesystem, and key work require bounded worker capacity and overload behavior. The offline initialization slice supplies partial Story-BDD evidence; login, issuance, rotation, restart, recovery, and the broader operational boundary still require validation before the decision can be described as complete.
 
-This decision does not implement a CLI, password verifier, token endpoint, signer, rotation job, recovery tool, permission check, durable limiter, or audit record.
+The validated slice implements the packaged initialization command, credential hashing, filesystem protections, and one-shot SQLite persistence described in the Evidence section. It does not establish a login password verifier, token endpoint, signer or signing-key custody, rotation job, recovery tool, durable login limiter, or recovery audit record.
 
 ## Alternatives Considered
 - A bootstrap HTTP endpoint or first-request administrator creation: rejected because it creates a network race and remote bootstrap attack surface.
@@ -93,7 +93,15 @@ Decision basis checked on 2026-07-16:
 - `/home/paperboy/.llm-wiki/wiki/sources/SRC-2026-07-16-024.md` — OWASP secrets lifecycle guidance
 - `/home/paperboy/.llm-wiki/wiki/sources/SRC-2026-07-16-033.md` — deterministic ECDSA guidance
 
-No implementation or executable validation evidence exists for this planned baseline.
+Implementation evidence refreshed and checked on 2026-07-16:
+
+- The packaged bootstrap dispatches `local-admin init --data-dir ... --username ... [--secret-stdin]` before and instead of Spring web startup. The production [command adapter](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAdminCommand.java) accepts only the bounded explicit invocation, obtains the secret from an interactive console or stdin, delegates to the initialization use case, and emits only sanitized outcomes.
+- The production [offline session](../../identity-access-reactive-infrastructure/src/main/java/works/magrathea/git/identity/access/infrastructure/OfflineLocalAdministratorInitializationSession.java) requires an owner-only, no-symlink POSIX installation directory and an exclusive installation lock. It atomically creates the SQLite database with mode `0600` before JDBC access and refuses an existing database that is symlinked or has broader permissions.
+- Initialization hashes the supplied secret as an exact Argon2id v19 PHC string with `m=65536`, `t=3`, `p=1`, a cryptographically random 16-byte salt, and a 32-byte output. Argon2 and SQLite execute on separate bounded schedulers rather than an event loop.
+- One SQLite transaction guarded by singleton state creates exactly one immutable UUIDv4 administrator principal and one case-sensitive login binding. A repeat invocation refuses initialization and preserves the exact existing UUID, username, and PHC string.
+- The acceptance boundary observes that the secret is absent from arguments, environment variables, command output, and raw persisted values. No default, emergency, or second account is created.
+- `./mvnw -pl acceptance-tests -am -Dtest=ReqAuth001AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test -Dstyle.color=never` passes the focused [ReqAuth001AcceptanceTest](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth001AcceptanceTest.java): 1 scenario and 11 steps. `./mvnw verify` passes the full reactor with 2,250 acceptance reports, zero failures, and zero errors.
+- This is `partial`, not completion evidence. The step asserting that no HTTP bootstrap, self-registration, or online-initialization endpoint exists observes only that local-admin command dispatch bypasses an injected web-startup callback. Because no complete production HTTP route registry/server exists, that observation cannot prove the required absence across the production API surface or prove that no HTTP handler can reach initialization. [REQ-AUTH-001](../../src/test/resources/features/stateless-local-and-oidc-security.feature) therefore retains `@not-implemented`. Login, token issuance/validation, signing and key custody, rotation, recovery, limiting, and audit remain planned.
 
 ## Related ADRs
 - [ADR 0001](0001-platform-and-product-architecture-constraints.md)

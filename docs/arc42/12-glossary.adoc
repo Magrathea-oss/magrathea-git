@@ -90,7 +90,7 @@ Terms needing product clarification: `internal` repository visibility, `owner`, 
 
 == Approved API and Authentication Language
 
-Status: *accepted planning / not implemented*, sourced from ADR-0011 through ADR-0013 and the approved decision package.
+Status: *accepted planning / partially implementation-informed*, sourced from ADR-0011 through ADR-0013, the approved decision package, and the partial `REQ-AUTH-001` offline-initialization evidence.
 
 [cols="2,4,2,2",options="header"]
 |===
@@ -103,7 +103,7 @@ Status: *accepted planning / not implemented*, sourced from ADR-0011 through ADR
 |Installation |One deployment with an immutable random installation UUID, owned data directory, local issuer/signing state, and application store. |Deployment / Identity and Access |Accepted planning; ADR-0013
 |Installation operator |OS principal authorized to control the owner-only installation directory and execute stopped-service one-shot enrollment or recovery. It is not an HTTP principal or hidden API account. |Operations |Confirmed boundary; ADR-0013
 |Installation signing key |P-256 private key dedicated to installation-local ES256 access tokens, stored owner-only as PKCS#8 and versioned by opaque `kid`. It is distinct from SSH host/user keys and optional repository-governance signing. |Identity and Access / deployment |Accepted planning; ADR-0013
-|Local administrator |The sole R1 password-authenticated installation principal, created once offline. The immutable principal UUID—not username—is the authorization and audit identity. |Identity and Access |Confirmed boundary / planned implementation; ADR-0013
+|Local administrator |The sole R1 password-authenticated installation principal, created once offline. The immutable principal UUID—not username—is the authorization and audit identity. |Identity and Access |Confirmed boundary / partial initialization implementation; packaged `local-admin init` creates one immutable UUIDv4 principal and case-sensitive login, while login/token/recovery and complete route-surface evidence remain absent; ADR-0013
 |Loopback listener |Listener bound only to an IP loopback address. A hostname, wildcard, private LAN address, or forwarded header does not make a listener loopback. |Deployment / transport security |Accepted planning; ADR-0012
 |`LOCAL` mode |Default stateless mode accepting only installation-specific local ES256 access tokens after completed offline administrator initialization. Cleartext is allowed only on loopback-only listeners. |Identity and Access / deployment |Accepted planning; ADR-0012/0013
 |`OIDC` mode |Stateless OAuth 2 resource-server mode accepting only one configured HTTPS issuer's RFC 9068 signed JWT access-token profile and exact operator-created external identity bindings. |Identity and Access |Accepted planning; ADR-0012
