@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "9b0f6891-8401-41a6-803b-66f5b24e7b50",
+  "parentTraceId": null,
+  "startedAt": "2026-07-15T23:22:21.818Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Implement exactly one new-subject pure-domain JavaSpec slice under ambiguity-complete REQ-GOV-039: the generic opaque canonical explanation identifier scalar. Follow the strict absent-subject path: confirm raw capture and exact launcher fingerprint; begin authoring with `javaspec describe`; production must remain absent until `javaspec run --generate` creates the matching skeleton and reports it; establish meaningful RED; smallest GREEN; stop after this behavior. Do not modify Gherkin/docs/application/infrastructure/dataset or commit.\n\nApproved subject: `CanonicalExplanationIdentifier` in the governance domain package.\nApproved one behavior:\n- Represent one generic opaque identifier by composition with a non-null `CanonicalExplanationText` (prefer a Java 21 record when natural).\n- Accept every nonempty exact well-formed text whose unescaped UTF-8 encoding is at most 16,384 bytes, including decomposed and supplementary Unicode; preserve the exact underlying text/code units with no trim, case fold, normalization, locale conversion, path handling, or other transformation.\n- Reject null, empty text, and any value over 16,384 unescaped UTF-8 bytes with one stable public nested `InvalidIdentifier` type/message. Malformed UTF-16 remains rejected by CanonicalExplanationText before identifier construction and need not be duplicated.\n- Expose a safe `CanonicalExplanationValue` text representation using the existing validated text/canonical JSON bytes, so future closed aggregates do not use generic toString/reflection.\n- This is only the generic opaque-identifier category. Owning domain types may impose stronger grammar later. Do not add enum catalogs, SHA values, refs, codecs, relevant-fact aggregate, sorting, duplicate rules, complete payload, hash roles, replacement, sidecar, application/runtime, persistence, or Story behavior.\n\nTest classification: one focused Spec BDD/javaspec example. Include exact-at-limit and one-over boundary, exact preservation/no normalization, canonical JSON value, and stable rejection as one identifier invariant. Verify focused subject, all Java 21 domain specs, and Maven domain module. Baseline is clean commit 65185cba45552d4415a7e98fd07e29fd932ef60a. Return complete dataset-ready handoff with generation/RED/GREEN commands, reports, changed files, absent/generated/post hashes, launcher/workflow/tool provenance, verification, and exclusions.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-15T09:26:33.817Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "65185cba45552d4415a7e98fd07e29fd932ef60a",
+    "tree": "977d279b211e19a6636e188e710b27961a8db1b7",
+    "statusPorcelainV2": ""
+  }
+}

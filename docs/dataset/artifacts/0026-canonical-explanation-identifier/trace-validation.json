@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "9b0f6891-8401-41a6-803b-66f5b24e7b50",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 311,
+    "eventsSha256": "f382c04953c8c5ac016dde60da7e7cd03ba2a121ab867d29daceab2c6296b729",
+    "finalEventHash": "a04e861f7d6737d48fa67c7ac30047d73faa12493987ab9ceb1a66ae1a6c205e",
+    "metadataSha256": "9faa4e36fcf229ed86ab2ca7792af9edfff82abc4063194e091fc577d64e1614",
+    "sealSha256": "88ca9bdc93e51728aba8a78189b73bcf0b017d12ccc8983d315dbc26fb5bf1af",
+    "sealedWorktreePatchStatus": "ABSENT_DISCLOSED",
+    "sealedWorktreePatchSha256": null,
+    "boundedBehaviorPatchStatus": "NOT_CREATED",
+    "boundedBehaviorPatchSha256": null
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "generationToolCallId": "call_31jjmV9pCl9Bb1H2SR24tPua|fc_05ffe8f59337bdb3016a5816ed9d108191be01a6960436baf0",
+    "generationOutputLine": "Generated record skeleton: src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationIdentifier.java",
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CanonicalExplanationIdentifier.java",
+    "manualProductionShellBeforeGeneration": false
+  },
+  "checks": [
+    {
+      "name": "sourceByteIdentity",
+      "status": "PASS",
+      "evidence": "Copied events, metadata, and seal retain source SHA-256 values f382c049...b729, 9faa4e36...1614, and 88ca9bdc...f1af byte-for-byte."
+    },
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 311 zero-rooted canonical links were independently recomputed; sequence continuity, previous hashes, terminal a04e861f...205e, event count, and seal bindings agree."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "spec-driven, bdd-java-spec-driven-v9, bdd-java, RAW_EVENT_STREAM, and tool registry e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d agree."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Sequences 13-14 bind the exact selected JAR path, launcher version 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b before baseline sequence 115."
+    },
+    {
+      "name": "initialBoundary",
+      "status": "PASS",
+      "evidence": "Initial Git metadata and sequence 37 bind clean commit 65185cba45552d4415a7e98fd07e29fd932ef60a/tree 977d279b211e19a6636e188e710b27961a8db1b7; sequence 127 proves both behavior paths absent."
+    },
+    {
+      "name": "newSubjectGenerationBoundary",
+      "status": "PASS",
+      "evidence": "Sequence 133 describe created the initial spec and explicitly no production; sequences 148 and 187 prove production absence after describe and immediately before generation; sequence 154 authored the spec and sequence 172 dry-run wrote no files; sequence 193 run --generate was the first production creator and reported the exact Generated record skeleton line."
+    },
+    {
+      "name": "redGreenChronology",
+      "status": "PASS",
+      "evidence": "Java 21 baseline passed 25/25; dry-run missing-production RED wrote nothing; generated skeleton compiled RED for absent canonicalValue/InvalidIdentifier; one production edit followed; focused and subject runs passed 1/1; all domain specs passed 26/26; Maven affected reactor passed 26 tests with BUILD SUCCESS."
+    },
+    {
+      "name": "prePostReconstruction",
+      "status": "PASS",
+      "evidence": "Absent preimages plus exact describe output, initial spec read, specification edit, generated skeleton read, production edit, complete no-index postimages, and an in-memory replacement replay reconstruct the 2,175-byte spec 4e38d7b2...05b15 and 884-byte production 20f9f385...83e8 byte-for-byte."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "The seal lists exactly the two authorized untracked paths. Sequence 280 confirms their final hashes, unchanged commit/tree, and final worktree tree 09bca15faabe92f1cbdd775dfeb223e45f75f7fc."
+    },
+    {
+      "name": "sealedPatch",
+      "status": "WARN",
+      "evidence": "seal.patchSha256 is null and worktree.patch is absent because both final paths are untracked. No sealed or derived patch is claimed; complete direct sealed evidence closes both new-file deltas."
+    },
+    {
+      "name": "oneBehaviorScope",
+      "status": "PASS",
+      "evidence": "Exactly one focused JavaSpec example covers one generic opaque identifier invariant: exact CanonicalExplanationText composition, 1-16384 unescaped UTF-8 bytes, no transformation, stable null/empty/one-over rejection, and safe canonical text value. Excluded grammars/catalogs/aggregates/runtime behavior are absent."
+    },
+    {
+      "name": "specificationIntegrity",
+      "status": "PASS",
+      "evidence": "The generated initialization example was replaced once before production creation; no later weakening or post-GREEN specification change occurred."
+    },
+    {
+      "name": "generationCompletion",
+      "status": "PASS",
+      "evidence": "Applied report records support plus one RECORD_SKELETON write; final focused/domain generation reports record NO_CHANGES, zero applied writes, zero pending work, and zero pending stubs."
+    },
+    {
+      "name": "duplicateAbsence",
+      "status": "PASS",
+      "evidence": "Trace ID, events hash, terminal event hash, final source hashes, subject name, slice ID, and episode ID were absent from all prior docs/dataset bytes."
+    },
+    {
+      "name": "rawToolPairing",
+      "status": "PASS",
+      "evidence": "All 61 unique tool calls have matching assistant calls, execution starts/ends, and message tool results with exact names and arguments."
+    },
+    {
+      "name": "candidateChronologyAndPairing",
+      "status": "PASS",
+      "evidence": "The derived candidate retains 32 unique exact pairs at starts [13, 37, 67, 68, 69, 70, 71, 72, 115, 127, 133, 139, 140, 148, 154, 166, 172, 187, 193, 199, 200, 201, 202, 214, 220, 226, 232, 247, 253, 259, 280, 301]. Every retained parallel call group is complete."
+    },
+    {
+      "name": "candidatePrivacy",
+      "status": "PASS",
+      "evidence": "The installed SFT validator passed; private Maven/workspace roots are neutralized and trace/wiki paths, machine-report host metadata, and harness trailers are excluded."
+    },
+    {
+      "name": "secretScan",
+      "status": "PASS",
+      "evidence": "No private-key block, AWS access key, GitHub token, or bearer-token pattern was found in the immutable event stream."
+    },
+    {
+      "name": "workflowOwnedSchema",
+      "status": "PASS",
+      "evidence": "The authoritative raw episode validates directly against the installed workflow-owned bdd-java-episode-v2 schema."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "The installed pack validate-agent-contracts.py returned PASS."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "The repository/domain/continuation/commit-ancestry family is preserved and extends to episode 0026; ancestry root 567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8 is an ancestor of the sealed commit."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward or RL state artifact is emitted."
+    }
+  ]
+}
