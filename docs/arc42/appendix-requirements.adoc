@@ -292,7 +292,7 @@ The construction sequence is authorized redaction and closed scalar validation, 
 |UC-REPOSITORY-POLICY-PANEL |4 |4 |3 |Planned backlog; all `not-implemented`
 |UC-DECLARATIVE-POLICY-ENGINE |3 |1 |3 |All three `REQ-GOV-025..027` implemented-and-validated; resource-limit values are not production-load validated
 |UC-BOUNDED-WORKFLOW-VARIANTS |13 |13 |13 |Partial: `REQ-GOV-028/029` implemented-and-validated; `REQ-GOV-030..040` accepted planning / `not-implemented`
-|*Total* |*84* |*71* |*71* |*Declared and observed Gherkin status: 35 implemented-and-validated; 49 not implemented; zero needs-review (17 of 40 governance requirements not implemented; five of ten admitted API/security requirements implemented-and-validated)*
+|*Total* |*84* |*72* |*75* |*Declared and observed Gherkin status: 39 implemented-and-validated; 45 not implemented; zero needs-review (17 of 40 governance requirements not implemented; five of ten admitted API/security requirements implemented-and-validated; four SSH public-key identity requirements implemented-and-validated)*
 |===
 
 Functional and non-functional counts overlap where a requirement carries both tags.

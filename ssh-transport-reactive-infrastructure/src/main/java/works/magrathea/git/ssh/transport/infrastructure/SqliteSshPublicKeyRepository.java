@@ -1,0 +1,139 @@
+package works.magrathea.git.ssh.transport.infrastructure;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.Objects;
+import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Scheduler;
+import reactor.core.scheduler.Schedulers;
+import works.magrathea.git.identity.access.domain.SshPublicKey;
+import works.magrathea.git.identity.access.domain.SshPublicKeyFingerprint;
+import works.magrathea.git.identity.access.repository.application.SshPublicKeyRepository;
+
+public final class SqliteSshPublicKeyRepository implements SshPublicKeyRepository, AutoCloseable {
+
+    private static final int SQLITE_BUSY = 5;
+    private static final int SQLITE_LOCKED = 6;
+
+    private final String jdbcUrl;
+    private final Scheduler blockingScheduler;
+
+    public SqliteSshPublicKeyRepository(String jdbcUrl, int threadCap, int queueCap) {
+        this.jdbcUrl = Objects.requireNonNull(jdbcUrl, "jdbcUrl");
+        this.blockingScheduler = Schedulers.newBoundedElastic(
+                threadCap, queueCap, "ssh-public-key-sqlite");
+    }
+
+    @Override
+    public Mono<Void> initialize() {
+        return blocking(() -> {
+            try (Connection connection = open();
+                 Statement statement = connection.createStatement()) {
+                statement.executeUpdate("""
+                        CREATE TABLE IF NOT EXISTS ssh_public_key (
+                            fingerprint TEXT PRIMARY KEY,
+                            algorithm TEXT NOT NULL,
+                            key_bytes BLOB NOT NULL,
+                            principal TEXT NOT NULL,
+                            active INTEGER NOT NULL
+                        )
+                        """);
+            }
+            return null;
+        }).then();
+    }
+
+    @Override
+    public Mono<Void> save(
+            SshPublicKey key,
+            SshPublicKeyFingerprint fingerprint,
+            String principal,
+            boolean active) {
+        Objects.requireNonNull(key, "key");
+        Objects.requireNonNull(fingerprint, "fingerprint");
+        Objects.requireNonNull(principal, "principal");
+        return blocking(() -> {
+            try (Connection connection = open();
+                 PreparedStatement statement = connection.prepareStatement("""
+                         INSERT OR REPLACE INTO ssh_public_key
+                         (fingerprint, algorithm, key_bytes, principal, active)
+                         VALUES (?, ?, ?, ?, ?)
+                         """)) {
+                statement.setString(1, fingerprint.hex());
+                statement.setString(2, key.algorithm());
+                statement.setBytes(3, key.keyBytes());
+                statement.setString(4, principal);
+                statement.setInt(5, active ? 1 : 0);
+                statement.executeUpdate();
+            }
+            return null;
+        }).then();
+    }
+
+    @Override
+    public Mono<String> findPrincipalByFingerprint(SshPublicKeyFingerprint fingerprint) {
+        Objects.requireNonNull(fingerprint, "fingerprint");
+        return blocking(() -> {
+            try (Connection connection = open();
+                 PreparedStatement statement = connection.prepareStatement("""
+                         SELECT principal FROM ssh_public_key
+                         WHERE fingerprint = ? AND active = 1
+                         """)) {
+                statement.setString(1, fingerprint.hex());
+                try (ResultSet rs = statement.executeQuery()) {
+                    if (rs.next()) {
+                        return rs.getString("principal");
+                    }
+                    return null;
+                }
+            }
+        });
+    }
+
+    @Override
+    public Mono<Boolean> isRevoked(SshPublicKeyFingerprint fingerprint) {
+        Objects.requireNonNull(fingerprint, "fingerprint");
+        return blocking(() -> {
+            try (Connection connection = open();
+                 PreparedStatement statement = connection.prepareStatement("""
+                         SELECT active FROM ssh_public_key
+                         WHERE fingerprint = ?
+                         """)) {
+                statement.setString(1, fingerprint.hex());
+                try (ResultSet rs = statement.executeQuery()) {
+                    if (rs.next()) {
+                        return !rs.getBoolean("active");
+                    }
+                    return false;
+                }
+            }
+        });
+    }
+
+    @Override
+    public void close() {
+        blockingScheduler.dispose();
+    }
+
+    private Connection open() throws SQLException {
+        Connection connection = DriverManager.getConnection(jdbcUrl);
+        try (Statement statement = connection.createStatement()) {
+            statement.execute("PRAGMA busy_timeout = 5000");
+            statement.execute("PRAGMA foreign_keys = ON");
+        }
+        return connection;
+    }
+
+    private <T> Mono<T> blocking(SqlCallable<T> work) {
+        return Mono.fromCallable(work::call).subscribeOn(blockingScheduler);
+    }
+
+    @FunctionalInterface
+    private interface SqlCallable<T> {
+        T call() throws SQLException;
+    }
+}
