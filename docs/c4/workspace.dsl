@@ -7,8 +7,8 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     administrator = person "Administrator" "Operates the server and administers identities, access, groups, and repositories."
     installationOperator = person "Installation Operator" "Controls the local operating-system account and performs installation enrollment and recovery." "Planned"
     gitClient = softwareSystem "Git Client" "External developer tool that uses the Git smart protocol over SSH." "External"
-    apiClient = softwareSystem "API Client" "External command-line or integration client that discovers and follows the HTTP API." "External,Planned"
-    oidcIssuer = softwareSystem "OIDC Issuer" "External identity authority that issues RFC 9068 access tokens and publishes HTTPS metadata and JWKS." "External,Planned"
+    apiClient = softwareSystem "API Client" "External command-line or integration client that presents bearer credentials to the HTTP API." "External"
+    oidcIssuer = softwareSystem "OIDC Issuer" "External identity authority that issues RFC 9068 access tokens and publishes trusted HTTPS discovery metadata and JWKS." "External,Trust Boundary"
 
     magrathea = softwareSystem "Magrathea Git" "Self-hosted Git collaboration with governed repositories, SSH transport, code review, and browser workflows." {
       identityAccess = container "Identity and Access" "Owns principals, credentials, login limits, SSH keys, memberships, grants, roles, tokens, and current authorization decisions." "Java 21 bounded context; Spring Boot 4 integration" "Bounded Context" {
@@ -24,6 +24,13 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         argon2idLocalCredentialVerifier = component "Argon2id Local Credential Verifier" "Verifies stored or dummy Argon2id credentials on dedicated bounded capacity." "Spring Security Crypto; bounded Reactor scheduler"
         es256LocalAccessTokenIssuer = component "ES256 Local Access-Token Issuer" "Signs compact installation-scoped access tokens with the active P-256 key version." "Nimbus JOSE + JWT; bounded Reactor scheduler"
         installationSigningKeyAdapter = component "Installation Signing-Key Adapter" "Loads or atomically creates one owner-only P-256 signing-key version without following symlinks." "Java Cryptography Architecture; local filesystem"
+        oidcBearerAuthenticationManager = component "OIDC Bearer Authentication Manager" "Validates before exact binding resolution; emits UUID-only admission or opaque no-admission with no claim-derived grants." "Spring Security reactive resource server; Reactor Mono"
+        oidcAccessTokenDecoder = component "Strict RFC 9068 Access-Token Validator" "Enforces exact issuer/audience, RFC 9068 types/claims, <=60m lifetime, 30s skew, RS256/ES256, RSA >=2048, issuer keys, and rejects ID tokens and token key URLs." "Nimbus JOSE + JWT; Reactor Mono"
+        trustedOidcIssuerClient = component "Trusted OIDC Issuer Client" "Fetches trusted issuer discovery/JWKS with 2s connect, 3s response, 256KiB decoded body, live-only <=15m caches, coalesced refresh, and 10s failure throttle." "TLS with owner-only trust store; bounded Reactor scheduler" "Component,Trust Boundary"
+        externalSubjectKey = component "External Subject Key" "Represents exact decoded issuer and subject sequences without case folding, URI normalization, or Unicode normalization." "Java 21 record"
+        externalBearerPrincipalResolutionService = component "External Bearer Principal Resolution Service" "Resolves an exact external subject key only through a current durable active binding to an immutable local UUID." "Java 21; Reactor Mono"
+        externalPrincipalBindingRepositoryPort = component "External Principal Binding Repository Port" "Defines read-only exact active external-subject binding resolution to an immutable local UUID." "Java interface; Reactor Mono"
+        sqliteExternalPrincipalBindingRepository = component "SQLite External Principal Binding Adapter" "Reads exact case-sensitive active issuer-subject bindings from owner-bound durable SQLite on dedicated bounded capacity." "Xerial SQLite JDBC; bounded Reactor scheduler"
       }
 
       namespaceCatalog = container "Namespace Catalog" "Owns stable repository identity, canonical paths, lifetime governance family, and write state." "Java 21; Reactor; Xerial SQLite JDBC" "Bounded Context" {
@@ -114,11 +121,15 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       webExperience = container "Web Experience API" "Exposes the stateless reactive HAL API for repository, collaboration, governance, and administration workflows." "Java 21; Spring Boot 4 WebFlux; OAuth 2 resource server" "Bounded Context" {
         localCredentialExchangeHttpAdapter = component "Local Credential Exchange HTTP Adapter" "Publishes HAL discovery, extracts direct-peer JSON credentials, delegates once, and maps stable success or problem responses." "Java 21; Spring WebFlux functional routing"
         localBearerAdmissionBoundary = component "Local Bearer Admission Boundary" "Routes every presented API credential through bearer admission, accepts only Authorization: Bearer, and returns generic failures." "Spring Security WebFlux; request-scoped security context"
+        oidcBearerAdmissionBoundary = component "OIDC Bearer Admission Boundary" "Accepts live WebFlux Authorization Bearer requests; maps invalid credentials to generic 401 and valid unbound or inactive identities to generic 403." "Spring Security WebFlux; request-scoped security context" "Component,Trust Boundary"
+        oidcApiHttpAdapter = component "OIDC API HTTP Adapter" "Exposes only the authenticated OIDC API root without LOCAL credential routes, OAuth client login, cookies, or sessions." "Java 21; Spring WebFlux functional routing"
       }
 
       metadataStore = container "SQLite Metadata Database" "Stores catalog, access, collaboration, governance audit, lifecycle, journal, and recovery metadata." "SQLite via synchronous Xerial JDBC; WAL-backed durable volume" "Database"
 
       installationKeyStore = container "Installation Signing-Key Store" "Stores one owner-only installation P-256 private and public signing-key pair for local ES256 access tokens." "Owner-only local filesystem; atomic no-symlink binary key material" "Database"
+
+      oidcTrustStore = container "OIDC Issuer Trust Store" "Stores owner-only trust anchors used exclusively to authenticate the configured issuer's HTTPS discovery and JWKS endpoints." "Owner-only PKCS12 file; no-symlink validation" "Database,Owner-Only Trust Boundary"
 
       governanceGitStore = container "Private Governance Git Store" "Authoritative private Git store for immutable profiles, semantic hashes, and binding revisions." "Private local bare Git repository; JGit 7.3.0.202506031305-r; filesystem" "Database"
 
@@ -129,9 +140,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     collaborator -> magrathea.webExperience "Submits browser requests through the backend presentation context" "HTTPS"
     collaborator -> gitClient "Runs clone, fetch, and push commands"
     gitClient -> magrathea.sshTransport "Clones, fetches, and pushes using the fixed SSH username 'git'" "Git smart protocol over SSH"
-    apiClient -> magrathea.webExperience "Discovers resources, follows authorized links, and submits bearer credentials" "HTTPS; HAL+JSON; OAuth 2 bearer token" {
-      tags "Planned"
-    }
+    apiClient -> magrathea.webExperience.oidcBearerAdmissionBoundary "Presents a bearer access token to the protected API" "Live-socket HTTPS; Authorization: Bearer"
     administrator -> magrathea.browserFrontend.frontendShell "Navigates the administration experience" "Browser interaction"
     administrator -> magrathea.webExperience.localCredentialExchangeHttpAdapter "Discovers and submits local credentials" "HTTPS; HAL+JSON"
     administrator -> magrathea.webExperience.localBearerAdmissionBoundary "Presents a local bearer credential for API admission" "HTTPS; Authorization: Bearer"
@@ -152,6 +161,8 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.webExperience.localCredentialExchangeHttpAdapter -> magrathea.identityAccess.localCredentialExchangeService "Delegates direct-peer credential exchanges" "Reactor Mono"
     magrathea.webExperience.localBearerAdmissionBoundary -> magrathea.identityAccess.localBearerAuthenticationManager "Delegates Authorization bearer credentials and maps failures to generic 401" "Spring Security reactive authentication"
     magrathea.webExperience.localBearerAdmissionBoundary -> magrathea.webExperience.localCredentialExchangeHttpAdapter "Continues anonymous or admitted requests without retaining a security context" "Spring WebFlux filter chain"
+    magrathea.webExperience.oidcBearerAdmissionBoundary -> magrathea.identityAccess.oidcBearerAuthenticationManager "Delegates the bearer credential; maps invalid to 401 and no-admission to 403" "Spring Security reactive authentication"
+    magrathea.webExperience.oidcBearerAdmissionBoundary -> magrathea.webExperience.oidcApiHttpAdapter "Continues only UUID-admitted requests without retaining security context" "Spring WebFlux filter chain"
     magrathea.webExperience -> magrathea.namespaceCatalog "Uses hierarchy, canonical repository routes, and catalog lifecycle use cases" "In-process application port"
     magrathea.webExperience -> magrathea.gitRepository "Queries refs, commits, trees, blobs, and diffs through bounded blocking adapters" "In-process application port"
     magrathea.webExperience -> magrathea.repositoryGovernance "Lists profiles, previews policy, submits commands, and inspects history" "In-process application port"
@@ -189,10 +200,19 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.identityAccess.es256LocalAccessTokenIssuer -> magrathea.identityAccess.installationSigningKeyAdapter "Acquires the active P-256 signing material" "In-process Java call"
     magrathea.identityAccess.installationSigningKeyAdapter -> magrathea.installationKeyStore "Loads or atomically creates owner-only signing material" "Atomic filesystem I/O"
     magrathea.identityAccess.sqliteLocalCredentialExchangeRepository -> magrathea.metadataStore "Reads credentials and principal bindings and stores exact-pair failure state" "SQLite/JDBC on bounded scheduler"
-    magrathea.identityAccess -> magrathea.metadataStore "Uses behavior-focused command and authorization query adapters" "SQLite/JDBC on bounded scheduler"
-    magrathea.identityAccess -> oidcIssuer "Validates issuer metadata and retrieves trusted signing keys" "HTTPS; OIDC discovery and JWKS" {
-      tags "Planned"
+    magrathea.identityAccess.oidcBearerAuthenticationManager -> magrathea.identityAccess.oidcAccessTokenDecoder "Validates the strict access-token profile before principal resolution" "Reactive JWT decoder"
+    magrathea.identityAccess.oidcAccessTokenDecoder -> magrathea.identityAccess.trustedOidcIssuerClient "Uses only configured-issuer keys; never dereferences token jku or x5u" "Reactor Mono"
+    magrathea.identityAccess.trustedOidcIssuerClient -> oidcIssuer "Fetches exact discovery metadata and issuer-owned JWKS within hard bounds" "Trusted HTTPS; OIDC discovery and JWKS" {
+      tags "Trusted HTTPS"
     }
+    magrathea.identityAccess.trustedOidcIssuerClient -> magrathea.oidcTrustStore "Authenticates issuer HTTPS with owner-only configured trust anchors" "PKCS12 trust material"
+    magrathea.identityAccess.oidcBearerAuthenticationManager -> magrathea.identityAccess.externalSubjectKey "Constructs the exact decoded issuer-subject identity after validation" "In-process Java call"
+    magrathea.identityAccess.oidcBearerAuthenticationManager -> magrathea.identityAccess.externalBearerPrincipalResolutionService "Resolves the validated exact key before creating request authentication" "Reactor Mono"
+    magrathea.identityAccess.externalBearerPrincipalResolutionService -> magrathea.identityAccess.externalPrincipalBindingRepositoryPort "Requests current exact active binding resolution" "Reactor Mono"
+    magrathea.identityAccess.externalBearerPrincipalResolutionService -> magrathea.identityAccess.sqliteExternalPrincipalBindingRepository "Resolves only a durable active binding to an immutable UUID" "Reactive port; JDBC on bounded scheduler"
+    magrathea.identityAccess.sqliteExternalPrincipalBindingRepository -> magrathea.identityAccess.externalPrincipalBindingRepositoryPort "Implements read-only exact active binding resolution"
+    magrathea.identityAccess.sqliteExternalPrincipalBindingRepository -> magrathea.metadataStore "Reads exact active issuer-subject to immutable UUID bindings" "SQLite/JDBC on bounded scheduler"
+    magrathea.identityAccess -> magrathea.metadataStore "Uses behavior-focused command and authorization query adapters" "SQLite/JDBC on bounded scheduler"
     magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.identityAccess "Requests repository-creation authorization" "Reactive application port"
     magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.namespaceCatalog.governanceAuthorityPorts "Resolves the installed profile and creates binding revision one" "Reactor Mono"
     magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.namespaceCatalog.namespaceCatalogService "Creates stable identity, canonical path, lifetime family, and pending state" "Reactor Mono"
@@ -339,6 +359,10 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
           deploymentNode "Installation Signing-Key Volume" "Owner-only local custody for one active P-256 private and public key pair." "Local filesystem; atomic no-symlink key operations" {
             containerInstance magrathea.installationKeyStore
           }
+
+          deploymentNode "OIDC Issuer Trust Volume" "Owner-only custody for configured issuer HTTPS trust anchors." "Local filesystem; owner-only PKCS12 trust store" {
+            containerInstance magrathea.oidcTrustStore
+          }
         }
 
         deploymentNode "Private Governance Volume" "Private volume for authoritative profile and binding history in Governance Git." "Private filesystem/volume; bare Git repository" "Accepted Direction" {
@@ -385,6 +409,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       include magrathea.webExperience
       include magrathea.metadataStore
       include magrathea.installationKeyStore
+      include magrathea.oidcTrustStore
       include magrathea.governanceGitStore
       include magrathea.bareRepositoryStore
       autoLayout lr
@@ -424,6 +449,24 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       autoLayout lr
     }
 
+    component magrathea.identityAccess "OidcBearerAdmissionComponents" {
+      title "C3 Identity and Access: Strict OIDC Bearer Admission"
+      description "Shows trusted issuer acquisition, strict RFC 9068 validation, exact external-subject identity, and durable active UUID binding resolution."
+      include apiClient
+      include oidcIssuer
+      include magrathea.webExperience.oidcBearerAdmissionBoundary
+      include magrathea.identityAccess.oidcBearerAuthenticationManager
+      include magrathea.identityAccess.oidcAccessTokenDecoder
+      include magrathea.identityAccess.trustedOidcIssuerClient
+      include magrathea.identityAccess.externalSubjectKey
+      include magrathea.identityAccess.externalBearerPrincipalResolutionService
+      include magrathea.identityAccess.externalPrincipalBindingRepositoryPort
+      include magrathea.identityAccess.sqliteExternalPrincipalBindingRepository
+      include magrathea.metadataStore
+      include magrathea.oidcTrustStore
+      autoLayout lr
+    }
+
     component magrathea.webExperience "WebExperienceComponents" {
       title "C3 Web Experience API: Local Authentication"
       description "Shows anonymous HAL discovery, local credential exchange, and bearer-only request-scoped admission with generic failures."
@@ -432,6 +475,16 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       include magrathea.webExperience.localBearerAdmissionBoundary
       include magrathea.identityAccess.localCredentialExchangeService
       include magrathea.identityAccess.localBearerAuthenticationManager
+      autoLayout lr
+    }
+
+    component magrathea.webExperience "OidcWebExperienceComponents" {
+      title "C3 Web Experience API: Stateless OIDC Resource Server"
+      description "Shows Authorization Bearer admission, uniform authentication and admission failures, and the authenticated API root without LOCAL or session paths."
+      include apiClient
+      include magrathea.webExperience.oidcBearerAdmissionBoundary
+      include magrathea.webExperience.oidcApiHttpAdapter
+      include magrathea.identityAccess.oidcBearerAuthenticationManager
       autoLayout lr
     }
 
@@ -620,6 +673,33 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       magrathea.identityAccess.localBearerAuthenticationManager -> magrathea.identityAccess.localBearerPrincipalResolutionService "3. Resolve the validated immutable-principal UUID"
       magrathea.identityAccess.localBearerPrincipalResolutionService -> magrathea.identityAccess.sqliteLocalCredentialExchangeRepository "4. Look up the active immutable administrator on bounded SQLite capacity"
       magrathea.identityAccess.sqliteLocalCredentialExchangeRepository -> magrathea.metadataStore "5. Read durable principal and active login binding"
+      autoLayout lr
+    }
+
+    dynamic magrathea.identityAccess "OidcBearerAdmission" {
+      title "Runtime: Strict Stateless OIDC Bearer Admission"
+      description "A live WebFlux request validates configured issuer trust and the RFC 9068 profile before exact durable binding resolution. Invalid tokens return generic 401; valid unmapped or inactive identities return generic 403."
+      apiClient -> magrathea.webExperience.oidcBearerAdmissionBoundary "1. Present Authorization Bearer on a live-socket GET /api"
+      magrathea.webExperience.oidcBearerAdmissionBoundary -> magrathea.identityAccess.oidcBearerAuthenticationManager "2. Delegate bearer admission and apply uniform 401 or 403 outcomes"
+      magrathea.identityAccess.oidcBearerAuthenticationManager -> magrathea.identityAccess.oidcAccessTokenDecoder "3. Validate exact RFC 9068 type, claims, time, algorithm, and key"
+      magrathea.identityAccess.oidcAccessTokenDecoder -> magrathea.identityAccess.trustedOidcIssuerClient "4. Resolve only a live configured-issuer verification key set"
+      magrathea.identityAccess.oidcBearerAuthenticationManager -> magrathea.identityAccess.externalSubjectKey "5. Build the exact decoded issuer-subject identity"
+      magrathea.identityAccess.oidcBearerAuthenticationManager -> magrathea.identityAccess.externalBearerPrincipalResolutionService "6. Resolve only the validated exact identity"
+      magrathea.identityAccess.externalBearerPrincipalResolutionService -> magrathea.identityAccess.sqliteExternalPrincipalBindingRepository "7. Request the current durable active UUID binding"
+      magrathea.identityAccess.sqliteExternalPrincipalBindingRepository -> magrathea.metadataStore "8. Read the exact active binding on bounded SQLite capacity"
+      magrathea.webExperience.oidcBearerAdmissionBoundary -> magrathea.webExperience.oidcApiHttpAdapter "9. Continue only a UUID-admitted request without persistence"
+      autoLayout lr
+    }
+
+    dynamic magrathea.identityAccess "OidcUnknownKeyRefresh" {
+      title "Runtime: Controlled OIDC Unknown-Key Refresh"
+      description "An unknown key uses only configured discovery and JWKS locations. Concurrent refresh is coalesced, failures throttle for 10 seconds, stale data is not used, and token jku or x5u URLs are never fetched."
+      apiClient -> magrathea.webExperience.oidcBearerAdmissionBoundary "1. Present a signed access token with an unknown kid"
+      magrathea.webExperience.oidcBearerAdmissionBoundary -> magrathea.identityAccess.oidcBearerAuthenticationManager "2. Delegate bearer admission"
+      magrathea.identityAccess.oidcBearerAuthenticationManager -> magrathea.identityAccess.oidcAccessTokenDecoder "3. Validate the token profile before key selection"
+      magrathea.identityAccess.oidcAccessTokenDecoder -> magrathea.identityAccess.trustedOidcIssuerClient "4. Request one controlled configured-issuer refresh"
+      magrathea.identityAccess.trustedOidcIssuerClient -> magrathea.oidcTrustStore "5. Authenticate issuer HTTPS with owner-only trust anchors"
+      magrathea.identityAccess.trustedOidcIssuerClient -> oidcIssuer "6. Refresh only configured metadata and issuer-owned JWKS"
       autoLayout lr
     }
 
@@ -852,6 +932,18 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         background #fff2cc
         color #5f4b00
         stroke #b38f00
+      }
+      element "Trust Boundary" {
+        stroke #7c3aed
+        strokeWidth 4
+      }
+      element "Owner-Only Trust Boundary" {
+        stroke #7c3aed
+        strokeWidth 4
+      }
+      relationship "Trusted HTTPS" {
+        color #7c3aed
+        thickness 3
       }
       relationship "Planned" {
         color #b38f00

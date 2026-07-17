@@ -1,7 +1,8 @@
 # Status: Generic execution capacities remain config-only.
-# LOCAL credential exchange is implemented, deliberately requires explicit
-# magrathea.local-authentication.* runtime properties, and remains disabled unless
-# explicitly enabled until REQ-SEC-001 startup validation exists.
+# LOCAL and OIDC authentication runtime capabilities are implemented and require
+# explicit enablement and magrathea.local-authentication.* or
+# magrathea.oidc-authentication.* properties, respectively.
+# Complete pre-bind mode/transport validation remains REQ-SEC-001.
 magrathea:
   execution:
     metadata:
