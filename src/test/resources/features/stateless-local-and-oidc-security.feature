@@ -119,18 +119,33 @@ Business Need: Protect each installation with one explicit stateless authenticat
       | signature and profile | unsigned tokens, tokens using an algorithm other than RS256 or ES256, tokens signed by an issuer-owned RSA key below 2048 bits, tokens not verifiable by a current configured-issuer key, or an ID token whose signature, issuer, and audience would otherwise validate | every request receives the generic 401 before binding resolution                                                                                                                  |
       | controlled key refresh | an otherwise valid token with an unknown "kid" and attacker-controlled "jku" and "x5u", where the cached configured JWKS and its refresh both omit that key                                                                              | the request receives the generic 401 after exactly one bounded real HTTPS refresh of the configured issuer JWKS, with zero requests to either token-provided trap endpoint         |
 
-  @REQ-AUTH-005 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: Recover the existing local administrator offline and invalidate every old token
-    Given the "LOCAL" service is stopped and the installation data directory is exclusively locked
-    And local administrator principal "86bbc59a-fdb8-47f7-9254-ece0389a637d" has an outstanding valid access token
-    When the OS-local operator performs recovery with a replacement secret
-    Then the credential is replaced for the same immutable administrator principal
-    And no second administrator or network recovery path is created
-    And a new signing key and opaque key version are atomically activated
-    And every previous private and public verification key is removed
-    And a durable recovery audit marker is recorded without secret or key material
-    And the outstanding old access token fails authentication
-    And the administrator must authenticate with the replacement credential to obtain a new token
+  @REQ-AUTH-005 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Recover the one local administrator offline and invalidate every predecessor credential and token
+    Given the "LOCAL" service for owner-only, no-symlink data directory "/var/lib/magrathea-git" is stopped
+    And exactly one local administrator has immutable principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d", exact case-sensitive username "local.admin", and a PHC credential for the old secret
+    And that administrator has an outstanding otherwise-valid access token signed under the current predecessor "kid"
+    When the OS-local operator runs one of the packaged production dispatch paths: exact command "local-admin recover --data-dir /var/lib/magrathea-git" for TTY secret entry, or exact command "local-admin recover --data-dir /var/lib/magrathea-git --secret-stdin" for stdin secret entry
+    And supplies the replacement secret only through the selected TTY or stdin secret channel
+    Then the operation proceeds only while the service is stopped and itself acquires and holds an exclusive owner-only, no-symlink installation lock for its complete execution
+    And the replacement secret is never accepted from or copied into a command argument, environment variable, network request, log, response, or raw persisted value
+    And administrator and login records remain cardinality one with the same immutable principal ID and exact username, and their only changed field is the PHC credential
+    And the old PHC credential is replaced by one fresh Argon2id v19 PHC credential for the replacement secret with a random 16-byte salt, 32-byte output, "m=65536", "t=3", and "p=1"
+    And one freshly generated P-256 key pair usable only for ES256 and one freshly generated opaque random current "kid" atomically replace the owner-only no-symlink signing material
+    And the new current "kid" differs from the predecessor "kid"
+    And no predecessor private-key material, predecessor public verification key or file, key-history entry, or temporary replacement artifact remains in the installation
+    And exactly one durable recovery audit marker is committed with exact field set "{event_id,event_type,principal_id,occurred_at}", a new UUID "event_id", exact "event_type=LOCAL_ADMINISTRATOR_RECOVERED", principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d", and an RFC 3339 UTC "occurred_at" ending in "Z"
+    And the audit marker contains no old or replacement secret, PHC credential, private key, public key, or "kid"
+    And no default, emergency, second administrator, network recovery path, or password-reset path is created
+    When an otherwise equivalent recovery execution is interrupted after its new signing key is activated but before its replacement credential and audit marker are committed
+    Then the incomplete installation fails closed before listener bind and cannot start until the same stopped-service OS-local recovery operation completes it
+    When a fresh production "LOCAL" runtime starts from the successfully recovered installation and receives the outstanding old token in an Authorization Bearer header on a real live-socket HTTP GET to "/api"
+    Then the response is the generic 401 with a standards-compliant "WWW-Authenticate" challenge and no indication that recovery or key replacement occurred
+    When a client discovers the local credential-exchange target through a real live-socket HTTP GET to "/api"
+    And makes real live-socket JSON POST exchanges to that exact target with username "local.admin", first using the old secret and then the replacement secret
+    Then the old credential receives the generic 401
+    And the replacement credential succeeds and returns a bearer access token whose header uses ES256 and the new current opaque "kid"
+    And production functional and annotated HTTP route mappings contain no recovery or password-reset route
+    And method-appropriate live HTTP probes of recovery and password-reset candidate surfaces are indistinguishable from an unmapped control and leave the principal, credential, signing material, and audit marker unchanged
 
   @REQ-SEC-001 @functional-requirement @non-functional-requirement @not-implemented
   Scenario Outline: Validate one security mode and its network trust boundary before listener bind

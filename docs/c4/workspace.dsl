@@ -5,7 +5,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
   model {
     collaborator = person "Collaborator" "Develops software and collaborates through repositories, groups, and pull requests."
     administrator = person "Administrator" "Operates the server and administers identities, access, groups, and repositories."
-    installationOperator = person "Installation Operator" "Controls the local operating-system account and performs installation enrollment and recovery." "Planned"
+    installationOperator = person "Installation Operator" "Controls the local operating-system account and performs stopped-service installation operations."
     gitClient = softwareSystem "Git Client" "External developer tool that uses the Git smart protocol over SSH." "External"
     apiClient = softwareSystem "API Client" "External command-line or integration client that presents bearer credentials to the HTTP API." "External"
     oidcIssuer = softwareSystem "OIDC Issuer" "External identity authority that issues RFC 9068 access tokens and publishes trusted HTTPS discovery metadata and JWKS." "External,Trust Boundary"
@@ -23,7 +23,16 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         sqliteLocalCredentialExchangeRepository = component "SQLite Local Authentication Adapter" "Loads exact credentials, maintains exact-pair rolling failures, and resolves the active immutable local administrator." "Xerial SQLite JDBC; bounded Reactor scheduler"
         argon2idLocalCredentialVerifier = component "Argon2id Local Credential Verifier" "Verifies stored or dummy Argon2id credentials on dedicated bounded capacity." "Spring Security Crypto; bounded Reactor scheduler"
         es256LocalAccessTokenIssuer = component "ES256 Local Access-Token Issuer" "Signs compact installation-scoped access tokens with the active P-256 key version." "Nimbus JOSE + JWT; bounded Reactor scheduler"
-        installationSigningKeyAdapter = component "Installation Signing-Key Adapter" "Loads or atomically creates one owner-only P-256 signing-key version without following symlinks." "Java Cryptography Architecture; local filesystem"
+        installationSigningKeyAdapter = component "Installation Signing-Key Adapter" "Loads, prepares, and atomically activates owner-only P-256 signing material without following symlinks." "Java Cryptography Architecture; local filesystem"
+        localAdministratorCommandAdapter = component "Packaged Local Administrator Command" "Dispatches recovery through no-flag TTY or --secret-stdin without accepting a secret from arguments, environment, or HTTP." "Java 21 command-line adapter"
+        offlineLocalAdministratorRecoverySession = component "Offline Local Administrator Recovery Session" "Assembles one stopped-service operation and holds the installation lock until recovery resources close." "Java 21; bounded recovery scheduler"
+        localAdministratorRecoveryService = component "Local Administrator Recovery Service" "Resumes only the same pending secret; a same-current-secret post-COMMIT retry is idempotent, while a different secret starts recovery." "Java 21; Reactor Mono"
+        localAdministratorRecoveryRepositoryPort = component "Local Administrator Recovery Repository Port" "Defines durable intent, prepared-key activation, atomic credential and audit completion, and committed-recovery lookup." "Java interface; Reactor Mono"
+        crashSafeLocalAdministratorRecoveryAdapter = component "Crash-Safe Local Administrator Recovery Adapter" "Coordinates durable SQLite intent with prepared P-256 material, atomic key replacement, and transactional completion while requiring a held owner-only installation lock." "Xerial SQLite JDBC; filesystem; bounded Reactor scheduler"
+        argon2idRecoveryCredentialHasher = component "Argon2id Recovery Credential Hasher" "Produces a fresh bounded Argon2id v19 PHC credential from the selected offline secret channel." "Spring Security Crypto; bounded Reactor scheduler"
+        ownerOnlyInstallationLock = component "Owner-Only Installation Lock" "Provides process-wide and operating-system exclusion for the owner-only, no-symlink data directory." "POSIX file lock and live-process owner marker"
+        localRuntimeLifecycleGate = component "LOCAL Runtime Lifecycle Gate" "Holds the installation lock for the Spring context lifecycle and refuses incomplete recovery before listener bind." "Spring Boot configuration; Java 21"
+        localAdministratorRecoveryState = component "Local Administrator Recovery State Guard" "Rejects prepared-key, SQLite intent, journal, WAL, or SHM residue before LOCAL runtime assembly." "Java 21; filesystem and SQLite validation"
         oidcBearerAuthenticationManager = component "OIDC Bearer Authentication Manager" "Validates before exact binding resolution; emits UUID-only admission or opaque no-admission with no claim-derived grants." "Spring Security reactive resource server; Reactor Mono"
         oidcAccessTokenDecoder = component "Strict RFC 9068 Access-Token Validator" "Enforces exact issuer/audience, RFC 9068 types/claims, <=60m lifetime, 30s skew, RS256/ES256, RSA >=2048, issuer keys, and rejects ID tokens and token key URLs." "Nimbus JOSE + JWT; Reactor Mono"
         trustedOidcIssuerClient = component "Trusted OIDC Issuer Client" "Fetches trusted issuer discovery/JWKS with 2s connect, 3s response, 256KiB decoded body, live-only <=15m caches, coalesced refresh, and 10s failure throttle." "TLS with owner-only trust store; bounded Reactor scheduler" "Component,Trust Boundary"
@@ -119,7 +128,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       }
 
       webExperience = container "Web Experience API" "Exposes the stateless reactive HAL API for repository, collaboration, governance, and administration workflows." "Java 21; Spring Boot 4 WebFlux; OAuth 2 resource server" "Bounded Context" {
-        localCredentialExchangeHttpAdapter = component "Local Credential Exchange HTTP Adapter" "Publishes HAL discovery, extracts direct-peer JSON credentials, delegates once, and maps stable success or problem responses." "Java 21; Spring WebFlux functional routing"
+        localCredentialExchangeHttpAdapter = component "Local Credential Exchange HTTP Adapter" "Publishes only HAL credential exchange and stable responses; recovery and password reset have no HTTP route." "Java 21; Spring WebFlux functional routing"
         localBearerAdmissionBoundary = component "Local Bearer Admission Boundary" "Routes every presented API credential through bearer admission, accepts only Authorization: Bearer, and returns generic failures." "Spring Security WebFlux; request-scoped security context"
         oidcBearerAdmissionBoundary = component "OIDC Bearer Admission Boundary" "Accepts live WebFlux Authorization Bearer requests; maps invalid credentials to generic 401 and valid unbound or inactive identities to generic 403." "Spring Security WebFlux; request-scoped security context" "Component,Trust Boundary"
         oidcApiHttpAdapter = component "OIDC API HTTP Adapter" "Exposes only the authenticated OIDC API root without LOCAL credential routes, OAuth client login, cookies, or sessions." "Java 21; Spring WebFlux functional routing"
@@ -128,6 +137,8 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       metadataStore = container "SQLite Metadata Database" "Stores catalog, access, collaboration, governance audit, lifecycle, journal, and recovery metadata." "SQLite via synchronous Xerial JDBC; WAL-backed durable volume" "Database"
 
       installationKeyStore = container "Installation Signing-Key Store" "Stores one owner-only installation P-256 private and public signing-key pair for local ES256 access tokens." "Owner-only local filesystem; atomic no-symlink binary key material" "Database"
+
+      installationLockStore = container "Installation Lock State" "Stores the owner-only lock file and live-process marker shared by LOCAL runtime and offline recovery." "Owner-only POSIX filesystem coordination files" "Database"
 
       oidcTrustStore = container "OIDC Issuer Trust Store" "Stores owner-only trust anchors used exclusively to authenticate the configured issuer's HTTPS discovery and JWKS endpoints." "Owner-only PKCS12 file; no-symlink validation" "Database,Owner-Only Trust Boundary"
 
@@ -144,9 +155,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     administrator -> magrathea.browserFrontend.frontendShell "Navigates the administration experience" "Browser interaction"
     administrator -> magrathea.webExperience.localCredentialExchangeHttpAdapter "Discovers and submits local credentials" "HTTPS; HAL+JSON"
     administrator -> magrathea.webExperience.localBearerAdmissionBoundary "Presents a local bearer credential for API admission" "HTTPS; Authorization: Bearer"
-    installationOperator -> magrathea.identityAccess "Performs offline one-shot enrollment and recovery while service is stopped" "OS-local operation; exclusive data lock" {
-      tags "Planned"
-    }
+    installationOperator -> magrathea.identityAccess.localAdministratorCommandAdapter "Runs packaged stopped-service local-administrator recovery" "OS-local CLI; TTY or stdin"
 
     magrathea.browserFrontend.frontendShell -> magrathea.browserFrontend.repositoryPolicyUi "Routes repository Policy navigation while retaining repository context"
     magrathea.browserFrontend.repositoryPolicyUi -> magrathea.browserFrontend.repositoryPolicyState "Uses immutable identity, selection, preview, and honest view-state contracts"
@@ -198,7 +207,24 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.identityAccess.localCredentialExchangeService -> magrathea.identityAccess.es256LocalAccessTokenIssuer "Issues an installation-scoped token after successful verification" "Reactive port; ES256"
     magrathea.identityAccess.es256LocalAccessTokenIssuer -> magrathea.identityAccess.localAccessTokenIssuingPort "Implements compact signed access-token issuance"
     magrathea.identityAccess.es256LocalAccessTokenIssuer -> magrathea.identityAccess.installationSigningKeyAdapter "Acquires the active P-256 signing material" "In-process Java call"
-    magrathea.identityAccess.installationSigningKeyAdapter -> magrathea.installationKeyStore "Loads or atomically creates owner-only signing material" "Atomic filesystem I/O"
+    magrathea.identityAccess.installationSigningKeyAdapter -> magrathea.installationKeyStore "Loads, prepares, or atomically activates owner-only signing material" "Atomic filesystem I/O"
+    magrathea.identityAccess.localAdministratorCommandAdapter -> magrathea.identityAccess.offlineLocalAdministratorRecoverySession "Opens the stopped-service recovery session with the selected secret channel" "In-process Java call"
+    magrathea.identityAccess.offlineLocalAdministratorRecoverySession -> magrathea.identityAccess.ownerOnlyInstallationLock "Acquires and holds the shared installation lock for the complete operation" "Owner-only filesystem lock"
+    magrathea.identityAccess.offlineLocalAdministratorRecoverySession -> magrathea.identityAccess.localAdministratorRecoveryService "Delegates one recovery and closes all bounded resources afterward" "Reactor Mono"
+    magrathea.identityAccess.localAdministratorRecoveryService -> magrathea.identityAccess.argon2idRecoveryCredentialHasher "Hashes a replacement secret only when beginning a new recovery" "Reactor Mono; Argon2id"
+    magrathea.identityAccess.localAdministratorRecoveryService -> magrathea.identityAccess.argon2idLocalCredentialVerifier "Matches a pending or committed replacement without exposing the secret" "Reactor Mono; Argon2id"
+    magrathea.identityAccess.localAdministratorRecoveryService -> magrathea.identityAccess.localAdministratorRecoveryRepositoryPort "Resolves pending or committed state and drives prepare, activate, and complete" "Reactor Mono"
+    magrathea.identityAccess.localAdministratorRecoveryService -> magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter "Executes the crash-safe cross-store recovery protocol" "Reactive port"
+    magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.localAdministratorRecoveryRepositoryPort "Implements recovery intent, activation, completion, and retry lookup"
+    magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.installationSigningKeyAdapter "Fsyncs prepared P-256 material and atomically replaces the active key" "Filesystem adapter"
+    magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.metadataStore "Stores intent, then atomically commits credential, audit, and intent deletion" "SQLite/JDBC on bounded scheduler"
+    magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.ownerOnlyInstallationLock "Requires the held owner-only installation lock for exclusive recovery"
+    magrathea.identityAccess.ownerOnlyInstallationLock -> magrathea.installationLockStore "Claims and releases the shared owner-only lock state" "POSIX lock and live-process owner marker"
+    magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.identityAccess.ownerOnlyInstallationLock "Holds the shared installation lock until Spring context shutdown" "Owner-only filesystem lock"
+    magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.identityAccess.localAdministratorRecoveryState "Requires complete recovery state before identity beans are created" "In-process Java call"
+    magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.webExperience "Allows LOCAL listener startup only after the recovery-state check passes" "Spring context initialization"
+    magrathea.identityAccess.localAdministratorRecoveryState -> magrathea.metadataStore "Rejects durable intent and SQLite journal, WAL, or SHM residue" "SQLite/JDBC and filesystem inspection"
+    magrathea.identityAccess.localAdministratorRecoveryState -> magrathea.installationKeyStore "Rejects prepared replacement-key residue before runtime assembly" "Owner-only filesystem inspection"
     magrathea.identityAccess.sqliteLocalCredentialExchangeRepository -> magrathea.metadataStore "Reads credentials and principal bindings and stores exact-pair failure state" "SQLite/JDBC on bounded scheduler"
     magrathea.identityAccess.oidcBearerAuthenticationManager -> magrathea.identityAccess.oidcAccessTokenDecoder "Validates the strict access-token profile before principal resolution" "Reactive JWT decoder"
     magrathea.identityAccess.oidcAccessTokenDecoder -> magrathea.identityAccess.trustedOidcIssuerClient "Uses only configured-issuer keys; never dereferences token jku or x5u" "Reactor Mono"
@@ -339,24 +365,32 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.repositoryGovernance.policyCompilerEvaluator -> magrathea.repositoryGovernance.policyProjections "Consumes verified projections while Governance Git remains authoritative"
     magrathea.repositoryGovernance -> magrathea.metadataStore "Stores mutable authorization, journal, audit, and customization state" "JDBC on bounded scheduler"
 
-    deploymentEnvironment "Production - Single Node" {
-      deploymentNode "Single Application Host" "Operator-managed host for the application process and durable data volumes." "Server operating system TBD" {
-        deploymentNode "Magrathea Git Application Process" "Co-deploys seven backend contexts while preserving bounded-context ownership." "Java 21 JVM; Spring Boot 4 target; Reactor dedicated bounded-elastic schedulers" {
-          containerInstance magrathea.identityAccess
-          containerInstance magrathea.namespaceCatalog
-          containerInstance magrathea.gitRepository
-          containerInstance magrathea.repositoryGovernance
-          containerInstance magrathea.sshTransport
-          containerInstance magrathea.codeReview
-          containerInstance magrathea.webExperience
+    production = deploymentEnvironment "Production - Single Node" {
+      singleApplicationHost = deploymentNode "Single Application Host" "Operator-managed host for mutually exclusive live runtime and offline recovery processes." "Server operating system TBD" {
+        liveApplicationProcess = deploymentNode "Magrathea Git Live Application Process" "Co-deploys seven backend contexts and owns the installation lock for the full Spring context lifecycle." "Java 21 JVM; Spring Boot 4; Reactor bounded schedulers" {
+          liveIdentityAccess = containerInstance magrathea.identityAccess
+          liveNamespaceCatalog = containerInstance magrathea.namespaceCatalog
+          liveGitRepository = containerInstance magrathea.gitRepository
+          liveRepositoryGovernance = containerInstance magrathea.repositoryGovernance
+          liveSshTransport = containerInstance magrathea.sshTransport
+          liveCodeReview = containerInstance magrathea.codeReview
+          liveWebExperience = containerInstance magrathea.webExperience
         }
 
-        deploymentNode "Owner-Only Installation Data Directory" "Provides OS-local custody for installation metadata and signing material." "Owner-only local filesystem directory or equivalent ACL" {
-          deploymentNode "Durable Metadata Volume" "Durable SQLite storage for catalog, access, collaboration, governance, and lifecycle state." "Local durable filesystem/volume; SQLite database, WAL, and SHM files" {
+        offlineRecoveryProcess = deploymentNode "Offline Local Administrator Recovery Process" "Runs the packaged command without a listener and exits after releasing the installation lock." "Java 21 one-shot CLI process; bounded recovery scheduler" {
+          recoveryIdentityAccess = containerInstance magrathea.identityAccess
+        }
+
+        installationDataDirectory = deploymentNode "Owner-Only Installation Data Directory" "Provides no-symlink OS-local custody and the shared live-process installation lock." "Owner-only POSIX filesystem directory" {
+          installationLockBoundary = deploymentNode "Installation Lock Boundary" "Owner-only lock file and live-process marker shared by runtime and recovery." "POSIX filesystem coordination state" {
+            containerInstance magrathea.installationLockStore
+          }
+
+          deploymentNode "Durable Metadata Volume" "Durable SQLite storage for catalog, access, audit, recovery intent, and journals." "Local durable filesystem; SQLite database and recovery journal files" {
             containerInstance magrathea.metadataStore
           }
 
-          deploymentNode "Installation Signing-Key Volume" "Owner-only local custody for one active P-256 private and public key pair." "Local filesystem; atomic no-symlink key operations" {
+          deploymentNode "Installation Signing-Key Volume" "Owner-only custody for one active P-256 key pair and crash-safe prepared replacement." "Local filesystem; atomic no-symlink key replacement" {
             containerInstance magrathea.installationKeyStore
           }
 
@@ -374,6 +408,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         }
       }
     }
+
   }
 
   views {
@@ -409,6 +444,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       include magrathea.webExperience
       include magrathea.metadataStore
       include magrathea.installationKeyStore
+      include magrathea.installationLockStore
       include magrathea.oidcTrustStore
       include magrathea.governanceGitStore
       include magrathea.bareRepositoryStore
@@ -428,6 +464,28 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       include magrathea.identityAccess.argon2idLocalCredentialVerifier
       include magrathea.identityAccess.es256LocalAccessTokenIssuer
       include magrathea.identityAccess.installationSigningKeyAdapter
+      include magrathea.metadataStore
+      include magrathea.installationKeyStore
+      autoLayout lr
+    }
+
+    component magrathea.identityAccess "LocalAdministratorRecoveryComponents" {
+      title "C3 Identity and Access: Offline Local Administrator Recovery"
+      description "Shows packaged secret dispatch, exclusive lifecycle locking, crash-safe key replacement, SQLite completion, retries, and pre-bind refusal."
+      include installationOperator
+      include magrathea.identityAccess.localAdministratorCommandAdapter
+      include magrathea.identityAccess.offlineLocalAdministratorRecoverySession
+      include magrathea.identityAccess.localAdministratorRecoveryService
+      include magrathea.identityAccess.localAdministratorRecoveryRepositoryPort
+      include magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter
+      include magrathea.identityAccess.argon2idRecoveryCredentialHasher
+      include magrathea.identityAccess.argon2idLocalCredentialVerifier
+      include magrathea.identityAccess.installationSigningKeyAdapter
+      include magrathea.identityAccess.ownerOnlyInstallationLock
+      include magrathea.installationLockStore
+      include magrathea.identityAccess.localRuntimeLifecycleGate
+      include magrathea.identityAccess.localAdministratorRecoveryState
+      include magrathea.webExperience
       include magrathea.metadataStore
       include magrathea.installationKeyStore
       autoLayout lr
@@ -648,6 +706,44 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       include magrathea.webExperience
       include magrathea.metadataStore
       include magrathea.governanceGitStore
+      autoLayout lr
+    }
+
+    dynamic magrathea.identityAccess "OfflineLocalAdministratorRecovery" {
+      title "Runtime: Crash-Safe Offline Local Administrator Recovery"
+      description "One packaged TTY or stdin operation rotates the sole LOCAL credential and current key. A same-current-secret post-COMMIT retry is idempotent; a different secret starts recovery."
+      installationOperator -> magrathea.identityAccess.localAdministratorCommandAdapter "1. Run no-flag TTY or --secret-stdin recovery while the service is stopped"
+      magrathea.identityAccess.localAdministratorCommandAdapter -> magrathea.identityAccess.offlineLocalAdministratorRecoverySession "2. Pass the in-memory secret without argv, environment, logging, or HTTP"
+      magrathea.identityAccess.offlineLocalAdministratorRecoverySession -> magrathea.identityAccess.ownerOnlyInstallationLock "3. Acquire the shared owner-only lock for the complete operation"
+      magrathea.identityAccess.offlineLocalAdministratorRecoverySession -> magrathea.identityAccess.localAdministratorRecoveryService "4. Delegate recovery on bounded resources"
+      magrathea.identityAccess.localAdministratorRecoveryService -> magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter "5. Resolve pending intent or same-secret committed completion"
+      magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.ownerOnlyInstallationLock "Requires the held owner-only lock for exclusive recovery"
+      magrathea.identityAccess.localAdministratorRecoveryService -> magrathea.identityAccess.argon2idRecoveryCredentialHasher "6. Hash only a new replacement secret as fresh Argon2id PHC"
+      magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.installationSigningKeyAdapter "7. Prepare fresh P-256 material before durable intent"
+      magrathea.identityAccess.installationSigningKeyAdapter -> magrathea.installationKeyStore "8. Write and fsync the owner-only prepared key"
+      magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.metadataStore "9. Commit the recovery intent in SQLite"
+      magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.installationSigningKeyAdapter "10. Activate only the prepared key named by the intent"
+      magrathea.identityAccess.installationSigningKeyAdapter -> magrathea.installationKeyStore "11. Atomically replace and verify the active current key"
+      magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.metadataStore "12. Commit PHC, four-field audit, and intent deletion in one transaction"
+      magrathea.identityAccess.offlineLocalAdministratorRecoverySession -> magrathea.identityAccess.ownerOnlyInstallationLock "13. Release the lock only after recovery resources close"
+      autoLayout lr
+    }
+
+    dynamic magrathea.identityAccess "InterruptedLocalAdministratorRecovery" {
+      title "Runtime: Interrupted Recovery Resume and Pre-Bind Refusal"
+      description "An activated key with open intent blocks LOCAL startup. Only the same stopped-service secret resumes; normal rotation policy and external enrollment are outside this flow."
+      magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.installationSigningKeyAdapter "1. Request activation of the prepared replacement key"
+      magrathea.identityAccess.installationSigningKeyAdapter -> magrathea.installationKeyStore "2. Atomically activate and verify the replacement key"
+      magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.metadataStore "3. Leave durable intent when execution stops before SQLite completion"
+      magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.identityAccess.ownerOnlyInstallationLock "4. Acquire the lock before creating LOCAL identity beans"
+      magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.identityAccess.localAdministratorRecoveryState "5. Check prepared-key and SQLite recovery residue before listener bind"
+      magrathea.identityAccess.localAdministratorRecoveryState -> magrathea.installationKeyStore "6. Detect prepared-key residue or confirm its absence"
+      magrathea.identityAccess.localAdministratorRecoveryState -> magrathea.metadataStore "7. Detect intent, journal, WAL, or SHM residue and refuse startup"
+      magrathea.identityAccess.localAdministratorCommandAdapter -> magrathea.identityAccess.offlineLocalAdministratorRecoverySession "8. Resume through the same stopped-service packaged command"
+      magrathea.identityAccess.localAdministratorRecoveryService -> magrathea.identityAccess.argon2idLocalCredentialVerifier "9. Require the same replacement secret for an open intent"
+      magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.metadataStore "10. Commit credential, audit, and intent deletion atomically"
+      magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.ownerOnlyInstallationLock "Requires the held owner-only lock for exclusive recovery"
+      magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.webExperience "11. Permit listener startup only after complete state validation"
       autoLayout lr
     }
 
@@ -900,6 +996,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       include *
       autoLayout lr
     }
+
 
     styles {
       element "Person" {

@@ -1,6 +1,8 @@
 package works.magrathea.git.identity.access.infrastructure;
 
 import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
+import static java.nio.file.StandardCopyOption.ATOMIC_MOVE;
+import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
 import static java.nio.file.StandardOpenOption.CREATE_NEW;
 import static java.nio.file.StandardOpenOption.READ;
 import static java.nio.file.StandardOpenOption.WRITE;
@@ -38,6 +40,8 @@ import java.util.Set;
 public final class InstallationSigningKeyStore {
 
     public static final String SIGNING_MATERIAL_FILENAME = "local-access-signing-material.bin";
+    public static final String RECOVERY_PREPARED_FILENAME =
+            ".local-admin-recovery-signing-material.prepared";
 
     private static final int FORMAT_VERSION = 1;
     private static final int MAX_KEY_BYTES = 4096;
@@ -60,6 +64,69 @@ public final class InstallationSigningKeyStore {
 
     public Path materialPath() {
         return materialPath;
+    }
+
+    /** Writes and fsyncs one fresh owner-only recovery key without activating it. */
+    public SigningMaterial prepareReplacement() {
+        load();
+        Path directory = materialPath.getParent();
+        Path preparedPath = directory.resolve(RECOVERY_PREPARED_FILENAME);
+        if (Files.exists(preparedPath, NOFOLLOW_LINKS)) {
+            throw new LocalAdministratorInfrastructureException();
+        }
+        SigningMaterial generated = generate();
+        byte[] encoded = encode(generated);
+        try {
+            try (FileChannel channel = FileChannel.open(
+                    preparedPath,
+                    Set.of(CREATE_NEW, WRITE),
+                    PosixFilePermissions.asFileAttribute(OWNER_FILE_PERMISSIONS))) {
+                ByteBuffer bytes = ByteBuffer.wrap(encoded);
+                while (bytes.hasRemaining()) {
+                    channel.write(bytes);
+                }
+                channel.force(true);
+            }
+            forceDirectory(directory);
+            validateMaterialFile(preparedPath);
+            return generated;
+        } catch (IOException | UnsupportedOperationException failure) {
+            deleteQuietly(preparedPath, failure);
+            throw new LocalAdministratorInfrastructureException(failure);
+        } finally {
+            Arrays.fill(encoded, (byte) 0);
+        }
+    }
+
+    /** Loads the durable prepared recovery key without changing active material. */
+    public SigningMaterial preparedReplacement() {
+        return load(materialPath.getParent().resolve(RECOVERY_PREPARED_FILENAME));
+    }
+
+    /** Atomically activates the expected prepared key, or confirms prior activation on resume. */
+    public void activatePreparedReplacement(String expectedKid) {
+        requireOpaqueKid(expectedKid);
+        Path directory = materialPath.getParent();
+        Path preparedPath = directory.resolve(RECOVERY_PREPARED_FILENAME);
+        if (!Files.exists(preparedPath, NOFOLLOW_LINKS)) {
+            if (!load().kid().equals(expectedKid)) {
+                throw new LocalAdministratorInfrastructureException();
+            }
+            return;
+        }
+        if (!load(preparedPath).kid().equals(expectedKid)) {
+            throw new LocalAdministratorInfrastructureException();
+        }
+        try {
+            Files.move(preparedPath, materialPath, ATOMIC_MOVE, REPLACE_EXISTING);
+            forceDirectory(directory);
+            validateMaterialFile(materialPath);
+            if (!load().kid().equals(expectedKid)) {
+                throw new LocalAdministratorInfrastructureException();
+            }
+        } catch (IOException | UnsupportedOperationException failure) {
+            throw new LocalAdministratorInfrastructureException(failure);
+        }
     }
 
     private SigningMaterial loadOrCreate(Path directory) {
@@ -97,10 +164,14 @@ public final class InstallationSigningKeyStore {
     }
 
     private SigningMaterial load() {
-        validateMaterialFile();
+        return load(materialPath);
+    }
+
+    private static SigningMaterial load(Path path) {
+        validateMaterialFile(path);
         byte[] encoded;
         try {
-            encoded = Files.readAllBytes(materialPath);
+            encoded = Files.readAllBytes(path);
         } catch (IOException failure) {
             throw new LocalAdministratorInfrastructureException(failure);
         }
@@ -168,9 +239,13 @@ public final class InstallationSigningKeyStore {
     }
 
     private void validateMaterialFile() {
+        validateMaterialFile(materialPath);
+    }
+
+    private static void validateMaterialFile(Path path) {
         try {
             PosixFileAttributes attributes = Files.readAttributes(
-                    materialPath, PosixFileAttributes.class, NOFOLLOW_LINKS);
+                    path, PosixFileAttributes.class, NOFOLLOW_LINKS);
             if (!attributes.isRegularFile()
                     || !attributes.permissions().equals(OWNER_FILE_PERMISSIONS)) {
                 throw new LocalAdministratorInfrastructureException();

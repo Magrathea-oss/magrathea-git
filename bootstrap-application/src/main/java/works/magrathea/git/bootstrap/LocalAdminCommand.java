@@ -10,9 +10,12 @@ import java.util.Arrays;
 import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 import works.magrathea.git.identity.access.application.InitializeLocalAdministratorCommand;
+import works.magrathea.git.identity.access.application.RecoverLocalAdministratorCommand;
 import works.magrathea.git.identity.access.infrastructure.LocalAdministratorInfrastructureException;
 import works.magrathea.git.identity.access.infrastructure.OfflineLocalAdministratorInitializationSession;
+import works.magrathea.git.identity.access.infrastructure.OfflineLocalAdministratorRecoverySession;
 import works.magrathea.git.identity.access.repository.application.LocalAdministratorInitializationRejectedException;
+import works.magrathea.git.identity.access.repository.application.LocalAdministratorRecoveryRejectedException;
 
 /** Thin OS-local adapter: extract arguments/secret, delegate to the use case, emit a stable outcome. */
 public final class LocalAdminCommand {
@@ -44,7 +47,7 @@ public final class LocalAdminCommand {
         try {
             invocation = Invocation.parse(arguments);
         } catch (RuntimeException invalidInvocation) {
-            standardError.println("Invalid local administrator initialization request.");
+            standardError.println(invalidInvocationMessage(arguments));
             return INVALID_INVOCATION;
         }
 
@@ -53,25 +56,27 @@ public final class LocalAdminCommand {
             suppliedSecret = invocation.secretFromStdin()
                     ? readSecretFromStdin(standardInput)
                     : readSecretFromConsole(consoleSecretSource);
-            try (OfflineLocalAdministratorInitializationSession session =
-                    OfflineLocalAdministratorInitializationSession.open(invocation.dataDirectory())) {
-                InitializeLocalAdministratorCommand command =
-                        new InitializeLocalAdministratorCommand(invocation.username(), suppliedSecret);
-                session.useCase().initialize(command).toFuture().get();
+            if (invocation.operation() == Operation.INITIALIZE) {
+                initialize(invocation, suppliedSecret);
+                standardOutput.println("Local administrator initialized.");
+            } else {
+                recover(invocation, suppliedSecret);
+                standardOutput.println("Local administrator recovered.");
             }
-            standardOutput.println("Local administrator initialized.");
             return SUCCESS;
         } catch (ExecutionException failure) {
-            return respondToFailure(failure.getCause(), standardError);
+            return respondToFailure(
+                    invocation.operation(), failure.getCause(), standardError);
         } catch (InterruptedException failure) {
             Thread.currentThread().interrupt();
-            standardError.println("Local administrator initialization is unavailable.");
+            standardError.println(unavailableMessage(invocation.operation()));
             return INFRASTRUCTURE_UNAVAILABLE;
-        } catch (LocalAdministratorInitializationRejectedException failure) {
-            standardError.println("Local administrator initialization was refused.");
+        } catch (LocalAdministratorInitializationRejectedException
+                | LocalAdministratorRecoveryRejectedException failure) {
+            standardError.println(refusedMessage(invocation.operation()));
             return INITIALIZATION_REFUSED;
         } catch (LocalAdministratorInfrastructureException | IOException failure) {
-            standardError.println("Local administrator initialization is unavailable.");
+            standardError.println(unavailableMessage(invocation.operation()));
             return INFRASTRUCTURE_UNAVAILABLE;
         } finally {
             if (suppliedSecret != null) {
@@ -80,13 +85,59 @@ public final class LocalAdminCommand {
         }
     }
 
-    private static int respondToFailure(Throwable failure, PrintStream standardError) {
-        if (failure instanceof LocalAdministratorInitializationRejectedException) {
-            standardError.println("Local administrator initialization was refused.");
+    private static void initialize(Invocation invocation, char[] suppliedSecret)
+            throws ExecutionException, InterruptedException {
+        try (OfflineLocalAdministratorInitializationSession session =
+                OfflineLocalAdministratorInitializationSession.open(invocation.dataDirectory())) {
+            InitializeLocalAdministratorCommand command =
+                    new InitializeLocalAdministratorCommand(invocation.username(), suppliedSecret);
+            session.useCase().initialize(command).toFuture().get();
+        }
+    }
+
+    private static void recover(Invocation invocation, char[] suppliedSecret)
+            throws ExecutionException, InterruptedException {
+        try (OfflineLocalAdministratorRecoverySession session =
+                OfflineLocalAdministratorRecoverySession.open(invocation.dataDirectory())) {
+            RecoverLocalAdministratorCommand command =
+                    new RecoverLocalAdministratorCommand(suppliedSecret);
+            session.useCase().recover(command).toFuture().get();
+        }
+    }
+
+    private static int respondToFailure(
+            Operation operation, Throwable failure, PrintStream standardError) {
+        if (failure instanceof LocalAdministratorInitializationRejectedException
+                || failure instanceof LocalAdministratorRecoveryRejectedException) {
+            standardError.println(refusedMessage(operation));
             return INITIALIZATION_REFUSED;
         }
-        standardError.println("Local administrator initialization is unavailable.");
+        standardError.println(unavailableMessage(operation));
         return INFRASTRUCTURE_UNAVAILABLE;
+    }
+
+    private static String invalidInvocationMessage(String[] arguments) {
+        return isRecoveryRequest(arguments)
+                ? "Invalid local administrator recovery request."
+                : "Invalid local administrator initialization request.";
+    }
+
+    private static String refusedMessage(Operation operation) {
+        return operation == Operation.RECOVER
+                ? "Local administrator recovery was refused."
+                : "Local administrator initialization was refused.";
+    }
+
+    private static String unavailableMessage(Operation operation) {
+        return operation == Operation.RECOVER
+                ? "Local administrator recovery is unavailable."
+                : "Local administrator initialization is unavailable.";
+    }
+
+    private static boolean isRecoveryRequest(String[] arguments) {
+        return arguments != null
+                && arguments.length > 1
+                && "recover".equals(arguments[1]);
     }
 
     private static char[] readSecretFromConsole(ConsoleSecretSource source) throws IOException {
@@ -130,15 +181,28 @@ public final class LocalAdminCommand {
         }
     }
 
-    private record Invocation(Path dataDirectory, String username, boolean secretFromStdin) {
+    private enum Operation {
+        INITIALIZE,
+        RECOVER
+    }
+
+    private record Invocation(
+            Operation operation,
+            Path dataDirectory,
+            String username,
+            boolean secretFromStdin) {
 
         private static Invocation parse(String[] arguments) {
             if (arguments == null
-                    || arguments.length < 6
-                    || !"local-admin".equals(arguments[0])
-                    || !"init".equals(arguments[1])) {
-                throw new IllegalArgumentException("Not a local-admin init invocation");
+                    || arguments.length < 4
+                    || !"local-admin".equals(arguments[0])) {
+                throw new IllegalArgumentException("Not a local-admin invocation");
             }
+            Operation operation = switch (arguments[1]) {
+                case "init" -> Operation.INITIALIZE;
+                case "recover" -> Operation.RECOVER;
+                default -> throw new IllegalArgumentException("Unsupported local-admin operation");
+            };
 
             Path dataDirectory = null;
             String username = null;
@@ -152,7 +216,9 @@ public final class LocalAdminCommand {
                         dataDirectory = Path.of(arguments[index]);
                     }
                     case "--username" -> {
-                        if (username != null || ++index >= arguments.length) {
+                        if (operation == Operation.RECOVER
+                                || username != null
+                                || ++index >= arguments.length) {
                             throw new IllegalArgumentException("Invalid username option");
                         }
                         username = arguments[index];
@@ -166,10 +232,12 @@ public final class LocalAdminCommand {
                     default -> throw new IllegalArgumentException("Unsupported option");
                 }
             }
-            if (dataDirectory == null || username == null || username.isEmpty()) {
-                throw new IllegalArgumentException("Required local initialization input is absent");
+            if (dataDirectory == null
+                    || (operation == Operation.INITIALIZE
+                            && (username == null || username.isEmpty()))) {
+                throw new IllegalArgumentException("Required local administrator input is absent");
             }
-            return new Invocation(dataDirectory, username, secretFromStdin);
+            return new Invocation(operation, dataDirectory, username, secretFromStdin);
         }
     }
 }

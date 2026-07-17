@@ -33,6 +33,8 @@ import works.magrathea.git.identity.access.infrastructure.Argon2idLocalCredentia
 import works.magrathea.git.identity.access.infrastructure.Es256LocalAccessTokenIssuer;
 import works.magrathea.git.identity.access.infrastructure.InstallationSigningKeyStore;
 import works.magrathea.git.identity.access.infrastructure.LocalAccessTokenDecoder;
+import works.magrathea.git.identity.access.infrastructure.LocalAdministratorRecoveryState;
+import works.magrathea.git.identity.access.infrastructure.OwnerOnlyInstallationLock;
 import works.magrathea.git.identity.access.infrastructure.SqliteLocalCredentialExchangeRepository;
 import works.magrathea.git.web.experience.adapter.LocalCredentialExchangeHttpAdapter;
 
@@ -45,6 +47,27 @@ import works.magrathea.git.web.experience.adapter.LocalCredentialExchangeHttpAda
         havingValue = "true")
 public class LocalAuthenticationConfiguration {
 
+    /** Acquires complete LOCAL state before identity beans and holds it until context shutdown. */
+    @Bean(destroyMethod = "close")
+    OwnerOnlyInstallationLock localRuntimeInstallationLock(
+            LocalAuthenticationProperties properties) {
+        requireLocal(properties);
+        OwnerOnlyInstallationLock lock =
+                OwnerOnlyInstallationLock.acquire(properties.dataDirectory());
+        try {
+            LocalAdministratorRecoveryState.requireCompleteForRuntime(
+                    properties.dataDirectory());
+            return lock;
+        } catch (RuntimeException failure) {
+            try {
+                lock.close();
+            } catch (RuntimeException closeFailure) {
+                failure.addSuppressed(closeFailure);
+            }
+            throw failure;
+        }
+    }
+
     @Bean
     @ConditionalOnMissingBean
     Clock localAuthenticationClock() {
@@ -53,7 +76,8 @@ public class LocalAuthenticationConfiguration {
 
     @Bean
     SqliteLocalCredentialExchangeRepository localCredentialExchangeRepository(
-            LocalAuthenticationProperties properties) {
+            LocalAuthenticationProperties properties,
+            OwnerOnlyInstallationLock localRuntimeInstallationLock) {
         requireLocal(properties);
         return new SqliteLocalCredentialExchangeRepository(
                 properties.dataDirectory(),
@@ -71,7 +95,8 @@ public class LocalAuthenticationConfiguration {
 
     @Bean
     InstallationSigningKeyStore installationSigningKeyStore(
-            LocalAuthenticationProperties properties) {
+            LocalAuthenticationProperties properties,
+            OwnerOnlyInstallationLock localRuntimeInstallationLock) {
         return new InstallationSigningKeyStore(properties.dataDirectory());
     }
 
