@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "482d5ae1-a827-4a9c-b0b6-7a1d16d806d4",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_WARNING",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 347,
+    "eventsSha256": "ff1e63e6a094bba49af2e247d75322e591b9752a2da91a6000d795ef1b8b29e3",
+    "finalEventHash": "d39bebb2dd263cd7574ab2ea6010d370b05ddb4b01f699ea19331d160c3126fd",
+    "metadataSha256": "9c15eccdc9719f9fa437c517ba4519335c7f5f961ab7457d89e2856cc725e0bd",
+    "sealSha256": "30b9f0371dab4cd2ae60b56bb39e6b0f3f3e9b87f6d6032ddf60508393775537",
+    "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_TRACKED_STORY_DIFF_ONLY",
+    "sealedWorktreePatchSha256": "a3d276a37bf144db2920e17153f9b7fcf2e8a5d04a315a369ffb0d166bc5d694",
+    "boundedBehaviorPatchSha256": "2937168839d5d3c274f4722d8b82d2a819ae469f1816f435460037c3ce7d2ad8"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "describeToolCallId": "call_KPOCOaFEiNR7WPiXoK5SVjgW|fc_0280a6ae74be006b016a59729038f4819181397b8134b4ca91",
+    "generationToolCallId": "call_YfIATUWuGe1uX5oZ7GeXKahW|fc_0280a6ae74be006b016a5972d46fd881919a148250c1da9dd9",
+    "generationCommand": "cd identity-access-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --report target/external-subject-key-generated-run.json --generation-report target/external-subject-key-generation.json",
+    "generationOutputLine": "Generated record skeleton: src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java",
+    "productionPath": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java",
+    "manualProductionShellBeforeGeneration": false,
+    "status": "PASS",
+    "reason": "The generation action created the exact record skeleton and applied both planned writes with zero pending work. The combined command then exited 1 only because compilation exposed a specification-DSL name collision; this post-generation failure does not alter the successful creation provenance."
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 347 zero-rooted canonical event links, source hashes, seal bindings, supplied seal SHA-256, and terminal hash independently recomputed."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 56 source tool starts match unique structured assistant calls and complete later tool results with identical names and arguments."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "spec-driven, bdd-java-spec-driven-v9, bdd-java, RAW_EVENT_STREAM, openai-codex/gpt-5.6-sol, and runtime tool-registry fingerprint e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d agree."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline result sequence 33 binds exact selected JAR path, launcher 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "newSubjectBoundary",
+      "status": "PASS",
+      "evidence": "Sequence 75 proves subject and specification absent; describe at 132/135 generated the initial specification and explicitly no production class; sequence 171 is the first specification edit; RED and dry-run results at 183/189 explicitly wrote no production file; the run --generate action at 198/201 is the first creator and reports the exact Generated record skeleton path."
+    },
+    {
+      "name": "generationApplication",
+      "status": "PASS",
+      "evidence": "Generation report sequence 219 records SPEC_SUPPORT and TYPE_SKELETON APPLIED, appliedWrites 2, pendingGenerationWork 0, and no pending stubs; generated production content is the exact two-component record."
+    },
+    {
+      "name": "redGreenChronology",
+      "status": "PASS",
+      "evidence": "Corrected Java 21 baseline 5/5; one generated-spec behavior edit; meaningful missing-production RED; JavaSpec generation; one behavior-preserving specification correction for the DSL collision; selected 1/1, complete subject 1/1, all domain examples 6/6, module Maven PASS, and final zero pending generation work."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one example proves immutable exact issuer-plus-subject sequence identity: identical pairs are equal while issuer case, subject case, and composed U+00C5 versus decomposed U+0041 U+030A are distinct; URI and Unicode normalization are absent."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two authorized new pure-domain paths were created; final hashes eeeeec68... and a0367702... agree with sealed evidence, current postimages, and the reversible bounded patch."
+    },
+    {
+      "name": "java8DefaultBaselineIncident",
+      "status": "WARN",
+      "evidence": "The first baseline omitted --profile java21 and failed on existing records under the Java 8 default without writes. The corrected Java 21 baseline passed before describe or any authoring action."
+    },
+    {
+      "name": "javaSpecDslSubjectCollision",
+      "status": "WARN",
+      "evidence": "Post-generation compilation exposed inherited ObjectBehavior.subject() shadowing the record component matcher. One specification-only correction asserted configured.subject() directly; production shape and approved behavior were unchanged."
+    },
+    {
+      "name": "sealedPatchDisclosure",
+      "status": "WARN",
+      "evidence": "The authentic 10,902-byte seal-bound patch contains only the pre-existing tracked Story feature diff and excludes the two untracked behavior files; sealed lifecycle events, postimages, and the reversible bounded patch close the behavior scope."
+    },
+    {
+      "name": "preexistingWorkPreservation",
+      "status": "PASS",
+      "evidence": "Pre-existing REQ-AUTH-004 Story feature and acceptance files remain unchanged throughout this pure-domain trace and outside the bounded behavior patch."
+    },
+    {
+      "name": "workflowOwnedSchema",
+      "status": "PASS",
+      "evidence": "Raw episode is prepared for direct validation against the installed workflow-owned V2 schema."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+    }
+  ]
+}

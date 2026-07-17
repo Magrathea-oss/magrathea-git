@@ -1,0 +1,60 @@
+diff --git a/src/test/resources/features/stateless-local-and-oidc-security.feature b/src/test/resources/features/stateless-local-and-oidc-security.feature
+index 0083358..fe7d80a 100644
+--- a/src/test/resources/features/stateless-local-and-oidc-security.feature
++++ b/src/test/resources/features/stateless-local-and-oidc-security.feature
+@@ -90,30 +90,33 @@ Business Need: Protect each installation with one explicit stateless authenticat
+   Scenario Outline: Admit an external principal only through a completely validated exact access-token binding
+     Given "OIDC" mode trusts exact issuer "https://id.example.test" and audience "magrathea-api"
+     And its allowed asymmetric algorithms are "RS256,ES256", maximum access-token lifetime is 60 minutes, and clock skew is 30 seconds
+-    And HTTPS issuer metadata and issuer-owned keys are consistent with that configured issuer
+-    And exact case-sensitive binding ("https://id.example.test", "Alice-42") maps to immutable local principal "d3a4414b-62bc-4682-81c0-760020315215"
+-    When a bearer token has <token variation>
+-    Then the request is <outcome>
+-    And admission requires a signed RFC 9068 access token of exact type "at+jwt" or "application/at+jwt"
+-    And admission requires "iss", "sub", "aud", "exp", "client_id", "iat", and "jti", the expected audience, an allowed asymmetric algorithm and issuer-owned key, a non-expired token, no future "iat" beyond skew, and lifetime within the configured maximum
+-    And identity lookup compares the decoded "iss" and "sub" as exact case-sensitive Unicode scalar sequences without URI or Unicode normalization
+-    And no principal is linked or provisioned from "sub" alone, username, email, display name, group, role, scope, or entitlement
+-    And an invalid token fails closed with a generic 401 while an unmapped or inactive valid pair receives the same generic 403 as no global API admission
+-    And an unknown "kid" permits only a bounded refresh from the configured issuer metadata and key location
+-    And a token-provided "jku" or "x5u" key URL is never followed
++    And a real HTTPS issuer endpoint presents a certificate accepted by the configured trust store, serves metadata whose exact "issuer" is "https://id.example.test", and identifies its HTTPS issuer-owned JWKS location
++    And the production issuer client limits each metadata or JWKS exchange to a 2-second connect, a 3-second response, and a 256-KiB decoded body
++    And metadata and JWKS cache entries expire no later than 15 minutes, stale entries are not used after expiry, and an unknown "kid" can cause at most one refresh per request and one refresh per issuer in 10 seconds
++    And every metadata and JWKS value used by this outline is acquired by the production client through those real trusted HTTPS exchanges; test-only direct key or decoder injection is not evidence
++    And current durable binding ("https://id.example.test", "Ålice-42" using U+00C5) is active and maps to immutable local principal "d3a4414b-62bc-4682-81c0-760020315215"
++    And current durable binding ("https://id.example.test", "Dormant-7") exists but is inactive
++    When for <case group>, each token described by <token variation> is sent as "Authorization: Bearer <compact-token>" on a real live-socket HTTP GET to "/api" through the production WebFlux listener
++    Then <outcome>
++    And only a signed RFC 9068 access token with exact "typ" value "at+jwt" or "application/at+jwt" is eligible for admission
++    And eligible claims include present "iss", "sub", "aud", "exp", "client_id", "iat", and "jti" values, with "client_id" and "jti" each a nonempty string
++    And eligibility requires the exact issuer and expected audience, an allowed asymmetric algorithm and a currently verifiable key from the configured issuer JWKS, "iat" no more than 30 seconds in the future, and a positive "exp" minus "iat" no greater than 60 minutes
++    And a token is expired only when the validation instant is more than 30 seconds after "exp"
++    And only after token validation, the decoded exact ("iss", "sub") pair resolves through the current durable binding store to an active immutable local principal before current server authorization
++    And binding lookup compares exact case-sensitive Unicode scalar sequences without case folding, URI normalization, or Unicode normalization
++    And no principal, binding, or grant is linked, provisioned, or inferred from "sub" alone, username, email, display name, group, role, scope, or entitlement
++    And every invalid token fails closed with the same generic 401 and standards-compliant "WWW-Authenticate" challenge, while every valid token with an unmapped or inactive exact pair receives the same generic 403 as no global API admission
++    And any unknown "kid" refresh uses only the bounded configured-issuer metadata and JWKS location, and a token-provided "jku" or "x5u" trap endpoint is never contacted
+ 
+     Examples:
+-      | token variation                                                                                               | outcome                                                             |
+-      | every required access-token field valid and exact ("iss", "sub") equal to the configured binding             | admitted as principal "d3a4414b-62bc-4682-81c0-760020315215"        |
+-      | a valid signature but "sub" "alice-42" differing only by case                                                 | rejected with the generic 403                                       |
+-      | a valid signature but issuer "https://ID.example.test" differing only by case                                 | rejected with the generic 401                                       |
+-      | a valid signature but the wrong audience                                                                      | rejected with the generic 401                                       |
+-      | a valid signature but a missing "jti"                                                                         | rejected with the generic 401                                       |
+-      | an expired token or a token whose "iat" is in the future beyond clock skew                                   | rejected with the generic 401                                       |
+-      | a valid signature but lifetime beyond the configured maximum                                                  | rejected with the generic 401                                       |
+-      | an unsigned token, unconfigured algorithm, or key not owned by the configured issuer                         | rejected with the generic 401                                       |
+-      | an ID token whose signature, issuer, and audience would otherwise validate                                    | rejected with the generic 401                                       |
+-      | an unknown "kid" whose bounded configured-issuer key refresh cannot produce a current verifiable issuer key  | rejected with the generic 401                                       |
++      | case group            | token variation                                                                                                                                                                                                                              | outcome                                                                                                                                                                           |
++      | accepted profiles     | four otherwise valid tokens with exact ("alg", "typ") pairs ("RS256", "at+jwt"), ("RS256", "application/at+jwt"), ("ES256", "at+jwt"), and ("ES256", "application/at+jwt"), each with exact active binding, all required claims, nonempty "client_id" and "jti", and a 60-minute lifetime | all four requests are admitted as principal "d3a4414b-62bc-4682-81c0-760020315215" and only then proceed to current authorization                                                 |
++      | exact binding         | valid tokens using "ålice-42" with U+00E5, canonically equivalent "Ålice-42" with U+0041 U+030A, an unmapped subject carrying username, email, group, role, scope, and entitlement claims, or inactive subject "Dormant-7"                       | every request receives the generic 403, no alternate pair resolves, and no principal, binding, or grant is created or changed                                                     |
++      | exact issuer          | an otherwise valid token whose "iss" is "https://ID.example.test", differs by a trailing slash, or is URI-equivalent without being the exact configured sequence                                                                           | every request receives the generic 401 before binding resolution                                                                                                                  |
++      | required token data   | otherwise valid tokens with the wrong audience, any one required claim absent, an empty "client_id", or an empty "jti"                                                                                                                      | every request receives the generic 401 before binding resolution                                                                                                                  |
++      | temporal bounds       | otherwise valid tokens expired more than 30 seconds beyond skew, with "iat" more than 30 seconds in the future, with nonpositive lifetime, or with lifetime greater than 60 minutes                                                           | every request receives the generic 401 before binding resolution                                                                                                                  |
++      | signature and profile | unsigned tokens, tokens using an algorithm other than RS256 or ES256, tokens not verifiable by a current configured-issuer key, or an ID token whose signature, issuer, and audience would otherwise validate                                  | every request receives the generic 401 before binding resolution                                                                                                                  |
++      | controlled key refresh | an otherwise valid token with an unknown "kid" and attacker-controlled "jku" and "x5u", where the cached configured JWKS and its refresh both omit that key                                                                              | the request receives the generic 401 after exactly one bounded real HTTPS refresh of the configured issuer JWKS, with zero requests to either token-provided trap endpoint         |
+ 
+   @REQ-AUTH-005 @functional-requirement @non-functional-requirement @not-implemented
+   Scenario: Recover the existing local administrator offline and invalidate every old token

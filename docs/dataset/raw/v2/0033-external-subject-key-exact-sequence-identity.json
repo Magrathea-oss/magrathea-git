@@ -1,0 +1,821 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0033-external-subject-key-exact-sequence-identity",
+  "parentEpisodeId": null,
+  "continuationId": "external-subject-key-exact-sequence-identity",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+    "initialCommit": "844ca8a7f82e777d0e19c2a2b44a9019043065fb",
+    "initialTree": "0c96007e916af74073eddccf890e130b777e7976",
+    "finalCommit": "844ca8a7f82e777d0e19c2a2b44a9019043065fb",
+    "finalTree": "0c96007e916af74073eddccf890e130b777e7976",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-3790931",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-3790931; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 authoritative",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Pre-existing REQ-AUTH-004 Story/acceptance work was preserved. Exactly two authorized new pure-domain files were created; HEAD/tree stayed unchanged.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement exactly ONE pure-domain Spec-BDD slice supporting REQ-AUTH-004 in identity-access-domain: immutable ExternalSubjectKey identity over decoded issuer and subject strings with exact case-sensitive Unicode sequence equality and no URI or Unicode normalization. One example must prove configured (https://id.example.test, Ålice-42 U+00C5) equals only the same pair, while issuer-case variation, subject-case variation, and canonically equivalent decomposed A\\u030Alice-42 are distinct. No input bounds/validation, binding active state, persistence, JWT/HTTPS/application/adapter behavior. Subject/spec absent: strict javaspec describe→generate skeleton→meaningful RED→smallest GREEN, fingerprint/provenance, stop, leave uncommitted, request dataset.",
+    "requirements": [
+      "REQ-AUTH-004",
+      "ADR-0012"
+    ],
+    "requirementIds": [
+      "REQ-AUTH-004"
+    ],
+    "scenarioIds": [
+      "REQ-AUTH-004-SPEC-001",
+      "Admit an external principal only through a completely validated exact access-token binding"
+    ],
+    "allowedFiles": [
+      "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java",
+      "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java",
+      "identity-access-domain/target/** (ignored verification evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "One sealed pure-domain new-subject JavaSpec RAW_EVENT_STREAM with exact executable provenance, strict describe/generate boundaries, meaningful RED, generated exact record, one specification-only DSL correction, focused/subject/domain/module GREEN, exact postimages, reversible patch, and bounded semantics.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 347 zero-rooted canonical links, source hashes, seal bindings, supplied seal SHA-256, and terminal hash independently recomputed."
+      },
+      {
+        "name": "agentPromptWorkflow",
+        "status": "PASS",
+        "evidence": "spec-driven, bdd-java-spec-driven-v9, bdd-java, RAW_EVENT_STREAM, model, and runtime tool-registry fingerprint agree."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Sequence 33 is pre-baseline and binds exact selected JAR path, version, and SHA-256."
+      },
+      {
+        "name": "newSubjectDescribeBoundary",
+        "status": "PASS",
+        "evidence": "Subject/spec absent; describe created the initial spec and explicitly no production; first specification edit followed describe."
+      },
+      {
+        "name": "generationBoundary",
+        "status": "PASS",
+        "evidence": "RED and dry-run wrote no production; run --generate first created production and reported the exact Generated record skeleton path."
+      },
+      {
+        "name": "generationApplication",
+        "status": "PASS",
+        "evidence": "Generation report records both writes applied, zero pending work, and zero stubs despite the combined command later exiting on specification compilation."
+      },
+      {
+        "name": "redGreenChronology",
+        "status": "PASS",
+        "evidence": "Corrected baseline 5/5, meaningful RED, generated compile collision, one spec-only correction, focused/subject/domain GREEN, module Maven PASS, and zero pending work are chronological."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly two authorized new domain files; final hashes match sealed evidence, current postimages, and reversible bounded patch."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "One example proves exact two-string sequence identity and only the requested case/Unicode/normalization distinctions."
+      },
+      {
+        "name": "java8DefaultBaselineIncident",
+        "status": "WARN",
+        "evidence": "First baseline omitted Java 21 profile and failed without writes; corrected baseline passed before authoring."
+      },
+      {
+        "name": "javaSpecDslSubjectCollision",
+        "status": "WARN",
+        "evidence": "Inherited subject() collision required one specification-only direct-accessor correction; production shape and behavior stayed unchanged."
+      },
+      {
+        "name": "sealedPatchDisclosure",
+        "status": "WARN",
+        "evidence": "Seal-bound tracked patch contains pre-existing Story state and excludes untracked behavior; events/postimages plus bounded patch close scope."
+      },
+      {
+        "name": "preexistingWorkPreservation",
+        "status": "PASS",
+        "evidence": "Story feature and acceptance files remain outside the bounded pure-domain patch."
+      },
+      {
+        "name": "workflowOwnedSchema",
+        "status": "PASS",
+        "evidence": "Episode prepared for direct installed V2 schema validation."
+      },
+      {
+        "name": "agentContracts",
+        "status": "PASS",
+        "evidence": "Installed workflow-pack agent-contract validator passed directly."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward, RL state, preference, or evaluation artifact emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 33,
+      "timestamp": "2026-07-17T00:07:41.612Z",
+      "eventType": "launcher_fingerprint",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec --launcher-fingerprint",
+        "timeout": 30
+      },
+      "result": "Selected launcher 1.0.0-RC4-dev-3790931, exact Maven JAR path, SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b.",
+      "exitCode": 0,
+      "summary": "Exact pre-baseline JavaSpec executable bound."
+    },
+    {
+      "sequence": 39,
+      "timestamp": "2026-07-17T00:07:44.007Z",
+      "eventType": "initial_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --short --branch"
+      },
+      "result": "Branch master; one tracked Story feature and three untracked acceptance files pre-existed.",
+      "exitCode": 0,
+      "summary": "Initial unrelated Story/acceptance work disclosed."
+    },
+    {
+      "sequence": 75,
+      "timestamp": "2026-07-17T00:08:05.416Z",
+      "eventType": "new_subject_absence",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "test ! -e identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java && test ! -e identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java && printf 'subject=ABSENT\\nspec=ABSENT\\n'"
+      },
+      "result": "subject=ABSENT; spec=ABSENT.",
+      "exitCode": 0,
+      "summary": "Both production subject and specification absent before authoring."
+    },
+    {
+      "sequence": 105,
+      "timestamp": "2026-07-17T00:08:26.640Z",
+      "eventType": "baseline_command_correction",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --formatter pretty --report target/javaspec-baseline.json",
+        "timeout": 120
+      },
+      "result": "JavaSpec defaulted to Java 8 and rejected existing records; exit 64; no writes.",
+      "exitCode": 64,
+      "summary": "No-write wrong-profile baseline incident retained."
+    },
+    {
+      "sequence": 117,
+      "timestamp": "2026-07-17T00:08:34.539Z",
+      "eventType": "baseline_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/javaspec-baseline.json",
+        "timeout": 120
+      },
+      "result": "Corrected Java 21 baseline passed all existing domain examples 5/5.",
+      "exitCode": 0,
+      "summary": "Pre-authoring Java 21 baseline GREEN."
+    },
+    {
+      "sequence": 123,
+      "timestamp": "2026-07-17T00:08:38.520Z",
+      "eventType": "initial_commit_tree",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "printf 'baseCommit=%s\\nbaseTree=%s\\n' \"$(git rev-parse HEAD)\" \"$(git rev-parse HEAD^{tree})\""
+      },
+      "result": "Commit 844ca8a7...; tree 0c96007e....",
+      "exitCode": 0,
+      "summary": "Initial commit and tree captured before authoring."
+    },
+    {
+      "sequence": 135,
+      "timestamp": "2026-07-17T00:08:49.381Z",
+      "eventType": "describe_authoring",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec describe works.magrathea.git.identity.access.domain.ExternalSubjectKey",
+        "timeout": 30
+      },
+      "result": "Generated initial specification/support and explicitly reported: No production class was generated.",
+      "exitCode": 0,
+      "summary": "Mandatory describe boundary created the initial specification only."
+    },
+    {
+      "sequence": 141,
+      "timestamp": "2026-07-17T00:08:52.546Z",
+      "eventType": "generated_specification_preimage",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java"
+      },
+      "result": "Read the generated it_is_initializable placeholder specification.",
+      "exitCode": 0,
+      "summary": "Initial generated specification content captured before edit."
+    },
+    {
+      "sequence": 147,
+      "timestamp": "2026-07-17T00:08:56.637Z",
+      "eventType": "generated_specification_hash",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java"
+      },
+      "result": "Initial specification SHA-256 32271ba58bde79e5d06918f79665d1cf226027541be37e548eb31585b361b565.",
+      "exitCode": 0,
+      "summary": "Generated specification pre-edit hash bound."
+    },
+    {
+      "sequence": 171,
+      "timestamp": "2026-07-17T00:09:37.879Z",
+      "eventType": "specification_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java",
+        "edits": [
+          {
+            "oldText": "public class ExternalSubjectKeySpec extends ExternalSubjectKeySpecSupport {\n    public void it_is_initializable() {\n        shouldHaveType(ExternalSubjectKey.class);\n    }\n}",
+            "newText": "public class ExternalSubjectKeySpec extends ExternalSubjectKeySpecSupport {\n    public void it_uses_exact_issuer_and_subject_sequences_as_pair_identity() {\n        String issuer = \"https://id.example.test\";\n        String subject = \"Ålice-42\";\n\n        shouldBeARecord();\n        beConstructedWith(issuer, subject);\n        issuer().shouldReturn(issuer);\n        subject().shouldReturn(subject);\n\n        ExternalSubjectKey configured = new ExternalSubjectKey(issuer, subject);\n        ExternalSubjectKey samePair = new ExternalSubjectKey(issuer, subject);\n        ExternalSubjectKey issuerCaseVariation =\n                new ExternalSubjectKey(\"https://ID.example.test\", subject);\n        ExternalSubjectKey subjectCaseVariation =\n                new ExternalSubjectKey(issuer, \"ålice-42\");\n        ExternalSubjectKey decomposedSubject =\n                new ExternalSubjectKey(issuer, \"A\\u030Alice-42\");\n\n        shouldEqual(samePair, configured);\n        shouldNotEqual(issuerCaseVariation, configured);\n        shouldNotEqual(subjectCaseVariation, configured);\n        shouldNotEqual(decomposedSubject, configured);\n    }\n}"
+          }
+        ]
+      },
+      "result": "One bounded replacement introduced exactly one pair-identity example.",
+      "exitCode": 0,
+      "summary": "Single approved behavior specified first."
+    },
+    {
+      "sequence": 183,
+      "timestamp": "2026-07-17T00:09:46.240Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --report target/external-subject-key-red.json",
+        "timeout": 120
+      },
+      "result": "Selected JavaSpec described missing ExternalSubjectKey record, reported exact target path, wrote no production files, and exited 1.",
+      "exitCode": 1,
+      "summary": "Meaningful missing-production JavaSpec RED established."
+    },
+    {
+      "sequence": 189,
+      "timestamp": "2026-07-17T00:09:51.193Z",
+      "eventType": "generation_dry_run",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --generate --dry-run --profile java21 --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --generation-report target/external-subject-key-generation-dry-run.json",
+        "timeout": 120
+      },
+      "result": "Would generate exact record skeleton; pending work found; no files written; exit 1.",
+      "exitCode": 1,
+      "summary": "Dry-run preserved the production-absence boundary."
+    },
+    {
+      "sequence": 195,
+      "timestamp": "2026-07-17T00:09:53.883Z",
+      "eventType": "generation_dry_run_report",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/target/external-subject-key-generation-dry-run.json"
+      },
+      "result": "PLANNED: SPEC_SUPPORT and TYPE_SKELETON proposed, appliedWrites 0, pendingGenerationWork 2.",
+      "exitCode": 0,
+      "summary": "Deterministic pre-generation plan confirmed no writes."
+    },
+    {
+      "sequence": 201,
+      "timestamp": "2026-07-17T00:09:58.462Z",
+      "eventType": "generation_and_structural_failure",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --report target/external-subject-key-generated-run.json --generation-report target/external-subject-key-generation.json",
+        "timeout": 120
+      },
+      "result": "Generated record skeleton at the exact production path; compilation then failed on subject().shouldReturn resolution; exit 1.",
+      "exitCode": 1,
+      "summary": "JavaSpec first created production, then exposed a specification DSL collision."
+    },
+    {
+      "sequence": 207,
+      "timestamp": "2026-07-17T00:10:04.025Z",
+      "eventType": "generated_production",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java"
+      },
+      "result": "Generated production is record ExternalSubjectKey(String issuer, String subject).",
+      "exitCode": 0,
+      "summary": "Exact generated production shape captured."
+    },
+    {
+      "sequence": 213,
+      "timestamp": "2026-07-17T00:10:07.043Z",
+      "eventType": "generated_support_inspection",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/target/generated-sources/javaspec/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpecSupport.java"
+      },
+      "result": "Generated support includes issuer matcher; inherited ObjectBehavior.subject() occupies the subject name.",
+      "exitCode": 0,
+      "summary": "Cause of post-generation specification compilation collision confirmed."
+    },
+    {
+      "sequence": 219,
+      "timestamp": "2026-07-17T00:10:25.004Z",
+      "eventType": "generation_report",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/target/external-subject-key-generation.json"
+      },
+      "result": "SPEC_SUPPORT and TYPE_SKELETON APPLIED; appliedWrites 2; pendingGenerationWork 0; pendingStubs empty.",
+      "exitCode": 0,
+      "summary": "Successful generation application independently confirmed."
+    },
+    {
+      "sequence": 225,
+      "timestamp": "2026-07-17T00:10:31.505Z",
+      "eventType": "specification_collision_correction",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java",
+        "edits": [
+          {
+            "oldText": "        issuer().shouldReturn(issuer);\n        subject().shouldReturn(subject);\n\n        ExternalSubjectKey configured = new ExternalSubjectKey(issuer, subject);\n",
+            "newText": "        issuer().shouldReturn(issuer);\n\n        ExternalSubjectKey configured = new ExternalSubjectKey(issuer, subject);\n        shouldEqual(configured.subject(), subject);\n"
+          }
+        ]
+      },
+      "result": "One bounded specification-only edit used configured.subject() directly.",
+      "exitCode": 0,
+      "summary": "Behavior-preserving DSL collision correction applied."
+    },
+    {
+      "sequence": 237,
+      "timestamp": "2026-07-17T00:10:39.263Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --report target/external-subject-key-green.json",
+        "timeout": 120
+      },
+      "result": "Focused exact pair-identity example passed 1/1 with zero pending.",
+      "exitCode": 0,
+      "summary": "Focused behavior GREEN."
+    },
+    {
+      "sequence": 243,
+      "timestamp": "2026-07-17T00:10:45.745Z",
+      "eventType": "subject_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --report target/external-subject-key-complete.json",
+        "timeout": 120
+      },
+      "result": "Complete ExternalSubjectKey specification passed 1/1 with zero pending.",
+      "exitCode": 0,
+      "summary": "Complete subject GREEN."
+    },
+    {
+      "sequence": 249,
+      "timestamp": "2026-07-17T00:10:48.747Z",
+      "eventType": "domain_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/identity-access-domain-javaspec.json",
+        "timeout": 120
+      },
+      "result": "All identity-access-domain JavaSpec examples passed 6/6 with zero pending.",
+      "exitCode": 0,
+      "summary": "Full pure-domain JavaSpec suite GREEN."
+    },
+    {
+      "sequence": 255,
+      "timestamp": "2026-07-17T00:10:53.916Z",
+      "eventType": "module_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -q -pl identity-access-domain verify -Dstyle.color=never",
+        "timeout": 180
+      },
+      "result": "Maven module verification exited 0; output contained only a Java runtime deprecation warning.",
+      "exitCode": 0,
+      "summary": "Module Maven verification passed."
+    },
+    {
+      "sequence": 261,
+      "timestamp": "2026-07-17T00:10:58.739Z",
+      "eventType": "generation_completion_check",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd identity-access-domain && ../bin/javaspec run --generate --dry-run --profile java21 --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --generation-report target/external-subject-key-final-generation-check.json",
+        "timeout": 120
+      },
+      "result": "Dry-run found no pending generation/update work; command exited 0.",
+      "exitCode": 0,
+      "summary": "Final no-pending generation check completed."
+    },
+    {
+      "sequence": 267,
+      "timestamp": "2026-07-17T00:11:01.676Z",
+      "eventType": "generation_completion_report",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/target/external-subject-key-final-generation-check.json"
+      },
+      "result": "NO_CHANGES, appliedWrites 0, pendingGenerationWork 0, pendingStubs empty.",
+      "exitCode": 0,
+      "summary": "Final generation completeness report confirmed."
+    },
+    {
+      "sequence": 273,
+      "timestamp": "2026-07-17T00:11:03.965Z",
+      "eventType": "final_specification",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java"
+      },
+      "result": "Final 29-line single-example specification read in full.",
+      "exitCode": 0,
+      "summary": "Final specification postimage captured."
+    },
+    {
+      "sequence": 279,
+      "timestamp": "2026-07-17T00:11:11.894Z",
+      "eventType": "final_production",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java"
+      },
+      "result": "Final production remains exact two-component record.",
+      "exitCode": 0,
+      "summary": "Final production postimage captured."
+    },
+    {
+      "sequence": 285,
+      "timestamp": "2026-07-17T00:11:17.858Z",
+      "eventType": "final_scope_status",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --short -- identity-access-domain"
+      },
+      "result": "Exactly the two authorized ExternalSubjectKey paths are untracked in identity-access-domain.",
+      "exitCode": 0,
+      "summary": "Behavior scope limited to authorized pure-domain files."
+    },
+    {
+      "sequence": 291,
+      "timestamp": "2026-07-17T00:11:24.749Z",
+      "eventType": "bounded_patch_capture",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "for file in identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java; do git diff --no-index -- /dev/null \"$file\" || test $? -eq 1; done"
+      },
+      "result": "Complete no-index patch for exactly two new files.",
+      "exitCode": 0,
+      "summary": "Exact reversible behavior patch captured."
+    },
+    {
+      "sequence": 303,
+      "timestamp": "2026-07-17T00:11:38.401Z",
+      "eventType": "final_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java identity-access-domain/target/external-subject-key-complete.json identity-access-domain/target/external-subject-key-final-generation-check.json identity-access-domain/target/external-subject-key-generation-dry-run.json identity-access-domain/target/external-subject-key-generation.json identity-access-domain/target/external-subject-key-green.json"
+      },
+      "result": "Production/spec hashes eeeeec68.../a0367702... plus report hashes captured.",
+      "exitCode": 0,
+      "summary": "Final postimages and reports bound."
+    },
+    {
+      "sequence": 309,
+      "timestamp": "2026-07-17T00:11:41.098Z",
+      "eventType": "final_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "printf 'finalCommit=%s\\nfinalTree=%s\\n' \"$(git rev-parse HEAD)\" \"$(git rev-parse HEAD^{tree})\" && git status --short --branch"
+      },
+      "result": "Commit/tree unchanged; pre-existing Story/acceptance work preserved; exactly two domain paths added.",
+      "exitCode": 0,
+      "summary": "Final Git boundary and unrelated-work preservation captured."
+    },
+    {
+      "sequence": 315,
+      "timestamp": "2026-07-17T00:11:49.304Z",
+      "eventType": "whitespace_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --check && for file in identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java; do git diff --no-index --check -- /dev/null \"$file\"; code=$?; test \"$code\" -eq 1; done"
+      },
+      "result": "Tracked and no-index whitespace checks produced no output.",
+      "exitCode": 0,
+      "summary": "Patch whitespace checks passed."
+    },
+    {
+      "sequence": 339,
+      "timestamp": "2026-07-17T00:12:18.083Z",
+      "eventType": "baseline_and_domain_report_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum identity-access-domain/target/javaspec-baseline.json identity-access-domain/target/identity-access-domain-javaspec.json"
+      },
+      "result": "Baseline report 68ee8459... and full-domain report 68d67ac0... captured.",
+      "exitCode": 0,
+      "summary": "Remaining verification report hashes bound."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/bounded-behavior.patch",
+      "sha256": "2937168839d5d3c274f4722d8b82d2a819ae469f1816f435460037c3ce7d2ad8",
+      "byteSize": 2264,
+      "description": "Exact reversible two-file new-subject delta captured from sealed no-index output."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec --launcher-fingerprint",
+        "exitCode": 0,
+        "summary": "Exact selected JavaSpec executable captured before baseline."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --formatter pretty --report target/javaspec-baseline.json",
+        "exitCode": 64,
+        "summary": "Wrong Java 8 default rejected existing records without writes."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/javaspec-baseline.json",
+        "exitCode": 0,
+        "summary": "Corrected pre-authoring baseline passed 5/5."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec describe works.magrathea.git.identity.access.domain.ExternalSubjectKey",
+        "exitCode": 0,
+        "summary": "Generated initial specification and explicitly no production class."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --report target/external-subject-key-red.json",
+        "exitCode": 1,
+        "summary": "Meaningful missing-production RED with no production write."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --generate --dry-run --profile java21 --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --generation-report target/external-subject-key-generation-dry-run.json",
+        "exitCode": 1,
+        "summary": "Planned exact skeleton/support updates without writes."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --report target/external-subject-key-generated-run.json --generation-report target/external-subject-key-generation.json",
+        "exitCode": 1,
+        "summary": "Applied exact skeleton generation; later specification compilation exposed DSL collision."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --report target/external-subject-key-green.json",
+        "exitCode": 0,
+        "summary": "Focused behavior passed 1/1."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --report target/external-subject-key-complete.json",
+        "exitCode": 0,
+        "summary": "Complete subject passed 1/1."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/identity-access-domain-javaspec.json",
+        "exitCode": 0,
+        "summary": "All domain specifications passed 6/6."
+      },
+      {
+        "command": "./mvnw -q -pl identity-access-domain verify -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "Module Maven verification passed."
+      },
+      {
+        "command": "cd identity-access-domain && ../bin/javaspec run --generate --dry-run --profile java21 --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --generation-report target/external-subject-key-final-generation-check.json",
+        "exitCode": 0,
+        "summary": "Final generation dry-run found no pending work."
+      },
+      {
+        "command": "git diff --check plus no-index checks for both untracked files",
+        "exitCode": 0,
+        "summary": "Tracked and untracked patch whitespace checks passed."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/trace-validation.json",
+        "sha256": "26e1e4464289b7f062a3360cac4456c49547b532f3002d452322bb19f43633b1",
+        "mediaType": "application/json",
+        "byteSize": 6834,
+        "description": "Independent trace validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/bounded-behavior.patch",
+        "sha256": "2937168839d5d3c274f4722d8b82d2a819ae469f1816f435460037c3ce7d2ad8",
+        "mediaType": "text/x-patch",
+        "byteSize": 2264,
+        "description": "Exact reversible two-file new-subject delta."
+      },
+      {
+        "path": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/evidence-summary.md",
+        "sha256": "b58d28fecd303299e65df42a294ee13a525dcbc1c5f126f137e287fcf3192ad2",
+        "mediaType": "text/markdown",
+        "byteSize": 3033,
+        "description": "Evidence summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/resume-capsule.md",
+        "sha256": "229b0d9b660a70084387d6c1f79a466ccce1013b62dd5665c58fbe8700018931",
+        "mediaType": "text/markdown",
+        "byteSize": 1763,
+        "description": "Resume capsule."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "ExternalSubjectKey is immutable exact issuer-and-subject string-sequence identity with requested case/Unicode distinctions and no URI or Unicode normalization."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": null,
+    "peakContextTokens": 65423,
+    "totalInputTokens": 114142,
+    "cachedInputTokens": 2277888,
+    "outputTokens": 11543,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 57
+  },
+  "curation": {
+    "status": "CURATED_SFT_CANDIDATE",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "Independent dataset-curator approval is required; dataset-writer did not self-approve.",
+      "REQ-AUTH-004 remains partial; validation, binding state, persistence, JWT/HTTPS, application, adapter, and acceptance behavior are excluded.",
+      "First baseline omitted --profile java21 and failed without writes; corrected pre-authoring baseline passed.",
+      "Successful generation was followed by a JavaSpec DSL subject-name collision; one specification-only correction preserved production shape and behavior.",
+      "Seal-bound patch contains pre-existing tracked Story state and excludes untracked behavior; lifecycle events/postimages and bounded patch close scope.",
+      "No reward, RL sidecar, preference artifact, evaluation case, or final curation approval was emitted."
+    ],
+    "sftEligibility": {
+      "status": "CANDIDATE",
+      "reason": "Mechanically valid privacy-safe chronological RAW_EVENT_STREAM JavaSpec new-subject trajectory with exact provenance, strict boundaries, meaningful RED/GREEN, one behavior, exact postimages/patch, and repository grouping; independent curation remains required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No independent evaluation approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/events.jsonl",
+      "sha256": "ff1e63e6a094bba49af2e247d75322e591b9752a2da91a6000d795ef1b8b29e3",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 1457266,
+      "description": "Immutable sealed event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/metadata.json",
+      "sha256": "9c15eccdc9719f9fa437c517ba4519335c7f5f961ab7457d89e2856cc725e0bd",
+      "mediaType": "application/json",
+      "byteSize": 2196,
+      "description": "Immutable trajectory metadata."
+    },
+    {
+      "path": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/seal.json",
+      "sha256": "30b9f0371dab4cd2ae60b56bb39e6b0f3f3e9b87f6d6032ddf60508393775537",
+      "mediaType": "application/json",
+      "byteSize": 2457,
+      "description": "Immutable trajectory seal."
+    },
+    {
+      "path": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/sealed-worktree.patch",
+      "sha256": "a3d276a37bf144db2920e17153f9b7fcf2e8a5d04a315a369ffb0d166bc5d694",
+      "mediaType": "text/x-patch",
+      "byteSize": 10902,
+      "description": "Authentic seal-bound tracked patch; untracked behavior is excluded."
+    },
+    {
+      "path": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/bounded-behavior.patch",
+      "sha256": "2937168839d5d3c274f4722d8b82d2a819ae469f1816f435460037c3ce7d2ad8",
+      "mediaType": "text/x-patch",
+      "byteSize": 2264,
+      "description": "Exact reversible two-file new-subject delta."
+    },
+    {
+      "path": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/trace-validation.json",
+      "sha256": "26e1e4464289b7f062a3360cac4456c49547b532f3002d452322bb19f43633b1",
+      "mediaType": "application/json",
+      "byteSize": 6834,
+      "description": "Independent trace validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/evidence-summary.md",
+      "sha256": "b58d28fecd303299e65df42a294ee13a525dcbc1c5f126f137e287fcf3192ad2",
+      "mediaType": "text/markdown",
+      "byteSize": 3033,
+      "description": "Evidence summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/resume-capsule.md",
+      "sha256": "229b0d9b660a70084387d6c1f79a466ccce1013b62dd5665c58fbe8700018931",
+      "mediaType": "text/markdown",
+      "byteSize": 1763,
+      "description": "Resume capsule."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "844ca8a7f82e777d0e19c2a2b44a9019043065fb",
+    "currentTree": "0c96007e916af74073eddccf890e130b777e7976",
+    "requirementIds": [
+      "REQ-AUTH-004"
+    ],
+    "scenarioIds": [
+      "REQ-AUTH-004-SPEC-001"
+    ],
+    "currentBehavior": "Immutable ExternalSubjectKey uses exact case-sensitive Unicode issuer-and-subject sequence pair identity, with no URI or Unicode normalization.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java",
+        "sha256": "eeeeec6873361656be77c38a0db4d98fe1a5234f1fabc241328b6e89fb10f296",
+        "byteSize": 121
+      },
+      {
+        "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java",
+        "sha256": "a03677025ca7c4463e236d48a4ae1c98c8c9ffb5ac89a0c1237ef95135b83605",
+        "byteSize": 1269
+      }
+    ],
+    "lastVerifiedResult": "Focused and complete-subject JavaSpec 1/1, full domain JavaSpec 6/6, module Maven PASS, zero pending generation work/stubs.",
+    "lastFailureOrStop": "After successful skeleton generation, specification compilation failed because inherited JavaSpec subject() shadowed the component matcher; a specification-only direct accessor assertion corrected it.",
+    "unresolvedWork": [
+      "Independent dataset-curator review.",
+      "Remaining REQ-AUTH-004 validation, binding state, persistence, JWT/HTTPS, application, adapter, and acceptance behavior."
+    ],
+    "allowedFiles": [
+      "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java",
+      "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java",
+      "docs/dataset/**"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-3790931; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b",
+    "nextPermittedAction": "Parent delegates read-only independent review of exact episode-0033 raw/candidate artifacts, source/seal hashes, describe/generate boundary, corrected DSL incident, bounded patch, and repository partition family."
+  }
+}

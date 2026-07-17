@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "derived-sft-validation-corrected-v1",
+  "validationId": "0033-external-subject-key-exact-sequence-identity-corrected-prevalidation",
+  "episodeId": "0033-external-subject-key-exact-sequence-identity",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0033-external-subject-key-exact-sequence-identity.corrected-prevalidation.messages.json",
+    "sha256": "707d32bc55b02fb474860da32f0ac7baabee788649b2cbf88946d9b8893927a7",
+    "mediaType": "application/json",
+    "byteSize": 54193,
+    "messageCount": 52,
+    "roleCounts": {
+      "system": 1,
+      "user": 1,
+      "assistant": 25,
+      "tool": 25
+    },
+    "toolCallResultPairCount": 25,
+    "multiCallAssistantGroupSizes": []
+  },
+  "immutableSources": {
+    "rawEpisodePath": "docs/dataset/raw/v2/0033-external-subject-key-exact-sequence-identity.json",
+    "rawEpisodeSha256": "ca1b857a5fae2540e60f988176ae2c2249ff0d5cd8d35a2f4222031cd787ca8a",
+    "eventsPath": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/events.jsonl",
+    "eventsSha256": "ff1e63e6a094bba49af2e247d75322e591b9752a2da91a6000d795ef1b8b29e3",
+    "eventCount": 347,
+    "metadataPath": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/metadata.json",
+    "metadataSha256": "9c15eccdc9719f9fa437c517ba4519335c7f5f961ab7457d89e2856cc725e0bd",
+    "sealPath": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/seal.json",
+    "sealSha256": "30b9f0371dab4cd2ae60b56bb39e6b0f3f3e9b87f6d6032ddf60508393775537",
+    "sealedWorktreePatchPath": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/sealed-worktree.patch",
+    "sealedWorktreePatchSha256": "a3d276a37bf144db2920e17153f9b7fcf2e8a5d04a315a369ffb0d166bc5d694",
+    "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_TRACKED_STORY_DIFF_ONLY",
+    "boundedPatchPath": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/bounded-behavior.patch",
+    "boundedPatchSha256": "2937168839d5d3c274f4722d8b82d2a819ae469f1816f435460037c3ce7d2ad8",
+    "traceValidationPath": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/trace-validation.json",
+    "traceValidationSha256": "26e1e4464289b7f062a3360cac4456c49547b532f3002d452322bb19f43633b1",
+    "finalEventHash": "d39bebb2dd263cd7574ab2ea6010d370b05ddb4b01f699ea19331d160c3126fd"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "describeToolCallId": "call_KPOCOaFEiNR7WPiXoK5SVjgW|fc_0280a6ae74be006b016a59729038f4819181397b8134b4ca91",
+    "generationToolCallId": "call_YfIATUWuGe1uX5oZ7GeXKahW|fc_0280a6ae74be006b016a5972d46fd881919a148250c1da9dd9",
+    "generationOutputLine": "Generated record skeleton: src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java",
+    "productionPath": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java",
+    "manualProductionShellBeforeGeneration": false,
+    "status": "PASS",
+    "reason": "The generation action created the exact record and support with zero pending work; the combined command's exit 1 occurred only afterward during specification compilation."
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 33,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16",
+      "0020-canonical-explanation-json-utf8",
+      "0021-canonical-explanation-utf16-order",
+      "0022-canonical-explanation-value-text",
+      "0023-canonical-explanation-value-object",
+      "0024-canonical-explanation-value-array",
+      "0025-canonical-explanation-evidence-array",
+      "0026-canonical-explanation-identifier",
+      "0027-canonical-explanation-hash-text-admission",
+      "0028-direct-remote-ip-address-canonical-ipv6-identity",
+      "0029-local-login-attempt-key-pair-identity",
+      "0030-local-login-rolling-limiter-sixth-attempt",
+      "0031-local-login-rolling-limiter-success-reset",
+      "0032-direct-remote-ip-address-direct-ipv4-literal",
+      "0033-external-subject-key-exact-sequence-identity"
+    ],
+    "reason": "Same repository, REQ-AUTH prerequisite lineage, and direct commit ancestry; repository-level grouping prevents train/evaluation leakage."
+  },
+  "checks": [
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "Installed workflow-owned V2 schema validates the raw episode directly."
+    },
+    {
+      "name": "sealedHashChainAndSourceHashes",
+      "status": "PASS",
+      "evidence": "All 347 zero-rooted links, event/metadata/patch hashes, seal bindings, terminal event hash, and supplied seal SHA-256 agree."
+    },
+    {
+      "name": "newSubjectDiscipline",
+      "status": "PASS",
+      "evidence": "Subject/spec absence, describe-created initial specification, no production through first spec edit/RED/dry-run, and run --generate first production creation with exact Generated output are all retained."
+    },
+    {
+      "name": "sourceChronology",
+      "status": "PASS",
+      "evidence": "Exact selected assistant sequences [30, 36, 72, 102, 114, 120, 132, 138, 144, 168, 180, 186, 192, 198, 204, 210, 216, 222, 234, 246, 252, 282, 288, 300, 306] are retained in ascending sealed chronology."
+    },
+    {
+      "name": "sourceAssistantTextFidelity",
+      "status": "PASS",
+      "evidence": "Every retained assistant content equals source text exactly; no post-hoc assistant narrative was introduced."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "Exactly 25 unique structured calls have matching complete source text results; names, IDs, arguments, order, and is_error values agree."
+    },
+    {
+      "name": "redGreen",
+      "status": "PASS",
+      "evidence": "Corrected baseline 5/5; describe; one behavior edit; missing-production RED; dry-run no-write boundary; generated skeleton; one DSL-collision correction; focused 1/1, domain 6/6, and module Maven GREEN."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two authorized new pure-domain files; bounded patch applies forward/reverse and produces final hashes eeeeec68... and a0367702...."
+    },
+    {
+      "name": "oneBehaviorScope",
+      "status": "PASS",
+      "evidence": "One JavaSpec example covers exact issuer-plus-subject sequence pair identity and requested case/composed-decomposed distinctions only."
+    },
+    {
+      "name": "incidentFidelity",
+      "status": "PASS",
+      "evidence": "Wrong Java 8 baseline and the post-generation JavaSpec subject() DSL collision plus specification-only correction are retained rather than hidden."
+    },
+    {
+      "name": "installedPrivacyValidator",
+      "status": "PASS",
+      "evidence": "Workflow-owned validate-sft-candidate.py passed all 52 messages, and recursive whole-candidate inspection passed 334 strings with no private machine roots or harness trailers."
+    },
+    {
+      "name": "duplicateAbsence",
+      "status": "PASS",
+      "evidence": "No prior trace, slice ID, episode, candidate path, or final postimage pair duplicates this trajectory."
+    },
+    {
+      "name": "partitionGrouping",
+      "status": "PASS",
+      "evidence": "Repository/commit-ancestry family groups episodes 0001 through 0033 as indivisible for train/evaluation partitioning."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack validate-agent-contracts.py passed directly."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+    }
+  ],
+  "readyForIndependentCuratorReview": true,
+  "requiresFreshIndependentReview": true,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "preferenceArtifactEmitted": false,
+  "evaluationArtifactEmitted": false,
+  "note": "Corrected derivation passes mechanical and recursive privacy gates; independent dataset-curator review is still required and no self-promotion was performed.",
+  "correction": {
+    "mode": "REPLACE_PRIVATE_SANITIZATION_SOURCE_PATHS_WITH_GENERIC_DESCRIPTIONS",
+    "correctedFindingCodes": [
+      "SFT-PRIVATE-PATH-001"
+    ],
+    "changedJsonPaths": [
+      "$.derivationPolicy.sanitization[0]",
+      "$.derivationPolicy.sanitization[1]",
+      "$.derivationPolicy.sanitization[2]"
+    ],
+    "changedScalarCount": 3,
+    "otherCandidateChanges": 0,
+    "messageArrayUnchanged": true,
+    "sourceChronologyUnchanged": true,
+    "toolCallResultPairingUnchanged": true
+  },
+  "supersededRejectedCandidate": {
+    "path": "docs/dataset/curated/sft-candidates/0033-external-subject-key-exact-sequence-identity.messages.json",
+    "sha256": "228a3daaaa4764e2f1d261142123ec7d17e801f3adf3e97d0f77c369c5bf5b38",
+    "byteSize": 53646,
+    "effectiveStatus": "BLOCKED_DERIVATION_PRIVACY_FAILURE",
+    "retainedUnmodified": true
+  },
+  "supersededRejectedValidation": {
+    "path": "docs/dataset/artifacts/0033-external-subject-key-exact-sequence-identity/sft-view-validation.json",
+    "sha256": "43787f51054983e7b80bcfc79355e77256d6cb467211e4814e761431b54ac000",
+    "byteSize": 9411,
+    "status": "FAIL",
+    "retainedUnmodified": true
+  }
+}

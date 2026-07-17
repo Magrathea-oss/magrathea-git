@@ -1,0 +1,1033 @@
+{
+  "schemaVersion": "derived-sft-messages-v1",
+  "episodeId": "0033-external-subject-key-exact-sequence-identity",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "coverage": {
+    "requirementId": "REQ-AUTH-004",
+    "sliceId": "REQ-AUTH-004-SPEC-001",
+    "classification": "PARTIAL_PURE_DOMAIN_SUPPORT",
+    "behavior": "ExternalSubjectKey uses immutable exact case-sensitive Unicode issuer-and-subject sequence pair identity, distinguishing issuer case, subject case, and composed/decomposed Unicode without URI or Unicode normalization.",
+    "gherkinScenario": "Admit an external principal only through a completely validated exact access-token binding",
+    "gherkinScenarioCompletion": false,
+    "note": "Input validation/bounds, active binding state, persistence, JWT/HTTPS, application, adapter, and acceptance behavior remain excluded."
+  },
+  "derivationPolicy": {
+    "chronology": "Ascending sealed chronology from executable fingerprint and initial dirty boundary through subject/spec absence, corrected baseline, describe, generated-spec preimage, one behavior edit, no-write RED/dry-run, first production generation, retained DSL-collision evidence/correction, focused/domain/module GREEN, exact patch/postimages, and final Git boundary.",
+    "sourceAssistantMessageSequences": [
+      30,
+      36,
+      72,
+      102,
+      114,
+      120,
+      132,
+      138,
+      144,
+      168,
+      180,
+      186,
+      192,
+      198,
+      204,
+      210,
+      216,
+      222,
+      234,
+      246,
+      252,
+      282,
+      288,
+      300,
+      306
+    ],
+    "sourceToolStartSequences": [
+      31,
+      37,
+      73,
+      103,
+      115,
+      121,
+      133,
+      139,
+      145,
+      169,
+      181,
+      187,
+      193,
+      199,
+      205,
+      211,
+      217,
+      223,
+      235,
+      247,
+      253,
+      283,
+      289,
+      301,
+      307
+    ],
+    "sourceResultSequences": [
+      33,
+      39,
+      75,
+      105,
+      117,
+      123,
+      135,
+      141,
+      147,
+      171,
+      183,
+      189,
+      195,
+      201,
+      207,
+      213,
+      219,
+      225,
+      237,
+      249,
+      255,
+      285,
+      291,
+      303,
+      309
+    ],
+    "retainedSourceGroups": [
+      {
+        "assistantSequence": 30,
+        "toolStartSequences": [
+          31
+        ],
+        "resultSequences": [
+          33
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 36,
+        "toolStartSequences": [
+          37
+        ],
+        "resultSequences": [
+          39
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 72,
+        "toolStartSequences": [
+          73
+        ],
+        "resultSequences": [
+          75
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 102,
+        "toolStartSequences": [
+          103
+        ],
+        "resultSequences": [
+          105
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 114,
+        "toolStartSequences": [
+          115
+        ],
+        "resultSequences": [
+          117
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 120,
+        "toolStartSequences": [
+          121
+        ],
+        "resultSequences": [
+          123
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 132,
+        "toolStartSequences": [
+          133
+        ],
+        "resultSequences": [
+          135
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 138,
+        "toolStartSequences": [
+          139
+        ],
+        "resultSequences": [
+          141
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 144,
+        "toolStartSequences": [
+          145
+        ],
+        "resultSequences": [
+          147
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 168,
+        "toolStartSequences": [
+          169
+        ],
+        "resultSequences": [
+          171
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 180,
+        "toolStartSequences": [
+          181
+        ],
+        "resultSequences": [
+          183
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 186,
+        "toolStartSequences": [
+          187
+        ],
+        "resultSequences": [
+          189
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 192,
+        "toolStartSequences": [
+          193
+        ],
+        "resultSequences": [
+          195
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 198,
+        "toolStartSequences": [
+          199
+        ],
+        "resultSequences": [
+          201
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 204,
+        "toolStartSequences": [
+          205
+        ],
+        "resultSequences": [
+          207
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 210,
+        "toolStartSequences": [
+          211
+        ],
+        "resultSequences": [
+          213
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 216,
+        "toolStartSequences": [
+          217
+        ],
+        "resultSequences": [
+          219
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 222,
+        "toolStartSequences": [
+          223
+        ],
+        "resultSequences": [
+          225
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 234,
+        "toolStartSequences": [
+          235
+        ],
+        "resultSequences": [
+          237
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 246,
+        "toolStartSequences": [
+          247
+        ],
+        "resultSequences": [
+          249
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 252,
+        "toolStartSequences": [
+          253
+        ],
+        "resultSequences": [
+          255
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 282,
+        "toolStartSequences": [
+          283
+        ],
+        "resultSequences": [
+          285
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 288,
+        "toolStartSequences": [
+          289
+        ],
+        "resultSequences": [
+          291
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 300,
+        "toolStartSequences": [
+          301
+        ],
+        "resultSequences": [
+          303
+        ],
+        "callCount": 1
+      },
+      {
+        "assistantSequence": 306,
+        "toolStartSequences": [
+          307
+        ],
+        "resultSequences": [
+          309
+        ],
+        "callCount": 1
+      }
+    ],
+    "toolCalls": "Real source names, IDs, and bounded arguments; each retained assistant call precedes its matching source start and result.",
+    "toolResults": "Matching complete source text results and source isError values; only private Maven roots are neutralized in this derived view.",
+    "removed": [
+      "wiki activity",
+      "requirements/documentation discovery",
+      "CLI help and target inventory",
+      "raw trajectory-path introspection",
+      "redundant final source/report reads",
+      "private final handoff",
+      "harness trailers"
+    ],
+    "hiddenReasoningIncluded": false,
+    "sanitization": [
+      "/home/paperboy/.m2/repository -> <maven-repository>",
+      "/home/paperboy/.m2/wrapper -> <maven-home>/wrapper",
+      "/home/paperboy/.m2 -> <maven-home>"
+    ]
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "describeToolCallId": "call_KPOCOaFEiNR7WPiXoK5SVjgW|fc_0280a6ae74be006b016a59729038f4819181397b8134b4ca91",
+    "generationToolCallId": "call_YfIATUWuGe1uX5oZ7GeXKahW|fc_0280a6ae74be006b016a5972d46fd881919a148250c1da9dd9",
+    "generationOutputLine": "Generated record skeleton: src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java",
+    "productionPath": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java",
+    "manualProductionShellBeforeGeneration": false,
+    "note": "Generation applied both planned writes with zero pending work; the combined command exited 1 only after creation because specification compilation exposed the inherited subject() DSL collision."
+  },
+  "patchProvenance": {
+    "sealedWorktreePatchStatus": "PRESENT_PREEXISTING_TRACKED_STORY_DIFF_ONLY",
+    "sealedWorktreePatchSha256": "a3d276a37bf144db2920e17153f9b7fcf2e8a5d04a315a369ffb0d166bc5d694",
+    "boundedPatchSha256": "2937168839d5d3c274f4722d8b82d2a819ae469f1816f435460037c3ce7d2ad8",
+    "note": "The seal-bound tracked patch excludes untracked behavior; sealed lifecycle events/postimages and the exact reversible two-file patch define the new-subject delta."
+  },
+  "partitionFamily": {
+    "status": "GROUPED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 33,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY",
+    "episodeMembers": [
+      "0001-profile-selection-exact-value",
+      "0002-semantic-policy-hash-canonical-framing",
+      "0003-compiled-policy-deterministic-evaluation",
+      "0004-compiled-policy-bootstrap-semantics",
+      "0005-compiled-policy-merge-domain",
+      "0006-compiled-policy-lifecycle-transition",
+      "0007-compiled-policy-composition",
+      "0008-profile-family-continuity",
+      "0009-compiled-policy-compatible-upgrade",
+      "0010-compiled-policy-compound-lifecycle-completion",
+      "0011-compiled-policy-hotfix-reintegration",
+      "0012-next-schema-capability-completeness",
+      "0013-governance-limit-set",
+      "0014-compiled-policy-lifecycle-start",
+      "0015-compiled-policy-lifecycle-abandonment",
+      "0016-canonical-explanation-view-registered-id",
+      "0017-canonical-explanation-ordinal-unsigned-decimal",
+      "0018-canonical-explanation-hash-sha256",
+      "0019-canonical-explanation-text-utf16",
+      "0020-canonical-explanation-json-utf8",
+      "0021-canonical-explanation-utf16-order",
+      "0022-canonical-explanation-value-text",
+      "0023-canonical-explanation-value-object",
+      "0024-canonical-explanation-value-array",
+      "0025-canonical-explanation-evidence-array",
+      "0026-canonical-explanation-identifier",
+      "0027-canonical-explanation-hash-text-admission",
+      "0028-direct-remote-ip-address-canonical-ipv6-identity",
+      "0029-local-login-attempt-key-pair-identity",
+      "0030-local-login-rolling-limiter-sixth-attempt",
+      "0031-local-login-rolling-limiter-success-reset",
+      "0032-direct-remote-ip-address-direct-ipv4-literal",
+      "0033-external-subject-key-exact-sequence-identity"
+    ],
+    "reason": "ExternalSubjectKey shares REQ-AUTH prerequisites, repository, and direct commit ancestry with prior episodes; repository-level grouping prevents train/evaluation leakage."
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Implement exactly one new-subject pure-domain JavaSpec behavior with exact pre-baseline executable provenance. Follow the mandatory describe → specification edit → meaningful no-write RED → javaspec run --generate first production creation → smallest GREEN sequence, preserve unrelated work, and verify broadly."
+    },
+    {
+      "role": "user",
+      "content": "Delegated agent: spec-driven\n\nTask:\nImplement exactly ONE pure-domain Spec-BDD slice supporting REQ-AUTH-004 in `identity-access-domain`: immutable `ExternalSubjectKey` identity over decoded issuer and subject strings with exact case-sensitive Unicode sequence equality and no URI or Unicode normalization. One example must prove configured (`https://id.example.test`, `Ålice-42` U+00C5) equals only the same pair, while issuer-case variation, subject-case variation, and canonically equivalent decomposed `A\\u030Alice-42` are distinct. No input bounds/validation, binding active state, persistence, JWT/HTTPS/application/adapter behavior. Subject/spec absent: strict javaspec describe→generate skeleton→meaningful RED→smallest GREEN, fingerprint/provenance, stop, leave uncommitted, request dataset."
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_gUrWayZcgmfvl99H8tN3HKKE|fc_0280a6ae74be006b016a59724d3ae88191aaa266c62dd6e6ec",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec --launcher-fingerprint",
+              "timeout": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_gUrWayZcgmfvl99H8tN3HKKE|fc_0280a6ae74be006b016a59724d3ae88191aaa266c62dd6e6ec",
+      "name": "bash",
+      "content": "javaspec.launcher.version=1.0.0-RC4-dev-3790931\njavaspec.launcher.jar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar\njavaspec.launcher.sha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_EZnutSzMfoTM7PKsCLT9eeRK|fc_0280a6ae74be006b016a59724f5534819183162c534d593c1f",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short --branch"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_EZnutSzMfoTM7PKsCLT9eeRK|fc_0280a6ae74be006b016a59724f5534819183162c534d593c1f",
+      "name": "bash",
+      "content": "## master\n M src/test/resources/features/stateless-local-and-oidc-security.feature\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/OidcBearerAdmissionAcceptanceHarness.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/OidcBearerAdmissionSteps.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth004AcceptanceIT.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_J75gq0nappRS07ezJ7JS9HqE|fc_0280a6ae74be006b016a59726410288191b883e759761f86da",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "test ! -e identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java && test ! -e identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java && printf 'subject=ABSENT\\nspec=ABSENT\\n'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_J75gq0nappRS07ezJ7JS9HqE|fc_0280a6ae74be006b016a59726410288191b883e759761f86da",
+      "name": "bash",
+      "content": "subject=ABSENT\nspec=ABSENT\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Admission: `REQ-AUTH-004` authorizes exact decoded `(iss, sub)` binding identity. The admitted behavior is pair equality over the two supplied strings—case-sensitive and normalization-free. It is a domain value result/invariant, owned here; validation, activity, persistence, token/HTTPS, and orchestration remain excluded. The absent subject/spec makes this a new-subject slice.",
+      "tool_calls": [
+        {
+          "id": "call_0WVa5QSsZQZAYYGTShhOKqhg|fc_0280a6ae74be006b016a597279cbb48191835c3f3c015db928",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --formatter pretty --report target/javaspec-baseline.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0WVa5QSsZQZAYYGTShhOKqhg|fc_0280a6ae74be006b016a597279cbb48191835c3f3c015db928",
+      "name": "bash",
+      "content": "Found 3 specification(s) in src/test/java.\nProfile compatibility error: record requires Java 17 but target profile is Java 8\nSelected profile: java8 (Java 8)\nSpec/type: spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec -> record works.magrathea.git.identity.access.domain.DirectRemoteIpAddress\nViolations:\n  - spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec -> record works.magrathea.git.identity.access.domain.DirectRemoteIpAddress: type kind: record requires Java 17 but target profile is Java 8\n  - spec.works.magrathea.git.identity.access.domain.LocalLoginAttemptKeySpec -> record works.magrathea.git.identity.access.domain.LocalLoginAttemptKey: type kind: record requires Java 17 but target profile is Java 8\n\n\nCommand exited with code 64",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_TqhsdmKNlVYHg6Iv1cbdzZfE|fc_0280a6ae74be006b016a597281129c8191beaf6d1cca316168",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/javaspec-baseline.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_TqhsdmKNlVYHg6Iv1cbdzZfE|fc_0280a6ae74be006b016a597281129c8191beaf6d1cca316168",
+      "name": "bash",
+      "content": "Found 3 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec describes record works.magrathea.git.identity.access.domain.DirectRemoteIpAddress; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\nspec.works.magrathea.git.identity.access.domain.LocalLoginAttemptKeySpec describes record works.magrathea.git.identity.access.domain.LocalLoginAttemptKey; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java\nspec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec describes works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter; class exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nCompiled 7 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts (it uses one canonical identity for equivalent direct ipv6 texts)\n  PASSED spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key (it preserves an ordinary direct ipv4 literal as its canonical key)\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginAttemptKeySpec#it_uses_canonical_direct_address_and_exact_username_as_pair_identity (it uses canonical direct address and exact username as pair identity)\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec#it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window (it limits the sixth attempt for the pair until the oldest failure leaves the window)\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec#it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter (it clears the pair after successful authentication without changing the prior limiter)\nExamples: 5 total, 5 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_qNdRe2a8v3VBuhaYasag3fGm|fc_0280a6ae74be006b016a597285e52c81918b880e5002bb5110",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "printf 'baseCommit=%s\\nbaseTree=%s\\n' \"$(git rev-parse HEAD)\" \"$(git rev-parse HEAD^{tree})\""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_qNdRe2a8v3VBuhaYasag3fGm|fc_0280a6ae74be006b016a597285e52c81918b880e5002bb5110",
+      "name": "bash",
+      "content": "baseCommit=844ca8a7f82e777d0e19c2a2b44a9019043065fb\nbaseTree=0c96007e916af74073eddccf890e130b777e7976\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Baseline is GREEN: 5/5 existing domain examples pass under the project’s Java 21 profile. Allowed files are only the new spec and generated production type; unrelated Story-BDD working-tree changes are preserved untouched. The first authoring action is now `describe`.",
+      "tool_calls": [
+        {
+          "id": "call_KPOCOaFEiNR7WPiXoK5SVjgW|fc_0280a6ae74be006b016a59729038f4819181397b8134b4ca91",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec describe works.magrathea.git.identity.access.domain.ExternalSubjectKey",
+              "timeout": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_KPOCOaFEiNR7WPiXoK5SVjgW|fc_0280a6ae74be006b016a59729038f4819181397b8134b4ca91",
+      "name": "bash",
+      "content": "Generated specification support: target/generated-sources/javaspec/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpecSupport.java\nGenerated specification: src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java\nSpecification class: spec.works.magrathea.git.identity.access.domain.ExternalSubjectKeySpec\nDescribed class: works.magrathea.git.identity.access.domain.ExternalSubjectKey\nNo production class was generated. Run `javaspec run` to continue the PHPSpec-style workflow.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_G8UxQJnqYQRpVjCUgaWn5meC|fc_0280a6ae74be006b016a5972937f408191952b18ed508ee0a1",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_G8UxQJnqYQRpVjCUgaWn5meC|fc_0280a6ae74be006b016a5972937f408191952b18ed508ee0a1",
+      "name": "read",
+      "content": "package spec.works.magrathea.git.identity.access.domain;\n\nimport works.magrathea.git.identity.access.domain.ExternalSubjectKey;\n\npublic class ExternalSubjectKeySpec extends ExternalSubjectKeySpecSupport {\n    public void it_is_initializable() {\n        shouldHaveType(ExternalSubjectKey.class);\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_OPKnvdRrU3ag2gxHoj7dp1pO|fc_0280a6ae74be006b016a59729865c88191b6936427a83c0ec0",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_OPKnvdRrU3ag2gxHoj7dp1pO|fc_0280a6ae74be006b016a59729865c88191b6936427a83c0ec0",
+      "name": "bash",
+      "content": "32271ba58bde79e5d06918f79665d1cf226027541be37e548eb31585b361b565  identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll replace the generated placeholder with exactly one example. Record shape supplies immutable pair state; exact accessor/equality assertions document unchanged decoded strings, case sensitivity, and deliberate distinction of canonically equivalent text without adding validation.",
+      "tool_calls": [
+        {
+          "id": "call_3roAADANIeVAybMkz7elGEtc|fc_0280a6ae74be006b016a5972be31088191b83676b8a0ee3f08",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java",
+              "edits": [
+                {
+                  "oldText": "public class ExternalSubjectKeySpec extends ExternalSubjectKeySpecSupport {\n    public void it_is_initializable() {\n        shouldHaveType(ExternalSubjectKey.class);\n    }\n}",
+                  "newText": "public class ExternalSubjectKeySpec extends ExternalSubjectKeySpecSupport {\n    public void it_uses_exact_issuer_and_subject_sequences_as_pair_identity() {\n        String issuer = \"https://id.example.test\";\n        String subject = \"Ålice-42\";\n\n        shouldBeARecord();\n        beConstructedWith(issuer, subject);\n        issuer().shouldReturn(issuer);\n        subject().shouldReturn(subject);\n\n        ExternalSubjectKey configured = new ExternalSubjectKey(issuer, subject);\n        ExternalSubjectKey samePair = new ExternalSubjectKey(issuer, subject);\n        ExternalSubjectKey issuerCaseVariation =\n                new ExternalSubjectKey(\"https://ID.example.test\", subject);\n        ExternalSubjectKey subjectCaseVariation =\n                new ExternalSubjectKey(issuer, \"ålice-42\");\n        ExternalSubjectKey decomposedSubject =\n                new ExternalSubjectKey(issuer, \"A\\u030Alice-42\");\n\n        shouldEqual(samePair, configured);\n        shouldNotEqual(issuerCaseVariation, configured);\n        shouldNotEqual(subjectCaseVariation, configured);\n        shouldNotEqual(decomposedSubject, configured);\n    }\n}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_3roAADANIeVAybMkz7elGEtc|fc_0280a6ae74be006b016a5972be31088191b83676b8a0ee3f08",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "The bounded spec edit is clean. Because the new file is untracked, ordinary Git diff is empty; its read/hash and later no-index evidence preserve the pre-image and patch. Next is the required selected structural RED before generation.",
+      "tool_calls": [
+        {
+          "id": "call_DGkmcjosjNh3BRA3zCjMHhnj|fc_0280a6ae74be006b016a5972c8eacc8191a8250d45fd3a021e",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --report target/external-subject-key-red.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_DGkmcjosjNh3BRA3zCjMHhnj|fc_0280a6ae74be006b016a5972c8eacc8191a8250d45fd3a021e",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.ExternalSubjectKeySpec describes missing record works.magrathea.git.identity.access.domain.ExternalSubjectKey.\nSpec file: src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java\nTarget path: src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\nDo you want me to create record works.magrathea.git.identity.access.domain.ExternalSubjectKey for you? [Y/n]\nNo production files were written.\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "Meaningful RED is established: the selected JavaSpec identifies the approved `ExternalSubjectKey` record as missing and writes no production file (`MISSING_PRODUCTION_MEMBER`; example not executed, generation not started, overall RED). I’ll dry-run generation and inspect its deterministic report before applying it.",
+      "tool_calls": [
+        {
+          "id": "call_odXvjX4dWxyXNOoDIdKN4paj|fc_0280a6ae74be006b016a5972cd5dfc8191aefb58349f9bce01",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --generate --dry-run --profile java21 --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --generation-report target/external-subject-key-generation-dry-run.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_odXvjX4dWxyXNOoDIdKN4paj|fc_0280a6ae74be006b016a5972cd5dfc8191aefb58349f9bce01",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nWould update specification support: target/generated-sources/javaspec/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpecSupport.java\nspec.works.magrathea.git.identity.access.domain.ExternalSubjectKeySpec describes missing record works.magrathea.git.identity.access.domain.ExternalSubjectKey.\nSpec file: src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java\nTarget path: src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\nWould generate record skeleton: src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\nDry-run found pending generation/update work; no files were written.\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_mQf59CmKTFOGF8z3GyGGRcjA|fc_0280a6ae74be006b016a5972d18ba88191901d50ce4d26639d",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/target/external-subject-key-generation-dry-run.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_mQf59CmKTFOGF8z3GyGGRcjA|fc_0280a6ae74be006b016a5972d18ba88191901d50ce4d26639d",
+      "name": "read",
+      "content": "{\n  \"schemaVersion\": 1,\n  \"outcome\": \"PLANNED\",\n  \"exitCode\": 1,\n  \"proceed\": false,\n  \"actions\": [\n    {\"kind\": \"SPEC_SUPPORT\", \"path\": \"spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpecSupport.java\", \"status\": \"PROPOSED\"},\n    {\"kind\": \"TYPE_SKELETON\", \"path\": \"works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\", \"status\": \"PROPOSED\"}\n  ],\n  \"appliedWrites\": 0,\n  \"pendingGenerationWork\": 2,\n  \"pendingStubs\": []\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_YfIATUWuGe1uX5oZ7GeXKahW|fc_0280a6ae74be006b016a5972d46fd881919a148250c1da9dd9",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --report target/external-subject-key-generated-run.json --generation-report target/external-subject-key-generation.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_YfIATUWuGe1uX5oZ7GeXKahW|fc_0280a6ae74be006b016a5972d46fd881919a148250c1da9dd9",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nUpdated specification support: target/generated-sources/javaspec/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpecSupport.java\nspec.works.magrathea.git.identity.access.domain.ExternalSubjectKeySpec describes missing record works.magrathea.git.identity.access.domain.ExternalSubjectKey.\nSpec file: src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java\nTarget path: src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\nGenerated record skeleton: src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\nCompilation failed:\n  src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java:13:18: error: cannot find symbol   symbol:   method shouldReturn(java.lang.String)   location: class works.magrathea.git.identity.access.domain.ExternalSubjectKey\n\n\nCommand exited with code 1",
+      "is_error": true
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_WcEpqaPPCJfYrCycEqqTLmMe|fc_0280a6ae74be006b016a5972dbd8a481918d7a1870aa7e4725",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_WcEpqaPPCJfYrCycEqqTLmMe|fc_0280a6ae74be006b016a5972dbd8a481918d7a1870aa7e4725",
+      "name": "read",
+      "content": "package works.magrathea.git.identity.access.domain;\n\npublic record ExternalSubjectKey(String issuer, String subject) { }\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_phQRW8tJzTxHrnkstzAn5rar|fc_0280a6ae74be006b016a5972dec36481918046f3a3c3054c99",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/target/generated-sources/javaspec/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpecSupport.java"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_phQRW8tJzTxHrnkstzAn5rar|fc_0280a6ae74be006b016a5972dec36481918046f3a3c3054c99",
+      "name": "read",
+      "content": "package spec.works.magrathea.git.identity.access.domain;\n\nimport works.magrathea.git.identity.access.domain.ExternalSubjectKey;\n\npublic class ExternalSubjectKeySpecSupport extends io.github.jvmspec.api.ObjectBehavior<ExternalSubjectKey> {\n    public ExternalSubjectKeySpecSupport() {\n        super(ExternalSubjectKey.class);\n        beConstructedWith((String) null, (String) null);\n    }\n\n    protected io.github.jvmspec.matcher.Matchable<String> issuer() {\n        return match(subject().issuer());\n    }\n\n    protected void shouldHaveIssuer(String expected) {\n        issuer().shouldReturn(expected);\n    }\n\n    protected void shouldNotHaveIssuer(String unexpected) {\n        issuer().shouldNotReturn(unexpected);\n    }\n\n    @Override\n    public ExternalSubjectKeyThrowExpectation shouldThrow(Class<? extends Throwable> expectedType) {\n        return new ExternalSubjectKeyThrowExpectation(expectedType);\n    }\n\n    protected class ExternalSubjectKeyThrowExpectation extends io.github.jvmspec.api.ObjectBehavior.ThrowExpectation {\n        protected ExternalSubjectKeyThrowExpectation(Class<? extends Throwable> expectedType) {\n            super(ExternalSubjectKeySpecSupport.this, expectedType);\n        }\n\n        public void duringIssuer() {\n            during(new io.github.jvmspec.api.ObjectBehavior.ThrowingRunnable() {\n                @Override\n                public void run() throws Throwable {\n                    subject().issuer();\n                }\n            });\n        }\n    }\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_gKKToSAax8cAGCytglCYCB8S|fc_0280a6ae74be006b016a5972eeb89c81919fe1e848733bf3b4",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "identity-access-domain/target/external-subject-key-generation.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_gKKToSAax8cAGCytglCYCB8S|fc_0280a6ae74be006b016a5972eeb89c81919fe1e848733bf3b4",
+      "name": "read",
+      "content": "{\n  \"schemaVersion\": 1,\n  \"outcome\": \"FAILED\",\n  \"exitCode\": 1,\n  \"proceed\": true,\n  \"actions\": [\n    {\"kind\": \"SPEC_SUPPORT\", \"path\": \"spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpecSupport.java\", \"status\": \"APPLIED\"},\n    {\"kind\": \"TYPE_SKELETON\", \"path\": \"works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\", \"status\": \"APPLIED\"}\n  ],\n  \"appliedWrites\": 2,\n  \"pendingGenerationWork\": 0,\n  \"pendingStubs\": []\n}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "Generation applied the exact coherent record `ExternalSubjectKey(String issuer, String subject)` with zero pending stubs. Post-generation compilation exposed only a JavaSpec DSL name collision: inherited `subject()` shadows a generated matcher for the record component. I’ll keep the required component name and production shape, and assert that accessor directly on the constructed value rather than deforming the domain API.",
+      "tool_calls": [
+        {
+          "id": "call_2Yy9BiZvcdYXSahGSOtfyUba|fc_0280a6ae74be006b016a5972f5214881919838bea91337ee40",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java",
+              "edits": [
+                {
+                  "oldText": "        issuer().shouldReturn(issuer);\n        subject().shouldReturn(subject);\n\n        ExternalSubjectKey configured = new ExternalSubjectKey(issuer, subject);\n",
+                  "newText": "        issuer().shouldReturn(issuer);\n\n        ExternalSubjectKey configured = new ExternalSubjectKey(issuer, subject);\n        shouldEqual(configured.subject(), subject);\n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2Yy9BiZvcdYXSahGSOtfyUba|fc_0280a6ae74be006b016a5972f5214881919838bea91337ee40",
+      "name": "edit",
+      "content": "Successfully replaced 1 block(s) in identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java.",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_s1ayClIE5q31IyXxW8vQTCQE|fc_0280a6ae74be006b016a5972fd7b948191a8d19477fa9e5412",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.identity.access.domain.ExternalSubjectKey --example it_uses_exact_issuer_and_subject_sequences_as_pair_identity --report target/external-subject-key-green.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_s1ayClIE5q31IyXxW8vQTCQE|fc_0280a6ae74be006b016a5972fd7b948191a8d19477fa9e5412",
+      "name": "bash",
+      "content": "Found 1 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.ExternalSubjectKeySpec describes record works.magrathea.git.identity.access.domain.ExternalSubjectKey; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\nCompiled 9 source file(s) to target/javaspec-classes.\nExample results:\n  PASSED spec.works.magrathea.git.identity.access.domain.ExternalSubjectKeySpec#it_uses_exact_issuer_and_subject_sequences_as_pair_identity (it uses exact issuer and subject sequences as pair identity)\nExamples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_bdz1kroKLU5pqVVPGhrh0p5A|fc_0280a6ae74be006b016a59730753d8819190dd9bdf27ee72e4",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "cd identity-access-domain && ../bin/javaspec run --compile --profile java21 --formatter pretty --report target/identity-access-domain-javaspec.json",
+              "timeout": 120
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_bdz1kroKLU5pqVVPGhrh0p5A|fc_0280a6ae74be006b016a59730753d8819190dd9bdf27ee72e4",
+      "name": "bash",
+      "content": "Found 4 specification(s) in src/test/java.\nspec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec describes record works.magrathea.git.identity.access.domain.DirectRemoteIpAddress; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/DirectRemoteIpAddress.java\nspec.works.magrathea.git.identity.access.domain.ExternalSubjectKeySpec describes record works.magrathea.git.identity.access.domain.ExternalSubjectKey; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\nspec.works.magrathea.git.identity.access.domain.LocalLoginAttemptKeySpec describes record works.magrathea.git.identity.access.domain.LocalLoginAttemptKey; type exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginAttemptKey.java\nspec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec describes works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter; class exists.\nSource file: src/main/java/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiter.java\nCompilation up to date (9 source file(s), target/javaspec-classes).\nExample results:\n  PASSED spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_uses_one_canonical_identity_for_equivalent_direct_ipv6_texts (it uses one canonical identity for equivalent direct ipv6 texts)\n  PASSED spec.works.magrathea.git.identity.access.domain.DirectRemoteIpAddressSpec#it_preserves_an_ordinary_direct_ipv4_literal_as_its_canonical_key (it preserves an ordinary direct ipv4 literal as its canonical key)\n  PASSED spec.works.magrathea.git.identity.access.domain.ExternalSubjectKeySpec#it_uses_exact_issuer_and_subject_sequences_as_pair_identity (it uses exact issuer and subject sequences as pair identity)\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginAttemptKeySpec#it_uses_canonical_direct_address_and_exact_username_as_pair_identity (it uses canonical direct address and exact username as pair identity)\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec#it_limits_the_sixth_attempt_for_the_pair_until_the_oldest_failure_leaves_the_window (it limits the sixth attempt for the pair until the oldest failure leaves the window)\n  PASSED spec.works.magrathea.git.identity.access.domain.LocalLoginRollingLimiterSpec#it_clears_the_pair_after_successful_authentication_without_changing_the_prior_limiter (it clears the pair after successful authentication without changing the prior limiter)\nExamples: 6 total, 6 passed, 0 failed, 0 broken, 0 skipped, 0 pending.\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_7sM8FU1ghTqLsI2pNAEpakmG|fc_0280a6ae74be006b016a59730b8980819196167557f184d0d7",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "./mvnw -q -pl identity-access-domain verify -Dstyle.color=never",
+              "timeout": 180
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_7sM8FU1ghTqLsI2pNAEpakmG|fc_0280a6ae74be006b016a59730b8980819196167557f184d0d7",
+      "name": "bash",
+      "content": "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:<maven-home>/wrapper/dists/apache-maven-3.9.11/a2d47e15/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_6pORQKNWv3AxI296vbiJXIim|fc_0280a6ae74be006b016a597325bb088191bc18de1b52008662",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short -- identity-access-domain"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_6pORQKNWv3AxI296vbiJXIim|fc_0280a6ae74be006b016a597325bb088191bc18de1b52008662",
+      "name": "bash",
+      "content": "?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\n?? identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_7todUmnkaK95lO0qnphq3UwH|fc_0280a6ae74be006b016a59732b3e5c8191bddf1a6e35d6a7fc",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "for file in identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java; do git diff --no-index -- /dev/null \"$file\" || test $? -eq 1; done"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_7todUmnkaK95lO0qnphq3UwH|fc_0280a6ae74be006b016a59732b3e5c8191bddf1a6e35d6a7fc",
+      "name": "bash",
+      "content": "diff --git a/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java b/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\nnew file mode 100644\nindex 0000000..3488cc8\n--- /dev/null\n+++ b/identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\n@@ -0,0 +1,3 @@\n+package works.magrathea.git.identity.access.domain;\n+\n+public record ExternalSubjectKey(String issuer, String subject) { }\ndiff --git a/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java b/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java\nnew file mode 100644\nindex 0000000..5b2ab2c\n--- /dev/null\n+++ b/identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java\n@@ -0,0 +1,29 @@\n+package spec.works.magrathea.git.identity.access.domain;\n+\n+import works.magrathea.git.identity.access.domain.ExternalSubjectKey;\n+\n+public class ExternalSubjectKeySpec extends ExternalSubjectKeySpecSupport {\n+    public void it_uses_exact_issuer_and_subject_sequences_as_pair_identity() {\n+        String issuer = \"https://id.example.test\";\n+        String subject = \"Ålice-42\";\n+\n+        shouldBeARecord();\n+        beConstructedWith(issuer, subject);\n+        issuer().shouldReturn(issuer);\n+\n+        ExternalSubjectKey configured = new ExternalSubjectKey(issuer, subject);\n+        shouldEqual(configured.subject(), subject);\n+        ExternalSubjectKey samePair = new ExternalSubjectKey(issuer, subject);\n+        ExternalSubjectKey issuerCaseVariation =\n+                new ExternalSubjectKey(\"https://ID.example.test\", subject);\n+        ExternalSubjectKey subjectCaseVariation =\n+                new ExternalSubjectKey(issuer, \"ålice-42\");\n+        ExternalSubjectKey decomposedSubject =\n+                new ExternalSubjectKey(issuer, \"A\\u030Alice-42\");\n+\n+        shouldEqual(samePair, configured);\n+        shouldNotEqual(issuerCaseVariation, configured);\n+        shouldNotEqual(subjectCaseVariation, configured);\n+        shouldNotEqual(decomposedSubject, configured);\n+    }\n+}\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_9FpgxJ2mkYNjFfndCvXRywaR|fc_0280a6ae74be006b016a59733870e08191bc7b8268075b5de4",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "sha256sum identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java identity-access-domain/target/external-subject-key-complete.json identity-access-domain/target/external-subject-key-final-generation-check.json identity-access-domain/target/external-subject-key-generation-dry-run.json identity-access-domain/target/external-subject-key-generation.json identity-access-domain/target/external-subject-key-green.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9FpgxJ2mkYNjFfndCvXRywaR|fc_0280a6ae74be006b016a59733870e08191bc7b8268075b5de4",
+      "name": "bash",
+      "content": "eeeeec6873361656be77c38a0db4d98fe1a5234f1fabc241328b6e89fb10f296  identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\na03677025ca7c4463e236d48a4ae1c98c8c9ffb5ac89a0c1237ef95135b83605  identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java\n0b11efbd51a326abce264bd7a25eeca441ce725aa88c263e1e96b7bcb0d520c6  identity-access-domain/target/external-subject-key-complete.json\n5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea  identity-access-domain/target/external-subject-key-final-generation-check.json\n5a61d223a0944d942e65308f88a2fc07a57c86a236c995bd1e09ef3f690a0fc6  identity-access-domain/target/external-subject-key-generation-dry-run.json\nab862aae75e64ee47808bcf1daf90a7789f4bdfd9204840c9ff75e3f99f94a42  identity-access-domain/target/external-subject-key-generation.json\nca9989c36c9b7580c574676eae0b853ac2157f1c977545bc2dd0adcabd23523d  identity-access-domain/target/external-subject-key-green.json\n",
+      "is_error": false
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_uzctlRQn53PkGyXWFXizfdnX|fc_0280a6ae74be006b016a59733c4c788191b33e9692a2597216",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "printf 'finalCommit=%s\\nfinalTree=%s\\n' \"$(git rev-parse HEAD)\" \"$(git rev-parse HEAD^{tree})\" && git status --short --branch"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_uzctlRQn53PkGyXWFXizfdnX|fc_0280a6ae74be006b016a59733c4c788191b33e9692a2597216",
+      "name": "bash",
+      "content": "finalCommit=844ca8a7f82e777d0e19c2a2b44a9019043065fb\nfinalTree=0c96007e916af74073eddccf890e130b777e7976\n## master\n M src/test/resources/features/stateless-local-and-oidc-security.feature\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/OidcBearerAdmissionAcceptanceHarness.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/OidcBearerAdmissionSteps.java\n?? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth004AcceptanceIT.java\n?? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\n?? identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java\n",
+      "is_error": false
+    }
+  ]
+}

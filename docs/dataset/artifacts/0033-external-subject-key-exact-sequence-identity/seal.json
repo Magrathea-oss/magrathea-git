@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "482d5ae1-a827-4a9c-b0b6-7a1d16d806d4",
+  "startedAt": "2026-07-17T00:07:21.010Z",
+  "sealedAt": "2026-07-17T00:13:05.554Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 347,
+  "finalEventHash": "d39bebb2dd263cd7574ab2ea6010d370b05ddb4b01f699ea19331d160c3126fd",
+  "eventsSha256": "ff1e63e6a094bba49af2e247d75322e591b9752a2da91a6000d795ef1b8b29e3",
+  "metadataSha256": "9c15eccdc9719f9fa437c517ba4519335c7f5f961ab7457d89e2856cc725e0bd",
+  "patchSha256": "a3d276a37bf144db2920e17153f9b7fcf2e8a5d04a315a369ffb0d166bc5d694",
+  "changedFiles": [
+    {
+      "path": "identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java",
+      "status": "untracked"
+    },
+    {
+      "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java",
+      "status": "untracked"
+    }
+  ],
+  "initialGit": {
+    "head": "844ca8a7f82e777d0e19c2a2b44a9019043065fb",
+    "tree": "0c96007e916af74073eddccf890e130b777e7976",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 0083358f2c105be90776691642747675a58a125d 0083358f2c105be90776691642747675a58a125d src/test/resources/features/stateless-local-and-oidc-security.feature\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/OidcBearerAdmissionAcceptanceHarness.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/OidcBearerAdmissionSteps.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth004AcceptanceIT.java"
+  },
+  "finalGit": {
+    "head": "844ca8a7f82e777d0e19c2a2b44a9019043065fb",
+    "tree": "0c96007e916af74073eddccf890e130b777e7976",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 0083358f2c105be90776691642747675a58a125d 0083358f2c105be90776691642747675a58a125d src/test/resources/features/stateless-local-and-oidc-security.feature\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/OidcBearerAdmissionAcceptanceHarness.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/OidcBearerAdmissionSteps.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth004AcceptanceIT.java\n? identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java\n? identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java"
+  }
+}

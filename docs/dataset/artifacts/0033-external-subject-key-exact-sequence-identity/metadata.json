@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "482d5ae1-a827-4a9c-b0b6-7a1d16d806d4",
+  "parentTraceId": null,
+  "startedAt": "2026-07-17T00:07:21.010Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v9",
+  "agentDefinitionSha256": "0e800e102a3b77f655a4a68f6d6183ed920600f861d6379e9c3e9f3a842d4988",
+  "canonicalTask": "Implement exactly ONE pure-domain Spec-BDD slice supporting REQ-AUTH-004 in `identity-access-domain`: immutable `ExternalSubjectKey` identity over decoded issuer and subject strings with exact case-sensitive Unicode sequence equality and no URI or Unicode normalization. One example must prove configured (`https://id.example.test`, `Ålice-42` U+00C5) equals only the same pair, while issuer-case variation, subject-case variation, and canonically equivalent decomposed `A\\u030Alice-42` are distinct. No input bounds/validation, binding active state, persistence, JWT/HTTPS/application/adapter behavior. Subject/spec absent: strict javaspec describe→generate skeleton→meaningful RED→smallest GREEN, fingerprint/provenance, stop, leave uncommitted, request dataset.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-07-15T09:26:33.817Z",
+    "thinkingLevel": "high"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "844ca8a7f82e777d0e19c2a2b44a9019043065fb",
+    "tree": "0c96007e916af74073eddccf890e130b777e7976",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 0083358f2c105be90776691642747675a58a125d 0083358f2c105be90776691642747675a58a125d src/test/resources/features/stateless-local-and-oidc-security.feature\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/OidcBearerAdmissionAcceptanceHarness.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/OidcBearerAdmissionSteps.java\n? acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth004AcceptanceIT.java"
+  }
+}
