@@ -7,6 +7,8 @@ public interface NamespaceCatalogCommandRepository {
 
     Mono<RepositoryRow> createRepository(RepositoryRow repository);
 
+    Mono<Void> saveCurrentGroupPermissionGrant(GroupPermissionGrantRow grant);
+
     Mono<GovernedRepositoryMetadataRow> createGovernedRepositoryPending(
             RepositoryRow repository,
             GovernedRepositoryMetadataRow governanceMetadata);

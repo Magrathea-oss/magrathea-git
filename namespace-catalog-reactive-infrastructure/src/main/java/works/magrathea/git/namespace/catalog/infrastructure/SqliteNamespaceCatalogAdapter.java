@@ -18,9 +18,11 @@ import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.namespace.catalog.application.NamespaceCatalogOperationalException;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
+import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogQueryRepository;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
 
 /** SQLite command/query adapter whose blocking JDBC work is isolated from event-loop threads. */
@@ -75,6 +77,20 @@ public final class SqliteNamespaceCatalogAdapter
                             canonical_path TEXT NOT NULL UNIQUE,
                             UNIQUE (group_path, name)
                         )
+                        """);
+                statement.executeUpdate("""
+                        CREATE TABLE IF NOT EXISTS current_group_permission_grant (
+                            principal_id TEXT NOT NULL,
+                            permission_scope TEXT NOT NULL REFERENCES namespace_group(path),
+                            permission TEXT NOT NULL
+                                CHECK (permission IN ('REPOSITORY_READ')),
+                            PRIMARY KEY (principal_id, permission_scope, permission)
+                        )
+                        """);
+                statement.executeUpdate("""
+                        CREATE INDEX IF NOT EXISTS current_group_permission_scope_lookup
+                        ON current_group_permission_grant(
+                            permission_scope, permission, principal_id)
                         """);
                 statement.executeUpdate("""
                         CREATE TABLE IF NOT EXISTS repository_governance_metadata (
@@ -147,6 +163,23 @@ public final class SqliteNamespaceCatalogAdapter
     }
 
     @Override
+    public Mono<Void> saveCurrentGroupPermissionGrant(GroupPermissionGrantRow grant) {
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    INSERT OR IGNORE INTO current_group_permission_grant(
+                        principal_id, permission_scope, permission)
+                    VALUES (?, ?, ?)
+                    """)) {
+                statement.setString(1, grant.principalId());
+                statement.setString(2, grant.permissionScope().canonicalPath());
+                statement.setString(3, grant.permission().name());
+                statement.executeUpdate();
+            }
+            return null;
+        }).then();
+    }
+
+    @Override
     public Mono<GovernedRepositoryMetadataRow> createGovernedRepositoryPending(
             RepositoryRow repository,
             GovernedRepositoryMetadataRow governanceMetadata) {
@@ -205,6 +238,74 @@ public final class SqliteNamespaceCatalogAdapter
             }
             return List.copyOf(repositories);
         }).flatMapMany(Flux::fromIterable);
+    }
+
+    @Override
+    public Mono<RepositoryRow> findRepositoryByCanonicalPath(NamespacePath canonicalPath) {
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    SELECT repository_id, group_path, name, canonical_path
+                    FROM catalog_repository
+                    WHERE canonical_path = ?
+                    """)) {
+                statement.setString(1, canonicalPath.canonicalPath());
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()) {
+                        return null;
+                    }
+                    return new RepositoryRow(
+                            UUID.fromString(result.getString("repository_id")),
+                            parsePath(result.getString("group_path")),
+                            result.getString("name"),
+                            parsePath(result.getString("canonical_path")));
+                }
+            }
+        });
+    }
+
+    @Override
+    public Mono<NamespacePath> findCurrentPermissionScope(
+            String principalId,
+            UUID repositoryId,
+            RepositoryPermission permission) {
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    WITH RECURSIVE repository_ancestor(
+                            permission_scope, parent_scope, distance) AS (
+                        SELECT repository_group.path, repository_group.parent_path, 0
+                        FROM catalog_repository repository
+                        JOIN namespace_group repository_group
+                          ON repository_group.path = repository.group_path
+                        WHERE repository.repository_id = ?
+                        UNION ALL
+                        SELECT parent_group.path, parent_group.parent_path,
+                               repository_ancestor.distance + 1
+                        FROM namespace_group parent_group
+                        JOIN repository_ancestor
+                          ON parent_group.path = repository_ancestor.parent_scope
+                    )
+                    SELECT repository_ancestor.permission_scope
+                    FROM repository_ancestor
+                    JOIN current_group_permission_grant permission_grant
+                      ON permission_grant.permission_scope =
+                         repository_ancestor.permission_scope
+                    WHERE permission_grant.principal_id = ?
+                      AND permission_grant.permission = ?
+                    ORDER BY repository_ancestor.distance ASC,
+                             repository_ancestor.permission_scope ASC
+                    LIMIT 1
+                    """)) {
+                statement.setString(1, repositoryId.toString());
+                statement.setString(2, principalId);
+                statement.setString(3, permission.name());
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()) {
+                        return null;
+                    }
+                    return parsePath(result.getString("permission_scope"));
+                }
+            }
+        });
     }
 
     @Override

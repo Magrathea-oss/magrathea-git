@@ -11,7 +11,7 @@ Ability: Organize repositories in nested groups with inherited permissions
     Then the repository has the canonical path "engineering/platform/security/key-service"
     And it is listed in the "engineering/platform/security" group
 
-  @REQ-NS-002 @functional-requirement @not-implemented
+  @REQ-NS-002 @functional-requirement @implemented-and-validated
   Scenario: A permission granted on an ancestor applies to a descendant repository
     Given the repository "engineering/platform/security/key-service" exists
     And principal "alice" has repository-read permission inherited from "engineering"
@@ -19,7 +19,7 @@ Ability: Organize repositories in nested groups with inherited permissions
     Then the repository summary is available to "alice"
     And the authorization decision identifies "engineering" as the inherited permission scope
 
-  @REQ-NS-003 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-NS-003 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Authorization follows stable repository identity rather than a raw storage path
     Given "engineering/platform/security/key-service" resolves to repository "repo-1042"
     And principal "mallory" has no read permission for repository "repo-1042"

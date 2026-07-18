@@ -28,6 +28,7 @@ import works.magrathea.git.namespace.catalog.application.NamespaceCatalogService
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
+import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
@@ -375,6 +376,11 @@ public final class SqliteWriterContentionSteps {
                 createRepositoryInvocations++;
                 return delegate.createRepository(repository);
             });
+        }
+
+        @Override
+        public Mono<Void> saveCurrentGroupPermissionGrant(GroupPermissionGrantRow grant) {
+            return delegate.saveCurrentGroupPermissionGrant(grant);
         }
 
         @Override

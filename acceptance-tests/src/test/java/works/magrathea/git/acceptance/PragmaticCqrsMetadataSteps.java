@@ -23,6 +23,7 @@ import java.util.Base64;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.namespace.catalog.application.AuthorizedCreateRepositoryCommand;
@@ -37,9 +38,11 @@ import works.magrathea.git.namespace.catalog.application.RepositoryQueryResult;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
+import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogQueryRepository;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
 
 public final class PragmaticCqrsMetadataSteps {
@@ -516,6 +519,20 @@ public final class PragmaticCqrsMetadataSteps {
         }
 
         @Override
+        public Mono<RepositoryRow> findRepositoryByCanonicalPath(NamespacePath canonicalPath) {
+            return Mono.defer(() -> queries.findRepositoryByCanonicalPath(canonicalPath));
+        }
+
+        @Override
+        public Mono<NamespacePath> findCurrentPermissionScope(
+                String principalId,
+                UUID repositoryId,
+                RepositoryPermission permission) {
+            return Mono.defer(() -> queries.findCurrentPermissionScope(
+                    principalId, repositoryId, permission));
+        }
+
+        @Override
         public Mono<GovernedRepositoryMetadataRow> findGovernanceByCanonicalPath(String canonicalPath) {
             return Mono.defer(() -> queries.findGovernanceByCanonicalPath(canonicalPath));
         }
@@ -565,6 +582,11 @@ public final class PragmaticCqrsMetadataSteps {
         }
 
         @Override
+        public Mono<Void> saveCurrentGroupPermissionGrant(GroupPermissionGrantRow grant) {
+            return Mono.defer(() -> commands.saveCurrentGroupPermissionGrant(grant));
+        }
+
+        @Override
         public Mono<GovernedRepositoryMetadataRow> createGovernedRepositoryPending(
                 RepositoryRow repository,
                 GovernedRepositoryMetadataRow governanceMetadata) {
@@ -581,6 +603,20 @@ public final class PragmaticCqrsMetadataSteps {
                 observations.add("query-repositories:" + groupPath.canonicalPath());
                 return queries.findRepositoriesIn(groupPath);
             });
+        }
+
+        @Override
+        public Mono<RepositoryRow> findRepositoryByCanonicalPath(NamespacePath canonicalPath) {
+            return Mono.defer(() -> queries.findRepositoryByCanonicalPath(canonicalPath));
+        }
+
+        @Override
+        public Mono<NamespacePath> findCurrentPermissionScope(
+                String principalId,
+                UUID repositoryId,
+                RepositoryPermission permission) {
+            return Mono.defer(() -> queries.findCurrentPermissionScope(
+                    principalId, repositoryId, permission));
         }
 
         @Override

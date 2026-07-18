@@ -42,14 +42,15 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         sqliteExternalPrincipalBindingRepository = component "SQLite External Principal Binding Adapter" "Reads exact case-sensitive active issuer-subject bindings from owner-bound durable SQLite on dedicated bounded capacity." "Xerial SQLite JDBC; bounded Reactor scheduler"
       }
 
-      namespaceCatalog = container "Namespace Catalog" "Owns stable repository identity, canonical paths, lifetime governance family, and write state." "Java 21; Reactor; Xerial SQLite JDBC" "Bounded Context" {
+      namespaceCatalog = container "Namespace Catalog" "Owns stable repository identity, canonical paths, current positive group read grants, inherited read decisions, lifetime governance family, and write state." "Java 21; Reactor; Xerial SQLite JDBC" "Bounded Context" {
         namespaceCatalogService = component "Namespace Catalog Service" "Handles hierarchy and repository commands, queries, stable identities, and canonical paths." "Java 21; Reactor Mono/Flux"
+        requestRepositorySummaryUseCase = component "Repository Summary Authorization Use Case" "Resolves a canonical route to stable repository identity, then returns a summary and inherited read scope only when currently granted." "Java 21; Reactor Mono"
         governedRepositoryCreation = component "Governed Repository Creation Use Case" "Creates pending governed repositories with stable identity and an immutable governance family." "Java 21; Reactor Mono"
         repositoryGovernanceQuery = component "Repository Governance Query" "Joins catalog metadata with the authoritative profile binding for governance queries." "Java 21; Reactor Mono"
         governanceAuthorityPorts = component "Installed Profile and Binding Authority Ports" "Resolves installed profiles and creates or reads immutable repository bindings." "Java interfaces; Reactor Mono"
-        namespaceCatalogCommandPort = component "Catalog Command Repository Port" "Defines hierarchy, repository, and atomic governed-pending writes." "Java interface; Reactor Mono"
-        namespaceCatalogQueryPort = component "Catalog Query Repository Port" "Defines repository listing and governed metadata lookup by canonical path." "Java interface; Reactor Flux/Mono"
-        sqliteNamespaceCatalogAdapter = component "SQLite Namespace Catalog Adapter" "Persists catalog and governed-pending metadata atomically in SQLite." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        namespaceCatalogCommandPort = component "Catalog Command Repository Port" "Defines hierarchy, repository, current positive group read grants, and governed-pending writes." "Java interface; Reactor Mono"
+        namespaceCatalogQueryPort = component "Catalog Query Repository Port" "Defines repository listing, canonical route resolution, current inherited read-scope lookup by stable identity, and governed metadata queries." "Java interface; Reactor Flux/Mono"
+        sqliteNamespaceCatalogAdapter = component "SQLite Namespace Catalog Adapter" "Persists current positive group read grants and catalog metadata; selects the deepest inherited scope with a prepared recursive query per request." "Xerial SQLite JDBC; bounded Reactor scheduler"
       }
 
       gitRepository = container "Git Repository Service" "Owns hosted Git objects, refs, repository bootstrap, and conditional ref mutations." "Java 21; Reactor; JGit 7.3.0.202506031305-r" "Bounded Context" {
@@ -250,6 +251,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.identityAccess.sqliteExternalPrincipalBindingRepository -> magrathea.identityAccess.externalPrincipalBindingRepositoryPort "Implements read-only exact active binding resolution"
     magrathea.identityAccess.sqliteExternalPrincipalBindingRepository -> magrathea.metadataStore "Reads exact active issuer-subject to immutable UUID bindings" "SQLite/JDBC on bounded scheduler"
     magrathea.identityAccess -> magrathea.metadataStore "Uses behavior-focused command and authorization query adapters" "SQLite/JDBC on bounded scheduler"
+    magrathea.namespaceCatalog.requestRepositorySummaryUseCase -> magrathea.namespaceCatalog.namespaceCatalogQueryPort "Resolves canonical route, then checks current inherited scope by stable ID" "Reactor Mono"
     magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.identityAccess "Requests repository-creation authorization" "Reactive application port"
     magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.namespaceCatalog.governanceAuthorityPorts "Resolves the installed profile and creates binding revision one" "Reactor Mono"
     magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.namespaceCatalog.namespaceCatalogService "Creates stable identity, canonical path, lifetime family, and pending state" "Reactor Mono"
@@ -257,9 +259,9 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.namespaceCatalog.repositoryGovernanceQuery -> magrathea.namespaceCatalog.governanceAuthorityPorts "Resolves authoritative binding version, hash, and revision" "Reactor Mono"
     magrathea.namespaceCatalog.namespaceCatalogService -> magrathea.namespaceCatalog.namespaceCatalogCommandPort "Creates hierarchy, repository, and governed-pending rows" "Reactor Mono"
     magrathea.namespaceCatalog.namespaceCatalogService -> magrathea.namespaceCatalog.namespaceCatalogQueryPort "Lists repositories and resolves governed metadata through the query port" "Reactor Flux/Mono"
-    magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.namespaceCatalog.namespaceCatalogCommandPort "Implements group, repository, and transactional governed pending writes"
-    magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.namespaceCatalog.namespaceCatalogQueryPort "Implements group repository and governed canonical-path reads"
-    magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.metadataStore "Stores catalog, lifetime family, and pending state in one transaction" "SQLite/JDBC on bounded scheduler"
+    magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.namespaceCatalog.namespaceCatalogCommandPort "Implements group, repository, positive read-grant, and governed-pending writes"
+    magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.namespaceCatalog.namespaceCatalogQueryPort "Implements catalog reads and deterministic deepest inherited scope selection"
+    magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter -> magrathea.metadataStore "Stores catalog, positive group read grants, lifetime family, and pending state" "SQLite/JDBC on bounded scheduler"
     magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.namespaceCatalog.governanceAuthorityPorts "Implements installed-profile and binding-revision authority" "Reactive port; JGit on bounded scheduler"
     magrathea.codeReview -> magrathea.metadataStore "Uses behavior-focused pull-request command and query adapters" "SQLite/JDBC on bounded scheduler"
     magrathea.repositoryGovernance.initialProfileCatalog -> magrathea.repositoryGovernance.bundledPolicyProfileLoader "Loads the immutable initially unselected catalog in its fixed descriptor order" "Reactor Flux/Mono"
@@ -558,9 +560,10 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     }
 
     component magrathea.namespaceCatalog "NamespaceCatalogComponents" {
-      title "C3 Namespace Catalog: Canonical Creation and Exact Governance Selection"
-      description "Shows governed creation, canonical identity, pending write state, exact profile binding, and transactional catalog persistence."
+      title "C3 Namespace Catalog: Canonical Identity, Inherited Read Scope, and Governance"
+      description "Shows stable-route summary authorization, inherited read-scope selection, governed creation, exact profile binding, and transactional catalog persistence."
       include magrathea.identityAccess
+      include magrathea.namespaceCatalog.requestRepositorySummaryUseCase
       include magrathea.namespaceCatalog.governedRepositoryCreation
       include magrathea.namespaceCatalog.repositoryGovernanceQuery
       include magrathea.namespaceCatalog.governanceAuthorityPorts
