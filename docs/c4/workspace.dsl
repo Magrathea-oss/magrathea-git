@@ -60,6 +60,13 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         createRepositoryCollaborationUseCase = component "Create Repository Collaboration Use Case" "Sequences governed pending creation before stable-ID hosted storage and returns git@configured-host[:port]:<canonical-namespace-path>.git as typed data." "Java 21; Reactor Mono"
         hostedRepositoryProvisioningPort = component "Hosted Repository Provisioning Port" "Provisions or verifies empty hosted Git storage from a stable repository UUID." "Java interface; Reactor Mono"
         localBareHostedRepositoryProvisioningAdapter = component "Local Bare Hosted Repository Provisioning Adapter" "Idempotently creates existing-compatible bare repository-format-v1 reftable storage with symbolic HEAD to main and no tenant refs or objects." "JGit 7.3.0.202506031305-r; filesystem; bounded Reactor scheduler"
+        // Bounded browsing core scope: no inbound HTTP/runtime bootstrap wiring,
+        // repository-browsing frontend, pagination, token-expiry or rendering/privacy contract,
+        // generalized limits/capacity policy, or packaged browsing endpoint.
+        repositoryBrowsingUseCases = component "Authorized Repository Browsing Use Cases" "Reauthorizes every tree, exact-commit file, or exact-main history request before UUID-only hosted Git; denial invokes no storage." "Java 21; Reactor Mono"
+        repositoryReadAuthorizationPort = component "Repository Read Authorization Port" "Defines per-request canonical-route resolution and current REPOSITORY_READ admission, returning only stable UUID or denial." "Java interface; Reactor Mono"
+        hostedRepositoryReadPort = component "Hosted Repository Read Port" "Defines bounded UUID-only tree and deterministic all-parent history reads with COMPLETE/TRUNCATED, plus exact-commit file reads." "Java interface; Reactor Mono"
+        localBareHostedRepositoryReadAdapter = component "Local Bare Hosted Repository Read Adapter" "Uses symbolic HEAD, exact refs and objects; rejects unsafe Git paths and non-blobs; closes resources after immutable materialization and ref proof." "JGit 7.3.0.202506031305-r; filesystem; dedicated bounded Reactor scheduler"
         hostedRepositoryBootstrapPort = component "Hosted Repository Bootstrap Port" "Reports atomic-ref capability and initializes exact refs from a typed declaration." "Java interface; Reactor Mono"
         localBareHostedRepositoryBootstrapAdapter = component "Local Bare Hosted Repository Bootstrap Adapter" "Initializes reftable repositories with an expected-zero atomic ref batch." "JGit 7.3.0.202506031305-r; reftable; filesystem; bounded Reactor scheduler"
         lifecycleStartGitPorts = component "Lifecycle Start Hosted Git Ports" "Inspects lifecycle-start Git state and creates one validated destination ref." "Java interfaces; Reactor Mono"
@@ -186,7 +193,10 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.webExperience.oidcBearerAdmissionBoundary -> magrathea.identityAccess.oidcBearerAuthenticationManager "Delegates the bearer credential; maps invalid to 401 and no-admission to 403" "Spring Security reactive authentication"
     magrathea.webExperience.oidcBearerAdmissionBoundary -> magrathea.webExperience.oidcApiHttpAdapter "Continues only UUID-admitted requests without retaining security context" "Spring WebFlux filter chain"
     magrathea.webExperience -> magrathea.namespaceCatalog "Uses hierarchy, canonical repository routes, and catalog lifecycle use cases" "In-process application port"
-    magrathea.webExperience -> magrathea.gitRepository "Queries refs, commits, trees, blobs, and diffs through bounded blocking adapters" "In-process application port"
+    // Planned inbound design relation only; no browsing HTTP adapter or runtime assembly exists.
+    magrathea.webExperience -> magrathea.gitRepository.repositoryBrowsingUseCases "Delegates bounded repository browsing requests" "In-process application port" {
+      tags "Planned"
+    }
     magrathea.webExperience -> magrathea.repositoryGovernance "Lists profiles, previews policy, submits commands, and inspects history" "In-process application port"
     magrathea.webExperience -> magrathea.codeReview "Uses pull request, discussion, review, and merge use cases" "In-process application port"
 
@@ -258,6 +268,8 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.identityAccess.sqliteExternalPrincipalBindingRepository -> magrathea.metadataStore "Reads exact active issuer-subject to immutable UUID bindings" "SQLite/JDBC on bounded scheduler"
     magrathea.identityAccess -> magrathea.metadataStore "Uses behavior-focused command and authorization query adapters" "SQLite/JDBC on bounded scheduler"
     magrathea.namespaceCatalog.requestRepositorySummaryUseCase -> magrathea.namespaceCatalog.namespaceCatalogQueryPort "Resolves canonical route, then checks current inherited scope by stable ID" "Reactor Mono"
+    magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.gitRepository.repositoryReadAuthorizationPort "Requires current route-to-UUID admission before each hosted read" "Reactor Mono"
+    magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.namespaceCatalog.requestRepositorySummaryUseCase "Resolves route and current REPOSITORY_READ through the authorization port" "Reactor Mono"
     magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.namespaceCatalog.repositoryCreationAuthorizationPort "Requests repository-creation authorization" "Reactor Mono"
     magrathea.namespaceCatalog.governedRepositoryCreation -> magrathea.namespaceCatalog.currentGroupRepositoryCreationAuthorization "Checks the current positive grant on the target group ancestry" "Reactor Mono"
     magrathea.namespaceCatalog.currentGroupRepositoryCreationAuthorization -> magrathea.namespaceCatalog.repositoryCreationAuthorizationPort "Implements reactive repository-creation authorization"
@@ -280,6 +292,10 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.gitRepository.createRepositoryCollaborationUseCase -> magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter "Provisions storage after governed creation returns pending state" "Reactive port"
     magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter -> magrathea.gitRepository.hostedRepositoryProvisioningPort "Implements stable-ID hosted repository provisioning"
     magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter -> magrathea.bareRepositoryStore "Creates or verifies empty reftable storage by unpadded URL-safe Base64 UUID" "JGit/filesystem on bounded scheduler"
+    magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.gitRepository.hostedRepositoryReadPort "Requests bounded tree, exact-commit file, or deterministic history reads" "Reactor Mono"
+    magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.gitRepository.localBareHostedRepositoryReadAdapter "Passes only stable UUID and read input after current allowance" "Reactive port"
+    magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.gitRepository.hostedRepositoryReadPort "Implements immutable bounded results and closes JGit resources"
+    magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "Reads symbolic HEAD, exact refs/objects, and proves all refs unchanged" "JGit/filesystem on dedicated bounded scheduler"
     magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.namespaceCatalog.governanceAuthorityPorts "Implements installed-profile and binding-revision authority" "Reactive port; JGit on bounded scheduler"
     magrathea.codeReview -> magrathea.metadataStore "Uses behavior-focused pull-request command and query adapters" "SQLite/JDBC on bounded scheduler"
     magrathea.repositoryGovernance.initialProfileCatalog -> magrathea.repositoryGovernance.bundledPolicyProfileLoader "Loads the immutable initially unselected catalog in its fixed descriptor order" "Reactor Flux/Mono"
@@ -636,6 +652,23 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       autoLayout lr
     }
 
+    component magrathea.gitRepository "RepositoryBrowsingComponents" {
+      title "C3 Git Repository Service: Authorized Immutable Browsing"
+      description "Shows per-read route-to-UUID admission, UUID-only Git access, captured-commit tree/file reads, finite deterministic all-parent history, tree/history COMPLETE/TRUNCATED results, resource closure, and unchanged-ref proof."
+      include collaborator
+      include magrathea.webExperience
+      include magrathea.namespaceCatalog.requestRepositorySummaryUseCase
+      include magrathea.namespaceCatalog.namespaceCatalogQueryPort
+      include magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter
+      include magrathea.gitRepository.repositoryBrowsingUseCases
+      include magrathea.gitRepository.repositoryReadAuthorizationPort
+      include magrathea.gitRepository.hostedRepositoryReadPort
+      include magrathea.gitRepository.localBareHostedRepositoryReadAdapter
+      include magrathea.metadataStore
+      include magrathea.bareRepositoryStore
+      autoLayout lr
+    }
+
     component magrathea.gitRepository "GitRepositoryComponents" {
       title "C3 Git Repository Service: Bootstrap and Lifecycle Ref Effects"
       description "Shows exact bootstrap and lifecycle ref effects, capability checks, compare-and-set updates, and hosted storage boundaries."
@@ -886,6 +919,20 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       magrathea.namespaceCatalog -> magrathea.repositoryGovernance "4. Create authoritative binding revision one"
       magrathea.repositoryGovernance -> magrathea.governanceGitStore "5. Commit the immutable repository binding"
       magrathea.gitRepository -> magrathea.bareRepositoryStore "6. Create or verify empty stable-ID reftable storage"
+      autoLayout lr
+    }
+
+    dynamic magrathea.gitRepository "RepositoryBrowsing" {
+      title "Runtime: Authorized Immutable Repository Browsing Core"
+      description "Core reads reauthorize before UUID-only JGit access. Tree/file stay on one captured commit; history is deterministic, finite, all-parent, and includes merged side reachability."
+      magrathea.webExperience -> magrathea.gitRepository.repositoryBrowsingUseCases "1. Delegate principal, canonical route, and a core read request"
+      magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.gitRepository.repositoryReadAuthorizationPort "2. Require a fresh decision; denial invokes no hosted storage"
+      magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.namespaceCatalog "3. Resolve stable UUID and current REPOSITORY_READ"
+      magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.gitRepository.localBareHostedRepositoryReadAdapter "4. After allowance, pass UUID; reject unsafe Git-internal paths before storage"
+      magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "5. Capture all refs and symbolic HEAD target or exact main tip"
+      magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "6. Read captured tree/file despite main movement; reject non-tree/non-blob paths"
+      magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "7. Walk all-parent history with merged sides; return COMPLETE/TRUNCATED"
+      magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "8. Re-read refs, require equality, close resources, emit immutable results"
       autoLayout lr
     }
 
