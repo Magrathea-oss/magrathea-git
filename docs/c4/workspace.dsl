@@ -28,7 +28,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         offlineLocalAdministratorRecoverySession = component "Offline Local Administrator Recovery Session" "Assembles one stopped-service operation and holds the installation lock until recovery resources close." "Java 21; bounded recovery scheduler"
         localAdministratorRecoveryService = component "Local Administrator Recovery Service" "Resumes only the same pending secret; a same-current-secret post-COMMIT retry is idempotent, while a different secret starts recovery." "Java 21; Reactor Mono"
         localAdministratorRecoveryRepositoryPort = component "Local Administrator Recovery Repository Port" "Defines durable intent, prepared-key activation, atomic credential and audit completion, and committed-recovery lookup." "Java interface; Reactor Mono"
-        crashSafeLocalAdministratorRecoveryAdapter = component "Crash-Safe Local Administrator Recovery Adapter" "Coordinates durable SQLite intent with prepared P-256 material, atomic key replacement, and transactional completion while requiring a held owner-only installation lock." "Xerial SQLite JDBC; filesystem; bounded Reactor scheduler"
+        crashSafeLocalAdministratorRecoveryAdapter = component "Crash-Safe Local Administrator Recovery Adapter" "Coordinates durable SQLite intent, prepared P-256 material, atomic key replacement, and transactional completion under a held owner-only installation lock." "Xerial SQLite JDBC; filesystem; bounded Reactor scheduler"
         argon2idRecoveryCredentialHasher = component "Argon2id Recovery Credential Hasher" "Produces a fresh bounded Argon2id v19 PHC credential from the selected offline secret channel." "Spring Security Crypto; bounded Reactor scheduler"
         ownerOnlyInstallationLock = component "Owner-Only Installation Lock" "Provides process-wide and operating-system exclusion for the owner-only, no-symlink data directory." "POSIX file lock and live-process owner marker"
         localRuntimeLifecycleGate = component "LOCAL Runtime Lifecycle Gate" "Holds the installation lock for the Spring context lifecycle and refuses incomplete recovery before listener bind." "Spring Boot configuration; Java 21"
@@ -52,7 +52,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         sqliteNamespaceCatalogAdapter = component "SQLite Namespace Catalog Adapter" "Persists catalog and governed-pending metadata atomically in SQLite." "Xerial SQLite JDBC; bounded Reactor scheduler"
       }
 
-      gitRepository = container "Git Repository Service" "Owns hosted Git objects, refs, protocol execution, repository bootstrap, and conditional ref mutations." "Java 21; Reactor; JGit 7.3.0.202506031305-r" "Bounded Context" {
+      gitRepository = container "Git Repository Service" "Owns hosted Git objects, refs, repository bootstrap, and conditional ref mutations." "Java 21; Reactor; JGit 7.3.0.202506031305-r" "Bounded Context" {
         hostedRepositoryBootstrapPort = component "Hosted Repository Bootstrap Port" "Reports atomic-ref capability and initializes exact refs from a typed declaration." "Java interface; Reactor Mono"
         localBareHostedRepositoryBootstrapAdapter = component "Local Bare Hosted Repository Bootstrap Adapter" "Initializes reftable repositories with an expected-zero atomic ref batch." "JGit 7.3.0.202506031305-r; reftable; filesystem; bounded Reactor scheduler"
         lifecycleStartGitPorts = component "Lifecycle Start Hosted Git Ports" "Inspects lifecycle-start Git state and creates one validated destination ref." "Java interfaces; Reactor Mono"
@@ -116,7 +116,13 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         policyProjections = component "Local Filesystem Governance Projection Store" "Rebuilds disposable filesystem projections from private Governance Git authority." "Local filesystem; bounded Reactor scheduler"
       }
 
-      sshTransport = container "SSH Transport" "Restricts SSH to public-key Git upload-pack and receive-pack requests without a shell." "Java 21 embedded SSH endpoint" "Bounded Context"
+      sshTransport = container "SSH Transport" "Restricts public-key SSH sessions to exact git-upload-pack and git-receive-pack requests without a shell." "Java 21; Apache MINA SSHD integration; Reactor; JGit" "Bounded Context" {
+        publicKeySshSessionAuthentication = component "Public-Key SSH Session Authentication" "Accepts only the fixed username git, resolves accepted non-revoked public keys to principals, and binds the principal to the SSH session." "Java 21; Apache MINA SSHD; Reactor Mono"
+        restrictedSshGitCommandBoundary = component "Restricted SSH Git Command Boundary" "Accepts only exact single-quoted git-upload-pack or git-receive-pack exec requests; rejects shell, PTY, unsafe paths, and arbitrary commands generically." "Java 21; Apache MINA SSHD command factory"
+        authorizeSshGitServiceUseCase = component "Authorize SSH Git Service Use Case" "Resolves the canonical namespace path before authorizing the principal and operation against the stable repository identity." "Java 21; Reactor Mono"
+        localBareSshGitProtocolAdapter = component "Local Bare SSH Git Protocol Adapter" "Maps stable repository identity to existing URL-safe Base64 bare storage and runs JGit upload-pack or receive-pack on bounded capacity." "JGit; filesystem; bounded Reactor scheduler"
+        sshReceivePackPolicyPort = component "Receive-Pack Policy Port" "Defines the pre-receive policy decision interface for a complete receive-pack command set." "Java interface"
+      }
 
       codeReview = container "Code Review" "Owns pull requests, review state, mergeability, policy orchestration, and merge audit." "Java 21 bounded context; Spring Boot 4 integration" "Bounded Context"
 
@@ -150,7 +156,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     collaborator -> magrathea.browserFrontend.frontendShell "Navigates the application shell and repository Policy experience" "Browser interaction"
     collaborator -> magrathea.webExperience "Submits browser requests through the backend presentation context" "HTTPS"
     collaborator -> gitClient "Runs clone, fetch, and push commands"
-    gitClient -> magrathea.sshTransport "Clones, fetches, and pushes using the fixed SSH username 'git'" "Git smart protocol over SSH"
+    gitClient -> magrathea.sshTransport.restrictedSshGitCommandBoundary "Authenticates as git and requests an exact restricted Git service" "SSH public key; Git smart protocol"
     apiClient -> magrathea.webExperience.oidcBearerAdmissionBoundary "Presents a bearer access token to the protected API" "Live-socket HTTPS; Authorization: Bearer"
     administrator -> magrathea.browserFrontend.frontendShell "Navigates the administration experience" "Browser interaction"
     administrator -> magrathea.webExperience.localCredentialExchangeHttpAdapter "Discovers and submits local credentials" "HTTPS; HAL+JSON"
@@ -177,9 +183,14 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.webExperience -> magrathea.repositoryGovernance "Lists profiles, previews policy, submits commands, and inspects history" "In-process application port"
     magrathea.webExperience -> magrathea.codeReview "Uses pull request, discussion, review, and merge use cases" "In-process application port"
 
-    magrathea.sshTransport -> magrathea.identityAccess "Maps the accepted key to a principal and requests current authorization" "In-process application port"
-    magrathea.sshTransport -> magrathea.namespaceCatalog "Resolves a canonical path to stable repository identity" "In-process application port"
-    magrathea.sshTransport -> magrathea.gitRepository "Dispatches authorized upload-pack or receive-pack without a shell" "Git service application port and byte streams"
+    magrathea.sshTransport.restrictedSshGitCommandBoundary -> magrathea.sshTransport.publicKeySshSessionAuthentication "Requires the accepted public-key principal from the SSH session" "Apache MINA SSHD session attribute"
+    magrathea.sshTransport.publicKeySshSessionAuthentication -> magrathea.identityAccess "Resolves an accepted non-revoked key to a principal" "Reactive identity repository port"
+    magrathea.sshTransport.restrictedSshGitCommandBoundary -> magrathea.sshTransport.authorizeSshGitServiceUseCase "Delegates a strictly parsed canonical service request" "Reactor Mono"
+    magrathea.sshTransport.authorizeSshGitServiceUseCase -> magrathea.namespaceCatalog "Resolves canonical namespace path to stable repository identity" "Reactive resolver port"
+    magrathea.sshTransport.authorizeSshGitServiceUseCase -> magrathea.identityAccess "Authorizes principal and operation using stable repository identity" "Reactive authorization port"
+    magrathea.sshTransport.restrictedSshGitCommandBoundary -> magrathea.sshTransport.localBareSshGitProtocolAdapter "Runs only the authorized service with principal and stable identity" "Reactive protocol port and SSH streams"
+    magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.sshTransport.sshReceivePackPolicyPort "Submits principal, stable identity, ref name, and exact old/new IDs" "JGit pre-receive hook"
+    magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.bareRepositoryStore "Maps stable identity to existing Base64-named storage and runs the protocol" "JGit/filesystem on bounded scheduler"
     magrathea.gitRepository -> magrathea.identityAccess "Reauthorizes each proposed ref mutation and reports its outcome" "In-process application port"
 
     magrathea.namespaceCatalog -> magrathea.gitRepository "Requests repository provisioning and general Git operations" "In-process application ports"
@@ -563,6 +574,21 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       autoLayout lr
     }
 
+    component magrathea.sshTransport "SshTransportComponents" {
+      title "C3 SSH Transport: Restricted Git Services"
+      description "Shows fixed-user public-key principal binding, strict exec parsing, stable-identity authorization and storage lookup, bounded JGit protocol work, and the receive-pack policy hook."
+      include gitClient
+      include magrathea.identityAccess
+      include magrathea.namespaceCatalog
+      include magrathea.sshTransport.publicKeySshSessionAuthentication
+      include magrathea.sshTransport.restrictedSshGitCommandBoundary
+      include magrathea.sshTransport.authorizeSshGitServiceUseCase
+      include magrathea.sshTransport.localBareSshGitProtocolAdapter
+      include magrathea.sshTransport.sshReceivePackPolicyPort
+      include magrathea.bareRepositoryStore
+      autoLayout lr
+    }
+
     component magrathea.browserFrontend "BrowserFrontendComponents" {
       title "C3 Browser Frontend: Shell and Repository Policy"
       description "Shows the browser shell, repository Policy UI, immutable state contracts, and injectable backend ports."
@@ -940,38 +966,43 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       autoLayout lr
     }
 
-    dynamic magrathea "SshFetch" {
+    dynamic magrathea.sshTransport "SshFetch" {
       title "Runtime: SSH Fetch / Clone"
-      description "Authenticates the fixed SSH user, resolves canonical repository identity, authorizes read access, and runs upload-pack without a shell."
+      description "Authenticates the fixed SSH user, strictly parses git-upload-pack, resolves and authorizes by stable repository identity, then serves a requested object on bounded JGit capacity."
       collaborator -> gitClient "1. Run clone or fetch"
-      gitClient -> magrathea.sshTransport "2. Connect as git and request upload-pack" "Git smart protocol over SSH"
-      magrathea.sshTransport -> magrathea.identityAccess "3. Authenticate the SSH key and resolve the principal" "In-process application port"
-      magrathea.identityAccess -> magrathea.metadataStore "4. Read active key and principal data" "SQLite/JDBC on bounded scheduler"
-      magrathea.sshTransport -> magrathea.namespaceCatalog "5. Resolve the canonical repository identity" "In-process application port"
-      magrathea.namespaceCatalog -> magrathea.metadataStore "6. Read canonical catalog data" "SQLite/JDBC on bounded scheduler"
-      magrathea.sshTransport -> magrathea.identityAccess "7. Authorize repository discovery and read access" "In-process application port"
-      magrathea.sshTransport -> magrathea.gitRepository "8. Start the authorized upload-pack session" "Git service application port and byte streams"
-      magrathea.gitRepository -> magrathea.bareRepositoryStore "9. Read hosted refs, objects, and packs"
+      gitClient -> magrathea.sshTransport.restrictedSshGitCommandBoundary "2. Connect as git with an accepted key and request exact git-upload-pack"
+      magrathea.sshTransport.publicKeySshSessionAuthentication -> magrathea.identityAccess "3. Resolve the active accepted key to its principal"
+      magrathea.sshTransport.restrictedSshGitCommandBoundary -> magrathea.sshTransport.publicKeySshSessionAuthentication "4. Read the accepted public-key principal from the SSH session"
+      magrathea.sshTransport.restrictedSshGitCommandBoundary -> magrathea.sshTransport.authorizeSshGitServiceUseCase "5. Delegate the strictly parsed canonical request"
+      magrathea.sshTransport.authorizeSshGitServiceUseCase -> magrathea.namespaceCatalog "6. Resolve canonical namespace path to stable repository ID"
+      magrathea.sshTransport.authorizeSshGitServiceUseCase -> magrathea.identityAccess "7. Authorize read against principal and stable repository ID"
+      magrathea.sshTransport.restrictedSshGitCommandBoundary -> magrathea.sshTransport.localBareSshGitProtocolAdapter "8. Run upload-pack with principal and stable repository ID"
+      magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.bareRepositoryStore "9. Map Base64 stable ID; advertise refs; serve requested object and PACK" "JGit/filesystem on bounded scheduler"
       autoLayout lr
     }
 
-    dynamic magrathea "SshPush" {
+    dynamic magrathea.sshTransport "SshPush" {
       title "Runtime: SSH Push"
-      description "Authenticates receive-pack, evaluates complete commands against current policy, and applies only authorized expected-ID updates."
+      description "Authenticates, resolves, and authorizes by stable identity, then shows JGit receive-pack invoking the policy-hook boundary before any ref change."
       collaborator -> gitClient "1. Run push"
-      gitClient -> magrathea.sshTransport "2. Connect as git and request receive-pack" "Git smart protocol over SSH"
-      magrathea.sshTransport -> magrathea.identityAccess "3. Authenticate the SSH key and resolve the principal" "In-process application port"
-      magrathea.identityAccess -> magrathea.metadataStore "4. Read active key and principal data" "SQLite/JDBC on bounded scheduler"
-      magrathea.sshTransport -> magrathea.namespaceCatalog "5. Resolve the stable hosted-repository identity" "In-process application port"
-      magrathea.namespaceCatalog -> magrathea.metadataStore "6. Read canonical hosted-repository catalog data" "SQLite/JDBC on bounded scheduler"
-      magrathea.sshTransport -> magrathea.identityAccess "7. Authorize starting receive-pack" "In-process application port"
-      magrathea.sshTransport -> magrathea.gitRepository "8. Start receive-pack without authorizing ref updates" "Git service application port and byte streams"
-      magrathea.gitRepository -> magrathea.identityAccess "9. Reauthorize the proposed mutation" "In-process application port"
-      magrathea.identityAccess -> magrathea.metadataStore "10. Read current grants and authorization facts" "SQLite/JDBC on bounded scheduler"
-      magrathea.gitRepository -> magrathea.repositoryGovernance "11. Evaluate complete commands against current policy" "In-process application port"
-      magrathea.gitRepository -> magrathea.bareRepositoryStore "12. Atomically apply updates while expected IDs match"
-      magrathea.gitRepository -> magrathea.repositoryGovernance "13. Report the mutation outcome for audit and reconciliation" "In-process application port"
-      magrathea.repositoryGovernance -> magrathea.metadataStore "14. Record durable policy-decision and intent outcomes" "JDBC on bounded scheduler"
+      gitClient -> magrathea.sshTransport.restrictedSshGitCommandBoundary "2. Connect as git with an accepted key and request exact git-receive-pack"
+      magrathea.sshTransport.publicKeySshSessionAuthentication -> magrathea.identityAccess "3. Resolve the active accepted key to its principal"
+      magrathea.sshTransport.restrictedSshGitCommandBoundary -> magrathea.sshTransport.publicKeySshSessionAuthentication "4. Read the accepted public-key principal from the SSH session"
+      magrathea.sshTransport.restrictedSshGitCommandBoundary -> magrathea.sshTransport.authorizeSshGitServiceUseCase "5. Delegate the strictly parsed canonical request"
+      magrathea.sshTransport.authorizeSshGitServiceUseCase -> magrathea.namespaceCatalog "6. Resolve canonical namespace path to stable repository ID"
+      magrathea.sshTransport.authorizeSshGitServiceUseCase -> magrathea.identityAccess "7. Authorize write against principal and stable repository ID"
+      magrathea.sshTransport.restrictedSshGitCommandBoundary -> magrathea.sshTransport.localBareSshGitProtocolAdapter "8. Run receive-pack with principal and stable repository ID"
+      magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.bareRepositoryStore "9. Map Base64 stable ID and open the existing bare repository" "JGit/filesystem on bounded scheduler"
+      magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.sshTransport.sshReceivePackPolicyPort "10. Submit principal, stable ID, ref name, and exact old/new IDs"
+      magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.bareRepositoryStore "11. Leave the ref unchanged when policy denies the command set" "JGit/filesystem on bounded scheduler"
+      autoLayout lr
+    }
+
+    dynamic magrathea.sshTransport "SshRequestRejection" {
+      title "Runtime: Restricted SSH Request Rejection"
+      description "Rejects shell, PTY, upload-archive, nested or arbitrary exec, and traversal, absolute, or NUL paths before resolution, authorization, or storage, with one no-disclosure response."
+      collaborator -> gitClient "1. Request shell, PTY, upload-archive, nested exec, or unsafe path"
+      gitClient -> magrathea.sshTransport.restrictedSshGitCommandBoundary "2. Receive a generic rejection before any repository port is invoked"
       autoLayout lr
     }
 
