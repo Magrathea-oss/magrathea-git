@@ -86,7 +86,8 @@ public final class PragmaticCqrsMetadataSteps {
                     createAuthorizationChecks++;
                     observations.add("authorize-create:" + principalId + ":Create Repository:"
                             + groupPath.canonicalPath() + "/" + repositoryName);
-                    return createPermissions.contains(permission(principalId, groupPath.canonicalPath()));
+                    return Mono.just(createPermissions.contains(
+                            permission(principalId, groupPath.canonicalPath())));
                 },
                 observedAuthority);
         queryRepositories = new QueryRepositoriesForAuthorizedPrincipalUseCase(

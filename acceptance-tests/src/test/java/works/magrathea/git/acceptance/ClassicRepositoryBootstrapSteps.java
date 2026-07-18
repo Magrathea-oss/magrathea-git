@@ -11,6 +11,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import reactor.core.publisher.Mono;
 import works.magrathea.git.governance.application.CompiledPolicyPersistenceFields;
 import works.magrathea.git.governance.application.CreateGovernedRepositoryCommand;
 import works.magrathea.git.governance.application.CreateGovernedRepositoryUseCase;
@@ -406,7 +407,8 @@ public final class ClassicRepositoryBootstrapSteps {
     private works.magrathea.git.governance.application.GovernedRepositoryCreation createPending(
             String name, String family) {
         var creation = new CreateGovernedRepositoryUseCase(
-                (principal, groupPath, repositoryName) -> "alice".equals(principal),
+                (principal, groupPath, repositoryName) ->
+                        Mono.just("alice".equals(principal)),
                 namespaceCatalog,
                 (selectedFamily, version) -> governanceGit.resolve(selectedFamily, version)
                         .map(installed -> new ExactInstalledProfile(

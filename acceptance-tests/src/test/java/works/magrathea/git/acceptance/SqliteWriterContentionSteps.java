@@ -84,8 +84,9 @@ public final class SqliteWriterContentionSteps {
         AuthorizedCreateRepositoryCommand setupCommand = command("catalog-setup", baselineRepository);
         CreateRepositoryForAuthorizedPrincipalUseCase setupUseCase =
                 new CreateRepositoryForAuthorizedPrincipalUseCase(
-                        (principal, group, repository) -> "catalog-setup".equals(principal)
-                                && groupPath.equals(group.canonicalPath()),
+                        (principal, group, repository) -> Mono.just(
+                                "catalog-setup".equals(principal)
+                                        && groupPath.equals(group.canonicalPath())),
                         adapter);
         CommittedRepositoryCreation baseline = setupUseCase.execute(setupCommand).block();
 
@@ -114,19 +115,26 @@ public final class SqliteWriterContentionSteps {
         }
 
         AuthorizeRepositoryCreationPort authorization = (principal, group, repository) ->
-                principalId.equals(principal) && groupPath.equals(group.canonicalPath());
+                Mono.just(principalId.equals(principal)
+                        && groupPath.equals(group.canonicalPath()));
         recordingCommands = new RecordingCommandRepository(adapter);
         createRepository = new CreateRepositoryForAuthorizedPrincipalUseCase(
                 authorization, recordingCommands);
 
         assertTrue(
-                authorization.mayCreate(principalId, path(groupPath), "road-runner"),
+                Boolean.TRUE.equals(authorization
+                        .mayCreate(principalId, path(groupPath), "road-runner")
+                        .block()),
                 "Alice must be authorized for Create Repository in the configured group");
         assertFalse(
-                authorization.mayCreate("bob", path(groupPath), "road-runner"),
+                Boolean.TRUE.equals(authorization
+                        .mayCreate("bob", path(groupPath), "road-runner")
+                        .block()),
                 "Another principal must not be authorized");
         assertFalse(
-                authorization.mayCreate(principalId, path("engineering/other"), "road-runner"),
+                Boolean.TRUE.equals(authorization
+                        .mayCreate(principalId, path("engineering/other"), "road-runner")
+                        .block()),
                 "Alice must not be authorized in another group");
     }
 

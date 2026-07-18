@@ -37,25 +37,32 @@ public final class CreateGovernedRepositoryUseCase {
 
     public Mono<GovernedRepositoryCreation> create(CreateGovernedRepositoryCommand command) {
         Objects.requireNonNull(command, "command");
-        if (!authorization.mayCreate(
-                command.principalId(), command.groupPath(), command.repositoryName())) {
-            return Mono.error(new SecurityException("Repository creation is not authorized"));
-        }
-
-        return installedProfileAuthority.resolve(command.profileFamily(), command.profileVersion())
-                .map(profile -> requireExactSelection(command, profile))
-                .flatMap(profile -> namespaceCatalog.createGovernedRepositoryPending(
-                        new CreateRepositoryCommand(command.groupPath(), command.repositoryName()),
-                        profile.family(),
-                        GOVERNANCE_BOOTSTRAP_PENDING))
-                .flatMap(metadata -> bindings.create(new ExactRepositoryBinding(
-                                metadata.repositoryId().toString(),
-                                1,
-                                command.profileFamily(),
-                                command.profileVersion(),
-                                command.semanticHash()))
-                        .map(binding -> new GovernedRepositoryCreation(
-                                metadata.repositoryId(), metadata.canonicalPath())));
+        return Mono.defer(() -> authorization.mayCreate(
+                        command.principalId(), command.groupPath(), command.repositoryName()))
+                .flatMap(authorized -> {
+                    if (!Boolean.TRUE.equals(authorized)) {
+                        return Mono.error(new SecurityException(
+                                "Repository creation is not authorized"));
+                    }
+                    return installedProfileAuthority.resolve(
+                                    command.profileFamily(), command.profileVersion())
+                            .map(profile -> requireExactSelection(command, profile))
+                            .flatMap(profile -> namespaceCatalog.createGovernedRepositoryPending(
+                                    new CreateRepositoryCommand(
+                                            command.groupPath(), command.repositoryName()),
+                                    profile.family(),
+                                    GOVERNANCE_BOOTSTRAP_PENDING))
+                            .flatMap(metadata -> bindings.create(new ExactRepositoryBinding(
+                                            metadata.repositoryId().toString(),
+                                            1,
+                                            command.profileFamily(),
+                                            command.profileVersion(),
+                                            command.semanticHash()))
+                                    .map(binding -> new GovernedRepositoryCreation(
+                                            metadata.repositoryId(),
+                                            metadata.canonicalPath(),
+                                            metadata.writeState())));
+                });
     }
 
     private static ExactInstalledProfile requireExactSelection(

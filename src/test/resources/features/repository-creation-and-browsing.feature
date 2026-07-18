@@ -3,7 +3,7 @@ Ability: Create and browse hosted repositories
   Collaborators need a repository catalogue and code views that reflect the Git repository
   without treating catalogue metadata as the authority for Git objects and refs.
 
-  @REQ-REPO-001 @functional-requirement @not-implemented @depends-on-REQ-GOV-001
+  @REQ-REPO-001 @functional-requirement @implemented-and-validated @depends-on-REQ-GOV-001
   Scenario: Create a repository in an authorized group
     Given the group "engineering/platform" exists
     And principal "alice" may create repositories in "engineering/platform"

@@ -57,7 +57,7 @@ public final class ExactGovernanceProfileSelectionSteps {
         governanceGit = new LocalBareGovernanceGitStore(bareGit);
         installedProfiles = new ClasspathBundledPolicyProfileLoader(new StrictPolicyYamlValidator());
         createRepository = new CreateGovernedRepositoryUseCase(
-                (principal, groupPath, repositoryName) -> authorized,
+                (principal, groupPath, repositoryName) -> Mono.just(authorized),
                 namespaceCatalog,
                 (family, version) -> governanceGit.resolve(family, version)
                         .doOnNext(profile -> installedAuthorityResolutionObserved = true)
@@ -149,7 +149,7 @@ public final class ExactGovernanceProfileSelectionSteps {
 
         String failedPath = "engineering/platform/partial-failure";
         var failingSaga = new CreateGovernedRepositoryUseCase(
-                (principal, groupPath, repositoryName) -> true,
+                (principal, groupPath, repositoryName) -> Mono.just(true),
                 namespaceCatalog,
                 (family, version) -> governanceGit.resolve(family, version)
                         .map(profile -> new ExactInstalledProfile(

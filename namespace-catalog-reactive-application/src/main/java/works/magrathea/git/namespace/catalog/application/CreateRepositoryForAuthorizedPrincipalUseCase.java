@@ -26,17 +26,20 @@ public final class CreateRepositoryForAuthorizedPrincipalUseCase {
     /** Emits success only after the command repository has durably committed its transaction. */
     public Mono<CommittedRepositoryCreation> execute(AuthorizedCreateRepositoryCommand command) {
         Objects.requireNonNull(command, "command");
-        return Mono.defer(() -> {
-            if (!authorization.mayCreate(
-                    command.principalId(), command.groupPath(), command.repositoryName())) {
-                return Mono.error(new SecurityException("Repository creation is not authorized"));
-            }
+        return Mono.defer(() -> authorization.mayCreate(
+                        command.principalId(), command.groupPath(), command.repositoryName()))
+                .flatMap(authorized -> {
+                    if (!Boolean.TRUE.equals(authorized)) {
+                        return Mono.error(new SecurityException(
+                                "Repository creation is not authorized"));
+                    }
 
-            RepositoryRow repository = repositoryFor(command);
-            return commands.createRepository(repository)
-                    .map(created -> new CommittedRepositoryCreation(
-                            created.repositoryId(), created.canonicalPath().canonicalPath()));
-        });
+                    RepositoryRow repository = repositoryFor(command);
+                    return commands.createRepository(repository)
+                            .map(created -> new CommittedRepositoryCreation(
+                                    created.repositoryId(),
+                                    created.canonicalPath().canonicalPath()));
+                });
     }
 
     private static RepositoryRow repositoryFor(AuthorizedCreateRepositoryCommand command) {

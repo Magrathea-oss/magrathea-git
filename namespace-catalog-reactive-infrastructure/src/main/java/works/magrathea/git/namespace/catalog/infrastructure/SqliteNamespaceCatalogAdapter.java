@@ -17,6 +17,7 @@ import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.namespace.catalog.application.NamespaceCatalogOperationalException;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
@@ -27,7 +28,10 @@ import works.magrathea.git.namespace.catalog.repository.application.RepositoryRo
 
 /** SQLite command/query adapter whose blocking JDBC work is isolated from event-loop threads. */
 public final class SqliteNamespaceCatalogAdapter
-        implements NamespaceCatalogCommandRepository, NamespaceCatalogQueryRepository, AutoCloseable {
+        implements NamespaceCatalogCommandRepository,
+                NamespaceCatalogQueryRepository,
+                CurrentGroupPermissionQueryRepository,
+                AutoCloseable {
 
     public static final int DEFAULT_BUSY_TIMEOUT_MILLISECONDS = 5_000;
 
@@ -83,7 +87,9 @@ public final class SqliteNamespaceCatalogAdapter
                             principal_id TEXT NOT NULL,
                             permission_scope TEXT NOT NULL REFERENCES namespace_group(path),
                             permission TEXT NOT NULL
-                                CHECK (permission IN ('REPOSITORY_READ')),
+                                CHECK (permission IN (
+                                    'REPOSITORY_CREATE',
+                                    'REPOSITORY_READ')),
                             PRIMARY KEY (principal_id, permission_scope, permission)
                         )
                         """);
@@ -296,6 +302,49 @@ public final class SqliteNamespaceCatalogAdapter
                     LIMIT 1
                     """)) {
                 statement.setString(1, repositoryId.toString());
+                statement.setString(2, principalId);
+                statement.setString(3, permission.name());
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()) {
+                        return null;
+                    }
+                    return parsePath(result.getString("permission_scope"));
+                }
+            }
+        });
+    }
+
+    @Override
+    public Mono<NamespacePath> findCurrentGroupPermissionScope(
+            String principalId,
+            NamespacePath targetGroupPath,
+            RepositoryPermission permission) {
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    WITH RECURSIVE group_ancestor(
+                            permission_scope, parent_scope, distance) AS (
+                        SELECT target_group.path, target_group.parent_path, 0
+                        FROM namespace_group target_group
+                        WHERE target_group.path = ?
+                        UNION ALL
+                        SELECT parent_group.path, parent_group.parent_path,
+                               group_ancestor.distance + 1
+                        FROM namespace_group parent_group
+                        JOIN group_ancestor
+                          ON parent_group.path = group_ancestor.parent_scope
+                    )
+                    SELECT group_ancestor.permission_scope
+                    FROM group_ancestor
+                    JOIN current_group_permission_grant permission_grant
+                      ON permission_grant.permission_scope =
+                         group_ancestor.permission_scope
+                    WHERE permission_grant.principal_id = ?
+                      AND permission_grant.permission = ?
+                    ORDER BY group_ancestor.distance ASC,
+                             group_ancestor.permission_scope ASC
+                    LIMIT 1
+                    """)) {
+                statement.setString(1, targetGroupPath.canonicalPath());
                 statement.setString(2, principalId);
                 statement.setString(3, permission.name());
                 try (ResultSet result = statement.executeQuery()) {

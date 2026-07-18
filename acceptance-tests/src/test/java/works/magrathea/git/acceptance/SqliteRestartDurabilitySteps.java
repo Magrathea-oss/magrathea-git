@@ -10,6 +10,7 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+import reactor.core.publisher.Mono;
 import works.magrathea.git.governance.application.AuthorizeRepositoryCreationPort;
 import works.magrathea.git.namespace.catalog.application.AuthorizedCreateRepositoryCommand;
 import works.magrathea.git.namespace.catalog.application.AuthorizedRepositoryQuery;
@@ -93,19 +94,25 @@ public final class SqliteRestartDurabilitySteps {
         String permittedPrincipal = principalId;
         String permittedGroup = groupPath;
         firstAuthorization = (candidatePrincipal, candidateGroup, candidateRepository) ->
-                permittedPrincipal.equals(candidatePrincipal)
-                        && permittedGroup.equals(candidateGroup.canonicalPath());
+                Mono.just(permittedPrincipal.equals(candidatePrincipal)
+                        && permittedGroup.equals(candidateGroup.canonicalPath()));
         firstCreateUseCase = new CreateRepositoryForAuthorizedPrincipalUseCase(
                 firstAuthorization, firstAdapter);
 
         assertTrue(
-                firstAuthorization.mayCreate(principalId, path(groupPath), "road-runner"),
+                Boolean.TRUE.equals(firstAuthorization
+                        .mayCreate(principalId, path(groupPath), "road-runner")
+                        .block()),
                 "The task-named Create Repository command must be authorized");
         assertFalse(
-                firstAuthorization.mayCreate("bob", path(groupPath), "road-runner"),
+                Boolean.TRUE.equals(firstAuthorization
+                        .mayCreate("bob", path(groupPath), "road-runner")
+                        .block()),
                 "Another principal must not be authorized");
         assertFalse(
-                firstAuthorization.mayCreate(principalId, path("engineering/other"), "road-runner"),
+                Boolean.TRUE.equals(firstAuthorization
+                        .mayCreate(principalId, path("engineering/other"), "road-runner")
+                        .block()),
                 "Another namespace must not be authorized");
     }
 

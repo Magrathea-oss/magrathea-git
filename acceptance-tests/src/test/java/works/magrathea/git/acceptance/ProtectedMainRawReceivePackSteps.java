@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import reactor.core.publisher.Mono;
 import works.magrathea.git.governance.application.CompiledPolicyPersistenceFields;
 import works.magrathea.git.governance.application.CreateGovernedRepositoryCommand;
 import works.magrathea.git.governance.application.CreateGovernedRepositoryUseCase;
@@ -112,7 +113,7 @@ public final class ProtectedMainRawReceivePackSteps {
                 .publish(new PublishProfileVersionCommand(
                         "catalog-installer", family, bundled.version(), bundled.yaml())).block();
         var creation = new CreateGovernedRepositoryUseCase(
-                (principal, group, repository) -> "alice".equals(principal),
+                (principal, group, repository) -> Mono.just("alice".equals(principal)),
                 namespaceCatalog,
                 (selectedFamily, version) -> governanceGit.resolve(selectedFamily, version)
                         .map(installed -> new ExactInstalledProfile(
