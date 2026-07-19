@@ -6,19 +6,19 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-/** Dedicated Cucumber glue for the REQ-PUSH-003 production protocol policy denial. */
+/** Shared Cucumber glue for protected-main production protocol policy denials. */
 public final class ProtectedMainQuarantinedPushSteps {
 
     private ProtectedMainQuarantinedPushAcceptanceHarness harness;
 
-    @Before("@REQ-PUSH-003")
+    @Before("@REQ-PUSH-003 or @REQ-PUSH-004")
     public void prepareProtectedMainPushEnvironment() throws Exception {
         harness = new ProtectedMainQuarantinedPushAcceptanceHarness();
         CanonicalRepositoryRouteSteps.install(harness::resolveCanonicalRoute);
         CurrentRepositoryPushPermissionSteps.install(harness::grantCurrentRepositoryPermission);
     }
 
-    @After("@REQ-PUSH-003")
+    @After("@REQ-PUSH-003 or @REQ-PUSH-004")
     public void closeProtectedMainPushEnvironment() throws Exception {
         try {
             if (harness != null) {
@@ -128,5 +128,107 @@ public final class ProtectedMainQuarantinedPushSteps {
     @Then("after the audit store is reopened, that exact command-level denial audit remains available")
     public void exactCommandLevelDenialAuditSurvivesReopen() {
         harness.assertDenialAuditSurvivesReopen();
+    }
+
+    @Given("real commit {string} is divergent from commit {string} and absent from ordinary target object storage")
+    public void realCommitIsDivergentAndAbsentFromOrdinaryStorage(
+            String divergentLabel, String existingLabel) {
+        harness.createIncomingDivergent(divergentLabel, existingLabel);
+    }
+
+    @Given("the new object is the exact all-zero SHA-1 absence sentinel")
+    public void newObjectIsExactAllZeroAbsenceSentinel() {
+        harness.useExactAllZeroAbsenceSentinel();
+    }
+
+    @Given("the complete target-ref snapshot and complete ordinary target object-file snapshot are captured before the attempt")
+    public void completeTargetSnapshotsAreCaptured() {
+        harness.captureCompleteTargetSnapshots();
+    }
+
+    @When("^\\\"([^\\\"]*)\\\" sends one (non-fast-forward force update|deletion) of exact ref \\\"([^\\\"]*)\\\" from expected old object \\\"([^\\\"]*)\\\" to new object \\\"([^\\\"]*)\\\" through production \\\"([^\\\"]*)\\\"$")
+    public void principalSendsOneChangeThroughProductionAdapter(
+            String principal,
+            String change,
+            String refName,
+            String oldLabel,
+            String newObject,
+            String adapterName) {
+        harness.startProtectedMainChange(
+                principal, change, refName, oldLabel, newObject, adapterName);
+    }
+
+    @When("the command flush is followed by a real nonempty pack containing commit {string}")
+    public void commandFlushIsFollowedByRealNonemptyPack(String commitLabel) {
+        harness.assertCommandFlushThenRealPack(commitLabel);
+    }
+
+    @When("the command flush is followed immediately by EOF with no pack bytes")
+    public void commandFlushIsFollowedImmediatelyByEof() {
+        harness.assertCommandFlushThenImmediateEof();
+    }
+
+    @When("incoming commit {string} exists physically only in the fresh per-attempt quarantine and remains absent from ordinary target object storage")
+    public void incomingCommitExistsPhysicallyOnlyInQuarantine(String commitLabel) {
+        harness.assertDivergentCommitPhysicallyQuarantined(commitLabel);
+    }
+
+    @When("the fresh physical per-attempt quarantine can read commit {string} through the target-object alternate but contains no received loose-object, pack, or pack-index files")
+    public void deletionQuarantineUsesOnlyTargetAlternate(String commitLabel) {
+        harness.assertDeletionQuarantineUsesOnlyTargetAlternate(commitLabel);
+    }
+
+    @Then("the existing durable {string} records repository {string}, principal {string}, ref {string}, old object {string}, new object {string}, binding revision {string}, the profile family, version, and hash, decision {string}, and diagnostic code {string}")
+    public void existingDurableRawReceivePackDenialAuditIsRecorded(
+            String auditType,
+            String repositoryLabel,
+            String principal,
+            String refName,
+            String oldLabel,
+            String newObject,
+            String revision,
+            String decision,
+            String code) {
+        harness.assertExistingRawDenialAudit(
+                auditType,
+                repositoryLabel,
+                principal,
+                refName,
+                oldLabel,
+                newObject,
+                revision,
+                decision,
+                code);
+    }
+
+    @Then("that denial audit preserves {string} verbatim as {string}")
+    public void denialAuditPreservesNewObjectVerbatim(String newObject, String fieldName) {
+        harness.assertAuditPreservesNewObjectVerbatim(newObject, fieldName);
+    }
+
+    @Then("neither receive-pack response stream exposes any policy diagnostic, profile identity, stable repository UUID, canonical repository route, or filesystem path")
+    public void neitherReceivePackResponseStreamDisclosesSensitiveDetails() {
+        harness.assertSanitizedProtocolResponse();
+    }
+
+    @Then("no accepted push intent is created, no object is promoted, no post-receive completion is invoked, and no ref is mutated")
+    public void noAcceptancePromotionCompletionOrRefMutationOccurs() {
+        harness.assertNoAcceptancePromotionCompletionOrMutationForCurrentChange();
+    }
+
+    @Then("the complete target-ref snapshot and complete ordinary target object-file snapshot remain exactly unchanged, with exact ref {string} still at real commit {string}")
+    public void completeTargetSnapshotsRemainExactlyUnchanged(
+            String refName, String commitLabel) {
+        harness.assertCompleteTargetSnapshotsUnchanged(refName, commitLabel);
+    }
+
+    @Then("the fresh physical per-attempt quarantine is removed")
+    public void freshPhysicalPerAttemptQuarantineIsRemoved() {
+        harness.assertQuarantineRemoved();
+    }
+
+    @Then("after the audit store is reopened, that exact {string} remains available")
+    public void exactRawReceivePackDenialAuditSurvivesReopen(String auditType) {
+        harness.assertRawDenialAuditSurvivesReopen(auditType);
     }
 }

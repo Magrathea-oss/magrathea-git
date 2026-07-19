@@ -54,17 +54,35 @@ Ability: Apply current authorization and protected-ref policy to pushes
     And exact ref "refs/heads/main" remains at real commit "A" and commit "B" remains absent from ordinary target object storage
     And after the audit store is reopened, that exact command-level denial audit remains available
 
-  @REQ-PUSH-004 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-PUSH-004 @functional-requirement @non-functional-requirement @implemented-not-e2e-validated
   Scenario Outline: The protected default branch cannot be force-updated or deleted
-    Given "main" is the protected default branch of "engineering/platform/road-runner"
-    When a client proposes <change> to "main" through receive-pack
-    Then the update to "main" is rejected
-    And "main" remains unchanged
+    REQ-GOV-012 owns the raw four-form policy matrix, and REQ-PUSH-003 owns production fast-forward denial.
+    This outline adds no creation, stale-race, multi-command, or network end-to-end behavior.
+    Given canonical repository route "engineering/platform/road-runner" resolves to stable repository identity "repo-1042"
+    And principal "alice" currently has repository-scoped "REPOSITORY_PUSH" for "repo-1042"
+    And repository "repo-1042" is "GOVERNANCE_WRITABLE" under scenario-private binding revision "2" to exact immutable profile "magrathea:protected-main-via-pr" version "1.1.0" with semantic hash "sha256:665e98a35646320aedeb2ad443804afd663d3ef55f8eade4157c2c24e1ad087d"
+    And symbolic "HEAD" targets "refs/heads/main" only as default-branch fixture context
+    And exact ref "refs/heads/main" points to real commit "A"
+    And <change fixture>
+    And the complete target-ref snapshot and complete ordinary target object-file snapshot are captured before the attempt
+    When "alice" sends one <change> of exact ref "refs/heads/main" from expected old object "A" to new object "<new object>" through production "LocalBareSshGitProtocolAdapter"
+    And <post-flush input>
+    And <quarantine evidence>
+    And execution freshly revalidates by stable repository UUID "alice"'s current "REPOSITORY_PUSH" permission, repository "GOVERNANCE_WRITABLE" state, exact binding revision, family, version, and hash, and the profile's source, stored and compiled representations, and recomputed semantic-hash integrity
+    Then exact policy evaluation for "refs/heads/main" returns decision "DENY", diagnostic code "GOV-POLICY-002", and message "An exact deny rule matched the input facts."
+    And the existing durable "RawReceivePackDenialAudit" records repository "repo-1042", principal "alice", ref "refs/heads/main", old object "A", new object "<new object>", binding revision "2", the profile family, version, and hash, decision "DENY", and diagnostic code "GOV-POLICY-002"
+    And that denial audit preserves "<new object>" verbatim as "RawReceivePackDenialAudit.newObjectId"
+    And that denial audit commits durably before receive-pack reports generic rejection "ng refs/heads/main ref update rejected"
+    And neither receive-pack response stream exposes any policy diagnostic, profile identity, stable repository UUID, canonical repository route, or filesystem path
+    And no accepted push intent is created, no object is promoted, no post-receive completion is invoked, and no ref is mutated
+    And the complete target-ref snapshot and complete ordinary target object-file snapshot remain exactly unchanged, with exact ref "refs/heads/main" still at real commit "A"
+    And the fresh physical per-attempt quarantine is removed
+    And after the audit store is reopened, that exact "RawReceivePackDenialAudit" remains available
 
     Examples:
-      | change         |
-      | a force update |
-      | deletion       |
+      | change                        | new object                               | change fixture                                                                              | post-flush input                                                            | quarantine evidence                                                                                                                                                |
+      | non-fast-forward force update | B                                        | real commit "B" is divergent from commit "A" and absent from ordinary target object storage | the command flush is followed by a real nonempty pack containing commit "B" | incoming commit "B" exists physically only in the fresh per-attempt quarantine and remains absent from ordinary target object storage                              |
+      | deletion                      | 0000000000000000000000000000000000000000 | the new object is the exact all-zero SHA-1 absence sentinel                                 | the command flush is followed immediately by EOF with no pack bytes         | the fresh physical per-attempt quarantine can read commit "A" through the target-object alternate but contains no received loose-object, pack, or pack-index files |
 
   @REQ-PUSH-005 @functional-requirement @non-functional-requirement @not-implemented
   Scenario: A concurrent branch movement rejects a stale proposed update

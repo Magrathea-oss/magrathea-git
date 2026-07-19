@@ -70,7 +70,7 @@ import works.magrathea.git.ssh.transport.application.SshGitProtocolPort;
 import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort;
 import works.magrathea.git.ssh.transport.infrastructure.LocalBareSshGitProtocolAdapter;
 
-/** Real SQLite/Governance-Git/JGit production-protocol acceptance assembly for REQ-PUSH-003. */
+/** Real SQLite/Governance-Git/JGit production-protocol acceptance assembly for protected main. */
 final class ProtectedMainQuarantinedPushAcceptanceHarness implements AutoCloseable {
 
     private static final String ROUTE = "engineering/platform/road-runner";
@@ -123,7 +123,11 @@ final class ProtectedMainQuarantinedPushAcceptanceHarness implements AutoCloseab
     private ExecuteGovernedReceivePackUseCase governedPush;
     private String commitA;
     private String commitB;
+    private String commitBTree;
     private byte[] packB;
+    private ChangeKind changeKind;
+    private byte[] receivePackInput = new byte[0];
+    private int postFlushByteCount = -1;
     private Map<String, String> initialRefs = Map.of();
     private List<String> initialOrdinaryObjectFiles = List.of();
     private CompletableFuture<Void> protocolExecution;
@@ -138,12 +142,12 @@ final class ProtectedMainQuarantinedPushAcceptanceHarness implements AutoCloseab
     private int rejectionReportOrder;
 
     ProtectedMainQuarantinedPushAcceptanceHarness() throws Exception {
-        fixtureScheduler = Schedulers.newBoundedElastic(2, 32, "req-push-003-fixture");
-        protocolScheduler = Schedulers.newBoundedElastic(2, 32, "req-push-003-protocol");
+        fixtureScheduler = Schedulers.newBoundedElastic(2, 32, "protected-main-push-fixture");
+        protocolScheduler = Schedulers.newBoundedElastic(2, 32, "protected-main-push-protocol");
         scenarioRoot = fixture(() -> {
             Path target = Path.of("target");
             Files.createDirectories(target);
-            return Files.createTempDirectory(target, "req-push-003-");
+            return Files.createTempDirectory(target, "protected-main-push-");
         });
         hostedRoot = scenarioRoot.resolve("hosted");
         quarantineRoot = scenarioRoot.resolve("physical-quarantine");
@@ -321,17 +325,61 @@ final class ProtectedMainQuarantinedPushAcceptanceHarness implements AutoCloseab
         requireEqual("A", ancestorLabel, "incoming ancestor label");
         PackedCommit packed = fixture(this::packRealDescendant);
         commitB = packed.objectId();
+        commitBTree = packed.treeObjectId();
         packB = packed.pack();
+        changeKind = ChangeKind.FAST_FORWARD;
         requireObjectId(commitB, "real commit B");
+        requireObjectId(commitBTree, "real tree closure for B");
         requireEqual(commitA, packed.parentObjectId(), "B's exact real parent A");
-        require(!commitA.equals(commitB), "distinct A and B object identities");
-        require(packB.length > 32, "non-empty real Git pack for B");
-        requireEqual("PACK", new String(packB, 0, 4, StandardCharsets.US_ASCII),
-                "Git pack framing");
+        assertRealPackForB();
         require(!ordinaryObjectPresent(commitB),
                 "incoming B absent from ordinary target object storage");
         requireEqual(initialOrdinaryObjectFiles, ordinaryObjectFiles(),
                 "ordinary object visibility unchanged while preparing client pack");
+    }
+
+    void createIncomingDivergent(String divergentLabel, String existingLabel) {
+        requireEqual("B", divergentLabel, "incoming divergent label");
+        requireEqual("A", existingLabel, "existing commit label");
+        PackedCommit packed = fixture(this::packRealDivergent);
+        commitB = packed.objectId();
+        commitBTree = packed.treeObjectId();
+        packB = packed.pack();
+        changeKind = ChangeKind.NON_FAST_FORWARD;
+        requireObjectId(commitB, "real divergent commit B");
+        requireObjectId(commitBTree, "real divergent B tree closure");
+        requireEqual(RawReceivePackRefCommand.ZERO_OBJECT_ID,
+                packed.parentObjectId(), "divergent B has no parent");
+        require(!commitA.equals(commitB), "distinct divergent A and B object identities");
+        assertRealPackForB();
+        require(!ordinaryObjectPresent(commitB),
+                "divergent B absent from ordinary target object storage");
+        requireEqual(initialOrdinaryObjectFiles, ordinaryObjectFiles(),
+                "ordinary object visibility unchanged while preparing divergent client pack");
+    }
+
+    void useExactAllZeroAbsenceSentinel() {
+        commitB = RawReceivePackRefCommand.ZERO_OBJECT_ID;
+        commitBTree = null;
+        packB = new byte[0];
+        changeKind = ChangeKind.DELETION;
+        requireEqual("0000000000000000000000000000000000000000",
+                commitB, "exact all-zero SHA-1 absence sentinel");
+    }
+
+    void captureCompleteTargetSnapshots() {
+        initialRefs = hostedMutation.refs(repositoryId.toString()).block();
+        require(initialRefs != null, "complete target-ref snapshot before attempt");
+        requireEqual(Map.of(MAIN_REF, commitA), initialRefs,
+                "complete target-ref snapshot contains only main at A");
+        initialOrdinaryObjectFiles = ordinaryObjectFiles();
+        require(!initialOrdinaryObjectFiles.isEmpty(),
+                "complete ordinary target object-file snapshot before attempt");
+        require(ordinaryObjectPresent(commitA), "A readable from ordinary target storage");
+        if (changeKind == ChangeKind.NON_FAST_FORWARD) {
+            require(!ordinaryObjectPresent(commitB),
+                    "divergent B absent from ordinary target storage at snapshot");
+        }
     }
 
     void startFastForward(
@@ -340,28 +388,53 @@ final class ProtectedMainQuarantinedPushAcceptanceHarness implements AutoCloseab
         requireEqual(MAIN_REF, refName, "pushed exact ref");
         requireEqual("A", oldLabel, "expected-old label");
         requireEqual("B", newLabel, "incoming-new label");
-        ByteArrayOutputStream input = new ByteArrayOutputStream();
-        try {
-            writePacket(input, commitA + " " + commitB + " " + MAIN_REF + "\0report-status\n");
-            writeFlush(input);
-            input.write(packB);
-        } catch (IOException failure) {
-            throw new AssertionError("Could not frame receive-pack input", failure);
-        }
-        responseOutput = new OrderingResponseOutputStream();
-        errorOutput = new ByteArrayOutputStream();
-        protocolExecution = receivePackProtocol.execute(new SshGitProtocolPort.Request(
-                        SshGitCommand.RECEIVE_PACK,
-                        principal,
-                        repositoryId.toString(),
-                        new ByteArrayInputStream(input.toByteArray()),
-                        responseOutput,
-                        errorOutput))
-                .doOnError(failure -> protocolFailure = failure)
-                .toFuture();
-        await(policyBoundaryReached, "production JGit pre-receive policy boundary");
-        require(evaluatedRequest != null, "one production policy request");
-        requireEqual(1, evaluatedRequest.commands().size(), "one-command receive-pack boundary");
+        requireEqual(ChangeKind.FAST_FORWARD, changeKind, "fast-forward fixture kind");
+        startReceivePack(principal, commitB);
+    }
+
+    void startProtectedMainChange(
+            String principal,
+            String change,
+            String refName,
+            String oldLabel,
+            String newObject,
+            String adapterName) {
+        requireEqual(PRINCIPAL, principal, "push principal");
+        requireEqual(MAIN_REF, refName, "pushed exact ref");
+        requireEqual("A", oldLabel, "expected-old label");
+        requireEqual("LocalBareSshGitProtocolAdapter", adapterName,
+                "production receive-pack adapter");
+        ChangeKind expectedKind = switch (change) {
+            case "non-fast-forward force update" -> ChangeKind.NON_FAST_FORWARD;
+            case "deletion" -> ChangeKind.DELETION;
+            default -> throw new AssertionError("Unexpected REQ-PUSH-004 change " + change);
+        };
+        requireEqual(expectedKind, changeKind, "selected REQ-PUSH-004 production path");
+        requireEqual(commitB, objectIdFor(newObject), "exact proposed new object");
+        startReceivePack(principal, commitB);
+    }
+
+    void assertCommandFlushThenRealPack(String commitLabel) {
+        requireEqual("B", commitLabel, "packed commit label");
+        requireEqual(ChangeKind.NON_FAST_FORWARD, changeKind,
+                "non-fast-forward pack input path");
+        assertRealPackForB();
+        requireEqual(packB.length, postFlushByteCount,
+                "command flush followed by the complete real B pack");
+        require(postFlushByteCount > 0, "nonempty bytes after command flush");
+    }
+
+    void assertCommandFlushThenImmediateEof() {
+        requireEqual(ChangeKind.DELETION, changeKind, "deletion input path");
+        requireEqual(0, packB.length, "deletion has no pack fixture bytes");
+        requireEqual(0, postFlushByteCount,
+                "command flush followed immediately by EOF with zero pack bytes");
+        require(receivePackInput.length >= 4, "framed deletion input");
+        requireEqual("0000", new String(
+                receivePackInput,
+                receivePackInput.length - 4,
+                4,
+                StandardCharsets.US_ASCII), "terminal deletion command flush");
     }
 
     void assertIncomingCommitIsPhysicallyQuarantined(String commitLabel) {
@@ -381,6 +454,70 @@ final class ProtectedMainQuarantinedPushAcceptanceHarness implements AutoCloseab
                         "quarantine alternate access to target A");
                 require(quarantine.getObjectDatabase().has(ObjectId.fromString(commitB)),
                         "incoming B physically visible in quarantine");
+            }
+            return null;
+        });
+    }
+
+    void assertDivergentCommitPhysicallyQuarantined(String commitLabel) {
+        requireEqual("B", commitLabel, "quarantined divergent commit label");
+        requireEqual(ChangeKind.NON_FAST_FORWARD, changeKind,
+                "non-fast-forward quarantine path");
+        require(!ordinaryObjectPresent(commitB),
+                "divergent B absent from ordinary target storage before policy");
+        requireEqual(initialOrdinaryObjectFiles, ordinaryObjectFiles(),
+                "ordinary object files unchanged before non-fast-forward policy");
+        Path attempt = onlyQuarantineAttempt();
+        List<String> receivedFiles = receivedObjectFiles(attempt);
+        String looseB = commitB.substring(0, 2) + "/" + commitB.substring(2);
+        require(receivedFiles.contains(looseB)
+                        || receivedFiles.stream().anyMatch(value -> value.endsWith(".pack")),
+                "divergent B has physical received storage in quarantine");
+        fixture(() -> {
+            try (Repository quarantine = new FileRepositoryBuilder()
+                    .setGitDir(attempt.toFile())
+                    .setBare()
+                    .build();
+                    RevWalk walk = new RevWalk(quarantine)) {
+                require(quarantine.getObjectDatabase().has(ObjectId.fromString(commitA)),
+                        "quarantine alternate access to target A");
+                require(quarantine.getObjectDatabase().has(ObjectId.fromString(commitB)),
+                        "divergent B physically visible in quarantine");
+                var parsedB = walk.parseCommit(ObjectId.fromString(commitB));
+                requireEqual(0, parsedB.getParentCount(), "divergent B remains a root commit");
+                requireEqual(commitBTree, parsedB.getTree().name(),
+                        "quarantined B has its exact real tree closure");
+                require(quarantine.getObjectDatabase().has(parsedB.getTree()),
+                        "quarantined B tree closure is readable");
+            }
+            return null;
+        });
+    }
+
+    void assertDeletionQuarantineUsesOnlyTargetAlternate(String commitLabel) {
+        requireEqual("A", commitLabel, "alternate-readable commit label");
+        requireEqual(ChangeKind.DELETION, changeKind, "deletion quarantine path");
+        requireEqual(initialOrdinaryObjectFiles, ordinaryObjectFiles(),
+                "ordinary object files unchanged before deletion policy");
+        Path attempt = onlyQuarantineAttempt();
+        requireEqual(List.of(), receivedObjectFiles(attempt),
+                "no received loose-object, pack, or pack-index files for deletion");
+        fixture(() -> {
+            Path alternateFile = attempt.resolve("objects/info/alternates");
+            require(Files.isRegularFile(alternateFile), "physical target-object alternate file");
+            requireEqual(targetGitDirectory().resolve("objects").toRealPath().toString(),
+                    Files.readString(alternateFile, StandardCharsets.UTF_8).strip(),
+                    "exact ordinary target-object alternate");
+            try (Repository quarantine = new FileRepositoryBuilder()
+                    .setGitDir(attempt.toFile())
+                    .setBare()
+                    .build();
+                    RevWalk walk = new RevWalk(quarantine)) {
+                require(quarantine.getObjectDatabase().has(ObjectId.fromString(commitA)),
+                        "deletion quarantine reads A through target alternate");
+                requireEqual(commitA,
+                        walk.parseCommit(ObjectId.fromString(commitA)).name(),
+                        "alternate-readable real commit A");
             }
             return null;
         });
@@ -449,6 +586,43 @@ final class ProtectedMainQuarantinedPushAcceptanceHarness implements AutoCloseab
         assertExactAudit(denialRecords.getFirst());
     }
 
+    void assertExistingRawDenialAudit(
+            String auditType,
+            String repositoryLabel,
+            String principal,
+            String refName,
+            String oldLabel,
+            String newObject,
+            String revision,
+            String decision,
+            String code) {
+        requireEqual("RawReceivePackDenialAudit", auditType, "existing denial audit type");
+        requireEqual(REPOSITORY_LABEL, repositoryLabel, "repository UUID fixture label");
+        requireEqual(PRINCIPAL, principal, "audit principal fixture");
+        requireEqual(MAIN_REF, refName, "audit ref fixture");
+        requireEqual("A", oldLabel, "audit old-object label");
+        requireEqual("2", revision, "audit binding revision fixture");
+        requireEqual(Decision.DENY.name(), decision, "audit decision fixture");
+        requireEqual(DIAGNOSTIC_CODE, code, "audit diagnostic fixture");
+        requireEqual(1, denialRecords.size(), "one existing durable raw denial audit");
+        requireEqual(objectIdFor(newObject), denialRecords.getFirst().newObjectId(),
+                "exact audited new object");
+        assertExactAudit(denialRecords.getFirst());
+    }
+
+    void assertAuditPreservesNewObjectVerbatim(String newObject, String fieldName) {
+        requireEqual("RawReceivePackDenialAudit.newObjectId", fieldName,
+                "raw denial audit field fixture");
+        requireEqual(1, denialRecords.size(), "one raw denial audit for verbatim assertion");
+        requireEqual(objectIdFor(newObject), denialRecords.getFirst().newObjectId(),
+                "verbatim raw receive-pack new object ID");
+        if (changeKind == ChangeKind.DELETION) {
+            requireEqual(RawReceivePackRefCommand.ZERO_OBJECT_ID,
+                    denialRecords.getFirst().newObjectId(),
+                    "forty-zero deletion object ID preserved verbatim");
+        }
+    }
+
     void assertAuditCommittedBeforeGenericRejection(String rejection) {
         requireEqual("ng " + MAIN_REF + " ref update rejected", rejection,
                 "generic receive-pack rejection fixture");
@@ -496,8 +670,36 @@ final class ProtectedMainQuarantinedPushAcceptanceHarness implements AutoCloseab
                 "complete target ref snapshot unchanged");
     }
 
+    void assertNoAcceptancePromotionCompletionOrMutationForCurrentChange() {
+        requireEqual(0, acceptedIntentCount(), "no accepted push intent");
+        requireEqual(initialOrdinaryObjectFiles, ordinaryObjectFiles(),
+                "no ordinary object-file promotion");
+        if (changeKind == ChangeKind.NON_FAST_FORWARD) {
+            require(!ordinaryObjectPresent(commitB),
+                    "divergent B remains absent from ordinary target storage");
+        }
+        requireEqual(0, completionCalls.get(), "no post-receive completion invocation");
+        requireEqual(initialRefs, hostedMutation.refs(repositoryId.toString()).block(),
+                "no target ref mutation");
+    }
+
     void assertQuarantineRemoved() {
         requireEqual(0, quarantineAttempts().size(), "physical per-attempt quarantine removed");
+    }
+
+    void assertCompleteTargetSnapshotsUnchanged(String refName, String commitLabel) {
+        requireEqual(MAIN_REF, refName, "unchanged exact ref");
+        requireEqual("A", commitLabel, "unchanged real commit label");
+        Map<String, String> currentRefs = hostedMutation.refs(repositoryId.toString()).block();
+        requireEqual(initialRefs, currentRefs, "complete target-ref snapshot exactly unchanged");
+        requireEqual(commitA, currentRefs.get(MAIN_REF), "main remains exactly at real A");
+        requireEqual(initialOrdinaryObjectFiles, ordinaryObjectFiles(),
+                "complete ordinary target object-file snapshot exactly unchanged");
+        require(ordinaryObjectPresent(commitA), "real A remains ordinarily readable");
+        if (changeKind == ChangeKind.NON_FAST_FORWARD) {
+            require(!ordinaryObjectPresent(commitB),
+                    "divergent B remains absent from ordinary target storage after denial");
+        }
     }
 
     void assertExactTargetStateUnchanged(
@@ -523,6 +725,11 @@ final class ProtectedMainQuarantinedPushAcceptanceHarness implements AutoCloseab
         require(reopened != null, "reopened raw denial audit query");
         requireEqual(1, reopened.size(), "one durable denial audit after store reopen");
         assertExactAudit(reopened.getFirst());
+    }
+
+    void assertRawDenialAuditSurvivesReopen(String auditType) {
+        requireEqual("RawReceivePackDenialAudit", auditType, "reopened denial audit type");
+        assertDenialAuditSurvivesReopen();
     }
 
     private SshReceivePackPolicyPort receivePackPolicy() {
@@ -598,13 +805,48 @@ final class ProtectedMainQuarantinedPushAcceptanceHarness implements AutoCloseab
         }
     }
 
+    private void startReceivePack(String principal, String newObjectId) {
+        ByteArrayOutputStream input = new ByteArrayOutputStream();
+        try {
+            writePacket(input, commitA + " " + newObjectId + " " + MAIN_REF
+                    + "\0report-status\n");
+            writeFlush(input);
+            int flushEnd = input.size();
+            input.write(packB);
+            receivePackInput = input.toByteArray();
+            postFlushByteCount = receivePackInput.length - flushEnd;
+        } catch (IOException failure) {
+            throw new AssertionError("Could not frame receive-pack input", failure);
+        }
+        responseOutput = new OrderingResponseOutputStream();
+        errorOutput = new ByteArrayOutputStream();
+        protocolExecution = receivePackProtocol.execute(new SshGitProtocolPort.Request(
+                        SshGitCommand.RECEIVE_PACK,
+                        principal,
+                        repositoryId.toString(),
+                        new ByteArrayInputStream(receivePackInput),
+                        responseOutput,
+                        errorOutput))
+                .doOnError(failure -> protocolFailure = failure)
+                .toFuture();
+        await(policyBoundaryReached, "production JGit pre-receive policy boundary");
+        require(evaluatedRequest != null, "one production policy request");
+        requireEqual(1, evaluatedRequest.commands().size(), "one-command receive-pack boundary");
+        var command = evaluatedRequest.commands().getFirst();
+        requireEqual(MAIN_REF, command.refName(), "production policy command exact ref");
+        requireEqual(commitA, command.oldObjectId(), "production policy command exact old A");
+        requireEqual(newObjectId, command.newObjectId(),
+                "production policy command exact proposed new object");
+    }
+
     private PackedCommit packRealDescendant() throws Exception {
         Path clientGit = scenarioRoot.resolve("client.git");
         try (Repository repository = FileRepositoryBuilder.create(clientGit.toFile())) {
             repository.create(true);
             ObjectId objectId;
+            ObjectId tree;
             try (ObjectInserter inserter = repository.newObjectInserter()) {
-                ObjectId tree = inserter.insert(Constants.OBJ_TREE, new byte[0]);
+                tree = inserter.insert(Constants.OBJ_TREE, new byte[0]);
                 CommitBuilder commit = new CommitBuilder();
                 commit.setTreeId(tree);
                 commit.setParentId(ObjectId.fromString(commitA));
@@ -620,13 +862,60 @@ final class ProtectedMainQuarantinedPushAcceptanceHarness implements AutoCloseab
                     PackWriter writer = new PackWriter(repository)) {
                 var parsed = walk.parseCommit(objectId);
                 parent = parsed.getParent(0).name();
-                writer.preparePack(List.<RevObject>of(parsed).iterator());
+                writer.preparePack(List.<RevObject>of(
+                        parsed, walk.parseAny(tree)).iterator());
                 writer.writePack(
                         NullProgressMonitor.INSTANCE,
                         NullProgressMonitor.INSTANCE,
                         pack);
             }
-            return new PackedCommit(objectId.name(), parent, pack.toByteArray());
+            return new PackedCommit(
+                    objectId.name(), parent, tree.name(), pack.toByteArray());
+        }
+    }
+
+    private PackedCommit packRealDivergent() throws Exception {
+        Path clientGit = scenarioRoot.resolve("divergent-client.git");
+        try (Repository repository = FileRepositoryBuilder.create(clientGit.toFile())) {
+            repository.create(true);
+            Path alternates = clientGit.resolve("objects/info/alternates");
+            Files.createDirectories(alternates.getParent());
+            Files.writeString(
+                    alternates,
+                    targetGitDirectory().resolve("objects").toRealPath() + "\n",
+                    StandardCharsets.UTF_8);
+            ObjectId objectId;
+            ObjectId tree;
+            try (ObjectInserter inserter = repository.newObjectInserter()) {
+                tree = inserter.insert(Constants.OBJ_TREE, new byte[0]);
+                CommitBuilder commit = new CommitBuilder();
+                commit.setTreeId(tree);
+                commit.setAuthor(COMMITTER);
+                commit.setCommitter(COMMITTER);
+                commit.setMessage("Divergent protected main update denied by exact policy\n");
+                objectId = inserter.insert(commit);
+                inserter.flush();
+            }
+            ByteArrayOutputStream pack = new ByteArrayOutputStream();
+            try (RevWalk walk = new RevWalk(repository);
+                    PackWriter writer = new PackWriter(repository)) {
+                var parsedA = walk.parseCommit(ObjectId.fromString(commitA));
+                var parsedB = walk.parseCommit(objectId);
+                requireEqual(0, parsedB.getParentCount(), "real divergent B parent count");
+                require(!walk.isMergedInto(parsedA, parsedB),
+                        "real A is not an ancestor of divergent B");
+                writer.preparePack(List.<RevObject>of(
+                        parsedB, walk.parseAny(tree)).iterator());
+                writer.writePack(
+                        NullProgressMonitor.INSTANCE,
+                        NullProgressMonitor.INSTANCE,
+                        pack);
+            }
+            return new PackedCommit(
+                    objectId.name(),
+                    RawReceivePackRefCommand.ZERO_OBJECT_ID,
+                    tree.name(),
+                    pack.toByteArray());
         }
     }
 
@@ -673,6 +962,43 @@ final class ProtectedMainQuarantinedPushAcceptanceHarness implements AutoCloseab
                 return paths.filter(Files::isDirectory).sorted().toList();
             }
         });
+    }
+
+    private Path onlyQuarantineAttempt() {
+        List<Path> attempts = quarantineAttempts();
+        requireEqual(1, attempts.size(), "one fresh physical per-attempt quarantine");
+        return attempts.getFirst();
+    }
+
+    private List<String> receivedObjectFiles(Path quarantine) {
+        return fixture(() -> {
+            Path objects = quarantine.resolve("objects");
+            try (var paths = Files.walk(objects)) {
+                return paths.filter(Files::isRegularFile)
+                        .map(objects::relativize)
+                        .map(Path::toString)
+                        .map(value -> value.replace('\\', '/'))
+                        .filter(value -> value.matches("[0-9a-f]{2}/[0-9a-f]{38}")
+                                || value.matches("pack/.*\\.(pack|idx)"))
+                        .sorted()
+                        .toList();
+            }
+        });
+    }
+
+    private void assertRealPackForB() {
+        require(packB.length > 32, "non-empty real Git pack for B closure");
+        requireEqual("PACK", new String(packB, 0, 4, StandardCharsets.US_ASCII),
+                "Git pack framing");
+    }
+
+    private String objectIdFor(String labelOrObjectId) {
+        return switch (labelOrObjectId) {
+            case "A" -> commitA;
+            case "B" -> commitB;
+            case RawReceivePackRefCommand.ZERO_OBJECT_ID -> RawReceivePackRefCommand.ZERO_OBJECT_ID;
+            default -> throw new AssertionError("Unexpected object fixture " + labelOrObjectId);
+        };
     }
 
     private int acceptedIntentCount() {
@@ -832,7 +1158,14 @@ final class ProtectedMainQuarantinedPushAcceptanceHarness implements AutoCloseab
         }
     }
 
-    private record PackedCommit(String objectId, String parentObjectId, byte[] pack) {
+    private enum ChangeKind {
+        FAST_FORWARD,
+        NON_FAST_FORWARD,
+        DELETION
+    }
+
+    private record PackedCommit(
+            String objectId, String parentObjectId, String treeObjectId, byte[] pack) {
     }
 
     @FunctionalInterface
