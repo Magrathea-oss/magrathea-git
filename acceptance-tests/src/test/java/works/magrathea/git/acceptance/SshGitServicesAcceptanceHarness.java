@@ -126,7 +126,7 @@ final class SshGitServicesAcceptanceHarness implements AutoCloseable {
         SshReceivePackPolicyPort policy = request -> {
             policyInvocations.incrementAndGet();
             lastPolicyRequest = request;
-            return SshReceivePackPolicyPort.Decision.DENY;
+            return SshReceivePackPolicyPort.Admission.deny();
         };
         SshGitProtocolPort localProtocol = new LocalBareSshGitProtocolAdapter(
                 repositoriesRoot, policy, scheduler);

@@ -3,14 +3,18 @@ Ability: Apply current authorization and protected-ref policy to pushes
   A successful SSH session does not by itself authorize a ref change.
   Receive-pack must decide each proposed update against current repository and ref policy.
 
-  @REQ-PUSH-001 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: An authorized update to an unprotected branch is accepted
-    Given principal "alice" is authenticated for repository "engineering/platform/road-runner"
-    And "alice" currently has permission to update branch "feature/navigation"
-    And branch "feature/navigation" is not protected
-    When "alice" pushes a fast-forward update with the expected old object ID
-    Then branch "feature/navigation" points to the proposed new object ID
-    And the accepted ref update is audited
+  @REQ-PUSH-001 @functional-requirement @non-functional-requirement @implemented-not-e2e-validated
+  Scenario: An authorized fast-forward to an explicitly allowed branch is accepted
+    Given canonical repository route "engineering/platform/road-runner" resolves to stable repository identity "repo-1042"
+    And principal "alice" currently has repository-scoped "REPOSITORY_PUSH" for "repo-1042"
+    And repository "repo-1042" is "GOVERNANCE_WRITABLE" and bound to one exact immutable "magrathea:protected-main-via-pr" profile version and semantic hash
+    And that exact profile version and semantic hash explicitly allow branch "feature/navigation"
+    And "refs/heads/feature/navigation" points to real commit "A"
+    And real commit "B" is a descendant of commit "A"
+    When "alice" proposes a fast-forward of "refs/heads/feature/navigation" from expected old object "A" to new object "B"
+    And execution revalidates the current "REPOSITORY_PUSH" permission, "GOVERNANCE_WRITABLE" state, and exact bound profile version and semantic hash
+    Then the push reports success only after an exact expected-old ref mutation changes "refs/heads/feature/navigation" from "A" to "B"
+    And the durable accepted audit remains available after its store is reopened
 
   @REQ-PUSH-002 @functional-requirement @non-functional-requirement @not-implemented
   Scenario: Push permission is revalidated when a ref update executes

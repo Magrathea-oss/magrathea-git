@@ -5,8 +5,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Base64;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicReference;
 import org.eclipse.jgit.lib.Repository;
 import org.eclipse.jgit.storage.file.FileRepositoryBuilder;
 import org.eclipse.jgit.transport.ReceiveCommand;
@@ -16,7 +19,10 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import works.magrathea.git.ssh.transport.application.SshGitProtocolPort;
 import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort;
-import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.Decision;
+import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.Admission;
+import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.CommandResult;
+import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.CommandStatus;
+import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.Completion;
 import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.ProposedRefUpdate;
 
 /**
@@ -68,6 +74,7 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
 
     private void receive(Repository repository, Request request) throws IOException {
         ReceivePack receivePack = new ReceivePack(repository);
+        AtomicReference<PolicyContext> accepted = new AtomicReference<>();
         receivePack.setPreReceiveHook((ignored, commands) -> {
             List<ProposedRefUpdate> proposed = commands.stream()
                     .map(command -> new ProposedRefUpdate(
@@ -75,20 +82,68 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
                             command.getOldId().name(),
                             command.getNewId().name()))
                     .toList();
-            Decision decision;
+            var policyRequest = new SshReceivePackPolicyPort.Request(
+                    request.principalId(), request.repositoryId(), proposed);
+            Admission admission;
             try {
-                decision = receivePackPolicy.evaluate(new SshReceivePackPolicyPort.Request(
-                        request.principalId(), request.repositoryId(), proposed));
+                admission = receivePackPolicy.evaluate(policyRequest);
             } catch (RuntimeException policyFailure) {
-                decision = Decision.DENY;
+                admission = Admission.deny();
             }
-            if (decision != Decision.ALLOW) {
+            if (admission == null
+                    || admission.decision() != SshReceivePackPolicyPort.Decision.ALLOW) {
                 commands.forEach(command -> command.setResult(
                         ReceiveCommand.Result.REJECTED_OTHER_REASON,
                         POLICY_REJECTION));
+                return;
             }
+            accepted.set(new PolicyContext(policyRequest, admission));
+        });
+        receivePack.setPostReceiveHook((ignored, commands) -> {
+            PolicyContext context = accepted.get();
+            if (context == null) {
+                return;
+            }
+            List<CommandResult> results = commands.stream()
+                    .map(command -> verifiedResult(repository, command))
+                    .toList();
+            Map<String, String> resultingRefs = new LinkedHashMap<>();
+            for (CommandResult result : results) {
+                resultingRefs.put(result.refName(), currentObjectId(repository, result.refName()));
+            }
+            receivePackPolicy.complete(new Completion(
+                    context.admission().attemptId().orElseThrow(),
+                    context.request(),
+                    results,
+                    resultingRefs));
         });
         receivePack.receive(request.input(), request.output(), request.error());
+    }
+
+    private static CommandResult verifiedResult(
+            Repository repository,
+            ReceiveCommand command) {
+        String actual = currentObjectId(repository, command.getRefName());
+        CommandStatus status = command.getResult() == ReceiveCommand.Result.OK
+                        && actual.equals(command.getNewId().name())
+                ? CommandStatus.OK
+                : CommandStatus.REJECTED;
+        return new CommandResult(
+                command.getRefName(),
+                command.getOldId().name(),
+                command.getNewId().name(),
+                status);
+    }
+
+    private static String currentObjectId(Repository repository, String refName) {
+        try {
+            var ref = repository.exactRef(refName);
+            return ref == null || ref.getObjectId() == null
+                    ? org.eclipse.jgit.lib.ObjectId.zeroId().name()
+                    : ref.getObjectId().name();
+        } catch (IOException failure) {
+            throw new IllegalStateException("Could not verify receive-pack post-state", failure);
+        }
     }
 
     private Repository openExisting(String repositoryId) throws IOException {
@@ -111,5 +166,10 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
     private static String encoded(String repositoryId) {
         return Base64.getUrlEncoder().withoutPadding()
                 .encodeToString(repositoryId.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private record PolicyContext(
+            SshReceivePackPolicyPort.Request request,
+            Admission admission) {
     }
 }

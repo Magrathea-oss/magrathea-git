@@ -1,0 +1,29 @@
+# Protected main profile with one explicit receive-pack allow for the first governed push slice.
+apiVersion: magrathea.repository-governance.policy/v1
+kind: RepositoryPolicy
+metadata:
+  name: Protected main via pull request
+  family: magrathea:protected-main-via-pr
+  version: 1.1.0
+policy:
+  bootstrap:
+    operation: initialize
+    refs:
+      - refs/heads/main
+    atomicity: required
+  pullRequestMerge:
+    targetRefs:
+      - refs/heads/main
+    strategies:
+      - merge_commit
+    minimumApprovals: 2
+    requiredChecks:
+      - build
+      - security
+  rules:
+    - effect: deny
+      matcher:
+        branch: main
+    - effect: allow
+      matcher:
+        branch: feature/navigation

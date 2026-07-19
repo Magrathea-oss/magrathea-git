@@ -18,6 +18,10 @@ import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.namespace.catalog.application.NamespaceCatalogOperationalException;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionQueryRepository;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPermissionCommandRepository;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPermissionGrantRow;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPushAuthorityQueryRepository;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPushAuthorityRow;
 import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
@@ -31,6 +35,8 @@ public final class SqliteNamespaceCatalogAdapter
         implements NamespaceCatalogCommandRepository,
                 NamespaceCatalogQueryRepository,
                 CurrentGroupPermissionQueryRepository,
+                CurrentRepositoryPermissionCommandRepository,
+                CurrentRepositoryPushAuthorityQueryRepository,
                 AutoCloseable {
 
     public static final int DEFAULT_BUSY_TIMEOUT_MILLISECONDS = 5_000;
@@ -97,6 +103,20 @@ public final class SqliteNamespaceCatalogAdapter
                         CREATE INDEX IF NOT EXISTS current_group_permission_scope_lookup
                         ON current_group_permission_grant(
                             permission_scope, permission, principal_id)
+                        """);
+                statement.executeUpdate("""
+                        CREATE TABLE IF NOT EXISTS current_repository_permission_grant (
+                            principal_id TEXT NOT NULL,
+                            repository_id TEXT NOT NULL REFERENCES catalog_repository(repository_id),
+                            permission TEXT NOT NULL
+                                CHECK (permission = 'REPOSITORY_PUSH'),
+                            PRIMARY KEY (principal_id, repository_id, permission)
+                        )
+                        """);
+                statement.executeUpdate("""
+                        CREATE INDEX IF NOT EXISTS current_repository_permission_lookup
+                        ON current_repository_permission_grant(
+                            repository_id, permission, principal_id)
                         """);
                 statement.executeUpdate("""
                         CREATE TABLE IF NOT EXISTS repository_governance_metadata (
@@ -180,6 +200,26 @@ public final class SqliteNamespaceCatalogAdapter
                 statement.setString(2, grant.permissionScope().canonicalPath());
                 statement.setString(3, grant.permission().name());
                 statement.executeUpdate();
+            }
+            return null;
+        }).then();
+    }
+
+    @Override
+    public Mono<Void> saveCurrentRepositoryPermissionGrant(
+            CurrentRepositoryPermissionGrantRow grant) {
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    INSERT OR IGNORE INTO current_repository_permission_grant(
+                        principal_id, repository_id, permission)
+                    VALUES (?, ?, ?)
+                    """)) {
+                statement.setString(1, grant.principalId());
+                statement.setString(2, grant.repositoryId().toString());
+                statement.setString(3, grant.permission().name());
+                if (statement.executeUpdate() != 1) {
+                    throw new SQLException("Current repository permission grant already exists");
+                }
             }
             return null;
         }).then();
@@ -309,6 +349,37 @@ public final class SqliteNamespaceCatalogAdapter
                         return null;
                     }
                     return parsePath(result.getString("permission_scope"));
+                }
+            }
+        });
+    }
+
+    @Override
+    public Mono<CurrentRepositoryPushAuthorityRow> findCurrentPushAuthority(
+            String principalId,
+            UUID repositoryId) {
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    SELECT permission.principal_id, permission.repository_id,
+                           permission.permission, governance.write_state
+                    FROM current_repository_permission_grant permission
+                    JOIN repository_governance_metadata governance
+                      ON governance.repository_id = permission.repository_id
+                    WHERE permission.principal_id = ?
+                      AND permission.repository_id = ?
+                      AND permission.permission = 'REPOSITORY_PUSH'
+                    """)) {
+                statement.setString(1, principalId);
+                statement.setString(2, repositoryId.toString());
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()) {
+                        return null;
+                    }
+                    return new CurrentRepositoryPushAuthorityRow(
+                            result.getString("principal_id"),
+                            UUID.fromString(result.getString("repository_id")),
+                            RepositoryPermission.valueOf(result.getString("permission")),
+                            result.getString("write_state"));
                 }
             }
         });
