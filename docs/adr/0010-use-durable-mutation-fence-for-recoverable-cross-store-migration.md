@@ -45,7 +45,7 @@ The design introduces availability and operational costs. A crashed migration ca
 
 Git object insertion may precede a failed ref transaction and leave unreachable staged or promoted objects for audited cleanup. Hosted-Git atomic ref effects do not include Git-object insertion, SQLite state, or Governance Git history. Once the target binding is authoritative, automatic rollback to the old family is prohibited.
 
-REQ-GOV-040 remains planned and `@not-implemented`. Checked on 2026-07-19, the current executable inventory is 48/84 `implemented-and-validated`, 1/84 `implemented-not-e2e-validated`, and 35/84 not implemented, with zero `needs-review`; the mixed status reflects only REQ-PUSH-001 and adds no implementation evidence for REQ-GOV-040.
+REQ-GOV-040 remains planned and `@not-implemented`. Checked on 2026-07-19, the current executable inventory is 48/84 `implemented-and-validated`, 2/84 `implemented-not-e2e-validated` (REQ-PUSH-001 and REQ-PUSH-002), and 34/84 not implemented, with zero `needs-review`; this adds no implementation evidence for REQ-GOV-040.
 
 ## Alternatives Considered
 - Claim atomicity across SQLite, hosted Git, and Governance Git: rejected because the selected authorities have no shared transaction or commit protocol.

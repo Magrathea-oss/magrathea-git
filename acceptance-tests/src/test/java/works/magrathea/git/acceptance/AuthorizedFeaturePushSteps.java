@@ -14,18 +14,18 @@ public final class AuthorizedFeaturePushSteps {
     @Before("@REQ-PUSH-001")
     public void prepareGovernedPushEnvironment() throws Exception {
         harness = new AuthorizedFeaturePushAcceptanceHarness();
+        CanonicalRepositoryRouteSteps.install(harness::resolveCanonicalRoute);
     }
 
     @After("@REQ-PUSH-001")
     public void closeGovernedPushEnvironment() throws Exception {
-        if (harness != null) {
-            harness.close();
+        try {
+            if (harness != null) {
+                harness.close();
+            }
+        } finally {
+            CanonicalRepositoryRouteSteps.clear();
         }
-    }
-
-    @Given("canonical repository route {string} resolves to stable repository identity {string}")
-    public void canonicalRouteResolvesToStableIdentity(String route, String repositoryLabel) {
-        harness.resolveCanonicalRoute(route, repositoryLabel);
     }
 
     @Given("principal {string} currently has repository-scoped {string} for {string}")

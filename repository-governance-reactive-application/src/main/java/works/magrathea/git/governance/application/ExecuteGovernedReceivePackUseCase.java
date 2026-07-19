@@ -11,9 +11,12 @@ import works.magrathea.git.governance.repository.application.AcceptedReceivePack
 import works.magrathea.git.governance.repository.application.AcceptedReceivePackIntent.AuthorizedCommand;
 import works.magrathea.git.governance.repository.application.CurrentPushRepositoryAuthority;
 import works.magrathea.git.governance.repository.application.PersistAcceptedReceivePackAuditPort;
+import works.magrathea.git.governance.repository.application.PersistReceivePackPermissionDenialAuditPort;
 import works.magrathea.git.governance.repository.application.PublishedProfileVersion;
 import works.magrathea.git.governance.repository.application.RawReceivePackInvocationKind;
 import works.magrathea.git.governance.repository.application.RawReceivePackRefCommand;
+import works.magrathea.git.governance.repository.application.ReceivePackDenialOutcome;
+import works.magrathea.git.governance.repository.application.ReceivePackPermissionDenialAudit;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
 import works.magrathea.git.governance.repository.application.ResolveCurrentPushRepositoryAuthorityPort;
 import works.magrathea.git.governance.repository.application.ResolveCurrentRepositoryProfileBindingPort;
@@ -23,12 +26,14 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
 
 /**
- * REQ-PUSH-001 application lifecycle around the one JGit-owned receive-pack mutation.
+ * REQ-PUSH-001 and REQ-PUSH-002 application lifecycle around the one JGit-owned receive-pack
+ * mutation.
  *
  * <p>{@link #begin(BeginGovernedReceivePackCommand)} re-reads current repository permission,
- * writability, exact binding, and immutable profile immediately before mutation and persists an
- * accepted intent. {@link #complete(AcceptedReceivePackCompletion)} persists acceptance only after
- * typed JGit {@code OK} results and exact post-state evidence are available.
+ * writability, exact binding, and immutable profile immediately before mutation. Missing current
+ * permission is durably audited before denial; allowed execution persists an accepted intent.
+ * {@link #complete(AcceptedReceivePackCompletion)} persists acceptance only after typed JGit
+ * {@code OK} results and exact post-state evidence are available.
  */
 public final class ExecuteGovernedReceivePackUseCase {
 
@@ -39,18 +44,21 @@ public final class ExecuteGovernedReceivePackUseCase {
     private final ResolvePublishedProfileVersionPort profiles;
     private final PolicyYamlValidator profileValidator;
     private final PersistAcceptedReceivePackAuditPort audits;
+    private final PersistReceivePackPermissionDenialAuditPort permissionDenials;
 
     public ExecuteGovernedReceivePackUseCase(
             ResolveCurrentPushRepositoryAuthorityPort authority,
             ResolveCurrentRepositoryProfileBindingPort bindings,
             ResolvePublishedProfileVersionPort profiles,
             PolicyYamlValidator profileValidator,
-            PersistAcceptedReceivePackAuditPort audits) {
+            PersistAcceptedReceivePackAuditPort audits,
+            PersistReceivePackPermissionDenialAuditPort permissionDenials) {
         this.authority = Objects.requireNonNull(authority, "authority");
         this.bindings = Objects.requireNonNull(bindings, "bindings");
         this.profiles = Objects.requireNonNull(profiles, "profiles");
         this.profileValidator = Objects.requireNonNull(profileValidator, "profileValidator");
         this.audits = Objects.requireNonNull(audits, "audits");
+        this.permissionDenials = Objects.requireNonNull(permissionDenials, "permissionDenials");
     }
 
     /** Revalidates every current authority and journals intent before returning ALLOW to JGit. */
@@ -60,8 +68,7 @@ public final class ExecuteGovernedReceivePackUseCase {
             return Mono.error(new IllegalArgumentException("Invocation must be RAW_RECEIVE_PACK"));
         }
         return authority.resolveCurrentPushAuthority(command.principalId(), command.repositoryId())
-                .switchIfEmpty(Mono.error(new SecurityException(
-                        "Current repository push authority is unavailable")))
+                .switchIfEmpty(recordMissingPermission(command))
                 .map(current -> requireCurrentAuthority(command, current))
                 .then(bindings.resolve(command.repositoryId())
                         .switchIfEmpty(Mono.error(new IllegalStateException(
@@ -71,6 +78,20 @@ public final class ExecuteGovernedReceivePackUseCase {
                                 "Exact immutable published profile is unavailable")))
                         .flatMap(profile -> exactContext(command, binding, profile)))
                 .flatMap(context -> persistAcceptedIntent(command, context));
+    }
+
+    private Mono<CurrentPushRepositoryAuthority> recordMissingPermission(
+            BeginGovernedReceivePackCommand command) {
+        var denial = new ReceivePackPermissionDenialAudit(
+                ReceivePackDenialOutcome.DENIED_PERMISSION,
+                command.repositoryId(),
+                command.actorId(),
+                command.principalId(),
+                command.invocationKind(),
+                command.commands());
+        return permissionDenials.recordDeniedPermission(denial)
+                .then(Mono.error(new SecurityException(
+                        "Current repository push authority is unavailable")));
     }
 
     /** Completes the durable accepted audit only after exact successful JGit mechanical evidence. */

@@ -9,6 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.Base64;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -42,6 +43,7 @@ import works.magrathea.git.governance.infrastructure.LocalBareHostedRawReceivePa
 import works.magrathea.git.governance.infrastructure.LocalBareHostedRepositoryBootstrapAdapter;
 import works.magrathea.git.governance.infrastructure.SqliteAcceptedReceivePackAuditStore;
 import works.magrathea.git.governance.infrastructure.SqliteBootstrapProvenanceStore;
+import works.magrathea.git.governance.infrastructure.SqliteReceivePackPermissionDenialAuditStore;
 import works.magrathea.git.governance.infrastructure.StrictPolicyYamlValidator;
 import works.magrathea.git.governance.repository.application.AcceptedReceivePackAudit;
 import works.magrathea.git.governance.repository.application.AcceptedReceivePackCompletion;
@@ -89,6 +91,7 @@ final class AuthorizedFeaturePushAcceptanceHarness implements AutoCloseable {
     private final NamespaceCatalogService namespaceCatalog;
     private final SqliteBootstrapProvenanceStore bootstrapProvenance;
     private SqliteAcceptedReceivePackAuditStore acceptedAudits;
+    private final SqliteReceivePackPermissionDenialAuditStore permissionDenials;
     private final LocalBareGovernanceGitStore governanceGit;
     private final LocalBareHostedRepositoryBootstrapAdapter hostedBootstrap;
     private final LocalBareHostedRawReceivePackMutationAdapter hostedMutation;
@@ -110,6 +113,7 @@ final class AuthorizedFeaturePushAcceptanceHarness implements AutoCloseable {
     private SshReceivePackPolicyPort.Completion sshCompletion;
     private byte[] protocolResponse = new byte[0];
     private byte[] protocolError = new byte[0];
+    private boolean quarantineObservedBeforeGovernance;
 
     AuthorizedFeaturePushAcceptanceHarness() throws Exception {
         fixtureScheduler = Schedulers.newBoundedElastic(2, 32, "req-push-001-fixture");
@@ -128,6 +132,8 @@ final class AuthorizedFeaturePushAcceptanceHarness implements AutoCloseable {
         bootstrapProvenance.initialize().block();
         acceptedAudits = new SqliteAcceptedReceivePackAuditStore(jdbcUrl, 1, 32);
         acceptedAudits.initialize().block();
+        permissionDenials = new SqliteReceivePackPermissionDenialAuditStore(jdbcUrl, 1, 32);
+        permissionDenials.initialize().block();
         governanceGit = new LocalBareGovernanceGitStore(scenarioRoot.resolve("governance.git"));
         hostedBootstrap = new LocalBareHostedRepositoryBootstrapAdapter(hostedRoot);
         hostedMutation = new LocalBareHostedRawReceivePackMutationAdapter(hostedRoot);
@@ -239,7 +245,8 @@ final class AuthorizedFeaturePushAcceptanceHarness implements AutoCloseable {
                     return governanceGit.resolve(family, version);
                 }),
                 new StrictPolicyYamlValidator(),
-                acceptedAudits);
+                acceptedAudits,
+                permissionDenials);
     }
 
     void requireExactProfileAllows(String branch) {
@@ -343,8 +350,13 @@ final class AuthorizedFeaturePushAcceptanceHarness implements AutoCloseable {
         String response = new String(protocolResponse, StandardCharsets.UTF_8);
         require(response.contains("unpack ok"), "JGit receive-pack unpack success");
         require(response.contains("ok " + FEATURE_REF), "JGit expected-old ref update OK");
+        require(!response.contains(" atomic"), "no client-negotiated atomic capability");
         requireEqual("", new String(protocolError, StandardCharsets.UTF_8),
                 "no receive-pack execution error");
+        require(quarantineObservedBeforeGovernance,
+                "accepted pack crossed the quarantine policy boundary");
+        requireEqual(0, quarantineAttempts().size(),
+                "accepted per-attempt quarantine cleanup");
         requireEqual(1, completionCalls.get(), "one post-result lifecycle completion");
         require(sshCompletion != null, "typed JGit post-result evidence");
         requireEqual(1, sshCompletion.commandResults().size(), "one JGit command result");
@@ -407,6 +419,7 @@ final class AuthorizedFeaturePushAcceptanceHarness implements AutoCloseable {
                         .map(value -> new RawReceivePackRefCommand(
                                 value.refName(), value.oldObjectId(), value.newObjectId()))
                         .toList();
+                assertPackQuarantinedBeforeGovernance();
                 admission = governedPush.begin(new BeginGovernedReceivePackCommand(
                         request.repositoryId(),
                         request.principalId(),
@@ -441,6 +454,44 @@ final class AuthorizedFeaturePushAcceptanceHarness implements AutoCloseable {
                 completionCalls.incrementAndGet();
             }
         };
+    }
+
+    private void assertPackQuarantinedBeforeGovernance() {
+        fixture(() -> {
+            Path targetGit = hostedRoot.resolve(Base64.getUrlEncoder().withoutPadding()
+                    .encodeToString(repositoryId.toString().getBytes(StandardCharsets.UTF_8)) + ".git");
+            try (Repository target = new FileRepositoryBuilder()
+                            .setGitDir(targetGit.toFile()).setBare().build()) {
+                require(!target.getObjectDatabase().has(ObjectId.fromString(commitB)),
+                        "accepted B absent from ordinary target storage before governance");
+            }
+            return null;
+        });
+        List<Path> attempts = quarantineAttempts();
+        requireEqual(1, attempts.size(), "one accepted per-attempt quarantine");
+        fixture(() -> {
+            try (Repository quarantine = new FileRepositoryBuilder()
+                            .setGitDir(attempts.getFirst().toFile()).setBare().build()) {
+                require(quarantine.getObjectDatabase().has(ObjectId.fromString(commitA)),
+                        "accepted quarantine read access to target A");
+                require(quarantine.getObjectDatabase().has(ObjectId.fromString(commitB)),
+                        "accepted B visible in quarantine");
+            }
+            return null;
+        });
+        quarantineObservedBeforeGovernance = true;
+    }
+
+    private List<Path> quarantineAttempts() {
+        return fixture(() -> {
+            Path root = hostedRoot.resolve(".receive-pack-quarantine");
+            if (!Files.isDirectory(root)) {
+                return List.of();
+            }
+            try (var attempts = Files.list(root)) {
+                return attempts.filter(Files::isDirectory).sorted().toList();
+            }
+        });
     }
 
     private PackedCommit packRealDescendant() throws Exception {
@@ -493,6 +544,7 @@ final class AuthorizedFeaturePushAcceptanceHarness implements AutoCloseable {
     public void close() throws Exception {
         try {
             if (acceptedAudits != null) acceptedAudits.close();
+            permissionDenials.close();
             hostedMutation.close();
             hostedBootstrap.close();
             governanceGit.close();

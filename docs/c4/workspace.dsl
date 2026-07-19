@@ -53,7 +53,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         governanceAuthorityPorts = component "Installed Profile and Binding Authority Ports" "Resolves installed profiles and creates or reads immutable repository bindings." "Java interfaces; Reactor Mono"
         namespaceCatalogCommandPort = component "Catalog Command Repository Port" "Defines hierarchy, repository, current positive group grants, and governed-pending writes." "Java interface; Reactor Mono"
         namespaceCatalogQueryPort = component "Catalog Query Repository Port" "Defines repository listing, canonical route resolution, current inherited read-scope lookup by stable identity, and governed metadata queries." "Java interface; Reactor Flux/Mono"
-        sqliteNamespaceCatalogAdapter = component "SQLite Namespace Catalog Adapter" "Persists catalog metadata and current positive group grants; selects the deepest inherited permission with a prepared recursive query." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        sqliteNamespaceCatalogAdapter = component "SQLite Namespace Catalog Adapter" "Persists catalog metadata and grants; resolves inherited access and fresh direct stable-UUID push authority with prepared queries." "Xerial SQLite JDBC; bounded Reactor scheduler"
         currentRepositoryPermissionCommandPort = component "Current Repository Permission Command Port" "Defines durable positive permissions scoped directly to one stable repository UUID." "Java interface; Reactor Mono"
         currentRepositoryPushAuthorityQueryPort = component "Current Repository Push Authority Query Port" "Defines fresh direct REPOSITORY_PUSH and writable-state resolution by principal and stable repository UUID." "Java interface; Reactor Mono"
       }
@@ -79,8 +79,8 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         localBareReleaseFinishAdapter = component "Local Bare Release Finish Adapter" "Atomically merges release work, tags the result, and deletes the source ref." "JGit 7.3.0.202506031305-r; reftable; filesystem; bounded Reactor scheduler"
         hotfixFinishGitPorts = component "Hotfix Finish Hosted Git Ports" "Inspects hotfix state and executes a selector-resolved compound ref update." "Java interfaces; Reactor Mono"
         localBareHotfixFinishAdapter = component "Local Bare Hotfix Finish Adapter" "Atomically merges hotfix work, tags the result, and deletes the source ref." "JGit 7.3.0.202506031305-r; reftable; filesystem; bounded Reactor scheduler"
-        hostedPushQuarantinePort = component "Hosted Push Quarantine and Mutation Port" "Defines physical per-attempt object quarantine, accepted-only promotion, denied-attempt cleanup, and one server-atomic expected-ID command-set transaction." "Java interface; Reactor Mono" "Component,Planned"
-        localBareQuarantinedPushAdapter = component "Local Bare Quarantined Push Adapter" "Uses JGit for physical quarantine, accepted-only promotion or denial cleanup, then one atomic command-set ref transaction regardless of client capability." "JGit; reftable; filesystem; bounded Reactor scheduler" "Component,Planned"
+        hostedPushQuarantinePort = component "Hosted Push Quarantine and Mutation Port" "Defines fenced quarantine, recoverable promotion and cleanup, and one server-atomic multi-command expected-ID transaction." "Java interface; Reactor Mono" "Component,Planned"
+        localBareQuarantinedPushAdapter = component "Local Bare Quarantined Push Adapter" "Coordinates recoverable promotion and one atomic multi-command ref transaction with durable fencing and reconciliation." "JGit; reftable; filesystem; bounded Reactor scheduler" "Component,Planned"
         crossRepositoryObjectTransfer = component "Hosted Cross-Repository Object Transfer Quarantine" "Transfers an authorized bounded object closure through target quarantine without copying refs." "Typed Git ports; bounded JGit scheduler" "Component,Planned"
         fencedMigrationGitPort = component "Fenced Migration Hosted Git Port" "Applies exact migration ref effects with a protected marker and safe recovery operations." "Java interface; Reactor Mono; bounded JGit scheduler" "Component,Planned"
       }
@@ -120,11 +120,13 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         finishHotfixUseCase = component "Finish Hotfix Use Case" "Revalidates and journals selector-resolved hotfix integration, tagging, and source deletion." "Java 21; Reactor Mono"
         hotfixFinishStateJournalPorts = component "Hotfix Finish State and Journal Ports" "Provides hotfix identity, lifecycle, selector, authorization, replay, and journal boundaries." "Java interfaces; Reactor Mono"
         sqliteHotfixFinishStore = component "SQLite Hotfix Finish Store" "Stores hotfix lifecycle, selector, gates, permission, intent, completion, and evidence." "Xerial SQLite JDBC; bounded Reactor scheduler"
-        executeGovernedReceivePackUseCase = component "Execute Governed Receive-Pack Use Case" "Revalidates current stable-ID push authority and exact immutable profile, then journals accepted intent before allowance and typed completion." "Java 21; Reactor Mono"
+        executeGovernedReceivePackUseCase = component "Execute Governed Receive-Pack Use Case" "Revalidates stable-ID push authority and exact profile; audits missing permission before denial or journals accepted intent before allowance." "Java 21; Reactor Mono"
         currentPushRepositoryAuthorityPort = component "Current Push Repository Authority Port" "Defines execution-time direct repository push permission and writable-state resolution by stable UUID." "Java interface; Reactor Mono"
         acceptedReceivePackAuditPort = component "Accepted Receive-Pack Audit Port" "Defines durable accepted receive-pack intent and typed completion records." "Java interface; Reactor Mono"
         sqliteAcceptedReceivePackAuditStore = component "SQLite Accepted Receive-Pack Audit Store" "Persists accepted receive-pack intent and verified completion in file-backed SQLite." "Xerial SQLite JDBC; bounded Reactor scheduler"
-        governedPushAttemptUseCase = component "Governed Push Attempt Use Case" "Coordinates stable-ID quarantine, fresh admission, exact policy, durable journal, denial cleanup, accepted promotion, and one JGit ref transaction." "Java 21; Reactor Mono" "Component,Planned"
+        receivePackPermissionDenialAuditPort = component "Receive-Pack Permission Denial Audit Port" "Defines transactional sanitized DENIED_PERMISSION evidence before receive-pack denial." "Java interface; Reactor Mono"
+        sqliteReceivePackPermissionDenialAuditStore = component "SQLite Receive-Pack Permission Denial Audit Store" "Atomically persists and reloads stable-UUID denial headers with ordered ref commands." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        governedPushAttemptUseCase = component "Governed Push Attempt Use Case" "Coordinates universal fencing, recoverable promotion, reconciliation, and one server-atomic multi-command ref transaction." "Java 21; Reactor Mono" "Component,Planned"
         pushMutationJournalPorts = component "Push Mutation Journal and Fence Ports" "Defines denied audit, universal mutation-fence state, and reconciliation around accepted records." "Java interfaces; Reactor Mono" "Component,Planned"
         sqlitePushMutationJournal = component "SQLite Push Mutation Journal" "Persists denied audit plus fail-closed mutation-fence and reconciliation state." "Xerial SQLite JDBC; bounded Reactor scheduler" "Component,Planned"
         optionalSigningTrustCapability = component "Optional Signing and Trust Capability Boundary" "Defines optional signing and trust verification ports without selecting a backend." "Typed signing and trust ports" "Component,Planned"
@@ -141,11 +143,12 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         policyProjections = component "Local Filesystem Governance Projection Store" "Rebuilds disposable filesystem projections from private Governance Git authority." "Local filesystem; bounded Reactor scheduler"
       }
 
-      sshTransport = container "SSH Transport" "Restricts public-key SSH sessions to exact git-upload-pack and git-receive-pack requests without a shell." "Java 21; Apache MINA SSHD integration; Reactor; JGit" "Bounded Context" {
+      sshTransport = container "SSH Transport" "Restricts public-key SSH to exact Git services and runs one-command receive-pack through fresh per-attempt object quarantine." "Java 21; Apache MINA SSHD integration; Reactor; JGit" "Bounded Context" {
         publicKeySshSessionAuthentication = component "Public-Key SSH Session Authentication" "Accepts only the fixed username git, resolves accepted non-revoked public keys to principals, and binds the principal to the SSH session." "Java 21; Apache MINA SSHD; Reactor Mono"
         restrictedSshGitCommandBoundary = component "Restricted SSH Git Command Boundary" "Accepts only exact single-quoted git-upload-pack or git-receive-pack exec requests; rejects shell, PTY, unsafe paths, and arbitrary commands generically." "Java 21; Apache MINA SSHD command factory"
         authorizeSshGitServiceUseCase = component "Authorize SSH Git Service Use Case" "Resolves the canonical namespace path before authorizing the principal and operation against the stable repository identity." "Java 21; Reactor Mono"
-        localBareSshGitProtocolAdapter = component "Local Bare SSH Git Protocol Adapter" "Maps stable identity to existing storage and runs JGit upload-pack or receive-pack with typed pre/post policy lifecycle on bounded capacity." "JGit; filesystem; bounded Reactor scheduler"
+        localBareSshGitProtocolAdapter = component "Local Bare SSH Git Protocol Adapter" "Runs JGit upload-pack or one-command receive-pack with fresh bare quarantine, accepted promotion, target-owned refs, and typed policy hooks." "JGit; filesystem; bounded Reactor scheduler"
+        quarantinedReceivePackRepository = component "Quarantined Receive-Pack Repository" "Combines isolated per-attempt objects with read-only target-object alternates and JGit target-ref authority; suppresses client atomic advertising." "JGit Repository wrapper; bare filesystem quarantine"
         sshReceivePackPolicyPort = component "Receive-Pack Policy Port" "Defines typed admission before JGit ref mutation and typed completion after verified command results and post-state." "Java interface"
         governedPushAttemptPort = component "Governed Push Attempt Port" "Hands one stable-ID receive-pack attempt to application orchestration and returns its result without updating accepted refs." "Java interface; Git smart protocol streams" "Component,Planned"
       }
@@ -176,7 +179,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
 
       governanceGitStore = container "Private Governance Git Store" "Authoritative private Git store for immutable profiles, semantic hashes, and binding revisions." "Private local bare Git repository; JGit 7.3.0.202506031305-r; filesystem" "Database"
 
-      bareRepositoryStore = container "Hosted Bare-Repository Storage" "Durable reftable-backed bare repositories keyed by stable UUID, containing hosted Git objects and refs." "Local filesystem; JGit reftable-backed bare repository" "Database"
+      bareRepositoryStore = container "Hosted Bare-Repository Storage" "Durable stable-UUID reftable targets plus transient per-attempt bare receive-pack quarantines; target objects and refs remain JGit-owned." "Local filesystem; JGit reftable-backed bare repository" "Database"
     }
 
     collaborator -> magrathea.browserFrontend.frontendShell "Navigates the application shell and repository Policy experience" "Browser interaction"
@@ -218,7 +221,9 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.sshTransport.authorizeSshGitServiceUseCase -> magrathea.namespaceCatalog "Resolves canonical namespace path to stable repository identity" "Reactive resolver port"
     magrathea.sshTransport.authorizeSshGitServiceUseCase -> magrathea.identityAccess "Authorizes principal and operation using stable repository identity" "Reactive authorization port"
     magrathea.sshTransport.restrictedSshGitCommandBoundary -> magrathea.sshTransport.localBareSshGitProtocolAdapter "Runs only the authorized service with principal and stable identity" "Reactive protocol port and SSH streams"
-    magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.sshTransport.sshReceivePackPolicyPort "Submits exact commands before mutation and reports verified typed completion" "JGit pre/post receive hooks"
+    magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.sshTransport.quarantinedReceivePackRepository "Creates one fresh bare quarantine for each receive-pack attempt" "In-process JGit repository wrapper"
+    magrathea.sshTransport.quarantinedReceivePackRepository -> magrathea.bareRepositoryStore "Reads target objects through alternates and delegates target ref authority" "JGit/filesystem"
+    magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.sshTransport.sshReceivePackPolicyPort "Submits one exact command before mutation and reports typed completion" "JGit pre/post receive hooks"
     magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.repositoryGovernance.executeGovernedReceivePackUseCase "Requests governed admission and reports exact JGit completion" "In-process policy port"
     magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.sshTransport.governedPushAttemptPort "Hands off one stable-ID push attempt and awaits one result without ref mutation" "In-process application port" {
       tags "Planned"
@@ -226,7 +231,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.sshTransport.governedPushAttemptPort -> magrathea.repositoryGovernance.governedPushAttemptUseCase "Delegates one quarantined complete-set attempt to application orchestration" "Reactor Mono" {
       tags "Planned"
     }
-    magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.bareRepositoryStore "Maps stable identity and runs JGit Git service protocols" "JGit/filesystem on bounded scheduler"
+    magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.bareRepositoryStore "Opens stable-ID targets, promotes accepted objects, and removes quarantines" "JGit/filesystem on bounded scheduler"
     magrathea.gitRepository -> magrathea.identityAccess "Reauthorizes each proposed ref mutation and reports its outcome" "In-process application port"
 
     magrathea.gitRepository -> magrathea.namespaceCatalog "Delegates governed catalog and binding creation before hosted provisioning" "In-process application port"
@@ -404,6 +409,10 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.sqliteAcceptedReceivePackAuditStore "Persists accepted intent and verified completion" "Reactive port; JDBC on bounded scheduler"
     magrathea.repositoryGovernance.sqliteAcceptedReceivePackAuditStore -> magrathea.repositoryGovernance.acceptedReceivePackAuditPort "Implements accepted receive-pack journaling"
     magrathea.repositoryGovernance.sqliteAcceptedReceivePackAuditStore -> magrathea.metadataStore "Stores accepted intent, typed command results, and resulting refs" "SQLite/JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.receivePackPermissionDenialAuditPort "Records sanitized DENIED_PERMISSION before returning denial" "Reactor Mono"
+    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.sqliteReceivePackPermissionDenialAuditStore "Requests transactional stable-UUID permission-denial evidence" "Reactive port; JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.sqliteReceivePackPermissionDenialAuditStore -> magrathea.repositoryGovernance.receivePackPermissionDenialAuditPort "Implements transactional permission-denial audit and reload"
+    magrathea.repositoryGovernance.sqliteReceivePackPermissionDenialAuditStore -> magrathea.metadataStore "Atomically stores denial headers and ordered exact commands" "SQLite/JDBC on bounded scheduler"
     magrathea.repositoryGovernance.governedPushAttemptUseCase -> magrathea.namespaceCatalog.currentRepositoryPushAuthorityQueryPort "Resolves and revalidates current stable-ID push authority" "Reactor Mono" {
       tags "Planned"
     }
@@ -521,7 +530,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
           containerInstance magrathea.governanceGitStore
         }
 
-        deploymentNode "Durable Hosted Repository Volume" "Durable reftable-backed storage for hosted Git objects and refs." "Durable filesystem/volume; JGit reftable-backed bare repositories" {
+        deploymentNode "Durable Hosted Repository Volume" "Hosts stable-UUID reftable targets and transient fresh bare receive-pack quarantines deleted after each attempt." "Durable filesystem/volume; JGit reftable-backed bare repositories" {
           containerInstance magrathea.bareRepositoryStore
         }
       }
@@ -688,7 +697,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
 
     component magrathea.sshTransport "SshTransportComponents" {
       title "C3 SSH Transport: Restricted Git Services"
-      description "Shows fixed-user key identity, strict parsing, stable-ID service admission, JGit protocol work, and typed receive-pack admission and completion."
+      description "Shows strict service admission and one-command JGit receive-pack with fresh bare quarantine, target object alternates, and JGit-owned target refs."
       include gitClient
       include magrathea.identityAccess
       include magrathea.namespaceCatalog
@@ -696,6 +705,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       include magrathea.sshTransport.restrictedSshGitCommandBoundary
       include magrathea.sshTransport.authorizeSshGitServiceUseCase
       include magrathea.sshTransport.localBareSshGitProtocolAdapter
+      include magrathea.sshTransport.quarantinedReceivePackRepository
       include magrathea.sshTransport.sshReceivePackPolicyPort
       include magrathea.bareRepositoryStore
       autoLayout lr
@@ -766,8 +776,9 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
 
     component magrathea.sshTransport "ReceivePackMechanicsComponents" {
       title "C3 SSH Transport: JGit Receive-Pack Mechanics"
-      description "Shows stock JGit object ingestion and expected-old ref mutation around typed pre-receive admission and post-state completion."
+      description "Shows one-command JGit ingestion into fresh bare quarantine, target alternates and ref authority, accepted promotion, cleanup, and expected-old ref update."
       include magrathea.sshTransport.localBareSshGitProtocolAdapter
+      include magrathea.sshTransport.quarantinedReceivePackRepository
       include magrathea.sshTransport.sshReceivePackPolicyPort
       include magrathea.repositoryGovernance.executeGovernedReceivePackUseCase
       include magrathea.bareRepositoryStore
@@ -776,7 +787,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
 
     component magrathea.gitRepository "GitRepositoryPushComponents" {
       title "C3 Git Repository Service: Quarantined Push Mechanics"
-      description "Accepted target: physical quarantine, accepted-only promotion, denied-attempt cleanup, and one server-mandatory atomic multi-command ref transaction."
+      description "Future universal safety: recoverable promotion, durable fencing and reconciliation, and one server-mandatory atomic multi-command ref transaction."
       include magrathea.sshTransport.governedPushAttemptPort
       include magrathea.repositoryGovernance.governedPushAttemptUseCase
       include magrathea.repositoryGovernance.pushMutationJournalPorts
@@ -846,14 +857,16 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     }
 
     component magrathea.repositoryGovernance "GovernedReceivePackComponents" {
-      title "C3 Repository Governance: Receive-Pack Admission and Accepted Audit"
-      description "Acceptance-composed slice: current stable-ID authority, exact profile integrity, accepted intent before ALLOW, and verified completion after stock JGit."
+      title "C3 Repository Governance: Receive-Pack Admission and Audit"
+      description "Shows fresh stable-ID authority, exact profile validation, pre-denial audit, accepted intent before allowance, and verified post-JGit completion."
       include magrathea.namespaceCatalog.currentRepositoryPushAuthorityQueryPort
       include magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter
       include magrathea.repositoryGovernance.executeGovernedReceivePackUseCase
       include magrathea.repositoryGovernance.currentPushRepositoryAuthorityPort
       include magrathea.repositoryGovernance.acceptedReceivePackAuditPort
       include magrathea.repositoryGovernance.sqliteAcceptedReceivePackAuditStore
+      include magrathea.repositoryGovernance.receivePackPermissionDenialAuditPort
+      include magrathea.repositoryGovernance.sqliteReceivePackPermissionDenialAuditStore
       include magrathea.repositoryGovernance.workflowProfileRepositoryPort
       include magrathea.repositoryGovernance.workflowBindingRepositoryPort
       include magrathea.repositoryGovernance.strictPolicyYamlValidator
@@ -866,7 +879,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
 
     component magrathea.repositoryGovernance "PushGovernanceComponents" {
       title "C3 Repository Governance: Governed Push Admission and Journal"
-      description "Accepted target: fresh authority, exact policy, denied audit/cleanup, accepted records, universal fence/reconciliation, and one server-atomic command-set transaction."
+      description "Future universal safety: exact policy, denied and accepted records, durable fencing and reconciliation, and one server-atomic multi-command transaction."
       include magrathea.sshTransport.governedPushAttemptPort
       include magrathea.namespaceCatalog.currentRepositoryPushAuthorityQueryPort
       include magrathea.repositoryGovernance.governedPushAttemptUseCase
@@ -1207,7 +1220,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
 
     dynamic magrathea.sshTransport "SshPush" {
       title "Runtime: SSH Push"
-      description "Authenticates and authorizes by stable identity. Stock JGit may ingest objects before the policy hook, but it changes no ref until the complete command set is admitted."
+      description "Target SSH route only. Focused push views show the one-command production-adapter evidence without packaged-listener or network E2E claims."
       collaborator -> gitClient "Run push"
       gitClient -> magrathea.sshTransport.restrictedSshGitCommandBoundary "Connect as git with an accepted key and request exact git-receive-pack"
       magrathea.sshTransport.publicKeySshSessionAuthentication -> magrathea.identityAccess "Resolve the active accepted key to its principal"
@@ -1216,9 +1229,9 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       magrathea.sshTransport.authorizeSshGitServiceUseCase -> magrathea.namespaceCatalog "Resolve canonical namespace path to stable repository ID"
       magrathea.sshTransport.authorizeSshGitServiceUseCase -> magrathea.identityAccess "Authorize write against principal and stable repository ID"
       magrathea.sshTransport.restrictedSshGitCommandBoundary -> magrathea.sshTransport.localBareSshGitProtocolAdapter "Run receive-pack with principal and stable repository ID"
-      magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.bareRepositoryStore "Open the stable-ID bare repository and ingest received objects" "JGit/filesystem on bounded scheduler"
-      magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.sshTransport.sshReceivePackPolicyPort "Submit principal, stable ID, and the exact complete command set"
-      magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.bareRepositoryStore "Leave refs unchanged on denial without removing received objects" "JGit/filesystem on bounded scheduler"
+      magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.sshTransport.quarantinedReceivePackRepository "Create one fresh bare per-attempt quarantine"
+      magrathea.sshTransport.quarantinedReceivePackRepository -> magrathea.bareRepositoryStore "Ingest objects only there and read target objects through alternates"
+      magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.sshTransport.sshReceivePackPolicyPort "Submit principal, stable ID, and one exact ref command"
       autoLayout lr
     }
 
@@ -1226,22 +1239,45 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     // it is not a descriptor in the global bundled profile catalog.
     dynamic magrathea "AcceptedFeatureNavigationPush" {
       title "Runtime: Governed feature/navigation Fast-Forward Push"
-      description "Acceptance assembly publishes its exact profile and invokes the production adapter without a packaged listener or network E2E. Stock JGit ingests objects before pre-receive; authority, intent, mutation, and reopened audit are proven."
-      magrathea.sshTransport -> magrathea.bareRepositoryStore "Let stock JGit ingest the A-to-B pack into ordinary object storage"
-      magrathea.sshTransport -> magrathea.repositoryGovernance "Begin with principal, stable UUID, exact authority snapshot, and command set"
+      description "Acceptance assembly invokes the production adapter without packaged listener or network E2E. Its one-command path proves quarantine, governance, promotion, expected-old target-ref mutation, and reopened audit."
+      magrathea.sshTransport -> magrathea.bareRepositoryStore "Create fresh bare quarantine with target-object alternates"
+      magrathea.sshTransport -> magrathea.bareRepositoryStore "Let stock JGit ingest B only in quarantine while target A remains visible"
+      magrathea.sshTransport -> magrathea.repositoryGovernance "Begin with principal, stable UUID, authority snapshot, and one command"
       magrathea.repositoryGovernance -> magrathea.namespaceCatalog "Re-read direct REPOSITORY_PUSH and GOVERNANCE_WRITABLE"
       magrathea.namespaceCatalog -> magrathea.metadataStore "Load current stable-ID authority from SQLite"
-      magrathea.repositoryGovernance -> magrathea.governanceGitStore "Verify binding revision, source, compiled fields, and semantic hash"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "Verify exact binding, profile source, compiled fields, and semantic hash"
       magrathea.repositoryGovernance -> magrathea.metadataStore "Persist accepted intent before returning ALLOW"
-      magrathea.sshTransport -> magrathea.bareRepositoryStore "Let stock JGit perform the sole exact expected-old ref update"
-      magrathea.sshTransport -> magrathea.repositoryGovernance "Report typed OK command results and exact post-state"
-      magrathea.repositoryGovernance -> magrathea.metadataStore "Persist completion and reload it after the file store reopens"
+      magrathea.sshTransport -> magrathea.bareRepositoryStore "Promote accepted reachable B while target refs remain JGit-owned"
+      magrathea.sshTransport -> magrathea.bareRepositoryStore "Let stock JGit perform the sole expected-old target-ref update"
+      magrathea.sshTransport -> magrathea.repositoryGovernance "Report typed OK command result and exact post-state"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "Persist verified completion"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "Reload accepted audit after the file store reopens"
+      magrathea.sshTransport -> magrathea.bareRepositoryStore "Delete the accepted per-attempt quarantine"
+      autoLayout lr
+    }
+
+    dynamic magrathea "RevokedPushPermissionDenial" {
+      title "Runtime: Receive-Pack Permission Revocation"
+      description "After provisional service admission, a real pack remains quarantined while a fresh stable-UUID permission query is denied and transactionally audited before cleanup."
+      magrathea.sshTransport -> magrathea.namespaceCatalog "Provisionally admit receive-pack while the direct grant exists"
+      magrathea.namespaceCatalog -> magrathea.metadataStore "Read current stable-UUID REPOSITORY_PUSH for service admission"
+      magrathea.sshTransport -> magrathea.bareRepositoryStore "Create a fresh physical per-attempt bare quarantine"
+      magrathea.sshTransport -> magrathea.bareRepositoryStore "Ingest real B only there; expose target A read-only through alternates"
+      magrathea.namespaceCatalog -> magrathea.metadataStore "Durably revoke REPOSITORY_PUSH after service admission"
+      magrathea.sshTransport -> magrathea.repositoryGovernance "Submit principal, stable UUID, and the proposed ref update"
+      magrathea.repositoryGovernance -> magrathea.namespaceCatalog "Perform a fresh stable-UUID push-authority query at execution"
+      magrathea.namespaceCatalog -> magrathea.metadataStore "Resolve the direct current permission as absent"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "Request transactionally sanitized DENIED_PERMISSION"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "Commit denial before response; create no accepted intent"
+      magrathea.sshTransport -> magrathea.bareRepositoryStore "Deny without promotion or target-ref mutation"
+      magrathea.sshTransport -> magrathea.bareRepositoryStore "Delete quarantine; B stays absent, A stays visible, and refs stay unchanged"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "Reload the sanitized denial after the store reopens"
       autoLayout lr
     }
 
     dynamic magrathea "QuarantinedGovernedPushTarget" {
       title "Runtime: Quarantined Governed Push"
-      description "Accepted target only; current slice excludes these steps. Requires physical quarantine, accepted-only promotion or denial cleanup, universal fence/reconciliation, and one server-mandatory atomic multi-command ref transaction."
+      description "Future safety increment beyond current one-command paths: recoverable promotion failure, universal fencing and reconciliation, and server-mandatory atomic multi-command refs."
       magrathea.sshTransport -> magrathea.repositoryGovernance "Hand off one stable-ID complete command set without ref mutation"
       magrathea.repositoryGovernance -> magrathea.gitRepository "Create physical per-attempt quarantine and stage incoming objects"
       magrathea.gitRepository -> magrathea.bareRepositoryStore "Keep staged objects outside ordinary repository object storage"

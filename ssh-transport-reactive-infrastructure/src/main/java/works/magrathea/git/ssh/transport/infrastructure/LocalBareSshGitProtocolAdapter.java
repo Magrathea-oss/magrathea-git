@@ -5,12 +5,18 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Base64;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
+import org.eclipse.jgit.lib.ObjectId;
+import org.eclipse.jgit.lib.ObjectInserter;
+import org.eclipse.jgit.lib.ObjectLoader;
 import org.eclipse.jgit.lib.Repository;
+import org.eclipse.jgit.revwalk.ObjectWalk;
+import org.eclipse.jgit.revwalk.RevObject;
 import org.eclipse.jgit.storage.file.FileRepositoryBuilder;
 import org.eclipse.jgit.transport.ReceiveCommand;
 import org.eclipse.jgit.transport.ReceivePack;
@@ -37,6 +43,7 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
     private static final String POLICY_REJECTION = "ref update rejected";
 
     private final Path repositoriesRoot;
+    private final Path quarantinesRoot;
     private final SshReceivePackPolicyPort receivePackPolicy;
     private final Scheduler blockingScheduler;
 
@@ -44,7 +51,20 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
             Path repositoriesRoot,
             SshReceivePackPolicyPort receivePackPolicy,
             Scheduler blockingScheduler) {
+        this(
+                repositoriesRoot,
+                repositoriesRoot.resolve(".receive-pack-quarantine"),
+                receivePackPolicy,
+                blockingScheduler);
+    }
+
+    public LocalBareSshGitProtocolAdapter(
+            Path repositoriesRoot,
+            Path quarantinesRoot,
+            SshReceivePackPolicyPort receivePackPolicy,
+            Scheduler blockingScheduler) {
         this.repositoriesRoot = Objects.requireNonNull(repositoriesRoot, "repositoriesRoot");
+        this.quarantinesRoot = Objects.requireNonNull(quarantinesRoot, "quarantinesRoot");
         this.receivePackPolicy = Objects.requireNonNull(receivePackPolicy, "receivePackPolicy");
         this.blockingScheduler = Objects.requireNonNull(blockingScheduler, "blockingScheduler");
     }
@@ -72,10 +92,38 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
         }
     }
 
-    private void receive(Repository repository, Request request) throws IOException {
-        ReceivePack receivePack = new ReceivePack(repository);
+    private void receive(Repository target, Request request) throws IOException {
+        Path quarantineDirectory = createQuarantine(target);
+        Throwable receiveFailure = null;
+        try (Repository quarantine = openQuarantine(quarantineDirectory);
+                Repository receivePackRepository =
+                        new QuarantinedReceivePackRepository(target, quarantine)) {
+            receiveFromQuarantine(target, receivePackRepository, request);
+        } catch (IOException | RuntimeException | Error failure) {
+            receiveFailure = failure;
+            throw failure;
+        } finally {
+            try {
+                deleteDirectory(quarantineDirectory);
+            } catch (IOException cleanupFailure) {
+                if (receiveFailure != null) {
+                    receiveFailure.addSuppressed(cleanupFailure);
+                } else {
+                    throw cleanupFailure;
+                }
+            }
+        }
+    }
+
+    private void receiveFromQuarantine(
+            Repository target, Repository quarantine, Request request) throws IOException {
+        ReceivePack receivePack = new ReceivePack(quarantine);
         AtomicReference<PolicyContext> accepted = new AtomicReference<>();
         receivePack.setPreReceiveHook((ignored, commands) -> {
+            if (commands.size() != 1) {
+                reject(commands);
+                return;
+            }
             List<ProposedRefUpdate> proposed = commands.stream()
                     .map(command -> new ProposedRefUpdate(
                             command.getRefName(),
@@ -84,20 +132,18 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
                     .toList();
             var policyRequest = new SshReceivePackPolicyPort.Request(
                     request.principalId(), request.repositoryId(), proposed);
-            Admission admission;
             try {
-                admission = receivePackPolicy.evaluate(policyRequest);
-            } catch (RuntimeException policyFailure) {
-                admission = Admission.deny();
+                Admission admission = receivePackPolicy.evaluate(policyRequest);
+                if (admission == null
+                        || admission.decision() != SshReceivePackPolicyPort.Decision.ALLOW) {
+                    reject(commands);
+                    return;
+                }
+                promoteAcceptedObjects(quarantine, target, commands);
+                accepted.set(new PolicyContext(policyRequest, admission));
+            } catch (Exception policyOrPromotionFailure) {
+                reject(commands);
             }
-            if (admission == null
-                    || admission.decision() != SshReceivePackPolicyPort.Decision.ALLOW) {
-                commands.forEach(command -> command.setResult(
-                        ReceiveCommand.Result.REJECTED_OTHER_REASON,
-                        POLICY_REJECTION));
-                return;
-            }
-            accepted.set(new PolicyContext(policyRequest, admission));
         });
         receivePack.setPostReceiveHook((ignored, commands) -> {
             PolicyContext context = accepted.get();
@@ -105,11 +151,11 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
                 return;
             }
             List<CommandResult> results = commands.stream()
-                    .map(command -> verifiedResult(repository, command))
+                    .map(command -> verifiedResult(target, command))
                     .toList();
             Map<String, String> resultingRefs = new LinkedHashMap<>();
             for (CommandResult result : results) {
-                resultingRefs.put(result.refName(), currentObjectId(repository, result.refName()));
+                resultingRefs.put(result.refName(), currentObjectId(target, result.refName()));
             }
             receivePackPolicy.complete(new Completion(
                     context.admission().attemptId().orElseThrow(),
@@ -118,6 +164,57 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
                     resultingRefs));
         });
         receivePack.receive(request.input(), request.output(), request.error());
+    }
+
+    private static void promoteAcceptedObjects(
+            Repository quarantine,
+            Repository target,
+            Iterable<ReceiveCommand> commands) throws IOException {
+        try (ObjectWalk walk = new ObjectWalk(quarantine);
+                ObjectInserter inserter = target.newObjectInserter()) {
+            for (ReceiveCommand command : commands) {
+                if (!ObjectId.zeroId().equals(command.getNewId())) {
+                    walk.markStart(walk.parseAny(command.getNewId()));
+                }
+            }
+            RevObject object;
+            while ((object = walk.next()) != null) {
+                copyIfAbsent(quarantine, target, inserter, object);
+            }
+            while ((object = walk.nextObject()) != null) {
+                copyIfAbsent(quarantine, target, inserter, object);
+            }
+            inserter.flush();
+            for (ReceiveCommand command : commands) {
+                if (!ObjectId.zeroId().equals(command.getNewId())
+                        && !target.getObjectDatabase().has(command.getNewId())) {
+                    throw new IOException("Accepted receive-pack object promotion was incomplete");
+                }
+            }
+        }
+    }
+
+    private static void copyIfAbsent(
+            Repository source,
+            Repository target,
+            ObjectInserter inserter,
+            RevObject object) throws IOException {
+        if (target.getObjectDatabase().has(object)) {
+            return;
+        }
+        ObjectLoader loader = source.open(object);
+        try (var input = loader.openStream()) {
+            ObjectId inserted = inserter.insert(loader.getType(), loader.getSize(), input);
+            if (!inserted.equals(object)) {
+                throw new IOException("Accepted receive-pack object identity changed during promotion");
+            }
+        }
+    }
+
+    private static void reject(Iterable<ReceiveCommand> commands) {
+        commands.forEach(command -> command.setResult(
+                ReceiveCommand.Result.REJECTED_OTHER_REASON,
+                POLICY_REJECTION));
     }
 
     private static CommandResult verifiedResult(
@@ -161,6 +258,66 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
             throw new IOException("Hosted Git repository is unavailable");
         }
         return repository;
+    }
+
+    private Path createQuarantine(Repository target) throws IOException {
+        Files.createDirectories(quarantinesRoot);
+        Path quarantineDirectory = null;
+        try {
+            quarantineDirectory = Files.createTempDirectory(
+                    quarantinesRoot, "receive-pack-");
+            try (Repository repository = FileRepositoryBuilder.create(
+                    quarantineDirectory.toFile())) {
+                repository.create(true);
+            }
+            Path targetObjects = target.getDirectory().toPath()
+                    .resolve("objects")
+                    .toRealPath();
+            String alternate = targetObjects.toString();
+            if (alternate.indexOf('\n') >= 0 || alternate.indexOf('\r') >= 0) {
+                throw new IOException("Target object storage cannot be represented as an alternate");
+            }
+            Path alternates = quarantineDirectory.resolve("objects/info/alternates");
+            Files.createDirectories(alternates.getParent());
+            Files.writeString(
+                    alternates,
+                    alternate + "\n",
+                    StandardCharsets.UTF_8,
+                    java.nio.file.StandardOpenOption.CREATE_NEW);
+            return quarantineDirectory;
+        } catch (IOException | RuntimeException failure) {
+            if (quarantineDirectory != null) {
+                try {
+                    deleteDirectory(quarantineDirectory);
+                } catch (IOException cleanupFailure) {
+                    failure.addSuppressed(cleanupFailure);
+                }
+            }
+            throw failure;
+        }
+    }
+
+    private static Repository openQuarantine(Path quarantineDirectory) throws IOException {
+        Repository quarantine = new FileRepositoryBuilder()
+                .setGitDir(quarantineDirectory.toFile())
+                .setBare()
+                .build();
+        if (!quarantine.isBare() || !quarantine.getObjectDatabase().exists()) {
+            quarantine.close();
+            throw new IOException("Receive-pack quarantine is unavailable");
+        }
+        return quarantine;
+    }
+
+    private static void deleteDirectory(Path directory) throws IOException {
+        if (!Files.exists(directory)) {
+            return;
+        }
+        try (var paths = Files.walk(directory)) {
+            for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) {
+                Files.delete(path);
+            }
+        }
     }
 
     private static String encoded(String repositoryId) {
