@@ -15,6 +15,7 @@ public final class AuthorizedFeaturePushSteps {
     public void prepareGovernedPushEnvironment() throws Exception {
         harness = new AuthorizedFeaturePushAcceptanceHarness();
         CanonicalRepositoryRouteSteps.install(harness::resolveCanonicalRoute);
+        CurrentRepositoryPushPermissionSteps.install(harness::grantCurrentRepositoryPermission);
     }
 
     @After("@REQ-PUSH-001")
@@ -24,14 +25,9 @@ public final class AuthorizedFeaturePushSteps {
                 harness.close();
             }
         } finally {
+            CurrentRepositoryPushPermissionSteps.clear();
             CanonicalRepositoryRouteSteps.clear();
         }
-    }
-
-    @Given("principal {string} currently has repository-scoped {string} for {string}")
-    public void principalHasRepositoryScopedPermission(
-            String principal, String permission, String repositoryLabel) {
-        harness.grantCurrentRepositoryPermission(principal, permission, repositoryLabel);
     }
 
     @Given("repository {string} is {string} and bound to one exact immutable {string} profile version and semantic hash")

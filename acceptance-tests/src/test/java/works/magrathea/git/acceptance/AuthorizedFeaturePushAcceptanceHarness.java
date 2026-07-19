@@ -43,6 +43,7 @@ import works.magrathea.git.governance.infrastructure.LocalBareHostedRawReceivePa
 import works.magrathea.git.governance.infrastructure.LocalBareHostedRepositoryBootstrapAdapter;
 import works.magrathea.git.governance.infrastructure.SqliteAcceptedReceivePackAuditStore;
 import works.magrathea.git.governance.infrastructure.SqliteBootstrapProvenanceStore;
+import works.magrathea.git.governance.infrastructure.SqliteRawReceivePackDenialAuditStore;
 import works.magrathea.git.governance.infrastructure.SqliteReceivePackPermissionDenialAuditStore;
 import works.magrathea.git.governance.infrastructure.StrictPolicyYamlValidator;
 import works.magrathea.git.governance.repository.application.AcceptedReceivePackAudit;
@@ -92,6 +93,7 @@ final class AuthorizedFeaturePushAcceptanceHarness implements AutoCloseable {
     private final SqliteBootstrapProvenanceStore bootstrapProvenance;
     private SqliteAcceptedReceivePackAuditStore acceptedAudits;
     private final SqliteReceivePackPermissionDenialAuditStore permissionDenials;
+    private final SqliteRawReceivePackDenialAuditStore policyDenials;
     private final LocalBareGovernanceGitStore governanceGit;
     private final LocalBareHostedRepositoryBootstrapAdapter hostedBootstrap;
     private final LocalBareHostedRawReceivePackMutationAdapter hostedMutation;
@@ -134,6 +136,8 @@ final class AuthorizedFeaturePushAcceptanceHarness implements AutoCloseable {
         acceptedAudits.initialize().block();
         permissionDenials = new SqliteReceivePackPermissionDenialAuditStore(jdbcUrl, 1, 32);
         permissionDenials.initialize().block();
+        policyDenials = new SqliteRawReceivePackDenialAuditStore(jdbcUrl, 1, 32);
+        policyDenials.initialize().block();
         governanceGit = new LocalBareGovernanceGitStore(scenarioRoot.resolve("governance.git"));
         hostedBootstrap = new LocalBareHostedRepositoryBootstrapAdapter(hostedRoot);
         hostedMutation = new LocalBareHostedRawReceivePackMutationAdapter(hostedRoot);
@@ -246,7 +250,8 @@ final class AuthorizedFeaturePushAcceptanceHarness implements AutoCloseable {
                 }),
                 new StrictPolicyYamlValidator(),
                 acceptedAudits,
-                permissionDenials);
+                permissionDenials,
+                policyDenials);
     }
 
     void requireExactProfileAllows(String branch) {
@@ -545,6 +550,7 @@ final class AuthorizedFeaturePushAcceptanceHarness implements AutoCloseable {
         try {
             if (acceptedAudits != null) acceptedAudits.close();
             permissionDenials.close();
+            policyDenials.close();
             hostedMutation.close();
             hostedBootstrap.close();
             governanceGit.close();

@@ -40,6 +40,7 @@ import works.magrathea.git.governance.application.ExecuteGovernedReceivePackUseC
 import works.magrathea.git.governance.infrastructure.LocalBareHostedRawReceivePackMutationAdapter;
 import works.magrathea.git.governance.infrastructure.LocalBareHostedRepositoryBootstrapAdapter;
 import works.magrathea.git.governance.infrastructure.SqliteAcceptedReceivePackAuditStore;
+import works.magrathea.git.governance.infrastructure.SqliteRawReceivePackDenialAuditStore;
 import works.magrathea.git.governance.infrastructure.SqliteReceivePackPermissionDenialAuditStore;
 import works.magrathea.git.governance.repository.application.AcceptedReceivePackAudit;
 import works.magrathea.git.governance.repository.application.CurrentPushRepositoryAuthority;
@@ -86,6 +87,7 @@ final class RevokedQuarantinedPushAcceptanceHarness implements AutoCloseable {
     private final NamespaceCatalogService namespaceCatalog;
     private SqliteAcceptedReceivePackAuditStore acceptedAudits;
     private SqliteReceivePackPermissionDenialAuditStore permissionDenials;
+    private final SqliteRawReceivePackDenialAuditStore policyDenials;
     private final LocalBareHostedRepositoryBootstrapAdapter hostedBootstrap;
     private final LocalBareHostedRawReceivePackMutationAdapter hostedMutation;
     private final ExecuteGovernedReceivePackUseCase governedPush;
@@ -124,6 +126,8 @@ final class RevokedQuarantinedPushAcceptanceHarness implements AutoCloseable {
         acceptedAudits.initialize().block();
         permissionDenials = new SqliteReceivePackPermissionDenialAuditStore(jdbcUrl, 1, 32);
         permissionDenials.initialize().block();
+        policyDenials = new SqliteRawReceivePackDenialAuditStore(jdbcUrl, 1, 32);
+        policyDenials.initialize().block();
         hostedBootstrap = new LocalBareHostedRepositoryBootstrapAdapter(hostedRoot);
         hostedMutation = new LocalBareHostedRawReceivePackMutationAdapter(hostedRoot);
         governedPush = new ExecuteGovernedReceivePackUseCase(
@@ -145,7 +149,8 @@ final class RevokedQuarantinedPushAcceptanceHarness implements AutoCloseable {
                 ignored -> Mono.error(new AssertionError(
                         "permission denial must precede profile validation")),
                 acceptedAudits,
-                permissionDenials);
+                permissionDenials,
+                policyDenials);
         receivePackProtocol = new LocalBareSshGitProtocolAdapter(
                 hostedRoot, quarantineRoot, receivePackPolicy(), protocolScheduler);
     }
@@ -500,6 +505,7 @@ final class RevokedQuarantinedPushAcceptanceHarness implements AutoCloseable {
         try {
             acceptedAudits.close();
             permissionDenials.close();
+            policyDenials.close();
             hostedMutation.close();
             hostedBootstrap.close();
             catalogSqlite.close();

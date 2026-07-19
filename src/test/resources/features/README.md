@@ -13,8 +13,8 @@ As derived from the current feature tags:
 - **71 functional-tagged requirements / 71 non-functional-tagged requirements** (classifications overlap)
 - **158 concrete cases** after expanding Scenario Outlines
 - **48 `@implemented-and-validated`**: `REQ-AUTH-001`, `REQ-AUTH-002`, `REQ-AUTH-003`, `REQ-AUTH-004`, `REQ-AUTH-005`, `REQ-CQRS-001`, `REQ-CQRS-002`, `REQ-CQRS-003`, `REQ-GOV-001`, `REQ-GOV-002`, `REQ-GOV-003`, `REQ-GOV-004`, `REQ-GOV-005`, `REQ-GOV-006`, `REQ-GOV-007`, `REQ-GOV-008`, `REQ-GOV-009`, `REQ-GOV-010`, `REQ-GOV-011`, `REQ-GOV-012`, `REQ-GOV-013`, `REQ-GOV-014`, `REQ-GOV-015`, `REQ-GOV-016`, `REQ-GOV-017`, `REQ-GOV-018`, `REQ-GOV-025`, `REQ-GOV-026`, `REQ-GOV-027`, `REQ-GOV-028`, `REQ-GOV-029`, `REQ-NS-001`, `REQ-NS-002`, `REQ-NS-003`, `REQ-REPO-001`, `REQ-REPO-002`, `REQ-REPO-003`, `REQ-SQLITE-001`, `REQ-SQLITE-002`, `REQ-SQLITE-003`, `REQ-SSH-ID-001`, `REQ-SSH-ID-002`, `REQ-SSH-ID-003`, `REQ-SSH-ID-004`, `REQ-SSH-SVC-001`, `REQ-SSH-SVC-002`, `REQ-SSH-SVC-003`, `REQ-SSH-SVC-004`
-- **2 `@implemented-not-e2e-validated`**: `REQ-PUSH-001`, `REQ-PUSH-002`
-- **34 `@not-implemented`**: every other requirement listed below
+- **3 `@implemented-not-e2e-validated`**: `REQ-PUSH-001`, `REQ-PUSH-002`, `REQ-PUSH-003`
+- **33 `@not-implemented`**: every other requirement listed below
 - **0 requirements with a `needs-review` status**
 
 | Feature file | `@implemented-and-validated` IDs | `@implemented-not-e2e-validated` IDs | `@not-implemented` IDs |
@@ -27,7 +27,7 @@ As derived from the current feature tags:
 | `nested-groups-and-inherited-permissions.feature` | `REQ-NS-001`–`REQ-NS-003` | — | — |
 | `pragmatic-cqrs-metadata-behavior.feature` | `REQ-CQRS-001`–`REQ-CQRS-003` | — | — |
 | `pull-request-lifecycle-and-safe-merge.feature` | — | — | `REQ-PR-001`–`REQ-PR-006` |
-| `push-authorization-and-protected-default-branch.feature` | — | `REQ-PUSH-001`–`REQ-PUSH-002` | `REQ-PUSH-003`–`REQ-PUSH-005` |
+| `push-authorization-and-protected-default-branch.feature` | — | `REQ-PUSH-001`–`REQ-PUSH-003` | `REQ-PUSH-004`–`REQ-PUSH-005` |
 | `repository-creation-and-browsing.feature` | `REQ-REPO-001`–`REQ-REPO-003` | — | — |
 | `repository-governance-profile-lifecycle.feature` | `REQ-GOV-001`–`REQ-GOV-007` | — | — |
 | `repository-policy-bootstrap-and-protected-main.feature` | `REQ-GOV-008`–`REQ-GOV-013` | — | — |

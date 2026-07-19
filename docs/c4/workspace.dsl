@@ -120,12 +120,15 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         finishHotfixUseCase = component "Finish Hotfix Use Case" "Revalidates and journals selector-resolved hotfix integration, tagging, and source deletion." "Java 21; Reactor Mono"
         hotfixFinishStateJournalPorts = component "Hotfix Finish State and Journal Ports" "Provides hotfix identity, lifecycle, selector, authorization, replay, and journal boundaries." "Java interfaces; Reactor Mono"
         sqliteHotfixFinishStore = component "SQLite Hotfix Finish Store" "Stores hotfix lifecycle, selector, gates, permission, intent, completion, and evidence." "Xerial SQLite JDBC; bounded Reactor scheduler"
-        executeGovernedReceivePackUseCase = component "Execute Governed Receive-Pack Use Case" "Revalidates stable-ID push authority and exact profile; audits missing permission before denial or journals accepted intent before allowance." "Java 21; Reactor Mono"
+        executeRawReceivePackCommandSetUseCase = component "Execute Raw Receive-Pack Command Set Use Case" "Owns raw command-set policy evaluation and transactional command-level denial evidence." "Java 21; Reactor Mono"
+        executeGovernedReceivePackUseCase = component "Execute Governed Receive-Pack Use Case" "Revalidates stable-ID push authority and exact profile; durably audits denial before JGit or journals accepted intent before allowance." "Java 21; Reactor Mono"
         currentPushRepositoryAuthorityPort = component "Current Push Repository Authority Port" "Defines execution-time direct repository push permission and writable-state resolution by stable UUID." "Java interface; Reactor Mono"
         acceptedReceivePackAuditPort = component "Accepted Receive-Pack Audit Port" "Defines durable accepted receive-pack intent and typed completion records." "Java interface; Reactor Mono"
         sqliteAcceptedReceivePackAuditStore = component "SQLite Accepted Receive-Pack Audit Store" "Persists accepted receive-pack intent and verified completion in file-backed SQLite." "Xerial SQLite JDBC; bounded Reactor scheduler"
         receivePackPermissionDenialAuditPort = component "Receive-Pack Permission Denial Audit Port" "Defines transactional sanitized DENIED_PERMISSION evidence before receive-pack denial." "Java interface; Reactor Mono"
         sqliteReceivePackPermissionDenialAuditStore = component "SQLite Receive-Pack Permission Denial Audit Store" "Atomically persists and reloads stable-UUID denial headers with ordered ref commands." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        persistRawReceivePackDenialAuditPort = component "Persist Raw Receive-Pack Denial Audit Port" "Defines transactional command-level policy evidence before receive-pack denial." "Java interface; Reactor Mono"
+        sqliteRawReceivePackDenialAuditStore = component "SQLite Raw Receive-Pack Denial Audit Store" "Atomically persists and reloads exact raw receive-pack policy decisions and diagnostics." "Xerial SQLite JDBC; bounded Reactor scheduler"
         governedPushAttemptUseCase = component "Governed Push Attempt Use Case" "Coordinates universal fencing, recoverable promotion, reconciliation, and one server-atomic multi-command ref transaction." "Java 21; Reactor Mono" "Component,Planned"
         pushMutationJournalPorts = component "Push Mutation Journal and Fence Ports" "Defines denied audit, universal mutation-fence state, and reconciliation around accepted records." "Java interfaces; Reactor Mono" "Component,Planned"
         sqlitePushMutationJournal = component "SQLite Push Mutation Journal" "Persists denied audit plus fail-closed mutation-fence and reconciliation state." "Xerial SQLite JDBC; bounded Reactor scheduler" "Component,Planned"
@@ -398,6 +401,11 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.repositoryGovernance.finishHotfixUseCase -> magrathea.gitRepository.localBareHotfixFinishAdapter "Requests and verifies the validated four-ref hotfix transaction" "Reactive port; JGit on bounded scheduler"
     magrathea.gitRepository.localBareHotfixFinishAdapter -> magrathea.gitRepository.hotfixFinishGitPorts "Implements hotfix-Git inspection and validated compound execution"
     magrathea.gitRepository.localBareHotfixFinishAdapter -> magrathea.bareRepositoryStore "Creates hotfix merges and tag, then atomically updates four refs" "JGit/filesystem on bounded scheduler"
+    magrathea.repositoryGovernance.executeRawReceivePackCommandSetUseCase -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Resolves the current exact binding revision" "Reactor Mono"
+    magrathea.repositoryGovernance.executeRawReceivePackCommandSetUseCase -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Resolves the exact immutable compiled profile" "Reactor Mono"
+    magrathea.repositoryGovernance.executeRawReceivePackCommandSetUseCase -> magrathea.repositoryGovernance.policyCompilerEvaluator "Evaluates the raw command set before mutation" "In-process Java call"
+    magrathea.repositoryGovernance.executeRawReceivePackCommandSetUseCase -> magrathea.repositoryGovernance.persistRawReceivePackDenialAuditPort "Records exact command-level policy evidence before denial" "Reactor Mono"
+    magrathea.repositoryGovernance.executeRawReceivePackCommandSetUseCase -> magrathea.repositoryGovernance.sqliteRawReceivePackDenialAuditStore "Persists transactional raw policy-denial evidence" "Reactive port; JDBC on bounded scheduler"
     magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.currentPushRepositoryAuthorityPort "Re-reads direct permission and writable state by stable UUID" "Reactor Mono"
     magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter "Resolves current push authority on bounded SQLite capacity" "Reactive port; JDBC on bounded scheduler"
     magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Resolves the current exact binding revision" "Reactor Mono"
@@ -413,6 +421,10 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.sqliteReceivePackPermissionDenialAuditStore "Requests transactional stable-UUID permission-denial evidence" "Reactive port; JDBC on bounded scheduler"
     magrathea.repositoryGovernance.sqliteReceivePackPermissionDenialAuditStore -> magrathea.repositoryGovernance.receivePackPermissionDenialAuditPort "Implements transactional permission-denial audit and reload"
     magrathea.repositoryGovernance.sqliteReceivePackPermissionDenialAuditStore -> magrathea.metadataStore "Atomically stores denial headers and ordered exact commands" "SQLite/JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.persistRawReceivePackDenialAuditPort "Records exact command-level policy evidence before returning denial" "Reactor Mono"
+    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.sqliteRawReceivePackDenialAuditStore "Commits raw policy denial before control returns to JGit" "Reactive port; JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.sqliteRawReceivePackDenialAuditStore -> magrathea.repositoryGovernance.persistRawReceivePackDenialAuditPort "Implements transactional raw policy-denial persistence"
+    magrathea.repositoryGovernance.sqliteRawReceivePackDenialAuditStore -> magrathea.metadataStore "Atomically stores exact command policy decisions and diagnostics" "SQLite/JDBC on bounded scheduler"
     magrathea.repositoryGovernance.governedPushAttemptUseCase -> magrathea.namespaceCatalog.currentRepositoryPushAuthorityQueryPort "Resolves and revalidates current stable-ID push authority" "Reactor Mono" {
       tags "Planned"
     }
@@ -858,15 +870,18 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
 
     component magrathea.repositoryGovernance "GovernedReceivePackComponents" {
       title "C3 Repository Governance: Receive-Pack Admission and Audit"
-      description "Shows fresh stable-ID authority, exact profile validation, pre-denial audit, accepted intent before allowance, and verified post-JGit completion."
+      description "Shows fresh stable-ID authority, exact profile validation, raw policy and permission denial audit, accepted intent before allowance, and verified post-JGit completion."
       include magrathea.namespaceCatalog.currentRepositoryPushAuthorityQueryPort
       include magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter
+      include magrathea.repositoryGovernance.executeRawReceivePackCommandSetUseCase
       include magrathea.repositoryGovernance.executeGovernedReceivePackUseCase
       include magrathea.repositoryGovernance.currentPushRepositoryAuthorityPort
       include magrathea.repositoryGovernance.acceptedReceivePackAuditPort
       include magrathea.repositoryGovernance.sqliteAcceptedReceivePackAuditStore
       include magrathea.repositoryGovernance.receivePackPermissionDenialAuditPort
       include magrathea.repositoryGovernance.sqliteReceivePackPermissionDenialAuditStore
+      include magrathea.repositoryGovernance.persistRawReceivePackDenialAuditPort
+      include magrathea.repositoryGovernance.sqliteRawReceivePackDenialAuditStore
       include magrathea.repositoryGovernance.workflowProfileRepositoryPort
       include magrathea.repositoryGovernance.workflowBindingRepositoryPort
       include magrathea.repositoryGovernance.strictPolicyYamlValidator
@@ -1272,6 +1287,34 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       magrathea.sshTransport -> magrathea.bareRepositoryStore "Deny without promotion or target-ref mutation"
       magrathea.sshTransport -> magrathea.bareRepositoryStore "Delete quarantine; B stays absent, A stays visible, and refs stay unchanged"
       magrathea.repositoryGovernance -> magrathea.metadataStore "Reload the sanitized denial after the store reopens"
+      autoLayout lr
+    }
+
+    // REQ-GOV-012 remains the owner of the raw four-form policy matrix.
+    // This view captures only one in-process production-adapter main fast-forward.
+    // It does not claim force/delete, stale-race, multi-command, resource-limit,
+    // failure-alternative, fencing/reconciliation, packaged-listener, or network E2E behavior.
+    dynamic magrathea "ProtectedMainPolicyDenial" {
+      title "Runtime: Protected Main Fast-Forward Policy Denial"
+      description "One in-process production-adapter A-to-B fast-forward of exact refs/heads/main revalidates authority and profile, commits raw DENY before generic JGit rejection, and cleans quarantine without ref or ordinary-object changes; no network E2E."
+      magrathea.sshTransport -> magrathea.bareRepositoryStore "Create a fresh physical quarantine while exact refs/heads/main starts at A"
+      magrathea.sshTransport -> magrathea.bareRepositoryStore "Ingest descendant B only there; expose target A read-only through alternates"
+      magrathea.sshTransport -> magrathea.repositoryGovernance "Submit alice as actorId and principalId with one A-to-B refs/heads/main update"
+      magrathea.repositoryGovernance -> magrathea.namespaceCatalog "Re-read alice's current REPOSITORY_PUSH and GOVERNANCE_WRITABLE by stable UUID"
+      magrathea.namespaceCatalog -> magrathea.metadataStore "Load current positive push authority and writable state"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "Verify scenario-private revision 2: magrathea:protected-main-via-pr 1.1.0"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "Revalidate profile source, stored fields, compiled policy, and recomputed hash"
+      magrathea.repositoryGovernance -> magrathea.governanceGitStore "Match sha256:665e98a35646320aedeb2ad443804afd663d3ef55f8eade4157c2c24e1ad087d"
+      magrathea.sshTransport -> magrathea.repositoryGovernance "Evaluate exact refs/heads/main as Decision.DENY with GOV-POLICY-002"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "Persist exact actor, principal, binding, command, decision, and diagnostic"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "Commit the raw command-level denial transaction before returning to JGit"
+      magrathea.sshTransport -> magrathea.repositoryGovernance "Get denial after commit; emit only ng refs/heads/main ref update rejected"
+      magrathea.sshTransport -> magrathea.repositoryGovernance "Create no accepted intent and invoke no post-receive completion"
+      magrathea.sshTransport -> magrathea.repositoryGovernance "Leak no policy, profile, stable UUID, route, or filesystem details"
+      magrathea.sshTransport -> magrathea.bareRepositoryStore "Perform no object promotion or ref mutation; refs/heads/main remains at A"
+      magrathea.sshTransport -> magrathea.bareRepositoryStore "Delete the physical per-attempt quarantine"
+      magrathea.sshTransport -> magrathea.bareRepositoryStore "Confirm A stays ordinarily visible and B remains absent after cleanup"
+      magrathea.repositoryGovernance -> magrathea.metadataStore "Reload the exact denial audit after the SQLite store reopens"
       autoLayout lr
     }
 

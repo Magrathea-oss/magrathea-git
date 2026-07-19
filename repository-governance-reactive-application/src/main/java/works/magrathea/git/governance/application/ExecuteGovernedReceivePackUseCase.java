@@ -11,8 +11,10 @@ import works.magrathea.git.governance.repository.application.AcceptedReceivePack
 import works.magrathea.git.governance.repository.application.AcceptedReceivePackIntent.AuthorizedCommand;
 import works.magrathea.git.governance.repository.application.CurrentPushRepositoryAuthority;
 import works.magrathea.git.governance.repository.application.PersistAcceptedReceivePackAuditPort;
+import works.magrathea.git.governance.repository.application.PersistRawReceivePackDenialAuditPort;
 import works.magrathea.git.governance.repository.application.PersistReceivePackPermissionDenialAuditPort;
 import works.magrathea.git.governance.repository.application.PublishedProfileVersion;
+import works.magrathea.git.governance.repository.application.RawReceivePackDenialAudit;
 import works.magrathea.git.governance.repository.application.RawReceivePackInvocationKind;
 import works.magrathea.git.governance.repository.application.RawReceivePackRefCommand;
 import works.magrathea.git.governance.repository.application.ReceivePackDenialOutcome;
@@ -26,12 +28,13 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
 
 /**
- * REQ-PUSH-001 and REQ-PUSH-002 application lifecycle around the one JGit-owned receive-pack
+ * REQ-PUSH-001 through REQ-PUSH-003 application lifecycle around the one JGit-owned receive-pack
  * mutation.
  *
  * <p>{@link #begin(BeginGovernedReceivePackCommand)} re-reads current repository permission,
  * writability, exact binding, and immutable profile immediately before mutation. Missing current
- * permission is durably audited before denial; allowed execution persists an accepted intent.
+ * permission and exact-policy denials are durably audited before denial; allowed execution persists
+ * an accepted intent.
  * {@link #complete(AcceptedReceivePackCompletion)} persists acceptance only after typed JGit
  * {@code OK} results and exact post-state evidence are available.
  */
@@ -45,6 +48,7 @@ public final class ExecuteGovernedReceivePackUseCase {
     private final PolicyYamlValidator profileValidator;
     private final PersistAcceptedReceivePackAuditPort audits;
     private final PersistReceivePackPermissionDenialAuditPort permissionDenials;
+    private final PersistRawReceivePackDenialAuditPort policyDenials;
 
     public ExecuteGovernedReceivePackUseCase(
             ResolveCurrentPushRepositoryAuthorityPort authority,
@@ -52,13 +56,15 @@ public final class ExecuteGovernedReceivePackUseCase {
             ResolvePublishedProfileVersionPort profiles,
             PolicyYamlValidator profileValidator,
             PersistAcceptedReceivePackAuditPort audits,
-            PersistReceivePackPermissionDenialAuditPort permissionDenials) {
+            PersistReceivePackPermissionDenialAuditPort permissionDenials,
+            PersistRawReceivePackDenialAuditPort policyDenials) {
         this.authority = Objects.requireNonNull(authority, "authority");
         this.bindings = Objects.requireNonNull(bindings, "bindings");
         this.profiles = Objects.requireNonNull(profiles, "profiles");
         this.profileValidator = Objects.requireNonNull(profileValidator, "profileValidator");
         this.audits = Objects.requireNonNull(audits, "audits");
         this.permissionDenials = Objects.requireNonNull(permissionDenials, "permissionDenials");
+        this.policyDenials = Objects.requireNonNull(policyDenials, "policyDenials");
     }
 
     /** Revalidates every current authority and journals intent before returning ALLOW to JGit. */
@@ -118,8 +124,12 @@ public final class ExecuteGovernedReceivePackUseCase {
                 .map(refCommand -> evaluate(context.policy(), refCommand))
                 .toList();
         if (evaluations.stream().anyMatch(value -> value.decision() != Decision.ALLOW)) {
-            return Mono.error(new SecurityException(
-                    "The exact current profile does not allow the complete receive-pack command set"));
+            List<RawReceivePackDenialAudit> denials = evaluations.stream()
+                    .map(value -> policyDenialAudit(command, context.binding(), value))
+                    .toList();
+            return policyDenials.recordDeniedCommandSet(denials)
+                    .then(Mono.error(new SecurityException(
+                            "The exact current profile does not allow the complete receive-pack command set")));
         }
         List<AuthorizedCommand> authorizations = evaluations.stream()
                 .map(value -> new AuthorizedCommand(
@@ -205,6 +215,27 @@ public final class ExecuteGovernedReceivePackUseCase {
                 yield Mono.just(new Context(binding, policy));
             }
         });
+    }
+
+    private static RawReceivePackDenialAudit policyDenialAudit(
+            BeginGovernedReceivePackCommand command,
+            RepositoryProfileBinding binding,
+            PolicyEvaluation evaluation) {
+        return new RawReceivePackDenialAudit(
+                command.repositoryId(),
+                command.actorId(),
+                command.principalId(),
+                command.invocationKind(),
+                binding.family(),
+                binding.version(),
+                binding.semanticHash(),
+                binding.revision(),
+                evaluation.command().refName(),
+                evaluation.command().oldObjectId(),
+                evaluation.command().newObjectId(),
+                evaluation.decision(),
+                evaluation.diagnosticCode(),
+                evaluation.diagnosticMessage());
     }
 
     private static PolicyEvaluation evaluate(
