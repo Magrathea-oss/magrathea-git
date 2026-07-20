@@ -18,6 +18,7 @@ import works.magrathea.git.governance.repository.application.RawReceivePackDenia
 import works.magrathea.git.governance.repository.application.RawReceivePackInvocationKind;
 import works.magrathea.git.governance.repository.application.RawReceivePackRefCommand;
 import works.magrathea.git.governance.repository.application.ReceivePackDenialOutcome;
+import works.magrathea.git.governance.repository.application.RejectedStaleExpectedOld;
 import works.magrathea.git.governance.repository.application.ReceivePackPermissionDenialAudit;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
 import works.magrathea.git.governance.repository.application.ResolveCurrentPushRepositoryAuthorityPort;
@@ -36,7 +37,8 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFact
  * permission and exact-policy denials are durably audited before denial; allowed execution persists
  * an accepted intent.
  * {@link #complete(AcceptedReceivePackCompletion)} persists acceptance only after typed JGit
- * {@code OK} results and exact post-state evidence are available.
+ * {@code OK} results and exact post-state evidence are available. A mechanical expected-old race
+ * terminates separately through {@link #rejectStaleExpectedOld(RejectedStaleExpectedOld)}.
  */
 public final class ExecuteGovernedReceivePackUseCase {
 
@@ -115,6 +117,12 @@ public final class ExecuteGovernedReceivePackUseCase {
             }
         }
         return audits.recordAcceptedCompletion(completion);
+    }
+
+    /** Persists typed terminal stale evidence after JGit has recorded its lock failure. */
+    public Mono<Void> rejectStaleExpectedOld(RejectedStaleExpectedOld rejection) {
+        Objects.requireNonNull(rejection, "rejection");
+        return audits.recordRejectedStaleExpectedOld(rejection);
     }
 
     private Mono<GovernedReceivePackAdmission> persistAcceptedIntent(

@@ -29,7 +29,9 @@ import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.Ad
 import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.CommandResult;
 import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.CommandStatus;
 import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.Completion;
+import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.MechanicalResult;
 import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.ProposedRefUpdate;
+import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.StaleExpectedOldRejection;
 
 /**
  * JGit SSH protocol adapter for existing local bare hosted repositories.
@@ -145,14 +147,37 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
                 reject(commands);
             }
         });
-        receivePack.setPostReceiveHook((ignored, commands) -> {
+        receivePack.setPostReceiveHook((ignored, successfulCommands) -> {
             PolicyContext context = accepted.get();
             if (context == null) {
                 return;
             }
-            List<CommandResult> results = commands.stream()
+            List<ReceiveCommand> allCommands = List.copyOf(receivePack.getAllCommands());
+            if (successfulCommands.isEmpty()
+                    && allCommands.size() == 1
+                    && allCommands.getFirst().getResult() == ReceiveCommand.Result.LOCK_FAILURE) {
+                ReceiveCommand stale = allCommands.getFirst();
+                receivePackPolicy.rejectStaleExpectedOld(new StaleExpectedOldRejection(
+                        context.admission().attemptId().orElseThrow(),
+                        stale.getRefName(),
+                        stale.getOldId().name(),
+                        stale.getNewId().name(),
+                        currentObjectId(target, stale.getRefName()),
+                        MechanicalResult.LOCK_FAILURE));
+                return;
+            }
+            if (allCommands.isEmpty()
+                    || successfulCommands.size() != allCommands.size()
+                    || allCommands.stream().anyMatch(
+                            command -> command.getResult() != ReceiveCommand.Result.OK)) {
+                return;
+            }
+            List<CommandResult> results = allCommands.stream()
                     .map(command -> verifiedResult(target, command))
                     .toList();
+            if (results.stream().anyMatch(result -> result.status() != CommandStatus.OK)) {
+                return;
+            }
             Map<String, String> resultingRefs = new LinkedHashMap<>();
             for (CommandResult result : results) {
                 resultingRefs.put(result.refName(), currentObjectId(target, result.refName()));

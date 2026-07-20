@@ -38,8 +38,13 @@ public final class ProtectedMainQuarantinedPushSteps {
             String family,
             String version,
             String semanticHash) {
-        harness.createWritableExactlyBoundRepository(
-                repositoryLabel, writeState, revision, family, version, semanticHash);
+        if (harness != null) {
+            harness.createWritableExactlyBoundRepository(
+                    repositoryLabel, writeState, revision, family, version, semanticHash);
+        } else {
+            StaleExpectedOldPushSteps.currentHarness().createWritableExactlyBoundRepository(
+                    repositoryLabel, writeState, revision, family, version, semanticHash);
+        }
     }
 
     @Given("symbolic {string} targets {string} only as default-branch fixture context")
@@ -50,7 +55,11 @@ public final class ProtectedMainQuarantinedPushSteps {
 
     @Given("exact ref {string} points to real commit {string}")
     public void exactRefPointsToRealCommit(String refName, String commitLabel) {
-        harness.assertExactInitialRef(refName, commitLabel);
+        if (harness != null) {
+            harness.assertExactInitialRef(refName, commitLabel);
+        } else {
+            StaleExpectedOldPushSteps.currentHarness().assertExactInitialRef(refName, commitLabel);
+        }
     }
 
     @Given("real commit {string} is a descendant of commit {string} and is absent from ordinary target object storage")
@@ -224,7 +233,12 @@ public final class ProtectedMainQuarantinedPushSteps {
 
     @Then("the fresh physical per-attempt quarantine is removed")
     public void freshPhysicalPerAttemptQuarantineIsRemoved() {
-        harness.assertQuarantineRemoved();
+        if (harness != null) {
+            harness.assertQuarantineRemoved();
+        } else {
+            StaleExpectedOldPushSteps.currentHarness()
+                    .assertQuarantineRemovedAndPromotedCommitRetained("B");
+        }
     }
 
     @Then("after the audit store is reopened, that exact {string} remains available")

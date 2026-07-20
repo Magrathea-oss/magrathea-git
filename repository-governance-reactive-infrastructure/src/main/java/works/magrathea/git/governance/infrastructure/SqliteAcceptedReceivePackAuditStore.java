@@ -25,6 +25,8 @@ import works.magrathea.git.governance.repository.application.CurrentPushReposito
 import works.magrathea.git.governance.repository.application.PersistAcceptedReceivePackAuditPort;
 import works.magrathea.git.governance.repository.application.RawReceivePackInvocationKind;
 import works.magrathea.git.governance.repository.application.RawReceivePackRefCommand;
+import works.magrathea.git.governance.repository.application.RejectedStaleExpectedOld;
+import works.magrathea.git.governance.repository.application.RejectedStaleExpectedOld.JGitResult;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
 
 /** File-backed SQLite accepted-intent/completion journal on a dedicated bounded scheduler. */
@@ -69,6 +71,19 @@ public final class SqliteAcceptedReceivePackAuditStore
                         CREATE INDEX IF NOT EXISTS accepted_receive_pack_repository_lookup
                         ON accepted_receive_pack_attempt(repository_id, status, attempt_id)
                         """);
+                statement.executeUpdate("""
+                        CREATE TABLE IF NOT EXISTS accepted_receive_pack_stale_terminal (
+                            attempt_id TEXT PRIMARY KEY
+                                REFERENCES accepted_receive_pack_attempt(attempt_id),
+                            outcome TEXT NOT NULL
+                                CHECK (outcome = 'REJECTED_STALE_EXPECTED_OLD'),
+                            ref_name TEXT NOT NULL,
+                            expected_old_object_id TEXT NOT NULL,
+                            proposed_new_object_id TEXT NOT NULL,
+                            observed_object_id TEXT NOT NULL,
+                            jgit_result TEXT NOT NULL CHECK (jgit_result = 'LOCK_FAILURE')
+                        )
+                        """);
             }
             return null;
         }).then();
@@ -111,12 +126,58 @@ public final class SqliteAcceptedReceivePackAuditStore
                             UPDATE accepted_receive_pack_attempt
                             SET status = 'ACCEPTED', command_results = ?, resulting_refs = ?
                             WHERE attempt_id = ? AND status = 'PENDING'
+                              AND NOT EXISTS (
+                                SELECT 1 FROM accepted_receive_pack_stale_terminal terminal
+                                WHERE terminal.attempt_id = accepted_receive_pack_attempt.attempt_id)
                             """)) {
                         statement.setString(1, encodeResults(completion.commandResults()));
                         statement.setString(2, encodeRefs(completion.resultingRefs()));
                         statement.setString(3, completion.attemptId());
                         if (statement.executeUpdate() != 1) {
                             throw new SQLException("Accepted receive-pack intent is unavailable for completion");
+                        }
+                    }
+                    connection.commit();
+                } catch (SQLException | RuntimeException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
+                }
+            }
+            return null;
+        }).then();
+    }
+
+    @Override
+    public Mono<Void> recordRejectedStaleExpectedOld(RejectedStaleExpectedOld rejection) {
+        return blocking(() -> {
+            try (Connection connection = open()) {
+                connection.setAutoCommit(false);
+                try {
+                    AcceptedReceivePackIntent intent = findPendingBaseIntent(
+                            connection, rejection.attemptId());
+                    requireExactStaleRejection(intent, rejection);
+                    try (PreparedStatement statement = connection.prepareStatement("""
+                            INSERT INTO accepted_receive_pack_stale_terminal(
+                                attempt_id, outcome, ref_name, expected_old_object_id,
+                                proposed_new_object_id, observed_object_id, jgit_result)
+                            SELECT ?, ?, ?, ?, ?, ?, ?
+                            FROM accepted_receive_pack_attempt attempt
+                            WHERE attempt.attempt_id = ? AND attempt.status = 'PENDING'
+                              AND NOT EXISTS (
+                                SELECT 1 FROM accepted_receive_pack_stale_terminal terminal
+                                WHERE terminal.attempt_id = attempt.attempt_id)
+                            """)) {
+                        statement.setString(1, rejection.attemptId());
+                        statement.setString(2, rejection.outcome().name());
+                        statement.setString(3, rejection.refName());
+                        statement.setString(4, rejection.expectedOldObjectId());
+                        statement.setString(5, rejection.proposedNewObjectId());
+                        statement.setString(6, rejection.observedObjectId());
+                        statement.setString(7, rejection.jgitResult().name());
+                        statement.setString(8, rejection.attemptId());
+                        if (statement.executeUpdate() != 1) {
+                            throw new SQLException(
+                                    "Accepted receive-pack intent is unavailable for stale termination");
                         }
                     }
                     connection.commit();
@@ -154,6 +215,59 @@ public final class SqliteAcceptedReceivePackAuditStore
         });
     }
 
+    /** Returns one durable stale terminal outcome, including its exact mechanical evidence. */
+    public Mono<RejectedStaleExpectedOld> findRejectedStaleByAttempt(String attemptId) {
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    SELECT * FROM accepted_receive_pack_stale_terminal
+                    WHERE attempt_id = ?
+                    """)) {
+                statement.setString(1, attemptId);
+                try (ResultSet result = statement.executeQuery()) {
+                    return result.next() ? decodeStaleRejection(result) : null;
+                }
+            }
+        });
+    }
+
+    /** Returns the retained base accepted intent regardless of a terminal overlay. */
+    public Mono<AcceptedReceivePackIntent> findIntentByAttempt(String attemptId) {
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    SELECT * FROM accepted_receive_pack_attempt WHERE attempt_id = ?
+                    """)) {
+                statement.setString(1, attemptId);
+                try (ResultSet result = statement.executeQuery()) {
+                    return result.next() ? decodeIntent(result) : null;
+                }
+            }
+        });
+    }
+
+    /** Returns only crash-ambiguous pending intents, excluding every known terminal overlay. */
+    public Mono<List<AcceptedReceivePackIntent>> findUnresolvedPendingByRepository(
+            String repositoryId) {
+        return blocking(() -> {
+            List<AcceptedReceivePackIntent> intents = new ArrayList<>();
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    SELECT attempt.* FROM accepted_receive_pack_attempt attempt
+                    WHERE attempt.repository_id = ? AND attempt.status = 'PENDING'
+                      AND NOT EXISTS (
+                        SELECT 1 FROM accepted_receive_pack_stale_terminal terminal
+                        WHERE terminal.attempt_id = attempt.attempt_id)
+                    ORDER BY attempt.attempt_id
+                    """)) {
+                statement.setString(1, repositoryId);
+                try (ResultSet result = statement.executeQuery()) {
+                    while (result.next()) {
+                        intents.add(decodeIntent(result));
+                    }
+                }
+            }
+            return List.copyOf(intents);
+        });
+    }
+
     private static void bindIntent(
             PreparedStatement statement,
             AcceptedReceivePackIntent intent) throws SQLException {
@@ -172,6 +286,26 @@ public final class SqliteAcceptedReceivePackAuditStore
     }
 
     private static AcceptedReceivePackIntent findPendingIntent(
+            Connection connection,
+            String attemptId) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                SELECT * FROM accepted_receive_pack_attempt attempt
+                WHERE attempt.attempt_id = ? AND attempt.status = 'PENDING'
+                  AND NOT EXISTS (
+                    SELECT 1 FROM accepted_receive_pack_stale_terminal terminal
+                    WHERE terminal.attempt_id = attempt.attempt_id)
+                """)) {
+            statement.setString(1, attemptId);
+            try (ResultSet result = statement.executeQuery()) {
+                if (!result.next()) {
+                    throw new SQLException("Accepted receive-pack intent is unavailable");
+                }
+                return decodeIntent(result);
+            }
+        }
+    }
+
+    private static AcceptedReceivePackIntent findPendingBaseIntent(
             Connection connection,
             String attemptId) throws SQLException {
         try (PreparedStatement statement = connection.prepareStatement("""
@@ -202,6 +336,32 @@ public final class SqliteAcceptedReceivePackAuditStore
                 result.getString("semantic_hash"),
                 RawReceivePackInvocationKind.valueOf(result.getString("invocation_kind")),
                 decodeCommands(result.getString("authorized_commands")));
+    }
+
+    private static RejectedStaleExpectedOld decodeStaleRejection(ResultSet result)
+            throws SQLException {
+        return new RejectedStaleExpectedOld(
+                result.getString("attempt_id"),
+                result.getString("ref_name"),
+                result.getString("expected_old_object_id"),
+                result.getString("proposed_new_object_id"),
+                result.getString("observed_object_id"),
+                JGitResult.valueOf(result.getString("jgit_result")));
+    }
+
+    private static void requireExactStaleRejection(
+            AcceptedReceivePackIntent intent,
+            RejectedStaleExpectedOld rejection) throws SQLException {
+        if (intent.commands().size() != 1) {
+            throw new SQLException("Stale expected-old terminal requires one accepted command");
+        }
+        RawReceivePackRefCommand expected = intent.commands().getFirst().command();
+        if (!expected.refName().equals(rejection.refName())
+                || !expected.oldObjectId().equals(rejection.expectedOldObjectId())
+                || !expected.newObjectId().equals(rejection.proposedNewObjectId())) {
+            throw new SQLException(
+                    "Stale expected-old terminal does not match the accepted intent");
+        }
     }
 
     private static void requireExactCompletion(

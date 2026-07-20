@@ -38,7 +38,11 @@ public final class AuthorizedFeaturePushSteps {
 
     @Given("that exact profile version and semantic hash explicitly allow branch {string}")
     public void exactProfileExplicitlyAllowsBranch(String branch) {
-        harness.requireExactProfileAllows(branch);
+        if (harness != null) {
+            harness.requireExactProfileAllows(branch);
+        } else {
+            StaleExpectedOldPushSteps.currentHarness().requireExactProfileAllows(branch);
+        }
     }
 
     @Given("{string} points to real commit {string}")
