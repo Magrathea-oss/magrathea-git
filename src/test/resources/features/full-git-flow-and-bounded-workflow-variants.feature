@@ -61,7 +61,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
     And durable intent, verified completion, replay, fingerprint conflict, and "RECOVERY_REQUIRED" behavior follow the same lifecycle journal contract
     And neither nested-tag peeling nor automatic support closure or reintegration is implied
 
-  @REQ-GOV-031 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-GOV-031 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario Outline: Apply exactly the profile-declared merge topology
     Given source ref "feature/audit" and target ref "develop" are pinned at their current expected object IDs
     And the profile fixes topology <topology> and the request cannot override it

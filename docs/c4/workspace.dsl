@@ -91,6 +91,8 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         localBareQuarantinedPushAdapter = component "Local Bare Quarantined Push Adapter" "Coordinates recoverable promotion and one atomic multi-command ref transaction with durable fencing and reconciliation." "JGit; reftable; filesystem; bounded Reactor scheduler" "Component,Planned"
         crossRepositoryObjectTransfer = component "Hosted Cross-Repository Object Transfer Quarantine" "Transfers an authorized bounded object closure through target quarantine without copying refs." "Typed Git ports; bounded JGit scheduler" "Component,Planned"
         fencedMigrationGitPort = component "Fenced Migration Hosted Git Port" "Applies exact migration ref effects with a protected marker and safe recovery operations." "Java interface; Reactor Mono; bounded JGit scheduler" "Component,Planned"
+      localBarePullRequestMergeAdapter = component "Local Bare Pull Request Merge Adapter" "Executes existing two-parent MERGE_COMMIT merge commit and expected-ID target CAS." "JGit 7.3.0.202506031305-r; reftable; filesystem; bounded Reactor scheduler"
+      localBareFeatureFinishAdapter = component "Local Bare Feature Finish Adapter" "Executes existing MERGE_COMMIT merge for feature finish and expected-ID target CAS." "JGit 7.3.0.202506031305-r; reftable; filesystem; bounded Reactor scheduler"
       }
 
       repositoryGovernance = container "Repository Governance" "Owns policy profiles, bindings, compilation, evaluation, resource admission, integrity quarantine, and lifecycle orchestration." "Java 21; Reactor; SnakeYAML Engine 3.0.1; JGit 7.3.0.202506031305-r" "Bounded Context,Accepted Direction" {
@@ -176,6 +178,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         closePullRequestUseCase = component "Close Pull Request Use Case" "Closes an open PR without changing its target ref." "Java 21; Reactor Mono" "Component,Planned"
         addCommentUseCase = component "Add Comment Use Case" "Adds a PR comment with view/comment permission check." "Java 21; Reactor Mono" "Component,Planned"
         executePullRequestMergeUseCase = component "Execute Pull Request Merge Use Case" "Revalidates current source/target tips, authorization, and mergeability before executing merge commit and expected-ID target CAS." "Java 21; Reactor Mono"
+        finishFeatureUseCase = component "Finish Feature Use Case" "Revalidates authorization and executes merge for feature-finish workflows with configurable merge topology strategy." "Java 21; Reactor Mono" "Component,Planned"
         pullRequestRepositoryPort = component "Pull Request Repository Port" "Defines command/query operations for lifecycle, comments, approvals, checks, and merge state." "Java interface; Reactor Mono" "Component,Planned"
         pullRequestReadAuthorizationPort = component "Pull Request Read Authorization Port" "Defines principal-to-PR view/comment permission and close permission checks." "Java interface; Reactor Mono" "Component,Planned"
         sqlitePullRequestRepositoryAdapter = component "SQLite Pull Request Repository Adapter" "Persists/queries PRs, comments, approvals, checks, merge permissions, and merge audit." "Xerial SQLite JDBC; bounded Reactor scheduler" "Component,Planned"
@@ -488,6 +491,27 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       tags "Planned"
     }
     magrathea.codeReview.pullRequestReadAuthorizationPort -> magrathea.codeReview.sqlitePullRequestRepositoryAdapter "Delegates permission checks" "Reactive port" {
+      tags "Planned"
+    }
+    magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.repositoryGovernance.policyCompilerEvaluator "Requests mutation decision from current review, actor, binding, ref, and topology facts" "In-process application port"
+    magrathea.codeReview.finishFeatureUseCase -> magrathea.codeReview.pullRequestRepositoryPort "Reads PR and feature commit state" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.codeReview.finishFeatureUseCase -> magrathea.repositoryGovernance.policyCompilerEvaluator "Requests mutation decision with merge topology strategy" "In-process application port" {
+      tags "Planned"
+    }
+    magrathea.codeReview.finishFeatureUseCase -> magrathea.codeReview.pullRequestRepositoryPort "Records merged state and audit" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.codeReview.pullRequestRepositoryPort -> magrathea.metadataStore "Journals merge intent and completion" "SQLite/JDBC on bounded scheduler" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance -> magrathea.gitRepository.localBarePullRequestMergeAdapter "Reads source/target tips and executes merge commit" "Reactor Mono"
+    magrathea.repositoryGovernance -> magrathea.gitRepository.localBareFeatureFinishAdapter "Squashes feature commits or fast-forwards target ref" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.gitRepository.localBarePullRequestMergeAdapter -> magrathea.bareRepositoryStore "Updates target ref atomically" "JGit/filesystem on bounded scheduler"
+    magrathea.gitRepository.localBareFeatureFinishAdapter -> magrathea.bareRepositoryStore "Creates squash commit or fast-forwards target ref" "JGit/filesystem on bounded scheduler" {
       tags "Planned"
     }
     magrathea.repositoryGovernance.initialProfileCatalog -> magrathea.repositoryGovernance.bundledPolicyProfileLoader "Loads the immutable initially unselected catalog in its fixed descriptor order" "Reactor Flux/Mono"
@@ -1862,6 +1886,31 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       magrathea.identityAccess.listenerTransportValidator -> magrathea.webExperience.localBearerAdmissionBoundary "8. Confirms TLS transport"
       magrathea.identityAccess.oidcPreBindValidator -> magrathea.identityAccess.trustedOidcIssuerClient "9. Fetches and validates issuer metadata"
       magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.localRuntimeLifecycleGate "10. Reports validation result"
+      autoLayout lr
+    }
+
+    dynamic magrathea "MergeTopologyVariants" {
+      title "Runtime: Merge Topology Variants — MERGE_COMMIT, SQUASH, FAST_FORWARD_ONLY"
+      description "Three parallel merge topology lanes: existing two-parent MERGE_COMMIT merge commit via LocalBarePullRequestMergeAdapter (existing), planned SQUASH (single-parent squash) via LocalBareFeatureFinishAdapter (planned), and planned FAST_FORWARD_ONLY (reject divergence) via LocalBareFeatureFinishAdapter (planned)."
+      collaborator -> magrathea.webExperience "1. Request merge pull request" "HTTPS"
+      magrathea.webExperience -> magrathea.codeReview "2. Delegate merge request; read PR state, reauthorize, resolve identities" "In-process application port"
+      // ── MERGE_COMMIT lane (existing) ──
+      magrathea.codeReview -> magrathea.repositoryGovernance "3a. [MERGE_COMMIT] Request mutation decision with existing two-parent merge strategy" "In-process application port"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "4a. Read source/target tips and execute two-parent merge commit with expected-ID CAS" "Reactor Mono"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "5a. Update target ref only while expected IDs match" "JGit/filesystem on bounded scheduler"
+      magrathea.codeReview -> magrathea.metadataStore "6a. Record merged state, audit, and journal MERGE_COMMIT completion" "SQLite/JDBC on bounded scheduler"
+      // ── SQUASH lane (planned) ──
+      magrathea.webExperience -> magrathea.codeReview "3b. [SQUASH] Invoke Code Review with squash strategy; read PR, reauthorize (planned)" "In-process application port"
+      magrathea.codeReview -> magrathea.repositoryGovernance "4b. Request mutation decision with SQUASH strategy (planned)" "In-process application port"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "5b. Squash all feature commits into single parent and update target ref (planned)" "Reactor Mono"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "6b. Create squash commit and update target ref atomically (planned)" "JGit/filesystem on bounded scheduler"
+      magrathea.codeReview -> magrathea.metadataStore "7b. Record merged state, audit, and journal SQUASH completion (planned)" "SQLite/JDBC on bounded scheduler"
+      // ── FAST_FORWARD_ONLY lane (planned) ──
+      magrathea.webExperience -> magrathea.codeReview "3c. [FAST_FORWARD_ONLY] Invoke Code Review with fast-forward-only strategy; read PR, reauthorize (planned)" "In-process application port"
+      magrathea.codeReview -> magrathea.repositoryGovernance "4c. Request mutation decision with FAST_FORWARD_ONLY strategy (planned)" "In-process application port"
+      magrathea.repositoryGovernance -> magrathea.gitRepository "5c. Verify fast-forward, reject divergence, update target ref (planned)" "Reactor Mono"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "6c. Update ref only if fast-forward possible, reject otherwise (planned)" "JGit/filesystem on bounded scheduler"
+      magrathea.codeReview -> magrathea.metadataStore "7c. Record merged state, audit, and journal FAST_FORWARD_ONLY completion (planned)" "SQLite/JDBC on bounded scheduler"
       autoLayout lr
     }
 

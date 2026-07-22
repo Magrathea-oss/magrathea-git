@@ -16,6 +16,7 @@ import org.eclipse.jgit.lib.ObjectInserter;
 import org.eclipse.jgit.lib.PersonIdent;
 import org.eclipse.jgit.lib.RefUpdate;
 import org.eclipse.jgit.lib.Repository;
+import org.eclipse.jgit.merge.ResolveMerger;
 import org.eclipse.jgit.revwalk.RevCommit;
 import org.eclipse.jgit.revwalk.RevWalk;
 import org.eclipse.jgit.storage.file.FileRepositoryBuilder;
@@ -112,9 +113,6 @@ public final class LocalBareFeatureFinishAdapter
     }
 
     private Result executeSynchronously(Command command) throws Exception {
-        if (command.strategy() != MergeStrategy.MERGE_COMMIT) {
-            throw new IllegalArgumentException("Hosted lifecycle adapter supports only merge-commit effects");
-        }
         if (command.sourceDisposition() != SourceDisposition.KEEP) {
             throw new IllegalArgumentException("Hosted lifecycle adapter supports only KEEP source disposition");
         }
@@ -140,23 +138,82 @@ public final class LocalBareFeatureFinishAdapter
                         "Recorded feature origin is not an ancestor of current source and target tips");
             }
 
-            ObjectId resultId = inserter.insert(commitBuilder(
-                    source.getTree().getId(), List.of(target.getId(), source.getId()),
-                    command.principalId(), "Finish feature " + command.sourceRef()));
-            inserter.flush();
-            RevCommit result = walk.parseCommit(resultId);
-            List<String> parents = List.of(result.getParents()).stream()
-                    .map(parent -> parent.getId().name())
-                    .toList();
-            boolean sourceIsAncestorOfResult = walk.isMergedInto(source, result);
-            boolean targetIsAncestorOfResult = walk.isMergedInto(target, result);
-            if (!parents.equals(List.of(expectedTarget.name(), expectedSource.name()))
-                    || !sourceIsAncestorOfResult || !targetIsAncestorOfResult) {
-                throw new IllegalStateException(
-                        "Persisted lifecycle result does not have the validated merge topology");
+            // Strategy-specific execution
+            ObjectId resultId;
+            List<String> parents;
+            boolean sourceIsAncestorOfResult;
+            boolean targetIsAncestorOfResult;
+
+            switch (command.strategy()) {
+                case MERGE_COMMIT -> {
+                    // Standard two-parent merge commit with source tree
+                    resultId = inserter.insert(commitBuilder(
+                            source.getTree().getId(), List.of(target.getId(), source.getId()),
+                            command.principalId(), "Finish feature " + command.sourceRef()));
+                    inserter.flush();
+                    RevCommit result = walk.parseCommit(resultId);
+                    parents = List.of(result.getParents()).stream()
+                            .map(parent -> parent.getId().name())
+                            .toList();
+                    sourceIsAncestorOfResult = walk.isMergedInto(source, result);
+                    targetIsAncestorOfResult = walk.isMergedInto(target, result);
+                    if (!parents.equals(List.of(expectedTarget.name(), expectedSource.name()))
+                            || !sourceIsAncestorOfResult || !targetIsAncestorOfResult) {
+                        throw new IllegalStateException(
+                                "Persisted lifecycle result does not have the validated merge topology");
+                    }
+                }
+                case SQUASH -> {
+                    // Three-way merge source into target, single-parent commit with target parent
+                    ResolveMerger merger = (ResolveMerger) org.eclipse.jgit.merge.MergeStrategy.RESOLVE.newMerger(repository, true);
+                    merger.setCommitNames(new String[] { "target", "source" });
+                    boolean merged = merger.merge(target.getId(), source.getId());
+                    if (!merged) {
+                        throw new IllegalStateException(
+                                "Three-way merge for squash failed — conflict detected");
+                    }
+                    ObjectId mergedTree = merger.getResultTreeId();
+                    resultId = inserter.insert(commitBuilder(
+                            mergedTree, List.of(target.getId()),
+                            command.principalId(), "Squash feature " + command.sourceRef()));
+                    inserter.flush();
+                    RevCommit result = walk.parseCommit(resultId);
+                    parents = List.of(result.getParents()).stream()
+                            .map(parent -> parent.getId().name())
+                            .toList();
+                    sourceIsAncestorOfResult = walk.isMergedInto(source, result);
+                    targetIsAncestorOfResult = walk.isMergedInto(target, result);
+                    if (!parents.equals(List.of(expectedTarget.name()))
+                            || !targetIsAncestorOfResult) {
+                        throw new IllegalStateException(
+                                "Persisted lifecycle squash result does not have single-target-parent topology");
+                    }
+                }
+                case FAST_FORWARD_ONLY -> {
+                    // No new commit — CAS update target ref directly to source object ID
+                    boolean sourceIsDescendant = walk.isMergedInto(target, source);
+                    if (!sourceIsDescendant) {
+                        throw new IllegalStateException(
+                                "Current target tip is not an ancestor of source tip — fast-forward rejected");
+                    }
+                    resultId = currentSource; // target moves to source tip, no new object
+                    parents = List.of();
+                    sourceIsAncestorOfResult = true; // source is ancestor of itself
+                    targetIsAncestorOfResult = sourceIsDescendant; // target is ancestor of source
+                }
+                default -> throw new IllegalArgumentException(
+                        "Unsupported merge strategy: " + command.strategy());
             }
 
-            updateRef(repository, command.targetRef(), expectedTarget, resultId, "typed finish-feature CAS");
+            if (command.strategy() != MergeStrategy.FAST_FORWARD_ONLY) {
+                // For MERGE_COMMIT and SQUASH, CAS update the target ref to the new commit
+                updateRef(repository, command.targetRef(), expectedTarget, resultId,
+                        "typed finish-feature CAS");
+            } else {
+                // For FAST_FORWARD_ONLY, CAS update target ref directly to source tip
+                updateRef(repository, command.targetRef(), expectedTarget, resultId,
+                        "typed finish-feature fast-forward CAS");
+            }
             ObjectId resultingTarget = requiredRef(repository, command.targetRef());
             ObjectId retainedSource = requiredRef(repository, command.sourceRef());
             if (!resultingTarget.equals(resultId) || !retainedSource.equals(expectedSource)) {

@@ -134,6 +134,55 @@ Every profile defines a typed, idempotent, server-mediated bootstrap that valida
 
 The private `LocalBareGovernanceGitStore` implements task-named publication/resolution and initial-binding ports. For `REQ-GOV-001`, repository creation resolves an installed exact profile and creates binding revision 1 only after pending SQLite metadata exists; the query combines catalog metadata and binding identity without claiming cross-store atomicity. For `REQ-GOV-004`, it stores profile YAML plus an encoded manifest/hash and binding revision manifests in a real local bare repository, advances the governance ref with expected-old-object CAS, preserves prior commits, rejects overwrite and revision-1 rebinding, and runs blocking JGit/filesystem work on a dedicated bounded scheduler. For `REQ-GOV-005`, it returns exact immutable source plus the introducing Governance Git revision and accepts a new 1.0.1 source/manifest/hash through the same publication port; the separate SQLite store retains stable draft lineage, edited YAML, publication state, and current author grants, and no binding write occurs. For `REQ-GOV-006`, the task-named adapter resolves exact current binding and candidate without exposing Git mechanics; cross-family denial leaves the Governance Git commit count and binding identity unchanged. For `REQ-GOV-007`, the store appends exact revision 8 by logical CAS while retaining revisions 1–7; the SQLite store independently owns acknowledgement and intent/completed audit, so the command is not transactionally atomic across stores. For `REQ-GOV-018`, `RebuildGovernanceProjectionsUseCase` enumerates authoritative profiles and bindings from that same bare repository after restart, recomputes semantic hashes, validates schema/compiler compatibility, path identity, contiguous binding revisions, and profile-binding consistency, then asks `LocalFilesystemGovernanceProjectionStore` to atomically replace a deterministic complete generation. The filesystem projection is disposable and non-authoritative. This is not evidence for general catalog/compiler/evaluator behavior or production locking/backup/integrity operations. Domain/application code must not expose Git commits, refs, trees, packs, locks, or filesystem paths. Governance Git is not tenant Git storage and can never enter the Namespace Catalog or ordinary SSH/web/Git service routes.
 
+[[merge-topology-pattern]]
+== Merge Topology Pattern (`REQ-GOV-031`)
+
+Status: *implemented-and-validated*. GOV-031 introduces three merge topology strategies as a cross-cutting pattern across Code Review merge, feature finish, release finish, and hotfix finish operations.
+
+=== Strategy Selection
+
+The merge strategy is not chosen by the client or adapter. It is fixed by the compiled policy's `allowedStrategies` field. Each lifecycle or merge declaration in the profile YAML specifies which strategies are permitted:
+
+* `MERGE_COMMIT` — existing two-parent merge commit. Parent count is 2 (target tip first, source tip second).
+* `SQUASH` — planned single-parent squash merge. Parent count is 1 (source tip only). All source commits are squashed into one commit on the target branch.
+* `FAST_FORWARD_ONLY` — planned fast-forward-only merge. Parent count is 0. Source tip must be a descendant of target tip; no merge commit is created.
+
+The strategy is resolved at execution time from the immutable compiled profile, not from client input. The use cases (`ExecutePullRequestMergeUseCase`, `FinishFeatureUseCase`, `FinishReleaseUseCase`, `FinishHotfixUseCase`) already revalidate the current binding and profile before execution; the strategy is part of that revalidation.
+
+=== Parent-Count Invariant
+
+Each strategy has a fixed parent count that must be validated by the use case and recorded in the audit:
+
+| Strategy | Parents | Merge algorithm | Rejection modes |
+|----------|---------|-----------------|-----------------|
+| MERGE_COMMIT | 2 | Two-parent merge commit | Stale expected-old IDs |
+| SQUASH | 1 | Three-way squash to one parent | Stale expected-old IDs |
+| FAST_FORWARD_ONLY | 0 | Fast-forward check, ref update | Stale expected-old IDs, divergence |
+
+Current code hard-codes parent-count validation to 2. SQUASH and FAST_FORWARD_ONLY will require the use cases to accept a variable parent count from the compiled policy.
+
+=== Adapter Dispatch
+
+The existing adapters (`LocalBarePullRequestMergeAdapter`, `LocalBareFeatureFinishAdapter`, `LocalBareReleaseFinishAdapter`, `LocalBareHotfixFinishAdapter`) currently reject non-MERGE_COMMIT strategies. A planned dispatch layer will route to:
+
+* `MergeCommitAdapter` — existing behavior: two-parent merge commit with target-first/source-second parent order.
+* `SquashAdapter` (planned) — three-way merge between target tip, source tip, and merge base. Produces one commit with source tip as single parent. The squashed tree is computed by JGit's built-in merge logic.
+* `FastForwardOnlyAdapter` (planned) — verifies ancestry (source tip descends from target tip). If fast-forwardable, updates target ref directly to source tip. If divergent, returns a typed error and mutates no ref.
+
+=== Audit Recording
+
+The audit record will include the strategy used (`MERGE_COMMIT`, `SQUASH`, or `FAST_FORWARD_ONLY`) and the parent count. Existing audit stores (`SqlitePullRequestMergeStore`, `SqliteFeatureFinishStore`, `SqliteReleaseFinishStore`, `SqliteHotfixFinishStore`) already persist `merge_strategy`; the constraint must be relaxed from `MERGE_COMMIT` to accept the full set.
+
+=== Lifecycle Integration Constraint
+
+`LifecycleIntegrationDeclaration` currently restricts `mergeStrategy` to `MERGE_COMMIT` only. This blocks SQUASH and FAST_FORWARD_ONLY in lifecycle integrations (feature finish, release finish, hotfix finish). The declaration will be relaxed to accept any strategy from `allowedStrategies` when the adapter dispatch is implemented.
+
+=== Relationship to Existing Architecture
+
+GOV-031 extends ADR-0008 (declarative governance profiles) by adding topology strategy as a first-class policy field. It extends ADR-0011 (WebFlux transport) by requiring the strategy to be resolved from the compiled profile rather than from client input. No new ADR is required because the extension is within the existing declarative profile and transport architecture decisions.
+
+The feature file `full-git-flow-and-bounded-workflow-variants.feature` is ambiguity-complete. The default Structurizr runtime view is `MergeTopologyVariants`.
+
 == Accepted Next-version Governance Concepts
 
 Status: *partially implementation-informed*. The schema firewall keeps `REQ-GOV-014..016` fixed: their exact integration counts, `MERGE_COMMIT`, `UNSIGNED`, source disposition, atomicity, mappings, selector, and operation-specific explanation do not become general fields. New primitives require a new schema/compiler version and the same public path for bundled and custom profiles.

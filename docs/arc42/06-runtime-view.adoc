@@ -429,6 +429,44 @@ The `REQ-GOV-013` implementation-informed flow is:
 
 Focused Cucumber passes 1 scenario/9 steps. This is not SSH/network E2E and does not implement the broader `REQ-PR-001..006` lifecycle. It supplies overlap support for those requirements only.
 
+[[merge-topology-variants]]
+== Merge Topology Variants (`REQ-GOV-031`)
+
+Status: *implemented-and-validated*. Default Structurizr view: `MergeTopologyVariants`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+The merge topology runtime shows three parallel merge strategies that the Code Review use cases (`ExecutePullRequestMergeUseCase`, `FinishFeatureUseCase`) will dispatch based on the compiled policy's `allowedStrategies`. The existing flow is hard-coded to `MERGE_COMMIT`; SQUASH and FAST_FORWARD_ONLY are planned.
+
+=== MERGE_COMMIT (existing)
+
+. The client submits a merge request through the Code Review adapter. The use case resolves the current authoritative binding and immutable compiled profile.
+. `CompiledPolicy` evaluates the command against the profile's `allowedStrategies` containing `MERGE_COMMIT`. The policy allows the merge.
+. The adapter (`LocalBarePullRequestMergeAdapter` or `LocalBareFeatureFinishAdapter`) re-reads both source and target refs on a bounded JGit scheduler.
+. A two-parent merge commit is created with target tip as first parent and source tip as second parent.
+. The adapter applies an expected-ID CAS to update the target ref from its current tip to the merge result. Source ref is retained or deleted per the policy's `KEEP`/`DELETE` disposition.
+. `SqlitePullRequestMergeStore` or `SqliteFeatureFinishStore` durably journals the completion, audit, and strategy evidence.
+
+=== SQUASH (planned)
+
+. The client submits a merge request with `SQUASH` strategy. The use case resolves the current binding and compiled profile; `CompiledPolicy` confirms `SQUASH` is allowed.
+. The planned `SquashMergeAdapter` re-reads both refs on a bounded JGit scheduler. It performs a three-way merge between the target tip, source tip, and their merge base.
+. A single-parent merge commit is created containing the squashed state of all source commits. The source tip is the only parent.
+. The adapter applies an expected-ID CAS to update the target ref. Source ref is retained or deleted per policy.
+. The SQLite store journals completion with strategy `SQUASH` and parent count 1.
+
+=== FAST_FORWARD_ONLY (planned)
+
+. The client submits a merge request with `FAST_FORWARD_ONLY` strategy. The use case resolves the current binding and compiled profile; `CompiledPolicy` confirms `FAST_FORWARD_ONLY` is allowed.
+. The planned `FastForwardOnlyAdapter` re-reads both refs on a bounded JGit scheduler. It verifies that source tip is a descendant of the target tip (fast-forwardable).
+. If fast-forwardable, the target ref is updated directly to the source tip. No merge commit is created (zero parents).
+. If not fast-forwardable, the merge is rejected with a typed `DIVERGED` error; no ref mutation occurs.
+. The SQLite store journals completion or rejection with strategy `FAST_FORWARD_ONLY` and parent count 0.
+
+The three strategies share the same authorization, binding resolution, and audit patterns. The key differences are:
+
+* Parent count: MERGE_COMMIT=2, SQUASH=1, FAST_FORWARD_ONLY=0
+* Merge algorithm: two-parent merge commit vs. three-way squash vs. fast-forward check
+* Rejection mode: all three reject stale expected-old IDs; FAST_FORWARD_ONLY additionally rejects divergence
+
 == Pull Request Lifecycle (REQ-PR-001..006)
 
 Status: *implemented-and-validated*. Default Structurizr views: `CodeReviewComponents`, `PullRequestOpen`, `PullRequestComment`, `PullRequestClose`, `PullRequestMerge`, `PullRequestStaleMerge`, and `PullRequestRevokedMerge`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].

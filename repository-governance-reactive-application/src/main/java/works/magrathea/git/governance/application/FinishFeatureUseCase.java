@@ -17,12 +17,14 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
 /**
  * REQ-GOV-014 typed application boundary for finishing one feature into the declared development ref.
  * Current authorization, binding, gates, tips, origin ancestry, strategy, domain authorization, CAS,
  * source disposition, and resulting profile identity are all checked at execution time.
+ * <p>REQ-GOV-031: strategy-aware parent-count validation for MERGE_COMMIT, SQUASH, and FAST_FORWARD_ONLY.</p>
  */
 public final class FinishFeatureUseCase {
 
@@ -125,17 +127,46 @@ public final class FinishFeatureUseCase {
             CurrentContext current,
             ExecuteValidatedFeatureFinishPort.Result result) {
         FeatureFinishState state = current.state();
+        // Common checks for all strategies
         if (!result.sourceRef().equals(state.sourceRef())
                 || !result.sourceObjectId().equals(state.sourceTip())
                 || !result.targetRef().equals(state.targetRef())
                 || !result.oldTargetObjectId().equals(state.targetTip())
-                || !result.parentObjectIds().equals(List.of(state.targetTip(), state.sourceTip()))
                 || !result.sourceRetained()
-                || !result.originIsAncestorOfSource()
-                || !result.sourceIsAncestorOfResult()
-                || !result.targetIsAncestorOfResult()) {
+                || !result.originIsAncestorOfSource()) {
             return Mono.error(new IllegalStateException(
                     "Hosted Git result does not conform to the validated lifecycle effect"));
+        }
+        // Strategy-specific parent-count and ancestry checks
+        MergeStrategy strategy = state.chosenStrategy();
+        switch (strategy) {
+            case MERGE_COMMIT:
+                if (!result.parentObjectIds().equals(List.of(state.targetTip(), state.sourceTip()))
+                        || !result.sourceIsAncestorOfResult()
+                        || !result.targetIsAncestorOfResult()) {
+                    return Mono.error(new IllegalStateException(
+                            "Merge-commit result must have target-first, source-second parent order"));
+                }
+                break;
+            case SQUASH:
+                if (!result.parentObjectIds().equals(List.of(state.targetTip()))
+                        || !result.targetIsAncestorOfResult()) {
+                    return Mono.error(new IllegalStateException(
+                            "Squash result must have exactly one target-only parent"));
+                }
+                break;
+            case FAST_FORWARD_ONLY:
+                if (!result.parentObjectIds().isEmpty()
+                        || !result.newTargetObjectId().equals(state.sourceTip())
+                        || !result.sourceIsAncestorOfResult()
+                        || !result.targetIsAncestorOfResult()) {
+                    return Mono.error(new IllegalStateException(
+                            "Fast-forward result must have no new commit and target must move to source tip"));
+                }
+                break;
+            default:
+                return Mono.error(new IllegalStateException(
+                        "Unsupported merge strategy: " + strategy));
         }
         return bindings.resolve(command.repositoryId())
                 .switchIfEmpty(Mono.error(new IllegalStateException(

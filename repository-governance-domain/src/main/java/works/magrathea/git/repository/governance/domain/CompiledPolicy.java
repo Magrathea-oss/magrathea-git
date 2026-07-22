@@ -1196,7 +1196,7 @@ public final class CompiledPolicy {
 
     public enum AtomicityRequirement { REQUIRED, NOT_REQUIRED }
 
-    public enum MergeStrategy { MERGE_COMMIT, SQUASH, REBASE }
+    public enum MergeStrategy { MERGE_COMMIT, SQUASH, REBASE, FAST_FORWARD_ONLY }
 
     public enum SourceDisposition { KEEP, DELETE }
 
@@ -1548,9 +1548,7 @@ public final class CompiledPolicy {
             Objects.requireNonNull(id, "id");
             requireExactRef(exactTargetRef, "exactTargetRef");
             Objects.requireNonNull(mergeStrategy, "mergeStrategy");
-            if (mergeStrategy != MergeStrategy.MERGE_COMMIT) {
-                throw new IllegalArgumentException("mergeStrategy must be MERGE_COMMIT");
-            }
+
         }
     }
 

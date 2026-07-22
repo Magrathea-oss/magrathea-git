@@ -170,6 +170,28 @@ This implemented core defines no inbound HTTP route/runtime assembly, frontend b
 
 For `REQ-GOV-013`, `ExecutePullRequestMergeUseCase` orchestrates task-named ports rather than embedding storage or Git mechanics. It resolves the current authoritative binding and immutable compiled profile, verifies the command's accepted revision/hash, reloads the open PR with current source `S1`, target `M1`, approvals, successful checks, and `MERGE_COMMIT` strategy, rechecks principal authorization, and delegates only an allowed generic `CompiledPolicy` effect. `LocalBarePullRequestMergeAdapter` runs blocking JGit work on `code-review-hosted-git`, re-reads both refs, creates and verifies a real merge commit with `M1` first and `S1` second, and compare-and-set updates `main` from `M1` to the result. `SqlitePullRequestMergeStore` runs JDBC on `code-review-sqlite`, transactionally marks the PR merged, and stores/reloads exact repository, PR, actor, profile/binding, source/target/result, checks, strategy, and parent evidence. This is a validated governance merge slice, not a complete Code Review C3 or `REQ-PR-001..006` lifecycle.
 
+[[merge-topology-variants]]
+== Merge Topology Variants (`REQ-GOV-031`)
+
+Status: *implemented-and-validated*. GOV-031 adds three merge topology strategies to Code Review and Repository Governance. The existing codebase uses `MergeStrategy.MERGE_COMMIT` everywhere. SQUASH (`MergeStrategy.SQUASH` exists in the enum but has no adapter) and FAST_FORWARD_ONLY (enum value missing — must be added to `MergeStrategy`) are planned.
+
+=== Planned Merge Strategy Components
+
+Default Structurizr view: `MergeTopologyVariants`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+Inside Code Review, the merge use cases (`ExecutePullRequestMergeUseCase`, `FinishFeatureUseCase`) will accept a configured `MergeStrategy` from the compiled policy rather than hard-coding `MERGE_COMMIT`. The planned components are:
+
+* `MergeStrategyDispatcher` — routes to the correct adapter based on the compiled policy's `allowedStrategies`. Accepts `MERGE_COMMIT`, `SQUASH`, or `FAST_FORWARD_ONLY`.
+* `SquashMergeAdapter` (planned) — performs a three-way merge that squashes all source commits into one new commit on the target branch. Creates exactly one parent. Validates that source has at least one commit.
+* `FastForwardOnlyAdapter` (planned) — verifies that the source tip is a descendant of the target tip. If fast-forwardable, updates the target ref directly without creating a merge commit. Creates zero parents. Rejects divergence with a typed error.
+
+Inside Repository Governance, `CompiledPolicy` will accept `allowedStrategies` containing `MERGE_COMMIT`, `SQUASH`, and/or `FAST_FORWARD_ONLY`. The existing `LifecycleIntegrationDeclaration` restricts to `MERGE_COMMIT` only; this constraint will be relaxed to admit the full configured strategy set.
+
+Key adapter constraints:
+* `LocalBarePullRequestMergeAdapter` currently rejects non-MERGE_COMMIT strategies (line 101). A planned `LocalBarePullRequestMergeRouter` will dispatch to `MERGE_COMMIT`, `SQUASH`, or `FAST_FORWARD_ONLY` adapters.
+* `LocalBareFeatureFinishAdapter` currently rejects non-MERGE_COMMIT strategies. A planned `LocalBareFeatureFinishRouter` will dispatch similarly.
+* `FinishFeatureUseCase` parent-count validation is hard-coded to 2. SQUASH requires 1 parent, FAST_FORWARD_ONLY requires 0 parents.
+
 == Level 3: Git Flow Feature Finish Components
 
 For `REQ-GOV-014`, `FinishFeatureUseCase` orchestrates current binding/profile resolution, current feature and gate facts, principal authorization, generic lifecycle domain authorization, hosted-Git execution, same-profile/result conformance, and durable completion through task-named ports. `LocalBareFeatureFinishAdapter` runs blocking JGit work on its bounded scheduler, proves that `feature/navigation` descends from its recorded `develop` origin, creates and verifies a target-first/source-second merge, expected-tip CAS-updates `develop`, and retains the feature ref as declared by `KEEP`. `SqliteFeatureFinishStore` reloads exact completion and audit facts after persistence. This bounded feature-finish component evidence does not itself implement `REQ-GOV-015`; the release-finish components below provide separate validated application/runtime evidence. `REQ-GOV-016` and the separate `REQ-GOV-017` completeness firewall have validated components below; broad pull-request lifecycle and SSH/network execution remain absent.
