@@ -57,6 +57,9 @@ public final class ProtectedMainQuarantinedPushSteps {
     public void exactRefPointsToRealCommit(String refName, String commitLabel) {
         if (harness != null) {
             harness.assertExactInitialRef(refName, commitLabel);
+        } else if (GovernanceAuthorityQuarantineSteps.hasCurrentHarness()) {
+            GovernanceAuthorityQuarantineSteps.currentHarness()
+                    .createInitialRef(refName, commitLabel);
         } else {
             StaleExpectedOldPushSteps.currentHarness().assertExactInitialRef(refName, commitLabel);
         }

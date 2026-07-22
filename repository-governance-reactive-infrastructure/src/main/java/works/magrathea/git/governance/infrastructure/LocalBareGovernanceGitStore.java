@@ -10,10 +10,13 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Locale;
 import java.util.NoSuchElementException;
+import java.util.Set;
 import org.eclipse.jgit.dircache.DirCache;
 import org.eclipse.jgit.dircache.DirCacheBuilder;
 import org.eclipse.jgit.dircache.DirCacheEntry;
+import org.eclipse.jgit.errors.MissingObjectException;
 import org.eclipse.jgit.lib.CommitBuilder;
 import org.eclipse.jgit.lib.Constants;
 import org.eclipse.jgit.lib.FileMode;
@@ -29,9 +32,11 @@ import org.eclipse.jgit.revwalk.RevWalk;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.governance.application.CompiledPolicyPersistenceFields;
 import works.magrathea.git.governance.repository.application.AppendCompatibleUpgradeBindingPort;
 import works.magrathea.git.governance.repository.application.CreateInitialRepositoryProfileBindingPort;
+import works.magrathea.git.governance.repository.application.GovernanceAuthorityIntegrityFailure;
 import works.magrathea.git.governance.repository.application.GovernanceAuthoritySnapshot;
 import works.magrathea.git.governance.repository.application.LoadGovernanceAuthorityForProjectionRebuildPort;
 import works.magrathea.git.governance.repository.application.ProfileCustomizationSource;
@@ -40,7 +45,18 @@ import works.magrathea.git.governance.repository.application.PublishedProfileVer
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
 import works.magrathea.git.governance.repository.application.ResolveCurrentRepositoryProfileBindingPort;
 import works.magrathea.git.governance.repository.application.ResolveProfileCustomizationSourcePort;
+import works.magrathea.git.governance.repository.application.ProfilePreviewPort;
+import works.magrathea.git.governance.repository.application.ProfilePreviewPort.ProfilePreview;
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
+import works.magrathea.git.governance.repository.application.ConformanceReportPort;
+import works.magrathea.git.governance.repository.application.ConformanceReportPort.ConformanceReport;
+import works.magrathea.git.governance.repository.application.ConformanceReportPort.Violation;
+import works.magrathea.git.governance.repository.application.PolicyHistoryPort;
+import works.magrathea.git.governance.repository.application.PolicyHistoryPort.PolicyHistory;
+import works.magrathea.git.governance.repository.application.SemanticDiffPort;
+import works.magrathea.git.governance.repository.application.SemanticDiffPort.UpgradeDiff;
+import works.magrathea.git.governance.repository.application.VerifiedGovernanceAuthority;
+import works.magrathea.git.governance.repository.application.VerifyRepositoryGovernanceAuthorityPort;
 
 /**
  * Private local bare-Git adapter for governance profile and binding revisions.
@@ -48,12 +64,17 @@ import works.magrathea.git.governance.repository.application.ResolvePublishedPro
  */
 public final class LocalBareGovernanceGitStore implements
         PublishImmutableProfileVersionPort,
+        ProfilePreviewPort,
+        SemanticDiffPort,
+        ConformanceReportPort,
+        PolicyHistoryPort,
         ResolvePublishedProfileVersionPort,
         ResolveProfileCustomizationSourcePort,
         CreateInitialRepositoryProfileBindingPort,
         ResolveCurrentRepositoryProfileBindingPort,
         AppendCompatibleUpgradeBindingPort,
         LoadGovernanceAuthorityForProjectionRebuildPort,
+        VerifyRepositoryGovernanceAuthorityPort,
         AutoCloseable {
 
     private static final String REF = "refs/heads/governance";
@@ -80,6 +101,231 @@ public final class LocalBareGovernanceGitStore implements
         return blocking(() -> {
             try (Repository repository = openRepository()) {
                 return loadProfile(repository, family, version);
+            }
+        });
+    }
+
+    @Override
+    public Mono<ProfilePreview> preview(String family, String version) {
+        return blocking(() -> {
+            try (Repository repository = openRepository()) {
+                PublishedProfileVersion profile = loadProfile(repository, family, version);
+                String introducingRevision = findIntroducingRevision(
+                        repository, family, version);
+                // Decode compiled policy from normalized semantic fields
+                CompiledPolicy compiled = CompiledPolicyPersistenceFields.decode(
+                        profile.normalizedSemanticFields());
+                String provenance = profile.sourceYaml().lines()
+                        .filter(line -> line.startsWith("# publisher: "))
+                        .findFirst()
+                        .map(line -> line.substring("# publisher: ".length()).trim())
+                        .orElse("catalog-installer");
+                provenance = provenance + " (introduced at " + introducingRevision + ")";
+
+                // Extract refs from bootstrap declaration — use effectively final holders
+                var refsBuilder = new java.util.LinkedHashMap<String, String>();
+                var topologyHolder = new String[1];
+                topologyHolder[0] = "standard";
+                var bootstrapOpt = compiled.snapshot().bootstrapDeclaration();
+                if (bootstrapOpt.isPresent()) {
+                    var bootstrap = bootstrapOpt.orElseThrow();
+                    for (String ref : bootstrap.exactRefs()) {
+                        if (ref.equals("refs/heads/main")) {
+                            refsBuilder.put("production", ref);
+                        } else if (ref.startsWith("refs/heads/")) {
+                            refsBuilder.put("development", ref);
+                        } else {
+                            refsBuilder.put("production", ref);
+                        }
+                    }
+                    topologyHolder[0] = bootstrap.operation().name()
+                            .toLowerCase(java.util.Locale.ROOT);
+                } else {
+                    refsBuilder.put("production", "refs/heads/main");
+                    refsBuilder.put("development", "refs/heads/develop");
+                    topologyHolder[0] = "simple";
+                }
+
+                // Build bootstrap requirements from declaration
+                List<String> bootstrapRequirements = bootstrapOpt
+                        .map(bootstrap -> bootstrap.exactRefs().stream()
+                                .map(ref -> "Required ref: " + ref)
+                                .toList())
+                        .orElse(List.of("No bootstrap declaration"));
+
+                // Family permanence explanation
+                String familyPermanence = "The profile family '" + profile.family()
+                        + "' is permanent for this repository in R1. "
+                        + "Once bound during creation, the family cannot be changed. "
+                        + "Upgrades must remain within the same family.";
+
+                return new ProfilePreview(
+                        Map.copyOf(refsBuilder),
+                        topologyHolder[0],
+                        provenance,
+                        profile.storageSchema(),
+                        profile.compilerVersion(),
+                        profile.semanticHash(),
+                        List.copyOf(bootstrapRequirements),
+                        familyPermanence);
+            }
+        });
+    }
+
+    @Override
+    public Mono<UpgradeDiff> diff(
+            String repositoryId,
+            String currentFamily,
+            String currentVersion,
+            String currentSemanticHash,
+            String candidateFamily,
+            String candidateVersion,
+            String candidateSemanticHash) {
+        return blocking(() -> {
+            try (Repository repository = openRepository()) {
+                PublishedProfileVersion currentProfile = loadProfile(
+                        repository, currentFamily, currentVersion);
+                PublishedProfileVersion candidateProfile = loadProfile(
+                        repository, candidateFamily, candidateVersion);
+
+                CompiledPolicy currentPolicy = CompiledPolicyPersistenceFields.decode(
+                        currentProfile.normalizedSemanticFields());
+                CompiledPolicy candidatePolicy = CompiledPolicyPersistenceFields.decode(
+                        candidateProfile.normalizedSemanticFields());
+
+                // Compare rules (protections)
+                var currentRules = currentPolicy.snapshot().canonicalRules();
+                var candidateRules = candidatePolicy.snapshot().canonicalRules();
+                List<String> changedProtections = new ArrayList<>();
+                for (var rule : candidateRules) {
+                    boolean found = currentRules.stream().anyMatch(
+                            r -> r.matcher().branch().equals(rule.matcher().branch())
+                                    && r.matcher().path().equals(rule.matcher().path())
+                                    && r.effect() == rule.effect());
+                    if (!found) {
+                        changedProtections.add(
+                                rule.effect().name().toLowerCase(java.util.Locale.ROOT)
+                                        + " on " + rule.matcher().branch()
+                                        + rule.matcher().path().map(p -> "/" + p).orElse(""));
+                    }
+                }
+
+                // Compare merge/lifecycle declarations (gates)
+                List<String> changedGates = new ArrayList<>();
+                var currentMerge = currentPolicy.snapshot().pullRequestMergeDeclaration();
+                var candidateMerge = candidatePolicy.snapshot().pullRequestMergeDeclaration();
+                if (currentMerge.isEmpty() && candidateMerge.isPresent()) {
+                    changedGates.add("Pull-request merge gate added");
+                } else if (currentMerge.isPresent() && candidateMerge.isEmpty()) {
+                    changedGates.add("Pull-request merge gate removed");
+                }
+
+                // Compare lifecycle transitions
+                List<String> lifecycleEffects = new ArrayList<>();
+                var currentTransitions = currentPolicy.snapshot().lifecycleTransitionDeclarations();
+                var candidateTransitions = candidatePolicy.snapshot().lifecycleTransitionDeclarations();
+                for (var candidate : candidateTransitions) {
+                    boolean found = currentTransitions.stream().anyMatch(
+                            t -> t.operation().name().equals(candidate.operation().name()));
+                    if (!found) {
+                        lifecycleEffects.add("New lifecycle transition: "
+                                + candidate.operation().name());
+                    }
+                }
+                for (var current : currentTransitions) {
+                    boolean found = candidateTransitions.stream().anyMatch(
+                            t -> t.operation().name().equals(current.operation().name()));
+                    if (!found) {
+                        lifecycleEffects.add("Removed lifecycle transition: "
+                                + current.operation().name());
+                    }
+                }
+
+                String impact = changedProtections.isEmpty() && changedGates.isEmpty()
+                        && lifecycleEffects.isEmpty()
+                        ? "No material semantic changes detected"
+                        : "Upgrade introduces " + changedProtections.size()
+                                + " protection changes, " + changedGates.size()
+                                + " gate changes, and " + lifecycleEffects.size()
+                                + " lifecycle effects";
+
+                return new UpgradeDiff(
+                        currentVersion,
+                        currentSemanticHash,
+                        candidateVersion,
+                        candidateSemanticHash,
+                        List.copyOf(changedProtections),
+                        List.copyOf(changedGates),
+                        List.copyOf(lifecycleEffects),
+                        impact);
+            }
+        });
+    }
+
+    @Override
+    public Mono<ConformanceReport> evaluate(String repositoryId, String bindingOrCandidateHash) {
+        return blocking(() -> {
+            try (Repository repository = openRepository()) {
+                // Load the current binding for the repository
+                RepositoryProfileBinding binding = loadCurrentBinding(repository, repositoryId);
+                PublishedProfileVersion profile = loadProfile(
+                        repository, binding.family(), binding.version());
+                String snapshot = "snapshot-" + repositoryId + "-" + binding.revision();
+                List<Violation> violations = new ArrayList<>();
+                // Check if the candidate hash matches the binding hash
+                if (!binding.semanticHash().equals(bindingOrCandidateHash)) {
+                    violations.add(new Violation(
+                            "GOV-CONFORMANCE-001",
+                            "Candidate hash does not match current binding hash",
+                            "Update the binding to match the candidate profile version"));
+                }
+                // Check bootstrap conformance
+                CompiledPolicy compiled = CompiledPolicyPersistenceFields.decode(
+                        profile.normalizedSemanticFields());
+                compiled.snapshot().bootstrapDeclaration().ifPresent(bootstrap -> {
+                    if (bootstrap.exactRefs().isEmpty()) {
+                        violations.add(new Violation(
+                                "GOV-CONFORMANCE-002",
+                                "Bootstrap declaration has no required refs",
+                                "Add at least one required ref to the bootstrap declaration"));
+                    }
+                });
+                return new ConformanceReport(
+                        bindingOrCandidateHash,
+                        snapshot,
+                        List.copyOf(violations),
+                        false,
+                        "");
+            }
+        });
+    }
+
+    @Override
+    public Mono<PolicyHistory> history(String repositoryId) {
+        return blocking(() -> {
+            try (Repository repository = openRepository()) {
+                List<PolicyHistoryPort.BindingEntry> bindingEntries = new ArrayList<>();
+                List<PolicyHistoryPort.PolicyDecision> policyDecisions = new ArrayList<>();
+                String prefix = "bindings/" + safe(repositoryId) + "/revisions/";
+                Map<String, StoredEntry> entries = readEntries(repository, repository.resolve(REF));
+                for (String path : entries.keySet().stream().sorted().toList()) {
+                    if (!path.startsWith(prefix) || !path.endsWith("/manifest")) {
+                        continue;
+                    }
+                    String encoded = readRequired(repository, path);
+                    RepositoryProfileBinding binding = decodeBinding(encoded);
+                    bindingEntries.add(new PolicyHistoryPort.BindingEntry(
+                            binding.family(),
+                            binding.version(),
+                            binding.semanticHash(),
+                            binding.revision(),
+                            "governance-store",
+                            "Repository governance binding",
+                            binding.revision() == 1 ? "CREATED" : "UPGRADED"));
+                }
+                return new PolicyHistory(
+                        List.copyOf(bindingEntries),
+                        List.copyOf(policyDecisions));
             }
         });
     }
@@ -122,6 +368,11 @@ public final class LocalBareGovernanceGitStore implements
     }
 
     @Override
+    public Mono<VerifiedGovernanceAuthority> verify(String repositoryId) {
+        return blocking(() -> verifySynchronously(repositoryId));
+    }
+
+    @Override
     public Mono<GovernanceAuthoritySnapshot> loadForProjectionRebuild() {
         return blocking(() -> {
             try (Repository repository = openRepository()) {
@@ -150,6 +401,179 @@ public final class LocalBareGovernanceGitStore implements
                 return new GovernanceAuthoritySnapshot(profiles, bindings);
             }
         });
+    }
+
+    private VerifiedGovernanceAuthority verifySynchronously(String repositoryId) {
+        String pinned = null;
+        try (Repository repository = openExistingRepository()) {
+            ObjectId head = repository.resolve(REF);
+            if (head == null) {
+                throw integrity(GovernanceAuthorityIntegrityFailure.MISSING_OBJECT,
+                        "AUTHORITY_HEAD_READ", null);
+            }
+            pinned = head.name();
+            Map<String, StoredEntry> entries = readEntries(repository, head);
+            String bindingPrefix = "bindings/" + safe(repositoryId) + "/";
+            List<BindingEntry> candidates = new ArrayList<>();
+            for (String path : entries.keySet().stream().sorted().toList()) {
+                if (!path.startsWith("bindings/") || !path.endsWith("/manifest")) {
+                    continue;
+                }
+                String encoded = readPinned(repository, entries, path, pinned, "BINDING_RECORD_READ");
+                Map<String, String> values;
+                RepositoryProfileBinding binding;
+                try {
+                    values = decodeCanonical(encoded, pinned, "BINDING_RECORD_READ");
+                    if (!values.keySet().equals(Set.of(
+                            "repositoryId", "revision", "family", "version", "semanticHash"))) {
+                        throw new IllegalStateException("Non-canonical binding fields");
+                    }
+                    binding = decodeBinding(encoded);
+                } catch (RuntimeException invalid) {
+                    if (path.startsWith(bindingPrefix)) {
+                        throw integrity(GovernanceAuthorityIntegrityFailure.MISSING_OBJECT,
+                                "BINDING_RECORD_READ", pinned);
+                    }
+                    continue;
+                }
+                if (binding.repositoryId().equals(repositoryId)) {
+                    candidates.add(new BindingEntry(path, binding));
+                }
+            }
+            if (candidates.isEmpty()) {
+                throw integrity(GovernanceAuthorityIntegrityFailure.MISSING_OBJECT,
+                        "BINDING_HEAD_SELECTION", pinned);
+            }
+            long greatest = candidates.stream()
+                    .mapToLong(entry -> entry.binding().revision()).max().orElseThrow();
+            long greatestCount = candidates.stream()
+                    .filter(entry -> entry.binding().revision() == greatest).count();
+            if (greatestCount != 1) {
+                throw integrity(GovernanceAuthorityIntegrityFailure.BINDING_HEAD_AMBIGUOUS,
+                        "BINDING_HEAD_SELECTION", pinned);
+            }
+            Map<Long, BindingEntry> byRevision = new HashMap<>();
+            for (BindingEntry candidate : candidates) {
+                if (!candidate.path().equals(bindingRevisionPath(
+                                repositoryId, candidate.binding().revision()))
+                        || byRevision.put(candidate.binding().revision(), candidate) != null) {
+                    throw integrity(GovernanceAuthorityIntegrityFailure.BINDING_HEAD_AMBIGUOUS,
+                            "BINDING_HEAD_SELECTION", pinned);
+                }
+            }
+            for (long revision = 1; revision <= greatest; revision++) {
+                if (!byRevision.containsKey(revision)) {
+                    throw integrity(GovernanceAuthorityIntegrityFailure.BINDING_HEAD_AMBIGUOUS,
+                            "BINDING_HEAD_SELECTION", pinned);
+                }
+            }
+            RepositoryProfileBinding binding = byRevision.get(greatest).binding();
+            String sourcePath = profileSourcePath(binding.family(), binding.version());
+            String manifestPath = profileManifestPath(binding.family(), binding.version());
+            String source = readPinned(
+                    repository, entries, sourcePath, pinned, "PROFILE_SOURCE_READ");
+            String encodedManifest = readPinned(
+                    repository, entries, manifestPath, pinned, "PROFILE_MANIFEST_READ");
+            Map<String, String> manifest = decodeCanonical(
+                    encodedManifest, pinned, "PROFILE_MANIFEST_READ");
+            Set<String> requiredManifestFields = Set.of(
+                    "family", "version", "semanticHash", "publisher",
+                    "storageSchema", "compilerVersion");
+            if (!manifest.keySet().containsAll(requiredManifestFields)
+                    || manifest.get("publisher").isBlank()) {
+                throw integrity(GovernanceAuthorityIntegrityFailure.SEMANTIC_HASH_MISMATCH,
+                        "PROFILE_SEMANTIC_VERIFICATION", pinned);
+            }
+            if (!binding.family().equals(manifest.get("family"))
+                    || !binding.version().equals(manifest.get("version"))
+                    || !manifestPath.equals(profileManifestPath(
+                            manifest.get("family"), manifest.get("version")))) {
+                throw integrity(GovernanceAuthorityIntegrityFailure.SEMANTIC_HASH_MISMATCH,
+                        "PROFILE_SEMANTIC_VERIFICATION", pinned);
+            }
+            if (!PublishedProfileVersion.CURRENT_STORAGE_SCHEMA.equals(
+                            manifest.get("storageSchema"))
+                    || !PublishedProfileVersion.CURRENT_COMPILER_VERSION.equals(
+                            manifest.get("compilerVersion"))) {
+                throw integrity(GovernanceAuthorityIntegrityFailure.STORAGE_FORMAT_UNSUPPORTED,
+                        "PROFILE_STORAGE_COMPATIBILITY", pinned);
+            }
+            Map<String, String> normalized = new HashMap<>();
+            for (Map.Entry<String, String> value : manifest.entrySet()) {
+                if (value.getKey().startsWith("semanticField.")) {
+                    normalized.put(value.getKey().substring("semanticField.".length()),
+                            value.getValue());
+                } else if (!List.of("family", "version", "semanticHash", "publisher",
+                                "storageSchema", "compilerVersion").contains(value.getKey())) {
+                    throw integrity(GovernanceAuthorityIntegrityFailure.SEMANTIC_HASH_MISMATCH,
+                            "PROFILE_SEMANTIC_VERIFICATION", pinned);
+                }
+            }
+            String recomputed;
+            try {
+                recomputed = CompiledPolicyPersistenceFields.decode(normalized)
+                        .snapshot().semanticHash();
+            } catch (RuntimeException invalid) {
+                throw integrity(GovernanceAuthorityIntegrityFailure.SEMANTIC_HASH_MISMATCH,
+                        "PROFILE_SEMANTIC_VERIFICATION", pinned);
+            }
+            String persistedHash = manifest.get("semanticHash");
+            if (!recomputed.equals(persistedHash)
+                    || !binding.semanticHash().equals(persistedHash)) {
+                throw integrity(GovernanceAuthorityIntegrityFailure.SEMANTIC_HASH_MISMATCH,
+                        "PROFILE_SEMANTIC_VERIFICATION", pinned);
+            }
+            PublishedProfileVersion profile = new PublishedProfileVersion(
+                    manifest.get("family"), manifest.get("version"), persistedHash, source,
+                    manifest.get("storageSchema"), manifest.get("compilerVersion"), normalized,
+                    CompiledPolicyPersistenceFields.decode(normalized)
+                            .snapshot().compatibleUpgradeDeclarations());
+            return new VerifiedGovernanceAuthority(pinned, binding, profile);
+        } catch (GovernanceAuthorityIntegrityFailure failure) {
+            throw failure;
+        } catch (IOException | RuntimeException failure) {
+            throw integrity(GovernanceAuthorityIntegrityFailure.MISSING_OBJECT,
+                    "AUTHORITY_HEAD_READ", pinned);
+        }
+    }
+
+    private static String readPinned(
+            Repository repository,
+            Map<String, StoredEntry> entries,
+            String path,
+            String pinned,
+            String stage) {
+        StoredEntry entry = entries.get(path);
+        if (entry == null) {
+            throw integrity(GovernanceAuthorityIntegrityFailure.MISSING_OBJECT, stage, pinned);
+        }
+        try {
+            return new String(repository.open(entry.objectId()).getBytes(), StandardCharsets.UTF_8);
+        } catch (MissingObjectException missing) {
+            throw integrity(GovernanceAuthorityIntegrityFailure.MISSING_OBJECT, stage, pinned);
+        } catch (IOException unreadable) {
+            throw integrity(GovernanceAuthorityIntegrityFailure.MISSING_OBJECT, stage, pinned);
+        }
+    }
+
+    private static Map<String, String> decodeCanonical(
+            String encoded, String pinned, String stage) {
+        try {
+            Map<String, String> values = decode(encoded);
+            if (!encode(values).equals(encoded)) {
+                throw integrity(GovernanceAuthorityIntegrityFailure.MISSING_OBJECT, stage, pinned);
+            }
+            return values;
+        } catch (GovernanceAuthorityIntegrityFailure failure) {
+            throw failure;
+        } catch (RuntimeException invalid) {
+            throw integrity(GovernanceAuthorityIntegrityFailure.MISSING_OBJECT, stage, pinned);
+        }
+    }
+
+    private static GovernanceAuthorityIntegrityFailure integrity(
+            String code, String stage, String pinned) {
+        return new GovernanceAuthorityIntegrityFailure(code, stage, pinned);
     }
 
     /** Acceptance-visible history depth without exposing the governance Git repository as a hosted entity. */
@@ -411,6 +835,22 @@ public final class LocalBareGovernanceGitStore implements
         }
     }
 
+    private Repository openExistingRepository() throws IOException {
+        if (!Files.isDirectory(gitDirectory)
+                || !Files.isRegularFile(gitDirectory.resolve("config"))) {
+            throw new IOException("Governance Git authority is unavailable");
+        }
+        Repository repository = new FileRepositoryBuilder()
+                .setGitDir(gitDirectory.toFile())
+                .setBare()
+                .build();
+        if (!repository.isBare() || !repository.getObjectDatabase().exists()) {
+            repository.close();
+            throw new IOException("Governance Git authority is unavailable");
+        }
+        return repository;
+    }
+
     private Repository openRepository() throws IOException {
         Files.createDirectories(gitDirectory.getParent());
         Repository repository = new FileRepositoryBuilder()
@@ -498,6 +938,11 @@ public final class LocalBareGovernanceGitStore implements
     @Override
     public void close() {
         scheduler.dispose();
+    }
+
+    private record BindingEntry(
+            String path,
+            RepositoryProfileBinding binding) {
     }
 
     private record StoredEntry(FileMode mode, ObjectId objectId) {

@@ -17,6 +17,14 @@ The accepted target still adds planned same-host responsibilities for universal 
 
 Implemented-and-validated `REQ-REPO-002/003` add no deployment node, listener, public interface, or store authority. Their filesystem/JGit repository open, exact ref/object reads, tree/blob/history walking, and cleanup execute within the co-deployed Git Repository Service on the dedicated capped `hosted-repository-read` scheduler, distinct from the event loop and database scheduler. The adapter emits only bounded immutable materialized results after JGit resources close. The acceptance assembly uses two workers and queue capacity 32 as test wiring only; production scheduler sizing, queue sizing, deadlines, cancellation behavior, generalized limits/capacity, and load suitability remain deployment inputs. No inbound HTTP/runtime bootstrap, frontend deployment, or packaged browsing endpoint exists.
 
+== Planned REQ-GOV-020 Deployment Refinement
+
+Status: *planned / no deployment evidence*. ADR-0015 adds no node, listener, process, database, or store authority. The future representative in-process receive-pack slice reuses the single application process, bounded Governance Git/JGit/JDBC schedulers, private Governance Git volume, hosted-repository quarantine root, and durable SQLite metadata volume.
+
+The SQLite volume gains a dedicated repository-scoped governance-integrity quarantine overlay and bounded operator-evidence responsibility. The overlay must survive connection close/reopen and complete process reconstruction; restoring Governance Git bytes must not clear it. The private Governance Git volume remains exact policy authority and must already exist: a verification read never initializes or repairs it. Physical incoming objects remain in the hosted-storage quarantine and are neither promoted nor used to mutate refs on failure.
+
+This mapping is not packaged-listener/network E2E or operational readiness. Startup fan-out to other paths, authorized repair/clearance tooling, evidence retention, quarantine/audit-store failure recovery, backup/restore reconciliation, alerts/runbooks, universal mutation fencing, and multi-process coordination remain unresolved deployment work. `REQ-GOV-020` is now `@partial`; `REQ-GOV-019` remains blocked.
+
 == Deployment Nodes
 
 [cols="2,3,2",options="header"]

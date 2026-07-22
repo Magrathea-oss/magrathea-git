@@ -91,6 +91,7 @@ public final class ExactGovernanceProfileSelectionSteps {
     public void principalMayCreateRepository(String principal, String repositoryPath) {
         authorized = "alice".equals(principal);
         canonicalPath = repositoryPath;
+        SharedScenarioContext.canonicalPath = repositoryPath;
     }
 
     @Given("the visible catalog contains profile {string} version {string} with semantic hash {string}")

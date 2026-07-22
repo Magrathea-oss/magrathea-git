@@ -79,18 +79,23 @@ public final class GovernanceProfileCustomizationSteps {
         repositoryId = repository;
         family = profileFamily;
         version = profileVersion;
-        originalProfile = immutablePublication.publish(new PublishProfileVersionCommand(
-                "governance-publisher",
-                family,
-                version,
-                yaml(family, version, "deny", "main"))).block();
-        originalSource = governanceGit.resolveCustomizationSource(family, version).block();
-        originalBinding = governanceGit.create(new RepositoryProfileBinding(
-                repositoryId,
-                1,
-                family,
-                version,
-                originalProfile.semanticHash())).block();
+        SharedScenarioContext.canonicalPath = repository;
+        SharedScenarioContext.boundFamily = profileFamily;
+        SharedScenarioContext.boundVersion = profileVersion;
+        if (immutablePublication != null) {
+            originalProfile = immutablePublication.publish(new PublishProfileVersionCommand(
+                    "governance-publisher",
+                    family,
+                    version,
+                    yaml(family, version, "deny", "main"))).block();
+            originalSource = governanceGit.resolveCustomizationSource(family, version).block();
+            originalBinding = governanceGit.create(new RepositoryProfileBinding(
+                    repositoryId,
+                    1,
+                    family,
+                    version,
+                    originalProfile.semanticHash())).block();
+        }
     }
 
     @When("authorized profile author {string} starts a customization from that version")

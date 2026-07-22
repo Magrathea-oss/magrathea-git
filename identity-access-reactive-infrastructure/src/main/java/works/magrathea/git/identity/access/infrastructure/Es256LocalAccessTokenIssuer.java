@@ -45,6 +45,20 @@ public final class Es256LocalAccessTokenIssuer
                 threadCap, queueCap, "local-access-es256");
     }
 
+    /**
+     * Constructs an issuer backed by a pre-configured dedicated scheduler.
+     * Used when the scheduler is created by a {@link BlockingWorkScheduler}
+     * rather than internally.
+     */
+    public Es256LocalAccessTokenIssuer(
+            UUID installationId,
+            InstallationSigningKeyStore signingKeyStore,
+            Scheduler scheduler) {
+        this.installationId = Objects.requireNonNull(installationId, "installationId");
+        this.signingMaterial = Objects.requireNonNull(signingKeyStore, "signingKeyStore").material();
+        this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
+    }
+
     @Override
     public Mono<String> issue(UUID principalId, Instant issuedAt) {
         Objects.requireNonNull(principalId, "principalId");

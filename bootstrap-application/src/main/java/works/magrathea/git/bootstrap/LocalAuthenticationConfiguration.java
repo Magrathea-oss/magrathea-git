@@ -3,6 +3,7 @@ package works.magrathea.git.bootstrap;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.util.Objects;
+import java.util.Set;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -29,7 +30,9 @@ import works.magrathea.git.identity.access.application.ExchangeLocalCredentialUs
 import works.magrathea.git.identity.access.application.LocalBearerPrincipalResolutionService;
 import works.magrathea.git.identity.access.application.LocalCredentialExchangeService;
 import works.magrathea.git.identity.access.application.ResolveLocalBearerPrincipalUseCase;
+import reactor.core.scheduler.Scheduler;
 import works.magrathea.git.identity.access.infrastructure.Argon2idLocalCredentialVerifier;
+import works.magrathea.git.identity.access.infrastructure.BlockingWorkScheduler;
 import works.magrathea.git.identity.access.infrastructure.Es256LocalAccessTokenIssuer;
 import works.magrathea.git.identity.access.infrastructure.InstallationSigningKeyStore;
 import works.magrathea.git.identity.access.infrastructure.LocalAccessTokenDecoder;
@@ -37,6 +40,8 @@ import works.magrathea.git.identity.access.infrastructure.LocalAdministratorReco
 import works.magrathea.git.identity.access.infrastructure.OwnerOnlyInstallationLock;
 import works.magrathea.git.identity.access.infrastructure.SqliteLocalCredentialExchangeRepository;
 import works.magrathea.git.web.experience.adapter.LocalCredentialExchangeHttpAdapter;
+import works.magrathea.git.web.experience.adapter.RestApiAuthorizationPort;
+import works.magrathea.git.web.experience.adapter.RestApiRootHandler;
 
 /** Production runtime assembly for REQ-AUTH-002 exchange and REQ-AUTH-003 admission. */
 @Configuration(proxyBeanMethods = false)
@@ -85,12 +90,27 @@ public class LocalAuthenticationConfiguration {
                 properties.sqlite().queueCap());
     }
 
+    @Bean(destroyMethod = "close")
+    BlockingWorkScheduler argon2idBlockingWorkScheduler() {
+        return BlockingWorkScheduler.forName("argon2id-blocking-work");
+    }
+
+    @Bean(destroyMethod = "close")
+    BlockingWorkScheduler keyGenerationBlockingWorkScheduler() {
+        return BlockingWorkScheduler.forName("key-generation-blocking-work");
+    }
+
+    @Bean(destroyMethod = "close")
+    BlockingWorkScheduler keyReplacementBlockingWorkScheduler() {
+        return BlockingWorkScheduler.forName("key-replacement-blocking-work");
+    }
+
     @Bean
     Argon2idLocalCredentialVerifier localCredentialVerifier(
-            LocalAuthenticationProperties properties) {
+            LocalAuthenticationProperties properties,
+            BlockingWorkScheduler argon2idBlockingWorkScheduler) {
         return new Argon2idLocalCredentialVerifier(
-                properties.credentialVerification().threadCap(),
-                properties.credentialVerification().queueCap());
+                argon2idBlockingWorkScheduler.scheduler());
     }
 
     @Bean
@@ -103,12 +123,12 @@ public class LocalAuthenticationConfiguration {
     @Bean
     Es256LocalAccessTokenIssuer localAccessTokenIssuer(
             LocalAuthenticationProperties properties,
-            InstallationSigningKeyStore signingKeyStore) {
+            InstallationSigningKeyStore signingKeyStore,
+            BlockingWorkScheduler keyGenerationBlockingWorkScheduler) {
         return new Es256LocalAccessTokenIssuer(
                 properties.installationId(),
                 signingKeyStore,
-                properties.signing().threadCap(),
-                properties.signing().queueCap());
+                keyGenerationBlockingWorkScheduler.scheduler());
     }
 
     @Bean
@@ -180,6 +200,28 @@ public class LocalAuthenticationConfiguration {
     }
 
     @Bean
+    RestApiAuthorizationPort restApiAuthorizationPort() {
+        // Placeholder: returns empty capabilities until a real implementation
+        // is wired that delegates to identity and permission ports.
+        return principalId -> Mono.just(java.util.Set.of());
+    }
+
+    @Bean
+    RestApiRootHandler restApiRootHandler(
+            LocalAuthenticationProperties properties,
+            RestApiAuthorizationPort restApiAuthorizationPort) {
+        return new RestApiRootHandler(
+                properties.publicOrigin(),
+                restApiAuthorizationPort);
+    }
+
+    @Bean
+    RouterFunction<ServerResponse> restApiRootRoutes(
+            RestApiRootHandler handler) {
+        return handler.routes();
+    }
+
+    @Bean
     LocalCredentialExchangeHttpAdapter localCredentialExchangeHttpAdapter(
             ExchangeLocalCredentialUseCase useCase,
             LocalAuthenticationProperties properties) {
@@ -240,5 +282,31 @@ public class LocalAuthenticationConfiguration {
         Objects.requireNonNull(properties.sqlite(), "sqlite");
         Objects.requireNonNull(properties.credentialVerification(), "credentialVerification");
         Objects.requireNonNull(properties.signing(), "signing");
+    }
+
+    /**
+     * Wraps {@link InstallationSigningKeyStore#prepareReplacement()} in a
+     * {@link Mono} that runs on the dedicated key-replacement scheduler.
+     */
+    public Mono<InstallationSigningKeyStore.SigningMaterial> prepareReplacement(
+            InstallationSigningKeyStore store,
+            BlockingWorkScheduler keyReplacementBlockingWorkScheduler) {
+        Scheduler scheduler = keyReplacementBlockingWorkScheduler.scheduler();
+        return Mono.fromCallable(store::prepareReplacement)
+                .subscribeOn(scheduler);
+    }
+
+    /**
+     * Wraps {@link InstallationSigningKeyStore#activatePreparedReplacement(String)}
+     * in a {@link Mono} that runs on the dedicated key-replacement scheduler.
+     */
+    public Mono<Void> activatePreparedReplacement(
+            InstallationSigningKeyStore store,
+            String expectedKid,
+            BlockingWorkScheduler keyReplacementBlockingWorkScheduler) {
+        Scheduler scheduler = keyReplacementBlockingWorkScheduler.scheduler();
+        return Mono.fromRunnable(() -> store.activatePreparedReplacement(expectedKid))
+                .subscribeOn(scheduler)
+                .then();
     }
 }

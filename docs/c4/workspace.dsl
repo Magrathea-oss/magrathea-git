@@ -40,6 +40,14 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         externalBearerPrincipalResolutionService = component "External Bearer Principal Resolution Service" "Resolves an exact external subject key only through a current durable active binding to an immutable local UUID." "Java 21; Reactor Mono"
         externalPrincipalBindingRepositoryPort = component "External Principal Binding Repository Port" "Defines read-only exact active external-subject binding resolution to an immutable local UUID." "Java interface; Reactor Mono"
         sqliteExternalPrincipalBindingRepository = component "SQLite External Principal Binding Adapter" "Reads exact case-sensitive active issuer-subject bindings from owner-bound durable SQLite on dedicated bounded capacity." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        argon2idBlockingWorkScheduler = component "Argon2id Blocking Work Scheduler" "Dedicated bounded executor for Argon2id credential verification, hashing, and cost-matched dummy operations." "bounded Reactor scheduler"
+        keyGenerationBlockingWorkScheduler = component "Signing-Key Generation Blocking Work Scheduler" "Dedicated bounded executor for P-256 signing-key material generation." "bounded Reactor scheduler"
+        keyReplacementBlockingWorkScheduler = component "Signing-Key Replacement Blocking Work Scheduler" "Dedicated bounded executor for atomic owner-only signing-key file replacement and fsync operations." "bounded Reactor scheduler"
+        overloadGuard = component "Overload Guard" "Detects bounded queue exhaustion (RejectedExecutionException) and maps to controlled Unavailability.SCHEDULER_SATURATION outcomes instead of blocking the event loop." "Java 21; Reactor Mono" "Component,Planned"
+        securityModeValidator = component "SecurityModeValidator" "Validates mode is exactly LOCAL/OIDC, rejects NONE/wrong-case/cross-mode" "Java 21; Reactor Mono" "Component,Planned"
+        listenerTransportValidator = component "ListenerTransportValidator" "Validates address binding, TLS version, TLS material" "Java 21; Reactor Mono" "Component,Planned"
+        oidcPreBindValidator = component "OidcPreBindValidator" "Proactively fetches issuer metadata at startup" "Java 21; Reactor Mono" "Component,Planned"
+        securityValidationConfiguration = component "SecurityValidationConfiguration" "Wires validation before listener bind" "Java 21; Reactor Mono" "Component,Planned"
       }
 
       namespaceCatalog = container "Namespace Catalog" "Owns group hierarchy, stable repository identity, canonical paths, current positive grants, inherited authorization, governance family, and write state." "Java 21; Reactor; Xerial SQLite JDBC" "Bounded Context" {
@@ -85,7 +93,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         fencedMigrationGitPort = component "Fenced Migration Hosted Git Port" "Applies exact migration ref effects with a protected marker and safe recovery operations." "Java interface; Reactor Mono; bounded JGit scheduler" "Component,Planned"
       }
 
-      repositoryGovernance = container "Repository Governance" "Owns policy profiles, bindings, compilation, evaluation, resource admission, and lifecycle orchestration." "Java 21; Reactor; SnakeYAML Engine 3.0.1; JGit 7.3.0.202506031305-r" "Bounded Context,Accepted Direction" {
+      repositoryGovernance = container "Repository Governance" "Owns policy profiles, bindings, compilation, evaluation, resource admission, integrity quarantine, and lifecycle orchestration." "Java 21; Reactor; SnakeYAML Engine 3.0.1; JGit 7.3.0.202506031305-r" "Bounded Context,Accepted Direction" {
         initialProfileCatalog = component "Initial Profile Catalog" "Returns the immutable, initially unselected profile catalog in fixed order." "Java 21 records; Reactor Flux/Mono"
         bundledPolicyProfileLoader = component "Classpath Bundled Policy Profile Loader" "Loads bundled YAML profiles through strict validation and canonical compilation." "Java 21; bounded Reactor scheduler; classpath YAML resources"
         profileSelection = component "Profile Selection" "Preserves the exact profile family, version, and semantic hash selected at creation." "Java 21 record"
@@ -103,6 +111,10 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         boundedRepositoryMutationService = component "Bounded Repository Mutation Service" "Requires complete bounded facts, policy allowance, and execution-time reauthorization." "Java 21; Reactor Mono"
         boundedRepositoryFactCounterAdapter = component "Bounded Repository Fact Counter Adapter" "Counts repository facts in canonical order and never exposes partial snapshots." "Java 21; bounded Reactor scheduler"
         sqliteGovernanceResourceAuditStore = component "SQLite Governance Resource Audit Store" "Persists bounded sanitized resource results without hostile input or partial data." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        profilePreviewPort = component "Profile Preview Port" "Reads an exact profile definition and compiled snapshot without binding or activation side effects." "Java interface; Reactor Mono" "Component,Planned"
+        semanticDiffPort = component "Semantic Diff Port" "Compares two same-family profile versions, computing changed protections, gates, lifecycle effects, and impact on current work." "Java interface; Reactor Mono" "Component,Planned"
+        conformanceReportPort = component "Conformance Report Port" "Evaluates a repository snapshot against a candidate profile hash, returning bounded violations with remediation guidance." "Java interface; Reactor Mono" "Component,Planned"
+        policyHistoryPort = component "Policy History Port" "Queries binding revision history and policy audit decisions for a repository." "Java interface; Reactor Mono" "Component,Planned"
         profileVersionPublicationPort = component "Rejection-Safety Publication Port" "Publishes only validated profile versions; rejection produces no call." "Java interface; Reactor Mono"
         activeProfileBindingPort = component "Rejection-Safety Binding Port" "Binds only successfully validated and published profiles; rejection produces no call." "Java interface; Reactor Mono"
         rebuildGovernanceProjectionsUseCase = component "Rebuild Governance Projections Use Case" "Verifies authoritative profiles and bindings before replacing disposable projections." "Java 21; Reactor Mono"
@@ -121,7 +133,10 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         hotfixFinishStateJournalPorts = component "Hotfix Finish State and Journal Ports" "Provides hotfix identity, lifecycle, selector, authorization, replay, and journal boundaries." "Java interfaces; Reactor Mono"
         sqliteHotfixFinishStore = component "SQLite Hotfix Finish Store" "Stores hotfix lifecycle, selector, gates, permission, intent, completion, and evidence." "Xerial SQLite JDBC; bounded Reactor scheduler"
         executeRawReceivePackCommandSetUseCase = component "Execute Raw Receive-Pack Command Set Use Case" "Owns raw command-set policy evaluation and transactional command-level denial evidence." "Java 21; Reactor Mono"
-        executeGovernedReceivePackUseCase = component "Execute Governed Receive-Pack Use Case" "Revalidates stable-ID push authority and exact profile; journals intent before allowance and records verified terminal outcomes after JGit." "Java 21; Reactor Mono"
+        executeGovernedReceivePackUseCase = component "Execute Governed Receive-Pack Use Case" "Checks quarantine and fresh stable-ID push authority, gates on pinned verified policy authority, and journals applicable receive-pack outcomes." "Java 21; Reactor Mono"
+        receivePackGovernanceAuthorityGate = component "Receive-Pack Governance Authority Gate" "Pins one existing authority commit and verifies canonical binding history, exact profile identity, compatibility, normalized semantics, and semantic hash." "Java 21; Reactor Mono" "Component,Planned"
+        governanceIntegrityQuarantinePort = component "Governance Integrity Quarantine Port" "Defines repository-scoped receive-pack fence lookup and atomic quarantine activation with bounded operator evidence." "Java interface; Reactor Mono" "Component,Planned"
+        sqliteGovernanceIntegrityQuarantineStore = component "SQLite Governance Integrity Quarantine Store" "Persists a repository-scoped receive-pack overlay and bounded operator evidence atomically, independently of catalog write state." "Xerial SQLite JDBC; bounded Reactor scheduler" "Component,Planned"
         currentPushRepositoryAuthorityPort = component "Current Push Repository Authority Port" "Defines execution-time direct repository push permission and writable-state resolution by stable UUID." "Java interface; Reactor Mono"
         acceptedReceivePackAuditPort = component "Accepted Receive-Pack Audit Port" "Defines durable accepted intent, accepted completion, and stale expected-old terminal records." "Java interface; Reactor Mono"
         sqliteAcceptedReceivePackAuditStore = component "SQLite Accepted Receive-Pack Audit Store" "Persists accepted intent and migration-safe terminal outcomes with attempt-keyed overlays in file-backed SQLite." "Xerial SQLite JDBC; bounded Reactor scheduler"
@@ -156,7 +171,15 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         governedPushAttemptPort = component "Governed Push Attempt Port" "Hands one stable-ID receive-pack attempt to application orchestration and returns its result without updating accepted refs." "Java interface; Git smart protocol streams" "Component,Planned"
       }
 
-      codeReview = container "Code Review" "Owns pull requests, review state, mergeability, policy orchestration, and merge audit." "Java 21 bounded context; Spring Boot 4 integration" "Bounded Context"
+      codeReview = container "Code Review" "Owns pull requests, review state, mergeability, policy orchestration, and merge audit." "Java 21 bounded context; Spring Boot 4 integration" "Bounded Context" {
+        openPullRequestUseCase = component "Open Pull Request Use Case" "Creates a PR between readable refs after authorization and current-tip validation." "Java 21; Reactor Mono" "Component,Planned"
+        closePullRequestUseCase = component "Close Pull Request Use Case" "Closes an open PR without changing its target ref." "Java 21; Reactor Mono" "Component,Planned"
+        addCommentUseCase = component "Add Comment Use Case" "Adds a PR comment with view/comment permission check." "Java 21; Reactor Mono" "Component,Planned"
+        executePullRequestMergeUseCase = component "Execute Pull Request Merge Use Case" "Revalidates current source/target tips, authorization, and mergeability before executing merge commit and expected-ID target CAS." "Java 21; Reactor Mono"
+        pullRequestRepositoryPort = component "Pull Request Repository Port" "Defines command/query operations for lifecycle, comments, approvals, checks, and merge state." "Java interface; Reactor Mono" "Component,Planned"
+        pullRequestReadAuthorizationPort = component "Pull Request Read Authorization Port" "Defines principal-to-PR view/comment permission and close permission checks." "Java interface; Reactor Mono" "Component,Planned"
+        sqlitePullRequestRepositoryAdapter = component "SQLite Pull Request Repository Adapter" "Persists/queries PRs, comments, approvals, checks, merge permissions, and merge audit." "Xerial SQLite JDBC; bounded Reactor scheduler" "Component,Planned"
+      }
 
       browserFrontend = container "Browser Frontend" "Provides the browser shell and repository Policy experience through injectable ports." "React 19.2.7; TypeScript 6.0.2; Vite 8.1.4; independently built static assets" {
         frontendShell = component "Application Shell and Routes" "Preserves group and repository context across original application routes." "React 19.2.7; React Router 7.18.1; TypeScript 6.0.2"
@@ -170,9 +193,14 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         localBearerAdmissionBoundary = component "Local Bearer Admission Boundary" "Routes every presented API credential through bearer admission, accepts only Authorization: Bearer, and returns generic failures." "Spring Security WebFlux; request-scoped security context"
         oidcBearerAdmissionBoundary = component "OIDC Bearer Admission Boundary" "Accepts live WebFlux Authorization Bearer requests; maps invalid credentials to generic 401 and valid unbound or inactive identities to generic 403." "Spring Security WebFlux; request-scoped security context" "Component,Trust Boundary"
         oidcApiHttpAdapter = component "OIDC API HTTP Adapter" "Exposes only the authenticated OIDC API root without LOCAL credential routes, OAuth client login, cookies, or sessions." "Java 21; Spring WebFlux functional routing"
+        restApiRootHandler = component "REST API Root Handler" "Publishes authorization-filtered HAL discovery at /api: resolves principal permissions and emits only authorized relation links." "Java 21; Spring WebFlux functional routing" "Component,Planned"
+        problemBuilder = component "RFC 9457 Problem Builder" "Constructs safe RFC 9457 application/problem+json responses with stable types, correlation IDs, and Jakarta Validation errors[] shapes." "Java 21" "Component,Planned"
+        restApiAuthorizationPort = component "REST API Authorization Port" "Defines REST-specific execution-time permission queries distinct from SSH/transport authorization ports." "Java interface; Reactor Mono" "Component,Planned"
+        policyPanelHandler = component "Policy Panel Handler" "Handles /api/repositories/{repositoryId}/policy endpoints for profile preview, upgrade diff, conformance report, and policy history." "Java 21; Spring WebFlux functional routing" "Component,Planned"
+        policyPanelAuthorizationPort = component "Policy Panel Authorization Port" "Defines REST-specific authorization for policy panel views distinct from mutation authorization ports." "Java interface; Reactor Mono" "Component,Planned"
       }
 
-      metadataStore = container "SQLite Metadata Database" "Stores catalog, access, collaboration, governance audit, lifecycle, journal, and recovery metadata." "SQLite via synchronous Xerial JDBC; WAL-backed durable volume" "Database"
+      metadataStore = container "SQLite Metadata Database" "Stores catalog, access, collaboration, governance audit, lifecycle, journal, quarantine, and recovery metadata." "SQLite via synchronous Xerial JDBC; WAL-backed durable volume" "Database"
 
       installationKeyStore = container "Installation Signing-Key Store" "Stores one owner-only installation P-256 private and public signing-key pair for local ES256 access tokens." "Owner-only local filesystem; atomic no-symlink binary key material" "Database"
 
@@ -190,6 +218,12 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     collaborator -> gitClient "Runs clone, fetch, and push commands"
     gitClient -> magrathea.sshTransport.restrictedSshGitCommandBoundary "Authenticates as git and requests an exact restricted Git service" "SSH public key; Git smart protocol"
     apiClient -> magrathea.webExperience.oidcBearerAdmissionBoundary "Presents a bearer access token to the protected API" "Live-socket HTTPS; Authorization: Bearer"
+    apiClient -> magrathea.webExperience.restApiRootHandler "Requests API root discovery through the bearer-admitted API" "HTTPS; Authorization: Bearer; HAL+JSON" {
+      tags "Planned"
+    }
+    apiClient -> magrathea.webExperience.policyPanelHandler "Requests policy preview, diff, conformance, or history" "HTTPS; Authorization: Bearer" {
+      tags "Planned"
+    }
     administrator -> magrathea.browserFrontend.frontendShell "Navigates the administration experience" "Browser interaction"
     administrator -> magrathea.webExperience.localCredentialExchangeHttpAdapter "Discovers and submits local credentials" "HTTPS; HAL+JSON"
     administrator -> magrathea.webExperience.localBearerAdmissionBoundary "Presents a local bearer credential for API admission" "HTTPS; Authorization: Bearer"
@@ -217,6 +251,55 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     }
     magrathea.webExperience -> magrathea.repositoryGovernance "Lists profiles, previews policy, submits commands, and inspects history" "In-process application port"
     magrathea.webExperience -> magrathea.codeReview "Uses pull request, discussion, review, and merge use cases" "In-process application port"
+    magrathea.webExperience -> magrathea.codeReview.openPullRequestUseCase "Uses open pull request use case" "In-process application port" {
+      tags "Planned"
+    }
+    magrathea.webExperience -> magrathea.codeReview.closePullRequestUseCase "Uses close pull request use case" "In-process application port" {
+      tags "Planned"
+    }
+    magrathea.webExperience -> magrathea.codeReview.addCommentUseCase "Uses add comment use case" "In-process application port" {
+      tags "Planned"
+    }
+    magrathea.webExperience -> magrathea.codeReview.executePullRequestMergeUseCase "Uses execute pull request merge use case" "In-process application port"
+    magrathea.webExperience.restApiRootHandler -> magrathea.identityAccess "Resolves principal permissions" "In-process application port" {
+      tags "Planned"
+    }
+    magrathea.webExperience.restApiRootHandler -> magrathea.webExperience.localBearerAdmissionBoundary "Uses bearer admission for LOCAL mode" "Spring Security WebFlux" {
+      tags "Planned"
+    }
+    magrathea.webExperience.restApiRootHandler -> magrathea.webExperience.oidcBearerAdmissionBoundary "Uses bearer admission for OIDC mode" "Spring Security WebFlux" {
+      tags "Planned"
+    }
+    magrathea.webExperience.restApiRootHandler -> magrathea.webExperience.problemBuilder "Constructs problem responses" "In-process Java call" {
+      tags "Planned"
+    }
+    magrathea.webExperience.restApiRootHandler -> magrathea.webExperience.restApiAuthorizationPort "Requests execution-time authorization" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.webExperience.problemBuilder -> magrathea.metadataStore "Generates correlation IDs" "In-process Java call" {
+      tags "Planned"
+    }
+    magrathea.webExperience.restApiAuthorizationPort -> magrathea.identityAccess "Resolves principal permissions" "In-process application port" {
+      tags "Planned"
+    }
+    magrathea.webExperience.policyPanelHandler -> magrathea.repositoryGovernance.profilePreviewPort "Delegates profile preview queries" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.webExperience.policyPanelHandler -> magrathea.repositoryGovernance.semanticDiffPort "Delegates upgrade diff queries" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.webExperience.policyPanelHandler -> magrathea.repositoryGovernance.conformanceReportPort "Delegates conformance report queries" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.webExperience.policyPanelHandler -> magrathea.repositoryGovernance.policyHistoryPort "Delegates policy history queries" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.webExperience.policyPanelHandler -> magrathea.webExperience.policyPanelAuthorizationPort "Requests execution-time authorization for panel views" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.webExperience.policyPanelAuthorizationPort -> magrathea.identityAccess "Resolves principal permissions for policy panel views" "In-process application port" {
+      tags "Planned"
+    }
 
     magrathea.sshTransport.restrictedSshGitCommandBoundary -> magrathea.sshTransport.publicKeySshSessionAuthentication "Requires the accepted public-key principal from the SSH session" "Apache MINA SSHD session attribute"
     magrathea.sshTransport.publicKeySshSessionAuthentication -> magrathea.identityAccess "Resolves an accepted non-revoked key to a principal" "Reactive identity repository port"
@@ -294,6 +377,44 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.identityAccess.sqliteExternalPrincipalBindingRepository -> magrathea.identityAccess.externalPrincipalBindingRepositoryPort "Implements read-only exact active binding resolution"
     magrathea.identityAccess.sqliteExternalPrincipalBindingRepository -> magrathea.metadataStore "Reads exact active issuer-subject to immutable UUID bindings" "SQLite/JDBC on bounded scheduler"
     magrathea.identityAccess -> magrathea.metadataStore "Uses behavior-focused command and authorization query adapters" "SQLite/JDBC on bounded scheduler"
+    magrathea.identityAccess.localCredentialVerificationPort -> magrathea.identityAccess.argon2idBlockingWorkScheduler "Delegates Argon2id work to dedicated bounded executor" "bounded scheduler"
+    magrathea.identityAccess.argon2idLocalCredentialVerifier -> magrathea.identityAccess.argon2idBlockingWorkScheduler "Runs credential verification on bounded capacity" "bounded scheduler"
+    magrathea.identityAccess.installationSigningKeyAdapter -> magrathea.identityAccess.keyGenerationBlockingWorkScheduler "Delegates key generation to dedicated bounded executor" "bounded scheduler"
+    magrathea.identityAccess.installationSigningKeyAdapter -> magrathea.identityAccess.keyReplacementBlockingWorkScheduler "Delegates key file replacement to dedicated bounded executor" "bounded scheduler"
+    magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.keyGenerationBlockingWorkScheduler "Delegates recovery key generation to bounded executor" "bounded scheduler"
+    magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.keyReplacementBlockingWorkScheduler "Delegates recovery key file replacement to bounded executor" "bounded scheduler"
+    magrathea.identityAccess.argon2idBlockingWorkScheduler -> magrathea.identityAccess.overloadGuard "Reports queue exhaustion" "RejectedExecutionException"
+    magrathea.identityAccess.keyGenerationBlockingWorkScheduler -> magrathea.identityAccess.overloadGuard "Reports queue exhaustion" "RejectedExecutionException"
+    magrathea.identityAccess.keyReplacementBlockingWorkScheduler -> magrathea.identityAccess.overloadGuard "Reports queue exhaustion" "RejectedExecutionException"
+    magrathea.identityAccess.overloadGuard -> magrathea.identityAccess.localCredentialExchangeService "Maps saturation to typed Unavailability" "Reactor Mono"
+    magrathea.identityAccess.overloadGuard -> magrathea.identityAccess.localAdministratorRecoveryService "Maps saturation to typed Unavailability" "Reactor Mono"
+    magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.securityModeValidator "Validates security mode" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.listenerTransportValidator "Validates transport binding" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.oidcPreBindValidator "Validates OIDC issuer pre-bind" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.localRuntimeLifecycleGate "Requires validation pass before listener bind" "In-process Java call" {
+      tags "Planned"
+    }
+    magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.identityAccess.securityValidationConfiguration "Triggers pre-bind validation" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.identityAccess.securityModeValidator -> magrathea.identityAccess.oidcBearerAuthenticationManager "Validates OIDC mode before admission" "In-process Java call" {
+      tags "Planned"
+    }
+    magrathea.identityAccess.securityModeValidator -> magrathea.identityAccess.localCredentialExchangeService "Validates LOCAL mode before exchange" "In-process Java call" {
+      tags "Planned"
+    }
+    magrathea.identityAccess.listenerTransportValidator -> magrathea.webExperience.localBearerAdmissionBoundary "Validates TLS transport before bearer admission" "In-process Java call" {
+      tags "Planned"
+    }
+    magrathea.identityAccess.oidcPreBindValidator -> magrathea.identityAccess.trustedOidcIssuerClient "Proactively fetches issuer metadata at startup" "Reactor Mono" {
+      tags "Planned"
+    }
     magrathea.namespaceCatalog.requestRepositorySummaryUseCase -> magrathea.namespaceCatalog.namespaceCatalogQueryPort "Resolves canonical route, then checks current inherited scope by stable ID" "Reactor Mono"
     magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.gitRepository.repositoryReadAuthorizationPort "Requires current route-to-UUID admission before each hosted read" "Reactor Mono"
     magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.namespaceCatalog.requestRepositorySummaryUseCase "Resolves route and current REPOSITORY_READ through the authorization port" "Reactor Mono"
@@ -327,6 +448,48 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "Reads symbolic HEAD, exact refs/objects, and proves all refs unchanged" "JGit/filesystem on dedicated bounded scheduler"
     magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.namespaceCatalog.governanceAuthorityPorts "Implements installed-profile and binding-revision authority" "Reactive port; JGit on bounded scheduler"
     magrathea.codeReview -> magrathea.metadataStore "Uses behavior-focused pull-request command and query adapters" "SQLite/JDBC on bounded scheduler"
+    magrathea.codeReview.openPullRequestUseCase -> magrathea.codeReview.pullRequestRepositoryPort "Persists the new pull request" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.codeReview.openPullRequestUseCase -> magrathea.codeReview.pullRequestReadAuthorizationPort "Checks source-read and target-read permission" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.codeReview.openPullRequestUseCase -> magrathea.namespaceCatalog "Resolves stable source and target repository identities" "In-process application port" {
+      tags "Planned"
+    }
+    magrathea.codeReview.closePullRequestUseCase -> magrathea.codeReview.pullRequestRepositoryPort "Updates PR status to CLOSED" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.codeReview.closePullRequestUseCase -> magrathea.codeReview.pullRequestReadAuthorizationPort "Checks close permission" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.codeReview.addCommentUseCase -> magrathea.codeReview.pullRequestRepositoryPort "Persists the comment" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.codeReview.addCommentUseCase -> magrathea.codeReview.pullRequestReadAuthorizationPort "Checks view/comment permission" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.codeReview.pullRequestRepositoryPort "Reads current PR, approval, check, and permission state" "Reactor Mono"
+    magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.codeReview.pullRequestReadAuthorizationPort "Reauthorizes merge permission at execution" "Reactor Mono"
+    magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.identityAccess "Reauthorizes pull request and target-ref mutations" "In-process application port"
+    magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.namespaceCatalog "Resolves stable source and target repository identities" "In-process application port"
+    magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.gitRepository "Reads current source/target tips and requests expected-ID ref update" "In-process application port"
+    magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.repositoryGovernance "Requests mutation decision from current review, actor, binding, and ref facts" "In-process application port"
+    magrathea.codeReview.sqlitePullRequestRepositoryAdapter -> magrathea.codeReview.pullRequestRepositoryPort "Implements PR command and query operations" "Reactive port" {
+      tags "Planned"
+    }
+    magrathea.codeReview.sqlitePullRequestRepositoryAdapter -> magrathea.codeReview.pullRequestReadAuthorizationPort "Implements view/comment/close permission checks" "Reactive port" {
+      tags "Planned"
+    }
+    magrathea.codeReview.sqlitePullRequestRepositoryAdapter -> magrathea.metadataStore "Stores and queries pull requests, comments, approvals, checks, merge permissions, and audit" "SQLite/JDBC on bounded scheduler" {
+      tags "Planned"
+    }
+    magrathea.codeReview.pullRequestRepositoryPort -> magrathea.codeReview.sqlitePullRequestRepositoryAdapter "Delegates PR command and query operations" "Reactive port" {
+      tags "Planned"
+    }
+    magrathea.codeReview.pullRequestReadAuthorizationPort -> magrathea.codeReview.sqlitePullRequestRepositoryAdapter "Delegates permission checks" "Reactive port" {
+      tags "Planned"
+    }
     magrathea.repositoryGovernance.initialProfileCatalog -> magrathea.repositoryGovernance.bundledPolicyProfileLoader "Loads the immutable initially unselected catalog in its fixed descriptor order" "Reactor Flux/Mono"
     magrathea.repositoryGovernance.bundledPolicyProfileLoader -> magrathea.repositoryGovernance.strictPolicyYamlValidator "Validates and normalizes each bundled YAML profile" "Reactive port; classpath and parsing on bounded schedulers"
     magrathea.repositoryGovernance.publicPolicyAuthoringService -> magrathea.repositoryGovernance.strictPolicyYamlValidator "Validates untrusted policy YAML before any publication or binding side effect" "Reactive port; parsing on bounded scheduler"
@@ -408,15 +571,32 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.repositoryGovernance.executeRawReceivePackCommandSetUseCase -> magrathea.repositoryGovernance.sqliteRawReceivePackDenialAuditStore "Persists transactional raw policy-denial evidence" "Reactive port; JDBC on bounded scheduler"
     magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.currentPushRepositoryAuthorityPort "Re-reads direct permission and writable state by stable UUID" "Reactor Mono"
     magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter "Resolves current push authority on bounded SQLite capacity" "Reactive port; JDBC on bounded scheduler"
-    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Resolves the current exact binding revision" "Reactor Mono"
-    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Resolves the exact immutable published profile" "Reactor Mono"
-    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.localGitGovernanceStoreAdapter "Loads exact binding and profile authority" "Reactive port; JGit on bounded scheduler"
-    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.strictPolicyYamlValidator "Revalidates source and compiled semantic integrity" "Reactor Mono"
-    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.policyCompilerEvaluator "Evaluates the complete command set against the exact profile" "In-process Java call"
+    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.governanceIntegrityQuarantinePort "Checks the repository-scoped integrity fence before authority verification" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.sqliteGovernanceIntegrityQuarantineStore "Checks or atomically activates quarantine before generic denial" "Reactive port; JDBC on bounded scheduler" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.receivePackGovernanceAuthorityGate "Requires pinned verified authority before audit, evaluation, or Git effects" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.receivePackGovernanceAuthorityGate -> magrathea.repositoryGovernance.localGitGovernanceStoreAdapter "Reads one pinned existing commit without creation or projection fallback" "Reactive port; JGit on bounded scheduler" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.receivePackGovernanceAuthorityGate -> magrathea.repositoryGovernance.strictPolicyYamlValidator "Strictly recompiles source and verifies normalized semantics" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.policyCompilerEvaluator "Evaluates the complete command set against verified policy" "In-process Java call"
     magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.acceptedReceivePackAuditPort "Records intent before allowance and verified terminal outcome after JGit" "Reactor Mono"
     magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.sqliteAcceptedReceivePackAuditStore "Persists intent and verified terminal outcome" "Reactive port; JDBC on bounded scheduler"
     magrathea.repositoryGovernance.sqliteAcceptedReceivePackAuditStore -> magrathea.repositoryGovernance.acceptedReceivePackAuditPort "Implements receive-pack intent and terminal journaling"
     magrathea.repositoryGovernance.sqliteAcceptedReceivePackAuditStore -> magrathea.metadataStore "Stores intent, completion, and stale terminal overlay" "SQLite/JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.sqliteGovernanceIntegrityQuarantineStore -> magrathea.repositoryGovernance.governanceIntegrityQuarantinePort "Implements repository-scoped fence lookup and atomic quarantine activation" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.sqliteGovernanceIntegrityQuarantineStore -> magrathea.metadataStore "Stores the quarantine overlay and bounded operator evidence atomically" "SQLite/JDBC on bounded scheduler" {
+      tags "Planned"
+    }
     magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.receivePackPermissionDenialAuditPort "Records sanitized DENIED_PERMISSION before returning denial" "Reactor Mono"
     magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.sqliteReceivePackPermissionDenialAuditStore "Requests transactional stable-UUID permission-denial evidence" "Reactive port; JDBC on bounded scheduler"
     magrathea.repositoryGovernance.sqliteReceivePackPermissionDenialAuditStore -> magrathea.repositoryGovernance.receivePackPermissionDenialAuditPort "Implements transactional permission-denial audit and reload"
@@ -503,6 +683,42 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.repositoryGovernance.policyCompilerEvaluator -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Resolves active binding revisions for Git mutation evaluation"
     magrathea.repositoryGovernance.policyCompilerEvaluator -> magrathea.repositoryGovernance.policyProjections "Consumes verified projections while Governance Git remains authoritative"
     magrathea.repositoryGovernance -> magrathea.metadataStore "Stores mutable authorization, journal, audit, and customization state" "JDBC on bounded scheduler"
+    magrathea.repositoryGovernance.profilePreviewPort -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Resolves exact profile definition and compiled snapshot" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.profilePreviewPort -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Resolves current binding revision context" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.semanticDiffPort -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Resolves source and candidate profile versions" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.semanticDiffPort -> magrathea.repositoryGovernance.policyCompilerEvaluator "Computes semantic diff between two profile versions" "In-process Java call" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.conformanceReportPort -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "Resolves candidate profile definition" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.conformanceReportPort -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Resolves current binding and snapshot facts" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.conformanceReportPort -> magrathea.repositoryGovernance.policyCompilerEvaluator "Evaluates snapshot conformance against candidate profile" "In-process Java call" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.policyHistoryPort -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "Queries binding revision history" "Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.policyHistoryPort -> magrathea.repositoryGovernance.sqliteAcceptedReceivePackAuditStore "Queries accepted push audit records" "Reactive port; JDBC on bounded scheduler" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.policyHistoryPort -> magrathea.repositoryGovernance.sqliteReceivePackPermissionDenialAuditStore "Queries permission denial audit records" "Reactive port; JDBC on bounded scheduler" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.policyHistoryPort -> magrathea.repositoryGovernance.sqliteRawReceivePackDenialAuditStore "Queries raw policy denial audit records" "Reactive port; JDBC on bounded scheduler" {
+      tags "Planned"
+    }
+    magrathea.repositoryGovernance.policyHistoryPort -> magrathea.repositoryGovernance.sqliteGovernanceResourceAuditStore "Queries resource admission audit records" "Reactive port; JDBC on bounded scheduler" {
+      tags "Planned"
+    }
 
     production = deploymentEnvironment "Production - Single Node" {
       singleApplicationHost = deploymentNode "Single Application Host" "Operator-managed host for mutually exclusive live runtime and offline recovery processes." "Server operating system TBD" {
@@ -525,7 +741,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
             containerInstance magrathea.installationLockStore
           }
 
-          deploymentNode "Durable Metadata Volume" "Durable SQLite storage for catalog, access, audit, recovery intent, and journals." "Local durable filesystem; SQLite database and recovery journal files" {
+          deploymentNode "Durable Metadata Volume" "Durable SQLite storage for catalog, access, audit, quarantine evidence, recovery intent, and journals." "Local durable filesystem; SQLite database and recovery journal files" {
             containerInstance magrathea.metadataStore
           }
 
@@ -682,6 +898,33 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       include magrathea.webExperience.oidcBearerAdmissionBoundary
       include magrathea.webExperience.oidcApiHttpAdapter
       include magrathea.identityAccess.oidcBearerAuthenticationManager
+      autoLayout lr
+    }
+
+    component magrathea.webExperience "WebExperienceRestApiComponents" {
+      title "C3 Web Experience API: REST API Root and Problem Responses"
+      description "Shows planned authorization-filtered HAL root handler, RFC 9457 problem builder, and REST-specific authorization port."
+      include apiClient
+      include magrathea.webExperience.restApiRootHandler
+      include magrathea.webExperience.problemBuilder
+      include magrathea.webExperience.restApiAuthorizationPort
+      include magrathea.webExperience.localBearerAdmissionBoundary
+      include magrathea.webExperience.oidcBearerAdmissionBoundary
+      include magrathea.identityAccess
+      autoLayout lr
+    }
+
+    component magrathea.webExperience "WebExperiencePolicyPanelComponents" {
+      title "C3 Web Experience API: Policy Panel REST Handler"
+      description "Shows planned policy panel REST handler with authorization port and four read-only governance query ports."
+      include apiClient
+      include magrathea.webExperience.policyPanelHandler
+      include magrathea.webExperience.policyPanelAuthorizationPort
+      include magrathea.repositoryGovernance.profilePreviewPort
+      include magrathea.repositoryGovernance.semanticDiffPort
+      include magrathea.repositoryGovernance.conformanceReportPort
+      include magrathea.repositoryGovernance.policyHistoryPort
+      include magrathea.identityAccess
       autoLayout lr
     }
 
@@ -869,12 +1112,15 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     }
 
     component magrathea.repositoryGovernance "GovernedReceivePackComponents" {
-      title "C3 Repository Governance: Receive-Pack Admission and Audit"
-      description "Shows fresh stable-ID authority, exact profile validation, denial audit, accepted intent before allowance, and distinct verified terminal outcomes."
+      title "C3 Repository Governance: Receive-Pack Verified Authority and Audit"
+      description "Shows fresh stable-ID authority, one-commit policy verification, repository-scoped integrity quarantine, bounded operator evidence, and receive-pack journaling."
       include magrathea.namespaceCatalog.currentRepositoryPushAuthorityQueryPort
       include magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter
       include magrathea.repositoryGovernance.executeRawReceivePackCommandSetUseCase
       include magrathea.repositoryGovernance.executeGovernedReceivePackUseCase
+      include magrathea.repositoryGovernance.receivePackGovernanceAuthorityGate
+      include magrathea.repositoryGovernance.governanceIntegrityQuarantinePort
+      include magrathea.repositoryGovernance.sqliteGovernanceIntegrityQuarantineStore
       include magrathea.repositoryGovernance.currentPushRepositoryAuthorityPort
       include magrathea.repositoryGovernance.acceptedReceivePackAuditPort
       include magrathea.repositoryGovernance.sqliteAcceptedReceivePackAuditStore
@@ -928,6 +1174,24 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       autoLayout lr
     }
 
+    component magrathea.repositoryGovernance "PolicyPanelComponents" {
+      title "C3 Repository Governance: Policy Panel Query Ports"
+      description "Shows planned read-only policy panel query ports for profile preview, semantic diff, conformance reporting, and binding history."
+      include magrathea.repositoryGovernance.profilePreviewPort
+      include magrathea.repositoryGovernance.semanticDiffPort
+      include magrathea.repositoryGovernance.conformanceReportPort
+      include magrathea.repositoryGovernance.policyHistoryPort
+      include magrathea.repositoryGovernance.workflowProfileRepositoryPort
+      include magrathea.repositoryGovernance.workflowBindingRepositoryPort
+      include magrathea.repositoryGovernance.policyCompilerEvaluator
+      include magrathea.repositoryGovernance.sqliteAcceptedReceivePackAuditStore
+      include magrathea.repositoryGovernance.sqliteReceivePackPermissionDenialAuditStore
+      include magrathea.repositoryGovernance.sqliteRawReceivePackDenialAuditStore
+      include magrathea.repositoryGovernance.sqliteGovernanceResourceAuditStore
+      include magrathea.metadataStore
+      autoLayout lr
+    }
+
     component magrathea.gitRepository "PlannedGitRepositorySafetyComponents" {
       title "C3 Git Repository Service: Cross-Repository Quarantine and Fenced Migration"
       description "Shows quarantined cross-repository transfer and fenced migration Git boundaries without cross-store atomicity claims."
@@ -958,6 +1222,25 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       include magrathea.webExperience
       include magrathea.metadataStore
       include magrathea.governanceGitStore
+      autoLayout lr
+    }
+
+    component magrathea.codeReview "CodeReviewComponents" {
+      title "C3 Code Review: Pull Request Lifecycle"
+      description "Shows pull request use cases, repository ports, authorization ports, and SQLite adapter for PR lifecycle."
+      include collaborator
+      include magrathea.codeReview.openPullRequestUseCase
+      include magrathea.codeReview.closePullRequestUseCase
+      include magrathea.codeReview.addCommentUseCase
+      include magrathea.codeReview.executePullRequestMergeUseCase
+      include magrathea.codeReview.pullRequestRepositoryPort
+      include magrathea.codeReview.pullRequestReadAuthorizationPort
+      include magrathea.codeReview.sqlitePullRequestRepositoryAdapter
+      include magrathea.identityAccess
+      include magrathea.namespaceCatalog
+      include magrathea.gitRepository
+      include magrathea.repositoryGovernance
+      include magrathea.metadataStore
       autoLayout lr
     }
 
@@ -1347,6 +1630,24 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       autoLayout lr
     }
 
+    dynamic magrathea.repositoryGovernance "ReceivePackGovernanceIntegrityQuarantine" {
+      title "Runtime: Receive-Pack Governance Integrity Quarantine"
+      description "A failed pinned-authority check atomically fences one repository with bounded evidence before generic denial; cleanup promotes nothing and leaves hosted refs and ordinary objects unchanged."
+      magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.bareRepositoryStore "1. Ingest incoming objects only into a fresh physical quarantine"
+      magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.repositoryGovernance.executeGovernedReceivePackUseCase "2. Submit stable UUID and exact commands while objects remain quarantined"
+      magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter "3. Check fresh direct push permission and repository writability"
+      magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.sqliteGovernanceIntegrityQuarantineStore "4. Deny when the repository-scoped integrity fence is active"
+      magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.receivePackGovernanceAuthorityGate "5. Require verified authority before intent, policy audit, or Git effects"
+      magrathea.repositoryGovernance.receivePackGovernanceAuthorityGate -> magrathea.repositoryGovernance.localGitGovernanceStoreAdapter "6. Pin one existing commit and read exact binding, source, and manifest"
+      magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.governanceGitStore "7. Read private authority without creation or moving-head rereads"
+      magrathea.repositoryGovernance.receivePackGovernanceAuthorityGate -> magrathea.repositoryGovernance.strictPolicyYamlValidator "8. Verify compatibility, identity, normalized semantics, and hash"
+      magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.sqliteGovernanceIntegrityQuarantineStore "9. Atomically activate quarantine and request bounded operator evidence"
+      magrathea.repositoryGovernance.sqliteGovernanceIntegrityQuarantineStore -> magrathea.metadataStore "10. Commit the fence and evidence before generic denial"
+      magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.repositoryGovernance.executeGovernedReceivePackUseCase "11. Receive only the tenant-neutral ref update rejection"
+      magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.bareRepositoryStore "12. Delete quarantine without promotion or hosted-ref mutation"
+      autoLayout lr
+    }
+
     dynamic magrathea "QuarantinedGovernedPushTarget" {
       title "Runtime: Quarantined Governed Push"
       description "Future safety increment beyond current one-command paths: recoverable promotion failure, universal fencing and reconciliation, and server-mandatory atomic multi-command refs."
@@ -1373,18 +1674,194 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       autoLayout lr
     }
 
-    dynamic magrathea "PullRequestMerge" {
-      title "Runtime: Pull Request Merge"
-      description "Revalidates review, policy, authorization, and tip facts before a conditional expected-ID merge update and durable audit."
-      collaborator -> magrathea.webExperience "1. Request pull request merge" "HTTPS"
-      magrathea.webExperience -> magrathea.codeReview "2. Invoke the authenticated merge use case" "In-process application port"
-      magrathea.codeReview -> magrathea.metadataStore "3. Reload pull request, tips, gates, and intent state" "SQLite/JDBC on bounded scheduler"
-      magrathea.codeReview -> magrathea.identityAccess "4. Reauthorize merge and target-ref mutation" "In-process application port"
-      magrathea.codeReview -> magrathea.namespaceCatalog "5. Resolve stable repository identities and lifecycle state" "In-process application port"
-      magrathea.codeReview -> magrathea.repositoryGovernance "6. Evaluate the exact merge proposal against current policy" "In-process application port"
-      magrathea.codeReview -> magrathea.gitRepository "7. Request the accepted expected-ID merge update" "In-process application port"
-      magrathea.gitRepository -> magrathea.bareRepositoryStore "8. Update the target only while expected IDs match"
-      magrathea.codeReview -> magrathea.metadataStore "9. Record merged state, intent completion, and audit" "SQLite/JDBC on bounded scheduler"
+    dynamic magrathea.codeReview "PullRequestOpen" {
+      title "Runtime: PR-001 — Open Pull Request"
+      description "Alice opens a pull request from feature/navigation to main: authorizes source-read and target-read, validates current tips, and persists the new PR."
+      collaborator -> magrathea.webExperience "1. Request open pull request" "HTTPS"
+      magrathea.webExperience -> magrathea.codeReview.openPullRequestUseCase "2. Invoke open PR use case" "In-process application port"
+      magrathea.codeReview.openPullRequestUseCase -> magrathea.namespaceCatalog "3. Resolve stable source and target repository identities" "In-process application port"
+      magrathea.codeReview.openPullRequestUseCase -> magrathea.codeReview.pullRequestReadAuthorizationPort "4. Check source-read and target-read permission" "Reactor Mono"
+      magrathea.codeReview.openPullRequestUseCase -> magrathea.codeReview.pullRequestRepositoryPort "5. Persist the new pull request" "Reactor Mono"
+      magrathea.codeReview.pullRequestRepositoryPort -> magrathea.codeReview.sqlitePullRequestRepositoryAdapter "6. Implement PR persistence" "Reactive port"
+      magrathea.codeReview.sqlitePullRequestRepositoryAdapter -> magrathea.metadataStore "7. Store pull request in SQLite" "SQLite/JDBC on bounded scheduler"
+      autoLayout lr
+    }
+
+    dynamic magrathea.codeReview "PullRequestComment" {
+      title "Runtime: PR-002 — Add Comment"
+      description "Bob adds a comment to an open PR: checks view/comment permission, persists the comment."
+      collaborator -> magrathea.webExperience "1. Request add comment" "HTTPS"
+      magrathea.webExperience -> magrathea.codeReview.addCommentUseCase "2. Invoke add comment use case" "In-process application port"
+      magrathea.codeReview.addCommentUseCase -> magrathea.codeReview.pullRequestReadAuthorizationPort "3. Check view/comment permission" "Reactor Mono"
+      magrathea.codeReview.addCommentUseCase -> magrathea.codeReview.pullRequestRepositoryPort "4. Persist the comment" "Reactor Mono"
+      magrathea.codeReview.pullRequestRepositoryPort -> magrathea.codeReview.sqlitePullRequestRepositoryAdapter "5. Implement comment persistence" "Reactive port"
+      magrathea.codeReview.sqlitePullRequestRepositoryAdapter -> magrathea.metadataStore "6. Store comment in SQLite" "SQLite/JDBC on bounded scheduler"
+      autoLayout lr
+    }
+
+    dynamic magrathea.codeReview "PullRequestClose" {
+      title "Runtime: PR-003 — Close Pull Request"
+      description "Alice closes an open PR: checks close permission, updates PR status to CLOSED."
+      collaborator -> magrathea.webExperience "1. Request close pull request" "HTTPS"
+      magrathea.webExperience -> magrathea.codeReview.closePullRequestUseCase "2. Invoke close PR use case" "In-process application port"
+      magrathea.codeReview.closePullRequestUseCase -> magrathea.codeReview.pullRequestReadAuthorizationPort "3. Check close permission" "Reactor Mono"
+      magrathea.codeReview.closePullRequestUseCase -> magrathea.codeReview.pullRequestRepositoryPort "4. Update PR status to CLOSED" "Reactor Mono"
+      magrathea.codeReview.pullRequestRepositoryPort -> magrathea.codeReview.sqlitePullRequestRepositoryAdapter "5. Implement PR status update" "Reactive port"
+      magrathea.codeReview.sqlitePullRequestRepositoryAdapter -> magrathea.metadataStore "6. Store updated PR status in SQLite" "SQLite/JDBC on bounded scheduler"
+      autoLayout lr
+    }
+
+    dynamic magrathea.codeReview "PullRequestMerge" {
+      title "Runtime: PR-004 — Merge Pull Request"
+      description "Bob merges an authorized and mergeable PR: revalidates tips, authorization, policy, and executes merge commit with expected-ID target CAS."
+      collaborator -> magrathea.webExperience "1. Request merge pull request" "HTTPS"
+      magrathea.webExperience -> magrathea.codeReview.executePullRequestMergeUseCase "2. Invoke execute merge use case" "In-process application port"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.codeReview.pullRequestRepositoryPort "3. Read current PR, approval, check, and permission state" "Reactor Mono"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.codeReview.pullRequestReadAuthorizationPort "4. Reauthorize merge permission at execution" "Reactor Mono"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.identityAccess "5. Reauthorize pull request and target-ref mutations" "In-process application port"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.namespaceCatalog "6. Resolve stable source and target repository identities" "In-process application port"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.repositoryGovernance "7. Request mutation decision from current review, actor, binding, and ref facts" "In-process application port"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.gitRepository "8. Read current source/target tips and request expected-ID ref update" "In-process application port"
+      magrathea.gitRepository -> magrathea.bareRepositoryStore "9. Update target ref only while expected IDs match"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.codeReview.pullRequestRepositoryPort "10. Record merged state and audit" "Reactor Mono"
+      autoLayout lr
+    }
+
+    dynamic magrathea.codeReview "PullRequestStaleMerge" {
+      title "Runtime: PR-005 — Stale Ref Makes Merge Decision Stale"
+      description "Stale source/target tip IDs cause revalidation failure and rejection of the merge."
+      collaborator -> magrathea.webExperience "1. Request merge pull request" "HTTPS"
+      magrathea.webExperience -> magrathea.codeReview.executePullRequestMergeUseCase "2. Invoke execute merge use case" "In-process application port"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.codeReview.pullRequestRepositoryPort "3. Read current PR, approval, check, and permission state" "Reactor Mono"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.codeReview.pullRequestReadAuthorizationPort "4. Reauthorize merge permission at execution" "Reactor Mono"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.identityAccess "5. Reauthorize pull request and target-ref mutations" "In-process application port"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.namespaceCatalog "6. Resolve stable source and target repository identities" "In-process application port"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.gitRepository "7. Read current source/target tips — stale IDs detected" "In-process application port"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.codeReview.pullRequestRepositoryPort "8. Record merge rejection due to stale tips" "Reactor Mono"
+      autoLayout lr
+    }
+
+    dynamic magrathea.codeReview "PullRequestRevokedMerge" {
+      title "Runtime: PR-006 — Merge Permission Revoked Before Execution"
+      description "Merge permission is revoked between PR read and execution-time reauthorization, causing rejection."
+      collaborator -> magrathea.webExperience "1. Request merge pull request" "HTTPS"
+      magrathea.webExperience -> magrathea.codeReview.executePullRequestMergeUseCase "2. Invoke execute merge use case" "In-process application port"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.codeReview.pullRequestRepositoryPort "3. Read current PR, approval, check, and permission state" "Reactor Mono"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.codeReview.pullRequestReadAuthorizationPort "4. Reauthorize merge permission at execution — revoked" "Reactor Mono"
+      magrathea.codeReview.executePullRequestMergeUseCase -> magrathea.codeReview.pullRequestRepositoryPort "5. Record merge rejection due to revoked permission" "Reactor Mono"
+      autoLayout lr
+    }
+
+    dynamic magrathea.webExperience "ApiRootDiscovery" {
+      title "Runtime: Authorization-Filtered HAL API Root Discovery"
+      description "Authenticated client discovers /api and receives only links authorized for their principal."
+      apiClient -> magrathea.webExperience.restApiRootHandler "1. GET /api with Authorization Bearer token"
+      magrathea.webExperience.restApiRootHandler -> magrathea.webExperience.restApiAuthorizationPort "2. Query principal permissions"
+      magrathea.webExperience.restApiRootHandler -> magrathea.identityAccess "3. Resolve current authorization decisions"
+      magrathea.webExperience.restApiRootHandler -> magrathea.webExperience.localBearerAdmissionBoundary "4. Verify bearer token and extract principal"
+      magrathea.webExperience.restApiRootHandler -> magrathea.webExperience.oidcBearerAdmissionBoundary "5. Verify OIDC bearer token if OIDC mode"
+      magrathea.webExperience.restApiRootHandler -> apiClient "6. Return HAL+JSON with only authorized links"
+      autoLayout lr
+    }
+
+    dynamic magrathea.webExperience "ApiProblemResponse" {
+      title "Runtime: RFC 9457 Safe Problem Response"
+      description "Any REST request failure produces a stable application/problem+json with correlation ID and safe diagnostics."
+      apiClient -> magrathea.webExperience.restApiRootHandler "1. Request that fails validation, authorization, or domain logic"
+      magrathea.webExperience.restApiRootHandler -> magrathea.webExperience.problemBuilder "2. Delegate error to RFC 9457 builder"
+      magrathea.webExperience.problemBuilder -> magrathea.webExperience.restApiRootHandler "3. Return problem with stable type, correlation ID, and safe errors[]"
+      magrathea.webExperience.restApiRootHandler -> apiClient "4. Return application/problem+json response"
+      autoLayout lr
+    }
+
+    dynamic magrathea.webExperience "PolicyPreview" {
+      title "Runtime: GOV-021 — Policy Preview"
+      description "Alice selects an exact profile while creating a repository; preview is read-only and never creates, binds, or makes the repository writable."
+      apiClient -> magrathea.webExperience.policyPanelHandler "1. GET /api/repositories/{repositoryId}/policy/preview?family=magrathea:git-flow&version=1.0.0"
+      magrathea.webExperience.policyPanelHandler -> magrathea.webExperience.policyPanelAuthorizationPort "2. Query principal preview permission"
+      magrathea.webExperience.policyPanelHandler -> magrathea.repositoryGovernance.profilePreviewPort "3. Request profile preview"
+      magrathea.repositoryGovernance.profilePreviewPort -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "4. Resolve exact profile definition and compiled snapshot"
+      magrathea.repositoryGovernance.profilePreviewPort -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "5. Resolve current binding revision context"
+      magrathea.repositoryGovernance.profilePreviewPort -> magrathea.webExperience.policyPanelHandler "6. Return preview with provenance, compatibility, hash, bootstrap requirements"
+      magrathea.webExperience.policyPanelHandler -> apiClient "7. Return authorization-filtered preview; no creation, binding, or writability side effect"
+      autoLayout lr
+    }
+
+    dynamic magrathea.webExperience "UpgradeDiff" {
+      title "Runtime: GOV-022 — Upgrade Diff"
+      description "Alice requests a same-family semantic diff between current version 1.0.0 and candidate 1.0.1; activation requires acknowledgement."
+      apiClient -> magrathea.webExperience.policyPanelHandler "1. GET /api/repositories/{repositoryId}/policy/diff?source=1.0.0&candidate=1.0.1"
+      magrathea.webExperience.policyPanelHandler -> magrathea.webExperience.policyPanelAuthorizationPort "2. Query principal preview permission for both versions"
+      magrathea.webExperience.policyPanelHandler -> magrathea.repositoryGovernance.semanticDiffPort "3. Request semantic diff"
+      magrathea.repositoryGovernance.semanticDiffPort -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "4. Resolve source and candidate profile versions"
+      magrathea.repositoryGovernance.semanticDiffPort -> magrathea.repositoryGovernance.policyCompilerEvaluator "5. Compute changed protections, gates, lifecycle effects"
+      magrathea.repositoryGovernance.semanticDiffPort -> magrathea.webExperience.policyPanelHandler "6. Return exact versions, hashes, and impact analysis"
+      magrathea.webExperience.policyPanelHandler -> apiClient "7. Return diff; activation unavailable until acknowledgement"
+      autoLayout lr
+    }
+
+    dynamic magrathea.webExperience "ConformanceReport" {
+      title "Runtime: GOV-023 — Conformance Report"
+      description "Alice views a conformance report against candidate profile hash; report labels stale when relevant facts change."
+      apiClient -> magrathea.webExperience.policyPanelHandler "1. GET /api/repositories/{repositoryId}/policy/conformance?candidate=sha256:profile-b"
+      magrathea.webExperience.policyPanelHandler -> magrathea.webExperience.policyPanelAuthorizationPort "2. Query principal preview permission"
+      magrathea.webExperience.policyPanelHandler -> magrathea.repositoryGovernance.conformanceReportPort "3. Request conformance report"
+      magrathea.repositoryGovernance.conformanceReportPort -> magrathea.repositoryGovernance.workflowProfileRepositoryPort "4. Resolve candidate profile definition"
+      magrathea.repositoryGovernance.conformanceReportPort -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "5. Resolve current binding and snapshot facts"
+      magrathea.repositoryGovernance.conformanceReportPort -> magrathea.repositoryGovernance.policyCompilerEvaluator "6. Evaluate snapshot conformance"
+      magrathea.repositoryGovernance.conformanceReportPort -> magrathea.webExperience.policyPanelHandler "7. Return violations, remediation, staleness label"
+      magrathea.webExperience.policyPanelHandler -> apiClient "8. Return report; stale report cannot activate upgrade"
+      autoLayout lr
+    }
+
+    dynamic magrathea.webExperience "PolicyHistory" {
+      title "Runtime: GOV-024 — Policy History"
+      description "Alice views binding revision history and policy audit decisions; rollback presented as new binding revision."
+      apiClient -> magrathea.webExperience.policyPanelHandler "1. GET /api/repositories/{repositoryId}/policy/history"
+      magrathea.webExperience.policyPanelHandler -> magrathea.webExperience.policyPanelAuthorizationPort "2. Query principal view-history permission"
+      magrathea.webExperience.policyPanelHandler -> magrathea.repositoryGovernance.policyHistoryPort "3. Request policy history"
+      magrathea.repositoryGovernance.policyHistoryPort -> magrathea.repositoryGovernance.workflowBindingRepositoryPort "4. Query binding revision history"
+      magrathea.repositoryGovernance.policyHistoryPort -> magrathea.repositoryGovernance.sqliteAcceptedReceivePackAuditStore "5. Query accepted push audit records"
+      magrathea.repositoryGovernance.policyHistoryPort -> magrathea.repositoryGovernance.sqliteReceivePackPermissionDenialAuditStore "6. Query permission denial audit records"
+      magrathea.repositoryGovernance.policyHistoryPort -> magrathea.repositoryGovernance.sqliteRawReceivePackDenialAuditStore "7. Query raw policy denial audit records"
+      magrathea.repositoryGovernance.policyHistoryPort -> magrathea.repositoryGovernance.sqliteGovernanceResourceAuditStore "8. Query resource admission audit records"
+      magrathea.repositoryGovernance.policyHistoryPort -> magrathea.webExperience.policyPanelHandler "9. Return binding entries and policy decisions"
+      magrathea.webExperience.policyPanelHandler -> apiClient "10. Return history with family, version, hash, revision, actor, reason, outcome"
+      autoLayout lr
+    }
+
+    dynamic magrathea.identityAccess "ReactiveEventLoopIsolation" {
+      title "Runtime: Reactive Event-Loop Isolation and Saturation Handling"
+      description "Shows how blocking Argon2id, key generation, and key replacement work is delegated to dedicated bounded executors. Queue exhaustion produces controlled Unavailability outcomes instead of blocking the event loop."
+      administrator -> magrathea.webExperience.localCredentialExchangeHttpAdapter "1. Present credentials via HTTPS"
+      magrathea.webExperience.localCredentialExchangeHttpAdapter -> magrathea.identityAccess.localCredentialExchangeService "2. Delegate credential exchange on the event-loop thread"
+      magrathea.identityAccess.localCredentialExchangeService -> magrathea.identityAccess.argon2idLocalCredentialVerifier "3. Request Argon2id verification"
+      magrathea.identityAccess.argon2idLocalCredentialVerifier -> magrathea.identityAccess.argon2idBlockingWorkScheduler "4. Offload verification to bounded executor"
+      magrathea.identityAccess.argon2idBlockingWorkScheduler -> magrathea.identityAccess.overloadGuard "5. Report queue exhaustion on saturation"
+      magrathea.identityAccess.overloadGuard -> magrathea.identityAccess.localCredentialExchangeService "6. Map saturation to controlled Unavailability"
+      magrathea.identityAccess.installationSigningKeyAdapter -> magrathea.identityAccess.keyGenerationBlockingWorkScheduler "7. Delegate P-256 key generation to bounded executor"
+      magrathea.identityAccess.installationSigningKeyAdapter -> magrathea.identityAccess.keyReplacementBlockingWorkScheduler "8. Delegate key file replacement to bounded executor"
+      magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.keyGenerationBlockingWorkScheduler "9. Delegate recovery key generation to bounded executor"
+      magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.keyReplacementBlockingWorkScheduler "10. Delegate recovery key file replacement to bounded executor"
+      magrathea.identityAccess.keyGenerationBlockingWorkScheduler -> magrathea.identityAccess.overloadGuard "11. Report queue exhaustion"
+      magrathea.identityAccess.keyReplacementBlockingWorkScheduler -> magrathea.identityAccess.overloadGuard "12. Report queue exhaustion"
+      magrathea.identityAccess.overloadGuard -> magrathea.identityAccess.localAdministratorRecoveryService "13. Map saturation to controlled Unavailability"
+      autoLayout lr
+    }
+
+    dynamic magrathea.identityAccess "StartupSecurityValidation" {
+      title "Runtime: Startup Security Validation"
+      description "Shows pre-bind security validation sequence: the installation operator triggers lifecycle gate, which invokes SecurityValidationConfiguration to validate security mode, transport binding, and OIDC issuer pre-bind before allowing listener startup."
+      installationOperator -> magrathea.identityAccess.localAdministratorCommandAdapter "1. Run stopped-service operations"
+      magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.identityAccess.securityValidationConfiguration "2. Triggers pre-bind validation"
+      magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.securityModeValidator "3. Validates security mode"
+      magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.listenerTransportValidator "4. Validates transport binding"
+      magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.oidcPreBindValidator "5. Validates OIDC issuer pre-bind"
+      magrathea.identityAccess.securityModeValidator -> magrathea.identityAccess.localCredentialExchangeService "6. Confirms LOCAL mode"
+      magrathea.identityAccess.securityModeValidator -> magrathea.identityAccess.oidcBearerAuthenticationManager "7. Confirms OIDC mode"
+      magrathea.identityAccess.listenerTransportValidator -> magrathea.webExperience.localBearerAdmissionBoundary "8. Confirms TLS transport"
+      magrathea.identityAccess.oidcPreBindValidator -> magrathea.identityAccess.trustedOidcIssuerClient "9. Fetches and validates issuer metadata"
+      magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.localRuntimeLifecycleGate "10. Reports validation result"
       autoLayout lr
     }
 

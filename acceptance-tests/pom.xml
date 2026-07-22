@@ -14,7 +14,7 @@
       <groupId>works.magrathea.git</groupId>
       <artifactId>bootstrap-application</artifactId>
       <version>${project.version}</version>
-      <scope>test</scope>
+      <scope>compile</scope>
     </dependency>
     <dependency>
       <groupId>io.cucumber</groupId>

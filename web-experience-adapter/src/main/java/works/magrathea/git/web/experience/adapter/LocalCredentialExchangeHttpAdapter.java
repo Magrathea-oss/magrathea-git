@@ -47,31 +47,11 @@ public final class LocalCredentialExchangeHttpAdapter {
 
     public RouterFunction<ServerResponse> routes() {
         return RouterFunctions.route()
-                .GET(DISCOVERY_PATH, this::discover)
                 .POST(
                         EXCHANGE_PATH,
                         RequestPredicates.contentType(MediaType.APPLICATION_JSON),
                         this::exchange)
                 .build();
-    }
-
-    private Mono<ServerResponse> discover(ServerRequest request) {
-        if (request.headers().firstHeader(HttpHeaders.AUTHORIZATION) == null) {
-            return discoveryRepresentation();
-        }
-        return request.principal()
-                .flatMap(ignored -> discoveryRepresentation())
-                .switchIfEmpty(problem(HttpStatus.UNAUTHORIZED, null));
-    }
-
-    private Mono<ServerResponse> discoveryRepresentation() {
-        Map<String, Object> relation = new LinkedHashMap<>();
-        relation.put("href", exchangeUri.toASCIIString());
-        relation.put("templated", false);
-        Map<String, Object> links = Map.of(DISCOVERY_RELATION, relation);
-        return ServerResponse.ok()
-                .contentType(HAL_JSON)
-                .bodyValue(Map.of("_links", links));
     }
 
     private Mono<ServerResponse> exchange(ServerRequest request) {

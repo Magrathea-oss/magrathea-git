@@ -3,7 +3,7 @@ Ability: Discover and use the REST API through authorized HAL affordances
   Clients begin at one discovery entry point and follow stable public links.
   Links describe what the current principal may presently attempt, while the server remains the authority.
 
-  @REQ-API-001 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-API-001 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Discover the API through authorization-filtered stable public links
     Given the configured public origin is "https://git.example.test"
     And authenticated principal "alice" may list repositories but may not administer the installation
@@ -29,7 +29,7 @@ Ability: Discover and use the REST API through authorized HAL affordances
     And authorization is enforced identically when a request is made without first obtaining a link
     And omitting a link never acts as the enforcement boundary
 
-  @REQ-API-003 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-API-003 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario Outline: Return stable safe RFC 9457 problems at the responsible boundary
     Given authenticated principal "alice" submits a request with <condition>
     When the API rejects the request

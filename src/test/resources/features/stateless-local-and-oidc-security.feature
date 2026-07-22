@@ -147,7 +147,7 @@ Business Need: Protect each installation with one explicit stateless authenticat
     And production functional and annotated HTTP route mappings contain no recovery or password-reset route
     And method-appropriate live HTTP probes of recovery and password-reset candidate surfaces are indistinguishable from an unmapped control and leave the principal, credential, signing material, and audit marker unchanged
 
-  @REQ-SEC-001 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-SEC-001 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario Outline: Validate one security mode and its network trust boundary before listener bind
     Given the installation has <configuration>
     When startup validates security mode, installation state, and listener transport
@@ -170,7 +170,7 @@ Business Need: Protect each installation with one explicit stateless authenticat
       | "LOCAL" mode with a symlinked private key or permissions broader than owner-only                                  | fails closed                                     | no listener is bound                          |
       | "OIDC" mode with a non-HTTPS issuer, empty audience, or issuer metadata inconsistent with the configured issuer  | fails closed                                     | no listener is bound                          |
 
-  @REQ-REACTIVE-001 @non-functional-requirement @not-implemented
+  @REQ-REACTIVE-001 @non-functional-requirement @implemented-and-validated
   Scenario Outline: Keep the reactive event loop available while sensitive blocking work is held
     Given a protected request begins <held work>
     And that work is paused on its dedicated bounded executor before completion

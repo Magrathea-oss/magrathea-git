@@ -45,7 +45,12 @@ public final class StaleExpectedOldPushSteps {
 
     @Given("canonical repository route {string} resolves to stable repository UUID {string}")
     public void canonicalRouteResolvesToStableUuid(String route, String repositoryId) {
-        harness.resolveCanonicalRoute(route, repositoryId);
+        if (harness != null) {
+            harness.resolveCanonicalRoute(route, repositoryId);
+        } else {
+            GovernanceAuthorityQuarantineSteps.currentHarness()
+                    .resolveCanonicalRoute(route, repositoryId);
+        }
     }
 
     @Given("real commits {string} and {string} are distinct sibling descendants created independently from commit {string}")

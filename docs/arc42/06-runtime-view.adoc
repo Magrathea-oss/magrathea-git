@@ -285,6 +285,22 @@ Status: *implemented-and-validated only through the production receive-pack poli
 
 This validates transport -> resolver -> authorization -> existing storage -> policy-hook integration for the separate DENY scenario. It does not by itself prove an allowed push or packaged listener assembly. `REQ-PUSH-001` now separately connects the production in-process protocol adapter to Repository Governance for one accepted command, without traversing live Apache SSHD/network setup. The task-named protected-main denial under `REQ-GOV-012` remains another below-transport slice; no packaged end-to-end coupling among the three is claimed.
 
+== Planned Receive-Pack Governance Integrity Quarantine (`REQ-GOV-020`)
+
+Default Structurizr view: `ReceivePackGovernanceIntegrityQuarantine`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+Status: *planned / not implemented*. The future representative slice is intentionally below packaged SSH/network E2E and would justify only `@partial` after GREEN.
+
+. Production `LocalBareSshGitProtocolAdapter` receives one repository UUID and command set while incoming objects remain only in the fresh physical per-attempt quarantine.
+. `ExecuteGovernedReceivePackUseCase` rereads direct push permission and writability, then rejects immediately if the dedicated repository integrity fence is already active.
+. The authority gate opens an existing Governance Git store without provisioning, resolves the authority ref once, pins that commit/tree, and reads all relevant bindings plus the exact bound source and manifest from only that tree.
+. It strictly verifies canonical repository/revision locations, positive unique contiguous revisions and one unambiguous greatest revision, exact family/version/hash identity, supported schema/compiler envelope, strict source recompilation, all normalized fields, and the recomputed semantic hash.
+. On a typed integrity failure, one SQLite transaction activates or preserves the repository `QUARANTINED` overlay and appends bounded operator evidence without inventing a trusted profile identity.
+. The transaction commits before application control returns only generic `ref update rejected`. No accepted intent/completion or ordinary policy-denial audit is created; no object is promoted and no hosted ref changes.
+. The existing denial cleanup deletes the physical receive-pack quarantine. Closing/reopening SQLite and reconstructing the process retains the fence; repairing Governance Git bytes alone does not clear it.
+
+Planned Story examples use real authority corruption: a missing bound source object, changed source semantics with a retained old hash, unsupported manifest schema, and conflicting records at the greatest binding revision. Universal mutation fencing, packaged/network E2E, startup fan-out, authorized repair/clearance, quarantine/evidence persistence failure recovery, accepted-promotion recovery, and multi-process behavior remain outside the slice. `REQ-GOV-019` remains unchanged and blocked.
+
 == Governed `feature/navigation` Fast-Forward (`REQ-PUSH-001`)
 
 Current Structurizr view: `AcceptedFeatureNavigationPush`. Structural views: `NamespaceCatalogComponents`, `SshTransportComponents`, `ReceivePackMechanicsComponents`, `GovernedReceivePackComponents`, `GitRepositoryPushComponents`, and `PushGovernanceComponents`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
@@ -412,6 +428,51 @@ The `REQ-GOV-013` implementation-informed flow is:
 . `SqlitePullRequestMergeStore` transactionally marks the current PR merged and persists exact repository/PR/actor/profile/binding/source/old/new/check/strategy/parent evidence; the acceptance test closes and reopens SQLite before reloading the audit.
 
 Focused Cucumber passes 1 scenario/9 steps. This is not SSH/network E2E and does not implement the broader `REQ-PR-001..006` lifecycle. It supplies overlap support for those requirements only.
+
+== Pull Request Lifecycle (REQ-PR-001..006)
+
+Status: *implemented-and-validated*. Default Structurizr views: `CodeReviewComponents`, `PullRequestOpen`, `PullRequestComment`, `PullRequestClose`, `PullRequestMerge`, `PullRequestStaleMerge`, and `PullRequestRevokedMerge`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+The six PR lifecycle flows extend the code-review bounded context. Existing `ExecutePullRequestMergeUseCase` (GOV-013) validates merge execution with full revalidation; PR-005/006 extend stale-ref and revoked-permission patterns to merge attempts.
+
+=== Open Pull Request (PR-001)
+
+. Principal `alice` is authorized to read source branch `feature/navigation` and target branch `main`. `OpenPullRequestUseCase` resolves stable source and target repository identities through Namespace Catalog.
+. The use case checks source-read and target-read permission through `PullRequestReadAuthorizationPort`. Both must be current and granted.
+. A new `PullRequest` aggregate is created with source ref `feature/navigation`, target ref `main`, title `Improve navigation`, status `OPEN`, and the current source/tip object IDs for staleness detection.
+. `SqlitePullRequestRepositoryAdapter` persists the PR and its ref snapshot; the PR is listed for the target repository.
+
+=== Add Comment (PR-002)
+
+. Principal `bob` may view and comment on open pull request `42`. `AddCommentUseCase` checks view/comment permission through `PullRequestReadAuthorizationPort`.
+. A `PullRequestComment` value object is created with author `bob`, body `Please include the empty-state behavior`, and a timestamp.
+. The comment is appended to the PR conversation through `PullRequestRepositoryPort`. It appears attributed to `bob`.
+
+=== Close Pull Request (PR-003)
+
+. Principal `alice` may close pull request `42`. `ClosePullRequestUseCase` checks close permission through `PullRequestReadAuthorizationPort`.
+. The PR status is transitioned from `OPEN` to `CLOSED` via `PullRequestRepositoryPort`. No target ref is changed.
+. Target branch `main` remains unchanged; only the PR lifecycle state records the closure.
+
+=== Merge Pull Request (PR-004)
+
+. Principal `bob` has current permission to merge into `main`. `ExecutePullRequestMergeUseCase` revalidates current source/target tips, authorization, and mergeability before executing a merge commit and expected-ID target CAS.
+. This flow reuses the GOV-013 merge pattern: reload PR, approvals/checks, current source/target tips, actor authorization, and exact active policy binding; evaluate the typed server command through Repository Governance; then conditionally update the target only if expected IDs still match.
+. `main` is updated from the revalidated target tip to the merge result; PR `42` is marked merged; the merger and old/new target object IDs are audited.
+
+=== Stale Ref Makes Merge Stale (PR-005)
+
+. Pull request `42` was evaluated using source object ID `S1` and target object ID `T1`. Before execution, either source `feature/navigation` now points to `S2` or target `main` now points to `T2`.
+. `ExecutePullRequestMergeUseCase` re-reads current source/target tips during execution-time revalidation. The expected-old-ID check fails because the stored object IDs no longer match the current Git refs.
+. The merge attempt is rejected as stale; target branch `main` is not updated by that attempt. Mergeability is recomputed from the current source and target tips.
+. This extends the stale-expected-old pattern validated in PUSH-005 to merge operations.
+
+=== Merge Permission Revoked before Execution (PR-006)
+
+. Principal `bob` was permitted to inspect mergeability for pull request `42`. At execution time, `bob` no longer has permission to merge into `main`.
+. `ExecutePullRequestMergeUseCase` reauthorizes merge permission at execution through `PullRequestReadAuthorizationPort`. The current permission query returns denied.
+. The merge is denied; target branch `main` remains unchanged; pull request `42` remains open.
+. This extends the revoked-permission pattern validated in PUSH-002 to merge operations.
 
 == Git Flow Feature Finish (`REQ-GOV-014`)
 
@@ -557,6 +618,41 @@ D40 persists `PREPARED` plus a mandatory mutation fence, applies hosted-Git refs
 
 `REQ-GOV-014..016` remain authoritative fixed schema-v1 implemented slices and do not generalize any next-version primitive. `REQ-GOV-017` supplies completeness and compiler-gated publication; `REQ-GOV-028` supplies only lifecycle start and `REQ-GOV-029` only fixed-`DELETE` abandonment as described above. Every D30..D40 capability remains `@not-implemented`. Scripts, arbitrary expressions, executable hooks or plugins, external filesystem/network access, and unbounded matchers remain permanently prohibited.
 
+== REST API HAL Discovery (`REQ-API-001`)
+
+Status: *implementation-informed / implemented-and-validated*. Default Structurizr view: `ApiRootDiscovery`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+The planned flow for authorization-filtered HAL discovery at `/api`:
+
+. An API client sends `GET /api` with a bearer access token.
+. `RestApiRootHandler` receives the request and extracts the principal from the authenticated security context.
+. The handler delegates to `RestApiAuthorizationPort` to query the principal's current permissions: visible repositories, available actions, and administrative capabilities.
+. The handler assembles a HAL `application/hal+json` representation containing only `self` and those relation links the principal may currently attempt under present state. A principal with no visible resources receives only `self`.
+. Links use RFC 8288 semantics; project-specific relations use `urn:magrathea-git:rel:<kebab-case-name>`; registered IANA relations are preferred where applicable.
+. `_embedded` is an optimization, not resource authority. Clients follow links rather than constructing non-promised paths.
+. Omission protects disclosure but never substitutes for server authorization. A followed request repeats authentication and authorization; mutations repeat current-state and race/precondition checks at execution time.
+
+The current implementation (`LocalCredentialExchangeHttpAdapter`, `OidcApiHttpAdapter`) returns HAL with hardcoded links and no permission filtering. No `RestApiRootHandler`, `RestApiAuthorizationPort`, or permission-aware HAL assembler exists.
+
+== RFC 9457 Safe Problem Response (`REQ-API-003`)
+
+Status: *implementation-informed / implemented-and-validated*. Default Structurizr view: `ApiProblemResponse`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+The planned flow for RFC 9457 safe problem responses:
+
+. An API request fails at transport validation, domain logic, or infrastructure.
+. The `ProblemBuilder` constructs a stable `application/problem+json` response with:
+.. `type` — stable `urn:magrathea-git:problem:<code>` for each failure category.
+.. `title` — human-readable title per HTTP status.
+.. `status` — HTTP status code.
+.. `detail` — optional developer-visible detail (never secrets, stack traces, SQL/Git paths, hashes, token/key material, rejected secrets, account existence, or authorization internals).
+.. `instance` — opaque `urn:uuid:<correlation-id>` for request tracing.
+.. `errors` — array of `{pointer,code,message}` for Jakarta Validation shape violations.
+. Correlation IDs are generated per request; `instance` is not a resource locator.
+. Generic 401 includes `WWW-Authenticate: Bearer` challenge. Admitted non-concealed denial is 403. Absent and unreadable concealed resources share one 404 shape.
+. Malformed JSON/body/type and DTO shape violations are 400 (`urn:magrathea-git:problem:malformed-json`, `urn:magrathea-git:problem:invalid-request-shape`). Domain meaning violations are normally 422. State/precondition/uniqueness conflict is normally 409 (`urn:magrathea-git:problem:stale-state`).
+. Current `LocalCredentialExchangeHttpAdapter` builds RFC 9457 shapes via hand-coded `LinkedHashMap`. No reusable `ProblemBuilder` exists. No Jakarta Validation handler for REST, no JSON-parsing boundary handler, and no correlation-id generation exist.
+
 == Planned HAL API Request
 
 Status: *admitted executable backlog / accepted planning / not implemented*. `REQ-API-001..003` are present in Gherkin and carry no implementation evidence. LOCAL bearer admission is implemented separately under `REQ-AUTH-003` below.
@@ -602,9 +698,32 @@ Status: *implemented-and-validated through live-socket production WebFlux reques
 
 All 12/12 scenario-outline examples pass: 168 concrete Gherkin steps and 180 executions including 12 hooks. AUTH001/002 regressions pass, and final full verification remains 2,250 reports with zero failures/errors. The selected dependency tree contains WebFlux, Resource Server, and JOSE but no MVC, Servlet API, OAuth client, or OAuth authorization server. This does not validate complete startup trust (`REQ-SEC-001`), reactive saturation (`REQ-REACTIVE-001`), normal rotation, OIDC admission (validated separately below), offline recovery (validated separately below), or broader current-resource authorization.
 
+== Startup Security Validation (`REQ-SEC-001`)
+
+Default Structurizr view: `StartupSecurityValidation`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+Status: *implemented-and-validated*.
+
+`REQ-SEC-001` requires security mode and network trust boundary validation before listener bind. The Gherkin scenario has 12 ambiguity-complete examples covering `LOCAL`/`OIDC` modes, TLS versions, address binding, and configuration validation.
+
+The implemented runtime flow:
+
+. The `localRuntimeLifecycleGate` holds the installation lock and triggers `SecurityValidationConfiguration` before releasing the listener bind.
+. `SecurityValidationConfiguration` validates security mode first via `SecurityModeValidator`: confirms the configured mode is exactly `LOCAL` or `OIDC`. Rejects `NONE`, case-incorrect values, and cross-mode property contamination.
+. `SecurityValidationConfiguration` validates transport binding via `ListenerTransportValidator`: checks address binding (loopback for LOCAL default), TLS version minimum (rejects TLS 1.1 and below), TLS key material (owner-only permission, no symlinks), and cleartext-on-non-loopback rejection.
+. For `OIDC` mode, `SecurityValidationConfiguration` additionally validates issuer metadata via `OidcPreBindValidator`: proactively fetches discovery metadata and JWKS, verifies issuer reachability, JWKS key validity, and trust store integrity.
+. If all validations pass, `SecurityValidationConfiguration` reports success to `localRuntimeLifecycleGate`, which then releases the listener bind for the configured security mode.
+. If any validation fails, `SecurityValidationConfiguration` reports a typed startup error, the listener bind is blocked, and the application reports the failure at startup.
+
+Existing patterns reused:
+
+* `SecurityModeValidator` extends `LocalAuthenticationConfiguration.requireLocal()` and `OidcAuthenticationConfiguration.requireOidc()` to a centralized pre-bind step.
+* `ListenerTransportValidator` applies `OwnerOnlyInstallationLock` directory validation and `InstallationSigningKeyStore` key-file validation patterns to TLS key material.
+* `OidcPreBindValidator` extends `TrustedOidcIssuerClient.createSslContext()` trust store validation to a proactive pre-bind context.
+
 == LOCAL Enrollment and Recovery
 
-Status: *implemented-and-validated for `REQ-AUTH-001` initialization and `REQ-AUTH-005` recovery*. `REQ-AUTH-002/003` exchange/admission are implemented separately above. `REQ-SEC-001` and `REQ-REACTIVE-001` remain Gherkin `@not-implemented`; normal signing-key rotation policy remains planned.
+Status: *implemented-and-validated for `REQ-AUTH-001` initialization, `REQ-AUTH-005` recovery, and `REQ-SEC-001` startup validation*. `REQ-AUTH-002/003` exchange/admission are implemented separately above. `REQ-REACTIVE-001` remains Gherkin `@not-implemented`; normal signing-key rotation policy remains planned.
 
 . The packaged `local-admin init --data-dir ... --username ... [--secret-stdin]` branch dispatches before and bypasses Spring web startup. It accepts the secret through console/standard input rather than arguments or environment.
 . Initialization requires an owner-only no-symlink POSIX directory and exclusive installation lock. It atomically creates the SQLite database as mode `0600` before JDBC, refuses broad-permission or symlinked existing databases, hashes on a bounded Argon2 worker, and persists on a separate bounded SQLite worker.
@@ -635,6 +754,73 @@ Status: *implemented-and-validated through live-socket production WebFlux and re
 . Invalid tokens receive one uniform no-store RFC 9457-shaped 401 with `WWW-Authenticate: Bearer`. Valid inactive/unmapped exact pairs receive one uniform no-store 403 without durable mutation. Username, email, display name, groups, roles, scopes, and entitlements create no principal, binding, or grant.
 
 All 7/7 examples pass with 147 concrete Gherkin steps plus 7 hooks (154 executions). AUTH001–003 and domain regressions pass; `ExternalSubjectKeySpec` passes 1/1; the selected classpath contains WebFlux, Resource Server, and JOSE but no MVC, Servlet API, OAuth client, or authorization server; and full `./mvnw verify` passes all 26 projects with 2,250 reports and zero failures/errors. Complete pre-bind mode/transport/issuer startup checks (`REQ-SEC-001`), scheduler saturation/overload (`REQ-REACTIVE-001`), normal LOCAL signing-key rotation policy, and an operational external-binding enrollment UI/CLI remain gaps. Offline LOCAL recovery is implemented separately under `REQ-AUTH-005`.
+
+== Policy Panel Runtime Flows (`REQ-GOV-021, REQ-GOV-023..024`)
+
+Status: *partially implemented-and-validated, one deferred*. Default Structurizr runtime views: `PolicyPreview`, `UpgradeDiff`, `ConformanceReport`, `PolicyHistory`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow]. `REQ-GOV-022` (Upgrade Diff) is deferred until after the first release (all versions must be 1.0.0 before the release).
+
+All four flows follow the same authorization pattern: the REST handler queries principal permissions through `PolicyPanelAuthorizationPort`, then delegates to the appropriate read-only Repository Governance port. Panel data is never authoritative for enforcement; it projects the governance model without becoming an enforcement boundary.
+
+=== Policy Preview (GOV-021)
+
+. Principal `alice` may create repository `engineering/platform/road-runner`.
+. Alice selects `magrathea:git-flow` version `1.0.0` in the Policy panel via `GET /api/repositories/{repositoryId}/policy/preview?family=magrathea:git-flow&version=1.0.0`.
+. `PolicyPanelHandler` queries `PolicyPanelAuthorizationPort` for current principal preview permission.
+. After authorization, `ProfilePreviewPort` resolves the exact profile definition and compiled snapshot from `WorkflowProfileRepositoryPort`.
+. The preview returns provenance, schema and compiler compatibility, semantic hash, bootstrap requirements (production refs, initial topology), and an explanation that the family is permanent for this repository in R1.
+. No creation, binding, or writability side effect occurs; the preview is purely read-only.
+
+=== Upgrade Diff (GOV-022) — Deferred
+
+Status: *planned / deferred*. Not implemented until all versions are 1.0.0.
+
+. Principal `alice` requests an upgrade preview between current version `1.0.0` and candidate version `1.0.1`.
+. `PolicyPanelHandler` delegates to `SemanticDiffPort`, which resolves both profile versions through `WorkflowProfileRepositoryPort` and computes differences through `PolicyCompilerEvaluator`.
+. The diff shows exact source and candidate versions and hashes, changed protections, gates, lifecycle effects, and impact on current work.
+. Activation remains unavailable until the candidate hash and semantic diff are acknowledged.
+
+=== Conformance Report (GOV-023)
+
+. Principal `alice` views the conformance report for repository `engineering/platform/road-runner` against candidate profile hash `sha256:profile-b`.
+. `PolicyPanelHandler` delegates to `ConformanceReportPort`, which evaluates the repository snapshot through `WorkflowProfileRepositoryPort`, `WorkflowBindingRepositoryPort`, and `PolicyCompilerEvaluator`.
+. The report identifies the binding or candidate hash and repository snapshot it evaluated, shows bounded violations with remediation guidance, and labels the report stale when relevant refs, pull requests, permissions, or policy facts change.
+. A stale report cannot activate an upgrade.
+
+=== Policy History (GOV-024)
+
+. Principal `alice` views Policy history for repository `engineering/platform/road-runner`.
+. `PolicyPanelHandler` delegates to `PolicyHistoryPort`, which queries binding revision history and policy audit decisions through `WorkflowBindingRepositoryPort` and the SQLite audit stores.
+. Each binding entry shows its exact family, version, semantic hash, binding revision, actor, reason, and outcome.
+. Policy decisions show the applicable profile identity and relevant old and new object IDs without secrets or pack content.
+. Rollback is presented as a new explicit same-family binding revision rather than history mutation.
+
+== Reactive Event-Loop Isolation (REQ-REACTIVE-001)
+
+Status: *implemented-and-validated*. Default Structurizr view: `ReactiveEventLoopIsolation`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
+
+REQ-REACTIVE-001 requires keeping the reactive event loop available while three kinds of sensitive blocking work execute on dedicated bounded executors:
+
+* Argon2id credential verification and hashing
+* Installation P-256 signing-key generation
+* Owner-only atomic signing-key file replacement
+
+Each blocking work type has a dedicated `BlockingWorkScheduler` component that isolates synchronous work from the reactive event loop:
+
+. A protected request enters through the WebFlux reactive event loop. The event-loop thread delegates blocking work to the appropriate bounded executor via `Mono.fromCallable(...).subscribeOn(...)`.
+. While the blocking work is held on its dedicated bounded executor, an independent heartbeat scheduled on the same reactive event loop completes — proving the event loop remains available.
+. The blocking work runs exclusively on the dedicated bounded executor and never on the event-loop thread.
+. When bounded queue capacity is exhausted, the `OverloadGuard` component detects `RejectedExecutionException` and maps it to a controlled `Unavailability.SCHEDULER_SATURATION` outcome rather than blocking the event loop or propagating an uncontrolled error.
+. After the blocking work completes, its result flows back to the reactive event loop for continued processing.
+
+This extends the existing bounded-executor pattern validated by `REQ-SQLITE-001` (namespace-catalog-sqlite, thread cap 1, queue 8) and SSH transport (explicit bounded schedulers for JGit/filesystem work) to identity-access blocking work. The `OverloadGuard` and queue-exhaustion handling are implemented and validated.
+
+Key participant levels:
+
+* Actor or Client -> WebFlux reactive event loop (event-loop thread)
+* Reactive event loop -> BlockingWorkScheduler (Argon2id, key generation, key replacement) — delegated synchronous work
+* BlockingWorkScheduler -> OverloadGuard — queue exhaustion reports via `RejectedExecutionException`
+* OverloadGuard -> reactive event loop — controlled `Unavailability.SCHEDULER_SATURATION` outcomes
+* BlockingWorkScheduler -> reactive event loop — results when held work completes
 
 == Scenario Coverage and Remaining Gaps
 

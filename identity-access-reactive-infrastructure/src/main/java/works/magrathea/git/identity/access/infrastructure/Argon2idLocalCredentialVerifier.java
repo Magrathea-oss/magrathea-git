@@ -47,6 +47,26 @@ public final class Argon2idLocalCredentialVerifier
         }
     }
 
+    /**
+     * Constructs a verifier backed by a pre-configured dedicated scheduler.
+     * Used when the scheduler is created by a {@link works.magrathea.git.identity.access.infrastructure.BlockingWorkScheduler}
+     * rather than internally.
+     */
+    public Argon2idLocalCredentialVerifier(Scheduler scheduler) {
+        Objects.requireNonNull(scheduler, "scheduler");
+        this.scheduler = scheduler;
+        byte[] random = new byte[32];
+        new SecureRandom().nextBytes(random);
+        char[] dummySecret = Base64.getUrlEncoder().withoutPadding().encodeToString(random).toCharArray();
+        try {
+            dummyCredentialPhc = encoder.encode(CharBuffer.wrap(dummySecret));
+            requireExactProfile(dummyCredentialPhc);
+        } finally {
+            Arrays.fill(random, (byte) 0);
+            Arrays.fill(dummySecret, '\0');
+        }
+    }
+
     @Override
     public Mono<Boolean> verify(char[] presentedSecret, String credentialPhc) {
         Objects.requireNonNull(presentedSecret, "presentedSecret");

@@ -1,5 +1,6 @@
 package works.magrathea.git.governance.application;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -10,6 +11,7 @@ import works.magrathea.git.governance.repository.application.AcceptedReceivePack
 import works.magrathea.git.governance.repository.application.AcceptedReceivePackIntent;
 import works.magrathea.git.governance.repository.application.AcceptedReceivePackIntent.AuthorizedCommand;
 import works.magrathea.git.governance.repository.application.CurrentPushRepositoryAuthority;
+import works.magrathea.git.governance.repository.application.GovernanceAuthorityIntegrityFailure;
 import works.magrathea.git.governance.repository.application.PersistAcceptedReceivePackAuditPort;
 import works.magrathea.git.governance.repository.application.PersistRawReceivePackDenialAuditPort;
 import works.magrathea.git.governance.repository.application.PersistReceivePackPermissionDenialAuditPort;
@@ -20,10 +22,14 @@ import works.magrathea.git.governance.repository.application.RawReceivePackRefCo
 import works.magrathea.git.governance.repository.application.ReceivePackDenialOutcome;
 import works.magrathea.git.governance.repository.application.RejectedStaleExpectedOld;
 import works.magrathea.git.governance.repository.application.ReceivePackPermissionDenialAudit;
+import works.magrathea.git.governance.repository.application.RepositoryIntegrityQuarantineEvidence;
+import works.magrathea.git.governance.repository.application.RepositoryIntegrityQuarantinePort;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
 import works.magrathea.git.governance.repository.application.ResolveCurrentPushRepositoryAuthorityPort;
 import works.magrathea.git.governance.repository.application.ResolveCurrentRepositoryProfileBindingPort;
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
+import works.magrathea.git.governance.repository.application.VerifiedGovernanceAuthority;
+import works.magrathea.git.governance.repository.application.VerifyRepositoryGovernanceAuthorityPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
@@ -47,6 +53,8 @@ public final class ExecuteGovernedReceivePackUseCase {
     private final ResolveCurrentPushRepositoryAuthorityPort authority;
     private final ResolveCurrentRepositoryProfileBindingPort bindings;
     private final ResolvePublishedProfileVersionPort profiles;
+    private final VerifyRepositoryGovernanceAuthorityPort verifiedAuthority;
+    private final RepositoryIntegrityQuarantinePort integrityQuarantine;
     private final PolicyYamlValidator profileValidator;
     private final PersistAcceptedReceivePackAuditPort audits;
     private final PersistReceivePackPermissionDenialAuditPort permissionDenials;
@@ -63,6 +71,31 @@ public final class ExecuteGovernedReceivePackUseCase {
         this.authority = Objects.requireNonNull(authority, "authority");
         this.bindings = Objects.requireNonNull(bindings, "bindings");
         this.profiles = Objects.requireNonNull(profiles, "profiles");
+        this.verifiedAuthority = null;
+        this.integrityQuarantine = null;
+        this.profileValidator = Objects.requireNonNull(profileValidator, "profileValidator");
+        this.audits = Objects.requireNonNull(audits, "audits");
+        this.permissionDenials = Objects.requireNonNull(permissionDenials, "permissionDenials");
+        this.policyDenials = Objects.requireNonNull(policyDenials, "policyDenials");
+    }
+
+    /**
+     * Creates the pinned-authority receive-pack path used by the representative REQ-GOV-020 slice.
+     * The dedicated integrity fence is checked before Governance Git and activated before denial.
+     */
+    public ExecuteGovernedReceivePackUseCase(
+            ResolveCurrentPushRepositoryAuthorityPort authority,
+            VerifyRepositoryGovernanceAuthorityPort verifiedAuthority,
+            RepositoryIntegrityQuarantinePort integrityQuarantine,
+            PolicyYamlValidator profileValidator,
+            PersistAcceptedReceivePackAuditPort audits,
+            PersistReceivePackPermissionDenialAuditPort permissionDenials,
+            PersistRawReceivePackDenialAuditPort policyDenials) {
+        this.authority = Objects.requireNonNull(authority, "authority");
+        this.bindings = null;
+        this.profiles = null;
+        this.verifiedAuthority = Objects.requireNonNull(verifiedAuthority, "verifiedAuthority");
+        this.integrityQuarantine = Objects.requireNonNull(integrityQuarantine, "integrityQuarantine");
         this.profileValidator = Objects.requireNonNull(profileValidator, "profileValidator");
         this.audits = Objects.requireNonNull(audits, "audits");
         this.permissionDenials = Objects.requireNonNull(permissionDenials, "permissionDenials");
@@ -78,14 +111,53 @@ public final class ExecuteGovernedReceivePackUseCase {
         return authority.resolveCurrentPushAuthority(command.principalId(), command.repositoryId())
                 .switchIfEmpty(recordMissingPermission(command))
                 .map(current -> requireCurrentAuthority(command, current))
-                .then(bindings.resolve(command.repositoryId())
-                        .switchIfEmpty(Mono.error(new IllegalStateException(
-                                "Current authoritative repository binding is unavailable"))))
-                .flatMap(binding -> profiles.resolve(binding.family(), binding.version())
-                        .switchIfEmpty(Mono.error(new IllegalStateException(
-                                "Exact immutable published profile is unavailable")))
-                        .flatMap(profile -> exactContext(command, binding, profile)))
+                .then(resolveContext(command))
                 .flatMap(context -> persistAcceptedIntent(command, context));
+    }
+
+    private Mono<Context> resolveContext(BeginGovernedReceivePackCommand command) {
+        if (verifiedAuthority == null) {
+            return bindings.resolve(command.repositoryId())
+                    .switchIfEmpty(Mono.error(new IllegalStateException(
+                            "Current authoritative repository binding is unavailable")))
+                    .flatMap(binding -> profiles.resolve(binding.family(), binding.version())
+                            .switchIfEmpty(Mono.error(new IllegalStateException(
+                                    "Exact immutable published profile is unavailable")))
+                            .flatMap(profile -> exactContext(command, binding, profile)));
+        }
+        return integrityQuarantine.isQuarantined(command.repositoryId())
+                .flatMap(quarantined -> quarantined
+                        ? Mono.error(new SecurityException("Repository receive-pack is unavailable"))
+                        : verifiedAuthority.verify(command.repositoryId())
+                                .flatMap(verified -> verifiedContext(command, verified)))
+                .onErrorResume(GovernanceAuthorityIntegrityFailure.class,
+                        failure -> activateIntegrityQuarantine(command, failure));
+    }
+
+    private Mono<Context> verifiedContext(
+            BeginGovernedReceivePackCommand command,
+            VerifiedGovernanceAuthority verified) {
+        return Mono.defer(() -> exactContext(command, verified.binding(), verified.profile()))
+                .onErrorMap(failure -> failure instanceof GovernanceAuthorityIntegrityFailure
+                        ? failure
+                        : new GovernanceAuthorityIntegrityFailure(
+                                GovernanceAuthorityIntegrityFailure.SEMANTIC_HASH_MISMATCH,
+                                "PROFILE_SEMANTIC_VERIFICATION",
+                                verified.pinnedCommitObjectId()));
+    }
+
+    private Mono<Context> activateIntegrityQuarantine(
+            BeginGovernedReceivePackCommand command,
+            GovernanceAuthorityIntegrityFailure failure) {
+        var evidence = new RepositoryIntegrityQuarantineEvidence(
+                UUID.randomUUID().toString(),
+                command.repositoryId(),
+                failure.operatorCode(),
+                failure.verificationStage(),
+                failure.pinnedCommitObjectId().orElse("UNRESOLVED"),
+                Instant.now());
+        return integrityQuarantine.activate(evidence)
+                .then(Mono.error(new SecurityException("Repository receive-pack is unavailable")));
     }
 
     private Mono<CurrentPushRepositoryAuthority> recordMissingPermission(

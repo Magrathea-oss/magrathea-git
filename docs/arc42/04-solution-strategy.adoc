@@ -27,6 +27,16 @@ Status: *draft / partially implementation-informed*. The validated Namespace Cat
 |Deployment |Co-deploy contexts in one process and one-node topology for MVP, retaining separate ownership boundaries. |Proposed; ADR-0002 and ADR-0006
 |===
 
+== Planned Receive-Pack Governance-Integrity Quarantine (`REQ-GOV-020`)
+
+Status: *accepted architecture / planned / not implemented*. xref:../adr/0015-verify-pinned-governance-authority-and-durably-quarantine-receive-pack.md[ADR-0015] plans one future representative production in-process receive-pack slice. `REQ-GOV-020` is now `@partial`; a successful bounded slice would be `@partial`, not complete.
+
+The receive-pack use case will open the already existing private Governance Git store without provisioning it, resolve its authority ref exactly once, pin that commit, and read the repository's complete binding history plus the exact bound profile source and manifest only from that tree. It must strictly prove canonical and contiguous binding history with one unambiguous greatest revision, exact profile identity and supported schema/compiler envelope, strict recompilation, complete normalized-semantics agreement, and recomputed semantic-hash agreement. It may not trust a projection, cache, moving `latest`, caller-supplied context, or fallback profile.
+
+A typed integrity failure will atomically activate a separate repository-scoped `QUARANTINED` SQLite overlay and bounded operator evidence before the tenant receives only `ref update rejected`. The transaction records no fabricated trusted profile identity and is distinct from Namespace Catalog writability, ordinary policy denial, and accepted receive-pack journals. The path creates no accepted intent or completion, promotes no incoming object, mutates no hosted ref, and uses the existing physical-quarantine cleanup. The durable fence remains after SQLite reopen/process reconstruction and is not cleared merely because the damaged Governance Git bytes are restored.
+
+This strategy deliberately fences only the representative in-process receive-pack path. Universal application mutation admission, packaged/network E2E, startup fan-out, authorized repair and clearance, quarantine/evidence-store failure recovery, accepted-promotion recovery, and multi-process exclusion remain explicit gaps. `REQ-GOV-019` remains unchanged, `@not-implemented`, and blocked for absent tenant surfaces.
+
 == Sequential Governed Push Strategy (`REQ-PUSH-001..005`)
 
 Status: *accepted target / five implemented-not-e2e-validated slices*. xref:../adr/0014-govern-receive-pack-as-one-quarantined-server-atomic-operation.md[ADR-0014] records the wider target and exact current evidence. `REQ-PUSH-001..005` are `@implemented-not-e2e-validated`.
