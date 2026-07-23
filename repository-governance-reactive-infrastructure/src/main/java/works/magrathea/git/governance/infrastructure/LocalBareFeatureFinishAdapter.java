@@ -6,11 +6,14 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
 import java.util.Optional;
+import org.eclipse.jgit.lib.BatchRefUpdate;
 import org.eclipse.jgit.lib.CommitBuilder;
 import org.eclipse.jgit.lib.Constants;
+import org.eclipse.jgit.lib.NullProgressMonitor;
 import org.eclipse.jgit.lib.ObjectId;
 import org.eclipse.jgit.lib.ObjectInserter;
 import org.eclipse.jgit.lib.PersonIdent;
@@ -20,14 +23,16 @@ import org.eclipse.jgit.merge.ResolveMerger;
 import org.eclipse.jgit.revwalk.RevCommit;
 import org.eclipse.jgit.revwalk.RevWalk;
 import org.eclipse.jgit.storage.file.FileRepositoryBuilder;
+import org.eclipse.jgit.transport.ReceiveCommand;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.governance.repository.application.ExecuteValidatedFeatureFinishPort;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
-/** Hosted bare-JGit adapter for ancestry-checked merge/CAS while retaining the feature ref. */
+/** Hosted bare-JGit adapter for ancestry-checked merge/CAS with atomic ref group support for KEEP and DELETE disposition. */
 public final class LocalBareFeatureFinishAdapter
         implements ExecuteValidatedFeatureFinishPort, AutoCloseable {
 
@@ -113,9 +118,9 @@ public final class LocalBareFeatureFinishAdapter
     }
 
     private Result executeSynchronously(Command command) throws Exception {
-        if (command.sourceDisposition() != SourceDisposition.KEEP) {
-            throw new IllegalArgumentException("Hosted lifecycle adapter supports only KEEP source disposition");
-        }
+        SourceDisposition disposition = command.sourceDisposition();
+        boolean atomicRequired = command.atomicity() == AtomicityRequirement.REQUIRED;
+
         try (Repository repository = open(command.repositoryId());
                 RevWalk walk = new RevWalk(repository);
                 ObjectInserter inserter = repository.newObjectInserter()) {
@@ -138,7 +143,7 @@ public final class LocalBareFeatureFinishAdapter
                         "Recorded feature origin is not an ancestor of current source and target tips");
             }
 
-            // Strategy-specific execution
+            // Strategy-specific execution (common for both KEEP and DELETE)
             ObjectId resultId;
             List<String> parents;
             boolean sourceIsAncestorOfResult;
@@ -146,15 +151,13 @@ public final class LocalBareFeatureFinishAdapter
 
             switch (command.strategy()) {
                 case MERGE_COMMIT -> {
-                    // Standard two-parent merge commit with source tree
                     resultId = inserter.insert(commitBuilder(
                             source.getTree().getId(), List.of(target.getId(), source.getId()),
                             command.principalId(), "Finish feature " + command.sourceRef()));
                     inserter.flush();
                     RevCommit result = walk.parseCommit(resultId);
                     parents = List.of(result.getParents()).stream()
-                            .map(parent -> parent.getId().name())
-                            .toList();
+                            .map(parent -> parent.getId().name()).toList();
                     sourceIsAncestorOfResult = walk.isMergedInto(source, result);
                     targetIsAncestorOfResult = walk.isMergedInto(target, result);
                     if (!parents.equals(List.of(expectedTarget.name(), expectedSource.name()))
@@ -164,7 +167,6 @@ public final class LocalBareFeatureFinishAdapter
                     }
                 }
                 case SQUASH -> {
-                    // Three-way merge source into target, single-parent commit with target parent
                     ResolveMerger merger = (ResolveMerger) org.eclipse.jgit.merge.MergeStrategy.RESOLVE.newMerger(repository, true);
                     merger.setCommitNames(new String[] { "target", "source" });
                     boolean merged = merger.merge(target.getId(), source.getId());
@@ -179,8 +181,7 @@ public final class LocalBareFeatureFinishAdapter
                     inserter.flush();
                     RevCommit result = walk.parseCommit(resultId);
                     parents = List.of(result.getParents()).stream()
-                            .map(parent -> parent.getId().name())
-                            .toList();
+                            .map(parent -> parent.getId().name()).toList();
                     sourceIsAncestorOfResult = walk.isMergedInto(source, result);
                     targetIsAncestorOfResult = walk.isMergedInto(target, result);
                     if (!parents.equals(List.of(expectedTarget.name()))
@@ -190,40 +191,101 @@ public final class LocalBareFeatureFinishAdapter
                     }
                 }
                 case FAST_FORWARD_ONLY -> {
-                    // No new commit — CAS update target ref directly to source object ID
                     boolean sourceIsDescendant = walk.isMergedInto(target, source);
                     if (!sourceIsDescendant) {
                         throw new IllegalStateException(
                                 "Current target tip is not an ancestor of source tip — fast-forward rejected");
                     }
-                    resultId = currentSource; // target moves to source tip, no new object
+                    resultId = currentSource;
                     parents = List.of();
-                    sourceIsAncestorOfResult = true; // source is ancestor of itself
-                    targetIsAncestorOfResult = sourceIsDescendant; // target is ancestor of source
+                    sourceIsAncestorOfResult = true;
+                    targetIsAncestorOfResult = sourceIsDescendant;
                 }
                 default -> throw new IllegalArgumentException(
                         "Unsupported merge strategy: " + command.strategy());
             }
 
-            if (command.strategy() != MergeStrategy.FAST_FORWARD_ONLY) {
-                // For MERGE_COMMIT and SQUASH, CAS update the target ref to the new commit
-                updateRef(repository, command.targetRef(), expectedTarget, resultId,
-                        "typed finish-feature CAS");
+            boolean sourceDeleted;
+            boolean atomicRefUpdate;
+            ObjectId resultingTarget;
+            ObjectId resultingSource;
+
+            if (disposition == SourceDisposition.DELETE) {
+                // DELETE: atomic batch with source deletion (expected OID → zero)
+                List<ReceiveCommand> refCommands = new ArrayList<>();
+                refCommands.add(new ReceiveCommand(
+                        expectedTarget, resultId, command.targetRef()));
+                refCommands.add(new ReceiveCommand(
+                        expectedSource, ObjectId.zeroId(), command.sourceRef()));
+
+                BatchRefUpdate batch = repository.getRefDatabase().newBatchUpdate();
+                batch.setAtomic(true);
+                batch.setAllowNonFastForwards(true);
+                if (!batch.isAtomic()) {
+                    throw new IllegalStateException(
+                            "JGit did not retain required atomicity for DELETE disposition");
+                }
+                batch.addCommand(refCommands);
+                batch.execute(walk, NullProgressMonitor.INSTANCE);
+                if (refCommands.stream().anyMatch(
+                        ref -> ref.getResult() != ReceiveCommand.Result.OK)) {
+                    throw new IllegalStateException(
+                            "Atomic 2-ref batch for DELETE disposition failed");
+                }
+                resultingTarget = requiredRef(repository, command.targetRef());
+                resultingSource = requiredRef(repository, command.sourceRef());
+                if (!resultingTarget.equals(resultId)) {
+                    throw new IllegalStateException(
+                            "Target ref update did not converge to the merge result");
+                }
+                if (!resultingSource.equals(ObjectId.zeroId())) {
+                    throw new IllegalStateException(
+                            "Source ref was not deleted in atomic batch");
+                }
+                sourceDeleted = true;
+                atomicRefUpdate = true;
             } else {
-                // For FAST_FORWARD_ONLY, CAS update target ref directly to source tip
-                updateRef(repository, command.targetRef(), expectedTarget, resultId,
-                        "typed finish-feature fast-forward CAS");
+                // KEEP: atomic batch with source OID verification (expected OID join)
+                List<ReceiveCommand> refCommands = new ArrayList<>();
+                refCommands.add(new ReceiveCommand(
+                        expectedTarget, resultId, command.targetRef()));
+                refCommands.add(new ReceiveCommand(
+                        expectedSource, expectedSource, command.sourceRef()));
+
+                BatchRefUpdate batch = repository.getRefDatabase().newBatchUpdate();
+                batch.setAtomic(true);
+                batch.setAllowNonFastForwards(true);
+                if (!batch.isAtomic()) {
+                    throw new IllegalStateException(
+                            "JGit did not retain required atomicity for KEEP disposition");
+                }
+                batch.addCommand(refCommands);
+                batch.execute(walk, NullProgressMonitor.INSTANCE);
+                if (refCommands.stream().anyMatch(
+                        ref -> ref.getResult() != ReceiveCommand.Result.OK)) {
+                    throw new IllegalStateException(
+                            "Atomic 2-ref batch for KEEP disposition failed");
+                }
+                resultingTarget = requiredRef(repository, command.targetRef());
+                resultingSource = requiredRef(repository, command.sourceRef());
+                if (!resultingTarget.equals(resultId)) {
+                    throw new IllegalStateException(
+                            "Target ref update did not converge to the merge result");
+                }
+                if (!resultingSource.equals(expectedSource)) {
+                    throw new IllegalStateException(
+                            "Source ref was not retained at expected OID in atomic batch");
+                }
+                sourceDeleted = false;
+                atomicRefUpdate = true;
             }
-            ObjectId resultingTarget = requiredRef(repository, command.targetRef());
-            ObjectId retainedSource = requiredRef(repository, command.sourceRef());
-            if (!resultingTarget.equals(resultId) || !retainedSource.equals(expectedSource)) {
-                throw new IllegalStateException(
-                        "Lifecycle refs do not match the declared CAS and KEEP disposition");
-            }
+
             return new Result(
-                    command.sourceRef(), retainedSource.name(), command.targetRef(),
-                    expectedTarget.name(), resultId.name(), parents, true,
-                    originIsAncestorOfSource, sourceIsAncestorOfResult, targetIsAncestorOfResult);
+                    command.sourceRef(), resultingSource.name(), command.targetRef(),
+                    expectedTarget.name(), resultId.name(), parents,
+                    (disposition == SourceDisposition.KEEP),
+                    originIsAncestorOfSource, sourceIsAncestorOfResult, targetIsAncestorOfResult,
+                    sourceDeleted, atomicRefUpdate);
         }
     }
 
@@ -267,7 +329,7 @@ public final class LocalBareFeatureFinishAdapter
     private static ObjectId requiredRef(Repository repository, String refName) throws IOException {
         var ref = repository.exactRef(refName);
         if (ref == null || ref.getObjectId() == null) {
-            throw new IllegalStateException("Required hosted lifecycle ref is unavailable: " + refName);
+            return ObjectId.zeroId(); // deleted refs resolve to zero
         }
         return ref.getObjectId();
     }

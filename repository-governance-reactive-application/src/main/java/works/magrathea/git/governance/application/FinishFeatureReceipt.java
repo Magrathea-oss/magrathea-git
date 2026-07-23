@@ -19,6 +19,8 @@ public record FinishFeatureReceipt(
         MergeStrategy strategy,
         SourceDisposition sourceDisposition,
         boolean sourceRetained,
+        boolean sourceDeleted,
+        boolean atomicRefUpdate,
         boolean conformsToSameCompiledProfile) {
 
     public FinishFeatureReceipt {

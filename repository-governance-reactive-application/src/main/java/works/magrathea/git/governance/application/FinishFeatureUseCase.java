@@ -14,9 +14,11 @@ import works.magrathea.git.governance.repository.application.ResolveCurrentFeatu
 import works.magrathea.git.governance.repository.application.ResolveCurrentRepositoryProfileBindingPort;
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
@@ -25,6 +27,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDis
  * Current authorization, binding, gates, tips, origin ancestry, strategy, domain authorization, CAS,
  * source disposition, and resulting profile identity are all checked at execution time.
  * <p>REQ-GOV-031: strategy-aware parent-count validation for MERGE_COMMIT, SQUASH, and FAST_FORWARD_ONLY.</p>
+ * <p>REQ-GOV-032: source disposition KEEP verifies expected ID join in atomic group, DELETE removes source atomically.</p>
  */
 public final class FinishFeatureUseCase {
 
@@ -108,16 +111,22 @@ public final class FinishFeatureUseCase {
                 || !effect.expectedSourceObjectId().equals(state.sourceTip())
                 || !effect.targetRef().equals(state.targetRef())
                 || !effect.expectedTargetObjectId().equals(state.targetTip())
-                || effect.mergeStrategy() != state.chosenStrategy()
-                || effect.sourceDisposition() != SourceDisposition.KEEP) {
+                || effect.mergeStrategy() != state.chosenStrategy()) {
             return Mono.error(new IllegalStateException(
                     "Compiled lifecycle effect does not exactly match the current transition"));
+        }
+        var sourceDisposition = effect.sourceDisposition();
+        AtomicityRequirement atomicity = AtomicityRequirement.NOT_REQUIRED;
+        if (sourceDisposition == SourceDisposition.DELETE) {
+            atomicity = authorization.effectPlan().atomicity()
+                    .orElseThrow(() -> new IllegalStateException(
+                            "DELETE disposition requires atomicity"));
         }
 
         var execution = new ExecuteValidatedFeatureFinishPort.Command(
                 state.repositoryId(), command.principalId(), state.sourceRef(), state.sourceTip(),
                 state.recordedOriginRef(), state.recordedOriginTip(), state.targetRef(),
-                state.targetTip(), state.chosenStrategy(), effect.sourceDisposition());
+                state.targetTip(), state.chosenStrategy(), sourceDisposition, atomicity);
         return hostedGit.execute(execution)
                 .flatMap(result -> validateResultAndConfirmProfile(command, current, result));
     }
@@ -127,17 +136,39 @@ public final class FinishFeatureUseCase {
             CurrentContext current,
             ExecuteValidatedFeatureFinishPort.Result result) {
         FeatureFinishState state = current.state();
-        // Common checks for all strategies
-        if (!result.sourceRef().equals(state.sourceRef())
-                || !result.sourceObjectId().equals(state.sourceTip())
-                || !result.targetRef().equals(state.targetRef())
-                || !result.oldTargetObjectId().equals(state.targetTip())
-                || !result.sourceRetained()
-                || !result.originIsAncestorOfSource()) {
-            return Mono.error(new IllegalStateException(
-                    "Hosted Git result does not conform to the validated lifecycle effect"));
+        // Determine the actual source disposition from the effect
+        var facts = new LifecycleFacts(
+                FINISH_FEATURE, state.sourceRef(), state.sourceTip(), state.recordedOriginRef(),
+                state.recordedOriginTip(), state.targetRef(), state.targetTip(),
+                state.currentApprovals(), state.successfulChecks(), state.chosenStrategy());
+        var authorization = current.policy().compiledPolicy().authorizeLifecycleTransition(facts);
+        var effect = authorization.effectPlan().transitions().getFirst();
+        SourceDisposition disposition = effect.sourceDisposition();
+
+        if (disposition == SourceDisposition.KEEP) {
+            // Common checks for KEEP: source must be retained
+            if (!result.sourceRef().equals(state.sourceRef())
+                    || !result.sourceObjectId().equals(state.sourceTip())
+                    || !result.targetRef().equals(state.targetRef())
+                    || !result.oldTargetObjectId().equals(state.targetTip())
+                    || !result.sourceRetained()
+                    || !result.originIsAncestorOfSource()) {
+                return Mono.error(new IllegalStateException(
+                        "Hosted Git result does not conform to the validated lifecycle effect"));
+            }
+        } else {
+            // DELETE: source must be deleted, sourceObjectId must be zero (deleted)
+            if (!result.sourceRef().equals(state.sourceRef())
+                    || !result.targetRef().equals(state.targetRef())
+                    || !result.oldTargetObjectId().equals(state.targetTip())
+                    || !result.sourceDeleted()
+                    || !result.atomicRefUpdate()
+                    || !result.originIsAncestorOfSource()) {
+                return Mono.error(new IllegalStateException(
+                        "Hosted Git DELETE result does not conform to the validated lifecycle effect"));
+            }
         }
-        // Strategy-specific parent-count and ancestry checks
+        // Strategy-specific parent-count and ancestry checks (common to both KEEP and DELETE)
         MergeStrategy strategy = state.chosenStrategy();
         switch (strategy) {
             case MERGE_COMMIT:
@@ -184,18 +215,30 @@ public final class FinishFeatureUseCase {
             ExecuteValidatedFeatureFinishPort.Result result) {
         FeatureFinishState state = current.state();
         RepositoryProfileBinding binding = current.policy().binding();
+        // Re-derive disposition from effect plan
+        var facts = new LifecycleFacts(
+                FINISH_FEATURE, state.sourceRef(), state.sourceTip(), state.recordedOriginRef(),
+                state.recordedOriginTip(), state.targetRef(), state.targetTip(),
+                state.currentApprovals(), state.successfulChecks(), state.chosenStrategy());
+        var authorization = current.policy().compiledPolicy().authorizeLifecycleTransition(facts);
+        var effect = authorization.effectPlan().transitions().getFirst();
+        SourceDisposition disposition = effect.sourceDisposition();
+        boolean sourceDeleted = (disposition == SourceDisposition.DELETE) && result.sourceDeleted();
+        boolean atomicRefUpdate = result.atomicRefUpdate();
+        boolean sourceRetained = (disposition == SourceDisposition.KEEP) && result.sourceRetained();
+
         var audit = new FeatureFinishAudit(
                 state.repositoryId(), state.governingPullRequestId(), command.principalId(),
                 FINISH_FEATURE.name(), binding.revision(), binding.family(), binding.version(),
                 binding.semanticHash(), state.sourceRef(), state.sourceTip(), state.recordedOriginRef(),
                 state.recordedOriginTip(), state.targetRef(), result.oldTargetObjectId(),
                 result.newTargetObjectId(), state.currentApprovals(), state.successfulChecks(),
-                state.chosenStrategy(), SourceDisposition.KEEP, result.parentObjectIds());
+                state.chosenStrategy(), disposition, result.parentObjectIds());
         var receipt = new FinishFeatureReceipt(
                 state.repositoryId(), state.sourceRef(), state.sourceTip(), state.targetRef(),
                 result.oldTargetObjectId(), result.newTargetObjectId(), result.parentObjectIds(),
                 binding.revision(), binding.semanticHash(), state.chosenStrategy(),
-                SourceDisposition.KEEP, result.sourceRetained(), true);
+                disposition, sourceRetained, sourceDeleted, atomicRefUpdate, true);
         return completions.complete(audit).thenReturn(receipt);
     }
 

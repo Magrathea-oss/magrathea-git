@@ -341,14 +341,17 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 Decision.ALLOW,
                 List.of(new Diagnostic(
                         "GOV-LIFECYCLE-009", "Lifecycle facts satisfy a declared transition.")),
-                new LifecycleEffectPlan(List.of(new LifecycleTransitionEffect(
-                        finishFeature,
-                        "refs/heads/feature/navigation",
-                        "F1",
-                        "refs/heads/develop",
-                        "D2",
-                        MergeStrategy.MERGE_COMMIT,
-                        SourceDisposition.KEEP))));
+                new LifecycleEffectPlan(
+                        List.of(new LifecycleTransitionEffect(
+                                finishFeature,
+                                "refs/heads/feature/navigation",
+                                "F1",
+                                "refs/heads/develop",
+                                "D2",
+                                MergeStrategy.MERGE_COMMIT,
+                                SourceDisposition.KEEP)),
+                        Optional.empty(),
+                        Optional.empty()));
         shouldEqual(forward.authorizeLifecycleTransition(satisfyingFacts), authorized);
         shouldEqual(reordered.authorizeLifecycleTransition(satisfyingFacts), authorized);
 
@@ -2481,6 +2484,96 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 SupportReintegration.DISABLED)), IllegalArgumentException.class);
     }
 
+    public void it_produces_source_delete_intent_when_transition_disposition_is_delete() {
+        Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+        LifecycleOperation finishFeature = new LifecycleOperation("finish-feature");
+        LifecycleSourceClass featureClass = new LifecycleSourceClass("feature", "refs/heads/feature/");
+        LifecycleTransitionDeclaration deleteDeclaration = new LifecycleTransitionDeclaration(
+                finishFeature,
+                featureClass,
+                "refs/heads/develop",
+                "refs/heads/develop",
+                MergeStrategy.MERGE_COMMIT,
+                2,
+                List.of("security", "build"),
+                SourceDisposition.DELETE);
+        CompiledPolicy policy = CompiledPolicy.withLifecycleTransitions(
+                List.of(denyDevelop), List.of(deleteDeclaration));
+        LifecycleFacts facts = new LifecycleFacts(
+                finishFeature,
+                "refs/heads/feature/nav",
+                "F1",
+                "refs/heads/develop",
+                "D1",
+                "refs/heads/develop",
+                "D2",
+                2,
+                List.of("security", "build"),
+                MergeStrategy.MERGE_COMMIT);
+        LifecycleAuthorization auth = policy.authorizeLifecycleTransition(facts);
+        shouldEqual(auth.decision(), Decision.ALLOW);
+        shouldEqual(auth.effectPlan().sourceDeleteIntent().isPresent(), true);
+        shouldEqual(auth.effectPlan().sourceDeleteIntent().orElseThrow(),
+                new LifecycleSourceDeleteIntent("refs/heads/feature/nav", "F1"));
+        shouldEqual(auth.effectPlan().atomicity().orElseThrow(), AtomicityRequirement.REQUIRED);
+    }
+
+    public void it_does_not_produce_source_delete_intent_when_transition_disposition_is_keep() {
+        Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+        LifecycleOperation finishFeature = new LifecycleOperation("finish-feature");
+        LifecycleSourceClass featureClass = new LifecycleSourceClass("feature", "refs/heads/feature/");
+        LifecycleTransitionDeclaration keepDeclaration = new LifecycleTransitionDeclaration(
+                finishFeature,
+                featureClass,
+                "refs/heads/develop",
+                "refs/heads/develop",
+                MergeStrategy.MERGE_COMMIT,
+                2,
+                List.of("security", "build"),
+                SourceDisposition.KEEP);
+        CompiledPolicy policy = CompiledPolicy.withLifecycleTransitions(
+                List.of(denyDevelop), List.of(keepDeclaration));
+        LifecycleFacts facts = new LifecycleFacts(
+                finishFeature,
+                "refs/heads/feature/nav",
+                "F1",
+                "refs/heads/develop",
+                "D1",
+                "refs/heads/develop",
+                "D2",
+                2,
+                List.of("security", "build"),
+                MergeStrategy.MERGE_COMMIT);
+        LifecycleAuthorization auth = policy.authorizeLifecycleTransition(facts);
+        shouldEqual(auth.decision(), Decision.ALLOW);
+        shouldEqual(auth.effectPlan().sourceDeleteIntent().isPresent(), false);
+        shouldEqual(auth.effectPlan().atomicity().isPresent(), false);
+    }
+
+    public void it_accepts_both_source_dispositions_in_lifecycle_transition_declaration_constructor() {
+        LifecycleOperation op = new LifecycleOperation("test");
+        LifecycleSourceClass cls = new LifecycleSourceClass("test", "refs/heads/test/");
+        new LifecycleTransitionDeclaration(
+                op, cls, "refs/heads/main", "refs/heads/main",
+                MergeStrategy.MERGE_COMMIT, 1, List.of(), SourceDisposition.KEEP);
+        new LifecycleTransitionDeclaration(
+                op, cls, "refs/heads/main", "refs/heads/main",
+                MergeStrategy.MERGE_COMMIT, 1, List.of(), SourceDisposition.DELETE);
+    }
+
+    public void it_preserves_backward_compatible_constructor_and_with_lifecycle_transitions_accepts_delete() {
+        Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+        LifecycleOperation op = new LifecycleOperation("finish-feature");
+        LifecycleSourceClass cls = new LifecycleSourceClass("feature", "refs/heads/feature/");
+        List<LifecycleTransitionDeclaration> transitions = List.of(new LifecycleTransitionDeclaration(
+                op, cls, "refs/heads/develop", "refs/heads/develop",
+                MergeStrategy.MERGE_COMMIT, 2, List.of("build"), SourceDisposition.DELETE));
+        CompiledPolicy policy = CompiledPolicy.withLifecycleTransitions(List.of(denyDevelop), transitions);
+        shouldEqual(policy.snapshot().lifecycleTransitionDeclarations().size(), 1);
+        shouldEqual(policy.snapshot().lifecycleTransitionDeclarations().getFirst().sourceDisposition(),
+                SourceDisposition.DELETE);
+    }
+
     private LifecycleAbandonAuthorization deniedAbandon(
             String code, String message, LifecycleAbandonExplanation explanation) {
         return new LifecycleAbandonAuthorization(
@@ -2662,7 +2755,9 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
 
     private LifecycleAuthorization deniedLifecycle(String code, String message) {
         return new LifecycleAuthorization(
-                Decision.DENY, List.of(new Diagnostic(code, message)), new LifecycleEffectPlan(List.of()));
+                Decision.DENY,
+                List.of(new Diagnostic(code, message)),
+                new LifecycleEffectPlan(List.of(), Optional.empty(), Optional.empty()));
     }
 
     private SupportFinishAuthorization deniedSupportFinish(

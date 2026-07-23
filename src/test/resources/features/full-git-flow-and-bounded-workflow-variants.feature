@@ -83,23 +83,35 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       | SQUASH            | exactly one commit has only the current target parent and the deterministic three-way merge-result tree, never a wholesale source-tip replacement | exactly one merge base exists and the deterministic three-way merge is conflict-free                       |
       | FAST_FORWARD_ONLY | no object is created and the target moves to the unchanged source object ID                                        | the current target tip is an ancestor of the current source tip                                            |
 
-  @REQ-GOV-032 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario Outline: Guard the profile-declared source disposition in the atomic ref group
-    Given a transition has an atomically planned target result for source ref "feature/navigation"
-    And the distinct source and target refs are pinned at their expected object IDs
-    And the source-class mapping was validated at publication and is revalidated at execution
-    And the profile fixes exactly one of KEEP or DELETE as disposition <disposition> and the request cannot override it
-    When the authorized transition commits
-    Then <source contribution>
-    And a stale source object ID rejects the complete transition rather than acting on another ref state
-    And a source outside the declared source class is rejected
-    And storage that cannot atomically apply the source contribution with target and tag effects fails closed as unsupported
-    And the guarantee applies at transaction commit and does not prevent a later separately authorized source change
+  Rule: Guard source disposition in the atomic ref group
 
-    Examples:
-      | disposition | source contribution                                                                                 |
-      | KEEP        | an expected-source-object-ID verification joins the atomic group and the source is not mutated     |
-      | DELETE      | expected-source-object-ID to zero joins the same atomic group and deletes the source on commit      |
+    Background:
+      Given repository "engineering/platform/road-runner" is bound to profile hash "sha256:git-flow-v2"
+      And source ref "feature/navigation" and target ref "develop" are distinct and pinned at their expected object IDs
+      And the source-class mapping was validated at publication and is revalidated at execution
+
+    @REQ-GOV-032 @functional-requirement @non-functional-requirement @implemented-and-validated
+    Scenario: Source ref KEEP disposition verifies expected ID without mutation
+      Given the profile fixes KEEP as disposition and the request cannot override it
+      And the transition has an atomically planned target result for source ref "feature/navigation"
+      When the authorized transition commits
+      Then an expected-source-object-ID verification joins the atomic group and the source is not mutated
+      And a stale source object ID rejects the complete transition rather than acting on another ref state
+      And a source outside the declared source class is rejected
+      And storage without atomic capability fails closed with "UNSUPPORTED_STORAGE"
+      And the guarantee applies at transaction commit and does not prevent a later separately authorized source change
+
+    @REQ-GOV-032 @functional-requirement @non-functional-requirement @implemented-and-validated
+    Scenario: Source ref DELETE disposition removes the source atomically
+      Given the profile fixes DELETE as disposition and the request cannot override it
+      And the transition has an atomically planned target result for source ref "feature/navigation"
+      When the authorized transition commits
+      Then expected-source-object-ID to zero joins the same atomic group and deletes the source on commit
+      And the source ref is absent after commit
+      And a stale source object ID rejects the complete transition rather than acting on another ref state
+      And a source outside the declared source class is rejected
+      And storage without atomic capability fails closed with "UNSUPPORTED_STORAGE"
+      And the guarantee applies at transaction commit and does not prevent a later separately authorized source change
 
   @REQ-GOV-033 @functional-requirement @non-functional-requirement @not-implemented
   Scenario: Reset one disposable ref to an existing reviewed replacement tip

@@ -799,15 +799,27 @@ public final class CompiledPolicy {
                 facts.currentTargetTip(),
                 declaration.mergeStrategy(),
                 declaration.sourceDisposition());
+        Optional<LifecycleSourceDeleteIntent> sourceDeleteIntent;
+        Optional<AtomicityRequirement> atomicity;
+        if (declaration.sourceDisposition() == SourceDisposition.DELETE) {
+            sourceDeleteIntent = Optional.of(
+                    new LifecycleSourceDeleteIntent(facts.sourceRef(), facts.sourceTip()));
+            atomicity = Optional.of(AtomicityRequirement.REQUIRED);
+        } else {
+            sourceDeleteIntent = Optional.empty();
+            atomicity = Optional.empty();
+        }
         return new LifecycleAuthorization(
                 Decision.ALLOW,
                 List.of(LIFECYCLE_AUTHORIZED),
-                new LifecycleEffectPlan(List.of(effect)));
+                new LifecycleEffectPlan(List.of(effect), sourceDeleteIntent, atomicity));
     }
 
     private static LifecycleAuthorization deniedLifecycle(Diagnostic diagnostic) {
         return new LifecycleAuthorization(
-                Decision.DENY, List.of(diagnostic), new LifecycleEffectPlan(List.of()));
+                Decision.DENY,
+                List.of(diagnostic),
+                new LifecycleEffectPlan(List.of(), Optional.empty(), Optional.empty()));
     }
 
     public SupportFinishAuthorization authorizeSupportFinish(SupportFinishFacts facts) {
@@ -2569,13 +2581,31 @@ public final class CompiledPolicy {
         }
     }
 
-    public record LifecycleEffectPlan(List<LifecycleTransitionEffect> transitions) {
+    public record LifecycleEffectPlan(
+            List<LifecycleTransitionEffect> transitions,
+            Optional<LifecycleSourceDeleteIntent> sourceDeleteIntent,
+            Optional<AtomicityRequirement> atomicity) {
         public LifecycleEffectPlan {
             transitions = List.copyOf(Objects.requireNonNull(transitions, "transitions"));
             transitions.forEach(transition -> Objects.requireNonNull(transition, "transition"));
             if (transitions.size() > 1) {
                 throw new IllegalArgumentException("transitions must contain at most one lifecycle transition");
             }
+            sourceDeleteIntent = Objects.requireNonNull(sourceDeleteIntent, "sourceDeleteIntent");
+            atomicity = Objects.requireNonNull(atomicity, "atomicity");
+            if (transitions.isEmpty() && !sourceDeleteIntent.isEmpty()) {
+                throw new IllegalArgumentException(
+                        "sourceDeleteIntent must be empty when transitions are empty");
+            }
+            if (transitions.isEmpty() && !atomicity.isEmpty()) {
+                throw new IllegalArgumentException(
+                        "atomicity must be empty when transitions are empty");
+            }
+            atomicity.ifPresent(requirement -> {
+                if (requirement != AtomicityRequirement.REQUIRED) {
+                    throw new IllegalArgumentException("effect plan atomicity must be REQUIRED");
+                }
+            });
         }
     }
 

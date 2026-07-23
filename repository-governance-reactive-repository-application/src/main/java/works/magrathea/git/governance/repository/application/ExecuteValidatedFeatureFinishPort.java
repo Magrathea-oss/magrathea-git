@@ -3,6 +3,7 @@ package works.magrathea.git.governance.repository.application;
 import java.util.List;
 import java.util.Objects;
 import reactor.core.publisher.Mono;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
@@ -22,7 +23,8 @@ public interface ExecuteValidatedFeatureFinishPort {
             String targetRef,
             String expectedTargetTip,
             MergeStrategy strategy,
-            SourceDisposition sourceDisposition) {
+            SourceDisposition sourceDisposition,
+            AtomicityRequirement atomicity) {
         public Command {
             requireText(repositoryId, "repositoryId");
             requireText(principalId, "principalId");
@@ -34,6 +36,7 @@ public interface ExecuteValidatedFeatureFinishPort {
             requireText(expectedTargetTip, "expectedTargetTip");
             Objects.requireNonNull(strategy, "strategy");
             Objects.requireNonNull(sourceDisposition, "sourceDisposition");
+            Objects.requireNonNull(atomicity, "atomicity");
         }
     }
 
@@ -47,7 +50,9 @@ public interface ExecuteValidatedFeatureFinishPort {
             boolean sourceRetained,
             boolean originIsAncestorOfSource,
             boolean sourceIsAncestorOfResult,
-            boolean targetIsAncestorOfResult) {
+            boolean targetIsAncestorOfResult,
+            boolean sourceDeleted,
+            boolean atomicRefUpdate) {
         public Result {
             requireText(sourceRef, "sourceRef");
             requireText(sourceObjectId, "sourceObjectId");
