@@ -43,23 +43,29 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
     And pull-request disposition remains a separate Code Review decision
     And deleting the ref does not erase commits; ordinary unreachable-object retention and garbage collection still apply
 
-  @REQ-GOV-030 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: Ship one maintenance fix on a declared support line without reintegration
-    Given one-segment support instance "1.4" maps exactly to ref "support/1.4"
-    And support start used existing immutable annotated production tag "v1.4.3" that directly targeted commit "5555555555555555555555555555555555555555"
-    And support start created the expected-absent support ref at that commit through the durable intent, expected-zero, verification, and completion contract
-    And its lifecycle snapshot records that tag, support ref, and exact object ID
-    And one-segment maintenance instance "1.4.4" maps exactly to ref "maintenance/1.4.4" and was started at the current "support/1.4" tip
-    And the maintenance finish has 2 approvals and passing "build" and "security" checks
-    And support reintegration into production and development is explicitly DISABLED for this increment
-    When an authorized actor finishes maintenance release "1.4.4" with current binding, lifecycle, ref, idempotency, and fingerprint facts pinned
-    Then one clean MERGE_COMMIT updates "support/1.4" with the current support tip first and maintenance tip second
-    And expected-absent unsigned annotated tag "v1.4.4" directly targets that support result
-    And disposition DELETE removes "maintenance/1.4.4"
-    And one required expected-ID transaction updates the support ref, creates the tag, and deletes the maintenance ref, all three refs or none
-    And "main" and "develop" remain unchanged
-    And durable intent, verified completion, replay, fingerprint conflict, and "RECOVERY_REQUIRED" behavior follow the same lifecycle journal contract
-    And neither nested-tag peeling nor automatic support closure or reintegration is implied
+  Rule: Ship one maintenance fix on a declared support line without reintegration
+
+    Background:
+      Given repository "engineering/platform/road-runner" is bound to profile hash "sha256:git-flow-v2" with support finish declarations
+      And one-segment support instance "1.4" maps exactly to ref "support/1.4" with integration declaration "support-line"
+      And support start used existing immutable annotated production tag "v1.4.3" that directly targeted commit "5555555555555555555555555555555555555555"
+      And support start created the expected-absent "support/1.4" at that commit through the durable intent, expected-zero, verification, and completion contract
+      And its lifecycle snapshot records that tag, support ref, and exact object ID, and the support lifecycle remains ACTIVE
+      And one-segment maintenance instance "1.4.4" maps exactly to ref "maintenance/1.4.4" and was started at the current "support/1.4" tip
+      And the maintenance finish has 2 approvals and passing "build" and "security" checks
+      And support reintegration into "main" and "develop" is explicitly DISABLED for this increment
+
+    @REQ-GOV-030 @functional-requirement @non-functional-requirement @implemented-and-validated
+    Scenario: Finish maintenance release without reintegration
+      When an authorized actor finishes maintenance release "1.4.4" with current binding, lifecycle, ref, idempotency, and fingerprint facts pinned
+      Then one clean MERGE_COMMIT updates "support/1.4" with the current support tip first and maintenance tip second
+      And expected-absent unsigned annotated tag "v1.4.4" directly targets that single support-line integration result
+      And disposition DELETE removes "maintenance/1.4.4"
+      And the atomic expected-ID transaction updates exactly 3 refs: the support ref update, the tag creation, and the maintenance ref deletion — all three or none
+      And "main" and "develop" remain unchanged
+      And the support lifecycle "1.4" remains ACTIVE after finish
+      And durable intent, verified completion, replay, fingerprint conflict, and "RECOVERY_REQUIRED" behavior follow the same lifecycle journal contract
+      And neither nested-tag peeling nor automatic support closure or reintegration is implied
 
   @REQ-GOV-031 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario Outline: Apply exactly the profile-declared merge topology

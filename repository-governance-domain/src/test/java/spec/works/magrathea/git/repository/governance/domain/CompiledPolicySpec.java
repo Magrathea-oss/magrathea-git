@@ -81,10 +81,17 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredR
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishEffectPlan;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishExplanation;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
 import works.magrathea.git.repository.governance.domain.ProfileSelection;
 
@@ -1534,6 +1541,946 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 .equals(new CompiledPolicy(List.of(denyDevelop), bootstrap, merge).snapshot().semanticHash()), false);
     }
 
+    public void it_authorizes_a_support_finish_with_single_integration_and_no_reintegration() {
+        Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+        LifecycleOperation finishMaintenance = new LifecycleOperation("finish-maintenance");
+        LifecycleSourceClass maintenanceClass = new LifecycleSourceClass("maintenance", "refs/heads/maintenance/");
+        LifecycleIntegrationId supportLine = new LifecycleIntegrationId("support-line");
+        LifecycleIntegrationDeclaration supportIntegration = new LifecycleIntegrationDeclaration(
+                supportLine, "refs/heads/support/1.4", MergeStrategy.MERGE_COMMIT);
+        LifecycleTagDeclaration maintenanceTag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                supportLine);
+        SupportFinishDeclaration declaration = new SupportFinishDeclaration(
+                finishMaintenance,
+                maintenanceClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/support/1.4",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                supportIntegration,
+                maintenanceTag,
+                SourceDisposition.DELETE,
+                IntegrationTarget.SUPPORT_LINE,
+                SupportReintegration.DISABLED);
+        CompiledPolicy policy = CompiledPolicy.withSupportFinishDeclarations(
+                List.of(denyDevelop), List.of(declaration));
+        CompiledPolicy reordered = CompiledPolicy.withSupportFinishDeclarations(
+                List.of(denyDevelop), List.of(declaration));
+
+        shouldEqual(policy.snapshot(), reordered.snapshot());
+        shouldEqual(policy.snapshot().supportFinishDeclarations(), List.of(declaration));
+        shouldEqual(policy.snapshot().semanticHash(), reordered.snapshot().semanticHash());
+        shouldEqual(policy.snapshot().semanticHash()
+                .equals(new CompiledPolicy(List.of(denyDevelop)).snapshot().semanticHash()), false);
+
+        LifecycleInstance instance = new LifecycleInstance("1.4.4");
+        LifecycleIntegrationState supportState = new LifecycleIntegrationState(
+                supportLine, "refs/heads/support/1.4", "S1", "S1");
+        SupportFinishFacts satisfyingFacts = new SupportFinishFacts(
+                finishMaintenance,
+                instance,
+                "refs/heads/maintenance/1.4.4",
+                "M1",
+                "M1",
+                "refs/heads/support/1.4",
+                "refs/heads/maintenance/1.4.4",
+                "M1",
+                true,
+                2,
+                List.of("build", "security"),
+                supportState,
+                "refs/tags/v1.4.4",
+                true,
+                true,
+                true,
+                Optional.of("S0"),
+                SupportReintegration.DISABLED);
+
+        SupportFinishExplanation explanation = new SupportFinishExplanation(List.of(
+                new ExplanationFact("operation", "finish-maintenance"),
+                new ExplanationFact("instance.mapping", "EXACT_SINGLE_SEGMENT_SUFFIX"),
+                new ExplanationFact("instance.value", "1.4.4"),
+                new ExplanationFact("source.ref", "refs/heads/maintenance/1.4.4"),
+                new ExplanationFact("origin.ref", "refs/heads/support/1.4"),
+                new ExplanationFact("origin.objectId", "S0"),
+                new ExplanationFact("origin.ancestry", "REQUIRED"),
+                new ExplanationFact("gates.minimumApprovals", "2"),
+                new ExplanationFact("gates.requiredChecks", "build,security"),
+                new ExplanationFact(
+                        "integration.support-line",
+                        "refs/heads/support/1.4|MERGE_COMMIT|TARGET_FIRST_SOURCE_SECOND"),
+                new ExplanationFact("integration.target", "SUPPORT_LINE"),
+                new ExplanationFact("reintegration", "DISABLED"),
+                new ExplanationFact("tag.ref", "refs/tags/v1.4.4"),
+                new ExplanationFact("tag.form", "ANNOTATED"),
+                new ExplanationFact("tag.signing", "UNSIGNED"),
+                new ExplanationFact("tag.targetIntegration", "support-line"),
+                new ExplanationFact("source.disposition", "DELETE")));
+        List<LifecycleCompletionEffect> effects = List.of(
+                new LifecycleIntegrationIntent(
+                        supportLine,
+                        "refs/heads/support/1.4",
+                        "S1",
+                        "refs/heads/maintenance/1.4.4",
+                        "M1",
+                        MergeStrategy.MERGE_COMMIT,
+                        LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND),
+                new LifecycleAnnotatedTagIntent(
+                        "refs/tags/v1.4.4",
+                        LifecycleTagForm.ANNOTATED,
+                        LifecycleTagSigning.UNSIGNED,
+                        supportLine),
+                new LifecycleSourceDeleteIntent("refs/heads/maintenance/1.4.4", "M1"));
+        SupportFinishAuthorization authorized = new SupportFinishAuthorization(
+                Decision.ALLOW,
+                List.of(new Diagnostic(
+                        "GOV-SUPPORT-FINISH-016",
+                        "Support finish facts authorize the exact single-integration effect plan.")),
+                new SupportFinishEffectPlan(effects, Optional.of(AtomicityRequirement.REQUIRED)),
+                explanation);
+
+        shouldEqual(policy.authorizeSupportFinish(satisfyingFacts), authorized);
+        shouldEqual(reordered.authorizeSupportFinish(satisfyingFacts), authorized);
+
+        shouldEqual(new CompiledPolicy(List.of(denyDevelop)).authorizeSupportFinish(satisfyingFacts),
+                deniedSupportFinish(
+                        "GOV-SUPPORT-FINISH-001",
+                        "No support finish is declared by the policy.",
+                        new SupportFinishExplanation(List.of())));
+        shouldEqual(policy.authorizeSupportFinish(new SupportFinishFacts(
+                        new LifecycleOperation("finish-release"),
+                        satisfyingFacts.instance(),
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.expectedSourceObjectId(),
+                        satisfyingFacts.currentSourceObjectId(),
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.expectedSourceObjectId(),
+                        satisfyingFacts.originIsAncestorOfSource(),
+                        satisfyingFacts.currentApprovals(),
+                        satisfyingFacts.successfulChecks(),
+                        satisfyingFacts.integration(),
+                        satisfyingFacts.tagRef(),
+                        satisfyingFacts.tagExpectedAbsent(),
+                        satisfyingFacts.tagCurrentlyAbsent(),
+                        satisfyingFacts.atomicRefUpdatesSupported(),
+                        satisfyingFacts.recordedOriginObjectId(),
+                        satisfyingFacts.declaredReintegration())),
+                deniedSupportFinish(
+                        "GOV-SUPPORT-FINISH-002",
+                        "The support finish operation is not declared by the policy.",
+                        new SupportFinishExplanation(List.of())));
+        shouldEqual(policy.authorizeSupportFinish(new SupportFinishFacts(
+                        finishMaintenance,
+                        instance,
+                        "refs/heads/bugfix/1.4.4",
+                        satisfyingFacts.expectedSourceObjectId(),
+                        satisfyingFacts.currentSourceObjectId(),
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.expectedSourceObjectId(),
+                        satisfyingFacts.originIsAncestorOfSource(),
+                        satisfyingFacts.currentApprovals(),
+                        satisfyingFacts.successfulChecks(),
+                        satisfyingFacts.integration(),
+                        satisfyingFacts.tagRef(),
+                        satisfyingFacts.tagExpectedAbsent(),
+                        satisfyingFacts.tagCurrentlyAbsent(),
+                        satisfyingFacts.atomicRefUpdatesSupported(),
+                        satisfyingFacts.recordedOriginObjectId(),
+                        satisfyingFacts.declaredReintegration())),
+                deniedSupportFinish(
+                        "GOV-SUPPORT-FINISH-003",
+                        "The lifecycle instance does not map to the exact declared source ref.",
+                        new SupportFinishExplanation(List.of())));
+        shouldEqual(policy.authorizeSupportFinish(new SupportFinishFacts(
+                        finishMaintenance,
+                        instance,
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.expectedSourceObjectId(),
+                        satisfyingFacts.currentSourceObjectId(),
+                        "refs/heads/main",
+                        "refs/heads/maintenance/1.4.4",
+                        "M1",
+                        satisfyingFacts.originIsAncestorOfSource(),
+                        satisfyingFacts.currentApprovals(),
+                        satisfyingFacts.successfulChecks(),
+                        satisfyingFacts.integration(),
+                        satisfyingFacts.tagRef(),
+                        satisfyingFacts.tagExpectedAbsent(),
+                        satisfyingFacts.tagCurrentlyAbsent(),
+                        satisfyingFacts.atomicRefUpdatesSupported(),
+                        satisfyingFacts.recordedOriginObjectId(),
+                        satisfyingFacts.declaredReintegration())),
+                deniedSupportFinish(
+                        "GOV-SUPPORT-FINISH-004",
+                        "The recorded lifecycle origin ref is not permitted.",
+                        new SupportFinishExplanation(List.of())));
+
+        // stale source
+        shouldEqual(policy.authorizeSupportFinish(new SupportFinishFacts(
+                        finishMaintenance,
+                        instance,
+                        satisfyingFacts.sourceRef(),
+                        "M1",
+                        "M2",
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.expectedSourceObjectId(),
+                        true,
+                        2,
+                        List.of("build", "security"),
+                        supportState,
+                        satisfyingFacts.tagRef(),
+                        true,
+                        true,
+                        true,
+                        Optional.of("S0"),
+                        SupportReintegration.DISABLED)),
+                new SupportFinishAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-SUPPORT-FINISH-005",
+                                "The lifecycle source is not at its expected current object ID.")),
+                        new SupportFinishEffectPlan(List.of(), Optional.empty()),
+                explanation));
+        // ancestry missing
+        shouldEqual(policy.authorizeSupportFinish(new SupportFinishFacts(
+                        finishMaintenance,
+                        instance,
+                        satisfyingFacts.sourceRef(),
+                        "M1",
+                        "M1",
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.expectedSourceObjectId(),
+                        false,
+                        2,
+                        List.of("build", "security"),
+                        supportState,
+                        satisfyingFacts.tagRef(),
+                        true,
+                        true,
+                        true,
+                        Optional.of("S0"),
+                        SupportReintegration.DISABLED)),
+                new SupportFinishAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-SUPPORT-FINISH-006",
+                                "Required lifecycle origin ancestry is not satisfied.")),
+                        new SupportFinishEffectPlan(List.of(), Optional.empty()),
+                explanation));
+        // integration stale
+        shouldEqual(policy.authorizeSupportFinish(new SupportFinishFacts(
+                        finishMaintenance,
+                        instance,
+                        satisfyingFacts.sourceRef(),
+                        "M1",
+                        "M1",
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.expectedSourceObjectId(),
+                        true,
+                        2,
+                        List.of("build", "security"),
+                        new LifecycleIntegrationState(
+                                supportLine, "refs/heads/support/1.4", "S1", "S2"),
+                        satisfyingFacts.tagRef(),
+                        true,
+                        true,
+                        true,
+                        Optional.of("S0"),
+                        SupportReintegration.DISABLED)),
+                new SupportFinishAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-SUPPORT-FINISH-007",
+                                "The lifecycle integration is not at its expected current object ID.")),
+                        new SupportFinishEffectPlan(List.of(), Optional.empty()),
+                explanation));
+        // insufficient approvals
+        shouldEqual(policy.authorizeSupportFinish(new SupportFinishFacts(
+                        finishMaintenance,
+                        instance,
+                        satisfyingFacts.sourceRef(),
+                        "M1",
+                        "M1",
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.expectedSourceObjectId(),
+                        true,
+                        1,
+                        List.of("build", "security"),
+                        supportState,
+                        satisfyingFacts.tagRef(),
+                        true,
+                        true,
+                        true,
+                        Optional.of("S0"),
+                        SupportReintegration.DISABLED)),
+                new SupportFinishAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-SUPPORT-FINISH-008",
+                                "The current lifecycle approval count is insufficient.")),
+                        new SupportFinishEffectPlan(List.of(), Optional.empty()),
+                explanation));
+        // missing checks
+        shouldEqual(policy.authorizeSupportFinish(new SupportFinishFacts(
+                        finishMaintenance,
+                        instance,
+                        satisfyingFacts.sourceRef(),
+                        "M1",
+                        "M1",
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.expectedSourceObjectId(),
+                        true,
+                        2,
+                        List.of("build"),
+                        supportState,
+                        satisfyingFacts.tagRef(),
+                        true,
+                        true,
+                        true,
+                        Optional.of("S0"),
+                        SupportReintegration.DISABLED)),
+                new SupportFinishAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-SUPPORT-FINISH-009",
+                                "Required lifecycle checks have not succeeded.")),
+                        new SupportFinishEffectPlan(List.of(), Optional.empty()),
+                explanation));
+        // tag not absent
+        shouldEqual(policy.authorizeSupportFinish(new SupportFinishFacts(
+                        finishMaintenance,
+                        instance,
+                        satisfyingFacts.sourceRef(),
+                        "M1",
+                        "M1",
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.expectedSourceObjectId(),
+                        true,
+                        2,
+                        List.of("build", "security"),
+                        supportState,
+                        satisfyingFacts.tagRef(),
+                        false,
+                        false,
+                        true,
+                        Optional.of("S0"),
+                        SupportReintegration.DISABLED)),
+                new SupportFinishAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-SUPPORT-FINISH-010",
+                                "The lifecycle tag must be expected and currently absent.")),
+                        new SupportFinishEffectPlan(List.of(), Optional.empty()),
+                explanation));
+        // atomicity unavailable
+        shouldEqual(policy.authorizeSupportFinish(new SupportFinishFacts(
+                        finishMaintenance,
+                        instance,
+                        satisfyingFacts.sourceRef(),
+                        "M1",
+                        "M1",
+                        satisfyingFacts.recordedOriginRef(),
+                        satisfyingFacts.sourceRef(),
+                        satisfyingFacts.expectedSourceObjectId(),
+                        true,
+                        2,
+                        List.of("build", "security"),
+                        supportState,
+                        satisfyingFacts.tagRef(),
+                        true,
+                        true,
+                        false,
+                        Optional.of("S0"),
+                        SupportReintegration.DISABLED)),
+                new SupportFinishAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-SUPPORT-FINISH-011",
+                                "Required atomic lifecycle ref updates are unavailable.")),
+                        new SupportFinishEffectPlan(List.of(), Optional.empty()),
+                explanation));
+    }
+
+    public void it_rejects_support_finish_with_non_merge_commit_strategy() {
+        Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+        LifecycleOperation finishMaintenance = new LifecycleOperation("finish-maintenance");
+        LifecycleSourceClass maintenanceClass = new LifecycleSourceClass("maintenance", "refs/heads/maintenance/");
+        LifecycleIntegrationId supportLine = new LifecycleIntegrationId("support-line");
+        LifecycleIntegrationDeclaration supportIntegration = new LifecycleIntegrationDeclaration(
+                supportLine, "refs/heads/support/1.4", MergeStrategy.SQUASH);
+        LifecycleTagDeclaration maintenanceTag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                supportLine);
+        SupportFinishDeclaration declaration = new SupportFinishDeclaration(
+                finishMaintenance,
+                maintenanceClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/support/1.4",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                supportIntegration,
+                maintenanceTag,
+                SourceDisposition.DELETE,
+                IntegrationTarget.SUPPORT_LINE,
+                SupportReintegration.DISABLED);
+        CompiledPolicy policy = CompiledPolicy.withSupportFinishDeclarations(
+                List.of(denyDevelop), List.of(declaration));
+
+        LifecycleInstance instance = new LifecycleInstance("1.4.4");
+        LifecycleIntegrationState supportState = new LifecycleIntegrationState(
+                supportLine, "refs/heads/support/1.4", "S1", "S1");
+        SupportFinishFacts facts = new SupportFinishFacts(
+                finishMaintenance,
+                instance,
+                "refs/heads/maintenance/1.4.4",
+                "M1",
+                "M1",
+                "refs/heads/support/1.4",
+                "refs/heads/maintenance/1.4.4",
+                "M1",
+                true,
+                2,
+                List.of("build", "security"),
+                supportState,
+                "refs/tags/v1.4.4",
+                true,
+                true,
+                true,
+                Optional.of("S0"),
+                SupportReintegration.DISABLED);
+        shouldEqual(policy.authorizeSupportFinish(facts), new SupportFinishAuthorization(
+                Decision.DENY,
+                List.of(new Diagnostic(
+                        "GOV-SUPPORT-FINISH-012",
+                        "Support finish requires MERGE_COMMIT strategy.")),
+                new SupportFinishEffectPlan(List.of(), Optional.empty()),
+                new SupportFinishExplanation(List.of(
+                        new ExplanationFact("operation", "finish-maintenance"),
+                        new ExplanationFact("instance.mapping", "EXACT_SINGLE_SEGMENT_SUFFIX"),
+                        new ExplanationFact("instance.value", "1.4.4"),
+                        new ExplanationFact("source.ref", "refs/heads/maintenance/1.4.4"),
+                        new ExplanationFact("origin.ref", "refs/heads/support/1.4"),
+                        new ExplanationFact("origin.objectId", "S0"),
+                        new ExplanationFact("origin.ancestry", "REQUIRED"),
+                        new ExplanationFact("gates.minimumApprovals", "2"),
+                        new ExplanationFact("gates.requiredChecks", "build,security"),
+                        new ExplanationFact(
+                                "integration.support-line",
+                                "refs/heads/support/1.4|SQUASH|TARGET_FIRST_SOURCE_SECOND"),
+                        new ExplanationFact("integration.target", "SUPPORT_LINE"),
+                        new ExplanationFact("reintegration", "DISABLED"),
+                        new ExplanationFact("tag.ref", "refs/tags/v1.4.4"),
+                        new ExplanationFact("tag.form", "ANNOTATED"),
+                        new ExplanationFact("tag.signing", "UNSIGNED"),
+                        new ExplanationFact("tag.targetIntegration", "support-line"),
+                        new ExplanationFact("source.disposition", "DELETE")))));
+    }
+
+    public void it_rejects_support_finish_with_keep_disposition() {
+        Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+        LifecycleOperation finishMaintenance = new LifecycleOperation("finish-maintenance");
+        LifecycleSourceClass maintenanceClass = new LifecycleSourceClass("maintenance", "refs/heads/maintenance/");
+        LifecycleIntegrationId supportLine = new LifecycleIntegrationId("support-line");
+        LifecycleIntegrationDeclaration supportIntegration = new LifecycleIntegrationDeclaration(
+                supportLine, "refs/heads/support/1.4", MergeStrategy.MERGE_COMMIT);
+        LifecycleTagDeclaration maintenanceTag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                supportLine);
+        shouldEqual(constructionFailure(() -> new SupportFinishDeclaration(
+                finishMaintenance,
+                maintenanceClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/support/1.4",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                supportIntegration,
+                maintenanceTag,
+                SourceDisposition.KEEP,
+                IntegrationTarget.SUPPORT_LINE,
+                SupportReintegration.DISABLED)), IllegalArgumentException.class);
+    }
+
+    public void it_rejects_support_finish_with_develop_or_main_integration_target() {
+        Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+        LifecycleOperation finishMaintenance = new LifecycleOperation("finish-maintenance");
+        LifecycleSourceClass maintenanceClass = new LifecycleSourceClass("maintenance", "refs/heads/maintenance/");
+        LifecycleIntegrationId supportLine = new LifecycleIntegrationId("support-line");
+        LifecycleIntegrationDeclaration supportIntegration = new LifecycleIntegrationDeclaration(
+                supportLine, "refs/heads/support/1.4", MergeStrategy.MERGE_COMMIT);
+        LifecycleTagDeclaration maintenanceTag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                supportLine);
+        SupportFinishDeclaration declaration = new SupportFinishDeclaration(
+                finishMaintenance,
+                maintenanceClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/support/1.4",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                supportIntegration,
+                maintenanceTag,
+                SourceDisposition.DELETE,
+                IntegrationTarget.SUPPORT_LINE,
+                SupportReintegration.DISABLED);
+        CompiledPolicy policy = CompiledPolicy.withSupportFinishDeclarations(
+                List.of(denyDevelop), List.of(declaration));
+
+        LifecycleInstance instance = new LifecycleInstance("1.4.4");
+        LifecycleIntegrationState supportState = new LifecycleIntegrationState(
+                supportLine, "refs/heads/support/1.4", "S1", "S1");
+        SupportFinishDeclaration developDeclaration = new SupportFinishDeclaration(
+                finishMaintenance,
+                maintenanceClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/support/1.4",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                supportIntegration,
+                maintenanceTag,
+                SourceDisposition.DELETE,
+                IntegrationTarget.DEVELOP,
+                SupportReintegration.DISABLED);
+        CompiledPolicy developPolicy = CompiledPolicy.withSupportFinishDeclarations(
+                List.of(denyDevelop), List.of(developDeclaration));
+        SupportFinishFacts facts = new SupportFinishFacts(
+                finishMaintenance,
+                instance,
+                "refs/heads/maintenance/1.4.4",
+                "M1",
+                "M1",
+                "refs/heads/support/1.4",
+                "refs/heads/maintenance/1.4.4",
+                "M1",
+                true,
+                2,
+                List.of("build", "security"),
+                supportState,
+                "refs/tags/v1.4.4",
+                true,
+                true,
+                true,
+                Optional.of("S0"),
+                SupportReintegration.DISABLED);
+        shouldEqual(developPolicy.authorizeSupportFinish(facts), new SupportFinishAuthorization(
+                Decision.DENY,
+                List.of(new Diagnostic(
+                        "GOV-SUPPORT-FINISH-014",
+                        "Support finish requires SUPPORT_LINE integration target.")),
+                new SupportFinishEffectPlan(List.of(), Optional.empty()),
+                new SupportFinishExplanation(List.of(
+                        new ExplanationFact("operation", "finish-maintenance"),
+                        new ExplanationFact("instance.mapping", "EXACT_SINGLE_SEGMENT_SUFFIX"),
+                        new ExplanationFact("instance.value", "1.4.4"),
+                        new ExplanationFact("source.ref", "refs/heads/maintenance/1.4.4"),
+                        new ExplanationFact("origin.ref", "refs/heads/support/1.4"),
+                        new ExplanationFact("origin.objectId", "S0"),
+                        new ExplanationFact("origin.ancestry", "REQUIRED"),
+                        new ExplanationFact("gates.minimumApprovals", "2"),
+                        new ExplanationFact("gates.requiredChecks", "build,security"),
+                        new ExplanationFact(
+                                "integration.support-line",
+                                "refs/heads/support/1.4|MERGE_COMMIT|TARGET_FIRST_SOURCE_SECOND"),
+                        new ExplanationFact("integration.target", "DEVELOP"),
+                        new ExplanationFact("reintegration", "DISABLED"),
+                        new ExplanationFact("tag.ref", "refs/tags/v1.4.4"),
+                        new ExplanationFact("tag.form", "ANNOTATED"),
+                        new ExplanationFact("tag.signing", "UNSIGNED"),
+                        new ExplanationFact("tag.targetIntegration", "support-line"),
+                        new ExplanationFact("source.disposition", "DELETE")))));
+    }
+
+    public void it_rejects_support_finish_with_enabled_reintegration() {
+        Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+        LifecycleOperation finishMaintenance = new LifecycleOperation("finish-maintenance");
+        LifecycleSourceClass maintenanceClass = new LifecycleSourceClass("maintenance", "refs/heads/maintenance/");
+        LifecycleIntegrationId supportLine = new LifecycleIntegrationId("support-line");
+        LifecycleIntegrationDeclaration supportIntegration = new LifecycleIntegrationDeclaration(
+                supportLine, "refs/heads/support/1.4", MergeStrategy.MERGE_COMMIT);
+        LifecycleTagDeclaration maintenanceTag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                supportLine);
+        SupportFinishDeclaration declaration = new SupportFinishDeclaration(
+                finishMaintenance,
+                maintenanceClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/support/1.4",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                supportIntegration,
+                maintenanceTag,
+                SourceDisposition.DELETE,
+                IntegrationTarget.SUPPORT_LINE,
+                SupportReintegration.DISABLED);
+        CompiledPolicy policy = CompiledPolicy.withSupportFinishDeclarations(
+                List.of(denyDevelop), List.of(declaration));
+
+        LifecycleInstance instance = new LifecycleInstance("1.4.4");
+        LifecycleIntegrationState supportState = new LifecycleIntegrationState(
+                supportLine, "refs/heads/support/1.4", "S1", "S1");
+        SupportFinishFacts facts = new SupportFinishFacts(
+                finishMaintenance,
+                instance,
+                "refs/heads/maintenance/1.4.4",
+                "M1",
+                "M1",
+                "refs/heads/support/1.4",
+                "refs/heads/maintenance/1.4.4",
+                "M1",
+                true,
+                2,
+                List.of("build", "security"),
+                supportState,
+                "refs/tags/v1.4.4",
+                true,
+                true,
+                true,
+                Optional.of("S0"),
+                SupportReintegration.ENABLED);
+        shouldEqual(policy.authorizeSupportFinish(facts), new SupportFinishAuthorization(
+                Decision.DENY,
+                List.of(new Diagnostic(
+                        "GOV-SUPPORT-FINISH-015",
+                        "Support finish requires DISABLED reintegration.")),
+                new SupportFinishEffectPlan(List.of(), Optional.empty()),
+                new SupportFinishExplanation(List.of(
+                        new ExplanationFact("operation", "finish-maintenance"),
+                        new ExplanationFact("instance.mapping", "EXACT_SINGLE_SEGMENT_SUFFIX"),
+                        new ExplanationFact("instance.value", "1.4.4"),
+                        new ExplanationFact("source.ref", "refs/heads/maintenance/1.4.4"),
+                        new ExplanationFact("origin.ref", "refs/heads/support/1.4"),
+                        new ExplanationFact("origin.objectId", "S0"),
+                        new ExplanationFact("origin.ancestry", "REQUIRED"),
+                        new ExplanationFact("gates.minimumApprovals", "2"),
+                        new ExplanationFact("gates.requiredChecks", "build,security"),
+                        new ExplanationFact(
+                                "integration.support-line",
+                                "refs/heads/support/1.4|MERGE_COMMIT|TARGET_FIRST_SOURCE_SECOND"),
+                        new ExplanationFact("integration.target", "SUPPORT_LINE"),
+                        new ExplanationFact("reintegration", "DISABLED"),
+                        new ExplanationFact("tag.ref", "refs/tags/v1.4.4"),
+                        new ExplanationFact("tag.form", "ANNOTATED"),
+                        new ExplanationFact("tag.signing", "UNSIGNED"),
+                        new ExplanationFact("tag.targetIntegration", "support-line"),
+                        new ExplanationFact("source.disposition", "DELETE")))));
+    }
+
+    public void it_rejects_support_finish_with_invalid_declaration_construction() {
+        LifecycleOperation finishMaintenance = new LifecycleOperation("finish-maintenance");
+        LifecycleSourceClass maintenanceClass = new LifecycleSourceClass("maintenance", "refs/heads/maintenance/");
+        LifecycleIntegrationId supportLine = new LifecycleIntegrationId("support-line");
+        LifecycleIntegrationDeclaration supportIntegration = new LifecycleIntegrationDeclaration(
+                supportLine, "refs/heads/support/1.4", MergeStrategy.MERGE_COMMIT);
+        LifecycleTagDeclaration maintenanceTag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                supportLine);
+        LifecycleTagDeclaration wrongTargetTag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                new LifecycleIntegrationId("missing"));
+
+        shouldEqual(constructionFailure(() -> new SupportFinishDeclaration(
+                finishMaintenance,
+                maintenanceClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/support/1.4",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                supportIntegration,
+                wrongTargetTag,
+                SourceDisposition.DELETE,
+                IntegrationTarget.SUPPORT_LINE,
+                SupportReintegration.DISABLED)), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new SupportFinishDeclaration(
+                finishMaintenance,
+                new LifecycleSourceClass("maintenance", "maintenance/"),
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/support/1.4",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                supportIntegration,
+                maintenanceTag,
+                SourceDisposition.DELETE,
+                IntegrationTarget.SUPPORT_LINE,
+                SupportReintegration.DISABLED)), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new SupportFinishDeclaration(
+                finishMaintenance,
+                maintenanceClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/support/1.4",
+                LifecycleOriginAncestry.REQUIRED,
+                -1,
+                List.of("build", "security"),
+                supportIntegration,
+                maintenanceTag,
+                SourceDisposition.DELETE,
+                IntegrationTarget.SUPPORT_LINE,
+                SupportReintegration.DISABLED)), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> CompiledPolicy.withSupportFinishDeclarations(
+                List.of(), List.of(
+                        new SupportFinishDeclaration(
+                                finishMaintenance,
+                                maintenanceClass,
+                                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                                "refs/heads/support/1.4",
+                                LifecycleOriginAncestry.REQUIRED,
+                                2,
+                                List.of("build", "security"),
+                                supportIntegration,
+                                maintenanceTag,
+                                SourceDisposition.DELETE,
+                                IntegrationTarget.SUPPORT_LINE,
+                                SupportReintegration.DISABLED),
+                        new SupportFinishDeclaration(
+                                finishMaintenance,
+                                maintenanceClass,
+                                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                                "refs/heads/support/1.4",
+                                LifecycleOriginAncestry.REQUIRED,
+                                2,
+                                List.of("build", "security"),
+                                supportIntegration,
+                                maintenanceTag,
+                                SourceDisposition.DELETE,
+                                IntegrationTarget.SUPPORT_LINE,
+                                SupportReintegration.DISABLED)))), IllegalArgumentException.class);
+    }
+
+    public void it_constructs_policy_with_support_finish_declarations_and_preserves_backward_compatibility() {
+        LifecycleOperation finishMaintenance = new LifecycleOperation("finish-maintenance");
+        LifecycleSourceClass maintenanceClass = new LifecycleSourceClass("maintenance", "refs/heads/maintenance/");
+        LifecycleIntegrationId supportLine = new LifecycleIntegrationId("support-line");
+        LifecycleIntegrationDeclaration supportIntegration = new LifecycleIntegrationDeclaration(
+                supportLine, "refs/heads/support/1.4", MergeStrategy.MERGE_COMMIT);
+        LifecycleTagDeclaration maintenanceTag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                supportLine);
+        SupportFinishDeclaration declaration = new SupportFinishDeclaration(
+                finishMaintenance,
+                maintenanceClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/support/1.4",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                supportIntegration,
+                maintenanceTag,
+                SourceDisposition.DELETE,
+                IntegrationTarget.SUPPORT_LINE,
+                SupportReintegration.DISABLED);
+        List<SupportFinishDeclaration> declarations = List.of(declaration);
+
+        CompiledPolicy policy = new CompiledPolicy(
+                List.of(),
+                Optional.empty(),
+                Optional.empty(),
+                List.of(),
+                List.of(),
+                List.of(),
+                declarations);
+
+        shouldEqual(policy.snapshot().supportFinishDeclarations(), declarations);
+        shouldEqual(policy.snapshot().supportFinishDeclarations().getFirst(), declaration);
+
+        CompiledPolicy backward = new CompiledPolicy(
+                List.of(),
+                Optional.empty(),
+                Optional.empty(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of());
+        shouldEqual(backward.snapshot().supportFinishDeclarations(), List.of());
+    }
+
+    public void it_uses_maintenance_ref_and_tip_for_integration_and_delete_in_support_finish() {
+        Rule denyDevelop = new Rule(new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
+        LifecycleOperation finishMaintenance = new LifecycleOperation("finish-maintenance");
+        LifecycleSourceClass maintenanceClass = new LifecycleSourceClass("maintenance", "refs/heads/maintenance/");
+        LifecycleIntegrationId supportLine = new LifecycleIntegrationId("support-line");
+        LifecycleIntegrationDeclaration supportIntegration = new LifecycleIntegrationDeclaration(
+                supportLine, "refs/heads/support/1.4", MergeStrategy.MERGE_COMMIT);
+        LifecycleTagDeclaration maintenanceTag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                supportLine);
+        SupportFinishDeclaration declaration = new SupportFinishDeclaration(
+                finishMaintenance,
+                maintenanceClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/support/1.4",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                supportIntegration,
+                maintenanceTag,
+                SourceDisposition.DELETE,
+                IntegrationTarget.SUPPORT_LINE,
+                SupportReintegration.DISABLED);
+        CompiledPolicy policy = CompiledPolicy.withSupportFinishDeclarations(
+                List.of(denyDevelop), List.of(declaration));
+
+        LifecycleInstance instance = new LifecycleInstance("1.4.4");
+        LifecycleIntegrationState supportState = new LifecycleIntegrationState(
+                supportLine, "refs/heads/support/1.4", "S1", "S1");
+        SupportFinishFacts facts = new SupportFinishFacts(
+                finishMaintenance,
+                instance,
+                "refs/heads/maintenance/1.4.4",
+                "M1",
+                "M1",
+                "refs/heads/support/1.4",
+                "refs/heads/maintenance/1.4.4",
+                "M1",
+                true,
+                2,
+                List.of("build", "security"),
+                supportState,
+                "refs/tags/v1.4.4",
+                true,
+                true,
+                true,
+                Optional.of("S0"),
+                SupportReintegration.DISABLED);
+
+        SupportFinishAuthorization authorization = policy.authorizeSupportFinish(facts);
+        shouldEqual(authorization.decision(), Decision.ALLOW);
+        List<LifecycleCompletionEffect> effects = authorization.effectPlan().effects();
+        shouldEqual(effects.size(), 3);
+        LifecycleIntegrationIntent integrationIntent = (LifecycleIntegrationIntent) effects.get(0);
+        shouldEqual(integrationIntent.sourceRef(), "refs/heads/maintenance/1.4.4");
+        shouldEqual(integrationIntent.expectedSourceObjectId(), "M1");
+        LifecycleSourceDeleteIntent deleteIntent = (LifecycleSourceDeleteIntent) effects.get(2);
+        shouldEqual(deleteIntent.sourceRef(), "refs/heads/maintenance/1.4.4");
+        shouldEqual(deleteIntent.expectedSourceObjectId(), "M1");
+    }
+
+    public void it_validates_maintenance_ref_and_expected_maintenance_object_id_in_support_finish_facts() {
+        LifecycleOperation finishMaintenance = new LifecycleOperation("finish-maintenance");
+        LifecycleInstance instance = new LifecycleInstance("1.4.4");
+        LifecycleIntegrationId supportLine = new LifecycleIntegrationId("support-line");
+        LifecycleIntegrationState supportState = new LifecycleIntegrationState(
+                supportLine, "refs/heads/support/1.4", "S1", "S1");
+
+        shouldEqual(constructionFailure(() -> new SupportFinishFacts(
+                finishMaintenance,
+                instance,
+                "refs/heads/maintenance/1.4.4",
+                "M1",
+                "M1",
+                "refs/heads/support/1.4",
+                null,
+                "M1",
+                true,
+                2,
+                List.of("build", "security"),
+                supportState,
+                "refs/tags/v1.4.4",
+                true,
+                true,
+                true,
+                Optional.of("S0"),
+                SupportReintegration.DISABLED)), NullPointerException.class);
+        shouldEqual(constructionFailure(() -> new SupportFinishFacts(
+                finishMaintenance,
+                instance,
+                "refs/heads/maintenance/1.4.4",
+                "M1",
+                "M1",
+                "refs/heads/support/1.4",
+                "refs/heads/maintenance/1.4.4",
+                null,
+                true,
+                2,
+                List.of("build", "security"),
+                supportState,
+                "refs/tags/v1.4.4",
+                true,
+                true,
+                true,
+                Optional.of("S0"),
+                SupportReintegration.DISABLED)), NullPointerException.class);
+        shouldEqual(constructionFailure(() -> new SupportFinishFacts(
+                finishMaintenance,
+                instance,
+                "refs/heads/maintenance/1.4.4",
+                "M1",
+                "M1",
+                "refs/heads/support/1.4",
+                "",
+                "M1",
+                true,
+                2,
+                List.of("build", "security"),
+                supportState,
+                "refs/tags/v1.4.4",
+                true,
+                true,
+                true,
+                Optional.of("S0"),
+                SupportReintegration.DISABLED)), IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new SupportFinishFacts(
+                finishMaintenance,
+                instance,
+                "refs/heads/maintenance/1.4.4",
+                "M1",
+                "M1",
+                "refs/heads/support/1.4",
+                "refs/heads/maintenance/1.4.4",
+                "",
+                true,
+                2,
+                List.of("build", "security"),
+                supportState,
+                "refs/tags/v1.4.4",
+                true,
+                true,
+                true,
+                Optional.of("S0"),
+                SupportReintegration.DISABLED)), IllegalArgumentException.class);
+    }
+
     private LifecycleAbandonAuthorization deniedAbandon(
             String code, String message, LifecycleAbandonExplanation explanation) {
         return new LifecycleAbandonAuthorization(
@@ -1716,5 +2663,14 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
     private LifecycleAuthorization deniedLifecycle(String code, String message) {
         return new LifecycleAuthorization(
                 Decision.DENY, List.of(new Diagnostic(code, message)), new LifecycleEffectPlan(List.of()));
+    }
+
+    private SupportFinishAuthorization deniedSupportFinish(
+            String code, String message, SupportFinishExplanation explanation) {
+        return new SupportFinishAuthorization(
+                Decision.DENY,
+                List.of(new Diagnostic(code, message)),
+                new SupportFinishEffectPlan(List.of(), Optional.empty()),
+                explanation);
     }
 }

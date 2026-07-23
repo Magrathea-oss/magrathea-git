@@ -55,7 +55,10 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullReque
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
 
 /** Strict SnakeYAML Engine parser for the deliberately small supported policy schema. */
 public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
@@ -64,7 +67,7 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
     private static final Set<String> METADATA_FIELDS = Set.of("name", "family", "version");
     private static final Set<String> POLICY_FIELDS = Set.of(
             "bootstrap", "pullRequestMerge", "lifecycleTransitions", "lifecycleCompletions",
-            "compatibleUpgrades", "rules");
+            "compatibleUpgrades", "rules", "supportFinishDeclarations");
     private static final Set<String> BOOTSTRAP_FIELDS = Set.of("operation", "refs", "atomicity");
     private static final Set<String> COMPATIBLE_UPGRADE_FIELDS = Set.of(
             "sourceVersion", "sourceSemanticHash", "requiredRefs");
@@ -88,6 +91,14 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
     private static final Set<String> LIFECYCLE_SOURCE_CLASS_FIELDS = Set.of("name", "refPrefix");
     private static final int MAX_LIFECYCLE_COMPLETIONS = 16;
     private static final int MAX_LIFECYCLE_CHECKS = 32;
+    private static final Set<String> SUPPORT_FINISH_DECLARATION_FIELDS = Set.of(
+            "operation", "sourceClass", "instanceMapping", "permittedOriginRef", "originAncestry",
+            "minimumApprovals", "requiredChecks", "integration", "tag",
+            "sourceDisposition", "integrationTarget", "reintegration");
+    private static final Set<String> SUPPORT_FINISH_INTEGRATION_FIELDS = Set.of(
+            "id", "exactTargetRef", "mergeStrategy");
+    private static final Set<String> INSTANCE_MAPPING_FIELDS = Set.of("prefix", "pattern");
+    private static final int MAX_SUPPORT_FINISH_DECLARATIONS = 16;
     private static final Set<String> RULE_FIELDS = Set.of("effect", "matcher");
     private static final Set<String> MATCHER_FIELDS = Set.of("branch", "path");
     private static final Set<String> EXECUTABLE_FIELDS = Set.of("script", "expression", "hook");
@@ -267,6 +278,11 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                 if (result != null) {
                     return result;
                 }
+            } else if (field.equals("supportFinishDeclarations")) {
+                PolicyRejectionReason result = inspectSupportFinishDeclarations(tuple.getValueNode());
+                if (result != null) {
+                    return result;
+                }
             } else if (field.equals("rules")) {
                 if (!(tuple.getValueNode() instanceof SequenceNode rules)) {
                     return PolicyRejectionReason.SCHEMA_SHAPE;
@@ -430,6 +446,78 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
         return null;
     }
 
+    private PolicyRejectionReason inspectSupportFinishDeclarations(Node node) {
+        if (!(node instanceof SequenceNode declarations)
+                || declarations.getValue().isEmpty()
+                || declarations.getValue().size() > MAX_SUPPORT_FINISH_DECLARATIONS) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        for (Node declNode : declarations.getValue()) {
+            if (!(declNode instanceof MappingNode decl)) {
+                return PolicyRejectionReason.SCHEMA_SHAPE;
+            }
+            PolicyRejectionReason fields = rejectUnknown(decl, SUPPORT_FINISH_DECLARATION_FIELDS);
+            Node checks = value(decl, "requiredChecks");
+            Node integration = value(decl, "integration");
+            Node tag = value(decl, "tag");
+            Node instanceMapping = value(decl, "instanceMapping");
+            if (fields != null
+                    || inspectMapping(value(decl, "sourceClass"), LIFECYCLE_SOURCE_CLASS_FIELDS, true) != null
+                    || requireScalar(value(decl, "operation")) != null
+                    || inspectMapping(instanceMapping, INSTANCE_MAPPING_FIELDS, true) != null
+                    || requireScalar(value(decl, "permittedOriginRef")) != null
+                    || requireScalar(value(decl, "originAncestry")) != null
+                    || requireScalar(value(decl, "minimumApprovals")) != null
+                    || inspectScalarSequence(checks, true) != null
+                    || integration != null && inspectSupportFinishIntegration(integration) != null
+                    || tag != null && inspectSupportFinishTag(tag) != null
+                    || requireScalar(value(decl, "sourceDisposition")) != null
+                    || requireScalar(value(decl, "integrationTarget")) != null
+                    || requireScalar(value(decl, "reintegration")) != null) {
+                return PolicyRejectionReason.SCHEMA_SHAPE;
+            }
+        }
+        return null;
+    }
+
+    private PolicyRejectionReason inspectSupportFinishIntegration(Node node) {
+        if (!(node instanceof MappingNode integration)) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        PolicyRejectionReason fields = rejectUnknown(integration, SUPPORT_FINISH_INTEGRATION_FIELDS);
+        return fields != null
+                || requireScalar(value(integration, "id")) != null
+                || requireScalar(value(integration, "exactTargetRef")) != null
+                || requireScalar(value(integration, "mergeStrategy")) != null
+                ? PolicyRejectionReason.SCHEMA_SHAPE : null;
+    }
+
+    private PolicyRejectionReason inspectSupportFinishTag(Node node) {
+        if (!(node instanceof MappingNode tag)) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        PolicyRejectionReason fields = rejectUnknown(tag, LIFECYCLE_TAG_FIELDS);
+        if (fields != null) {
+            return fields;
+        }
+        for (NodeTuple tuple : tag.getValue()) {
+            String key = ((ScalarNode) tuple.getKeyNode()).getValue();
+            Node value = tuple.getValueNode();
+            if ("instanceMapping".equals(key)) {
+                PolicyRejectionReason result = inspectMapping(value, INSTANCE_MAPPING_FIELDS, true);
+                if (result != null) {
+                    return result;
+                }
+            } else {
+                PolicyRejectionReason result = requireScalar(value);
+                if (result != null) {
+                    return result;
+                }
+            }
+        }
+        return null;
+    }
+
     private PolicyRejectionReason inspectScalarSequence(Node node, boolean allowEmpty) {
         if (!(node instanceof SequenceNode sequence) || !allowEmpty && sequence.getValue().isEmpty()) {
             return PolicyRejectionReason.SCHEMA_SHAPE;
@@ -504,6 +592,7 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
         Node lifecycleNode = value(policy, "lifecycleTransitions");
         Node lifecycleCompletionsNode = value(policy, "lifecycleCompletions");
         Node compatibleUpgradesNode = value(policy, "compatibleUpgrades");
+        Node supportFinishDeclarationsNode = value(policy, "supportFinishDeclarations");
         try {
             BootstrapDeclaration bootstrap = normalizeBootstrap(bootstrapNode);
             PullRequestMergeDeclaration merge = normalizePullRequestMerge(mergeNode);
@@ -513,13 +602,16 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                     normalizeLifecycleCompletions(lifecycleCompletionsNode);
             List<CompatibleUpgradeDeclaration> compatibleUpgrades =
                     normalizeCompatibleUpgrades(compatibleUpgradesNode);
+            List<SupportFinishDeclaration> supportFinishDeclarations =
+                    normalizeSupportFinishDeclarations(supportFinishDeclarationsNode);
             CompiledPolicy compiledPolicy = new CompiledPolicy(
                     domainRules,
                     Optional.ofNullable(bootstrap),
                     Optional.ofNullable(merge),
                     lifecycleTransitions,
                     compatibleUpgrades,
-                    lifecycleCompletions);
+                    lifecycleCompletions,
+                    supportFinishDeclarations);
             return new ValidatedPolicyProfile(
                     yaml,
                     family,
@@ -664,6 +756,71 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                     reintegrationDeclaration));
         }
         return List.copyOf(declarations);
+    }
+
+    private List<SupportFinishDeclaration> normalizeSupportFinishDeclarations(Node node) {
+        if (node == null) {
+            return List.of();
+        }
+        if (!(node instanceof SequenceNode declarations)) {
+            throw new IllegalArgumentException("Invalid support finish declarations");
+        }
+        List<SupportFinishDeclaration> result = new ArrayList<>();
+        for (Node declNode : declarations.getValue()) {
+            if (!(declNode instanceof MappingNode decl)) {
+                throw new IllegalArgumentException("Invalid support finish declaration");
+            }
+            MappingNode sourceClass = mapping(decl, "sourceClass");
+            MappingNode tag = mapping(decl, "tag");
+            MappingNode integration = mapping(decl, "integration");
+            List<String> checks = scalarList(decl, "requiredChecks");
+            if (sourceClass == null || tag == null || integration == null || checks == null) {
+                throw new IllegalArgumentException("Incomplete support finish declaration");
+            }
+            // instanceMapping in the YAML is a mapping (prefix + pattern); the domain enum
+            // has a single value EXACT_SINGLE_SEGMENT_SUFFIX. We accept the mapping presence
+            // and use the only available enum value.
+            Node instanceMappingNode = value(decl, "instanceMapping");
+            if (!(instanceMappingNode instanceof MappingNode)) {
+                throw new IllegalArgumentException(
+                        "instanceMapping must be a mapping in support finish declarations");
+            }
+            // tag.instanceMapping is also a mapping; same handling.
+            Node tagInstanceMappingNode = value(tag, "instanceMapping");
+            if (!(tagInstanceMappingNode instanceof MappingNode)) {
+                throw new IllegalArgumentException(
+                        "tag.instanceMapping must be a mapping in support finish declarations");
+            }
+            result.add(new SupportFinishDeclaration(
+                    new LifecycleOperation(scalar(decl, "operation")),
+                    new LifecycleSourceClass(
+                            scalar(sourceClass, "name"), scalar(sourceClass, "refPrefix")),
+                    LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                    scalar(decl, "permittedOriginRef"),
+                    LifecycleOriginAncestry.valueOf(
+                            scalar(decl, "originAncestry").toUpperCase(Locale.ROOT)),
+                    Integer.parseInt(scalar(decl, "minimumApprovals")),
+                    checks,
+                    new LifecycleIntegrationDeclaration(
+                            new LifecycleIntegrationId(scalar(integration, "id")),
+                            scalar(integration, "exactTargetRef"),
+                            MergeStrategy.valueOf(
+                                    scalar(integration, "mergeStrategy").toUpperCase(Locale.ROOT))),
+                    new LifecycleTagDeclaration(
+                            scalar(tag, "exactPrefix"),
+                            LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                            LifecycleTagForm.valueOf(scalar(tag, "form").toUpperCase(Locale.ROOT)),
+                            LifecycleTagSigning.valueOf(
+                                    scalar(tag, "signing").toUpperCase(Locale.ROOT)),
+                            new LifecycleIntegrationId(scalar(tag, "targetIntegration"))),
+                    SourceDisposition.valueOf(
+                            scalar(decl, "sourceDisposition").toUpperCase(Locale.ROOT)),
+                    IntegrationTarget.valueOf(
+                            scalar(decl, "integrationTarget").toUpperCase(Locale.ROOT)),
+                    SupportReintegration.valueOf(
+                            scalar(decl, "reintegration").toUpperCase(Locale.ROOT))));
+        }
+        return List.copyOf(result);
     }
 
     private List<CompatibleUpgradeDeclaration> normalizeCompatibleUpgrades(Node node) {

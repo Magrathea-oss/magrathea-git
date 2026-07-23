@@ -28,10 +28,13 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
 
 /** Stable persistence representation for rebuilding a domain-compiled policy snapshot. */
 public final class CompiledPolicyPersistenceFields {
@@ -165,6 +168,35 @@ public final class CompiledPolicyPersistenceFields {
                         upgrade.requiredRefs().get(refIndex).exactRef());
             }
         }
+        List<SupportFinishDeclaration> supportFinishes =
+                compiledPolicy.snapshot().supportFinishDeclarations();
+        for (int index = 0; index < supportFinishes.size(); index++) {
+            String prefix = "supportFinishDeclarations.%04d.".formatted(index);
+            SupportFinishDeclaration decl = supportFinishes.get(index);
+            fields.put(prefix + "operation", decl.operation().name());
+            fields.put(prefix + "sourceClass.name", decl.sourceClass().name());
+            fields.put(prefix + "sourceClass.refPrefix", decl.sourceClass().refPrefix());
+            fields.put(prefix + "instanceMapping", decl.instanceMapping().name());
+            fields.put(prefix + "permittedOriginRef", decl.permittedOriginRef());
+            fields.put(prefix + "originAncestry", decl.originAncestry().name());
+            fields.put(prefix + "minimumApprovals", Integer.toString(decl.minimumApprovals()));
+            for (int checkIndex = 0; checkIndex < decl.requiredChecks().size(); checkIndex++) {
+                fields.put(prefix + "requiredChecks.%04d".formatted(checkIndex),
+                        decl.requiredChecks().get(checkIndex));
+            }
+            fields.put(prefix + "integration.id", decl.integration().id().value());
+            fields.put(prefix + "integration.exactTargetRef", decl.integration().exactTargetRef());
+            fields.put(prefix + "integration.mergeStrategy",
+                    decl.integration().mergeStrategy().name().toLowerCase(java.util.Locale.ROOT));
+            fields.put(prefix + "tag.exactPrefix", decl.tag().exactPrefix());
+            fields.put(prefix + "tag.instanceMapping", decl.tag().instanceMapping().name());
+            fields.put(prefix + "tag.form", decl.tag().form().name());
+            fields.put(prefix + "tag.signing", decl.tag().signing().name());
+            fields.put(prefix + "tag.targetIntegration", decl.tag().targetIntegration().value());
+            fields.put(prefix + "sourceDisposition", decl.sourceDisposition().name());
+            fields.put(prefix + "integrationTarget", decl.integrationTarget().name());
+            fields.put(prefix + "reintegration", decl.reintegration().name());
+        }
         List<Rule> rules = compiledPolicy.snapshot().canonicalRules();
         for (int index = 0; index < rules.size(); index++) {
             String prefix = "rules.%04d.".formatted(index);
@@ -217,9 +249,10 @@ public final class CompiledPolicyPersistenceFields {
         if ("magrathea.repository-governance.policy/v2".equals(apiVersion)) {
             throw new IllegalStateException("Persisted schema-v2 policy lacks supported semantics");
         }
+        List<SupportFinishDeclaration> supportFinishes = decodeSupportFinishDeclarations(fields);
         return new CompiledPolicy(
                 rules, Optional.ofNullable(bootstrap), Optional.ofNullable(merge), transitions, upgrades,
-                completions);
+                completions, supportFinishes);
     }
 
     private static List<LifecycleStartDeclaration> decodeLifecycleStarts(
@@ -477,6 +510,80 @@ public final class CompiledPolicyPersistenceFields {
             }
         }
         return List.copyOf(upgrades);
+    }
+
+    private static List<SupportFinishDeclaration> decodeSupportFinishDeclarations(
+            Map<String, String> fields) {
+        List<SupportFinishDeclaration> declarations = new ArrayList<>();
+        for (int index = 0; ; index++) {
+            String prefix = "supportFinishDeclarations.%04d.".formatted(index);
+            String operation = fields.get(prefix + "operation");
+            if (operation == null) {
+                break;
+            }
+            String sourceClassName = fields.get(prefix + "sourceClass.name");
+            String sourceClassRefPrefix = fields.get(prefix + "sourceClass.refPrefix");
+            String instanceMapping = fields.get(prefix + "instanceMapping");
+            String permittedOriginRef = fields.get(prefix + "permittedOriginRef");
+            String originAncestry = fields.get(prefix + "originAncestry");
+            String minimumApprovals = fields.get(prefix + "minimumApprovals");
+            String integrationId = fields.get(prefix + "integration.id");
+            String integrationTargetRef = fields.get(prefix + "integration.exactTargetRef");
+            String integrationStrategy = fields.get(prefix + "integration.mergeStrategy");
+            String tagExactPrefix = fields.get(prefix + "tag.exactPrefix");
+            String tagInstanceMapping = fields.get(prefix + "tag.instanceMapping");
+            String tagForm = fields.get(prefix + "tag.form");
+            String tagSigning = fields.get(prefix + "tag.signing");
+            String tagTargetIntegration = fields.get(prefix + "tag.targetIntegration");
+            String sourceDisposition = fields.get(prefix + "sourceDisposition");
+            String integrationTarget = fields.get(prefix + "integrationTarget");
+            String reintegration = fields.get(prefix + "reintegration");
+            if (sourceClassName == null || sourceClassRefPrefix == null || instanceMapping == null
+                    || permittedOriginRef == null || originAncestry == null || minimumApprovals == null
+                    || integrationId == null || integrationTargetRef == null || integrationStrategy == null
+                    || tagExactPrefix == null || tagInstanceMapping == null || tagForm == null
+                    || tagSigning == null || tagTargetIntegration == null
+                    || sourceDisposition == null || integrationTarget == null || reintegration == null) {
+                throw new IllegalStateException(
+                        "Incomplete persisted support finish declaration");
+            }
+            try {
+                declarations.add(new SupportFinishDeclaration(
+                        new LifecycleOperation(operation),
+                        new LifecycleSourceClass(sourceClassName, sourceClassRefPrefix),
+                        LifecycleInstanceMapping.valueOf(
+                                instanceMapping.toUpperCase(java.util.Locale.ROOT)),
+                        permittedOriginRef,
+                        LifecycleOriginAncestry.valueOf(
+                                originAncestry.toUpperCase(java.util.Locale.ROOT)),
+                        Integer.parseInt(minimumApprovals),
+                        indexedValues(fields, prefix + "requiredChecks."),
+                        new LifecycleIntegrationDeclaration(
+                                new LifecycleIntegrationId(integrationId),
+                                integrationTargetRef,
+                                MergeStrategy.valueOf(
+                                        integrationStrategy.toUpperCase(java.util.Locale.ROOT))),
+                        new LifecycleTagDeclaration(
+                                tagExactPrefix,
+                                LifecycleInstanceMapping.valueOf(
+                                        tagInstanceMapping.toUpperCase(java.util.Locale.ROOT)),
+                                LifecycleTagForm.valueOf(
+                                        tagForm.toUpperCase(java.util.Locale.ROOT)),
+                                LifecycleTagSigning.valueOf(
+                                        tagSigning.toUpperCase(java.util.Locale.ROOT)),
+                                new LifecycleIntegrationId(tagTargetIntegration)),
+                        SourceDisposition.valueOf(
+                                sourceDisposition.toUpperCase(java.util.Locale.ROOT)),
+                        IntegrationTarget.valueOf(
+                                integrationTarget.toUpperCase(java.util.Locale.ROOT)),
+                        SupportReintegration.valueOf(
+                                reintegration.toUpperCase(java.util.Locale.ROOT))));
+            } catch (IllegalArgumentException invalid) {
+                throw new IllegalStateException(
+                        "Unsupported persisted support finish declaration", invalid);
+            }
+        }
+        return List.copyOf(declarations);
     }
 
     private static List<String> indexedValues(Map<String, String> fields, String prefix) {

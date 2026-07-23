@@ -129,6 +129,38 @@ public final class CompiledPolicy {
             "GOV-LIFECYCLE-027", "Lifecycle reintegration has multiple current active refs.");
     private static final Diagnostic LIFECYCLE_REINTEGRATION_AMBIGUOUS = new Diagnostic(
             "GOV-LIFECYCLE-028", "Lifecycle reintegration state is ambiguous.");
+    private static final Diagnostic SUPPORT_FINISH_NOT_DECLARED = new Diagnostic(
+            "GOV-SUPPORT-FINISH-001", "No support finish is declared by the policy.");
+    private static final Diagnostic SUPPORT_FINISH_OPERATION_NOT_DECLARED = new Diagnostic(
+            "GOV-SUPPORT-FINISH-002", "The support finish operation is not declared by the policy.");
+    private static final Diagnostic SUPPORT_FINISH_SOURCE_NOT_DECLARED = new Diagnostic(
+            "GOV-SUPPORT-FINISH-003", "The lifecycle instance does not map to the exact declared source ref.");
+    private static final Diagnostic SUPPORT_FINISH_ORIGIN_NOT_PERMITTED = new Diagnostic(
+            "GOV-SUPPORT-FINISH-004", "The recorded lifecycle origin ref is not permitted.");
+    private static final Diagnostic SUPPORT_FINISH_SOURCE_STALE = new Diagnostic(
+            "GOV-SUPPORT-FINISH-005", "The lifecycle source is not at its expected current object ID.");
+    private static final Diagnostic SUPPORT_FINISH_ANCESTRY_MISSING = new Diagnostic(
+            "GOV-SUPPORT-FINISH-006", "Required lifecycle origin ancestry is not satisfied.");
+    private static final Diagnostic SUPPORT_FINISH_INTEGRATION_STALE = new Diagnostic(
+            "GOV-SUPPORT-FINISH-007", "The lifecycle integration is not at its expected current object ID.");
+    private static final Diagnostic SUPPORT_FINISH_APPROVALS_INSUFFICIENT = new Diagnostic(
+            "GOV-SUPPORT-FINISH-008", "The current lifecycle approval count is insufficient.");
+    private static final Diagnostic SUPPORT_FINISH_CHECKS_MISSING = new Diagnostic(
+            "GOV-SUPPORT-FINISH-009", "Required lifecycle checks have not succeeded.");
+    private static final Diagnostic SUPPORT_FINISH_TAG_NOT_ABSENT = new Diagnostic(
+            "GOV-SUPPORT-FINISH-010", "The lifecycle tag must be expected and currently absent.");
+    private static final Diagnostic SUPPORT_FINISH_ATOMICITY_UNAVAILABLE = new Diagnostic(
+            "GOV-SUPPORT-FINISH-011", "Required atomic lifecycle ref updates are unavailable.");
+    private static final Diagnostic SUPPORT_FINISH_STRATEGY_NOT_MERGE_COMMIT = new Diagnostic(
+            "GOV-SUPPORT-FINISH-012", "Support finish requires MERGE_COMMIT strategy.");
+    private static final Diagnostic SUPPORT_FINISH_DISPOSITION_NOT_DELETE = new Diagnostic(
+            "GOV-SUPPORT-FINISH-013", "Support finish requires DELETE source disposition.");
+    private static final Diagnostic SUPPORT_FINISH_INTEGRATION_TARGET_NOT_SUPPORT_LINE = new Diagnostic(
+            "GOV-SUPPORT-FINISH-014", "Support finish requires SUPPORT_LINE integration target.");
+    private static final Diagnostic SUPPORT_FINISH_REINTEGRATION_NOT_DISABLED = new Diagnostic(
+            "GOV-SUPPORT-FINISH-015", "Support finish requires DISABLED reintegration.");
+    private static final Diagnostic SUPPORT_FINISH_AUTHORIZED = new Diagnostic(
+            "GOV-SUPPORT-FINISH-016", "Support finish facts authorize the exact single-integration effect plan.");
     private static final Diagnostic UPGRADE_NOT_DECLARED = new Diagnostic(
             "GOV-UPGRADE-001", "The candidate policy declares no compatible upgrade edge.");
     private static final Diagnostic UPGRADE_FAMILY_MISMATCH = new Diagnostic(
@@ -289,6 +321,21 @@ public final class CompiledPolicy {
                 lifecycleCompletionDeclarations);
     }
 
+    public static CompiledPolicy withSupportFinishDeclarations(
+            List<Rule> rules, List<SupportFinishDeclaration> supportFinishDeclarations) {
+        return new CompiledPolicy(
+                rules,
+                Optional.empty(),
+                Optional.empty(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                supportFinishDeclarations,
+                false);
+    }
+
     public static CompiledPolicy withLifecycleStarts(
             List<Rule> rules, List<LifecycleStartDeclaration> lifecycleStartDeclarations) {
         return withLifecycleDeclarations(rules, lifecycleStartDeclarations, List.of());
@@ -312,6 +359,7 @@ public final class CompiledPolicy {
                 List.of(),
                 lifecycleStartDeclarations,
                 lifecycleAbandonDeclarations,
+                List.of(),
                 true);
     }
 
@@ -359,6 +407,28 @@ public final class CompiledPolicy {
                 lifecycleCompletionDeclarations,
                 List.of(),
                 List.of(),
+                List.of(),
+                false);
+    }
+
+    public CompiledPolicy(
+            List<Rule> rules,
+            Optional<BootstrapDeclaration> bootstrapDeclaration,
+            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
+            List<SupportFinishDeclaration> supportFinishDeclarations) {
+        this(
+                rules,
+                bootstrapDeclaration,
+                pullRequestMergeDeclaration,
+                lifecycleTransitionDeclarations,
+                compatibleUpgradeDeclarations,
+                lifecycleCompletionDeclarations,
+                List.of(),
+                List.of(),
+                supportFinishDeclarations,
                 false);
     }
 
@@ -371,6 +441,7 @@ public final class CompiledPolicy {
             List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
+            List<SupportFinishDeclaration> supportFinishDeclarations,
             boolean nextSchema) {
         List<Rule> canonicalRules = Objects.requireNonNull(rules, "rules").stream()
                 .sorted(CANONICAL_RULE_ORDER)
@@ -412,6 +483,22 @@ public final class CompiledPolicy {
         List<LifecycleAbandonDeclaration> canonicalLifecycleAbandons = suppliedLifecycleAbandons.stream()
                 .sorted(CANONICAL_LIFECYCLE_ABANDON_ORDER)
                 .toList();
+        List<SupportFinishDeclaration> suppliedSupportFinishes = Objects.requireNonNull(
+                        supportFinishDeclarations, "supportFinishDeclarations").stream()
+                .map(declaration -> Objects.requireNonNull(declaration, "supportFinishDeclaration"))
+                .toList();
+        List<SupportFinishDeclaration> canonicalSupportFinishes = suppliedSupportFinishes.stream()
+                .sorted(Comparator.comparing((SupportFinishDeclaration declaration) -> declaration.operation().name())
+                        .thenComparing(declaration -> declaration.sourceClass().name())
+                        .thenComparing(declaration -> declaration.sourceClass().refPrefix())
+                        .thenComparing(SupportFinishDeclaration::permittedOriginRef)
+                        .thenComparing(declaration -> declaration.integration().id().value())
+                        .thenComparing(declaration -> declaration.integration().exactTargetRef())
+                        .thenComparing(declaration -> declaration.integration().mergeStrategy().name())
+                        .thenComparing(declaration -> declaration.tag().exactPrefix())
+                        .thenComparing(declaration -> declaration.integrationTarget().name())
+                        .thenComparing(declaration -> declaration.reintegration().name()))
+                .toList();
         String schemaId = nextSchema ? NEXT_SCHEMA_ID : SCHEMA_ID;
         String compilerId = nextSchema ? NEXT_COMPILER_ID : COMPILER_ID;
         snapshot = new Snapshot(
@@ -427,7 +514,8 @@ public final class CompiledPolicy {
                         canonicalCompatibleUpgrades,
                         canonicalLifecycleCompletions,
                         canonicalLifecycleStarts,
-                        canonicalLifecycleAbandons)).value(),
+                        canonicalLifecycleAbandons,
+                        canonicalSupportFinishes)).value(),
                 canonicalRules,
                 bootstrapDeclaration,
                 pullRequestMergeDeclaration,
@@ -435,7 +523,8 @@ public final class CompiledPolicy {
                 canonicalCompatibleUpgrades,
                 canonicalLifecycleCompletions,
                 canonicalLifecycleStarts,
-                canonicalLifecycleAbandons);
+                canonicalLifecycleAbandons,
+                canonicalSupportFinishes);
     }
 
     public Snapshot snapshot() {
@@ -719,6 +808,147 @@ public final class CompiledPolicy {
     private static LifecycleAuthorization deniedLifecycle(Diagnostic diagnostic) {
         return new LifecycleAuthorization(
                 Decision.DENY, List.of(diagnostic), new LifecycleEffectPlan(List.of()));
+    }
+
+    public SupportFinishAuthorization authorizeSupportFinish(SupportFinishFacts facts) {
+        Objects.requireNonNull(facts, "facts");
+        List<SupportFinishDeclaration> candidates = snapshot.supportFinishDeclarations();
+        if (candidates.isEmpty()) {
+            return deniedSupportFinish(
+                    SUPPORT_FINISH_NOT_DECLARED, new SupportFinishExplanation(List.of()));
+        }
+        candidates = candidates.stream()
+                .filter(declaration -> declaration.operation().equals(facts.operation()))
+                .toList();
+        if (candidates.isEmpty()) {
+            return deniedSupportFinish(
+                    SUPPORT_FINISH_OPERATION_NOT_DECLARED, new SupportFinishExplanation(List.of()));
+        }
+
+        SupportFinishDeclaration declaration = candidates.getFirst();
+        if (!declaration.sourceRef(facts.instance()).equals(facts.sourceRef())) {
+            return deniedSupportFinish(
+                    SUPPORT_FINISH_SOURCE_NOT_DECLARED, new SupportFinishExplanation(List.of()));
+        }
+        if (!declaration.permittedOriginRef().equals(facts.recordedOriginRef())) {
+            return deniedSupportFinish(
+                    SUPPORT_FINISH_ORIGIN_NOT_PERMITTED, new SupportFinishExplanation(List.of()));
+        }
+
+        SupportFinishExplanation explanation = supportFinishExplanation(declaration, facts);
+        List<Diagnostic> diagnostics = new ArrayList<>();
+        if (declaration.reintegration() != facts.declaredReintegration()) {
+            diagnostics.add(SUPPORT_FINISH_REINTEGRATION_NOT_DISABLED);
+        }
+        if (declaration.integrationTarget() != IntegrationTarget.SUPPORT_LINE) {
+            diagnostics.add(SUPPORT_FINISH_INTEGRATION_TARGET_NOT_SUPPORT_LINE);
+        }
+        if (declaration.integration().mergeStrategy() != MergeStrategy.MERGE_COMMIT) {
+            diagnostics.add(SUPPORT_FINISH_STRATEGY_NOT_MERGE_COMMIT);
+        }
+        if (declaration.sourceDisposition() != SourceDisposition.DELETE) {
+            diagnostics.add(SUPPORT_FINISH_DISPOSITION_NOT_DELETE);
+        }
+        if (!diagnostics.isEmpty()) {
+            return new SupportFinishAuthorization(
+                    Decision.DENY,
+                    diagnostics,
+                    new SupportFinishEffectPlan(List.of(), Optional.empty()),
+                    explanation);
+        }
+        if (!facts.expectedSourceObjectId().equals(facts.currentSourceObjectId())) {
+            diagnostics.add(SUPPORT_FINISH_SOURCE_STALE);
+        }
+        if (declaration.originAncestry() == LifecycleOriginAncestry.REQUIRED
+                && !facts.originIsAncestorOfSource()) {
+            diagnostics.add(SUPPORT_FINISH_ANCESTRY_MISSING);
+        }
+        LifecycleIntegrationState integrationState = facts.integration();
+        if (!integrationState.expectedTargetObjectId().equals(integrationState.currentTargetObjectId())) {
+            diagnostics.add(SUPPORT_FINISH_INTEGRATION_STALE);
+        }
+        if (facts.currentApprovals() < declaration.minimumApprovals()) {
+            diagnostics.add(SUPPORT_FINISH_APPROVALS_INSUFFICIENT);
+        }
+        if (!facts.successfulChecks().containsAll(declaration.requiredChecks())) {
+            diagnostics.add(SUPPORT_FINISH_CHECKS_MISSING);
+        }
+        if (!facts.tagExpectedAbsent() || !facts.tagCurrentlyAbsent()) {
+            diagnostics.add(SUPPORT_FINISH_TAG_NOT_ABSENT);
+        }
+        if (!facts.atomicRefUpdatesSupported()) {
+            diagnostics.add(SUPPORT_FINISH_ATOMICITY_UNAVAILABLE);
+        }
+        if (!diagnostics.isEmpty()) {
+            return new SupportFinishAuthorization(
+                    Decision.DENY,
+                    diagnostics,
+                    new SupportFinishEffectPlan(List.of(), Optional.empty()),
+                    explanation);
+        }
+
+        List<LifecycleCompletionEffect> effects = new ArrayList<>();
+        effects.add(new LifecycleIntegrationIntent(
+                declaration.integration().id(),
+                integrationState.targetRef(),
+                integrationState.expectedTargetObjectId(),
+                facts.maintenanceRef(),
+                facts.expectedMaintenanceObjectId(),
+                declaration.integration().mergeStrategy(),
+                LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND));
+        effects.add(new LifecycleAnnotatedTagIntent(
+                facts.tagRef(),
+                declaration.tag().form(),
+                declaration.tag().signing(),
+                declaration.tag().targetIntegration()));
+        effects.add(new LifecycleSourceDeleteIntent(facts.maintenanceRef(), facts.expectedMaintenanceObjectId()));
+        return new SupportFinishAuthorization(
+                Decision.ALLOW,
+                List.of(SUPPORT_FINISH_AUTHORIZED),
+                new SupportFinishEffectPlan(effects, Optional.of(AtomicityRequirement.REQUIRED)),
+                explanation);
+    }
+
+    private static SupportFinishAuthorization deniedSupportFinish(
+            Diagnostic diagnostic, SupportFinishExplanation explanation) {
+        return new SupportFinishAuthorization(
+                Decision.DENY,
+                List.of(diagnostic),
+                new SupportFinishEffectPlan(List.of(), Optional.empty()),
+                explanation);
+    }
+
+    private static SupportFinishExplanation supportFinishExplanation(
+            SupportFinishDeclaration declaration, SupportFinishFacts facts) {
+        List<ExplanationFact> explanationFacts = new ArrayList<>();
+        explanationFacts.add(new ExplanationFact("operation", declaration.operation().name()));
+        explanationFacts.add(new ExplanationFact("instance.mapping", declaration.instanceMapping().name()));
+        explanationFacts.add(new ExplanationFact("instance.value", facts.instance().value()));
+        explanationFacts.add(new ExplanationFact("source.ref", declaration.sourceRef(facts.instance())));
+        explanationFacts.add(new ExplanationFact("origin.ref", declaration.permittedOriginRef()));
+        facts.recordedOriginObjectId()
+                .ifPresent(objectId -> explanationFacts.add(new ExplanationFact("origin.objectId", objectId)));
+        explanationFacts.add(new ExplanationFact("origin.ancestry", declaration.originAncestry().name()));
+        explanationFacts.add(new ExplanationFact(
+                "gates.minimumApprovals", Integer.toString(declaration.minimumApprovals())));
+        explanationFacts.add(new ExplanationFact(
+                "gates.requiredChecks", String.join(",", declaration.requiredChecks())));
+        explanationFacts.add(new ExplanationFact(
+                "integration." + declaration.integration().id().value(),
+                declaration.integration().exactTargetRef()
+                        + "|" + declaration.integration().mergeStrategy().name()
+                        + "|" + LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND.name()));
+        explanationFacts.add(new ExplanationFact(
+                "integration.target", declaration.integrationTarget().name()));
+        explanationFacts.add(new ExplanationFact(
+                "reintegration", declaration.reintegration().name()));
+        explanationFacts.add(new ExplanationFact("tag.ref", declaration.tagRef(facts.instance())));
+        explanationFacts.add(new ExplanationFact("tag.form", declaration.tag().form().name()));
+        explanationFacts.add(new ExplanationFact("tag.signing", declaration.tag().signing().name()));
+        explanationFacts.add(new ExplanationFact(
+                "tag.targetIntegration", declaration.tag().targetIntegration().value()));
+        explanationFacts.add(new ExplanationFact("source.disposition", declaration.sourceDisposition().name()));
+        return new SupportFinishExplanation(explanationFacts);
     }
 
     public LifecycleCompletionAuthorization authorizeLifecycleCompletion(LifecycleCompletionFacts facts) {
@@ -1042,7 +1272,8 @@ public final class CompiledPolicy {
             List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
             List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
-            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {
+            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
+            List<SupportFinishDeclaration> supportFinishDeclarations) {
         Map<String, String> fields = new LinkedHashMap<>();
         fields.put("schema.id", schemaId);
         fields.put("compiler.id", compilerId);
@@ -1185,6 +1416,36 @@ public final class CompiledPolicy {
                 }
             }
         }
+        if (!supportFinishDeclarations.isEmpty()) {
+            fields.put("support.finish.count", Integer.toString(supportFinishDeclarations.size()));
+            for (int index = 0; index < supportFinishDeclarations.size(); index++) {
+                SupportFinishDeclaration declaration = supportFinishDeclarations.get(index);
+                String prefix = "support.finish." + index + ".";
+                fields.put(prefix + "operation", declaration.operation().name());
+                fields.put(prefix + "sourceClass.name", declaration.sourceClass().name());
+                fields.put(prefix + "sourceClass.refPrefix", declaration.sourceClass().refPrefix());
+                fields.put(prefix + "permittedOriginRef", declaration.permittedOriginRef());
+                fields.put(prefix + "originAncestry", declaration.originAncestry().name());
+                fields.put(prefix + "minimumApprovals", Integer.toString(declaration.minimumApprovals()));
+                fields.put(prefix + "requiredCheck.count", Integer.toString(declaration.requiredChecks().size()));
+                for (int checkIndex = 0; checkIndex < declaration.requiredChecks().size(); checkIndex++) {
+                    fields.put(prefix + "requiredCheck." + checkIndex,
+                            declaration.requiredChecks().get(checkIndex));
+                }
+                fields.put(prefix + "integration.id", declaration.integration().id().value());
+                fields.put(prefix + "integration.exactTargetRef", declaration.integration().exactTargetRef());
+                fields.put(prefix + "integration.mergeStrategy",
+                        declaration.integration().mergeStrategy().name());
+                fields.put(prefix + "tag.exactPrefix", declaration.tag().exactPrefix());
+                fields.put(prefix + "tag.instanceMapping", declaration.tag().instanceMapping().name());
+                fields.put(prefix + "tag.form", declaration.tag().form().name());
+                fields.put(prefix + "tag.signing", declaration.tag().signing().name());
+                fields.put(prefix + "tag.targetIntegration", declaration.tag().targetIntegration().value());
+                fields.put(prefix + "sourceDisposition", declaration.sourceDisposition().name());
+                fields.put(prefix + "integrationTarget", declaration.integrationTarget().name());
+                fields.put(prefix + "reintegration", declaration.reintegration().name());
+            }
+        }
         return fields;
     }
 
@@ -1229,6 +1490,10 @@ public final class CompiledPolicy {
     public enum LifecycleTagSigning { UNSIGNED }
 
     public enum LifecycleParentOrder { TARGET_FIRST_SOURCE_SECOND }
+
+    public enum IntegrationTarget { MAIN, DEVELOP, SUPPORT_LINE }
+
+    public enum SupportReintegration { ENABLED, DISABLED }
 
     public enum LifecycleReintegrationSelector { ACTIVE_RELEASE_ELSE_DEVELOP }
 
@@ -1582,6 +1847,63 @@ public final class CompiledPolicy {
         }
     }
 
+    public record SupportFinishDeclaration(
+            LifecycleOperation operation,
+            LifecycleSourceClass sourceClass,
+            LifecycleInstanceMapping instanceMapping,
+            String permittedOriginRef,
+            LifecycleOriginAncestry originAncestry,
+            int minimumApprovals,
+            List<String> requiredChecks,
+            LifecycleIntegrationDeclaration integration,
+            LifecycleTagDeclaration tag,
+            SourceDisposition sourceDisposition,
+            IntegrationTarget integrationTarget,
+            SupportReintegration reintegration) {
+        public SupportFinishDeclaration {
+            Objects.requireNonNull(operation, "operation");
+            Objects.requireNonNull(sourceClass, "sourceClass");
+            requireRefMappingPrefix(sourceClass.refPrefix(), "sourceClass.refPrefix", "refs/heads/", true);
+            Objects.requireNonNull(instanceMapping, "instanceMapping");
+            requireExactRef(permittedOriginRef, "permittedOriginRef");
+            Objects.requireNonNull(originAncestry, "originAncestry");
+            if (minimumApprovals < 0) {
+                throw new IllegalArgumentException("minimumApprovals must not be negative");
+            }
+            requiredChecks = Objects.requireNonNull(requiredChecks, "requiredChecks").stream()
+                    .map(check -> requireText(check, "requiredCheck"))
+                    .sorted()
+                    .distinct()
+                    .toList();
+            Objects.requireNonNull(integration, "integration");
+            Objects.requireNonNull(tag, "tag");
+            if (tag.instanceMapping() != instanceMapping) {
+                throw new IllegalArgumentException("tag and source instance mappings must match");
+            }
+            if (!tag.targetIntegration().equals(integration.id())) {
+                throw new IllegalArgumentException("tag target integration must match the single integration");
+            }
+            Objects.requireNonNull(sourceDisposition, "sourceDisposition");
+            if (sourceDisposition != SourceDisposition.DELETE) {
+                throw new IllegalArgumentException("sourceDisposition must be DELETE");
+            }
+            Objects.requireNonNull(integrationTarget, "integrationTarget");
+            Objects.requireNonNull(reintegration, "reintegration");
+        }
+
+        private String sourceRef(LifecycleInstance instance) {
+            return requireExactRef(sourceClass.refPrefix() + instance.value(), "sourceRef");
+        }
+
+        private String tagRef(LifecycleInstance instance) {
+            return requireExactRef(tag.exactPrefix() + instance.value(), "tagRef");
+        }
+
+        private String integrationRef(LifecycleInstance instance) {
+            return requireExactRef(integration.exactTargetRef(), "integrationRef");
+        }
+    }
+
     public record LifecycleCompletionDeclaration(
             LifecycleOperation operation,
             LifecycleSourceClass sourceClass,
@@ -1727,6 +2049,95 @@ public final class CompiledPolicy {
                 throw new IllegalArgumentException("currentActiveRefs must contain at most four refs");
             }
             currentActiveRefs = suppliedCurrentActiveRefs.stream().sorted().distinct().toList();
+        }
+    }
+
+    public record SupportFinishFacts(
+            LifecycleOperation operation,
+            LifecycleInstance instance,
+            String sourceRef,
+            String expectedSourceObjectId,
+            String currentSourceObjectId,
+            String recordedOriginRef,
+            String maintenanceRef,
+            String expectedMaintenanceObjectId,
+            boolean originIsAncestorOfSource,
+            int currentApprovals,
+            List<String> successfulChecks,
+            LifecycleIntegrationState integration,
+            String tagRef,
+            boolean tagExpectedAbsent,
+            boolean tagCurrentlyAbsent,
+            boolean atomicRefUpdatesSupported,
+            Optional<String> recordedOriginObjectId,
+            SupportReintegration declaredReintegration) {
+        public SupportFinishFacts {
+            Objects.requireNonNull(operation, "operation");
+            Objects.requireNonNull(instance, "instance");
+            requireExactRef(sourceRef, "sourceRef");
+            requireText(expectedSourceObjectId, "expectedSourceObjectId");
+            requireText(currentSourceObjectId, "currentSourceObjectId");
+            requireExactRef(recordedOriginRef, "recordedOriginRef");
+            requireExactRef(maintenanceRef, "maintenanceRef");
+            requireText(expectedMaintenanceObjectId, "expectedMaintenanceObjectId");
+            if (currentApprovals < 0) {
+                throw new IllegalArgumentException("currentApprovals must not be negative");
+            }
+            successfulChecks = Objects.requireNonNull(successfulChecks, "successfulChecks").stream()
+                    .map(check -> requireText(check, "successfulCheck"))
+                    .sorted()
+                    .distinct()
+                    .toList();
+            Objects.requireNonNull(integration, "integration");
+            requireExactRef(tagRef, "tagRef");
+            recordedOriginObjectId = Objects.requireNonNull(recordedOriginObjectId, "recordedOriginObjectId");
+            recordedOriginObjectId.ifPresent(objectId -> requireText(objectId, "recordedOriginObjectId"));
+            Objects.requireNonNull(declaredReintegration, "declaredReintegration");
+        }
+    }
+
+    public record SupportFinishExplanation(List<ExplanationFact> facts) {
+        public SupportFinishExplanation {
+            facts = Objects.requireNonNull(facts, "facts").stream()
+                    .map(fact -> Objects.requireNonNull(fact, "fact"))
+                    .sorted()
+                    .distinct()
+                    .toList();
+        }
+    }
+
+    public record SupportFinishAuthorization(
+            Decision decision,
+            List<Diagnostic> diagnostics,
+            SupportFinishEffectPlan effectPlan,
+            SupportFinishExplanation explanation) {
+        public SupportFinishAuthorization {
+            Objects.requireNonNull(decision, "decision");
+            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
+            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
+            Objects.requireNonNull(effectPlan, "effectPlan");
+            Objects.requireNonNull(explanation, "explanation");
+            if ((decision == Decision.ALLOW) != !effectPlan.effects().isEmpty()) {
+                throw new IllegalArgumentException("decision must agree with support finish effect plan");
+            }
+        }
+    }
+
+    public record SupportFinishEffectPlan(
+            List<LifecycleCompletionEffect> effects,
+            Optional<AtomicityRequirement> atomicity) {
+        public SupportFinishEffectPlan {
+            effects = List.copyOf(Objects.requireNonNull(effects, "effects"));
+            effects.forEach(effect -> Objects.requireNonNull(effect, "effect"));
+            atomicity = Objects.requireNonNull(atomicity, "atomicity");
+            if (effects.isEmpty() != atomicity.isEmpty()) {
+                throw new IllegalArgumentException("atomicity must be present exactly when effects are present");
+            }
+            atomicity.ifPresent(requirement -> {
+                if (requirement != AtomicityRequirement.REQUIRED) {
+                    throw new IllegalArgumentException("effect plan atomicity must be REQUIRED");
+                }
+            });
         }
     }
 
@@ -1994,7 +2405,8 @@ public final class CompiledPolicy {
             List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
             List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
-            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations) {
+            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
+            List<SupportFinishDeclaration> supportFinishDeclarations) {
         public Snapshot {
             requireText(schemaId, "schemaId");
             requireText(compilerId, "compilerId");
@@ -2013,6 +2425,23 @@ public final class CompiledPolicy {
                     lifecycleStartDeclarations, "lifecycleStartDeclarations"));
             lifecycleAbandonDeclarations = List.copyOf(Objects.requireNonNull(
                     lifecycleAbandonDeclarations, "lifecycleAbandonDeclarations"));
+            List<SupportFinishDeclaration> suppliedSupportFinishes = Objects.requireNonNull(
+                            supportFinishDeclarations, "supportFinishDeclarations").stream()
+                    .map(declaration -> Objects.requireNonNull(declaration, "supportFinishDeclaration"))
+                    .toList();
+            validateSupportFinishDeclarations(suppliedSupportFinishes);
+            supportFinishDeclarations = suppliedSupportFinishes.stream()
+                    .sorted(Comparator.comparing((SupportFinishDeclaration declaration) -> declaration.operation().name())
+                            .thenComparing(declaration -> declaration.sourceClass().name())
+                            .thenComparing(declaration -> declaration.sourceClass().refPrefix())
+                            .thenComparing(SupportFinishDeclaration::permittedOriginRef)
+                            .thenComparing(declaration -> declaration.integration().id().value())
+                            .thenComparing(declaration -> declaration.integration().exactTargetRef())
+                            .thenComparing(declaration -> declaration.integration().mergeStrategy().name())
+                            .thenComparing(declaration -> declaration.tag().exactPrefix())
+                            .thenComparing(declaration -> declaration.integrationTarget().name())
+                            .thenComparing(declaration -> declaration.reintegration().name()))
+                    .toList();
         }
 
         public Snapshot(
@@ -2033,6 +2462,7 @@ public final class CompiledPolicy {
                     pullRequestMergeDeclaration,
                     lifecycleTransitionDeclarations,
                     compatibleUpgradeDeclarations,
+                    List.of(),
                     List.of(),
                     List.of(),
                     List.of());
@@ -2057,6 +2487,7 @@ public final class CompiledPolicy {
                     List.of(),
                     List.of(),
                     List.of(),
+                    List.of(),
                     List.of());
         }
 
@@ -2074,6 +2505,7 @@ public final class CompiledPolicy {
                     canonicalRules,
                     bootstrapDeclaration,
                     pullRequestMergeDeclaration,
+                    List.of(),
                     List.of(),
                     List.of(),
                     List.of(),
@@ -2498,6 +2930,25 @@ public final class CompiledPolicy {
                 if (left.lifecycleClass().refPrefix().startsWith(right.lifecycleClass().refPrefix())
                         || right.lifecycleClass().refPrefix().startsWith(left.lifecycleClass().refPrefix())) {
                     throw new IllegalArgumentException("lifecycle abandonment source prefixes must not overlap");
+                }
+            }
+        }
+    }
+
+    private static void validateSupportFinishDeclarations(List<SupportFinishDeclaration> declarations) {
+        for (int leftIndex = 0; leftIndex < declarations.size(); leftIndex++) {
+            SupportFinishDeclaration left = declarations.get(leftIndex);
+            for (int rightIndex = leftIndex + 1; rightIndex < declarations.size(); rightIndex++) {
+                SupportFinishDeclaration right = declarations.get(rightIndex);
+                if (left.operation().equals(right.operation())) {
+                    throw new IllegalArgumentException("support finish operations must be unique");
+                }
+                if (left.sourceClass().name().equals(right.sourceClass().name())) {
+                    throw new IllegalArgumentException("support finish source classes must be unique");
+                }
+                if (left.sourceClass().refPrefix().startsWith(right.sourceClass().refPrefix())
+                        || right.sourceClass().refPrefix().startsWith(left.sourceClass().refPrefix())) {
+                    throw new IllegalArgumentException("support finish source prefixes must not overlap");
                 }
             }
         }
