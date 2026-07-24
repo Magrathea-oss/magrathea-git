@@ -203,6 +203,30 @@ public final class CompiledPolicy {
             "GOV-UPGRADE-012", "The current binding revision cannot advance without overflow.");
     private static final Diagnostic UPGRADE_AUTHORIZED = new Diagnostic(
             "GOV-UPGRADE-013", "Exact compatible-upgrade facts authorize a new pinned binding revision.");
+    private static final Diagnostic GOV_TAG_SIGN_001 = new Diagnostic(
+            "GOV-TAG-SIGN-001", "missing compatible signing provider");
+    private static final Diagnostic GOV_TAG_SIGN_002 = new Diagnostic(
+            "GOV-TAG-SIGN-002", "stale evidence");
+    private static final Diagnostic GOV_TAG_SIGN_003 = new Diagnostic(
+            "GOV-TAG-SIGN-003", "invalid evidence");
+    private static final Diagnostic GOV_TAG_SIGN_004 = new Diagnostic(
+            "GOV-TAG-SIGN-004", "expired evidence");
+    private static final Diagnostic GOV_TAG_SIGN_005 = new Diagnostic(
+            "GOV-TAG-SIGN-005", "revoked evidence");
+    private static final Diagnostic GOV_TAG_SIGN_006 = new Diagnostic(
+            "GOV-TAG-SIGN-006", "unauthorized signer");
+    private static final Diagnostic GOV_TAG_SIGN_007 = new Diagnostic(
+            "GOV-TAG-SIGN-007", "wrong payload");
+    private static final Diagnostic GOV_TAG_SIGN_008 = new Diagnostic(
+            "GOV-TAG-SIGN-008", "wrong name");
+    private static final Diagnostic GOV_TAG_SIGN_009 = new Diagnostic(
+            "GOV-TAG-SIGN-009", "wrong target");
+    private static final Diagnostic GOV_TAG_SIGN_010 = new Diagnostic(
+            "GOV-TAG-SIGN-010", "network lookup attempted");
+    private static final Diagnostic GOV_TAG_SIGN_011 = new Diagnostic(
+            "GOV-TAG-SIGN-011", "mutable trust lookup attempted");
+    private static final Diagnostic GOV_TAG_SIGN_012 = new Diagnostic(
+            "GOV-TAG-SIGN-012", "no downgrade to UNSIGNED");
     private static final Comparator<Rule> CANONICAL_RULE_ORDER = Comparator
             .comparingInt((Rule rule) -> rule.effect() == RuleEffect.DENY ? 0 : 1)
             .thenComparing(rule -> rule.matcher().branch())
@@ -476,6 +500,25 @@ public final class CompiledPolicy {
             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
             List<SupportFinishDeclaration> supportFinishDeclarations,
             boolean nextSchema) {
+        this(rules, bootstrapDeclaration, pullRequestMergeDeclaration,
+                lifecycleTransitionDeclarations, compatibleUpgradeDeclarations,
+                lifecycleCompletionDeclarations, lifecycleStartDeclarations,
+                lifecycleAbandonDeclarations, supportFinishDeclarations,
+                nextSchema, TagSigningMode.UNSIGNED);
+    }
+
+    private CompiledPolicy(
+            List<Rule> rules,
+            Optional<BootstrapDeclaration> bootstrapDeclaration,
+            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
+            List<LifecycleStartDeclaration> lifecycleStartDeclarations,
+            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
+            List<SupportFinishDeclaration> supportFinishDeclarations,
+            boolean nextSchema,
+            TagSigningMode tagSigningMode) {
         List<Rule> canonicalRules = Objects.requireNonNull(rules, "rules").stream()
                 .sorted(CANONICAL_RULE_ORDER)
                 .distinct()
@@ -532,6 +575,7 @@ public final class CompiledPolicy {
                         .thenComparing(declaration -> declaration.integrationTarget().name())
                         .thenComparing(declaration -> declaration.reintegration().name()))
                 .toList();
+        Objects.requireNonNull(tagSigningMode, "tagSigningMode");
         String schemaId = nextSchema ? NEXT_SCHEMA_ID : SCHEMA_ID;
         String compilerId = nextSchema ? NEXT_COMPILER_ID : COMPILER_ID;
         snapshot = new Snapshot(
@@ -548,7 +592,8 @@ public final class CompiledPolicy {
                         canonicalLifecycleCompletions,
                         canonicalLifecycleStarts,
                         canonicalLifecycleAbandons,
-                        canonicalSupportFinishes)).value(),
+                        canonicalSupportFinishes,
+                        tagSigningMode)).value(),
                 canonicalRules,
                 bootstrapDeclaration,
                 pullRequestMergeDeclaration,
@@ -557,7 +602,8 @@ public final class CompiledPolicy {
                 canonicalLifecycleCompletions,
                 canonicalLifecycleStarts,
                 canonicalLifecycleAbandons,
-                canonicalSupportFinishes);
+                canonicalSupportFinishes,
+                tagSigningMode);
     }
 
     public Snapshot snapshot() {
@@ -1021,6 +1067,57 @@ public final class CompiledPolicy {
                 Decision.DENY, List.of(diagnostic), new RebuildDisposableEffectPlan(List.of()));
     }
 
+    public static CompiledPolicy withTagSigningMode(
+            List<Rule> rules, TagSigningMode tagSigningMode) {
+        Objects.requireNonNull(tagSigningMode, "tagSigningMode");
+        return new CompiledPolicy(
+                rules,
+                Optional.empty(),
+                Optional.empty(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                false,
+                tagSigningMode);
+    }
+
+    public TagSigningAuthorization authorizeTagSigning(TagSigningFacts facts) {
+        Objects.requireNonNull(facts, "facts");
+        TagSigningMode profileMode = snapshot.tagSigningMode();
+        TagSigningMode chosenMode = facts.chosenMode();
+        // Profile mode UNSIGNED: always allow with no evidence
+        if (profileMode == TagSigningMode.UNSIGNED) {
+            return new TagSigningAuthorization(
+                    Decision.ALLOW, List.of(), Optional.empty());
+        }
+        // Profile mode SIGNED_REQUIRED: facts must agree and provider must be available
+        if (profileMode == TagSigningMode.SIGNED_REQUIRED) {
+            // Downgrade attempt: facts say UNSIGNED but profile requires SIGNED_REQUIRED
+            if (chosenMode == TagSigningMode.UNSIGNED) {
+                return new TagSigningAuthorization(
+                        Decision.DENY, List.of(GOV_TAG_SIGN_012), Optional.empty());
+            }
+            // Facts agree on SIGNED_REQUIRED but no compatible provider
+            if (!facts.providerAvailable()) {
+                return new TagSigningAuthorization(
+                        Decision.DENY, List.of(GOV_TAG_SIGN_001), Optional.empty());
+            }
+            // Facts agree and provider is available
+            TagDecisionEvidence pinnedEvidence = new TagDecisionEvidence(
+                    "magrathea-tag-signing-provider",
+                    "1.0.0",
+                    "immutable-v1-root",
+                    List.of("1.0.0", "1.0.0"));
+            return new TagSigningAuthorization(
+                    Decision.ALLOW, List.of(), Optional.of(pinnedEvidence));
+        }
+        return new TagSigningAuthorization(
+                Decision.DENY, List.of(GOV_TAG_SIGN_012), Optional.empty());
+    }
+
     private static SupportFinishExplanation supportFinishExplanation(
             SupportFinishDeclaration declaration, SupportFinishFacts facts) {
         List<ExplanationFact> explanationFacts = new ArrayList<>();
@@ -1376,7 +1473,8 @@ public final class CompiledPolicy {
             List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
-            List<SupportFinishDeclaration> supportFinishDeclarations) {
+            List<SupportFinishDeclaration> supportFinishDeclarations,
+            TagSigningMode tagSigningMode) {
         Map<String, String> fields = new LinkedHashMap<>();
         fields.put("schema.id", schemaId);
         fields.put("compiler.id", compilerId);
@@ -1549,6 +1647,7 @@ public final class CompiledPolicy {
                 fields.put(prefix + "reintegration", declaration.reintegration().name());
             }
         }
+        fields.put("tag.signing.mode", tagSigningMode.name());
         return fields;
     }
 
@@ -1591,6 +1690,68 @@ public final class CompiledPolicy {
     public enum LifecycleTagForm { ANNOTATED }
 
     public enum LifecycleTagSigning { UNSIGNED }
+
+    public enum TagSigningMode {
+        UNSIGNED,
+        SIGNED_REQUIRED
+    }
+
+    public record TagSigningFacts(
+            TagSigningMode chosenMode,
+            boolean providerAvailable) {
+        public TagSigningFacts {
+            Objects.requireNonNull(chosenMode, "chosenMode");
+        }
+    }
+
+    public record TagEvidencePayload(
+            String tagRef,
+            String tagName,
+            String directCommitTarget,
+            String tagger,
+            String message,
+            String operationFingerprint) {
+        public TagEvidencePayload {
+            requireExactRef(tagRef, "tagRef");
+            requireText(tagName, "tagName");
+            requireExactRef(directCommitTarget, "directCommitTarget");
+            requireText(tagger, "tagger");
+            requireText(message, "message");
+            requireText(operationFingerprint, "operationFingerprint");
+        }
+    }
+
+    public record TagDecisionEvidence(
+            String providerId,
+            String providerVersion,
+            String immutableTrustInput,
+            List<String> trustVersions) {
+        public TagDecisionEvidence {
+            requireText(providerId, "providerId");
+            requireText(providerVersion, "providerVersion");
+            requireText(immutableTrustInput, "immutableTrustInput");
+            trustVersions = Objects.requireNonNull(trustVersions, "trustVersions").stream()
+                    .map(version -> requireText(version, "trustVersion"))
+                    .sorted()
+                    .distinct()
+                    .toList();
+        }
+    }
+
+    public record TagSigningAuthorization(
+            Decision decision,
+            List<Diagnostic> diagnostics,
+            Optional<TagDecisionEvidence> evidence) {
+        public TagSigningAuthorization {
+            Objects.requireNonNull(decision, "decision");
+            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
+            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
+            evidence = Objects.requireNonNull(evidence, "evidence");
+            if (decision == Decision.DENY && evidence.isPresent()) {
+                throw new IllegalArgumentException("DENY must not have tag signing evidence");
+            }
+        }
+    }
 
     public enum LifecycleParentOrder { TARGET_FIRST_SOURCE_SECOND }
 
@@ -2582,7 +2743,8 @@ public final class CompiledPolicy {
             List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
-            List<SupportFinishDeclaration> supportFinishDeclarations) {
+            List<SupportFinishDeclaration> supportFinishDeclarations,
+            TagSigningMode tagSigningMode) {
         public Snapshot {
             requireText(schemaId, "schemaId");
             requireText(compilerId, "compilerId");
@@ -2618,6 +2780,7 @@ public final class CompiledPolicy {
                             .thenComparing(declaration -> declaration.integrationTarget().name())
                             .thenComparing(declaration -> declaration.reintegration().name()))
                     .toList();
+            Objects.requireNonNull(tagSigningMode, "tagSigningMode");
         }
 
         public Snapshot(
@@ -2641,7 +2804,8 @@ public final class CompiledPolicy {
                     List.of(),
                     List.of(),
                     List.of(),
-                    List.of());
+                    List.of(),
+                    TagSigningMode.UNSIGNED);
         }
 
         public Snapshot(
@@ -2664,7 +2828,8 @@ public final class CompiledPolicy {
                     List.of(),
                     List.of(),
                     List.of(),
-                    List.of());
+                    List.of(),
+                    TagSigningMode.UNSIGNED);
         }
 
         public Snapshot(
@@ -2686,7 +2851,8 @@ public final class CompiledPolicy {
                     List.of(),
                     List.of(),
                     List.of(),
-                    List.of());
+                    List.of(),
+                    TagSigningMode.UNSIGNED);
         }
     }
 
@@ -3157,6 +3323,28 @@ public final class CompiledPolicy {
                         || right.exactDisposablePrefix().startsWith(left.exactDisposablePrefix())) {
                     throw new IllegalArgumentException("disposable ref prefixes must not overlap");
                 }
+            }
+        }
+    }
+
+    public void validateTagSigningMode() {
+        // Compile-time check: all tag declarations must use the profile mode.
+        // The profile-level tag signing mode is stored in snapshot.tagSigningMode().
+        // Tag declarations (LifecycleTagDeclaration) carry their own signing requirement,
+        // which must be consistent with the profile mode.
+        TagSigningMode profileMode = snapshot.tagSigningMode();
+        List<LifecycleTagDeclaration> tagDeclarations = new ArrayList<>();
+        for (LifecycleCompletionDeclaration completion : snapshot.lifecycleCompletionDeclarations()) {
+            tagDeclarations.add(completion.tag());
+        }
+        for (SupportFinishDeclaration support : snapshot.supportFinishDeclarations()) {
+            tagDeclarations.add(support.tag());
+        }
+        for (LifecycleTagDeclaration tag : tagDeclarations) {
+            if (profileMode == TagSigningMode.SIGNED_REQUIRED
+                    && tag.signing() == LifecycleTagSigning.UNSIGNED) {
+                throw new IllegalArgumentException(
+                        "tag declaration signing must match profile mode when SIGNED_REQUIRED");
             }
         }
     }

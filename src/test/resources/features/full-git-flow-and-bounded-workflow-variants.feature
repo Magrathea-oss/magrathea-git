@@ -168,27 +168,99 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And no ref is updated
       And a stable diagnostic indicates raw non-fast-forward push is denied on disposable ref
 
-  @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: Require an explicit installation-supported signing mode without downgrade
-    Given tag signing is an installation-optional capability
-    And the current Git Flow profile remains explicitly UNSIGNED
-    And each next-version profile chooses exactly one tag mode:
-      | tag mode        |
-      | UNSIGNED        |
-      | SIGNED_REQUIRED |
-    When profile publication, repository binding, or transition preflight evaluates the chosen tag mode
-    Then the installation applies this contract:
-      | tag mode        | installation capability                                      | required behavior                                                                 |
-      | UNSIGNED        | any                                                          | use only the profile's declared unsigned-tag behavior                              |
-      | SIGNED_REQUIRED | no compatible configured signing and trust provider         | reject publication, binding, and preflight without transition effects             |
-      | SIGNED_REQUIRED | an enabled compatible signing and trust provider is available | pin its identity, version, and immutable trust input for an offline decision       |
-    And SIGNED_REQUIRED never falls back to UNSIGNED
-    And an enabled provider must bind signing evidence to one exact immutable payload covering the annotated tag ref and name, direct commit target, tagger, message, and operation fingerprint
-    And it must require current authorization for the exact signer and tag scope
-    And stale, invalid, expired, revoked, unauthorized, wrong-payload, wrong-name, or wrong-target evidence rejects every tag and transition effect
-    And decision evidence identifies the pinned provider and trust versions without exposing credentials or private key material
-    And no network or mutable trust lookup participates at decision time
-    And the signing backend, signature exchange, key custody, trust administration, and provider-administration flow remain deferred and are not claimed as available by this requirement
+  Rule: Require an explicit installation-supported signing mode without downgrade
+
+    Background:
+      Given tag signing is an installation-optional capability
+      And the current Git Flow profile remains explicitly UNSIGNED
+      And each next-version profile chooses exactly one tag mode:
+        | tag mode        |
+        | UNSIGNED        |
+        | SIGNED_REQUIRED |
+
+    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    Scenario: UNSIGNED mode with any capability uses unsigned-tag behavior
+      Given tag mode UNSIGNED
+      When profile publication, repository binding, or transition preflight evaluates the chosen tag mode
+      Then only the profile's declared unsigned-tag behavior is used
+      And no signing provider, identity, trust input, or signature evidence is consulted
+      And the operation proceeds without any signing capability requirement
+
+    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    Scenario: SIGNED_REQUIRED mode with no compatible provider rejects publication, binding, and preflight
+      Given tag mode SIGNED_REQUIRED
+      And no compatible configured signing and trust provider is available
+      When profile publication, repository binding, or transition preflight evaluates the chosen tag mode
+      Then publication, binding, and preflight are each rejected without transition effects
+      And a stable diagnostic indicates missing compatible signing provider
+      And no tag or ref is created, changed, or affected
+
+    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    Scenario: SIGNED_REQUIRED mode with enabled compatible provider pins identity, version, and trust input
+      Given tag mode SIGNED_REQUIRED
+      And an enabled compatible signing and trust provider is available
+      When profile publication, repository binding, or transition preflight evaluates the chosen tag mode
+      Then the provider's identity and version are pinned for an offline decision
+      And the provider's immutable trust input is pinned for an offline decision
+      And no network or mutable trust lookup participates at decision time
+
+    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    Scenario: SIGNED_REQUIRED never falls back to UNSIGNED even when capability is absent
+      Given tag mode SIGNED_REQUIRED
+      And no compatible configured signing and trust provider is available
+      When profile publication, repository binding, or transition preflight evaluates the chosen tag mode
+      Then the evaluation does not fall back to UNSIGNED behavior
+      And unsigned-tag behavior is never substituted for the required signing mode
+      And the operation is rejected with a stable diagnostic indicating missing compatible signing provider
+
+    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    Scenario: Provider binds signing evidence to one exact immutable payload
+      Given tag mode SIGNED_REQUIRED
+      And an enabled compatible signing and trust provider is available
+      When signing evidence is produced for an annotated tag
+      Then the evidence binds to one exact immutable payload covering:
+        | payload element         |
+        | tag ref                 |
+        | tag name                |
+        | direct commit target    |
+        | tagger                  |
+        | message                 |
+        | operation fingerprint   |
+      And the same payload is used for authorization, not a digest, hash, or derived representation
+      And wrong-payload, wrong-name, or wrong-target evidence rejects the tag and every transition effect
+
+    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    Scenario: Current authorization for exact signer and tag scope rejects stale, invalid, expired, revoked, and unauthorized evidence
+      Given tag mode SIGNED_REQUIRED
+      And an enabled compatible signing and trust provider is available
+      And current authorization for the exact signer and tag scope is required
+      When signing evidence is evaluated for a tag
+      Then stale evidence rejects the tag and every transition effect
+      And invalid evidence rejects the tag and every transition effect
+      And expired evidence rejects the tag and every transition effect
+      And revoked evidence rejects the tag and every transition effect
+      And unauthorized signer or tag scope evidence rejects the tag and every transition effect
+      And wrong-payload, wrong-name, or wrong-target evidence rejects the tag and every transition effect
+      And each failure produces a stable diagnostic without revealing credentials or private key material
+
+    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    Scenario: Decision evidence identifies pinned provider and trust versions without exposing credentials
+      Given tag mode SIGNED_REQUIRED
+      And an enabled compatible signing and trust provider is available
+      When a tag signing decision is recorded
+      Then decision evidence identifies the pinned provider identity and version
+      And decision evidence identifies the pinned trust versions
+      And no credential, private key material, or secret is exposed in the decision evidence
+      And the signing backend, signature exchange, key custody, trust administration, and provider-administration flow remain deferred
+
+    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    Scenario: No network or mutable trust lookup participates at decision time
+      Given tag mode SIGNED_REQUIRED
+      And an enabled compatible signing and trust provider is available
+      When a tag signing decision is evaluated
+      Then no network lookup participates at decision time
+      And no mutable trust lookup participates at decision time
+      And the decision depends only on pinned immutable trust input, provider identity, and provider version
 
   @REQ-GOV-035 @functional-requirement @non-functional-requirement @not-implemented
   Scenario Outline: Apply the fixed hotfix interaction against one lifecycle snapshot

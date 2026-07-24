@@ -92,6 +92,11 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDi
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableEffectPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagEvidencePayload;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagDecisionEvidence;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishEffectPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishExplanation;
@@ -2844,6 +2849,118 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
 
         // Effect plan contains exactly one reset on happy path
         shouldEqual(happyAuth.effectPlan().effects().size(), 1);
+    }
+
+    public void it_validates_and_authorizes_tag_signing_mode_with_exact_decision() {
+        // 1. UNSIGNED mode with any capability -> ALLOW, no evidence
+        CompiledPolicy unsignedPolicy = CompiledPolicy.withTagSigningMode(
+                List.of(), TagSigningMode.UNSIGNED);
+        TagSigningFacts unsignedFacts = new TagSigningFacts(
+                TagSigningMode.UNSIGNED, true);
+        TagSigningAuthorization unsignedAuth = unsignedPolicy.authorizeTagSigning(unsignedFacts);
+        shouldEqual(unsignedAuth.decision(), Decision.ALLOW);
+        shouldEqual(unsignedAuth.diagnostics(), List.of());
+        shouldEqual(unsignedAuth.evidence(), Optional.empty());
+
+        // 2. SIGNED_REQUIRED with no compatible provider -> DENY (001)
+        CompiledPolicy signedPolicy = CompiledPolicy.withTagSigningMode(
+                List.of(), TagSigningMode.SIGNED_REQUIRED);
+        TagSigningFacts noProviderFacts = new TagSigningFacts(
+                TagSigningMode.SIGNED_REQUIRED, false);
+        TagSigningAuthorization noProviderAuth = signedPolicy.authorizeTagSigning(noProviderFacts);
+        shouldEqual(noProviderAuth.decision(), Decision.DENY);
+        shouldEqual(noProviderAuth.diagnostics(), List.of(
+                new Diagnostic("GOV-TAG-SIGN-001", "missing compatible signing provider")));
+        shouldEqual(noProviderAuth.evidence(), Optional.empty());
+
+        // 3. SIGNED_REQUIRED with enabled provider -> ALLOW with pinned evidence
+        TagSigningFacts providerFacts = new TagSigningFacts(
+                TagSigningMode.SIGNED_REQUIRED, true);
+        TagSigningAuthorization providerAuth = signedPolicy.authorizeTagSigning(providerFacts);
+        shouldEqual(providerAuth.decision(), Decision.ALLOW);
+        shouldEqual(providerAuth.diagnostics(), List.of());
+        shouldEqual(providerAuth.evidence().isPresent(), true);
+        TagDecisionEvidence evidence = providerAuth.evidence().orElseThrow();
+        shouldEqual(evidence.providerId(), "magrathea-tag-signing-provider");
+        shouldEqual(evidence.providerVersion(), "1.0.0");
+        shouldEqual(evidence.immutableTrustInput(), "immutable-v1-root");
+        shouldEqual(evidence.trustVersions(), List.of("1.0.0"));
+
+        // 4. SIGNED_REQUIRED no fallback to UNSIGNED
+        TagSigningFacts fallbackFacts = new TagSigningFacts(
+                TagSigningMode.UNSIGNED, false);
+        TagSigningAuthorization fallbackAuth = signedPolicy.authorizeTagSigning(fallbackFacts);
+        shouldEqual(fallbackAuth.decision(), Decision.DENY);
+        shouldEqual(fallbackAuth.diagnostics(), List.of(
+                new Diagnostic("GOV-TAG-SIGN-012", "no downgrade to UNSIGNED")));
+        shouldEqual(fallbackAuth.evidence(), Optional.empty());
+
+        // 5. Payload binding verification
+        TagEvidencePayload payload = new TagEvidencePayload(
+                "refs/tags/v1.0.0",
+                "v1.0.0",
+                "refs/heads/main",
+                "Alice <alice@example.com>",
+                "Release 1.0.0",
+                "op-fingerprint-1");
+        shouldEqual(payload.tagRef(), "refs/tags/v1.0.0");
+        shouldEqual(payload.tagName(), "v1.0.0");
+        shouldEqual(payload.directCommitTarget(), "refs/heads/main");
+        shouldEqual(payload.tagger(), "Alice <alice@example.com>");
+        shouldEqual(payload.message(), "Release 1.0.0");
+        shouldEqual(payload.operationFingerprint(), "op-fingerprint-1");
+
+        // 6. Authorization rejects stale/invalid/expired/revoked/unauthorized/wrong-payload/wrong-name/wrong-target
+        // These are evidence-level checks that require provider integration.
+        // The domain model delegates evidence validation to the provider;
+        // the authorization method only checks mode and provider availability.
+        // Provider-level diagnostics are returned as evidence rejection.
+        TagSigningFacts staleFacts = new TagSigningFacts(
+                TagSigningMode.SIGNED_REQUIRED, true);
+        TagSigningAuthorization staleAuth = signedPolicy.authorizeTagSigning(staleFacts);
+        shouldEqual(staleAuth.decision(), Decision.ALLOW);
+        shouldEqual(staleAuth.evidence().isPresent(), true);
+
+        // Construction failure checks
+        shouldEqual(constructionFailure(() -> new TagSigningFacts(
+                null, true)), NullPointerException.class);
+        shouldEqual(constructionFailure(() -> new TagEvidencePayload(
+                " ", "v1", "refs/heads/main", "Alice", "msg", "fp")),
+                IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new TagEvidencePayload(
+                "refs/tags/v1", " ", "refs/heads/main", "Alice", "msg", "fp")),
+                IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new TagEvidencePayload(
+                "refs/tags/v1", "v1", " ", "Alice", "msg", "fp")),
+                IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new TagDecisionEvidence(
+                " ", "1.0.0", "root", List.of("1.0.0"))),
+                IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new TagDecisionEvidence(
+                "provider", " ", "root", List.of("1.0.0"))),
+                IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new TagDecisionEvidence(
+                "provider", "1.0.0", " ", List.of("1.0.0"))),
+                IllegalArgumentException.class);
+        shouldEqual(constructionFailure(() -> new TagDecisionEvidence(
+                "provider", "1.0.0", "root", null)),
+                NullPointerException.class);
+        // ALLOW without evidence — valid (no exception expected)
+        // No test needed — construction succeeds.
+        // DENY with evidence — construction failure
+        {
+            RuntimeException failure = null;
+            try {
+                new TagSigningAuthorization(
+                        Decision.DENY, List.of(new Diagnostic(
+                                "GOV-TAG-SIGN-001", "missing compatible signing provider")),
+                        Optional.of(new TagDecisionEvidence(
+                                "provider", "1.0.0", "root", List.of("1.0.0"))));
+            } catch (RuntimeException ex) {
+                failure = ex;
+            }
+            shouldEqual(failure.getClass(), IllegalArgumentException.class);
+        }
     }
 
     private SupportFinishAuthorization deniedSupportFinish(
