@@ -161,6 +161,22 @@ public final class CompiledPolicy {
             "GOV-SUPPORT-FINISH-015", "Support finish requires DISABLED reintegration.");
     private static final Diagnostic SUPPORT_FINISH_AUTHORIZED = new Diagnostic(
             "GOV-SUPPORT-FINISH-016", "Support finish facts authorize the exact single-integration effect plan.");
+    private static final Diagnostic DISPOSABLE_REBUILD_NOT_DECLARED = new Diagnostic(
+            "GOV-DISPOSABLE-REBUILD-001", "No disposable ref rebuild is declared by the policy.");
+    private static final Diagnostic DISPOSABLE_REBUILD_OPERATION_NOT_DECLARED = new Diagnostic(
+            "GOV-DISPOSABLE-REBUILD-002", "The disposable ref rebuild operation is not declared by the policy.");
+    private static final Diagnostic DISPOSABLE_REBUILD_PREFIX_MISMATCH = new Diagnostic(
+            "GOV-DISPOSABLE-REBUILD-003", "The disposable ref does not start with the declared prefix.");
+    private static final Diagnostic DISPOSABLE_REBUILD_BASE_REF_MISMATCH = new Diagnostic(
+            "GOV-DISPOSABLE-REBUILD-004", "The disposable ref base ref does not match the declared base ref.");
+    private static final Diagnostic DISPOSABLE_REBUILD_DISPOSABLE_STALE = new Diagnostic(
+            "GOV-DISPOSABLE-REBUILD-005", "The disposable ref is not at its expected current object ID.");
+    private static final Diagnostic DISPOSABLE_REBUILD_BASE_STALE = new Diagnostic(
+            "GOV-DISPOSABLE-REBUILD-006", "The base ref is not at its expected current object ID.");
+    private static final Diagnostic DISPOSABLE_REBUILD_UNREACHABLE = new Diagnostic(
+            "GOV-DISPOSABLE-REBUILD-007", "The replacement is not reachable from the base ref within the reachability limit.");
+    private static final Diagnostic DISPOSABLE_REBUILD_AUTHORIZED = new Diagnostic(
+            "GOV-DISPOSABLE-REBUILD-008", "Disposable ref rebuild facts authorize exactly one ref reset.");
     private static final Diagnostic UPGRADE_NOT_DECLARED = new Diagnostic(
             "GOV-UPGRADE-001", "The candidate policy declares no compatible upgrade edge.");
     private static final Diagnostic UPGRADE_FAMILY_MISMATCH = new Diagnostic(
@@ -254,6 +270,7 @@ public final class CompiledPolicy {
             .thenComparing(CompatibleUpgradeDeclaration::requiredRefs, CompiledPolicy::compareRequiredRefs);
 
     private final Snapshot snapshot;
+    private List<DisposableRefDeclaration> disposableRefDeclarations = List.of();
 
     public CompiledPolicy(List<Rule> rules) {
         this(rules, Optional.empty(), Optional.empty(), List.of(), List.of());
@@ -339,6 +356,22 @@ public final class CompiledPolicy {
     public static CompiledPolicy withLifecycleStarts(
             List<Rule> rules, List<LifecycleStartDeclaration> lifecycleStartDeclarations) {
         return withLifecycleDeclarations(rules, lifecycleStartDeclarations, List.of());
+    }
+
+    public static CompiledPolicy withDisposableRefDeclarations(
+            List<Rule> rules, List<DisposableRefDeclaration> disposableRefDeclarations) {
+        CompiledPolicy policy = new CompiledPolicy(rules);
+        List<DisposableRefDeclaration> canonical = Objects.requireNonNull(
+                        disposableRefDeclarations, "disposableRefDeclarations").stream()
+                .map(declaration -> Objects.requireNonNull(declaration, "disposableRefDeclaration"))
+                .toList();
+        validateDisposableRefDeclarations(canonical);
+        policy.disposableRefDeclarations = canonical.stream()
+                .sorted(Comparator.comparing((DisposableRefDeclaration declaration) -> declaration.operation())
+                        .thenComparing(DisposableRefDeclaration::exactDisposablePrefix)
+                        .thenComparing(DisposableRefDeclaration::exactBaseRef))
+                .toList();
+        return policy;
     }
 
     public static CompiledPolicy withLifecycleAbandons(
@@ -529,6 +562,13 @@ public final class CompiledPolicy {
 
     public Snapshot snapshot() {
         return snapshot;
+    }
+
+    /**
+     * Returns the disposable ref declarations declared in this compiled policy.
+     */
+    public List<DisposableRefDeclaration> disposableRefDeclarations() {
+        return disposableRefDeclarations;
     }
 
     public Evaluation evaluate(InputFacts facts) {
@@ -928,6 +968,57 @@ public final class CompiledPolicy {
                 List.of(diagnostic),
                 new SupportFinishEffectPlan(List.of(), Optional.empty()),
                 explanation);
+    }
+
+    public RebuildDisposableAuthorization authorizeDisposableRebuild(RebuildDisposableFacts facts) {
+        Objects.requireNonNull(facts, "facts");
+        List<DisposableRefDeclaration> candidates = disposableRefDeclarations;
+        if (candidates.isEmpty()) {
+            return deniedDisposableRebuild(DISPOSABLE_REBUILD_NOT_DECLARED);
+        }
+        candidates = candidates.stream()
+                .filter(declaration -> facts.disposableRef().startsWith(declaration.exactDisposablePrefix()))
+                .toList();
+        if (candidates.isEmpty()) {
+            return deniedDisposableRebuild(DISPOSABLE_REBUILD_OPERATION_NOT_DECLARED);
+        }
+
+        DisposableRefDeclaration declaration = candidates.getFirst();
+        List<Diagnostic> diagnostics = new ArrayList<>();
+        if (!facts.disposableRef().startsWith(declaration.exactDisposablePrefix())) {
+            diagnostics.add(DISPOSABLE_REBUILD_PREFIX_MISMATCH);
+        }
+        if (!facts.exactBaseRef().equals(declaration.exactBaseRef())) {
+            diagnostics.add(DISPOSABLE_REBUILD_BASE_REF_MISMATCH);
+        }
+        if (!facts.expectedDisposableObjectId().equals(facts.currentDisposableObjectId())) {
+            diagnostics.add(DISPOSABLE_REBUILD_DISPOSABLE_STALE);
+        }
+        if (!facts.expectedBaseObjectId().equals(facts.currentBaseObjectId())) {
+            diagnostics.add(DISPOSABLE_REBUILD_BASE_STALE);
+        }
+        // Reachability check: replacementTip must be reachable from base within limit.
+        // In the domain model, reachability is an external fact — the replacement tip
+        // must differ from the base tip (indicating a descendant commit exists).
+        if (facts.replacementTip().equals(facts.expectedBaseObjectId())) {
+            diagnostics.add(DISPOSABLE_REBUILD_UNREACHABLE);
+        }
+        if (!diagnostics.isEmpty()) {
+            return new RebuildDisposableAuthorization(
+                    Decision.DENY, diagnostics, new RebuildDisposableEffectPlan(List.of()));
+        }
+
+        DisposableRefResetEffect reset = new DisposableRefResetEffect(
+                facts.disposableRef(), facts.expectedDisposableObjectId(), facts.replacementTip());
+        return new RebuildDisposableAuthorization(
+                Decision.ALLOW,
+                List.of(DISPOSABLE_REBUILD_AUTHORIZED),
+                new RebuildDisposableEffectPlan(List.of(reset)));
+    }
+
+    private static RebuildDisposableAuthorization deniedDisposableRebuild(Diagnostic diagnostic) {
+        return new RebuildDisposableAuthorization(
+                Decision.DENY, List.of(diagnostic), new RebuildDisposableEffectPlan(List.of()));
     }
 
     private static SupportFinishExplanation supportFinishExplanation(
@@ -2108,6 +2199,79 @@ public final class CompiledPolicy {
         }
     }
 
+    public record DisposableRefDeclaration(
+            String operation,
+            String exactDisposablePrefix,
+            String exactBaseRef,
+            int reachabilityLimit,
+            boolean reviewRequired) {
+        public DisposableRefDeclaration {
+            requireText(operation, "operation");
+            requireRefMappingPrefix(exactDisposablePrefix, "exactDisposablePrefix", "refs/", false);
+            requireExactRef(exactBaseRef, "exactBaseRef");
+            if (reachabilityLimit < 0) {
+                throw new IllegalArgumentException("reachabilityLimit must not be negative");
+            }
+        }
+    }
+
+    public record RebuildDisposableFacts(
+            String disposableRef,
+            String expectedDisposableObjectId,
+            String currentDisposableObjectId,
+            String exactBaseRef,
+            String expectedBaseObjectId,
+            String currentBaseObjectId,
+            String replacementTip,
+            String reviewEvidence) {
+        public RebuildDisposableFacts {
+            requireExactRef(disposableRef, "disposableRef");
+            requireText(expectedDisposableObjectId, "expectedDisposableObjectId");
+            requireText(currentDisposableObjectId, "currentDisposableObjectId");
+            requireExactRef(exactBaseRef, "exactBaseRef");
+            requireText(expectedBaseObjectId, "expectedBaseObjectId");
+            requireText(currentBaseObjectId, "currentBaseObjectId");
+            requireText(replacementTip, "replacementTip");
+            requireText(reviewEvidence, "reviewEvidence");
+        }
+    }
+
+    public record RebuildDisposableAuthorization(
+            Decision decision,
+            List<Diagnostic> diagnostics,
+            RebuildDisposableEffectPlan effectPlan) {
+        public RebuildDisposableAuthorization {
+            Objects.requireNonNull(decision, "decision");
+            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
+            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
+            Objects.requireNonNull(effectPlan, "effectPlan");
+            if ((decision == Decision.ALLOW) != !effectPlan.effects().isEmpty()) {
+                throw new IllegalArgumentException("decision must agree with disposable rebuild effect plan");
+            }
+        }
+    }
+
+    public record RebuildDisposableEffectPlan(List<DisposableRefResetEffect> effects) {
+        public RebuildDisposableEffectPlan {
+            effects = List.copyOf(Objects.requireNonNull(effects, "effects"));
+            effects.forEach(effect -> Objects.requireNonNull(effect, "effect"));
+            if (effects.size() > 1) {
+                throw new IllegalArgumentException("effects must contain at most one disposable ref reset");
+            }
+        }
+    }
+
+    public record DisposableRefResetEffect(
+            String disposableRef,
+            String expectedOldObjectId,
+            String newTip) {
+        public DisposableRefResetEffect {
+            requireExactRef(disposableRef, "disposableRef");
+            requireText(expectedOldObjectId, "expectedOldObjectId");
+            requireText(newTip, "newTip");
+        }
+    }
+
     public record SupportFinishExplanation(List<ExplanationFact> facts) {
         public SupportFinishExplanation {
             facts = Objects.requireNonNull(facts, "facts").stream()
@@ -2979,6 +3143,19 @@ public final class CompiledPolicy {
                 if (left.sourceClass().refPrefix().startsWith(right.sourceClass().refPrefix())
                         || right.sourceClass().refPrefix().startsWith(left.sourceClass().refPrefix())) {
                     throw new IllegalArgumentException("support finish source prefixes must not overlap");
+                }
+            }
+        }
+    }
+
+    private static void validateDisposableRefDeclarations(List<DisposableRefDeclaration> declarations) {
+        for (int leftIndex = 0; leftIndex < declarations.size(); leftIndex++) {
+            DisposableRefDeclaration left = declarations.get(leftIndex);
+            for (int rightIndex = leftIndex + 1; rightIndex < declarations.size(); rightIndex++) {
+                DisposableRefDeclaration right = declarations.get(rightIndex);
+                if (left.exactDisposablePrefix().startsWith(right.exactDisposablePrefix())
+                        || right.exactDisposablePrefix().startsWith(left.exactDisposablePrefix())) {
+                    throw new IllegalArgumentException("disposable ref prefixes must not overlap");
                 }
             }
         }

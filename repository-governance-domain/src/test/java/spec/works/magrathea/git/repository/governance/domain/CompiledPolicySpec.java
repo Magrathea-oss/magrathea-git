@@ -86,6 +86,11 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefResetEffect;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableEffectPlan;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishEffectPlan;
@@ -2758,6 +2763,87 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 Decision.DENY,
                 List.of(new Diagnostic(code, message)),
                 new LifecycleEffectPlan(List.of(), Optional.empty(), Optional.empty()));
+    }
+
+    public void it_validates_and_authorizes_disposable_ref_rebuild_with_exact_effect_plan() {
+        DisposableRefDeclaration featureDisposable = new DisposableRefDeclaration(
+                "rebuild-feature", "refs/heads/feature/", "refs/heads/develop", 10, false);
+        DisposableRefDeclaration hotfixDisposable = new DisposableRefDeclaration(
+                "rebuild-hotfix", "refs/heads/hotfix/", "refs/heads/main", 5, true);
+
+        // Declaration validation: prefix disjoint OK
+        CompiledPolicy policy = CompiledPolicy.withDisposableRefDeclarations(
+                List.of(), List.of(featureDisposable, hotfixDisposable));
+
+        // Declaration validation: prefix overlap rejected
+        DisposableRefDeclaration overlapping = new DisposableRefDeclaration(
+                "rebuild-experiment", "refs/heads/feature/", "refs/heads/develop", 10, false);
+        shouldEqual(constructionFailure(() -> CompiledPolicy.withDisposableRefDeclarations(
+                List.of(), List.of(featureDisposable, overlapping))), IllegalArgumentException.class);
+
+        // Authorization happy path
+        RebuildDisposableFacts happyFacts = new RebuildDisposableFacts(
+                "refs/heads/feature/navigation",
+                "1111111", "1111111",
+                "refs/heads/develop",
+                "2222222", "2222222",
+                "3333333", "review-evidence-1");
+        RebuildDisposableAuthorization happyAuth = policy.authorizeDisposableRebuild(happyFacts);
+        shouldEqual(happyAuth.decision(), Decision.ALLOW);
+        shouldEqual(happyAuth.diagnostics(), List.of(new Diagnostic(
+                "GOV-DISPOSABLE-REBUILD-008",
+                "Disposable ref rebuild facts authorize exactly one ref reset.")));
+        shouldEqual(happyAuth.effectPlan(), new RebuildDisposableEffectPlan(List.of(
+                new DisposableRefResetEffect(
+                        "refs/heads/feature/navigation", "1111111", "3333333"))));
+
+        // Stale disposable ref -> DENY
+        RebuildDisposableFacts staleDisposableFacts = new RebuildDisposableFacts(
+                "refs/heads/feature/navigation",
+                "1111111", "stale-oid",
+                "refs/heads/develop",
+                "2222222", "2222222",
+                "3333333", "review-evidence-1");
+        shouldEqual(policy.authorizeDisposableRebuild(staleDisposableFacts),
+                new RebuildDisposableAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-DISPOSABLE-REBUILD-005",
+                                "The disposable ref is not at its expected current object ID.")),
+                        new RebuildDisposableEffectPlan(List.of())));
+
+        // Stale base ref -> DENY
+        RebuildDisposableFacts staleBaseFacts = new RebuildDisposableFacts(
+                "refs/heads/feature/navigation",
+                "1111111", "1111111",
+                "refs/heads/develop",
+                "2222222", "stale-base",
+                "3333333", "review-evidence-1");
+        shouldEqual(policy.authorizeDisposableRebuild(staleBaseFacts),
+                new RebuildDisposableAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-DISPOSABLE-REBUILD-006",
+                                "The base ref is not at its expected current object ID.")),
+                        new RebuildDisposableEffectPlan(List.of())));
+
+        // Unreachable replacement -> DENY (replacementTip equals base tip)
+        RebuildDisposableFacts unreachableFacts = new RebuildDisposableFacts(
+                "refs/heads/feature/navigation",
+                "1111111", "1111111",
+                "refs/heads/develop",
+                "2222222", "2222222",
+                "2222222", "review-evidence-1");
+        shouldEqual(policy.authorizeDisposableRebuild(unreachableFacts),
+                new RebuildDisposableAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-DISPOSABLE-REBUILD-007",
+                                "The replacement is not reachable from the base ref within the reachability limit.")),
+                        new RebuildDisposableEffectPlan(List.of())));
+
+        // Effect plan contains exactly one reset on happy path
+        shouldEqual(happyAuth.effectPlan().effects().size(), 1);
     }
 
     private SupportFinishAuthorization deniedSupportFinish(

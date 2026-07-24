@@ -33,6 +33,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredR
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
 
@@ -168,6 +169,17 @@ public final class CompiledPolicyPersistenceFields {
                         upgrade.requiredRefs().get(refIndex).exactRef());
             }
         }
+        List<DisposableRefDeclaration> disposableDecls =
+                compiledPolicy.disposableRefDeclarations();
+        for (int index = 0; index < disposableDecls.size(); index++) {
+            String prefix = "disposableRefDeclarations.%04d.".formatted(index);
+            DisposableRefDeclaration decl = disposableDecls.get(index);
+            fields.put(prefix + "operation", decl.operation());
+            fields.put(prefix + "exactDisposablePrefix", decl.exactDisposablePrefix());
+            fields.put(prefix + "exactBaseRef", decl.exactBaseRef());
+            fields.put(prefix + "reachabilityLimit", Integer.toString(decl.reachabilityLimit()));
+            fields.put(prefix + "reviewRequired", Boolean.toString(decl.reviewRequired()));
+        }
         List<SupportFinishDeclaration> supportFinishes =
                 compiledPolicy.snapshot().supportFinishDeclarations();
         for (int index = 0; index < supportFinishes.size(); index++) {
@@ -250,6 +262,10 @@ public final class CompiledPolicyPersistenceFields {
             throw new IllegalStateException("Persisted schema-v2 policy lacks supported semantics");
         }
         List<SupportFinishDeclaration> supportFinishes = decodeSupportFinishDeclarations(fields);
+        List<DisposableRefDeclaration> disposableDecls = decodeDisposableRefDeclarations(fields);
+        if (!disposableDecls.isEmpty()) {
+            return CompiledPolicy.withDisposableRefDeclarations(rules, disposableDecls);
+        }
         return new CompiledPolicy(
                 rules, Optional.ofNullable(bootstrap), Optional.ofNullable(merge), transitions, upgrades,
                 completions, supportFinishes);
@@ -510,6 +526,39 @@ public final class CompiledPolicyPersistenceFields {
             }
         }
         return List.copyOf(upgrades);
+    }
+
+    private static List<DisposableRefDeclaration> decodeDisposableRefDeclarations(
+            Map<String, String> fields) {
+        List<DisposableRefDeclaration> declarations = new ArrayList<>();
+        for (int index = 0; ; index++) {
+            String prefix = "disposableRefDeclarations.%04d.".formatted(index);
+            String operation = fields.get(prefix + "operation");
+            if (operation == null) {
+                break;
+            }
+            String exactDisposablePrefix = fields.get(prefix + "exactDisposablePrefix");
+            String exactBaseRef = fields.get(prefix + "exactBaseRef");
+            String reachabilityLimit = fields.get(prefix + "reachabilityLimit");
+            String reviewRequired = fields.get(prefix + "reviewRequired");
+            if (exactDisposablePrefix == null || exactBaseRef == null
+                    || reachabilityLimit == null || reviewRequired == null) {
+                throw new IllegalStateException(
+                        "Incomplete persisted disposable ref declaration");
+            }
+            try {
+                declarations.add(new DisposableRefDeclaration(
+                        operation,
+                        exactDisposablePrefix,
+                        exactBaseRef,
+                        Integer.parseInt(reachabilityLimit),
+                        Boolean.parseBoolean(reviewRequired)));
+            } catch (IllegalArgumentException invalid) {
+                throw new IllegalStateException(
+                        "Unsupported persisted disposable ref declaration", invalid);
+            }
+        }
+        return List.copyOf(declarations);
     }
 
     private static List<SupportFinishDeclaration> decodeSupportFinishDeclarations(

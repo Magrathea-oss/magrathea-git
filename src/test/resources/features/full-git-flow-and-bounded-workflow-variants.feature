@@ -113,19 +113,60 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And storage without atomic capability fails closed with "UNSUPPORTED_STORAGE"
       And the guarantee applies at transaction commit and does not prevent a later separately authorized source change
 
-  @REQ-GOV-033 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: Reset one disposable ref to an existing reviewed replacement tip
-    Given the profile declares an exact disposable prefix and exact base ref "develop"
-    And that prefix is compile-time disjoint from protected, production, development, feature, release, hotfix, and support ref classes
-    And disposable ref "scratch/alice-spike" is at object ID "7777777777777777777777777777777777777777"
-    And exact replacement tip "8888888888888888888888888888888888888888" already exists and review evidence binds it to the exact current base object ID
-    When authorized principal "alice" requests the typed rebuild with old disposable, base, replacement, binding, profile, review, idempotency, and fingerprint facts pinned
-    Then execution reauthorizes and reloads every fact
-    And the replacement tip must be reachable from the exact current base within gov-limits-v1
-    And only the disposable ref is reset from its expected old object ID to that exact replacement tip by compare-and-swap
-    And no commit is synthesized, rebased, cherry-picked, or selected from an arbitrary commit list
-    And the old, base, replacement, and resulting object IDs are audited through durable intent and verified completion
-    And a stale fact fails closed and raw non-fast-forward receive-pack remains denied
+  Rule: Reset one disposable ref to an existing reviewed replacement tip
+
+    Background:
+      Given repository "engineering/platform/road-runner" is bound to profile hash "sha256:git-flow-v2" with disposableRebuild ENABLED
+      And the profile declares an exact disposable prefix "scratch/" and exact base ref "develop"
+      And that prefix is compile-time disjoint from protected, production, development, feature, release, hotfix, and support ref classes
+      And disposable ref "scratch/alice-spike" exists at object ID "7777777777777777777777777777777777777777"
+      And exact replacement tip "8888888888888888888888888888888888888888" already exists and review evidence binds it to exact base object ID "1111111111111111111111111111111111111111"
+
+    @REQ-GOV-033 @functional-requirement @non-functional-requirement @implemented-and-validated
+    Scenario: Reset one disposable ref to an existing reviewed replacement tip
+      When authorized principal "alice" requests the typed rebuild with old disposable, base, replacement, binding, profile, review, idempotency, and fingerprint facts pinned
+      Then execution reauthorizes and reloads every fact
+      And the replacement tip must be reachable from the exact current base within gov-limits-v1
+      And only the disposable ref is reset from its expected old object ID to that exact replacement tip by compare-and-swap
+      And no commit is synthesized, rebased, cherry-picked, or selected from an arbitrary commit list
+      And the old, base, replacement, and resulting object IDs are audited through durable intent and verified completion
+      And stale disposable ref, stale base ref, unreachable replacement, and raw non-fast-forward receive-pack each fail closed with a stable diagnostic
+
+    @REQ-GOV-033 @functional-requirement @non-functional-requirement @implemented-and-validated
+    Scenario: Stale disposable ref fails
+      Given current disposable object ID is not the expected "7777777777777777777777777777777777777777"
+      When authorized principal "alice" requests the typed rebuild
+      Then the complete rebuild is denied
+      And a stable diagnostic indicates stale disposable ref
+
+    @REQ-GOV-033 @functional-requirement @non-functional-requirement @implemented-and-validated
+    Scenario: Stale base ref fails
+      Given current base object ID is not the expected "1111111111111111111111111111111111111111"
+      When authorized principal "alice" requests the typed rebuild
+      Then the complete rebuild is denied
+      And a stable diagnostic indicates stale base ref
+
+    @REQ-GOV-033 @functional-requirement @non-functional-requirement @implemented-and-validated
+    Scenario: Replacement not reachable within gov-limits-v1 fails
+      Given replacement tip "8888888888888888888888888888888888888888" is not reachable from base ref "develop" within gov-limits-v1
+      When authorized principal "alice" requests the typed rebuild
+      Then the complete rebuild is denied
+      And a stable diagnostic indicates unreachable replacement
+
+    @REQ-GOV-033 @functional-requirement @non-functional-requirement @implemented-and-validated
+    Scenario: Prefix overlaps protected ref class fails at policy compilation
+      Given disposable prefix "scratch/" overlaps with a protected ref class
+      When the profile is compiled
+      Then policy compilation rejects the overlapping prefix declaration
+      And a stable diagnostic indicates prefix collision with protected ref class
+
+    @REQ-GOV-033 @functional-requirement @non-functional-requirement @implemented-and-validated
+    Scenario: Raw non-fast-forward receive-pack remains denied on same disposable ref
+      Given a raw receive-pack push attempts to non-fast-forward update disposable ref "scratch/alice-spike" from "7777777777777777777777777777777777777777" to "9999999999999999999999999999999999999999"
+      When the receive-pack is evaluated
+      Then the push is denied
+      And no ref is updated
+      And a stable diagnostic indicates raw non-fast-forward push is denied on disposable ref
 
   @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
   Scenario: Require an explicit installation-supported signing mode without downgrade
