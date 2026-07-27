@@ -28,5 +28,23 @@
             <groupId>io.projectreactor</groupId>
             <artifactId>reactor-core</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.github.jvmspec</groupId>
+            <artifactId>javaspec</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.github.jvmspec</groupId>
+            <artifactId>javaspec-junit-platform-engine</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>io.github.jvmspec</groupId>
+                <artifactId>javaspec-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
 </project>

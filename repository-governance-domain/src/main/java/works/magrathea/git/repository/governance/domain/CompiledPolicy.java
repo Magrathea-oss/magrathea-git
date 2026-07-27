@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
 
 public final class CompiledPolicy {
 

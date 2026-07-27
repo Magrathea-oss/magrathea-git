@@ -9,11 +9,11 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
 import works.magrathea.git.repository.governance.domain.ProfileSelection;
 
-final class CompiledPolicyValidators {
+public final class CompiledPolicyValidators {
     private CompiledPolicyValidators() {
     }
 
-    static void validateLifecycleStartDeclarations(List<LifecycleStartDeclaration> declarations) {
+    public static void validateLifecycleStartDeclarations(List<LifecycleStartDeclaration> declarations) {
         for (int leftIndex = 0; leftIndex < declarations.size(); leftIndex++) {
             LifecycleStartDeclaration left = declarations.get(leftIndex);
             for (int rightIndex = leftIndex + 1; rightIndex < declarations.size(); rightIndex++) {
@@ -29,7 +29,7 @@ final class CompiledPolicyValidators {
         }
     }
 
-    static void validateLifecycleAbandonDeclarations(List<LifecycleAbandonDeclaration> declarations) {
+    public static void validateLifecycleAbandonDeclarations(List<LifecycleAbandonDeclaration> declarations) {
         for (int leftIndex = 0; leftIndex < declarations.size(); leftIndex++) {
             LifecycleAbandonDeclaration left = declarations.get(leftIndex);
             for (int rightIndex = leftIndex + 1; rightIndex < declarations.size(); rightIndex++) {
@@ -48,7 +48,7 @@ final class CompiledPolicyValidators {
         }
     }
 
-    static void validateSupportFinishDeclarations(List<SupportFinishDeclaration> declarations) {
+    public static void validateSupportFinishDeclarations(List<SupportFinishDeclaration> declarations) {
         for (int leftIndex = 0; leftIndex < declarations.size(); leftIndex++) {
             SupportFinishDeclaration left = declarations.get(leftIndex);
             for (int rightIndex = leftIndex + 1; rightIndex < declarations.size(); rightIndex++) {
@@ -67,7 +67,7 @@ final class CompiledPolicyValidators {
         }
     }
 
-    static void validateDisposableRefDeclarations(List<DisposableRefDeclaration> declarations) {
+    public static void validateDisposableRefDeclarations(List<DisposableRefDeclaration> declarations) {
         for (int leftIndex = 0; leftIndex < declarations.size(); leftIndex++) {
             DisposableRefDeclaration left = declarations.get(leftIndex);
             for (int rightIndex = leftIndex + 1; rightIndex < declarations.size(); rightIndex++) {
@@ -80,7 +80,7 @@ final class CompiledPolicyValidators {
         }
     }
 
-    static String requireRefMappingPrefix(
+    public static String requireRefMappingPrefix(
             String value, String name, String namespace, boolean trailingSlashRequired) {
         requireText(value, name);
         if (!value.startsWith(namespace)
@@ -97,7 +97,7 @@ final class CompiledPolicyValidators {
         return value;
     }
 
-    static String requireExactRef(String value, String name) {
+    public static String requireExactRef(String value, String name) {
         requireText(value, name);
         boolean invalidComponent = false;
         for (String component : value.split("/", -1)) {
@@ -117,18 +117,18 @@ final class CompiledPolicyValidators {
         return value;
     }
 
-    static String requireSingleRefSegment(String value, String name) {
+    public static String requireSingleRefSegment(String value, String name) {
         if (!isCanonicalSingleRefSegment(value)) {
             throw new IllegalArgumentException(name + " must be one bounded ref segment");
         }
         return value;
     }
 
-    static boolean isCanonicalSingleRefSegment(String value) {
+    public static boolean isCanonicalSingleRefSegment(String value) {
         return value != null && value.length() <= 128 && isValidRefComponent(value);
     }
 
-    static boolean isValidRefComponent(String value) {
+    public static boolean isValidRefComponent(String value) {
         return value != null
                 && !value.isEmpty()
                 && !value.startsWith(".")
@@ -143,20 +143,20 @@ final class CompiledPolicyValidators {
                         || "~^:?*[\\".indexOf(character) >= 0);
     }
 
-    static void requireProfileSelection(ProfileSelection selection, String name) {
+    public static void requireProfileSelection(ProfileSelection selection, String name) {
         Objects.requireNonNull(selection, name);
         requireText(selection.family(), name + ".family");
         requireText(selection.version(), name + ".version");
         requireText(selection.semanticHash(), name + ".semanticHash");
     }
 
-    static void requirePositiveRevision(long revision, String name) {
+    public static void requirePositiveRevision(long revision, String name) {
         if (revision < 1) {
             throw new IllegalArgumentException(name + " must be positive");
         }
     }
 
-    static String requireText(String value, String name) {
+    public static String requireText(String value, String name) {
         Objects.requireNonNull(value, name);
         if (value.isBlank()) {
             throw new IllegalArgumentException(name + " must not be blank");

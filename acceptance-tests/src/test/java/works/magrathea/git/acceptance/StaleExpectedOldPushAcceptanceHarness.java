@@ -94,7 +94,7 @@ final class StaleExpectedOldPushAcceptanceHarness implements AutoCloseable {
     private static final String VERSION_1_0 = "1.0.0";
     private static final String VERSION_1_1 = "1.1.0";
     private static final String EXPECTED_HASH =
-            "sha256:665e98a35646320aedeb2ad443804afd663d3ef55f8eade4157c2c24e1ad087d";
+            "sha256:5851f9cbf3927a36fb73b036f581e1249d3c8717929fce18f350d53393da1d8b";
     private static final String FEATURE_BRANCH = "feature/navigation";
     private static final String FEATURE_REF = Constants.R_HEADS + FEATURE_BRANCH;
     private static final PersonIdent COMMITTER = new PersonIdent(

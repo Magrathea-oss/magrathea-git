@@ -1,4 +1,4 @@
-package works.magrathea.git.repository.governance.domain;
+package works.magrathea.git.repository.governance.domain.lifecycle;
 
 import java.util.Comparator;
 import java.util.List;
@@ -12,7 +12,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
-final class LifecycleCompletionDeclarations {
+public final class LifecycleCompletionDeclarations {
     private static final Comparator<LifecycleIntegrationDeclaration> CANONICAL_INTEGRATION_ORDER = Comparator
             .comparing(LifecycleIntegrationDeclaration::id)
             .thenComparing(LifecycleIntegrationDeclaration::exactTargetRef)
@@ -52,7 +52,7 @@ final class LifecycleCompletionDeclarations {
 
     private LifecycleCompletionDeclarations() {}
 
-    static List<LifecycleCompletionDeclaration> canonicalizeDeclarations(
+    public static List<LifecycleCompletionDeclaration> canonicalizeDeclarations(
             List<LifecycleCompletionDeclaration> declarations) {
         return Objects.requireNonNull(declarations, "lifecycleCompletionDeclarations").stream()
                 .map(declaration -> Objects.requireNonNull(declaration, "lifecycleCompletionDeclaration"))
@@ -61,7 +61,7 @@ final class LifecycleCompletionDeclarations {
                 .toList();
     }
 
-    static List<LifecycleIntegrationDeclaration> canonicalizeIntegrationsAndValidate(
+    public static List<LifecycleIntegrationDeclaration> canonicalizeIntegrationsAndValidate(
             List<LifecycleIntegrationDeclaration> integrations,
             Optional<LifecycleReintegrationDeclaration> reintegration,
             LifecycleTagDeclaration tag,

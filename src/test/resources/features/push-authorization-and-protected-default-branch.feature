@@ -38,7 +38,7 @@ Ability: Apply current authorization and protected-ref policy to pushes
   Scenario: A protected default branch rejects a quarantined fast-forward forbidden by its exact policy
     Given canonical repository route "engineering/platform/road-runner" resolves to stable repository identity "repo-1042"
     And principal "alice" currently has repository-scoped "REPOSITORY_PUSH" for "repo-1042"
-    And repository "repo-1042" is "GOVERNANCE_WRITABLE" under scenario-private binding revision "2" to exact immutable profile "magrathea:protected-main-via-pr" version "1.1.0" with semantic hash "sha256:665e98a35646320aedeb2ad443804afd663d3ef55f8eade4157c2c24e1ad087d"
+    And repository "repo-1042" is "GOVERNANCE_WRITABLE" under scenario-private binding revision "2" to exact immutable profile "magrathea:protected-main-via-pr" version "1.1.0" with semantic hash "sha256:5851f9cbf3927a36fb73b036f581e1249d3c8717929fce18f350d53393da1d8b"
     And symbolic "HEAD" targets "refs/heads/main" only as default-branch fixture context
     And exact ref "refs/heads/main" points to real commit "A"
     And real commit "B" is a descendant of commit "A" and is absent from ordinary target object storage
@@ -60,7 +60,7 @@ Ability: Apply current authorization and protected-ref policy to pushes
     This outline adds no creation, stale-race, multi-command, or network end-to-end behavior.
     Given canonical repository route "engineering/platform/road-runner" resolves to stable repository identity "repo-1042"
     And principal "alice" currently has repository-scoped "REPOSITORY_PUSH" for "repo-1042"
-    And repository "repo-1042" is "GOVERNANCE_WRITABLE" under scenario-private binding revision "2" to exact immutable profile "magrathea:protected-main-via-pr" version "1.1.0" with semantic hash "sha256:665e98a35646320aedeb2ad443804afd663d3ef55f8eade4157c2c24e1ad087d"
+    And repository "repo-1042" is "GOVERNANCE_WRITABLE" under scenario-private binding revision "2" to exact immutable profile "magrathea:protected-main-via-pr" version "1.1.0" with semantic hash "sha256:5851f9cbf3927a36fb73b036f581e1249d3c8717929fce18f350d53393da1d8b"
     And symbolic "HEAD" targets "refs/heads/main" only as default-branch fixture context
     And exact ref "refs/heads/main" points to real commit "A"
     And <change fixture>
@@ -90,7 +90,7 @@ Ability: Apply current authorization and protected-ref policy to pushes
     It does not establish packaged-network end-to-end operation, multi-command server atomicity, a universal mutation fence or startup reconciliation, terminal-audit persistence-failure recovery, promotion-failure handling, arbitrary races, or cleanup or garbage collection of unreachable objects.
     Given canonical repository route "engineering/platform/road-runner" resolves to stable repository UUID "6f3c2e6d-1ac8-4e7f-9a2b-104200000001"
     And principal "alice" currently has repository-scoped "REPOSITORY_PUSH" for "6f3c2e6d-1ac8-4e7f-9a2b-104200000001"
-    And repository "6f3c2e6d-1ac8-4e7f-9a2b-104200000001" is "GOVERNANCE_WRITABLE" under scenario-private binding revision "2" to exact immutable profile "magrathea:protected-main-via-pr" version "1.1.0" with semantic hash "sha256:665e98a35646320aedeb2ad443804afd663d3ef55f8eade4157c2c24e1ad087d"
+    And repository "6f3c2e6d-1ac8-4e7f-9a2b-104200000001" is "GOVERNANCE_WRITABLE" under scenario-private binding revision "2" to exact immutable profile "magrathea:protected-main-via-pr" version "1.1.0" with semantic hash "sha256:5851f9cbf3927a36fb73b036f581e1249d3c8717929fce18f350d53393da1d8b"
     And that exact profile version and semantic hash explicitly allow branch "feature/navigation"
     And exact ref "refs/heads/feature/navigation" points to real commit "A"
     And real commits "B" and "C" are distinct sibling descendants created independently from commit "A"

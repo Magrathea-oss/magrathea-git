@@ -16,6 +16,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
 
 /**
  * Package-private compiler responsible for constructing the canonical

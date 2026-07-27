@@ -86,6 +86,30 @@ public final class SupportFinishSteps {
         if (database != null) Files.deleteIfExists(database);
     }
 
+    @Before("@REQ-GOV-031")
+    public void prepareRealSqliteGovernanceGitAndHostedJGitFor031() throws IOException {
+        Path scenario = Path.of("target", "req-gov-031", UUID.randomUUID().toString());
+        database = Files.createTempFile("req-gov-031-", ".sqlite");
+        jdbcUrl = "jdbc:sqlite:" + database;
+        lifecycle = new SqliteSupportFinishStore(jdbcUrl, 1, 32);
+        lifecycle.initialize().block();
+        governanceGit = new LocalBareGovernanceGitStore(scenario.resolve("governance.git"));
+        hostedGit = new LocalBareSupportFinishAdapter(scenario.resolve("hosted"));
+        bundledProfiles = new ClasspathBundledPolicyProfileLoader(new StrictPolicyYamlValidator());
+        scenarioExpectsRejection = false;
+        rejectionMessage = null;
+        lifecycleCreated = false;
+    }
+
+    @After("@REQ-GOV-031")
+    public void closeRealStoresFor031() throws IOException {
+        if (bundledProfiles != null) bundledProfiles.close();
+        if (hostedGit != null) hostedGit.close();
+        if (governanceGit != null) governanceGit.close();
+        if (lifecycle != null) lifecycle.close();
+        if (database != null) Files.deleteIfExists(database);
+    }
+
     @Given("repository {string} is bound to profile hash {string} with support finish declarations")
     public void repositoryBoundToProfileHash(String repositoryId, String profileHash) {
         requireEqual(REPOSITORY_ID, repositoryId, "repositoryId");
