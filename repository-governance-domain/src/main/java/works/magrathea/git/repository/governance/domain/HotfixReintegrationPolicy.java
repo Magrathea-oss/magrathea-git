@@ -7,6 +7,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 
 final class HotfixReintegrationPolicy {
     private static final Diagnostic FACTS_MISSING = new Diagnostic(
@@ -46,21 +47,64 @@ final class HotfixReintegrationPolicy {
         if (selectorFacts.currentActiveRefs().size() > 1) {
             return resolved(Optional.empty(), Optional.of(MULTIPLE), "MULTIPLE");
         }
-        if (selectorFacts.declaredActiveRef().isEmpty() && selectorFacts.currentActiveRefs().isEmpty()) {
-            return resolved(
-                    Optional.of(reintegration.fallbackTargetRef()),
-                    Optional.empty(),
-                    reintegration.fallbackTargetRef());
+        // Interaction-aware resolution
+        LifecycleCompletionInteraction interaction = reintegration.interaction();
+        switch (interaction) {
+            case LifecycleCompletionInteraction.BLOCK_WHILE_RELEASE_ACTIVE -> {
+                if (!selectorFacts.currentActiveRefs().isEmpty()) {
+                    return resolved(
+                            Optional.empty(),
+                            Optional.of(CompiledPolicy.GOV_LIFECYCLE_029),
+                            "BLOCKED");
+                }
+                String targetRef = reintegration.noReleaseTargetRef().isBlank()
+                        ? reintegration.fallbackTargetRef()
+                        : reintegration.noReleaseTargetRef();
+                return resolved(Optional.of(targetRef), Optional.empty(), targetRef);
+            }
+            case LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE,
+                 LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP -> {
+                if (selectorFacts.declaredActiveRef().isEmpty()
+                        && selectorFacts.currentActiveRefs().isEmpty()) {
+                    String noReleaseTarget = reintegration.noReleaseTargetRef();
+                    if (noReleaseTarget == null || noReleaseTarget.isBlank()) {
+                        return resolved(
+                                Optional.empty(),
+                                Optional.of(CompiledPolicy.GOV_LIFECYCLE_030),
+                                "NO_ACTIVE_RELEASE");
+                    }
+                    return resolved(Optional.of(noReleaseTarget), Optional.empty(), noReleaseTarget);
+                }
+                if (selectorFacts.declaredActiveRef().isPresent()
+                        && selectorFacts.currentActiveRefs().size() == 1
+                        && selectorFacts.declaredActiveRef().orElseThrow()
+                                .equals(selectorFacts.currentActiveRefs().getFirst())
+                        && includes(reintegration, selectorFacts.currentActiveRefs().getFirst())) {
+                    String selectedRef = selectorFacts.currentActiveRefs().getFirst();
+                    return resolved(Optional.of(selectedRef), Optional.empty(), selectedRef);
+                }
+                return resolved(Optional.empty(), Optional.of(AMBIGUOUS), "AMBIGUOUS");
+            }
+            default -> {
+                // Legacy ACTIVE_RELEASE_ELSE_DEVELOP path
+                if (selectorFacts.declaredActiveRef().isEmpty()
+                        && selectorFacts.currentActiveRefs().isEmpty()) {
+                    return resolved(
+                            Optional.of(reintegration.fallbackTargetRef()),
+                            Optional.empty(),
+                            reintegration.fallbackTargetRef());
+                }
+                if (selectorFacts.declaredActiveRef().isPresent()
+                        && selectorFacts.currentActiveRefs().size() == 1
+                        && selectorFacts.declaredActiveRef().orElseThrow()
+                                .equals(selectorFacts.currentActiveRefs().getFirst())
+                        && includes(reintegration, selectorFacts.currentActiveRefs().getFirst())) {
+                    String selectedRef = selectorFacts.currentActiveRefs().getFirst();
+                    return resolved(Optional.of(selectedRef), Optional.empty(), selectedRef);
+                }
+                return resolved(Optional.empty(), Optional.of(AMBIGUOUS), "AMBIGUOUS");
+            }
         }
-        if (selectorFacts.declaredActiveRef().isPresent()
-                && selectorFacts.currentActiveRefs().size() == 1
-                && selectorFacts.declaredActiveRef().orElseThrow()
-                        .equals(selectorFacts.currentActiveRefs().getFirst())
-                && includes(reintegration, selectorFacts.currentActiveRefs().getFirst())) {
-            String selectedRef = selectorFacts.currentActiveRefs().getFirst();
-            return resolved(Optional.of(selectedRef), Optional.empty(), selectedRef);
-        }
-        return resolved(Optional.empty(), Optional.of(AMBIGUOUS), "AMBIGUOUS");
     }
 
     Optional<String> selectedTargetRef() {

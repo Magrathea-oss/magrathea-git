@@ -104,6 +104,8 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFi
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
 import works.magrathea.git.repository.governance.domain.ProfileSelection;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
 
 public class CompiledPolicySpec extends CompiledPolicySpecSupport {
     public void it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed() {
@@ -2970,5 +2972,298 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 List.of(new Diagnostic(code, message)),
                 new SupportFinishEffectPlan(List.of(), Optional.empty()),
                 explanation);
+    }
+
+    public void it_constructs_lifecycle_reintegration_declaration_with_six_arg_constructor() {
+        LifecycleIntegrationId reintegration = new LifecycleIntegrationId("reintegration");
+        LifecycleSourceClass releaseClass = new LifecycleSourceClass("release", "refs/heads/release/");
+
+        LifecycleReintegrationDeclaration sixArg = new LifecycleReintegrationDeclaration(
+                reintegration,
+                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                "refs/heads/develop",
+                releaseClass,
+                LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP,
+                "refs/heads/main");
+        shouldEqual(sixArg.integration(), reintegration);
+        shouldEqual(sixArg.selector(), LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP);
+        shouldEqual(sixArg.fallbackTargetRef(), "refs/heads/develop");
+        shouldEqual(sixArg.activeSourceClass(), releaseClass);
+        shouldEqual(sixArg.interaction(), LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP);
+        shouldEqual(sixArg.noReleaseTargetRef(), "refs/heads/main");
+
+        LifecycleReintegrationDeclaration fourArg = new LifecycleReintegrationDeclaration(
+                reintegration,
+                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                "refs/heads/develop",
+                releaseClass);
+        shouldEqual(fourArg.interaction(), LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE);
+        shouldEqual(fourArg.noReleaseTargetRef(), "refs/heads/develop");
+    }
+
+    public void it_resolves_hotfix_finish_effects_per_interaction() {
+        String activeReleaseRef = "refs/heads/release/1.0";
+        String productionRef = "refs/heads/main";
+        String developmentRef = "refs/heads/develop";
+        String tagRef = "refs/tags/v1.0.0";
+        String sourceRef = "refs/heads/hotfix/1.0.0";
+
+        // BLOCK_WHILE_RELEASE_ACTIVE -> empty effects
+        List<LifecycleCompletionEffect> blocked = CompiledPolicy.resolveHotfixFinishEffects(
+                LifecycleCompletionInteraction.BLOCK_WHILE_RELEASE_ACTIVE,
+                activeReleaseRef, productionRef, developmentRef, tagRef, sourceRef);
+        shouldEqual(blocked.isEmpty(), true);
+
+        // REINTEGRATE_ACTIVE_RELEASE -> 4 effects (2 integrations + tag + delete)
+        List<LifecycleCompletionEffect> reintegrateActive = CompiledPolicy.resolveHotfixFinishEffects(
+                LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE,
+                activeReleaseRef, productionRef, developmentRef, tagRef, sourceRef);
+        shouldEqual(reintegrateActive.size(), 4);
+        shouldEqual(reintegrateActive.get(0) instanceof LifecycleIntegrationIntent, true);
+        shouldEqual(reintegrateActive.get(1) instanceof LifecycleIntegrationIntent, true);
+        shouldEqual(reintegrateActive.get(2) instanceof LifecycleAnnotatedTagIntent, true);
+        shouldEqual(reintegrateActive.get(3) instanceof LifecycleSourceDeleteIntent, true);
+
+        // REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP -> 5 effects (3 integrations + tag + delete)
+        List<LifecycleCompletionEffect> reintegrateBoth = CompiledPolicy.resolveHotfixFinishEffects(
+                LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP,
+                activeReleaseRef, productionRef, developmentRef, tagRef, sourceRef);
+        shouldEqual(reintegrateBoth.size(), 5);
+        shouldEqual(reintegrateBoth.get(0) instanceof LifecycleIntegrationIntent, true);
+        shouldEqual(reintegrateBoth.get(1) instanceof LifecycleIntegrationIntent, true);
+        shouldEqual(reintegrateBoth.get(2) instanceof LifecycleIntegrationIntent, true);
+        shouldEqual(reintegrateBoth.get(3) instanceof LifecycleAnnotatedTagIntent, true);
+        shouldEqual(reintegrateBoth.get(4) instanceof LifecycleSourceDeleteIntent, true);
+    }
+
+    public void it_resolves_hotfix_reintegration_policy_with_interaction_switch() {
+        LifecycleOperation finishHotfix = new LifecycleOperation("finish-hotfix");
+        LifecycleSourceClass hotfixClass = new LifecycleSourceClass("hotfix", "refs/heads/hotfix/");
+        LifecycleSourceClass releaseClass = new LifecycleSourceClass("release", "refs/heads/release/");
+        LifecycleIntegrationId production = new LifecycleIntegrationId("production");
+        LifecycleIntegrationId reintegration = new LifecycleIntegrationId("reintegration");
+        LifecycleIntegrationDeclaration mainIntegration = new LifecycleIntegrationDeclaration(
+                production, "refs/heads/main", MergeStrategy.MERGE_COMMIT);
+        LifecycleIntegrationDeclaration developFallback = new LifecycleIntegrationDeclaration(
+                reintegration, "refs/heads/develop", MergeStrategy.MERGE_COMMIT);
+        LifecycleTagDeclaration hotfixTag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                production);
+        LifecycleInstance instance = new LifecycleInstance("1.2.1");
+        LifecycleIntegrationState mainState = new LifecycleIntegrationState(
+                production, "refs/heads/main", "M1", "M1");
+        LifecycleIntegrationState developState = new LifecycleIntegrationState(
+                reintegration, "refs/heads/develop", "D1", "D1");
+
+        // REINTEGRATE_ACTIVE_RELEASE with no active ref and blank noReleaseTargetRef -> GOV-LIFECYCLE-030
+        LifecycleReintegrationDeclaration noReleaseDeclaration = new LifecycleReintegrationDeclaration(
+                reintegration,
+                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                "refs/heads/develop",
+                releaseClass,
+                LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE,
+                "");
+        LifecycleCompletionDeclaration noReleaseCompletion = new LifecycleCompletionDeclaration(
+                finishHotfix,
+                hotfixClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/main",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(mainIntegration, developFallback),
+                hotfixTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED,
+                Optional.of(noReleaseDeclaration));
+        LifecycleReintegrationFacts noActiveFacts = new LifecycleReintegrationFacts(
+                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                "L1", "L1",
+                Optional.empty(),
+                List.of());
+        LifecycleCompletionFacts noReleaseFacts = hotfixFacts(
+                finishHotfix, instance, List.of(mainState, developState),
+                Optional.of("M0"), Optional.of(noActiveFacts));
+        LifecycleCompletionAuthorization noReleaseAuth = CompiledPolicy.withLifecycleCompletions(
+                List.of(), List.of(noReleaseCompletion))
+                .authorizeLifecycleCompletion(noReleaseFacts);
+        shouldEqual(noReleaseAuth.decision(), Decision.DENY);
+        shouldEqual(noReleaseAuth.diagnostics().stream().anyMatch(
+                d -> d.code().equals("GOV-LIFECYCLE-030")), true);
+    }
+
+    public void it_canonicalizes_integrations_with_interaction_aware_validation() {
+        LifecycleIntegrationId production = new LifecycleIntegrationId("production");
+        LifecycleIntegrationDeclaration mainIntegration = new LifecycleIntegrationDeclaration(
+                production, "refs/heads/main", MergeStrategy.MERGE_COMMIT);
+        LifecycleIntegrationId reintegration = new LifecycleIntegrationId("reintegration");
+        LifecycleIntegrationDeclaration developIntegration = new LifecycleIntegrationDeclaration(
+                reintegration, "refs/heads/develop", MergeStrategy.MERGE_COMMIT);
+        LifecycleIntegrationId development = new LifecycleIntegrationId("development");
+        LifecycleIntegrationDeclaration developExtra = new LifecycleIntegrationDeclaration(
+                development, "refs/heads/develop-extra", MergeStrategy.MERGE_COMMIT);
+        LifecycleTagDeclaration releaseTag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                production);
+        LifecycleSourceClass releaseClass = new LifecycleSourceClass("release", "refs/heads/release/");
+        LifecycleSourceClass hotfixClass = new LifecycleSourceClass("hotfix", "refs/heads/hotfix/");
+        LifecycleOperation finishHotfix = new LifecycleOperation("finish-hotfix");
+
+        // REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP expects exactly 3 integrations
+        // The reintegration points to developIntegration (id=reintegration, target=refs/heads/develop)
+        LifecycleReintegrationDeclaration threeIntegrationReint = new LifecycleReintegrationDeclaration(
+                reintegration,
+                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                "refs/heads/develop",
+                releaseClass,
+                LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP,
+                "refs/heads/main");
+        // Construction succeeds with 3 integrations
+        LifecycleCompletionDeclaration threeIntegrationDecl = new LifecycleCompletionDeclaration(
+                finishHotfix,
+                hotfixClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/main",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(mainIntegration, developIntegration, developExtra),
+                releaseTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED,
+                Optional.of(threeIntegrationReint));
+        shouldEqual(threeIntegrationDecl.integrations().size(), 3);
+
+        // BLOCK_WHILE_RELEASE_ACTIVE expects exactly 0 integrations
+        LifecycleReintegrationDeclaration zeroIntegrationReint = new LifecycleReintegrationDeclaration(
+                reintegration,
+                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                "refs/heads/develop",
+                releaseClass,
+                LifecycleCompletionInteraction.BLOCK_WHILE_RELEASE_ACTIVE,
+                "");
+        LifecycleCompletionDeclaration zeroIntegrationDecl = new LifecycleCompletionDeclaration(
+                finishHotfix,
+                hotfixClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/main",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(),
+                releaseTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED,
+                Optional.of(zeroIntegrationReint));
+        shouldEqual(zeroIntegrationDecl.integrations().isEmpty(), true);
+
+        // Default (no reintegration) expects exactly 2 integrations
+        LifecycleCompletionDeclaration defaultDecl = new LifecycleCompletionDeclaration(
+                finishHotfix,
+                hotfixClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/main",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(mainIntegration, developIntegration),
+                releaseTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED);
+        shouldEqual(defaultDecl.integrations().size(), 2);
+
+        // 3 integrations with REINTEGRATE_ACTIVE_RELEASE (4-arg constructor default) should fail
+        shouldEqual(constructionFailure(() -> new LifecycleCompletionDeclaration(
+                finishHotfix,
+                hotfixClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/main",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(mainIntegration, developIntegration, developExtra),
+                releaseTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED,
+                Optional.of(new LifecycleReintegrationDeclaration(
+                        reintegration,
+                        LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                        "refs/heads/develop",
+                        releaseClass)))), IllegalArgumentException.class);
+    }
+
+    public void it_semantic_hash_changes_when_interaction_or_no_release_target_ref_differs() {
+        LifecycleIntegrationId reintegration = new LifecycleIntegrationId("reintegration");
+        LifecycleSourceClass releaseClass = new LifecycleSourceClass("release", "refs/heads/release/");
+        LifecycleIntegrationId production = new LifecycleIntegrationId("production");
+        LifecycleIntegrationId development = new LifecycleIntegrationId("development");
+        LifecycleIntegrationDeclaration mainIntegration = new LifecycleIntegrationDeclaration(
+                production, "refs/heads/main", MergeStrategy.MERGE_COMMIT);
+        LifecycleIntegrationDeclaration developIntegration = new LifecycleIntegrationDeclaration(
+                development, "refs/heads/develop", MergeStrategy.MERGE_COMMIT);
+        LifecycleIntegrationDeclaration developExtra = new LifecycleIntegrationDeclaration(
+                reintegration, "refs/heads/develop-extra", MergeStrategy.MERGE_COMMIT);
+        LifecycleTagDeclaration releaseTag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                production);
+        LifecycleSourceClass hotfixClass = new LifecycleSourceClass("hotfix", "refs/heads/hotfix/");
+        LifecycleOperation finishHotfix = new LifecycleOperation("finish-hotfix");
+
+        LifecycleReintegrationDeclaration interactionAndNoRelease = new LifecycleReintegrationDeclaration(
+                reintegration,
+                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                "refs/heads/develop-extra",
+                releaseClass,
+                LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP,
+                "refs/heads/main");
+        LifecycleCompletionDeclaration withNewFields = new LifecycleCompletionDeclaration(
+                finishHotfix,
+                hotfixClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/main",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(mainIntegration, developIntegration, developExtra),
+                releaseTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED,
+                Optional.of(interactionAndNoRelease));
+
+        LifecycleReintegrationDeclaration defaultInteraction = new LifecycleReintegrationDeclaration(
+                development,
+                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                "refs/heads/develop",
+                releaseClass);
+        LifecycleCompletionDeclaration withDefaults = new LifecycleCompletionDeclaration(
+                finishHotfix,
+                hotfixClass,
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                "refs/heads/main",
+                LifecycleOriginAncestry.REQUIRED,
+                2,
+                List.of("build", "security"),
+                List.of(mainIntegration, developIntegration),
+                releaseTag,
+                SourceDisposition.DELETE,
+                AtomicityRequirement.REQUIRED,
+                Optional.of(defaultInteraction));
+
+        CompiledPolicy policyWithNewFields = CompiledPolicy.withLifecycleCompletions(
+                List.of(), List.of(withNewFields));
+        CompiledPolicy policyWithDefaults = CompiledPolicy.withLifecycleCompletions(
+                List.of(), List.of(withDefaults));
+
+        shouldEqual(policyWithNewFields.snapshot().semanticHash()
+                .equals(policyWithDefaults.snapshot().semanticHash()), false);
     }
 }

@@ -219,6 +219,10 @@ final class CompiledPolicySemanticFields {
                             reintegration.activeSourceClass().name());
                     fields.put(prefix + "reintegration.activeSourceClass.refPrefix",
                             reintegration.activeSourceClass().refPrefix());
+                    fields.put(prefix + "reintegration.interaction",
+                            reintegration.interaction().name());
+                    fields.put(prefix + "reintegration.noReleaseTargetRef",
+                            reintegration.noReleaseTargetRef());
                 });
                 fields.put(prefix + "tag.exactPrefix",
                         declaration.tag().exactPrefix());

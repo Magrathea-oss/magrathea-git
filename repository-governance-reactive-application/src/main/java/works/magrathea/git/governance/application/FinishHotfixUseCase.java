@@ -38,6 +38,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 
 /**
  * REQ-GOV-016 application orchestration. Durable intent precedes Git; identity, authority,
@@ -240,11 +241,17 @@ public final class FinishHotfixUseCase {
         List<LifecycleSourceDeleteIntent> deletes = authorization.effectPlan().effects().stream()
                 .filter(LifecycleSourceDeleteIntent.class::isInstance)
                 .map(LifecycleSourceDeleteIntent.class::cast).toList();
-        boolean integrationsExact = integrations.size() == 2
+        int effectCount = authorization.effectPlan().effects().size();
+        boolean effectCountExact = effectCount == 4 || effectCount == 5;
+        boolean integrationsExact = (effectCount == 4 ? integrations.size() == 2 : integrations.size() == 3)
                 && integrations.stream().anyMatch(value -> value.targetRef().equals(MAIN_REF)
                         && value.expectedTargetObjectId().equals(command.acceptedMainObjectId()))
                 && integrations.stream().anyMatch(value -> value.targetRef().equals(selectedRef)
                         && value.expectedTargetObjectId().equals(expectedSelected))
+                && (effectCount == 5
+                        ? integrations.stream().anyMatch(value -> value.targetRef().equals(DEVELOP_REF)
+                                && value.expectedTargetObjectId().equals(command.acceptedDevelopObjectId()))
+                        : true)
                 && integrations.stream().allMatch(value ->
                         value.mergeStrategy() == MergeStrategy.MERGE_COMMIT
                                 && value.parentOrder() == LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND
@@ -258,7 +265,7 @@ public final class FinishHotfixUseCase {
         boolean deleteExact = deletes.size() == 1
                 && deletes.getFirst().sourceRef().equals(command.acceptedSourceRef())
                 && deletes.getFirst().expectedSourceObjectId().equals(command.acceptedSourceObjectId());
-        if (authorization.effectPlan().effects().size() != 4 || !integrationsExact || !tagExact
+        if (!effectCountExact || !integrationsExact || !tagExact
                 || !deleteExact || authorization.effectPlan().atomicity().orElse(null)
                         != AtomicityRequirement.REQUIRED) {
             throw denial("GOV-HOTFIX-EFFECT-PLAN-MISMATCH");
@@ -273,6 +280,14 @@ public final class FinishHotfixUseCase {
         LifecycleAnnotatedTagIntent tag = current.authorization().effectPlan().effects().stream()
                 .filter(LifecycleAnnotatedTagIntent.class::isInstance)
                 .map(LifecycleAnnotatedTagIntent.class::cast).findFirst().orElseThrow();
+        LifecycleCompletionInteraction interaction = current.authorization().effectPlan().effects().stream()
+                .findFirst().map(effect -> {
+                    // Determine interaction from effect plan: 5 effects = REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP
+                    if (integrations.size() == 3) {
+                        return LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP;
+                    }
+                    return LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE;
+                }).orElse(LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE);
         return new ExecuteValidatedHotfixFinishPort.Command(
                 current.repositoryId(), command.principalId(), command.acceptedSourceRef(),
                 command.acceptedSourceObjectId(), integrations.stream()
@@ -280,7 +295,8 @@ public final class FinishHotfixUseCase {
                                 value.id().value(), value.targetRef(), value.expectedTargetObjectId(),
                                 value.mergeStrategy(), value.parentOrder())).toList(),
                 tag.tagRef(), tag.form(), tag.signing(), tag.targetIntegration().value(),
-                SourceDisposition.DELETE, current.authorization().effectPlan().atomicity().orElseThrow());
+                SourceDisposition.DELETE, current.authorization().effectPlan().atomicity().orElseThrow(),
+                interaction);
     }
 
     private static ExecuteValidatedHotfixFinishPort.Result validateGitResult(
@@ -291,17 +307,30 @@ public final class FinishHotfixUseCase {
         var reintegration = result.integrations().stream()
                 .filter(value -> value.targetRef().equals(current.selectedReintegrationRef()))
                 .findFirst().orElseThrow();
-        boolean exact = result.integrations().size() == 2
-                && result.sourceRef().equals(command.acceptedSourceRef())
-                && result.sourceObjectId().equals(command.acceptedSourceObjectId())
-                && main.oldObjectId().equals(command.acceptedMainObjectId())
+        int integrationCount = result.integrations().size();
+        boolean countExact = integrationCount == 2 || integrationCount == 3;
+        boolean mainExact = main.oldObjectId().equals(command.acceptedMainObjectId())
                 && main.parentObjectIds().equals(List.of(
                         command.acceptedMainObjectId(), command.acceptedSourceObjectId()))
-                && reintegration.oldObjectId().equals(current.expectedReintegrationObjectId())
+                && main.sourceIsAncestor() && main.targetIsAncestor();
+        boolean reintegrationExact = reintegration.oldObjectId().equals(current.expectedReintegrationObjectId())
                 && reintegration.parentObjectIds().equals(List.of(
                         current.expectedReintegrationObjectId(), command.acceptedSourceObjectId()))
-                && main.sourceIsAncestor() && main.targetIsAncestor()
-                && reintegration.sourceIsAncestor() && reintegration.targetIsAncestor()
+                && reintegration.sourceIsAncestor() && reintegration.targetIsAncestor();
+        boolean developExact = true;
+        if (integrationCount == 3) {
+            var develop = result.integrations().stream()
+                    .filter(value -> value.targetRef().equals(DEVELOP_REF))
+                    .findFirst().orElseThrow();
+            developExact = develop.oldObjectId().equals(command.acceptedDevelopObjectId())
+                    && develop.parentObjectIds().equals(List.of(
+                            command.acceptedDevelopObjectId(), command.acceptedSourceObjectId()))
+                    && develop.sourceIsAncestor() && develop.targetIsAncestor();
+        }
+        boolean exact = countExact
+                && result.sourceRef().equals(command.acceptedSourceRef())
+                && result.sourceObjectId().equals(command.acceptedSourceObjectId())
+                && mainExact && reintegrationExact && developExact
                 && result.tagRef().equals(command.acceptedTagRef())
                 && result.tagTargetObjectId().equals(main.newObjectId())
                 && result.sourceAbsent() && result.atomicRefUpdate();

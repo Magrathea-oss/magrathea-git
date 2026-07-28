@@ -9,8 +9,9 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 
-/** Executes one revalidated hotfix effect plan as a single four-ref transaction. */
+/** Executes one revalidated hotfix effect plan as a single atomic transaction. */
 @FunctionalInterface
 public interface ExecuteValidatedHotfixFinishPort {
     Mono<Result> execute(Command command);
@@ -30,12 +31,14 @@ public interface ExecuteValidatedHotfixFinishPort {
             String expectedSourceObjectId, List<Integration> integrations,
             String tagRef, LifecycleTagForm tagForm, LifecycleTagSigning tagSigning,
             String tagTargetIntegrationId, SourceDisposition sourceDisposition,
-            AtomicityRequirement atomicity) {
+            AtomicityRequirement atomicity,
+            LifecycleCompletionInteraction interaction) {
         public Command {
             text(repositoryId, "repositoryId"); text(principalId, "principalId");
             text(sourceRef, "sourceRef"); text(expectedSourceObjectId, "expectedSourceObjectId");
             integrations = List.copyOf(Objects.requireNonNull(integrations, "integrations"));
-            if (integrations.size() != 2) throw new IllegalArgumentException("integrations must contain two entries");
+            int size = integrations.size();
+            if (size < 2 || size > 3) throw new IllegalArgumentException("integrations must contain 2-3 entries");
             integrations.forEach(value -> Objects.requireNonNull(value, "integration"));
             text(tagRef, "tagRef");
             Objects.requireNonNull(tagForm, "tagForm");
@@ -43,6 +46,7 @@ public interface ExecuteValidatedHotfixFinishPort {
             text(tagTargetIntegrationId, "tagTargetIntegrationId");
             Objects.requireNonNull(sourceDisposition, "sourceDisposition");
             Objects.requireNonNull(atomicity, "atomicity");
+            Objects.requireNonNull(interaction, "interaction");
         }
     }
 

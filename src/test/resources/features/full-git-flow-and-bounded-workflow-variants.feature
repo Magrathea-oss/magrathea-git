@@ -262,7 +262,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And no mutable trust lookup participates at decision time
       And the decision depends only on pinned immutable trust input, provider identity, and provider version
 
-  @REQ-GOV-035 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-GOV-035 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario Outline: Apply the fixed hotfix interaction against one lifecycle snapshot
     Given one immutable repository and lifecycle snapshot contains exactly one active release ref and its exact current object ID
     And the profile fixes interaction <interaction> and the request cannot select another interaction

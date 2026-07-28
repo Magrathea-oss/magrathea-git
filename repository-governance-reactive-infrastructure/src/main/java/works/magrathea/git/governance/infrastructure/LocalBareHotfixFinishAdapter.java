@@ -42,8 +42,9 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 
-/** Local bare-JGit/reftable adapter for the exact atomic four-ref hotfix transaction. */
+/** Local bare-JGit/reftable adapter for the exact atomic hotfix transaction (2-3 integrations). */
 public final class LocalBareHotfixFinishAdapter implements
         InspectCurrentHotfixGitStatePort, ExecuteValidatedHotfixFinishPort, AutoCloseable {
 
@@ -259,8 +260,9 @@ public final class LocalBareHotfixFinishAdapter implements
     }
 
     private static void validateSupported(Command command) {
-        boolean supported = command.integrations().size() == 2
-                && command.integrations().stream().map(Integration::targetRef).distinct().count() == 2
+        int integrationCount = command.integrations().size();
+        boolean supported = (integrationCount == 2 || integrationCount == 3)
+                && command.integrations().stream().map(Integration::targetRef).distinct().count() == integrationCount
                 && command.integrations().stream().allMatch(value ->
                         value.strategy() == MergeStrategy.MERGE_COMMIT
                                 && value.parentOrder() == LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND)

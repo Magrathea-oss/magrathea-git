@@ -21,6 +21,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationSelector;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
@@ -148,6 +149,10 @@ public final class CompiledPolicyPersistenceFields {
                         reintegration.activeSourceClass().name());
                 fields.put(prefix + "reintegration.activeSourceClass.refPrefix",
                         reintegration.activeSourceClass().refPrefix());
+                fields.put(prefix + "reintegration.interaction",
+                        reintegration.interaction().name());
+                fields.put(prefix + "reintegration.noReleaseTargetRef",
+                        reintegration.noReleaseTargetRef());
             });
             fields.put(prefix + "tag.exactPrefix", completion.tag().exactPrefix());
             fields.put(prefix + "tag.instanceMapping", completion.tag().instanceMapping().name());
@@ -469,13 +474,26 @@ public final class CompiledPolicyPersistenceFields {
                     throw new IllegalStateException(
                             "Incomplete persisted lifecycle reintegration declaration");
                 }
+                String reintegrationInteraction = fields.get(prefix + "reintegration.interaction");
+                String reintegrationNoRelease = fields.get(prefix + "reintegration.noReleaseTargetRef");
+                boolean hasInteraction = reintegrationInteraction != null && reintegrationNoRelease != null;
                 Optional<LifecycleReintegrationDeclaration> reintegration = completeReintegration
-                        ? Optional.of(new LifecycleReintegrationDeclaration(
-                                new LifecycleIntegrationId(reintegrationIntegration),
-                                LifecycleReintegrationSelector.valueOf(
-                                        reintegrationSelector.toUpperCase(java.util.Locale.ROOT)),
-                                reintegrationFallback,
-                                new LifecycleSourceClass(activeClassName, activeClassPrefix)))
+                        ? Optional.of(hasInteraction
+                                ? new LifecycleReintegrationDeclaration(
+                                        new LifecycleIntegrationId(reintegrationIntegration),
+                                        LifecycleReintegrationSelector.valueOf(
+                                                reintegrationSelector.toUpperCase(java.util.Locale.ROOT)),
+                                        reintegrationFallback,
+                                        new LifecycleSourceClass(activeClassName, activeClassPrefix),
+                                        LifecycleCompletionInteraction.valueOf(
+                                                reintegrationInteraction.toUpperCase(java.util.Locale.ROOT)),
+                                        reintegrationNoRelease)
+                                : new LifecycleReintegrationDeclaration(
+                                        new LifecycleIntegrationId(reintegrationIntegration),
+                                        LifecycleReintegrationSelector.valueOf(
+                                                reintegrationSelector.toUpperCase(java.util.Locale.ROOT)),
+                                        reintegrationFallback,
+                                        new LifecycleSourceClass(activeClassName, activeClassPrefix)))
                         : Optional.empty();
                 completions.add(new LifecycleCompletionDeclaration(
                         new LifecycleOperation(operation),

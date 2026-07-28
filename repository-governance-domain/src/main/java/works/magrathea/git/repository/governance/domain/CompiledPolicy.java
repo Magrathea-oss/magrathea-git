@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 
 public final class CompiledPolicy {
 
@@ -764,14 +765,35 @@ public final class CompiledPolicy {
             LifecycleIntegrationId integration,
             LifecycleReintegrationSelector selector,
             String fallbackTargetRef,
-            LifecycleSourceClass activeSourceClass) {
+            LifecycleSourceClass activeSourceClass,
+            LifecycleCompletionInteraction interaction,
+            String noReleaseTargetRef) {
         public LifecycleReintegrationDeclaration {
             Objects.requireNonNull(integration, "integration");
             Objects.requireNonNull(selector, "selector");
             requireExactRef(fallbackTargetRef, "fallbackTargetRef");
             Objects.requireNonNull(activeSourceClass, "activeSourceClass");
+            Objects.requireNonNull(interaction, "interaction");
+            Objects.requireNonNull(noReleaseTargetRef, "noReleaseTargetRef");
+            if (!noReleaseTargetRef.isEmpty()) {
+                requireExactRef(noReleaseTargetRef, "noReleaseTargetRef");
+            }
             requireRefMappingPrefix(
                     activeSourceClass.refPrefix(), "activeSourceClass.refPrefix", "refs/heads/", true);
+        }
+
+        public LifecycleReintegrationDeclaration(
+                LifecycleIntegrationId integration,
+                LifecycleReintegrationSelector selector,
+                String fallbackTargetRef,
+                LifecycleSourceClass activeSourceClass) {
+            this(
+                    integration,
+                    selector,
+                    fallbackTargetRef,
+                    activeSourceClass,
+                    LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE,
+                    fallbackTargetRef);
         }
     }
 
@@ -1465,6 +1487,11 @@ public final class CompiledPolicy {
         }
     }
 
+    static final Diagnostic GOV_LIFECYCLE_029 = new Diagnostic(
+            "GOV-LIFECYCLE-029", "Lifecycle completion is blocked while a release is active.");
+    static final Diagnostic GOV_LIFECYCLE_030 = new Diagnostic(
+            "GOV-LIFECYCLE-030", "Lifecycle completion interaction requires an active release but none is present and no-release target is not declared.");
+
     public record EffectPlan(List<RuleEffect> effects) {
         public EffectPlan {
             effects = List.copyOf(effects);
@@ -1786,6 +1813,85 @@ public final class CompiledPolicy {
             if ((decision == Decision.ALLOW) != !effectPlan.effects().isEmpty()) {
                 throw new IllegalArgumentException("decision must agree with lifecycle completion effect plan");
             }
+        }
+    }
+
+    public static List<LifecycleCompletionEffect> resolveHotfixFinishEffects(
+            LifecycleCompletionInteraction interaction,
+            String activeReleaseRef,
+            String productionRef,
+            String developmentRef,
+            String tagRef,
+            String sourceRef) {
+        Objects.requireNonNull(interaction, "interaction");
+        requireExactRef(activeReleaseRef, "activeReleaseRef");
+        requireExactRef(productionRef, "productionRef");
+        requireExactRef(developmentRef, "developmentRef");
+        requireExactRef(tagRef, "tagRef");
+        requireExactRef(sourceRef, "sourceRef");
+        switch (interaction) {
+            case LifecycleCompletionInteraction.BLOCK_WHILE_RELEASE_ACTIVE -> {
+                return List.of();
+            }
+            case LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE -> {
+                return List.of(
+                        new LifecycleIntegrationIntent(
+                                new LifecycleIntegrationId("production"),
+                                productionRef,
+                                "EXPECTED_PRODUCTION",
+                                sourceRef,
+                                "EXPECTED_SOURCE",
+                                MergeStrategy.MERGE_COMMIT,
+                                LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND),
+                        new LifecycleIntegrationIntent(
+                                new LifecycleIntegrationId("active-release"),
+                                activeReleaseRef,
+                                "EXPECTED_ACTIVE_RELEASE",
+                                sourceRef,
+                                "EXPECTED_SOURCE",
+                                MergeStrategy.MERGE_COMMIT,
+                                LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND),
+                        new LifecycleAnnotatedTagIntent(
+                                tagRef,
+                                LifecycleTagForm.ANNOTATED,
+                                LifecycleTagSigning.UNSIGNED,
+                                new LifecycleIntegrationId("production")),
+                        new LifecycleSourceDeleteIntent(sourceRef, "EXPECTED_SOURCE"));
+            }
+            case LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP -> {
+                return List.of(
+                        new LifecycleIntegrationIntent(
+                                new LifecycleIntegrationId("production"),
+                                productionRef,
+                                "EXPECTED_PRODUCTION",
+                                sourceRef,
+                                "EXPECTED_SOURCE",
+                                MergeStrategy.MERGE_COMMIT,
+                                LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND),
+                        new LifecycleIntegrationIntent(
+                                new LifecycleIntegrationId("active-release"),
+                                activeReleaseRef,
+                                "EXPECTED_ACTIVE_RELEASE",
+                                sourceRef,
+                                "EXPECTED_SOURCE",
+                                MergeStrategy.MERGE_COMMIT,
+                                LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND),
+                        new LifecycleIntegrationIntent(
+                                new LifecycleIntegrationId("development"),
+                                developmentRef,
+                                "EXPECTED_DEVELOPMENT",
+                                sourceRef,
+                                "EXPECTED_SOURCE",
+                                MergeStrategy.MERGE_COMMIT,
+                                LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND),
+                        new LifecycleAnnotatedTagIntent(
+                                tagRef,
+                                LifecycleTagForm.ANNOTATED,
+                                LifecycleTagSigning.UNSIGNED,
+                                new LifecycleIntegrationId("production")),
+                        new LifecycleSourceDeleteIntent(sourceRef, "EXPECTED_SOURCE"));
+            }
+            default -> throw new IllegalArgumentException("Unknown interaction: " + interaction);
         }
     }
 

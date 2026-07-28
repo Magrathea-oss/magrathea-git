@@ -18,6 +18,8 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstance;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationIntent;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationState;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
@@ -140,27 +142,47 @@ final class LifecycleCompletionPolicy {
                     explanation);
         }
 
-        List<LifecycleCompletionEffect> effects = new ArrayList<>();
-        for (LifecycleIntegrationDeclaration integration : declaration.integrations()) {
-            LifecycleIntegrationState state = facts.integrations().stream()
-                    .filter(candidate -> candidate.id().equals(integration.id()))
-                    .findFirst()
-                    .orElseThrow();
-            effects.add(new LifecycleIntegrationIntent(
-                    integration.id(),
-                    resolvedIntegrationTarget(declaration, integration, reintegration),
-                    state.expectedTargetObjectId(),
-                    facts.sourceRef(),
-                    facts.expectedSourceObjectId(),
-                    integration.mergeStrategy(),
-                    LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND));
+        List<LifecycleCompletionEffect> effects;
+        if (declaration.reintegration().isPresent()
+                && declaration.reintegration().orElseThrow().interaction()
+                        != LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE) {
+            // Use resolveHotfixFinishEffects for non-default interactions
+            LifecycleReintegrationDeclaration hotfixReint = declaration.reintegration().orElseThrow();
+            String activeReleaseRef = reintegration.selectedTargetRef().orElse("");
+            String productionRef = "";
+            String developmentRef = "";
+            String tagRef = facts.tagRef();
+            String sourceRef = facts.sourceRef();
+            effects = CompiledPolicy.resolveHotfixFinishEffects(
+                    hotfixReint.interaction(),
+                    activeReleaseRef,
+                    productionRef,
+                    developmentRef,
+                    tagRef,
+                    sourceRef);
+        } else {
+            effects = new ArrayList<>();
+            for (LifecycleIntegrationDeclaration integration : declaration.integrations()) {
+                LifecycleIntegrationState state = facts.integrations().stream()
+                        .filter(candidate -> candidate.id().equals(integration.id()))
+                        .findFirst()
+                        .orElseThrow();
+                effects.add(new LifecycleIntegrationIntent(
+                        integration.id(),
+                        resolvedIntegrationTarget(declaration, integration, reintegration),
+                        state.expectedTargetObjectId(),
+                        facts.sourceRef(),
+                        facts.expectedSourceObjectId(),
+                        integration.mergeStrategy(),
+                        LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND));
+            }
+            effects.add(new LifecycleAnnotatedTagIntent(
+                    facts.tagRef(),
+                    declaration.tag().form(),
+                    declaration.tag().signing(),
+                    declaration.tag().targetIntegration()));
+            effects.add(new LifecycleSourceDeleteIntent(facts.sourceRef(), facts.expectedSourceObjectId()));
         }
-        effects.add(new LifecycleAnnotatedTagIntent(
-                facts.tagRef(),
-                declaration.tag().form(),
-                declaration.tag().signing(),
-                declaration.tag().targetIntegration()));
-        effects.add(new LifecycleSourceDeleteIntent(facts.sourceRef(), facts.expectedSourceObjectId()));
         return new LifecycleCompletionAuthorization(
                 Decision.ALLOW,
                 List.of(AUTHORIZED),

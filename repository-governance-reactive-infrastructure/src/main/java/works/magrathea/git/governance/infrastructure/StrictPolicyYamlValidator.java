@@ -45,6 +45,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationSelector;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
@@ -85,7 +86,8 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
     private static final Set<String> LIFECYCLE_INTEGRATION_FIELDS = Set.of(
             "id", "targetRef", "mergeStrategy");
     private static final Set<String> LIFECYCLE_REINTEGRATION_FIELDS = Set.of(
-            "integration", "selector", "fallbackTargetRef", "activeSourceClass");
+            "integration", "selector", "fallbackTargetRef", "activeSourceClass",
+            "interaction", "noReleaseTargetRef");
     private static final Set<String> LIFECYCLE_TAG_FIELDS = Set.of(
             "exactPrefix", "instanceMapping", "form", "signing", "targetIntegration");
     private static final Set<String> LIFECYCLE_SOURCE_CLASS_FIELDS = Set.of("name", "refPrefix");
@@ -414,13 +416,28 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
             return PolicyRejectionReason.SCHEMA_SHAPE;
         }
         PolicyRejectionReason fields = rejectUnknown(reintegration, LIFECYCLE_REINTEGRATION_FIELDS);
-        return fields != null
-                || requireScalar(value(reintegration, "integration")) != null
+        if (fields != null) return fields;
+        // Required fields
+        if (requireScalar(value(reintegration, "integration")) != null
                 || requireScalar(value(reintegration, "selector")) != null
                 || requireScalar(value(reintegration, "fallbackTargetRef")) != null
                 || inspectMapping(value(reintegration, "activeSourceClass"),
-                        LIFECYCLE_SOURCE_CLASS_FIELDS, true) != null
-                ? PolicyRejectionReason.SCHEMA_SHAPE : null;
+                        LIFECYCLE_SOURCE_CLASS_FIELDS, true) != null) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        // Optional fields: interaction and noReleaseTargetRef must be both present or both absent
+        Node interactionNode = value(reintegration, "interaction");
+        Node noReleaseNode = value(reintegration, "noReleaseTargetRef");
+        if ((interactionNode == null) != (noReleaseNode == null)) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        if (interactionNode != null && requireScalar(interactionNode) != null) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        if (noReleaseNode != null && requireScalar(noReleaseNode) != null) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        return null;
     }
 
     private PolicyRejectionReason inspectCompatibleUpgrades(Node node) {
@@ -720,14 +737,7 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
             MappingNode reintegration = mapping(completion, "reintegration");
             Optional<LifecycleReintegrationDeclaration> reintegrationDeclaration = reintegration == null
                     ? Optional.empty()
-                    : Optional.of(new LifecycleReintegrationDeclaration(
-                            new LifecycleIntegrationId(scalar(reintegration, "integration")),
-                            LifecycleReintegrationSelector.valueOf(
-                                    scalar(reintegration, "selector").toUpperCase(Locale.ROOT)),
-                            scalar(reintegration, "fallbackTargetRef"),
-                            new LifecycleSourceClass(
-                                    scalar(mapping(reintegration, "activeSourceClass"), "name"),
-                                    scalar(mapping(reintegration, "activeSourceClass"), "refPrefix"))));
+                    : Optional.of(createReintegration(reintegration));
             LifecycleInstanceMapping mapping = LifecycleInstanceMapping.valueOf(
                     scalar(completion, "instanceMapping").toUpperCase(Locale.ROOT));
             declarations.add(new LifecycleCompletionDeclaration(
@@ -947,6 +957,33 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
 
     private PolicyRejectionReason requireScalar(Node node) {
         return node instanceof ScalarNode ? null : PolicyRejectionReason.SCHEMA_SHAPE;
+    }
+
+    private LifecycleReintegrationDeclaration createReintegration(MappingNode reintegration) {
+        String interactionRaw = scalar(reintegration, "interaction");
+        String noReleaseRaw = scalar(reintegration, "noReleaseTargetRef");
+        if (interactionRaw != null && noReleaseRaw != null) {
+            return new LifecycleReintegrationDeclaration(
+                    new LifecycleIntegrationId(scalar(reintegration, "integration")),
+                    LifecycleReintegrationSelector.valueOf(
+                            scalar(reintegration, "selector").toUpperCase(Locale.ROOT)),
+                    scalar(reintegration, "fallbackTargetRef"),
+                    new LifecycleSourceClass(
+                            scalar(mapping(reintegration, "activeSourceClass"), "name"),
+                            scalar(mapping(reintegration, "activeSourceClass"), "refPrefix")),
+                    LifecycleCompletionInteraction.valueOf(
+                            interactionRaw.toUpperCase(Locale.ROOT)),
+                    noReleaseRaw);
+        }
+        // Backward-compatible: default to REINTEGRATE_ACTIVE_RELEASE
+        return new LifecycleReintegrationDeclaration(
+                new LifecycleIntegrationId(scalar(reintegration, "integration")),
+                LifecycleReintegrationSelector.valueOf(
+                        scalar(reintegration, "selector").toUpperCase(Locale.ROOT)),
+                scalar(reintegration, "fallbackTargetRef"),
+                new LifecycleSourceClass(
+                        scalar(mapping(reintegration, "activeSourceClass"), "name"),
+                        scalar(mapping(reintegration, "activeSourceClass"), "refPrefix")));
     }
 
     private PolicyYamlValidation rejected(PolicyRejectionReason reason) {

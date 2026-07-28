@@ -11,6 +11,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 
 public final class LifecycleCompletionDeclarations {
     private static final Comparator<LifecycleIntegrationDeclaration> CANONICAL_INTEGRATION_ORDER = Comparator
@@ -42,6 +43,12 @@ public final class LifecycleCompletionDeclarations {
             .thenComparing(declaration -> declaration.reintegration()
                     .map(value -> value.activeSourceClass().refPrefix())
                     .orElse(""))
+            .thenComparing(declaration -> declaration.reintegration()
+                    .map(value -> value.interaction().name())
+                    .orElse(""))
+            .thenComparing(declaration -> declaration.reintegration()
+                    .map(value -> value.noReleaseTargetRef())
+                    .orElse(""))
             .thenComparing(declaration -> declaration.tag().exactPrefix())
             .thenComparing(declaration -> declaration.tag().instanceMapping().name())
             .thenComparing(declaration -> declaration.tag().form().name())
@@ -72,8 +79,17 @@ public final class LifecycleCompletionDeclarations {
                         integrations, "integrations").stream()
                 .map(integration -> Objects.requireNonNull(integration, "integration"))
                 .toList();
-        if (suppliedIntegrations.size() != 2) {
-            throw new IllegalArgumentException("integrations must contain exactly two integrations");
+        int expectedIntegrationCount = reintegration
+                .map(selection -> switch (selection.interaction()) {
+                    case LifecycleCompletionInteraction.BLOCK_WHILE_RELEASE_ACTIVE -> 0;
+                    case LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE -> 2;
+                    case LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP -> 3;
+                    default -> 2;
+                })
+                .orElse(2);
+        if (suppliedIntegrations.size() != expectedIntegrationCount) {
+            throw new IllegalArgumentException(
+                    "integrations must contain exactly " + expectedIntegrationCount + " integrations");
         }
         if (suppliedIntegrations.stream().map(LifecycleIntegrationDeclaration::id).distinct().count()
                 != suppliedIntegrations.size()) {
@@ -90,22 +106,30 @@ public final class LifecycleCompletionDeclarations {
                 .sorted(CANONICAL_INTEGRATION_ORDER)
                 .toList();
         Objects.requireNonNull(reintegration, "reintegration").ifPresent(selection -> {
-            LifecycleIntegrationDeclaration selectedIntegration = suppliedIntegrations.stream()
-                    .filter(integration -> integration.id().equals(selection.integration()))
-                    .findFirst()
-                    .orElseThrow(() -> new IllegalArgumentException(
-                            "reintegration integration must be declared"));
-            if (!selectedIntegration.exactTargetRef().equals(selection.fallbackTargetRef())) {
-                throw new IllegalArgumentException(
-                        "reintegration fallback target must match the declared integration target");
+            if (selection.interaction() == LifecycleCompletionInteraction.BLOCK_WHILE_RELEASE_ACTIVE) {
+                // No integration validation needed for BLOCK_WHILE_RELEASE_ACTIVE
+            } else {
+                LifecycleIntegrationDeclaration selectedIntegration = suppliedIntegrations.stream()
+                        .filter(integration -> integration.id().equals(selection.integration()))
+                        .findFirst()
+                        .orElseThrow(() -> new IllegalArgumentException(
+                                "reintegration integration must be declared"));
+                if (!selectedIntegration.exactTargetRef().equals(selection.fallbackTargetRef())) {
+                    throw new IllegalArgumentException(
+                            "reintegration fallback target must match the declared integration target");
+                }
             }
         });
         Objects.requireNonNull(tag, "tag");
         if (tag.instanceMapping() != instanceMapping) {
             throw new IllegalArgumentException("tag and source instance mappings must match");
         }
-        if (canonicalIntegrations.stream()
-                .noneMatch(integration -> integration.id().equals(tag.targetIntegration()))) {
+        boolean isBlockWhileReleaseActive = reintegration
+                .map(selection -> selection.interaction() == LifecycleCompletionInteraction.BLOCK_WHILE_RELEASE_ACTIVE)
+                .orElse(false);
+        if (!isBlockWhileReleaseActive
+                && canonicalIntegrations.stream()
+                        .noneMatch(integration -> integration.id().equals(tag.targetIntegration()))) {
             throw new IllegalArgumentException("tag target integration must be declared");
         }
         Objects.requireNonNull(sourceDisposition, "sourceDisposition");
