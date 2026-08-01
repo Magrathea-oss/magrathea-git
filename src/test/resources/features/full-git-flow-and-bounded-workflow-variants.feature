@@ -266,10 +266,10 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
 
   Rule: Govern independent workflow capabilities through their declared contracts
 
-  @REQ-GOV-035 @functional-requirement @non-functional-requirement @implemented-and-validated
+  @REQ-GOV-035 @functional-requirement @non-functional-requirement @partial
   Scenario Outline: Apply the fixed hotfix interaction against one lifecycle snapshot
     Given one immutable repository and lifecycle snapshot contains exactly one active release ref and its exact current object ID
-    And the profile fixes interaction <interaction> and the request cannot select another interaction
+    And the profile fixes interaction "<interaction>" and the request cannot select another interaction
     And the next first-party Git Flow version defaults to REINTEGRATE_ACTIVE_RELEASE
     When an authorized actor requests hotfix finish with every source, target, tag, binding, lifecycle, idempotency, and fingerprint fact pinned
     Then <concurrency outcome>
