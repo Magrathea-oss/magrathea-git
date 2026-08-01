@@ -1,0 +1,313 @@
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+index 3d98b41..d9b27b2 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+@@ -21,7 +21,6 @@ public final class CompiledPolicy {
+ 
+     private final Snapshot snapshot;
+     private List<DisposableRefDeclaration> disposableRefDeclarations = List.of();
+-    private Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration = Optional.empty();
+ 
+     public CompiledPolicy(List<Rule> rules) {
+         this(rules, Optional.empty(), Optional.empty(), List.of(), List.of());
+@@ -111,11 +110,19 @@ public final class CompiledPolicy {
+ 
+     public static CompiledPolicy withCrossRepositoryIntegrationDeclaration(
+             List<Rule> rules, CrossRepositoryIntegrationDeclaration crossRepositoryIntegrationDeclaration) {
+-        Objects.requireNonNull(rules, "rules");
+-        Objects.requireNonNull(crossRepositoryIntegrationDeclaration, "crossRepositoryIntegrationDeclaration");
+-        CompiledPolicy policy = new CompiledPolicy(rules);
+-        policy.crossRepositoryIntegrationDeclaration = Optional.of(crossRepositoryIntegrationDeclaration);
+-        return policy;
++        return new CompiledPolicy(
++                rules,
++                Optional.empty(),
++                Optional.empty(),
++                List.of(),
++                List.of(),
++                List.of(),
++                List.of(),
++                List.of(),
++                List.of(),
++                Optional.of(Objects.requireNonNull(
++                        crossRepositoryIntegrationDeclaration, "crossRepositoryIntegrationDeclaration")),
++                TagSigningMode.UNSIGNED);
+     }
+ 
+     public static CompiledPolicy withDisposableRefDeclarations(
+@@ -236,11 +243,17 @@ public final class CompiledPolicy {
+             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
+             List<SupportFinishDeclaration> supportFinishDeclarations,
+             boolean nextSchema) {
+-        snapshot = CompiledPolicyCompiler.composeSnapshot(
+-                rules, bootstrapDeclaration, pullRequestMergeDeclaration,
+-                lifecycleTransitionDeclarations, compatibleUpgradeDeclarations,
+-                lifecycleCompletionDeclarations, lifecycleStartDeclarations,
+-                lifecycleAbandonDeclarations, supportFinishDeclarations,
++        this(
++                rules,
++                bootstrapDeclaration,
++                pullRequestMergeDeclaration,
++                lifecycleTransitionDeclarations,
++                compatibleUpgradeDeclarations,
++                lifecycleCompletionDeclarations,
++                lifecycleStartDeclarations,
++                lifecycleAbandonDeclarations,
++                supportFinishDeclarations,
++                Optional.empty(),
+                 TagSigningMode.UNSIGNED);
+     }
+ 
+@@ -255,12 +268,38 @@ public final class CompiledPolicy {
+             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
+             List<SupportFinishDeclaration> supportFinishDeclarations,
+             TagSigningMode tagSigningMode) {
++        this(
++                rules,
++                bootstrapDeclaration,
++                pullRequestMergeDeclaration,
++                lifecycleTransitionDeclarations,
++                compatibleUpgradeDeclarations,
++                lifecycleCompletionDeclarations,
++                lifecycleStartDeclarations,
++                lifecycleAbandonDeclarations,
++                supportFinishDeclarations,
++                Optional.empty(),
++                tagSigningMode);
++    }
++
++    private CompiledPolicy(
++            List<Rule> rules,
++            Optional<BootstrapDeclaration> bootstrapDeclaration,
++            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
++            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
++            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
++            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
++            List<LifecycleStartDeclaration> lifecycleStartDeclarations,
++            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
++            List<SupportFinishDeclaration> supportFinishDeclarations,
++            Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
++            TagSigningMode tagSigningMode) {
+         snapshot = CompiledPolicyCompiler.composeSnapshot(
+                 rules, bootstrapDeclaration, pullRequestMergeDeclaration,
+                 lifecycleTransitionDeclarations, compatibleUpgradeDeclarations,
+                 lifecycleCompletionDeclarations, lifecycleStartDeclarations,
+                 lifecycleAbandonDeclarations, supportFinishDeclarations,
+-                tagSigningMode);
++                crossRepositoryIntegrationDeclaration, tagSigningMode);
+     }
+ 
+     public Snapshot snapshot() {
+@@ -275,7 +314,7 @@ public final class CompiledPolicy {
+     }
+ 
+     public Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration() {
+-        return crossRepositoryIntegrationDeclaration;
++        return snapshot.crossRepositoryIntegrationDeclaration();
+     }
+ 
+     public Evaluation evaluate(InputFacts facts) {
+@@ -1391,6 +1430,7 @@ public final class CompiledPolicy {
+             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
+             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
+             List<SupportFinishDeclaration> supportFinishDeclarations,
++            Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
+             TagSigningMode tagSigningMode) {
+         public Snapshot {
+             requireText(schemaId, "schemaId");
+@@ -1412,6 +1452,8 @@ public final class CompiledPolicy {
+                     lifecycleAbandonDeclarations, "lifecycleAbandonDeclarations"));
+             supportFinishDeclarations = List.copyOf(Objects.requireNonNull(
+                     supportFinishDeclarations, "supportFinishDeclarations"));
++            crossRepositoryIntegrationDeclaration = Objects.requireNonNull(
++                    crossRepositoryIntegrationDeclaration, "crossRepositoryIntegrationDeclaration");
+             Objects.requireNonNull(tagSigningMode, "tagSigningMode");
+         }
+ 
+@@ -1437,6 +1479,7 @@ public final class CompiledPolicy {
+                     List.of(),
+                     List.of(),
+                     List.of(),
++                    Optional.empty(),
+                     TagSigningMode.UNSIGNED);
+         }
+ 
+@@ -1461,6 +1504,7 @@ public final class CompiledPolicy {
+                     List.of(),
+                     List.of(),
+                     List.of(),
++                    Optional.empty(),
+                     TagSigningMode.UNSIGNED);
+         }
+ 
+@@ -1484,6 +1528,7 @@ public final class CompiledPolicy {
+                     List.of(),
+                     List.of(),
+                     List.of(),
++                    Optional.empty(),
+                     TagSigningMode.UNSIGNED);
+         }
+     }
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
+index b3b009f..5bc0d4a 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
+@@ -16,6 +16,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
++import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
+ 
+ /**
+@@ -51,6 +52,7 @@ final class CompiledPolicyCompiler {
+      * @param lifecycleStartDeclarations       lifecycle start declarations (validated and sorted)
+      * @param lifecycleAbandonDeclarations     lifecycle abandon declarations (validated and sorted)
+      * @param supportFinishDeclarations        support finish declarations (validated and sorted)
++     * @param crossRepositoryIntegrationDeclaration optional cross-repository integration declaration
+      * @param tagSigningMode                   tag signing mode
+      * @return a fully canonical Snapshot
+      */
+@@ -64,6 +66,7 @@ final class CompiledPolicyCompiler {
+             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
+             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
+             List<SupportFinishDeclaration> supportFinishDeclarations,
++            Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
+             TagSigningMode tagSigningMode) {
+ 
+         // --- Canonicalize rules ---
+@@ -75,6 +78,8 @@ final class CompiledPolicyCompiler {
+         // --- Validate optionals ---
+         Objects.requireNonNull(bootstrapDeclaration, "bootstrapDeclaration");
+         Objects.requireNonNull(pullRequestMergeDeclaration, "pullRequestMergeDeclaration");
++        Objects.requireNonNull(
++                crossRepositoryIntegrationDeclaration, "crossRepositoryIntegrationDeclaration");
+ 
+         // --- Canonicalize lifecycle transitions ---
+         List<LifecycleTransitionDeclaration> canonicalLifecycleTransitions = Objects.requireNonNull(
+@@ -158,6 +163,7 @@ final class CompiledPolicyCompiler {
+                         canonicalLifecycleStarts,
+                         canonicalLifecycleAbandons,
+                         canonicalSupportFinishes,
++                        crossRepositoryIntegrationDeclaration,
+                         tagSigningMode)).value();
+ 
+         return new Snapshot(
+@@ -173,6 +179,7 @@ final class CompiledPolicyCompiler {
+                 canonicalLifecycleStarts,
+                 canonicalLifecycleAbandons,
+                 canonicalSupportFinishes,
++                crossRepositoryIntegrationDeclaration,
+                 tagSigningMode);
+     }
+ }
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
+index e801766..d02c0c6 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
+@@ -6,6 +6,7 @@ import java.util.List;
+ import java.util.Map;
+ import java.util.Objects;
+ import java.util.Optional;
++import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+ 
+ /**
+  * Package-private semantic normalization fields for {@link CompiledPolicy}.
+@@ -88,6 +89,7 @@ final class CompiledPolicySemanticFields {
+             List<CompiledPolicy.LifecycleStartDeclaration> lifecycleStartDeclarations,
+             List<CompiledPolicy.LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
+             List<CompiledPolicy.SupportFinishDeclaration> supportFinishDeclarations,
++            Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
+             CompiledPolicy.TagSigningMode tagSigningMode) {
+         Map<String, String> fields = new LinkedHashMap<>();
+         fields.put("schema.id", schemaId);
+@@ -362,6 +364,30 @@ final class CompiledPolicySemanticFields {
+                         declaration.reintegration().name());
+             }
+         }
++        crossRepositoryIntegrationDeclaration.ifPresent(declaration -> {
++            String prefix = "crossRepositoryIntegration.";
++            fields.put(prefix + "sourceRepositoryLocator", declaration.sourceRepositoryLocator());
++            fields.put(prefix + "exactSourceRef", declaration.exactSourceRef());
++            fields.put(prefix + "targetRepositoryLocator", declaration.targetRepositoryLocator());
++            fields.put(prefix + "exactTargetRef", declaration.exactTargetRef());
++            fields.put(prefix + "allowedStrategy", declaration.allowedStrategy().name());
++            fields.put(
++                    prefix + "requiredSourceCheck.count",
++                    Integer.toString(declaration.requiredSourceChecks().size()));
++            for (int index = 0; index < declaration.requiredSourceChecks().size(); index++) {
++                fields.put(
++                        prefix + "requiredSourceCheck." + index,
++                        declaration.requiredSourceChecks().get(index));
++            }
++            fields.put(
++                    prefix + "requiredTargetCheck.count",
++                    Integer.toString(declaration.requiredTargetChecks().size()));
++            for (int index = 0; index < declaration.requiredTargetChecks().size(); index++) {
++                fields.put(
++                        prefix + "requiredTargetCheck." + index,
++                        declaration.requiredTargetChecks().get(index));
++            }
++        });
+         fields.put("tag.signing.mode", tagSigningMode.name());
+         return fields;
+     }
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+index fa1a3ff..4a9c4f6 100644
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+@@ -103,6 +103,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFi
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
+ import works.magrathea.git.repository.governance.domain.ProfileSelection;
++import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
+@@ -189,6 +190,46 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
+                 true);
+     }
+ 
++    public void it_keeps_the_cross_repository_declaration_in_the_immutable_semantic_snapshot() {
++        Rule denyMain = new Rule(new ExactMatcher("refs/heads/main", Optional.empty()), RuleEffect.DENY);
++        List<String> suppliedSourceChecks = new java.util.ArrayList<>(List.of("source-build"));
++        CrossRepositoryIntegrationDeclaration declaration = new CrossRepositoryIntegrationDeclaration(
++                "source-repository",
++                "refs/heads/release",
++                "target-repository",
++                "refs/heads/main",
++                MergeStrategy.MERGE_COMMIT,
++                suppliedSourceChecks,
++                List.of("target-build"));
++        CompiledPolicy declared = CompiledPolicy.withCrossRepositoryIntegrationDeclaration(
++                List.of(denyMain), declaration);
++        CompiledPolicy changedStrategy = CompiledPolicy.withCrossRepositoryIntegrationDeclaration(
++                List.of(denyMain),
++                new CrossRepositoryIntegrationDeclaration(
++                        declaration.sourceRepositoryLocator(),
++                        declaration.exactSourceRef(),
++                        declaration.targetRepositoryLocator(),
++                        declaration.exactTargetRef(),
++                        MergeStrategy.SQUASH,
++                        List.of("source-build"),
++                        declaration.requiredTargetChecks()));
++        suppliedSourceChecks.add("late-mutation");
++
++        shouldEqual(declared.snapshot().crossRepositoryIntegrationDeclaration(), Optional.of(declaration));
++        shouldEqual(
++                declared.crossRepositoryIntegrationDeclaration(),
++                declared.snapshot().crossRepositoryIntegrationDeclaration());
++        shouldEqual(
++                declared.snapshot().crossRepositoryIntegrationDeclaration().orElseThrow().requiredSourceChecks(),
++                List.of("source-build"));
++        shouldEqual(
++                declared.snapshot().semanticHash().equals(changedStrategy.snapshot().semanticHash()),
++                false);
++        shouldEqual(
++                new CompiledPolicy(List.of(denyMain)).snapshot().crossRepositoryIntegrationDeclaration(),
++                Optional.empty());
++    }
++
+     public void it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed() {
+         Rule allowMain = new Rule(new ExactMatcher("refs/heads/main", Optional.empty()), RuleEffect.ALLOW);
+         Rule denyMainReadme = new Rule(

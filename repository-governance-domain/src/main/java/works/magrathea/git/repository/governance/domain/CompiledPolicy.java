@@ -21,7 +21,6 @@ public final class CompiledPolicy {
 
     private final Snapshot snapshot;
     private List<DisposableRefDeclaration> disposableRefDeclarations = List.of();
-    private Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration = Optional.empty();
 
     public CompiledPolicy(List<Rule> rules) {
         this(rules, Optional.empty(), Optional.empty(), List.of(), List.of());
@@ -111,11 +110,19 @@ public final class CompiledPolicy {
 
     public static CompiledPolicy withCrossRepositoryIntegrationDeclaration(
             List<Rule> rules, CrossRepositoryIntegrationDeclaration crossRepositoryIntegrationDeclaration) {
-        Objects.requireNonNull(rules, "rules");
-        Objects.requireNonNull(crossRepositoryIntegrationDeclaration, "crossRepositoryIntegrationDeclaration");
-        CompiledPolicy policy = new CompiledPolicy(rules);
-        policy.crossRepositoryIntegrationDeclaration = Optional.of(crossRepositoryIntegrationDeclaration);
-        return policy;
+        return new CompiledPolicy(
+                rules,
+                Optional.empty(),
+                Optional.empty(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                Optional.of(Objects.requireNonNull(
+                        crossRepositoryIntegrationDeclaration, "crossRepositoryIntegrationDeclaration")),
+                TagSigningMode.UNSIGNED);
     }
 
     public static CompiledPolicy withDisposableRefDeclarations(
@@ -236,11 +243,17 @@ public final class CompiledPolicy {
             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
             List<SupportFinishDeclaration> supportFinishDeclarations,
             boolean nextSchema) {
-        snapshot = CompiledPolicyCompiler.composeSnapshot(
-                rules, bootstrapDeclaration, pullRequestMergeDeclaration,
-                lifecycleTransitionDeclarations, compatibleUpgradeDeclarations,
-                lifecycleCompletionDeclarations, lifecycleStartDeclarations,
-                lifecycleAbandonDeclarations, supportFinishDeclarations,
+        this(
+                rules,
+                bootstrapDeclaration,
+                pullRequestMergeDeclaration,
+                lifecycleTransitionDeclarations,
+                compatibleUpgradeDeclarations,
+                lifecycleCompletionDeclarations,
+                lifecycleStartDeclarations,
+                lifecycleAbandonDeclarations,
+                supportFinishDeclarations,
+                Optional.empty(),
                 TagSigningMode.UNSIGNED);
     }
 
@@ -255,12 +268,38 @@ public final class CompiledPolicy {
             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
             List<SupportFinishDeclaration> supportFinishDeclarations,
             TagSigningMode tagSigningMode) {
+        this(
+                rules,
+                bootstrapDeclaration,
+                pullRequestMergeDeclaration,
+                lifecycleTransitionDeclarations,
+                compatibleUpgradeDeclarations,
+                lifecycleCompletionDeclarations,
+                lifecycleStartDeclarations,
+                lifecycleAbandonDeclarations,
+                supportFinishDeclarations,
+                Optional.empty(),
+                tagSigningMode);
+    }
+
+    private CompiledPolicy(
+            List<Rule> rules,
+            Optional<BootstrapDeclaration> bootstrapDeclaration,
+            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
+            List<LifecycleStartDeclaration> lifecycleStartDeclarations,
+            List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
+            List<SupportFinishDeclaration> supportFinishDeclarations,
+            Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
+            TagSigningMode tagSigningMode) {
         snapshot = CompiledPolicyCompiler.composeSnapshot(
                 rules, bootstrapDeclaration, pullRequestMergeDeclaration,
                 lifecycleTransitionDeclarations, compatibleUpgradeDeclarations,
                 lifecycleCompletionDeclarations, lifecycleStartDeclarations,
                 lifecycleAbandonDeclarations, supportFinishDeclarations,
-                tagSigningMode);
+                crossRepositoryIntegrationDeclaration, tagSigningMode);
     }
 
     public Snapshot snapshot() {
@@ -275,7 +314,7 @@ public final class CompiledPolicy {
     }
 
     public Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration() {
-        return crossRepositoryIntegrationDeclaration;
+        return snapshot.crossRepositoryIntegrationDeclaration();
     }
 
     public Evaluation evaluate(InputFacts facts) {
@@ -1391,6 +1430,7 @@ public final class CompiledPolicy {
             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
             List<SupportFinishDeclaration> supportFinishDeclarations,
+            Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
             TagSigningMode tagSigningMode) {
         public Snapshot {
             requireText(schemaId, "schemaId");
@@ -1412,6 +1452,8 @@ public final class CompiledPolicy {
                     lifecycleAbandonDeclarations, "lifecycleAbandonDeclarations"));
             supportFinishDeclarations = List.copyOf(Objects.requireNonNull(
                     supportFinishDeclarations, "supportFinishDeclarations"));
+            crossRepositoryIntegrationDeclaration = Objects.requireNonNull(
+                    crossRepositoryIntegrationDeclaration, "crossRepositoryIntegrationDeclaration");
             Objects.requireNonNull(tagSigningMode, "tagSigningMode");
         }
 
@@ -1437,6 +1479,7 @@ public final class CompiledPolicy {
                     List.of(),
                     List.of(),
                     List.of(),
+                    Optional.empty(),
                     TagSigningMode.UNSIGNED);
         }
 
@@ -1461,6 +1504,7 @@ public final class CompiledPolicy {
                     List.of(),
                     List.of(),
                     List.of(),
+                    Optional.empty(),
                     TagSigningMode.UNSIGNED);
         }
 
@@ -1484,6 +1528,7 @@ public final class CompiledPolicy {
                     List.of(),
                     List.of(),
                     List.of(),
+                    Optional.empty(),
                     TagSigningMode.UNSIGNED);
         }
     }

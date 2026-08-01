@@ -21,6 +21,7 @@ import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
 import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
@@ -80,6 +81,35 @@ public class CompiledPolicyPersistenceFieldsSpec
                 FAMILY, API_VERSION, KIND, original);
         CompiledPolicy decoded = CompiledPolicyPersistenceFields.decode(encoded);
         shouldEqual(original.snapshot(), decoded.snapshot());
+    }
+
+    public void it_round_trips_cross_repository_snapshot_content_and_semantic_hash() {
+        CrossRepositoryIntegrationDeclaration declaration =
+                new CrossRepositoryIntegrationDeclaration(
+                        "source-repository",
+                        "refs/heads/release",
+                        "target-repository",
+                        "refs/heads/main",
+                        MergeStrategy.MERGE_COMMIT,
+                        List.of("source-build", "source-security"),
+                        List.of("target-build", "target-security"));
+        CompiledPolicy original = CompiledPolicy.withCrossRepositoryIntegrationDeclaration(
+                List.of(new Rule(
+                        new ExactMatcher("refs/heads/main", Optional.empty()),
+                        RuleEffect.ALLOW)),
+                declaration);
+
+        Map<String, String> encoded = CompiledPolicyPersistenceFields.encode(
+                FAMILY, API_VERSION, KIND, original);
+        CompiledPolicy decoded = CompiledPolicyPersistenceFields.decode(encoded);
+
+        shouldEqual(
+                original.snapshot().crossRepositoryIntegrationDeclaration(),
+                decoded.snapshot().crossRepositoryIntegrationDeclaration());
+        shouldEqual(original.snapshot(), decoded.snapshot());
+        shouldEqual(
+                original.snapshot().semanticHash(),
+                decoded.snapshot().semanticHash());
     }
 
     public void it_encodes_without_reintegration_excludes_new_fields() {

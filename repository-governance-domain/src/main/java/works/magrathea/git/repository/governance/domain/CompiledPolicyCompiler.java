@@ -16,6 +16,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
 
 /**
@@ -51,6 +52,7 @@ final class CompiledPolicyCompiler {
      * @param lifecycleStartDeclarations       lifecycle start declarations (validated and sorted)
      * @param lifecycleAbandonDeclarations     lifecycle abandon declarations (validated and sorted)
      * @param supportFinishDeclarations        support finish declarations (validated and sorted)
+     * @param crossRepositoryIntegrationDeclaration optional cross-repository integration declaration
      * @param tagSigningMode                   tag signing mode
      * @return a fully canonical Snapshot
      */
@@ -64,6 +66,7 @@ final class CompiledPolicyCompiler {
             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
             List<SupportFinishDeclaration> supportFinishDeclarations,
+            Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
             TagSigningMode tagSigningMode) {
 
         // --- Canonicalize rules ---
@@ -75,6 +78,8 @@ final class CompiledPolicyCompiler {
         // --- Validate optionals ---
         Objects.requireNonNull(bootstrapDeclaration, "bootstrapDeclaration");
         Objects.requireNonNull(pullRequestMergeDeclaration, "pullRequestMergeDeclaration");
+        Objects.requireNonNull(
+                crossRepositoryIntegrationDeclaration, "crossRepositoryIntegrationDeclaration");
 
         // --- Canonicalize lifecycle transitions ---
         List<LifecycleTransitionDeclaration> canonicalLifecycleTransitions = Objects.requireNonNull(
@@ -158,6 +163,7 @@ final class CompiledPolicyCompiler {
                         canonicalLifecycleStarts,
                         canonicalLifecycleAbandons,
                         canonicalSupportFinishes,
+                        crossRepositoryIntegrationDeclaration,
                         tagSigningMode)).value();
 
         return new Snapshot(
@@ -173,6 +179,7 @@ final class CompiledPolicyCompiler {
                 canonicalLifecycleStarts,
                 canonicalLifecycleAbandons,
                 canonicalSupportFinishes,
+                crossRepositoryIntegrationDeclaration,
                 tagSigningMode);
     }
 }

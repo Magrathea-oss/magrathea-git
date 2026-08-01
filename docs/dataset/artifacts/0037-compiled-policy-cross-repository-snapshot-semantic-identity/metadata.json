@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "e4bfe268-f4d8-4ebe-8321-9e2675b92fa2",
+  "parentTraceId": null,
+  "startedAt": "2026-08-01T18:38:01.999Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement exactly one pure-domain behavior slice under ADR-0016: a `CrossRepositoryIntegrationDeclaration` is immutable content of `CompiledPolicy.Snapshot` and participates in semantic policy identity.\n\nApproved behavior:\n- `CompiledPolicy` has no mutable/post-construction cross-repository side field;\n- snapshot exposes `Optional<CrossRepositoryIntegrationDeclaration>`;\n- otherwise-identical compiled policies whose cross-repository declaration differs in one behavior-affecting field have different semantic hashes;\n- access/evaluation reads the declaration from the immutable snapshot;\n- existing policies without this capability retain unchanged behavior.\n\nStrict one-slice requirements:\n1. Clean baseline, javaspec fingerprint, domain specs.\n2. Exactly one meaningful RED example in existing CompiledPolicySpec covering immutable snapshot presence and changed-field/different-hash identity. Do not add persistence/YAML/application behavior.\n3. RED before production change.\n4. Smallest domain change: include the optional declaration in complete construction/Snapshot/semantic normalized fields; remove mutable assignment. Defensive immutability and deterministic canonical fields.\n5. Do not address disposable refs, interactionRule hashing, other nested types, profile schemas, persistence codec, application/infrastructure/acceptance/docs/Gherkin/Maven/dataset.\n6. GREEN selected example, full CompiledPolicySpec/domain Maven, RefactorKit diagnostics, diff check.\n7. Return sealed trajectory and downstream compile/persistence handoff.\n\nOne behavior only.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "8460a60f5c296db8dc498feb0ce4c8c895253bf6",
+    "tree": "8b2207bf71de0c4d749ab4dac9ffcf2805bb8091",
+    "statusPorcelainV2": ""
+  }
+}

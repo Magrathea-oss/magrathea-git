@@ -103,6 +103,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFi
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
 import works.magrathea.git.repository.governance.domain.ProfileSelection;
+import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
@@ -187,6 +188,46 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
                         .noneMatch(type -> type.getSimpleName().equals("MergeStrategy")),
                 true);
+    }
+
+    public void it_keeps_the_cross_repository_declaration_in_the_immutable_semantic_snapshot() {
+        Rule denyMain = new Rule(new ExactMatcher("refs/heads/main", Optional.empty()), RuleEffect.DENY);
+        List<String> suppliedSourceChecks = new java.util.ArrayList<>(List.of("source-build"));
+        CrossRepositoryIntegrationDeclaration declaration = new CrossRepositoryIntegrationDeclaration(
+                "source-repository",
+                "refs/heads/release",
+                "target-repository",
+                "refs/heads/main",
+                MergeStrategy.MERGE_COMMIT,
+                suppliedSourceChecks,
+                List.of("target-build"));
+        CompiledPolicy declared = CompiledPolicy.withCrossRepositoryIntegrationDeclaration(
+                List.of(denyMain), declaration);
+        CompiledPolicy changedStrategy = CompiledPolicy.withCrossRepositoryIntegrationDeclaration(
+                List.of(denyMain),
+                new CrossRepositoryIntegrationDeclaration(
+                        declaration.sourceRepositoryLocator(),
+                        declaration.exactSourceRef(),
+                        declaration.targetRepositoryLocator(),
+                        declaration.exactTargetRef(),
+                        MergeStrategy.SQUASH,
+                        List.of("source-build"),
+                        declaration.requiredTargetChecks()));
+        suppliedSourceChecks.add("late-mutation");
+
+        shouldEqual(declared.snapshot().crossRepositoryIntegrationDeclaration(), Optional.of(declaration));
+        shouldEqual(
+                declared.crossRepositoryIntegrationDeclaration(),
+                declared.snapshot().crossRepositoryIntegrationDeclaration());
+        shouldEqual(
+                declared.snapshot().crossRepositoryIntegrationDeclaration().orElseThrow().requiredSourceChecks(),
+                List.of("source-build"));
+        shouldEqual(
+                declared.snapshot().semanticHash().equals(changedStrategy.snapshot().semanticHash()),
+                false);
+        shouldEqual(
+                new CompiledPolicy(List.of(denyMain)).snapshot().crossRepositoryIntegrationDeclaration(),
+                Optional.empty());
     }
 
     public void it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed() {

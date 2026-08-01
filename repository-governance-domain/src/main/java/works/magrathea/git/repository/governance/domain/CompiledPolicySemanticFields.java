@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
 
 /**
  * Package-private semantic normalization fields for {@link CompiledPolicy}.
@@ -88,6 +89,7 @@ final class CompiledPolicySemanticFields {
             List<CompiledPolicy.LifecycleStartDeclaration> lifecycleStartDeclarations,
             List<CompiledPolicy.LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
             List<CompiledPolicy.SupportFinishDeclaration> supportFinishDeclarations,
+            Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
             CompiledPolicy.TagSigningMode tagSigningMode) {
         Map<String, String> fields = new LinkedHashMap<>();
         fields.put("schema.id", schemaId);
@@ -362,6 +364,30 @@ final class CompiledPolicySemanticFields {
                         declaration.reintegration().name());
             }
         }
+        crossRepositoryIntegrationDeclaration.ifPresent(declaration -> {
+            String prefix = "crossRepositoryIntegration.";
+            fields.put(prefix + "sourceRepositoryLocator", declaration.sourceRepositoryLocator());
+            fields.put(prefix + "exactSourceRef", declaration.exactSourceRef());
+            fields.put(prefix + "targetRepositoryLocator", declaration.targetRepositoryLocator());
+            fields.put(prefix + "exactTargetRef", declaration.exactTargetRef());
+            fields.put(prefix + "allowedStrategy", declaration.allowedStrategy().name());
+            fields.put(
+                    prefix + "requiredSourceCheck.count",
+                    Integer.toString(declaration.requiredSourceChecks().size()));
+            for (int index = 0; index < declaration.requiredSourceChecks().size(); index++) {
+                fields.put(
+                        prefix + "requiredSourceCheck." + index,
+                        declaration.requiredSourceChecks().get(index));
+            }
+            fields.put(
+                    prefix + "requiredTargetCheck.count",
+                    Integer.toString(declaration.requiredTargetChecks().size()));
+            for (int index = 0; index < declaration.requiredTargetChecks().size(); index++) {
+                fields.put(
+                        prefix + "requiredTargetCheck." + index,
+                        declaration.requiredTargetChecks().get(index));
+            }
+        });
         fields.put("tag.signing.mode", tagSigningMode.name());
         return fields;
     }

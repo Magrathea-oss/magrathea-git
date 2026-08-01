@@ -1,0 +1,925 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0037-compiled-policy-cross-repository-snapshot-semantic-identity",
+  "parentEpisodeId": "0002-semantic-policy-hash-canonical-framing",
+  "continuationId": "compiled-policy-cross-repository-snapshot-semantic-identity",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+    "initialCommit": "8460a60f5c296db8dc498feb0ce4c8c895253bf6",
+    "initialTree": "8b2207bf71de0c4d749ab4dac9ffcf2805bb8091",
+    "finalCommit": "8460a60f5c296db8dc498feb0ce4c8c895253bf6",
+    "finalTree": "a27d70aebe9731b20d689d4db73bc237b0a6a968",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-3790931",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-3790931; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 authoritative",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Clean initial worktree; exact uncommitted four-path pure-domain delta; unchanged HEAD; captured final temporary-index tree a27d70aebe9731b20d689d4db73bc237b0a6a968.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement exactly one pure-domain behavior slice under ADR-0016: a `CrossRepositoryIntegrationDeclaration` is immutable content of `CompiledPolicy.Snapshot` and participates in semantic policy identity.\n\nApproved behavior:\n- `CompiledPolicy` has no mutable/post-construction cross-repository side field;\n- snapshot exposes `Optional<CrossRepositoryIntegrationDeclaration>`;\n- otherwise-identical compiled policies whose cross-repository declaration differs in one behavior-affecting field have different semantic hashes;\n- access/evaluation reads the declaration from the immutable snapshot;\n- existing policies without this capability retain unchanged behavior.\n\nStrict one-slice requirements:\n1. Clean baseline, javaspec fingerprint, domain specs.\n2. Exactly one meaningful RED example in existing CompiledPolicySpec covering immutable snapshot presence and changed-field/different-hash identity. Do not add persistence/YAML/application behavior.\n3. RED before production change.\n4. Smallest domain change: include the optional declaration in complete construction/Snapshot/semantic normalized fields; remove mutable assignment. Defensive immutability and deterministic canonical fields.\n5. Do not address disposable refs, interactionRule hashing, other nested types, profile schemas, persistence codec, application/infrastructure/acceptance/docs/Gherkin/Maven/dataset.\n6. GREEN selected example, full CompiledPolicySpec/domain Maven, RefactorKit diagnostics, diff check.\n7. Return sealed trajectory and downstream compile/persistence handoff.\n\nOne behavior only.",
+    "requirements": [
+      "ADR-0016 immutable workflow-neutral CompiledPolicy snapshot content",
+      "Cross-repository declaration fields participate in semantic identity without changing policies where the capability is absent."
+    ],
+    "requirementIds": [
+      "ADR-0016"
+    ],
+    "scenarioIds": [
+      "ADR-0016-CROSS-REPOSITORY-SNAPSHOT-SEMANTIC-IDENTITY"
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/integration/CrossRepositoryIntegrationDeclaration.java (inspection or defensive-value change only; unchanged)",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "repository-governance-domain/target/** (ignored verification/tooling evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "The immutable source is a complete sealed spec-driven pure-domain JavaSpec RAW_EVENT_STREAM with exact executable provenance, a clean initial Git boundary, one behavior and one example, chronological meaningful RED/GREEN, exact four-path scope, complete patch/tree binding, and broad GREEN. Raw behavior is accepted; SFT derivation is blocked only by the current project agent-contract gate.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 575 links, source hashes, seal bindings, and terminal hash independently agree."
+      },
+      {
+        "name": "toolCallResultPairing",
+        "status": "PASS",
+        "evidence": "All 94 structured calls pair with matching starts, ends, and complete result messages in order."
+      },
+      {
+        "name": "agentPromptWorkflow",
+        "status": "PASS",
+        "evidence": "spec-driven, bdd-java, RAW_EVENT_STREAM, implementation prompt v9, capture prompt v11, model, and explicit registry fingerprints are bound."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Pre-baseline sequence 34 records the exact selected JAR path, launcher version, and SHA-256."
+      },
+      {
+        "name": "continuationDiscipline",
+        "status": "PASS",
+        "evidence": "Subject, specification, declaration, compiler, and semantic-fields collaborator existed initially; describe/generate were correctly not repeated."
+      },
+      {
+        "name": "redGreenChronology",
+        "status": "PASS",
+        "evidence": "Authoritative 33/33, 100/100, and Maven 100/100 baselines precede one specification edit and missing-Snapshot-member RED; successful production edits then precede focused 1/1, subject 34/34, domain 101/101, Maven 101/101, and final diagnostics GREEN."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "Exactly one example covers immutable snapshot ownership and the declaration's semantic identity effect as one coherent behavior."
+      },
+      {
+        "name": "specIntegrity",
+        "status": "PASS",
+        "evidence": "No existing assertion was removed, suspended, weakened, or changed; the new example remains direct throughout."
+      },
+      {
+        "name": "failedEditRecovery",
+        "status": "WARN",
+        "evidence": "One post-RED edit call fails closed on a non-unique replacement; the corrected bounded call succeeds and no partial write is observed."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly four authorized pure-domain paths changed; all pre/post hashes and exact final tree agree."
+      },
+      {
+        "name": "boundedPatchReplay",
+        "status": "PASS",
+        "evidence": "The complete authentic seal patch is byte-identical to the initial-tree-to-final-tree binary diff and binds tree a27d70ae...."
+      },
+      {
+        "name": "immutableSnapshotAndIdentity",
+        "status": "PASS",
+        "evidence": "Side state is removed, Snapshot owns the optional declaration, construction is complete, all behavior fields are normalized when present, and bytecode/source evidence agrees."
+      },
+      {
+        "name": "refactorKitDiscipline",
+        "status": "WARN",
+        "evidence": "Initial analysis lacks JavaSpec support on its classpath; after an ignored-target setup using the exact fingerprinted JAR, two diagnostics runs report no diagnostics."
+      },
+      {
+        "name": "downstreamScope",
+        "status": "PASS",
+        "evidence": "Application/infrastructure compilation and persistence/YAML round-trip coverage are disclosed for story-driven and are not claimed here."
+      },
+      {
+        "name": "agentContracts",
+        "status": "FAIL",
+        "evidence": "Installed validation fails four parent-owned AGENTS.md policy checks; dataset-writer cannot repair that file."
+      },
+      {
+        "name": "workflowOwnedSchema",
+        "status": "PASS",
+        "evidence": "This episode is validated directly against the installed workflow-owned V2 schema."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 22,
+      "timestamp": "2026-08-01T18:38:29.794Z",
+      "eventType": "initial_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Clean initial worktree confirmed before baseline."
+    },
+    {
+      "sequence": 34,
+      "timestamp": "2026-08-01T18:38:41.331Z",
+      "eventType": "launcher_fingerprint",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./bin/javaspec --launcher-fingerprint"
+      },
+      "result": "Launcher 1.0.0-RC4-dev-3790931; exact selected Maven JAR; SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b.",
+      "exitCode": 0,
+      "summary": "Exact JavaSpec executable bound before every baseline."
+    },
+    {
+      "sequence": 196,
+      "timestamp": "2026-08-01T18:41:53.064Z",
+      "eventType": "subject_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "CompiledPolicy JavaSpec baseline"
+      },
+      "result": "Examples: 33 total, 33 passed, zero pending.",
+      "exitCode": 0,
+      "summary": "Complete subject baseline passed before editing."
+    },
+    {
+      "sequence": 202,
+      "timestamp": "2026-08-01T18:41:57.545Z",
+      "eventType": "baseline_profile_correction",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "domain JavaSpec baseline with default profile"
+      },
+      "result": "Default Java 8 profile rejected Java 17+ records; no source write.",
+      "exitCode": 64,
+      "summary": "Profile mismatch retained and corrected to Java 21."
+    },
+    {
+      "sequence": 208,
+      "timestamp": "2026-08-01T18:42:08.948Z",
+      "eventType": "baseline_constructor_policy_correction",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "domain JavaSpec baseline with Java 21 default constructor policy"
+      },
+      "result": "Existing constructor drift required preserve policy; no source write.",
+      "exitCode": 1,
+      "summary": "Constructor policy mismatch retained and corrected without production changes."
+    },
+    {
+      "sequence": 214,
+      "timestamp": "2026-08-01T18:42:14.415Z",
+      "eventType": "domain_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "domain JavaSpec baseline with --profile java21 --constructor-policy preserve"
+      },
+      "result": "Examples: 100 total, 100 passed, zero pending.",
+      "exitCode": 0,
+      "summary": "Authoritative complete domain baseline passed."
+    },
+    {
+      "sequence": 220,
+      "timestamp": "2026-08-01T18:42:24.481Z",
+      "eventType": "maven_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain test -Dstyle.color=never"
+      },
+      "result": "Tests run: 100, failures 0, errors 0, skipped 0; BUILD SUCCESS.",
+      "exitCode": 0,
+      "summary": "Configured Maven module baseline passed before editing."
+    },
+    {
+      "sequence": 226,
+      "timestamp": "2026-08-01T18:42:27.457Z",
+      "eventType": "post_baseline_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Baseline correction attempts left the source worktree clean."
+    },
+    {
+      "sequence": 232,
+      "timestamp": "2026-08-01T18:42:30.553Z",
+      "eventType": "base_commit_tree",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git rev-parse HEAD and HEAD^{tree}"
+      },
+      "result": "Commit 8460a60f...; tree 8b2207bf....",
+      "exitCode": 0,
+      "summary": "Existing-subject base boundary bound."
+    },
+    {
+      "sequence": 238,
+      "timestamp": "2026-08-01T18:42:36.498Z",
+      "eventType": "pre_edit_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum subject, compiler, semantic fields, specification, and declaration"
+      },
+      "result": "All five preimages captured; declaration hash b03a2459....",
+      "exitCode": 0,
+      "summary": "Continuation preimages recorded before the specification edit."
+    },
+    {
+      "sequence": 247,
+      "timestamp": "2026-08-01T18:43:21.976Z",
+      "eventType": "specification_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "behavior": "it_keeps_the_cross_repository_declaration_in_the_immutable_semantic_snapshot"
+      },
+      "result": "Two bounded replacements added one import and exactly one JavaSpec example.",
+      "exitCode": 0,
+      "summary": "Single behavior example added first."
+    },
+    {
+      "sequence": 262,
+      "timestamp": "2026-08-01T18:43:30.742Z",
+      "eventType": "pre_red_scope",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --stat"
+      },
+      "result": "CompiledPolicySpec.java only; 41 insertions.",
+      "exitCode": 0,
+      "summary": "No production file changed before RED."
+    },
+    {
+      "sequence": 274,
+      "timestamp": "2026-08-01T18:43:42.669Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "selected cross-repository snapshot JavaSpec"
+      },
+      "result": "Compilation failed because CompiledPolicy.Snapshot lacked crossRepositoryIntegrationDeclaration().",
+      "exitCode": 1,
+      "summary": "Meaningful missing-production-member JavaSpec RED established."
+    },
+    {
+      "sequence": 292,
+      "timestamp": "2026-08-01T18:45:29.436Z",
+      "eventType": "failed_closed_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java"
+      },
+      "result": "One proposed replacement matched twice; edit rejected without a success receipt.",
+      "exitCode": 1,
+      "summary": "First production edit attempt failed closed and was corrected with tighter context."
+    },
+    {
+      "sequence": 313,
+      "timestamp": "2026-08-01T18:46:55.775Z",
+      "eventType": "snapshot_ownership_implementation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java"
+      },
+      "result": "Four bounded replacements succeeded.",
+      "exitCode": 0,
+      "summary": "Mutable side field/assignment removed; constructor routing and snapshot-backed accessor added."
+    },
+    {
+      "sequence": 337,
+      "timestamp": "2026-08-01T18:47:23.462Z",
+      "eventType": "compiler_routing_implementation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java"
+      },
+      "result": "Six bounded replacements succeeded.",
+      "exitCode": 0,
+      "summary": "Optional declaration validated and passed through complete snapshot compilation."
+    },
+    {
+      "sequence": 361,
+      "timestamp": "2026-08-01T18:47:52.642Z",
+      "eventType": "semantic_fields_implementation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java"
+      },
+      "result": "Three bounded replacements succeeded.",
+      "exitCode": 0,
+      "summary": "All declaration fields and ordered check lists added to conditional semantic normalization."
+    },
+    {
+      "sequence": 376,
+      "timestamp": "2026-08-01T18:48:01.865Z",
+      "eventType": "pre_green_scope",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --stat"
+      },
+      "result": "Four files; 132 insertions and 13 deletions.",
+      "exitCode": 0,
+      "summary": "Complete bounded behavior delta confirmed before GREEN."
+    },
+    {
+      "sequence": 388,
+      "timestamp": "2026-08-01T18:48:15.507Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "selected cross-repository snapshot JavaSpec GREEN"
+      },
+      "result": "Examples: 1 total, 1 passed, zero pending.",
+      "exitCode": 0,
+      "summary": "Focused behavior passed."
+    },
+    {
+      "sequence": 394,
+      "timestamp": "2026-08-01T18:48:26.369Z",
+      "eventType": "subject_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "complete CompiledPolicy JavaSpec GREEN"
+      },
+      "result": "Examples: 34 total, 34 passed, zero pending.",
+      "exitCode": 0,
+      "summary": "Complete subject passed."
+    },
+    {
+      "sequence": 400,
+      "timestamp": "2026-08-01T18:48:32.802Z",
+      "eventType": "domain_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "complete Java 21 preserve-constructor domain JavaSpec GREEN"
+      },
+      "result": "Examples: 101 total, 101 passed, zero pending.",
+      "exitCode": 0,
+      "summary": "All domain specifications passed."
+    },
+    {
+      "sequence": 406,
+      "timestamp": "2026-08-01T18:48:47.226Z",
+      "eventType": "module_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain test -Dstyle.color=never"
+      },
+      "result": "Tests run: 101, failures 0, errors 0, skipped 0; BUILD SUCCESS.",
+      "exitCode": 0,
+      "summary": "Repository-governance domain Maven tests passed."
+    },
+    {
+      "sequence": 412,
+      "timestamp": "2026-08-01T18:48:58.212Z",
+      "eventType": "refactorkit_classpath_failure",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit diagnostics repository-governance-domain"
+      },
+      "result": "Project-wide JavaSpec support and io.github.jvmspec.api types were unresolved on the analysis classpath.",
+      "exitCode": 1,
+      "summary": "Tooling classpath failure retained; Maven and JavaSpec behavior remained GREEN."
+    },
+    {
+      "sequence": 424,
+      "timestamp": "2026-08-01T18:49:40.235Z",
+      "eventType": "refactorkit_classpath_recovery",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "expand exact fingerprinted JavaSpec JAR into ignored target/test-classes"
+      },
+      "result": "No output; ignored target-only setup completed.",
+      "exitCode": 0,
+      "summary": "RefactorKit analysis classpath repaired without source changes."
+    },
+    {
+      "sequence": 430,
+      "timestamp": "2026-08-01T18:49:47.706Z",
+      "eventType": "refactorkit_green_diagnostics",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit diagnostics repository-governance-domain"
+      },
+      "result": "No diagnostics.",
+      "exitCode": 0,
+      "summary": "Post-GREEN structural diagnostics passed."
+    },
+    {
+      "sequence": 442,
+      "timestamp": "2026-08-01T18:49:57.538Z",
+      "eventType": "source_side_field_absence",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "bounded crossRepositoryIntegrationDeclaration field/assignment search"
+      },
+      "result": "Only the Snapshot compact-constructor normalization assignment matched.",
+      "exitCode": 0,
+      "summary": "No mutable CompiledPolicy cross-repository side field or assignment remained."
+    },
+    {
+      "sequence": 448,
+      "timestamp": "2026-08-01T18:50:03.080Z",
+      "eventType": "compiled_policy_bytecode_shape",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "javap -private CompiledPolicy cross-repository member inventory"
+      },
+      "result": "Public Optional accessor present; no side field printed.",
+      "exitCode": 0,
+      "summary": "CompiledPolicy bytecode exposes only the snapshot-backed accessor."
+    },
+    {
+      "sequence": 454,
+      "timestamp": "2026-08-01T18:50:10.321Z",
+      "eventType": "snapshot_bytecode_shape",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "javap -private CompiledPolicy$Snapshot cross-repository member inventory"
+      },
+      "result": "Private final Optional field, complete constructor parameter, and public accessor present.",
+      "exitCode": 0,
+      "summary": "Snapshot bytecode owns the declaration immutably."
+    },
+    {
+      "sequence": 472,
+      "timestamp": "2026-08-01T18:50:58.560Z",
+      "eventType": "focused_report_postimage",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "repository-governance-domain/target/javaspec-green-cross-repository-snapshot.json"
+      },
+      "result": "Structured report: one selected example passed; zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Focused GREEN report content captured."
+    },
+    {
+      "sequence": 478,
+      "timestamp": "2026-08-01T18:51:04.857Z",
+      "eventType": "red_report_absence",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "check requested RED report path"
+      },
+      "result": "not-written-after-compilation-red",
+      "exitCode": 0,
+      "summary": "Compilation RED produced no JSON report; complete stdout/stderr remains sealed evidence."
+    },
+    {
+      "sequence": 484,
+      "timestamp": "2026-08-01T18:51:11.370Z",
+      "eventType": "final_scope_status",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "Exactly four modified tracked paths; no other path.",
+      "exitCode": 0,
+      "summary": "Final authorized scope confirmed."
+    },
+    {
+      "sequence": 490,
+      "timestamp": "2026-08-01T18:51:15.583Z",
+      "eventType": "final_diff_check",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --check"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Final patch whitespace check passed."
+    },
+    {
+      "sequence": 508,
+      "timestamp": "2026-08-01T18:51:34.678Z",
+      "eventType": "final_file_and_report_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum four changed files and three GREEN reports"
+      },
+      "result": "All final source, specification, and report postimage hashes captured.",
+      "exitCode": 0,
+      "summary": "Final behavior postimages bound."
+    },
+    {
+      "sequence": 514,
+      "timestamp": "2026-08-01T18:51:46.174Z",
+      "eventType": "final_worktree_tree",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "temporary-index read-tree/add/write-tree for four authorized paths"
+      },
+      "result": "a27d70aebe9731b20d689d4db73bc237b0a6a968",
+      "exitCode": 0,
+      "summary": "Exact uncommitted worktree tree bound."
+    },
+    {
+      "sequence": 526,
+      "timestamp": "2026-08-01T18:51:57.917Z",
+      "eventType": "final_report_summaries",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "read complete subject and domain report summaries"
+      },
+      "result": "Subject 34/34 and domain 101/101; zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Final structured JavaSpec totals confirmed."
+    },
+    {
+      "sequence": 532,
+      "timestamp": "2026-08-01T18:52:09.589Z",
+      "eventType": "final_refactorkit_diagnostics",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit diagnostics repository-governance-domain"
+      },
+      "result": "No diagnostics.",
+      "exitCode": 0,
+      "summary": "Final structural diagnostics passed and were saved to an ignored report."
+    },
+    {
+      "sequence": 544,
+      "timestamp": "2026-08-01T18:52:23.506Z",
+      "eventType": "downstream_consumer_inventory",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "inventory cross-repository CompiledPolicy consumers"
+      },
+      "result": "Application accessor consumers and infrastructure construction consumer identified.",
+      "exitCode": 0,
+      "summary": "Downstream story-driven compile/persistence work disclosed."
+    },
+    {
+      "sequence": 556,
+      "timestamp": "2026-08-01T18:53:19.355Z",
+      "eventType": "downstream_coverage_gap",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "search persistence and YAML specs for cross-repository coverage"
+      },
+      "result": "No matching test coverage.",
+      "exitCode": 1,
+      "summary": "Missing downstream round-trip coverage explicitly handed off; not claimed by this slice."
+    },
+    {
+      "sequence": 571,
+      "timestamp": "2026-08-01T18:55:18.703Z",
+      "eventType": "final_handoff",
+      "actor": "spec-driven",
+      "toolName": "assistant",
+      "arguments": null,
+      "result": "Final handoff binds behavior, prompt versions, JavaSpec provenance, RED/GREEN, four path hashes, exact final tree, reports, and downstream gaps.",
+      "exitCode": 0,
+      "summary": "Spec-driven reported implemented-and-validated GREEN with pending automatic seal."
+    },
+    {
+      "sequence": 574,
+      "timestamp": "2026-08-01T18:55:20.763Z",
+      "eventType": "process_exit",
+      "actor": "spec-driven",
+      "toolName": null,
+      "arguments": null,
+      "result": "Exit code 0.",
+      "exitCode": 0,
+      "summary": "Trajectory process exited successfully and the harness completed the seal."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0037-compiled-policy-cross-repository-snapshot-semantic-identity/bounded-behavior.patch",
+      "sha256": "7edae1f4070144bc958d9890c4f1cb8e8ea5e0b3ae3c9636615f93bc67a5b95d",
+      "byteSize": 17937,
+      "description": "Complete seal-bound four-path pure-domain delta; byte-identical to the initial-tree-to-final-tree binary diff and bound to tree a27d70ae...."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "./bin/javaspec --launcher-fingerprint",
+        "exitCode": 0,
+        "summary": "Exact selected JavaSpec executable captured before baseline."
+      },
+      {
+        "command": "complete CompiledPolicy JavaSpec baseline",
+        "exitCode": 0,
+        "summary": "Pre-edit subject baseline passed 33/33."
+      },
+      {
+        "command": "complete domain JavaSpec baseline with --profile java21 --constructor-policy preserve",
+        "exitCode": 0,
+        "summary": "Authoritative pre-edit domain baseline passed 100/100 with zero pending."
+      },
+      {
+        "command": "./mvnw -pl repository-governance-domain test -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "Pre-edit Maven module baseline passed 100 tests."
+      },
+      {
+        "command": "selected cross-repository snapshot JavaSpec RED",
+        "exitCode": 1,
+        "summary": "Missing Snapshot accessor established meaningful compilation RED."
+      },
+      {
+        "command": "selected cross-repository snapshot JavaSpec GREEN",
+        "exitCode": 0,
+        "summary": "Focused behavior passed 1/1."
+      },
+      {
+        "command": "complete CompiledPolicy JavaSpec GREEN",
+        "exitCode": 0,
+        "summary": "Complete subject passed 34/34."
+      },
+      {
+        "command": "complete domain JavaSpec GREEN with --profile java21 --constructor-policy preserve",
+        "exitCode": 0,
+        "summary": "Complete domain passed 101/101 with zero pending."
+      },
+      {
+        "command": "./mvnw -pl repository-governance-domain test -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "Module passed 101 tests with no failures, errors, or skips."
+      },
+      {
+        "command": "refactorkit diagnostics repository-governance-domain after exact JavaSpec classpath setup",
+        "exitCode": 0,
+        "summary": "Two final diagnostics runs reported No diagnostics."
+      },
+      {
+        "command": "javap -private CompiledPolicy and CompiledPolicy$Snapshot",
+        "exitCode": 0,
+        "summary": "CompiledPolicy has only the accessor; Snapshot has the final Optional field, constructor parameter, and accessor."
+      },
+      {
+        "command": "git diff --check and exact four-path status assertion",
+        "exitCode": 0,
+        "summary": "Final whitespace and scope checks passed."
+      },
+      {
+        "command": "dataset-writer static git diff --binary initialTree finalTree",
+        "exitCode": 0,
+        "summary": "Authentic seal patch matched the complete four-path tree delta byte-for-byte; no implementation behavior was rerun."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0037-compiled-policy-cross-repository-snapshot-semantic-identity/trace-validation.json",
+        "sha256": "256fa6415b9a824082d07af81c119d9a0f41547733591940a4a366f79e3f7ae5",
+        "mediaType": "application/json",
+        "byteSize": 9514,
+        "description": "Independent sealed chronology, hash/tree, scope, behavior, and candidate-gate validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0037-compiled-policy-cross-repository-snapshot-semantic-identity/bounded-behavior.patch",
+        "sha256": "7edae1f4070144bc958d9890c4f1cb8e8ea5e0b3ae3c9636615f93bc67a5b95d",
+        "mediaType": "text/x-patch",
+        "byteSize": 17937,
+        "description": "Complete seal-bound four-path behavior delta bound to the captured final tree."
+      },
+      {
+        "path": "docs/dataset/artifacts/0037-compiled-policy-cross-repository-snapshot-semantic-identity/evidence-summary.md",
+        "sha256": "b29fa4dfc8ffc99aecce88bcad804bb3cbb03cdac871a27fae17f1bb4105d0fc",
+        "mediaType": "text/markdown",
+        "byteSize": 5879,
+        "description": "Evidence, chronology, scope, and blocking-gate summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0037-compiled-policy-cross-repository-snapshot-semantic-identity/resume-capsule.md",
+        "sha256": "a23f648f134d4f9e961427c960043cdd0df485d00418de31b8e80df89a98a821",
+        "mediaType": "text/markdown",
+        "byteSize": 3485,
+        "description": "Safe resume and policy-correction capsule."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "CrossRepositoryIntegrationDeclaration is immutable optional CompiledPolicy.Snapshot content, complete construction and semantic normalization include it, changed behavior fields alter semantic identity, absent policies preserve prior behavior, and repository-governance-domain is GREEN. SFT derivation is separately blocked."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": 272000,
+    "peakContextTokens": null,
+    "totalInputTokens": 250891,
+    "cachedInputTokens": 11149312,
+    "outputTokens": 30411,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 95
+  },
+  "curation": {
+    "status": "BEHAVIOR_VERIFIED",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "No independent dataset-curator review has occurred; dataset-writer did not self-approve.",
+      "No SFT messages candidate is emitted because the installed project agent-contract validator fails four parent-owned AGENTS.md checks.",
+      "Default-profile and constructor-policy baseline attempts stopped without source writes before the corrected authoritative baseline passed.",
+      "The first post-RED CompiledPolicy edit failed closed on a non-unique replacement; the corrected bounded edit succeeded with no observed partial write.",
+      "Initial RefactorKit diagnostics lacked JavaSpec support on the analysis classpath; ignored-target setup with the exact fingerprinted JAR produced two clean final diagnostics runs.",
+      "Raw tool results retain private machine paths and documented harness truncation trailers; no derived candidate was emitted or privacy-certified in this run.",
+      "Downstream application/infrastructure compilation and persistence/YAML round-trip coverage remain for story-driven and are not claimed.",
+      "ADR-0016 remains broader than this single cross-repository snapshot identity slice.",
+      "No reward, RL sidecar, preference artifact, evaluation case, candidate, or final curation approval was emitted."
+    ],
+    "sftEligibility": {
+      "status": "BLOCKED_NO_CANDIDATE",
+      "reason": "Raw behavior is verified, but automatic SFT derivation is blocked by the failing current project agent-contract gate. Parent policy correction and a fresh dataset-writer derivation run are required before independent curator review; no clean spec-driven rerun is required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No derived evaluation artifact or independent approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0037-compiled-policy-cross-repository-snapshot-semantic-identity/events.jsonl",
+      "sha256": "bffd2a9204db3a94ffc630d5b55ecd3d6928a4568f3384ac544f3dd641c39a0b",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 3663484,
+      "description": "Immutable sealed raw event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0037-compiled-policy-cross-repository-snapshot-semantic-identity/metadata.json",
+      "sha256": "c9d4109a32419ba39e7dc6ba5c637fb9a52a6cbe71dd3ba823d3277e9eadbab5",
+      "mediaType": "application/json",
+      "byteSize": 2530,
+      "description": "Immutable trajectory metadata with runtime prompt v11."
+    },
+    {
+      "path": "docs/dataset/artifacts/0037-compiled-policy-cross-repository-snapshot-semantic-identity/seal.json",
+      "sha256": "18d7f797f0a5ed8ac81dff837e5ed6afcfb2226f6c5932ad40b3fe8645c82f3b",
+      "mediaType": "application/json",
+      "byteSize": 2563,
+      "description": "Immutable complete trajectory seal."
+    },
+    {
+      "path": "docs/dataset/artifacts/0037-compiled-policy-cross-repository-snapshot-semantic-identity/sealed-worktree.patch",
+      "sha256": "7edae1f4070144bc958d9890c4f1cb8e8ea5e0b3ae3c9636615f93bc67a5b95d",
+      "mediaType": "text/x-patch",
+      "byteSize": 17937,
+      "description": "Authentic complete seal-bound four-path patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0037-compiled-policy-cross-repository-snapshot-semantic-identity/bounded-behavior.patch",
+      "sha256": "7edae1f4070144bc958d9890c4f1cb8e8ea5e0b3ae3c9636615f93bc67a5b95d",
+      "mediaType": "text/x-patch",
+      "byteSize": 17937,
+      "description": "Complete seal-bound behavior delta; exact final-tree binding passed."
+    },
+    {
+      "path": "docs/dataset/artifacts/0037-compiled-policy-cross-repository-snapshot-semantic-identity/trace-validation.json",
+      "sha256": "256fa6415b9a824082d07af81c119d9a0f41547733591940a4a366f79e3f7ae5",
+      "mediaType": "application/json",
+      "byteSize": 9514,
+      "description": "Independent raw chronology, integrity, scope, behavior, and candidate-readiness validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0037-compiled-policy-cross-repository-snapshot-semantic-identity/evidence-summary.md",
+      "sha256": "b29fa4dfc8ffc99aecce88bcad804bb3cbb03cdac871a27fae17f1bb4105d0fc",
+      "mediaType": "text/markdown",
+      "byteSize": 5879,
+      "description": "Evidence and blocker summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0037-compiled-policy-cross-repository-snapshot-semantic-identity/resume-capsule.md",
+      "sha256": "a23f648f134d4f9e961427c960043cdd0df485d00418de31b8e80df89a98a821",
+      "mediaType": "text/markdown",
+      "byteSize": 3485,
+      "description": "Safe resume and policy-correction capsule."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "8460a60f5c296db8dc498feb0ce4c8c895253bf6",
+    "currentTree": "a27d70aebe9731b20d689d4db73bc237b0a6a968",
+    "requirementIds": [
+      "ADR-0016"
+    ],
+    "scenarioIds": [
+      "ADR-0016-CROSS-REPOSITORY-SNAPSHOT-SEMANTIC-IDENTITY"
+    ],
+    "currentBehavior": "CrossRepositoryIntegrationDeclaration is optional immutable CompiledPolicy.Snapshot content, the public accessor delegates to snapshot, all declaration fields conditionally participate in semantic identity, and no mutable side field remains.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+        "sha256": "737d527886c2bc91147daff76e726006835bf5191bb039281cacf0004de91bbe",
+        "byteSize": 90460
+      },
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java",
+        "sha256": "2625201e2c85a45a6bc44817b1b805399f1ff376dd268152568a35b3c4ec5195",
+        "byteSize": 10917
+      },
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java",
+        "sha256": "b980d87ee9fc897d65b8508c752a7ed46c44826a15ced59444306959b644b2f5",
+        "byteSize": 23327
+      },
+      {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "sha256": "8bc11ff75dccb4c809e35f9ba527b878dcaf41f33d420368141c2d3ad54644a2",
+        "byteSize": 192977
+      },
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/integration/CrossRepositoryIntegrationDeclaration.java",
+        "sha256": "b03a245973ced67560319709dc8d45639b1b8edc7e2de611a5789138b9b23353",
+        "byteSize": 1798
+      }
+    ],
+    "lastVerifiedResult": "Sealed focused JavaSpec 1/1; complete CompiledPolicy 34/34; complete domain 101/101; Maven module 101/101; zero pending; no final RefactorKit diagnostics; exact four-path final tree bound.",
+    "lastFailureOrStop": "Meaningful RED: Snapshot lacked crossRepositoryIntegrationDeclaration(). Dataset derivation later stopped on four current parent-owned AGENTS.md contract failures.",
+    "unresolvedWork": [
+      "Parent correction of four AGENTS.md contract failures.",
+      "Fresh privacy-safe dataset-writer candidate derivation and later independent dataset-curator review after policy correction.",
+      "Story-driven downstream application/infrastructure compilation and persistence/YAML snapshot-hash round-trip validation.",
+      "Broader ADR-0016 work outside this one behavior."
+    ],
+    "allowedFiles": [
+      "docs/dataset/** (dataset-writer append-only evidence and later derivation)",
+      "AGENTS.md (parent-owned policy correction; dataset-writer must not edit)",
+      "non-domain consumer modules (story-driven only)"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-3790931; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b",
+    "nextPermittedAction": "Parent corrects the project policy gate, then re-delegates this immutable raw episode to dataset-writer for fresh privacy-safe candidate derivation; do not rewrite trace history or rerun product behavior solely for dataset capture."
+  }
+}
