@@ -23,17 +23,24 @@ import works.magrathea.git.governance.repository.application.SupportFinishState;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstance;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationId;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationState;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionEffect;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishEffectPlan;
 
 /**
  * REQ-GOV-030 typed application boundary for finishing a maintenance release on a declared support line
@@ -163,11 +170,11 @@ public final class FinishSupportUseCase {
         }
 
         var integrationState = new LifecycleIntegrationState(
-                new CompiledPolicy.LifecycleIntegrationId("support"),
+                new LifecycleIntegrationId("support"),
                 state.supportRef(), state.supportTip(), git.supportObjectId());
         var facts = new SupportFinishFacts(
                 FINISH_SUPPORT,
-                new CompiledPolicy.LifecycleInstance(command.instance()),
+                new LifecycleInstance(command.instance()),
                 command.acceptedSourceRef(),
                 command.acceptedSourceObjectId(),
                 git.supportObjectId(),
@@ -187,7 +194,7 @@ public final class FinishSupportUseCase {
         var authorization = policy.compiledPolicy().authorizeSupportFinish(facts);
         if (authorization.decision() != Decision.ALLOW) {
             String diagnostics = authorization.diagnostics().stream()
-                    .map(CompiledPolicy.Diagnostic::code)
+                    .map(Diagnostic::code)
                     .reduce((left, right) -> left + "," + right)
                     .orElse("GOV-SUPPORT-FINISH-UNKNOWN");
             throw new IllegalStateException(
@@ -199,7 +206,7 @@ public final class FinishSupportUseCase {
 
     private static void validateExactPlan(
             FinishSupportCommand command,
-            CompiledPolicy.SupportFinishEffectPlan plan) {
+            SupportFinishEffectPlan plan) {
         List<LifecycleIntegrationIntent> integrations = plan.effects().stream()
                 .filter(LifecycleIntegrationIntent.class::isInstance)
                 .map(LifecycleIntegrationIntent.class::cast)
@@ -221,8 +228,8 @@ public final class FinishSupportUseCase {
                 && integrations.getFirst().expectedTargetObjectId().equals(command.acceptedSourceObjectId());
         boolean tagExact = tags.size() == 1
                 && tags.getFirst().tagRef().equals(command.acceptedTagRef())
-                && tags.getFirst().form() == CompiledPolicy.LifecycleTagForm.ANNOTATED
-                && tags.getFirst().signing() == CompiledPolicy.LifecycleTagSigning.UNSIGNED
+                && tags.getFirst().form() == LifecycleTagForm.ANNOTATED
+                && tags.getFirst().signing() == LifecycleTagSigning.UNSIGNED
                 && integrations.stream().anyMatch(integration ->
                         integration.id().equals(tags.getFirst().targetIntegration())
                                 && integration.targetRef().equals(command.acceptedSourceRef()));
@@ -374,5 +381,5 @@ public final class FinishSupportUseCase {
             PolicyContext policy,
             SupportFinishState state,
             InspectCurrentSupportGitStatePort.Snapshot git,
-            CompiledPolicy.SupportFinishAuthorization authorization) { }
+            SupportFinishAuthorization authorization) { }
 }

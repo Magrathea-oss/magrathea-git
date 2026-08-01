@@ -16,6 +16,7 @@ import works.magrathea.git.governance.repository.application.TagSigningCompletio
 import works.magrathea.git.governance.repository.application.TagSigningIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagDecisionEvidence;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningFacts;
@@ -139,7 +140,7 @@ public final class EvaluateTagSigningUseCase {
                 command.compiledPolicy().authorizeTagSigning(facts);
         if (authorization.decision() != Decision.ALLOW) {
             String diagnostics = authorization.diagnostics().stream()
-                    .map(CompiledPolicy.Diagnostic::code)
+                    .map(Diagnostic::code)
                     .reduce((left, right) -> left + "," + right)
                     .orElse("GOV-TAG-SIGN-UNKNOWN");
             throw new IllegalStateException(
@@ -162,7 +163,7 @@ public final class EvaluateTagSigningUseCase {
                     command.compiledPolicy().authorizeTagSigning(currentFacts);
             if (reauth.decision() != Decision.ALLOW) {
                 String diagnostics = reauth.diagnostics().stream()
-                        .map(CompiledPolicy.Diagnostic::code)
+                        .map(Diagnostic::code)
                         .reduce((left, right) -> left + "," + right)
                         .orElse("GOV-TAG-SIGN-UNKNOWN");
                 throw new IllegalStateException(

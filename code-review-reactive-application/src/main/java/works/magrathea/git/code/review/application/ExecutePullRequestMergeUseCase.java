@@ -17,6 +17,8 @@ import works.magrathea.git.governance.repository.application.ResolvePublishedPro
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 
 /**
  * REQ-GOV-013 application boundary for a typed protected-ref pull-request merge.
@@ -84,12 +86,14 @@ public final class ExecutePullRequestMergeUseCase {
         }
         var facts = new PullRequestMergeFacts(
                 state.targetRef(), state.sourceTip(), state.targetTip(), state.currentApprovals(),
-                state.successfulChecks(), state.chosenStrategy());
+                state.successfulChecks(),
+                MergeStrategy.valueOf(state.chosenStrategy().name()));
         var authorization = current.policyContext().policy()
                 .authorizePullRequestMerge(Optional.of(facts));
         if (authorization.decision() != Decision.ALLOW
                 || authorization.effectPlan().strategies().size() != 1
-                || authorization.effectPlan().strategies().getFirst() != state.chosenStrategy()) {
+                || authorization.effectPlan().strategies().getFirst()
+                        != MergeStrategy.valueOf(state.chosenStrategy().name())) {
             String diagnostic = authorization.diagnostics().stream()
                     .map(CompiledPolicy.Diagnostic::code)
                     .reduce((left, right) -> left + "," + right)

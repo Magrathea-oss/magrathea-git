@@ -211,18 +211,20 @@ final class CompiledPolicySemanticFields {
                 declaration.reintegration().ifPresent(reintegration -> {
                     fields.put(prefix + "reintegration.integration",
                             reintegration.integration().value());
-                    fields.put(prefix + "reintegration.selector",
-                            reintegration.selector().name());
+                    fields.put(prefix + "reintegration.behavior.mode",
+                            reintegration.behavior().mode().name());
+                    fields.put(prefix + "reintegration.behavior.activeType",
+                            reintegration.behavior().activeType());
+                    fields.put(prefix + "reintegration.behavior.fallbackRef",
+                            reintegration.behavior().fallbackRef());
+                    fields.put(prefix + "reintegration.behavior.noActiveRef",
+                            reintegration.behavior().noActiveRef());
                     fields.put(prefix + "reintegration.fallbackTargetRef",
                             reintegration.fallbackTargetRef());
                     fields.put(prefix + "reintegration.activeSourceClass.name",
                             reintegration.activeSourceClass().name());
                     fields.put(prefix + "reintegration.activeSourceClass.refPrefix",
                             reintegration.activeSourceClass().refPrefix());
-                    fields.put(prefix + "reintegration.interaction",
-                            reintegration.interaction().name());
-                    fields.put(prefix + "reintegration.noReleaseTargetRef",
-                            reintegration.noReleaseTargetRef());
                 });
                 fields.put(prefix + "tag.exactPrefix",
                         declaration.tag().exactPrefix());

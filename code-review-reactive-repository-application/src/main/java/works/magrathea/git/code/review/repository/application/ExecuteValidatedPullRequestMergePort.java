@@ -3,7 +3,7 @@ package works.magrathea.git.code.review.repository.application;
 import java.util.List;
 import java.util.Objects;
 import reactor.core.publisher.Mono;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
 /** Executes a fully validated merge commit and target-ref compare-and-set in hosted Git storage. */
 @FunctionalInterface

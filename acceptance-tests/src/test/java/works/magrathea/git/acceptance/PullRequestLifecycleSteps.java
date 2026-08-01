@@ -43,7 +43,7 @@ import works.magrathea.git.governance.infrastructure.StrictPolicyYamlValidator;
 import works.magrathea.git.governance.repository.application.PublishedProfileVersion;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
 /**
  * Acceptance glue for pull-request lifecycle scenarios (REQ-PR-001..006).

@@ -6,7 +6,6 @@ import java.util.Optional;
 import works.magrathea.git.governance.application.CompiledPolicyPersistenceFields;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstanceMapping;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationDeclaration;
@@ -14,7 +13,6 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationSelector;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
@@ -23,6 +21,11 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStra
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationMode;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
 
 public class CompiledPolicyPersistenceFieldsSpec
         extends CompiledPolicyPersistenceFieldsSpecSupport {
@@ -40,10 +43,12 @@ public class CompiledPolicyPersistenceFieldsSpec
         Map<String, String> encoded = CompiledPolicyPersistenceFields.encode(
                 FAMILY, API_VERSION, KIND, policy);
         String prefix = "lifecycleCompletions.%04d.".formatted(0);
-        shouldEqual("ACTIVE_RELEASE_ELSE_DEVELOP",
-                encoded.get(prefix + "reintegration.selector"));
+        shouldEqual("WHEN_ACTIVE",
+                encoded.get(prefix + "reintegration.behavior.mode"));
+        shouldEqual("release",
+                encoded.get(prefix + "reintegration.behavior.activeType"));
         shouldEqual("refs/heads/develop",
-                encoded.get(prefix + "reintegration.fallbackTargetRef"));
+                encoded.get(prefix + "reintegration.behavior.fallbackRef"));
     }
 
     public void it_decodes_reintegration_with_selector_and_fallback_target_ref() {
@@ -55,9 +60,10 @@ public class CompiledPolicyPersistenceFieldsSpec
                 .lifecycleCompletionDeclarations().getFirst();
         shouldEqual(true, completion.reintegration().isPresent());
         LifecycleReintegrationDeclaration reintegration = completion.reintegration().orElseThrow();
-        shouldEqual(LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
-                reintegration.selector());
-        shouldEqual("refs/heads/develop", reintegration.fallbackTargetRef());
+        shouldEqual(ReintegrationMode.WHEN_ACTIVE,
+                reintegration.behavior().mode());
+        shouldEqual("release", reintegration.behavior().activeType());
+        shouldEqual("refs/heads/develop", reintegration.behavior().fallbackRef());
     }
 
     public void it_round_trips_reintegration_preserving_all_fields() {
@@ -81,8 +87,8 @@ public class CompiledPolicyPersistenceFieldsSpec
         Map<String, String> encoded = CompiledPolicyPersistenceFields.encode(
                 FAMILY, API_VERSION, KIND, policy);
         for (String key : encoded.keySet()) {
-            shouldEqual(false, key.contains("reintegration.selector")
-                    || key.contains("reintegration.fallbackTargetRef"));
+            shouldEqual(false, key.contains("reintegration.behavior.mode")
+                    || key.contains("reintegration.behavior.fallbackRef"));
         }
     }
 
@@ -93,9 +99,10 @@ public class CompiledPolicyPersistenceFieldsSpec
     private static CompiledPolicy compiledPolicyWithReintegrationFallback(String fallbackTargetRef) {
         LifecycleReintegrationDeclaration reintegration = new LifecycleReintegrationDeclaration(
                 new LifecycleIntegrationId("active"),
-                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                new ReintegrationBehavior(ReintegrationMode.WHEN_ACTIVE, "release", fallbackTargetRef, fallbackTargetRef),
                 fallbackTargetRef,
-                new LifecycleSourceClass("release", "refs/heads/release/"));
+                new LifecycleSourceClass("release", "refs/heads/release/"),
+                Optional.of(new LifecycleInteractionRule("release", InteractionBehavior.REINTEGRATE, List.of("production", "active-release"), fallbackTargetRef)));
         LifecycleCompletionDeclaration completion = new LifecycleCompletionDeclaration(
                 new LifecycleOperation("finish-hotfix"),
                 new LifecycleSourceClass("hotfix", "refs/heads/hotfix/"),
@@ -110,7 +117,10 @@ public class CompiledPolicyPersistenceFieldsSpec
                                 "refs/heads/main", MergeStrategy.MERGE_COMMIT),
                         new LifecycleIntegrationDeclaration(
                                 new LifecycleIntegrationId("active"),
-                                fallbackTargetRef, MergeStrategy.MERGE_COMMIT)),
+                                fallbackTargetRef, MergeStrategy.MERGE_COMMIT),
+                        new LifecycleIntegrationDeclaration(
+                                new LifecycleIntegrationId("production"),
+                                "refs/heads/production", MergeStrategy.MERGE_COMMIT)),
                 new LifecycleTagDeclaration(
                         "refs/tags/hotfix/",
                         LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,

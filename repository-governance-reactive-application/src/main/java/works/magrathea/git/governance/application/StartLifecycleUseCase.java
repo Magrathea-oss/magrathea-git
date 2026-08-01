@@ -17,6 +17,7 @@ import works.magrathea.git.governance.repository.application.ResolveCurrentRepos
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartRefExpectation;
@@ -123,7 +124,7 @@ public final class StartLifecycleUseCase {
                         command.expectedDestinationAbsent(), git.destinationAbsent()));
         if (authorization.decision() != Decision.ALLOW) {
             String diagnostics = authorization.diagnostics().stream()
-                    .map(CompiledPolicy.Diagnostic::code)
+                    .map(Diagnostic::code)
                     .reduce((left, right) -> left + "," + right)
                     .orElse("GOV-LIFECYCLE-START-UNKNOWN");
             throw new IllegalStateException("Current lifecycle start facts are denied: " + diagnostics);

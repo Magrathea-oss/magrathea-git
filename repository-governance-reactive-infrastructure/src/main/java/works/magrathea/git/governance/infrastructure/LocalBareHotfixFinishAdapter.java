@@ -42,7 +42,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
+
 
 /** Local bare-JGit/reftable adapter for the exact atomic hotfix transaction (2-3 integrations). */
 public final class LocalBareHotfixFinishAdapter implements

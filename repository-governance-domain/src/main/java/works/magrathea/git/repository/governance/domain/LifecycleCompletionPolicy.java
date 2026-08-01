@@ -19,7 +19,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
+
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationState;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
@@ -144,22 +144,11 @@ final class LifecycleCompletionPolicy {
 
         List<LifecycleCompletionEffect> effects;
         if (declaration.reintegration().isPresent()
-                && declaration.reintegration().orElseThrow().interaction()
-                        != LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE) {
-            // Use resolveHotfixFinishEffects for non-default interactions
-            LifecycleReintegrationDeclaration hotfixReint = declaration.reintegration().orElseThrow();
-            String activeReleaseRef = reintegration.selectedTargetRef().orElse("");
-            String productionRef = "";
-            String developmentRef = "";
-            String tagRef = facts.tagRef();
-            String sourceRef = facts.sourceRef();
-            effects = CompiledPolicy.resolveHotfixFinishEffects(
-                    hotfixReint.interaction(),
-                    activeReleaseRef,
-                    productionRef,
-                    developmentRef,
-                    tagRef,
-                    sourceRef);
+                && declaration.reintegration().orElseThrow().interactionRule()
+                        .map(rule -> rule.behavior() == works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior.BLOCK)
+                        .orElse(false)) {
+            // BLOCK interaction: no effects
+            effects = new ArrayList<>();
         } else {
             effects = new ArrayList<>();
             for (LifecycleIntegrationDeclaration integration : declaration.integrations()) {
@@ -231,7 +220,7 @@ final class LifecycleCompletionPolicy {
                 integration.exactTargetRef() + "|" + integration.mergeStrategy().name()
                         + "|" + LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND.name())));
         declaration.reintegration().ifPresent(reintegration -> {
-            facts.add(new ExplanationFact("reintegration.selector", reintegration.selector().name()));
+            facts.add(new ExplanationFact("reintegration.selector", reintegration.behavior().mode().name()));
             facts.add(new ExplanationFact("reintegration.fallbackRef", reintegration.fallbackTargetRef()));
             facts.add(new ExplanationFact(
                     "reintegration.activeClass.name", reintegration.activeSourceClass().name()));

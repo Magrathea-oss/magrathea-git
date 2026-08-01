@@ -18,6 +18,7 @@ import works.magrathea.git.governance.repository.application.ResolveCurrentRepos
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefResult;
@@ -137,7 +138,7 @@ public final class AbandonLifecycleUseCase {
                         command.expectedSourceObjectId(), source.sourceObjectId()));
         if (authorization.decision() != Decision.ALLOW) {
             String diagnostics = authorization.diagnostics().stream()
-                    .map(CompiledPolicy.Diagnostic::code)
+                    .map(Diagnostic::code)
                     .reduce((left, right) -> left + "," + right)
                     .orElse("GOV-LIFECYCLE-ABANDON-UNKNOWN");
             throw new IllegalStateException("Current lifecycle abandonment facts are denied: " + diagnostics);

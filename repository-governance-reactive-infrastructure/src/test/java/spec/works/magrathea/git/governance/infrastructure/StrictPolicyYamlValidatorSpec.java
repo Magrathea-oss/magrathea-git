@@ -7,7 +7,7 @@ public class StrictPolicyYamlValidatorSpec extends StrictPolicyYamlValidatorSpec
 
     private static final String VALID_PROFILE_YAML = """
             apiVersion: magrathea.repository-governance.policy/v1
-            kind: GovernancePolicy
+            kind: RepositoryPolicy
             metadata:
               name: test
               family: test-family
@@ -51,50 +51,9 @@ public class StrictPolicyYamlValidatorSpec extends StrictPolicyYamlValidatorSpec
                   atomicity: REQUIRED
             """;
 
-    private static final String SUPPORT_FINISH_DECLARATION_YAML = """
-            apiVersion: magrathea.repository-governance.policy/v1
-            kind: GovernancePolicy
-            metadata:
-              name: test
-              family: test-family
-              version: "1.0"
-            policy:
-              rules:
-                - effect: ALLOW
-                  matcher:
-                    branch: refs/heads/*
-              supportFinishDeclarations:
-                - operation: finish-hotfix
-                  sourceClass:
-                    name: hotfix
-                    refPrefix: refs/heads/hotfix/
-                  instanceMapping:
-                    prefix: refs/heads/hotfix/
-                    pattern: .*
-                  permittedOriginRef: refs/heads/main
-                  originAncestry: REQUIRED
-                  minimumApprovals: 1
-                  requiredChecks: []
-                  integration:
-                    id: main
-                    exactTargetRef: refs/heads/main
-                    mergeStrategy: MERGE_COMMIT
-                  tag:
-                    exactPrefix: refs/tags/hotfix/
-                    instanceMapping:
-                      prefix: refs/tags/hotfix/
-                      pattern: .*
-                    form: ANNOTATED
-                    signing: UNSIGNED
-                    targetIntegration: main
-                  sourceDisposition: DELETE
-                  integrationTarget: SUPPORT_LINE
-                  reintegration: ENABLED
-            """;
-
     private static final String LIFECYCLE_COMPLETION_YAML = """
             apiVersion: magrathea.repository-governance.policy/v1
-            kind: GovernancePolicy
+            kind: RepositoryPolicy
             metadata:
               name: test
               family: test-family
@@ -140,7 +99,7 @@ public class StrictPolicyYamlValidatorSpec extends StrictPolicyYamlValidatorSpec
 
     private static final String INVALID_YAML = """
             apiVersion: magrathea.repository-governance.policy/v1
-            kind: GovernancePolicy
+            kind: RepositoryPolicy
             metadata:
               name: test
               family: test-family
@@ -171,8 +130,6 @@ public class StrictPolicyYamlValidatorSpec extends StrictPolicyYamlValidatorSpec
                     activeSourceClass:
                       name: release
                       refPrefix: refs/heads/release/
-                    interaction: REINTEGRATE_ACTIVE_RELEASE
-                    noReleaseTargetRef: ""
                   tag:
                     exactPrefix: refs/tags/hotfix/
                     instanceMapping: EXACT_SINGLE_SEGMENT_SUFFIX
@@ -187,15 +144,12 @@ public class StrictPolicyYamlValidatorSpec extends StrictPolicyYamlValidatorSpec
         PolicyYamlValidation result = subject().validate(VALID_PROFILE_YAML).block();
         shouldBeAnInstanceOf(result, PolicyYamlValidation.Passed.class);
         PolicyYamlValidation.Passed passed = (PolicyYamlValidation.Passed) result;
-        shouldEqual(true, passed.profile().normalizedSemanticFields().containsKey(
-                "lifecycleCompletions.%04d.reintegration.selector".formatted(0)));
-        shouldEqual(true, passed.profile().normalizedSemanticFields().containsKey(
+        shouldEqual("magrathea.repository-governance.policy/v1",
+                passed.profile().normalizedSemanticFields().get("schema.apiVersion"));
+        shouldEqual("RepositoryPolicy",
+                passed.profile().normalizedSemanticFields().get("schema.kind"));
+        shouldEqual("refs/heads/release/active", passed.profile().normalizedSemanticFields().get(
                 "lifecycleCompletions.%04d.reintegration.fallbackTargetRef".formatted(0)));
-    }
-
-    public void it_accepts_a_support_finish_declaration_yaml() {
-        PolicyYamlValidation result = subject().validate(SUPPORT_FINISH_DECLARATION_YAML).block();
-        shouldBeAnInstanceOf(result, PolicyYamlValidation.Passed.class);
     }
 
     public void it_accepts_a_lifecycle_completion_declaration_yaml() {

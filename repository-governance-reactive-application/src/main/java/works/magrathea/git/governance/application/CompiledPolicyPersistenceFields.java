@@ -10,7 +10,9 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Atomicity
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstanceMapping;
@@ -18,25 +20,26 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationId;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationSelector;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
+import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationMode;
 
 /** Stable persistence representation for rebuilding a domain-compiled policy snapshot. */
 public final class CompiledPolicyPersistenceFields {
@@ -143,16 +146,29 @@ public final class CompiledPolicyPersistenceFields {
             }
             completion.reintegration().ifPresent(reintegration -> {
                 fields.put(prefix + "reintegration.integration", reintegration.integration().value());
-                fields.put(prefix + "reintegration.selector", reintegration.selector().name());
+                fields.put(prefix + "reintegration.behavior.mode",
+                        reintegration.behavior().mode().name());
+                fields.put(prefix + "reintegration.behavior.activeType",
+                        reintegration.behavior().activeType());
+                fields.put(prefix + "reintegration.behavior.fallbackRef",
+                        reintegration.behavior().fallbackRef());
+                fields.put(prefix + "reintegration.behavior.noActiveRef",
+                        reintegration.behavior().noActiveRef());
                 fields.put(prefix + "reintegration.fallbackTargetRef", reintegration.fallbackTargetRef());
                 fields.put(prefix + "reintegration.activeSourceClass.name",
                         reintegration.activeSourceClass().name());
                 fields.put(prefix + "reintegration.activeSourceClass.refPrefix",
                         reintegration.activeSourceClass().refPrefix());
-                fields.put(prefix + "reintegration.interaction",
-                        reintegration.interaction().name());
-                fields.put(prefix + "reintegration.noReleaseTargetRef",
-                        reintegration.noReleaseTargetRef());
+                reintegration.interactionRule().ifPresent(rule -> {
+                    fields.put(prefix + "reintegration.interactionRule.activeType", rule.activeType());
+                    fields.put(prefix + "reintegration.interactionRule.behavior",
+                            rule.behavior().name());
+                    for (int roleIndex = 0; roleIndex < rule.targetRoles().size(); roleIndex++) {
+                        fields.put(prefix + "reintegration.interactionRule.targetRoles.%04d".formatted(roleIndex),
+                                rule.targetRoles().get(roleIndex));
+                    }
+                    fields.put(prefix + "reintegration.interactionRule.fallbackRef", rule.fallbackRef());
+                });
             });
             fields.put(prefix + "tag.exactPrefix", completion.tag().exactPrefix());
             fields.put(prefix + "tag.instanceMapping", completion.tag().instanceMapping().name());
@@ -214,6 +230,26 @@ public final class CompiledPolicyPersistenceFields {
             fields.put(prefix + "integrationTarget", decl.integrationTarget().name());
             fields.put(prefix + "reintegration", decl.reintegration().name());
         }
+        compiledPolicy.crossRepositoryIntegrationDeclaration().ifPresent(cross -> {
+            fields.put("crossRepositoryIntegrations.%04d.sourceRepositoryLocator".formatted(0),
+                    cross.sourceRepositoryLocator());
+            fields.put("crossRepositoryIntegrations.%04d.exactSourceRef".formatted(0),
+                    cross.exactSourceRef());
+            fields.put("crossRepositoryIntegrations.%04d.targetRepositoryLocator".formatted(0),
+                    cross.targetRepositoryLocator());
+            fields.put("crossRepositoryIntegrations.%04d.exactTargetRef".formatted(0),
+                    cross.exactTargetRef());
+            fields.put("crossRepositoryIntegrations.%04d.allowedStrategy".formatted(0),
+                    cross.allowedStrategy().name().toLowerCase(java.util.Locale.ROOT));
+            for (int checkIndex = 0; checkIndex < cross.requiredSourceChecks().size(); checkIndex++) {
+                fields.put("crossRepositoryIntegrations.%04d.requiredSourceChecks.%04d".formatted(0, checkIndex),
+                        cross.requiredSourceChecks().get(checkIndex));
+            }
+            for (int checkIndex = 0; checkIndex < cross.requiredTargetChecks().size(); checkIndex++) {
+                fields.put("crossRepositoryIntegrations.%04d.requiredTargetChecks.%04d".formatted(0, checkIndex),
+                        cross.requiredTargetChecks().get(checkIndex));
+            }
+        });
         List<Rule> rules = compiledPolicy.snapshot().canonicalRules();
         for (int index = 0; index < rules.size(); index++) {
             String prefix = "rules.%04d.".formatted(index);
@@ -268,8 +304,13 @@ public final class CompiledPolicyPersistenceFields {
         }
         List<SupportFinishDeclaration> supportFinishes = decodeSupportFinishDeclarations(fields);
         List<DisposableRefDeclaration> disposableDecls = decodeDisposableRefDeclarations(fields);
+        Optional<CrossRepositoryIntegrationDeclaration> crossIntegration =
+                decodeCrossRepositoryIntegration(fields);
         if (!disposableDecls.isEmpty()) {
             return CompiledPolicy.withDisposableRefDeclarations(rules, disposableDecls);
+        }
+        if (crossIntegration.isPresent()) {
+            return CompiledPolicy.withCrossRepositoryIntegrationDeclaration(rules, crossIntegration.orElseThrow());
         }
         return new CompiledPolicy(
                 rules, Optional.ofNullable(bootstrap), Optional.ofNullable(merge), transitions, upgrades,
@@ -462,38 +503,35 @@ public final class CompiledPolicyPersistenceFields {
                 LifecycleInstanceMapping mapping = LifecycleInstanceMapping.valueOf(
                         instanceMapping.toUpperCase(java.util.Locale.ROOT));
                 String reintegrationIntegration = fields.get(prefix + "reintegration.integration");
-                String reintegrationSelector = fields.get(prefix + "reintegration.selector");
+                String reintegrationMode = fields.get(prefix + "reintegration.behavior.mode");
+                String reintegrationActiveType = fields.get(prefix + "reintegration.behavior.activeType");
+                String reintegrationFallbackRef = fields.get(prefix + "reintegration.behavior.fallbackRef");
+                String reintegrationNoActiveRef = fields.get(prefix + "reintegration.behavior.noActiveRef");
                 String reintegrationFallback = fields.get(prefix + "reintegration.fallbackTargetRef");
                 String activeClassName = fields.get(prefix + "reintegration.activeSourceClass.name");
                 String activeClassPrefix = fields.get(prefix + "reintegration.activeSourceClass.refPrefix");
-                boolean anyReintegration = reintegrationIntegration != null || reintegrationSelector != null
+                boolean anyReintegration = reintegrationIntegration != null || reintegrationMode != null
                         || reintegrationFallback != null || activeClassName != null || activeClassPrefix != null;
-                boolean completeReintegration = reintegrationIntegration != null && reintegrationSelector != null
-                        && reintegrationFallback != null && activeClassName != null && activeClassPrefix != null;
+                boolean completeReintegration = reintegrationIntegration != null && reintegrationMode != null
+                        && reintegrationActiveType != null && reintegrationFallbackRef != null
+                        && reintegrationNoActiveRef != null && reintegrationFallback != null
+                        && activeClassName != null && activeClassPrefix != null;
                 if (anyReintegration && !completeReintegration) {
                     throw new IllegalStateException(
                             "Incomplete persisted lifecycle reintegration declaration");
                 }
-                String reintegrationInteraction = fields.get(prefix + "reintegration.interaction");
-                String reintegrationNoRelease = fields.get(prefix + "reintegration.noReleaseTargetRef");
-                boolean hasInteraction = reintegrationInteraction != null && reintegrationNoRelease != null;
                 Optional<LifecycleReintegrationDeclaration> reintegration = completeReintegration
-                        ? Optional.of(hasInteraction
-                                ? new LifecycleReintegrationDeclaration(
-                                        new LifecycleIntegrationId(reintegrationIntegration),
-                                        LifecycleReintegrationSelector.valueOf(
-                                                reintegrationSelector.toUpperCase(java.util.Locale.ROOT)),
-                                        reintegrationFallback,
-                                        new LifecycleSourceClass(activeClassName, activeClassPrefix),
-                                        LifecycleCompletionInteraction.valueOf(
-                                                reintegrationInteraction.toUpperCase(java.util.Locale.ROOT)),
-                                        reintegrationNoRelease)
-                                : new LifecycleReintegrationDeclaration(
-                                        new LifecycleIntegrationId(reintegrationIntegration),
-                                        LifecycleReintegrationSelector.valueOf(
-                                                reintegrationSelector.toUpperCase(java.util.Locale.ROOT)),
-                                        reintegrationFallback,
-                                        new LifecycleSourceClass(activeClassName, activeClassPrefix)))
+                        ? Optional.of(new LifecycleReintegrationDeclaration(
+                                new LifecycleIntegrationId(reintegrationIntegration),
+                                new ReintegrationBehavior(
+                                        ReintegrationMode.valueOf(
+                                                reintegrationMode.toUpperCase(java.util.Locale.ROOT)),
+                                        reintegrationActiveType,
+                                        reintegrationFallbackRef,
+                                        reintegrationNoActiveRef),
+                                reintegrationFallback,
+                                new LifecycleSourceClass(activeClassName, activeClassPrefix),
+                                decodeInteractionRule(prefix, fields)))
                         : Optional.empty();
                 completions.add(new LifecycleCompletionDeclaration(
                         new LifecycleOperation(operation),
@@ -518,6 +556,33 @@ public final class CompiledPolicyPersistenceFields {
             }
         }
         return List.copyOf(completions);
+    }
+
+    private static Optional<LifecycleInteractionRule> decodeInteractionRule(
+            String prefix, Map<String, String> fields) {
+        String ruleActiveType = fields.get(prefix + "reintegration.interactionRule.activeType");
+        String ruleBehavior = fields.get(prefix + "reintegration.interactionRule.behavior");
+        String ruleFallbackRef = fields.get(prefix + "reintegration.interactionRule.fallbackRef");
+        List<String> ruleTargetRoles = indexedValues(
+                fields, prefix + "reintegration.interactionRule.targetRoles.");
+        if (ruleActiveType == null && ruleBehavior == null && ruleFallbackRef == null
+                && ruleTargetRoles.isEmpty()) {
+            return Optional.empty();
+        }
+        if (ruleActiveType == null || ruleBehavior == null || ruleFallbackRef == null) {
+            throw new IllegalStateException(
+                    "Incomplete persisted lifecycle interaction rule");
+        }
+        try {
+            return Optional.of(new LifecycleInteractionRule(
+                    ruleActiveType,
+                    InteractionBehavior.valueOf(ruleBehavior.toUpperCase(java.util.Locale.ROOT)),
+                    ruleTargetRoles,
+                    ruleFallbackRef));
+        } catch (IllegalArgumentException invalid) {
+            throw new IllegalStateException(
+                    "Unsupported persisted lifecycle interaction rule", invalid);
+        }
     }
 
     private static List<CompatibleUpgradeDeclaration> decodeCompatibleUpgrades(
@@ -651,6 +716,37 @@ public final class CompiledPolicyPersistenceFields {
             }
         }
         return List.copyOf(declarations);
+    }
+
+    private static Optional<CrossRepositoryIntegrationDeclaration> decodeCrossRepositoryIntegration(
+            Map<String, String> fields) {
+        String sourceLocator = fields.get("crossRepositoryIntegrations.%04d.sourceRepositoryLocator".formatted(0));
+        String exactSourceRef = fields.get("crossRepositoryIntegrations.%04d.exactSourceRef".formatted(0));
+        String targetLocator = fields.get("crossRepositoryIntegrations.%04d.targetRepositoryLocator".formatted(0));
+        String exactTargetRef = fields.get("crossRepositoryIntegrations.%04d.exactTargetRef".formatted(0));
+        String allowedStrategy = fields.get("crossRepositoryIntegrations.%04d.allowedStrategy".formatted(0));
+        if (sourceLocator == null && exactSourceRef == null && targetLocator == null
+                && exactTargetRef == null && allowedStrategy == null) {
+            return Optional.empty();
+        }
+        if (sourceLocator == null || exactSourceRef == null || targetLocator == null
+                || exactTargetRef == null || allowedStrategy == null) {
+            throw new IllegalStateException(
+                    "Incomplete persisted cross-repository integration declaration");
+        }
+        List<String> requiredSourceChecks = indexedValues(
+                fields, "crossRepositoryIntegrations.%04d.requiredSourceChecks.".formatted(0));
+        List<String> requiredTargetChecks = indexedValues(
+                fields, "crossRepositoryIntegrations.%04d.requiredTargetChecks.".formatted(0));
+        try {
+            return Optional.of(new CrossRepositoryIntegrationDeclaration(
+                    sourceLocator, exactSourceRef, targetLocator, exactTargetRef,
+                    works.magrathea.git.repository.governance.domain.merge.MergeStrategy.valueOf(allowedStrategy.toUpperCase(java.util.Locale.ROOT)),
+                    requiredSourceChecks, requiredTargetChecks));
+        } catch (IllegalArgumentException invalid) {
+            throw new IllegalStateException(
+                    "Unsupported persisted cross-repository integration declaration", invalid);
+        }
     }
 
     private static List<String> indexedValues(Map<String, String> fields, String prefix) {

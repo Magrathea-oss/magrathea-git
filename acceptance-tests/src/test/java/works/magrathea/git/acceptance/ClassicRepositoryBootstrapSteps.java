@@ -40,7 +40,7 @@ import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatal
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CandidateBootstrapRefSnapshot;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.lifecycle.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
 
 public final class ClassicRepositoryBootstrapSteps {

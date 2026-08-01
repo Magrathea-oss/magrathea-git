@@ -21,8 +21,10 @@ import works.magrathea.git.governance.repository.application.SemanticDiffAcknowl
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAcknowledgement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeConformanceEvidence;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.ProfileSelection;
 
 /**
@@ -97,7 +99,7 @@ public final class ConfirmProfileUpgradeUseCase {
                         command.expectedCandidateSemanticHash())
                 .switchIfEmpty(Mono.error(new IllegalStateException(
                         "Exact semantic-diff acknowledgement not found")));
-        Mono<CompiledPolicy.CompatibleUpgradeConformanceEvidence> evidence = conformance
+        Mono<CompatibleUpgradeConformanceEvidence> evidence = conformance
                 .inspectCompatibleUpgradeConformance(new CompatibleUpgradeConformanceRequest(
                         context.repository().repositoryId(),
                         command.expectedBindingRevision(),
@@ -113,7 +115,7 @@ public final class ConfirmProfileUpgradeUseCase {
             ConfirmProfileUpgradeCommand command,
             Context context,
             SemanticDiffAcknowledgement acknowledgement,
-            CompiledPolicy.CompatibleUpgradeConformanceEvidence evidence) {
+            CompatibleUpgradeConformanceEvidence evidence) {
         CompatibleUpgradeAuthorization authorization = context.policy().authorizeCompatibleUpgrade(
                 new CompatibleUpgradeFacts(
                         context.repository().lifetimeFamily(),

@@ -16,7 +16,7 @@ import works.magrathea.git.code.review.repository.application.LoadCurrentPullReq
 import works.magrathea.git.code.review.repository.application.PullRequestMergeAudit;
 import works.magrathea.git.code.review.repository.application.PullRequestMergeState;
 import works.magrathea.git.code.review.repository.application.ResolveCurrentPullRequestMergeAuthorizationPort;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
 /**
  * Durable SQLite adapter for current pull-request merge facts, merge permissions, completion, and audit.

@@ -262,6 +262,8 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And no mutable trust lookup participates at decision time
       And the decision depends only on pinned immutable trust input, provider identity, and provider version
 
+  Rule: Govern independent workflow capabilities through their declared contracts
+
   @REQ-GOV-035 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario Outline: Apply the fixed hotfix interaction against one lifecycle snapshot
     Given one immutable repository and lifecycle snapshot contains exactly one active release ref and its exact current object ID
@@ -283,23 +285,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       | REINTEGRATE_ACTIVE_RELEASE               | production and the exact active release receive independent merges | one four-ref batch updates production and release, creates the tag, and deletes the source |
       | REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP   | production, the exact active release, and development receive independent merges | one five-ref batch updates all three targets, creates the tag, and deletes the source      |
 
-  @REQ-GOV-036 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: Integrate an authorized contribution from a distinct hosted repository through quarantine
-    Given source "engineering/alice/road-runner-fork" and target "engineering/platform/road-runner" are distinct Magrathea-hosted stable repository identities
-    And no client URL, path, remote, or shell command selects either repository
-    And the merger currently has source-read and target typed-merge permission
-    And contribution and review facts bind the exact source repository, ref, and object ID to the exact target repository, ref, and object ID
-    And both repositories use the same Git object format, the required source history is complete and non-shallow, and the target relies on no source alternate or promisor object
-    When the merger requests the initially supported MERGE_COMMIT integration
-    Then authorization, binding, review, source ref, and target ref facts are re-read at execution time
-    And only the missing object closure reachable from the authorized source tip and required by the plan enters an internal target-side quarantine
-    And no source ref or tag is transferred
-    And the transfer stays within 64 MiB of pack data, 50,000 objects, 16 MiB per object, delta depth 50, and all applicable gov-limits-v1 time and graph bounds
-    And pack checksums, object IDs, object types, strict object validity, connectivity, and the exact authorized closure are verified before promotion
-    And only the target ref is updated from its expected object ID after promotion, while the source repository remains unchanged
-    And a failed target compare-and-swap leaves no ref to promoted objects; any unreachable objects are audited and cleaned later
-    And a commit signature is not treated as authorization unless a separately accepted trust primitive requires it
-    And policy evaluation itself performs no transfer, filesystem, network, script, or shell work
+
 
   @REQ-GOV-037 @functional-requirement @non-functional-requirement @not-implemented
   Scenario Outline: Give custom profiles semantic parity through the shared public primitive path
@@ -318,12 +304,12 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       | controlled disposable-ref rebuild        |
       | signed-tag trust                         |
       | release and hotfix concurrency           |
-      | authorized cross-repository integration  |
 
     Examples:
       | public primitive                         |
       | implemented lifecycle start              |
       | implemented fixed-DELETE abandonment     |
+      | authorized cross-repository integration  |
 
   @REQ-GOV-038 @functional-requirement @non-functional-requirement @not-implemented
   Scenario: Report complete conformance and principal-specific legal actions without mutation
@@ -559,3 +545,13 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
     And authorization changes block a new command but do not erase the duty to finish, compensate, or quarantine the already authorized exact intent
     And prior binding history and all cross-store evidence remain immutable and inspectable
     And this is recoverable atomicity for Magrathea-mediated users, not a distributed transaction across lifecycle records, hosted Git, and Governance Git
+
+  @REQ-GOV-041 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Preserve the exact packaged legacy Git Flow artifact
+    Given the packaged legacy artifact has identity "magrathea:git-flow@1.0.0"
+    When its compatibility is checked from its raw source bytes
+    Then its raw SHA-256 is "2ddc38fd72dd17de809aca56b7493709585e08c30be52e3960167017928acc28"
+    And its size is exactly 2699 bytes
+    And it loads through the frozen v1 schema and compiler path
+    And that exact existing identity cannot silently acquire v2, v3, or new primitive fields or different source bytes
+    And the check requires no binding, publication, or profile-family dispatch

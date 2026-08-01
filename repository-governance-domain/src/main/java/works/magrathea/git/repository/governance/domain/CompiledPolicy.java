@@ -7,14 +7,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
 
 public final class CompiledPolicy {
 
 
     private final Snapshot snapshot;
     private List<DisposableRefDeclaration> disposableRefDeclarations = List.of();
+    private Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration = Optional.empty();
 
     public CompiledPolicy(List<Rule> rules) {
         this(rules, Optional.empty(), Optional.empty(), List.of(), List.of());
@@ -100,6 +104,15 @@ public final class CompiledPolicy {
     public static CompiledPolicy withLifecycleStarts(
             List<Rule> rules, List<LifecycleStartDeclaration> lifecycleStartDeclarations) {
         return withLifecycleDeclarations(rules, lifecycleStartDeclarations, List.of());
+    }
+
+    public static CompiledPolicy withCrossRepositoryIntegrationDeclaration(
+            List<Rule> rules, CrossRepositoryIntegrationDeclaration crossRepositoryIntegrationDeclaration) {
+        Objects.requireNonNull(rules, "rules");
+        Objects.requireNonNull(crossRepositoryIntegrationDeclaration, "crossRepositoryIntegrationDeclaration");
+        CompiledPolicy policy = new CompiledPolicy(rules);
+        policy.crossRepositoryIntegrationDeclaration = Optional.of(crossRepositoryIntegrationDeclaration);
+        return policy;
     }
 
     public static CompiledPolicy withDisposableRefDeclarations(
@@ -256,6 +269,10 @@ public final class CompiledPolicy {
      */
     public List<DisposableRefDeclaration> disposableRefDeclarations() {
         return disposableRefDeclarations;
+    }
+
+    public Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration() {
+        return crossRepositoryIntegrationDeclaration;
     }
 
     public Evaluation evaluate(InputFacts facts) {
@@ -763,37 +780,31 @@ public final class CompiledPolicy {
 
     public record LifecycleReintegrationDeclaration(
             LifecycleIntegrationId integration,
-            LifecycleReintegrationSelector selector,
+            ReintegrationBehavior behavior,
             String fallbackTargetRef,
             LifecycleSourceClass activeSourceClass,
-            LifecycleCompletionInteraction interaction,
-            String noReleaseTargetRef) {
+            Optional<LifecycleInteractionRule> interactionRule) {
         public LifecycleReintegrationDeclaration {
             Objects.requireNonNull(integration, "integration");
-            Objects.requireNonNull(selector, "selector");
+            Objects.requireNonNull(behavior, "behavior");
             requireExactRef(fallbackTargetRef, "fallbackTargetRef");
             Objects.requireNonNull(activeSourceClass, "activeSourceClass");
-            Objects.requireNonNull(interaction, "interaction");
-            Objects.requireNonNull(noReleaseTargetRef, "noReleaseTargetRef");
-            if (!noReleaseTargetRef.isEmpty()) {
-                requireExactRef(noReleaseTargetRef, "noReleaseTargetRef");
-            }
+            interactionRule = Objects.requireNonNull(interactionRule, "interactionRule");
             requireRefMappingPrefix(
                     activeSourceClass.refPrefix(), "activeSourceClass.refPrefix", "refs/heads/", true);
         }
 
         public LifecycleReintegrationDeclaration(
                 LifecycleIntegrationId integration,
-                LifecycleReintegrationSelector selector,
+                ReintegrationBehavior behavior,
                 String fallbackTargetRef,
                 LifecycleSourceClass activeSourceClass) {
             this(
                     integration,
-                    selector,
+                    behavior,
                     fallbackTargetRef,
                     activeSourceClass,
-                    LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE,
-                    fallbackTargetRef);
+                    Optional.empty());
         }
     }
 
@@ -956,13 +967,11 @@ public final class CompiledPolicy {
     }
 
     public record LifecycleReintegrationFacts(
-            LifecycleReintegrationSelector selector,
             String expectedLifecycleSnapshotId,
             String currentLifecycleSnapshotId,
             Optional<String> declaredActiveRef,
             List<String> currentActiveRefs) {
         public LifecycleReintegrationFacts {
-            Objects.requireNonNull(selector, "selector");
             requireText(expectedLifecycleSnapshotId, "expectedLifecycleSnapshotId");
             requireText(currentLifecycleSnapshotId, "currentLifecycleSnapshotId");
             declaredActiveRef = Objects.requireNonNull(declaredActiveRef, "declaredActiveRef");

@@ -2,7 +2,7 @@ package works.magrathea.git.code.review.application;
 
 import java.util.List;
 import java.util.Objects;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
 /** Result of a validated, compare-and-set pull-request merge. */
 public record PullRequestMergeReceipt(

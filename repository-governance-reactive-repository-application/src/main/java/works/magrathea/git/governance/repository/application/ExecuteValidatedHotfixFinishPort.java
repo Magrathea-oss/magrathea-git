@@ -9,7 +9,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
+import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior;
 
 /** Executes one revalidated hotfix effect plan as a single atomic transaction. */
 @FunctionalInterface
@@ -32,7 +32,7 @@ public interface ExecuteValidatedHotfixFinishPort {
             String tagRef, LifecycleTagForm tagForm, LifecycleTagSigning tagSigning,
             String tagTargetIntegrationId, SourceDisposition sourceDisposition,
             AtomicityRequirement atomicity,
-            LifecycleCompletionInteraction interaction) {
+            InteractionBehavior interaction) {
         public Command {
             text(repositoryId, "repositoryId"); text(principalId, "principalId");
             text(sourceRef, "sourceRef"); text(expectedSourceObjectId, "expectedSourceObjectId");

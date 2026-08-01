@@ -20,11 +20,14 @@ import works.magrathea.git.governance.repository.application.ResolvePublishedPro
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionEffectPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionExplanation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstance;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationId;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationState;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
@@ -165,7 +168,7 @@ public final class FinishReleaseUseCase {
         }
         List<LifecycleIntegrationState> integrations = git.targets().stream()
                 .map(target -> new LifecycleIntegrationState(
-                        new CompiledPolicy.LifecycleIntegrationId(target.id()), target.ref(),
+                        new LifecycleIntegrationId(target.id()), target.ref(),
                         expectedTarget(command, target.ref()), target.objectId()))
                 .toList();
         var facts = new LifecycleCompletionFacts(
@@ -177,7 +180,7 @@ public final class FinishReleaseUseCase {
         var authorization = policy.compiledPolicy().authorizeLifecycleCompletion(facts);
         if (authorization.decision() != Decision.ALLOW) {
             String diagnostics = authorization.diagnostics().stream()
-                    .map(CompiledPolicy.Diagnostic::code)
+                    .map(Diagnostic::code)
                     .reduce((left, right) -> left + "," + right)
                     .orElse("GOV-LIFECYCLE-COMPLETION-UNKNOWN");
             throw new IllegalStateException(
@@ -372,5 +375,5 @@ public final class FinishReleaseUseCase {
             PolicyContext policy,
             ReleaseFinishState state,
             InspectCurrentReleaseGitStatePort.Snapshot git,
-            CompiledPolicy.LifecycleCompletionAuthorization authorization) { }
+            LifecycleCompletionAuthorization authorization) { }
 }

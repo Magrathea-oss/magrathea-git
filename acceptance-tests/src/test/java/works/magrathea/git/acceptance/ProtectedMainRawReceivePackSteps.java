@@ -41,7 +41,7 @@ import works.magrathea.git.namespace.catalog.application.NamespaceCatalogService
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.lifecycle.Decision;
 
 /** Acceptance glue for the raw receive-pack policy execution boundary in REQ-GOV-012. */
 public final class ProtectedMainRawReceivePackSteps {

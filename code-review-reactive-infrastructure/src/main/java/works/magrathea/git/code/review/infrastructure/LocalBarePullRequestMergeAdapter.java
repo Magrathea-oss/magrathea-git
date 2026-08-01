@@ -23,7 +23,7 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.code.review.repository.application.ExecuteValidatedPullRequestMergePort;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
 /** Local bare hosted-Git adapter that creates a real two-parent merge commit and CAS-updates its target ref. */
 public final class LocalBarePullRequestMergeAdapter

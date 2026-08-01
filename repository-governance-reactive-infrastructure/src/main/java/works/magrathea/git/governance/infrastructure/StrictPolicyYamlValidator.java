@@ -35,6 +35,8 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
+import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
@@ -43,9 +45,11 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationId;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationSelector;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationMode;
+import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
@@ -64,11 +68,16 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportRe
 /** Strict SnakeYAML Engine parser for the deliberately small supported policy schema. */
 public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
 
+    private static final String V1_API_VERSION = "magrathea.repository-governance.policy/v1";
+    private static final String V1_KIND = "RepositoryPolicy";
     private static final Set<String> ROOT_FIELDS = Set.of("apiVersion", "kind", "metadata", "policy");
     private static final Set<String> METADATA_FIELDS = Set.of("name", "family", "version");
     private static final Set<String> POLICY_FIELDS = Set.of(
             "bootstrap", "pullRequestMerge", "lifecycleTransitions", "lifecycleCompletions",
-            "compatibleUpgrades", "rules", "supportFinishDeclarations");
+            "compatibleUpgrades", "rules");
+    private static final Set<String> CROSS_REPOSITORY_INTEGRATION_FIELDS = Set.of(
+            "sourceRepositoryLocator", "exactSourceRef", "targetRepositoryLocator",
+            "exactTargetRef", "allowedStrategy", "requiredSourceChecks", "requiredTargetChecks");
     private static final Set<String> BOOTSTRAP_FIELDS = Set.of("operation", "refs", "atomicity");
     private static final Set<String> COMPATIBLE_UPGRADE_FIELDS = Set.of(
             "sourceVersion", "sourceSemanticHash", "requiredRefs");
@@ -88,6 +97,10 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
     private static final Set<String> LIFECYCLE_REINTEGRATION_FIELDS = Set.of(
             "integration", "selector", "fallbackTargetRef", "activeSourceClass",
             "interaction", "noReleaseTargetRef");
+    private static final Set<String> LIFECYCLE_REINTEGRATION_BEHAVIOR_FIELDS = Set.of(
+            "mode", "activeType", "fallbackRef", "noActiveRef");
+    private static final Set<String> LIFECYCLE_INTERACTION_RULE_FIELDS = Set.of(
+            "activeType", "behavior", "targetRoles", "fallbackRef");
     private static final Set<String> LIFECYCLE_TAG_FIELDS = Set.of(
             "exactPrefix", "instanceMapping", "form", "signing", "targetIntegration");
     private static final Set<String> LIFECYCLE_SOURCE_CLASS_FIELDS = Set.of("name", "refPrefix");
@@ -146,17 +159,26 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
             if (vocabularyRejection != null) {
                 return rejected(vocabularyRejection);
             }
-            if (StrictNextSchemaYamlParser.supports(root)) {
-                return nextSchemaParser.validate(yaml, (MappingNode) root);
+            if (!(root instanceof MappingNode mapping)) {
+                return rejected(PolicyRejectionReason.SCHEMA_SHAPE);
             }
-            PolicyRejectionReason schemaRejection = inspectSchema(root);
+            String apiVersion = scalar(mapping, "apiVersion");
+            if (StrictNextSchemaYamlParser.API_VERSION.equals(apiVersion)) {
+                return nextSchemaParser.validate(yaml, mapping);
+            }
+            if (!V1_API_VERSION.equals(apiVersion)
+                    || !V1_KIND.equals(scalar(mapping, "kind"))) {
+                return rejected(PolicyRejectionReason.SCHEMA_SHAPE);
+            }
+            PolicyRejectionReason schemaRejection = inspectSchema(mapping);
             if (schemaRejection != null) {
                 return rejected(schemaRejection);
             }
-            ValidatedPolicyProfile profile = normalize(yaml, (MappingNode) root);
-            return profile == null
-                    ? rejected(PolicyRejectionReason.SCHEMA_SHAPE)
-                    : new PolicyYamlValidation.Passed(profile);
+            ValidatedPolicyProfile profile = normalize(yaml, mapping);
+            if (profile == null) {
+                return rejected(PolicyRejectionReason.SCHEMA_SHAPE);
+            }
+            return new PolicyYamlValidation.Passed(profile);
         } catch (DuplicateKeyException duplicate) {
             return rejected(PolicyRejectionReason.DUPLICATE_KEY);
         } catch (RuntimeException malformed) {
@@ -285,6 +307,11 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                 if (result != null) {
                     return result;
                 }
+            } else if (field.equals("crossRepositoryIntegrations")) {
+                PolicyRejectionReason result = inspectCrossRepositoryIntegrations(tuple.getValueNode());
+                if (result != null) {
+                    return result;
+                }
             } else if (field.equals("rules")) {
                 if (!(tuple.getValueNode() instanceof SequenceNode rules)) {
                     return PolicyRejectionReason.SCHEMA_SHAPE;
@@ -376,11 +403,19 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                 return PolicyRejectionReason.SCHEMA_SHAPE;
             }
             PolicyRejectionReason fields = rejectUnknown(completion, LIFECYCLE_COMPLETION_FIELDS);
+            if (fields != null) {
+                return fields;
+            }
             Node checks = value(completion, "requiredChecks");
             Node integrations = value(completion, "integrations");
             Node reintegration = value(completion, "reintegration");
-            if (fields != null
-                    || inspectMapping(value(completion, "sourceClass"), LIFECYCLE_SOURCE_CLASS_FIELDS, true) != null
+            PolicyRejectionReason reintegrationRejection = reintegration == null
+                    ? null
+                    : inspectLifecycleReintegration(reintegration);
+            if (reintegrationRejection != null) {
+                return reintegrationRejection;
+            }
+            if (inspectMapping(value(completion, "sourceClass"), LIFECYCLE_SOURCE_CLASS_FIELDS, true) != null
                     || requireScalar(value(completion, "operation")) != null
                     || requireScalar(value(completion, "instanceMapping")) != null
                     || requireScalar(value(completion, "permittedOriginRef")) != null
@@ -389,7 +424,6 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                     || inspectScalarSequence(checks, true) != null
                     || ((SequenceNode) checks).getValue().size() > MAX_LIFECYCLE_CHECKS
                     || inspectLifecycleIntegrations(integrations) != null
-                    || reintegration != null && inspectLifecycleReintegration(reintegration) != null
                     || inspectMapping(value(completion, "tag"), LIFECYCLE_TAG_FIELDS, true) != null
                     || requireScalar(value(completion, "sourceDisposition")) != null
                     || requireScalar(value(completion, "atomicity")) != null) {
@@ -417,7 +451,6 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
         }
         PolicyRejectionReason fields = rejectUnknown(reintegration, LIFECYCLE_REINTEGRATION_FIELDS);
         if (fields != null) return fields;
-        // Required fields
         if (requireScalar(value(reintegration, "integration")) != null
                 || requireScalar(value(reintegration, "selector")) != null
                 || requireScalar(value(reintegration, "fallbackTargetRef")) != null
@@ -425,7 +458,6 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                         LIFECYCLE_SOURCE_CLASS_FIELDS, true) != null) {
             return PolicyRejectionReason.SCHEMA_SHAPE;
         }
-        // Optional fields: interaction and noReleaseTargetRef must be both present or both absent
         Node interactionNode = value(reintegration, "interaction");
         Node noReleaseNode = value(reintegration, "noReleaseTargetRef");
         if ((interactionNode == null) != (noReleaseNode == null)) {
@@ -435,6 +467,21 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
             return PolicyRejectionReason.SCHEMA_SHAPE;
         }
         if (noReleaseNode != null && requireScalar(noReleaseNode) != null) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        return null;
+    }
+
+    private PolicyRejectionReason inspectLifecycleInteractionRule(Node node) {
+        if (!(node instanceof MappingNode rule)) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        PolicyRejectionReason fields = rejectUnknown(rule, LIFECYCLE_INTERACTION_RULE_FIELDS);
+        if (fields != null) return fields;
+        if (requireScalar(value(rule, "activeType")) != null
+                || requireScalar(value(rule, "behavior")) != null
+                || inspectScalarSequence(value(rule, "targetRoles"), false) != null
+                || requireScalar(value(rule, "fallbackRef")) != null) {
             return PolicyRejectionReason.SCHEMA_SHAPE;
         }
         return null;
@@ -535,6 +582,31 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
         return null;
     }
 
+    private PolicyRejectionReason inspectCrossRepositoryIntegrations(Node node) {
+        if (!(node instanceof SequenceNode integrations)
+                || integrations.getValue().isEmpty()
+                || integrations.getValue().size() > 1) {
+            return PolicyRejectionReason.SCHEMA_SHAPE;
+        }
+        for (Node integrationNode : integrations.getValue()) {
+            if (!(integrationNode instanceof MappingNode integration)) {
+                return PolicyRejectionReason.SCHEMA_SHAPE;
+            }
+            PolicyRejectionReason fields = rejectUnknown(integration, CROSS_REPOSITORY_INTEGRATION_FIELDS);
+            if (fields != null
+                    || requireScalar(value(integration, "sourceRepositoryLocator")) != null
+                    || requireScalar(value(integration, "exactSourceRef")) != null
+                    || requireScalar(value(integration, "targetRepositoryLocator")) != null
+                    || requireScalar(value(integration, "exactTargetRef")) != null
+                    || requireScalar(value(integration, "allowedStrategy")) != null
+                    || inspectScalarSequence(value(integration, "requiredSourceChecks"), false) != null
+                    || inspectScalarSequence(value(integration, "requiredTargetChecks"), false) != null) {
+                return PolicyRejectionReason.SCHEMA_SHAPE;
+            }
+        }
+        return null;
+    }
+
     private PolicyRejectionReason inspectScalarSequence(Node node, boolean allowEmpty) {
         if (!(node instanceof SequenceNode sequence) || !allowEmpty && sequence.getValue().isEmpty()) {
             return PolicyRejectionReason.SCHEMA_SHAPE;
@@ -610,6 +682,7 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
         Node lifecycleCompletionsNode = value(policy, "lifecycleCompletions");
         Node compatibleUpgradesNode = value(policy, "compatibleUpgrades");
         Node supportFinishDeclarationsNode = value(policy, "supportFinishDeclarations");
+        Node crossRepositoryIntegrationsNode = value(policy, "crossRepositoryIntegrations");
         try {
             BootstrapDeclaration bootstrap = normalizeBootstrap(bootstrapNode);
             PullRequestMergeDeclaration merge = normalizePullRequestMerge(mergeNode);
@@ -621,14 +694,22 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
                     normalizeCompatibleUpgrades(compatibleUpgradesNode);
             List<SupportFinishDeclaration> supportFinishDeclarations =
                     normalizeSupportFinishDeclarations(supportFinishDeclarationsNode);
-            CompiledPolicy compiledPolicy = new CompiledPolicy(
-                    domainRules,
-                    Optional.ofNullable(bootstrap),
-                    Optional.ofNullable(merge),
-                    lifecycleTransitions,
-                    compatibleUpgrades,
-                    lifecycleCompletions,
-                    supportFinishDeclarations);
+            Optional<CrossRepositoryIntegrationDeclaration> crossIntegration =
+                    normalizeCrossRepositoryIntegrations(crossRepositoryIntegrationsNode);
+            CompiledPolicy compiledPolicy;
+            if (crossIntegration.isPresent()) {
+                compiledPolicy = CompiledPolicy.withCrossRepositoryIntegrationDeclaration(
+                        domainRules, crossIntegration.orElseThrow());
+            } else {
+                compiledPolicy = new CompiledPolicy(
+                        domainRules,
+                        Optional.ofNullable(bootstrap),
+                        Optional.ofNullable(merge),
+                        lifecycleTransitions,
+                        compatibleUpgrades,
+                        lifecycleCompletions,
+                        supportFinishDeclarations);
+            }
             return new ValidatedPolicyProfile(
                     yaml,
                     family,
@@ -960,30 +1041,102 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
     }
 
     private LifecycleReintegrationDeclaration createReintegration(MappingNode reintegration) {
-        String interactionRaw = scalar(reintegration, "interaction");
-        String noReleaseRaw = scalar(reintegration, "noReleaseTargetRef");
-        if (interactionRaw != null && noReleaseRaw != null) {
-            return new LifecycleReintegrationDeclaration(
-                    new LifecycleIntegrationId(scalar(reintegration, "integration")),
-                    LifecycleReintegrationSelector.valueOf(
-                            scalar(reintegration, "selector").toUpperCase(Locale.ROOT)),
-                    scalar(reintegration, "fallbackTargetRef"),
-                    new LifecycleSourceClass(
-                            scalar(mapping(reintegration, "activeSourceClass"), "name"),
-                            scalar(mapping(reintegration, "activeSourceClass"), "refPrefix")),
-                    LifecycleCompletionInteraction.valueOf(
-                            interactionRaw.toUpperCase(Locale.ROOT)),
-                    noReleaseRaw);
+        String selector = scalar(reintegration, "selector");
+        if (!"ACTIVE_RELEASE_ELSE_DEVELOP".equals(selector.toUpperCase(Locale.ROOT))) {
+            throw new IllegalArgumentException("Unsupported frozen v1 reintegration selector");
         }
-        // Backward-compatible: default to REINTEGRATE_ACTIVE_RELEASE
+        String fallbackTargetRef = scalar(reintegration, "fallbackTargetRef");
+        MappingNode activeSourceClass = mapping(reintegration, "activeSourceClass");
+        String activeType = scalar(activeSourceClass, "name");
+        String interaction = scalar(reintegration, "interaction");
+        String noReleaseTargetRef = scalar(reintegration, "noReleaseTargetRef");
+        String noActiveRef = noReleaseTargetRef == null
+                ? fallbackTargetRef
+                : noReleaseTargetRef;
+        Optional<LifecycleInteractionRule> interactionRule = interaction == null
+                ? Optional.empty()
+                : Optional.of(legacyInteractionRule(
+                        interaction, activeType, fallbackTargetRef));
         return new LifecycleReintegrationDeclaration(
                 new LifecycleIntegrationId(scalar(reintegration, "integration")),
-                LifecycleReintegrationSelector.valueOf(
-                        scalar(reintegration, "selector").toUpperCase(Locale.ROOT)),
-                scalar(reintegration, "fallbackTargetRef"),
+                new ReintegrationBehavior(
+                        ReintegrationMode.WHEN_ACTIVE, activeType, fallbackTargetRef, noActiveRef),
+                fallbackTargetRef,
                 new LifecycleSourceClass(
-                        scalar(mapping(reintegration, "activeSourceClass"), "name"),
-                        scalar(mapping(reintegration, "activeSourceClass"), "refPrefix")));
+                        activeType, scalar(activeSourceClass, "refPrefix")),
+                interactionRule);
+    }
+
+    private LifecycleInteractionRule legacyInteractionRule(
+            String interaction,
+            String activeType,
+            String fallbackTargetRef) {
+        InteractionBehavior behavior;
+        List<String> targetRoles;
+        switch (interaction.toUpperCase(Locale.ROOT)) {
+            case "BLOCK_WHILE_RELEASE_ACTIVE" -> {
+                behavior = InteractionBehavior.BLOCK;
+                targetRoles = List.of();
+            }
+            case "REINTEGRATE_ACTIVE_RELEASE" -> {
+                behavior = InteractionBehavior.REINTEGRATE;
+                targetRoles = List.of("production", "active-release");
+            }
+            case "REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP" -> {
+                behavior = InteractionBehavior.REINTEGRATE;
+                targetRoles = List.of("production", "active-release", "development");
+            }
+            default -> throw new IllegalArgumentException(
+                    "Unsupported frozen v1 reintegration interaction");
+        }
+        return new LifecycleInteractionRule(
+                activeType, behavior, targetRoles, fallbackTargetRef);
+    }
+
+    private Optional<CrossRepositoryIntegrationDeclaration> normalizeCrossRepositoryIntegrations(Node node) {
+        if (node == null) {
+            return Optional.empty();
+        }
+        if (!(node instanceof SequenceNode integrations) || integrations.getValue().isEmpty()) {
+            throw new IllegalArgumentException("Invalid cross-repository integration declarations");
+        }
+        if (integrations.getValue().size() > 1) {
+            throw new IllegalArgumentException("Maximum one cross-repository integration declaration");
+        }
+        Node integrationNode = integrations.getValue().get(0);
+        CrossRepositoryIntegrationDeclaration decl = createCrossRepositoryIntegration(integrationNode);
+        if (decl == null) {
+            throw new IllegalArgumentException("Invalid cross-repository integration declaration");
+        }
+        return Optional.of(decl);
+    }
+
+    private CrossRepositoryIntegrationDeclaration createCrossRepositoryIntegration(Node node) {
+        if (!(node instanceof MappingNode mapping)) {
+            return null;
+        }
+        String sourceRepositoryLocator = scalar(mapping, "sourceRepositoryLocator");
+        String exactSourceRef = scalar(mapping, "exactSourceRef");
+        String targetRepositoryLocator = scalar(mapping, "targetRepositoryLocator");
+        String exactTargetRef = scalar(mapping, "exactTargetRef");
+        String allowedStrategy = scalar(mapping, "allowedStrategy");
+        List<String> requiredSourceChecks = scalarList(mapping, "requiredSourceChecks");
+        List<String> requiredTargetChecks = scalarList(mapping, "requiredTargetChecks");
+        if (sourceRepositoryLocator == null || exactSourceRef == null
+                || targetRepositoryLocator == null || exactTargetRef == null
+                || allowedStrategy == null || requiredSourceChecks == null
+                || requiredTargetChecks == null) {
+            return null;
+        }
+        try {
+            return new CrossRepositoryIntegrationDeclaration(
+                    sourceRepositoryLocator, exactSourceRef,
+                    targetRepositoryLocator, exactTargetRef,
+                    works.magrathea.git.repository.governance.domain.merge.MergeStrategy.valueOf(allowedStrategy.toUpperCase(Locale.ROOT)),
+                    requiredSourceChecks, requiredTargetChecks);
+        } catch (IllegalArgumentException unsupported) {
+            return null;
+        }
     }
 
     private PolicyYamlValidation rejected(PolicyRejectionReason reason) {

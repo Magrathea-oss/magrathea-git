@@ -6,13 +6,11 @@ import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.CompiledPolicyValidators;
 
 public record LifecycleReintegrationFacts(
-        LifecycleReintegrationSelector selector,
         String expectedLifecycleSnapshotId,
         String currentLifecycleSnapshotId,
         Optional<String> declaredActiveRef,
         List<String> currentActiveRefs) {
     public LifecycleReintegrationFacts {
-        Objects.requireNonNull(selector, "selector");
         CompiledPolicyValidators.requireText(expectedLifecycleSnapshotId, "expectedLifecycleSnapshotId");
         CompiledPolicyValidators.requireText(currentLifecycleSnapshotId, "currentLifecycleSnapshotId");
         declaredActiveRef = Objects.requireNonNull(declaredActiveRef, "declaredActiveRef");

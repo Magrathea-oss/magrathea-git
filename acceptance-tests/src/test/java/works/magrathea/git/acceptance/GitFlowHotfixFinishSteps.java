@@ -43,8 +43,9 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Bootstrap
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstanceMapping;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationSelector;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationMode;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
@@ -161,8 +162,8 @@ public final class GitFlowHotfixFinishSteps {
                 .allMatch(value -> value.mergeStrategy() == MergeStrategy.MERGE_COMMIT),
                 "both merge-commit strategies");
         var reintegration = declaration.reintegration().orElseThrow();
-        equal(LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
-                reintegration.selector(), "reintegration selector");
+        equal(ReintegrationMode.WHEN_ACTIVE,
+                reintegration.behavior().mode(), "reintegration selector");
         equal(DEVELOP_REF, reintegration.fallbackTargetRef(), "develop fallback");
         equal("release", reintegration.activeSourceClass().name(), "active release class");
         equal("refs/heads/release/", reintegration.activeSourceClass().refPrefix(),
@@ -178,7 +179,7 @@ public final class GitFlowHotfixFinishSteps {
         assertRejected(bundled.yaml().replace(
                 "      atomicity: required\n  rules:", "  rules:"), PolicyRejectionReason.SCHEMA_SHAPE);
         assertRejected(bundled.yaml().replace(
-                "selector: active_release_else_develop", "selector: choose_anything"),
+                "mode: WHEN_ACTIVE", "mode: INVALID_MODE"),
                 PolicyRejectionReason.SCHEMA_SHAPE);
         PolicyYamlValidation oversized = compiler.validate("x".repeat(1_000_001)).block();
         require(oversized instanceof PolicyYamlValidation.Rejected,
@@ -387,7 +388,7 @@ public final class GitFlowHotfixFinishSteps {
                 "reintegration.activeClass.refPrefix=refs/heads/release/",
                 "reintegration.fallbackRef=" + DEVELOP_REF,
                 "reintegration.selection=" + ACTIVE_RELEASE_REF,
-                "reintegration.selector=ACTIVE_RELEASE_ELSE_DEVELOP",
+                "reintegration.behavior.mode=WHEN_ACTIVE",
                 "source.disposition=DELETE", "source.ref=" + SOURCE_REF,
                 "tag.form=ANNOTATED", "tag.ref=" + TAG_REF, "tag.signing=UNSIGNED",
                 "tag.targetIntegration=production", "result.conformance=SAME_COMPILED_PROFILE");

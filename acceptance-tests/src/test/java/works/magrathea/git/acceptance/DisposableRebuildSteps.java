@@ -24,6 +24,8 @@ import works.magrathea.git.governance.repository.application.PublishedProfileVer
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
@@ -380,11 +382,11 @@ public final class DisposableRebuildSteps {
             // Verify that the compiled policy's validateDisposableRefDeclarations would reject
             // overlapping disposable declarations.
             try {
-                var declaration = new CompiledPolicy.DisposableRefDeclaration(
+                var declaration = new DisposableRefDeclaration(
                         "rebuild-disposable", refsHeads(DISPOSABLE_PREFIX), refsHeads(BASE_REF), 100, true);
-                List<CompiledPolicy.DisposableRefDeclaration> declarations = List.of(
+                List<DisposableRefDeclaration> declarations = List.of(
                         declaration,
-                        new CompiledPolicy.DisposableRefDeclaration(
+                        new DisposableRefDeclaration(
                                 "rebuild-disposable", "refs/heads/main", refsHeads(BASE_REF), 100, true));
                 CompiledPolicy.withDisposableRefDeclarations(
                         compiledPolicy.snapshot().canonicalRules(),
@@ -432,7 +434,7 @@ public final class DisposableRebuildSteps {
 
         // Verify domain diagnostics by exercising authorizeDisposableRebuild with
         // facts that trigger each failure mode, then checking the returned diagnostic codes.
-        var facts = new CompiledPolicy.RebuildDisposableFacts(
+        var facts = new RebuildDisposableFacts(
                 "refs/heads/scratch/alice-spike",
                 "7777777777777777777777777777777777777777",   // expected disposable
                 "9999999999999999999999999999999999999999",   // current disposable (stale)
@@ -442,16 +444,16 @@ public final class DisposableRebuildSteps {
                 "8888888888888888888888888888888888888888",   // replacement
                 "review-v1");
         var auth = compiledPolicy.authorizeDisposableRebuild(facts);
-        require(auth.decision() == CompiledPolicy.Decision.DENY,
+        require(auth.decision() == Decision.DENY,
                 "stale disposable must be denied");
         String diagnosticCodes = auth.diagnostics().stream()
-                .map(CompiledPolicy.Diagnostic::code)
+                .map(Diagnostic::code)
                 .reduce((a, b) -> a + "," + b).orElse("");
         require(diagnosticCodes.contains("GOV-DISPOSABLE-REBUILD-005"),
                 "must include stale disposable diagnostic but got: " + diagnosticCodes);
 
         // Stale base ref diagnostic
-        var factsStaleBase = new CompiledPolicy.RebuildDisposableFacts(
+        var factsStaleBase = new RebuildDisposableFacts(
                 "refs/heads/scratch/alice-spike",
                 "7777777777777777777777777777777777777777",
                 "7777777777777777777777777777777777777777",   // current disposable (matches)
@@ -461,16 +463,16 @@ public final class DisposableRebuildSteps {
                 "8888888888888888888888888888888888888888",
                 "review-v1");
         auth = compiledPolicy.authorizeDisposableRebuild(factsStaleBase);
-        require(auth.decision() == CompiledPolicy.Decision.DENY,
+        require(auth.decision() == Decision.DENY,
                 "stale base must be denied");
         diagnosticCodes = auth.diagnostics().stream()
-                .map(CompiledPolicy.Diagnostic::code)
+                .map(Diagnostic::code)
                 .reduce((a, b) -> a + "," + b).orElse("");
         require(diagnosticCodes.contains("GOV-DISPOSABLE-REBUILD-006"),
                 "must include stale base diagnostic but got: " + diagnosticCodes);
 
         // Unreachable replacement diagnostic (replacement == expected base OID)
-        var factsUnreachable = new CompiledPolicy.RebuildDisposableFacts(
+        var factsUnreachable = new RebuildDisposableFacts(
                 "refs/heads/scratch/alice-spike",
                 "7777777777777777777777777777777777777777",
                 "7777777777777777777777777777777777777777",
@@ -480,10 +482,10 @@ public final class DisposableRebuildSteps {
                 "1111111111111111111111111111111111111111",   // replacement == expected base => unreachable
                 "review-v1");
         auth = compiledPolicy.authorizeDisposableRebuild(factsUnreachable);
-        require(auth.decision() == CompiledPolicy.Decision.DENY,
+        require(auth.decision() == Decision.DENY,
                 "unreachable replacement must be denied");
         diagnosticCodes = auth.diagnostics().stream()
-                .map(CompiledPolicy.Diagnostic::code)
+                .map(Diagnostic::code)
                 .reduce((a, b) -> a + "," + b).orElse("");
         require(diagnosticCodes.contains("GOV-DISPOSABLE-REBUILD-007"),
                 "must include unreachable diagnostic but got: " + diagnosticCodes);

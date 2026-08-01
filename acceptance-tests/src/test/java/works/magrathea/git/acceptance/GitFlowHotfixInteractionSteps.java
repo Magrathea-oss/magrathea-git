@@ -30,9 +30,12 @@ import works.magrathea.git.governance.repository.application.PublishedProfileVer
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationMode;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
@@ -170,14 +173,14 @@ public final class GitFlowHotfixInteractionSteps {
     public void profileFixesInteraction(String interaction) {
         interactionName = interaction;
         var reintegration = hotfixDeclaration.reintegration().orElseThrow();
-        require(reintegration.interaction().name().equals(interaction),
+        require(reintegration.interactionRule().orElseThrow().behavior().name().equals(interaction),
                 "declaration interaction: " + interaction);
     }
 
     @Given("the next first-party Git Flow version defaults to REINTEGRATE_ACTIVE_RELEASE")
     public void nextVersionDefaultsToReintegrateActiveRelease() {
         var reintegration = hotfixDeclaration.reintegration().orElseThrow();
-        require(reintegration.interaction() == LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE,
+        require(reintegration.interactionRule().orElseThrow().behavior() == InteractionBehavior.REINTEGRATE,
                 "bundled default interaction is REINTEGRATE_ACTIVE_RELEASE");
     }
 

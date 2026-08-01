@@ -23,11 +23,13 @@ import works.magrathea.git.governance.repository.application.ResolveStableHotfix
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstance;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationId;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationState;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
@@ -38,7 +40,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
+import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior;
 
 /**
  * REQ-GOV-016 application orchestration. Durable intent precedes Git; identity, authority,
@@ -178,7 +180,7 @@ public final class FinishHotfixUseCase {
                                 command.acceptedMainObjectId(), currentMain))
                 .toList();
         var selectorFacts = new LifecycleReintegrationFacts(
-                reintegration.selector(), command.acceptedLifecycleSnapshotId(),
+                command.acceptedLifecycleSnapshotId(),
                 state.lifecycleSnapshotId(), state.declaredActiveReleaseRef(),
                 state.currentActiveReleaseRefs());
         var facts = new LifecycleCompletionFacts(
@@ -194,7 +196,7 @@ public final class FinishHotfixUseCase {
                 policy.compiledPolicy().authorizeLifecycleCompletion(facts);
         if (authorization.decision() != Decision.ALLOW) {
             String codes = authorization.diagnostics().stream()
-                    .map(CompiledPolicy.Diagnostic::code).reduce((left, right) -> left + "," + right)
+                    .map(Diagnostic::code).reduce((left, right) -> left + "," + right)
                     .orElse("GOV-HOTFIX-DENIED");
             throw denial(codes);
         }
@@ -280,14 +282,9 @@ public final class FinishHotfixUseCase {
         LifecycleAnnotatedTagIntent tag = current.authorization().effectPlan().effects().stream()
                 .filter(LifecycleAnnotatedTagIntent.class::isInstance)
                 .map(LifecycleAnnotatedTagIntent.class::cast).findFirst().orElseThrow();
-        LifecycleCompletionInteraction interaction = current.authorization().effectPlan().effects().stream()
-                .findFirst().map(effect -> {
-                    // Determine interaction from effect plan: 5 effects = REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP
-                    if (integrations.size() == 3) {
-                        return LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP;
-                    }
-                    return LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE;
-                }).orElse(LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE);
+        // Interaction behavior is always REINTEGRATE for hotfix finish;
+        // the integration count (2 vs 3) determines which targets are included.
+        InteractionBehavior interaction = InteractionBehavior.REINTEGRATE;
         return new ExecuteValidatedHotfixFinishPort.Command(
                 current.repositoryId(), command.principalId(), command.acceptedSourceRef(),
                 command.acceptedSourceObjectId(), integrations.stream()

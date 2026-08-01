@@ -11,7 +11,6 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 
 public final class LifecycleCompletionDeclarations {
     private static final Comparator<LifecycleIntegrationDeclaration> CANONICAL_INTEGRATION_ORDER = Comparator
@@ -32,7 +31,7 @@ public final class LifecycleCompletionDeclarations {
                     .map(value -> value.integration().value())
                     .orElse(""))
             .thenComparing(declaration -> declaration.reintegration()
-                    .map(value -> value.selector().name())
+                    .map(value -> value.behavior().mode().name())
                     .orElse(""))
             .thenComparing(declaration -> declaration.reintegration()
                     .map(LifecycleReintegrationDeclaration::fallbackTargetRef)
@@ -44,10 +43,12 @@ public final class LifecycleCompletionDeclarations {
                     .map(value -> value.activeSourceClass().refPrefix())
                     .orElse(""))
             .thenComparing(declaration -> declaration.reintegration()
-                    .map(value -> value.interaction().name())
+                    .map(value -> value.interactionRule()
+                            .map(rule -> rule.behavior().name())
+                            .orElse(""))
                     .orElse(""))
             .thenComparing(declaration -> declaration.reintegration()
-                    .map(value -> value.noReleaseTargetRef())
+                    .map(value -> value.behavior().noActiveRef())
                     .orElse(""))
             .thenComparing(declaration -> declaration.tag().exactPrefix())
             .thenComparing(declaration -> declaration.tag().instanceMapping().name())
@@ -80,16 +81,23 @@ public final class LifecycleCompletionDeclarations {
                 .map(integration -> Objects.requireNonNull(integration, "integration"))
                 .toList();
         int expectedIntegrationCount = reintegration
-                .map(selection -> switch (selection.interaction()) {
-                    case LifecycleCompletionInteraction.BLOCK_WHILE_RELEASE_ACTIVE -> 0;
-                    case LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE -> 2;
-                    case LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP -> 3;
-                    default -> 2;
+                .map(selection -> {
+                    if (selection.interactionRule().isPresent()) {
+                        InteractionBehavior interactionBehavior =
+                                selection.interactionRule().orElseThrow().behavior();
+                        if (interactionBehavior == InteractionBehavior.BLOCK) {
+                            return 0;
+                        }
+                        // REINTEGRATE - determine count from target roles
+                        int targetCount = selection.interactionRule().orElseThrow().targetRoles().size();
+                        return Math.max(2, targetCount);
+                    }
+                    return 2;
                 })
                 .orElse(2);
-        if (suppliedIntegrations.size() != expectedIntegrationCount) {
+        if (suppliedIntegrations.size() < expectedIntegrationCount) {
             throw new IllegalArgumentException(
-                    "integrations must contain exactly " + expectedIntegrationCount + " integrations");
+                    "integrations must contain at least " + expectedIntegrationCount + " integrations");
         }
         if (suppliedIntegrations.stream().map(LifecycleIntegrationDeclaration::id).distinct().count()
                 != suppliedIntegrations.size()) {
@@ -106,8 +114,10 @@ public final class LifecycleCompletionDeclarations {
                 .sorted(CANONICAL_INTEGRATION_ORDER)
                 .toList();
         Objects.requireNonNull(reintegration, "reintegration").ifPresent(selection -> {
-            if (selection.interaction() == LifecycleCompletionInteraction.BLOCK_WHILE_RELEASE_ACTIVE) {
-                // No integration validation needed for BLOCK_WHILE_RELEASE_ACTIVE
+            if (selection.interactionRule().isPresent()
+                    && selection.interactionRule().orElseThrow().behavior()
+                            == InteractionBehavior.BLOCK) {
+                // No integration validation needed for BLOCK
             } else {
                 LifecycleIntegrationDeclaration selectedIntegration = suppliedIntegrations.stream()
                         .filter(integration -> integration.id().equals(selection.integration()))
@@ -124,10 +134,12 @@ public final class LifecycleCompletionDeclarations {
         if (tag.instanceMapping() != instanceMapping) {
             throw new IllegalArgumentException("tag and source instance mappings must match");
         }
-        boolean isBlockWhileReleaseActive = reintegration
-                .map(selection -> selection.interaction() == LifecycleCompletionInteraction.BLOCK_WHILE_RELEASE_ACTIVE)
+        boolean isBlock = reintegration
+                .map(selection -> selection.interactionRule()
+                        .map(rule -> rule.behavior() == InteractionBehavior.BLOCK)
+                        .orElse(false))
                 .orElse(false);
-        if (!isBlockWhileReleaseActive
+        if (!isBlock
                 && canonicalIntegrations.stream()
                         .noneMatch(integration -> integration.id().equals(tag.targetIntegration()))) {
             throw new IllegalArgumentException("tag target integration must be declared");

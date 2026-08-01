@@ -20,9 +20,11 @@ import works.magrathea.git.governance.repository.application.ResolveCurrentRepos
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableEffectPlan;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableFacts;
 
 /**
  * REQ-GOV-033 typed application boundary for resetting one disposable ref to an existing
@@ -156,7 +158,7 @@ public final class RebuildDisposableUseCase {
         var authorization = policy.compiledPolicy().authorizeDisposableRebuild(facts);
         if (authorization.decision() != Decision.ALLOW) {
             String diagnostics = authorization.diagnostics().stream()
-                    .map(CompiledPolicy.Diagnostic::code)
+                    .map(Diagnostic::code)
                     .reduce((left, right) -> left + "," + right)
                     .orElse("GOV-DISPOSABLE-REBUILD-UNKNOWN");
             throw new IllegalStateException(
@@ -168,7 +170,7 @@ public final class RebuildDisposableUseCase {
 
     private static void validateExactPlan(
             RebuildDisposableCommand command,
-            CompiledPolicy.RebuildDisposableEffectPlan plan) {
+            RebuildDisposableEffectPlan plan) {
         if (plan.effects().size() != 1) {
             throw new IllegalStateException(
                     "Compiled disposable rebuild effect plan must contain exactly one ref reset");

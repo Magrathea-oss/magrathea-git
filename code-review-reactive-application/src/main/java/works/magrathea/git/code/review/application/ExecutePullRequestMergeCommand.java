@@ -1,7 +1,7 @@
 package works.magrathea.git.code.review.application;
 
 import java.util.Objects;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
 /** Typed command carrying the caller's accepted governance and Git concurrency tokens. */
 public record ExecutePullRequestMergeCommand(

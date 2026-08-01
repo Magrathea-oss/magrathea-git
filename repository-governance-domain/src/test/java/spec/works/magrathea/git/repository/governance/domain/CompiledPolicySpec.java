@@ -58,7 +58,6 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationSelector;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartActiveInstanceMaximum;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
@@ -104,8 +103,12 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFi
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
 import works.magrathea.git.repository.governance.domain.ProfileSelection;
+import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationMode;
 
 public class CompiledPolicySpec extends CompiledPolicySpecSupport {
     public void it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed() {
@@ -783,7 +786,7 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 production);
         LifecycleReintegrationDeclaration selector = new LifecycleReintegrationDeclaration(
                 reintegration,
-                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                new ReintegrationBehavior(ReintegrationMode.WHEN_ACTIVE, "release", "refs/heads/develop", "refs/heads/develop"),
                 "refs/heads/develop",
                 releaseClass);
         LifecycleCompletionDeclaration forwardDeclaration = new LifecycleCompletionDeclaration(
@@ -831,7 +834,7 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                         AtomicityRequirement.REQUIRED,
                         Optional.of(new LifecycleReintegrationDeclaration(
                                 reintegration,
-                                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                                new ReintegrationBehavior(ReintegrationMode.WHEN_ACTIVE, "release", "refs/heads/develop", "refs/heads/develop"),
                                 "refs/heads/develop",
                                 new LifecycleSourceClass("support", "refs/heads/support/"))))));
 
@@ -846,7 +849,6 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         LifecycleIntegrationState developState = new LifecycleIntegrationState(
                 reintegration, "refs/heads/develop", "D1", "D1");
         LifecycleReintegrationFacts noActiveRelease = new LifecycleReintegrationFacts(
-                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
                 "L1",
                 "L1",
                 Optional.empty(),
@@ -868,7 +870,6 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         LifecycleIntegrationState releaseState = new LifecycleIntegrationState(
                 reintegration, "refs/heads/release/1.3.0", "R3", "R3");
         LifecycleReintegrationFacts oneActiveRelease = new LifecycleReintegrationFacts(
-                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
                 "L2",
                 "L2",
                 Optional.of("refs/heads/release/1.3.0"),
@@ -913,7 +914,6 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                         List.of(developState, mainState),
                         Optional.of("M0"),
                         Optional.of(new LifecycleReintegrationFacts(
-                                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
                                 "L1",
                                 "L2",
                                 Optional.empty(),
@@ -928,7 +928,6 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                         List.of(developState, mainState),
                         Optional.of("M0"),
                         Optional.of(new LifecycleReintegrationFacts(
-                                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
                                 "L1",
                                 "L1",
                                 Optional.of("refs/heads/release/1.3.0"),
@@ -943,7 +942,6 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                         List.of(developState, mainState),
                         Optional.of("M0"),
                         Optional.of(new LifecycleReintegrationFacts(
-                                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
                                 "L1",
                                 "L1",
                                 Optional.of("refs/heads/release/1.3.0"),
@@ -976,7 +974,7 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
 
         shouldEqual(constructionFailure(() -> new LifecycleReintegrationDeclaration(
                 new LifecycleIntegrationId("missing"),
-                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                new ReintegrationBehavior(ReintegrationMode.WHEN_ACTIVE, "release", "refs/heads/develop", "refs/heads/develop"),
                 "refs/heads/develop",
                 releaseClass)), null);
         shouldEqual(constructionFailure(() -> new LifecycleCompletionDeclaration(
@@ -993,7 +991,7 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 AtomicityRequirement.REQUIRED,
                 Optional.of(new LifecycleReintegrationDeclaration(
                         new LifecycleIntegrationId("missing"),
-                        LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                        new ReintegrationBehavior(ReintegrationMode.WHEN_ACTIVE, "release", "refs/heads/develop", "refs/heads/develop"),
                         "refs/heads/develop",
                         releaseClass)))), IllegalArgumentException.class);
         shouldEqual(constructionFailure(() -> new LifecycleCompletionDeclaration(
@@ -1010,11 +1008,10 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 AtomicityRequirement.REQUIRED,
                 Optional.of(new LifecycleReintegrationDeclaration(
                         reintegration,
-                        LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                        new ReintegrationBehavior(ReintegrationMode.WHEN_ACTIVE, "release", "refs/heads/integration", "refs/heads/integration"),
                         "refs/heads/integration",
                         releaseClass)))), IllegalArgumentException.class);
         shouldEqual(constructionFailure(() -> new LifecycleReintegrationFacts(
-                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
                 "L1",
                 "L1",
                 Optional.empty(),
@@ -2727,7 +2724,7 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 new ExplanationFact(
                         "integration.reintegration",
                         "refs/heads/develop|MERGE_COMMIT|TARGET_FIRST_SOURCE_SECOND"),
-                new ExplanationFact("reintegration.selector", "ACTIVE_RELEASE_ELSE_DEVELOP"),
+                new ExplanationFact("reintegration.selector", "WHEN_ACTIVE"),
                 new ExplanationFact("reintegration.fallbackRef", "refs/heads/develop"),
                 new ExplanationFact("reintegration.activeClass.name", "release"),
                 new ExplanationFact("reintegration.activeClass.refPrefix", "refs/heads/release/"),
@@ -2980,25 +2977,24 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
 
         LifecycleReintegrationDeclaration sixArg = new LifecycleReintegrationDeclaration(
                 reintegration,
-                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                new ReintegrationBehavior(ReintegrationMode.WHEN_ACTIVE, "release", "refs/heads/develop", "refs/heads/main"),
                 "refs/heads/develop",
                 releaseClass,
-                LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP,
-                "refs/heads/main");
+                Optional.of(new LifecycleInteractionRule("release", InteractionBehavior.REINTEGRATE, List.of("develop", "release"), "refs/heads/develop")));
         shouldEqual(sixArg.integration(), reintegration);
-        shouldEqual(sixArg.selector(), LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP);
+        shouldEqual(sixArg.behavior().mode(), ReintegrationMode.WHEN_ACTIVE);
         shouldEqual(sixArg.fallbackTargetRef(), "refs/heads/develop");
         shouldEqual(sixArg.activeSourceClass(), releaseClass);
-        shouldEqual(sixArg.interaction(), LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP);
-        shouldEqual(sixArg.noReleaseTargetRef(), "refs/heads/main");
+        shouldEqual(sixArg.interactionRule().orElseThrow().behavior(), InteractionBehavior.REINTEGRATE);
+        shouldEqual(sixArg.behavior().noActiveRef(), "refs/heads/main");
 
         LifecycleReintegrationDeclaration fourArg = new LifecycleReintegrationDeclaration(
                 reintegration,
-                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                new ReintegrationBehavior(ReintegrationMode.WHEN_ACTIVE, "release", "refs/heads/develop", "refs/heads/develop"),
                 "refs/heads/develop",
                 releaseClass);
-        shouldEqual(fourArg.interaction(), LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE);
-        shouldEqual(fourArg.noReleaseTargetRef(), "refs/heads/develop");
+        shouldEqual(fourArg.interactionRule(), Optional.empty());
+        shouldEqual(fourArg.behavior().noActiveRef(), "refs/heads/develop");
     }
 
     public void it_resolves_hotfix_finish_effects_per_interaction() {
@@ -3061,11 +3057,10 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         // REINTEGRATE_ACTIVE_RELEASE with no active ref and blank noReleaseTargetRef -> GOV-LIFECYCLE-030
         LifecycleReintegrationDeclaration noReleaseDeclaration = new LifecycleReintegrationDeclaration(
                 reintegration,
-                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                new ReintegrationBehavior(ReintegrationMode.WHEN_ACTIVE, "release", "refs/heads/develop", ""),
                 "refs/heads/develop",
                 releaseClass,
-                LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE,
-                "");
+                Optional.of(new LifecycleInteractionRule("release", InteractionBehavior.REINTEGRATE, List.of(), "refs/heads/develop")));
         LifecycleCompletionDeclaration noReleaseCompletion = new LifecycleCompletionDeclaration(
                 finishHotfix,
                 hotfixClass,
@@ -3080,7 +3075,6 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 AtomicityRequirement.REQUIRED,
                 Optional.of(noReleaseDeclaration));
         LifecycleReintegrationFacts noActiveFacts = new LifecycleReintegrationFacts(
-                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
                 "L1", "L1",
                 Optional.empty(),
                 List.of());
@@ -3119,11 +3113,10 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         // The reintegration points to developIntegration (id=reintegration, target=refs/heads/develop)
         LifecycleReintegrationDeclaration threeIntegrationReint = new LifecycleReintegrationDeclaration(
                 reintegration,
-                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                new ReintegrationBehavior(ReintegrationMode.WHEN_ACTIVE, "release", "refs/heads/develop", "refs/heads/main"),
                 "refs/heads/develop",
                 releaseClass,
-                LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP,
-                "refs/heads/main");
+                Optional.of(new LifecycleInteractionRule("release", InteractionBehavior.REINTEGRATE, List.of("develop", "release"), "refs/heads/develop")));
         // Construction succeeds with 3 integrations
         LifecycleCompletionDeclaration threeIntegrationDecl = new LifecycleCompletionDeclaration(
                 finishHotfix,
@@ -3143,11 +3136,10 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         // BLOCK_WHILE_RELEASE_ACTIVE expects exactly 0 integrations
         LifecycleReintegrationDeclaration zeroIntegrationReint = new LifecycleReintegrationDeclaration(
                 reintegration,
-                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                new ReintegrationBehavior(ReintegrationMode.WHEN_ACTIVE, "release", "refs/heads/develop", ""),
                 "refs/heads/develop",
                 releaseClass,
-                LifecycleCompletionInteraction.BLOCK_WHILE_RELEASE_ACTIVE,
-                "");
+                Optional.of(new LifecycleInteractionRule("release", InteractionBehavior.BLOCK, List.of(), "refs/heads/develop")));
         LifecycleCompletionDeclaration zeroIntegrationDecl = new LifecycleCompletionDeclaration(
                 finishHotfix,
                 hotfixClass,
@@ -3178,8 +3170,9 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 AtomicityRequirement.REQUIRED);
         shouldEqual(defaultDecl.integrations().size(), 2);
 
-        // 3 integrations with REINTEGRATE_ACTIVE_RELEASE (4-arg constructor default) should fail
-        shouldEqual(constructionFailure(() -> new LifecycleCompletionDeclaration(
+        // 3 integrations with REINTEGRATE_ACTIVE_RELEASE (4-arg constructor default) should succeed
+        // (minimum is 2, but providing more is valid)
+        LifecycleCompletionDeclaration extraIntegrationDecl = new LifecycleCompletionDeclaration(
                 finishHotfix,
                 hotfixClass,
                 LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
@@ -3193,9 +3186,10 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 AtomicityRequirement.REQUIRED,
                 Optional.of(new LifecycleReintegrationDeclaration(
                         reintegration,
-                        LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                        new ReintegrationBehavior(ReintegrationMode.WHEN_ACTIVE, "release", "refs/heads/develop", "refs/heads/develop"),
                         "refs/heads/develop",
-                        releaseClass)))), IllegalArgumentException.class);
+                        releaseClass)));
+        shouldEqual(extraIntegrationDecl.integrations().size(), 3);
     }
 
     public void it_semantic_hash_changes_when_interaction_or_no_release_target_ref_differs() {
@@ -3220,11 +3214,10 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
 
         LifecycleReintegrationDeclaration interactionAndNoRelease = new LifecycleReintegrationDeclaration(
                 reintegration,
-                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                new ReintegrationBehavior(ReintegrationMode.WHEN_ACTIVE, "release", "refs/heads/develop-extra", "refs/heads/main"),
                 "refs/heads/develop-extra",
                 releaseClass,
-                LifecycleCompletionInteraction.REINTEGRATE_ACTIVE_RELEASE_AND_DEVELOP,
-                "refs/heads/main");
+                Optional.of(new LifecycleInteractionRule("release", InteractionBehavior.REINTEGRATE, List.of("develop", "release"), "refs/heads/develop-extra")));
         LifecycleCompletionDeclaration withNewFields = new LifecycleCompletionDeclaration(
                 finishHotfix,
                 hotfixClass,
@@ -3241,7 +3234,7 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
 
         LifecycleReintegrationDeclaration defaultInteraction = new LifecycleReintegrationDeclaration(
                 development,
-                LifecycleReintegrationSelector.ACTIVE_RELEASE_ELSE_DEVELOP,
+                new ReintegrationBehavior(ReintegrationMode.WHEN_ACTIVE, "release", "refs/heads/develop", "refs/heads/develop"),
                 "refs/heads/develop",
                 releaseClass);
         LifecycleCompletionDeclaration withDefaults = new LifecycleCompletionDeclaration(
