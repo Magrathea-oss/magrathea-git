@@ -1,0 +1,848 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0039-compiled-policy-lifecycle-interaction-rule-semantic-identity",
+  "parentEpisodeId": "0002-semantic-policy-hash-canonical-framing",
+  "continuationId": "compiled-policy-lifecycle-interaction-rule-semantic-identity",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+    "initialCommit": "0146a1f9baab51e33ebe8a7cafe77ee7a1093f0a",
+    "initialTree": "04311c5741758c54b000f705e9a9c553e58004c3",
+    "finalCommit": "0146a1f9baab51e33ebe8a7cafe77ee7a1093f0a",
+    "finalTree": "aa6955aad43816ffc42ff0649646cbbbbf870db4",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-3790931",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-3790931; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 (JShell 21.0.11 and JavaSpec java21 profile)",
+    "buildTool": "Maven",
+    "repositoryStatus": "Clean initial worktree; exact uncommitted three-path pure-domain delta; unchanged HEAD; captured final temporary-index tree aa6955aad43816ffc42ff0649646cbbbbf870db4.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement exactly one pure-domain ADR-0016 slice: every behavior-affecting `LifecycleInteractionRule` field inside a lifecycle reintegration declaration participates in `CompiledPolicy` semantic identity.\n\nApproved behavior:\n- otherwise-identical lifecycle-completion policies differing only in one interaction-rule field produce different semantic hashes;\n- canonical hash input includes interaction active type, behavior, ordered/canonical target roles, and fallback ref/other present rule fields;\n- absence retains the existing hash;\n- evaluation behavior remains unchanged.\n\nRequirements:\n1. Clean baseline/fingerprint/domain specs.\n2. Exactly one meaningful RED example in CompiledPolicySpec exercising changed-rule/different-hash (cover the complete field set coherently in one example, not multiple behaviors).\n3. RED before production change.\n4. Smallest change to semantic normalization/canonical ordering only unless a constructor invariant is strictly required.\n5. Do not change Snapshot structure, cross/disposable semantics, persistence/YAML/application/infrastructure/acceptance/docs/Gherkin/Maven/dataset, other duplicate types, or lifecycle evaluation.\n6. GREEN selected/CompiledPolicySpec/full domain Maven/diagnostics/diff.\n7. Return sealed trajectory and downstream persistence handoff.\n\nOne behavior only.",
+    "requirements": [
+      "ADR-0016 capability-complete workflow-neutral CompiledPolicy semantic identity.",
+      "Every present LifecycleInteractionRule field participates in semantic identity; absence preserves the historical hash and lifecycle evaluation remains unchanged."
+    ],
+    "requirementIds": [
+      "ADR-0016"
+    ],
+    "scenarioIds": [
+      "ADR-0016-LIFECYCLE-INTERACTION-RULE-SEMANTIC-IDENTITY"
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionDeclarations.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "repository-governance-domain/target/** (ignored verification/tooling evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "The immutable source is a complete sealed spec-driven pure-domain JavaSpec RAW_EVENT_STREAM with exact executable provenance, a clean initial Git boundary, one behavior and one example, chronological meaningful RED/GREEN, exact three-path scope, complete patch/tree binding, and broad GREEN. Raw behavior is accepted; SFT derivation is blocked by the current project agent-contract gate and was not requested in this raw-chronology-only pass.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 574 links, source hashes, seal bindings, and the terminal hash independently agree."
+      },
+      {
+        "name": "toolCallResultPairing",
+        "status": "PASS",
+        "evidence": "All 101 structured calls pair with matching starts, ends, and complete result messages with exact names, arguments, and observable result content."
+      },
+      {
+        "name": "agentPromptWorkflow",
+        "status": "PASS",
+        "evidence": "spec-driven, bdd-java, RAW_EVENT_STREAM, implementation prompt v9, capture prompt v11, model, agent-definition hash, and explicit registry fingerprints are bound."
+      },
+      {
+        "name": "initialGitBoundary",
+        "status": "PASS",
+        "evidence": "The trace begins from a clean Git worktree at commit 0146a1f9... and tree 04311c57...."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Pre-baseline sequence 33 records the exact selected JAR path, launcher version, and SHA-256."
+      },
+      {
+        "name": "continuationDiscipline",
+        "status": "PASS",
+        "evidence": "The subject, specification, interaction-rule record, and both collaborators existed initially; describe/generate were correctly not repeated."
+      },
+      {
+        "name": "baselinePathCorrection",
+        "status": "WARN",
+        "evidence": "One wrong-working-directory baseline command exits 127 without writes before the authoritative corrected baselines pass."
+      },
+      {
+        "name": "baseline",
+        "status": "PASS",
+        "evidence": "Authoritative 35/35 subject, 102/102 domain, and quiet Maven test baselines precede every edit; Git remains clean."
+      },
+      {
+        "name": "historicalAbsenceProbeCorrection",
+        "status": "WARN",
+        "evidence": "One ambiguous-import JShell probe produces symbol errors without writes; the corrected pre-edit probe captures the historical absent-rule hash."
+      },
+      {
+        "name": "redGreenChronology",
+        "status": "PASS",
+        "evidence": "Exactly one specification edit precedes a focused [true,true,true,true] same-hash RED; two bounded production edits follow, then focused 1/1, subject 36/36, domain 103/103, Maven verify, and diagnostics GREEN."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "Exactly one example covers complete lifecycle interaction-rule semantic identity as one coherent behavior."
+      },
+      {
+        "name": "specIntegrity",
+        "status": "PASS",
+        "evidence": "The specification patch adds one 98-line public it_ method and removes or rewrites no pre-existing assertion."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly three authorized pure-domain paths changed; all pre/post hashes and the exact final tree agree."
+      },
+      {
+        "name": "boundedPatchReplay",
+        "status": "PASS",
+        "evidence": "The complete authentic seal patch is byte-identical to the initial-tree-to-final-tree binary diff and binds tree aa6955aa...."
+      },
+      {
+        "name": "completeInteractionRuleIdentity",
+        "status": "PASS",
+        "evidence": "All four record fields—activeType, behavior, ordered targetRoles, and fallbackRef—are conditionally normalized and individually proven hash-significant."
+      },
+      {
+        "name": "canonicalDeclarationOrdering",
+        "status": "PASS",
+        "evidence": "The lifecycle-completion comparator includes the complete interaction-rule field set and the example proves reversed declaration input produces the same snapshot."
+      },
+      {
+        "name": "historicalAbsenceBehavior",
+        "status": "PASS",
+        "evidence": "The sealed pre-edit absent-rule hash and final assertion agree; absent rules add no semantic fields."
+      },
+      {
+        "name": "evaluationBehaviorUnchanged",
+        "status": "PASS",
+        "evidence": "No Snapshot, CompiledPolicy, or evaluator path changed; existing subject/domain behavior remains GREEN."
+      },
+      {
+        "name": "providerTransportRecovery",
+        "status": "WARN",
+        "evidence": "One zero-content WebSocket failure occurs after GREEN; execution resumes without tool-call loss or duplication and exits 0."
+      },
+      {
+        "name": "downstreamScope",
+        "status": "PASS",
+        "evidence": "Persistence/YAML, application, infrastructure, acceptance, documentation, Gherkin, Maven configuration, cross/disposable semantics, and broader ADR-0016 behavior are excluded and unchanged."
+      },
+      {
+        "name": "agentContracts",
+        "status": "FAIL",
+        "evidence": "Installed validation fails four parent-owned AGENTS.md policy checks; dataset-writer cannot repair that file."
+      },
+      {
+        "name": "workflowOwnedSchema",
+        "status": "PASS",
+        "evidence": "This episode is validated directly against the installed workflow-owned V2 schema."
+      },
+      {
+        "name": "sftCandidatePrivacyValidator",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No derived candidate is emitted in this raw-chronology-only pass."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 15,
+      "timestamp": "2026-08-01T20:05:30.982Z",
+      "eventType": "capture_environment",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "env | LC_ALL=C sort | grep -E '^(MULTI_AGENT_TRACE_|PI_)'"
+      },
+      "result": "Trace ID, event-stream path, metadata path, provider/model, and reasoning level were present.",
+      "exitCode": 0,
+      "summary": "Training-grade raw capture availability was confirmed before source discovery or editing."
+    },
+    {
+      "sequence": 21,
+      "timestamp": "2026-08-01T20:05:34.648Z",
+      "eventType": "initial_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Clean initial worktree confirmed."
+    },
+    {
+      "sequence": 33,
+      "timestamp": "2026-08-01T20:05:42.091Z",
+      "eventType": "launcher_fingerprint",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./bin/javaspec --launcher-fingerprint"
+      },
+      "result": "Launcher 1.0.0-RC4-dev-3790931; exact selected Maven JAR; SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b.",
+      "exitCode": 0,
+      "summary": "Exact JavaSpec executable bound before every baseline."
+    },
+    {
+      "sequence": 249,
+      "timestamp": "2026-08-01T20:08:48.600Z",
+      "eventType": "base_commit_tree",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git rev-parse HEAD && git rev-parse 'HEAD^{tree}'"
+      },
+      "result": "Commit 0146a1f9baab51e33ebe8a7cafe77ee7a1093f0a; tree 04311c5741758c54b000f705e9a9c553e58004c3.",
+      "exitCode": 0,
+      "summary": "Existing-subject base boundary bound."
+    },
+    {
+      "sequence": 261,
+      "timestamp": "2026-08-01T20:08:57.431Z",
+      "eventType": "baseline_path_correction",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "../bin/javaspec run ... CompiledPolicy baseline"
+      },
+      "result": "Launcher path not found from the repository root; command exited 127.",
+      "exitCode": 127,
+      "summary": "Wrong-working-directory baseline attempt retained; no source write occurred."
+    },
+    {
+      "sequence": 267,
+      "timestamp": "2026-08-01T20:09:02.479Z",
+      "eventType": "subject_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --constructor-policy preserve ... --class works.magrathea.git.repository.governance.domain.CompiledPolicy"
+      },
+      "result": "Examples: 35 total, 35 passed, zero failed or pending.",
+      "exitCode": 0,
+      "summary": "Complete subject baseline passed before editing."
+    },
+    {
+      "sequence": 273,
+      "timestamp": "2026-08-01T20:09:06.621Z",
+      "eventType": "domain_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --constructor-policy preserve ..."
+      },
+      "result": "Examples: 102 total, 102 passed, zero failed or pending.",
+      "exitCode": 0,
+      "summary": "Authoritative complete domain baseline passed before editing."
+    },
+    {
+      "sequence": 279,
+      "timestamp": "2026-08-01T20:09:16.659Z",
+      "eventType": "maven_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "mvn -q -pl repository-governance-domain test"
+      },
+      "result": "Quiet command completed with no output.",
+      "exitCode": 0,
+      "summary": "Configured Maven module baseline exited successfully."
+    },
+    {
+      "sequence": 285,
+      "timestamp": "2026-08-01T20:09:19.687Z",
+      "eventType": "post_baseline_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Baseline commands left the source worktree clean."
+    },
+    {
+      "sequence": 291,
+      "timestamp": "2026-08-01T20:09:24.824Z",
+      "eventType": "pre_edit_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum specification, semantic fields, and lifecycle comparator"
+      },
+      "result": "All three preimages captured.",
+      "exitCode": 0,
+      "summary": "Continuation preimages recorded before the specification edit."
+    },
+    {
+      "sequence": 321,
+      "timestamp": "2026-08-01T20:10:53.236Z",
+      "eventType": "historical_hash_probe_correction",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "JShell absent-rule CompiledPolicy semantic hash with wildcard imports"
+      },
+      "result": "Ambiguous nested and package-level lifecycle names produced symbol errors; no source write.",
+      "exitCode": 0,
+      "summary": "The failed discovery probe is retained and corrected with explicit imports."
+    },
+    {
+      "sequence": 327,
+      "timestamp": "2026-08-01T20:11:10.916Z",
+      "eventType": "historical_absent_rule_hash",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "JShell absent-rule CompiledPolicy semantic hash with explicit imports"
+      },
+      "result": "sha256:243d1a964d34943fd46aefedb638cfda387c6889b54fb145bdc2557e91ecd2b0",
+      "exitCode": 0,
+      "summary": "Historical absence identity captured before editing."
+    },
+    {
+      "sequence": 339,
+      "timestamp": "2026-08-01T20:13:12.463Z",
+      "eventType": "specification_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "behavior": "it_includes_every_lifecycle_interaction_rule_field_in_semantic_identity"
+      },
+      "result": "One bounded replacement added exactly one JavaSpec example.",
+      "exitCode": 0,
+      "summary": "Single behavior example added first."
+    },
+    {
+      "sequence": 351,
+      "timestamp": "2026-08-01T20:13:18.806Z",
+      "eventType": "pre_red_scope",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --stat"
+      },
+      "result": "CompiledPolicySpec.java only; 98 insertions.",
+      "exitCode": 0,
+      "summary": "No production file changed before RED."
+    },
+    {
+      "sequence": 363,
+      "timestamp": "2026-08-01T20:13:27.861Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "selected lifecycle interaction-rule semantic-identity JavaSpec RED"
+      },
+      "result": "Expected [false, false, false, false] but got [true, true, true, true]; 0/1 passed.",
+      "exitCode": 1,
+      "summary": "Meaningful missing-semantic-identity expectation RED established."
+    },
+    {
+      "sequence": 375,
+      "timestamp": "2026-08-01T20:13:37.718Z",
+      "eventType": "pre_production_scope",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --short --untracked-files=all"
+      },
+      "result": "Only CompiledPolicySpec.java was modified.",
+      "exitCode": 0,
+      "summary": "Specification-only RED boundary reconfirmed."
+    },
+    {
+      "sequence": 381,
+      "timestamp": "2026-08-01T20:13:50.472Z",
+      "eventType": "semantic_fields_implementation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java"
+      },
+      "result": "One bounded replacement succeeded.",
+      "exitCode": 0,
+      "summary": "Present rules now add activeType, behavior, target-role count/positions, and fallbackRef to normalized semantic fields."
+    },
+    {
+      "sequence": 405,
+      "timestamp": "2026-08-01T20:14:13.735Z",
+      "eventType": "canonical_order_implementation",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionDeclarations.java"
+      },
+      "result": "One bounded replacement succeeded.",
+      "exitCode": 0,
+      "summary": "Canonical declaration ordering now compares the complete interaction-rule field set."
+    },
+    {
+      "sequence": 429,
+      "timestamp": "2026-08-01T20:14:32.536Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "selected lifecycle interaction-rule semantic-identity JavaSpec GREEN"
+      },
+      "result": "Examples: 1 total, 1 passed, zero failed or pending.",
+      "exitCode": 0,
+      "summary": "Focused behavior passed."
+    },
+    {
+      "sequence": 435,
+      "timestamp": "2026-08-01T20:14:39.765Z",
+      "eventType": "subject_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "complete CompiledPolicy JavaSpec GREEN"
+      },
+      "result": "Examples: 36 total, 36 passed, zero failed or pending.",
+      "exitCode": 0,
+      "summary": "Complete subject passed."
+    },
+    {
+      "sequence": 441,
+      "timestamp": "2026-08-01T20:14:43.318Z",
+      "eventType": "domain_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "complete Java 21 preserve-constructor domain JavaSpec GREEN"
+      },
+      "result": "Examples: 103 total, 103 passed, zero failed or pending.",
+      "exitCode": 0,
+      "summary": "All domain specifications passed."
+    },
+    {
+      "sequence": 447,
+      "timestamp": "2026-08-01T20:14:52.039Z",
+      "eventType": "module_verify_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "mvn -q -pl repository-governance-domain verify"
+      },
+      "result": "Quiet command completed with no output.",
+      "exitCode": 0,
+      "summary": "Repository-governance domain Maven verify exited successfully."
+    },
+    {
+      "sequence": 459,
+      "timestamp": "2026-08-01T20:15:06.121Z",
+      "eventType": "refactorkit_green_diagnostics",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit diagnostics repository-governance-domain"
+      },
+      "result": "No diagnostics.",
+      "exitCode": 0,
+      "summary": "Post-GREEN structural diagnostics passed."
+    },
+    {
+      "sequence": 481,
+      "timestamp": "2026-08-01T20:15:31.785Z",
+      "eventType": "provider_transport_recovery",
+      "actor": "spec-driven",
+      "toolName": "assistant",
+      "arguments": null,
+      "result": "Zero-content assistant turn stopped with provider_transport_failure: WebSocket error.",
+      "exitCode": null,
+      "summary": "Transport failed after behavior verification; the agent resumed without repeating or losing a tool call."
+    },
+    {
+      "sequence": 487,
+      "timestamp": "2026-08-01T20:15:54.929Z",
+      "eventType": "final_diff_check",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --check"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Final whitespace check passed after transport recovery."
+    },
+    {
+      "sequence": 505,
+      "timestamp": "2026-08-01T20:16:10.935Z",
+      "eventType": "final_scope_names",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --name-only"
+      },
+      "result": "Exactly three authorized paths.",
+      "exitCode": 0,
+      "summary": "Final path scope confirmed."
+    },
+    {
+      "sequence": 511,
+      "timestamp": "2026-08-01T20:16:13.689Z",
+      "eventType": "final_scope_status",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "Exactly three modified tracked paths; no other path.",
+      "exitCode": 0,
+      "summary": "Final authorized scope confirmed."
+    },
+    {
+      "sequence": 517,
+      "timestamp": "2026-08-01T20:16:18.730Z",
+      "eventType": "final_file_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum three changed files"
+      },
+      "result": "All final source and specification postimage hashes captured.",
+      "exitCode": 0,
+      "summary": "Final behavior postimages bound."
+    },
+    {
+      "sequence": 523,
+      "timestamp": "2026-08-01T20:16:26.588Z",
+      "eventType": "final_report_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum baseline, RED, and GREEN JavaSpec reports"
+      },
+      "result": "Six report postimage hashes captured.",
+      "exitCode": 0,
+      "summary": "Sealed JavaSpec report evidence bound."
+    },
+    {
+      "sequence": 529,
+      "timestamp": "2026-08-01T20:16:39.189Z",
+      "eventType": "final_worktree_tree",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "temporary-index add/write-tree for three authorized paths"
+      },
+      "result": "aa6955aad43816ffc42ff0649646cbbbbf870db4",
+      "exitCode": 0,
+      "summary": "Exact uncommitted worktree tree bound."
+    },
+    {
+      "sequence": 547,
+      "timestamp": "2026-08-01T20:16:55.369Z",
+      "eventType": "final_patch_hash",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --binary | sha256sum"
+      },
+      "result": "c8b03f0eb4e1fb5db380c558b8ddb8911b2c24d4dc62e6a298ab080604bccaca",
+      "exitCode": 0,
+      "summary": "Exact three-path patch bound."
+    },
+    {
+      "sequence": 569,
+      "timestamp": "2026-08-01T20:18:53.515Z",
+      "eventType": "final_handoff",
+      "actor": "spec-driven",
+      "toolName": "assistant",
+      "arguments": null,
+      "result": "Final handoff binds behavior, prompt versions, JavaSpec provenance, RED/GREEN, three path hashes, exact final tree, reports, and excluded downstream scope.",
+      "exitCode": 0,
+      "summary": "Spec-driven reported implemented-and-validated GREEN with pending automatic seal."
+    },
+    {
+      "sequence": 573,
+      "timestamp": "2026-08-01T20:18:53.611Z",
+      "eventType": "process_exit",
+      "actor": "spec-driven",
+      "toolName": null,
+      "arguments": null,
+      "result": "Exit code 0.",
+      "exitCode": 0,
+      "summary": "Trajectory process exited successfully and the harness completed the seal."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0039-compiled-policy-lifecycle-interaction-rule-semantic-identity/bounded-behavior.patch",
+      "sha256": "c8b03f0eb4e1fb5db380c558b8ddb8911b2c24d4dc62e6a298ab080604bccaca",
+      "byteSize": 11215,
+      "description": "Complete seal-bound three-path pure-domain delta; byte-identical to the initial-tree-to-final-tree binary diff and bound to tree aa6955aa...."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "./bin/javaspec --launcher-fingerprint",
+        "exitCode": 0,
+        "summary": "Exact selected JavaSpec executable captured before baseline."
+      },
+      {
+        "command": "complete CompiledPolicy JavaSpec baseline",
+        "exitCode": 0,
+        "summary": "Pre-edit subject baseline passed 35/35."
+      },
+      {
+        "command": "complete domain JavaSpec baseline with --profile java21 --constructor-policy preserve",
+        "exitCode": 0,
+        "summary": "Authoritative pre-edit domain baseline passed 102/102 with zero pending."
+      },
+      {
+        "command": "mvn -q -pl repository-governance-domain test",
+        "exitCode": 0,
+        "summary": "Pre-edit Maven module baseline exited successfully."
+      },
+      {
+        "command": "selected lifecycle interaction-rule semantic-identity JavaSpec RED",
+        "exitCode": 1,
+        "summary": "Four changed-field policies retained the original hash, establishing meaningful expectation RED."
+      },
+      {
+        "command": "selected lifecycle interaction-rule semantic-identity JavaSpec GREEN",
+        "exitCode": 0,
+        "summary": "Focused behavior passed 1/1."
+      },
+      {
+        "command": "complete CompiledPolicy JavaSpec GREEN",
+        "exitCode": 0,
+        "summary": "Complete subject passed 36/36."
+      },
+      {
+        "command": "complete domain JavaSpec GREEN with --profile java21 --constructor-policy preserve",
+        "exitCode": 0,
+        "summary": "Complete domain passed 103/103 with zero pending."
+      },
+      {
+        "command": "mvn -q -pl repository-governance-domain verify",
+        "exitCode": 0,
+        "summary": "Module verify exited successfully."
+      },
+      {
+        "command": "refactorkit diagnostics repository-governance-domain",
+        "exitCode": 0,
+        "summary": "Final diagnostics reported No diagnostics."
+      },
+      {
+        "command": "git diff --check and exact three-path status assertion",
+        "exitCode": 0,
+        "summary": "Final whitespace and scope checks passed."
+      },
+      {
+        "command": "dataset-writer static git diff --binary initialTree finalTree",
+        "exitCode": 0,
+        "summary": "Authentic seal patch matched the complete three-path tree delta byte-for-byte; no implementation verification was re-executed."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0039-compiled-policy-lifecycle-interaction-rule-semantic-identity/trace-validation.json",
+        "sha256": "d8ad4e1140ade13ffaa934ad0e71ccedd238146f8b1f283c8bcd633c82c2b4e0",
+        "mediaType": "application/json",
+        "byteSize": 10501,
+        "description": "Independent sealed chronology, integrity, scope, behavior, and candidate-gate validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0039-compiled-policy-lifecycle-interaction-rule-semantic-identity/bounded-behavior.patch",
+        "sha256": "c8b03f0eb4e1fb5db380c558b8ddb8911b2c24d4dc62e6a298ab080604bccaca",
+        "mediaType": "text/x-patch",
+        "byteSize": 11215,
+        "description": "Complete seal-bound three-path behavior delta, byte-identical to the initial-tree-to-final-tree binary diff."
+      },
+      {
+        "path": "docs/dataset/artifacts/0039-compiled-policy-lifecycle-interaction-rule-semantic-identity/evidence-summary.md",
+        "sha256": "58599471acd08770e3c8100b73f9273612ceb718a089a2b70cebfc2c49b60e68",
+        "mediaType": "text/markdown",
+        "byteSize": 6011,
+        "description": "Evidence, chronology, scope, and blocking-gate summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0039-compiled-policy-lifecycle-interaction-rule-semantic-identity/resume-capsule.md",
+        "sha256": "a057ba8431f7de139d373abcae261367874444954cc5c53287071892c707fd32",
+        "mediaType": "text/markdown",
+        "byteSize": 3299,
+        "description": "Safe resume and policy-correction capsule."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "All LifecycleInteractionRule fields conditionally participate in canonical CompiledPolicy semantic identity, declaration order is deterministic, absent rules preserve the historical hash, evaluation code remains unchanged, and repository-governance-domain is GREEN. SFT derivation is separately blocked."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": 272000,
+    "peakContextTokens": null,
+    "totalInputTokens": 334263,
+    "cachedInputTokens": 7700480,
+    "outputTokens": 25404,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 87
+  },
+  "curation": {
+    "status": "BEHAVIOR_VERIFIED",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "No independent dataset-curator review has occurred; dataset-writer did not self-approve.",
+      "No SFT messages candidate is emitted because this pass was explicitly limited to raw chronology and the installed project agent-contract validator fails four parent-owned AGENTS.md checks.",
+      "One wrong-working-directory subject-baseline command exited 127 without writes; the corrected authoritative baseline passed before editing.",
+      "The first pre-edit JShell absence-hash probe used ambiguous imports and produced symbol errors without writes; the corrected probe captured the historical hash.",
+      "One zero-content WebSocket transport failure occurred after behavior verification; the agent resumed, completed evidence binding, and exited 0 without tool-call loss or duplication.",
+      "Raw tool results retain private machine paths and documented harness truncation trailers; no derived candidate was emitted or privacy-certified in this run.",
+      "Persistence/YAML, application, infrastructure, acceptance, documentation, Gherkin, codec composition, and broader ADR-0016 work remain outside this slice.",
+      "No reward, RL sidecar, preference artifact, evaluation case, candidate, or final curation approval was emitted."
+    ],
+    "sftEligibility": {
+      "status": "BLOCKED_NO_CANDIDATE",
+      "reason": "Raw behavior is verified, but SFT derivation is outside this raw-chronology-only delegation and blocked by the failing current project agent-contract gate. Parent policy correction and a fresh dataset-writer derivation run are required before independent curator review; no clean spec-driven rerun is required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No derived evaluation artifact or independent approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0039-compiled-policy-lifecycle-interaction-rule-semantic-identity/events.jsonl",
+      "sha256": "b5178b7b058dc7c93b94fe696e452fabdbfb70bc3299d5be406f0ab7ab59e992",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 2527361,
+      "description": "Immutable sealed raw event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0039-compiled-policy-lifecycle-interaction-rule-semantic-identity/metadata.json",
+      "sha256": "88d85ac80b24a82eabd6c15539e39ae2975d069453488131a9a4311cf2b72048",
+      "mediaType": "application/json",
+      "byteSize": 2289,
+      "description": "Immutable trajectory metadata with runtime prompt v11."
+    },
+    {
+      "path": "docs/dataset/artifacts/0039-compiled-policy-lifecycle-interaction-rule-semantic-identity/seal.json",
+      "sha256": "4e3e6dc3e06cfb91ccb13ea59fc0b9f864ac4392cb325a84cd779212bc33c035",
+      "mediaType": "application/json",
+      "byteSize": 2212,
+      "description": "Immutable complete trajectory seal."
+    },
+    {
+      "path": "docs/dataset/artifacts/0039-compiled-policy-lifecycle-interaction-rule-semantic-identity/sealed-worktree.patch",
+      "sha256": "c8b03f0eb4e1fb5db380c558b8ddb8911b2c24d4dc62e6a298ab080604bccaca",
+      "mediaType": "text/x-patch",
+      "byteSize": 11215,
+      "description": "Authentic complete seal-bound three-path patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0039-compiled-policy-lifecycle-interaction-rule-semantic-identity/bounded-behavior.patch",
+      "sha256": "c8b03f0eb4e1fb5db380c558b8ddb8911b2c24d4dc62e6a298ab080604bccaca",
+      "mediaType": "text/x-patch",
+      "byteSize": 11215,
+      "description": "Complete seal-bound three-path behavior delta, byte-identical to the initial-tree-to-final-tree binary diff."
+    },
+    {
+      "path": "docs/dataset/artifacts/0039-compiled-policy-lifecycle-interaction-rule-semantic-identity/trace-validation.json",
+      "sha256": "d8ad4e1140ade13ffaa934ad0e71ccedd238146f8b1f283c8bcd633c82c2b4e0",
+      "mediaType": "application/json",
+      "byteSize": 10501,
+      "description": "Independent sealed chronology, integrity, scope, behavior, and candidate-gate validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0039-compiled-policy-lifecycle-interaction-rule-semantic-identity/evidence-summary.md",
+      "sha256": "58599471acd08770e3c8100b73f9273612ceb718a089a2b70cebfc2c49b60e68",
+      "mediaType": "text/markdown",
+      "byteSize": 6011,
+      "description": "Evidence, chronology, scope, and blocking-gate summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0039-compiled-policy-lifecycle-interaction-rule-semantic-identity/resume-capsule.md",
+      "sha256": "a057ba8431f7de139d373abcae261367874444954cc5c53287071892c707fd32",
+      "mediaType": "text/markdown",
+      "byteSize": 3299,
+      "description": "Safe resume and policy-correction capsule."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "0146a1f9baab51e33ebe8a7cafe77ee7a1093f0a",
+    "currentTree": "aa6955aad43816ffc42ff0649646cbbbbf870db4",
+    "requirementIds": [
+      "ADR-0016"
+    ],
+    "scenarioIds": [
+      "ADR-0016-LIFECYCLE-INTERACTION-RULE-SEMANTIC-IDENTITY"
+    ],
+    "currentBehavior": "Every present LifecycleInteractionRule field—activeType, behavior, ordered targetRoles, and fallbackRef—conditionally participates in CompiledPolicy semantic identity; lifecycle-completion declarations use the same complete canonical order; absent rules preserve the historical hash; lifecycle evaluation code is unchanged.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java",
+        "sha256": "91763d0755e5486a9ae1bc67af681427d7a3c0c1e57c4bfaab38b674be278292",
+        "byteSize": 25984
+      },
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionDeclarations.java",
+        "sha256": "6a7b0a173b00b2af4a8573df82c7d2067787d774689b035d7e919f6cc14f00df",
+        "byteSize": 11104
+      },
+      {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "sha256": "a859c90906402db8ed4d6bcf46a9f4b441b12a5430fc28c70d335d3c3f40edab",
+        "byteSize": 202215
+      }
+    ],
+    "lastVerifiedResult": "Sealed focused JavaSpec 1/1; complete CompiledPolicy 36/36; complete domain 103/103; Maven verify exit 0; zero pending; no RefactorKit diagnostics; exact three-path final tree bound.",
+    "lastFailureOrStop": "Meaningful RED: four one-field rule variants retained the original hash. Dataset derivation later stopped on four current parent-owned AGENTS.md contract failures.",
+    "unresolvedWork": [
+      "Parent correction of four AGENTS.md contract failures.",
+      "Fresh privacy-safe dataset-writer candidate derivation and later independent dataset-curator review after policy correction.",
+      "Persistence/YAML, application, infrastructure, acceptance, documentation, Gherkin, codec composition, and broader ADR-0016 work outside this one behavior."
+    ],
+    "allowedFiles": [
+      "docs/dataset/** (dataset-writer append-only evidence and later derivation)",
+      "AGENTS.md (parent-owned policy correction; dataset-writer must not edit)",
+      "non-domain consumer modules (story-driven only)"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-3790931; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b",
+    "nextPermittedAction": "Parent corrects the project policy gate, then re-delegates this immutable raw episode to dataset-writer for fresh privacy-safe candidate derivation; do not rewrite trace history or rerun product behavior solely for dataset capture."
+  }
+}

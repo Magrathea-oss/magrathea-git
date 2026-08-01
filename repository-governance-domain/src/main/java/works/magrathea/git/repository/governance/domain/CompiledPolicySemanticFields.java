@@ -234,6 +234,23 @@ final class CompiledPolicySemanticFields {
                             reintegration.activeSourceClass().name());
                     fields.put(prefix + "reintegration.activeSourceClass.refPrefix",
                             reintegration.activeSourceClass().refPrefix());
+                    reintegration.interactionRule().ifPresent(interactionRule -> {
+                        String interactionPrefix = prefix + "reintegration.interactionRule.";
+                        fields.put(interactionPrefix + "activeType",
+                                interactionRule.activeType());
+                        fields.put(interactionPrefix + "behavior",
+                                interactionRule.behavior().name());
+                        fields.put(interactionPrefix + "targetRole.count",
+                                Integer.toString(interactionRule.targetRoles().size()));
+                        for (int roleIndex = 0;
+                                roleIndex < interactionRule.targetRoles().size();
+                                roleIndex++) {
+                            fields.put(interactionPrefix + "targetRole." + roleIndex,
+                                    interactionRule.targetRoles().get(roleIndex));
+                        }
+                        fields.put(interactionPrefix + "fallbackRef",
+                                interactionRule.fallbackRef());
+                    });
                 });
                 fields.put(prefix + "tag.exactPrefix",
                         declaration.tag().exactPrefix());

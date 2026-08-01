@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "07d7ca69-a83d-42ea-963c-b5250dd00bac",
+  "startedAt": "2026-08-01T20:05:09.274Z",
+  "sealedAt": "2026-08-01T20:18:53.629Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 574,
+  "finalEventHash": "b1162472fc00e6b5320b1e111fd406d350f9f6a2e7d0bbc0b96e8022044121b3",
+  "eventsSha256": "b5178b7b058dc7c93b94fe696e452fabdbfb70bc3299d5be406f0ab7ab59e992",
+  "metadataSha256": "88d85ac80b24a82eabd6c15539e39ae2975d069453488131a9a4311cf2b72048",
+  "patchSha256": "c8b03f0eb4e1fb5db380c558b8ddb8911b2c24d4dc62e6a298ab080604bccaca",
+  "changedFiles": [
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionDeclarations.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "status": ".M"
+    }
+  ],
+  "initialGit": {
+    "head": "0146a1f9baab51e33ebe8a7cafe77ee7a1093f0a",
+    "tree": "04311c5741758c54b000f705e9a9c553e58004c3",
+    "statusPorcelainV2": ""
+  },
+  "finalGit": {
+    "head": "0146a1f9baab51e33ebe8a7cafe77ee7a1093f0a",
+    "tree": "04311c5741758c54b000f705e9a9c553e58004c3",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 c2b9016e4174bd75cfce73685fb8d51c1e6ff9cc c2b9016e4174bd75cfce73685fb8d51c1e6ff9cc repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java\n1 .M N... 100644 100644 100644 7bd5c67f4c633ec03fba8829e05108bbec47257c 7bd5c67f4c633ec03fba8829e05108bbec47257c repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionDeclarations.java\n1 .M N... 100644 100644 100644 fef70b1c33c1ac4a168f2b840f210ad094e6c203 fef70b1c33c1ac4a168f2b840f210ad094e6c203 repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+  }
+}

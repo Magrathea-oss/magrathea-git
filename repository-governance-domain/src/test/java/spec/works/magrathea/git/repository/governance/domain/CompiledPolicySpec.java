@@ -3375,6 +3375,104 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         shouldEqual(extraIntegrationDecl.integrations().size(), 3);
     }
 
+    public void it_includes_every_lifecycle_interaction_rule_field_in_semantic_identity() {
+        LifecycleIntegrationId production = new LifecycleIntegrationId("production");
+        LifecycleIntegrationId reintegration = new LifecycleIntegrationId("reintegration");
+        LifecycleIntegrationDeclaration mainIntegration = new LifecycleIntegrationDeclaration(
+                production, "refs/heads/main", MergeStrategy.MERGE_COMMIT);
+        LifecycleIntegrationDeclaration developIntegration = new LifecycleIntegrationDeclaration(
+                reintegration, "refs/heads/develop", MergeStrategy.MERGE_COMMIT);
+        LifecycleTagDeclaration tag = new LifecycleTagDeclaration(
+                "refs/tags/v",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                LifecycleTagForm.ANNOTATED,
+                LifecycleTagSigning.UNSIGNED,
+                production);
+        java.util.function.Function<Optional<LifecycleInteractionRule>, LifecycleCompletionDeclaration>
+                completionWithInteractionRule = interactionRule -> new LifecycleCompletionDeclaration(
+                        new LifecycleOperation("finish-hotfix"),
+                        new LifecycleSourceClass("hotfix", "refs/heads/hotfix/"),
+                        LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
+                        "refs/heads/main",
+                        LifecycleOriginAncestry.REQUIRED,
+                        2,
+                        List.of("build", "security"),
+                        List.of(mainIntegration, developIntegration),
+                        tag,
+                        SourceDisposition.DELETE,
+                        AtomicityRequirement.REQUIRED,
+                        Optional.of(new LifecycleReintegrationDeclaration(
+                                reintegration,
+                                new ReintegrationBehavior(
+                                        ReintegrationMode.WHEN_ACTIVE,
+                                        "release",
+                                        "refs/heads/develop",
+                                        "refs/heads/main"),
+                                "refs/heads/develop",
+                                new LifecycleSourceClass("release", "refs/heads/release/"),
+                                interactionRule)));
+
+        LifecycleInteractionRule declaredRule = new LifecycleInteractionRule(
+                "release",
+                InteractionBehavior.REINTEGRATE,
+                List.of("develop", "release"),
+                "refs/heads/develop");
+        LifecycleInteractionRule changedActiveType = new LifecycleInteractionRule(
+                "support",
+                declaredRule.behavior(),
+                declaredRule.targetRoles(),
+                declaredRule.fallbackRef());
+        LifecycleInteractionRule changedBehavior = new LifecycleInteractionRule(
+                declaredRule.activeType(),
+                InteractionBehavior.BLOCK,
+                declaredRule.targetRoles(),
+                declaredRule.fallbackRef());
+        LifecycleInteractionRule changedTargetRoles = new LifecycleInteractionRule(
+                declaredRule.activeType(),
+                declaredRule.behavior(),
+                List.of("develop", "support"),
+                declaredRule.fallbackRef());
+        LifecycleInteractionRule changedFallbackRef = new LifecycleInteractionRule(
+                declaredRule.activeType(),
+                declaredRule.behavior(),
+                declaredRule.targetRoles(),
+                "refs/heads/main");
+
+        LifecycleCompletionDeclaration declared = completionWithInteractionRule.apply(Optional.of(declaredRule));
+        LifecycleCompletionDeclaration activeTypeChanged =
+                completionWithInteractionRule.apply(Optional.of(changedActiveType));
+        LifecycleCompletionDeclaration behaviorChanged =
+                completionWithInteractionRule.apply(Optional.of(changedBehavior));
+        LifecycleCompletionDeclaration targetRolesChanged =
+                completionWithInteractionRule.apply(Optional.of(changedTargetRoles));
+        LifecycleCompletionDeclaration fallbackRefChanged =
+                completionWithInteractionRule.apply(Optional.of(changedFallbackRef));
+        CompiledPolicy policy = CompiledPolicy.withLifecycleCompletions(List.of(), List.of(declared));
+        String semanticHash = policy.snapshot().semanticHash();
+
+        shouldEqual(
+                List.of(activeTypeChanged, behaviorChanged, targetRolesChanged, fallbackRefChanged).stream()
+                        .map(completion -> CompiledPolicy.withLifecycleCompletions(List.of(), List.of(completion)))
+                        .map(changedPolicy -> semanticHash.equals(changedPolicy.snapshot().semanticHash()))
+                        .toList(),
+                List.of(false, false, false, false));
+
+        CompiledPolicy forward = CompiledPolicy.withLifecycleCompletions(
+                List.of(),
+                List.of(declared, activeTypeChanged, behaviorChanged, targetRolesChanged, fallbackRefChanged));
+        CompiledPolicy reversed = CompiledPolicy.withLifecycleCompletions(
+                List.of(),
+                List.of(fallbackRefChanged, targetRolesChanged, behaviorChanged, activeTypeChanged, declared));
+        shouldEqual(forward.snapshot(), reversed.snapshot());
+
+        CompiledPolicy absent = CompiledPolicy.withLifecycleCompletions(
+                List.of(),
+                List.of(completionWithInteractionRule.apply(Optional.empty())));
+        shouldEqual(
+                absent.snapshot().semanticHash(),
+                "sha256:243d1a964d34943fd46aefedb638cfda387c6889b54fb145bdc2557e91ecd2b0");
+    }
+
     public void it_semantic_hash_changes_when_interaction_or_no_release_target_ref_differs() {
         LifecycleIntegrationId reintegration = new LifecycleIntegrationId("reintegration");
         LifecycleSourceClass releaseClass = new LifecycleSourceClass("release", "refs/heads/release/");

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "07d7ca69-a83d-42ea-963c-b5250dd00bac",
+  "parentTraceId": null,
+  "startedAt": "2026-08-01T20:05:09.274Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement exactly one pure-domain ADR-0016 slice: every behavior-affecting `LifecycleInteractionRule` field inside a lifecycle reintegration declaration participates in `CompiledPolicy` semantic identity.\n\nApproved behavior:\n- otherwise-identical lifecycle-completion policies differing only in one interaction-rule field produce different semantic hashes;\n- canonical hash input includes interaction active type, behavior, ordered/canonical target roles, and fallback ref/other present rule fields;\n- absence retains the existing hash;\n- evaluation behavior remains unchanged.\n\nRequirements:\n1. Clean baseline/fingerprint/domain specs.\n2. Exactly one meaningful RED example in CompiledPolicySpec exercising changed-rule/different-hash (cover the complete field set coherently in one example, not multiple behaviors).\n3. RED before production change.\n4. Smallest change to semantic normalization/canonical ordering only unless a constructor invariant is strictly required.\n5. Do not change Snapshot structure, cross/disposable semantics, persistence/YAML/application/infrastructure/acceptance/docs/Gherkin/Maven/dataset, other duplicate types, or lifecycle evaluation.\n6. GREEN selected/CompiledPolicySpec/full domain Maven/diagnostics/diff.\n7. Return sealed trajectory and downstream persistence handoff.\n\nOne behavior only.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "0146a1f9baab51e33ebe8a7cafe77ee7a1093f0a",
+    "tree": "04311c5741758c54b000f705e9a9c553e58004c3",
+    "statusPorcelainV2": ""
+  }
+}

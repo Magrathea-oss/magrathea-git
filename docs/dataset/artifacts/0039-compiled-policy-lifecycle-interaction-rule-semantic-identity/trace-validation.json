@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "07d7ca69-a83d-42ea-963c-b5250dd00bac",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_BLOCKING_SFT_GATE",
+  "validationMode": "SEALED_RAW_CHRONOLOGY_AND_STATIC_HASH_TREE_ONLY",
+  "rawChronologyOnlyRequested": true,
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 574,
+    "eventsSha256": "b5178b7b058dc7c93b94fe696e452fabdbfb70bc3299d5be406f0ab7ab59e992",
+    "finalEventHash": "b1162472fc00e6b5320b1e111fd406d350f9f6a2e7d0bbc0b96e8022044121b3",
+    "metadataSha256": "88d85ac80b24a82eabd6c15539e39ae2975d069453488131a9a4311cf2b72048",
+    "sealSha256": "4e3e6dc3e06cfb91ccb13ea59fc0b9f864ac4392cb325a84cd779212bc33c035",
+    "sealedWorktreePatchStatus": "PRESENT_COMPLETE_THREE_TRACKED_PATHS",
+    "sealedWorktreePatchSha256": "c8b03f0eb4e1fb5db380c558b8ddb8911b2c24d4dc62e6a298ab080604bccaca",
+    "boundedBehaviorPatchSha256": "c8b03f0eb4e1fb5db380c558b8ddb8911b2c24d4dc62e6a298ab080604bccaca",
+    "boundedBehaviorPatchTree": "aa6955aad43816ffc42ff0649646cbbbbf870db4"
+  },
+  "promptProvenance": {
+    "implementationPromptVersion": "bdd-java-spec-driven-v9",
+    "captureAgentPromptVersion": "bdd-java-spec-driven-v11",
+    "metadataPromptVersion": "bdd-java-spec-driven-v11",
+    "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+    "workflowToolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+    "runtimeProcessToolRegistryFingerprint": "88b696250fc5539d128904c3f9e063f039c67961c750cfa0b6a7aac42de42f5a",
+    "status": "PASS",
+    "reason": "The sealed final handoff binds the implementation contract and runtime capture prompt separately; metadata, current agent-definition hash, workflow registry, runtime process registry, model, and trace identity are explicit."
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT_CONTINUATION",
+    "describeToolCallId": null,
+    "generationToolCallId": null,
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+    "reason": "CompiledPolicy, CompiledPolicySpec, LifecycleInteractionRule, and both production collaborators existed in the clean initial tree. No new JavaSpec subject or initial production type was created, so describe and run --generate were correctly not repeated."
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 574 zero-rooted canonical SHA-256 links, contiguous sequence numbers, supplied source hashes, seal bindings, and the terminal event hash were independently recomputed."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 101 structured assistant calls match unique tool starts, tool ends, and later complete tool-result messages with identical tool names, arguments, and observable result content in chronological order."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "RAW_EVENT_STREAM, bdd-java, spec-driven, implementation prompt v9, runtime prompt v11, openai-codex/gpt-5.6-sol, the current agent-definition hash, and both explicit registry fingerprints are bound."
+    },
+    {
+      "name": "initialGitBoundary",
+      "status": "PASS",
+      "evidence": "Metadata, seal, and result sequence 21 record a clean initial worktree at commit 0146a1f9baab51e33ebe8a7cafe77ee7a1093f0a and tree 04311c5741758c54b000f705e9a9c553e58004c3."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequence 33 records launcher 1.0.0-RC4-dev-3790931, the exact selected Maven JAR path, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "The subject, specification, interaction-rule record, semantic-fields collaborator, and lifecycle comparator existed initially. No describe or generate action occurred or was required for this continuation."
+    },
+    {
+      "name": "baselinePathCorrection",
+      "status": "WARN",
+      "evidence": "Sequence 261 records a wrong-working-directory baseline command exiting 127 without writes. The corrected authoritative subject baseline passed at sequence 267 before any edit."
+    },
+    {
+      "name": "baseline",
+      "status": "PASS",
+      "evidence": "Before specification editing, CompiledPolicySpec passed 35/35, the complete Java 21 preserve-constructor domain run passed 102/102 with zero pending, Maven test exited 0, and sequence 285 reconfirmed a clean worktree."
+    },
+    {
+      "name": "historicalAbsenceProbeCorrection",
+      "status": "WARN",
+      "evidence": "The first pre-edit JShell probe used ambiguous wildcard imports and produced symbol errors without source writes. The corrected explicit-import probe at sequence 327 captured the historical absent-rule hash before the specification edit."
+    },
+    {
+      "name": "redGreenChronology",
+      "status": "PASS",
+      "evidence": "Sequence 339 adds exactly one example while production is unchanged; sequence 351 confirms a specification-only 98-line insertion. Sequence 363 establishes meaningful expectation RED because four one-field variants retain the original hash. Production edits follow at sequences 381 and 405, then focused 1/1, subject 36/36, domain 103/103, Maven verify exit 0, and no-diagnostics GREEN."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one JavaSpec example covers one coherent behavior: complete lifecycle interaction-rule participation in canonical CompiledPolicy semantic identity, including historical absence compatibility."
+    },
+    {
+      "name": "specificationIntegrity",
+      "status": "PASS",
+      "evidence": "The final specification patch adds one public it_ method and 98 lines only. No pre-existing example or assertion is removed, suspended, weakened, or rewritten after RED."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly three authorized pure-domain paths changed. All preimages, postimages, final status, seal patch, and captured final tree agree."
+    },
+    {
+      "name": "boundedPatchReplay",
+      "status": "PASS",
+      "evidence": "The authentic seal patch is byte-identical to git diff --binary between initial tree 04311c57... and captured final tree aa6955aa..., covers all three paths, and has SHA-256 c8b03f0e.... No implementation behavior was rerun."
+    },
+    {
+      "name": "completeInteractionRuleIdentity",
+      "status": "PASS",
+      "evidence": "The initial LifecycleInteractionRule record has exactly four fields: activeType, behavior, ordered targetRoles, and fallbackRef. The semantic patch conditionally normalizes every field plus target-role count and position; the example changes each field alone and observes four different hashes."
+    },
+    {
+      "name": "canonicalDeclarationOrdering",
+      "status": "PASS",
+      "evidence": "LifecycleCompletionDeclarations now compares the same complete interaction-rule field set, using lexicographic ordered-list comparison for targetRoles. The example proves forward and reversed declaration inputs produce equal snapshots."
+    },
+    {
+      "name": "historicalAbsenceBehavior",
+      "status": "PASS",
+      "evidence": "The pre-edit absent-rule hash sha256:243d1a964d34943fd46aefedb638cfda387c6889b54fb145bdc2557e91ecd2b0 is captured at sequence 327, and the final example asserts the same hash; production emits no interaction-rule fields when the optional rule is absent."
+    },
+    {
+      "name": "evaluationBehaviorUnchanged",
+      "status": "PASS",
+      "evidence": "Only semantic normalization and canonical declaration ordering changed in production. CompiledPolicy, Snapshot, LifecycleCompletionPolicy, HotfixReintegrationPolicy, and other evaluator paths are absent from the patch; existing subject and complete domain suites remain GREEN."
+    },
+    {
+      "name": "mavenAndRefactorKit",
+      "status": "PASS",
+      "evidence": "The sealed Maven module test baseline and final verify both exit 0; final RefactorKit diagnostics report No diagnostics."
+    },
+    {
+      "name": "providerTransportRecovery",
+      "status": "WARN",
+      "evidence": "After all behavior and quality verification, one zero-content assistant turn records a WebSocket transport failure. The process resumes without a duplicated or missing tool call, completes final hash/tree binding, and exits 0."
+    },
+    {
+      "name": "downstreamScope",
+      "status": "PASS",
+      "evidence": "Snapshot structure, cross-repository/disposable semantics, persistence, YAML, application, infrastructure, acceptance, documentation, Gherkin, Maven configuration, and lifecycle evaluator code are explicitly excluded and unchanged."
+    },
+    {
+      "name": "agentContracts",
+      "status": "FAIL",
+      "evidence": "The installed workflow-pack validator fails current project AGENTS.md checks for natural reactive cardinality, persistence-pattern distinction, aggregate-root Java shape, and behavior-preserving replacement. Dataset-writer cannot edit that parent-owned policy file."
+    },
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "The raw episode is validated directly against the installed workflow-owned V2 schema; no project-local schema or validator wrapper is used."
+    },
+    {
+      "name": "sftCandidatePrivacyValidator",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No derived *.messages.json candidate is emitted in this raw-chronology-only pass. Raw evidence retains private paths and harness truncation trailers and is not privacy-certified as a training view."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+    }
+  ],
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "rawAdmission": "ACCEPTED_RAW",
+  "sftCandidateDecision": "NOT_EMITTED_BLOCKED",
+  "readyForIndependentCuratorReview": false,
+  "requiresPlannerPolicyCorrection": true,
+  "requiresCleanSpecDrivenRerun": false,
+  "requiresFreshDatasetWriterDerivation": true,
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "preferenceArtifactEmitted": false,
+  "evaluationArtifactEmitted": false
+}

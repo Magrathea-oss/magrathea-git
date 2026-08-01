@@ -73,7 +73,21 @@ public class CompiledPolicyPersistenceFieldsSpec
         Map<String, String> encoded = CompiledPolicyPersistenceFields.encode(
                 FAMILY, API_VERSION, KIND, original);
         CompiledPolicy decoded = CompiledPolicyPersistenceFields.decode(encoded);
+        LifecycleInteractionRule decodedInteractionRule = decoded.snapshot()
+                .lifecycleCompletionDeclarations().getFirst()
+                .reintegration().orElseThrow()
+                .interactionRule().orElseThrow();
+
+        shouldEqual("release", decodedInteractionRule.activeType());
+        shouldEqual(InteractionBehavior.REINTEGRATE, decodedInteractionRule.behavior());
+        shouldEqual(
+                List.of("production", "active-release"),
+                decodedInteractionRule.targetRoles());
+        shouldEqual("refs/heads/develop", decodedInteractionRule.fallbackRef());
         shouldEqual(original.snapshot(), decoded.snapshot());
+        shouldEqual(
+                original.snapshot().semanticHash(),
+                decoded.snapshot().semanticHash());
     }
 
     public void it_round_trips_reintegration_with_different_fallback_preserves_snapshot() {
