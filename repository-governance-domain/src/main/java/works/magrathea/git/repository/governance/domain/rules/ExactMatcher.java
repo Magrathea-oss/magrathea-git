@@ -11,7 +11,7 @@ public record ExactMatcher(String branch, Optional<String> path) {
         path.ifPresent(value -> CompiledPolicyValidators.requireText(value, "path"));
     }
 
-    boolean matches(InputFacts facts) {
+    public boolean matches(InputFacts facts) {
         return branch.equals(facts.branch())
                 && path.map(expected -> facts.path().map(expected::equals).orElse(false)).orElse(true);
     }

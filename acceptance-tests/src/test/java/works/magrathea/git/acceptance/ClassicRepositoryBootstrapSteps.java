@@ -1,16 +1,16 @@
 package works.magrathea.git.acceptance;
 
-import io.cucumber.java.After;
-import io.cucumber.java.Before;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.governance.application.CompiledPolicyPersistenceFields;
 import works.magrathea.git.governance.application.CreateGovernedRepositoryCommand;
@@ -41,7 +41,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CandidateBootstrapRefSnapshot;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
+import works.magrathea.git.repository.governance.domain.rules.InputFacts;
 
 public final class ClassicRepositoryBootstrapSteps {
 

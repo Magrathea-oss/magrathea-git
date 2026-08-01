@@ -4,11 +4,11 @@ import java.util.List;
 import java.util.Objects;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.EffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Evaluation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
+import works.magrathea.git.repository.governance.domain.rules.EffectPlan;
+import works.magrathea.git.repository.governance.domain.rules.Evaluation;
+import works.magrathea.git.repository.governance.domain.rules.InputFacts;
+import works.magrathea.git.repository.governance.domain.rules.Rule;
+import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
 
 final class ExactRulePolicy {
     private static final Diagnostic NO_MATCH = new Diagnostic(

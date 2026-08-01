@@ -4,7 +4,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
@@ -13,12 +12,12 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
+import works.magrathea.git.repository.governance.domain.rules.Rule;
 
 /**
  * Package-private compiler responsible for constructing the canonical

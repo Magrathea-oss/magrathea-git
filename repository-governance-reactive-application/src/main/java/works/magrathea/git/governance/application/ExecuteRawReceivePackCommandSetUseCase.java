@@ -18,7 +18,7 @@ import works.magrathea.git.governance.repository.application.ResolveCurrentRepos
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
+import works.magrathea.git.repository.governance.domain.rules.InputFacts;
 
 /**
  * REQ-GOV-012 policy execution boundary for one complete raw receive-pack command set.

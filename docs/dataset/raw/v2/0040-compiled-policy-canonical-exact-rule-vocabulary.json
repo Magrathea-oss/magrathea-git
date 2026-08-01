@@ -1,0 +1,1006 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0040-compiled-policy-canonical-exact-rule-vocabulary",
+  "parentEpisodeId": "0003-compiled-policy-deterministic-evaluation",
+  "continuationId": "compiled-policy-canonical-exact-rule-vocabulary",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+    "initialCommit": "04dad6987da172cdebc85057ab36db7d1021c13e",
+    "initialTree": "ea2f5e9791ea9bf9842e86d18695eb3638a6ed28",
+    "finalCommit": "04dad6987da172cdebc85057ab36db7d1021c13e",
+    "finalTree": "322196095edd9c43a3a605d3c71a2f9ef0897a80",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-3790931",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-3790931; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 (JavaSpec java21 profile and Maven release 21)",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Clean initial worktree; exact uncommitted six-path pure-domain delta; unchanged HEAD; captured final temporary-index tree 322196095edd9c43a3a605d3c71a2f9ef0897a80.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement one cohesive pure-domain behavior slice under ADR-0016: exact-rule policy evaluation uses the single canonical `domain.rules` vocabulary end-to-end.\n\nCanonical existing top-level types to use:\n- rules.Rule\n- rules.ExactMatcher\n- rules.RuleEffect\n- rules.InputFacts\n- rules.EffectPlan\n- rules.Evaluation\n\nApproved single behavior: constructing CompiledPolicy from canonical rules and evaluating canonical input returns canonical Evaluation/EffectPlan with unchanged deny-precedence/fail-closed semantics; CompiledPolicy declares none of the six nested shadows.\n\nRequirements:\n1. Clean baseline, fingerprint, domain specs.\n2. Exactly one meaningful CompiledPolicySpec RED example that uses all six canonical types in one end-to-end exact-rule evaluation and proves no nested shadows remain.\n3. RED before production refactor.\n4. Use RefactorKit preview/apply. Remove the six nested declarations and migrate domain production/spec references to existing top-level types. Preserve behavior and hashes for equivalent absent/new capabilities.\n5. Do not edit other nested families, Decision/Diagnostic/MergeStrategy, application/infrastructure/acceptance/docs/Gherkin/Maven/dataset, or add aliases.\n6. GREEN selected example, full CompiledPolicySpec/domain Maven, diagnostics, diff check.\n7. Return sealed trajectory and exact downstream references for story-driven.\n\nTreat this as one cohesive rule-evaluation behavior, not six independent semantic additions.",
+    "requirements": [
+      "ADR-0016 canonical Repository Governance policy vocabulary.",
+      "Canonical exact-rule construction and input return canonical Evaluation and EffectPlan while preserving deny precedence and fail-closed semantics.",
+      "CompiledPolicy declares none of the six rule-vocabulary shadows."
+    ],
+    "requirementIds": [
+      "ADR-0016"
+    ],
+    "scenarioIds": [
+      "ADR0016-COMPILED-POLICY-CANONICAL-RULES"
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/ExactMatcher.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "repository-governance-domain/target/** (ignored verification/tooling evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "The immutable source is a complete sealed spec-driven pure-domain JavaSpec RAW_EVENT_STREAM with exact executable provenance, a clean initial Git boundary, one behavior and one example, chronological meaningful structural RED/GREEN, exact six-path scope, complete patch/tree binding, and broad GREEN. Raw behavior is accepted. No SFT view is emitted in this chronology-only pass, and the current parent-owned agent-contract gate blocks candidate readiness.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 623 links, source hashes, seal bindings, and the terminal hash independently agree."
+      },
+      {
+        "name": "toolCallResultPairing",
+        "status": "PASS",
+        "evidence": "All 102 structured calls pair with matching starts, ends, and complete result messages with exact names, arguments, content, details, and error state."
+      },
+      {
+        "name": "agentPromptWorkflow",
+        "status": "PASS",
+        "evidence": "spec-driven, bdd-java, RAW_EVENT_STREAM, implementation prompt v9, capture prompt v11, model, installed agent definition, and explicit registry fingerprints are bound."
+      },
+      {
+        "name": "initialGitBoundary",
+        "status": "PASS",
+        "evidence": "The trace begins from a clean Git worktree at commit 04dad698... and tree ea2f5e97...."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Pre-baseline sequence 33 records the exact selected JAR path, launcher version, and SHA-256."
+      },
+      {
+        "name": "continuationDiscipline",
+        "status": "PASS",
+        "evidence": "CompiledPolicy, its specification, and all six canonical domain.rules types existed initially; describe/generate were correctly not repeated."
+      },
+      {
+        "name": "baselinePathCorrection",
+        "status": "WARN",
+        "evidence": "One wrong-working-directory selected-baseline command exits 127 without writes before the authoritative corrected baseline passes."
+      },
+      {
+        "name": "domainLauncherCorrections",
+        "status": "WARN",
+        "evidence": "One Java 8 profile mismatch and one Java 21 interactive constructor prompt stop without production writes or a report before the authoritative Maven domain baseline passes."
+      },
+      {
+        "name": "baseline",
+        "status": "PASS",
+        "evidence": "Authoritative selected 1/1, subject 36/36, and configured Maven domain 103/103 baselines precede every edit; Git remains clean."
+      },
+      {
+        "name": "redGreenChronology",
+        "status": "PASS",
+        "evidence": "Exactly one specification edit precedes a canonical-versus-nested type compilation RED. Six bounded production/specification migration edits follow, then focused 1/1, subject 37/37, Maven domain 104/104, and diagnostics GREEN."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "Exactly one example covers complete canonical exact-rule vocabulary flow, deny precedence, fail-closed behavior, and six-shadow absence as one coherent behavior."
+      },
+      {
+        "name": "specIntegrity",
+        "status": "PASS",
+        "evidence": "The final specification migrates six imports and adds one public it_ method; no pre-existing example or assertion is removed or weakened."
+      },
+      {
+        "name": "scopeRationaleCorrection",
+        "status": "WARN",
+        "evidence": "An early two-path scope note was corrected by pre-edit discovery of four additional direct domain references required by the governing migration task; the final six-path scope is authorized and sealed."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly six authorized pure-domain paths changed; all pre/post hashes and the exact final tree agree."
+      },
+      {
+        "name": "boundedPatchReplay",
+        "status": "PASS",
+        "evidence": "The complete authentic seal patch is byte-identical to the base-commit-to-final-tree binary diff and binds tree 32219609...."
+      },
+      {
+        "name": "canonicalVocabularyEndToEnd",
+        "status": "PASS",
+        "evidence": "CompiledPolicy, compiler, semantic normalizer, exact-rule evaluator, matcher, and specification use the six existing top-level domain.rules types."
+      },
+      {
+        "name": "nestedShadowAbsence",
+        "status": "PASS",
+        "evidence": "Final CompiledPolicy contains none of the six nested declarations, final domain searches are empty, and the focused example expects an empty reflected shadow list."
+      },
+      {
+        "name": "evaluationBehaviorPreservation",
+        "status": "PASS",
+        "evidence": "The focused example proves deny precedence and unmatched-input fail-closed diagnostics/effects; every pre-existing subject example remains GREEN."
+      },
+      {
+        "name": "refactorKitSafeDelete",
+        "status": "WARN",
+        "evidence": "Nested safe-delete was unsupported and refused without writes; bounded edits removed the nested declarations."
+      },
+      {
+        "name": "refactorKitPreviewApply",
+        "status": "PASS",
+        "evidence": "A JDT-binding import transformation was previewed and applied with an explicit transaction receipt; final diagnostics are clean."
+      },
+      {
+        "name": "downstreamScope",
+        "status": "PASS",
+        "evidence": "Twenty-three stale references across twelve story-owned application, infrastructure, and acceptance paths are disclosed and unchanged."
+      },
+      {
+        "name": "agentContracts",
+        "status": "FAIL",
+        "evidence": "Installed validation fails four parent-owned AGENTS.md policy checks; dataset-writer cannot repair that file."
+      },
+      {
+        "name": "workflowOwnedSchema",
+        "status": "PASS",
+        "evidence": "This episode is validated directly against the installed workflow-owned V2 schema."
+      },
+      {
+        "name": "sftCandidatePrivacyValidator",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No derived candidate is emitted in this raw-chronology-only pass."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 15,
+      "timestamp": "2026-08-01T20:49:02.749Z",
+      "eventType": "capture_environment",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "env | LC_ALL=C sort | grep capture and PI variables"
+      },
+      "result": "Trace ID, event-stream path, metadata path, provider/model, reasoning level, and session ID were present.",
+      "exitCode": 0,
+      "summary": "Training-grade raw capture availability was confirmed before source discovery or editing."
+    },
+    {
+      "sequence": 21,
+      "timestamp": "2026-08-01T20:49:05.299Z",
+      "eventType": "initial_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Clean initial worktree confirmed."
+    },
+    {
+      "sequence": 33,
+      "timestamp": "2026-08-01T20:49:12.559Z",
+      "eventType": "launcher_fingerprint",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./bin/javaspec --launcher-fingerprint"
+      },
+      "result": "Launcher 1.0.0-RC4-dev-3790931; exact selected Maven JAR; SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b.",
+      "exitCode": 0,
+      "summary": "Exact JavaSpec executable bound before every baseline."
+    },
+    {
+      "sequence": 219,
+      "timestamp": "2026-08-01T20:51:58.777Z",
+      "eventType": "initial_subject_spec_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum CompiledPolicy.java CompiledPolicySpec.java"
+      },
+      "result": "Initial subject and specification hashes captured.",
+      "exitCode": 0,
+      "summary": "Core continuation preimages recorded before baseline and editing."
+    },
+    {
+      "sequence": 225,
+      "timestamp": "2026-08-01T20:52:04.527Z",
+      "eventType": "baseline_path_correction",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "../bin/javaspec run selected baseline from repository root"
+      },
+      "result": "Launcher path not found; command exited 127.",
+      "exitCode": 127,
+      "summary": "Wrong-working-directory baseline attempt retained; no source write occurred."
+    },
+    {
+      "sequence": 231,
+      "timestamp": "2026-08-01T20:52:12.172Z",
+      "eventType": "selected_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "corrected selected prior exact-rule JavaSpec baseline"
+      },
+      "result": "Examples: 1 total, 1 passed, zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Narrow exact-rule baseline passed before editing."
+    },
+    {
+      "sequence": 237,
+      "timestamp": "2026-08-01T20:52:15.534Z",
+      "eventType": "subject_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "complete CompiledPolicy JavaSpec baseline"
+      },
+      "result": "Examples: 36 total, 36 passed, zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Complete subject baseline passed before editing."
+    },
+    {
+      "sequence": 243,
+      "timestamp": "2026-08-01T20:52:22.311Z",
+      "eventType": "domain_profile_correction",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "all-domain JavaSpec baseline with default profile"
+      },
+      "result": "Selected Java 8 profile rejected Java 17 record subjects; command exited 64.",
+      "exitCode": 64,
+      "summary": "Invalid default-profile attempt stopped without a source write."
+    },
+    {
+      "sequence": 249,
+      "timestamp": "2026-08-01T20:52:28.669Z",
+      "eventType": "domain_constructor_prompt_stop",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "all-domain JavaSpec baseline with --profile java21"
+      },
+      "result": "Interactive constructor-update prompt stopped execution and explicitly reported: No production files were written; command exited 1.",
+      "exitCode": 1,
+      "summary": "Exploratory launcher baseline stopped safely and was replaced by configured Maven verification."
+    },
+    {
+      "sequence": 261,
+      "timestamp": "2026-08-01T20:52:55.222Z",
+      "eventType": "domain_maven_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain test"
+      },
+      "result": "Tests run: 103; zero failures, errors, or skips; BUILD SUCCESS.",
+      "exitCode": 0,
+      "summary": "Configured authoritative domain-module baseline passed."
+    },
+    {
+      "sequence": 267,
+      "timestamp": "2026-08-01T20:52:57.672Z",
+      "eventType": "post_baseline_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "All baseline and discovery commands left the source worktree clean."
+    },
+    {
+      "sequence": 345,
+      "timestamp": "2026-08-01T20:54:41.832Z",
+      "eventType": "collaborator_pre_edit_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum exact-rule evaluator, compiler, semantic normalizer, and canonical matcher"
+      },
+      "result": "All four direct collaborator preimages captured.",
+      "exitCode": 0,
+      "summary": "All eventual production preimages were bound before the specification edit."
+    },
+    {
+      "sequence": 351,
+      "timestamp": "2026-08-01T20:55:00.859Z",
+      "eventType": "specification_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "behavior": "it_evaluates_exact_rules_through_the_single_canonical_rules_vocabulary"
+      },
+      "result": "One bounded replacement added exactly one JavaSpec example.",
+      "exitCode": 0,
+      "summary": "Single cohesive canonical-vocabulary example added first."
+    },
+    {
+      "sequence": 357,
+      "timestamp": "2026-08-01T20:55:05.569Z",
+      "eventType": "pre_red_scope",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --check, stat, and specification diff"
+      },
+      "result": "CompiledPolicySpec.java only; 43 insertions.",
+      "exitCode": 0,
+      "summary": "No production file changed before RED."
+    },
+    {
+      "sequence": 363,
+      "timestamp": "2026-08-01T20:55:15.803Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "selected canonical exact-rule vocabulary JavaSpec RED"
+      },
+      "result": "Compilation failed at three sites: canonical Rule could not satisfy nested CompiledPolicy.Rule, and canonical InputFacts could not satisfy nested CompiledPolicy.InputFacts.",
+      "exitCode": 1,
+      "summary": "Meaningful structural vocabulary RED established before production change."
+    },
+    {
+      "sequence": 381,
+      "timestamp": "2026-08-01T20:55:38.978Z",
+      "eventType": "refactorkit_safe_delete_refusal",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit safe-delete nested CompiledPolicy Rule preview"
+      },
+      "result": "Status REFUSED; nested symbol not found; no affected files or patch; command exited 1.",
+      "exitCode": 1,
+      "summary": "Unsupported nested-type safe-delete failed closed without writes."
+    },
+    {
+      "sequence": 387,
+      "timestamp": "2026-08-01T20:56:35.026Z",
+      "eventType": "refactorkit_spec_import_preview",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit organize-imports CompiledPolicySpec.java preview"
+      },
+      "result": "Structural preview returned without apply; JDT evidence was unclean while the specification was intentionally RED.",
+      "exitCode": 0,
+      "summary": "A preview was retained, including a raw harness truncation trailer; it did not modify source."
+    },
+    {
+      "sequence": 399,
+      "timestamp": "2026-08-01T20:56:56.320Z",
+      "eventType": "compiled_policy_migration",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java"
+      },
+      "result": "Five bounded replacements imported canonical Rule/InputFacts/Evaluation and removed all six nested declarations.",
+      "exitCode": 0,
+      "summary": "Production migration began only after RED."
+    },
+    {
+      "sequence": 411,
+      "timestamp": "2026-08-01T20:57:06.190Z",
+      "eventType": "exact_rule_evaluator_migration",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java"
+      },
+      "result": "One bounded replacement migrated five nested imports to canonical domain.rules types.",
+      "exitCode": 0,
+      "summary": "Exact-rule evaluator now consumes and returns canonical vocabulary."
+    },
+    {
+      "sequence": 423,
+      "timestamp": "2026-08-01T20:57:13.757Z",
+      "eventType": "compiler_migration",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java"
+      },
+      "result": "One bounded replacement migrated the Rule import.",
+      "exitCode": 0,
+      "summary": "Canonical snapshot compilation now uses top-level Rule."
+    },
+    {
+      "sequence": 435,
+      "timestamp": "2026-08-01T20:57:33.939Z",
+      "eventType": "semantic_normalizer_migration",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java"
+      },
+      "result": "Four bounded replacements migrated canonical Rule and RuleEffect imports and signatures.",
+      "exitCode": 0,
+      "summary": "Canonical rule ordering and semantic-field normalization use top-level types without changing field values."
+    },
+    {
+      "sequence": 447,
+      "timestamp": "2026-08-01T20:57:42.459Z",
+      "eventType": "matcher_access_migration",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/ExactMatcher.java"
+      },
+      "result": "One bounded replacement made matches(InputFacts) public across the domain/domain.rules package boundary.",
+      "exitCode": 0,
+      "summary": "Package-private evaluator can invoke the canonical matcher without an alias."
+    },
+    {
+      "sequence": 459,
+      "timestamp": "2026-08-01T20:58:21.250Z",
+      "eventType": "specification_import_migration",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+      },
+      "result": "Six imports migrated to domain.rules and the exact new example was shortened from fully qualified canonical names without changing assertions.",
+      "exitCode": 0,
+      "summary": "All subject specification references now use the canonical vocabulary."
+    },
+    {
+      "sequence": 471,
+      "timestamp": "2026-08-01T20:58:39.251Z",
+      "eventType": "refactorkit_import_preview",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit organize-imports CompiledPolicyCompiler.java preview"
+      },
+      "result": "JDT_BINDING preview succeeded for one file.",
+      "exitCode": 0,
+      "summary": "Managed import transformation was previewed before apply."
+    },
+    {
+      "sequence": 477,
+      "timestamp": "2026-08-01T20:58:51.275Z",
+      "eventType": "refactorkit_import_apply",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit organize-imports CompiledPolicyCompiler.java --apply"
+      },
+      "result": "Applied transaction-726c5f8d-cf61-4f20-8027-14d996d779bb with JDT_BINDING evidence.",
+      "exitCode": 0,
+      "summary": "Previewed managed import transformation was applied."
+    },
+    {
+      "sequence": 489,
+      "timestamp": "2026-08-01T20:59:01.695Z",
+      "eventType": "domain_stale_reference_check",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "search domain main/test source for six CompiledPolicy nested rule references"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "No stale nested rule-vocabulary reference remains in the domain module."
+    },
+    {
+      "sequence": 495,
+      "timestamp": "2026-08-01T20:59:09.286Z",
+      "eventType": "nested_declaration_check",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "search CompiledPolicy.java for six nested declarations"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "CompiledPolicy declares none of the six nested shadows."
+    },
+    {
+      "sequence": 501,
+      "timestamp": "2026-08-01T20:59:19.150Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "selected canonical exact-rule vocabulary JavaSpec GREEN"
+      },
+      "result": "Examples: 1 total, 1 passed, zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Focused behavior passed."
+    },
+    {
+      "sequence": 513,
+      "timestamp": "2026-08-01T20:59:25.756Z",
+      "eventType": "subject_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "complete CompiledPolicy JavaSpec GREEN"
+      },
+      "result": "Examples: 37 total, 37 passed, zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Complete subject passed."
+    },
+    {
+      "sequence": 525,
+      "timestamp": "2026-08-01T20:59:37.254Z",
+      "eventType": "module_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain test"
+      },
+      "result": "Tests run: 104; zero failures, errors, or skips; BUILD SUCCESS.",
+      "exitCode": 0,
+      "summary": "Complete configured domain-module verification passed."
+    },
+    {
+      "sequence": 531,
+      "timestamp": "2026-08-01T20:59:43.677Z",
+      "eventType": "refactorkit_green_diagnostics",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit diagnostics repository-governance-domain"
+      },
+      "result": "No diagnostics.",
+      "exitCode": 0,
+      "summary": "Post-GREEN structural diagnostics passed."
+    },
+    {
+      "sequence": 537,
+      "timestamp": "2026-08-01T20:59:52.199Z",
+      "eventType": "final_diff_check",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --check, stat, and exact six-path diff"
+      },
+      "result": "Diff check passed; six files changed with 56 insertions and 63 deletions.",
+      "exitCode": 0,
+      "summary": "Final whitespace and bounded delta inspection passed."
+    },
+    {
+      "sequence": 549,
+      "timestamp": "2026-08-01T21:00:02.223Z",
+      "eventType": "tool_metadata_cleanup",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "remove repository-governance-domain/.refactorkit local tool state"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Untracked RefactorKit transaction metadata was removed without changing the applied Java patch."
+    },
+    {
+      "sequence": 555,
+      "timestamp": "2026-08-01T21:00:04.673Z",
+      "eventType": "final_scope_status",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "Exactly six modified tracked Java paths; no untracked path.",
+      "exitCode": 0,
+      "summary": "Final authorized scope confirmed."
+    },
+    {
+      "sequence": 561,
+      "timestamp": "2026-08-01T21:00:15.754Z",
+      "eventType": "downstream_reference_discovery",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "search non-domain Java source for stale nested vocabulary imports"
+      },
+      "result": "Stale imports listed in acceptance, reactive application, and reactive infrastructure paths.",
+      "exitCode": 0,
+      "summary": "Out-of-scope story-driven consumer migration was identified without editing it."
+    },
+    {
+      "sequence": 567,
+      "timestamp": "2026-08-01T21:00:39.765Z",
+      "eventType": "final_file_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum six changed files"
+      },
+      "result": "All six final source/specification postimage hashes captured.",
+      "exitCode": 0,
+      "summary": "Final behavior postimages bound."
+    },
+    {
+      "sequence": 573,
+      "timestamp": "2026-08-01T21:00:53.633Z",
+      "eventType": "base_commit_tree",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git rev-parse HEAD HEAD^{tree}"
+      },
+      "result": "Commit 04dad6987da172cdebc85057ab36db7d1021c13e; tree ea2f5e9791ea9bf9842e86d18695eb3638a6ed28.",
+      "exitCode": 0,
+      "summary": "Existing-subject base boundary bound."
+    },
+    {
+      "sequence": 579,
+      "timestamp": "2026-08-01T21:01:02.159Z",
+      "eventType": "final_worktree_tree",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "temporary-index add/write-tree for six authorized paths"
+      },
+      "result": "322196095edd9c43a3a605d3c71a2f9ef0897a80",
+      "exitCode": 0,
+      "summary": "Exact uncommitted worktree tree bound."
+    },
+    {
+      "sequence": 591,
+      "timestamp": "2026-08-01T21:01:14.326Z",
+      "eventType": "final_report_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum selected/subject baseline and GREEN JavaSpec reports"
+      },
+      "result": "Four report postimage hashes captured.",
+      "exitCode": 0,
+      "summary": "Sealed JavaSpec report evidence bound."
+    },
+    {
+      "sequence": 597,
+      "timestamp": "2026-08-01T21:01:23.174Z",
+      "eventType": "final_scope_names",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --name-only"
+      },
+      "result": "Exactly six authorized paths.",
+      "exitCode": 0,
+      "summary": "Final path set bound."
+    },
+    {
+      "sequence": 603,
+      "timestamp": "2026-08-01T21:01:33.872Z",
+      "eventType": "downstream_reference_count",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "count non-domain stale CompiledPolicy vocabulary references"
+      },
+      "result": "23 references across 12 files: Evaluation 1, ExactMatcher 5, InputFacts 7, Rule 5, RuleEffect 5.",
+      "exitCode": 0,
+      "summary": "Exact downstream story-driven handoff count captured."
+    },
+    {
+      "sequence": 619,
+      "timestamp": "2026-08-01T21:04:09.255Z",
+      "eventType": "final_handoff",
+      "actor": "spec-driven",
+      "toolName": "assistant",
+      "arguments": null,
+      "result": "Final handoff binds behavior, prompt versions, JavaSpec provenance, structural RED, GREEN, six pre/post hashes, exact final tree, RefactorKit transaction, and downstream references.",
+      "exitCode": 0,
+      "summary": "Spec-driven reported implemented-and-validated GREEN with pending automatic seal."
+    },
+    {
+      "sequence": 622,
+      "timestamp": "2026-08-01T21:04:11.308Z",
+      "eventType": "process_exit",
+      "actor": "spec-driven",
+      "toolName": null,
+      "arguments": null,
+      "result": "Exit code 0.",
+      "exitCode": 0,
+      "summary": "Trajectory process exited successfully and the harness completed the seal."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0040-compiled-policy-canonical-exact-rule-vocabulary/bounded-behavior.patch",
+      "sha256": "7c407edfee365e3f3ed99da197b8106a1b34fb0caf52b4e0ca743f54ba748760",
+      "byteSize": 16106,
+      "description": "Complete seal-bound six-path pure-domain delta; byte-identical to the base-commit-to-final-tree binary diff and bound to tree 32219609...."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "./bin/javaspec --launcher-fingerprint",
+        "exitCode": 0,
+        "summary": "Exact selected JavaSpec executable captured before baseline."
+      },
+      {
+        "command": "corrected selected prior exact-rule JavaSpec baseline",
+        "exitCode": 0,
+        "summary": "Pre-edit focused baseline passed 1/1."
+      },
+      {
+        "command": "complete CompiledPolicy JavaSpec baseline",
+        "exitCode": 0,
+        "summary": "Pre-edit subject baseline passed 36/36."
+      },
+      {
+        "command": "./mvnw -pl repository-governance-domain test (baseline)",
+        "exitCode": 0,
+        "summary": "Pre-edit configured domain module passed 103/103."
+      },
+      {
+        "command": "selected canonical exact-rule vocabulary JavaSpec RED",
+        "exitCode": 1,
+        "summary": "Canonical Rule/InputFacts were incompatible with the nested CompiledPolicy constructor/evaluation signatures."
+      },
+      {
+        "command": "refactorkit organize-imports CompiledPolicyCompiler.java preview/apply",
+        "exitCode": 0,
+        "summary": "JDT-binding preview and explicit applied transaction receipt captured."
+      },
+      {
+        "command": "selected canonical exact-rule vocabulary JavaSpec GREEN",
+        "exitCode": 0,
+        "summary": "Focused behavior passed 1/1."
+      },
+      {
+        "command": "complete CompiledPolicy JavaSpec GREEN",
+        "exitCode": 0,
+        "summary": "Complete subject passed 37/37."
+      },
+      {
+        "command": "./mvnw -pl repository-governance-domain test (GREEN)",
+        "exitCode": 0,
+        "summary": "Configured domain module passed 104/104."
+      },
+      {
+        "command": "refactorkit diagnostics repository-governance-domain",
+        "exitCode": 0,
+        "summary": "Final diagnostics reported No diagnostics."
+      },
+      {
+        "command": "git diff --check and exact six-path status assertion",
+        "exitCode": 0,
+        "summary": "Final whitespace and scope checks passed."
+      },
+      {
+        "command": "dataset-writer static git diff --binary baseCommit finalTree",
+        "exitCode": 0,
+        "summary": "Authentic seal patch matched the complete six-path tree delta byte-for-byte; no implementation verification was re-executed."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0040-compiled-policy-canonical-exact-rule-vocabulary/trace-validation.json",
+        "sha256": "5ee8749e7fb50b9a6696fe59a6c7a2691b7e61ae88ae6a1f24e700e4ab1ba838",
+        "mediaType": "application/json",
+        "byteSize": 11818,
+        "description": "Independent sealed chronology, integrity, scope, behavior, and candidate-gate validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0040-compiled-policy-canonical-exact-rule-vocabulary/bounded-behavior.patch",
+        "sha256": "7c407edfee365e3f3ed99da197b8106a1b34fb0caf52b4e0ca743f54ba748760",
+        "mediaType": "text/x-patch",
+        "byteSize": 16106,
+        "description": "Complete seal-bound six-path behavior delta, byte-identical to the base-commit-to-final-tree binary diff."
+      },
+      {
+        "path": "docs/dataset/artifacts/0040-compiled-policy-canonical-exact-rule-vocabulary/evidence-summary.md",
+        "sha256": "e0b57c328426a4b6a918a4ed6e4636874e480e70222ceff39dee5f7a74c934eb",
+        "mediaType": "text/markdown",
+        "byteSize": 7479,
+        "description": "Evidence, chronology, scope, downstream boundary, and blocking-gate summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0040-compiled-policy-canonical-exact-rule-vocabulary/resume-capsule.md",
+        "sha256": "78f38cc5995e79420b6bd56e5b9d779150d16d66430d6cdca958387ee58e364e",
+        "mediaType": "text/markdown",
+        "byteSize": 3830,
+        "description": "Safe resume, downstream migration, and policy-correction capsule."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "CompiledPolicy exact-rule construction, snapshot normalization, and evaluation use one canonical domain.rules vocabulary; deny precedence and unmatched-input fail-closed behavior remain unchanged; all six nested shadows are absent; repository-governance-domain is GREEN. SFT derivation is separately blocked."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": 272000,
+    "peakContextTokens": null,
+    "totalInputTokens": 235985,
+    "cachedInputTokens": 9271296,
+    "outputTokens": 28767,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 103
+  },
+  "curation": {
+    "status": "BEHAVIOR_VERIFIED",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "No independent dataset-curator review has occurred; dataset-writer did not self-approve.",
+      "No SFT messages candidate is emitted because this pass was explicitly limited to raw chronology and the installed project agent-contract validator fails four parent-owned AGENTS.md checks.",
+      "One wrong-working-directory selected baseline exited 127 without writes before the corrected baseline passed.",
+      "Default-profile and interactive-constructor all-domain launcher attempts stopped without production writes before the authoritative configured Maven domain baseline passed.",
+      "An early two-path scope statement was too narrow; pre-edit reference discovery corrected the required direct domain scope to the final authorized six paths.",
+      "RefactorKit could not address nested safe-delete and refused without writes; a later JDT-binding import transaction was previewed/applied and bounded edits completed the migration.",
+      "Raw tool results retain private paths and three harness truncation-trailer events; no derived candidate was emitted or privacy-certified in this run.",
+      "Twenty-three stale nested-type imports across twelve story-owned downstream files remain for story-driven migration and validation.",
+      "No reward, RL sidecar, preference artifact, evaluation case, candidate, or final curation approval was emitted."
+    ],
+    "sftEligibility": {
+      "status": "BLOCKED_NO_CANDIDATE",
+      "reason": "Raw behavior is verified, but SFT derivation is outside this raw-chronology-only delegation and blocked by the failing current project agent-contract gate. Parent policy correction and a fresh dataset-writer derivation run are required before independent curator review; no clean spec-driven rerun is required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No derived evaluation artifact or independent approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0040-compiled-policy-canonical-exact-rule-vocabulary/events.jsonl",
+      "sha256": "e266fd6c8f40cda7243d1c63237feafe973504148bdf4cd9a586a6640568701a",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 2999353,
+      "description": "Immutable sealed raw event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0040-compiled-policy-canonical-exact-rule-vocabulary/metadata.json",
+      "sha256": "c024d62174a9a4706237c46d5bd25396dd7f1196aae66f61f093ffd71a612230",
+      "mediaType": "application/json",
+      "byteSize": 2431,
+      "description": "Immutable trajectory metadata with runtime prompt v11."
+    },
+    {
+      "path": "docs/dataset/artifacts/0040-compiled-policy-canonical-exact-rule-vocabulary/seal.json",
+      "sha256": "13160fa2f9c3ef3cba0fa655209e61bf947907e8e94289b788c7b024a361c626",
+      "mediaType": "application/json",
+      "byteSize": 3351,
+      "description": "Immutable complete trajectory seal."
+    },
+    {
+      "path": "docs/dataset/artifacts/0040-compiled-policy-canonical-exact-rule-vocabulary/sealed-worktree.patch",
+      "sha256": "7c407edfee365e3f3ed99da197b8106a1b34fb0caf52b4e0ca743f54ba748760",
+      "mediaType": "text/x-patch",
+      "byteSize": 16106,
+      "description": "Authentic complete seal-bound six-path patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0040-compiled-policy-canonical-exact-rule-vocabulary/bounded-behavior.patch",
+      "sha256": "7c407edfee365e3f3ed99da197b8106a1b34fb0caf52b4e0ca743f54ba748760",
+      "mediaType": "text/x-patch",
+      "byteSize": 16106,
+      "description": "Complete seal-bound six-path behavior delta, byte-identical to the base-commit-to-final-tree binary diff."
+    },
+    {
+      "path": "docs/dataset/artifacts/0040-compiled-policy-canonical-exact-rule-vocabulary/trace-validation.json",
+      "sha256": "5ee8749e7fb50b9a6696fe59a6c7a2691b7e61ae88ae6a1f24e700e4ab1ba838",
+      "mediaType": "application/json",
+      "byteSize": 11818,
+      "description": "Independent sealed chronology, integrity, scope, behavior, and candidate-gate validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0040-compiled-policy-canonical-exact-rule-vocabulary/evidence-summary.md",
+      "sha256": "e0b57c328426a4b6a918a4ed6e4636874e480e70222ceff39dee5f7a74c934eb",
+      "mediaType": "text/markdown",
+      "byteSize": 7479,
+      "description": "Evidence, chronology, scope, downstream boundary, and blocking-gate summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0040-compiled-policy-canonical-exact-rule-vocabulary/resume-capsule.md",
+      "sha256": "78f38cc5995e79420b6bd56e5b9d779150d16d66430d6cdca958387ee58e364e",
+      "mediaType": "text/markdown",
+      "byteSize": 3830,
+      "description": "Safe resume, downstream migration, and policy-correction capsule."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "04dad6987da172cdebc85057ab36db7d1021c13e",
+    "currentTree": "322196095edd9c43a3a605d3c71a2f9ef0897a80",
+    "requirementIds": [
+      "ADR-0016"
+    ],
+    "scenarioIds": [
+      "ADR0016-COMPILED-POLICY-CANONICAL-RULES"
+    ],
+    "currentBehavior": "Canonical domain.rules Rule, ExactMatcher, RuleEffect, InputFacts, EffectPlan, and Evaluation flow through CompiledPolicy construction, snapshot normalization, and exact-rule evaluation; deny precedence and unmatched-input fail-closed behavior remain unchanged; CompiledPolicy declares none of the six nested shadows.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+        "sha256": "adf7882acfbfe097e58c31f7e5660011f86792caf8a5429db1c6b7e6b77bb49d",
+        "byteSize": 89045
+      },
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java",
+        "sha256": "debc58e3b4a123e1576c0bf4ed134fbcfe44b487456c1f1bf1b154577ed35f09",
+        "byteSize": 11917
+      },
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java",
+        "sha256": "f81a25b5fc6127d70a342c4eccbb887a58bd53c7658defe8797344873a774eca",
+        "byteSize": 26051
+      },
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java",
+        "sha256": "97bf8fb697139f0c6e0121f221c1b11c726802caf8e101540a5177611a9c99ce",
+        "byteSize": 1860
+      },
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/ExactMatcher.java",
+        "sha256": "5ccffab58a828ea212aaa4247f878545810c2dc23dfa85d2d70686a59f13cfe9",
+        "byteSize": 708
+      },
+      {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "sha256": "65dd6c461846a8e8cf2a34c59b625b40d5a143d61cfa627b64aef1275e0a8af0",
+        "byteSize": 203929
+      }
+    ],
+    "lastVerifiedResult": "Sealed focused JavaSpec 1/1; complete CompiledPolicySpec 37/37; configured Maven domain 104/104; zero pending/failures/errors/skips; no RefactorKit diagnostics; exact six-path final tree bound.",
+    "lastFailureOrStop": "Meaningful RED: canonical rules.Rule and rules.InputFacts were incompatible with the six nested CompiledPolicy vocabulary types. Dataset derivation later stopped on four current parent-owned AGENTS.md contract failures.",
+    "unresolvedWork": [
+      "Parent correction of four AGENTS.md contract failures.",
+      "Fresh privacy-safe dataset-writer candidate derivation and later independent dataset-curator review after policy correction.",
+      "Story-driven migration and validation of 23 stale nested imports across 12 downstream application, infrastructure, and acceptance files.",
+      "Documentation and broader ADR-0016 synchronization outside this chronology-only dataset pass."
+    ],
+    "allowedFiles": [
+      "docs/dataset/** (dataset-writer append-only evidence and later derivation)",
+      "AGENTS.md (parent-owned policy correction; dataset-writer must not edit)",
+      "non-domain consumer modules (story-driven only)"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-3790931; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b",
+    "nextPermittedAction": "Parent corrects the project policy gate and may route downstream imports to story-driven, then re-delegates this immutable raw episode to dataset-writer for fresh privacy-safe candidate derivation; do not rewrite trace history or rerun product behavior solely for dataset capture."
+  }
+}

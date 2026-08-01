@@ -1,10 +1,5 @@
 package works.magrathea.git.acceptance;
 
-import io.cucumber.java.After;
-import io.cucumber.java.Before;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -12,6 +7,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import works.magrathea.git.governance.application.CompiledPolicyPersistenceFields;
 import works.magrathea.git.governance.application.EvaluateTagSigningUseCase;
 import works.magrathea.git.governance.application.TagSigningCommand;
@@ -24,13 +24,13 @@ import works.magrathea.git.governance.infrastructure.StrictPolicyYamlValidator;
 import works.magrathea.git.governance.repository.application.PublishedProfileVersion;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
-import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagDecisionEvidence;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+import works.magrathea.git.repository.governance.domain.rules.ExactMatcher;
+import works.magrathea.git.repository.governance.domain.rules.Rule;
+import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
 
 /**
  * REQ-GOV-034 acceptance glue: evaluate tag signing mode capability.

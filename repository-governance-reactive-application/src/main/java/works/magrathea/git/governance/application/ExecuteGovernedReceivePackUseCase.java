@@ -20,8 +20,8 @@ import works.magrathea.git.governance.repository.application.RawReceivePackDenia
 import works.magrathea.git.governance.repository.application.RawReceivePackInvocationKind;
 import works.magrathea.git.governance.repository.application.RawReceivePackRefCommand;
 import works.magrathea.git.governance.repository.application.ReceivePackDenialOutcome;
-import works.magrathea.git.governance.repository.application.RejectedStaleExpectedOld;
 import works.magrathea.git.governance.repository.application.ReceivePackPermissionDenialAudit;
+import works.magrathea.git.governance.repository.application.RejectedStaleExpectedOld;
 import works.magrathea.git.governance.repository.application.RepositoryIntegrityQuarantineEvidence;
 import works.magrathea.git.governance.repository.application.RepositoryIntegrityQuarantinePort;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
@@ -32,7 +32,7 @@ import works.magrathea.git.governance.repository.application.VerifiedGovernanceA
 import works.magrathea.git.governance.repository.application.VerifyRepositoryGovernanceAuthorityPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
+import works.magrathea.git.repository.governance.domain.rules.InputFacts;
 
 /**
  * REQ-PUSH-001 through REQ-PUSH-003 application lifecycle around the one JGit-owned receive-pack

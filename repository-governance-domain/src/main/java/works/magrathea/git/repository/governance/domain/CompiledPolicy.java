@@ -15,6 +15,9 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInter
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+import works.magrathea.git.repository.governance.domain.rules.Evaluation;
+import works.magrathea.git.repository.governance.domain.rules.InputFacts;
+import works.magrathea.git.repository.governance.domain.rules.Rule;
 
 public final class CompiledPolicy {
 
@@ -394,8 +397,6 @@ public final class CompiledPolicy {
     }
 
 
-
-    public enum RuleEffect { ALLOW, DENY }
 
     public enum BootstrapOperation { INITIALIZE }
 
@@ -1394,34 +1395,6 @@ public final class CompiledPolicy {
         }
     }
 
-    public record ExactMatcher(String branch, Optional<String> path) {
-        public ExactMatcher {
-            requireText(branch, "branch");
-            path = Objects.requireNonNull(path, "path");
-            path.ifPresent(value -> requireText(value, "path"));
-        }
-
-        boolean matches(InputFacts facts) {
-            return branch.equals(facts.branch())
-                    && path.map(expected -> facts.path().map(expected::equals).orElse(false)).orElse(true);
-        }
-    }
-
-    public record Rule(ExactMatcher matcher, RuleEffect effect) {
-        public Rule {
-            Objects.requireNonNull(matcher, "matcher");
-            Objects.requireNonNull(effect, "effect");
-        }
-    }
-
-    public record InputFacts(String branch, Optional<String> path) {
-        public InputFacts {
-            requireText(branch, "branch");
-            path = Objects.requireNonNull(path, "path");
-            path.ifPresent(value -> requireText(value, "path"));
-        }
-    }
-
     public record Snapshot(
             String schemaId,
             String compilerId,
@@ -1548,12 +1521,6 @@ public final class CompiledPolicy {
             "GOV-LIFECYCLE-029", "Lifecycle completion is blocked while a release is active.");
     static final Diagnostic GOV_LIFECYCLE_030 = new Diagnostic(
             "GOV-LIFECYCLE-030", "Lifecycle completion interaction requires an active release but none is present and no-release target is not declared.");
-
-    public record EffectPlan(List<RuleEffect> effects) {
-        public EffectPlan {
-            effects = List.copyOf(effects);
-        }
-    }
 
     public record MergeEffectPlan(List<MergeStrategy> strategies) {
         public MergeEffectPlan {
@@ -1979,14 +1946,6 @@ public final class CompiledPolicy {
             if ((decision == Decision.ALLOW) != !effectPlan.bindings().isEmpty()) {
                 throw new IllegalArgumentException("decision must agree with compatible upgrade effect plan");
             }
-        }
-    }
-
-    public record Evaluation(Decision decision, List<Diagnostic> diagnostics, EffectPlan effectPlan) {
-        public Evaluation {
-            Objects.requireNonNull(decision, "decision");
-            diagnostics = List.copyOf(diagnostics);
-            Objects.requireNonNull(effectPlan, "effectPlan");
         }
     }
 

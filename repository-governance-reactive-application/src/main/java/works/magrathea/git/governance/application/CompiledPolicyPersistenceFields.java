@@ -11,7 +11,6 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Bootstrap
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
@@ -27,11 +26,8 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
-import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
@@ -40,6 +36,10 @@ import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBeh
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
 import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
 import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationMode;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.rules.ExactMatcher;
+import works.magrathea.git.repository.governance.domain.rules.Rule;
+import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
 
 /** Stable persistence representation for rebuilding a domain-compiled policy snapshot. */
 public final class CompiledPolicyPersistenceFields {

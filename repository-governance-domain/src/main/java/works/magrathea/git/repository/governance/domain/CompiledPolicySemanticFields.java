@@ -7,6 +7,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.rules.Rule;
+import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
 
 /**
  * Package-private semantic normalization fields for {@link CompiledPolicy}.
@@ -18,9 +20,9 @@ import works.magrathea.git.repository.governance.domain.integration.CrossReposit
  */
 final class CompiledPolicySemanticFields {
 
-    static final Comparator<CompiledPolicy.Rule> CANONICAL_RULE_ORDER = Comparator
-            .comparingInt((CompiledPolicy.Rule rule) ->
-                    rule.effect() == CompiledPolicy.RuleEffect.DENY ? 0 : 1)
+    static final Comparator<Rule> CANONICAL_RULE_ORDER = Comparator
+            .comparingInt((Rule rule) ->
+                    rule.effect() == RuleEffect.DENY ? 0 : 1)
             .thenComparing(rule -> rule.matcher().branch())
             .thenComparing(rule -> rule.matcher().path().orElse(""));
     static final Comparator<CompiledPolicy.DisposableRefDeclaration> CANONICAL_DISPOSABLE_REF_ORDER = Comparator
@@ -86,7 +88,7 @@ final class CompiledPolicySemanticFields {
     static Map<String, String> normalizedFields(
             String schemaId,
             String compilerId,
-            List<CompiledPolicy.Rule> rules,
+            List<Rule> rules,
             Optional<CompiledPolicy.BootstrapDeclaration> bootstrapDeclaration,
             Optional<CompiledPolicy.PullRequestMergeDeclaration> pullRequestMergeDeclaration,
             List<CompiledPolicy.LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
@@ -103,7 +105,7 @@ final class CompiledPolicySemanticFields {
         fields.put("compiler.id", compilerId);
         fields.put("rule.count", Integer.toString(rules.size()));
         for (int index = 0; index < rules.size(); index++) {
-            CompiledPolicy.Rule rule = rules.get(index);
+            Rule rule = rules.get(index);
             String prefix = "rule." + index + ".";
             fields.put(prefix + "effect", rule.effect().name());
             fields.put(prefix + "matcher.branch", rule.matcher().branch());

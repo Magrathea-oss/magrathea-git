@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "7feadcdb-a01a-432b-b50d-4e84a169174c",
+  "startedAt": "2026-08-01T20:48:41.441Z",
+  "sealedAt": "2026-08-01T21:04:11.326Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 623,
+  "finalEventHash": "4851480578e9e4344ef7aa33e02514e7a559eba5e7195f5e29252f858cf6b491",
+  "eventsSha256": "e266fd6c8f40cda7243d1c63237feafe973504148bdf4cd9a586a6640568701a",
+  "metadataSha256": "c024d62174a9a4706237c46d5bd25396dd7f1196aae66f61f093ffd71a612230",
+  "patchSha256": "7c407edfee365e3f3ed99da197b8106a1b34fb0caf52b4e0ca743f54ba748760",
+  "changedFiles": [
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/ExactMatcher.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "status": ".M"
+    }
+  ],
+  "initialGit": {
+    "head": "04dad6987da172cdebc85057ab36db7d1021c13e",
+    "tree": "ea2f5e9791ea9bf9842e86d18695eb3638a6ed28",
+    "statusPorcelainV2": ""
+  },
+  "finalGit": {
+    "head": "04dad6987da172cdebc85057ab36db7d1021c13e",
+    "tree": "ea2f5e9791ea9bf9842e86d18695eb3638a6ed28",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 eee94aba486ee085997c69efd704ecb83243e758 eee94aba486ee085997c69efd704ecb83243e758 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n1 .M N... 100644 100644 100644 22dc556715553666e2588a8323c65ad068ac9cb1 22dc556715553666e2588a8323c65ad068ac9cb1 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java\n1 .M N... 100644 100644 100644 0b5f07ea0ae96b6a179f4d2c1244958d6a4b6884 0b5f07ea0ae96b6a179f4d2c1244958d6a4b6884 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java\n1 .M N... 100644 100644 100644 41c3c41d209e9d16a5d8ab74d43bebdb77eabadc 41c3c41d209e9d16a5d8ab74d43bebdb77eabadc repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java\n1 .M N... 100644 100644 100644 94de881fbc1d390534b79020fa7ec32142fe47b8 94de881fbc1d390534b79020fa7ec32142fe47b8 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/ExactMatcher.java\n1 .M N... 100644 100644 100644 af4bb765e2c1225d339fe57311ce68777a22ab25 af4bb765e2c1225d339fe57311ce68777a22ab25 repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+  }
+}

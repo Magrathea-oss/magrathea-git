@@ -1,0 +1,260 @@
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+index eee94ab..d66591a 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+@@ -15,6 +15,9 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInter
+ import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+ import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
++import works.magrathea.git.repository.governance.domain.rules.Evaluation;
++import works.magrathea.git.repository.governance.domain.rules.InputFacts;
++import works.magrathea.git.repository.governance.domain.rules.Rule;
+ 
+ public final class CompiledPolicy {
+ 
+@@ -395,8 +398,6 @@ public final class CompiledPolicy {
+ 
+ 
+ 
+-    public enum RuleEffect { ALLOW, DENY }
+-
+     public enum BootstrapOperation { INITIALIZE }
+ 
+     public enum AtomicityRequirement { REQUIRED, NOT_REQUIRED }
+@@ -1394,34 +1395,6 @@ public final class CompiledPolicy {
+         }
+     }
+ 
+-    public record ExactMatcher(String branch, Optional<String> path) {
+-        public ExactMatcher {
+-            requireText(branch, "branch");
+-            path = Objects.requireNonNull(path, "path");
+-            path.ifPresent(value -> requireText(value, "path"));
+-        }
+-
+-        boolean matches(InputFacts facts) {
+-            return branch.equals(facts.branch())
+-                    && path.map(expected -> facts.path().map(expected::equals).orElse(false)).orElse(true);
+-        }
+-    }
+-
+-    public record Rule(ExactMatcher matcher, RuleEffect effect) {
+-        public Rule {
+-            Objects.requireNonNull(matcher, "matcher");
+-            Objects.requireNonNull(effect, "effect");
+-        }
+-    }
+-
+-    public record InputFacts(String branch, Optional<String> path) {
+-        public InputFacts {
+-            requireText(branch, "branch");
+-            path = Objects.requireNonNull(path, "path");
+-            path.ifPresent(value -> requireText(value, "path"));
+-        }
+-    }
+-
+     public record Snapshot(
+             String schemaId,
+             String compilerId,
+@@ -1549,12 +1522,6 @@ public final class CompiledPolicy {
+     static final Diagnostic GOV_LIFECYCLE_030 = new Diagnostic(
+             "GOV-LIFECYCLE-030", "Lifecycle completion interaction requires an active release but none is present and no-release target is not declared.");
+ 
+-    public record EffectPlan(List<RuleEffect> effects) {
+-        public EffectPlan {
+-            effects = List.copyOf(effects);
+-        }
+-    }
+-
+     public record MergeEffectPlan(List<MergeStrategy> strategies) {
+         public MergeEffectPlan {
+             strategies = List.copyOf(Objects.requireNonNull(strategies, "strategies"));
+@@ -1982,14 +1949,6 @@ public final class CompiledPolicy {
+         }
+     }
+ 
+-    public record Evaluation(Decision decision, List<Diagnostic> diagnostics, EffectPlan effectPlan) {
+-        public Evaluation {
+-            Objects.requireNonNull(decision, "decision");
+-            diagnostics = List.copyOf(diagnostics);
+-            Objects.requireNonNull(effectPlan, "effectPlan");
+-        }
+-    }
+-
+     /*  compareTextLists and compareRequiredRefs moved to CompiledPolicySemanticFields */
+ 
+ 
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
+index 22dc556..5780090 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
+@@ -4,7 +4,6 @@ import java.util.Comparator;
+ import java.util.List;
+ import java.util.Objects;
+ import java.util.Optional;
+-
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
+@@ -13,12 +12,12 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+ import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
++import works.magrathea.git.repository.governance.domain.rules.Rule;
+ 
+ /**
+  * Package-private compiler responsible for constructing the canonical
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
+index 0b5f07e..18df97f 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
+@@ -7,6 +7,8 @@ import java.util.Map;
+ import java.util.Objects;
+ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
++import works.magrathea.git.repository.governance.domain.rules.Rule;
++import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
+ 
+ /**
+  * Package-private semantic normalization fields for {@link CompiledPolicy}.
+@@ -18,9 +20,9 @@ import works.magrathea.git.repository.governance.domain.integration.CrossReposit
+  */
+ final class CompiledPolicySemanticFields {
+ 
+-    static final Comparator<CompiledPolicy.Rule> CANONICAL_RULE_ORDER = Comparator
+-            .comparingInt((CompiledPolicy.Rule rule) ->
+-                    rule.effect() == CompiledPolicy.RuleEffect.DENY ? 0 : 1)
++    static final Comparator<Rule> CANONICAL_RULE_ORDER = Comparator
++            .comparingInt((Rule rule) ->
++                    rule.effect() == RuleEffect.DENY ? 0 : 1)
+             .thenComparing(rule -> rule.matcher().branch())
+             .thenComparing(rule -> rule.matcher().path().orElse(""));
+     static final Comparator<CompiledPolicy.DisposableRefDeclaration> CANONICAL_DISPOSABLE_REF_ORDER = Comparator
+@@ -86,7 +88,7 @@ final class CompiledPolicySemanticFields {
+     static Map<String, String> normalizedFields(
+             String schemaId,
+             String compilerId,
+-            List<CompiledPolicy.Rule> rules,
++            List<Rule> rules,
+             Optional<CompiledPolicy.BootstrapDeclaration> bootstrapDeclaration,
+             Optional<CompiledPolicy.PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+             List<CompiledPolicy.LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+@@ -103,7 +105,7 @@ final class CompiledPolicySemanticFields {
+         fields.put("compiler.id", compilerId);
+         fields.put("rule.count", Integer.toString(rules.size()));
+         for (int index = 0; index < rules.size(); index++) {
+-            CompiledPolicy.Rule rule = rules.get(index);
++            Rule rule = rules.get(index);
+             String prefix = "rule." + index + ".";
+             fields.put(prefix + "effect", rule.effect().name());
+             fields.put(prefix + "matcher.branch", rule.matcher().branch());
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java
+index 41c3c41..1929d36 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java
+@@ -4,11 +4,11 @@ import java.util.List;
+ import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+ import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.EffectPlan;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Evaluation;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
++import works.magrathea.git.repository.governance.domain.rules.EffectPlan;
++import works.magrathea.git.repository.governance.domain.rules.Evaluation;
++import works.magrathea.git.repository.governance.domain.rules.InputFacts;
++import works.magrathea.git.repository.governance.domain.rules.Rule;
++import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
+ 
+ final class ExactRulePolicy {
+     private static final Diagnostic NO_MATCH = new Diagnostic(
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/ExactMatcher.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/ExactMatcher.java
+index 94de881..b0aa65c 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/ExactMatcher.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/ExactMatcher.java
+@@ -11,7 +11,7 @@ public record ExactMatcher(String branch, Optional<String> path) {
+         path.ifPresent(value -> CompiledPolicyValidators.requireText(value, "path"));
+     }
+ 
+-    boolean matches(InputFacts facts) {
++    public boolean matches(InputFacts facts) {
+         return branch.equals(facts.branch())
+                 && path.map(expected -> facts.path().map(expected::equals).orElse(false)).orElse(true);
+     }
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+index af4bb76..c2b19be 100644
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+@@ -19,10 +19,10 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Compatibl
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+ import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.EffectPlan;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Evaluation;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
++import works.magrathea.git.repository.governance.domain.rules.EffectPlan;
++import works.magrathea.git.repository.governance.domain.rules.Evaluation;
++import works.magrathea.git.repository.governance.domain.rules.ExactMatcher;
++import works.magrathea.git.repository.governance.domain.rules.InputFacts;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExplanationFact;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAncestry;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAuthorization;
+@@ -77,8 +77,8 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullReque
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
++import works.magrathea.git.repository.governance.domain.rules.Rule;
++import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
+@@ -190,6 +190,39 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
+                 true);
+     }
+ 
++    public void it_evaluates_exact_rules_through_the_single_canonical_rules_vocabulary() {
++        Rule allowMain = new Rule(
++                new ExactMatcher("refs/heads/main", Optional.empty()), RuleEffect.ALLOW);
++        Rule denyMainReadme = new Rule(
++                new ExactMatcher("refs/heads/main", Optional.of("README.md")), RuleEffect.DENY);
++        CompiledPolicy policy = new CompiledPolicy(List.of(allowMain, denyMainReadme));
++        InputFacts protectedReadme = new InputFacts(
++                "refs/heads/main", Optional.of("README.md"));
++
++        Evaluation denied = policy.evaluate(protectedReadme);
++        EffectPlan denyPlan = denied.effectPlan();
++        Evaluation unmatched = policy.evaluate(
++                new InputFacts("refs/heads/develop", Optional.empty()));
++        List<String> nestedRuleShadows = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
++                .map(Class::getSimpleName)
++                .filter(List.of(
++                        "Rule", "ExactMatcher", "RuleEffect", "InputFacts", "EffectPlan", "Evaluation")::contains)
++                .sorted()
++                .toList();
++
++        shouldEqual(denied, new Evaluation(
++                Decision.DENY,
++                List.of(new Diagnostic("GOV-POLICY-002", "An exact deny rule matched the input facts.")),
++                new EffectPlan(List.of(RuleEffect.DENY))));
++        shouldEqual(denyPlan, new EffectPlan(List.of(RuleEffect.DENY)));
++        shouldEqual(unmatched, new Evaluation(
++                Decision.DENY,
++                List.of(new Diagnostic(
++                        "GOV-POLICY-001", "No policy rule matched the complete input facts.")),
++                new EffectPlan(List.of())));
++        shouldEqual(nestedRuleShadows, List.of());
++    }
++
+     public void it_keeps_the_cross_repository_declaration_in_the_immutable_semantic_snapshot() {
+         Rule denyMain = new Rule(new ExactMatcher("refs/heads/main", Optional.empty()), RuleEffect.DENY);
+         List<String> suppliedSourceChecks = new java.util.ArrayList<>(List.of("source-build"));

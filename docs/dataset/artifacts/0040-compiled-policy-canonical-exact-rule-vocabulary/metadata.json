@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "7feadcdb-a01a-432b-b50d-4e84a169174c",
+  "parentTraceId": null,
+  "startedAt": "2026-08-01T20:48:41.441Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one cohesive pure-domain behavior slice under ADR-0016: exact-rule policy evaluation uses the single canonical `domain.rules` vocabulary end-to-end.\n\nCanonical existing top-level types to use:\n- rules.Rule\n- rules.ExactMatcher\n- rules.RuleEffect\n- rules.InputFacts\n- rules.EffectPlan\n- rules.Evaluation\n\nApproved single behavior: constructing CompiledPolicy from canonical rules and evaluating canonical input returns canonical Evaluation/EffectPlan with unchanged deny-precedence/fail-closed semantics; CompiledPolicy declares none of the six nested shadows.\n\nRequirements:\n1. Clean baseline, fingerprint, domain specs.\n2. Exactly one meaningful CompiledPolicySpec RED example that uses all six canonical types in one end-to-end exact-rule evaluation and proves no nested shadows remain.\n3. RED before production refactor.\n4. Use RefactorKit preview/apply. Remove the six nested declarations and migrate domain production/spec references to existing top-level types. Preserve behavior and hashes for equivalent absent/new capabilities.\n5. Do not edit other nested families, Decision/Diagnostic/MergeStrategy, application/infrastructure/acceptance/docs/Gherkin/Maven/dataset, or add aliases.\n6. GREEN selected example, full CompiledPolicySpec/domain Maven, diagnostics, diff check.\n7. Return sealed trajectory and exact downstream references for story-driven.\n\nTreat this as one cohesive rule-evaluation behavior, not six independent semantic additions.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "04dad6987da172cdebc85057ab36db7d1021c13e",
+    "tree": "ea2f5e9791ea9bf9842e86d18695eb3638a6ed28",
+    "statusPorcelainV2": ""
+  }
+}

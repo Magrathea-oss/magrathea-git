@@ -19,10 +19,10 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Compatibl
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.EffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Evaluation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
+import works.magrathea.git.repository.governance.domain.rules.EffectPlan;
+import works.magrathea.git.repository.governance.domain.rules.Evaluation;
+import works.magrathea.git.repository.governance.domain.rules.ExactMatcher;
+import works.magrathea.git.repository.governance.domain.rules.InputFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExplanationFact;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAncestry;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAuthorization;
@@ -77,8 +77,8 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullReque
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Rule;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RuleEffect;
+import works.magrathea.git.repository.governance.domain.rules.Rule;
+import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
@@ -188,6 +188,39 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
                         .noneMatch(type -> type.getSimpleName().equals("MergeStrategy")),
                 true);
+    }
+
+    public void it_evaluates_exact_rules_through_the_single_canonical_rules_vocabulary() {
+        Rule allowMain = new Rule(
+                new ExactMatcher("refs/heads/main", Optional.empty()), RuleEffect.ALLOW);
+        Rule denyMainReadme = new Rule(
+                new ExactMatcher("refs/heads/main", Optional.of("README.md")), RuleEffect.DENY);
+        CompiledPolicy policy = new CompiledPolicy(List.of(allowMain, denyMainReadme));
+        InputFacts protectedReadme = new InputFacts(
+                "refs/heads/main", Optional.of("README.md"));
+
+        Evaluation denied = policy.evaluate(protectedReadme);
+        EffectPlan denyPlan = denied.effectPlan();
+        Evaluation unmatched = policy.evaluate(
+                new InputFacts("refs/heads/develop", Optional.empty()));
+        List<String> nestedRuleShadows = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
+                .map(Class::getSimpleName)
+                .filter(List.of(
+                        "Rule", "ExactMatcher", "RuleEffect", "InputFacts", "EffectPlan", "Evaluation")::contains)
+                .sorted()
+                .toList();
+
+        shouldEqual(denied, new Evaluation(
+                Decision.DENY,
+                List.of(new Diagnostic("GOV-POLICY-002", "An exact deny rule matched the input facts.")),
+                new EffectPlan(List.of(RuleEffect.DENY))));
+        shouldEqual(denyPlan, new EffectPlan(List.of(RuleEffect.DENY)));
+        shouldEqual(unmatched, new Evaluation(
+                Decision.DENY,
+                List.of(new Diagnostic(
+                        "GOV-POLICY-001", "No policy rule matched the complete input facts.")),
+                new EffectPlan(List.of())));
+        shouldEqual(nestedRuleShadows, List.of());
     }
 
     public void it_keeps_the_cross_repository_declaration_in_the_immutable_semantic_snapshot() {

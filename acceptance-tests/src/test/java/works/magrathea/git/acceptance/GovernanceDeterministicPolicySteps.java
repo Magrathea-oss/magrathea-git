@@ -1,16 +1,16 @@
 package works.magrathea.git.acceptance;
 
+import java.util.Optional;
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import java.util.Optional;
 import works.magrathea.git.governance.application.PolicyYamlValidation;
 import works.magrathea.git.governance.application.ValidatedPolicyProfile;
 import works.magrathea.git.governance.infrastructure.StrictPolicyYamlValidator;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Evaluation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot;
+import works.magrathea.git.repository.governance.domain.rules.Evaluation;
+import works.magrathea.git.repository.governance.domain.rules.InputFacts;
 
 public final class GovernanceDeterministicPolicySteps {
 
