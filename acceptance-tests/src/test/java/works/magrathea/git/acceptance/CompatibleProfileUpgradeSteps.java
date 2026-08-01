@@ -505,7 +505,7 @@ public final class CompatibleProfileUpgradeSteps {
                         .map(ref -> "        - " + ref)
                         .reduce("", (left, line) -> left + line + "\n"));
         return """
-                apiVersion: governance.magrathea/v1
+                apiVersion: magrathea.repository-governance.policy/v1
                 kind: RepositoryPolicy
                 metadata:
                   name: compatible-upgrade

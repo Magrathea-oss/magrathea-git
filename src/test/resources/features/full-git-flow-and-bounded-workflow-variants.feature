@@ -55,7 +55,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And the maintenance finish has 2 approvals and passing "build" and "security" checks
       And support reintegration into "main" and "develop" is explicitly DISABLED for this increment
 
-    @REQ-GOV-030 @functional-requirement @non-functional-requirement @implemented-and-validated
+    @REQ-GOV-030 @functional-requirement @non-functional-requirement @partial
     Scenario: Finish maintenance release without reintegration
       When an authorized actor finishes maintenance release "1.4.4" with current binding, lifecycle, ref, idempotency, and fingerprint facts pinned
       Then one clean MERGE_COMMIT updates "support/1.4" with the current support tip first and maintenance tip second
@@ -66,6 +66,8 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And the support lifecycle "1.4" remains ACTIVE after finish
       And durable intent, verified completion, replay, fingerprint conflict, and "RECOVERY_REQUIRED" behavior follow the same lifecycle journal contract
       And neither nested-tag peeling nor automatic support closure or reintegration is implied
+
+  Rule: Apply the declared merge topology
 
   @REQ-GOV-031 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario Outline: Apply exactly the profile-declared merge topology

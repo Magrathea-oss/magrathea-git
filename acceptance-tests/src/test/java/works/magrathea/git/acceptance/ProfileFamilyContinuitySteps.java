@@ -249,7 +249,7 @@ public final class ProfileFamilyContinuitySteps {
             String effect,
             String branch) {
         return """
-                apiVersion: governance.magrathea/v1
+                apiVersion: magrathea.repository-governance.policy/v1
                 kind: RepositoryPolicy
                 metadata:
                   name: family-continuity

@@ -178,9 +178,12 @@ public final class GitFlowHotfixFinishSteps {
                 PolicyRejectionReason.UNKNOWN_FIELD);
         assertRejected(bundled.yaml().replace(
                 "      atomicity: required\n  rules:", "  rules:"), PolicyRejectionReason.SCHEMA_SHAPE);
-        assertRejected(bundled.yaml().replace(
-                "mode: WHEN_ACTIVE", "mode: INVALID_MODE"),
-                PolicyRejectionReason.SCHEMA_SHAPE);
+        String invalidAtomicityYaml = bundled.yaml().replace(
+                "      atomicity: required\n  rules:",
+                "      atomicity: [required]\n  rules:");
+        require(!invalidAtomicityYaml.equals(bundled.yaml()),
+                "invalid lifecycle-completion atomicity fixture mutation");
+        assertRejected(invalidAtomicityYaml, PolicyRejectionReason.SCHEMA_SHAPE);
         PolicyYamlValidation oversized = compiler.validate("x".repeat(1_000_001)).block();
         require(oversized instanceof PolicyYamlValidation.Rejected,
                 "bounded compiler resource rejection");
@@ -388,7 +391,7 @@ public final class GitFlowHotfixFinishSteps {
                 "reintegration.activeClass.refPrefix=refs/heads/release/",
                 "reintegration.fallbackRef=" + DEVELOP_REF,
                 "reintegration.selection=" + ACTIVE_RELEASE_REF,
-                "reintegration.behavior.mode=WHEN_ACTIVE",
+                "reintegration.selector=WHEN_ACTIVE",
                 "source.disposition=DELETE", "source.ref=" + SOURCE_REF,
                 "tag.form=ANNOTATED", "tag.ref=" + TAG_REF, "tag.signing=UNSIGNED",
                 "tag.targetIntegration=production", "result.conformance=SAME_COMPILED_PROFILE");

@@ -17,7 +17,7 @@ public final class GovernanceYamlSafetySteps {
 
     private static final String SECRET = "TOP-SECRET-CANDIDATE-CONTENT";
     private static final String SAFE_PREFIX = """
-            apiVersion: governance.magrathea/v1
+            apiVersion: magrathea.repository-governance.policy/v1
             kind: RepositoryPolicy
             metadata:
               name: safe-profile
@@ -107,7 +107,7 @@ public final class GovernanceYamlSafetySteps {
     private static String yamlFor(String unsafeConstruct) {
         return switch (unsafeConstruct) {
             case "a duplicate mapping key" -> """
-                    apiVersion: governance.magrathea/v1
+                    apiVersion: magrathea.repository-governance.policy/v1
                     apiVersion: %s
                     kind: RepositoryPolicy
                     metadata: {name: safe-profile}
@@ -115,7 +115,7 @@ public final class GovernanceYamlSafetySteps {
                     """.formatted(SECRET);
             case "an unknown field" -> SAFE_PREFIX + "unexpectedField: " + SECRET + "\n" + SAFE_POLICY;
             case "an anchor, alias, or merge key" -> """
-                    apiVersion: governance.magrathea/v1
+                    apiVersion: magrathea.repository-governance.policy/v1
                     kind: RepositoryPolicy
                     metadata: &shared {name: safe-profile}
                     policy:
@@ -123,7 +123,7 @@ public final class GovernanceYamlSafetySteps {
                       rules: []
                     """;
             case "a custom tag" -> """
-                    apiVersion: governance.magrathea/v1
+                    apiVersion: magrathea.repository-governance.policy/v1
                     kind: RepositoryPolicy
                     metadata: !unsafe {name: %s}
                     policy: {rules: []}

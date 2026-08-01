@@ -15,7 +15,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot;
 public final class GovernanceDeterministicPolicySteps {
 
     private static final String FIRST_YAML = """
-            apiVersion: governance.magrathea/v1
+            apiVersion: magrathea.repository-governance.policy/v1
             kind: RepositoryPolicy
             metadata:
               name: deterministic
@@ -39,7 +39,7 @@ public final class GovernanceDeterministicPolicySteps {
                   effect: allow
             metadata: {version: 1.0.0, family: protected-main, name: deterministic}
             kind: RepositoryPolicy
-            apiVersion: governance.magrathea/v1
+            apiVersion: magrathea.repository-governance.policy/v1
             """;
 
     private StrictPolicyYamlValidator engine;

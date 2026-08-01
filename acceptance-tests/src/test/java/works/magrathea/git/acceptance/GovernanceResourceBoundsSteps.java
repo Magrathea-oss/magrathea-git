@@ -55,7 +55,7 @@ public final class GovernanceResourceBoundsSteps {
     private static final String MAIN_REF = "refs/heads/main";
     private static final String HOSTILE_TEXT = "DO-NOT-PERSIST-HOSTILE-TEXT";
     private static final String SAFE_YAML = """
-            apiVersion: governance.magrathea/v1
+            apiVersion: magrathea.repository-governance.policy/v1
             kind: RepositoryPolicy
             metadata:
               name: bounded
@@ -468,7 +468,7 @@ public final class GovernanceResourceBoundsSteps {
 
     private static String yamlAtScalarBytes(int scalarBytes) {
         return """
-                apiVersion: governance.magrathea/v1
+                apiVersion: magrathea.repository-governance.policy/v1
                 kind: RepositoryPolicy
                 metadata:
                   name: %s
@@ -481,7 +481,7 @@ public final class GovernanceResourceBoundsSteps {
 
     private static String yamlWithMatchers(int matchers) {
         StringBuilder yaml = new StringBuilder("""
-                apiVersion: governance.magrathea/v1
+                apiVersion: magrathea.repository-governance.policy/v1
                 kind: RepositoryPolicy
                 metadata: {name: bounded, family: protected-main, version: 1.0.0}
                 policy:
@@ -530,7 +530,7 @@ public final class GovernanceResourceBoundsSteps {
 
     private static StringBuilder policyWithTransitionsPrefix() {
         return new StringBuilder("""
-                apiVersion: governance.magrathea/v1
+                apiVersion: magrathea.repository-governance.policy/v1
                 kind: RepositoryPolicy
                 metadata: {name: bounded, family: protected-main, version: 1.0.0}
                 policy:
