@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "b78958d9-55e1-4143-9ddd-fa1501972e56",
+  "startedAt": "2026-08-01T16:28:43.641Z",
+  "sealedAt": "2026-08-01T16:53:19.611Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 845,
+  "finalEventHash": "d6d9144b2fe1f3f66e574c13fa86f8cbc3b914ab81cf9848ac44dd8da2f001fb",
+  "eventsSha256": "b614b24093fc3828c13c7b9f892c7eee27d2cc63695f571e37678a0fa3650ed3",
+  "metadataSha256": "c669620e023030c0fc603c21d7fa3c25e35b57eea555788d0637debf47b3dcdc",
+  "patchSha256": "b3dc8d2ab45f4360742aa60f3659a50b06c78d1a443e0fd7565bbde44783f519",
+  "changedFiles": [
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompatibleUpgradePolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/DisposableRebuildPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/HotfixReintegrationPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/integration/CrossRepositoryIntegrationAuthorization.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/integration/CrossRepositoryIntegrationPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/CompatibleUpgradeAuthorization.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/Diagnostic.java",
+      "status": ".D"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleAbandonAuthorization.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleAuthorization.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionAuthorization.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleStartAuthorization.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/RebuildDisposableAuthorization.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/SupportFinishAuthorization.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleAbandonPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleCompletionPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleStartPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleTransitionPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/merge/PullRequestMergeAuthorization.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/parity/SemanticEquivalenceVerifier.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/policy/Diagnostic.java",
+      "status": "untracked"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/PullRequestMergePolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/Evaluation.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/signing/TagSigningAuthorization.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/TagSigningPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "status": ".M"
+    }
+  ],
+  "initialGit": {
+    "head": "8ea429f92924af9ab9348e2ab6d9d25c8936df6e",
+    "tree": "eec2799f1f3e7e886af0e8fbead4b3256111ce8e",
+    "statusPorcelainV2": ""
+  },
+  "finalGit": {
+    "head": "8ea429f92924af9ab9348e2ab6d9d25c8936df6e",
+    "tree": "eec2799f1f3e7e886af0e8fbead4b3256111ce8e",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 632b8dbb08e2a6d491bc6d5aa87ec315cac97c65 632b8dbb08e2a6d491bc6d5aa87ec315cac97c65 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompatibleUpgradePolicy.java\n1 .M N... 100644 100644 100644 67b9c23987660d8b357e712486a03ffffe99d8bf 67b9c23987660d8b357e712486a03ffffe99d8bf repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n1 .M N... 100644 100644 100644 d8c99c4d3dc2b3bc6ae617e27204d016656b0de2 d8c99c4d3dc2b3bc6ae617e27204d016656b0de2 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/DisposableRebuildPolicy.java\n1 .M N... 100644 100644 100644 bc635c90caed57a956140cc70698f93632b5cb4c bc635c90caed57a956140cc70698f93632b5cb4c repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java\n1 .M N... 100644 100644 100644 07ba46ea4d864ce721fcee843795d1f7f28c52ee 07ba46ea4d864ce721fcee843795d1f7f28c52ee repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/HotfixReintegrationPolicy.java\n1 .M N... 100644 100644 100644 d3e7ae65e74fe23f9fd675dabf60c97cd339886c d3e7ae65e74fe23f9fd675dabf60c97cd339886c repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleAbandonPolicy.java\n1 .M N... 100644 100644 100644 35893ad92f37d544976b0059e9f8c80e2c876832 35893ad92f37d544976b0059e9f8c80e2c876832 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleCompletionPolicy.java\n1 .M N... 100644 100644 100644 56627c816b9f0ff7bb3d50b8ae1308d35a53b342 56627c816b9f0ff7bb3d50b8ae1308d35a53b342 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleStartPolicy.java\n1 .M N... 100644 100644 100644 48537a73ab12ff9e79fd4312a633b283d9a64269 48537a73ab12ff9e79fd4312a633b283d9a64269 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleTransitionPolicy.java\n1 .M N... 100644 100644 100644 b3e8ba073c4385381a40ed2d9c86d08494cc82d5 b3e8ba073c4385381a40ed2d9c86d08494cc82d5 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/PullRequestMergePolicy.java\n1 .M N... 100644 100644 100644 2e8d14cf8f0043428c0ed7e94e60bafb07fa4bb8 2e8d14cf8f0043428c0ed7e94e60bafb07fa4bb8 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java\n1 .M N... 100644 100644 100644 3729dd50fd2ecf9c3eefb3825546b3de285eccca 3729dd50fd2ecf9c3eefb3825546b3de285eccca repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/TagSigningPolicy.java\n1 .M N... 100644 100644 100644 ca29f3c06034ec0efdea7f0afd2116329b16f870 ca29f3c06034ec0efdea7f0afd2116329b16f870 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/integration/CrossRepositoryIntegrationAuthorization.java\n1 .M N... 100644 100644 100644 ab9be5aaae7f1c7799e047811b838a0a4af656f8 ab9be5aaae7f1c7799e047811b838a0a4af656f8 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/integration/CrossRepositoryIntegrationPolicy.java\n1 .M N... 100644 100644 100644 da14f8f2babe3773aed9874311adef8f73faccb0 da14f8f2babe3773aed9874311adef8f73faccb0 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/CompatibleUpgradeAuthorization.java\n1 .D N... 100644 100644 000000 0791935b8270864a22b67a0977624199aa9e9c67 0791935b8270864a22b67a0977624199aa9e9c67 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/Diagnostic.java\n1 .M N... 100644 100644 100644 816ce892d7c3a93d8002c2933443dbf22718b699 816ce892d7c3a93d8002c2933443dbf22718b699 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleAbandonAuthorization.java\n1 .M N... 100644 100644 100644 8822655f44945ee5c93b8fcffebdc5ea2b58f7bf 8822655f44945ee5c93b8fcffebdc5ea2b58f7bf repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleAuthorization.java\n1 .M N... 100644 100644 100644 d16642a7b76b469ad5ca148a2af8055e9796c8ac d16642a7b76b469ad5ca148a2af8055e9796c8ac repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionAuthorization.java\n1 .M N... 100644 100644 100644 c1388cc675588bbd3c13f7e469988d04131ecf4f c1388cc675588bbd3c13f7e469988d04131ecf4f repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleStartAuthorization.java\n1 .M N... 100644 100644 100644 3cf1ba13725a5b1f4a48919128a1a27c71a03471 3cf1ba13725a5b1f4a48919128a1a27c71a03471 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/RebuildDisposableAuthorization.java\n1 .M N... 100644 100644 100644 b3df729a0a7d55e20980c1e672a61f15739627bb b3df729a0a7d55e20980c1e672a61f15739627bb repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/SupportFinishAuthorization.java\n1 .M N... 100644 100644 100644 db3cfcb2baf35f2cae24a01c693754adad4792bd db3cfcb2baf35f2cae24a01c693754adad4792bd repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/merge/PullRequestMergeAuthorization.java\n1 .M N... 100644 100644 100644 28af6afe9fb2349fab6476aae79024cae9a903d4 28af6afe9fb2349fab6476aae79024cae9a903d4 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/parity/SemanticEquivalenceVerifier.java\n1 .M N... 100644 100644 100644 d9f980a3821bb205a725c834534861512d1fd42e d9f980a3821bb205a725c834534861512d1fd42e repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/Evaluation.java\n1 .M N... 100644 100644 100644 3c6cff96999c3febd451beb1dd62eee9c6ed6b60 3c6cff96999c3febd451beb1dd62eee9c6ed6b60 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/signing/TagSigningAuthorization.java\n1 .M N... 100644 100644 100644 ffd618a0a8dd92bc3f5468c5c40d4b970ce67502 ffd618a0a8dd92bc3f5468c5c40d4b970ce67502 repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java\n? repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/policy/Diagnostic.java"
+  }
+}

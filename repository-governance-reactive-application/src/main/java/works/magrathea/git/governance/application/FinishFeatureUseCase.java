@@ -16,7 +16,7 @@ import works.magrathea.git.governance.repository.application.ResolvePublishedPro
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
+import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;

@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.lifecycle.Diagnostic;
+import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
 
 /**
  * Domain service that verifies semantic parity between a bundled profile's

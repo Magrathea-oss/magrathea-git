@@ -3,7 +3,7 @@ package works.magrathea.git.repository.governance.domain.rules;
 import java.util.List;
 import java.util.Objects;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.lifecycle.Diagnostic;
+import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
 
 public record Evaluation(Decision decision, List<Diagnostic> diagnostics, EffectPlan effectPlan) {
     public Evaluation {

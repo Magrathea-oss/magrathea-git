@@ -1,6 +1,5 @@
-package works.magrathea.git.repository.governance.domain.lifecycle;
+package works.magrathea.git.repository.governance.domain.policy;
 
-import java.util.Objects;
 import works.magrathea.git.repository.governance.domain.CompiledPolicyValidators;
 
 public record Diagnostic(String code, String message) {

@@ -1,0 +1,419 @@
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompatibleUpgradePolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompatibleUpgradePolicy.java
+index 632b8db..8be2195 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompatibleUpgradePolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompatibleUpgradePolicy.java
+@@ -11,7 +11,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Compatibl
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeEffectPlan;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
+ 
+ final class CompatibleUpgradePolicy {
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+index 67b9c23..3d98b41 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+@@ -14,6 +14,7 @@ import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationB
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
+ import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ 
+ public final class CompiledPolicy {
+ 
+@@ -1487,13 +1488,6 @@ public final class CompiledPolicy {
+         }
+     }
+ 
+-    public record Diagnostic(String code, String message) {
+-        public Diagnostic {
+-            requireText(code, "code");
+-            requireText(message, "message");
+-        }
+-    }
+-
+     static final Diagnostic GOV_LIFECYCLE_029 = new Diagnostic(
+             "GOV-LIFECYCLE-029", "Lifecycle completion is blocked while a release is active.");
+     static final Diagnostic GOV_LIFECYCLE_030 = new Diagnostic(
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/DisposableRebuildPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/DisposableRebuildPolicy.java
+index d8c99c4..9a88a41 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/DisposableRebuildPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/DisposableRebuildPolicy.java
+@@ -4,7 +4,7 @@ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefResetEffect;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableAuthorization;
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java
+index bc635c9..41c3c41 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/ExactRulePolicy.java
+@@ -3,7 +3,7 @@ package works.magrathea.git.repository.governance.domain;
+ import java.util.List;
+ import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.EffectPlan;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Evaluation;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/HotfixReintegrationPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/HotfixReintegrationPolicy.java
+index 07ba46e..04e49b9 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/HotfixReintegrationPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/HotfixReintegrationPolicy.java
+@@ -2,7 +2,7 @@ package works.magrathea.git.repository.governance.domain;
+ 
+ import java.util.Objects;
+ import java.util.Optional;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionFacts;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleAbandonPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleAbandonPolicy.java
+index d3e7ae6..e2f50d7 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleAbandonPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleAbandonPolicy.java
+@@ -5,7 +5,7 @@ import java.util.List;
+ import java.util.Objects;
+ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExplanationFact;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAuthorization;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonDeclaration;
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleCompletionPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleCompletionPolicy.java
+index 35893ad..b82168b 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleCompletionPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleCompletionPolicy.java
+@@ -6,7 +6,7 @@ import java.util.Objects;
+ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExplanationFact;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionAuthorization;
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleStartPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleStartPolicy.java
+index 56627c8..07c588e 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleStartPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleStartPolicy.java
+@@ -5,7 +5,7 @@ import java.util.List;
+ import java.util.Objects;
+ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartAuthorization;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartEffectPlan;
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleTransitionPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleTransitionPolicy.java
+index 48537a7..fb7ab1f 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleTransitionPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleTransitionPolicy.java
+@@ -6,7 +6,7 @@ import java.util.Objects;
+ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAuthorization;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleEffectPlan;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleFacts;
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/PullRequestMergePolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/PullRequestMergePolicy.java
+index b3e8ba0..b21a8b0 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/PullRequestMergePolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/PullRequestMergePolicy.java
+@@ -5,7 +5,7 @@ import java.util.List;
+ import java.util.Objects;
+ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeEffectPlan;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeAuthorization;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java
+index 2e8d14c..993f5db 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java
+@@ -6,7 +6,7 @@ import java.util.Objects;
+ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExplanationFact;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/TagSigningPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/TagSigningPolicy.java
+index 3729dd5..cd1be09 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/TagSigningPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/TagSigningPolicy.java
+@@ -5,7 +5,7 @@ import java.util.List;
+ import java.util.Objects;
+ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/integration/CrossRepositoryIntegrationAuthorization.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/integration/CrossRepositoryIntegrationAuthorization.java
+index ca29f3c..57dcce4 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/integration/CrossRepositoryIntegrationAuthorization.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/integration/CrossRepositoryIntegrationAuthorization.java
+@@ -3,7 +3,7 @@ package works.magrathea.git.repository.governance.domain.integration;
+ import java.util.List;
+ import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.lifecycle.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ 
+ /**
+  * Authorization result for a cross-repository integration operation.
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/integration/CrossRepositoryIntegrationPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/integration/CrossRepositoryIntegrationPolicy.java
+index ab9be5a..00e90c9 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/integration/CrossRepositoryIntegrationPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/integration/CrossRepositoryIntegrationPolicy.java
+@@ -4,7 +4,7 @@ import java.util.List;
+ import java.util.Objects;
+ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.lifecycle.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ 
+ /**
+  * Domain policy for cross-repository integration authorization.
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/CompatibleUpgradeAuthorization.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/CompatibleUpgradeAuthorization.java
+index da14f8f..3403c0f 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/CompatibleUpgradeAuthorization.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/CompatibleUpgradeAuthorization.java
+@@ -1,8 +1,8 @@
+ package works.magrathea.git.repository.governance.domain.lifecycle;
+-
+ import java.util.List;
+ import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ 
+ public record CompatibleUpgradeAuthorization(
+         Decision decision, List<Diagnostic> diagnostics, CompatibleUpgradeEffectPlan effectPlan) {
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleAbandonAuthorization.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleAbandonAuthorization.java
+index 816ce89..4d0fc13 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleAbandonAuthorization.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleAbandonAuthorization.java
+@@ -1,8 +1,8 @@
+ package works.magrathea.git.repository.governance.domain.lifecycle;
+-
+ import java.util.List;
+ import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ 
+ public record LifecycleAbandonAuthorization(
+         Decision decision,
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleAuthorization.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleAuthorization.java
+index 8822655..b131132 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleAuthorization.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleAuthorization.java
+@@ -1,8 +1,8 @@
+ package works.magrathea.git.repository.governance.domain.lifecycle;
+-
+ import java.util.List;
+ import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ 
+ public record LifecycleAuthorization(
+         Decision decision, List<Diagnostic> diagnostics, LifecycleEffectPlan effectPlan) {
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionAuthorization.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionAuthorization.java
+index d16642a..59728c5 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionAuthorization.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionAuthorization.java
+@@ -1,8 +1,8 @@
+ package works.magrathea.git.repository.governance.domain.lifecycle;
+-
+ import java.util.List;
+ import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ 
+ public record LifecycleCompletionAuthorization(
+         Decision decision,
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleStartAuthorization.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleStartAuthorization.java
+index c1388cc..e35e7a9 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleStartAuthorization.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleStartAuthorization.java
+@@ -1,8 +1,8 @@
+ package works.magrathea.git.repository.governance.domain.lifecycle;
+-
+ import java.util.List;
+ import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ 
+ public record LifecycleStartAuthorization(
+         Decision decision,
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/RebuildDisposableAuthorization.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/RebuildDisposableAuthorization.java
+index 3cf1ba1..b4df6b0 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/RebuildDisposableAuthorization.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/RebuildDisposableAuthorization.java
+@@ -1,8 +1,8 @@
+ package works.magrathea.git.repository.governance.domain.lifecycle;
+-
+ import java.util.List;
+ import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ 
+ public record RebuildDisposableAuthorization(
+         Decision decision,
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/SupportFinishAuthorization.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/SupportFinishAuthorization.java
+index b3df729..881443d 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/SupportFinishAuthorization.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/SupportFinishAuthorization.java
+@@ -1,8 +1,8 @@
+ package works.magrathea.git.repository.governance.domain.lifecycle;
+-
+ import java.util.List;
+ import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ 
+ public record SupportFinishAuthorization(
+         Decision decision,
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/merge/PullRequestMergeAuthorization.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/merge/PullRequestMergeAuthorization.java
+index db3cfcb..868443c 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/merge/PullRequestMergeAuthorization.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/merge/PullRequestMergeAuthorization.java
+@@ -3,7 +3,7 @@ package works.magrathea.git.repository.governance.domain.merge;
+ import java.util.List;
+ import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.lifecycle.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ 
+ public record PullRequestMergeAuthorization(
+         Decision decision, List<Diagnostic> diagnostics, MergeEffectPlan effectPlan) {
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/parity/SemanticEquivalenceVerifier.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/parity/SemanticEquivalenceVerifier.java
+index 28af6af..9f531a4 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/parity/SemanticEquivalenceVerifier.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/parity/SemanticEquivalenceVerifier.java
+@@ -6,7 +6,7 @@ import java.util.List;
+ import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.lifecycle.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ 
+ /**
+  * Domain service that verifies semantic parity between a bundled profile's
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/Diagnostic.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/policy/Diagnostic.java
+similarity index 76%
+rename from repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/Diagnostic.java
+rename to repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/policy/Diagnostic.java
+index 0791935..002c89a 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/Diagnostic.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/policy/Diagnostic.java
+@@ -1,6 +1,5 @@
+-package works.magrathea.git.repository.governance.domain.lifecycle;
++package works.magrathea.git.repository.governance.domain.policy;
+ 
+-import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicyValidators;
+ 
+ public record Diagnostic(String code, String message) {
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/Evaluation.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/Evaluation.java
+index d9f980a..f96c355 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/Evaluation.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/rules/Evaluation.java
+@@ -3,7 +3,7 @@ package works.magrathea.git.repository.governance.domain.rules;
+ import java.util.List;
+ import java.util.Objects;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.lifecycle.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ 
+ public record Evaluation(Decision decision, List<Diagnostic> diagnostics, EffectPlan effectPlan) {
+     public Evaluation {
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/signing/TagSigningAuthorization.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/signing/TagSigningAuthorization.java
+index 3c6cff9..d77b1b8 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/signing/TagSigningAuthorization.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/signing/TagSigningAuthorization.java
+@@ -4,7 +4,7 @@ import java.util.List;
+ import java.util.Objects;
+ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.lifecycle.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ 
+ public record TagSigningAuthorization(
+         Decision decision,
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+index ffd618a..fa1a3ff 100644
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+@@ -18,7 +18,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Compatibl
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeEffectPlan;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
++import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.EffectPlan;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Evaluation;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
+@@ -125,6 +125,45 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
+                 true);
+     }
+ 
++    public void it_exposes_every_evaluation_and_authorization_diagnostic_through_one_canonical_top_level_type() {
++        CompiledPolicy policy = new CompiledPolicy(List.of());
++
++        List<Diagnostic> evaluationDiagnostics = policy
++                .evaluate(new InputFacts("refs/heads/main", Optional.empty()))
++                .diagnostics();
++        List<Class<?>> diagnosticResultTypes = List.of(
++                Evaluation.class,
++                PullRequestMergeAuthorization.class,
++                LifecycleStartAuthorization.class,
++                LifecycleAbandonAuthorization.class,
++                LifecycleAuthorization.class,
++                LifecycleCompletionAuthorization.class,
++                CompatibleUpgradeAuthorization.class,
++                RebuildDisposableAuthorization.class,
++                SupportFinishAuthorization.class,
++                TagSigningAuthorization.class);
++        Class<?> canonicalType = Diagnostic.class;
++        String canonicalTypeName = canonicalType.getName();
++
++        boolean diagnosticsAreAssignable = evaluationDiagnostics.stream().allMatch(canonicalType::isInstance);
++        boolean everyResultUsesCanonicalType = diagnosticResultTypes.stream().allMatch(resultType ->
++                java.util.Arrays.stream(resultType.getRecordComponents())
++                        .filter(component -> component.getName().equals("diagnostics"))
++                        .anyMatch(component ->
++                                component.getGenericType() instanceof java.lang.reflect.ParameterizedType listType
++                                        && listType.getRawType().equals(List.class)
++                                        && listType.getActualTypeArguments().length == 1
++                                        && listType.getActualTypeArguments()[0].getTypeName().equals(canonicalTypeName)));
++        boolean nestedShadowIsAbsent = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
++                .noneMatch(type -> type.getSimpleName().equals("Diagnostic"));
++
++        shouldEqual(evaluationDiagnostics, List.of(
++                new Diagnostic("GOV-POLICY-001", "No policy rule matched the complete input facts.")));
++        shouldEqual(
++                List.of(diagnosticsAreAssignable, everyResultUsesCanonicalType, nestedShadowIsAbsent),
++                List.of(true, true, true));
++    }
++
+     public void it_exposes_merge_semantics_through_one_canonical_top_level_type() {
+         MergeStrategy canonicalMergeStrategy = MergeStrategy.MERGE_COMMIT;
+         CompiledPolicy policy = CompiledPolicy.withPullRequestMerge(

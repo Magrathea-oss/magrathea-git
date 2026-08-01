@@ -14,6 +14,7 @@ import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationB
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
 
 public final class CompiledPolicy {
 
@@ -1484,13 +1485,6 @@ public final class CompiledPolicy {
                     List.of(),
                     List.of(),
                     TagSigningMode.UNSIGNED);
-        }
-    }
-
-    public record Diagnostic(String code, String message) {
-        public Diagnostic {
-            requireText(code, "code");
-            requireText(message, "message");
         }
     }
 

@@ -18,7 +18,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Compatibl
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeEffectPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
+import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.EffectPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Evaluation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;
@@ -123,6 +123,45 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
                         .noneMatch(type -> type.getSimpleName().equals("Decision")),
                 true);
+    }
+
+    public void it_exposes_every_evaluation_and_authorization_diagnostic_through_one_canonical_top_level_type() {
+        CompiledPolicy policy = new CompiledPolicy(List.of());
+
+        List<Diagnostic> evaluationDiagnostics = policy
+                .evaluate(new InputFacts("refs/heads/main", Optional.empty()))
+                .diagnostics();
+        List<Class<?>> diagnosticResultTypes = List.of(
+                Evaluation.class,
+                PullRequestMergeAuthorization.class,
+                LifecycleStartAuthorization.class,
+                LifecycleAbandonAuthorization.class,
+                LifecycleAuthorization.class,
+                LifecycleCompletionAuthorization.class,
+                CompatibleUpgradeAuthorization.class,
+                RebuildDisposableAuthorization.class,
+                SupportFinishAuthorization.class,
+                TagSigningAuthorization.class);
+        Class<?> canonicalType = Diagnostic.class;
+        String canonicalTypeName = canonicalType.getName();
+
+        boolean diagnosticsAreAssignable = evaluationDiagnostics.stream().allMatch(canonicalType::isInstance);
+        boolean everyResultUsesCanonicalType = diagnosticResultTypes.stream().allMatch(resultType ->
+                java.util.Arrays.stream(resultType.getRecordComponents())
+                        .filter(component -> component.getName().equals("diagnostics"))
+                        .anyMatch(component ->
+                                component.getGenericType() instanceof java.lang.reflect.ParameterizedType listType
+                                        && listType.getRawType().equals(List.class)
+                                        && listType.getActualTypeArguments().length == 1
+                                        && listType.getActualTypeArguments()[0].getTypeName().equals(canonicalTypeName)));
+        boolean nestedShadowIsAbsent = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
+                .noneMatch(type -> type.getSimpleName().equals("Diagnostic"));
+
+        shouldEqual(evaluationDiagnostics, List.of(
+                new Diagnostic("GOV-POLICY-001", "No policy rule matched the complete input facts.")));
+        shouldEqual(
+                List.of(diagnosticsAreAssignable, everyResultUsesCanonicalType, nestedShadowIsAbsent),
+                List.of(true, true, true));
     }
 
     public void it_exposes_merge_semantics_through_one_canonical_top_level_type() {

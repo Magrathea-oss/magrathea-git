@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "b78958d9-55e1-4143-9ddd-fa1501972e56",
+  "parentTraceId": null,
+  "startedAt": "2026-08-01T16:28:43.641Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement exactly one pure-domain continuation slice under ADR-0016: every CompiledPolicy evaluation/authorization result uses one canonical top-level `works.magrathea.git.repository.governance.domain.policy.Diagnostic`, and `CompiledPolicy` no longer declares or returns nested `CompiledPolicy.Diagnostic`.\n\nMove the existing top-level `domain.lifecycle.Diagnostic` to `domain.policy.Diagnostic`; do not create an alias. Preserve diagnostic codes/messages and all behavior.\n\nRequirements:\n1. Clean-worktree/provenance/javaspec fingerprint and baseline domain specs.\n2. Exactly one meaningful RED example in existing CompiledPolicySpec proving diagnostics exposed by CompiledPolicy are assignable to canonical policy.Diagnostic and no nested shadow remains.\n3. RED before production change; one behavior only.\n4. RefactorKit preview/apply; remove nested Diagnostic; migrate domain production/spec references only.\n5. Do not edit Decision, MergeStrategy, application/infrastructure/acceptance/docs/Gherkin/Maven/dataset or other type families.\n6. GREEN selected example, entire CompiledPolicySpec, full domain Maven tests, diagnostics, diff check.\n7. Return sealed trajectory provenance, changed paths/hashes, and exact downstream stale references for story-driven.\n\nStop after GREEN.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "8ea429f92924af9ab9348e2ab6d9d25c8936df6e",
+    "tree": "eec2799f1f3e7e886af0e8fbead4b3256111ce8e",
+    "statusPorcelainV2": ""
+  }
+}

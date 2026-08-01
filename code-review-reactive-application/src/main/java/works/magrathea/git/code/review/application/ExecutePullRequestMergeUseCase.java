@@ -17,7 +17,7 @@ import works.magrathea.git.governance.repository.application.ResolvePublishedPro
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
+import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
 /**
@@ -95,7 +95,7 @@ public final class ExecutePullRequestMergeUseCase {
                 || authorization.effectPlan().strategies().getFirst()
                         != MergeStrategy.valueOf(state.chosenStrategy().name())) {
             String diagnostic = authorization.diagnostics().stream()
-                    .map(CompiledPolicy.Diagnostic::code)
+                    .map(Diagnostic::code)
                     .reduce((left, right) -> left + "," + right)
                     .orElse("GOV-MERGE-UNKNOWN");
             return Mono.error(new IllegalStateException(

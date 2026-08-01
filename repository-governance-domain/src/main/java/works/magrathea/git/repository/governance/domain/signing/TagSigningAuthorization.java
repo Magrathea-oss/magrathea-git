@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.lifecycle.Diagnostic;
+import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
 
 public record TagSigningAuthorization(
         Decision decision,
