@@ -16,7 +16,7 @@ import works.magrathea.git.governance.repository.application.FeatureFinishAudit;
 import works.magrathea.git.governance.repository.application.FeatureFinishState;
 import works.magrathea.git.governance.repository.application.LoadCurrentFeatureFinishStatePort;
 import works.magrathea.git.governance.repository.application.ResolveCurrentFeatureFinishAuthorizationPort;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
 /**

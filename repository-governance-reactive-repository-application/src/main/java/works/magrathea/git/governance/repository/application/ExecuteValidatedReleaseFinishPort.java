@@ -7,7 +7,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Atomicity
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
 /** Executes one fully validated compound release effect plan against hosted Git. */

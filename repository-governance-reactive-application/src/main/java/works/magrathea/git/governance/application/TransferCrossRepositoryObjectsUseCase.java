@@ -13,7 +13,7 @@ import works.magrathea.git.repository.governance.domain.integration.CrossReposit
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationFacts;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationPolicy;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
 /**
  * REQ-GOV-036.2 application orchestration: transfer missing object closure to target quarantine.

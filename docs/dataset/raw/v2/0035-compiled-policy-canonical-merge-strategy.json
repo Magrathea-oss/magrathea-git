@@ -1,0 +1,913 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0035-compiled-policy-canonical-merge-strategy",
+  "parentEpisodeId": "0005-compiled-policy-merge-domain",
+  "continuationId": "compiled-policy-canonical-merge-strategy",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+    "initialCommit": "fa1a3d36f73b6dd3a376afc7e119cfc46ecd292c",
+    "initialTree": "f45a0028d9b06d5861c0344c916a1de8f19933a5",
+    "finalCommit": "fa1a3d36f73b6dd3a376afc7e119cfc46ecd292c",
+    "finalTree": "9a1213da10f495c00d010cb74d13a523ceefbd6c",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-3790931",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-3790931; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 authoritative",
+    "buildTool": "Maven Wrapper 3.9.11",
+    "repositoryStatus": "Clean initial worktree; exact uncommitted three-path pure-domain delta; unchanged HEAD; isolated replay tree 9a1213da10f495c00d010cb74d13a523ceefbd6c.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement exactly one pure-domain continuation slice under ADR-0016: every CompiledPolicy merge declaration/fact/effect uses the existing canonical top-level `works.magrathea.git.repository.governance.domain.merge.MergeStrategy`, and `CompiledPolicy` no longer declares or returns nested `CompiledPolicy.MergeStrategy`.\n\nDo not change the enum catalog in this slice: preserve all currently existing canonical values, including any pre-existing REBASE; removing unsupported values is a separate behavior.\n\nStrict requirements:\n1. Confirm clean worktree, capture javaspec launcher fingerprint, run baseline domain specs.\n2. Add exactly one meaningful RED example to the existing CompiledPolicy specification proving a merge strategy exposed by CompiledPolicy is assignable to the canonical top-level merge type and no nested ontology remains.\n3. Capture RED before production change.\n4. Use RefactorKit previews/applications for Java structural changes. Remove only the nested MergeStrategy, migrate domain production/spec references, preserve semantics.\n5. Do not edit Decision, Diagnostic, application/infrastructure/acceptance/Maven/docs/Gherkin/dataset files, or other duplicate families.\n6. GREEN selected example, complete CompiledPolicySpec, full repository-governance-domain Maven tests, diagnostics, and diff check.\n7. Return sealed trajectory provenance, changed paths/hashes, and exact remaining downstream references for story-driven.\n\nOne behavior only; stop after GREEN.",
+    "requirements": [
+      "ADR-0016 canonical Repository Governance merge vocabulary",
+      "Preserve the canonical MergeStrategy enum catalog unchanged."
+    ],
+    "requirementIds": [
+      "ADR-0016"
+    ],
+    "scenarioIds": [
+      "ADR-0016-COMPILED-POLICY-CANONICAL-MERGE-STRATEGY"
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "repository-governance-domain/target/** (ignored verification/tooling evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "The immutable source is a complete sealed spec-driven pure-domain JavaSpec RAW_EVENT_STREAM with exact executable provenance, a clean initial Git boundary, one behavior, chronological meaningful RED/GREEN, exact three-path scope, complete patch replay, and broad GREEN. Raw behavior is accepted; SFT derivation is blocked by the current project agent-contract gate.",
+    "checks": [
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 605 links, source hashes, seal bindings, and terminal hash independently agree."
+      },
+      {
+        "name": "toolCallResultPairing",
+        "status": "PASS",
+        "evidence": "All 99 structured calls pair with matching starts, ends, and complete result messages in order."
+      },
+      {
+        "name": "agentPromptWorkflow",
+        "status": "PASS",
+        "evidence": "spec-driven, bdd-java, RAW_EVENT_STREAM, implementation prompt v9, capture prompt v11, model, and tool registry are bound."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Pre-baseline sequence 28 records exact selected JAR path, launcher version, and SHA-256."
+      },
+      {
+        "name": "continuationDiscipline",
+        "status": "PASS",
+        "evidence": "Subject, specification, and canonical enum existed initially; describe/generate were correctly not repeated."
+      },
+      {
+        "name": "redGreenChronology",
+        "status": "PASS",
+        "evidence": "Corrected 31/31 and 98/98 baselines precede one spec edit and three-site type RED; focused 1/1, subject 32/32, Maven 99/99, and diagnostics GREEN follow."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "Exactly one example covers canonical merge type flow and nested-shadow absence."
+      },
+      {
+        "name": "specIntegrity",
+        "status": "PASS",
+        "evidence": "No assertion was removed or weakened; later specification changes are import/name-only and one local variable refactor."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly three authorized pure-domain paths changed; all pre/post hashes and exact replay tree agree."
+      },
+      {
+        "name": "boundedPatchReplay",
+        "status": "PASS",
+        "evidence": "Complete patch applies to the base and reconstructs tree 9a1213da10f495c00d010cb74d13a523ceefbd6c."
+      },
+      {
+        "name": "refactorKitDiscipline",
+        "status": "WARN",
+        "evidence": "Nested safe-delete was unsupported and failed closed; exact fallback, no-op import transaction, un-applied format preview, focused rename transaction, and final diagnostics are retained."
+      },
+      {
+        "name": "enumCatalog",
+        "status": "PASS",
+        "evidence": "Canonical enum file is unchanged and preserves all four pre-existing values."
+      },
+      {
+        "name": "downstreamScope",
+        "status": "PASS",
+        "evidence": "Thirty-one stale non-domain imports are disclosed for story-driven; no downstream compilation is claimed."
+      },
+      {
+        "name": "agentContracts",
+        "status": "FAIL",
+        "evidence": "Installed validation fails four parent-owned AGENTS.md policy checks; dataset-writer cannot repair that file."
+      },
+      {
+        "name": "workflowOwnedSchema",
+        "status": "PASS",
+        "evidence": "This episode is validated directly against the installed workflow-owned V2 schema."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 22,
+      "timestamp": "2026-08-01T15:21:44.820Z",
+      "eventType": "initial_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Clean initial worktree confirmed before baseline."
+    },
+    {
+      "sequence": 28,
+      "timestamp": "2026-08-01T15:21:51.610Z",
+      "eventType": "launcher_fingerprint",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./bin/javaspec --launcher-fingerprint"
+      },
+      "result": "Launcher 1.0.0-RC4-dev-3790931; selected Maven JAR; SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b.",
+      "exitCode": 0,
+      "summary": "Exact pre-baseline JavaSpec executable bound."
+    },
+    {
+      "sequence": 178,
+      "timestamp": "2026-08-01T15:24:33.820Z",
+      "eventType": "baseline_path_correction",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "../bin/javaspec run --compile --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --report target/javaspec-baseline-compiled-policy.json",
+        "timeout": 180
+      },
+      "result": "Launcher path not found from repository root.",
+      "exitCode": 127,
+      "summary": "Wrong-working-directory baseline call failed without writes and was corrected."
+    },
+    {
+      "sequence": 184,
+      "timestamp": "2026-08-01T15:24:41.146Z",
+      "eventType": "subject_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --report target/javaspec-baseline-compiled-policy.json",
+        "timeout": 240
+      },
+      "result": "CompiledPolicySpec passed 31/31 with zero pending.",
+      "exitCode": 0,
+      "summary": "Existing CompiledPolicy specification baseline passed before editing."
+    },
+    {
+      "sequence": 190,
+      "timestamp": "2026-08-01T15:24:44.306Z",
+      "eventType": "baseline_profile_correction",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter progress --report target/javaspec-baseline-domain.json",
+        "timeout": 300
+      },
+      "result": "Java 8 profile rejected existing Java 17+ records.",
+      "exitCode": 64,
+      "summary": "Default Java 8 profile incompatibility was disclosed; no production was written."
+    },
+    {
+      "sequence": 202,
+      "timestamp": "2026-08-01T15:24:58.529Z",
+      "eventType": "baseline_constructor_policy_correction",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --formatter progress --report target/javaspec-baseline-domain-java21.json",
+        "timeout": 300
+      },
+      "result": "Existing constructor drift prompted an update; no production files were written.",
+      "exitCode": 1,
+      "summary": "Java 21 default constructor update prompt stopped without production writes."
+    },
+    {
+      "sequence": 208,
+      "timestamp": "2026-08-01T15:25:11.257Z",
+      "eventType": "domain_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --constructor-policy preserve --formatter progress --report target/javaspec-baseline-domain-java21-preserve.json",
+        "timeout": 300
+      },
+      "result": "All 22 domain specifications passed 98/98 with zero pending.",
+      "exitCode": 0,
+      "summary": "Authoritative pre-edit Java 21 preserved-constructor baseline passed."
+    },
+    {
+      "sequence": 214,
+      "timestamp": "2026-08-01T15:25:22.758Z",
+      "eventType": "maven_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -q -pl repository-governance-domain test",
+        "timeout": 300
+      },
+      "result": "Exit 0; only JVM deprecation warnings.",
+      "exitCode": 0,
+      "summary": "Configured Maven module baseline passed before specification editing."
+    },
+    {
+      "sequence": 220,
+      "timestamp": "2026-08-01T15:26:10.777Z",
+      "eventType": "specification_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "behavior": "it_exposes_merge_semantics_through_one_canonical_top_level_type"
+      },
+      "result": "One bounded replacement succeeded.",
+      "exitCode": 0,
+      "summary": "Exactly one JavaSpec behavior example was added first."
+    },
+    {
+      "sequence": 226,
+      "timestamp": "2026-08-01T15:26:18.265Z",
+      "eventType": "pre_red_scope",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --check && git diff --stat && bounded three-path diff"
+      },
+      "result": "CompiledPolicySpec.java only; 26 insertions.",
+      "exitCode": 0,
+      "summary": "Only the specification changed before RED."
+    },
+    {
+      "sequence": 232,
+      "timestamp": "2026-08-01T15:26:28.047Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --constructor-policy preserve --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --example it_exposes_merge_semantics_through_one_canonical_top_level_type --report target/javaspec-red-canonical-merge-strategy.json",
+        "timeout": 240
+      },
+      "result": "Three incompatible-type errors at declaration, facts, and effect-output boundaries.",
+      "exitCode": 1,
+      "summary": "Meaningful canonical-versus-nested JavaSpec compilation RED established."
+    },
+    {
+      "sequence": 316,
+      "timestamp": "2026-08-01T15:28:45.717Z",
+      "eventType": "refactorkit_safe_delete_refusal",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit safe-delete --symbol works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy repository-governance-domain",
+        "timeout": 120
+      },
+      "result": "REFUSED: symbol not found; no patch.",
+      "exitCode": 1,
+      "summary": "Nested safe-delete failed closed because RefactorKit did not index the nested symbol."
+    },
+    {
+      "sequence": 322,
+      "timestamp": "2026-08-01T15:29:04.634Z",
+      "eventType": "refactorkit_qualified_rename_refusal",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit local-rename CompiledPolicy.java --from MergeStrategy --to works.magrathea.git.repository.governance.domain.merge.MergeStrategy --root repository-governance-domain",
+        "timeout": 120
+      },
+      "result": "REFUSED: invalid target identifier.",
+      "exitCode": 1,
+      "summary": "Qualified local-rename attempt failed closed without writes."
+    },
+    {
+      "sequence": 328,
+      "timestamp": "2026-08-01T15:29:19.786Z",
+      "eventType": "production_shadow_removal",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+        "change": "Add top-level merge.MergeStrategy import; delete nested MergeStrategy enum."
+      },
+      "result": "Two exact bounded replacements succeeded.",
+      "exitCode": 0,
+      "summary": "CompiledPolicy imported the canonical type and removed only its nested shadow."
+    },
+    {
+      "sequence": 340,
+      "timestamp": "2026-08-01T15:29:31.589Z",
+      "eventType": "domain_collaborator_migration",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java"
+      },
+      "result": "One exact import replacement succeeded.",
+      "exitCode": 0,
+      "summary": "SupportFinishPolicy migrated its direct import to the canonical top-level type."
+    },
+    {
+      "sequence": 352,
+      "timestamp": "2026-08-01T15:29:50.221Z",
+      "eventType": "specification_type_migration",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+      },
+      "result": "Three import/name-only replacements succeeded.",
+      "exitCode": 0,
+      "summary": "The same example and existing specification imports were migrated without changing assertions."
+    },
+    {
+      "sequence": 370,
+      "timestamp": "2026-08-01T15:30:15.442Z",
+      "eventType": "refactorkit_import_apply",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit organize-imports <three changed Java files> --apply --root repository-governance-domain",
+        "timeout": 180
+      },
+      "result": "No import changes; transaction-ce53cb89-d92a-45ef-9b37-8db8b93ec050 recorded.",
+      "exitCode": 0,
+      "summary": "Previewed import normalization was applied as a no-op transaction."
+    },
+    {
+      "sequence": 376,
+      "timestamp": "2026-08-01T15:30:26.370Z",
+      "eventType": "refactorkit_format_preview",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit format-file CompiledPolicy.java --root repository-governance-domain",
+        "timeout": 180
+      },
+      "result": "Large whitespace-only preview; no --apply.",
+      "exitCode": 0,
+      "summary": "A broad formatting patch was previewed and deliberately not applied."
+    },
+    {
+      "sequence": 394,
+      "timestamp": "2026-08-01T15:30:46.241Z",
+      "eventType": "green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "selected canonical MergeStrategy JavaSpec",
+        "timeout": 240
+      },
+      "result": "Examples: 1 total, 1 passed, 0 failed/broken/skipped/pending.",
+      "exitCode": 0,
+      "summary": "Focused canonical merge behavior passed."
+    },
+    {
+      "sequence": 400,
+      "timestamp": "2026-08-01T15:30:50.860Z",
+      "eventType": "subject_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "complete CompiledPolicy JavaSpec",
+        "timeout": 300
+      },
+      "result": "Examples: 32 total, 32 passed, 0 failed/broken/skipped/pending.",
+      "exitCode": 0,
+      "summary": "Complete CompiledPolicy specification passed."
+    },
+    {
+      "sequence": 406,
+      "timestamp": "2026-08-01T15:31:00.452Z",
+      "eventType": "module_green_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain test",
+        "timeout": 300
+      },
+      "result": "Tests run: 99, failures 0, errors 0, skipped 0; BUILD SUCCESS.",
+      "exitCode": 0,
+      "summary": "Repository-governance domain Maven tests passed."
+    },
+    {
+      "sequence": 412,
+      "timestamp": "2026-08-01T15:31:11.173Z",
+      "eventType": "refactorkit_green_diagnostics",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit diagnostics repository-governance-domain",
+        "timeout": 180
+      },
+      "result": "No diagnostics.",
+      "exitCode": 0,
+      "summary": "Post-GREEN structural diagnostics passed."
+    },
+    {
+      "sequence": 418,
+      "timestamp": "2026-08-01T15:31:22.207Z",
+      "eventType": "downstream_reference_inventory",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "repository-wide CompiledPolicy.MergeStrategy reference inventory"
+      },
+      "result": "Thirty-one imports across application, repository-application, infrastructure, and acceptance paths.",
+      "exitCode": 0,
+      "summary": "Stale non-domain imports were explicitly inventoried for story-driven."
+    },
+    {
+      "sequence": 430,
+      "timestamp": "2026-08-01T15:31:31.609Z",
+      "eventType": "domain_shadow_absence",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "bounded rg absence check under repository-governance-domain/src"
+      },
+      "result": "No nested CompiledPolicy.MergeStrategy references remain.",
+      "exitCode": 0,
+      "summary": "No nested MergeStrategy reference remains in repository-governance-domain source."
+    },
+    {
+      "sequence": 436,
+      "timestamp": "2026-08-01T15:31:42.790Z",
+      "eventType": "enum_catalog_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --exit-code -- merge/MergeStrategy.java; sha256sum; value inventory"
+      },
+      "result": "SHA-256 a91ad3b9...; MERGE_COMMIT, SQUASH, REBASE, FAST_FORWARD_ONLY.",
+      "exitCode": 0,
+      "summary": "Canonical enum file and values remained unchanged."
+    },
+    {
+      "sequence": 490,
+      "timestamp": "2026-08-01T15:32:43.681Z",
+      "eventType": "red_report_absence",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "repository-governance-domain/target/javaspec-red-canonical-merge-strategy.json"
+      },
+      "result": "ENOENT.",
+      "exitCode": null,
+      "summary": "The failed compilation did not create the requested JSON report; stdout/stderr remains the RED evidence."
+    },
+    {
+      "sequence": 514,
+      "timestamp": "2026-08-01T15:33:50.702Z",
+      "eventType": "refactorkit_local_rename_preview",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "<temp>/refactorkit-local-rename-preview.log",
+        "offset": 1,
+        "limit": 100
+      },
+      "result": "Preview canonicalStrategy -> canonicalMergeStrategy in the one new example; structural warning retained.",
+      "exitCode": 0,
+      "summary": "Focused four-occurrence specification-local rename preview was inspected."
+    },
+    {
+      "sequence": 520,
+      "timestamp": "2026-08-01T15:34:02.617Z",
+      "eventType": "refactorkit_local_rename_apply",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit local-rename CompiledPolicySpec.java --from canonicalStrategy --to canonicalMergeStrategy --apply --root repository-governance-domain",
+        "timeout": 120
+      },
+      "result": "Applied transaction-50d08d17-ce9d-4975-88c4-316de7771848.",
+      "exitCode": 0,
+      "summary": "Focused variable-only refactor was applied."
+    },
+    {
+      "sequence": 544,
+      "timestamp": "2026-08-01T15:34:22.940Z",
+      "eventType": "post_refactor_focused_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "selected canonical MergeStrategy JavaSpec after local rename",
+        "timeout": 240
+      },
+      "result": "Examples: 1 total, 1 passed, zero pending.",
+      "exitCode": 0,
+      "summary": "Focused behavior remained GREEN after refactor."
+    },
+    {
+      "sequence": 550,
+      "timestamp": "2026-08-01T15:34:27.031Z",
+      "eventType": "post_refactor_subject_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "complete CompiledPolicy JavaSpec after local rename",
+        "timeout": 300
+      },
+      "result": "Examples: 32 total, 32 passed, zero pending.",
+      "exitCode": 0,
+      "summary": "Complete CompiledPolicy specification remained GREEN after refactor."
+    },
+    {
+      "sequence": 556,
+      "timestamp": "2026-08-01T15:34:38.269Z",
+      "eventType": "post_refactor_module_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -q -pl repository-governance-domain test",
+        "timeout": 300
+      },
+      "result": "Exit 0; only JVM deprecation warnings.",
+      "exitCode": 0,
+      "summary": "Final quiet Maven module rerun passed."
+    },
+    {
+      "sequence": 562,
+      "timestamp": "2026-08-01T15:34:47.172Z",
+      "eventType": "final_refactorkit_diagnostics",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit diagnostics repository-governance-domain",
+        "timeout": 180
+      },
+      "result": "No diagnostics.",
+      "exitCode": 0,
+      "summary": "Final structural diagnostics passed."
+    },
+    {
+      "sequence": 568,
+      "timestamp": "2026-08-01T15:34:52.718Z",
+      "eventType": "final_patch_scope",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --check && git diff --stat && bounded three-path diff"
+      },
+      "result": "Three files; 28 insertions and 4 deletions.",
+      "exitCode": 0,
+      "summary": "Final patch remained the exact three-path behavior delta and passed whitespace checks."
+    },
+    {
+      "sequence": 574,
+      "timestamp": "2026-08-01T15:34:59.352Z",
+      "eventType": "final_file_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum changed files, unchanged canonical enum, and GREEN reports"
+      },
+      "result": "CompiledPolicy 0cc3927a...; SupportFinishPolicy f24920b6...; CompiledPolicySpec 24f0ef62...; canonical enum a91ad3b9....",
+      "exitCode": 0,
+      "summary": "All final behavior and unchanged enum hashes were captured."
+    },
+    {
+      "sequence": 580,
+      "timestamp": "2026-08-01T15:35:03.139Z",
+      "eventType": "final_patch_hash",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --binary -- <three behavior paths> | sha256sum"
+      },
+      "result": "43c740c3c23dc96c6e135bfbf82a1b10ec0a1b117d797500dfce5e101b2f19ee.",
+      "exitCode": 0,
+      "summary": "Final bounded binary patch hash matched the seal."
+    },
+    {
+      "sequence": 586,
+      "timestamp": "2026-08-01T15:35:07.580Z",
+      "eventType": "final_scope_status",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "CompiledPolicy.java, SupportFinishPolicy.java, and CompiledPolicySpec.java modified; no other paths.",
+      "exitCode": 0,
+      "summary": "Exactly three authorized modified paths remained at handoff."
+    },
+    {
+      "sequence": 601,
+      "timestamp": "2026-08-01T15:37:47.459Z",
+      "eventType": "final_handoff",
+      "actor": "spec-driven",
+      "toolName": "assistant",
+      "arguments": null,
+      "result": "Final handoff binds behavior, prompt versions, JavaSpec provenance, RED/GREEN, file hashes, patch hash, and 31 downstream references.",
+      "exitCode": 0,
+      "summary": "Spec-driven reported implemented-and-validated GREEN with pending harness seal."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0035-compiled-policy-canonical-merge-strategy/bounded-behavior.patch",
+      "sha256": "43c740c3c23dc96c6e135bfbf82a1b10ec0a1b117d797500dfce5e101b2f19ee",
+      "byteSize": 5698,
+      "description": "Complete seal-bound three-path behavior delta; isolated replay produces exact tree 9a1213da...."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "./bin/javaspec --launcher-fingerprint",
+        "exitCode": 0,
+        "summary": "Exact selected JavaSpec executable captured before baseline."
+      },
+      {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --formatter pretty --class works.magrathea.git.repository.governance.domain.CompiledPolicy --report target/javaspec-baseline-compiled-policy.json",
+        "exitCode": 0,
+        "summary": "Pre-edit subject baseline passed 31/31."
+      },
+      {
+        "command": "cd repository-governance-domain && ../bin/javaspec run --compile --profile java21 --constructor-policy preserve --formatter progress --report target/javaspec-baseline-domain-java21-preserve.json",
+        "exitCode": 0,
+        "summary": "Pre-edit domain baseline passed 98/98 with zero pending."
+      },
+      {
+        "command": "./mvnw -q -pl repository-governance-domain test",
+        "exitCode": 0,
+        "summary": "Configured pre-edit Maven module baseline passed."
+      },
+      {
+        "command": "selected canonical MergeStrategy JavaSpec RED",
+        "exitCode": 1,
+        "summary": "Three canonical/nested type incompatibilities established meaningful RED."
+      },
+      {
+        "command": "refactorkit safe-delete --symbol works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy repository-governance-domain",
+        "exitCode": 1,
+        "summary": "Unsupported nested symbol failed closed; no write."
+      },
+      {
+        "command": "refactorkit organize-imports <three changed Java files> --apply --root repository-governance-domain",
+        "exitCode": 0,
+        "summary": "Previewed no-op import transaction recorded."
+      },
+      {
+        "command": "selected canonical MergeStrategy JavaSpec GREEN",
+        "exitCode": 0,
+        "summary": "Focused behavior passed 1/1."
+      },
+      {
+        "command": "complete CompiledPolicy JavaSpec GREEN",
+        "exitCode": 0,
+        "summary": "Complete subject passed 32/32."
+      },
+      {
+        "command": "./mvnw -pl repository-governance-domain test",
+        "exitCode": 0,
+        "summary": "Module passed 99 tests with no failures/errors/skips."
+      },
+      {
+        "command": "refactorkit local-rename CompiledPolicySpec.java --from canonicalStrategy --to canonicalMergeStrategy --apply --root repository-governance-domain",
+        "exitCode": 0,
+        "summary": "Four-occurrence variable-only refactor applied."
+      },
+      {
+        "command": "post-refactor selected and complete CompiledPolicy JavaSpec",
+        "exitCode": 0,
+        "summary": "Focused 1/1 and complete subject 32/32 remained GREEN."
+      },
+      {
+        "command": "./mvnw -q -pl repository-governance-domain test",
+        "exitCode": 0,
+        "summary": "Final quiet module rerun passed."
+      },
+      {
+        "command": "refactorkit diagnostics repository-governance-domain",
+        "exitCode": 0,
+        "summary": "Final diagnostics: no diagnostics."
+      },
+      {
+        "command": "git diff --check",
+        "exitCode": 0,
+        "summary": "Patch whitespace check passed."
+      },
+      {
+        "command": "isolated clone apply of bounded-behavior.patch to base commit",
+        "exitCode": 0,
+        "summary": "Patch reconstructed exact tree 9a1213da10f495c00d010cb74d13a523ceefbd6c and final hashes."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0035-compiled-policy-canonical-merge-strategy/trace-validation.json",
+        "sha256": "8781781f123a49f79a4a74e95b398b465bd23bc5b51276a67b47fea6933dd5fc",
+        "mediaType": "application/json",
+        "byteSize": 8621,
+        "description": "Independent raw trace, chronology, scope, replay, and candidate-gate validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0035-compiled-policy-canonical-merge-strategy/bounded-behavior.patch",
+        "sha256": "43c740c3c23dc96c6e135bfbf82a1b10ec0a1b117d797500dfce5e101b2f19ee",
+        "mediaType": "text/x-patch",
+        "byteSize": 5698,
+        "description": "Complete seal-bound three-path behavior delta; isolated replay produces exact tree 9a1213da...."
+      },
+      {
+        "path": "docs/dataset/artifacts/0035-compiled-policy-canonical-merge-strategy/evidence-summary.md",
+        "sha256": "24ac66dac1057da6e95c5d6fae5a70d6bd95e15968b2b199a3b5837b94c0669b",
+        "mediaType": "text/markdown",
+        "byteSize": 4905,
+        "description": "Evidence and blocker summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0035-compiled-policy-canonical-merge-strategy/resume-capsule.md",
+        "sha256": "5b6d08f7a4210d8a4b8861338435874d368d1651204e38e0bf4bc405772ed9c4",
+        "mediaType": "text/markdown",
+        "byteSize": 2642,
+        "description": "Safe resume and policy-correction capsule."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "CompiledPolicy merge declarations, facts, and effects expose canonical top-level domain.merge.MergeStrategy, the nested shadow is absent, the enum catalog is unchanged, and repository-governance-domain behavior is GREEN. SFT derivation is separately blocked."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": 272000,
+    "peakContextTokens": null,
+    "totalInputTokens": 266304,
+    "cachedInputTokens": 12619264,
+    "outputTokens": 25827,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 100
+  },
+  "curation": {
+    "status": "BEHAVIOR_VERIFIED",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "No independent dataset-curator review has occurred; dataset-writer did not self-approve.",
+      "No SFT messages candidate is emitted because the installed project agent-contract validator fails four parent-owned AGENTS.md checks.",
+      "Wrong-working-directory and profile/constructor-policy baseline corrections are retained; corrected authoritative baselines passed before the specification edit.",
+      "RefactorKit could not index the nested type for safe-delete; the failed-closed attempts, exact fallback, and later successful transactions are retained.",
+      "Raw tool results include private machine paths and documented harness truncation trailers; no derived candidate was emitted or privacy-certified in this run.",
+      "Thirty-one downstream stale imports remain for story-driven; downstream reactor compilation is not claimed.",
+      "ADR-0016 remains broader than this single canonical merge-type slice.",
+      "No reward, RL sidecar, preference artifact, evaluation case, or final curation approval was emitted."
+    ],
+    "sftEligibility": {
+      "status": "BLOCKED_NO_CANDIDATE",
+      "reason": "Raw behavior is verified, but automatic SFT derivation is blocked by the failing current project agent-contract gate. Parent policy correction and a fresh dataset-writer derivation run are required before independent curator review; no clean spec-driven rerun is required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No derived evaluation artifact or independent approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0035-compiled-policy-canonical-merge-strategy/events.jsonl",
+      "sha256": "12ee8856052e3d42d1b22da3f743dfcc5501664f70be379ac8d4793f670759a7",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 3684440,
+      "description": "Immutable sealed raw event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0035-compiled-policy-canonical-merge-strategy/metadata.json",
+      "sha256": "c6dce005aa15fcc332a24509a4b62bcb83d98d597bcfa2cceee3c6e0e1075de9",
+      "mediaType": "application/json",
+      "byteSize": 2442,
+      "description": "Immutable trajectory metadata with capture prompt v11."
+    },
+    {
+      "path": "docs/dataset/artifacts/0035-compiled-policy-canonical-merge-strategy/seal.json",
+      "sha256": "e2ba649b1c601716166f09049df6f974d1afd97697706ea49291f6b6ec33cd92",
+      "mediaType": "application/json",
+      "byteSize": 2140,
+      "description": "Immutable complete trajectory seal."
+    },
+    {
+      "path": "docs/dataset/artifacts/0035-compiled-policy-canonical-merge-strategy/sealed-worktree.patch",
+      "sha256": "43c740c3c23dc96c6e135bfbf82a1b10ec0a1b117d797500dfce5e101b2f19ee",
+      "mediaType": "text/x-patch",
+      "byteSize": 5698,
+      "description": "Authentic complete seal-bound three-path patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0035-compiled-policy-canonical-merge-strategy/bounded-behavior.patch",
+      "sha256": "43c740c3c23dc96c6e135bfbf82a1b10ec0a1b117d797500dfce5e101b2f19ee",
+      "mediaType": "text/x-patch",
+      "byteSize": 5698,
+      "description": "Complete seal-bound three-path behavior delta; isolated replay produces exact tree 9a1213da...."
+    },
+    {
+      "path": "docs/dataset/artifacts/0035-compiled-policy-canonical-merge-strategy/trace-validation.json",
+      "sha256": "8781781f123a49f79a4a74e95b398b465bd23bc5b51276a67b47fea6933dd5fc",
+      "mediaType": "application/json",
+      "byteSize": 8621,
+      "description": "Independent raw trace, chronology, scope, replay, and candidate-gate validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0035-compiled-policy-canonical-merge-strategy/evidence-summary.md",
+      "sha256": "24ac66dac1057da6e95c5d6fae5a70d6bd95e15968b2b199a3b5837b94c0669b",
+      "mediaType": "text/markdown",
+      "byteSize": 4905,
+      "description": "Evidence and blocker summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0035-compiled-policy-canonical-merge-strategy/resume-capsule.md",
+      "sha256": "5b6d08f7a4210d8a4b8861338435874d368d1651204e38e0bf4bc405772ed9c4",
+      "mediaType": "text/markdown",
+      "byteSize": 2642,
+      "description": "Safe resume and policy-correction capsule."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "fa1a3d36f73b6dd3a376afc7e119cfc46ecd292c",
+    "currentTree": "9a1213da10f495c00d010cb74d13a523ceefbd6c",
+    "requirementIds": [
+      "ADR-0016"
+    ],
+    "scenarioIds": [
+      "ADR-0016-COMPILED-POLICY-CANONICAL-MERGE-STRATEGY"
+    ],
+    "currentBehavior": "Every CompiledPolicy merge declaration, fact, and effect uses top-level domain.merge.MergeStrategy, and CompiledPolicy has no nested MergeStrategy.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+        "sha256": "0cc3927a92a198c1cf27a6f0434c8c2d383a1112c04c4f989757e2fb118fc8d3",
+        "byteSize": 88766
+      },
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java",
+        "sha256": "f24920b6600dacee1e81f9f04e4e53c57016557705d617021af4ce1550a1b631",
+        "byteSize": 12705
+      },
+      {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "sha256": "24f0ef625aa8c40f8f56fb0bb0febf39c99543232375a07854b12d97b11fcb2f",
+        "byteSize": 188308
+      },
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/merge/MergeStrategy.java",
+        "sha256": "a91ad3b9c80684303b501b38f85e5e473613c68c4d5a435363296d7b93771654",
+        "byteSize": 143
+      }
+    ],
+    "lastVerifiedResult": "Focused JavaSpec 1/1; complete CompiledPolicy 32/32; Maven module 99/99 with no failures/errors/skips; zero pending; clean final RefactorKit diagnostics; exact patch replay.",
+    "lastFailureOrStop": "Meaningful RED: three canonical/nested MergeStrategy incompatibilities. Dataset derivation later stopped on four current parent-owned AGENTS.md contract failures.",
+    "unresolvedWork": [
+      "Parent correction of four AGENTS.md contract failures.",
+      "Story-driven migration and reactor verification for 31 stale non-domain imports.",
+      "Broader ADR-0016 vocabulary work outside this slice.",
+      "Fresh privacy-safe dataset-writer candidate derivation and later independent dataset-curator review after policy correction."
+    ],
+    "allowedFiles": [
+      "docs/dataset/** (dataset-writer raw evidence only)",
+      "AGENTS.md (parent-owned policy correction; dataset-writer must not edit)",
+      "non-domain consumer modules (story-driven only)"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-3790931; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b",
+    "nextPermittedAction": "Parent corrects the project policy gate, then re-delegates this immutable raw episode to dataset-writer for fresh candidate derivation; do not rewrite trace history or rerun product behavior solely for dataset capture."
+  }
+}

@@ -1,0 +1,79 @@
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+index 7e01066..67b9c23 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+@@ -12,6 +12,7 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompl
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
+ import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
++import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+ 
+ public final class CompiledPolicy {
+@@ -355,8 +356,6 @@ public final class CompiledPolicy {
+ 
+     public enum AtomicityRequirement { REQUIRED, NOT_REQUIRED }
+ 
+-    public enum MergeStrategy { MERGE_COMMIT, SQUASH, REBASE, FAST_FORWARD_ONLY }
+-
+     public enum SourceDisposition { KEEP, DELETE }
+ 
+     public enum LifecycleInstanceMapping { EXACT_SINGLE_SEGMENT_SUFFIX }
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java
+index 511e29f..2e8d14c 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java
+@@ -17,7 +17,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
++import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishAuthorization;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+index 903340c..ffd618a 100644
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+@@ -72,7 +72,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionEffect;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeEffectPlan;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
++import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeAuthorization;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;
+@@ -125,6 +125,31 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
+                 true);
+     }
+ 
++    public void it_exposes_merge_semantics_through_one_canonical_top_level_type() {
++        MergeStrategy canonicalMergeStrategy = MergeStrategy.MERGE_COMMIT;
++        CompiledPolicy policy = CompiledPolicy.withPullRequestMerge(
++                List.of(),
++                new PullRequestMergeDeclaration(
++                        List.of("refs/heads/main"),
++                        List.of(canonicalMergeStrategy),
++                        0,
++                        List.of()));
++        PullRequestMergeFacts facts = new PullRequestMergeFacts(
++                "refs/heads/main", "source-tip", "target-tip", 0, List.of(), canonicalMergeStrategy);
++
++        MergeStrategy exposedStrategy = policy
++                .authorizePullRequestMerge(Optional.of(facts))
++                .effectPlan()
++                .strategies()
++                .getFirst();
++
++        shouldEqual(exposedStrategy, canonicalMergeStrategy);
++        shouldEqual(
++                List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
++                        .noneMatch(type -> type.getSimpleName().equals("MergeStrategy")),
++                true);
++    }
++
+     public void it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed() {
+         Rule allowMain = new Rule(new ExactMatcher("refs/heads/main", Optional.empty()), RuleEffect.ALLOW);
+         Rule denyMainReadme = new Rule(

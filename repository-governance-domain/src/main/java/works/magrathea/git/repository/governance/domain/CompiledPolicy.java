@@ -12,6 +12,7 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompl
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 
 public final class CompiledPolicy {
@@ -354,8 +355,6 @@ public final class CompiledPolicy {
     public enum BootstrapOperation { INITIALIZE }
 
     public enum AtomicityRequirement { REQUIRED, NOT_REQUIRED }
-
-    public enum MergeStrategy { MERGE_COMMIT, SQUASH, REBASE, FAST_FORWARD_ONLY }
 
     public enum SourceDisposition { KEEP, DELETE }
 

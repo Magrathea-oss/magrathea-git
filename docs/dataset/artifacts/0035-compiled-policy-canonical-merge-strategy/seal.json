@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "7310711f-6890-4b0f-96ff-de1789119642",
+  "startedAt": "2026-08-01T15:21:17.303Z",
+  "sealedAt": "2026-08-01T15:37:49.539Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 605,
+  "finalEventHash": "c29a44e0ed1aea1ab2d4a18c513040e9dfe2203e49244d4a399c8cb6b65ed470",
+  "eventsSha256": "12ee8856052e3d42d1b22da3f743dfcc5501664f70be379ac8d4793f670759a7",
+  "metadataSha256": "c6dce005aa15fcc332a24509a4b62bcb83d98d597bcfa2cceee3c6e0e1075de9",
+  "patchSha256": "43c740c3c23dc96c6e135bfbf82a1b10ec0a1b117d797500dfce5e101b2f19ee",
+  "changedFiles": [
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "status": ".M"
+    }
+  ],
+  "initialGit": {
+    "head": "fa1a3d36f73b6dd3a376afc7e119cfc46ecd292c",
+    "tree": "f45a0028d9b06d5861c0344c916a1de8f19933a5",
+    "statusPorcelainV2": ""
+  },
+  "finalGit": {
+    "head": "fa1a3d36f73b6dd3a376afc7e119cfc46ecd292c",
+    "tree": "f45a0028d9b06d5861c0344c916a1de8f19933a5",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 7e010669490ca7c5427b394283c7e5bc6b197cbb 7e010669490ca7c5427b394283c7e5bc6b197cbb repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n1 .M N... 100644 100644 100644 511e29fc67fb8d7a92fc2b21d20bcb97fb53bc7b 511e29fc67fb8d7a92fc2b21d20bcb97fb53bc7b repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java\n1 .M N... 100644 100644 100644 903340cc132ba6bb3528ba48cbfcd1793a4aab3a 903340cc132ba6bb3528ba48cbfcd1793a4aab3a repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+  }
+}

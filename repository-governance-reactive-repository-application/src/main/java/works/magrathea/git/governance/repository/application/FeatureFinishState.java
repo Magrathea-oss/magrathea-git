@@ -2,7 +2,7 @@ package works.magrathea.git.governance.repository.application;
 
 import java.util.List;
 import java.util.Objects;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
 /** Current durable feature, governing-review, gate, and origin facts for execution-time validation. */
 public record FeatureFinishState(

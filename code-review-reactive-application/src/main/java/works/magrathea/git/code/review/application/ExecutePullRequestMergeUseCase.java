@@ -18,7 +18,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
 /**
  * REQ-GOV-013 application boundary for a typed protected-ref pull-request merge.

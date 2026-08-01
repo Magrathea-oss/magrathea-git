@@ -72,7 +72,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;
@@ -122,6 +122,31 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         shouldEqual(
                 List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
                         .noneMatch(type -> type.getSimpleName().equals("Decision")),
+                true);
+    }
+
+    public void it_exposes_merge_semantics_through_one_canonical_top_level_type() {
+        MergeStrategy canonicalMergeStrategy = MergeStrategy.MERGE_COMMIT;
+        CompiledPolicy policy = CompiledPolicy.withPullRequestMerge(
+                List.of(),
+                new PullRequestMergeDeclaration(
+                        List.of("refs/heads/main"),
+                        List.of(canonicalMergeStrategy),
+                        0,
+                        List.of()));
+        PullRequestMergeFacts facts = new PullRequestMergeFacts(
+                "refs/heads/main", "source-tip", "target-tip", 0, List.of(), canonicalMergeStrategy);
+
+        MergeStrategy exposedStrategy = policy
+                .authorizePullRequestMerge(Optional.of(facts))
+                .effectPlan()
+                .strategies()
+                .getFirst();
+
+        shouldEqual(exposedStrategy, canonicalMergeStrategy);
+        shouldEqual(
+                List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
+                        .noneMatch(type -> type.getSimpleName().equals("MergeStrategy")),
                 true);
     }
 

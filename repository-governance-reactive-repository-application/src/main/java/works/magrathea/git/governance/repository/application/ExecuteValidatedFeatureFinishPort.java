@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
 /** Executes only a fully validated feature integration against hosted Git. */

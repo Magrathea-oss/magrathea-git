@@ -1,7 +1,7 @@
 package works.magrathea.git.governance.application;
 
 import java.util.Objects;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
 /** Accepted typed command facts that must still match execution-time authorities and Git tips. */
 public record FinishFeatureCommand(

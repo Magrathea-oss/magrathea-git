@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "7310711f-6890-4b0f-96ff-de1789119642",
+  "parentTraceId": null,
+  "startedAt": "2026-08-01T15:21:17.303Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement exactly one pure-domain continuation slice under ADR-0016: every CompiledPolicy merge declaration/fact/effect uses the existing canonical top-level `works.magrathea.git.repository.governance.domain.merge.MergeStrategy`, and `CompiledPolicy` no longer declares or returns nested `CompiledPolicy.MergeStrategy`.\n\nDo not change the enum catalog in this slice: preserve all currently existing canonical values, including any pre-existing REBASE; removing unsupported values is a separate behavior.\n\nStrict requirements:\n1. Confirm clean worktree, capture javaspec launcher fingerprint, run baseline domain specs.\n2. Add exactly one meaningful RED example to the existing CompiledPolicy specification proving a merge strategy exposed by CompiledPolicy is assignable to the canonical top-level merge type and no nested ontology remains.\n3. Capture RED before production change.\n4. Use RefactorKit previews/applications for Java structural changes. Remove only the nested MergeStrategy, migrate domain production/spec references, preserve semantics.\n5. Do not edit Decision, Diagnostic, application/infrastructure/acceptance/Maven/docs/Gherkin/dataset files, or other duplicate families.\n6. GREEN selected example, complete CompiledPolicySpec, full repository-governance-domain Maven tests, diagnostics, and diff check.\n7. Return sealed trajectory provenance, changed paths/hashes, and exact remaining downstream references for story-driven.\n\nOne behavior only; stop after GREEN.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "fa1a3d36f73b6dd3a376afc7e119cfc46ecd292c",
+    "tree": "f45a0028d9b06d5861c0344c916a1de8f19933a5",
+    "statusPorcelainV2": ""
+  }
+}

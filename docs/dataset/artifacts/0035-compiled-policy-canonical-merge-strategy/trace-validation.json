@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "7310711f-6890-4b0f-96ff-de1789119642",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_BLOCKING_SFT_GATE",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 605,
+    "eventsSha256": "12ee8856052e3d42d1b22da3f743dfcc5501664f70be379ac8d4793f670759a7",
+    "finalEventHash": "c29a44e0ed1aea1ab2d4a18c513040e9dfe2203e49244d4a399c8cb6b65ed470",
+    "metadataSha256": "c6dce005aa15fcc332a24509a4b62bcb83d98d597bcfa2cceee3c6e0e1075de9",
+    "sealSha256": "e2ba649b1c601716166f09049df6f974d1afd97697706ea49291f6b6ec33cd92",
+    "sealedWorktreePatchStatus": "PRESENT_COMPLETE_THREE_TRACKED_PATHS",
+    "sealedWorktreePatchSha256": "43c740c3c23dc96c6e135bfbf82a1b10ec0a1b117d797500dfce5e101b2f19ee",
+    "boundedBehaviorPatchSha256": "43c740c3c23dc96c6e135bfbf82a1b10ec0a1b117d797500dfce5e101b2f19ee",
+    "boundedBehaviorPatchTree": "9a1213da10f495c00d010cb74d13a523ceefbd6c"
+  },
+  "promptProvenance": {
+    "implementationPromptVersion": "bdd-java-spec-driven-v9",
+    "captureAgentPromptVersion": "bdd-java-spec-driven-v11",
+    "metadataPromptVersion": "bdd-java-spec-driven-v11",
+    "status": "PASS",
+    "reason": "The final sealed handoff binds the implementation contract and capture-agent prompt separately; metadata agrees with the capture-agent value."
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT_CONTINUATION",
+    "describeToolCallId": null,
+    "generationToolCallId": null,
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+    "reason": "CompiledPolicy and CompiledPolicySpec both existed in the clean initial tree. The canonical top-level MergeStrategy also pre-existed; this slice removes the nested shadow and migrates direct domain references."
+  },
+  "refactorKit": {
+    "version": "0.7.0-SNAPSHOT",
+    "nestedSafeDeleteStatus": "REFUSED_SYMBOL_NOT_INDEXED",
+    "organizeImportsTransactionId": "transaction-ce53cb89-d92a-45ef-9b37-8db8b93ec050",
+    "localRenameTransactionId": "transaction-50d08d17-ce9d-4975-88c4-316de7771848",
+    "localRenameOccurrenceCount": 4,
+    "formatPreviewApplied": false,
+    "finalDiagnostics": "No diagnostics.",
+    "reason": "RefactorKit could not address the nested symbol, so the agent retained the refusal, used an exact bounded manual deletion/import substitution, previewed/applied no-op import normalization, and later previewed/applied a four-occurrence specification-local rename."
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 605 zero-rooted canonical links, source hashes, seal bindings, supplied hashes, and terminal hash were independently recomputed."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 99 structured assistant calls match unique tool starts, tool ends, and complete later tool-result messages with identical names and arguments in chronological order."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "RAW_EVENT_STREAM, bdd-java, spec-driven, implementation prompt v9, capture prompt v11, openai-codex/gpt-5.6-sol, and tool-registry fingerprint e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d are bound."
+    },
+    {
+      "name": "initialGitBoundary",
+      "status": "PASS",
+      "evidence": "Metadata and seal record a clean initial worktree at commit fa1a3d36f73b6dd3a376afc7e119cfc46ecd292c and tree f45a0028d9b06d5861c0344c916a1de8f19933a5."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline result sequence 28 binds the exact selected JAR path, launcher 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "CompiledPolicy, its JavaSpec specification, and top-level merge/MergeStrategy.java existed in the initial tree; no describe or generation action occurred or was required."
+    },
+    {
+      "name": "baseline",
+      "status": "PASS",
+      "evidence": "A wrong-working-directory call and two disclosed profile/constructor-policy corrections wrote no production. Before the specification edit, corrected CompiledPolicy 31/31, domain JavaSpec 98/98 with zero pending, and configured Maven module baseline all passed."
+    },
+    {
+      "name": "redGreenChronology",
+      "status": "PASS",
+      "evidence": "Exactly one example was added; the pre-RED diff contained only that specification; selected JavaSpec then failed at three canonical/nested type boundaries before production edits; focused 1/1, subject 32/32, Maven 99/99, and final diagnostics passed after the bounded GREEN and later variable-only refactor."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "One example proves one ontology behavior: a canonical MergeStrategy enters a CompiledPolicy merge declaration and facts, exits the effect plan through the same top-level type, and no nested MergeStrategy remains."
+    },
+    {
+      "name": "specIntegrity",
+      "status": "PASS",
+      "evidence": "No assertion or existing example was removed or weakened. Post-RED specification edits only replaced the stale nested import, shortened fully-qualified canonical names, and renamed one local variable through a previewed/applied RefactorKit transaction."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly three authorized pure-domain paths changed. All initial/post hashes, final status, unchanged canonical enum hash, and exact patch agree."
+    },
+    {
+      "name": "boundedPatchReplay",
+      "status": "PASS",
+      "evidence": "Applying bounded-behavior.patch to the base in an isolated clone reconstructs tree 9a1213da10f495c00d010cb74d13a523ceefbd6c and all three final file hashes exactly."
+    },
+    {
+      "name": "sealedPatchCompleteness",
+      "status": "PASS",
+      "evidence": "The authentic seal-bound patch contains all three tracked behavior paths and is byte-identical to the bounded behavior patch."
+    },
+    {
+      "name": "refactorKitDiscipline",
+      "status": "WARN",
+      "evidence": "Nested safe-delete and a qualified local-rename attempt failed closed because the nested type was not indexed/was not a valid local identifier. No force was used. The exact fallback edit, no-op import transaction, un-applied broad format preview, later focused rename transaction, and final diagnostics are all retained."
+    },
+    {
+      "name": "enumCatalog",
+      "status": "PASS",
+      "evidence": "merge/MergeStrategy.java is unchanged at SHA-256 a91ad3b9c80684303b501b38f85e5e473613c68c4d5a435363296d7b93771654 and still declares MERGE_COMMIT, SQUASH, REBASE, FAST_FORWARD_ONLY."
+    },
+    {
+      "name": "downstreamScope",
+      "status": "PASS",
+      "evidence": "Thirty-one stale imports in non-domain application, repository-application, infrastructure, and acceptance files are explicitly inventoried for story-driven; no downstream compilation is claimed by this domain-only slice."
+    },
+    {
+      "name": "agentContracts",
+      "status": "FAIL",
+      "evidence": "The installed workflow-pack validator fails current project AGENTS.md checks for natural reactive cardinality, persistence-pattern distinction, aggregate-root Java shape, and behavior-preserving replacement. Dataset-writer cannot edit that parent-owned policy file."
+    },
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "The raw episode validates directly against the installed workflow-owned V2 schema; no project-local schema or wrapper is used."
+    },
+    {
+      "name": "sftCandidatePrivacyValidator",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No derived *.messages.json candidate is emitted while the project agent-contract gate fails."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+    }
+  ],
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "rawAdmission": "ACCEPTED_RAW",
+  "sftCandidateDecision": "NOT_EMITTED_BLOCKED",
+  "readyForIndependentCuratorReview": false,
+  "requiresPlannerPolicyCorrection": true,
+  "requiresCleanSpecDrivenRerun": false,
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "preferenceArtifactEmitted": false,
+  "evaluationArtifactEmitted": false
+}
