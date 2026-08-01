@@ -38,8 +38,8 @@ import works.magrathea.git.namespace.catalog.application.NamespaceCatalogService
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CandidateBootstrapRefSnapshot;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.rules.InputFacts;
 

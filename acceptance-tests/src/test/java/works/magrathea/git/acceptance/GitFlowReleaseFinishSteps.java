@@ -25,8 +25,8 @@ import works.magrathea.git.governance.repository.application.ReleaseFinishState;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstanceMapping;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationDeclaration;
@@ -144,7 +144,7 @@ public final class GitFlowReleaseFinishSteps {
                 REPOSITORY_ID,
                 new BootstrapDeclaration(
                         BootstrapOperation.INITIALIZE, List.of(MAIN_REF, DEVELOP_REF),
-                        AtomicityRequirement.REQUIRED),
+                        works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement.REQUIRED),
                 seed).block();
         mainTip = seed;
         developTip = hostedGit.createCommit(

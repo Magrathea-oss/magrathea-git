@@ -5,12 +5,12 @@ import java.util.Map;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapConformance;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapRefTransition;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapViolation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CandidateBootstrapRefSnapshot;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapConformance;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapRefTransition;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapViolation;
+import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAcknowledgement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeConformanceEvidence;
@@ -355,26 +355,70 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 new EffectPlan(List.of())));
     }
 
+    public void it_evaluates_bootstrap_conformance_through_the_single_canonical_top_level_vocabulary() {
+        BootstrapDeclaration declaration = new BootstrapDeclaration(
+                BootstrapOperation.INITIALIZE,
+                List.of("refs/heads/develop", "refs/heads/main"),
+                works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement.REQUIRED);
+        CandidateBootstrapRefSnapshot candidate = declaration.candidate("seed-1", true);
+        Map<String, BootstrapRefTransition> canonicalTransitions = Map.of(
+                "refs/heads/develop", new BootstrapRefTransition(Optional.empty(), "seed-1"),
+                "refs/heads/main", new BootstrapRefTransition(Optional.empty(), "seed-1"));
+        CompiledPolicy policy = new CompiledPolicy(List.of(), declaration);
+
+        BootstrapConformance conforming = policy.checkBootstrap(candidate);
+        CandidateBootstrapRefSnapshot conflicting = new CandidateBootstrapRefSnapshot(
+                BootstrapOperation.INITIALIZE,
+                "seed-1",
+                Map.of(
+                        "refs/heads/main", new BootstrapRefTransition(Optional.of("existing-1"), "seed-2"),
+                        "refs/heads/release", new BootstrapRefTransition(Optional.empty(), "seed-1")),
+                false);
+        BootstrapConformance violating = policy.checkBootstrap(conflicting);
+        List<String> nestedBootstrapShadows = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
+                .map(Class::getSimpleName)
+                .filter(List.of(
+                        "BootstrapDeclaration",
+                        "BootstrapOperation",
+                        "CandidateBootstrapRefSnapshot",
+                        "BootstrapRefTransition",
+                        "BootstrapViolation",
+                        "BootstrapConformance")::contains)
+                .sorted()
+                .toList();
+
+        shouldEqual(candidate.refs(), canonicalTransitions);
+        shouldEqual(conforming, new BootstrapConformance(true, List.of()));
+        shouldEqual(violating, new BootstrapConformance(
+                false,
+                List.of(
+                        BootstrapViolation.MISSING_DECLARED_REF,
+                        BootstrapViolation.EXTRA_UNDECLARED_REF,
+                        BootstrapViolation.CONFLICTING_REF,
+                        BootstrapViolation.ATOMICITY_REQUIRED)));
+        shouldEqual(nestedBootstrapShadows, List.of());
+    }
+
     public void it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics() {
         Rule allowMain = new Rule(new ExactMatcher("refs/heads/main", Optional.empty()), RuleEffect.ALLOW);
         BootstrapDeclaration forwardDeclaration = new BootstrapDeclaration(
                 BootstrapOperation.INITIALIZE,
                 List.of("refs/heads/develop", "refs/heads/main", "refs/heads/main"),
-                AtomicityRequirement.REQUIRED);
+                works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement.REQUIRED);
         BootstrapDeclaration reorderedDeclaration = new BootstrapDeclaration(
                 BootstrapOperation.INITIALIZE,
                 List.of("refs/heads/main", "refs/heads/develop"),
-                AtomicityRequirement.REQUIRED);
+                works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement.REQUIRED);
         CompiledPolicy forward = new CompiledPolicy(List.of(allowMain), forwardDeclaration);
         CompiledPolicy reordered = new CompiledPolicy(List.of(allowMain), reorderedDeclaration);
         CompiledPolicy changedRefs = new CompiledPolicy(List.of(allowMain), new BootstrapDeclaration(
                 BootstrapOperation.INITIALIZE,
                 List.of("refs/heads/main"),
-                AtomicityRequirement.REQUIRED));
+                works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement.REQUIRED));
         CompiledPolicy changedAtomicity = new CompiledPolicy(List.of(allowMain), new BootstrapDeclaration(
                 BootstrapOperation.INITIALIZE,
                 List.of("refs/heads/develop", "refs/heads/main"),
-                AtomicityRequirement.NOT_REQUIRED));
+                works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement.NOT_REQUIRED));
 
         shouldEqual(forward.snapshot(), reordered.snapshot());
         shouldEqual(forward.snapshot().bootstrapDeclaration(), Optional.of(reorderedDeclaration));
@@ -1739,7 +1783,7 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         BootstrapDeclaration bootstrap = new BootstrapDeclaration(
                 BootstrapOperation.INITIALIZE,
                 List.of("refs/heads/main", "refs/heads/develop"),
-                AtomicityRequirement.REQUIRED);
+                works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement.REQUIRED);
         PullRequestMergeDeclaration merge = new PullRequestMergeDeclaration(
                 List.of("refs/heads/main"),
                 List.of(MergeStrategy.MERGE_COMMIT),

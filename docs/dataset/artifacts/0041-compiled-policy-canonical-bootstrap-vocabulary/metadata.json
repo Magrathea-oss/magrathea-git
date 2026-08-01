@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "000358e5-f492-442c-9a6f-06aa3fd835d2",
+  "parentTraceId": null,
+  "startedAt": "2026-08-01T22:09:26.057Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one cohesive pure-domain ADR-0016 slice: CompiledPolicy bootstrap authorization/conformance uses the single canonical existing top-level `domain.bootstrap` vocabulary end-to-end and declares no bootstrap shadows.\n\nInspect the existing top-level bootstrap package and migrate the full coherent bootstrap contract in one behavior, expected to include:\n- BootstrapDeclaration\n- BootstrapOperation\n- CandidateBootstrapRefSnapshot\n- RequiredRef\n- BootstrapRefTransition\n- BootstrapViolation\n- BootstrapConformance\n(Use the exact existing canonical set; do not include unrelated types.)\n\nApproved single behavior: a canonical bootstrap declaration evaluated against a canonical candidate snapshot produces canonical conformance/transitions/violations with unchanged behavior, and CompiledPolicy has no nested bootstrap contract types.\n\nRequirements:\n1. Clean baseline/fingerprint/domain specs.\n2. Exactly one meaningful end-to-end CompiledPolicySpec RED example using the complete canonical bootstrap contract and proving shadow absence.\n3. RED before production refactor.\n4. RefactorKit preview/apply; remove only bootstrap nested declarations, migrate domain production/spec references, preserve hashes/semantics.\n5. Do not edit other families, app/infra/acceptance/docs/Gherkin/Maven/dataset, or add aliases.\n6. GREEN selected/CompiledPolicySpec/full domain Maven/diagnostics/diff.\n7. Return sealed trajectory and exact downstream references.\n\nOne cohesive bootstrap behavior.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "00817fbac3d3cb4b10aa1b3aa3228f375dd805b2",
+    "tree": "74f100a57c49b8c0319c888a43760c8bcee06a03",
+    "statusPorcelainV2": ""
+  }
+}

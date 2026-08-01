@@ -27,8 +27,8 @@ import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.governance.repository.application.HostedRepositoryBootstrapPort;
 import works.magrathea.git.governance.repository.application.HostedRepositoryBootstrapPort.Capabilities;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CandidateBootstrapRefSnapshot;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
 
 /** Local bare hosted-repository JGit adapter with expected-zero atomic ref creation. */
 public final class LocalBareHostedRepositoryBootstrapAdapter

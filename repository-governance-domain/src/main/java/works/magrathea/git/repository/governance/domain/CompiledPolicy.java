@@ -2,11 +2,12 @@ package works.magrathea.git.repository.governance.domain;
 
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapConformance;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
@@ -398,8 +399,6 @@ public final class CompiledPolicy {
 
 
 
-    public enum BootstrapOperation { INITIALIZE }
-
     public enum AtomicityRequirement { REQUIRED, NOT_REQUIRED }
 
     public enum SourceDisposition { KEEP, DELETE }
@@ -502,15 +501,6 @@ public final class CompiledPolicy {
 
     public enum LifecycleReintegrationSelector { ACTIVE_RELEASE_ELSE_DEVELOP }
 
-    public enum BootstrapViolation {
-        BOOTSTRAP_NOT_DECLARED,
-        OPERATION_MISMATCH,
-        MISSING_DECLARED_REF,
-        EXTRA_UNDECLARED_REF,
-        CONFLICTING_REF,
-        ATOMICITY_REQUIRED
-    }
-
     public record RequiredRef(String exactRef) implements Comparable<RequiredRef> {
         public RequiredRef {
             requireText(exactRef, "exactRef");
@@ -579,66 +569,6 @@ public final class CompiledPolicy {
             requireProfileSelection(candidateSelection, "candidateSelection");
             Objects.requireNonNull(acknowledgement, "acknowledgement");
             Objects.requireNonNull(conformanceEvidence, "conformanceEvidence");
-        }
-    }
-
-    public record BootstrapDeclaration(
-            BootstrapOperation operation,
-            List<String> exactRefs,
-            AtomicityRequirement atomicity) {
-        public BootstrapDeclaration {
-            Objects.requireNonNull(operation, "operation");
-            exactRefs = Objects.requireNonNull(exactRefs, "exactRefs").stream()
-                    .map(ref -> requireText(ref, "exactRef"))
-                    .sorted()
-                    .distinct()
-                    .toList();
-            if (exactRefs.isEmpty()) {
-                throw new IllegalArgumentException("exactRefs must not be empty");
-            }
-            Objects.requireNonNull(atomicity, "atomicity");
-        }
-
-        public CandidateBootstrapRefSnapshot candidate(String seedObjectId, boolean executedAtomically) {
-            requireText(seedObjectId, "seedObjectId");
-            Map<String, BootstrapRefTransition> refs = new LinkedHashMap<>();
-            exactRefs.forEach(ref -> refs.put(
-                    ref,
-                    new BootstrapRefTransition(Optional.empty(), seedObjectId)));
-            return new CandidateBootstrapRefSnapshot(operation, seedObjectId, refs, executedAtomically);
-        }
-    }
-
-    public record BootstrapRefTransition(Optional<String> expectedObjectId, String resultingObjectId) {
-        public BootstrapRefTransition {
-            expectedObjectId = Objects.requireNonNull(expectedObjectId, "expectedObjectId");
-            expectedObjectId.ifPresent(value -> requireText(value, "expectedObjectId"));
-            requireText(resultingObjectId, "resultingObjectId");
-        }
-    }
-
-    public record CandidateBootstrapRefSnapshot(
-            BootstrapOperation operation,
-            String seedObjectId,
-            Map<String, BootstrapRefTransition> refs,
-            boolean executedAtomically) {
-        public CandidateBootstrapRefSnapshot {
-            Objects.requireNonNull(operation, "operation");
-            requireText(seedObjectId, "seedObjectId");
-            refs = Map.copyOf(Objects.requireNonNull(refs, "refs"));
-            refs.forEach((ref, transition) -> {
-                requireText(ref, "ref");
-                Objects.requireNonNull(transition, "transition");
-            });
-        }
-    }
-
-    public record BootstrapConformance(boolean conforms, List<BootstrapViolation> violations) {
-        public BootstrapConformance {
-            violations = List.copyOf(Objects.requireNonNull(violations, "violations"));
-            if (conforms != violations.isEmpty()) {
-                throw new IllegalArgumentException("conforms must agree with violations");
-            }
         }
     }
 

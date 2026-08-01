@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.rules.Rule;
 import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
@@ -89,7 +90,7 @@ final class CompiledPolicySemanticFields {
             String schemaId,
             String compilerId,
             List<Rule> rules,
-            Optional<CompiledPolicy.BootstrapDeclaration> bootstrapDeclaration,
+            Optional<BootstrapDeclaration> bootstrapDeclaration,
             Optional<CompiledPolicy.PullRequestMergeDeclaration> pullRequestMergeDeclaration,
             List<CompiledPolicy.LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
             List<CompiledPolicy.CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,

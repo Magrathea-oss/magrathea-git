@@ -1,8 +1,8 @@
 package works.magrathea.git.governance.repository.application;
 
 import reactor.core.publisher.Mono;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CandidateBootstrapRefSnapshot;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
 
 /** Task port for capability-checked, exact compare-and-set initialization of a hosted Git repository. */
 public interface HostedRepositoryBootstrapPort {

@@ -33,8 +33,8 @@ import works.magrathea.git.governance.application.PolicyYamlValidator;
 import works.magrathea.git.governance.application.ValidatedPolicyProfile;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
@@ -734,7 +734,8 @@ public final class StrictPolicyYamlValidator implements PolicyYamlValidator {
         return new BootstrapDeclaration(
                 BootstrapOperation.valueOf(operation.toUpperCase(Locale.ROOT)),
                 refs,
-                AtomicityRequirement.valueOf(atomicity.toUpperCase(Locale.ROOT)));
+                works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement
+                        .valueOf(atomicity.toUpperCase(Locale.ROOT)));
     }
 
     private PullRequestMergeDeclaration normalizePullRequestMerge(MappingNode merge) {

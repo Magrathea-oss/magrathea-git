@@ -39,9 +39,9 @@ import works.magrathea.git.governance.infrastructure.SqliteGovernanceResourceAud
 import works.magrathea.git.governance.infrastructure.StrictPolicyYamlValidator;
 import works.magrathea.git.governance.repository.application.PolicyAllowedRawReceivePackCommandSet;
 import works.magrathea.git.governance.repository.application.RawReceivePackRefCommand;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
+import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.GovernanceLimitSet;
 import works.magrathea.git.repository.governance.domain.GovernanceLimitSet.Bound;
 import works.magrathea.git.repository.governance.domain.GovernanceLimitSet.Context;

@@ -11,11 +11,9 @@ import works.magrathea.git.governance.repository.application.RepositoryProfileBi
 import works.magrathea.git.governance.repository.application.ResolveCurrentRepositoryProfileBindingPort;
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CandidateBootstrapRefSnapshot;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapConformance;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapViolation;
+import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapConformance;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 
 /**
  * Executes the active profile's compiled bootstrap declaration after storage-capability preflight,

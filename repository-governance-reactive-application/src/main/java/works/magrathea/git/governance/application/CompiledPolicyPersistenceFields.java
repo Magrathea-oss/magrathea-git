@@ -7,8 +7,8 @@ import java.util.Optional;
 import java.util.TreeMap;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapOperation;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
@@ -391,7 +391,8 @@ public final class CompiledPolicyPersistenceFields {
             return new BootstrapDeclaration(
                     BootstrapOperation.valueOf(operation.toUpperCase(java.util.Locale.ROOT)),
                     refs,
-                    AtomicityRequirement.valueOf(atomicity.toUpperCase(java.util.Locale.ROOT)));
+                    works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement
+                            .valueOf(atomicity.toUpperCase(java.util.Locale.ROOT)));
         } catch (IllegalArgumentException invalid) {
             throw new IllegalStateException("Unsupported persisted bootstrap declaration", invalid);
         }
