@@ -20,7 +20,6 @@ public final class CompiledPolicy {
 
 
     private final Snapshot snapshot;
-    private List<DisposableRefDeclaration> disposableRefDeclarations = List.of();
 
     public CompiledPolicy(List<Rule> rules) {
         this(rules, Optional.empty(), Optional.empty(), List.of(), List.of());
@@ -120,6 +119,7 @@ public final class CompiledPolicy {
                 List.of(),
                 List.of(),
                 List.of(),
+                List.of(),
                 Optional.of(Objects.requireNonNull(
                         crossRepositoryIntegrationDeclaration, "crossRepositoryIntegrationDeclaration")),
                 TagSigningMode.UNSIGNED);
@@ -127,18 +127,19 @@ public final class CompiledPolicy {
 
     public static CompiledPolicy withDisposableRefDeclarations(
             List<Rule> rules, List<DisposableRefDeclaration> disposableRefDeclarations) {
-        CompiledPolicy policy = new CompiledPolicy(rules);
-        List<DisposableRefDeclaration> canonical = Objects.requireNonNull(
-                        disposableRefDeclarations, "disposableRefDeclarations").stream()
-                .map(declaration -> Objects.requireNonNull(declaration, "disposableRefDeclaration"))
-                .toList();
-        validateDisposableRefDeclarations(canonical);
-        policy.disposableRefDeclarations = canonical.stream()
-                .sorted(Comparator.comparing((DisposableRefDeclaration declaration) -> declaration.operation())
-                        .thenComparing(DisposableRefDeclaration::exactDisposablePrefix)
-                        .thenComparing(DisposableRefDeclaration::exactBaseRef))
-                .toList();
-        return policy;
+        return new CompiledPolicy(
+                rules,
+                Optional.empty(),
+                Optional.empty(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                disposableRefDeclarations,
+                Optional.empty(),
+                TagSigningMode.UNSIGNED);
     }
 
     public static CompiledPolicy withLifecycleAbandons(
@@ -253,6 +254,7 @@ public final class CompiledPolicy {
                 lifecycleStartDeclarations,
                 lifecycleAbandonDeclarations,
                 supportFinishDeclarations,
+                List.of(),
                 Optional.empty(),
                 TagSigningMode.UNSIGNED);
     }
@@ -278,6 +280,7 @@ public final class CompiledPolicy {
                 lifecycleStartDeclarations,
                 lifecycleAbandonDeclarations,
                 supportFinishDeclarations,
+                List.of(),
                 Optional.empty(),
                 tagSigningMode);
     }
@@ -292,6 +295,7 @@ public final class CompiledPolicy {
             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
             List<SupportFinishDeclaration> supportFinishDeclarations,
+            List<DisposableRefDeclaration> disposableRefDeclarations,
             Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
             TagSigningMode tagSigningMode) {
         snapshot = CompiledPolicyCompiler.composeSnapshot(
@@ -299,7 +303,7 @@ public final class CompiledPolicy {
                 lifecycleTransitionDeclarations, compatibleUpgradeDeclarations,
                 lifecycleCompletionDeclarations, lifecycleStartDeclarations,
                 lifecycleAbandonDeclarations, supportFinishDeclarations,
-                crossRepositoryIntegrationDeclaration, tagSigningMode);
+                disposableRefDeclarations, crossRepositoryIntegrationDeclaration, tagSigningMode);
     }
 
     public Snapshot snapshot() {
@@ -310,7 +314,7 @@ public final class CompiledPolicy {
      * Returns the disposable ref declarations declared in this compiled policy.
      */
     public List<DisposableRefDeclaration> disposableRefDeclarations() {
-        return disposableRefDeclarations;
+        return snapshot.disposableRefDeclarations();
     }
 
     public Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration() {
@@ -349,7 +353,8 @@ public final class CompiledPolicy {
 
 
     public RebuildDisposableAuthorization authorizeDisposableRebuild(RebuildDisposableFacts facts) {
-        return DisposableRebuildPolicy.authorizeDisposableRebuild(disposableRefDeclarations, facts);
+        return DisposableRebuildPolicy.authorizeDisposableRebuild(
+                snapshot.disposableRefDeclarations(), facts);
     }
 
     public static CompiledPolicy withTagSigningMode(
@@ -1430,6 +1435,7 @@ public final class CompiledPolicy {
             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
             List<SupportFinishDeclaration> supportFinishDeclarations,
+            List<DisposableRefDeclaration> disposableRefDeclarations,
             Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
             TagSigningMode tagSigningMode) {
         public Snapshot {
@@ -1452,6 +1458,8 @@ public final class CompiledPolicy {
                     lifecycleAbandonDeclarations, "lifecycleAbandonDeclarations"));
             supportFinishDeclarations = List.copyOf(Objects.requireNonNull(
                     supportFinishDeclarations, "supportFinishDeclarations"));
+            disposableRefDeclarations = List.copyOf(Objects.requireNonNull(
+                    disposableRefDeclarations, "disposableRefDeclarations"));
             crossRepositoryIntegrationDeclaration = Objects.requireNonNull(
                     crossRepositoryIntegrationDeclaration, "crossRepositoryIntegrationDeclaration");
             Objects.requireNonNull(tagSigningMode, "tagSigningMode");
@@ -1475,6 +1483,7 @@ public final class CompiledPolicy {
                     pullRequestMergeDeclaration,
                     lifecycleTransitionDeclarations,
                     compatibleUpgradeDeclarations,
+                    List.of(),
                     List.of(),
                     List.of(),
                     List.of(),
@@ -1504,6 +1513,7 @@ public final class CompiledPolicy {
                     List.of(),
                     List.of(),
                     List.of(),
+                    List.of(),
                     Optional.empty(),
                     TagSigningMode.UNSIGNED);
         }
@@ -1522,6 +1532,7 @@ public final class CompiledPolicy {
                     canonicalRules,
                     bootstrapDeclaration,
                     pullRequestMergeDeclaration,
+                    List.of(),
                     List.of(),
                     List.of(),
                     List.of(),
@@ -1981,10 +1992,6 @@ public final class CompiledPolicy {
 
     /*  compareTextLists and compareRequiredRefs moved to CompiledPolicySemanticFields */
 
-
-    private static void validateDisposableRefDeclarations(List<DisposableRefDeclaration> declarations) {
-        CompiledPolicyValidators.validateDisposableRefDeclarations(declarations);
-    }
 
     public void validateTagSigningMode() {
         TagSigningPolicy.validateTagSigningMode(

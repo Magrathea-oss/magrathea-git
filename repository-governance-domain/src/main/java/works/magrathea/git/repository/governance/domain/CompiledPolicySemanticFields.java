@@ -23,6 +23,12 @@ final class CompiledPolicySemanticFields {
                     rule.effect() == CompiledPolicy.RuleEffect.DENY ? 0 : 1)
             .thenComparing(rule -> rule.matcher().branch())
             .thenComparing(rule -> rule.matcher().path().orElse(""));
+    static final Comparator<CompiledPolicy.DisposableRefDeclaration> CANONICAL_DISPOSABLE_REF_ORDER = Comparator
+            .comparing(CompiledPolicy.DisposableRefDeclaration::operation)
+            .thenComparing(CompiledPolicy.DisposableRefDeclaration::exactDisposablePrefix)
+            .thenComparing(CompiledPolicy.DisposableRefDeclaration::exactBaseRef)
+            .thenComparingInt(CompiledPolicy.DisposableRefDeclaration::reachabilityLimit)
+            .thenComparingInt(declaration -> declaration.reviewRequired() ? 1 : 0);
     static final Comparator<CompiledPolicy.LifecycleStartDeclaration> CANONICAL_LIFECYCLE_START_ORDER = Comparator
             .comparing((CompiledPolicy.LifecycleStartDeclaration declaration) ->
                     declaration.operation().name())
@@ -89,6 +95,7 @@ final class CompiledPolicySemanticFields {
             List<CompiledPolicy.LifecycleStartDeclaration> lifecycleStartDeclarations,
             List<CompiledPolicy.LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
             List<CompiledPolicy.SupportFinishDeclaration> supportFinishDeclarations,
+            List<CompiledPolicy.DisposableRefDeclaration> disposableRefDeclarations,
             Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
             CompiledPolicy.TagSigningMode tagSigningMode) {
         Map<String, String> fields = new LinkedHashMap<>();
@@ -362,6 +369,18 @@ final class CompiledPolicySemanticFields {
                         declaration.integrationTarget().name());
                 fields.put(prefix + "reintegration",
                         declaration.reintegration().name());
+            }
+        }
+        if (!disposableRefDeclarations.isEmpty()) {
+            fields.put("disposableRef.count", Integer.toString(disposableRefDeclarations.size()));
+            for (int index = 0; index < disposableRefDeclarations.size(); index++) {
+                CompiledPolicy.DisposableRefDeclaration declaration = disposableRefDeclarations.get(index);
+                String prefix = "disposableRef." + index + ".";
+                fields.put(prefix + "operation", declaration.operation());
+                fields.put(prefix + "exactDisposablePrefix", declaration.exactDisposablePrefix());
+                fields.put(prefix + "exactBaseRef", declaration.exactBaseRef());
+                fields.put(prefix + "reachabilityLimit", Integer.toString(declaration.reachabilityLimit()));
+                fields.put(prefix + "reviewRequired", Boolean.toString(declaration.reviewRequired()));
             }
         }
         crossRepositoryIntegrationDeclaration.ifPresent(declaration -> {

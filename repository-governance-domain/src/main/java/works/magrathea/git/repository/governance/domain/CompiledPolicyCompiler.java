@@ -7,6 +7,7 @@ import java.util.Optional;
 
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
@@ -52,6 +53,7 @@ final class CompiledPolicyCompiler {
      * @param lifecycleStartDeclarations       lifecycle start declarations (validated and sorted)
      * @param lifecycleAbandonDeclarations     lifecycle abandon declarations (validated and sorted)
      * @param supportFinishDeclarations        support finish declarations (validated and sorted)
+     * @param disposableRefDeclarations        disposable ref declarations (validated and sorted)
      * @param crossRepositoryIntegrationDeclaration optional cross-repository integration declaration
      * @param tagSigningMode                   tag signing mode
      * @return a fully canonical Snapshot
@@ -66,6 +68,7 @@ final class CompiledPolicyCompiler {
             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
             List<SupportFinishDeclaration> supportFinishDeclarations,
+            List<DisposableRefDeclaration> disposableRefDeclarations,
             Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
             TagSigningMode tagSigningMode) {
 
@@ -141,6 +144,16 @@ final class CompiledPolicyCompiler {
                         .thenComparing(declaration -> declaration.reintegration().name()))
                 .toList();
 
+        // --- Canonicalize disposable refs ---
+        List<DisposableRefDeclaration> suppliedDisposableRefs = Objects.requireNonNull(
+                        disposableRefDeclarations, "disposableRefDeclarations").stream()
+                .map(declaration -> Objects.requireNonNull(declaration, "disposableRefDeclaration"))
+                .toList();
+        CompiledPolicyValidators.validateDisposableRefDeclarations(suppliedDisposableRefs);
+        List<DisposableRefDeclaration> canonicalDisposableRefs = suppliedDisposableRefs.stream()
+                .sorted(CompiledPolicySemanticFields.CANONICAL_DISPOSABLE_REF_ORDER)
+                .toList();
+
         // --- Schema/compiler ID selection ---
         boolean nextSchema = !lifecycleStartDeclarations.isEmpty()
                 || !lifecycleAbandonDeclarations.isEmpty();
@@ -163,6 +176,7 @@ final class CompiledPolicyCompiler {
                         canonicalLifecycleStarts,
                         canonicalLifecycleAbandons,
                         canonicalSupportFinishes,
+                        canonicalDisposableRefs,
                         crossRepositoryIntegrationDeclaration,
                         tagSigningMode)).value();
 
@@ -179,6 +193,7 @@ final class CompiledPolicyCompiler {
                 canonicalLifecycleStarts,
                 canonicalLifecycleAbandons,
                 canonicalSupportFinishes,
+                canonicalDisposableRefs,
                 crossRepositoryIntegrationDeclaration,
                 tagSigningMode);
     }

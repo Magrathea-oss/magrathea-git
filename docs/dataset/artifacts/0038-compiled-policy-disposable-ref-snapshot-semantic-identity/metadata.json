@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "a55b973e-cc18-4ff8-a58c-827074267b9b",
+  "parentTraceId": null,
+  "startedAt": "2026-08-01T19:26:09.595Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement exactly one pure-domain ADR-0016 slice: `DisposableRefDeclaration` entries are immutable `CompiledPolicy.Snapshot` content and participate in semantic identity.\n\nApproved behavior:\n- no mutable/post-construction disposable-ref side field;\n- Snapshot exposes canonical immutable `List<DisposableRefDeclaration>`;\n- otherwise-identical policies differing in one behavior-affecting disposable declaration field have different semantic hashes;\n- accessor/evaluation reads Snapshot content;\n- policies with no disposable declaration retain unchanged behavior/hash.\n\nWorkflow:\n1. Clean baseline, fingerprint, domain specs.\n2. Exactly one meaningful RED example in CompiledPolicySpec proving snapshot presence/immutability and changed-field/different-hash.\n3. RED before production change.\n4. Smallest domain changes to construction/compiler/Snapshot/semantic normalized fields; deterministic ordering and defensive copy; remove mutable assignment.\n5. Do not address cross-repository (already complete), interactionRule hashing, mixed-capability codec priority, schemas, application/persistence/infrastructure/acceptance/docs/Gherkin/Maven/dataset, or other types.\n6. GREEN selected, whole CompiledPolicySpec/domain Maven, RefactorKit diagnostics, diff check.\n7. Return sealed trajectory and downstream handoff.\n\nOne behavior only.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "520807065f1d26aa611eb53062504f8009b5b916",
+    "tree": "21f19791df54fb54c14787f1dcba03289e0bb603",
+    "statusPorcelainV2": ""
+  }
+}

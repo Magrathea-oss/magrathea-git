@@ -230,6 +230,70 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 Optional.empty());
     }
 
+    public void it_keeps_disposable_ref_declarations_in_the_immutable_semantic_snapshot() {
+        DisposableRefDeclaration featureDisposable = new DisposableRefDeclaration(
+                "rebuild-feature", "refs/heads/feature/", "refs/heads/develop", 10, false);
+        DisposableRefDeclaration hotfixDisposable = new DisposableRefDeclaration(
+                "rebuild-hotfix", "refs/heads/hotfix/", "refs/heads/main", 5, true);
+        List<DisposableRefDeclaration> suppliedDeclarations = new java.util.ArrayList<>(
+                List.of(hotfixDisposable, featureDisposable));
+        CompiledPolicy declared = CompiledPolicy.withDisposableRefDeclarations(
+                List.of(), suppliedDeclarations);
+        CompiledPolicy changedBaseRef = CompiledPolicy.withDisposableRefDeclarations(
+                List.of(),
+                List.of(
+                        hotfixDisposable,
+                        new DisposableRefDeclaration(
+                                featureDisposable.operation(),
+                                featureDisposable.exactDisposablePrefix(),
+                                "refs/heads/main",
+                                featureDisposable.reachabilityLimit(),
+                                featureDisposable.reviewRequired())));
+        RebuildDisposableFacts facts = new RebuildDisposableFacts(
+                "refs/heads/feature/navigation",
+                "feature-old",
+                "feature-old",
+                "refs/heads/develop",
+                "develop-tip",
+                "develop-tip",
+                "feature-new",
+                "review-evidence");
+
+        suppliedDeclarations.add(new DisposableRefDeclaration(
+                "rebuild-topic", "refs/heads/topic/", "refs/heads/develop", 3, false));
+
+        shouldEqual(
+                declared.snapshot().disposableRefDeclarations(),
+                List.of(featureDisposable, hotfixDisposable));
+        shouldEqual(
+                declared.disposableRefDeclarations(),
+                declared.snapshot().disposableRefDeclarations());
+        shouldEqual(
+                constructionFailure(() -> declared.snapshot().disposableRefDeclarations().add(
+                        new DisposableRefDeclaration(
+                                "rebuild-late", "refs/heads/late/", "refs/heads/develop", 1, false))),
+                UnsupportedOperationException.class);
+        shouldEqual(
+                declared.snapshot().semanticHash().equals(changedBaseRef.snapshot().semanticHash()),
+                false);
+        shouldEqual(declared.authorizeDisposableRebuild(facts).decision(), Decision.ALLOW);
+        shouldEqual(changedBaseRef.authorizeDisposableRebuild(facts).decision(), Decision.DENY);
+
+        CompiledPolicy undeclared = new CompiledPolicy(List.of());
+        shouldEqual(undeclared.snapshot().disposableRefDeclarations(), List.of());
+        shouldEqual(
+                undeclared.snapshot().semanticHash(),
+                "sha256:db6f6897f181d30c224b89608bfdc2a2f3905cf4d5b1f9548e9b38d60fb8e92b");
+        shouldEqual(
+                undeclared.authorizeDisposableRebuild(facts),
+                new RebuildDisposableAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-DISPOSABLE-REBUILD-001",
+                                "No disposable ref rebuild is declared by the policy.")),
+                        new RebuildDisposableEffectPlan(List.of())));
+    }
+
     public void it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed() {
         Rule allowMain = new Rule(new ExactMatcher("refs/heads/main", Optional.empty()), RuleEffect.ALLOW);
         Rule denyMainReadme = new Rule(

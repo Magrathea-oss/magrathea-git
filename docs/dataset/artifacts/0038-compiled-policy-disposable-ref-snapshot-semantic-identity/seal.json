@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "a55b973e-cc18-4ff8-a58c-827074267b9b",
+  "startedAt": "2026-08-01T19:26:09.595Z",
+  "sealedAt": "2026-08-01T19:40:11.820Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 422,
+  "finalEventHash": "2ecc42666534a99cc87be67b3c739938f2ed70a3b9a78a448a71f0779d46dee1",
+  "eventsSha256": "a8a0801e3a71354ca8d6bdfed7ec0a3ede83afc34a5203028c9574b2c4b0271b",
+  "metadataSha256": "b27ad0e27a9af030b9cac090e45053ffaca5938d3d78886f3ffd07af33210b8a",
+  "patchSha256": "2000e0b5ed237aec3ec64ef1f61bd4f0f4a7cf7411c3da9a3a46ece9c2376324",
+  "changedFiles": [
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "status": ".M"
+    }
+  ],
+  "initialGit": {
+    "head": "520807065f1d26aa611eb53062504f8009b5b916",
+    "tree": "21f19791df54fb54c14787f1dcba03289e0bb603",
+    "statusPorcelainV2": ""
+  },
+  "finalGit": {
+    "head": "520807065f1d26aa611eb53062504f8009b5b916",
+    "tree": "21f19791df54fb54c14787f1dcba03289e0bb603",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 d9b27b22b8fd1b4ab507f0c28ae11fa8f9a2f33f d9b27b22b8fd1b4ab507f0c28ae11fa8f9a2f33f repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n1 .M N... 100644 100644 100644 5bc0d4a5094aff35011e23a02dfed595d145084b 5bc0d4a5094aff35011e23a02dfed595d145084b repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java\n1 .M N... 100644 100644 100644 d02c0c67c46a691285cda85e48c550d12c5aa213 d02c0c67c46a691285cda85e48c550d12c5aa213 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java\n1 .M N... 100644 100644 100644 4a9c4f66214f93cdaa6e1e2b8a3b4616838ca4fe 4a9c4f66214f93cdaa6e1e2b8a3b4616838ca4fe repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+  }
+}

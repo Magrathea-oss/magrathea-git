@@ -6,6 +6,7 @@ import java.util.Optional;
 import works.magrathea.git.governance.application.CompiledPolicyPersistenceFields;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstanceMapping;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationDeclaration;
@@ -106,6 +107,30 @@ public class CompiledPolicyPersistenceFieldsSpec
         shouldEqual(
                 original.snapshot().crossRepositoryIntegrationDeclaration(),
                 decoded.snapshot().crossRepositoryIntegrationDeclaration());
+        shouldEqual(original.snapshot(), decoded.snapshot());
+        shouldEqual(
+                original.snapshot().semanticHash(),
+                decoded.snapshot().semanticHash());
+    }
+
+    public void it_round_trips_disposable_only_snapshot_content_and_semantic_hash() {
+        DisposableRefDeclaration featureDisposable = new DisposableRefDeclaration(
+                "rebuild-feature", "refs/heads/feature/", "refs/heads/develop", 10, false);
+        DisposableRefDeclaration hotfixDisposable = new DisposableRefDeclaration(
+                "rebuild-hotfix", "refs/heads/hotfix/", "refs/heads/main", 5, true);
+        CompiledPolicy original = CompiledPolicy.withDisposableRefDeclarations(
+                List.of(), List.of(hotfixDisposable, featureDisposable));
+
+        Map<String, String> encoded = CompiledPolicyPersistenceFields.encode(
+                FAMILY, API_VERSION, KIND, original);
+        CompiledPolicy decoded = CompiledPolicyPersistenceFields.decode(encoded);
+
+        shouldEqual(
+                List.of(featureDisposable, hotfixDisposable),
+                original.snapshot().disposableRefDeclarations());
+        shouldEqual(
+                original.snapshot().disposableRefDeclarations(),
+                decoded.snapshot().disposableRefDeclarations());
         shouldEqual(original.snapshot(), decoded.snapshot());
         shouldEqual(
                 original.snapshot().semanticHash(),
