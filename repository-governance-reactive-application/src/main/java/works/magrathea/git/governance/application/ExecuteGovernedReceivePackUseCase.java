@@ -31,7 +31,7 @@ import works.magrathea.git.governance.repository.application.ResolvePublishedPro
 import works.magrathea.git.governance.repository.application.VerifiedGovernanceAuthority;
 import works.magrathea.git.governance.repository.application.VerifyRepositoryGovernanceAuthorityPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.InputFacts;
 
 /**

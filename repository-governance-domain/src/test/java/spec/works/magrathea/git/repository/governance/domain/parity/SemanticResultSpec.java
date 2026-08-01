@@ -1,7 +1,7 @@
 package spec.works.magrathea.git.repository.governance.domain.parity;
 
 import java.util.List;
-import works.magrathea.git.repository.governance.domain.lifecycle.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.parity.Reason;
 import works.magrathea.git.repository.governance.domain.parity.SemanticResult;
 import works.magrathea.git.repository.governance.domain.parity.TransactionGroup;

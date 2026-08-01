@@ -17,7 +17,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Compatibl
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeEffectPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.EffectPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Evaluation;
@@ -111,6 +111,20 @@ import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationB
 import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationMode;
 
 public class CompiledPolicySpec extends CompiledPolicySpecSupport {
+    public void it_exposes_evaluation_decisions_through_one_canonical_top_level_type() {
+        CompiledPolicy policy = new CompiledPolicy(List.of(
+                new Rule(new ExactMatcher("refs/heads/main", Optional.empty()), RuleEffect.ALLOW)));
+
+        Decision decision = policy.evaluate(
+                new InputFacts("refs/heads/main", Optional.empty())).decision();
+
+        shouldEqual(decision, Decision.ALLOW);
+        shouldEqual(
+                List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
+                        .noneMatch(type -> type.getSimpleName().equals("Decision")),
+                true);
+    }
+
     public void it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed() {
         Rule allowMain = new Rule(new ExactMatcher("refs/heads/main", Optional.empty()), RuleEffect.ALLOW);
         Rule denyMainReadme = new Rule(

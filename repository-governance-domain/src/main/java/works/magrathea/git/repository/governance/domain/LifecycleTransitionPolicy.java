@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleEffectPlan;

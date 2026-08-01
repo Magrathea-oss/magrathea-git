@@ -19,7 +19,7 @@ import works.magrathea.git.governance.repository.application.ResolveDisposableRe
 import works.magrathea.git.governance.repository.application.ResolveCurrentRepositoryProfileBindingPort;
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableAuthorization;

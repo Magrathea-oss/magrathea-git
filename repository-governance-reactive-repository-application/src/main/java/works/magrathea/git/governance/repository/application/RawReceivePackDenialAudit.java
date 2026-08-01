@@ -1,7 +1,7 @@
 package works.magrathea.git.governance.repository.application;
 
 import java.util.Objects;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 
 /** Durable command-level policy evidence for a receive-pack command set denied as a whole. */
 public record RawReceivePackDenialAudit(

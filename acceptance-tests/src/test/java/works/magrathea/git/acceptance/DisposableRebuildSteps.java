@@ -24,7 +24,7 @@ import works.magrathea.git.governance.repository.application.PublishedProfileVer
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExactMatcher;

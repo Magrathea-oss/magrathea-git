@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "f3afce6c-cd68-41c5-b9a2-a33ac8e8c08c",
+  "parentTraceId": null,
+  "startedAt": "2026-08-01T13:55:37.471Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement exactly one pure-domain behavior slice under ADR-0016: Repository Governance evaluation decisions use one canonical top-level `Decision` type, and `CompiledPolicy` no longer declares or returns a nested shadow `CompiledPolicy.Decision`.\n\nTarget canonical package: `works.magrathea.git.repository.governance.domain.policy.Decision`. Move the existing top-level `domain.lifecycle.Decision` to this package rather than creating a second top-level alias. There must be exactly one production `Decision` enum after GREEN.\n\nStrict Spec-BDD requirements:\n1. Confirm clean worktree and capture required javaspec launcher fingerprint/provenance.\n2. Baseline domain specs.\n3. This is a continuation of existing `CompiledPolicy`; add exactly one meaningful javaspec RED example proving a `CompiledPolicy` evaluation/authorization result is assignable to the canonical `policy.Decision` and that no nested decision ontology remains. Do not batch Diagnostic or any other type.\n4. Capture the meaningful RED before production change.\n5. Use RefactorKit: preview and then apply one move/refactor transaction at a time. Remove the nested `CompiledPolicy.Decision`, migrate domain production/spec references to the canonical type, and keep domain behavior unchanged.\n6. GREEN: all repository-governance-domain specs pass. Run RefactorKit diagnostics and report any known javaspec classpath noise separately.\n7. Do not edit application, repository-application, infrastructure, adapters, Cucumber, Maven, docs, or other domain type families. Consumer compilation may be handed to story-driven after this domain slice.\n8. Return full sealed-trajectory handoff required for dataset-writer, exact changed paths/hashes, RED/GREEN commands, and remaining downstream references.\n\nOne behavior only. Stop after this slice.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "09c2c3025daa593dd2cfed1a523456f4c12ef3f4",
+    "tree": "f8cc9de220a5232ac9f9c3e542b4a54c8250fa10",
+    "statusPorcelainV2": ""
+  }
+}

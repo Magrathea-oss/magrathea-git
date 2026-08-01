@@ -14,7 +14,7 @@ import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.governance.repository.application.PersistRawReceivePackDenialAuditPort;
 import works.magrathea.git.governance.repository.application.RawReceivePackDenialAudit;
 import works.magrathea.git.governance.repository.application.RawReceivePackInvocationKind;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 
 /** Durable transactional SQLite adapter for command-level raw receive-pack denial evidence. */
 public final class SqliteRawReceivePackDenialAuditStore

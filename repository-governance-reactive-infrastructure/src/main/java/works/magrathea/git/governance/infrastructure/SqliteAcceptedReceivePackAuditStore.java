@@ -27,7 +27,7 @@ import works.magrathea.git.governance.repository.application.RawReceivePackInvoc
 import works.magrathea.git.governance.repository.application.RawReceivePackRefCommand;
 import works.magrathea.git.governance.repository.application.RejectedStaleExpectedOld;
 import works.magrathea.git.governance.repository.application.RejectedStaleExpectedOld.JGitResult;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 
 /** File-backed SQLite accepted-intent/completion journal on a dedicated bounded scheduler. */
 public final class SqliteAcceptedReceivePackAuditStore

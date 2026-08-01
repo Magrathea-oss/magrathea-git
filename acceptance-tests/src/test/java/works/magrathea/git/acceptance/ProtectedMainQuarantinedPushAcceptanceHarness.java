@@ -64,7 +64,7 @@ import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
-import works.magrathea.git.repository.governance.domain.lifecycle.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.ssh.transport.application.SshGitCommand;
 import works.magrathea.git.ssh.transport.application.SshGitProtocolPort;
 import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort;

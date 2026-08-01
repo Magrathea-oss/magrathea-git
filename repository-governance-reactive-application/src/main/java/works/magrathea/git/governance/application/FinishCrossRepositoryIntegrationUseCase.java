@@ -6,7 +6,7 @@ import reactor.core.publisher.Mono;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationFacts;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 import works.magrathea.git.governance.repository.application.PublishedProfileVersion;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;

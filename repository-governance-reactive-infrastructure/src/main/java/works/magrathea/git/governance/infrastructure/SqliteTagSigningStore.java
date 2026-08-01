@@ -19,7 +19,7 @@ import works.magrathea.git.governance.repository.application.LoadTagSigningCompl
 import works.magrathea.git.governance.repository.application.ResolveTagSigningAuthorizationPort;
 import works.magrathea.git.governance.repository.application.TagSigningCompletion;
 import works.magrathea.git.governance.repository.application.TagSigningIntent;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagDecisionEvidence;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
 

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "f3afce6c-cd68-41c5-b9a2-a33ac8e8c08c",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_BLOCKING_SFT_GATES",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 1040,
+    "eventsSha256": "4499b9191a9134b3d82b44c6022a9ff77219597b48225341145504b2fdab6021",
+    "finalEventHash": "50270b5fa39f5204ce62a1cde4d215e1e0154455806ca3403e3c973b2190f13e",
+    "metadataSha256": "c532c3ffbc29839a1c035cd0b93125decacb4370a0f7f19a4792af1b7a88b894",
+    "sealSha256": "f157f370cf267ae1d08017feecd87ce45df72496d1c5b8bd9cdb814871b760c1",
+    "sealedWorktreePatchStatus": "PRESENT_TRACKED_DIFFS_ONLY_UNTRACKED_CANONICAL_FILE_OMITTED",
+    "sealedWorktreePatchSha256": "d4039c61cd5966b1cf5bf2c8523fa217f342756002ca45a0fbcd128d24081e10",
+    "boundedBehaviorPatchSha256": "7a181747305d90572d9d539c0a7d89c6192bfb41cd6c1b5835f864a8527cb54f",
+    "boundedBehaviorPatchTree": "758d7f57ec92d6f5013987e9637f375950fce726"
+  },
+  "promptProvenance": {
+    "implementationPromptVersion": "bdd-java-spec-driven-v9",
+    "captureAgentPromptVersion": "bdd-java-spec-driven-v11",
+    "metadataPromptVersion": "bdd-java-spec-driven-v11",
+    "status": "PASS",
+    "reason": "The sealed final handoff explicitly binds the implementation contract and the capture-agent prompt separately; metadata agrees with the capture-agent value."
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT_CONTINUATION",
+    "describeToolCallId": null,
+    "generationToolCallId": null,
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+    "reason": "CompiledPolicy and CompiledPolicySpec existed in the clean initial tree. The new canonical path is the destination of a behavior-preserving RefactorKit move of an existing top-level enum, not a new JavaSpec subject."
+  },
+  "refactorKit": {
+    "version": "0.7.0-SNAPSHOT",
+    "planId": "plan-2a421582-4c84-44cb-b7a7-94edd69a6331",
+    "transactionId": "transaction-05b17b92-4c0d-44c2-a685-7a9e31f0a8cd",
+    "evidence": "JDT_BINDING",
+    "affectedFiles": 17,
+    "previewStatus": "PASS",
+    "applyStatus": "PASS",
+    "finalDiagnostics": "No diagnostics."
+  },
+  "checks": [
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 1,040 zero-rooted canonical links, source hashes, seal bindings, supplied seal SHA-256, and terminal hash were independently recomputed."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 208 structured assistant calls match unique tool starts, tool ends, and complete later tool-result messages with identical names and arguments in chronological order."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "RAW_EVENT_STREAM, bdd-java, spec-driven, implementation prompt v9, capture prompt v11, openai-codex/gpt-5.6-sol, and workflow tool-registry fingerprint e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d are explicitly bound."
+    },
+    {
+      "name": "initialGitBoundary",
+      "status": "PASS",
+      "evidence": "Metadata and seal record a clean initial worktree at commit 09c2c3025daa593dd2cfed1a523456f4c12ef3f4 and tree f8cc9de220a5232ac9f9c3e542b4a54c8250fa10."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline result sequence 58 binds the exact selected JAR path, launcher 1.0.0-RC4-dev-3790931, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "CompiledPolicy and its specification existed in the initial tree; no describe or generation action occurred or was required. Pre-edit hashes for production, legacy top-level Decision, and specification are sealed."
+    },
+    {
+      "name": "baseline",
+      "status": "PASS",
+      "evidence": "A direct selected-class attempt exposed generated-support classpath noise; the configured Maven/JavaSpec module baseline exited 0 before the first specification edit."
+    },
+    {
+      "name": "redGreenChronology",
+      "status": "PASS",
+      "evidence": "One specification example was added; the first selected RED proved the canonical package absent before production changes; RefactorKit moved the legacy top-level enum; a second selected RED isolated the nested shadow; focused 1/1, subject 31/31, domain 98/98, clean Maven 98/98, and final diagnostics passed."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one new JavaSpec example proves one evaluation/authorization ontology: canonical policy.Decision is assignable and ALLOW, while CompiledPolicy declares no nested Decision. Import migration preserves all decision constants and evaluation logic."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly 29 authorized repository-governance-domain paths changed: 27 modified, lifecycle/Decision.java deleted, and policy/Decision.java created. All 29 pre/post states and final hashes agree with the base/final trees, sealed handoff, and complete bounded patch."
+    },
+    {
+      "name": "boundedPatchReplay",
+      "status": "PASS",
+      "evidence": "Applying bounded-behavior.patch to the base through an isolated temporary index reconstructs tree 758d7f57ec92d6f5013987e9637f375950fce726 exactly."
+    },
+    {
+      "name": "sealedPatchCompleteness",
+      "status": "WARN",
+      "evidence": "The authentic seal-bound patch contains 28 tracked diffs and omits the untracked canonical Decision.java even though seal.changedFiles lists it. The directly captured postimage and bounded patch close replay, but the capture-framework gap remains immutable."
+    },
+    {
+      "name": "temporarySpecificationSuspension",
+      "status": "FAIL",
+      "evidence": "After meaningful RED, the exact new example was temporarily removed to satisfy RefactorKit's managed-write diagnostics gate and restored before later production edits/GREEN. No assertion changed and no verification ran while absent, but dataset-writer policy does not permit automatic SFT candidacy from a trajectory that weakens a specification during implementation."
+    },
+    {
+      "name": "decisionSimpleNameAmbiguity",
+      "status": "WARN",
+      "evidence": "The final domain has one top-level Decision.java and no CompiledPolicy.Decision, but retains unrelated nested NextSchemaCapabilityCompleteness.Decision. The current planner handoff narrows the behavior to evaluation/authorization; the source task's literal wording still warrants review before SFT derivation."
+    },
+    {
+      "name": "downstreamScope",
+      "status": "PASS",
+      "evidence": "Thirty-three stale references in 31 non-domain files are disclosed for story-driven ownership; no consumer compilation or non-domain migration is claimed by this domain-only slice."
+    },
+    {
+      "name": "agentContracts",
+      "status": "FAIL",
+      "evidence": "The installed validator failed current project AGENTS.md checks for natural reactive cardinality, persistence-pattern distinction, aggregate-root Java shape, and behavior-preserving replacement. Dataset-writer cannot edit that parent-owned policy file."
+    },
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "The raw episode validates directly against the installed workflow-owned V2 schema; no project-local schema or wrapper is used."
+    },
+    {
+      "name": "sftCandidatePrivacyValidator",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No derived *.messages.json candidate is emitted while blocking quality gates remain."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+    }
+  ],
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "rawAdmission": "ACCEPTED_RAW",
+  "sftCandidateDecision": "NOT_EMITTED_BLOCKED",
+  "readyForIndependentCuratorReview": false,
+  "requiresPlannerCorrectionOrCleanRerunDecision": true,
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "preferenceArtifactEmitted": false,
+  "evaluationArtifactEmitted": false
+}

@@ -22,7 +22,7 @@ import works.magrathea.git.governance.repository.application.SupportFinishIntent
 import works.magrathea.git.governance.repository.application.SupportFinishState;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstance;

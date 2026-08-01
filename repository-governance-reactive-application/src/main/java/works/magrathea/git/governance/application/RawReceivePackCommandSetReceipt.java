@@ -3,7 +3,7 @@ package works.magrathea.git.governance.application;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 
 /** Policy and execution receipt for one complete raw receive-pack command set. */
 public record RawReceivePackCommandSetReceipt(

@@ -3,7 +3,7 @@ package works.magrathea.git.governance.repository.application;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 
 /** Durable accepted intent written before JGit may apply the exact expected-old command set. */
 public record AcceptedReceivePackIntent(

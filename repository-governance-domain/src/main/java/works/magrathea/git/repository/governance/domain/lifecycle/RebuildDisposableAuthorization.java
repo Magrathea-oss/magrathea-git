@@ -2,6 +2,7 @@ package works.magrathea.git.repository.governance.domain.lifecycle;
 
 import java.util.List;
 import java.util.Objects;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 
 public record RebuildDisposableAuthorization(
         Decision decision,

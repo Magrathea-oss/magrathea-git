@@ -12,7 +12,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationAuthorization;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationFacts;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationPolicy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeStrategy;
 
 /**
@@ -80,7 +80,7 @@ public final class PromoteCrossRepositoryObjectsUseCase {
                 CrossRepositoryIntegrationPolicy.authorizeCrossRepositoryIntegration(
                         context.compiledPolicy().crossRepositoryIntegrationDeclaration(),
                         Optional.of(factsForCommand(command, context)));
-        if (authorization.decision() != works.magrathea.git.repository.governance.domain.lifecycle.Decision.ALLOW) {
+        if (authorization.decision() != Decision.ALLOW) {
             return Mono.error(new IllegalStateException(
                     "GOV-CROSS-036.3-AUTHORIZATION-DENIED"));
         }

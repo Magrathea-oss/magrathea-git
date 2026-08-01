@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import works.magrathea.git.repository.governance.domain.CanonicalExplanationText;
 import works.magrathea.git.repository.governance.domain.CanonicalExplanationValue;
-import works.magrathea.git.repository.governance.domain.lifecycle.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 
 public record SemanticResult(
         Decision decision,

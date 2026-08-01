@@ -12,6 +12,7 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompl
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
 
 public final class CompiledPolicy {
 
@@ -349,8 +350,6 @@ public final class CompiledPolicy {
 
 
     public enum RuleEffect { ALLOW, DENY }
-
-    public enum Decision { ALLOW, DENY }
 
     public enum BootstrapOperation { INITIALIZE }
 
