@@ -1,0 +1,1 @@
+org.springframework.context.ApplicationContextInitializer=works.magrathea.git.acceptance.sshsvc006.ReqSshSvc006ProcessEvidenceInitializer
