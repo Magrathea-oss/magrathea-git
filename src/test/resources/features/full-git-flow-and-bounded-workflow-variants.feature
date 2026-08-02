@@ -43,29 +43,53 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
     And pull-request disposition remains a separate Code Review decision
     And deleting the ref does not erase commits; ordinary unreachable-object retention and garbage collection still apply
 
-  Rule: Ship one maintenance fix on a declared support line without reintegration
+  Rule: Complete one maintenance lifecycle through a generic declared target
 
-    Background:
-      Given repository "engineering/platform/road-runner" is bound to profile hash "sha256:git-flow-v2" with support finish declarations
-      And one-segment support instance "1.4" maps exactly to ref "support/1.4" with integration declaration "support-line"
-      And support start used existing immutable annotated production tag "v1.4.3" that directly targeted commit "5555555555555555555555555555555555555555"
-      And support start created the expected-absent "support/1.4" at that commit through the durable intent, expected-zero, verification, and completion contract
-      And its lifecycle snapshot records that tag, support ref, and exact object ID, and the support lifecycle remains ACTIVE
-      And one-segment maintenance instance "1.4.4" maps exactly to ref "maintenance/1.4.4" and was started at the current "support/1.4" tip
-      And the maintenance finish has 2 approvals and passing "build" and "security" checks
-      And support reintegration into "main" and "develop" is explicitly DISABLED for this increment
-
-    @REQ-GOV-030 @functional-requirement @non-functional-requirement @partial
-    Scenario: Finish maintenance release without reintegration
-      When an authorized actor finishes maintenance release "1.4.4" with current binding, lifecycle, ref, idempotency, and fingerprint facts pinned
-      Then one clean MERGE_COMMIT updates "support/1.4" with the current support tip first and maintenance tip second
-      And expected-absent unsigned annotated tag "v1.4.4" directly targets that single support-line integration result
-      And disposition DELETE removes "maintenance/1.4.4"
-      And the atomic expected-ID transaction updates exactly 3 refs: the support ref update, the tag creation, and the maintenance ref deletion — all three or none
-      And "main" and "develop" remain unchanged
-      And the support lifecycle "1.4" remains ACTIVE after finish
-      And durable intent, verified completion, replay, fingerprint conflict, and "RECOVERY_REQUIRED" behavior follow the same lifecycle journal contract
-      And neither nested-tag peeling nor automatic support closure or reintegration is implied
+    @REQ-GOV-030 @functional-requirement @non-functional-requirement @not-implemented
+    Scenario: Complete a maintenance lifecycle through one v3 integration without reintegration
+      Given stable repository identity "repo-1042" is bound at revision "7" to custom workflow-neutral profile "engineering:continuous-maintenance" version "1.0.0" with semantic hash "sha256:7cde0bac62ae55be34e60eedf1ae6859c3d3358b8c5fe246d6e79af1bcbe499f"
+      And the common public compiler compiled that profile only from policy schema "magrathea.repository-governance.policy/v3" with compiler "magrathea.repository-governance.compiler/v3"
+      And its generic lifecycle completion declaration contains exactly:
+        | choice                     | declared value                                                                                                                    |
+        | operation ID               | complete-maintenance                                                                                                              |
+        | source class ID            | maintenance with exact ref prefix refs/heads/maintenance/                                                                         |
+        | instance mapping           | opaque instance "1.4.4" to exact source ref "refs/heads/maintenance/1.4.4"                                                       |
+        | integration                | exactly one role "maintained-line" to exact target ref "refs/heads/line/1.4"                                                     |
+        | merge topology             | MERGE_COMMIT                                                                                                                       |
+        | optional tag declaration   | present: instance "1.4.4" maps to annotated tag "refs/tags/maintenance-1.4.4" directly targeting the "maintained-line" result |
+        | source disposition         | DELETE                                                                                                                             |
+        | ref transaction atomicity  | REQUIRED                                                                                                                           |
+        | reintegration data         | absent                                                                                                                             |
+      And the maintenance lifecycle identified by repository "repo-1042", lifecycle type "maintenance", and instance "1.4.4" is initially ACTIVE at lifecycle revision "4" under that exact binding and records source ref "refs/heads/maintenance/1.4.4" at object ID "3333333333333333333333333333333333333333" from origin object ID "1111111111111111111111111111111111111111"
+      And the target lifecycle identified by repository "repo-1042", lifecycle type "line", and instance "1.4" is initially ACTIVE at lifecycle revision "9" under that exact binding and records target ref "refs/heads/line/1.4" at object ID "2222222222222222222222222222222222222222"
+      And the current source and target tips both descend from that origin, the source is not reachable from the target, and their deterministic merge is conflict-free
+      And the Git Repository Service authoritative snapshot contains exactly these current ref facts:
+        | ref                                      | current object ID                           |
+        | refs/heads/maintenance/1.4.4             | 3333333333333333333333333333333333333333    |
+        | refs/heads/line/1.4                      | 2222222222222222222222222222222222222222    |
+        | refs/tags/maintenance-1.4.4              | ABSENT                                      |
+        | refs/heads/main                          | 4444444444444444444444444444444444444444    |
+        | refs/heads/develop                       | 5555555555555555555555555555555555555555    |
+      And "refs/heads/main" and "refs/heads/develop" are unrelated policy-independent invariants, not declared integration targets
+      And only the current target tree contains path "target-only.txt" with exact UTF-8 text "target-only"
+      And only the current source tree contains path "source-only.txt" with exact UTF-8 text "source-only"
+      And the Code Review ACL supplies exactly 2 approvals and passing "build" and "security" checks bound to those current source and target object IDs
+      When principal "bob" requests operation "complete-maintenance" with idempotency key "maintenance-1.4.4" and operation fingerprint "sha256:42a34c94f03e59123d9194525887dcb645cd39627cb40e715d939c9b64d3ba74"
+      Then Repository Governance first reloads the exact binding, profile, lifecycle revisions, ref facts, ancestry, approvals, and checks and reauthorizes "bob" before any Git effect
+      And a durable open intent pins those exact facts, the idempotency key, and the operation fingerprint before Git execution
+      And only the authorized compiler-generated plan is translated by the Git Repository Service ACL and sent to the Git Repository Service authority with expected target object ID "2222222222222222222222222222222222222222", expected source object ID "3333333333333333333333333333333333333333", and expected-absent tag "refs/tags/maintenance-1.4.4"
+      And the Git Repository Service creates exactly one real MERGE_COMMIT whose first parent is target object "2222222222222222222222222222222222222222" and whose second parent is source object "3333333333333333333333333333333333333333"
+      And its deterministic merge-result tree retains both "target-only.txt" with exact UTF-8 text "target-only" and "source-only.txt" with exact UTF-8 text "source-only" rather than replacing either complete tip tree
+      And annotated tag "refs/tags/maintenance-1.4.4" directly targets that merge-result commit
+      And one REQUIRED atomic expected-ID ref transaction updates "refs/heads/line/1.4" to that merge-result commit, creates the expected-absent tag, and deletes "refs/heads/maintenance/1.4.4", all three refs or none
+      And the authorized plan, ref transaction, and execution evidence contain no reintegration role, target, data, or effect
+      And verified completion advances the maintenance lifecycle from ACTIVE revision "4" to FINISHED revision "5"
+      And the target lifecycle remains ACTIVE at revision "9"
+      And unrelated refs "refs/heads/main" and "refs/heads/develop" remain at their exact prior object IDs
+      And durable completion evidence persists the exact binding, lifecycle identities and revisions, merge commit, merge-result tree, ordered parents, annotated tag object and direct target, expected and resulting ref states, and atomic transaction outcome
+      And the same idempotency key and operation fingerprint replay that exact recorded result without another Git effect
+      And the same idempotency key with a conflicting operation fingerprint is denied without a Git effect
+      And an existing open intent returns "RECOVERY_REQUIRED" without a Git effect
 
   Rule: Apply the declared merge topology
 
