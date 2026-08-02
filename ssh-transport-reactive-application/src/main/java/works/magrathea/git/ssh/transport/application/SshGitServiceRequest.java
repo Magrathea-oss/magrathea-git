@@ -9,7 +9,9 @@ import java.util.regex.Pattern;
  * One strictly parsed SSH Git smart-protocol request.
  *
  * <p>REQ-SSH-SVC-001 and REQ-SSH-SVC-002 permit only a service name, one space,
- * and one single-quoted repository path. The parser intentionally has no shell grammar.
+ * and one single-quoted repository path. The parser intentionally has no shell grammar. A
+ * leading {@code ~/} is accepted only as Git's precise URI transport-relative marker and is
+ * removed before canonical repository-path validation.
  */
 public record SshGitServiceRequest(
         SshGitCommand command,
@@ -43,6 +45,13 @@ public record SshGitServiceRequest(
         };
         return Optional.of(new SshGitServiceRequest(
                 command,
-                SshRepositoryPath.from(matcher.group(2))));
+                transportRepositoryPath(matcher.group(2))));
+    }
+
+    private static SshRepositoryPath transportRepositoryPath(String rawPath) {
+        String canonicalPath = rawPath.startsWith("~/")
+                ? rawPath.substring(2)
+                : rawPath;
+        return SshRepositoryPath.from(canonicalPath);
     }
 }

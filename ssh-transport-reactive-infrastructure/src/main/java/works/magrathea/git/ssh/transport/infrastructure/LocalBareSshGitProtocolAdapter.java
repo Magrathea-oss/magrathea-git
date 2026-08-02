@@ -38,7 +38,8 @@ import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.St
  *
  * <p>Stable repository identities use the same Base64 URL-safe, no-padding directory mapping as
  * the hosted bootstrap and raw receive-pack mutation adapters. Lookup never initializes storage.
- * All filesystem and JGit work is subscribed on the supplied bounded scheduler.
+ * Upload-pack and receive-pack filesystem/JGit work is isolated on their supplied bounded
+ * schedulers. Source-compatible constructors continue to use one scheduler for both workloads.
  */
 public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort {
 
@@ -47,7 +48,8 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
     private final Path repositoriesRoot;
     private final Path quarantinesRoot;
     private final SshReceivePackPolicyPort receivePackPolicy;
-    private final Scheduler blockingScheduler;
+    private final Scheduler uploadPackScheduler;
+    private final Scheduler receivePackScheduler;
 
     public LocalBareSshGitProtocolAdapter(
             Path repositoriesRoot,
@@ -57,6 +59,7 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
                 repositoriesRoot,
                 repositoriesRoot.resolve(".receive-pack-quarantine"),
                 receivePackPolicy,
+                blockingScheduler,
                 blockingScheduler);
     }
 
@@ -65,10 +68,40 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
             Path quarantinesRoot,
             SshReceivePackPolicyPort receivePackPolicy,
             Scheduler blockingScheduler) {
+        this(
+                repositoriesRoot,
+                quarantinesRoot,
+                receivePackPolicy,
+                blockingScheduler,
+                blockingScheduler);
+    }
+
+    public LocalBareSshGitProtocolAdapter(
+            Path repositoriesRoot,
+            SshReceivePackPolicyPort receivePackPolicy,
+            Scheduler uploadPackScheduler,
+            Scheduler receivePackScheduler) {
+        this(
+                repositoriesRoot,
+                repositoriesRoot.resolve(".receive-pack-quarantine"),
+                receivePackPolicy,
+                uploadPackScheduler,
+                receivePackScheduler);
+    }
+
+    public LocalBareSshGitProtocolAdapter(
+            Path repositoriesRoot,
+            Path quarantinesRoot,
+            SshReceivePackPolicyPort receivePackPolicy,
+            Scheduler uploadPackScheduler,
+            Scheduler receivePackScheduler) {
         this.repositoriesRoot = Objects.requireNonNull(repositoriesRoot, "repositoriesRoot");
         this.quarantinesRoot = Objects.requireNonNull(quarantinesRoot, "quarantinesRoot");
         this.receivePackPolicy = Objects.requireNonNull(receivePackPolicy, "receivePackPolicy");
-        this.blockingScheduler = Objects.requireNonNull(blockingScheduler, "blockingScheduler");
+        this.uploadPackScheduler = Objects.requireNonNull(
+                uploadPackScheduler, "uploadPackScheduler");
+        this.receivePackScheduler = Objects.requireNonNull(
+                receivePackScheduler, "receivePackScheduler");
     }
 
     @Override
@@ -81,7 +114,14 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
             } catch (Exception failure) {
                 return Mono.error(failure);
             }
-        }).subscribeOn(blockingScheduler);
+        }).subscribeOn(schedulerFor(request));
+    }
+
+    private Scheduler schedulerFor(Request request) {
+        return switch (request.command()) {
+            case UPLOAD_PACK -> uploadPackScheduler;
+            case RECEIVE_PACK -> receivePackScheduler;
+        };
     }
 
     private void executeBlocking(Request request) throws IOException {

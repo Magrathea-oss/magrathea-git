@@ -24,11 +24,29 @@ public final class SqliteSshPublicKeyRepository
 
     private final String jdbcUrl;
     private final Scheduler blockingScheduler;
+    private final boolean ownsScheduler;
 
     public SqliteSshPublicKeyRepository(String jdbcUrl, int threadCap, int queueCap) {
+        this(
+                jdbcUrl,
+                Schedulers.newBoundedElastic(
+                        threadCap, queueCap, "ssh-public-key-sqlite"),
+                true);
+    }
+
+    /** Uses a caller-owned bounded request scheduler. */
+    public SqliteSshPublicKeyRepository(String jdbcUrl, Scheduler blockingScheduler) {
+        this(jdbcUrl, blockingScheduler, false);
+    }
+
+    private SqliteSshPublicKeyRepository(
+            String jdbcUrl,
+            Scheduler blockingScheduler,
+            boolean ownsScheduler) {
         this.jdbcUrl = Objects.requireNonNull(jdbcUrl, "jdbcUrl");
-        this.blockingScheduler = Schedulers.newBoundedElastic(
-                threadCap, queueCap, "ssh-public-key-sqlite");
+        this.blockingScheduler = Objects.requireNonNull(
+                blockingScheduler, "blockingScheduler");
+        this.ownsScheduler = ownsScheduler;
     }
 
     @Override
@@ -168,7 +186,9 @@ public final class SqliteSshPublicKeyRepository
 
     @Override
     public void close() {
-        blockingScheduler.dispose();
+        if (ownsScheduler) {
+            blockingScheduler.dispose();
+        }
     }
 
     private Connection open() throws SQLException {

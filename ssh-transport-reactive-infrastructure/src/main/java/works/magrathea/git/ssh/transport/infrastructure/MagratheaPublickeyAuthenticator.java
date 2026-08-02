@@ -2,6 +2,7 @@ package works.magrathea.git.ssh.transport.infrastructure;
 
 import java.security.PublicKey;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import org.apache.sshd.common.AttributeRepository;
 import org.apache.sshd.server.auth.AsyncAuthException;
@@ -30,22 +31,43 @@ public final class MagratheaPublickeyAuthenticator implements PublickeyAuthentic
         Objects.requireNonNull(username, "username");
         Objects.requireNonNull(key, "key");
         Objects.requireNonNull(session, "session");
+
+        SshPublicKey sshKey;
         try {
-            SshPublicKey sshKey = SshPublicKey.from(key);
-            String principal = service.authenticate(sshKey, username).block();
-            if (principal != null) {
-                lastPrincipal.set(principal);
-                session.setAttribute(PRINCIPAL, principal);
-                return true;
-            }
-            lastPrincipal.set(null);
-            session.removeAttribute(PRINCIPAL);
-            return false;
-        } catch (Exception failure) {
-            lastPrincipal.set(null);
-            session.removeAttribute(PRINCIPAL);
+            sshKey = SshPublicKey.from(key);
+        } catch (RuntimeException invalidKey) {
+            clearPrincipal(session);
             return false;
         }
+
+        AsyncAuthException pending = new AsyncAuthException();
+        AtomicBoolean resolved = new AtomicBoolean();
+        service.authenticate(sshKey, username).subscribe(
+                principal -> {
+                    if (resolved.compareAndSet(false, true)) {
+                        lastPrincipal.set(principal);
+                        session.setAttribute(PRINCIPAL, principal);
+                        pending.setAuthed(true);
+                    }
+                },
+                failure -> rejectAsync(session, pending, resolved),
+                () -> rejectAsync(session, pending, resolved));
+        throw pending;
+    }
+
+    private void rejectAsync(
+            ServerSession session,
+            AsyncAuthException pending,
+            AtomicBoolean resolved) {
+        if (resolved.compareAndSet(false, true)) {
+            clearPrincipal(session);
+            pending.setAuthed(false);
+        }
+    }
+
+    private void clearPrincipal(ServerSession session) {
+        lastPrincipal.set(null);
+        session.removeAttribute(PRINCIPAL);
     }
 
     public String lastAuthenticatedPrincipal() {
