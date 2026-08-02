@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import io.cucumber.java.After;
@@ -54,6 +55,14 @@ public final class GitFlowReleaseFinishSteps {
     private static final String DEVELOP_REF = "refs/heads/develop";
     private static final String SOURCE_REF = "refs/heads/release/1.2.0";
     private static final String TAG_REF = "refs/tags/v1.2.0";
+    private static final String COMMON_FILE = "common.txt";
+    private static final String MAIN_ONLY_FILE = "main-only.txt";
+    private static final String DEVELOP_ONLY_FILE = "develop-only.txt";
+    private static final String RELEASE_ONLY_FILE = "release-only.txt";
+    private static final String COMMON_CONTENT = "common base\n";
+    private static final String MAIN_ONLY_CONTENT = "main target\n";
+    private static final String DEVELOP_ONLY_CONTENT = "develop target\n";
+    private static final String RELEASE_ONLY_CONTENT = "release source\n";
 
     private Path database;
     private String jdbcUrl;
@@ -64,6 +73,7 @@ public final class GitFlowReleaseFinishSteps {
     private PublishedProfileVersion profile;
     private RepositoryProfileBinding binding;
     private CompiledPolicy compiledPolicy;
+    private String releaseOriginTip;
     private String mainTip;
     private String developTip;
     private String releaseTip;
@@ -146,13 +156,26 @@ public final class GitFlowReleaseFinishSteps {
                         BootstrapOperation.INITIALIZE, List.of(MAIN_REF, DEVELOP_REF),
                         works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement.REQUIRED),
                 seed).block();
-        mainTip = seed;
-        developTip = hostedGit.createCommit(
-                REPOSITORY_ID, List.of(seed), "develop before release").block();
+        releaseOriginTip = hostedGit.createCommitWithFiles(
+                REPOSITORY_ID, List.of(seed), "common release base",
+                Map.of(COMMON_FILE, COMMON_CONTENT)).block();
         hostedGit.compareAndSetRef(
-                REPOSITORY_ID, DEVELOP_REF, Optional.of(seed), developTip).block();
-        releaseTip = hostedGit.createCommit(
-                REPOSITORY_ID, List.of(developTip), "release 1.2.0").block();
+                REPOSITORY_ID, MAIN_REF, Optional.of(seed), releaseOriginTip).block();
+        hostedGit.compareAndSetRef(
+                REPOSITORY_ID, DEVELOP_REF, Optional.of(seed), releaseOriginTip).block();
+        mainTip = hostedGit.createCommitWithFiles(
+                REPOSITORY_ID, List.of(releaseOriginTip), "main after release start",
+                Map.of(COMMON_FILE, COMMON_CONTENT, MAIN_ONLY_FILE, MAIN_ONLY_CONTENT)).block();
+        developTip = hostedGit.createCommitWithFiles(
+                REPOSITORY_ID, List.of(releaseOriginTip), "develop after release start",
+                Map.of(COMMON_FILE, COMMON_CONTENT, DEVELOP_ONLY_FILE, DEVELOP_ONLY_CONTENT)).block();
+        releaseTip = hostedGit.createCommitWithFiles(
+                REPOSITORY_ID, List.of(releaseOriginTip), "release 1.2.0",
+                Map.of(COMMON_FILE, COMMON_CONTENT, RELEASE_ONLY_FILE, RELEASE_ONLY_CONTENT)).block();
+        hostedGit.compareAndSetRef(
+                REPOSITORY_ID, MAIN_REF, Optional.of(releaseOriginTip), mainTip).block();
+        hostedGit.compareAndSetRef(
+                REPOSITORY_ID, DEVELOP_REF, Optional.of(releaseOriginTip), developTip).block();
         hostedGit.compareAndSetRef(
                 REPOSITORY_ID, SOURCE_REF, Optional.empty(), releaseTip).block();
     }
@@ -161,9 +184,13 @@ public final class GitFlowReleaseFinishSteps {
     public void releaseSourceRecordedAsOriginatingFrom(String origin) {
         requireEqual("develop", origin, "scenario release origin");
         releases.createActiveRelease(
-                REPOSITORY_ID, INSTANCE, SOURCE_REF, releaseTip, DEVELOP_REF, developTip).block();
-        require(hostedGit.isAncestor(REPOSITORY_ID, developTip, releaseTip).block(),
+                REPOSITORY_ID, INSTANCE, SOURCE_REF, releaseTip,
+                DEVELOP_REF, releaseOriginTip).block();
+        require(hostedGit.isAncestor(REPOSITORY_ID, releaseOriginTip, releaseTip).block(),
                 "recorded develop origin ancestry");
+        require(hostedGit.isAncestor(REPOSITORY_ID, releaseOriginTip, mainTip).block()
+                        && hostedGit.isAncestor(REPOSITORY_ID, releaseOriginTip, developTip).block(),
+                "real common base ancestry for both independent targets");
     }
 
     @Given("{string}, {string}, and {string} are at their current expected object IDs and tag {string} is expected to be absent")
@@ -197,7 +224,7 @@ public final class GitFlowReleaseFinishSteps {
         command = new FinishReleaseCommand(
                 REPOSITORY_ID, INSTANCE, PRINCIPAL, IDEMPOTENCY_KEY,
                 binding.revision(), binding.family(), binding.version(), binding.semanticHash(),
-                SOURCE_REF, releaseTip, DEVELOP_REF, developTip, 2,
+                SOURCE_REF, releaseTip, DEVELOP_REF, releaseOriginTip, 2,
                 List.of("build", "security"), mainTip, developTip, TAG_REF, true);
         receipt = useCase().execute(command).block();
         require(!receipt.replayed(), "first finish-release execution");
@@ -214,6 +241,9 @@ public final class GitFlowReleaseFinishSteps {
                 requireEqual(completion.mainParents(), hostedGit.parentObjectIds(
                         REPOSITORY_ID, completion.mainNewObjectId()).block(),
                         "persisted main merge parents");
+                verifyIndependentMergeTree(
+                        "main", mainTip, completion.mainNewObjectId(),
+                        MAIN_ONLY_FILE, MAIN_ONLY_CONTENT, DEVELOP_ONLY_FILE);
             }
             case "develop" -> {
                 requireEqual(List.of(developTip, releaseTip), completion.developParents(),
@@ -221,6 +251,9 @@ public final class GitFlowReleaseFinishSteps {
                 requireEqual(completion.developParents(), hostedGit.parentObjectIds(
                         REPOSITORY_ID, completion.developNewObjectId()).block(),
                         "persisted develop merge parents");
+                verifyIndependentMergeTree(
+                        "develop", developTip, completion.developNewObjectId(),
+                        DEVELOP_ONLY_FILE, DEVELOP_ONLY_CONTENT, MAIN_ONLY_FILE);
             }
             default -> throw new AssertionError("Unexpected integration target " + target);
         }
@@ -343,6 +376,37 @@ public final class GitFlowReleaseFinishSteps {
         ReleaseFinishState durableState = releases.load(REPOSITORY_ID, INSTANCE).block();
         requireEqual(ReleaseFinishState.Status.FINISHED, durableState.status(),
                 "durable finished release status");
+    }
+
+    private void verifyIndependentMergeTree(
+            String target,
+            String targetTip,
+            String resultId,
+            String targetOnlyFile,
+            String targetOnlyContent,
+            String otherTargetOnlyFile) {
+        requireEqual(Optional.of(targetOnlyContent),
+                hostedGit.readTextFile(REPOSITORY_ID, targetTip, targetOnlyFile).block(),
+                target + " target-only fixture content");
+        require(hostedGit.readTextFile(REPOSITORY_ID, releaseTip, targetOnlyFile).block().isEmpty(),
+                target + " target-only content absent from source tip");
+        requireEqual(Optional.of(RELEASE_ONLY_CONTENT),
+                hostedGit.readTextFile(REPOSITORY_ID, releaseTip, RELEASE_ONLY_FILE).block(),
+                "release-only source fixture content");
+        requireEqual(Optional.of(COMMON_CONTENT),
+                hostedGit.readTextFile(REPOSITORY_ID, resultId, COMMON_FILE).block(),
+                target + " merge common-base content");
+        requireEqual(Optional.of(targetOnlyContent),
+                hostedGit.readTextFile(REPOSITORY_ID, resultId, targetOnlyFile).block(),
+                target + " merge target-only content");
+        requireEqual(Optional.of(RELEASE_ONLY_CONTENT),
+                hostedGit.readTextFile(REPOSITORY_ID, resultId, RELEASE_ONLY_FILE).block(),
+                target + " merge release-only content");
+        require(hostedGit.readTextFile(REPOSITORY_ID, resultId, otherTargetOnlyFile).block().isEmpty(),
+                target + " merge excludes the other target's independent change");
+        require(!hostedGit.treeObjectId(REPOSITORY_ID, resultId).block().equals(
+                        hostedGit.treeObjectId(REPOSITORY_ID, releaseTip).block()),
+                target + " merge result tree differs from the source-tip tree");
     }
 
     private FinishReleaseUseCase useCase() {
