@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import io.cucumber.java.After;
@@ -39,6 +40,12 @@ public final class MergeTopologySteps {
     private static final String FAMILY = "magrathea:git-flow";
     private static final String DEVELOP_REF = "refs/heads/develop";
     private static final String FEATURE_REF = "refs/heads/feature/audit";
+    private static final String COMMON_PATH = "common.txt";
+    private static final String COMMON_CONTENT = "shared base\n";
+    private static final String TARGET_ONLY_PATH = "target-only.txt";
+    private static final String TARGET_ONLY_CONTENT = "target-only change\n";
+    private static final String SOURCE_ONLY_PATH = "source-only.txt";
+    private static final String SOURCE_ONLY_CONTENT = "source-only change\n";
 
     private Path database;
     private String jdbcUrl;
@@ -159,12 +166,17 @@ public final class MergeTopologySteps {
         compiledPolicy = CompiledPolicyPersistenceFields.decode(
                 governanceGit.resolve(FAMILY, profile.version()).block().normalizedSemanticFields());
 
-        // Create develop tip
-        developTip = hostedGit.createCommit(REPOSITORY_ID, List.of(), "development seed").block();
+        // Create a real common base tree and a source-only change on the feature branch.
+        developTip = hostedGit.createCommitWithFiles(
+                REPOSITORY_ID, List.of(), "development seed",
+                Map.of(COMMON_PATH, COMMON_CONTENT)).block();
         hostedGit.compareAndSetRef(REPOSITORY_ID, DEVELOP_REF, Optional.empty(), developTip).block();
 
-        // Create feature tip as a descendant of develop
-        featureTip = hostedGit.createCommit(REPOSITORY_ID, List.of(developTip), "feature audit").block();
+        featureTip = hostedGit.createCommitWithFiles(
+                REPOSITORY_ID, List.of(developTip), "feature audit",
+                Map.of(
+                        COMMON_PATH, COMMON_CONTENT,
+                        SOURCE_ONLY_PATH, SOURCE_ONLY_CONTENT)).block();
         hostedGit.compareAndSetRef(REPOSITORY_ID, FEATURE_REF, Optional.empty(), featureTip).block();
 
         // Verify feature is descendant of develop
@@ -185,8 +197,11 @@ public final class MergeTopologySteps {
         // For FAST_FORWARD_ONLY, keep the fast-forward chain (target IS ancestor of source).
         String recordedOriginTip;
         if (currentTopology != MergeStrategy.FAST_FORWARD_ONLY) {
-            String intermediateTip = hostedGit.createCommit(
-                    REPOSITORY_ID, List.of(developTip), "develop intermediate").block();
+            String intermediateTip = hostedGit.createCommitWithFiles(
+                    REPOSITORY_ID, List.of(developTip), "develop intermediate",
+                    Map.of(
+                            COMMON_PATH, COMMON_CONTENT,
+                            TARGET_ONLY_PATH, TARGET_ONLY_CONTENT)).block();
             hostedGit.compareAndSetRef(REPOSITORY_ID, DEVELOP_REF,
                     Optional.of(developTip), intermediateTip).block();
             targetTipBeforeFinish = intermediateTip;
@@ -237,6 +252,20 @@ public final class MergeTopologySteps {
         requireEqual(List.of(targetTipBeforeFinish, sourceTipBeforeFinish), parents,
                 "target-first, source-second parent order");
         requireEqual(2, parents.size(), "exactly two parents");
+
+        String resultTree = hostedGit.treeObjectId(REPOSITORY_ID, newTip).block();
+        String sourceTree = hostedGit.treeObjectId(REPOSITORY_ID, sourceTipBeforeFinish).block();
+        require(!resultTree.equals(sourceTree),
+                "merge-result tree differs from the wholesale source-tip tree and retains target-only content");
+        requireEqual(Optional.of(COMMON_CONTENT),
+                hostedGit.readTextFile(REPOSITORY_ID, newTip, COMMON_PATH).block(),
+                "common-base content preserved in merge-result tree");
+        requireEqual(Optional.of(TARGET_ONLY_CONTENT),
+                hostedGit.readTextFile(REPOSITORY_ID, newTip, TARGET_ONLY_PATH).block(),
+                "target-only content preserved in merge-result tree");
+        requireEqual(Optional.of(SOURCE_ONLY_CONTENT),
+                hostedGit.readTextFile(REPOSITORY_ID, newTip, SOURCE_ONLY_PATH).block(),
+                "source-only content preserved in merge-result tree");
     }
 
     @Then("the source is not already reachable from the target and the deterministic merge is conflict-free")
