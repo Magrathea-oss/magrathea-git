@@ -13,11 +13,16 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import org.eclipse.jgit.dircache.DirCache;
+import org.eclipse.jgit.dircache.DirCacheBuilder;
+import org.eclipse.jgit.dircache.DirCacheEntry;
 import org.eclipse.jgit.lib.BatchRefUpdate;
 import org.eclipse.jgit.lib.CommitBuilder;
 import org.eclipse.jgit.lib.Constants;
+import org.eclipse.jgit.lib.FileMode;
 import org.eclipse.jgit.lib.NullProgressMonitor;
 import org.eclipse.jgit.lib.ObjectId;
 import org.eclipse.jgit.lib.ObjectInserter;
@@ -26,11 +31,13 @@ import org.eclipse.jgit.lib.Ref;
 import org.eclipse.jgit.lib.RefUpdate;
 import org.eclipse.jgit.lib.Repository;
 import org.eclipse.jgit.lib.TagBuilder;
+import org.eclipse.jgit.merge.ResolveMerger;
 import org.eclipse.jgit.revwalk.RevCommit;
 import org.eclipse.jgit.revwalk.RevTag;
 import org.eclipse.jgit.revwalk.RevWalk;
 import org.eclipse.jgit.storage.file.FileRepositoryBuilder;
 import org.eclipse.jgit.transport.ReceiveCommand;
+import org.eclipse.jgit.treewalk.TreeWalk;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
@@ -72,22 +79,56 @@ public final class LocalBareHotfixFinishAdapter implements
 
     /** Acceptance/setup boundary for a real commit without moving refs. */
     public Mono<String> createCommit(String repositoryId, List<String> parentIds, String message) {
-        return blocking(() -> {
-            try (Repository repository = open(repositoryId);
-                    RevWalk walk = new RevWalk(repository);
-                    ObjectInserter inserter = repository.newObjectInserter()) {
-                List<RevCommit> parents = parentIds.stream().map(ObjectId::fromString)
-                        .map(id -> parseCommit(walk, id)).toList();
-                ObjectId tree = parents.isEmpty()
-                        ? inserter.insert(Constants.OBJ_TREE, new byte[0])
-                        : parents.getFirst().getTree().getId();
-                ObjectId commit = inserter.insert(commitBuilder(tree,
-                        parents.stream().map(RevCommit::getId).toList(),
-                        "acceptance", message));
-                inserter.flush();
-                return commit.name();
-            }
-        });
+        return blocking(() -> createCommitSynchronously(
+                repositoryId, parentIds, message, Optional.empty()));
+    }
+
+    /** Acceptance/setup boundary for a commit with an exact text-file tree. */
+    public Mono<String> createCommitWithFiles(
+            String repositoryId,
+            List<String> parentIds,
+            String message,
+            Map<String, String> files) {
+        return blocking(() -> createCommitSynchronously(
+                repositoryId, parentIds, message, Optional.of(Map.copyOf(files))));
+    }
+
+    private String createCommitSynchronously(
+            String repositoryId,
+            List<String> parentIds,
+            String message,
+            Optional<Map<String, String>> exactFiles) throws Exception {
+        try (Repository repository = open(repositoryId);
+                RevWalk walk = new RevWalk(repository);
+                ObjectInserter inserter = repository.newObjectInserter()) {
+            List<RevCommit> parents = parentIds.stream().map(ObjectId::fromString)
+                    .map(id -> parseCommit(walk, id)).toList();
+            ObjectId tree = exactFiles.isPresent()
+                    ? writeTextTree(exactFiles.orElseThrow(), inserter)
+                    : parents.isEmpty()
+                            ? inserter.insert(Constants.OBJ_TREE, new byte[0])
+                            : parents.getFirst().getTree().getId();
+            ObjectId commit = inserter.insert(commitBuilder(tree,
+                    parents.stream().map(RevCommit::getId).toList(),
+                    "acceptance", message));
+            inserter.flush();
+            return commit.name();
+        }
+    }
+
+    private static ObjectId writeTextTree(
+            Map<String, String> files, ObjectInserter inserter) throws IOException {
+        DirCache cache = DirCache.newInCore();
+        DirCacheBuilder builder = cache.builder();
+        for (var file : new TreeMap<>(files).entrySet()) {
+            DirCacheEntry entry = new DirCacheEntry(file.getKey());
+            entry.setFileMode(FileMode.REGULAR_FILE);
+            entry.setObjectId(inserter.insert(
+                    Constants.OBJ_BLOB, file.getValue().getBytes(StandardCharsets.UTF_8)));
+            builder.add(entry);
+        }
+        builder.finish();
+        return cache.writeTree(inserter);
     }
 
     /** Acceptance/setup boundary for one exact ref CAS. */
@@ -115,6 +156,32 @@ public final class LocalBareHotfixFinishAdapter implements
                 Ref ref = repository.exactRef(refName);
                 return ref == null || ref.getObjectId() == null
                         ? Optional.empty() : Optional.of(ref.getObjectId().name());
+            }
+        });
+    }
+
+    /** Acceptance-visible bounded text file lookup at an exact commit. */
+    public Mono<Optional<String>> readTextFile(
+            String repositoryId, String commitId, String path) {
+        return blocking(() -> {
+            try (Repository repository = open(repositoryId); RevWalk walk = new RevWalk(repository)) {
+                RevCommit commit = walk.parseCommit(ObjectId.fromString(commitId));
+                TreeWalk entry = TreeWalk.forPath(repository, path, commit.getTree());
+                if (entry == null) return Optional.empty();
+                try (entry) {
+                    byte[] content = repository.open(
+                            entry.getObjectId(0), Constants.OBJ_BLOB).getBytes(16_384);
+                    return Optional.of(new String(content, StandardCharsets.UTF_8));
+                }
+            }
+        });
+    }
+
+    /** Acceptance-visible exact tree object ID at a commit. */
+    public Mono<String> treeObjectId(String repositoryId, String commitId) {
+        return blocking(() -> {
+            try (Repository repository = open(repositoryId); RevWalk walk = new RevWalk(repository)) {
+                return walk.parseCommit(ObjectId.fromString(commitId)).getTree().getId().name();
             }
         });
     }
@@ -193,7 +260,17 @@ public final class LocalBareHotfixFinishAdapter implements
                     throw new IllegalStateException("GOV-HOTFIX-TARGET-CHANGED-BEFORE-BATCH");
                 }
                 RevCommit target = walk.parseCommit(expectedTarget);
-                ObjectId merge = inserter.insert(commitBuilder(source.getTree().getId(),
+                ResolveMerger merger = (ResolveMerger) org.eclipse.jgit.merge.MergeStrategy.RESOLVE
+                        .newMerger(repository, true);
+                merger.setCommitNames(new String[] { "target", "source" });
+                boolean merged = merger.merge(expectedTarget, expectedSource);
+                ObjectId resultTree = merger.getResultTreeId();
+                if (!merged || resultTree == null) {
+                    throw new IllegalStateException(
+                            "GOV-HOTFIX-CLEAN-MERGE-RESULT-UNAVAILABLE-BEFORE-BATCH: "
+                                    + integration.targetRef());
+                }
+                ObjectId merge = inserter.insert(commitBuilder(resultTree,
                         List.of(target.getId(), source.getId()), command.principalId(),
                         "Finish hotfix " + command.sourceRef() + " into " + integration.targetRef()));
                 results.put(integration.id(), merge);

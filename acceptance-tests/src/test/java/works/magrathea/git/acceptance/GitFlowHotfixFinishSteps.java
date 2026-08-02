@@ -67,6 +67,14 @@ public final class GitFlowHotfixFinishSteps {
     private static final String SOURCE_REF = "refs/heads/hotfix/1.2.1";
     private static final String TAG_REF = "refs/tags/v1.2.1";
     private static final String ACTIVE_RELEASE_REF = "refs/heads/release/1.3.0";
+    private static final String COMMON_FILE = "common.txt";
+    private static final String MAIN_ONLY_FILE = "main-only.txt";
+    private static final String DEVELOP_ONLY_FILE = "develop-only.txt";
+    private static final String HOTFIX_ONLY_FILE = "hotfix-only.txt";
+    private static final String COMMON_CONTENT = "common base\n";
+    private static final String MAIN_ONLY_CONTENT = "main target\n";
+    private static final String DEVELOP_ONLY_CONTENT = "develop target\n";
+    private static final String HOTFIX_ONLY_CONTENT = "hotfix source\n";
 
     private Path database;
     private String jdbcUrl;
@@ -236,7 +244,7 @@ public final class GitFlowHotfixFinishSteps {
                 "expected active-release ID");
         require(ref(REPOSITORY_ID, TAG_REF).isEmpty(), "expected-absent tag");
         command = command(LOCATOR, REPOSITORY_ID, IDEMPOTENCY_KEY, FINGERPRINT, SNAPSHOT,
-                hotfixTip, mainTip, developTip, Optional.of(ACTIVE_RELEASE_REF),
+                hotfixTip, mainTip, mainTip, developTip, Optional.of(ACTIVE_RELEASE_REF),
                 List.of(ACTIVE_RELEASE_REF), Optional.of(activeReleaseTip));
     }
 
@@ -267,7 +275,24 @@ public final class GitFlowHotfixFinishSteps {
 
         SelectorHarness none = prepareSelectorCase("none", SelectorMode.NONE);
         FinishHotfixReceipt fallback = plainUseCase().execute(none.command()).block();
-        equal(DEVELOP_REF, fallback.completion().reintegrationRef(), "no-active develop fallback");
+        HotfixFinishCompletion fallbackCompletion = fallback.completion();
+        equal(DEVELOP_REF, fallbackCompletion.reintegrationRef(), "no-active develop fallback");
+        equal(List.of(none.mainTip(), none.sourceTip()), fallbackCompletion.mainParents(),
+                "no-active main target-first/source-second parents");
+        equal(List.of(none.developTip(), none.sourceTip()), fallbackCompletion.reintegrationParents(),
+                "no-active develop target-first/source-second parents");
+        equal(fallbackCompletion.mainParents(), hostedGit.parentObjectIds(
+                none.repositoryId(), fallbackCompletion.mainNewObjectId()).block(),
+                "persisted no-active main merge parents");
+        equal(fallbackCompletion.reintegrationParents(), hostedGit.parentObjectIds(
+                none.repositoryId(), fallbackCompletion.reintegrationNewObjectId()).block(),
+                "persisted no-active develop merge parents");
+        verifyIndependentMergeTree(
+                none, "main", none.mainTip(), fallbackCompletion.mainNewObjectId(),
+                MAIN_ONLY_FILE, MAIN_ONLY_CONTENT, DEVELOP_ONLY_FILE);
+        verifyIndependentMergeTree(
+                none, "develop", none.developTip(), fallbackCompletion.reintegrationNewObjectId(),
+                DEVELOP_ONLY_FILE, DEVELOP_ONLY_CONTENT, MAIN_ONLY_FILE);
 
         assertDeniedWithoutEffects(prepareSelectorCase("missing", SelectorMode.MISSING),
                 "GOV-HOTFIX-ACTIVE-RELEASE-REF-MISSING");
@@ -347,7 +372,7 @@ public final class GitFlowHotfixFinishSteps {
                 "unchanged Git execution count");
 
         FinishHotfixCommand mismatch = command(LOCATOR, REPOSITORY_ID, IDEMPOTENCY_KEY,
-                "sha256:different-operation", SNAPSHOT, hotfixTip, mainTip, developTip,
+                "sha256:different-operation", SNAPSHOT, hotfixTip, mainTip, mainTip, developTip,
                 Optional.of(ACTIVE_RELEASE_REF), List.of(ACTIVE_RELEASE_REF),
                 Optional.of(activeReleaseTip));
         assertFailure(() -> plainUseCase().execute(mismatch).block(),
@@ -489,9 +514,26 @@ public final class GitFlowHotfixFinishSteps {
         store.registerRepositoryIdentity(locator, repositoryId).block();
         String seed = bootstrapGit.createSeedCommit(repositoryId).block();
         bootstrapGit.initialize(repositoryId, bootstrapDeclaration(), seed).block();
-        String develop = hostedGit.createCommit(repositoryId, List.of(seed), "develop " + suffix).block();
-        hostedGit.compareAndSetRef(repositoryId, DEVELOP_REF, Optional.of(seed), develop).block();
-        String source = hostedGit.createCommit(repositoryId, List.of(seed), "hotfix " + suffix).block();
+        String commonBase = hostedGit.createCommitWithFiles(
+                repositoryId, List.of(seed), "common hotfix base " + suffix,
+                Map.of(COMMON_FILE, COMMON_CONTENT)).block();
+        hostedGit.compareAndSetRef(
+                repositoryId, MAIN_REF, Optional.of(seed), commonBase).block();
+        hostedGit.compareAndSetRef(
+                repositoryId, DEVELOP_REF, Optional.of(seed), commonBase).block();
+        String main = hostedGit.createCommitWithFiles(
+                repositoryId, List.of(commonBase), "main after hotfix start " + suffix,
+                Map.of(COMMON_FILE, COMMON_CONTENT, MAIN_ONLY_FILE, MAIN_ONLY_CONTENT)).block();
+        String develop = hostedGit.createCommitWithFiles(
+                repositoryId, List.of(commonBase), "develop after hotfix start " + suffix,
+                Map.of(COMMON_FILE, COMMON_CONTENT, DEVELOP_ONLY_FILE, DEVELOP_ONLY_CONTENT)).block();
+        String source = hostedGit.createCommitWithFiles(
+                repositoryId, List.of(commonBase), "hotfix " + suffix,
+                Map.of(COMMON_FILE, COMMON_CONTENT, HOTFIX_ONLY_FILE, HOTFIX_ONLY_CONTENT)).block();
+        hostedGit.compareAndSetRef(
+                repositoryId, MAIN_REF, Optional.of(commonBase), main).block();
+        hostedGit.compareAndSetRef(
+                repositoryId, DEVELOP_REF, Optional.of(commonBase), develop).block();
         hostedGit.compareAndSetRef(repositoryId, SOURCE_REF, Optional.empty(), source).block();
 
         String activeA = "refs/heads/release/2.0." + Math.abs(suffix.hashCode() % 1000);
@@ -518,7 +560,7 @@ public final class GitFlowHotfixFinishSteps {
             String activeTip = hostedGit.createCommit(repositoryId, List.of(develop), "ambiguous release").block();
             hostedGit.compareAndSetRef(repositoryId, activeA, Optional.empty(), activeTip).block();
         }
-        store.createActiveHotfix(repositoryId, INSTANCE, SOURCE_REF, source, MAIN_REF, seed,
+        store.createActiveHotfix(repositoryId, INSTANCE, SOURCE_REF, source, MAIN_REF, commonBase,
                 snapshot, declared, current, expectedActive).block();
         store.recordApproval(repositoryId, INSTANCE, "alice").block();
         store.recordApproval(repositoryId, INSTANCE, "carol").block();
@@ -526,9 +568,9 @@ public final class GitFlowHotfixFinishSteps {
         store.recordSuccessfulCheck(repositoryId, INSTANCE, "security").block();
         store.setFinishPermission(repositoryId, PRINCIPAL, true).block();
         FinishHotfixCommand caseCommand = command(locator, repositoryId,
-                "key-" + suffix, "fingerprint-" + suffix, snapshot, source, seed, develop,
-                declared, current, expectedActive);
-        return new SelectorHarness(repositoryId, caseCommand);
+                "key-" + suffix, "fingerprint-" + suffix, snapshot,
+                source, commonBase, main, develop, declared, current, expectedActive);
+        return new SelectorHarness(repositoryId, caseCommand, main, develop, source);
     }
 
     private void assertDeniedWithoutEffects(SelectorHarness harness, String code) {
@@ -541,14 +583,49 @@ public final class GitFlowHotfixFinishSteps {
                 code + " no durable intent before denial");
     }
 
+    private void verifyIndependentMergeTree(
+            SelectorHarness harness,
+            String target,
+            String targetTip,
+            String resultId,
+            String targetOnlyFile,
+            String targetOnlyContent,
+            String otherTargetOnlyFile) {
+        String repositoryId = harness.repositoryId();
+        equal(Optional.of(targetOnlyContent),
+                hostedGit.readTextFile(repositoryId, targetTip, targetOnlyFile).block(),
+                target + " target-only fixture content");
+        require(hostedGit.readTextFile(
+                        repositoryId, harness.sourceTip(), targetOnlyFile).block().isEmpty(),
+                target + " target-only content absent from hotfix tip");
+        equal(Optional.of(HOTFIX_ONLY_CONTENT), hostedGit.readTextFile(
+                repositoryId, harness.sourceTip(), HOTFIX_ONLY_FILE).block(),
+                "hotfix-only source fixture content");
+        equal(Optional.of(COMMON_CONTENT),
+                hostedGit.readTextFile(repositoryId, resultId, COMMON_FILE).block(),
+                target + " merge common-base content");
+        equal(Optional.of(targetOnlyContent),
+                hostedGit.readTextFile(repositoryId, resultId, targetOnlyFile).block(),
+                target + " merge target-only content");
+        equal(Optional.of(HOTFIX_ONLY_CONTENT),
+                hostedGit.readTextFile(repositoryId, resultId, HOTFIX_ONLY_FILE).block(),
+                target + " merge hotfix-only content");
+        require(hostedGit.readTextFile(
+                        repositoryId, resultId, otherTargetOnlyFile).block().isEmpty(),
+                target + " merge excludes the other target's independent change");
+        require(!hostedGit.treeObjectId(repositoryId, resultId).block().equals(
+                        hostedGit.treeObjectId(repositoryId, harness.sourceTip()).block()),
+                target + " merge result tree differs from the hotfix-tip tree");
+    }
+
     private FinishHotfixCommand command(
             String locator, String repositoryId, String key, String fingerprint, String snapshot,
-            String source, String main, String develop, Optional<String> declared,
+            String source, String origin, String main, String develop, Optional<String> declared,
             List<String> currentActive, Optional<String> activeExpected) {
         return new FinishHotfixCommand(
                 locator, repositoryId, INSTANCE, PRINCIPAL, key, fingerprint,
                 1, FAMILY, VERSION, profile.semanticHash(), snapshot,
-                SOURCE_REF, source, MAIN_REF, main, 2, List.of("build", "security"),
+                SOURCE_REF, source, MAIN_REF, origin, 2, List.of("build", "security"),
                 declared, currentActive, activeExpected, main, develop, TAG_REF, true);
     }
 
@@ -619,5 +696,10 @@ public final class GitFlowHotfixFinishSteps {
     }
 
     private enum SelectorMode { NONE, MISSING, STALE, MULTIPLE, AMBIGUOUS }
-    private record SelectorHarness(String repositoryId, FinishHotfixCommand command) { }
+    private record SelectorHarness(
+            String repositoryId,
+            FinishHotfixCommand command,
+            String mainTip,
+            String developTip,
+            String sourceTip) { }
 }
