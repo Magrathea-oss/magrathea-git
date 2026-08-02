@@ -16,6 +16,7 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTrans
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.rules.Rule;
 import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
 
 /**
  * Package-private semantic normalization fields for {@link CompiledPolicy}.
@@ -105,7 +106,7 @@ final class CompiledPolicySemanticFields {
             List<CompiledPolicy.SupportFinishDeclaration> supportFinishDeclarations,
             List<DisposableRefDeclaration> disposableRefDeclarations,
             Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
-            CompiledPolicy.TagSigningMode tagSigningMode) {
+            TagSigningMode tagSigningMode) {
         Map<String, String> fields = new LinkedHashMap<>();
         fields.put("schema.id", schemaId);
         fields.put("compiler.id", compilerId);

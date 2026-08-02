@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "df363f67-d8eb-489a-aa6a-d340c4a57285",
+  "parentTraceId": null,
+  "startedAt": "2026-08-02T06:22:41.338Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one cohesive ADR-0016 pure-domain slice: tag-signing policy evaluation uses the existing canonical top-level `domain.signing` vocabulary end-to-end and CompiledPolicy declares no corresponding shadows.\n\nExact family:\n- TagSigningMode\n- TagSigningFacts\n- TagEvidencePayload\n- TagDecisionEvidence\n- TagSigningAuthorization\n\nApproved one behavior: canonical profile tag mode plus canonical pinned capability/provider/trust facts produce canonical authorization/evidence with unchanged UNSIGNED and fail-closed semantics. This is vocabulary consolidation only: do not implement signing backend/trust administration or promote REQ-GOV-034.\n\nRequirements: clean fingerprint/baseline; exactly one end-to-end CompiledPolicySpec RED; RED before RefactorKit refactor; preserve hashes/behavior; no downstream/docs/Gherkin/Maven/dataset/other families/aliases; GREEN selected/full/domain/diagnostics/diff; sealed trajectory and downstream refs.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "8613768919b4210296bcb4cb3236c474808f084c",
+    "tree": "b2c5881f2bd3afe8b9b3ff09a64041dc88609d73",
+    "statusPorcelainV2": ""
+  }
+}

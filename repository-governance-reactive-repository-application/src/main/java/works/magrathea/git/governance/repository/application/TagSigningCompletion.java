@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagDecisionEvidence;
+import works.magrathea.git.repository.governance.domain.signing.TagDecisionEvidence;
 
 /**
  * Durable completion evidence written after the tag signing capability evaluation.

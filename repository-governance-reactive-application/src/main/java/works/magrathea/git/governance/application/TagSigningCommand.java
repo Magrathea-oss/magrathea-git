@@ -2,7 +2,7 @@ package works.magrathea.git.governance.application;
 
 import java.util.Objects;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
 
 /**
  * Accepted typed command facts that must still match execution-time authorities

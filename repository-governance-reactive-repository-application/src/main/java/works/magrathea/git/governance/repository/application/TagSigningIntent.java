@@ -1,7 +1,7 @@
 package works.magrathea.git.governance.repository.application;
 
 import java.util.Objects;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
 
 /**
  * Durable intent written before the tag signing capability evaluation.

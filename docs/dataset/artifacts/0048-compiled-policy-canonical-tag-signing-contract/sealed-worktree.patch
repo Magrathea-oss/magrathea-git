@@ -1,0 +1,270 @@
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+index 06c0a7f..e437f6a 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+@@ -51,6 +51,9 @@ import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ import works.magrathea.git.repository.governance.domain.rules.Evaluation;
+ import works.magrathea.git.repository.governance.domain.rules.InputFacts;
+ import works.magrathea.git.repository.governance.domain.rules.Rule;
++import works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization;
++import works.magrathea.git.repository.governance.domain.signing.TagSigningFacts;
++import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
+ 
+ public final class CompiledPolicy {
+ 
+@@ -431,68 +434,6 @@ public final class CompiledPolicy {
+ 
+ 
+ 
+-    public enum TagSigningMode {
+-        UNSIGNED,
+-        SIGNED_REQUIRED
+-    }
+-
+-    public record TagSigningFacts(
+-            TagSigningMode chosenMode,
+-            boolean providerAvailable) {
+-        public TagSigningFacts {
+-            Objects.requireNonNull(chosenMode, "chosenMode");
+-        }
+-    }
+-
+-    public record TagEvidencePayload(
+-            String tagRef,
+-            String tagName,
+-            String directCommitTarget,
+-            String tagger,
+-            String message,
+-            String operationFingerprint) {
+-        public TagEvidencePayload {
+-            requireExactRef(tagRef, "tagRef");
+-            requireText(tagName, "tagName");
+-            requireExactRef(directCommitTarget, "directCommitTarget");
+-            requireText(tagger, "tagger");
+-            requireText(message, "message");
+-            requireText(operationFingerprint, "operationFingerprint");
+-        }
+-    }
+-
+-    public record TagDecisionEvidence(
+-            String providerId,
+-            String providerVersion,
+-            String immutableTrustInput,
+-            List<String> trustVersions) {
+-        public TagDecisionEvidence {
+-            requireText(providerId, "providerId");
+-            requireText(providerVersion, "providerVersion");
+-            requireText(immutableTrustInput, "immutableTrustInput");
+-            trustVersions = Objects.requireNonNull(trustVersions, "trustVersions").stream()
+-                    .map(version -> requireText(version, "trustVersion"))
+-                    .sorted()
+-                    .distinct()
+-                    .toList();
+-        }
+-    }
+-
+-    public record TagSigningAuthorization(
+-            Decision decision,
+-            List<Diagnostic> diagnostics,
+-            Optional<TagDecisionEvidence> evidence) {
+-        public TagSigningAuthorization {
+-            Objects.requireNonNull(decision, "decision");
+-            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
+-            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
+-            evidence = Objects.requireNonNull(evidence, "evidence");
+-            if (decision == Decision.DENY && evidence.isPresent()) {
+-                throw new IllegalArgumentException("DENY must not have tag signing evidence");
+-            }
+-        }
+-    }
+-
+     public enum IntegrationTarget { MAIN, DEVELOP, SUPPORT_LINE }
+ 
+     public enum SupportReintegration { ENABLED, DISABLED }
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
+index f688919..e432622 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
+@@ -7,7 +7,6 @@ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+ import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
+@@ -18,6 +17,7 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStart
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
+ import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
+ import works.magrathea.git.repository.governance.domain.rules.Rule;
++import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
+ 
+ /**
+  * Package-private compiler responsible for constructing the canonical
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
+index cf0caf6..53c4966 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
+@@ -16,6 +16,7 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTrans
+ import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
+ import works.magrathea.git.repository.governance.domain.rules.Rule;
+ import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
++import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
+ 
+ /**
+  * Package-private semantic normalization fields for {@link CompiledPolicy}.
+@@ -105,7 +106,7 @@ final class CompiledPolicySemanticFields {
+             List<CompiledPolicy.SupportFinishDeclaration> supportFinishDeclarations,
+             List<DisposableRefDeclaration> disposableRefDeclarations,
+             Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
+-            CompiledPolicy.TagSigningMode tagSigningMode) {
++            TagSigningMode tagSigningMode) {
+         Map<String, String> fields = new LinkedHashMap<>();
+         fields.put("schema.id", schemaId);
+         fields.put("compiler.id", compilerId);
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/TagSigningPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/TagSigningPolicy.java
+index cb491f6..4ba817c 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/TagSigningPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/TagSigningPolicy.java
+@@ -5,15 +5,15 @@ import java.util.List;
+ import java.util.Objects;
+ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagDecisionEvidence;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningAuthorization;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningFacts;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagSigning;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+ import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
++import works.magrathea.git.repository.governance.domain.signing.TagDecisionEvidence;
++import works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization;
++import works.magrathea.git.repository.governance.domain.signing.TagSigningFacts;
++import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
+ 
+ final class TagSigningPolicy {
+     private static final Diagnostic GOV_TAG_SIGN_001 = new Diagnostic(
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+index 96eb0bf..93d32d5 100644
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+@@ -18,11 +18,11 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFi
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishExplanation;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishFacts;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagDecisionEvidence;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagEvidencePayload;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningAuthorization;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningFacts;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
++import works.magrathea.git.repository.governance.domain.signing.TagDecisionEvidence;
++import works.magrathea.git.repository.governance.domain.signing.TagEvidencePayload;
++import works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization;
++import works.magrathea.git.repository.governance.domain.signing.TagSigningFacts;
++import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
+ import works.magrathea.git.repository.governance.domain.ProfileSelection;
+ import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
+@@ -811,6 +811,100 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
+         shouldEqual(nestedContractShadows, List.of());
+     }
+ 
++    public void it_authorizes_tag_signing_through_the_single_canonical_top_level_contract() {
++        var signedMode = works.magrathea.git.repository.governance.domain.signing.TagSigningMode.SIGNED_REQUIRED;
++        var providerFacts = new works.magrathea.git.repository.governance.domain.signing.TagSigningFacts(
++                signedMode, true);
++        var payload = new works.magrathea.git.repository.governance.domain.signing.TagEvidencePayload(
++                "refs/tags/v1.0.0",
++                "v1.0.0",
++                "refs/heads/main",
++                "Alice <alice@example.com>",
++                "Release 1.0.0",
++                "op-fingerprint-1");
++        CompiledPolicy signedPolicy = CompiledPolicy.withTagSigningMode(List.of(), signedMode);
++
++        works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization authorization =
++                signedPolicy.authorizeTagSigning(providerFacts);
++        var expectedEvidence = new works.magrathea.git.repository.governance.domain.signing.TagDecisionEvidence(
++                "magrathea-tag-signing-provider",
++                "1.0.0",
++                "immutable-v1-root",
++                List.of("1.0.0", "1.0.0"));
++        var unsignedPolicy = CompiledPolicy.withTagSigningMode(
++                List.of(), works.magrathea.git.repository.governance.domain.signing.TagSigningMode.UNSIGNED);
++        var unsignedFacts = new works.magrathea.git.repository.governance.domain.signing.TagSigningFacts(
++                works.magrathea.git.repository.governance.domain.signing.TagSigningMode.UNSIGNED, false);
++        var noProviderFacts = new works.magrathea.git.repository.governance.domain.signing.TagSigningFacts(
++                signedMode, false);
++        var downgradeFacts = new works.magrathea.git.repository.governance.domain.signing.TagSigningFacts(
++                works.magrathea.git.repository.governance.domain.signing.TagSigningMode.UNSIGNED, false);
++        List<String> nestedContractShadows = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
++                .map(Class::getSimpleName)
++                .filter(List.of(
++                        "TagSigningMode",
++                        "TagSigningFacts",
++                        "TagEvidencePayload",
++                        "TagDecisionEvidence",
++                        "TagSigningAuthorization")::contains)
++                .sorted()
++                .toList();
++
++        shouldEqual(signedPolicy.snapshot().semanticHash(),
++                "sha256:67451422ca10dc964172f84c0430dcb453220a9c1f7c6649d930423317d95743");
++        shouldEqual(unsignedPolicy.snapshot().semanticHash(),
++                "sha256:db6f6897f181d30c224b89608bfdc2a2f3905cf4d5b1f9548e9b38d60fb8e92b");
++        shouldEqual(
++                List.of(
++                        signedPolicy.snapshot().tagSigningMode().getClass(),
++                        providerFacts.getClass(),
++                        payload.getClass(),
++                        authorization.evidence().orElseThrow().getClass(),
++                        authorization.getClass()),
++                List.of(
++                        works.magrathea.git.repository.governance.domain.signing.TagSigningMode.class,
++                        works.magrathea.git.repository.governance.domain.signing.TagSigningFacts.class,
++                        works.magrathea.git.repository.governance.domain.signing.TagEvidencePayload.class,
++                        works.magrathea.git.repository.governance.domain.signing.TagDecisionEvidence.class,
++                        works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization.class));
++        shouldEqual(authorization, new works.magrathea.git.repository.governance.domain.signing
++                .TagSigningAuthorization(Decision.ALLOW, List.of(), Optional.of(expectedEvidence)));
++        shouldEqual(expectedEvidence.trustVersions(), List.of("1.0.0"));
++        shouldEqual(
++                List.of(
++                        payload.tagRef(),
++                        payload.tagName(),
++                        payload.directCommitTarget(),
++                        payload.tagger(),
++                        payload.message(),
++                        payload.operationFingerprint()),
++                List.of(
++                        "refs/tags/v1.0.0",
++                        "v1.0.0",
++                        "refs/heads/main",
++                        "Alice <alice@example.com>",
++                        "Release 1.0.0",
++                        "op-fingerprint-1"));
++        shouldEqual(
++                unsignedPolicy.authorizeTagSigning(unsignedFacts),
++                new works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization(
++                        Decision.ALLOW, List.of(), Optional.empty()));
++        shouldEqual(
++                signedPolicy.authorizeTagSigning(noProviderFacts),
++                new works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization(
++                        Decision.DENY,
++                        List.of(new Diagnostic(
++                                "GOV-TAG-SIGN-001", "missing compatible signing provider")),
++                        Optional.empty()));
++        shouldEqual(
++                signedPolicy.authorizeTagSigning(downgradeFacts),
++                new works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization(
++                        Decision.DENY,
++                        List.of(new Diagnostic("GOV-TAG-SIGN-012", "no downgrade to UNSIGNED")),
++                        Optional.empty()));
++        shouldEqual(nestedContractShadows, List.of());
++    }
++
+     public void it_evaluates_exact_rules_through_the_single_canonical_rules_vocabulary() {
+         Rule allowMain = new Rule(
+                 new ExactMatcher("refs/heads/main", Optional.empty()), RuleEffect.ALLOW);

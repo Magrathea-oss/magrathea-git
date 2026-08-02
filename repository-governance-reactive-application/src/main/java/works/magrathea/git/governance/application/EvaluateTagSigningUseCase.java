@@ -17,10 +17,10 @@ import works.magrathea.git.governance.repository.application.TagSigningIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagDecisionEvidence;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+import works.magrathea.git.repository.governance.domain.signing.TagDecisionEvidence;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningFacts;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
 
 /**
  * REQ-GOV-034 typed application boundary for evaluating tag signing mode capability.

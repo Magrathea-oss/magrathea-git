@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagDecisionEvidence;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+import works.magrathea.git.repository.governance.domain.signing.TagDecisionEvidence;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
 
 /** Exact result of one validated tag signing capability evaluation. */
 public record TagSigningReceipt(

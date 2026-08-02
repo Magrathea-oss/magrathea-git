@@ -2,7 +2,7 @@ package works.magrathea.git.governance.repository.application;
 
 import java.util.Objects;
 import reactor.core.publisher.Mono;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
 
 /**
  * Loads the current durable tag signing mode state for a repository.

@@ -18,11 +18,11 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFi
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishExplanation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagDecisionEvidence;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagEvidencePayload;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+import works.magrathea.git.repository.governance.domain.signing.TagDecisionEvidence;
+import works.magrathea.git.repository.governance.domain.signing.TagEvidencePayload;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningFacts;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
 import works.magrathea.git.repository.governance.domain.ProfileSelection;
 import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
@@ -808,6 +808,100 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                                 "The replacement is not reachable from the base ref within the reachability limit.")),
                         new works.magrathea.git.repository.governance.domain.lifecycle
                                 .RebuildDisposableEffectPlan(List.of())));
+        shouldEqual(nestedContractShadows, List.of());
+    }
+
+    public void it_authorizes_tag_signing_through_the_single_canonical_top_level_contract() {
+        var signedMode = works.magrathea.git.repository.governance.domain.signing.TagSigningMode.SIGNED_REQUIRED;
+        var providerFacts = new works.magrathea.git.repository.governance.domain.signing.TagSigningFacts(
+                signedMode, true);
+        var payload = new works.magrathea.git.repository.governance.domain.signing.TagEvidencePayload(
+                "refs/tags/v1.0.0",
+                "v1.0.0",
+                "refs/heads/main",
+                "Alice <alice@example.com>",
+                "Release 1.0.0",
+                "op-fingerprint-1");
+        CompiledPolicy signedPolicy = CompiledPolicy.withTagSigningMode(List.of(), signedMode);
+
+        works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization authorization =
+                signedPolicy.authorizeTagSigning(providerFacts);
+        var expectedEvidence = new works.magrathea.git.repository.governance.domain.signing.TagDecisionEvidence(
+                "magrathea-tag-signing-provider",
+                "1.0.0",
+                "immutable-v1-root",
+                List.of("1.0.0", "1.0.0"));
+        var unsignedPolicy = CompiledPolicy.withTagSigningMode(
+                List.of(), works.magrathea.git.repository.governance.domain.signing.TagSigningMode.UNSIGNED);
+        var unsignedFacts = new works.magrathea.git.repository.governance.domain.signing.TagSigningFacts(
+                works.magrathea.git.repository.governance.domain.signing.TagSigningMode.UNSIGNED, false);
+        var noProviderFacts = new works.magrathea.git.repository.governance.domain.signing.TagSigningFacts(
+                signedMode, false);
+        var downgradeFacts = new works.magrathea.git.repository.governance.domain.signing.TagSigningFacts(
+                works.magrathea.git.repository.governance.domain.signing.TagSigningMode.UNSIGNED, false);
+        List<String> nestedContractShadows = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
+                .map(Class::getSimpleName)
+                .filter(List.of(
+                        "TagSigningMode",
+                        "TagSigningFacts",
+                        "TagEvidencePayload",
+                        "TagDecisionEvidence",
+                        "TagSigningAuthorization")::contains)
+                .sorted()
+                .toList();
+
+        shouldEqual(signedPolicy.snapshot().semanticHash(),
+                "sha256:67451422ca10dc964172f84c0430dcb453220a9c1f7c6649d930423317d95743");
+        shouldEqual(unsignedPolicy.snapshot().semanticHash(),
+                "sha256:db6f6897f181d30c224b89608bfdc2a2f3905cf4d5b1f9548e9b38d60fb8e92b");
+        shouldEqual(
+                List.of(
+                        signedPolicy.snapshot().tagSigningMode().getClass(),
+                        providerFacts.getClass(),
+                        payload.getClass(),
+                        authorization.evidence().orElseThrow().getClass(),
+                        authorization.getClass()),
+                List.of(
+                        works.magrathea.git.repository.governance.domain.signing.TagSigningMode.class,
+                        works.magrathea.git.repository.governance.domain.signing.TagSigningFacts.class,
+                        works.magrathea.git.repository.governance.domain.signing.TagEvidencePayload.class,
+                        works.magrathea.git.repository.governance.domain.signing.TagDecisionEvidence.class,
+                        works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization.class));
+        shouldEqual(authorization, new works.magrathea.git.repository.governance.domain.signing
+                .TagSigningAuthorization(Decision.ALLOW, List.of(), Optional.of(expectedEvidence)));
+        shouldEqual(expectedEvidence.trustVersions(), List.of("1.0.0"));
+        shouldEqual(
+                List.of(
+                        payload.tagRef(),
+                        payload.tagName(),
+                        payload.directCommitTarget(),
+                        payload.tagger(),
+                        payload.message(),
+                        payload.operationFingerprint()),
+                List.of(
+                        "refs/tags/v1.0.0",
+                        "v1.0.0",
+                        "refs/heads/main",
+                        "Alice <alice@example.com>",
+                        "Release 1.0.0",
+                        "op-fingerprint-1"));
+        shouldEqual(
+                unsignedPolicy.authorizeTagSigning(unsignedFacts),
+                new works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization(
+                        Decision.ALLOW, List.of(), Optional.empty()));
+        shouldEqual(
+                signedPolicy.authorizeTagSigning(noProviderFacts),
+                new works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-TAG-SIGN-001", "missing compatible signing provider")),
+                        Optional.empty()));
+        shouldEqual(
+                signedPolicy.authorizeTagSigning(downgradeFacts),
+                new works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic("GOV-TAG-SIGN-012", "no downgrade to UNSIGNED")),
+                        Optional.empty()));
         shouldEqual(nestedContractShadows, List.of());
     }
 

@@ -7,7 +7,6 @@ import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
@@ -18,6 +17,7 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStart
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.rules.Rule;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
 
 /**
  * Package-private compiler responsible for constructing the canonical

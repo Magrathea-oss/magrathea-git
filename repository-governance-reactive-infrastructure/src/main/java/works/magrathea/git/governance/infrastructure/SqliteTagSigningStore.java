@@ -20,8 +20,8 @@ import works.magrathea.git.governance.repository.application.ResolveTagSigningAu
 import works.magrathea.git.governance.repository.application.TagSigningCompletion;
 import works.magrathea.git.governance.repository.application.TagSigningIntent;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagDecisionEvidence;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+import works.magrathea.git.repository.governance.domain.signing.TagDecisionEvidence;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
 
 /**
  * Durable SQLite adapter for tag signing lifecycle state, current authorization,

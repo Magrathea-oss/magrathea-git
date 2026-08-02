@@ -51,6 +51,9 @@ import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.rules.Evaluation;
 import works.magrathea.git.repository.governance.domain.rules.InputFacts;
 import works.magrathea.git.repository.governance.domain.rules.Rule;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningFacts;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
 
 public final class CompiledPolicy {
 
@@ -430,68 +433,6 @@ public final class CompiledPolicy {
     }
 
 
-
-    public enum TagSigningMode {
-        UNSIGNED,
-        SIGNED_REQUIRED
-    }
-
-    public record TagSigningFacts(
-            TagSigningMode chosenMode,
-            boolean providerAvailable) {
-        public TagSigningFacts {
-            Objects.requireNonNull(chosenMode, "chosenMode");
-        }
-    }
-
-    public record TagEvidencePayload(
-            String tagRef,
-            String tagName,
-            String directCommitTarget,
-            String tagger,
-            String message,
-            String operationFingerprint) {
-        public TagEvidencePayload {
-            requireExactRef(tagRef, "tagRef");
-            requireText(tagName, "tagName");
-            requireExactRef(directCommitTarget, "directCommitTarget");
-            requireText(tagger, "tagger");
-            requireText(message, "message");
-            requireText(operationFingerprint, "operationFingerprint");
-        }
-    }
-
-    public record TagDecisionEvidence(
-            String providerId,
-            String providerVersion,
-            String immutableTrustInput,
-            List<String> trustVersions) {
-        public TagDecisionEvidence {
-            requireText(providerId, "providerId");
-            requireText(providerVersion, "providerVersion");
-            requireText(immutableTrustInput, "immutableTrustInput");
-            trustVersions = Objects.requireNonNull(trustVersions, "trustVersions").stream()
-                    .map(version -> requireText(version, "trustVersion"))
-                    .sorted()
-                    .distinct()
-                    .toList();
-        }
-    }
-
-    public record TagSigningAuthorization(
-            Decision decision,
-            List<Diagnostic> diagnostics,
-            Optional<TagDecisionEvidence> evidence) {
-        public TagSigningAuthorization {
-            Objects.requireNonNull(decision, "decision");
-            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
-            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
-            evidence = Objects.requireNonNull(evidence, "evidence");
-            if (decision == Decision.DENY && evidence.isPresent()) {
-                throw new IllegalArgumentException("DENY must not have tag signing evidence");
-            }
-        }
-    }
 
     public enum IntegrationTarget { MAIN, DEVELOP, SUPPORT_LINE }
 

@@ -5,15 +5,15 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagDecisionEvidence;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+import works.magrathea.git.repository.governance.domain.signing.TagDecisionEvidence;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningFacts;
+import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
 
 final class TagSigningPolicy {
     private static final Diagnostic GOV_TAG_SIGN_001 = new Diagnostic(
