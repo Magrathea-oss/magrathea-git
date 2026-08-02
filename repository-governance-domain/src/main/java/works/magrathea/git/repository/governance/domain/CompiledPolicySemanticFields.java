@@ -8,6 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.rules.Rule;
@@ -34,11 +35,11 @@ final class CompiledPolicySemanticFields {
             .thenComparing(CompiledPolicy.DisposableRefDeclaration::exactBaseRef)
             .thenComparingInt(CompiledPolicy.DisposableRefDeclaration::reachabilityLimit)
             .thenComparingInt(declaration -> declaration.reviewRequired() ? 1 : 0);
-    static final Comparator<CompiledPolicy.LifecycleStartDeclaration> CANONICAL_LIFECYCLE_START_ORDER = Comparator
-            .comparing((CompiledPolicy.LifecycleStartDeclaration declaration) ->
+    static final Comparator<LifecycleStartDeclaration> CANONICAL_LIFECYCLE_START_ORDER = Comparator
+            .comparing((LifecycleStartDeclaration declaration) ->
                     declaration.operation().name())
-            .thenComparing(CompiledPolicy.LifecycleStartDeclaration::exactOriginRef)
-            .thenComparing(CompiledPolicy.LifecycleStartDeclaration::destinationPrefix)
+            .thenComparing(LifecycleStartDeclaration::exactOriginRef)
+            .thenComparing(LifecycleStartDeclaration::destinationPrefix)
             .thenComparing(declaration -> declaration.instanceMapping().name());
     static final Comparator<CompiledPolicy.LifecycleAbandonDeclaration> CANONICAL_LIFECYCLE_ABANDON_ORDER = Comparator
             .comparing((CompiledPolicy.LifecycleAbandonDeclaration declaration) ->
@@ -96,7 +97,7 @@ final class CompiledPolicySemanticFields {
             List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
             List<CompiledPolicy.CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
             List<CompiledPolicy.LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
-            List<CompiledPolicy.LifecycleStartDeclaration> lifecycleStartDeclarations,
+            List<LifecycleStartDeclaration> lifecycleStartDeclarations,
             List<CompiledPolicy.LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
             List<CompiledPolicy.SupportFinishDeclaration> supportFinishDeclarations,
             List<CompiledPolicy.DisposableRefDeclaration> disposableRefDeclarations,
@@ -275,8 +276,7 @@ final class CompiledPolicySemanticFields {
             fields.put("lifecycle.start.count",
                     Integer.toString(lifecycleStartDeclarations.size()));
             for (int index = 0; index < lifecycleStartDeclarations.size(); index++) {
-                CompiledPolicy.LifecycleStartDeclaration declaration =
-                        lifecycleStartDeclarations.get(index);
+                LifecycleStartDeclaration declaration = lifecycleStartDeclarations.get(index);
                 String prefix = "lifecycle.start." + index + ".";
                 fields.put(prefix + "operation", declaration.operation().name());
                 fields.put(prefix + "exactOriginRef",

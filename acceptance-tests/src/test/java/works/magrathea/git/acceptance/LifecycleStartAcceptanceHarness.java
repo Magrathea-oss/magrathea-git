@@ -30,8 +30,8 @@ import works.magrathea.git.governance.repository.application.RepositoryProfileBi
 import works.magrathea.git.governance.repository.application.ResolveCurrentLifecycleStartAuthorizationPort;
 import works.magrathea.git.governance.repository.application.ResolveCurrentRepositoryProfileBindingPort;
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartActiveInstanceMaximum;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartReviewGate;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartActiveInstanceMaximum;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartReviewGate;
 import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;

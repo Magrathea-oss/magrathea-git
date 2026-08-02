@@ -16,7 +16,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationId;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;

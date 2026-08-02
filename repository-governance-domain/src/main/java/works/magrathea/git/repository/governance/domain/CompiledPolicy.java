@@ -1,6 +1,5 @@
 package works.magrathea.git.repository.governance.domain;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
@@ -12,12 +11,14 @@ import works.magrathea.git.repository.governance.domain.integration.CrossReposit
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAuthorization;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleEffectPlan;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleFacts;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceClass;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartFacts;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
 import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
@@ -412,12 +413,6 @@ public final class CompiledPolicy {
 
     public enum AtomicityRequirement { REQUIRED, NOT_REQUIRED }
 
-    public enum LifecycleStartReviewGate { NONE }
-
-    public enum LifecycleStartActiveInstanceMaximum { NONE }
-
-    public enum LifecycleStartRefExpectation { EXPECTED_ZERO }
-
     public enum LifecycleAbandonAncestry { NONE }
 
     public enum LifecycleAbandonGate { NONE }
@@ -576,50 +571,6 @@ public final class CompiledPolicy {
             requireProfileSelection(candidateSelection, "candidateSelection");
             Objects.requireNonNull(acknowledgement, "acknowledgement");
             Objects.requireNonNull(conformanceEvidence, "conformanceEvidence");
-        }
-    }
-
-    public record LifecycleStartDeclaration(
-            LifecycleOperation operation,
-            String exactOriginRef,
-            String destinationPrefix,
-            LifecycleInstanceMapping instanceMapping) {
-        public LifecycleStartDeclaration {
-            Objects.requireNonNull(operation, "operation");
-            requireExactRef(exactOriginRef, "exactOriginRef");
-            requireRefMappingPrefix(destinationPrefix, "destinationPrefix", "refs/heads/", true);
-            Objects.requireNonNull(instanceMapping, "instanceMapping");
-        }
-
-        public LifecycleStartReviewGate reviewGate() {
-            return LifecycleStartReviewGate.NONE;
-        }
-
-        public LifecycleStartActiveInstanceMaximum activeInstanceMaximum() {
-            return LifecycleStartActiveInstanceMaximum.NONE;
-        }
-
-        private String destinationRef(String instance) {
-            return requireExactRef(destinationPrefix + instance, "destinationRef");
-        }
-    }
-
-    public record LifecycleStartFacts(
-            LifecycleOperation operation,
-            String instance,
-            String originRef,
-            String expectedOriginObjectId,
-            String currentOriginObjectId,
-            String destinationRef,
-            boolean destinationExpectedAbsent,
-            boolean destinationCurrentlyAbsent) {
-        public LifecycleStartFacts {
-            Objects.requireNonNull(operation, "operation");
-            Objects.requireNonNull(instance, "instance");
-            requireExactRef(originRef, "originRef");
-            requireText(expectedOriginObjectId, "expectedOriginObjectId");
-            requireText(currentOriginObjectId, "currentOriginObjectId");
-            requireExactRef(destinationRef, "destinationRef");
         }
     }
 
@@ -1327,75 +1278,6 @@ public final class CompiledPolicy {
             "GOV-LIFECYCLE-029", "Lifecycle completion is blocked while a release is active.");
     static final Diagnostic GOV_LIFECYCLE_030 = new Diagnostic(
             "GOV-LIFECYCLE-030", "Lifecycle completion interaction requires an active release but none is present and no-release target is not declared.");
-
-    public record LifecycleStartRefCreateEffect(
-            String destinationRef,
-            LifecycleStartRefExpectation expectedDestination,
-            String resultingObjectId) {
-        public LifecycleStartRefCreateEffect {
-            requireExactRef(destinationRef, "destinationRef");
-            Objects.requireNonNull(expectedDestination, "expectedDestination");
-            requireText(resultingObjectId, "resultingObjectId");
-        }
-    }
-
-    public record LifecycleStartSnapshotPlan(
-            LifecycleOperation operation,
-            String instance,
-            String lifecycleRef,
-            LifecycleState state,
-            String exactOriginRef,
-            String exactOriginObjectId) {
-        public LifecycleStartSnapshotPlan {
-            Objects.requireNonNull(operation, "operation");
-            requireSingleRefSegment(instance, "instance");
-            requireExactRef(lifecycleRef, "lifecycleRef");
-            Objects.requireNonNull(state, "state");
-            requireExactRef(exactOriginRef, "exactOriginRef");
-            requireText(exactOriginObjectId, "exactOriginObjectId");
-        }
-    }
-
-    public record LifecycleStartEffectPlan(
-            List<LifecycleStartRefCreateEffect> refCreates,
-            Optional<LifecycleStartSnapshotPlan> lifecycleSnapshot) {
-        public LifecycleStartEffectPlan {
-            refCreates = List.copyOf(Objects.requireNonNull(refCreates, "refCreates"));
-            refCreates.forEach(refCreate -> Objects.requireNonNull(refCreate, "refCreate"));
-            lifecycleSnapshot = Objects.requireNonNull(lifecycleSnapshot, "lifecycleSnapshot");
-            if (refCreates.size() > 1) {
-                throw new IllegalArgumentException("refCreates must contain at most one ref creation");
-            }
-            if (refCreates.isEmpty() != lifecycleSnapshot.isEmpty()) {
-                throw new IllegalArgumentException(
-                        "lifecycleSnapshot must be present exactly when a ref creation is present");
-            }
-            if (lifecycleSnapshot.isPresent()) {
-                LifecycleStartSnapshotPlan snapshotPlan = lifecycleSnapshot.orElseThrow();
-                LifecycleStartRefCreateEffect refCreate = refCreates.getFirst();
-                if (!refCreate.destinationRef().equals(snapshotPlan.lifecycleRef())
-                        || !refCreate.resultingObjectId().equals(snapshotPlan.exactOriginObjectId())) {
-                    throw new IllegalArgumentException(
-                            "ref creation and lifecycle snapshot must identify the same ref and origin object");
-                }
-            }
-        }
-    }
-
-    public record LifecycleStartAuthorization(
-            Decision decision,
-            List<Diagnostic> diagnostics,
-            LifecycleStartEffectPlan effectPlan) {
-        public LifecycleStartAuthorization {
-            Objects.requireNonNull(decision, "decision");
-            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
-            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
-            Objects.requireNonNull(effectPlan, "effectPlan");
-            if ((decision == Decision.ALLOW) != !effectPlan.refCreates().isEmpty()) {
-                throw new IllegalArgumentException("decision must agree with lifecycle start effect plan");
-            }
-        }
-    }
 
     public record LifecycleAbandonRefDeleteEffect(
             String sourceRef,

@@ -18,7 +18,7 @@ import works.magrathea.git.governance.application.PolicyYamlValidation;
 import works.magrathea.git.governance.application.ValidatedPolicyProfile;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
 import works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness;
 import works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness.Candidate;
 import works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness.CanonicalPath;

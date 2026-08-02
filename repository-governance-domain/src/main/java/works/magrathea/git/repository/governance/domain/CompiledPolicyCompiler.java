@@ -9,7 +9,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Compatibl
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot;

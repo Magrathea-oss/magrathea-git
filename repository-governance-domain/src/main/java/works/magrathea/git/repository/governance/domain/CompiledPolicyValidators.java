@@ -5,7 +5,7 @@ import java.util.Objects;
 
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
 import works.magrathea.git.repository.governance.domain.ProfileSelection;
 

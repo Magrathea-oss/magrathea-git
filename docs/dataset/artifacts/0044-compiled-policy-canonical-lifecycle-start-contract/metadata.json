@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "85d3a246-6967-4f6f-b7b7-70baca4676c8",
+  "parentTraceId": null,
+  "startedAt": "2026-08-02T02:08:54.727Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one cohesive ADR-0016 pure-domain slice: lifecycle-start authorization uses the existing canonical top-level `domain.lifecycle` start vocabulary end-to-end, with no corresponding CompiledPolicy shadows.\n\nInspect exact existing canonical types and migrate only the coherent lifecycle-start contract, expected to include roots/leaves such as:\n- LifecycleStartDeclaration\n- LifecycleStartFacts\n- LifecycleStartAuthorization\n- LifecycleStartEffectPlan\n- LifecycleStartRefCreateEffect\n- LifecycleStartSnapshotPlan\n- LifecycleStartRefExpectation\n- LifecycleStartReviewGate\n- LifecycleStartActiveInstanceMaximum\n- LifecycleState and LifecycleInstance only if they are semantically part of the existing canonical start result and not another family root.\nReuse already-canonical LifecycleOperation and LifecycleInstanceMapping; do not rework them.\n\nApproved one behavior: canonical start declaration + current canonical facts produces canonical one-ref-create/snapshot authorization with unchanged mapping, active-instance, review-gate, expected-zero, origin and ACTIVE-state semantics; no start shadows remain.\n\nRequirements: clean/fingerprint/baseline; exactly one end-to-end CompiledPolicySpec RED; RED before RefactorKit-backed refactor; preserve hashes/behavior; no other families or downstream/docs/Gherkin/Maven/dataset; GREEN selected/full/domain/diagnostics/diff; sealed trajectory and exact downstream refs. One cohesive start behavior.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "43ad5f6145851a64e9c87ba7e2364f7d248eccb2",
+    "tree": "5f3d8ce05a478472fc0de134bdba913b4650b401",
+    "statusPorcelainV2": ""
+  }
+}

@@ -58,15 +58,15 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartActiveInstanceMaximum;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartRefCreateEffect;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartRefExpectation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartReviewGate;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartSnapshotPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartActiveInstanceMaximum;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartEffectPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartRefCreateEffect;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartRefExpectation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartReviewGate;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartSnapshotPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleState;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceClass;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
@@ -313,6 +313,75 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                         "GOV-LIFECYCLE-009", "Lifecycle facts satisfy a declared transition.")),
                 expectedPlan));
         shouldEqual(effectPlan, expectedPlan);
+        shouldEqual(nestedContractShadows, List.of());
+    }
+
+    public void it_authorizes_lifecycle_start_through_the_single_canonical_top_level_contract() {
+        LifecycleOperation operation = new LifecycleOperation("start-change");
+        LifecycleStartDeclaration declaration = new LifecycleStartDeclaration(
+                operation,
+                "refs/heads/trunk",
+                "refs/heads/change/",
+                LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX);
+        LifecycleStartFacts currentFacts = new LifecycleStartFacts(
+                operation,
+                "42",
+                "refs/heads/trunk",
+                "origin-tip",
+                "origin-tip",
+                "refs/heads/change/42",
+                true,
+                true);
+        CompiledPolicy policy = CompiledPolicy.withLifecycleStarts(List.of(), List.of(declaration));
+
+        LifecycleStartAuthorization authorization = policy.authorizeLifecycleStart(currentFacts);
+        LifecycleStartEffectPlan expectedPlan = new LifecycleStartEffectPlan(
+                List.of(new LifecycleStartRefCreateEffect(
+                        "refs/heads/change/42",
+                        LifecycleStartRefExpectation.EXPECTED_ZERO,
+                        "origin-tip")),
+                Optional.of(new LifecycleStartSnapshotPlan(
+                        operation,
+                        "42",
+                        "refs/heads/change/42",
+                        works.magrathea.git.repository.governance.domain.lifecycle.LifecycleState.ACTIVE,
+                        "refs/heads/trunk",
+                        "origin-tip")));
+        List<String> nestedContractShadows = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
+                .map(Class::getSimpleName)
+                .filter(List.of(
+                        "LifecycleStartDeclaration",
+                        "LifecycleStartFacts",
+                        "LifecycleStartAuthorization",
+                        "LifecycleStartEffectPlan",
+                        "LifecycleStartRefCreateEffect",
+                        "LifecycleStartSnapshotPlan",
+                        "LifecycleStartRefExpectation",
+                        "LifecycleStartReviewGate",
+                        "LifecycleStartActiveInstanceMaximum")::contains)
+                .sorted()
+                .toList();
+
+        shouldEqual(policy.snapshot().lifecycleStartDeclarations(), List.of(declaration));
+        shouldEqual(
+                policy.snapshot().semanticHash(),
+                "sha256:ac0bb62f8375294492b1640b000519dbbb0deaee5e110384237237e4507f8306");
+        shouldEqual(declaration.instanceMapping(), LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX);
+        shouldEqual(
+                declaration.reviewGate(),
+                LifecycleStartReviewGate.NONE);
+        shouldEqual(
+                declaration.activeInstanceMaximum(),
+                LifecycleStartActiveInstanceMaximum.NONE);
+        shouldEqual(currentFacts.originRef(), declaration.exactOriginRef());
+        shouldEqual(currentFacts.expectedOriginObjectId(), "origin-tip");
+        shouldEqual(authorization, new LifecycleStartAuthorization(
+                Decision.ALLOW,
+                List.of(new Diagnostic(
+                        "GOV-LIFECYCLE-START-009",
+                        "Lifecycle start facts authorize one expected-zero ref creation and ACTIVE snapshot.")),
+                expectedPlan));
+        shouldEqual(authorization.effectPlan(), expectedPlan);
         shouldEqual(nestedContractShadows, List.of());
     }
 
@@ -3028,7 +3097,7 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                                 declaration.operation(),
                                 instance,
                                 destinationRef,
-                                LifecycleState.ACTIVE,
+                                works.magrathea.git.repository.governance.domain.lifecycle.LifecycleState.ACTIVE,
                                 declaration.exactOriginRef(),
                                 originObjectId))));
     }

@@ -6,14 +6,14 @@ import java.util.Objects;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartRefCreateEffect;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartRefExpectation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartSnapshotPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleState;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartEffectPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartRefCreateEffect;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartRefExpectation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartSnapshotPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleState;
 
 final class LifecycleStartPolicy {
     private static final Diagnostic NOT_DECLARED = new Diagnostic(

@@ -18,10 +18,10 @@ import works.magrathea.git.governance.repository.application.ResolvePublishedPro
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartRefExpectation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleState;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartRefExpectation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleState;
 
 /**
  * REQ-GOV-028 application orchestration. It reauthorizes and reloads every pinned fact after
