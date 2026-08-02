@@ -4,12 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import works.magrathea.git.repository.governance.domain.merge.MergeEffectPlan;
+import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeAuthorization;
+import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
+import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeFacts;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;
 
 final class PullRequestMergePolicy {
     private static final Diagnostic MERGE_NOT_DECLARED = new Diagnostic(
@@ -41,19 +41,19 @@ final class PullRequestMergePolicy {
             return deniedMerge(MERGE_FACTS_MISSING);
         }
 
-        PullRequestMergeDeclaration decl = declaration.orElseThrow();
+        PullRequestMergeDeclaration canonicalDeclaration = declaration.orElseThrow();
         PullRequestMergeFacts facts = suppliedFacts.orElseThrow();
         List<Diagnostic> diagnostics = new ArrayList<>();
-        if (!decl.exactTargetRefs().contains(facts.targetRef())) {
+        if (!canonicalDeclaration.exactTargetRefs().contains(facts.targetRef())) {
             diagnostics.add(MERGE_TARGET_NOT_DECLARED);
         }
-        if (!decl.allowedStrategies().contains(facts.chosenStrategy())) {
+        if (!canonicalDeclaration.allowedStrategies().contains(facts.chosenStrategy())) {
             diagnostics.add(MERGE_STRATEGY_NOT_ALLOWED);
         }
-        if (facts.currentApprovals() < decl.minimumApprovals()) {
+        if (facts.currentApprovals() < canonicalDeclaration.minimumApprovals()) {
             diagnostics.add(MERGE_APPROVALS_INSUFFICIENT);
         }
-        if (!facts.successfulChecks().containsAll(decl.requiredChecks())) {
+        if (!facts.successfulChecks().containsAll(canonicalDeclaration.requiredChecks())) {
             diagnostics.add(MERGE_REQUIRED_CHECKS_MISSING);
         }
         if (!diagnostics.isEmpty()) {

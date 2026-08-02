@@ -8,6 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.rules.Rule;
 import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
 
@@ -91,7 +92,7 @@ final class CompiledPolicySemanticFields {
             String compilerId,
             List<Rule> rules,
             Optional<BootstrapDeclaration> bootstrapDeclaration,
-            Optional<CompiledPolicy.PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
             List<CompiledPolicy.LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
             List<CompiledPolicy.CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
             List<CompiledPolicy.LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,

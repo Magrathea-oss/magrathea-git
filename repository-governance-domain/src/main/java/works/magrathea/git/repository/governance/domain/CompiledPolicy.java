@@ -14,6 +14,9 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompl
 import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
+import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeAuthorization;
+import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
+import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeFacts;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.rules.Evaluation;
@@ -1269,62 +1272,6 @@ public final class CompiledPolicy {
         }
     }
 
-    public record PullRequestMergeDeclaration(
-            List<String> exactTargetRefs,
-            List<MergeStrategy> allowedStrategies,
-            int minimumApprovals,
-            List<String> requiredChecks) {
-        public PullRequestMergeDeclaration {
-            exactTargetRefs = Objects.requireNonNull(exactTargetRefs, "exactTargetRefs").stream()
-                    .map(ref -> requireText(ref, "exactTargetRef"))
-                    .sorted()
-                    .distinct()
-                    .toList();
-            if (exactTargetRefs.isEmpty()) {
-                throw new IllegalArgumentException("exactTargetRefs must not be empty");
-            }
-            allowedStrategies = Objects.requireNonNull(allowedStrategies, "allowedStrategies").stream()
-                    .map(strategy -> Objects.requireNonNull(strategy, "allowedStrategy"))
-                    .sorted(Comparator.comparing(Enum::name))
-                    .distinct()
-                    .toList();
-            if (allowedStrategies.isEmpty()) {
-                throw new IllegalArgumentException("allowedStrategies must not be empty");
-            }
-            if (minimumApprovals < 0) {
-                throw new IllegalArgumentException("minimumApprovals must not be negative");
-            }
-            requiredChecks = Objects.requireNonNull(requiredChecks, "requiredChecks").stream()
-                    .map(check -> requireText(check, "requiredCheck"))
-                    .sorted()
-                    .distinct()
-                    .toList();
-        }
-    }
-
-    public record PullRequestMergeFacts(
-            String targetRef,
-            String sourceTip,
-            String targetTip,
-            int currentApprovals,
-            List<String> successfulChecks,
-            MergeStrategy chosenStrategy) {
-        public PullRequestMergeFacts {
-            requireText(targetRef, "targetRef");
-            requireText(sourceTip, "sourceTip");
-            requireText(targetTip, "targetTip");
-            if (currentApprovals < 0) {
-                throw new IllegalArgumentException("currentApprovals must not be negative");
-            }
-            successfulChecks = Objects.requireNonNull(successfulChecks, "successfulChecks").stream()
-                    .map(check -> requireText(check, "successfulCheck"))
-                    .sorted()
-                    .distinct()
-                    .toList();
-            Objects.requireNonNull(chosenStrategy, "chosenStrategy");
-        }
-    }
-
     public record Snapshot(
             String schemaId,
             String compilerId,
@@ -1451,29 +1398,6 @@ public final class CompiledPolicy {
             "GOV-LIFECYCLE-029", "Lifecycle completion is blocked while a release is active.");
     static final Diagnostic GOV_LIFECYCLE_030 = new Diagnostic(
             "GOV-LIFECYCLE-030", "Lifecycle completion interaction requires an active release but none is present and no-release target is not declared.");
-
-    public record MergeEffectPlan(List<MergeStrategy> strategies) {
-        public MergeEffectPlan {
-            strategies = List.copyOf(Objects.requireNonNull(strategies, "strategies"));
-            strategies.forEach(strategy -> Objects.requireNonNull(strategy, "strategy"));
-            if (strategies.size() > 1) {
-                throw new IllegalArgumentException("strategies must contain at most one merge strategy");
-            }
-        }
-    }
-
-    public record PullRequestMergeAuthorization(
-            Decision decision, List<Diagnostic> diagnostics, MergeEffectPlan effectPlan) {
-        public PullRequestMergeAuthorization {
-            Objects.requireNonNull(decision, "decision");
-            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
-            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
-            Objects.requireNonNull(effectPlan, "effectPlan");
-            if ((decision == Decision.ALLOW) != !effectPlan.strategies().isEmpty()) {
-                throw new IllegalArgumentException("decision must agree with merge effect plan");
-            }
-        }
-    }
 
     public record LifecycleTransitionEffect(
             LifecycleOperation operation,

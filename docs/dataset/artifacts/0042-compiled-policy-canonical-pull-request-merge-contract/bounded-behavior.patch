@@ -1,0 +1,259 @@
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+index ab6a1a5..15b066a 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+@@ -14,6 +14,9 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompl
+ import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
+ import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
++import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeAuthorization;
++import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
++import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeFacts;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+ import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+ import works.magrathea.git.repository.governance.domain.rules.Evaluation;
+@@ -1269,62 +1272,6 @@ public final class CompiledPolicy {
+         }
+     }
+ 
+-    public record PullRequestMergeDeclaration(
+-            List<String> exactTargetRefs,
+-            List<MergeStrategy> allowedStrategies,
+-            int minimumApprovals,
+-            List<String> requiredChecks) {
+-        public PullRequestMergeDeclaration {
+-            exactTargetRefs = Objects.requireNonNull(exactTargetRefs, "exactTargetRefs").stream()
+-                    .map(ref -> requireText(ref, "exactTargetRef"))
+-                    .sorted()
+-                    .distinct()
+-                    .toList();
+-            if (exactTargetRefs.isEmpty()) {
+-                throw new IllegalArgumentException("exactTargetRefs must not be empty");
+-            }
+-            allowedStrategies = Objects.requireNonNull(allowedStrategies, "allowedStrategies").stream()
+-                    .map(strategy -> Objects.requireNonNull(strategy, "allowedStrategy"))
+-                    .sorted(Comparator.comparing(Enum::name))
+-                    .distinct()
+-                    .toList();
+-            if (allowedStrategies.isEmpty()) {
+-                throw new IllegalArgumentException("allowedStrategies must not be empty");
+-            }
+-            if (minimumApprovals < 0) {
+-                throw new IllegalArgumentException("minimumApprovals must not be negative");
+-            }
+-            requiredChecks = Objects.requireNonNull(requiredChecks, "requiredChecks").stream()
+-                    .map(check -> requireText(check, "requiredCheck"))
+-                    .sorted()
+-                    .distinct()
+-                    .toList();
+-        }
+-    }
+-
+-    public record PullRequestMergeFacts(
+-            String targetRef,
+-            String sourceTip,
+-            String targetTip,
+-            int currentApprovals,
+-            List<String> successfulChecks,
+-            MergeStrategy chosenStrategy) {
+-        public PullRequestMergeFacts {
+-            requireText(targetRef, "targetRef");
+-            requireText(sourceTip, "sourceTip");
+-            requireText(targetTip, "targetTip");
+-            if (currentApprovals < 0) {
+-                throw new IllegalArgumentException("currentApprovals must not be negative");
+-            }
+-            successfulChecks = Objects.requireNonNull(successfulChecks, "successfulChecks").stream()
+-                    .map(check -> requireText(check, "successfulCheck"))
+-                    .sorted()
+-                    .distinct()
+-                    .toList();
+-            Objects.requireNonNull(chosenStrategy, "chosenStrategy");
+-        }
+-    }
+-
+     public record Snapshot(
+             String schemaId,
+             String compilerId,
+@@ -1452,29 +1399,6 @@ public final class CompiledPolicy {
+     static final Diagnostic GOV_LIFECYCLE_030 = new Diagnostic(
+             "GOV-LIFECYCLE-030", "Lifecycle completion interaction requires an active release but none is present and no-release target is not declared.");
+ 
+-    public record MergeEffectPlan(List<MergeStrategy> strategies) {
+-        public MergeEffectPlan {
+-            strategies = List.copyOf(Objects.requireNonNull(strategies, "strategies"));
+-            strategies.forEach(strategy -> Objects.requireNonNull(strategy, "strategy"));
+-            if (strategies.size() > 1) {
+-                throw new IllegalArgumentException("strategies must contain at most one merge strategy");
+-            }
+-        }
+-    }
+-
+-    public record PullRequestMergeAuthorization(
+-            Decision decision, List<Diagnostic> diagnostics, MergeEffectPlan effectPlan) {
+-        public PullRequestMergeAuthorization {
+-            Objects.requireNonNull(decision, "decision");
+-            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
+-            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
+-            Objects.requireNonNull(effectPlan, "effectPlan");
+-            if ((decision == Decision.ALLOW) != !effectPlan.strategies().isEmpty()) {
+-                throw new IllegalArgumentException("decision must agree with merge effect plan");
+-            }
+-        }
+-    }
+-
+     public record LifecycleTransitionEffect(
+             LifecycleOperation operation,
+             String sourceRef,
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
+index d94ac57..f2fd73d 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
+@@ -11,7 +11,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
++import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
+index d2b087e..2c85a8e 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
+@@ -8,6 +8,7 @@ import java.util.Objects;
+ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+ import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
++import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
+ import works.magrathea.git.repository.governance.domain.rules.Rule;
+ import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
+ 
+@@ -91,7 +92,7 @@ final class CompiledPolicySemanticFields {
+             String compilerId,
+             List<Rule> rules,
+             Optional<BootstrapDeclaration> bootstrapDeclaration,
+-            Optional<CompiledPolicy.PullRequestMergeDeclaration> pullRequestMergeDeclaration,
++            Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+             List<CompiledPolicy.LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+             List<CompiledPolicy.CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+             List<CompiledPolicy.LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/PullRequestMergePolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/PullRequestMergePolicy.java
+index b21a8b0..d0ef6bf 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/PullRequestMergePolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/PullRequestMergePolicy.java
+@@ -4,12 +4,12 @@ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.Objects;
+ import java.util.Optional;
++import works.magrathea.git.repository.governance.domain.merge.MergeEffectPlan;
++import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeAuthorization;
++import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
++import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeFacts;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+ import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeEffectPlan;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeAuthorization;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;
+ 
+ final class PullRequestMergePolicy {
+     private static final Diagnostic MERGE_NOT_DECLARED = new Diagnostic(
+@@ -41,19 +41,19 @@ final class PullRequestMergePolicy {
+             return deniedMerge(MERGE_FACTS_MISSING);
+         }
+ 
+-        PullRequestMergeDeclaration decl = declaration.orElseThrow();
++        PullRequestMergeDeclaration canonicalDeclaration = declaration.orElseThrow();
+         PullRequestMergeFacts facts = suppliedFacts.orElseThrow();
+         List<Diagnostic> diagnostics = new ArrayList<>();
+-        if (!decl.exactTargetRefs().contains(facts.targetRef())) {
++        if (!canonicalDeclaration.exactTargetRefs().contains(facts.targetRef())) {
+             diagnostics.add(MERGE_TARGET_NOT_DECLARED);
+         }
+-        if (!decl.allowedStrategies().contains(facts.chosenStrategy())) {
++        if (!canonicalDeclaration.allowedStrategies().contains(facts.chosenStrategy())) {
+             diagnostics.add(MERGE_STRATEGY_NOT_ALLOWED);
+         }
+-        if (facts.currentApprovals() < decl.minimumApprovals()) {
++        if (facts.currentApprovals() < canonicalDeclaration.minimumApprovals()) {
+             diagnostics.add(MERGE_APPROVALS_INSUFFICIENT);
+         }
+-        if (!facts.successfulChecks().containsAll(decl.requiredChecks())) {
++        if (!facts.successfulChecks().containsAll(canonicalDeclaration.requiredChecks())) {
+             diagnostics.add(MERGE_REQUIRED_CHECKS_MISSING);
+         }
+         if (!diagnostics.isEmpty()) {
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+index 12ec31a..9b43c74 100644
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+@@ -71,11 +71,11 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionEffect;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeEffectPlan;
++import works.magrathea.git.repository.governance.domain.merge.MergeEffectPlan;
+ import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeAuthorization;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;
++import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeAuthorization;
++import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
++import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeFacts;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
+ import works.magrathea.git.repository.governance.domain.rules.Rule;
+ import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
+@@ -190,6 +190,51 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
+                 true);
+     }
+ 
++    public void it_authorizes_pull_request_merge_through_the_single_canonical_top_level_contract() {
++        PullRequestMergeDeclaration declaration = new PullRequestMergeDeclaration(
++                List.of("refs/heads/main"),
++                List.of(MergeStrategy.SQUASH),
++                2,
++                List.of("security", "build"));
++        PullRequestMergeFacts currentFacts = new PullRequestMergeFacts(
++                "refs/heads/main",
++                "source-tip",
++                "target-tip",
++                2,
++                List.of("security", "build"),
++                MergeStrategy.SQUASH);
++        CompiledPolicy policy = CompiledPolicy.withPullRequestMerge(List.of(), declaration);
++
++        PullRequestMergeAuthorization authorization =
++                policy.authorizePullRequestMerge(Optional.of(currentFacts));
++        MergeEffectPlan effectPlan = authorization.effectPlan();
++        List<String> nestedContractShadows = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
++                .map(Class::getSimpleName)
++                .filter(List.of(
++                        "PullRequestMergeDeclaration",
++                        "PullRequestMergeFacts",
++                        "PullRequestMergeAuthorization",
++                        "MergeEffectPlan")::contains)
++                .sorted()
++                .toList();
++
++        shouldEqual(policy.snapshot().pullRequestMergeDeclaration(), Optional.of(declaration));
++        shouldEqual(
++                List.of(declaration.minimumApprovals(), currentFacts.currentApprovals()),
++                List.of(2, 2));
++        shouldEqual(declaration.requiredChecks(), List.of("build", "security"));
++        shouldEqual(currentFacts.successfulChecks(), List.of("build", "security"));
++        shouldEqual(currentFacts.targetRef(), "refs/heads/main");
++        shouldEqual(currentFacts.chosenStrategy(), MergeStrategy.SQUASH);
++        shouldEqual(authorization, new PullRequestMergeAuthorization(
++                Decision.ALLOW,
++                List.of(new Diagnostic(
++                        "GOV-MERGE-007", "Pull-request merge facts satisfy the policy declaration.")),
++                new MergeEffectPlan(List.of(MergeStrategy.SQUASH))));
++        shouldEqual(effectPlan.strategies(), List.of(MergeStrategy.SQUASH));
++        shouldEqual(nestedContractShadows, List.of());
++    }
++
+     public void it_evaluates_exact_rules_through_the_single_canonical_rules_vocabulary() {
+         Rule allowMain = new Rule(
+                 new ExactMatcher("refs/heads/main", Optional.empty()), RuleEffect.ALLOW);

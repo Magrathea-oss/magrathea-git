@@ -71,11 +71,11 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionEffect;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.MergeEffectPlan;
+import works.magrathea.git.repository.governance.domain.merge.MergeEffectPlan;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.PullRequestMergeFacts;
+import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeAuthorization;
+import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
+import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
 import works.magrathea.git.repository.governance.domain.rules.Rule;
 import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
@@ -188,6 +188,51 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
                         .noneMatch(type -> type.getSimpleName().equals("MergeStrategy")),
                 true);
+    }
+
+    public void it_authorizes_pull_request_merge_through_the_single_canonical_top_level_contract() {
+        PullRequestMergeDeclaration declaration = new PullRequestMergeDeclaration(
+                List.of("refs/heads/main"),
+                List.of(MergeStrategy.SQUASH),
+                2,
+                List.of("security", "build"));
+        PullRequestMergeFacts currentFacts = new PullRequestMergeFacts(
+                "refs/heads/main",
+                "source-tip",
+                "target-tip",
+                2,
+                List.of("security", "build"),
+                MergeStrategy.SQUASH);
+        CompiledPolicy policy = CompiledPolicy.withPullRequestMerge(List.of(), declaration);
+
+        PullRequestMergeAuthorization authorization =
+                policy.authorizePullRequestMerge(Optional.of(currentFacts));
+        MergeEffectPlan effectPlan = authorization.effectPlan();
+        List<String> nestedContractShadows = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
+                .map(Class::getSimpleName)
+                .filter(List.of(
+                        "PullRequestMergeDeclaration",
+                        "PullRequestMergeFacts",
+                        "PullRequestMergeAuthorization",
+                        "MergeEffectPlan")::contains)
+                .sorted()
+                .toList();
+
+        shouldEqual(policy.snapshot().pullRequestMergeDeclaration(), Optional.of(declaration));
+        shouldEqual(
+                List.of(declaration.minimumApprovals(), currentFacts.currentApprovals()),
+                List.of(2, 2));
+        shouldEqual(declaration.requiredChecks(), List.of("build", "security"));
+        shouldEqual(currentFacts.successfulChecks(), List.of("build", "security"));
+        shouldEqual(currentFacts.targetRef(), "refs/heads/main");
+        shouldEqual(currentFacts.chosenStrategy(), MergeStrategy.SQUASH);
+        shouldEqual(authorization, new PullRequestMergeAuthorization(
+                Decision.ALLOW,
+                List.of(new Diagnostic(
+                        "GOV-MERGE-007", "Pull-request merge facts satisfy the policy declaration.")),
+                new MergeEffectPlan(List.of(MergeStrategy.SQUASH))));
+        shouldEqual(effectPlan.strategies(), List.of(MergeStrategy.SQUASH));
+        shouldEqual(nestedContractShadows, List.of());
     }
 
     public void it_evaluates_exact_rules_through_the_single_canonical_rules_vocabulary() {

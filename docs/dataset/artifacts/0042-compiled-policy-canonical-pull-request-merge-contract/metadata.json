@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "dd349754-9a95-45ed-a2e7-8fee3ac7ee37",
+  "parentTraceId": null,
+  "startedAt": "2026-08-01T23:46:51.105Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one cohesive ADR-0016 pure-domain slice: pull-request merge authorization uses the single canonical existing top-level `domain.merge` vocabulary end-to-end, excluding MergeStrategy which is already migrated.\n\nInspect the canonical merge package and migrate the coherent contract expected to include:\n- PullRequestMergeDeclaration\n- PullRequestMergeFacts\n- PullRequestMergeAuthorization\n- MergeEffectPlan\n(use exact existing canonical types; no unrelated lifecycle merge intents).\n\nApproved one behavior: canonical declaration + canonical current facts produce canonical authorization/effect plan with unchanged approvals/checks/strategy/target semantics, and CompiledPolicy declares no nested shadows for this contract.\n\nRequirements:\n1. Clean baseline/fingerprint/domain specs.\n2. Exactly one meaningful end-to-end CompiledPolicySpec RED example using all contract types and proving nested-shadow absence.\n3. RED before refactor.\n4. RefactorKit preview/apply; remove only these nested declarations and migrate domain production/spec references; preserve hashes/behavior.\n5. No app/infra/acceptance/docs/Gherkin/Maven/dataset/other families/aliases.\n6. GREEN selected/full CompiledPolicySpec/domain Maven/diagnostics/diff.\n7. Sealed trajectory and exact downstream references.\n\nOne cohesive merge-authorization behavior.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "38339846b82b4af8d9dd26c1c6d21bfac1de1590",
+    "tree": "1270d6c1488d62a07b16e68d7c577936e6b6995a",
+    "statusPorcelainV2": ""
+  }
+}
