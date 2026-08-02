@@ -1,0 +1,1324 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0045-compiled-policy-canonical-lifecycle-abandon-contract",
+  "parentEpisodeId": "0015-compiled-policy-lifecycle-abandonment",
+  "continuationId": "compiled-policy-canonical-lifecycle-abandon-contract",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v9",
+    "toolRegistryVersion": "sha256:e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+    "initialCommit": "5e5a5b3a7ca72f6ed54cf0a113a458ac1fa00a39",
+    "initialTree": "71f4961a6d8178cb743093ee9617f89ddbf65656",
+    "finalCommit": "5e5a5b3a7ca72f6ed54cf0a113a458ac1fa00a39",
+    "finalTree": "b34441eab7d9bdbfb3e5b72799a95e6c31e399bc",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-3790931",
+      "commit": null,
+      "fingerprint": "launcher=1.0.0-RC4-dev-3790931; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 JShell and JavaSpec profile; project Maven release 21",
+    "buildTool": "Maven Wrapper; 3.9.11 distribution path observed, version command not captured",
+    "repositoryStatus": "Clean initial worktree; exact uncommitted six-path pure-domain delta; unchanged HEAD; captured final temporary-index tree b34441eab7d9bdbfb3e5b72799a95e6c31e399bc.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement one cohesive ADR-0016 pure-domain slice: lifecycle-abandon authorization uses the existing canonical top-level `domain.lifecycle` abandonment vocabulary end-to-end, with no corresponding CompiledPolicy shadows.\n\nInspect exact existing canonical types and migrate the full coherent abandonment contract, expected to include its declaration, facts, authorization, effect plan, explanation, ancestry/gate/disposition/scope values, ref-delete/result, state transition, and the shared canonical LifecycleState/LifecycleInstance only where actually part of this contract. Reuse canonical LifecycleOperation/InstanceMapping/SourceDisposition already migrated. Exclude lifecycle completion/start/support roots and unrelated leaves.\n\nApproved one behavior: canonical active lifecycle facts evaluated against canonical abandon declaration produce canonical expected-ID source deletion and ABANDONED state transition/diagnostics/explanation with unchanged fail-closed semantics; no abandonment shadows remain.\n\nRequirements: clean fingerprint/baseline; exactly one end-to-end CompiledPolicySpec RED; RED before RefactorKit-backed refactor; preserve hash/behavior; no downstream/docs/Gherkin/Maven/dataset/other families/aliases; GREEN selected/full/domain/diagnostics/diff; sealed trajectory and exact downstream refs. One coherent abandonment behavior.",
+    "requirements": [
+      "ADR-0016 canonical Repository Governance policy vocabulary.",
+      "Canonical lifecycle-abandon declaration and ACTIVE facts produce canonical expected-ID source deletion, ACTIVE-to-ABANDONED transition, diagnostics, and explanation while stale facts fail closed and semantic identity remains stable.",
+      "CompiledPolicy declares none of the 13 LifecycleAbandon shadows and no nested LifecycleState.",
+      "LifecycleInstance remains excluded because the canonical abandonment contract carries the validated instance segment as String; LifecycleOperation, LifecycleInstanceMapping, and SourceDisposition remain reused canonical leaves.",
+      "No other lifecycle family, compatibility alias, application, infrastructure, acceptance, documentation, Gherkin, Maven, or existing dataset change is introduced."
+    ],
+    "requirementIds": [
+      "ADR-0016"
+    ],
+    "scenarioIds": [
+      "ADR-0016-CANONICAL-LIFECYCLE-ABANDON"
+    ],
+    "allowedFiles": [
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyValidators.java",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleAbandonPolicy.java",
+      "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleAbandon*.java (read-only canonical stability evidence)",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleState.java (read-only canonical evidence)",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleInstance.java (read-only exclusion evidence)",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleOperation.java (read-only reused canonical evidence)",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleInstanceMapping.java (read-only reused canonical evidence)",
+      "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/SourceDisposition.java (read-only reused canonical evidence)",
+      "repository-governance-domain/target/** (ignored verification/tooling evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "The immutable source is a complete sealed spec-driven pure-domain JavaSpec RAW_EVENT_STREAM with exact executable provenance, a clean initial Git boundary, one behavior and one new example, chronological meaningful structural RED/GREEN, exact six-path scope, 13 abandonment shadows plus LifecycleState removed, LifecycleInstance explicitly excluded, complete patch/tree binding, preserved semantic identity, and broad GREEN. Raw behavior is accepted. No SFT view is emitted in this chronology-only pass, and the current parent-owned agent-contract gate blocks candidate readiness.",
+    "checks": [
+      {
+        "name": "sourceHashesAndSeal",
+        "status": "PASS",
+        "evidence": "Supplied and independently recomputed events, metadata, seal, and patch SHA-256 values agree; the seal is complete with exit code 0 and exactly six changed tracked Java paths."
+      },
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "All 748 zero-rooted, sorted-canonical JSON SHA-256 links, contiguous sequence numbers, supplied source hashes, seal bindings, and terminal event hash were independently recomputed."
+      },
+      {
+        "name": "toolCallResultPairing",
+        "status": "PASS",
+        "evidence": "All 123 structured assistant calls match unique tool starts, execution ends, standalone complete tool-result messages, and turn-end copies in strict chronology. Tool names, bounded arguments, result content, details, and error flags match exactly."
+      },
+      {
+        "name": "agentPromptWorkflow",
+        "status": "PASS",
+        "evidence": "RAW_EVENT_STREAM, bdd-java, spec-driven, implementation prompt v9, runtime prompt v11, openai-codex/gpt-5.6-sol, installed agent-definition hash, and both registry fingerprints are bound."
+      },
+      {
+        "name": "initialGitBoundary",
+        "status": "PASS",
+        "evidence": "Metadata, seal, and sequence 50 record a clean initial worktree at commit 5e5a5b3a7ca72f6ed54cf0a113a458ac1fa00a39 and tree 71f4961a6d8178cb743093ee9617f89ddbf65656."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Pre-baseline sequence 68 records launcher 1.0.0-RC4-dev-3790931, the exact selected Maven JAR path, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+      },
+      {
+        "name": "launcherPathCorrection",
+        "status": "WARN",
+        "evidence": "A first launcher command from the repository root uses ../bin/javaspec and exits 127 without writes. The corrected module-scoped fingerprint succeeds at sequence 68 before any baseline."
+      },
+      {
+        "name": "continuationBoundary",
+        "status": "PASS",
+        "evidence": "The initial tree contains the production subject, its specification, every target canonical abandonment type, LifecycleState, LifecycleInstance, LifecycleOperation, LifecycleInstanceMapping, and SourceDisposition. No describe or generation action occurred or was required."
+      },
+      {
+        "name": "discoveryScope",
+        "status": "WARN",
+        "evidence": "Two early recursive searches include historical dataset artifacts and produce harness-bounded output before discovery is narrowed to domain Java sources. They make no writes and do not affect RED/GREEN chronology."
+      },
+      {
+        "name": "refactorKitDiscovery",
+        "status": "WARN",
+        "evidence": "One nested-type definition form is unsupported and exits 1 without writes; canonical top-level symbol references and source-authoritative nested declarations remain available before editing."
+      },
+      {
+        "name": "baselineCorrection",
+        "status": "WARN",
+        "evidence": "An all-domain JavaSpec invocation without constructor-policy preservation reaches the interactive constructor-policy stop and exits 1 without production writes. The authoritative preserve-policy baseline then passes."
+      },
+      {
+        "name": "baseline",
+        "status": "PASS",
+        "evidence": "Before editing, the selected pre-existing lifecycle-abandon example passes 1/1, complete CompiledPolicySpec passes 41/41, all domain JavaSpec examples pass 108/108, Maven domain exits 0, the representative semantic hash is captured, and Git remains clean."
+      },
+      {
+        "name": "semanticProbeCorrection",
+        "status": "WARN",
+        "evidence": "An exploratory probe first captures the hash for an unrelated abandon-change declaration. Before the specification edit, the exact approved abandon-feature probe captures sha256:4884210dd722fdccfccba7ccc22eef0c5733ae868b62d510183bb20948f69004, which the final passing example asserts."
+      },
+      {
+        "name": "preEditBoundary",
+        "status": "PASS",
+        "evidence": "Sequence 386 confirms a clean worktree after baseline; sequence 416 binds all six eventual changed-path preimages before the sole specification edit."
+      },
+      {
+        "name": "redGreenChronology",
+        "status": "PASS",
+        "evidence": "Sequence 420 adds exactly one 123-line JavaSpec example while production is unchanged; sequence 428 proves a specification-only delta. Sequence 434 establishes canonical-to-nested declaration-list and facts-signature compilation failures. Production edits begin only afterward at sequence 474. Final focused 1/1, subject 42/42, domain 109/109, clean Maven exit 0, and production-diagnostics GREEN follow every retained source/refactor edit."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "Exactly one new JavaSpec example covers one cohesive behavior: canonical declaration and active facts, exact expected-ID source deletion, ACTIVE-to-ABANDONED transition, diagnostics and explanation, stale-source fail-closed behavior, preserved semantic hash, and absence of 13 abandonment shadows plus nested LifecycleState."
+      },
+      {
+        "name": "specificationIntegrity",
+        "status": "PASS",
+        "evidence": "Static base/final comparison finds 41 pre-existing and 42 final it_ methods, exactly one added method, no removed method, and no removed assertion call. The existing abandonment example migrates ExplanationFact references to the canonical package without removing assertions; final subject verification passes 42/42."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly six seal-bound pure-domain production/specification paths changed. All preimages, postimages, final status entries, authentic patch bytes, and final tree independently agree. No application, infrastructure, acceptance, documentation, Gherkin, Maven, or pre-existing dataset path changed."
+      },
+      {
+        "name": "boundedPatchReplay",
+        "status": "PASS",
+        "evidence": "The authentic 49,573-byte seal patch is byte-identical to git diff --binary between base commit 5e5a5b3... and final tree b34441e..., covers all six paths, and has SHA-256 261a3cc1.... Dataset-writer did not rerun implementation behavior."
+      },
+      {
+        "name": "canonicalSourceStability",
+        "status": "PASS",
+        "evidence": "All 13 canonical LifecycleAbandon contract sources plus LifecycleState, LifecycleInstance, LifecycleOperation, LifecycleInstanceMapping, and SourceDisposition are byte-identical across base and final trees."
+      },
+      {
+        "name": "canonicalVocabularyEndToEnd",
+        "status": "PASS",
+        "evidence": "CompiledPolicy construction/authorization, compiler, semantic normalizer, validators, LifecycleAbandonPolicy, and CompiledPolicySpec use the existing top-level lifecycle-abandon contract and canonical LifecycleState; no compatibility alias is introduced."
+      },
+      {
+        "name": "nestedShadowAbsence",
+        "status": "PASS",
+        "evidence": "The final CompiledPolicy blob declares none of the 13 LifecycleAbandon shadows or LifecycleState; final domain production/specification searches contain no stale nested abandonment/state references."
+      },
+      {
+        "name": "excludedTypeStability",
+        "status": "PASS",
+        "evidence": "Nested CompiledPolicy.LifecycleInstance remains present in base and final blobs because abandonment facts and transitions carry the validated instance segment as String. Top-level LifecycleInstance.java is unchanged and is not introduced into the abandonment contract."
+      },
+      {
+        "name": "behaviorPreservation",
+        "status": "PASS",
+        "evidence": "The approved lifecycle-abandon semantic hash is sha256:4884210dd722fdccfccba7ccc22eef0c5733ae868b62d510183bb20948f69004 before editing and is asserted by the final passing example; all 41 pre-existing subject methods remain and complete subject/domain verification is GREEN."
+      },
+      {
+        "name": "refactorKitPreviewApply",
+        "status": "PASS",
+        "evidence": "A STRUCTURAL organize-imports transaction affecting four files is previewed and inspected before explicit apply as transaction-91d280f0-5951-49e6-91a3-8b814aa54889. Final Git diff, focused/full/domain GREEN, and assertion-count comparison bound the retained result."
+      },
+      {
+        "name": "diagnosticsBoundary",
+        "status": "WARN",
+        "evidence": "Module-wide RefactorKit diagnostics report 388 JavaSpec test-support classpath errors. The authoritative production-source diagnostics command reports No diagnostics, while JavaSpec and Maven compile and execute the affected domain behavior successfully."
+      },
+      {
+        "name": "staleArtifactBoundary",
+        "status": "PASS",
+        "evidence": "An initial artifact search honestly finds stale pre-edit nested class files. The agent deletes only target/javaspec-classes, performs a fresh focused compile, proves removed classes absent, repeats subject/domain GREEN, runs clean Maven, and proves them absent again."
+      },
+      {
+        "name": "downstreamScope",
+        "status": "PASS",
+        "evidence": "Exactly 13 stale nested-type imports remain across five story-owned application, infrastructure, and acceptance Java files. Two separate LifecycleInstance imports are correctly excluded because that nested type remains. No downstream or reactor-wide success is claimed."
+      },
+      {
+        "name": "rawHarnessTruncation",
+        "status": "WARN",
+        "evidence": "Four unique raw tool observations retain harness full-output temp trailers: two early searches plus the RefactorKit preview and apply. Causally relevant bounded output, the separately inspected preview, and the explicit transaction receipt remain in the immutable trace."
+      },
+      {
+        "name": "agentContracts",
+        "status": "FAIL",
+        "evidence": "The installed workflow-pack validator fails current project AGENTS.md checks for natural reactive cardinality, persistence-pattern distinction, aggregate-root Java shape, and behavior-preserving replacement. Dataset-writer cannot edit that parent-owned policy file."
+      },
+      {
+        "name": "authoritativeRawEpisodeSchema",
+        "status": "PASS",
+        "evidence": "The raw episode is validated directly against the installed workflow-owned V2 schema; no project-local schema or validator wrapper is used."
+      },
+      {
+        "name": "sftCandidatePrivacyValidator",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No derived *.messages.json candidate is emitted in this raw-chronology-only pass. Raw evidence intentionally retains private machine paths and harness trailers and is not privacy-certified as a training view."
+      },
+      {
+        "name": "rlContract",
+        "status": "NOT_APPLICABLE",
+        "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 0,
+      "timestamp": "2026-08-02T03:18:50.500Z",
+      "eventType": "runtime_trace_metadata",
+      "actor": "trajectory-harness",
+      "toolName": null,
+      "arguments": null,
+      "result": "Runtime provenance emitted at process start.",
+      "exitCode": 0,
+      "summary": "Runtime system-prompt, process tool-registry, model, thinking-level, context-window, and cwd fingerprints were emitted."
+    },
+    {
+      "sequence": 44,
+      "timestamp": "2026-08-02T03:19:37.098Z",
+      "eventType": "capture_environment",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "env | grep trace and PI variables"
+      },
+      "result": "Trace ID, event-stream path, metadata path, provider/model, reasoning level, and session ID were present.",
+      "exitCode": 0,
+      "summary": "Training-grade raw capture availability was confirmed before source editing."
+    },
+    {
+      "sequence": 50,
+      "timestamp": "2026-08-02T03:19:40.734Z",
+      "eventType": "initial_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Clean initial worktree confirmed."
+    },
+    {
+      "sequence": 62,
+      "timestamp": "2026-08-02T03:19:49.038Z",
+      "eventType": "launcher_path_correction",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "../bin/javaspec --launcher-fingerprint from repository root"
+      },
+      "result": "Command not found; exit 127.",
+      "exitCode": 127,
+      "summary": "A wrong-working-directory launcher path failed without writes."
+    },
+    {
+      "sequence": 68,
+      "timestamp": "2026-08-02T03:19:53.348Z",
+      "eventType": "launcher_fingerprint",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec --launcher-fingerprint"
+      },
+      "result": "Launcher 1.0.0-RC4-dev-3790931; exact selected Maven JAR; SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b.",
+      "exitCode": 0,
+      "summary": "Exact JavaSpec executable was bound before baseline."
+    },
+    {
+      "sequence": 228,
+      "timestamp": "2026-08-02T03:21:50.897Z",
+      "eventType": "canonical_contract_discovery",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "search canonical and nested lifecycle-abandon/state/instance declarations and references"
+      },
+      "result": "All 13 canonical LifecycleAbandon types, LifecycleState, LifecycleInstance, reused canonical leaves, nested target shadows, and LifecycleAbandonPolicy were present.",
+      "exitCode": 0,
+      "summary": "Continuation and exact canonical/exclusion boundaries were established."
+    },
+    {
+      "sequence": 350,
+      "timestamp": "2026-08-02T03:23:34.596Z",
+      "eventType": "javaspec_cli_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd repository-governance-domain && ../bin/javaspec --help"
+      },
+      "result": "JavaSpec command and generation semantics printed.",
+      "exitCode": 0,
+      "summary": "The launcher help confirmed describe/generate behavior and available run options."
+    },
+    {
+      "sequence": 356,
+      "timestamp": "2026-08-02T03:23:46.639Z",
+      "eventType": "selected_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "selected pre-existing lifecycle-abandon JavaSpec baseline"
+      },
+      "result": "Examples: 1 total, 1 passed, zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Representative lifecycle-abandon baseline passed before editing."
+    },
+    {
+      "sequence": 362,
+      "timestamp": "2026-08-02T03:23:51.994Z",
+      "eventType": "subject_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "complete CompiledPolicy JavaSpec baseline"
+      },
+      "result": "Examples: 41 total, 41 passed, zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Complete subject baseline passed before editing."
+    },
+    {
+      "sequence": 368,
+      "timestamp": "2026-08-02T03:23:55.420Z",
+      "eventType": "constructor_policy_correction",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "all-domain JavaSpec without constructor-policy preserve"
+      },
+      "result": "Launcher reached a constructor update prompt and exited 1.",
+      "exitCode": 1,
+      "summary": "Interactive configuration stop was retained without source writes."
+    },
+    {
+      "sequence": 374,
+      "timestamp": "2026-08-02T03:24:08.189Z",
+      "eventType": "domain_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "all-domain JavaSpec with Java 21 and constructor-policy preserve"
+      },
+      "result": "Examples: 108 total, 108 passed, zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Authoritative all-domain baseline passed."
+    },
+    {
+      "sequence": 380,
+      "timestamp": "2026-08-02T03:24:20.894Z",
+      "eventType": "maven_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain test -Dstyle.color=never -q"
+      },
+      "result": "Quiet Maven domain command completed successfully.",
+      "exitCode": 0,
+      "summary": "Configured domain-module baseline passed."
+    },
+    {
+      "sequence": 386,
+      "timestamp": "2026-08-02T03:24:23.751Z",
+      "eventType": "post_baseline_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "All baseline and discovery commands left the worktree clean."
+    },
+    {
+      "sequence": 392,
+      "timestamp": "2026-08-02T03:24:29.350Z",
+      "eventType": "base_commit_tree",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git rev-parse HEAD HEAD^{tree}"
+      },
+      "result": "Commit 5e5a5b3a7ca72f6ed54cf0a113a458ac1fa00a39; tree 71f4961a6d8178cb743093ee9617f89ddbf65656.",
+      "exitCode": 0,
+      "summary": "Existing-subject base boundary was captured."
+    },
+    {
+      "sequence": 404,
+      "timestamp": "2026-08-02T03:25:49.008Z",
+      "eventType": "exploratory_semantic_hash_probe",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "JShell abandon-change semantic hash probe"
+      },
+      "result": "sha256:aab957e239bbde0859b17b3998185a37ad6de115d2ee6ab1d881017beb5e4c4f",
+      "exitCode": 0,
+      "summary": "An unrelated abandonment-operation hash was retained as exploratory evidence only."
+    },
+    {
+      "sequence": 410,
+      "timestamp": "2026-08-02T03:25:56.240Z",
+      "eventType": "base_semantic_hash_probe",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "JShell approved abandon-feature semantic hash probe"
+      },
+      "result": "sha256:4884210dd722fdccfccba7ccc22eef0c5733ae868b62d510183bb20948f69004",
+      "exitCode": 0,
+      "summary": "Approved pre-edit semantic identity was captured."
+    },
+    {
+      "sequence": 416,
+      "timestamp": "2026-08-02T03:26:01.969Z",
+      "eventType": "pre_edit_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum six eventual changed paths"
+      },
+      "result": "All six changed-path preimage hashes were captured.",
+      "exitCode": 0,
+      "summary": "Every eventual changed-path preimage was bound before the specification edit."
+    },
+    {
+      "sequence": 420,
+      "timestamp": "2026-08-02T03:26:56.281Z",
+      "eventType": "specification_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "behavior": "it_authorizes_lifecycle_abandonment_through_the_single_canonical_top_level_contract"
+      },
+      "result": "One bounded replacement added exactly one 123-line JavaSpec example.",
+      "exitCode": 0,
+      "summary": "Single cohesive canonical lifecycle-abandon example was added first."
+    },
+    {
+      "sequence": 428,
+      "timestamp": "2026-08-02T03:27:01.434Z",
+      "eventType": "pre_red_scope",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --check, stat, and specification diff"
+      },
+      "result": "CompiledPolicySpec.java only; 123 insertions.",
+      "exitCode": 0,
+      "summary": "No production file changed before RED."
+    },
+    {
+      "sequence": 434,
+      "timestamp": "2026-08-02T03:27:07.966Z",
+      "eventType": "red_verification",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "selected canonical lifecycle-abandon JavaSpec RED"
+      },
+      "result": "Compilation failed: canonical LifecycleAbandonDeclaration could not satisfy the nested declaration list and canonical LifecycleAbandonFacts could not satisfy nested authorization signatures.",
+      "exitCode": 1,
+      "summary": "Meaningful structural vocabulary RED was established before production change."
+    },
+    {
+      "sequence": 444,
+      "timestamp": "2026-08-02T03:27:19.680Z",
+      "eventType": "refactorkit_scan",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit scan repository-governance-domain"
+      },
+      "result": "RefactorKit 0.7.0-SNAPSHOT scanned the domain project.",
+      "exitCode": 0,
+      "summary": "Structural project snapshot captured after RED and before production editing."
+    },
+    {
+      "sequence": 450,
+      "timestamp": "2026-08-02T03:27:27.394Z",
+      "eventType": "nested_reference_discovery",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit references nested LifecycleAbandonDeclaration"
+      },
+      "result": "Reference set returned.",
+      "exitCode": 0,
+      "summary": "Nested abandonment references were structurally queried without writes."
+    },
+    {
+      "sequence": 458,
+      "timestamp": "2026-08-02T03:27:32.719Z",
+      "eventType": "nested_definition_probe",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit definition CompiledPolicy$LifecycleAbandonDeclaration"
+      },
+      "result": "Symbol not found; command exited 1.",
+      "exitCode": 1,
+      "summary": "Unsupported nested-symbol form failed closed without writes."
+    },
+    {
+      "sequence": 468,
+      "timestamp": "2026-08-02T03:27:46.516Z",
+      "eventType": "canonical_reference_discovery",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit references canonical LifecycleAbandonDeclaration"
+      },
+      "result": "Canonical source and reference set returned.",
+      "exitCode": 0,
+      "summary": "Canonical top-level declaration references were structurally resolved."
+    },
+    {
+      "sequence": 474,
+      "timestamp": "2026-08-02T03:28:30.825Z",
+      "eventType": "compiled_policy_migration",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java"
+      },
+      "result": "Canonical abandonment roots were imported and all 13 nested LifecycleAbandon declarations plus nested LifecycleState were removed.",
+      "exitCode": 0,
+      "summary": "Production migration began only after RED."
+    },
+    {
+      "sequence": 486,
+      "timestamp": "2026-08-02T03:28:41.937Z",
+      "eventType": "compiler_migration",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java"
+      },
+      "result": "LifecycleAbandonDeclaration import migrated to domain.lifecycle.",
+      "exitCode": 0,
+      "summary": "Canonical snapshot composition uses the top-level abandonment declaration."
+    },
+    {
+      "sequence": 498,
+      "timestamp": "2026-08-02T03:28:56.762Z",
+      "eventType": "semantic_normalizer_migration",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java"
+      },
+      "result": "Comparator, normalized-field, and list references migrated to canonical LifecycleAbandonDeclaration.",
+      "exitCode": 0,
+      "summary": "Lifecycle-abandon semantic normalization uses canonical vocabulary without changing fields."
+    },
+    {
+      "sequence": 510,
+      "timestamp": "2026-08-02T03:29:06.450Z",
+      "eventType": "validator_migration",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyValidators.java"
+      },
+      "result": "LifecycleAbandonDeclaration import migrated to domain.lifecycle.",
+      "exitCode": 0,
+      "summary": "Validation signatures now use the canonical declaration."
+    },
+    {
+      "sequence": 522,
+      "timestamp": "2026-08-02T03:29:27.353Z",
+      "eventType": "abandon_policy_migration",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleAbandonPolicy.java"
+      },
+      "result": "Nested abandonment/state imports migrated to canonical top-level lifecycle types.",
+      "exitCode": 0,
+      "summary": "Lifecycle-abandon authorization now consumes and returns canonical values."
+    },
+    {
+      "sequence": 534,
+      "timestamp": "2026-08-02T03:30:24.485Z",
+      "eventType": "specification_reference_migration",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+      },
+      "result": "Abandonment/state imports and the existing abandonment example migrated to canonical types.",
+      "exitCode": 0,
+      "summary": "Specification references migrated without removing a pre-existing example or assertion."
+    },
+    {
+      "sequence": 548,
+      "timestamp": "2026-08-02T03:30:39.015Z",
+      "eventType": "first_selected_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "selected canonical lifecycle-abandon JavaSpec GREEN"
+      },
+      "result": "Examples: 1 total, 1 passed, zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Focused behavior passed after canonical migration."
+    },
+    {
+      "sequence": 554,
+      "timestamp": "2026-08-02T03:31:10.431Z",
+      "eventType": "refactorkit_preview",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit organize-imports six affected files (preview)"
+      },
+      "result": "STRUCTURAL preview produced actual changes in four files; output was harness-bounded.",
+      "exitCode": 0,
+      "summary": "The organize-imports transaction was previewed before apply."
+    },
+    {
+      "sequence": 560,
+      "timestamp": "2026-08-02T03:31:15.392Z",
+      "eventType": "refactorkit_preview_inspection",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "repository-governance-domain/target/refactorkit-organize-lifecycle-abandon.preview"
+      },
+      "result": "PREVIEW; four affected files; structural evidence with partial JDT binding.",
+      "exitCode": 0,
+      "summary": "The preview report and affected-file set were inspected."
+    },
+    {
+      "sequence": 566,
+      "timestamp": "2026-08-02T03:32:15.961Z",
+      "eventType": "refactorkit_apply",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit organize-imports six affected files --apply --root ."
+      },
+      "result": "Applied transaction-91d280f0-5951-49e6-91a3-8b814aa54889 with rollback receipt.",
+      "exitCode": 0,
+      "summary": "The previewed transaction was explicitly applied after RED and first GREEN."
+    },
+    {
+      "sequence": 572,
+      "timestamp": "2026-08-02T03:32:22.799Z",
+      "eventType": "post_refactorkit_diff",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --check, stat, and complete six-path diff"
+      },
+      "result": "Six-path patch inspected; whitespace check passed.",
+      "exitCode": 0,
+      "summary": "Actual Git delta bounded the retained transaction."
+    },
+    {
+      "sequence": 584,
+      "timestamp": "2026-08-02T03:32:52.002Z",
+      "eventType": "selected_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "selected canonical lifecycle-abandon JavaSpec GREEN"
+      },
+      "result": "Examples: 1 total, 1 passed, zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Focused behavior passed after every retained source/refactor edit."
+    },
+    {
+      "sequence": 590,
+      "timestamp": "2026-08-02T03:32:56.091Z",
+      "eventType": "subject_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "complete CompiledPolicy JavaSpec GREEN"
+      },
+      "result": "Examples: 42 total, 42 passed, zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Complete subject passed with exactly one additional example."
+    },
+    {
+      "sequence": 596,
+      "timestamp": "2026-08-02T03:33:00.142Z",
+      "eventType": "domain_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "all-domain JavaSpec GREEN"
+      },
+      "result": "Examples: 109 total, 109 passed, zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Every domain example passed."
+    },
+    {
+      "sequence": 602,
+      "timestamp": "2026-08-02T03:33:07.326Z",
+      "eventType": "maven_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain test -Dstyle.color=never -q"
+      },
+      "result": "Quiet Maven domain command completed successfully.",
+      "exitCode": 0,
+      "summary": "Configured Maven domain verification passed."
+    },
+    {
+      "sequence": 608,
+      "timestamp": "2026-08-02T03:33:17.473Z",
+      "eventType": "module_diagnostics",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit diagnostics repository-governance-domain"
+      },
+      "result": "388 JavaSpec test-support classpath diagnostics; command exited 1.",
+      "exitCode": 1,
+      "summary": "Known module-wide JavaSpec test-support diagnostics were retained rather than misreported as production failures."
+    },
+    {
+      "sequence": 614,
+      "timestamp": "2026-08-02T03:33:23.148Z",
+      "eventType": "production_diagnostics",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "refactorkit diagnostics repository-governance-domain/src/main/java"
+      },
+      "result": "No diagnostics.",
+      "exitCode": 0,
+      "summary": "Authoritative production-source diagnostics passed."
+    },
+    {
+      "sequence": 620,
+      "timestamp": "2026-08-02T03:33:36.103Z",
+      "eventType": "downstream_disclosure_initial",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "search CompiledPolicy lifecycle-abandon/state references across Java sources"
+      },
+      "result": "Thirteen stale imports were visible outside the owned module.",
+      "exitCode": 0,
+      "summary": "Stale story-owned downstream imports were disclosed without edits."
+    },
+    {
+      "sequence": 626,
+      "timestamp": "2026-08-02T03:34:02.985Z",
+      "eventType": "stale_nested_artifact_detection",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "find CompiledPolicy$LifecycleAbandon*.class and CompiledPolicy$LifecycleState.class"
+      },
+      "result": "Fourteen stale nested class files were present under target/javaspec-classes.",
+      "exitCode": 0,
+      "summary": "Stale pre-edit nested class artifacts were detected honestly."
+    },
+    {
+      "sequence": 632,
+      "timestamp": "2026-08-02T03:34:12.466Z",
+      "eventType": "javaspec_output_cleanup",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "rm -rf repository-governance-domain/target/javaspec-classes"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Only generated JavaSpec output was removed before a fresh compile."
+    },
+    {
+      "sequence": 638,
+      "timestamp": "2026-08-02T03:34:22.552Z",
+      "eventType": "fresh_selected_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "fresh selected canonical lifecycle-abandon JavaSpec"
+      },
+      "result": "Examples: 1 total, 1 passed, zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Focused behavior passed after a fresh JavaSpec output rebuild."
+    },
+    {
+      "sequence": 644,
+      "timestamp": "2026-08-02T03:34:26.305Z",
+      "eventType": "fresh_shadow_artifact_absence",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "find removed nested abandonment/state class artifacts"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Fresh JavaSpec compilation produced no removed nested class artifact."
+    },
+    {
+      "sequence": 650,
+      "timestamp": "2026-08-02T03:34:32.537Z",
+      "eventType": "final_subject_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "final complete CompiledPolicy JavaSpec"
+      },
+      "result": "Examples: 42 total, 42 passed, zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "Complete subject GREEN was repeated after fresh compilation."
+    },
+    {
+      "sequence": 656,
+      "timestamp": "2026-08-02T03:34:37.066Z",
+      "eventType": "final_domain_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "final all-domain JavaSpec"
+      },
+      "result": "Examples: 109 total, 109 passed, zero failed, broken, skipped, or pending.",
+      "exitCode": 0,
+      "summary": "All-domain GREEN was repeated after fresh compilation."
+    },
+    {
+      "sequence": 662,
+      "timestamp": "2026-08-02T03:34:48.406Z",
+      "eventType": "clean_maven_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "./mvnw -pl repository-governance-domain clean test -Dstyle.color=never -q"
+      },
+      "result": "Quiet clean Maven domain command completed successfully.",
+      "exitCode": 0,
+      "summary": "Clean build removed incremental-class ambiguity."
+    },
+    {
+      "sequence": 668,
+      "timestamp": "2026-08-02T03:34:52.245Z",
+      "eventType": "final_shadow_artifact_absence",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "find removed nested abandonment/state class artifacts"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Removed nested abandonment/state artifacts remained absent after clean Maven."
+    },
+    {
+      "sequence": 674,
+      "timestamp": "2026-08-02T03:34:58.791Z",
+      "eventType": "domain_nested_reference_absence",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "search domain source for CompiledPolicy.LifecycleAbandon* or LifecycleState"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Affected domain sources contain no stale nested abandonment/state references."
+    },
+    {
+      "sequence": 680,
+      "timestamp": "2026-08-02T03:35:10.861Z",
+      "eventType": "downstream_count",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "count stale nested lifecycle-abandon/state imports in story-owned modules"
+      },
+      "result": "Thirteen references across five files; retained LifecycleInstance references excluded.",
+      "exitCode": 0,
+      "summary": "Exact downstream handoff count was confirmed."
+    },
+    {
+      "sequence": 686,
+      "timestamp": "2026-08-02T03:35:18.125Z",
+      "eventType": "temporary_refactorkit_artifacts",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "Six modified tracked Java files plus .refactorkit transaction metadata.",
+      "exitCode": 0,
+      "summary": "Temporary tooling metadata was identified before final sealing."
+    },
+    {
+      "sequence": 692,
+      "timestamp": "2026-08-02T03:35:23.152Z",
+      "eventType": "temporary_refactorkit_cleanup",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "rm -rf .refactorkit"
+      },
+      "result": "No output.",
+      "exitCode": 0,
+      "summary": "Generated transaction metadata was removed without product-source edits."
+    },
+    {
+      "sequence": 698,
+      "timestamp": "2026-08-02T03:35:30.298Z",
+      "eventType": "final_scope_status",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "Exactly six modified tracked Java paths; no untracked implementation path.",
+      "exitCode": 0,
+      "summary": "Final source scope was confirmed."
+    },
+    {
+      "sequence": 704,
+      "timestamp": "2026-08-02T03:35:37.350Z",
+      "eventType": "final_patch_inspection",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git diff --check, stat, and name-only"
+      },
+      "result": "Six files changed with 239 insertions and 265 deletions; whitespace check passed.",
+      "exitCode": 0,
+      "summary": "Complete bounded source delta was inspected."
+    },
+    {
+      "sequence": 710,
+      "timestamp": "2026-08-02T03:35:48.854Z",
+      "eventType": "final_file_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "sha256sum six changed files"
+      },
+      "result": "All six changed postimage hashes were captured.",
+      "exitCode": 0,
+      "summary": "All changed-path postimages were bound."
+    },
+    {
+      "sequence": 722,
+      "timestamp": "2026-08-02T03:36:18.689Z",
+      "eventType": "final_worktree_tree",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "temporary-index add/write-tree and git diff --binary hash"
+      },
+      "result": "Final tree b34441eab7d9bdbfb3e5b72799a95e6c31e399bc; patch SHA-256 261a3cc1ded5ab4fdb203888250dff6c060089e5261a7e05a2028be30b73f232.",
+      "exitCode": 0,
+      "summary": "Exact uncommitted worktree tree and patch hash were bound."
+    },
+    {
+      "sequence": 728,
+      "timestamp": "2026-08-02T03:36:22.411Z",
+      "eventType": "post_observation_final_scope",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "git status --porcelain=v2 --untracked-files=all"
+      },
+      "result": "The same exact six modified tracked Java paths remained.",
+      "exitCode": 0,
+      "summary": "Wiki observation actions did not alter project scope."
+    },
+    {
+      "sequence": 744,
+      "timestamp": "2026-08-02T03:39:01.657Z",
+      "eventType": "final_handoff",
+      "actor": "spec-driven",
+      "toolName": "assistant",
+      "arguments": null,
+      "result": "Final handoff binds prompt versions, JavaSpec provenance, 13 abandonment shadows plus LifecycleState, LifecycleInstance exclusion, structural RED, repeated GREEN, semantic hash, six pre/post hashes, final tree, patch hash, RefactorKit transaction, and 13 downstream references.",
+      "exitCode": 0,
+      "summary": "Spec-driven reported implemented-and-validated GREEN with pending automatic seal."
+    },
+    {
+      "sequence": 747,
+      "timestamp": "2026-08-02T03:39:03.753Z",
+      "eventType": "process_exit",
+      "actor": "spec-driven",
+      "toolName": null,
+      "arguments": null,
+      "result": "Exit code 0.",
+      "exitCode": 0,
+      "summary": "Trajectory process exited successfully and the harness completed the seal."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0045-compiled-policy-canonical-lifecycle-abandon-contract/bounded-behavior.patch",
+      "sha256": "261a3cc1ded5ab4fdb203888250dff6c060089e5261a7e05a2028be30b73f232",
+      "byteSize": 49573,
+      "description": "Complete seal-bound six-path pure-domain delta; byte-identical to the base-commit-to-final-tree binary diff and bound to tree b34441ea...."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "./bin/javaspec --launcher-fingerprint (corrected module scope)",
+        "exitCode": 0,
+        "summary": "Exact selected JavaSpec executable captured before baseline."
+      },
+      {
+        "command": "selected pre-existing lifecycle-abandon JavaSpec baseline",
+        "exitCode": 0,
+        "summary": "Pre-edit focused baseline passed 1/1."
+      },
+      {
+        "command": "complete CompiledPolicy JavaSpec baseline",
+        "exitCode": 0,
+        "summary": "Pre-edit subject baseline passed 41/41."
+      },
+      {
+        "command": "all-domain JavaSpec without constructor-policy preserve",
+        "exitCode": 1,
+        "summary": "Interactive constructor-policy stop retained; no production writes."
+      },
+      {
+        "command": "all-domain JavaSpec Java 21 constructor-policy preserve baseline",
+        "exitCode": 0,
+        "summary": "Pre-edit domain baseline passed 108/108."
+      },
+      {
+        "command": "./mvnw -pl repository-governance-domain test -Dstyle.color=never -q (baseline)",
+        "exitCode": 0,
+        "summary": "Pre-edit Maven domain command passed."
+      },
+      {
+        "command": "JShell approved abandon-feature semantic hash probe",
+        "exitCode": 0,
+        "summary": "Pre-edit semantic hash was sha256:4884210dd722fdccfccba7ccc22eef0c5733ae868b62d510183bb20948f69004."
+      },
+      {
+        "command": "selected canonical lifecycle-abandon JavaSpec RED",
+        "exitCode": 1,
+        "summary": "Canonical declaration and facts were incompatible with nested CompiledPolicy signatures."
+      },
+      {
+        "command": "selected canonical lifecycle-abandon JavaSpec first GREEN",
+        "exitCode": 0,
+        "summary": "Focused behavior passed 1/1 before the retained refactor."
+      },
+      {
+        "command": "refactorkit organize-imports preview/apply",
+        "exitCode": 0,
+        "summary": "STRUCTURAL preview was inspected and transaction-91d280f0-5951-49e6-91a3-8b814aa54889 was applied."
+      },
+      {
+        "command": "final selected canonical lifecycle-abandon JavaSpec GREEN",
+        "exitCode": 0,
+        "summary": "Focused behavior passed 1/1 after every retained edit."
+      },
+      {
+        "command": "final complete CompiledPolicy JavaSpec GREEN",
+        "exitCode": 0,
+        "summary": "Complete subject passed 42/42."
+      },
+      {
+        "command": "final complete domain JavaSpec GREEN",
+        "exitCode": 0,
+        "summary": "Every domain example passed 109/109."
+      },
+      {
+        "command": "./mvnw -pl repository-governance-domain clean test -Dstyle.color=never -q",
+        "exitCode": 0,
+        "summary": "Clean Maven domain command passed."
+      },
+      {
+        "command": "refactorkit diagnostics repository-governance-domain",
+        "exitCode": 1,
+        "summary": "Module-wide JavaSpec test-support classpath diagnostics retained."
+      },
+      {
+        "command": "refactorkit diagnostics repository-governance-domain/src/main/java",
+        "exitCode": 0,
+        "summary": "Final production diagnostics reported No diagnostics."
+      },
+      {
+        "command": "find removed CompiledPolicy lifecycle-abandon/state nested class artifacts",
+        "exitCode": 0,
+        "summary": "No removed shadow class artifact remained after fresh rebuild and clean Maven."
+      },
+      {
+        "command": "dataset-writer static git diff --binary baseCommit finalTree",
+        "exitCode": 0,
+        "summary": "Authentic seal patch matched the complete six-path tree delta byte-for-byte; no implementation verification was re-executed."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0045-compiled-policy-canonical-lifecycle-abandon-contract/trace-validation.json",
+        "sha256": "ffd21fb88c4f22d624ed10491e7b55272b56ae094d9284150a9cdb79e492df8a",
+        "mediaType": "application/json",
+        "byteSize": 14834,
+        "description": "Independent sealed chronology, integrity, scope, behavior, exclusions, and candidate-gate validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0045-compiled-policy-canonical-lifecycle-abandon-contract/bounded-behavior.patch",
+        "sha256": "261a3cc1ded5ab4fdb203888250dff6c060089e5261a7e05a2028be30b73f232",
+        "mediaType": "text/x-patch",
+        "byteSize": 49573,
+        "description": "Complete seal-bound six-path behavior delta, byte-identical to the base-commit-to-final-tree binary diff."
+      },
+      {
+        "path": "docs/dataset/artifacts/0045-compiled-policy-canonical-lifecycle-abandon-contract/evidence-summary.md",
+        "sha256": "e40900055ad1b21d8dc12fa12313d88748a28b7b43d1c68d5174a8cfe23c4539",
+        "mediaType": "text/markdown",
+        "byteSize": 11401,
+        "description": "Evidence, chronology, scope, excluded-type stability, downstream boundary, and blocking-gate summary."
+      },
+      {
+        "path": "docs/dataset/artifacts/0045-compiled-policy-canonical-lifecycle-abandon-contract/resume-capsule.md",
+        "sha256": "fa69bae74be976ab6d2271ac86884776d1f46701609525e7ec1481b5c9ad0920",
+        "mediaType": "text/markdown",
+        "byteSize": 5277,
+        "description": "Safe resume, downstream migration, explicit exclusion, and policy-correction capsule."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "CompiledPolicy lifecycle-abandon construction and authorization use one canonical domain.lifecycle contract and canonical LifecycleState; expected-ID deletion, ACTIVE-to-ABANDONED transition, diagnostics, explanation, stale fail-closed behavior, and semantic identity remain unchanged; all 14 target shadows are absent; LifecycleInstance remains excluded; repository-governance-domain is GREEN. SFT derivation is separately blocked."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": 272000,
+    "peakContextTokens": null,
+    "totalInputTokens": 334754,
+    "cachedInputTokens": 15680512,
+    "outputTokens": 32852,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 124
+  },
+  "curation": {
+    "status": "BEHAVIOR_VERIFIED",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "No independent dataset-curator review has occurred; dataset-writer did not self-approve.",
+      "No SFT messages candidate is emitted because this pass was explicitly limited to raw chronology and the installed project agent-contract validator fails four parent-owned AGENTS.md checks.",
+      "A first launcher fingerprint command used the wrong working-directory path and exited 127 without writes before the corrected pre-baseline fingerprint passed.",
+      "Two early recursive searches include historical dataset artifacts and produce harness-bounded output before discovery is narrowed.",
+      "An all-domain JavaSpec attempt stopped at the constructor-policy prompt without source writes before the authoritative preserve-policy baseline passed.",
+      "An exploratory semantic-hash probe used an unrelated operation before the exact approved operation hash was captured pre-edit.",
+      "One RefactorKit nested-definition probe failed closed without writes.",
+      "The RefactorKit preview/apply output is broad and harness-truncated; the preview was separately inspected, explicitly applied once, and bounded by the exact final patch and repeated verification.",
+      "Module-wide RefactorKit diagnostics report 388 JavaSpec test-support classpath errors; narrowed production-source diagnostics are clean.",
+      "Stale pre-edit nested class artifacts were initially present; a fresh JavaSpec output rebuild and clean Maven verification prove them absent afterward.",
+      "Raw results retain private paths and four harness full-output trailers; no derived candidate was emitted or privacy-certified.",
+      "Thirteen stale imports across five story-owned downstream Java files remain for story-driven.",
+      "Nested LifecycleInstance remains intentionally excluded from the 14-shadow removal set, and two downstream LifecycleInstance imports are not stale.",
+      "No reward, RL sidecar, preference artifact, evaluation case, candidate, or final curation approval was emitted."
+    ],
+    "sftEligibility": {
+      "status": "BLOCKED_NO_CANDIDATE",
+      "reason": "Raw behavior is verified, but SFT derivation is outside this raw-chronology-only delegation and blocked by the failing current project agent-contract gate. Parent policy correction and a fresh dataset-writer derivation run are required before independent curator review; no clean spec-driven rerun is required."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No derived evaluation artifact or independent approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0045-compiled-policy-canonical-lifecycle-abandon-contract/events.jsonl",
+      "sha256": "c2c90867cb5122701756e0ea16f54e63e9c932a493e23b6b2bfd6652eefade38",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 4692097,
+      "description": "Immutable sealed raw event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0045-compiled-policy-canonical-lifecycle-abandon-contract/metadata.json",
+      "sha256": "35e2b88524c774832d73e1fe3d19cfba160d4cd74ed91ad0ccd2524340d4ad4c",
+      "mediaType": "application/json",
+      "byteSize": 2305,
+      "description": "Immutable trajectory metadata with runtime prompt v11."
+    },
+    {
+      "path": "docs/dataset/artifacts/0045-compiled-policy-canonical-lifecycle-abandon-contract/seal.json",
+      "sha256": "8eec5ffe76743ad4997564aaa6d889888ed8e6d03f0d2d2aed1a77b70088b404",
+      "mediaType": "application/json",
+      "byteSize": 3377,
+      "description": "Immutable complete trajectory seal."
+    },
+    {
+      "path": "docs/dataset/artifacts/0045-compiled-policy-canonical-lifecycle-abandon-contract/sealed-worktree.patch",
+      "sha256": "261a3cc1ded5ab4fdb203888250dff6c060089e5261a7e05a2028be30b73f232",
+      "mediaType": "text/x-patch",
+      "byteSize": 49573,
+      "description": "Authentic complete seal-bound six-path patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0045-compiled-policy-canonical-lifecycle-abandon-contract/bounded-behavior.patch",
+      "sha256": "261a3cc1ded5ab4fdb203888250dff6c060089e5261a7e05a2028be30b73f232",
+      "mediaType": "text/x-patch",
+      "byteSize": 49573,
+      "description": "Complete seal-bound six-path behavior delta, byte-identical to the base-commit-to-final-tree binary diff."
+    },
+    {
+      "path": "docs/dataset/artifacts/0045-compiled-policy-canonical-lifecycle-abandon-contract/trace-validation.json",
+      "sha256": "ffd21fb88c4f22d624ed10491e7b55272b56ae094d9284150a9cdb79e492df8a",
+      "mediaType": "application/json",
+      "byteSize": 14834,
+      "description": "Independent sealed chronology, integrity, scope, behavior, exclusions, and candidate-gate validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0045-compiled-policy-canonical-lifecycle-abandon-contract/evidence-summary.md",
+      "sha256": "e40900055ad1b21d8dc12fa12313d88748a28b7b43d1c68d5174a8cfe23c4539",
+      "mediaType": "text/markdown",
+      "byteSize": 11401,
+      "description": "Evidence, chronology, scope, excluded-type stability, downstream boundary, and blocking-gate summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0045-compiled-policy-canonical-lifecycle-abandon-contract/resume-capsule.md",
+      "sha256": "fa69bae74be976ab6d2271ac86884776d1f46701609525e7ec1481b5c9ad0920",
+      "mediaType": "text/markdown",
+      "byteSize": 5277,
+      "description": "Safe resume, downstream migration, explicit exclusion, and policy-correction capsule."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "5e5a5b3a7ca72f6ed54cf0a113a458ac1fa00a39",
+    "currentTree": "b34441eab7d9bdbfb3e5b72799a95e6c31e399bc",
+    "requirementIds": [
+      "ADR-0016",
+      "REQ-GOV-029"
+    ],
+    "scenarioIds": [
+      "ADR-0016-CANONICAL-LIFECYCLE-ABANDON"
+    ],
+    "currentBehavior": "Canonical domain.lifecycle lifecycle-abandon declaration, facts, authorization, effect plan, explanation, ancestry/gate/dispositions/scope, ref-delete/result, state transition, and LifecycleState replace 14 CompiledPolicy shadows; expected-ID deletion, ACTIVE-to-ABANDONED transition, stale fail-closed behavior, and semantic identity are preserved; LifecycleInstance remains excluded.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+        "sha256": "d529429403e8dbbd85dfa536ab16fbdd3580b2f406d395f10e06a8d598fc526d",
+        "byteSize": 65035
+      },
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java",
+        "sha256": "54336db8989e0544d34ee68616200aa02f96750f587e63ceca9d785a1e4e454b",
+        "byteSize": 11888
+      },
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java",
+        "sha256": "99ddfa73a775c36898cff78e30b9b4fb1d83daa5c94d7c6acb7804c6982be998",
+        "byteSize": 26098
+      },
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyValidators.java",
+        "sha256": "4e05aefd615fa1d498654558ac14d748547be822c5aeea90c0ee498b663129c1",
+        "byteSize": 8098
+      },
+      {
+        "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleAbandonPolicy.java",
+        "sha256": "5dad1f4da358535f6873587928351c2db2756f3a80a29172ef061439714c2d62",
+        "byteSize": 8068
+      },
+      {
+        "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+        "sha256": "c319fc0e495ea0e536bbbe4fb9e841b20c12cabda878173f47fdf04fe3f3ffd0",
+        "byteSize": 226502
+      }
+    ],
+    "lastVerifiedResult": "Sealed final focused JavaSpec 1/1, CompiledPolicySpec 42/42, all-domain JavaSpec 109/109, clean Maven domain exit 0, all 41 pre-existing it_ methods retained, representative semantic hash preserved by the passing example, production diagnostics clean, no stale removed-shadow class artifacts after fresh rebuild, exact six-path patch/tree bound.",
+    "lastFailureOrStop": "Module-wide RefactorKit diagnostics reported 388 JavaSpec test-support classpath errors while narrowed production diagnostics passed. Candidate derivation is blocked by four parent-owned AGENTS.md contract failures.",
+    "unresolvedWork": [
+      "Parent must correct the four AGENTS.md agent-contract gate failures before candidate derivation.",
+      "After policy correction, dataset-writer must derive and mechanically validate a privacy-safe SFT candidate before independent curator review.",
+      "Story-driven must migrate 13 stale nested imports across five downstream Java files and perform its own acceptance/integration validation.",
+      "Two retained LifecycleInstance imports are not stale and remain outside this abandonment boundary.",
+      "Broader ADR-0016 documentation synchronization remains outside this chronology-only dataset pass."
+    ],
+    "allowedFiles": [
+      "docs/dataset/** (dataset-writer only for later derived candidate/overlay)",
+      "AGENTS.md (parent-owned policy correction; dataset-writer forbidden)",
+      "story-owned downstream Java consumers (story-driven only)",
+      "separate pure-domain continuation paths (spec-driven only after planner approval)"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-3790931; selectedJar=<maven-repository>/io/github/jvmspec/javaspec/1.0.0-RC4-dev-3790931/javaspec-1.0.0-RC4-dev-3790931.jar; jarSha256=c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b",
+    "nextPermittedAction": "The parent corrects the project contract gate and may separately delegate the 13 stale downstream imports to story-driven while preserving valid LifecycleInstance imports; then re-delegate this immutable raw episode to dataset-writer for privacy-safe candidate derivation. No clean spec-driven rerun is required."
+  }
+}

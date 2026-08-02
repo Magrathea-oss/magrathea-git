@@ -5,59 +5,83 @@ import java.util.Map;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapConformance;
-import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
-import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;
-import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapRefTransition;
-import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapViolation;
-import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAcknowledgement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeConformanceEvidence;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeEffectPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
-import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.rules.EffectPlan;
-import works.magrathea.git.repository.governance.domain.rules.Evaluation;
-import works.magrathea.git.repository.governance.domain.rules.ExactMatcher;
-import works.magrathea.git.repository.governance.domain.rules.InputFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefResetEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExplanationFact;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAncestry;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonCommitDisposition;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonExplanation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonGate;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonPullRequestDisposition;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefDeleteEffect;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefResult;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefScope;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonStateTransition;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionEffectPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionExplanation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionFacts;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleEffectPlan;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstance;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationId;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationState;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableEffectPlan;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishEffectPlan;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishExplanation;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagDecisionEvidence;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagEvidencePayload;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningAuthorization;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningFacts;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
+import works.magrathea.git.repository.governance.domain.ProfileSelection;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapConformance;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapRefTransition;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapViolation;
+import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
+import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAncestry;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonCommitDisposition;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonEffectPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonExplanation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonGate;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonPullRequestDisposition;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonRefDeleteEffect;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonRefResult;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonRefScope;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonStateTransition;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleEffectPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceClass;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartActiveInstanceMaximum;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartAuthorization;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
@@ -67,49 +91,25 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStart
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartRefExpectation;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartReviewGate;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartSnapshotPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleState;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceClass;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleState;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionEffect;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationMode;
+import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeEffectPlan;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeAuthorization;
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+import works.magrathea.git.repository.governance.domain.rules.EffectPlan;
+import works.magrathea.git.repository.governance.domain.rules.Evaluation;
+import works.magrathea.git.repository.governance.domain.rules.ExactMatcher;
+import works.magrathea.git.repository.governance.domain.rules.InputFacts;
 import works.magrathea.git.repository.governance.domain.rules.Rule;
 import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
-import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefResetEffect;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagEvidencePayload;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagDecisionEvidence;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishExplanation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
-import works.magrathea.git.repository.governance.domain.ProfileSelection;
-import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
-import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
-import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
-import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationMode;
 
 public class CompiledPolicySpec extends CompiledPolicySpecSupport {
     public void it_exposes_evaluation_decisions_through_one_canonical_top_level_type() {
@@ -382,6 +382,129 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                         "Lifecycle start facts authorize one expected-zero ref creation and ACTIVE snapshot.")),
                 expectedPlan));
         shouldEqual(authorization.effectPlan(), expectedPlan);
+        shouldEqual(nestedContractShadows, List.of());
+    }
+
+    public void it_authorizes_lifecycle_abandonment_through_the_single_canonical_top_level_contract() {
+        var operation = new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation(
+                "abandon-feature");
+        var declaration = new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonDeclaration(
+                operation,
+                new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceClass(
+                        "feature", "refs/heads/feature/"),
+                works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping
+                        .EXACT_SINGLE_SEGMENT_SUFFIX,
+                works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition.DELETE);
+        var activeFacts = new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonFacts(
+                operation,
+                "navigation",
+                "lifecycle-42",
+                "lifecycle-42",
+                works.magrathea.git.repository.governance.domain.lifecycle.LifecycleState.ACTIVE,
+                "refs/heads/feature/navigation",
+                "4444444444444444444444444444444444444444",
+                Optional.of("4444444444444444444444444444444444444444"));
+        CompiledPolicy policy = CompiledPolicy.withLifecycleAbandons(List.of(), List.of(declaration));
+
+        var authorization = policy.authorizeLifecycleAbandon(activeFacts);
+        var explanation = new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonExplanation(
+                List.of(
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "operation", "abandon-feature"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "lifecycle.class.name", "feature"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "lifecycle.class.refPrefix", "refs/heads/feature/"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "instance.mapping", "EXACT_SINGLE_SEGMENT_SUFFIX"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "instance.value", "navigation"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "source.ref", "refs/heads/feature/navigation"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "source.disposition", "DELETE"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "snapshot.expectedId", "lifecycle-42"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "snapshot.state.from", "ACTIVE"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "snapshot.state.to", "ABANDONED"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "ancestry", "NONE"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "gate", "NONE"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "ref.scope", "SOURCE_ONLY"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "commit.disposition", "RETAIN"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "pullRequest.disposition", "SEPARATE_DECISION")));
+        var expectedPlan = new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonEffectPlan(
+                List.of(new works.magrathea.git.repository.governance.domain.lifecycle
+                        .LifecycleAbandonRefDeleteEffect(
+                                "refs/heads/feature/navigation",
+                                "4444444444444444444444444444444444444444",
+                                works.magrathea.git.repository.governance.domain.lifecycle
+                                        .LifecycleAbandonRefResult.ZERO)),
+                Optional.of(new works.magrathea.git.repository.governance.domain.lifecycle
+                        .LifecycleAbandonStateTransition(
+                                "lifecycle-42",
+                                operation,
+                                "navigation",
+                                "refs/heads/feature/navigation",
+                                works.magrathea.git.repository.governance.domain.lifecycle.LifecycleState.ACTIVE,
+                                works.magrathea.git.repository.governance.domain.lifecycle.LifecycleState.ABANDONED)));
+        var staleFacts = new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonFacts(
+                operation,
+                activeFacts.instance(),
+                activeFacts.expectedLifecycleSnapshotId(),
+                activeFacts.currentLifecycleSnapshotId(),
+                activeFacts.currentLifecycleState(),
+                activeFacts.sourceRef(),
+                activeFacts.expectedSourceObjectId(),
+                Optional.of("5555555555555555555555555555555555555555"));
+        List<String> nestedContractShadows = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
+                .map(Class::getSimpleName)
+                .filter(List.of(
+                        "LifecycleAbandonDeclaration",
+                        "LifecycleAbandonFacts",
+                        "LifecycleAbandonAuthorization",
+                        "LifecycleAbandonEffectPlan",
+                        "LifecycleAbandonExplanation",
+                        "LifecycleAbandonAncestry",
+                        "LifecycleAbandonGate",
+                        "LifecycleAbandonCommitDisposition",
+                        "LifecycleAbandonPullRequestDisposition",
+                        "LifecycleAbandonRefScope",
+                        "LifecycleAbandonRefDeleteEffect",
+                        "LifecycleAbandonRefResult",
+                        "LifecycleAbandonStateTransition",
+                        "LifecycleState")::contains)
+                .sorted()
+                .toList();
+
+        shouldEqual(policy.snapshot().lifecycleAbandonDeclarations(), List.of(declaration));
+        shouldEqual(
+                policy.snapshot().semanticHash(),
+                "sha256:4884210dd722fdccfccba7ccc22eef0c5733ae868b62d510183bb20948f69004");
+        shouldEqual(authorization,
+                new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAuthorization(
+                        Decision.ALLOW,
+                        List.of(new Diagnostic(
+                                "GOV-LIFECYCLE-ABANDON-009",
+                                "Lifecycle abandonment facts authorize one expected-ID source deletion and ACTIVE-to-ABANDONED transition.")),
+                        expectedPlan,
+                        explanation));
+        shouldEqual(
+                policy.authorizeLifecycleAbandon(staleFacts),
+                new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-LIFECYCLE-ABANDON-008",
+                                "The lifecycle source is not at its expected current object ID.")),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonEffectPlan(
+                                List.of(), Optional.empty()),
+                        explanation));
         shouldEqual(nestedContractShadows, List.of());
     }
 
@@ -1813,21 +1936,36 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 "4444444444444444444444444444444444444444",
                 Optional.of("4444444444444444444444444444444444444444"));
         LifecycleAbandonExplanation explanation = new LifecycleAbandonExplanation(List.of(
-                new ExplanationFact("operation", "abandon-feature"),
-                new ExplanationFact("lifecycle.class.name", "feature"),
-                new ExplanationFact("lifecycle.class.refPrefix", "refs/heads/feature/"),
-                new ExplanationFact("instance.mapping", "EXACT_SINGLE_SEGMENT_SUFFIX"),
-                new ExplanationFact("instance.value", "navigation"),
-                new ExplanationFact("source.ref", "refs/heads/feature/navigation"),
-                new ExplanationFact("source.disposition", "DELETE"),
-                new ExplanationFact("snapshot.expectedId", "lifecycle-42"),
-                new ExplanationFact("snapshot.state.from", "ACTIVE"),
-                new ExplanationFact("snapshot.state.to", "ABANDONED"),
-                new ExplanationFact("ancestry", "NONE"),
-                new ExplanationFact("gate", "NONE"),
-                new ExplanationFact("ref.scope", "SOURCE_ONLY"),
-                new ExplanationFact("commit.disposition", "RETAIN"),
-                new ExplanationFact("pullRequest.disposition", "SEPARATE_DECISION")));
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "operation", "abandon-feature"),
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "lifecycle.class.name", "feature"),
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "lifecycle.class.refPrefix", "refs/heads/feature/"),
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "instance.mapping", "EXACT_SINGLE_SEGMENT_SUFFIX"),
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "instance.value", "navigation"),
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "source.ref", "refs/heads/feature/navigation"),
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "source.disposition", "DELETE"),
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "snapshot.expectedId", "lifecycle-42"),
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "snapshot.state.from", "ACTIVE"),
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "snapshot.state.to", "ABANDONED"),
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "ancestry", "NONE"),
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "gate", "NONE"),
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "ref.scope", "SOURCE_ONLY"),
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "commit.disposition", "RETAIN"),
+                new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                        "pullRequest.disposition", "SEPARATE_DECISION")));
         LifecycleAbandonAuthorization authorized = new LifecycleAbandonAuthorization(
                 Decision.ALLOW,
                 List.of(new Diagnostic(

@@ -6,8 +6,8 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.Objects;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstance;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleState;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleState;
 
 /** Exact accepted lifecycle-abandonment request through one stable repository identity. */
 public record AbandonLifecycleCommand(

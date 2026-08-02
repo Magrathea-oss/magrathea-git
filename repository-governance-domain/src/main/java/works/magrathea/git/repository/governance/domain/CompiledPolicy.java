@@ -8,6 +8,9 @@ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapConfo
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonFacts;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAuthorization;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
@@ -413,20 +416,6 @@ public final class CompiledPolicy {
 
     public enum AtomicityRequirement { REQUIRED, NOT_REQUIRED }
 
-    public enum LifecycleAbandonAncestry { NONE }
-
-    public enum LifecycleAbandonGate { NONE }
-
-    public enum LifecycleAbandonRefScope { SOURCE_ONLY }
-
-    public enum LifecycleAbandonCommitDisposition { RETAIN }
-
-    public enum LifecycleAbandonPullRequestDisposition { SEPARATE_DECISION }
-
-    public enum LifecycleAbandonRefResult { ZERO }
-
-    public enum LifecycleState { ACTIVE, ABANDONED }
-
     public enum LifecycleOriginAncestry { REQUIRED }
 
     public enum LifecycleTagForm { ANNOTATED }
@@ -571,69 +560,6 @@ public final class CompiledPolicy {
             requireProfileSelection(candidateSelection, "candidateSelection");
             Objects.requireNonNull(acknowledgement, "acknowledgement");
             Objects.requireNonNull(conformanceEvidence, "conformanceEvidence");
-        }
-    }
-
-    public record LifecycleAbandonDeclaration(
-            LifecycleOperation operation,
-            LifecycleSourceClass lifecycleClass,
-            LifecycleInstanceMapping instanceMapping,
-            SourceDisposition sourceDisposition) {
-        public LifecycleAbandonDeclaration {
-            Objects.requireNonNull(operation, "operation");
-            Objects.requireNonNull(lifecycleClass, "lifecycleClass");
-            requireRefMappingPrefix(lifecycleClass.refPrefix(), "lifecycleClass.refPrefix", "refs/heads/", true);
-            Objects.requireNonNull(instanceMapping, "instanceMapping");
-            Objects.requireNonNull(sourceDisposition, "sourceDisposition");
-            if (sourceDisposition != SourceDisposition.DELETE) {
-                throw new IllegalArgumentException("sourceDisposition must be DELETE");
-            }
-        }
-
-        public LifecycleAbandonAncestry ancestry() {
-            return LifecycleAbandonAncestry.NONE;
-        }
-
-        public LifecycleAbandonGate gate() {
-            return LifecycleAbandonGate.NONE;
-        }
-
-        public LifecycleAbandonRefScope refScope() {
-            return LifecycleAbandonRefScope.SOURCE_ONLY;
-        }
-
-        public LifecycleAbandonCommitDisposition commitDisposition() {
-            return LifecycleAbandonCommitDisposition.RETAIN;
-        }
-
-        public LifecycleAbandonPullRequestDisposition pullRequestDisposition() {
-            return LifecycleAbandonPullRequestDisposition.SEPARATE_DECISION;
-        }
-
-        private String sourceRef(String instance) {
-            return requireExactRef(lifecycleClass.refPrefix() + instance, "sourceRef");
-        }
-    }
-
-    public record LifecycleAbandonFacts(
-            LifecycleOperation operation,
-            String instance,
-            String expectedLifecycleSnapshotId,
-            String currentLifecycleSnapshotId,
-            LifecycleState currentLifecycleState,
-            String sourceRef,
-            String expectedSourceObjectId,
-            Optional<String> currentSourceObjectId) {
-        public LifecycleAbandonFacts {
-            Objects.requireNonNull(operation, "operation");
-            Objects.requireNonNull(instance, "instance");
-            requireText(expectedLifecycleSnapshotId, "expectedLifecycleSnapshotId");
-            requireText(currentLifecycleSnapshotId, "currentLifecycleSnapshotId");
-            Objects.requireNonNull(currentLifecycleState, "currentLifecycleState");
-            requireExactRef(sourceRef, "sourceRef");
-            requireText(expectedSourceObjectId, "expectedSourceObjectId");
-            currentSourceObjectId = Objects.requireNonNull(currentSourceObjectId, "currentSourceObjectId");
-            currentSourceObjectId.ifPresent(objectId -> requireText(objectId, "currentSourceObjectId"));
         }
     }
 
@@ -1278,93 +1204,6 @@ public final class CompiledPolicy {
             "GOV-LIFECYCLE-029", "Lifecycle completion is blocked while a release is active.");
     static final Diagnostic GOV_LIFECYCLE_030 = new Diagnostic(
             "GOV-LIFECYCLE-030", "Lifecycle completion interaction requires an active release but none is present and no-release target is not declared.");
-
-    public record LifecycleAbandonRefDeleteEffect(
-            String sourceRef,
-            String expectedSourceObjectId,
-            LifecycleAbandonRefResult resultingRef) {
-        public LifecycleAbandonRefDeleteEffect {
-            requireExactRef(sourceRef, "sourceRef");
-            requireText(expectedSourceObjectId, "expectedSourceObjectId");
-            Objects.requireNonNull(resultingRef, "resultingRef");
-            if (resultingRef != LifecycleAbandonRefResult.ZERO) {
-                throw new IllegalArgumentException("resultingRef must be ZERO");
-            }
-        }
-    }
-
-    public record LifecycleAbandonStateTransition(
-            String lifecycleSnapshotId,
-            LifecycleOperation operation,
-            String instance,
-            String lifecycleRef,
-            LifecycleState fromState,
-            LifecycleState toState) {
-        public LifecycleAbandonStateTransition {
-            requireText(lifecycleSnapshotId, "lifecycleSnapshotId");
-            Objects.requireNonNull(operation, "operation");
-            requireSingleRefSegment(instance, "instance");
-            requireExactRef(lifecycleRef, "lifecycleRef");
-            Objects.requireNonNull(fromState, "fromState");
-            Objects.requireNonNull(toState, "toState");
-            if (fromState != LifecycleState.ACTIVE || toState != LifecycleState.ABANDONED) {
-                throw new IllegalArgumentException("state transition must be ACTIVE to ABANDONED");
-            }
-        }
-    }
-
-    public record LifecycleAbandonEffectPlan(
-            List<LifecycleAbandonRefDeleteEffect> refDeletes,
-            Optional<LifecycleAbandonStateTransition> stateTransition) {
-        public LifecycleAbandonEffectPlan {
-            refDeletes = List.copyOf(Objects.requireNonNull(refDeletes, "refDeletes"));
-            refDeletes.forEach(refDelete -> Objects.requireNonNull(refDelete, "refDelete"));
-            stateTransition = Objects.requireNonNull(stateTransition, "stateTransition");
-            if (refDeletes.size() > 1) {
-                throw new IllegalArgumentException("refDeletes must contain at most one ref deletion");
-            }
-            if (refDeletes.isEmpty() != stateTransition.isEmpty()) {
-                throw new IllegalArgumentException(
-                        "stateTransition must be present exactly when a ref deletion is present");
-            }
-            if (stateTransition.isPresent()
-                    && !refDeletes.getFirst().sourceRef().equals(stateTransition.orElseThrow().lifecycleRef())) {
-                throw new IllegalArgumentException(
-                        "ref deletion and state transition must identify the same lifecycle ref");
-            }
-        }
-    }
-
-    public record LifecycleAbandonExplanation(List<ExplanationFact> facts) {
-        public LifecycleAbandonExplanation {
-            List<ExplanationFact> suppliedFacts = Objects.requireNonNull(facts, "facts");
-            if (suppliedFacts.size() > 16) {
-                throw new IllegalArgumentException("facts must contain at most sixteen explanation facts");
-            }
-            facts = suppliedFacts.stream()
-                    .map(fact -> Objects.requireNonNull(fact, "fact"))
-                    .sorted()
-                    .distinct()
-                    .toList();
-        }
-    }
-
-    public record LifecycleAbandonAuthorization(
-            Decision decision,
-            List<Diagnostic> diagnostics,
-            LifecycleAbandonEffectPlan effectPlan,
-            LifecycleAbandonExplanation explanation) {
-        public LifecycleAbandonAuthorization {
-            Objects.requireNonNull(decision, "decision");
-            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
-            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
-            Objects.requireNonNull(effectPlan, "effectPlan");
-            Objects.requireNonNull(explanation, "explanation");
-            if ((decision == Decision.ALLOW) != !effectPlan.refDeletes().isEmpty()) {
-                throw new IllegalArgumentException("decision must agree with lifecycle abandonment effect plan");
-            }
-        }
-    }
 
     public sealed interface LifecycleCompletionEffect
             permits LifecycleIntegrationIntent, LifecycleAnnotatedTagIntent, LifecycleSourceDeleteIntent {}

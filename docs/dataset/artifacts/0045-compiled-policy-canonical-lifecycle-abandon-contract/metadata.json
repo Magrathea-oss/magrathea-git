@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "e6bf3d13-0f26-48fe-8fe1-3186922b66fa",
+  "parentTraceId": null,
+  "startedAt": "2026-08-02T03:18:49.645Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one cohesive ADR-0016 pure-domain slice: lifecycle-abandon authorization uses the existing canonical top-level `domain.lifecycle` abandonment vocabulary end-to-end, with no corresponding CompiledPolicy shadows.\n\nInspect exact existing canonical types and migrate the full coherent abandonment contract, expected to include its declaration, facts, authorization, effect plan, explanation, ancestry/gate/disposition/scope values, ref-delete/result, state transition, and the shared canonical LifecycleState/LifecycleInstance only where actually part of this contract. Reuse canonical LifecycleOperation/InstanceMapping/SourceDisposition already migrated. Exclude lifecycle completion/start/support roots and unrelated leaves.\n\nApproved one behavior: canonical active lifecycle facts evaluated against canonical abandon declaration produce canonical expected-ID source deletion and ABANDONED state transition/diagnostics/explanation with unchanged fail-closed semantics; no abandonment shadows remain.\n\nRequirements: clean fingerprint/baseline; exactly one end-to-end CompiledPolicySpec RED; RED before RefactorKit-backed refactor; preserve hash/behavior; no downstream/docs/Gherkin/Maven/dataset/other families/aliases; GREEN selected/full/domain/diagnostics/diff; sealed trajectory and exact downstream refs. One coherent abandonment behavior.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "5e5a5b3a7ca72f6ed54cf0a113a458ac1fa00a39",
+    "tree": "71f4961a6d8178cb743093ee9617f89ddbf65656",
+    "statusPorcelainV2": ""
+  }
+}

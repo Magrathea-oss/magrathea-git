@@ -4,18 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonEffectPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonExplanation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonRefDeleteEffect;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonRefResult;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonStateTransition;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleState;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExplanationFact;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonExplanation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefDeleteEffect;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefResult;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonStateTransition;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleState;
 
 final class LifecycleAbandonPolicy {
     private static final Diagnostic NOT_DECLARED = new Diagnostic(

@@ -17,12 +17,12 @@ import works.magrathea.git.governance.repository.application.ResolveCurrentLifec
 import works.magrathea.git.governance.repository.application.ResolveCurrentRepositoryProfileBindingPort;
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonRefResult;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleState;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefResult;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleState;
 
 /**
  * REQ-GOV-029 orchestration: validate, persist intent, reload and reauthorize, delegate one
