@@ -22,5 +22,5 @@ import org.junit.platform.suite.api.Suite;
 @ConfigurationParameter(
         key = "cucumber.object-factory",
         value = "io.cucumber.core.backend.DefaultObjectFactory")
-public class ReqSshSvc006AcceptanceIT {
+public class ReqSshSvc006AcceptanceTest {
 }

@@ -63,7 +63,7 @@ Feature: Use a provisioned vanilla Git repository over restricted SSH
     And every client operation crosses the advertised TCP and SSH socket without direct access to the server data
     And the Git sessions expose neither a shell nor a server filesystem path
 
-  @REQ-SSH-SVC-006 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-SSH-SVC-006 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Graceful restart preserves identity, authorization, and Git data
     Given the application is configured to bind to "127.0.0.1:29418" and advertise "127.0.0.1:29418"
     And it serves the ungoverned repository "engineering/platform/road-runner" from an owner-only persistent data volume
