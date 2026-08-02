@@ -2,8 +2,8 @@ package works.magrathea.git.repository.governance.domain;
 
 import java.util.List;
 import java.util.Objects;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
 

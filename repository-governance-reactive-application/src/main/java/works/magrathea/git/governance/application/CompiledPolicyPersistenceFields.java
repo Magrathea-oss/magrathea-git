@@ -7,7 +7,7 @@ import java.util.Optional;
 import java.util.TreeMap;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;

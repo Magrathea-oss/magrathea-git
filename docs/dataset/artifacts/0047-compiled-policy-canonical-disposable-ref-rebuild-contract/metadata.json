@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "d70378e6-37b0-4105-a44c-b4e2c83e6620",
+  "parentTraceId": null,
+  "startedAt": "2026-08-02T05:31:49.498Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one cohesive ADR-0016 pure-domain slice: disposable-ref rebuild authorization uses the existing canonical top-level vocabulary end-to-end and CompiledPolicy declares no corresponding shadows.\n\nExact coherent family:\n- DisposableRefDeclaration\n- RebuildDisposableFacts\n- RebuildDisposableAuthorization\n- RebuildDisposableEffectPlan\n- DisposableRefResetEffect\n\nApproved one behavior: canonical declaration plus exact current base/disposable/replacement/review facts produce canonical one-ref CAS reset effect and fail closed for stale/unreachable facts, preserving semantic hash and REQ-GOV-033 behavior.\n\nRequirements: clean fingerprint/baseline; exactly one end-to-end CompiledPolicySpec RED; RED before RefactorKit-backed refactor; no other families/downstream/docs/Gherkin/Maven/dataset/aliases; GREEN selected/full/domain/diagnostics/diff; sealed trajectory and exact downstream refs. One cohesive rebuild behavior.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "a33c855b293f133b981fc0707d63c77362b0c21c",
+    "tree": "e2fc7f2aa1589a01c976cb4ec3cf18203c05c60e",
+    "statusPorcelainV2": ""
+  }
+}

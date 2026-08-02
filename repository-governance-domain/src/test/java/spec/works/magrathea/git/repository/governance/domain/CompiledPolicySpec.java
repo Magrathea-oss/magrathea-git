@@ -4,40 +4,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
-import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAcknowledgement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeConformanceEvidence;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeEffectPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefResetEffect;
-import works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAnnotatedTagIntent;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionAuthorization;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclaration;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionEffect;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionEffectPlan;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionExplanation;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionFacts;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstance;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationDeclaration;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationId;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationIntent;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationState;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOriginAncestry;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleParentOrder;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleReintegrationDeclaration;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleReintegrationFacts;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceDeleteIntent;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagDeclaration;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagForm;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagSigning;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
@@ -52,6 +25,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSignin
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.TagSigningMode;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
 import works.magrathea.git.repository.governance.domain.ProfileSelection;
+import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapConformance;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;
@@ -59,6 +33,9 @@ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapRefTr
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapViolation;
 import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefResetEffect;
+import works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact;
 import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAncestry;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAuthorization;
@@ -73,15 +50,32 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAband
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonRefResult;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonRefScope;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonStateTransition;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAnnotatedTagIntent;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionEffect;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionEffectPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionExplanation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionFacts;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleEffectPlan;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstance;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationId;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationIntent;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationState;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOriginAncestry;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleParentOrder;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleReintegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleReintegrationFacts;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceClass;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceDeleteIntent;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartActiveInstanceMaximum;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartAuthorization;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
@@ -92,8 +86,14 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStart
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartReviewGate;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartSnapshotPlan;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleState;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagForm;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionEffect;
+import works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableEffectPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableFacts;
 import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
 import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationMode;
 import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
@@ -698,6 +698,116 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                         explanation));
         shouldEqual(authorization.effectPlan(), expectedPlan);
         shouldEqual(authorization.explanation(), explanation);
+        shouldEqual(nestedContractShadows, List.of());
+    }
+
+    public void it_authorizes_disposable_ref_rebuild_through_the_single_canonical_top_level_contract() {
+        var declaration = new works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration(
+                "rebuild-disposable",
+                "refs/heads/scratch/",
+                "refs/heads/develop",
+                10,
+                true);
+        CompiledPolicy policy = CompiledPolicy.withDisposableRefDeclarations(
+                List.of(), List.of(declaration));
+        var currentFacts = new works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableFacts(
+                "refs/heads/scratch/alice-spike",
+                "7777777777777777777777777777777777777777",
+                "7777777777777777777777777777777777777777",
+                "refs/heads/develop",
+                "1111111111111111111111111111111111111111",
+                "1111111111111111111111111111111111111111",
+                "8888888888888888888888888888888888888888",
+                "review:base=1111111111111111111111111111111111111111;replacement=8888888888888888888888888888888888888888");
+
+        works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableAuthorization authorization =
+                policy.authorizeDisposableRebuild(currentFacts);
+        var expectedPlan = new works.magrathea.git.repository.governance.domain.lifecycle
+                .RebuildDisposableEffectPlan(List.of(
+                        new works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefResetEffect(
+                                currentFacts.disposableRef(),
+                                currentFacts.expectedDisposableObjectId(),
+                                currentFacts.replacementTip())));
+        var staleDisposableFacts = new works.magrathea.git.repository.governance.domain.lifecycle
+                .RebuildDisposableFacts(
+                        currentFacts.disposableRef(),
+                        currentFacts.expectedDisposableObjectId(),
+                        "9999999999999999999999999999999999999999",
+                        currentFacts.exactBaseRef(),
+                        currentFacts.expectedBaseObjectId(),
+                        currentFacts.currentBaseObjectId(),
+                        currentFacts.replacementTip(),
+                        currentFacts.reviewEvidence());
+        var staleBaseFacts = new works.magrathea.git.repository.governance.domain.lifecycle
+                .RebuildDisposableFacts(
+                        currentFacts.disposableRef(),
+                        currentFacts.expectedDisposableObjectId(),
+                        currentFacts.currentDisposableObjectId(),
+                        currentFacts.exactBaseRef(),
+                        currentFacts.expectedBaseObjectId(),
+                        "2222222222222222222222222222222222222222",
+                        currentFacts.replacementTip(),
+                        currentFacts.reviewEvidence());
+        var unreachableFacts = new works.magrathea.git.repository.governance.domain.lifecycle
+                .RebuildDisposableFacts(
+                        currentFacts.disposableRef(),
+                        currentFacts.expectedDisposableObjectId(),
+                        currentFacts.currentDisposableObjectId(),
+                        currentFacts.exactBaseRef(),
+                        currentFacts.expectedBaseObjectId(),
+                        currentFacts.currentBaseObjectId(),
+                        currentFacts.expectedBaseObjectId(),
+                        currentFacts.reviewEvidence());
+        List<String> nestedContractShadows = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
+                .map(Class::getSimpleName)
+                .filter(List.of(
+                        "DisposableRefDeclaration",
+                        "RebuildDisposableFacts",
+                        "RebuildDisposableAuthorization",
+                        "RebuildDisposableEffectPlan",
+                        "DisposableRefResetEffect")::contains)
+                .sorted()
+                .toList();
+
+        shouldEqual(policy.snapshot().disposableRefDeclarations(), List.of(declaration));
+        shouldEqual(
+                policy.snapshot().semanticHash(),
+                "sha256:f93a7112a4cb135e35c28f5e31902bf8c73875fca05a3a1716103bb1ae2a50ef");
+        shouldEqual(authorization, new works.magrathea.git.repository.governance.domain.lifecycle
+                .RebuildDisposableAuthorization(
+                        Decision.ALLOW,
+                        List.of(new Diagnostic(
+                                "GOV-DISPOSABLE-REBUILD-008",
+                                "Disposable ref rebuild facts authorize exactly one ref reset.")),
+                        expectedPlan));
+        shouldEqual(authorization.effectPlan(), expectedPlan);
+        shouldEqual(
+                policy.authorizeDisposableRebuild(staleDisposableFacts),
+                new works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-DISPOSABLE-REBUILD-005",
+                                "The disposable ref is not at its expected current object ID.")),
+                        new works.magrathea.git.repository.governance.domain.lifecycle
+                                .RebuildDisposableEffectPlan(List.of())));
+        shouldEqual(
+                policy.authorizeDisposableRebuild(staleBaseFacts),
+                new works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-DISPOSABLE-REBUILD-006",
+                                "The base ref is not at its expected current object ID.")),
+                        new works.magrathea.git.repository.governance.domain.lifecycle
+                                .RebuildDisposableEffectPlan(List.of())));
+        shouldEqual(
+                policy.authorizeDisposableRebuild(unreachableFacts),
+                new works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableAuthorization(
+                        Decision.DENY,
+                        List.of(new Diagnostic(
+                                "GOV-DISPOSABLE-REBUILD-007",
+                                "The replacement is not reachable from the base ref within the reachability limit.")),
+                        new works.magrathea.git.repository.governance.domain.lifecycle
+                                .RebuildDisposableEffectPlan(List.of())));
         shouldEqual(nestedContractShadows, List.of());
     }
 

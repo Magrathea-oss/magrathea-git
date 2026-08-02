@@ -21,10 +21,10 @@ import works.magrathea.git.governance.repository.application.ResolvePublishedPro
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableEffectPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableFacts;
 
 /**
  * REQ-GOV-033 typed application boundary for resetting one disposable ref to an existing

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "d70378e6-37b0-4105-a44c-b4e2c83e6620",
+  "startedAt": "2026-08-02T05:31:49.498Z",
+  "sealedAt": "2026-08-02T05:49:35.163Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 713,
+  "finalEventHash": "50dd442f6d5393aa98e7815190b9e84d3aaa56b27c71c88fdcf708d412ee5185",
+  "eventsSha256": "1f1a5adf7cb7cf5ea0a636b84305314ecea3f92992c7f692eef2dad2fd024129",
+  "metadataSha256": "cee5fb9d3569c147dbf77bdcd00877abb1222b4ae2926900937230f5d4b35fc3",
+  "patchSha256": "b2922f4f0208346fdfea7e7ed9f1c00a15e4276a514485cf9a54e8287b503306",
+  "changedFiles": [
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyValidators.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/DisposableRebuildPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "status": ".M"
+    }
+  ],
+  "initialGit": {
+    "head": "a33c855b293f133b981fc0707d63c77362b0c21c",
+    "tree": "e2fc7f2aa1589a01c976cb4ec3cf18203c05c60e",
+    "statusPorcelainV2": ""
+  },
+  "finalGit": {
+    "head": "a33c855b293f133b981fc0707d63c77362b0c21c",
+    "tree": "e2fc7f2aa1589a01c976cb4ec3cf18203c05c60e",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 f3e9f541713fd35e61e39712e3939452184205c6 f3e9f541713fd35e61e39712e3939452184205c6 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n1 .M N... 100644 100644 100644 04b28db13d2322d9aea3e91d779808842d4b838e 04b28db13d2322d9aea3e91d779808842d4b838e repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java\n1 .M N... 100644 100644 100644 6aeb7e67f74e112725f89f20f91acdec6b539bf5 6aeb7e67f74e112725f89f20f91acdec6b539bf5 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java\n1 .M N... 100644 100644 100644 59c1f3abf1e9ba14a03fc221620d6a7f6c22ce81 59c1f3abf1e9ba14a03fc221620d6a7f6c22ce81 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyValidators.java\n1 .M N... 100644 100644 100644 9a88a41f8160395e42c4a217ed97fb2076369ad6 9a88a41f8160395e42c4a217ed97fb2076369ad6 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/DisposableRebuildPolicy.java\n1 .M N... 100644 100644 100644 637efecb148e43b44709b82ce71d5da497b5041f 637efecb148e43b44709b82ce71d5da497b5041f repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+  }
+}

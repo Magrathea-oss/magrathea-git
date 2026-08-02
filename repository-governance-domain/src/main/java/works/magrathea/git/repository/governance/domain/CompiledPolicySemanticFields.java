@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationDeclaration;
@@ -31,11 +32,11 @@ final class CompiledPolicySemanticFields {
                     rule.effect() == RuleEffect.DENY ? 0 : 1)
             .thenComparing(rule -> rule.matcher().branch())
             .thenComparing(rule -> rule.matcher().path().orElse(""));
-    static final Comparator<CompiledPolicy.DisposableRefDeclaration> CANONICAL_DISPOSABLE_REF_ORDER = Comparator
-            .comparing(CompiledPolicy.DisposableRefDeclaration::operation)
-            .thenComparing(CompiledPolicy.DisposableRefDeclaration::exactDisposablePrefix)
-            .thenComparing(CompiledPolicy.DisposableRefDeclaration::exactBaseRef)
-            .thenComparingInt(CompiledPolicy.DisposableRefDeclaration::reachabilityLimit)
+    static final Comparator<DisposableRefDeclaration> CANONICAL_DISPOSABLE_REF_ORDER = Comparator
+            .comparing(DisposableRefDeclaration::operation)
+            .thenComparing(DisposableRefDeclaration::exactDisposablePrefix)
+            .thenComparing(DisposableRefDeclaration::exactBaseRef)
+            .thenComparingInt(DisposableRefDeclaration::reachabilityLimit)
             .thenComparingInt(declaration -> declaration.reviewRequired() ? 1 : 0);
     static final Comparator<LifecycleStartDeclaration> CANONICAL_LIFECYCLE_START_ORDER = Comparator
             .comparing((LifecycleStartDeclaration declaration) ->
@@ -102,7 +103,7 @@ final class CompiledPolicySemanticFields {
             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
             List<CompiledPolicy.SupportFinishDeclaration> supportFinishDeclarations,
-            List<CompiledPolicy.DisposableRefDeclaration> disposableRefDeclarations,
+            List<DisposableRefDeclaration> disposableRefDeclarations,
             Optional<CrossRepositoryIntegrationDeclaration> crossRepositoryIntegrationDeclaration,
             CompiledPolicy.TagSigningMode tagSigningMode) {
         Map<String, String> fields = new LinkedHashMap<>();
@@ -394,7 +395,7 @@ final class CompiledPolicySemanticFields {
         if (!disposableRefDeclarations.isEmpty()) {
             fields.put("disposableRef.count", Integer.toString(disposableRefDeclarations.size()));
             for (int index = 0; index < disposableRefDeclarations.size(); index++) {
-                CompiledPolicy.DisposableRefDeclaration declaration = disposableRefDeclarations.get(index);
+                DisposableRefDeclaration declaration = disposableRefDeclarations.get(index);
                 String prefix = "disposableRef." + index + ".";
                 fields.put(prefix + "operation", declaration.operation());
                 fields.put(prefix + "exactDisposablePrefix", declaration.exactDisposablePrefix());

@@ -8,6 +8,7 @@ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapConfo
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAuthorization;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonDeclaration;
@@ -38,6 +39,8 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagDe
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagForm;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableFacts;
 import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeAuthorization;
@@ -663,79 +666,6 @@ public final class CompiledPolicy {
             recordedOriginObjectId = Objects.requireNonNull(recordedOriginObjectId, "recordedOriginObjectId");
             recordedOriginObjectId.ifPresent(objectId -> requireText(objectId, "recordedOriginObjectId"));
             Objects.requireNonNull(declaredReintegration, "declaredReintegration");
-        }
-    }
-
-    public record DisposableRefDeclaration(
-            String operation,
-            String exactDisposablePrefix,
-            String exactBaseRef,
-            int reachabilityLimit,
-            boolean reviewRequired) {
-        public DisposableRefDeclaration {
-            requireText(operation, "operation");
-            requireRefMappingPrefix(exactDisposablePrefix, "exactDisposablePrefix", "refs/", false);
-            requireExactRef(exactBaseRef, "exactBaseRef");
-            if (reachabilityLimit < 0) {
-                throw new IllegalArgumentException("reachabilityLimit must not be negative");
-            }
-        }
-    }
-
-    public record RebuildDisposableFacts(
-            String disposableRef,
-            String expectedDisposableObjectId,
-            String currentDisposableObjectId,
-            String exactBaseRef,
-            String expectedBaseObjectId,
-            String currentBaseObjectId,
-            String replacementTip,
-            String reviewEvidence) {
-        public RebuildDisposableFacts {
-            requireExactRef(disposableRef, "disposableRef");
-            requireText(expectedDisposableObjectId, "expectedDisposableObjectId");
-            requireText(currentDisposableObjectId, "currentDisposableObjectId");
-            requireExactRef(exactBaseRef, "exactBaseRef");
-            requireText(expectedBaseObjectId, "expectedBaseObjectId");
-            requireText(currentBaseObjectId, "currentBaseObjectId");
-            requireText(replacementTip, "replacementTip");
-            requireText(reviewEvidence, "reviewEvidence");
-        }
-    }
-
-    public record RebuildDisposableAuthorization(
-            Decision decision,
-            List<Diagnostic> diagnostics,
-            RebuildDisposableEffectPlan effectPlan) {
-        public RebuildDisposableAuthorization {
-            Objects.requireNonNull(decision, "decision");
-            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
-            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
-            Objects.requireNonNull(effectPlan, "effectPlan");
-            if ((decision == Decision.ALLOW) != !effectPlan.effects().isEmpty()) {
-                throw new IllegalArgumentException("decision must agree with disposable rebuild effect plan");
-            }
-        }
-    }
-
-    public record RebuildDisposableEffectPlan(List<DisposableRefResetEffect> effects) {
-        public RebuildDisposableEffectPlan {
-            effects = List.copyOf(Objects.requireNonNull(effects, "effects"));
-            effects.forEach(effect -> Objects.requireNonNull(effect, "effect"));
-            if (effects.size() > 1) {
-                throw new IllegalArgumentException("effects must contain at most one disposable ref reset");
-            }
-        }
-    }
-
-    public record DisposableRefResetEffect(
-            String disposableRef,
-            String expectedOldObjectId,
-            String newTip) {
-        public DisposableRefResetEffect {
-            requireExactRef(disposableRef, "disposableRef");
-            requireText(expectedOldObjectId, "expectedOldObjectId");
-            requireText(newTip, "newTip");
         }
     }
 

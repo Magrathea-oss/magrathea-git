@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "d70378e6-37b0-4105-a44c-b4e2c83e6620",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_BLOCKING_SFT_GATE",
+  "validationMode": "SEALED_RAW_CHRONOLOGY_AND_STATIC_HASH_TREE_ONLY",
+  "rawChronologyOnlyRequested": true,
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 713,
+    "eventsSha256": "1f1a5adf7cb7cf5ea0a636b84305314ecea3f92992c7f692eef2dad2fd024129",
+    "finalEventHash": "50dd442f6d5393aa98e7815190b9e84d3aaa56b27c71c88fdcf708d412ee5185",
+    "metadataSha256": "cee5fb9d3569c147dbf77bdcd00877abb1222b4ae2926900937230f5d4b35fc3",
+    "sealSha256": "39017a344f58c40f0fa3a5fb08862b0cac6b5c043e9595cbf909566ed7e572f7",
+    "sealedWorktreePatchStatus": "PRESENT_COMPLETE_SIX_TRACKED_PATHS",
+    "sealedWorktreePatchSha256": "b2922f4f0208346fdfea7e7ed9f1c00a15e4276a514485cf9a54e8287b503306",
+    "boundedBehaviorPatchSha256": "b2922f4f0208346fdfea7e7ed9f1c00a15e4276a514485cf9a54e8287b503306",
+    "boundedBehaviorPatchTree": "556511daf4b114b949127a092449224c81cb54a3"
+  },
+  "promptProvenance": {
+    "implementationPromptVersion": "bdd-java-spec-driven-v9",
+    "captureAgentPromptVersion": "bdd-java-spec-driven-v11",
+    "metadataPromptVersion": "bdd-java-spec-driven-v11",
+    "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+    "workflowToolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+    "runtimeProcessToolRegistryFingerprint": "88b696250fc5539d128904c3f9e063f039c67961c750cfa0b6a7aac42de42f5a",
+    "status": "PASS",
+    "reason": "The sealed handoff binds implementation contract v9 and runtime capture prompt v11 separately; metadata, installed agent-definition hash, workflow registry, runtime process registry, model, and trace identity are explicit."
+  },
+  "generationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT_CONTINUATION",
+    "describeToolCallId": null,
+    "generationToolCallId": null,
+    "productionPath": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+    "reason": "CompiledPolicy, CompiledPolicySpec, and all five canonical disposable-rebuild lifecycle types existed in the clean initial tree. No new JavaSpec subject or production type was created, so describe and run --generate were correctly not repeated."
+  },
+  "refactorKit": {
+    "version": "0.7.0-SNAPSHOT",
+    "scanSnapshot": "ae93b8f464f05cfdbc64ca551f54069adb4ee4dd12073b15ca4ea1504c2f8f82",
+    "previewApplyTransaction": "transaction-c66ce3f8-d175-432e-85c8-10b969d65db1",
+    "operation": "ORGANIZE_IMPORTS_FOUR_AFFECTED_FILES",
+    "evidence": "STRUCTURAL_WITH_PARTIAL_JDT_BINDING",
+    "previewedAffectedFiles": 4,
+    "finalProductionDiagnostics": "No diagnostics.",
+    "note": "A help-shaped invocation first exited 2 without writes. The subsequent six-input preview reported four changed files, five files with exact JDT binding evidence, and one unclean file whose unused imports were conservatively preserved. The preview was inspected before explicit apply; the retained transaction changed imports only. Temporary .refactorkit metadata was removed before sealing."
+  },
+  "checks": [
+    {
+      "name": "sourceHashesAndSeal",
+      "status": "PASS",
+      "evidence": "Supplied and independently recomputed events, metadata, seal, and patch SHA-256 values agree; the seal is complete with exit code 0 and exactly six changed tracked Java paths."
+    },
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 713 zero-rooted, sorted-canonical UTF-8 JSON SHA-256 links, contiguous sequence numbers, supplied source hashes, seal bindings, and terminal event hash were independently recomputed."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 117 structured assistant calls match unique tool starts, execution ends, standalone complete tool-result messages, and turn-end copies in strict chronology. Tool names, bounded arguments, result content, details, and error flags match; standalone and turn-end copies are exact."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "RAW_EVENT_STREAM, bdd-java, spec-driven, implementation prompt v9, runtime prompt v11, openai-codex/gpt-5.6-sol, installed agent-definition hash, and both registry fingerprints are bound."
+    },
+    {
+      "name": "initialGitBoundary",
+      "status": "PASS",
+      "evidence": "Metadata, seal, sequence 51, and sequence 117 record a clean initial worktree at commit a33c855b293f133b981fc0707d63c77362b0c21c and tree e2fc7f2aa1589a01c976cb4ec3cf18203c05c60e."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequence 57 records launcher 1.0.0-RC4-dev-3790931, the exact selected Maven JAR path, and SHA-256 c365d43352c77289ea11a99b677bc315b8db2fe2eb7b223338d105756353f40b."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "The initial tree contains the production subject, its specification, and all five canonical disposable-rebuild lifecycle sources. No describe or generation action occurred or was required."
+    },
+    {
+      "name": "discoveryScope",
+      "status": "WARN",
+      "evidence": "Early discovery searches the repository broadly and reads prior dataset evidence and command-shaped historical events before narrowing. These actions are read-only and precede the specification edit; no historical output substitutes for this trajectory's RED or GREEN."
+    },
+    {
+      "name": "baseline",
+      "status": "PASS",
+      "evidence": "Before editing, the pre-existing REQ-GOV-033 disposable-rebuild example passes 1/1, complete CompiledPolicySpec passes 43/43, all domain JavaSpec examples pass 110/110, Maven domain passes 110 tests, and Git remains clean."
+    },
+    {
+      "name": "semanticProbe",
+      "status": "PASS",
+      "evidence": "Before the specification edit, the exact approved disposable declaration probe captures sha256:f93a7112a4cb135e35c28f5e31902bf8c73875fca05a3a1716103bb1ae2a50ef, which the final passing example asserts."
+    },
+    {
+      "name": "preEditBoundary",
+      "status": "PASS",
+      "evidence": "Sequence 303 confirms a clean worktree after baseline; sequence 315 binds all six eventual changed-path preimages plus the five unchanged canonical source hashes before the sole new example is added."
+    },
+    {
+      "name": "redGreenChronology",
+      "status": "PASS",
+      "evidence": "Sequence 319 adds exactly one JavaSpec method while production is unchanged; sequence 327 proves a specification-only delta. Sequence 333 establishes canonical-to-nested declaration-list and facts-signature compilation failures. RefactorKit inspection and production edits begin only afterward at sequences 343 and 391. Final focused 1/1, subject 44/44, domain 111/111, Maven 111/111, and production-diagnostics GREEN follow every retained edit."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one new 110-line JavaSpec example covers one cohesive behavior: canonical declaration and exact current facts, one expected-old-object-ID CAS reset, stale disposable denial, stale base denial, unreachable replacement denial, preserved semantic hash, and absence of all five shadows."
+    },
+    {
+      "name": "specificationIntegrity",
+      "status": "PASS",
+      "evidence": "Static base/final comparison finds 43 pre-existing and 44 final it_ methods, exactly one added method, no removed method, and all 43 pre-existing method bodies byte-identical. Assertion-like calls increase from 346 to 354."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly six seal-bound pure-domain production/specification paths changed. All preimages, postimages, final status entries, authentic patch bytes, and final tree independently agree. No application, infrastructure, acceptance, documentation, Gherkin, Maven, or pre-existing dataset path changed."
+    },
+    {
+      "name": "boundedPatchReplay",
+      "status": "PASS",
+      "evidence": "The authentic 32,066-byte seal patch is byte-identical to git diff --binary between base commit a33c855b... and final tree 556511d..., covers all six paths, and has SHA-256 b2922f4f.... Dataset-writer did not rerun implementation behavior."
+    },
+    {
+      "name": "canonicalSourceBoundary",
+      "status": "PASS",
+      "evidence": "All five top-level canonical lifecycle sources are present and byte-identical in base and final trees. CompiledPolicy is body-identical after removing the exact five-shadow block and imports; the other four changed production files are body-identical after import removal and nested-qualifier normalization."
+    },
+    {
+      "name": "canonicalVocabularyEndToEnd",
+      "status": "PASS",
+      "evidence": "CompiledPolicy construction/authorization, compiler, semantic normalizer, validators, DisposableRebuildPolicy, and specification use the existing canonical top-level lifecycle contract; no compatibility alias is introduced."
+    },
+    {
+      "name": "nestedShadowAbsence",
+      "status": "PASS",
+      "evidence": "The final CompiledPolicy blob declares none of DisposableRefDeclaration, RebuildDisposableFacts, RebuildDisposableAuthorization, RebuildDisposableEffectPlan, or DisposableRefResetEffect; final domain production/specification searches contain no stale nested target reference."
+    },
+    {
+      "name": "behaviorPreservation",
+      "status": "PASS",
+      "evidence": "The approved semantic hash is captured before editing and asserted by the final example; the pre-existing REQ-GOV-033 example passes before editing, remains byte-identical, and is included in final 44/44 subject and 111/111 domain GREEN. The unchanged feature retains every REQ-GOV-033 scenario and implemented-and-validated tag."
+    },
+    {
+      "name": "refactorKitPreviewApply",
+      "status": "PASS",
+      "evidence": "After RED, canonical references are structurally inspected. A four-file import transaction is previewed and inspected before explicit apply as transaction-c66ce3f8-d175-432e-85c8-10b969d65db1. Exact final diff, repeated GREEN, and production diagnostics bind the retained result."
+    },
+    {
+      "name": "correctedToolCalls",
+      "status": "WARN",
+      "evidence": "A RefactorKit help-shaped invocation exits 2 without writes, and a first temporary-index helper assumes .git is a directory and exits 1. Both are fully captured and corrected; neither changes source."
+    },
+    {
+      "name": "freshArtifactBoundary",
+      "status": "PASS",
+      "evidence": "Five stale pre-edit nested class files are disclosed in incremental JavaSpec output, target/javaspec-classes is removed, and a fresh compile passes 1/1 with zero removed-shadow class artifacts. Final subject/domain/Maven verification then passes again."
+    },
+    {
+      "name": "dryRunBoundary",
+      "status": "WARN",
+      "evidence": "The dry-run reports NO_CHANGES, zero pending generation work, and zero pending stubs, but its runtime execution skips the selected example because the dry-run classloader lacks the compiled specification. Repeated compiled JavaSpec and Maven runs establish behavior."
+    },
+    {
+      "name": "downstreamScope",
+      "status": "PASS",
+      "evidence": "Exactly eight stale nested-type imports remain across four story-owned acceptance and reactive-application Java files. No downstream or reactor-wide success is claimed."
+    },
+    {
+      "name": "rawHarnessTruncation",
+      "status": "WARN",
+      "evidence": "Two unique RefactorKit preview/apply raw observations retain harness full-output temp trailers and private temp paths. Causally relevant preview headers, affected paths, patch lines, applied transaction, and exact final patch remain available in immutable evidence."
+    },
+    {
+      "name": "agentContracts",
+      "status": "FAIL",
+      "evidence": "The installed workflow-pack validator fails current project AGENTS.md checks for natural reactive cardinality, persistence-pattern distinction, aggregate-root Java shape, and behavior-preserving replacement. Dataset-writer cannot edit that parent-owned policy file."
+    },
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "The raw episode is validated directly against the installed workflow-owned V2 schema; no project-local schema or validator wrapper is used."
+    },
+    {
+      "name": "sftCandidatePrivacyValidator",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No derived *.messages.json candidate is emitted in this raw-chronology-only pass. Raw evidence intentionally retains private machine paths and harness trailers and is not privacy-certified as a training view."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+    }
+  ],
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "rawAdmission": "ACCEPTED_RAW",
+  "sftCandidateDecision": "NOT_EMITTED_BLOCKED",
+  "candidateSourceFidelity": {
+    "status": "NOT_DERIVED_BLOCKED",
+    "rawToolCallResultPairCount": 117,
+    "messageCount": 0,
+    "reason": "Raw source pairing passes 117/117, but no derived candidate selection is made while agent contracts fail and raw-only chronology validation was requested."
+  },
+  "readyForIndependentCuratorReview": false,
+  "requiresPlannerPolicyCorrection": true,
+  "requiresCleanSpecDrivenRerun": false,
+  "requiresFreshDatasetWriterDerivation": true,
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "preferenceArtifactEmitted": false,
+  "evaluationArtifactEmitted": false
+}

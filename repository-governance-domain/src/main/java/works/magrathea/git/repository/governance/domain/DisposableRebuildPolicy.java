@@ -3,13 +3,13 @@ package works.magrathea.git.repository.governance.domain;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefResetEffect;
+import works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableEffectPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableFacts;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefResetEffect;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableFacts;
 
 final class DisposableRebuildPolicy {
     private static final Diagnostic DISPOSABLE_REBUILD_NOT_DECLARED = new Diagnostic(
