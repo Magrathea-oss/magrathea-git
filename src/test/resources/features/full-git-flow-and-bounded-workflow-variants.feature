@@ -92,7 +92,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And source ref "feature/navigation" and target ref "develop" are distinct and pinned at their expected object IDs
       And the source-class mapping was validated at publication and is revalidated at execution
 
-    @REQ-GOV-032 @functional-requirement @non-functional-requirement @implemented-and-validated
+    @REQ-GOV-032.1 @functional-requirement @non-functional-requirement @implemented-and-validated
     Scenario: Source ref KEEP disposition verifies expected ID without mutation
       Given the profile fixes KEEP as disposition and the request cannot override it
       And the transition has an atomically planned target result for source ref "feature/navigation"
@@ -103,7 +103,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And storage without atomic capability fails closed with "UNSUPPORTED_STORAGE"
       And the guarantee applies at transaction commit and does not prevent a later separately authorized source change
 
-    @REQ-GOV-032 @functional-requirement @non-functional-requirement @implemented-and-validated
+    @REQ-GOV-032.2 @functional-requirement @non-functional-requirement @implemented-and-validated
     Scenario: Source ref DELETE disposition removes the source atomically
       Given the profile fixes DELETE as disposition and the request cannot override it
       And the transition has an atomically planned target result for source ref "feature/navigation"
@@ -124,7 +124,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And disposable ref "scratch/alice-spike" exists at object ID "7777777777777777777777777777777777777777"
       And exact replacement tip "8888888888888888888888888888888888888888" already exists and review evidence binds it to exact base object ID "1111111111111111111111111111111111111111"
 
-    @REQ-GOV-033 @functional-requirement @non-functional-requirement @implemented-and-validated
+    @REQ-GOV-033.1 @functional-requirement @non-functional-requirement @implemented-and-validated
     Scenario: Reset one disposable ref to an existing reviewed replacement tip
       When authorized principal "alice" requests the typed rebuild with old disposable, base, replacement, binding, profile, review, idempotency, and fingerprint facts pinned
       Then execution reauthorizes and reloads every fact
@@ -134,35 +134,35 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And the old, base, replacement, and resulting object IDs are audited through durable intent and verified completion
       And stale disposable ref, stale base ref, unreachable replacement, and raw non-fast-forward receive-pack each fail closed with a stable diagnostic
 
-    @REQ-GOV-033 @functional-requirement @non-functional-requirement @implemented-and-validated
+    @REQ-GOV-033.2 @functional-requirement @non-functional-requirement @implemented-and-validated
     Scenario: Stale disposable ref fails
       Given current disposable object ID is not the expected "7777777777777777777777777777777777777777"
       When authorized principal "alice" requests the typed rebuild
       Then the complete rebuild is denied
       And a stable diagnostic indicates stale disposable ref
 
-    @REQ-GOV-033 @functional-requirement @non-functional-requirement @implemented-and-validated
+    @REQ-GOV-033.3 @functional-requirement @non-functional-requirement @implemented-and-validated
     Scenario: Stale base ref fails
       Given current base object ID is not the expected "1111111111111111111111111111111111111111"
       When authorized principal "alice" requests the typed rebuild
       Then the complete rebuild is denied
       And a stable diagnostic indicates stale base ref
 
-    @REQ-GOV-033 @functional-requirement @non-functional-requirement @implemented-and-validated
+    @REQ-GOV-033.4 @functional-requirement @non-functional-requirement @implemented-and-validated
     Scenario: Replacement not reachable within gov-limits-v1 fails
       Given replacement tip "8888888888888888888888888888888888888888" is not reachable from base ref "develop" within gov-limits-v1
       When authorized principal "alice" requests the typed rebuild
       Then the complete rebuild is denied
       And a stable diagnostic indicates unreachable replacement
 
-    @REQ-GOV-033 @functional-requirement @non-functional-requirement @implemented-and-validated
+    @REQ-GOV-033.5 @functional-requirement @non-functional-requirement @implemented-and-validated
     Scenario: Prefix overlaps protected ref class fails at policy compilation
       Given disposable prefix "scratch/" overlaps with a protected ref class
       When the profile is compiled
       Then policy compilation rejects the overlapping prefix declaration
       And a stable diagnostic indicates prefix collision with protected ref class
 
-    @REQ-GOV-033 @functional-requirement @non-functional-requirement @implemented-and-validated
+    @REQ-GOV-033.6 @functional-requirement @non-functional-requirement @implemented-and-validated
     Scenario: Raw non-fast-forward receive-pack remains denied on same disposable ref
       Given a raw receive-pack push attempts to non-fast-forward update disposable ref "scratch/alice-spike" from "7777777777777777777777777777777777777777" to "9999999999999999999999999999999999999999"
       When the receive-pack is evaluated
@@ -180,7 +180,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
         | UNSIGNED        |
         | SIGNED_REQUIRED |
 
-    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    @REQ-GOV-034.1 @functional-requirement @non-functional-requirement @not-implemented
     Scenario: UNSIGNED mode with any capability uses unsigned-tag behavior
       Given tag mode UNSIGNED
       When profile publication, repository binding, or transition preflight evaluates the chosen tag mode
@@ -188,7 +188,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And no signing provider, identity, trust input, or signature evidence is consulted
       And the operation proceeds without any signing capability requirement
 
-    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    @REQ-GOV-034.2 @functional-requirement @non-functional-requirement @not-implemented
     Scenario: SIGNED_REQUIRED mode with no compatible provider rejects publication, binding, and preflight
       Given tag mode SIGNED_REQUIRED
       And no compatible configured signing and trust provider is available
@@ -197,7 +197,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And a stable diagnostic indicates missing compatible signing provider
       And no tag or ref is created, changed, or affected
 
-    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    @REQ-GOV-034.3 @functional-requirement @non-functional-requirement @not-implemented
     Scenario: SIGNED_REQUIRED mode with enabled compatible provider pins identity, version, and trust input
       Given tag mode SIGNED_REQUIRED
       And an enabled compatible signing and trust provider is available
@@ -206,7 +206,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And the provider's immutable trust input is pinned for an offline decision
       And no network or mutable trust lookup participates at decision time
 
-    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    @REQ-GOV-034.4 @functional-requirement @non-functional-requirement @not-implemented
     Scenario: SIGNED_REQUIRED never falls back to UNSIGNED even when capability is absent
       Given tag mode SIGNED_REQUIRED
       And no compatible configured signing and trust provider is available
@@ -215,7 +215,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And unsigned-tag behavior is never substituted for the required signing mode
       And the operation is rejected with a stable diagnostic indicating missing compatible signing provider
 
-    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    @REQ-GOV-034.5 @functional-requirement @non-functional-requirement @not-implemented
     Scenario: Provider binds signing evidence to one exact immutable payload
       Given tag mode SIGNED_REQUIRED
       And an enabled compatible signing and trust provider is available
@@ -231,7 +231,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And the same payload is used for authorization, not a digest, hash, or derived representation
       And wrong-payload, wrong-name, or wrong-target evidence rejects the tag and every transition effect
 
-    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    @REQ-GOV-034.6 @functional-requirement @non-functional-requirement @not-implemented
     Scenario: Current authorization for exact signer and tag scope rejects stale, invalid, expired, revoked, and unauthorized evidence
       Given tag mode SIGNED_REQUIRED
       And an enabled compatible signing and trust provider is available
@@ -245,7 +245,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And wrong-payload, wrong-name, or wrong-target evidence rejects the tag and every transition effect
       And each failure produces a stable diagnostic without revealing credentials or private key material
 
-    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    @REQ-GOV-034.7 @functional-requirement @non-functional-requirement @not-implemented
     Scenario: Decision evidence identifies pinned provider and trust versions without exposing credentials
       Given tag mode SIGNED_REQUIRED
       And an enabled compatible signing and trust provider is available
@@ -255,7 +255,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       And no credential, private key material, or secret is exposed in the decision evidence
       And the signing backend, signature exchange, key custody, trust administration, and provider-administration flow remain deferred
 
-    @REQ-GOV-034 @functional-requirement @non-functional-requirement @not-implemented
+    @REQ-GOV-034.8 @functional-requirement @non-functional-requirement @not-implemented
     Scenario: No network or mutable trust lookup participates at decision time
       Given tag mode SIGNED_REQUIRED
       And an enabled compatible signing and trust provider is available

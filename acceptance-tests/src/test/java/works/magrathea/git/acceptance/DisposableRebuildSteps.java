@@ -75,7 +75,8 @@ public final class DisposableRebuildSteps {
     private String rejectionMessage;
     private boolean prefixOverlapScenario;
 
-    @Before("@REQ-GOV-033")
+    @Before("@REQ-GOV-033.1 or @REQ-GOV-033.2 or @REQ-GOV-033.3"
+            + " or @REQ-GOV-033.4 or @REQ-GOV-033.5 or @REQ-GOV-033.6")
     public void prepareRealSqliteGovernanceGitAndHostedJGit() throws IOException {
         Path scenario = Path.of("target", "req-gov-033", UUID.randomUUID().toString());
         database = Files.createTempFile("req-gov-033-", ".sqlite");
@@ -90,7 +91,8 @@ public final class DisposableRebuildSteps {
         prefixOverlapScenario = false;
     }
 
-    @After("@REQ-GOV-033")
+    @After("@REQ-GOV-033.1 or @REQ-GOV-033.2 or @REQ-GOV-033.3"
+            + " or @REQ-GOV-033.4 or @REQ-GOV-033.5 or @REQ-GOV-033.6")
     public void closeRealStores() throws IOException {
         if (bundledProfiles != null) bundledProfiles.close();
         if (hostedGit != null) hostedGit.close();

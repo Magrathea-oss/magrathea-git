@@ -13,7 +13,10 @@ import org.junit.platform.suite.api.Suite;
 @IncludeEngines("cucumber")
 @SelectPackages("features")
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "works.magrathea.git.acceptance")
-@ConfigurationParameter(key = FILTER_TAGS_PROPERTY_NAME, value = "@REQ-GOV-033")
+@ConfigurationParameter(
+        key = FILTER_TAGS_PROPERTY_NAME,
+        value = "@REQ-GOV-033.1 or @REQ-GOV-033.2 or @REQ-GOV-033.3"
+                + " or @REQ-GOV-033.4 or @REQ-GOV-033.5 or @REQ-GOV-033.6")
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty,summary")
 @ConfigurationParameter(
         key = "cucumber.object-factory",

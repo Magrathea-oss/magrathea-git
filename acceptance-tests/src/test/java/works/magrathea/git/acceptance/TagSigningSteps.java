@@ -60,7 +60,8 @@ public final class TagSigningSteps {
     private String rejectionMessage;
     private TagSigningMode currentProfileMode;
 
-    @Before("@REQ-GOV-034")
+    @Before("@REQ-GOV-034.1 or @REQ-GOV-034.2 or @REQ-GOV-034.3 or @REQ-GOV-034.4"
+            + " or @REQ-GOV-034.5 or @REQ-GOV-034.6 or @REQ-GOV-034.7 or @REQ-GOV-034.8")
     public void prepareRealSqliteGovernanceGitAndTagSigning() throws IOException {
         Path scenario = Path.of("target", "req-gov-034", UUID.randomUUID().toString());
         database = Files.createTempFile("req-gov-034-", ".sqlite");
@@ -75,7 +76,8 @@ public final class TagSigningSteps {
         rejectionMessage = null;
     }
 
-    @After("@REQ-GOV-034")
+    @After("@REQ-GOV-034.1 or @REQ-GOV-034.2 or @REQ-GOV-034.3 or @REQ-GOV-034.4"
+            + " or @REQ-GOV-034.5 or @REQ-GOV-034.6 or @REQ-GOV-034.7 or @REQ-GOV-034.8")
     public void closeRealStores() throws IOException {
         if (bundledProfiles != null) bundledProfiles.close();
         if (tagSigningAdapter != null) tagSigningAdapter.close();

@@ -58,7 +58,7 @@ public final class SourceDispositionSteps {
     private boolean scenarioExpectsRejection;
     private String rejectionMessage;
 
-    @Before("@REQ-GOV-032")
+    @Before("@REQ-GOV-032.1 or @REQ-GOV-032.2")
     public void prepareRealSqliteGovernanceGitAndHostedJGit() throws IOException {
         Path scenario = Path.of("target", "req-gov-032", UUID.randomUUID().toString());
         database = Files.createTempFile("req-gov-032-", ".sqlite");
@@ -178,7 +178,7 @@ public final class SourceDispositionSteps {
                         .normalizedSemanticFields());
     }
 
-    @After("@REQ-GOV-032")
+    @After("@REQ-GOV-032.1 or @REQ-GOV-032.2")
     public void closeRealStores() throws IOException {
         if (bundledProfiles != null) bundledProfiles.close();
         if (hostedGit != null) hostedGit.close();
