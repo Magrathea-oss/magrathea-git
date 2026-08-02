@@ -2,31 +2,34 @@
 :toc:
 :sectanchors:
 
-Status: *implementation-informed / generated from current Gherkin*. This appendix was reconciled on 2026-08-02 against HEAD `3b40bdc6f8676081f01164eea5c44b04b7251bc3` and every `.feature` file directly under `src/test/resources/features`. The feature files remain the normative executable source; this page is a derived catalogue and evidence summary.
+Status: *implementation-informed / generated from current Gherkin*. This appendix was reconciled on 2026-08-02 against full HEAD `5a92e5519f575777aee1b3ee67bb59307c8bf469` and every `.feature` file directly under `src/test/resources/features`. The feature files remain the normative executable source; this page is a derived catalogue and evidence summary.
 
 == Reconciled Inventory
 
-* *19 feature files*
-* *100 repository-unique requirements*
-* *174 concrete cases* after expanding Scenario Outlines
-* *87 functional-tagged* and *84 non-functional-tagged* requirements (classifications overlap)
-* *71 `@implemented-and-validated`*
+* *20 feature files*
+* *103 repository-unique requirements*
+* *177 concrete cases* after expanding Scenario Outlines
+* *90 functional-tagged* and *87 non-functional-tagged* requirements (classifications overlap)
+* *74 `@implemented-and-validated`*
 * *5 `@implemented-not-e2e-validated`*
-* *5 `@partial`*
+* *4 `@partial`*
 * *1 `@placeholder`*
-* *18 `@not-implemented`*
+* *19 `@not-implemented`*
 * *0 `@needs-review`*
 
 Every scenario definition has exactly one repository-unique `@REQ-*` ID, at least one functional/non-functional classification, and exactly one effective status after scenario-level override of any feature-level status. `REQ-GOV-032.1..032.2`, `REQ-GOV-033.1..033.6`, and `REQ-GOV-034.1..034.8` are distinct requirements; no umbrella ID is counted in addition to them. Declared tags are not stronger than observed behavior.
 
 === Current validation evidence
 
-* At current HEAD `fd4330f`, two consecutive `./mvnw -B clean test` runs pass. The default run excludes the focused `*IT` RED runners and therefore is not evidence that partial or not-implemented requirements are complete. At the earlier source-clean checkpoint HEAD `3b40bdc6`, `./mvnw -B clean test -Dstyle.color=never` passed with 6,169 test descriptors, zero failures/errors, and 6,042 skipped; a prior 6,261-descriptor report included stale compiled `ReqGov034AcceptanceTest` output and is not current-source evidence for `REQ-GOV-034.1..8`.
-* The former `REQ-REACTIVE-001` held-work completion timeout was a fixture latch/cleanup race, not a production scheduler defect. The repaired fixture passes 10 consecutive focused runs, a CPU-contended focused run, the affected reactor, and the two consecutive clean-test runs above.
-* `REQ-GOV-030` and `REQ-GOV-035` remain `@partial` with explicit focused IT REDs. `REQ-GOV-037` remains `@not-implemented` with an explicit focused IT RED.
+* The latest supplied full-suite evidence at this HEAD reports 6,655 tests discovered with zero failures and zero errors. This documentation synchronization did not rerun that suite; the final planner clean-test rerun remains pending. Default discovery excludes focused `*IT` RED runners, so a default GREEN does not complete partial or not-implemented requirements.
+* `REQ-REPO-004` implements-and-validates the stopped-service `ssh-git provision` path: stable UUID, exact direct `REPOSITORY_READ`/`REPOSITORY_PUSH` grants, one active key, empty bare reftable repository with symbolic `HEAD` targeting `main`, owner-only storage, exact-replay idempotence, conflict refusal without state change, and no governance data.
+* `REQ-SSH-SVC-005` implements-and-validates the explicitly enabled production Apache MINA SSHD listener with external Git 2.55/OpenSSH 10.4 over a real host TCP/SSH socket. Evidence covers empty clone, commit, one-ref push to `main`, second clone, descendant one-ref push, `pull --ff-only`, strict known-host verification, current direct stable-UUID permission checks, and zero governance queries.
+* `REQ-SSH-SVC-006` implements-and-validates process-level restart using two child JVM generations against the same persistent owner-only data. Host fingerprint, path UUID, accepted key, exact grants, refs, and objects remain unchanged; the strict `known_hosts` entry is reused for post-restart clone, one-ref push, and pull. The focused restart scenario passed three consecutive repetitions.
+* Docker packaging uses the exact executable JAR, non-root UID/GID 10001, persistent root `/var/lib/magrathea-git`, ports 2222/8080, explicit `MAGRATHEA_SSH_GIT_*` configuration, and fail-closed missing advertised host. External Git through Docker's published bridge port remains unvalidated; host-socket acceptance is not Docker bridge evidence.
+* `REQ-GOV-030` is now a generic workflow-neutral v3 maintenance-completion requirement tagged `@not-implemented`, not partial. `REQ-GOV-035` alone remains `@partial` in that feature with an explicit focused IT RED; `REQ-GOV-037` remains `@not-implemented` with an explicit focused IT RED.
 * `REQ-GOV-036.1` is a placeholder; `REQ-GOV-036.2/.3` are partial/unsafe. `REQ-GOV-034.1..034.8` remain not implemented even though their fixture/glue can execute syntactically.
 * `REQ-GOV-041` validates the exact packaged `magrathea:git-flow@1.0.0` source: 2,699 bytes, SHA-256 `2ddc38fd72dd17de809aca56b7493709585e08c30be52e3960167017928acc28`, through the frozen v1 path.
-* Merge-result tree correctness is production-backed and acceptance-validated for the `REQ-GOV-031` feature representative, release `REQ-GOV-015`, hotfix `REQ-GOV-016`, and protected-main PR `REQ-GOV-013`. Support remains partial and cross-repository integration remains partial/unsafe.
+* Merge-result tree correctness is production-backed and acceptance-validated for the `REQ-GOV-031` feature representative, release `REQ-GOV-015`, hotfix `REQ-GOV-016`, and protected-main PR `REQ-GOV-013`. Those slices do not implement generic v3 maintenance completion; cross-repository integration remains partial/unsafe.
 
 == Use-Case Overview
 
@@ -63,6 +66,7 @@ rectangle "Magrathea Git" {
   usecase "UC-DECLARATIVE-POLICY-ENGINE\nSafe deterministic bounded YAML compilation" as UC17
   usecase "UC-BOUNDED-WORKFLOW-VARIANTS\nFull Git Flow\nand bounded workflow variants" as UC18
   usecase "UC-CROSS-REPOSITORY-INTEGRATION\nCross-repository authorization, transfer,\nand promotion" as UC19
+  usecase "UC-VANILLA-GIT-OVER-SSH\nStopped-service provisioning and\nstandard Git collaboration" as UC20
 }
 Collaborator --> UC1
 Collaborator --> UC2
@@ -83,6 +87,8 @@ Collaborator --> UC16
 Author --> UC17
 Collaborator --> UC18
 Collaborator --> UC19
+InstallOperator --> UC20
+GitClient --> UC20
 @enduml
 ----
 
@@ -110,6 +116,7 @@ Collaborator --> UC19
 |[[UC-DECLARATIVE-POLICY-ENGINE]]`UC-DECLARATIVE-POLICY-ENGINE` |Profile author / operator |Safe deterministic bounded YAML compilation |3 |F 1; NF 3 |xref:../../src/test/resources/features/declarative-policy-yaml-safety.feature[`declarative-policy-yaml-safety.feature`]
 |[[UC-BOUNDED-WORKFLOW-VARIANTS]]`UC-BOUNDED-WORKFLOW-VARIANTS` |Collaborator / profile author |Full Git Flow and bounded workflow variants |26 |F 26; NF 26 |xref:../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature[`full-git-flow-and-bounded-workflow-variants.feature`]
 |[[UC-CROSS-REPOSITORY-INTEGRATION]]`UC-CROSS-REPOSITORY-INTEGRATION` |Collaborator |Cross-repository authorization, transfer, and promotion |3 |F 3; NF 0 |xref:../../src/test/resources/features/cross-repository-integration.feature[`cross-repository-integration.feature`]
+|[[UC-VANILLA-GIT-OVER-SSH]]`UC-VANILLA-GIT-OVER-SSH` |Installation operator / SSH Git client |Stopped-service ungoverned provisioning, standard Git collaboration, and graceful restart |3 |F 3; NF 3 |xref:../../src/test/resources/features/vanilla-git-over-ssh.feature[`vanilla-git-over-ssh.feature`]
 |===
 
 == Feature Inventory by Effective Status
@@ -119,7 +126,7 @@ Collaborator --> UC19
 |Feature |REQs |Cases |Implemented-and-validated |Implemented-not-e2e-validated |Partial |Placeholder |Not implemented
 |xref:../../src/test/resources/features/cross-repository-integration.feature[`cross-repository-integration.feature`] |3 |3 |— |— |`REQ-GOV-036.2`, `REQ-GOV-036.3` |`REQ-GOV-036.1` |—
 |xref:../../src/test/resources/features/declarative-policy-yaml-safety.feature[`declarative-policy-yaml-safety.feature`] |3 |15 |`REQ-GOV-025`, `REQ-GOV-026`, `REQ-GOV-027` |— |— |— |—
-|xref:../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature[`full-git-flow-and-bounded-workflow-variants.feature`] |26 |34 |`REQ-GOV-028`, `REQ-GOV-029`, `REQ-GOV-031`, `REQ-GOV-032.1`, `REQ-GOV-032.2`, `REQ-GOV-033.1`, `REQ-GOV-033.2`, `REQ-GOV-033.3`, `REQ-GOV-033.4`, `REQ-GOV-033.5`, `REQ-GOV-033.6`, `REQ-GOV-041` |— |`REQ-GOV-030`, `REQ-GOV-035` |— |`REQ-GOV-034.1`, `REQ-GOV-034.2`, `REQ-GOV-034.3`, `REQ-GOV-034.4`, `REQ-GOV-034.5`, `REQ-GOV-034.6`, `REQ-GOV-034.7`, `REQ-GOV-034.8`, `REQ-GOV-037`, `REQ-GOV-038`, `REQ-GOV-039`, `REQ-GOV-040`
+|xref:../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature[`full-git-flow-and-bounded-workflow-variants.feature`] |26 |34 |`REQ-GOV-028`, `REQ-GOV-029`, `REQ-GOV-031`, `REQ-GOV-032.1`, `REQ-GOV-032.2`, `REQ-GOV-033.1`, `REQ-GOV-033.2`, `REQ-GOV-033.3`, `REQ-GOV-033.4`, `REQ-GOV-033.5`, `REQ-GOV-033.6`, `REQ-GOV-041` |— |`REQ-GOV-035` |— |`REQ-GOV-030`, `REQ-GOV-034.1`, `REQ-GOV-034.2`, `REQ-GOV-034.3`, `REQ-GOV-034.4`, `REQ-GOV-034.5`, `REQ-GOV-034.6`, `REQ-GOV-034.7`, `REQ-GOV-034.8`, `REQ-GOV-037`, `REQ-GOV-038`, `REQ-GOV-039`, `REQ-GOV-040`
 |xref:../../src/test/resources/features/git-flow-profile-lifecycle.feature[`git-flow-profile-lifecycle.feature`] |4 |4 |`REQ-GOV-014`, `REQ-GOV-015`, `REQ-GOV-016`, `REQ-GOV-017` |— |— |— |—
 |xref:../../src/test/resources/features/github-familiar-original-web-navigation.feature[`github-familiar-original-web-navigation.feature`] |3 |3 |— |— |— |— |`REQ-WEB-001`, `REQ-WEB-002`, `REQ-WEB-003`
 |xref:../../src/test/resources/features/governance-git-operational-boundaries.feature[`governance-git-operational-boundaries.feature`] |3 |11 |`REQ-GOV-018` |— |`REQ-GOV-020` |— |`REQ-GOV-019`
@@ -136,6 +143,7 @@ Collaborator --> UC19
 |xref:../../src/test/resources/features/sqlite-operational-boundaries.feature[`sqlite-operational-boundaries.feature`] |3 |3 |`REQ-SQLITE-001`, `REQ-SQLITE-002`, `REQ-SQLITE-003` |— |— |— |—
 |xref:../../src/test/resources/features/ssh-public-key-identity.feature[`ssh-public-key-identity.feature`] |4 |6 |`REQ-SSH-ID-001`, `REQ-SSH-ID-002`, `REQ-SSH-ID-003`, `REQ-SSH-ID-004` |— |— |— |—
 |xref:../../src/test/resources/features/stateless-local-and-oidc-security.feature[`stateless-local-and-oidc-security.feature`] |7 |37 |`REQ-AUTH-001`, `REQ-AUTH-002`, `REQ-AUTH-003`, `REQ-AUTH-004`, `REQ-AUTH-005`, `REQ-SEC-001`, `REQ-REACTIVE-001` |— |— |— |—
+|xref:../../src/test/resources/features/vanilla-git-over-ssh.feature[`vanilla-git-over-ssh.feature`] |3 |3 |`REQ-REPO-004`, `REQ-SSH-SVC-005`, `REQ-SSH-SVC-006` |— |— |— |—
 |===
 
 == Use-Case-to-Gherkin Scenario Catalogue
@@ -153,7 +161,7 @@ Collaborator --> UC19
 |[[REQ-GOV-027]]`REQ-GOV-027` |xref:#UC-DECLARATIVE-POLICY-ENGINE[`UC-DECLARATIVE-POLICY-ENGINE`] |F, NF |Enforce the immutable gov-limits-v1 policy-engine bounds |xref:../../src/test/resources/features/declarative-policy-yaml-safety.feature[`declarative-policy-yaml-safety.feature`] |Scenario Outline (6 cases) |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
 |[[REQ-GOV-028]]`REQ-GOV-028` |xref:#UC-BOUNDED-WORKFLOW-VARIANTS[`UC-BOUNDED-WORKFLOW-VARIANTS`] |F, NF |Start one lifecycle ref from its exact declared origin |xref:../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature[`full-git-flow-and-bounded-workflow-variants.feature`] |Scenario Outline (3 cases) |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
 |[[REQ-GOV-029]]`REQ-GOV-029` |xref:#UC-BOUNDED-WORKFLOW-VARIANTS[`UC-BOUNDED-WORKFLOW-VARIANTS`] |F, NF |Abandon exactly one active lifecycle ref without integrating it |xref:../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature[`full-git-flow-and-bounded-workflow-variants.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
-|[[REQ-GOV-030]]`REQ-GOV-030` |xref:#UC-BOUNDED-WORKFLOW-VARIANTS[`UC-BOUNDED-WORKFLOW-VARIANTS`] |F, NF |Finish maintenance release without reintegration |xref:../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature[`full-git-flow-and-bounded-workflow-variants.feature`] |Scenario |`@partial` |Partial: explicit `ReqGov030AcceptanceIT` RED exposes the remaining support-model gap.
+|[[REQ-GOV-030]]`REQ-GOV-030` |xref:#UC-BOUNDED-WORKFLOW-VARIANTS[`UC-BOUNDED-WORKFLOW-VARIANTS`] |F, NF |Complete a maintenance lifecycle through one v3 integration without reintegration |xref:../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature[`full-git-flow-and-bounded-workflow-variants.feature`] |Scenario |`@not-implemented` |Not-implemented: the generic workflow-neutral v3 compiler, orchestration, persistence, and Git effect path are absent; no former partial support slice is inferred.
 |[[REQ-GOV-031]]`REQ-GOV-031` |xref:#UC-BOUNDED-WORKFLOW-VARIANTS[`UC-BOUNDED-WORKFLOW-VARIANTS`] |F, NF |Apply exactly the profile-declared merge topology |xref:../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature[`full-git-flow-and-bounded-workflow-variants.feature`] |Scenario Outline (3 cases) |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
 |[[REQ-GOV-032.1]]`REQ-GOV-032.1` |xref:#UC-BOUNDED-WORKFLOW-VARIANTS[`UC-BOUNDED-WORKFLOW-VARIANTS`] |F, NF |Source ref KEEP disposition verifies expected ID without mutation |xref:../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature[`full-git-flow-and-bounded-workflow-variants.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
 |[[REQ-GOV-032.2]]`REQ-GOV-032.2` |xref:#UC-BOUNDED-WORKFLOW-VARIANTS[`UC-BOUNDED-WORKFLOW-VARIANTS`] |F, NF |Source ref DELETE disposition removes the source atomically |xref:../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature[`full-git-flow-and-bounded-workflow-variants.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
@@ -199,11 +207,11 @@ Collaborator --> UC19
 |[[REQ-PR-004]]`REQ-PR-004` |xref:#UC-PULL-REQUESTS[`UC-PULL-REQUESTS`] |F, NF |Merge an authorized and currently mergeable pull request |xref:../../src/test/resources/features/pull-request-lifecycle-and-safe-merge.feature[`pull-request-lifecycle-and-safe-merge.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
 |[[REQ-PR-005]]`REQ-PR-005` |xref:#UC-PULL-REQUESTS[`UC-PULL-REQUESTS`] |F, NF |A changed ref makes an earlier merge decision stale |xref:../../src/test/resources/features/pull-request-lifecycle-and-safe-merge.feature[`pull-request-lifecycle-and-safe-merge.feature`] |Scenario Outline (2 cases) |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
 |[[REQ-PR-006]]`REQ-PR-006` |xref:#UC-PULL-REQUESTS[`UC-PULL-REQUESTS`] |F, NF |Merge permission is revoked before execution |xref:../../src/test/resources/features/pull-request-lifecycle-and-safe-merge.feature[`pull-request-lifecycle-and-safe-merge.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
-|[[REQ-PUSH-001]]`REQ-PUSH-001` |xref:#UC-SSH-PUSH[`UC-SSH-PUSH`] |F, NF |An authorized fast-forward to an explicitly allowed branch is accepted |xref:../../src/test/resources/features/push-authorization-and-protected-default-branch.feature[`push-authorization-and-protected-default-branch.feature`] |Scenario |`@implemented-not-e2e-validated` |Implemented-not-e2e-validated; in-process evidence only, without packaged/network E2E.
-|[[REQ-PUSH-002]]`REQ-PUSH-002` |xref:#UC-SSH-PUSH[`UC-SSH-PUSH`] |F, NF |Revoked push permission denies a quarantined update at execution |xref:../../src/test/resources/features/push-authorization-and-protected-default-branch.feature[`push-authorization-and-protected-default-branch.feature`] |Scenario |`@implemented-not-e2e-validated` |Implemented-not-e2e-validated; in-process evidence only, without packaged/network E2E.
-|[[REQ-PUSH-003]]`REQ-PUSH-003` |xref:#UC-SSH-PUSH[`UC-SSH-PUSH`] |F, NF |A protected default branch rejects a quarantined fast-forward forbidden by its exact policy |xref:../../src/test/resources/features/push-authorization-and-protected-default-branch.feature[`push-authorization-and-protected-default-branch.feature`] |Scenario |`@implemented-not-e2e-validated` |Implemented-not-e2e-validated; in-process evidence only, without packaged/network E2E.
-|[[REQ-PUSH-004]]`REQ-PUSH-004` |xref:#UC-SSH-PUSH[`UC-SSH-PUSH`] |F, NF |The protected default branch cannot be force-updated or deleted |xref:../../src/test/resources/features/push-authorization-and-protected-default-branch.feature[`push-authorization-and-protected-default-branch.feature`] |Scenario Outline (2 cases) |`@implemented-not-e2e-validated` |Implemented-not-e2e-validated; in-process evidence only, without packaged/network E2E.
-|[[REQ-PUSH-005]]`REQ-PUSH-005` |xref:#UC-SSH-PUSH[`UC-SSH-PUSH`] |F, NF |A concurrent branch movement rejects an admitted stale expected-old update |xref:../../src/test/resources/features/push-authorization-and-protected-default-branch.feature[`push-authorization-and-protected-default-branch.feature`] |Scenario |`@implemented-not-e2e-validated` |Implemented-not-e2e-validated; in-process evidence only, without packaged/network E2E.
+|[[REQ-PUSH-001]]`REQ-PUSH-001` |xref:#UC-SSH-PUSH[`UC-SSH-PUSH`] |F, NF |An authorized fast-forward to an explicitly allowed branch is accepted |xref:../../src/test/resources/features/push-authorization-and-protected-default-branch.feature[`push-authorization-and-protected-default-branch.feature`] |Scenario |`@implemented-not-e2e-validated` |Implemented-not-e2e-validated; in-process governed evidence only, without end-to-end governed-listener validation. The ungoverned vanilla host-socket path is separate.
+|[[REQ-PUSH-002]]`REQ-PUSH-002` |xref:#UC-SSH-PUSH[`UC-SSH-PUSH`] |F, NF |Revoked push permission denies a quarantined update at execution |xref:../../src/test/resources/features/push-authorization-and-protected-default-branch.feature[`push-authorization-and-protected-default-branch.feature`] |Scenario |`@implemented-not-e2e-validated` |Implemented-not-e2e-validated; in-process governed evidence only, without end-to-end governed-listener validation. The ungoverned vanilla host-socket path is separate.
+|[[REQ-PUSH-003]]`REQ-PUSH-003` |xref:#UC-SSH-PUSH[`UC-SSH-PUSH`] |F, NF |A protected default branch rejects a quarantined fast-forward forbidden by its exact policy |xref:../../src/test/resources/features/push-authorization-and-protected-default-branch.feature[`push-authorization-and-protected-default-branch.feature`] |Scenario |`@implemented-not-e2e-validated` |Implemented-not-e2e-validated; in-process governed evidence only, without end-to-end governed-listener validation. The ungoverned vanilla host-socket path is separate.
+|[[REQ-PUSH-004]]`REQ-PUSH-004` |xref:#UC-SSH-PUSH[`UC-SSH-PUSH`] |F, NF |The protected default branch cannot be force-updated or deleted |xref:../../src/test/resources/features/push-authorization-and-protected-default-branch.feature[`push-authorization-and-protected-default-branch.feature`] |Scenario Outline (2 cases) |`@implemented-not-e2e-validated` |Implemented-not-e2e-validated; in-process governed evidence only, without end-to-end governed-listener validation. The ungoverned vanilla host-socket path is separate.
+|[[REQ-PUSH-005]]`REQ-PUSH-005` |xref:#UC-SSH-PUSH[`UC-SSH-PUSH`] |F, NF |A concurrent branch movement rejects an admitted stale expected-old update |xref:../../src/test/resources/features/push-authorization-and-protected-default-branch.feature[`push-authorization-and-protected-default-branch.feature`] |Scenario |`@implemented-not-e2e-validated` |Implemented-not-e2e-validated; in-process governed evidence only, without end-to-end governed-listener validation. The ungoverned vanilla host-socket path is separate.
 |[[REQ-REPO-001]]`REQ-REPO-001` |xref:#UC-REPOSITORY-COLLABORATION[`UC-REPOSITORY-COLLABORATION`] |F |Create a repository in an authorized group |xref:../../src/test/resources/features/repository-creation-and-browsing.feature[`repository-creation-and-browsing.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
 |[[REQ-REPO-002]]`REQ-REPO-002` |xref:#UC-REPOSITORY-COLLABORATION[`UC-REPOSITORY-COLLABORATION`] |F |Browse a tree and README from one authorized commit snapshot |xref:../../src/test/resources/features/repository-creation-and-browsing.feature[`repository-creation-and-browsing.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
 |[[REQ-REPO-003]]`REQ-REPO-003` |xref:#UC-REPOSITORY-COLLABORATION[`UC-REPOSITORY-COLLABORATION`] |F |Browse bounded all-parent commit history without changing refs |xref:../../src/test/resources/features/repository-creation-and-browsing.feature[`repository-creation-and-browsing.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
@@ -245,6 +253,9 @@ Collaborator --> UC19
 |[[REQ-AUTH-005]]`REQ-AUTH-005` |xref:#UC-STATELESS-API-SECURITY[`UC-STATELESS-API-SECURITY`] |F, NF |Recover the one local administrator offline and invalidate every predecessor credential and token |xref:../../src/test/resources/features/stateless-local-and-oidc-security.feature[`stateless-local-and-oidc-security.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
 |[[REQ-SEC-001]]`REQ-SEC-001` |xref:#UC-STATELESS-API-SECURITY[`UC-STATELESS-API-SECURITY`] |F, NF |Validate one security mode and its network trust boundary before listener bind |xref:../../src/test/resources/features/stateless-local-and-oidc-security.feature[`stateless-local-and-oidc-security.feature`] |Scenario Outline (12 cases) |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
 |[[REQ-REACTIVE-001]]`REQ-REACTIVE-001` |xref:#UC-STATELESS-API-SECURITY[`UC-STATELESS-API-SECURITY`] |NF |Keep the reactive event loop available while sensitive blocking work is held |xref:../../src/test/resources/features/stateless-local-and-oidc-security.feature[`stateless-local-and-oidc-security.feature`] |Scenario Outline (3 cases) |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
+|[[REQ-REPO-004]]`REQ-REPO-004` |xref:#UC-VANILLA-GIT-OVER-SSH[`UC-VANILLA-GIT-OVER-SSH`] |F, NF |Provision one ungoverned vanilla repository idempotently while the service is stopped |xref:../../src/test/resources/features/vanilla-git-over-ssh.feature[`vanilla-git-over-ssh.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated: production stopped-service command dispatch creates the stable UUID, direct read/push grants, active key, and empty reftable `HEAD` -> `main`; exact replay is idempotent, conflicts fail closed, and governance state remains absent.
+|[[REQ-SSH-SVC-005]]`REQ-SSH-SVC-005` |xref:#UC-VANILLA-GIT-OVER-SSH[`UC-VANILLA-GIT-OVER-SSH`] |F, NF |Standard Git clients exchange commits through the real restricted SSH endpoint |xref:../../src/test/resources/features/vanilla-git-over-ssh.feature[`vanilla-git-over-ssh.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated with external Git 2.55/OpenSSH 10.4 over the production host socket: empty clone, one-ref push, second clone, descendant push, fast-forward pull, strict host-key checking, and zero governance queries. Docker bridge E2E is not claimed.
+|[[REQ-SSH-SVC-006]]`REQ-SSH-SVC-006` |xref:#UC-VANILLA-GIT-OVER-SSH[`UC-VANILLA-GIT-OVER-SSH`] |F, NF |Graceful restart preserves identity, authorization, and Git data |xref:../../src/test/resources/features/vanilla-git-over-ssh.feature[`vanilla-git-over-ssh.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated across two child JVM generations: unchanged host fingerprint, repository UUID, key/grants, refs, and objects; strict `known_hosts` reuse and post-restart clone/push/pull. Focused scenario passed three consecutive repetitions.
 |===
 
 [[REQ-GOV-039-CONTRACT]]
@@ -267,7 +278,7 @@ Status: *substantially implementation-informed / partial*. ADR-0016 remains Acce
 |===
 |Gap |Status |Owner / next action
 |Mixed-capability policy construction and v3 neutrality |Actionable |Repository Governance implementation owners; add all-or-nothing compiler/codec/evaluator evidence.
-|Support/maintenance compatibility family and support merge tree |Actionable |Domain/story implementation owners; retain `REQ-GOV-030` RED until production behavior exists.
+|Support/maintenance compatibility shadows and generic v3 maintenance completion |Actionable |Domain/story implementation owners; implement the workflow-neutral `REQ-GOV-030` contract without inferring completion from legacy support code.
 |Cross-context ACLs and hosted-Git mechanics ownership |Needs-review / actionable |Architecture and implementation owners; align ports/adapters without treating current package placement as the target.
 |Cross-repository integration and semantic parity |Actionable |Story implementation owners; retain partial/not-implemented statuses until production contracts pass.
 |C4 model |Current / no direct contradiction |C4 uses stable responsibility and ownership language; no mutable implementation-status edit was required.

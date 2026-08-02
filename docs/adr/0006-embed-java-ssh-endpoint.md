@@ -3,6 +3,8 @@
 ## Status
 Proposed — Needs Review
 
+Decision lifecycle status remains Proposed — Needs Review. At full HEAD `5a92e5519f575777aee1b3ee67bb59307c8bf469`, the bounded in-process vanilla Git-over-SSH slice in [REQ-SSH-SVC-005 and REQ-SSH-SVC-006](../../src/test/resources/features/vanilla-git-over-ssh.feature) is **implemented-and-validated** at the production Spring/host-socket and graceful-restart boundaries. The Docker image is **implemented-not-e2e-validated** at its external bridge boundary. The unresolved acceptance and security gates below prevent this evidence from promoting the ADR lifecycle status.
+
 ## Context
 The SSH endpoint must integrate public-key identity, authorization, canonical namespace resolution, restricted Git service dispatch, and bounded repository execution. An embedded Java SSH library could keep these integrations in process, but Spring Boot 4/Java 21 compatibility, security behavior, and operational isolation have not been demonstrated.
 
@@ -28,5 +30,18 @@ The prototype can use in-process application ports and avoid an external SSH dae
 - Sharing the HTTPS listener: rejected because SSH and HTTPS are distinct protocols and operational endpoints.
 
 ## Evidence
+
+Implementation evidence was refreshed on 2026-08-02 at full HEAD `5a92e5519f575777aee1b3ee67bb59307c8bf469`:
+
+- The root [`pom.xml`](../../pom.xml) pins Java 21, Spring Boot 4.1.0, and Apache MINA SSHD 2.16.0. [`ProductionSshGitServer`](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/ProductionSshGitServer.java) is the explicit Spring-managed Apache MINA lifecycle and starts only with `magrathea.ssh-git.enabled=true` on a dedicated SSH listener, separate from HTTP.
+- The assembled listener admits only fixed username `git` with an active public key and exposes only strictly parsed upload-pack/receive-pack exec. Password, keyboard-interactive, GSS, host-based, shell, PTY, subsystem, forwarding, agent, arbitrary global-request, and filesystem surfaces are disabled. The canonical advertised URI uses `/~/`; the parser removes only the corresponding precise `~/` transport marker before validating a canonical namespace path.
+- Repository resolution and authorization use direct stable-UUID catalog permission queries. Reads check current `REPOSITORY_READ`; pushes check current `REPOSITORY_PUSH` at service admission and recheck it in pre-receive. Request, upload-pack, and receive-pack work run on separate bounded schedulers. [`OwnerOnlySshGitRuntimeLayout`](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/OwnerOnlySshGitRuntimeLayout.java) keeps persistent data and the host key owner-only while holding the installation lock.
+- [REQ-SSH-SVC-005](../../src/test/resources/features/vanilla-git-over-ssh.feature) real-socket evidence used external Git 2.55 and OpenSSH 10.4 with strict known-host verification. It validated empty clone, commit, one-ref push of `main`, second clone, descendant one-ref push, and `pull --ff-only`, with zero governance queries. This vanilla path requires no governance profile, binding, governance data, or governance query.
+- [REQ-SSH-SVC-006](../../src/test/resources/features/vanilla-git-over-ssh.feature) exercised two genuine child-JVM generations against the same owner-only persistent data. The second generation preserved host fingerprint, repository UUID, active key, exact grants, refs, and objects; reused the unchanged strict `known_hosts` entry; and completed post-restart clone, push, and pull. The focused restart scenario passed three consecutive repetitions.
+- The [`Dockerfile`](../../Dockerfile) copies only the exact `*-executable.jar`, runs as UID/GID `10001`, persists `/var/lib/magrathea-git`, exposes `2222` and `8080`, and uses explicit `MAGRATHEA_SSH_GIT_*` container environment configuration from [`application.yml`](../../bootstrap-application/src/main/resources/application.yml). Enabling SSH without a safe advertised host fails closed. External host-socket acceptance does not validate Docker bridge networking; a built-container external Git clone/push/pull through the published bridge port has not been validated.
+- Evidence remains **needs-review** for host-key rotation, approved algorithm policy, SSH audit, rate limiting, session limiting, independent security review, and the wider security-maintenance/operational-isolation criteria in the Decision. Current MVP limits are one provisioned writer, exactly one ref per push, small repositories, no crash-during-promotion recovery, no multi-ref atomicity, and no high availability.
+
+Background architecture references:
+
 - [C4 workspace](../c4/workspace.dsl)
 - `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-domain-research-and-mvp-model.md`

@@ -6,24 +6,24 @@ Each scenario has one repository-unique stable `@REQ-*` identifier, at least one
 
 ## Current inventory
 
-- **19 feature files**
-- **100 unique requirements**
-- **87 functional-tagged / 84 non-functional-tagged requirements** (classifications overlap)
-- **174 concrete cases** after expanding Scenario Outlines
-- **71 `@implemented-and-validated`**
+- **20 feature files**
+- **103 unique requirements**
+- **90 functional-tagged / 87 non-functional-tagged requirements** (classifications overlap)
+- **177 concrete cases** after expanding Scenario Outlines
+- **74 `@implemented-and-validated`**
 - **5 `@implemented-not-e2e-validated`**
-- **5 `@partial`**
+- **4 `@partial`**
 - **1 `@placeholder`**
-- **18 `@not-implemented`**
+- **19 `@not-implemented`**
 - **0 `@needs-review`**
 
-`REQ-GOV-032.1..032.2`, `REQ-GOV-033.1..033.6`, and `REQ-GOV-034.1..034.8` are distinct source IDs and reconcile without duplicates. `REQ-GOV-030` and `REQ-GOV-035` remain partial with focused IT REDs; `REQ-GOV-036.1` is placeholder, `.2/.3` are partial; `REQ-GOV-037` is not implemented with a focused IT RED; and `REQ-GOV-034.1..034.8` remain not implemented despite syntactic fixture/glue execution.
+`REQ-GOV-032.1..032.2`, `REQ-GOV-033.1..033.6`, and `REQ-GOV-034.1..034.8` are distinct source IDs and reconcile without duplicates. `REQ-GOV-030` is now a generic workflow-neutral v3 requirement and is not implemented; `REQ-GOV-035` alone remains partial with a focused IT RED in that feature. `REQ-GOV-036.1` is placeholder, `.2/.3` are partial; `REQ-GOV-037` is not implemented with a focused IT RED; and `REQ-GOV-034.1..034.8` remain not implemented despite syntactic fixture/glue execution. `REQ-REPO-004` and `REQ-SSH-SVC-005/006` are implemented-and-validated for stopped-service vanilla provisioning, external host-socket Git interoperability, and process-level restart persistence; Docker bridge E2E remains narrower unvalidated deployment evidence.
 
 | Feature file | REQs | Cases | Implemented-and-validated | Implemented-not-e2e-validated | Partial | Placeholder | Not implemented |
 | --- | ---: | ---: | --- | --- | --- | --- | --- |
 | `cross-repository-integration.feature` | 3 | 3 | — | — | REQ-GOV-036.2, REQ-GOV-036.3 | REQ-GOV-036.1 | — |
 | `declarative-policy-yaml-safety.feature` | 3 | 15 | REQ-GOV-025, REQ-GOV-026, REQ-GOV-027 | — | — | — | — |
-| `full-git-flow-and-bounded-workflow-variants.feature` | 26 | 34 | REQ-GOV-028, REQ-GOV-029, REQ-GOV-031, REQ-GOV-032.1, REQ-GOV-032.2, REQ-GOV-033.1, REQ-GOV-033.2, REQ-GOV-033.3, REQ-GOV-033.4, REQ-GOV-033.5, REQ-GOV-033.6, REQ-GOV-041 | — | REQ-GOV-030, REQ-GOV-035 | — | REQ-GOV-034.1, REQ-GOV-034.2, REQ-GOV-034.3, REQ-GOV-034.4, REQ-GOV-034.5, REQ-GOV-034.6, REQ-GOV-034.7, REQ-GOV-034.8, REQ-GOV-037, REQ-GOV-038, REQ-GOV-039, REQ-GOV-040 |
+| `full-git-flow-and-bounded-workflow-variants.feature` | 26 | 34 | REQ-GOV-028, REQ-GOV-029, REQ-GOV-031, REQ-GOV-032.1, REQ-GOV-032.2, REQ-GOV-033.1, REQ-GOV-033.2, REQ-GOV-033.3, REQ-GOV-033.4, REQ-GOV-033.5, REQ-GOV-033.6, REQ-GOV-041 | — | REQ-GOV-035 | — | REQ-GOV-030, REQ-GOV-034.1, REQ-GOV-034.2, REQ-GOV-034.3, REQ-GOV-034.4, REQ-GOV-034.5, REQ-GOV-034.6, REQ-GOV-034.7, REQ-GOV-034.8, REQ-GOV-037, REQ-GOV-038, REQ-GOV-039, REQ-GOV-040 |
 | `git-flow-profile-lifecycle.feature` | 4 | 4 | REQ-GOV-014, REQ-GOV-015, REQ-GOV-016, REQ-GOV-017 | — | — | — | — |
 | `github-familiar-original-web-navigation.feature` | 3 | 3 | — | — | — | — | REQ-WEB-001, REQ-WEB-002, REQ-WEB-003 |
 | `governance-git-operational-boundaries.feature` | 3 | 11 | REQ-GOV-018 | — | REQ-GOV-020 | — | REQ-GOV-019 |
@@ -40,5 +40,6 @@ Each scenario has one repository-unique stable `@REQ-*` identifier, at least one
 | `sqlite-operational-boundaries.feature` | 3 | 3 | REQ-SQLITE-001, REQ-SQLITE-002, REQ-SQLITE-003 | — | — | — | — |
 | `ssh-public-key-identity.feature` | 4 | 6 | REQ-SSH-ID-001, REQ-SSH-ID-002, REQ-SSH-ID-003, REQ-SSH-ID-004 | — | — | — | — |
 | `stateless-local-and-oidc-security.feature` | 7 | 37 | REQ-AUTH-001, REQ-AUTH-002, REQ-AUTH-003, REQ-AUTH-004, REQ-AUTH-005, REQ-SEC-001, REQ-REACTIVE-001 | — | — | — | — |
+| `vanilla-git-over-ssh.feature` | 3 | 3 | REQ-REPO-004, REQ-SSH-SVC-005, REQ-SSH-SVC-006 | — | — | — | — |
 
 Detailed mapping, observed evidence boundaries, and links to every scenario are in [`docs/arc42/appendix-requirements.adoc`](../../../../docs/arc42/appendix-requirements.adoc).
