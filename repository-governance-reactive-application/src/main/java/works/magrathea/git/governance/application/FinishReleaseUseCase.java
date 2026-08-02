@@ -19,8 +19,6 @@ import works.magrathea.git.governance.repository.application.ResolveCurrentRepos
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionEffectPlan;
@@ -30,13 +28,15 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationId;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationState;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.policy.Decision;
+import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
 
 /**
  * REQ-GOV-015 application boundary for an exact, idempotent finish-release transaction.

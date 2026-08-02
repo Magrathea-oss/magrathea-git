@@ -1,16 +1,16 @@
 package works.magrathea.git.acceptance;
 
-import io.cucumber.java.After;
-import io.cucumber.java.Before;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import works.magrathea.git.governance.application.CompiledPolicyPersistenceFields;
 import works.magrathea.git.governance.application.FinishReleaseCommand;
 import works.magrathea.git.governance.application.FinishReleaseReceipt;
@@ -25,20 +25,20 @@ import works.magrathea.git.governance.repository.application.ReleaseFinishState;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
-import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstanceMapping;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationId;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceClass;
+import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
 /** Acceptance glue for the real REQ-GOV-015 compound finish-release transaction. */
 public final class GitFlowReleaseFinishSteps {

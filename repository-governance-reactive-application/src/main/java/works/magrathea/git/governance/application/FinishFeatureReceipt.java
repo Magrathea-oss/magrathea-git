@@ -2,8 +2,8 @@ package works.magrathea.git.governance.application;
 
 import java.util.List;
 import java.util.Objects;
+import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
 /** Exact result of one validated finish-feature transition. */
 public record FinishFeatureReceipt(

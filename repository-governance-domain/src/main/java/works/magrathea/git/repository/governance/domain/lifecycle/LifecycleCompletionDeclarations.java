@@ -6,11 +6,9 @@ import java.util.Objects;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstanceMapping;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
 public final class LifecycleCompletionDeclarations {
     private static final Comparator<LifecycleIntegrationDeclaration> CANONICAL_INTEGRATION_ORDER = Comparator

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "7add1dc5-7ad4-4527-87c8-147c9f364237",
+  "parentTraceId": null,
+  "startedAt": "2026-08-02T00:38:20.061Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one cohesive ADR-0016 pure-domain slice: generic lifecycle-transition authorization uses the existing canonical top-level `domain.lifecycle` vocabulary end-to-end, with no corresponding CompiledPolicy shadows.\n\nInspect and migrate the coherent transition contract expected to include only relevant existing types such as:\n- LifecycleTransitionDeclaration\n- LifecycleSourceClass\n- LifecycleInstanceMapping\n- LifecycleFacts\n- LifecycleAuthorization\n- LifecycleEffectPlan\n- LifecycleTransitionEffect\n- SourceDisposition\n(and exact required canonical transition leaves, excluding completion/start/abandon/support families).\n\nApproved one behavior: a canonical generic lifecycle-transition declaration evaluated against canonical facts produces canonical authorization/effect plan with unchanged mapping, origin, gates, strategy and source-disposition semantics; no nested transition-contract shadows remain.\n\nRequirements:\n1. Clean baseline/fingerprint/domain specs.\n2. Exactly one meaningful CompiledPolicySpec RED example using the complete coherent canonical transition contract and proving shadow absence.\n3. RED before refactor.\n4. RefactorKit preview/apply; remove only this family, migrate domain production/spec references, preserve behavior/hashes.\n5. No app/infra/acceptance/docs/Gherkin/Maven/dataset/other lifecycle families/aliases.\n6. GREEN selected/full CompiledPolicySpec/domain Maven/diagnostics/diff.\n7. Return sealed trajectory and exact downstream refs.\n\nOne generic transition behavior; Git Flow literals must not be introduced.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "288df316101b60606597d814082283b0eec50172",
+    "tree": "8a47a2d37ce217a9911784335234c2711ed09c4e",
+    "statusPorcelainV2": ""
+  }
+}

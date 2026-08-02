@@ -18,7 +18,7 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishEffectPlan;

@@ -29,8 +29,8 @@ import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.governance.repository.application.ExecuteValidatedFeatureFinishPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
 /** Hosted bare-JGit adapter for ancestry-checked merge/CAS with atomic ref group support for KEEP and DELETE disposition. */
 public final class LocalBareFeatureFinishAdapter

@@ -38,24 +38,24 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefScope;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonStateTransition;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionEffect;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionEffectPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionExplanation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleEffectPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstance;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstanceMapping;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationId;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationState;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartActiveInstanceMaximum;
@@ -68,9 +68,9 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Lifecycle
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartReviewGate;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartSnapshotPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleState;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTransitionEffect;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceClass;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionEffect;
 import works.magrathea.git.repository.governance.domain.merge.MergeEffectPlan;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeAuthorization;
@@ -79,7 +79,7 @@ import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeFa
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
 import works.magrathea.git.repository.governance.domain.rules.Rule;
 import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
@@ -232,6 +232,87 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                         "GOV-MERGE-007", "Pull-request merge facts satisfy the policy declaration.")),
                 new MergeEffectPlan(List.of(MergeStrategy.SQUASH))));
         shouldEqual(effectPlan.strategies(), List.of(MergeStrategy.SQUASH));
+        shouldEqual(nestedContractShadows, List.of());
+    }
+
+    public void it_authorizes_a_generic_lifecycle_transition_through_the_single_canonical_top_level_contract() {
+        LifecycleOperation operation = new LifecycleOperation("promote-change");
+        LifecycleSourceClass sourceClass = new LifecycleSourceClass("change", "refs/heads/change/");
+        LifecycleTransitionDeclaration declaration = new LifecycleTransitionDeclaration(
+                operation,
+                sourceClass,
+                "refs/heads/trunk",
+                "refs/heads/trunk",
+                MergeStrategy.SQUASH,
+                2,
+                List.of("security", "build"),
+                SourceDisposition.DELETE);
+        LifecycleFacts currentFacts = new LifecycleFacts(
+                operation,
+                "refs/heads/change/42",
+                "source-tip",
+                "refs/heads/trunk",
+                "origin-tip",
+                "refs/heads/trunk",
+                "target-tip",
+                2,
+                List.of("security", "build"),
+                MergeStrategy.SQUASH);
+        CompiledPolicy policy = CompiledPolicy.withLifecycleTransitions(List.of(), List.of(declaration));
+
+        LifecycleAuthorization authorization = policy.authorizeLifecycleTransition(currentFacts);
+        LifecycleEffectPlan effectPlan = authorization.effectPlan();
+        LifecycleTransitionEffect expectedTransition = new LifecycleTransitionEffect(
+                operation,
+                "refs/heads/change/42",
+                "source-tip",
+                "refs/heads/trunk",
+                "target-tip",
+                MergeStrategy.SQUASH,
+                SourceDisposition.DELETE);
+        LifecycleEffectPlan expectedPlan = new LifecycleEffectPlan(
+                List.of(expectedTransition),
+                Optional.of(new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceDeleteIntent(
+                        "refs/heads/change/42", "source-tip")),
+                Optional.of(works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement.REQUIRED));
+        List<String> nestedContractShadows = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
+                .map(Class::getSimpleName)
+                .filter(List.of(
+                        "LifecycleTransitionDeclaration",
+                        "LifecycleSourceClass",
+                        "LifecycleInstanceMapping",
+                        "LifecycleFacts",
+                        "LifecycleAuthorization",
+                        "LifecycleEffectPlan",
+                        "LifecycleTransitionEffect",
+                        "SourceDisposition",
+                        "LifecycleOperation")::contains)
+                .sorted()
+                .toList();
+
+        shouldEqual(policy.snapshot().lifecycleTransitionDeclarations(), List.of(declaration));
+        shouldEqual(
+                policy.snapshot().semanticHash(),
+                "sha256:969120428d549abf551e81924bd3e7cf92914d02b7ff359c0547aa2140c6489e");
+        shouldEqual(currentFacts.sourceRef().startsWith(sourceClass.refPrefix()), true);
+        shouldEqual(
+                List.of(declaration.permittedOriginRef(), currentFacts.recordedOriginRef()),
+                List.of("refs/heads/trunk", "refs/heads/trunk"));
+        shouldEqual(
+                List.of(declaration.minimumApprovals(), currentFacts.currentApprovals()),
+                List.of(2, 2));
+        shouldEqual(declaration.requiredChecks(), List.of("build", "security"));
+        shouldEqual(currentFacts.successfulChecks(), List.of("build", "security"));
+        shouldEqual(
+                List.of(declaration.mergeStrategy(), currentFacts.chosenStrategy()),
+                List.of(MergeStrategy.SQUASH, MergeStrategy.SQUASH));
+        shouldEqual(declaration.sourceDisposition(), SourceDisposition.DELETE);
+        shouldEqual(authorization, new LifecycleAuthorization(
+                Decision.ALLOW,
+                List.of(new Diagnostic(
+                        "GOV-LIFECYCLE-009", "Lifecycle facts satisfy a declared transition.")),
+                expectedPlan));
+        shouldEqual(effectPlan, expectedPlan);
         shouldEqual(nestedContractShadows, List.of());
     }
 
@@ -2828,8 +2909,11 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         shouldEqual(auth.decision(), Decision.ALLOW);
         shouldEqual(auth.effectPlan().sourceDeleteIntent().isPresent(), true);
         shouldEqual(auth.effectPlan().sourceDeleteIntent().orElseThrow(),
-                new LifecycleSourceDeleteIntent("refs/heads/feature/nav", "F1"));
-        shouldEqual(auth.effectPlan().atomicity().orElseThrow(), AtomicityRequirement.REQUIRED);
+                new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceDeleteIntent(
+                        facts.sourceRef(), facts.sourceTip()));
+        shouldEqual(
+                auth.effectPlan().atomicity().orElseThrow(),
+                works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement.REQUIRED);
     }
 
     public void it_does_not_produce_source_delete_intent_when_transition_disposition_is_keep() {

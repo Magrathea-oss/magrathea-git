@@ -15,13 +15,13 @@ import works.magrathea.git.governance.repository.application.ResolveCurrentRepos
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
-import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
 /**
  * REQ-GOV-014 typed application boundary for finishing one feature into the declared development ref.
@@ -119,9 +119,10 @@ public final class FinishFeatureUseCase {
         var sourceDisposition = effect.sourceDisposition();
         AtomicityRequirement atomicity = AtomicityRequirement.NOT_REQUIRED;
         if (sourceDisposition == SourceDisposition.DELETE) {
-            atomicity = authorization.effectPlan().atomicity()
+            authorization.effectPlan().atomicity()
                     .orElseThrow(() -> new IllegalStateException(
                             "DELETE disposition requires atomicity"));
+            atomicity = AtomicityRequirement.REQUIRED;
         }
 
         var execution = new ExecuteValidatedFeatureFinishPort.Command(

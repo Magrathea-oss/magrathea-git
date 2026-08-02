@@ -1,11 +1,5 @@
 package works.magrathea.git.acceptance;
 
-import io.cucumber.datatable.DataTable;
-import io.cucumber.java.After;
-import io.cucumber.java.Before;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -16,6 +10,12 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import works.magrathea.git.governance.application.CompiledPolicyPersistenceFields;
 import works.magrathea.git.governance.application.FinishHotfixCommand;
 import works.magrathea.git.governance.application.FinishHotfixReceipt;
@@ -39,16 +39,16 @@ import works.magrathea.git.governance.repository.application.PublishedProfileVer
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstanceMapping;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping;
 import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
 import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationMode;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
+import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
 /** Acceptance glue for the public-profile, durable, atomic REQ-GOV-016 vertical slice. */
 public final class GitFlowHotfixFinishSteps {

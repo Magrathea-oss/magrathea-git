@@ -9,10 +9,18 @@ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapConfo
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAuthorization;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
-import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleEffectPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceClass;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
+import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeAuthorization;
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
@@ -404,10 +412,6 @@ public final class CompiledPolicy {
 
     public enum AtomicityRequirement { REQUIRED, NOT_REQUIRED }
 
-    public enum SourceDisposition { KEEP, DELETE }
-
-    public enum LifecycleInstanceMapping { EXACT_SINGLE_SEGMENT_SUFFIX }
-
     public enum LifecycleStartReviewGate { NONE }
 
     public enum LifecycleStartActiveInstanceMaximum { NONE }
@@ -575,23 +579,6 @@ public final class CompiledPolicy {
         }
     }
 
-    public record LifecycleOperation(String name) {
-        public LifecycleOperation {
-            requireText(name, "name");
-        }
-    }
-
-    public record LifecycleSourceClass(String name, String refPrefix) {
-        public LifecycleSourceClass {
-            requireText(name, "name");
-            requireText(refPrefix, "refPrefix");
-        }
-
-        boolean includes(String sourceRef) {
-            return sourceRef.startsWith(refPrefix) && sourceRef.length() > refPrefix.length();
-        }
-    }
-
     public record LifecycleStartDeclaration(
             LifecycleOperation operation,
             String exactOriginRef,
@@ -696,33 +683,6 @@ public final class CompiledPolicy {
             requireText(expectedSourceObjectId, "expectedSourceObjectId");
             currentSourceObjectId = Objects.requireNonNull(currentSourceObjectId, "currentSourceObjectId");
             currentSourceObjectId.ifPresent(objectId -> requireText(objectId, "currentSourceObjectId"));
-        }
-    }
-
-    public record LifecycleTransitionDeclaration(
-            LifecycleOperation operation,
-            LifecycleSourceClass sourceClass,
-            String permittedOriginRef,
-            String targetRef,
-            MergeStrategy mergeStrategy,
-            int minimumApprovals,
-            List<String> requiredChecks,
-            SourceDisposition sourceDisposition) {
-        public LifecycleTransitionDeclaration {
-            Objects.requireNonNull(operation, "operation");
-            Objects.requireNonNull(sourceClass, "sourceClass");
-            requireText(permittedOriginRef, "permittedOriginRef");
-            requireText(targetRef, "targetRef");
-            Objects.requireNonNull(mergeStrategy, "mergeStrategy");
-            if (minimumApprovals < 0) {
-                throw new IllegalArgumentException("minimumApprovals must not be negative");
-            }
-            requiredChecks = Objects.requireNonNull(requiredChecks, "requiredChecks").stream()
-                    .map(check -> requireText(check, "requiredCheck"))
-                    .sorted()
-                    .distinct()
-                    .toList();
-            Objects.requireNonNull(sourceDisposition, "sourceDisposition");
         }
     }
 
@@ -1241,37 +1201,6 @@ public final class CompiledPolicy {
         }
     }
 
-    public record LifecycleFacts(
-            LifecycleOperation operation,
-            String sourceRef,
-            String sourceTip,
-            String recordedOriginRef,
-            String recordedOriginTip,
-            String currentTargetRef,
-            String currentTargetTip,
-            int currentApprovals,
-            List<String> successfulChecks,
-            MergeStrategy chosenStrategy) {
-        public LifecycleFacts {
-            Objects.requireNonNull(operation, "operation");
-            requireText(sourceRef, "sourceRef");
-            requireText(sourceTip, "sourceTip");
-            requireText(recordedOriginRef, "recordedOriginRef");
-            requireText(recordedOriginTip, "recordedOriginTip");
-            requireText(currentTargetRef, "currentTargetRef");
-            requireText(currentTargetTip, "currentTargetTip");
-            if (currentApprovals < 0) {
-                throw new IllegalArgumentException("currentApprovals must not be negative");
-            }
-            successfulChecks = Objects.requireNonNull(successfulChecks, "successfulChecks").stream()
-                    .map(check -> requireText(check, "successfulCheck"))
-                    .sorted()
-                    .distinct()
-                    .toList();
-            Objects.requireNonNull(chosenStrategy, "chosenStrategy");
-        }
-    }
-
     public record Snapshot(
             String schemaId,
             String compilerId,
@@ -1398,53 +1327,6 @@ public final class CompiledPolicy {
             "GOV-LIFECYCLE-029", "Lifecycle completion is blocked while a release is active.");
     static final Diagnostic GOV_LIFECYCLE_030 = new Diagnostic(
             "GOV-LIFECYCLE-030", "Lifecycle completion interaction requires an active release but none is present and no-release target is not declared.");
-
-    public record LifecycleTransitionEffect(
-            LifecycleOperation operation,
-            String sourceRef,
-            String expectedSourceObjectId,
-            String targetRef,
-            String expectedTargetObjectId,
-            MergeStrategy mergeStrategy,
-            SourceDisposition sourceDisposition) {
-        public LifecycleTransitionEffect {
-            Objects.requireNonNull(operation, "operation");
-            requireText(sourceRef, "sourceRef");
-            requireText(expectedSourceObjectId, "expectedSourceObjectId");
-            requireText(targetRef, "targetRef");
-            requireText(expectedTargetObjectId, "expectedTargetObjectId");
-            Objects.requireNonNull(mergeStrategy, "mergeStrategy");
-            Objects.requireNonNull(sourceDisposition, "sourceDisposition");
-        }
-    }
-
-    public record LifecycleEffectPlan(
-            List<LifecycleTransitionEffect> transitions,
-            Optional<LifecycleSourceDeleteIntent> sourceDeleteIntent,
-            Optional<AtomicityRequirement> atomicity) {
-        public LifecycleEffectPlan {
-            transitions = List.copyOf(Objects.requireNonNull(transitions, "transitions"));
-            transitions.forEach(transition -> Objects.requireNonNull(transition, "transition"));
-            if (transitions.size() > 1) {
-                throw new IllegalArgumentException("transitions must contain at most one lifecycle transition");
-            }
-            sourceDeleteIntent = Objects.requireNonNull(sourceDeleteIntent, "sourceDeleteIntent");
-            atomicity = Objects.requireNonNull(atomicity, "atomicity");
-            if (transitions.isEmpty() && !sourceDeleteIntent.isEmpty()) {
-                throw new IllegalArgumentException(
-                        "sourceDeleteIntent must be empty when transitions are empty");
-            }
-            if (transitions.isEmpty() && !atomicity.isEmpty()) {
-                throw new IllegalArgumentException(
-                        "atomicity must be empty when transitions are empty");
-            }
-            atomicity.ifPresent(requirement -> {
-                if (requirement != AtomicityRequirement.REQUIRED) {
-                    throw new IllegalArgumentException("effect plan atomicity must be REQUIRED");
-                }
-            });
-        }
-    }
 
     public record LifecycleStartRefCreateEffect(
             String destinationRef,
@@ -1598,19 +1480,6 @@ public final class CompiledPolicy {
             Objects.requireNonNull(explanation, "explanation");
             if ((decision == Decision.ALLOW) != !effectPlan.refDeletes().isEmpty()) {
                 throw new IllegalArgumentException("decision must agree with lifecycle abandonment effect plan");
-            }
-        }
-    }
-
-    public record LifecycleAuthorization(
-            Decision decision, List<Diagnostic> diagnostics, LifecycleEffectPlan effectPlan) {
-        public LifecycleAuthorization {
-            Objects.requireNonNull(decision, "decision");
-            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
-            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
-            Objects.requireNonNull(effectPlan, "effectPlan");
-            if ((decision == Decision.ALLOW) != !effectPlan.transitions().isEmpty()) {
-                throw new IllegalArgumentException("decision must agree with lifecycle effect plan");
             }
         }
     }

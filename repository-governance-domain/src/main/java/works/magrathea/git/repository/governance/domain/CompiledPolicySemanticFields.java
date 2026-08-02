@@ -8,6 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.rules.Rule;
 import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
@@ -46,16 +47,15 @@ final class CompiledPolicySemanticFields {
             .thenComparing(declaration -> declaration.lifecycleClass().refPrefix())
             .thenComparing(declaration -> declaration.instanceMapping().name())
             .thenComparing(declaration -> declaration.sourceDisposition().name());
-    static final Comparator<CompiledPolicy.LifecycleTransitionDeclaration> CANONICAL_LIFECYCLE_ORDER = Comparator
-            .comparing((CompiledPolicy.LifecycleTransitionDeclaration declaration) ->
-                    declaration.operation().name())
+    static final Comparator<LifecycleTransitionDeclaration> CANONICAL_LIFECYCLE_ORDER = Comparator
+            .comparing((LifecycleTransitionDeclaration declaration) -> declaration.operation().name())
             .thenComparing(declaration -> declaration.sourceClass().name())
             .thenComparing(declaration -> declaration.sourceClass().refPrefix())
-            .thenComparing(CompiledPolicy.LifecycleTransitionDeclaration::permittedOriginRef)
-            .thenComparing(CompiledPolicy.LifecycleTransitionDeclaration::targetRef)
+            .thenComparing(LifecycleTransitionDeclaration::permittedOriginRef)
+            .thenComparing(LifecycleTransitionDeclaration::targetRef)
             .thenComparing(declaration -> declaration.mergeStrategy().name())
-            .thenComparingInt(CompiledPolicy.LifecycleTransitionDeclaration::minimumApprovals)
-            .thenComparing(CompiledPolicy.LifecycleTransitionDeclaration::requiredChecks,
+            .thenComparingInt(LifecycleTransitionDeclaration::minimumApprovals)
+            .thenComparing(LifecycleTransitionDeclaration::requiredChecks,
                     CompiledPolicySemanticFields::compareTextLists)
             .thenComparing(declaration -> declaration.sourceDisposition().name());
     static final Comparator<CompiledPolicy.CompatibleUpgradeDeclaration> CANONICAL_UPGRADE_ORDER = Comparator
@@ -93,7 +93,7 @@ final class CompiledPolicySemanticFields {
             List<Rule> rules,
             Optional<BootstrapDeclaration> bootstrapDeclaration,
             Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
-            List<CompiledPolicy.LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+            List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
             List<CompiledPolicy.CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
             List<CompiledPolicy.LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
             List<CompiledPolicy.LifecycleStartDeclaration> lifecycleStartDeclarations,
@@ -150,8 +150,7 @@ final class CompiledPolicySemanticFields {
             fields.put("lifecycle.transition.count",
                     Integer.toString(lifecycleTransitionDeclarations.size()));
             for (int index = 0; index < lifecycleTransitionDeclarations.size(); index++) {
-                CompiledPolicy.LifecycleTransitionDeclaration declaration =
-                        lifecycleTransitionDeclarations.get(index);
+                LifecycleTransitionDeclaration declaration = lifecycleTransitionDeclarations.get(index);
                 String prefix = "lifecycle.transition." + index + ".";
                 fields.put(prefix + "operation", declaration.operation().name());
                 fields.put(prefix + "sourceClass.name",

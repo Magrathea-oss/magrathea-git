@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "7add1dc5-7ad4-4527-87c8-147c9f364237",
+  "startedAt": "2026-08-02T00:38:20.061Z",
+  "sealedAt": "2026-08-02T01:09:02.230Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 1091,
+  "finalEventHash": "91d821c99e00767f77d7252b668c6ff62537481da2007e63061982fa66444d3f",
+  "eventsSha256": "c8b221ae5d45b3e505b15769e29cd1d491456c6fd084573bb44c6e605c40d5b5",
+  "metadataSha256": "48eede3b454d1ab10a3ae92fd514e2136ad5431b3113e9c4424614e949e9f719",
+  "patchSha256": "2a06935dce6f174ef5fee6a19ee8fe5f13b8617a2aaf3b370859c6e3012dabbd",
+  "changedFiles": [
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionDeclaration.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionDeclarations.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleTransitionPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java",
+      "status": ".M"
+    },
+    {
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "status": ".M"
+    }
+  ],
+  "initialGit": {
+    "head": "288df316101b60606597d814082283b0eec50172",
+    "tree": "8a47a2d37ce217a9911784335234c2711ed09c4e",
+    "statusPorcelainV2": ""
+  },
+  "finalGit": {
+    "head": "288df316101b60606597d814082283b0eec50172",
+    "tree": "8a47a2d37ce217a9911784335234c2711ed09c4e",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 15b066a685643ae6d39b1bc966b46316ac0b94ab 15b066a685643ae6d39b1bc966b46316ac0b94ab repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java\n1 .M N... 100644 100644 100644 f2fd73d029315763aa664a762163174eaf8c8c99 f2fd73d029315763aa664a762163174eaf8c8c99 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java\n1 .M N... 100644 100644 100644 2c85a8eb7ac5381973d4d824b5f787e604c0248e 2c85a8eb7ac5381973d4d824b5f787e604c0248e repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java\n1 .M N... 100644 100644 100644 fb7ab1f3a4c3a725954f7dd2ca46388d32e73263 fb7ab1f3a4c3a725954f7dd2ca46388d32e73263 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/LifecycleTransitionPolicy.java\n1 .M N... 100644 100644 100644 993f5db1f04ee6c398de1354487c7266ea865fb0 993f5db1f04ee6c398de1354487c7266ea865fb0 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/SupportFinishPolicy.java\n1 .M N... 100644 100644 100644 b6c0d859eaae855243d44b7e105b5307c06a2976 b6c0d859eaae855243d44b7e105b5307c06a2976 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionDeclaration.java\n1 .M N... 100644 100644 100644 35d608ed7b63bd2124470df737ac05d820f5a148 35d608ed7b63bd2124470df737ac05d820f5a148 repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/lifecycle/LifecycleCompletionDeclarations.java\n1 .M N... 100644 100644 100644 9b43c745f3f9f4e3a964be6c747f7cb75c28679b 9b43c745f3f9f4e3a964be6c747f7cb75c28679b repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java"
+  }
+}

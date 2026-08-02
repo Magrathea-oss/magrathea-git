@@ -6,7 +6,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.Objects;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstance;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
 
 /** Exact accepted lifecycle-start request; no raw repository path is accepted. */
 public record StartLifecycleCommand(

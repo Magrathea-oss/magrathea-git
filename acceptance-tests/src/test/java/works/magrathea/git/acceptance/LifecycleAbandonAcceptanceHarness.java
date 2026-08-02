@@ -39,19 +39,19 @@ import works.magrathea.git.governance.repository.application.LifecycleAbandonJou
 import works.magrathea.git.governance.repository.application.LifecycleAbandonSnapshot;
 import works.magrathea.git.governance.repository.application.PublishedProfileVersion;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
-import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
-import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonAncestry;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonCommitDisposition;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonGate;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonPullRequestDisposition;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonRefScope;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstance;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstanceMapping;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleState;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
+import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 
 /** Acceptance orchestration kept out of Cucumber glue for REQ-GOV-029. */
 final class LifecycleAbandonAcceptanceHarness implements AutoCloseable {

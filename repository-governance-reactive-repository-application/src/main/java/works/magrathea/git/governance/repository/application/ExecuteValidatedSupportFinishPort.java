@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.Objects;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 
 /** Executes one fully validated support finish effect plan against hosted Git. */
 @FunctionalInterface

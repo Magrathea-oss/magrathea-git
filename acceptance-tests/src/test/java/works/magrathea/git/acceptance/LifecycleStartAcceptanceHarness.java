@@ -30,13 +30,13 @@ import works.magrathea.git.governance.repository.application.RepositoryProfileBi
 import works.magrathea.git.governance.repository.application.ResolveCurrentLifecycleStartAuthorizationPort;
 import works.magrathea.git.governance.repository.application.ResolveCurrentRepositoryProfileBindingPort;
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartActiveInstanceMaximum;
+import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartReviewGate;
 import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstanceMapping;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartActiveInstanceMaximum;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartReviewGate;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
 
 /** Acceptance orchestration kept out of Cucumber glue for REQ-GOV-028. */
 final class LifecycleStartAcceptanceHarness implements AutoCloseable {

@@ -18,16 +18,16 @@ import works.magrathea.git.governance.application.PolicyYamlValidation;
 import works.magrathea.git.governance.application.ValidatedPolicyProfile;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAbandonDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstanceMapping;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOperation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceClass;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleStartDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness;
 import works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness.Candidate;
 import works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness.CanonicalPath;
 import works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness.Decision;
 import works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompleteness.DecisionFact;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceClass;
+import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 
 /**
  * Strict schema-v2 syntax adapter for {@code REQ-GOV-017} and the incrementally supported
