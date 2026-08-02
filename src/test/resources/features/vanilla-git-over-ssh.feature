@@ -7,7 +7,7 @@ Feature: Use a provisioned vanilla Git repository over restricted SSH
   and unsafe-path rejection remain defined by REQ-SSH-SVC-003 and REQ-SSH-SVC-004. These scenarios
   use those capabilities without duplicating their negative behavior matrices.
 
-  @REQ-REPO-004 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-REPO-004 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Provision one ungoverned vanilla repository idempotently while the service is stopped
     Given the application service is stopped
     And a fresh installation data directory is readable, writable, and searchable only by its operating-system owner
