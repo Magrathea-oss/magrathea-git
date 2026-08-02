@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import works.magrathea.git.code.review.application.ExecutePullRequestMergeCommand;
@@ -78,11 +79,19 @@ public final class ProtectedMainPullRequestMergeSteps {
         requireEqual("S1", sourceLabel, "scenario source-tip label");
         requireEqual("M1", targetLabel, "scenario target-tip label");
 
-        baseObjectId = hostedGit.createCommit(REPOSITORY_ID, List.of(), "common base").block();
-        targetObjectId = hostedGit.createCommit(
-                REPOSITORY_ID, List.of(baseObjectId), "target M1").block();
-        sourceObjectId = hostedGit.createCommit(
-                REPOSITORY_ID, List.of(baseObjectId), "source S1").block();
+        baseObjectId = hostedGit.createCommitWithFiles(
+                REPOSITORY_ID, List.of(), "common base",
+                Map.of("shared.txt", "common base\n")).block();
+        targetObjectId = hostedGit.createCommitWithFiles(
+                REPOSITORY_ID, List.of(baseObjectId), "target M1",
+                Map.of(
+                        "shared.txt", "common base\n",
+                        "target-only.txt", "target change\n")).block();
+        sourceObjectId = hostedGit.createCommitWithFiles(
+                REPOSITORY_ID, List.of(baseObjectId), "source S1",
+                Map.of(
+                        "shared.txt", "common base\n",
+                        "source-only.txt", "source change\n")).block();
         hostedGit.compareAndSetRef(
                 REPOSITORY_ID, MAIN_REF, Optional.empty(), targetObjectId).block();
         hostedGit.compareAndSetRef(
@@ -156,6 +165,23 @@ public final class ProtectedMainPullRequestMergeSteps {
                 "validated receipt parent topology");
         requireEqual(receipt.parentObjectIds(), hostedGit.parentObjectIds(
                 REPOSITORY_ID, receipt.newObjectId()).block(), "real persisted merge topology");
+
+        String resultTree = hostedGit.treeObjectId(REPOSITORY_ID, receipt.newObjectId()).block();
+        require(!resultTree.equals(hostedGit.treeObjectId(
+                        REPOSITORY_ID, sourceObjectId).block()),
+                "merge-result tree is not the wholesale source-tip tree");
+        require(!resultTree.equals(hostedGit.treeObjectId(
+                        REPOSITORY_ID, targetObjectId).block()),
+                "merge-result tree is not the wholesale target-tip tree");
+        requireEqual(Optional.of("common base\n"), hostedGit.readTextFile(
+                        REPOSITORY_ID, receipt.newObjectId(), "shared.txt").block(),
+                "merge result preserves common-base content");
+        requireEqual(Optional.of("target change\n"), hostedGit.readTextFile(
+                        REPOSITORY_ID, receipt.newObjectId(), "target-only.txt").block(),
+                "merge result preserves target-only content");
+        requireEqual(Optional.of("source change\n"), hostedGit.readTextFile(
+                        REPOSITORY_ID, receipt.newObjectId(), "source-only.txt").block(),
+                "merge result preserves source-only content");
     }
 
     @Then("{string} changes only by compare-and-set from {string} to the validated merge result")
