@@ -21,8 +21,8 @@ Every scenario definition has exactly one repository-unique `@REQ-*` ID, at leas
 
 === Current validation evidence
 
-* Final source-clean `./mvnw -B clean test -Dstyle.color=never` at this HEAD: *BUILD SUCCESS*, 6,169 test descriptors, zero failures/errors, and 6,042 skipped. The default run excludes the focused `*IT` RED runners and therefore is not evidence that partial or not-implemented requirements are complete. A prior 6,261-descriptor report included stale compiled `ReqGov034AcceptanceTest` output and is not current-source evidence for `REQ-GOV-034.1..8`.
-* Separate same-HEAD default runs exposed one or two intermittent `REQ-REACTIVE-001` timing failures; immediate reruns and the final clean run passed. This is an actionable flakiness risk, not a deterministic capability failure.
+* At current HEAD `fd4330f`, two consecutive `./mvnw -B clean test` runs pass. The default run excludes the focused `*IT` RED runners and therefore is not evidence that partial or not-implemented requirements are complete. At the earlier source-clean checkpoint HEAD `3b40bdc6`, `./mvnw -B clean test -Dstyle.color=never` passed with 6,169 test descriptors, zero failures/errors, and 6,042 skipped; a prior 6,261-descriptor report included stale compiled `ReqGov034AcceptanceTest` output and is not current-source evidence for `REQ-GOV-034.1..8`.
+* The former `REQ-REACTIVE-001` held-work completion timeout was a fixture latch/cleanup race, not a production scheduler defect. The repaired fixture passes 10 consecutive focused runs, a CPU-contended focused run, the affected reactor, and the two consecutive clean-test runs above.
 * `REQ-GOV-030` and `REQ-GOV-035` remain `@partial` with explicit focused IT REDs. `REQ-GOV-037` remains `@not-implemented` with an explicit focused IT RED.
 * `REQ-GOV-036.1` is a placeholder; `REQ-GOV-036.2/.3` are partial/unsafe. `REQ-GOV-034.1..034.8` remain not implemented even though their fixture/glue can execute syntactically.
 * `REQ-GOV-041` validates the exact packaged `magrathea:git-flow@1.0.0` source: 2,699 bytes, SHA-256 `2ddc38fd72dd17de809aca56b7493709585e08c30be52e3960167017928acc28`, through the frozen v1 path.
@@ -270,6 +270,5 @@ Status: *substantially implementation-informed / partial*. ADR-0016 remains Acce
 |Support/maintenance compatibility family and support merge tree |Actionable |Domain/story implementation owners; retain `REQ-GOV-030` RED until production behavior exists.
 |Cross-context ACLs and hosted-Git mechanics ownership |Needs-review / actionable |Architecture and implementation owners; align ports/adapters without treating current package placement as the target.
 |Cross-repository integration and semantic parity |Actionable |Story implementation owners; retain partial/not-implemented statuses until production contracts pass.
-|Intermittent `REQ-REACTIVE-001` timing behavior |Actionable risk |Test/runtime owners; make timing evidence deterministic without weakening the requirement.
 |C4 model |Current / no direct contradiction |C4 uses stable responsibility and ownership language; no mutable implementation-status edit was required.
 |===
