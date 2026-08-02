@@ -3,6 +3,21 @@
 
 Status: *Gherkin-informed / implementation-informed and incomplete*. The current generated inventory is 74 implemented-and-validated, 5 implemented-not-e2e-validated, 4 partial, 1 placeholder, and 19 not implemented across 103 repository-unique requirements and 177 concrete cases. Runtime evidence remains bounded to each named requirement. The ungoverned vanilla Git-over-SSH path is validated through stopped-service provisioning, a production host socket, and graceful process replacement; Docker bridge E2E is not. Universal governed-push fencing/reconciliation, server-atomic multi-command behavior, generic v3 maintenance completion, signing, cross-repository safety, semantic parity, conformance/legal-action queries, canonical explanation delivery, and family migration remain partial or not implemented as recorded in the requirements appendix.
 
+== Planned v0.1 Browser and VANILLA Creation Journey (ADR-0017)
+
+Status: *accepted architecture / planned; no release claim*. Default Structurizr dynamic view: `VanillaRepositoryCreation`. Adjacent views are `LocalBearerAdmission`, `RepositoryBrowsing`, `SshFetch`, and `SshPush`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow] and xref:../adr/0017-deliver-the-first-local-first-vanilla-graphical-release.md[ADR-0017].
+
+. An anonymous same-origin SPA starts at `/api` and receives only `self` plus the LOCAL login affordance. Successful credential exchange returns the short-lived LOCAL bearer token, which the SPA keeps only in process memory.
+. Each protected request validates that token, resolves the current immutable LOCAL administrator UUID, and reauthorizes against current state. Root-group creation checks administrator authority at the installation root. Subgroup and repository commands resolve the inbound route to a stable parent `GroupId` before authorization.
+. Group creation allocates a UUID `GroupId` and atomically acquires the parent's shared child slug reservation. Parent, slug, and derived path remain immutable in v0.1. Group navigation returns bounded breadcrumbs plus only immediate child groups/repositories and currently available capability links; deeper navigation follows links rather than returning a recursive tree.
+. Online repository creation carries explicit `RepositoryKind.VANILLA` and a UUID idempotency key. A short SQLite transaction acquires the cross-kind sibling reservation, creates one stable repository UUID in `RECOVERY_REQUIRED`, records direct creator `REPOSITORY_READ`/`REPOSITORY_PUSH`, and appends the exact request/WAL record. It performs no Git/filesystem work.
+. Git Repository Service provisions or verifies one compatible bare repository using only that repository UUID on a dedicated bounded scheduler. Repository Governance, Governance Git, bindings, profiles, policy queries, and conformance are not invoked.
+. A second short SQLite transaction records the exact result and advances the same identity to `READY` only after verification. Same-key/same-facts replay returns the recorded result. Different facts conflict. Any ambiguous or incomplete effect remains `RECOVERY_REQUIRED`; startup/scheduled reconciliation retries only the durable exact plan forward and never invents success or a replacement identity.
+. A repository-page query resolves its route to the stable UUID, repeats current `REPOSITORY_READ`, captures one exact commit, and materializes tree, README, and bounded all-parent history from that commit. The SPA renders README through escaped plain text and emits no Governance, Policy, or pull-request link for VANILLA.
+. The packaged offline enrollment/output path maps the accepted SSH key to the same immutable administrator UUID. A standard Git client then crosses the production restricted SSH listener, whose route resolves to the stable repository UUID before current direct read/push authorization and UUID-only hosted access.
+
+A real-browser execution of this journey against the packaged production bundle and a separate standard-Git execution through the production SSH listener are hard release gates. Development-server, mocked API, component-mount, route-only, or existing bounded core evidence does not validate this flow.
+
 == Nested Repository Creation and Listing (`REQ-NS-001`)
 
 The validated Cucumber flow executes these steps against a real temporary SQLite database:
