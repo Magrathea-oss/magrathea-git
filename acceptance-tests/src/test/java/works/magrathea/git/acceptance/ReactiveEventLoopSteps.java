@@ -5,6 +5,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.RejectedExecutionException;
@@ -32,7 +34,9 @@ public final class ReactiveEventLoopSteps {
     private BlockingWorkScheduler blockingWorkScheduler;
     private OverloadGuard overloadGuard;
     private Scheduler eventLoop;
+    private Disposable heartbeatSubscription;
     private Disposable heldWorkSubscription;
+    private final List<Disposable> saturationTasks = new ArrayList<>();
     private CountDownLatch heldWorkStarted;
     private CountDownLatch heldWorkPaused;
     private CountDownLatch heldWorkCompleted;
@@ -82,8 +86,8 @@ public final class ReactiveEventLoopSteps {
                     heldWorkStarted.countDown();
                     // Signal that work is paused
                     heldWorkPaused.countDown();
-                    // Block until released
-                    heldWorkRelease.await(HANG_GUARD.toMillis(), TimeUnit.MILLISECONDS);
+                    // Block until the acceptance step explicitly releases the work
+                    await(heldWorkRelease, "explicit held work release");
                     return "completed";
                 })
                 .subscribeOn(scheduler)
@@ -102,15 +106,9 @@ public final class ReactiveEventLoopSteps {
 
         // Saturation test: fill the bounded queue until RejectedExecutionException
         AtomicReference<RejectedExecutionException> captured = new AtomicReference<>();
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < blockingWorkScheduler.queueCap() + 1; i++) {
             try {
-                scheduler.schedule(() -> {
-                    try {
-                        Thread.sleep(500);
-                    } catch (InterruptedException ignored) {
-                        Thread.currentThread().interrupt();
-                    }
-                });
+                saturationTasks.add(scheduler.schedule(() -> {}));
             } catch (RejectedExecutionException expected) {
                 captured.set(expected);
                 break;
@@ -133,7 +131,7 @@ public final class ReactiveEventLoopSteps {
     @When("an independent heartbeat is scheduled on the same reactive event loop that accepted the request")
     public void independentHeartbeatScheduledOnSameEventLoop() {
         heartbeatCompleted = new CountDownLatch(1);
-        eventLoop.schedule(() -> {
+        heartbeatSubscription = eventLoop.schedule(() -> {
             heartbeatThread.set(Thread.currentThread().getName());
             heartbeatCompletedBeforeRelease.set(
                     heldWorkRelease != null && heldWorkRelease.getCount() > 0);
@@ -176,15 +174,12 @@ public final class ReactiveEventLoopSteps {
         }
     }
 
-    @When("the held work is released")
-    public void heldWorkIsReleased() {
-        if (heldWorkRelease != null) {
-            heldWorkRelease.countDown();
-        }
-    }
-
     @Then("releasing the held work allows the original operation to complete safely")
     public void releasingHeldWorkAllowsOriginalOperationToComplete() {
+        if (heldWorkRelease == null) {
+            throw new AssertionError("Held work release was not initialized");
+        }
+        heldWorkRelease.countDown();
         await(heldWorkCompleted, "held work completion");
         if (heldWorkFailure.get() != null) {
             throw new AssertionError("Held work failed", heldWorkFailure.get());
@@ -194,18 +189,39 @@ public final class ReactiveEventLoopSteps {
     @After("@REQ-REACTIVE-001")
     public void cleanUp() throws Exception {
         Throwable cleanupFailure = null;
+        if (heartbeatSubscription != null) {
+            cleanupFailure = attemptCleanup(cleanupFailure, heartbeatSubscription::dispose);
+        }
+        for (Disposable saturationTask : saturationTasks) {
+            cleanupFailure = attemptCleanup(cleanupFailure, saturationTask::dispose);
+        }
+        if (heldWorkRelease != null) {
+            heldWorkRelease.countDown();
+        }
         if (heldWorkSubscription != null) {
-            heldWorkSubscription.dispose();
+            cleanupFailure = attemptCleanup(cleanupFailure, heldWorkSubscription::dispose);
         }
         if (eventLoop != null) {
-            eventLoop.dispose();
+            cleanupFailure = attemptCleanup(cleanupFailure, eventLoop::dispose);
         }
         if (blockingWorkScheduler != null) {
-            blockingWorkScheduler.close();
+            cleanupFailure = attemptCleanup(cleanupFailure, blockingWorkScheduler::close);
         }
         if (cleanupFailure != null) {
             throw new Exception("REQ-REACTIVE-001 cleanup failed", cleanupFailure);
         }
+    }
+
+    private static Throwable attemptCleanup(Throwable priorFailure, Runnable cleanup) {
+        try {
+            cleanup.run();
+        } catch (RuntimeException | Error failure) {
+            if (priorFailure == null) {
+                return failure;
+            }
+            priorFailure.addSuppressed(failure);
+        }
+        return priorFailure;
     }
 
     private static void await(CountDownLatch latch, String description) {
