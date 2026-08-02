@@ -1,0 +1,508 @@
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompatibleUpgradePolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompatibleUpgradePolicy.java
+index 8be2195..947c2a0 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompatibleUpgradePolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompatibleUpgradePolicy.java
+@@ -4,15 +4,15 @@ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.Objects;
+ import java.util.Optional;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAcknowledgement;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAuthorization;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeConformanceEvidence;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeEffectPlan;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAcknowledgement;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAuthorization;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeConformanceEvidence;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeDeclaration;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeEffectPlan;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeFacts;
++import works.magrathea.git.repository.governance.domain.lifecycle.UpgradeBinding;
+ import works.magrathea.git.repository.governance.domain.policy.Decision;
+ import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
+ 
+ final class CompatibleUpgradePolicy {
+     private static final Diagnostic UPGRADE_NOT_DECLARED = new Diagnostic(
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+index e437f6a..e0d0160 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicy.java
+@@ -8,6 +8,9 @@ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapConfo
+ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+ import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
+ import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAuthorization;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeDeclaration;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeFacts;
+ import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAuthorization;
+@@ -438,77 +441,6 @@ public final class CompiledPolicy {
+ 
+     public enum SupportReintegration { ENABLED, DISABLED }
+ 
+-    public record RequiredRef(String exactRef) implements Comparable<RequiredRef> {
+-        public RequiredRef {
+-            requireText(exactRef, "exactRef");
+-        }
+-
+-        @Override
+-        public int compareTo(RequiredRef other) {
+-            return exactRef.compareTo(Objects.requireNonNull(other, "other").exactRef);
+-        }
+-    }
+-
+-    public record CompatibleUpgradeDeclaration(
+-            String sourceVersion,
+-            String sourceSemanticHash,
+-            List<RequiredRef> requiredRefs) {
+-        public CompatibleUpgradeDeclaration {
+-            requireText(sourceVersion, "sourceVersion");
+-            requireText(sourceSemanticHash, "sourceSemanticHash");
+-            requiredRefs = Objects.requireNonNull(requiredRefs, "requiredRefs").stream()
+-                    .map(ref -> Objects.requireNonNull(ref, "requiredRef"))
+-                    .sorted()
+-                    .distinct()
+-                    .toList();
+-        }
+-    }
+-
+-    public record CompatibleUpgradeAcknowledgement(
+-            long expectedBindingRevision,
+-            String currentSemanticHash,
+-            String candidateSemanticHash) {
+-        public CompatibleUpgradeAcknowledgement {
+-            requirePositiveRevision(expectedBindingRevision, "expectedBindingRevision");
+-            requireText(currentSemanticHash, "currentSemanticHash");
+-            requireText(candidateSemanticHash, "candidateSemanticHash");
+-        }
+-    }
+-
+-    public record CompatibleUpgradeConformanceEvidence(
+-            long expectedBindingRevision,
+-            String currentSemanticHash,
+-            String candidateSemanticHash,
+-            List<RequiredRef> observedRequiredRefs) {
+-        public CompatibleUpgradeConformanceEvidence {
+-            requirePositiveRevision(expectedBindingRevision, "expectedBindingRevision");
+-            requireText(currentSemanticHash, "currentSemanticHash");
+-            requireText(candidateSemanticHash, "candidateSemanticHash");
+-            observedRequiredRefs = Objects.requireNonNull(observedRequiredRefs, "observedRequiredRefs").stream()
+-                    .map(ref -> Objects.requireNonNull(ref, "observedRequiredRef"))
+-                    .sorted()
+-                    .distinct()
+-                    .toList();
+-        }
+-    }
+-
+-    public record CompatibleUpgradeFacts(
+-            String lifetimeFamily,
+-            ProfileSelection currentSelection,
+-            long currentBindingRevision,
+-            ProfileSelection candidateSelection,
+-            CompatibleUpgradeAcknowledgement acknowledgement,
+-            CompatibleUpgradeConformanceEvidence conformanceEvidence) {
+-        public CompatibleUpgradeFacts {
+-            requireText(lifetimeFamily, "lifetimeFamily");
+-            requireProfileSelection(currentSelection, "currentSelection");
+-            requirePositiveRevision(currentBindingRevision, "currentBindingRevision");
+-            requireProfileSelection(candidateSelection, "candidateSelection");
+-            Objects.requireNonNull(acknowledgement, "acknowledgement");
+-            Objects.requireNonNull(conformanceEvidence, "conformanceEvidence");
+-        }
+-    }
+-
+     public record SupportFinishDeclaration(
+             LifecycleOperation operation,
+             LifecycleSourceClass sourceClass,
+@@ -861,39 +793,6 @@ public final class CompiledPolicy {
+         }
+     }
+ 
+-    public record UpgradeBinding(long revision, ProfileSelection selection) {
+-        public UpgradeBinding {
+-            requirePositiveRevision(revision, "revision");
+-            requireProfileSelection(selection, "selection");
+-        }
+-    }
+-
+-    public record CompatibleUpgradeEffectPlan(List<UpgradeBinding> bindings) {
+-        public CompatibleUpgradeEffectPlan {
+-            bindings = List.copyOf(Objects.requireNonNull(bindings, "bindings"));
+-            bindings.forEach(binding -> Objects.requireNonNull(binding, "binding"));
+-            if (bindings.size() > 1) {
+-                throw new IllegalArgumentException("bindings must contain at most one upgrade binding");
+-            }
+-        }
+-    }
+-
+-    public record CompatibleUpgradeAuthorization(
+-            Decision decision, List<Diagnostic> diagnostics, CompatibleUpgradeEffectPlan effectPlan) {
+-        public CompatibleUpgradeAuthorization {
+-            Objects.requireNonNull(decision, "decision");
+-            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
+-            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
+-            Objects.requireNonNull(effectPlan, "effectPlan");
+-            if ((decision == Decision.ALLOW) != !effectPlan.bindings().isEmpty()) {
+-                throw new IllegalArgumentException("decision must agree with compatible upgrade effect plan");
+-            }
+-        }
+-    }
+-
+-    /*  compareTextLists and compareRequiredRefs moved to CompiledPolicySemanticFields */
+-
+-
+     public void validateTagSigningMode() {
+         TagSigningPolicy.validateTagSigningMode(
+                 snapshot.tagSigningMode(),
+@@ -922,14 +821,6 @@ public final class CompiledPolicy {
+         return CompiledPolicyValidators.isValidRefComponent(value);
+     }
+ 
+-    private static void requireProfileSelection(ProfileSelection selection, String name) {
+-        CompiledPolicyValidators.requireProfileSelection(selection, name);
+-    }
+-
+-    private static void requirePositiveRevision(long revision, String name) {
+-        CompiledPolicyValidators.requirePositiveRevision(revision, name);
+-    }
+-
+     private static String requireText(String value, String name) {
+         return CompiledPolicyValidators.requireText(value, name);
+     }
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
+index e432622..2dbc858 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicyCompiler.java
+@@ -4,11 +4,11 @@ import java.util.Comparator;
+ import java.util.List;
+ import java.util.Objects;
+ import java.util.Optional;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Snapshot;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
+ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+ import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclaration;
+diff --git a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
+index 53c4966..f4d074f 100644
+--- a/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
++++ b/repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/CompiledPolicySemanticFields.java
+@@ -7,12 +7,14 @@ import java.util.Map;
+ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
+ import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
++import works.magrathea.git.repository.governance.domain.lifecycle.RequiredRef;
+ import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
+ import works.magrathea.git.repository.governance.domain.rules.Rule;
+ import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
+@@ -63,10 +65,10 @@ final class CompiledPolicySemanticFields {
+             .thenComparing(LifecycleTransitionDeclaration::requiredChecks,
+                     CompiledPolicySemanticFields::compareTextLists)
+             .thenComparing(declaration -> declaration.sourceDisposition().name());
+-    static final Comparator<CompiledPolicy.CompatibleUpgradeDeclaration> CANONICAL_UPGRADE_ORDER = Comparator
+-            .comparing(CompiledPolicy.CompatibleUpgradeDeclaration::sourceVersion)
+-            .thenComparing(CompiledPolicy.CompatibleUpgradeDeclaration::sourceSemanticHash)
+-            .thenComparing(CompiledPolicy.CompatibleUpgradeDeclaration::requiredRefs,
++    static final Comparator<CompatibleUpgradeDeclaration> CANONICAL_UPGRADE_ORDER = Comparator
++            .comparing(CompatibleUpgradeDeclaration::sourceVersion)
++            .thenComparing(CompatibleUpgradeDeclaration::sourceSemanticHash)
++            .thenComparing(CompatibleUpgradeDeclaration::requiredRefs,
+                     CompiledPolicySemanticFields::compareRequiredRefs);
+ 
+     private static int compareTextLists(List<String> left, List<String> right) {
+@@ -80,8 +82,8 @@ final class CompiledPolicySemanticFields {
+         return Integer.compare(left.size(), right.size());
+     }
+ 
+-    private static int compareRequiredRefs(List<CompiledPolicy.RequiredRef> left,
+-                                            List<CompiledPolicy.RequiredRef> right) {
++    private static int compareRequiredRefs(List<RequiredRef> left,
++                                            List<RequiredRef> right) {
+         int sharedSize = Math.min(left.size(), right.size());
+         for (int index = 0; index < sharedSize; index++) {
+             int comparison = left.get(index).compareTo(right.get(index));
+@@ -99,7 +101,7 @@ final class CompiledPolicySemanticFields {
+             Optional<BootstrapDeclaration> bootstrapDeclaration,
+             Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
+             List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
+-            List<CompiledPolicy.CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
++            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+             List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
+             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
+             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
+@@ -325,8 +327,7 @@ final class CompiledPolicySemanticFields {
+             fields.put("compatibleUpgrade.count",
+                     Integer.toString(compatibleUpgradeDeclarations.size()));
+             for (int index = 0; index < compatibleUpgradeDeclarations.size(); index++) {
+-                CompiledPolicy.CompatibleUpgradeDeclaration declaration =
+-                        compatibleUpgradeDeclarations.get(index);
++                CompatibleUpgradeDeclaration declaration = compatibleUpgradeDeclarations.get(index);
+                 String prefix = "compatibleUpgrade." + index + ".";
+                 fields.put(prefix + "sourceVersion",
+                         declaration.sourceVersion());
+diff --git a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+index 93d32d5..3dfdc7d 100644
+--- a/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
++++ b/repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java
+@@ -4,26 +4,13 @@ import java.util.List;
+ import java.util.Map;
+ import java.util.Optional;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAcknowledgement;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAuthorization;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeConformanceEvidence;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeEffectPlan;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishAuthorization;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishDeclaration;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishEffectPlan;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishExplanation;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportFinishFacts;
+ import works.magrathea.git.repository.governance.domain.CompiledPolicy.SupportReintegration;
+-import works.magrathea.git.repository.governance.domain.signing.TagDecisionEvidence;
+-import works.magrathea.git.repository.governance.domain.signing.TagEvidencePayload;
+-import works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization;
+-import works.magrathea.git.repository.governance.domain.signing.TagSigningFacts;
+-import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
+-import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
+ import works.magrathea.git.repository.governance.domain.ProfileSelection;
+ import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
+ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapConformance;
+@@ -33,6 +20,12 @@ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapRefTr
+ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapViolation;
+ import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
+ import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAcknowledgement;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAuthorization;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeConformanceEvidence;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeDeclaration;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeEffectPlan;
++import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeFacts;
+ import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
+ import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefResetEffect;
+ import works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact;
+@@ -96,7 +89,9 @@ import works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposa
+ import works.magrathea.git.repository.governance.domain.lifecycle.RebuildDisposableFacts;
+ import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
+ import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationMode;
++import works.magrathea.git.repository.governance.domain.lifecycle.RequiredRef;
+ import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
++import works.magrathea.git.repository.governance.domain.lifecycle.UpgradeBinding;
+ import works.magrathea.git.repository.governance.domain.merge.MergeEffectPlan;
+ import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
+ import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeAuthorization;
+@@ -110,6 +105,11 @@ import works.magrathea.git.repository.governance.domain.rules.ExactMatcher;
+ import works.magrathea.git.repository.governance.domain.rules.InputFacts;
+ import works.magrathea.git.repository.governance.domain.rules.Rule;
+ import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
++import works.magrathea.git.repository.governance.domain.signing.TagDecisionEvidence;
++import works.magrathea.git.repository.governance.domain.signing.TagEvidencePayload;
++import works.magrathea.git.repository.governance.domain.signing.TagSigningAuthorization;
++import works.magrathea.git.repository.governance.domain.signing.TagSigningFacts;
++import works.magrathea.git.repository.governance.domain.signing.TagSigningMode;
+ 
+ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
+     public void it_exposes_evaluation_decisions_through_one_canonical_top_level_type() {
+@@ -235,6 +235,186 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
+         shouldEqual(nestedContractShadows, List.of());
+     }
+ 
++    public void it_authorizes_compatible_profile_upgrade_through_the_single_canonical_top_level_contract() {
++        Rule denyDevelop = new Rule(
++                new ExactMatcher("refs/heads/develop", Optional.empty()), RuleEffect.DENY);
++        var main = new works.magrathea.git.repository.governance.domain.lifecycle.RequiredRef(
++                "refs/heads/main");
++        var develop = new works.magrathea.git.repository.governance.domain.lifecycle.RequiredRef(
++                "refs/heads/develop");
++        var declaration = new works.magrathea.git.repository.governance.domain.lifecycle
++                .CompatibleUpgradeDeclaration(
++                        "1.0.0", "sha256:profile-a", List.of(main, develop, main));
++        CompiledPolicy candidatePolicy = CompiledPolicy.withCompatibleUpgrades(
++                List.of(denyDevelop), List.of(declaration));
++        ProfileSelection current = new ProfileSelection(
++                "magrathea:git-flow", "1.0.0", "sha256:profile-a");
++        ProfileSelection candidate = new ProfileSelection(
++                "magrathea:git-flow", "1.0.1", candidatePolicy.snapshot().semanticHash());
++        var acknowledgement = new works.magrathea.git.repository.governance.domain.lifecycle
++                .CompatibleUpgradeAcknowledgement(
++                        7, current.semanticHash(), candidate.semanticHash());
++        var conformance = new works.magrathea.git.repository.governance.domain.lifecycle
++                .CompatibleUpgradeConformanceEvidence(
++                        7,
++                        current.semanticHash(),
++                        candidate.semanticHash(),
++                        List.of(main, develop, main));
++        var currentFacts = new works.magrathea.git.repository.governance.domain.lifecycle
++                .CompatibleUpgradeFacts(
++                        current.family(), current, 7, candidate, acknowledgement, conformance);
++        java.util.function.Function<
++                works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeFacts,
++                works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAuthorization>
++                authorize = candidatePolicy::authorizeCompatibleUpgrade;
++
++        var authorized = authorize.apply(currentFacts);
++        var expectedAuthorization = new works.magrathea.git.repository.governance.domain.lifecycle
++                .CompatibleUpgradeAuthorization(
++                        Decision.ALLOW,
++                        List.of(new Diagnostic(
++                                "GOV-UPGRADE-013",
++                                "Exact compatible-upgrade facts authorize a new pinned binding revision.")),
++                        new works.magrathea.git.repository.governance.domain.lifecycle
++                                .CompatibleUpgradeEffectPlan(List.of(
++                                        new works.magrathea.git.repository.governance.domain.lifecycle
++                                                .UpgradeBinding(8, candidate))));
++        var wrongFamilyFacts = new works.magrathea.git.repository.governance.domain.lifecycle
++                .CompatibleUpgradeFacts(
++                        "magrathea:classic", current, 7, candidate, acknowledgement, conformance);
++        var wrongCandidateHashFacts = new works.magrathea.git.repository.governance.domain.lifecycle
++                .CompatibleUpgradeFacts(
++                        current.family(),
++                        current,
++                        7,
++                        new ProfileSelection(candidate.family(), candidate.version(), "sha256:uncompiled-candidate"),
++                        acknowledgement,
++                        conformance);
++        var wrongCurrentHashFacts = new works.magrathea.git.repository.governance.domain.lifecycle
++                .CompatibleUpgradeFacts(
++                        current.family(),
++                        new ProfileSelection(current.family(), current.version(), "sha256:stale-current"),
++                        7,
++                        candidate,
++                        acknowledgement,
++                        conformance);
++        var staleEvidenceFacts = new works.magrathea.git.repository.governance.domain.lifecycle
++                .CompatibleUpgradeFacts(
++                        current.family(),
++                        current,
++                        7,
++                        candidate,
++                        new works.magrathea.git.repository.governance.domain.lifecycle
++                                .CompatibleUpgradeAcknowledgement(
++                                        6, "sha256:acknowledged-old", "sha256:acknowledged-candidate"),
++                        new works.magrathea.git.repository.governance.domain.lifecycle
++                                .CompatibleUpgradeConformanceEvidence(
++                                        6,
++                                        "sha256:observed-old",
++                                        "sha256:observed-candidate",
++                                        List.of(main)));
++        var overflowFacts = new works.magrathea.git.repository.governance.domain.lifecycle
++                .CompatibleUpgradeFacts(
++                        current.family(),
++                        current,
++                        Long.MAX_VALUE,
++                        candidate,
++                        new works.magrathea.git.repository.governance.domain.lifecycle
++                                .CompatibleUpgradeAcknowledgement(
++                                        Long.MAX_VALUE, current.semanticHash(), candidate.semanticHash()),
++                        new works.magrathea.git.repository.governance.domain.lifecycle
++                                .CompatibleUpgradeConformanceEvidence(
++                                        Long.MAX_VALUE,
++                                        current.semanticHash(),
++                                        candidate.semanticHash(),
++                                        List.of(main, develop)));
++        List<String> nestedContractShadows = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
++                .map(Class::getSimpleName)
++                .filter(List.of(
++                        "RequiredRef",
++                        "CompatibleUpgradeDeclaration",
++                        "CompatibleUpgradeAcknowledgement",
++                        "CompatibleUpgradeConformanceEvidence",
++                        "CompatibleUpgradeFacts",
++                        "UpgradeBinding",
++                        "CompatibleUpgradeEffectPlan",
++                        "CompatibleUpgradeAuthorization")::contains)
++                .sorted()
++                .toList();
++
++        shouldEqual(candidatePolicy.snapshot().compatibleUpgradeDeclarations(), List.of(declaration));
++        shouldEqual(
++                candidatePolicy.snapshot().semanticHash(),
++                "sha256:e4840ec021480d62c8ca78a2749b1046338a9f38e2595dd92fd63cee8243cbf3");
++        shouldEqual(declaration.requiredRefs(), List.of(develop, main));
++        shouldEqual(authorized, expectedAuthorization);
++        shouldEqual(
++                authorize.apply(wrongFamilyFacts),
++                new works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAuthorization(
++                        Decision.DENY,
++                        List.of(new Diagnostic(
++                                "GOV-UPGRADE-002",
++                                "Current and candidate profiles must match the repository lifetime family.")),
++                        new works.magrathea.git.repository.governance.domain.lifecycle
++                                .CompatibleUpgradeEffectPlan(List.of())));
++        shouldEqual(
++                authorize.apply(wrongCandidateHashFacts),
++                new works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAuthorization(
++                        Decision.DENY,
++                        List.of(new Diagnostic(
++                                "GOV-UPGRADE-003",
++                                "The candidate selection must pin this compiled policy semantic hash.")),
++                        new works.magrathea.git.repository.governance.domain.lifecycle
++                                .CompatibleUpgradeEffectPlan(List.of())));
++        shouldEqual(
++                authorize.apply(wrongCurrentHashFacts),
++                new works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAuthorization(
++                        Decision.DENY,
++                        List.of(new Diagnostic(
++                                "GOV-UPGRADE-004",
++                                "No direct compatible-upgrade declaration matches the exact current profile.")),
++                        new works.magrathea.git.repository.governance.domain.lifecycle
++                                .CompatibleUpgradeEffectPlan(List.of())));
++        shouldEqual(
++                authorize.apply(staleEvidenceFacts),
++                new works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAuthorization(
++                        Decision.DENY,
++                        List.of(
++                                new Diagnostic(
++                                        "GOV-UPGRADE-005",
++                                        "The semantic-diff acknowledgement is bound to a different binding revision."),
++                                new Diagnostic(
++                                        "GOV-UPGRADE-006",
++                                        "The semantic-diff acknowledgement is bound to a different current hash."),
++                                new Diagnostic(
++                                        "GOV-UPGRADE-007",
++                                        "The semantic-diff acknowledgement is bound to a different candidate hash."),
++                                new Diagnostic(
++                                        "GOV-UPGRADE-008",
++                                        "Conformance evidence is bound to a different binding revision."),
++                                new Diagnostic(
++                                        "GOV-UPGRADE-009",
++                                        "Conformance evidence is bound to a different current hash."),
++                                new Diagnostic(
++                                        "GOV-UPGRADE-010",
++                                        "Conformance evidence is bound to a different candidate hash."),
++                                new Diagnostic(
++                                        "GOV-UPGRADE-011",
++                                        "Conformance evidence is missing a candidate-required ref.")),
++                        new works.magrathea.git.repository.governance.domain.lifecycle
++                                .CompatibleUpgradeEffectPlan(List.of())));
++        shouldEqual(
++                authorize.apply(overflowFacts),
++                new works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAuthorization(
++                        Decision.DENY,
++                        List.of(new Diagnostic(
++                                "GOV-UPGRADE-012",
++                                "The current binding revision cannot advance without overflow.")),
++                        new works.magrathea.git.repository.governance.domain.lifecycle
++                                .CompatibleUpgradeEffectPlan(List.of())));
++        shouldEqual(nestedContractShadows, List.of());
++    }
++
+     public void it_authorizes_a_generic_lifecycle_transition_through_the_single_canonical_top_level_contract() {
+         LifecycleOperation operation = new LifecycleOperation("promote-change");
+         LifecycleSourceClass sourceClass = new LifecycleSourceClass("change", "refs/heads/change/");

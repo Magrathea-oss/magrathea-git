@@ -7,12 +7,14 @@ import java.util.Map;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.RequiredRef;
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
 import works.magrathea.git.repository.governance.domain.rules.Rule;
 import works.magrathea.git.repository.governance.domain.rules.RuleEffect;
@@ -63,10 +65,10 @@ final class CompiledPolicySemanticFields {
             .thenComparing(LifecycleTransitionDeclaration::requiredChecks,
                     CompiledPolicySemanticFields::compareTextLists)
             .thenComparing(declaration -> declaration.sourceDisposition().name());
-    static final Comparator<CompiledPolicy.CompatibleUpgradeDeclaration> CANONICAL_UPGRADE_ORDER = Comparator
-            .comparing(CompiledPolicy.CompatibleUpgradeDeclaration::sourceVersion)
-            .thenComparing(CompiledPolicy.CompatibleUpgradeDeclaration::sourceSemanticHash)
-            .thenComparing(CompiledPolicy.CompatibleUpgradeDeclaration::requiredRefs,
+    static final Comparator<CompatibleUpgradeDeclaration> CANONICAL_UPGRADE_ORDER = Comparator
+            .comparing(CompatibleUpgradeDeclaration::sourceVersion)
+            .thenComparing(CompatibleUpgradeDeclaration::sourceSemanticHash)
+            .thenComparing(CompatibleUpgradeDeclaration::requiredRefs,
                     CompiledPolicySemanticFields::compareRequiredRefs);
 
     private static int compareTextLists(List<String> left, List<String> right) {
@@ -80,8 +82,8 @@ final class CompiledPolicySemanticFields {
         return Integer.compare(left.size(), right.size());
     }
 
-    private static int compareRequiredRefs(List<CompiledPolicy.RequiredRef> left,
-                                            List<CompiledPolicy.RequiredRef> right) {
+    private static int compareRequiredRefs(List<RequiredRef> left,
+                                            List<RequiredRef> right) {
         int sharedSize = Math.min(left.size(), right.size());
         for (int index = 0; index < sharedSize; index++) {
             int comparison = left.get(index).compareTo(right.get(index));
@@ -99,7 +101,7 @@ final class CompiledPolicySemanticFields {
             Optional<BootstrapDeclaration> bootstrapDeclaration,
             Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
             List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
-            List<CompiledPolicy.CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
+            List<CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
             List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
@@ -325,8 +327,7 @@ final class CompiledPolicySemanticFields {
             fields.put("compatibleUpgrade.count",
                     Integer.toString(compatibleUpgradeDeclarations.size()));
             for (int index = 0; index < compatibleUpgradeDeclarations.size(); index++) {
-                CompiledPolicy.CompatibleUpgradeDeclaration declaration =
-                        compatibleUpgradeDeclarations.get(index);
+                CompatibleUpgradeDeclaration declaration = compatibleUpgradeDeclarations.get(index);
                 String prefix = "compatibleUpgrade." + index + ".";
                 fields.put(prefix + "sourceVersion",
                         declaration.sourceVersion());

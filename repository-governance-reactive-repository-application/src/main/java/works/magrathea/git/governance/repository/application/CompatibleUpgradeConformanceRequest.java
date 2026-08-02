@@ -2,7 +2,7 @@ package works.magrathea.git.governance.repository.application;
 
 import java.util.List;
 import java.util.Objects;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
+import works.magrathea.git.repository.governance.domain.lifecycle.RequiredRef;
 
 /** Exact hosted-repository inspection request bound to the upgrade decision inputs. */
 public record CompatibleUpgradeConformanceRequest(

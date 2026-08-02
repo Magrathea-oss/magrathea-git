@@ -11,8 +11,8 @@ import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.governance.repository.application.CompatibleUpgradeConformanceRequest;
 import works.magrathea.git.governance.repository.application.InspectCompatibleUpgradeConformancePort;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeConformanceEvidence;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeConformanceEvidence;
+import works.magrathea.git.repository.governance.domain.lifecycle.RequiredRef;
 
 /** Real bare-JGit required-ref inspector isolated on a dedicated bounded scheduler. */
 public final class LocalBareHostedCompatibleUpgradeConformanceAdapter

@@ -19,10 +19,10 @@ import works.magrathea.git.governance.repository.application.ResolveRequestBindi
 import works.magrathea.git.governance.repository.application.ResolveSemanticDiffAcknowledgementPort;
 import works.magrathea.git.governance.repository.application.SemanticDiffAcknowledgement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAcknowledgement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeConformanceEvidence;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAcknowledgement;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeConformanceEvidence;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeFacts;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
 import works.magrathea.git.repository.governance.domain.ProfileSelection;

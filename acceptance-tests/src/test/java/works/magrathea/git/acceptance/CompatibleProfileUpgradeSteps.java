@@ -43,8 +43,8 @@ import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatal
 import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeConformanceEvidence;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.RequiredRef;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeConformanceEvidence;
+import works.magrathea.git.repository.governance.domain.lifecycle.RequiredRef;
 
 public final class CompatibleProfileUpgradeSteps {
 

@@ -4,15 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAcknowledgement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeConformanceEvidence;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAcknowledgement;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeConformanceEvidence;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeEffectPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.UpgradeBinding;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.UpgradeBinding;
 
 final class CompatibleUpgradePolicy {
     private static final Diagnostic UPGRADE_NOT_DECLARED = new Diagnostic(

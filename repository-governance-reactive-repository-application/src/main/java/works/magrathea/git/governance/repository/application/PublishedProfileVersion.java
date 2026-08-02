@@ -3,7 +3,7 @@ package works.magrathea.git.governance.repository.application;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeDeclaration;
 
 /** Exact immutable profile material persisted in the private governance store. */
 public record PublishedProfileVersion(

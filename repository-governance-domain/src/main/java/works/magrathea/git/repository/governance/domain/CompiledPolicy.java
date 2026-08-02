@@ -8,6 +8,9 @@ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapConfo
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.CompatibleUpgradeFacts;
 import works.magrathea.git.repository.governance.domain.lifecycle.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAuthorization;
@@ -438,77 +441,6 @@ public final class CompiledPolicy {
 
     public enum SupportReintegration { ENABLED, DISABLED }
 
-    public record RequiredRef(String exactRef) implements Comparable<RequiredRef> {
-        public RequiredRef {
-            requireText(exactRef, "exactRef");
-        }
-
-        @Override
-        public int compareTo(RequiredRef other) {
-            return exactRef.compareTo(Objects.requireNonNull(other, "other").exactRef);
-        }
-    }
-
-    public record CompatibleUpgradeDeclaration(
-            String sourceVersion,
-            String sourceSemanticHash,
-            List<RequiredRef> requiredRefs) {
-        public CompatibleUpgradeDeclaration {
-            requireText(sourceVersion, "sourceVersion");
-            requireText(sourceSemanticHash, "sourceSemanticHash");
-            requiredRefs = Objects.requireNonNull(requiredRefs, "requiredRefs").stream()
-                    .map(ref -> Objects.requireNonNull(ref, "requiredRef"))
-                    .sorted()
-                    .distinct()
-                    .toList();
-        }
-    }
-
-    public record CompatibleUpgradeAcknowledgement(
-            long expectedBindingRevision,
-            String currentSemanticHash,
-            String candidateSemanticHash) {
-        public CompatibleUpgradeAcknowledgement {
-            requirePositiveRevision(expectedBindingRevision, "expectedBindingRevision");
-            requireText(currentSemanticHash, "currentSemanticHash");
-            requireText(candidateSemanticHash, "candidateSemanticHash");
-        }
-    }
-
-    public record CompatibleUpgradeConformanceEvidence(
-            long expectedBindingRevision,
-            String currentSemanticHash,
-            String candidateSemanticHash,
-            List<RequiredRef> observedRequiredRefs) {
-        public CompatibleUpgradeConformanceEvidence {
-            requirePositiveRevision(expectedBindingRevision, "expectedBindingRevision");
-            requireText(currentSemanticHash, "currentSemanticHash");
-            requireText(candidateSemanticHash, "candidateSemanticHash");
-            observedRequiredRefs = Objects.requireNonNull(observedRequiredRefs, "observedRequiredRefs").stream()
-                    .map(ref -> Objects.requireNonNull(ref, "observedRequiredRef"))
-                    .sorted()
-                    .distinct()
-                    .toList();
-        }
-    }
-
-    public record CompatibleUpgradeFacts(
-            String lifetimeFamily,
-            ProfileSelection currentSelection,
-            long currentBindingRevision,
-            ProfileSelection candidateSelection,
-            CompatibleUpgradeAcknowledgement acknowledgement,
-            CompatibleUpgradeConformanceEvidence conformanceEvidence) {
-        public CompatibleUpgradeFacts {
-            requireText(lifetimeFamily, "lifetimeFamily");
-            requireProfileSelection(currentSelection, "currentSelection");
-            requirePositiveRevision(currentBindingRevision, "currentBindingRevision");
-            requireProfileSelection(candidateSelection, "candidateSelection");
-            Objects.requireNonNull(acknowledgement, "acknowledgement");
-            Objects.requireNonNull(conformanceEvidence, "conformanceEvidence");
-        }
-    }
-
     public record SupportFinishDeclaration(
             LifecycleOperation operation,
             LifecycleSourceClass sourceClass,
@@ -861,39 +793,6 @@ public final class CompiledPolicy {
         }
     }
 
-    public record UpgradeBinding(long revision, ProfileSelection selection) {
-        public UpgradeBinding {
-            requirePositiveRevision(revision, "revision");
-            requireProfileSelection(selection, "selection");
-        }
-    }
-
-    public record CompatibleUpgradeEffectPlan(List<UpgradeBinding> bindings) {
-        public CompatibleUpgradeEffectPlan {
-            bindings = List.copyOf(Objects.requireNonNull(bindings, "bindings"));
-            bindings.forEach(binding -> Objects.requireNonNull(binding, "binding"));
-            if (bindings.size() > 1) {
-                throw new IllegalArgumentException("bindings must contain at most one upgrade binding");
-            }
-        }
-    }
-
-    public record CompatibleUpgradeAuthorization(
-            Decision decision, List<Diagnostic> diagnostics, CompatibleUpgradeEffectPlan effectPlan) {
-        public CompatibleUpgradeAuthorization {
-            Objects.requireNonNull(decision, "decision");
-            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
-            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
-            Objects.requireNonNull(effectPlan, "effectPlan");
-            if ((decision == Decision.ALLOW) != !effectPlan.bindings().isEmpty()) {
-                throw new IllegalArgumentException("decision must agree with compatible upgrade effect plan");
-            }
-        }
-    }
-
-    /*  compareTextLists and compareRequiredRefs moved to CompiledPolicySemanticFields */
-
-
     public void validateTagSigningMode() {
         TagSigningPolicy.validateTagSigningMode(
                 snapshot.tagSigningMode(),
@@ -920,14 +819,6 @@ public final class CompiledPolicy {
 
     private static boolean isValidRefComponent(String value) {
         return CompiledPolicyValidators.isValidRefComponent(value);
-    }
-
-    private static void requireProfileSelection(ProfileSelection selection, String name) {
-        CompiledPolicyValidators.requireProfileSelection(selection, name);
-    }
-
-    private static void requirePositiveRevision(long revision, String name) {
-        CompiledPolicyValidators.requirePositiveRevision(revision, name);
     }
 
     private static String requireText(String value, String name) {
