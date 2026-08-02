@@ -26,3 +26,28 @@ management:
     web:
       exposure:
         include: health,info
+
+---
+spring:
+  config:
+    activate:
+      on-profile: container
+
+magrathea:
+  ssh-git:
+    enabled: ${MAGRATHEA_SSH_GIT_ENABLED:false}
+    data-directory: ${MAGRATHEA_SSH_GIT_DATA_DIRECTORY:/var/lib/magrathea-git}
+    bind-host: ${MAGRATHEA_SSH_GIT_BIND_HOST:0.0.0.0}
+    bind-port: ${MAGRATHEA_SSH_GIT_BIND_PORT:2222}
+    advertised-host: ${MAGRATHEA_SSH_GIT_ADVERTISED_HOST:}
+    advertised-port: ${MAGRATHEA_SSH_GIT_ADVERTISED_PORT:2222}
+    host-key-path: ${MAGRATHEA_SSH_GIT_HOST_KEY_PATH:/var/lib/magrathea-git/ssh-host-ed25519}
+    request:
+      thread-cap: ${MAGRATHEA_SSH_GIT_REQUEST_THREAD_CAP:2}
+      queue-cap: ${MAGRATHEA_SSH_GIT_REQUEST_QUEUE_CAP:16}
+    upload-pack:
+      thread-cap: ${MAGRATHEA_SSH_GIT_UPLOAD_PACK_THREAD_CAP:2}
+      queue-cap: ${MAGRATHEA_SSH_GIT_UPLOAD_PACK_QUEUE_CAP:8}
+    receive-pack:
+      thread-cap: ${MAGRATHEA_SSH_GIT_RECEIVE_PACK_THREAD_CAP:1}
+      queue-cap: ${MAGRATHEA_SSH_GIT_RECEIVE_PACK_QUEUE_CAP:4}
