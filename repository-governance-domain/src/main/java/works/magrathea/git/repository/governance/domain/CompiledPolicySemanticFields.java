@@ -8,6 +8,8 @@ import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeDeclaration;
@@ -96,7 +98,7 @@ final class CompiledPolicySemanticFields {
             Optional<PullRequestMergeDeclaration> pullRequestMergeDeclaration,
             List<LifecycleTransitionDeclaration> lifecycleTransitionDeclarations,
             List<CompiledPolicy.CompatibleUpgradeDeclaration> compatibleUpgradeDeclarations,
-            List<CompiledPolicy.LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
+            List<LifecycleCompletionDeclaration> lifecycleCompletionDeclarations,
             List<LifecycleStartDeclaration> lifecycleStartDeclarations,
             List<LifecycleAbandonDeclaration> lifecycleAbandonDeclarations,
             List<CompiledPolicy.SupportFinishDeclaration> supportFinishDeclarations,
@@ -181,8 +183,7 @@ final class CompiledPolicySemanticFields {
             fields.put("lifecycle.completion.count",
                     Integer.toString(lifecycleCompletionDeclarations.size()));
             for (int index = 0; index < lifecycleCompletionDeclarations.size(); index++) {
-                CompiledPolicy.LifecycleCompletionDeclaration declaration =
-                        lifecycleCompletionDeclarations.get(index);
+                LifecycleCompletionDeclaration declaration = lifecycleCompletionDeclarations.get(index);
                 String prefix = "lifecycle.completion." + index + ".";
                 fields.put(prefix + "operation", declaration.operation().name());
                 fields.put(prefix + "sourceClass.name",
@@ -210,7 +211,7 @@ final class CompiledPolicySemanticFields {
                 for (int integrationIndex = 0;
                         integrationIndex < declaration.integrations().size();
                         integrationIndex++) {
-                    CompiledPolicy.LifecycleIntegrationDeclaration integration =
+                    LifecycleIntegrationDeclaration integration =
                             declaration.integrations().get(integrationIndex);
                     String integrationPrefix =
                             prefix + "integration." + integrationIndex + ".";

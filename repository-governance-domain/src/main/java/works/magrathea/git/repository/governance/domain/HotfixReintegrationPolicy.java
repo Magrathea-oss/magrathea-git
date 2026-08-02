@@ -2,11 +2,11 @@ package works.magrathea.git.repository.governance.domain;
 
 import java.util.Objects;
 import java.util.Optional;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleReintegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleReintegrationFacts;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationFacts;
 
 final class HotfixReintegrationPolicy {
     private static final Diagnostic FACTS_MISSING = new Diagnostic(

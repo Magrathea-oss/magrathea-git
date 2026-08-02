@@ -36,10 +36,10 @@ import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.governance.repository.application.ExecuteValidatedHotfixFinishPort;
 import works.magrathea.git.governance.repository.application.InspectCurrentHotfixGitStatePort;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
+import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleParentOrder;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagForm;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 

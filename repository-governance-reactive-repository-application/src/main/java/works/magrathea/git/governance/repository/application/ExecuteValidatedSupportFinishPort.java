@@ -3,7 +3,7 @@ package works.magrathea.git.governance.repository.application;
 import java.util.List;
 import java.util.Objects;
 import reactor.core.publisher.Mono;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 

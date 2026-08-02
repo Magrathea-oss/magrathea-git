@@ -28,7 +28,7 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.governance.repository.application.ExecuteValidatedFeatureFinishPort;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 

@@ -3,11 +3,11 @@ package works.magrathea.git.governance.repository.application;
 import java.util.List;
 import java.util.Objects;
 import reactor.core.publisher.Mono;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
+import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.lifecycle.InteractionBehavior;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleParentOrder;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagForm;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 

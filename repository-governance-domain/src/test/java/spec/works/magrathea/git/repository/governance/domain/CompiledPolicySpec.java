@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAcknowledgement;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeConformanceEvidence;
@@ -13,28 +13,28 @@ import works.magrathea.git.repository.governance.domain.CompiledPolicy.Compatibl
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.CompatibleUpgradeFacts;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.DisposableRefResetEffect;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExplanationFact;
+import works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.IntegrationTarget;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionEffect;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionExplanation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstance;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationId;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationIntent;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationState;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagForm;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagSigning;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAnnotatedTagIntent;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionEffect;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionEffectPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionExplanation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstance;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationId;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationIntent;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationState;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOriginAncestry;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleParentOrder;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleReintegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleReintegrationFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceDeleteIntent;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagForm;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableAuthorization;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableEffectPlan;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy.RebuildDisposableFacts;
@@ -505,6 +505,199 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                         new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonEffectPlan(
                                 List.of(), Optional.empty()),
                         explanation));
+        shouldEqual(nestedContractShadows, List.of());
+    }
+
+    public void it_authorizes_lifecycle_completion_through_the_single_canonical_top_level_contract() {
+        var operation = new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation(
+                "finish-release");
+        var development = new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationId(
+                "development");
+        var production = new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationId(
+                "production");
+        var declaration = new works.magrathea.git.repository.governance.domain.lifecycle
+                .LifecycleCompletionDeclaration(
+                        operation,
+                        new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceClass(
+                                "release", "refs/heads/release/"),
+                        works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping
+                                .EXACT_SINGLE_SEGMENT_SUFFIX,
+                        "refs/heads/develop",
+                        works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOriginAncestry.REQUIRED,
+                        2,
+                        List.of("security", "build"),
+                        List.of(
+                                new works.magrathea.git.repository.governance.domain.lifecycle
+                                        .LifecycleIntegrationDeclaration(
+                                                production,
+                                                "refs/heads/main",
+                                                MergeStrategy.MERGE_COMMIT),
+                                new works.magrathea.git.repository.governance.domain.lifecycle
+                                        .LifecycleIntegrationDeclaration(
+                                                development,
+                                                "refs/heads/develop",
+                                                MergeStrategy.MERGE_COMMIT)),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagDeclaration(
+                                "refs/tags/v",
+                                works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping
+                                        .EXACT_SINGLE_SEGMENT_SUFFIX,
+                                works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagForm.ANNOTATED,
+                                works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagSigning.UNSIGNED,
+                                production),
+                        works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition.DELETE,
+                        works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement.REQUIRED);
+        var facts = new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionFacts(
+                operation,
+                new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstance("1.2.0"),
+                "refs/heads/release/1.2.0",
+                "R1",
+                "R1",
+                "refs/heads/develop",
+                true,
+                2,
+                List.of("security", "build"),
+                List.of(
+                        new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationState(
+                                production, "refs/heads/main", "M1", "M1"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationState(
+                                development, "refs/heads/develop", "D2", "D2")),
+                "refs/tags/v1.2.0",
+                true,
+                true,
+                true);
+        CompiledPolicy policy = CompiledPolicy.withLifecycleCompletions(
+                List.of(new Rule(
+                        new ExactMatcher("refs/heads/develop", Optional.empty()),
+                        RuleEffect.DENY)),
+                List.of(declaration));
+
+        var authorization = policy.authorizeLifecycleCompletion(facts);
+        var explanation = new works.magrathea.git.repository.governance.domain.lifecycle
+                .LifecycleCompletionExplanation(List.of(
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "tag.targetIntegration", "production"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "operation", "finish-release"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "instance.mapping", "EXACT_SINGLE_SEGMENT_SUFFIX"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "instance.value", "1.2.0"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "source.ref", "refs/heads/release/1.2.0"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "origin.ref", "refs/heads/develop"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "origin.ancestry", "REQUIRED"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "gates.minimumApprovals", "2"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "gates.requiredChecks", "build,security"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "integration.development",
+                                "refs/heads/develop|MERGE_COMMIT|TARGET_FIRST_SOURCE_SECOND"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "integration.production",
+                                "refs/heads/main|MERGE_COMMIT|TARGET_FIRST_SOURCE_SECOND"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "tag.ref", "refs/tags/v1.2.0"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "tag.form", "ANNOTATED"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "tag.signing", "UNSIGNED"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "source.disposition", "DELETE"),
+                        new works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact(
+                                "atomicity", "REQUIRED")));
+        var expectedPlan = new works.magrathea.git.repository.governance.domain.lifecycle
+                .LifecycleCompletionEffectPlan(
+                        List.of(
+                                new works.magrathea.git.repository.governance.domain.lifecycle
+                                        .LifecycleIntegrationIntent(
+                                                development,
+                                                "refs/heads/develop",
+                                                "D2",
+                                                "refs/heads/release/1.2.0",
+                                                "R1",
+                                                MergeStrategy.MERGE_COMMIT,
+                                                works.magrathea.git.repository.governance.domain.lifecycle
+                                                        .LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND),
+                                new works.magrathea.git.repository.governance.domain.lifecycle
+                                        .LifecycleIntegrationIntent(
+                                                production,
+                                                "refs/heads/main",
+                                                "M1",
+                                                "refs/heads/release/1.2.0",
+                                                "R1",
+                                                MergeStrategy.MERGE_COMMIT,
+                                                works.magrathea.git.repository.governance.domain.lifecycle
+                                                        .LifecycleParentOrder.TARGET_FIRST_SOURCE_SECOND),
+                                new works.magrathea.git.repository.governance.domain.lifecycle
+                                        .LifecycleAnnotatedTagIntent(
+                                                "refs/tags/v1.2.0",
+                                                works.magrathea.git.repository.governance.domain.lifecycle
+                                                        .LifecycleTagForm.ANNOTATED,
+                                                works.magrathea.git.repository.governance.domain.lifecycle
+                                                        .LifecycleTagSigning.UNSIGNED,
+                                                production),
+                                new works.magrathea.git.repository.governance.domain.lifecycle
+                                        .LifecycleSourceDeleteIntent(
+                                                "refs/heads/release/1.2.0", "R1")),
+                        Optional.of(works.magrathea.git.repository.governance.domain.bootstrap
+                                .AtomicityRequirement.REQUIRED));
+        List<String> nestedContractShadows = List.of(CompiledPolicy.class.getDeclaredClasses()).stream()
+                .map(Class::getSimpleName)
+                .filter(List.of(
+                        "AtomicityRequirement",
+                        "ExplanationFact",
+                        "LifecycleAnnotatedTagIntent",
+                        "LifecycleCompletionAuthorization",
+                        "LifecycleCompletionDeclaration",
+                        "LifecycleCompletionEffect",
+                        "LifecycleCompletionEffectPlan",
+                        "LifecycleCompletionExplanation",
+                        "LifecycleCompletionFacts",
+                        "LifecycleInstance",
+                        "LifecycleInstanceMapping",
+                        "LifecycleIntegrationDeclaration",
+                        "LifecycleIntegrationId",
+                        "LifecycleIntegrationIntent",
+                        "LifecycleIntegrationState",
+                        "LifecycleOperation",
+                        "LifecycleOriginAncestry",
+                        "LifecycleParentOrder",
+                        "LifecycleReintegrationDeclaration",
+                        "LifecycleReintegrationFacts",
+                        "LifecycleReintegrationSelector",
+                        "LifecycleSourceClass",
+                        "LifecycleSourceDeleteIntent",
+                        "LifecycleTagDeclaration",
+                        "LifecycleTagForm",
+                        "LifecycleTagSigning",
+                        "SourceDisposition")::contains)
+                .sorted()
+                .toList();
+
+        shouldEqual(policy.snapshot().lifecycleCompletionDeclarations(), List.of(declaration));
+        shouldEqual(
+                policy.snapshot().semanticHash(),
+                "sha256:c143830ce7cc4fdda66293d4eb26bdb7cb9a5c3a346860f2aa44d4c53941538b");
+        shouldEqual(
+                List.of(
+                        declaration.minimumApprovals(),
+                        facts.currentApprovals(),
+                        declaration.requiredChecks(),
+                        facts.successfulChecks()),
+                List.of(2, 2, List.of("build", "security"), List.of("build", "security")));
+        shouldEqual(authorization, new works.magrathea.git.repository.governance.domain.lifecycle
+                .LifecycleCompletionAuthorization(
+                        Decision.ALLOW,
+                        List.of(new Diagnostic(
+                                "GOV-LIFECYCLE-023",
+                                "Lifecycle completion facts authorize the exact compound effect plan.")),
+                        expectedPlan,
+                        explanation));
+        shouldEqual(authorization.effectPlan(), expectedPlan);
+        shouldEqual(authorization.explanation(), explanation);
         shouldEqual(nestedContractShadows, List.of());
     }
 

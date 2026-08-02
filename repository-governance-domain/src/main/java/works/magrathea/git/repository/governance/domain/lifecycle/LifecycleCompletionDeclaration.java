@@ -3,13 +3,8 @@ package works.magrathea.git.repository.governance.domain.lifecycle;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleTagDeclaration;
 import works.magrathea.git.repository.governance.domain.CompiledPolicyValidators;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
+import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
 
 public record LifecycleCompletionDeclaration(
         LifecycleOperation operation,
@@ -19,11 +14,11 @@ public record LifecycleCompletionDeclaration(
         LifecycleOriginAncestry originAncestry,
         int minimumApprovals,
         List<String> requiredChecks,
-        List<CompiledPolicy.LifecycleIntegrationDeclaration> integrations,
-        CompiledPolicy.LifecycleTagDeclaration tag,
+        List<LifecycleIntegrationDeclaration> integrations,
+        LifecycleTagDeclaration tag,
         SourceDisposition sourceDisposition,
         AtomicityRequirement atomicity,
-        Optional<CompiledPolicy.LifecycleReintegrationDeclaration> reintegration) {
+        Optional<LifecycleReintegrationDeclaration> reintegration) {
     public LifecycleCompletionDeclaration {
         Objects.requireNonNull(operation, "operation");
         Objects.requireNonNull(sourceClass, "sourceClass");

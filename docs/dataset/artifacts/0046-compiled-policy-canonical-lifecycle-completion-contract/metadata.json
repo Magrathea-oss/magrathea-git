@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "f32e5959-4235-49e9-995a-ba6f2401dcca",
+  "parentTraceId": null,
+  "startedAt": "2026-08-02T04:07:08.581Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one cohesive ADR-0016 pure-domain slice: generic lifecycle-completion authorization uses the existing canonical top-level `domain.lifecycle` completion/effect vocabulary end-to-end, with no corresponding CompiledPolicy shadows.\n\nInspect exact existing canonical types and migrate the coherent implemented completion contract used by REQ-GOV-015/016, including its declaration/facts/authorization/effect plan/explanation and typed integration/tag/source-disposition/parent-order/atomicity leaves. Reuse already canonical LifecycleOperation, LifecycleInstanceMapping, LifecycleSourceClass, SourceDisposition, MergeStrategy, Decision, Diagnostic. Include LifecycleInstance if owned by this contract. Exclude support-finish root, start/abandon/transition roots, disposable/cross, and the separate next-version `LifecycleCompletionInteraction` behavior behind partial REQ-GOV-035 unless mechanically unavoidable.\n\nApproved one behavior: canonical completion declaration + complete current facts produces canonical ordered integration/tag/source effect plan and deterministic explanation with unchanged gates, object IDs, parent order, source disposition, and required atomicity; no implemented-completion shadows remain.\n\nRequirements:\n1. Clean fingerprint/baseline.\n2. Exactly one meaningful end-to-end CompiledPolicySpec RED using the complete canonical implemented completion contract and proving shadow absence.\n3. RED before RefactorKit-backed refactor.\n4. Preserve semantic hashes/REQ-GOV-015/016 behavior; no downstream/docs/Gherkin/Maven/dataset/aliases/other roots.\n5. GREEN selected/full/domain/diagnostics/diff.\n6. Return sealed trajectory and exact downstream refs.\n\nOne cohesive completion behavior; do not promote REQ-GOV-035.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-01T11:30:12.108Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "e173ee8606117faa8c98e39f2a851f2206b1505f9e1b60cb68e039bd33ad057d",
+  "initialGit": {
+    "head": "e34e82c9689dc71cd8a7919c41d634848206def3",
+    "tree": "d35274a9c0778fb206094ed1c935fcffab5bad77",
+    "statusPorcelainV2": ""
+  }
+}

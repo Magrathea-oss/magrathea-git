@@ -14,9 +14,9 @@ import works.magrathea.git.governance.repository.application.ResolveCurrentFeatu
 import works.magrathea.git.governance.repository.application.ResolveCurrentRepositoryProfileBindingPort;
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
+import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceDeleteIntent;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
 import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;

@@ -1,29 +1,43 @@
 package works.magrathea.git.repository.governance.domain;
 
-import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapConformance;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.bootstrap.CandidateBootstrapRefSnapshot;
 import works.magrathea.git.repository.governance.domain.integration.CrossRepositoryIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAuthorization;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAnnotatedTagIntent;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAuthorization;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclarations;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionEffect;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionFacts;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionInteraction;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstance;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInteractionRule;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationId;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationIntent;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationState;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOperation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOriginAncestry;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleParentOrder;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceClass;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceDeleteIntent;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartAuthorization;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartDeclaration;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagForm;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagSigning;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTransitionDeclaration;
-import works.magrathea.git.repository.governance.domain.lifecycle.ReintegrationBehavior;
 import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposition;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 import works.magrathea.git.repository.governance.domain.merge.PullRequestMergeAuthorization;
@@ -414,14 +428,6 @@ public final class CompiledPolicy {
 
 
 
-    public enum AtomicityRequirement { REQUIRED, NOT_REQUIRED }
-
-    public enum LifecycleOriginAncestry { REQUIRED }
-
-    public enum LifecycleTagForm { ANNOTATED }
-
-    public enum LifecycleTagSigning { UNSIGNED }
-
     public enum TagSigningMode {
         UNSIGNED,
         SIGNED_REQUIRED
@@ -484,13 +490,9 @@ public final class CompiledPolicy {
         }
     }
 
-    public enum LifecycleParentOrder { TARGET_FIRST_SOURCE_SECOND }
-
     public enum IntegrationTarget { MAIN, DEVELOP, SUPPORT_LINE }
 
     public enum SupportReintegration { ENABLED, DISABLED }
-
-    public enum LifecycleReintegrationSelector { ACTIVE_RELEASE_ELSE_DEVELOP }
 
     public record RequiredRef(String exactRef) implements Comparable<RequiredRef> {
         public RequiredRef {
@@ -563,80 +565,6 @@ public final class CompiledPolicy {
         }
     }
 
-    public record LifecycleInstance(String value) {
-        public LifecycleInstance {
-            requireSingleRefSegment(value, "value");
-        }
-    }
-
-    public record LifecycleIntegrationId(String value) implements Comparable<LifecycleIntegrationId> {
-        public LifecycleIntegrationId {
-            requireSingleRefSegment(value, "value");
-        }
-
-        @Override
-        public int compareTo(LifecycleIntegrationId other) {
-            return value.compareTo(Objects.requireNonNull(other, "other").value);
-        }
-    }
-
-    public record LifecycleIntegrationDeclaration(
-            LifecycleIntegrationId id,
-            String exactTargetRef,
-            MergeStrategy mergeStrategy) {
-        public LifecycleIntegrationDeclaration {
-            Objects.requireNonNull(id, "id");
-            requireExactRef(exactTargetRef, "exactTargetRef");
-            Objects.requireNonNull(mergeStrategy, "mergeStrategy");
-
-        }
-    }
-
-    public record LifecycleReintegrationDeclaration(
-            LifecycleIntegrationId integration,
-            ReintegrationBehavior behavior,
-            String fallbackTargetRef,
-            LifecycleSourceClass activeSourceClass,
-            Optional<LifecycleInteractionRule> interactionRule) {
-        public LifecycleReintegrationDeclaration {
-            Objects.requireNonNull(integration, "integration");
-            Objects.requireNonNull(behavior, "behavior");
-            requireExactRef(fallbackTargetRef, "fallbackTargetRef");
-            Objects.requireNonNull(activeSourceClass, "activeSourceClass");
-            interactionRule = Objects.requireNonNull(interactionRule, "interactionRule");
-            requireRefMappingPrefix(
-                    activeSourceClass.refPrefix(), "activeSourceClass.refPrefix", "refs/heads/", true);
-        }
-
-        public LifecycleReintegrationDeclaration(
-                LifecycleIntegrationId integration,
-                ReintegrationBehavior behavior,
-                String fallbackTargetRef,
-                LifecycleSourceClass activeSourceClass) {
-            this(
-                    integration,
-                    behavior,
-                    fallbackTargetRef,
-                    activeSourceClass,
-                    Optional.empty());
-        }
-    }
-
-    public record LifecycleTagDeclaration(
-            String exactPrefix,
-            LifecycleInstanceMapping instanceMapping,
-            LifecycleTagForm form,
-            LifecycleTagSigning signing,
-            LifecycleIntegrationId targetIntegration) {
-        public LifecycleTagDeclaration {
-            requireRefMappingPrefix(exactPrefix, "exactPrefix", "refs/tags/", false);
-            Objects.requireNonNull(instanceMapping, "instanceMapping");
-            Objects.requireNonNull(form, "form");
-            Objects.requireNonNull(signing, "signing");
-            Objects.requireNonNull(targetIntegration, "targetIntegration");
-        }
-    }
-
     public record SupportFinishDeclaration(
             LifecycleOperation operation,
             LifecycleSourceClass sourceClass,
@@ -691,113 +619,6 @@ public final class CompiledPolicy {
 
         private String integrationRef(LifecycleInstance instance) {
             return requireExactRef(integration.exactTargetRef(), "integrationRef");
-        }
-    }
-
-    public record LifecycleCompletionDeclaration(
-            LifecycleOperation operation,
-            LifecycleSourceClass sourceClass,
-            LifecycleInstanceMapping instanceMapping,
-            String permittedOriginRef,
-            LifecycleOriginAncestry originAncestry,
-            int minimumApprovals,
-            List<String> requiredChecks,
-            List<LifecycleIntegrationDeclaration> integrations,
-            LifecycleTagDeclaration tag,
-            SourceDisposition sourceDisposition,
-            AtomicityRequirement atomicity,
-            Optional<LifecycleReintegrationDeclaration> reintegration) {
-        public LifecycleCompletionDeclaration {
-            Objects.requireNonNull(operation, "operation");
-            Objects.requireNonNull(sourceClass, "sourceClass");
-            requireRefMappingPrefix(sourceClass.refPrefix(), "sourceClass.refPrefix", "refs/heads/", true);
-            Objects.requireNonNull(instanceMapping, "instanceMapping");
-            requireExactRef(permittedOriginRef, "permittedOriginRef");
-            Objects.requireNonNull(originAncestry, "originAncestry");
-            if (minimumApprovals < 0) {
-                throw new IllegalArgumentException("minimumApprovals must not be negative");
-            }
-            requiredChecks = Objects.requireNonNull(requiredChecks, "requiredChecks").stream()
-                    .map(check -> requireText(check, "requiredCheck"))
-                    .sorted()
-                    .distinct()
-                    .toList();
-            integrations = LifecycleCompletionDeclarations.canonicalizeIntegrationsAndValidate(
-                    integrations,
-                    reintegration,
-                    tag,
-                    instanceMapping,
-                    sourceDisposition,
-                    atomicity);
-        }
-
-        public LifecycleCompletionDeclaration(
-                LifecycleOperation operation,
-                LifecycleSourceClass sourceClass,
-                LifecycleInstanceMapping instanceMapping,
-                String permittedOriginRef,
-                LifecycleOriginAncestry originAncestry,
-                int minimumApprovals,
-                List<String> requiredChecks,
-                List<LifecycleIntegrationDeclaration> integrations,
-                LifecycleTagDeclaration tag,
-                SourceDisposition sourceDisposition,
-                AtomicityRequirement atomicity) {
-            this(
-                    operation,
-                    sourceClass,
-                    instanceMapping,
-                    permittedOriginRef,
-                    originAncestry,
-                    minimumApprovals,
-                    requiredChecks,
-                    integrations,
-                    tag,
-                    sourceDisposition,
-                    atomicity,
-                    Optional.empty());
-        }
-
-        private String sourceRef(LifecycleInstance instance) {
-            return requireExactRef(sourceClass.refPrefix() + instance.value(), "sourceRef");
-        }
-
-        private String tagRef(LifecycleInstance instance) {
-            return requireExactRef(tag.exactPrefix() + instance.value(), "tagRef");
-        }
-    }
-
-    public record LifecycleIntegrationState(
-            LifecycleIntegrationId id,
-            String targetRef,
-            String expectedTargetObjectId,
-            String currentTargetObjectId) {
-        public LifecycleIntegrationState {
-            Objects.requireNonNull(id, "id");
-            requireExactRef(targetRef, "targetRef");
-            requireText(expectedTargetObjectId, "expectedTargetObjectId");
-            requireText(currentTargetObjectId, "currentTargetObjectId");
-        }
-    }
-
-    public record LifecycleReintegrationFacts(
-            String expectedLifecycleSnapshotId,
-            String currentLifecycleSnapshotId,
-            Optional<String> declaredActiveRef,
-            List<String> currentActiveRefs) {
-        public LifecycleReintegrationFacts {
-            requireText(expectedLifecycleSnapshotId, "expectedLifecycleSnapshotId");
-            requireText(currentLifecycleSnapshotId, "currentLifecycleSnapshotId");
-            declaredActiveRef = Objects.requireNonNull(declaredActiveRef, "declaredActiveRef");
-            declaredActiveRef.ifPresent(ref -> requireExactRef(ref, "declaredActiveRef"));
-            List<String> suppliedCurrentActiveRefs = Objects.requireNonNull(
-                            currentActiveRefs, "currentActiveRefs").stream()
-                    .map(ref -> requireExactRef(ref, "currentActiveRef"))
-                    .toList();
-            if (suppliedCurrentActiveRefs.size() > 4) {
-                throw new IllegalArgumentException("currentActiveRefs must contain at most four refs");
-            }
-            currentActiveRefs = suppliedCurrentActiveRefs.stream().sorted().distinct().toList();
         }
     }
 
@@ -963,121 +784,6 @@ public final class CompiledPolicy {
         }
     }
 
-    public record LifecycleCompletionFacts(
-            LifecycleOperation operation,
-            LifecycleInstance instance,
-            String sourceRef,
-            String expectedSourceObjectId,
-            String currentSourceObjectId,
-            String recordedOriginRef,
-            boolean originIsAncestorOfSource,
-            int currentApprovals,
-            List<String> successfulChecks,
-            List<LifecycleIntegrationState> integrations,
-            String tagRef,
-            boolean tagExpectedAbsent,
-            boolean tagCurrentlyAbsent,
-            boolean atomicRefUpdatesSupported,
-            Optional<String> recordedOriginObjectId,
-            Optional<LifecycleReintegrationFacts> reintegrationFacts) {
-        public LifecycleCompletionFacts {
-            Objects.requireNonNull(operation, "operation");
-            Objects.requireNonNull(instance, "instance");
-            requireExactRef(sourceRef, "sourceRef");
-            requireText(expectedSourceObjectId, "expectedSourceObjectId");
-            requireText(currentSourceObjectId, "currentSourceObjectId");
-            requireExactRef(recordedOriginRef, "recordedOriginRef");
-            if (currentApprovals < 0) {
-                throw new IllegalArgumentException("currentApprovals must not be negative");
-            }
-            successfulChecks = Objects.requireNonNull(successfulChecks, "successfulChecks").stream()
-                    .map(check -> requireText(check, "successfulCheck"))
-                    .sorted()
-                    .distinct()
-                    .toList();
-            List<LifecycleIntegrationState> suppliedIntegrations = Objects.requireNonNull(
-                            integrations, "integrations").stream()
-                    .map(integration -> Objects.requireNonNull(integration, "integration"))
-                    .toList();
-            if (suppliedIntegrations.size() > 4) {
-                throw new IllegalArgumentException("integrations must contain at most four integrations");
-            }
-            if (suppliedIntegrations.stream().map(LifecycleIntegrationState::id).distinct().count()
-                    != suppliedIntegrations.size()) {
-                throw new IllegalArgumentException("integration state ids must be unique");
-            }
-            if (suppliedIntegrations.stream().map(LifecycleIntegrationState::targetRef).distinct().count()
-                    != suppliedIntegrations.size()) {
-                throw new IllegalArgumentException("integration state target refs must be unique");
-            }
-            integrations = suppliedIntegrations.stream()
-                    .sorted(Comparator.comparing(LifecycleIntegrationState::id)
-                            .thenComparing(LifecycleIntegrationState::targetRef))
-                    .toList();
-            requireExactRef(tagRef, "tagRef");
-            recordedOriginObjectId = Objects.requireNonNull(recordedOriginObjectId, "recordedOriginObjectId");
-            recordedOriginObjectId.ifPresent(objectId -> requireText(objectId, "recordedOriginObjectId"));
-            reintegrationFacts = Objects.requireNonNull(reintegrationFacts, "reintegrationFacts");
-        }
-
-        public LifecycleCompletionFacts(
-                LifecycleOperation operation,
-                LifecycleInstance instance,
-                String sourceRef,
-                String expectedSourceObjectId,
-                String currentSourceObjectId,
-                String recordedOriginRef,
-                boolean originIsAncestorOfSource,
-                int currentApprovals,
-                List<String> successfulChecks,
-                List<LifecycleIntegrationState> integrations,
-                String tagRef,
-                boolean tagExpectedAbsent,
-                boolean tagCurrentlyAbsent,
-                boolean atomicRefUpdatesSupported) {
-            this(
-                    operation,
-                    instance,
-                    sourceRef,
-                    expectedSourceObjectId,
-                    currentSourceObjectId,
-                    recordedOriginRef,
-                    originIsAncestorOfSource,
-                    currentApprovals,
-                    successfulChecks,
-                    integrations,
-                    tagRef,
-                    tagExpectedAbsent,
-                    tagCurrentlyAbsent,
-                    atomicRefUpdatesSupported,
-                    Optional.empty(),
-                    Optional.empty());
-        }
-    }
-
-    public record ExplanationFact(String name, String value) implements Comparable<ExplanationFact> {
-        public ExplanationFact {
-            requireText(name, "name");
-            requireText(value, "value");
-        }
-
-        @Override
-        public int compareTo(ExplanationFact other) {
-            int nameComparison = name.compareTo(Objects.requireNonNull(other, "other").name);
-            return nameComparison != 0 ? nameComparison : value.compareTo(other.value);
-        }
-    }
-
-    public record LifecycleCompletionExplanation(List<ExplanationFact> facts) {
-        public LifecycleCompletionExplanation {
-            facts = Objects.requireNonNull(facts, "facts").stream()
-                    .map(fact -> Objects.requireNonNull(fact, "fact"))
-                    .sorted()
-                    .distinct()
-                    .toList();
-        }
-    }
-
     public record Snapshot(
             String schemaId,
             String compilerId,
@@ -1204,85 +910,6 @@ public final class CompiledPolicy {
             "GOV-LIFECYCLE-029", "Lifecycle completion is blocked while a release is active.");
     static final Diagnostic GOV_LIFECYCLE_030 = new Diagnostic(
             "GOV-LIFECYCLE-030", "Lifecycle completion interaction requires an active release but none is present and no-release target is not declared.");
-
-    public sealed interface LifecycleCompletionEffect
-            permits LifecycleIntegrationIntent, LifecycleAnnotatedTagIntent, LifecycleSourceDeleteIntent {}
-
-    public record LifecycleIntegrationIntent(
-            LifecycleIntegrationId id,
-            String targetRef,
-            String expectedTargetObjectId,
-            String sourceRef,
-            String expectedSourceObjectId,
-            MergeStrategy mergeStrategy,
-            LifecycleParentOrder parentOrder) implements LifecycleCompletionEffect {
-        public LifecycleIntegrationIntent {
-            Objects.requireNonNull(id, "id");
-            requireExactRef(targetRef, "targetRef");
-            requireText(expectedTargetObjectId, "expectedTargetObjectId");
-            requireExactRef(sourceRef, "sourceRef");
-            requireText(expectedSourceObjectId, "expectedSourceObjectId");
-            Objects.requireNonNull(mergeStrategy, "mergeStrategy");
-            Objects.requireNonNull(parentOrder, "parentOrder");
-        }
-    }
-
-    public record LifecycleAnnotatedTagIntent(
-            String tagRef,
-            LifecycleTagForm form,
-            LifecycleTagSigning signing,
-            LifecycleIntegrationId targetIntegration) implements LifecycleCompletionEffect {
-        public LifecycleAnnotatedTagIntent {
-            requireExactRef(tagRef, "tagRef");
-            Objects.requireNonNull(form, "form");
-            Objects.requireNonNull(signing, "signing");
-            Objects.requireNonNull(targetIntegration, "targetIntegration");
-        }
-    }
-
-    public record LifecycleSourceDeleteIntent(
-            String sourceRef,
-            String expectedSourceObjectId) implements LifecycleCompletionEffect {
-        public LifecycleSourceDeleteIntent {
-            requireExactRef(sourceRef, "sourceRef");
-            requireText(expectedSourceObjectId, "expectedSourceObjectId");
-        }
-    }
-
-    public record LifecycleCompletionEffectPlan(
-            List<LifecycleCompletionEffect> effects,
-            Optional<AtomicityRequirement> atomicity) {
-        public LifecycleCompletionEffectPlan {
-            effects = List.copyOf(Objects.requireNonNull(effects, "effects"));
-            effects.forEach(effect -> Objects.requireNonNull(effect, "effect"));
-            atomicity = Objects.requireNonNull(atomicity, "atomicity");
-            if (effects.isEmpty() != atomicity.isEmpty()) {
-                throw new IllegalArgumentException("atomicity must be present exactly when effects are present");
-            }
-            atomicity.ifPresent(requirement -> {
-                if (requirement != AtomicityRequirement.REQUIRED) {
-                    throw new IllegalArgumentException("effect plan atomicity must be REQUIRED");
-                }
-            });
-        }
-    }
-
-    public record LifecycleCompletionAuthorization(
-            Decision decision,
-            List<Diagnostic> diagnostics,
-            LifecycleCompletionEffectPlan effectPlan,
-            LifecycleCompletionExplanation explanation) {
-        public LifecycleCompletionAuthorization {
-            Objects.requireNonNull(decision, "decision");
-            diagnostics = List.copyOf(Objects.requireNonNull(diagnostics, "diagnostics"));
-            diagnostics.forEach(diagnostic -> Objects.requireNonNull(diagnostic, "diagnostic"));
-            Objects.requireNonNull(effectPlan, "effectPlan");
-            Objects.requireNonNull(explanation, "explanation");
-            if ((decision == Decision.ALLOW) != !effectPlan.effects().isEmpty()) {
-                throw new IllegalArgumentException("decision must agree with lifecycle completion effect plan");
-            }
-        }
-    }
 
     public static List<LifecycleCompletionEffect> resolveHotfixFinishEffects(
             LifecycleCompletionInteraction interaction,

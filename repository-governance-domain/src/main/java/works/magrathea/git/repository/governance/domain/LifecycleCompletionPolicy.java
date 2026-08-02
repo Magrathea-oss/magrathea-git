@@ -4,26 +4,24 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
+import works.magrathea.git.repository.governance.domain.lifecycle.ExplanationFact;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAnnotatedTagIntent;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionAuthorization;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionEffect;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionEffectPlan;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionExplanation;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleCompletionFacts;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstance;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationDeclaration;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationIntent;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleIntegrationState;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleOriginAncestry;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleParentOrder;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleSourceDeleteIntent;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
 import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.ExplanationFact;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleAnnotatedTagIntent;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionAuthorization;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionEffect;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionEffectPlan;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionExplanation;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleCompletionFacts;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleInstance;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationDeclaration;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationIntent;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleReintegrationDeclaration;
-
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleIntegrationState;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleOriginAncestry;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleParentOrder;
-import works.magrathea.git.repository.governance.domain.CompiledPolicy.LifecycleSourceDeleteIntent;
 
 final class LifecycleCompletionPolicy {
     private static final Diagnostic NOT_DECLARED = new Diagnostic(
