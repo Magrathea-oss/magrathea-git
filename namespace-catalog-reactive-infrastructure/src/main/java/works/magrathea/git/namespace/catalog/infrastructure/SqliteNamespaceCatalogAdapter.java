@@ -16,10 +16,14 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.namespace.catalog.application.NamespaceCatalogOperationalException;
+import works.magrathea.git.namespace.catalog.application.VanillaRepositoryProvisioningCatalogConflictException;
+import works.magrathea.git.namespace.catalog.application.VanillaRepositoryProvisioningCatalogEntry;
+import works.magrathea.git.namespace.catalog.application.VanillaRepositoryProvisioningCatalogPort;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPermissionCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPermissionGrantRow;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPermissionQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPushAuthorityQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPushAuthorityRow;
 import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
@@ -36,7 +40,9 @@ public final class SqliteNamespaceCatalogAdapter
                 NamespaceCatalogQueryRepository,
                 CurrentGroupPermissionQueryRepository,
                 CurrentRepositoryPermissionCommandRepository,
+                CurrentRepositoryPermissionQueryRepository,
                 CurrentRepositoryPushAuthorityQueryRepository,
+                VanillaRepositoryProvisioningCatalogPort,
                 AutoCloseable {
 
     public static final int DEFAULT_BUSY_TIMEOUT_MILLISECONDS = 5_000;
@@ -109,7 +115,9 @@ public final class SqliteNamespaceCatalogAdapter
                             principal_id TEXT NOT NULL,
                             repository_id TEXT NOT NULL REFERENCES catalog_repository(repository_id),
                             permission TEXT NOT NULL
-                                CHECK (permission = 'REPOSITORY_PUSH'),
+                                CHECK (permission IN (
+                                    'REPOSITORY_READ',
+                                    'REPOSITORY_PUSH')),
                             PRIMARY KEY (principal_id, repository_id, permission)
                         )
                         """);
@@ -117,6 +125,15 @@ public final class SqliteNamespaceCatalogAdapter
                         CREATE INDEX IF NOT EXISTS current_repository_permission_lookup
                         ON current_repository_permission_grant(
                             repository_id, permission, principal_id)
+                        """);
+                statement.executeUpdate("""
+                        CREATE TABLE IF NOT EXISTS vanilla_repository_provisioning (
+                            repository_id TEXT PRIMARY KEY
+                                REFERENCES catalog_repository(repository_id),
+                            canonical_path TEXT NOT NULL UNIQUE,
+                            principal_id TEXT NOT NULL,
+                            key_fingerprint TEXT NOT NULL
+                        )
                         """);
                 statement.executeUpdate("""
                         CREATE TABLE IF NOT EXISTS repository_governance_metadata (
@@ -223,6 +240,79 @@ public final class SqliteNamespaceCatalogAdapter
             }
             return null;
         }).then();
+    }
+
+    @Override
+    public Mono<CurrentRepositoryPermissionGrantRow> findCurrentRepositoryPermission(
+            String principalId,
+            UUID repositoryId,
+            RepositoryPermission permission) {
+        Objects.requireNonNull(principalId, "principalId");
+        Objects.requireNonNull(repositoryId, "repositoryId");
+        Objects.requireNonNull(permission, "permission");
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    SELECT principal_id, repository_id, permission
+                    FROM current_repository_permission_grant
+                    WHERE principal_id = ?
+                      AND repository_id = ?
+                      AND permission = ?
+                    """)) {
+                statement.setString(1, principalId);
+                statement.setString(2, repositoryId.toString());
+                statement.setString(3, permission.name());
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()) {
+                        return null;
+                    }
+                    return new CurrentRepositoryPermissionGrantRow(
+                            result.getString("principal_id"),
+                            UUID.fromString(result.getString("repository_id")),
+                            RepositoryPermission.valueOf(result.getString("permission")));
+                }
+            }
+        });
+    }
+
+    @Override
+    public Mono<VanillaRepositoryProvisioningCatalogEntry> findByCanonicalPath(
+            String canonicalPath) {
+        Objects.requireNonNull(canonicalPath, "canonicalPath");
+        return blocking(() -> {
+            try (Connection connection = open()) {
+                return findVanillaProvisioning(connection, canonicalPath);
+            }
+        });
+    }
+
+    @Override
+    public Mono<VanillaRepositoryProvisioningCatalogEntry> claim(
+            VanillaRepositoryProvisioningCatalogEntry requested) {
+        Objects.requireNonNull(requested, "requested");
+        return blocking(() -> {
+            try (Connection connection = open()) {
+                connection.setAutoCommit(false);
+                try {
+                    VanillaRepositoryProvisioningCatalogEntry existing =
+                            findVanillaProvisioning(connection, requested.canonicalPath());
+                    if (existing != null) {
+                        connection.rollback();
+                        return existing;
+                    }
+                    requireUnclaimedCatalogIdentity(connection, requested);
+                    createGroupHierarchy(connection, requested.canonicalPath());
+                    insertVanillaCatalogState(connection, requested);
+                    connection.commit();
+                    return requested;
+                } catch (SQLException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
+                } catch (RuntimeException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
+                }
+            }
+        });
     }
 
     @Override
@@ -459,6 +549,117 @@ public final class SqliteNamespaceCatalogAdapter
         blockingScheduler.dispose();
     }
 
+    private static VanillaRepositoryProvisioningCatalogEntry findVanillaProvisioning(
+            Connection connection,
+            String canonicalPath) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                SELECT repository_id, canonical_path, principal_id, key_fingerprint
+                FROM vanilla_repository_provisioning
+                WHERE canonical_path = ?
+                """)) {
+            statement.setString(1, canonicalPath);
+            try (ResultSet result = statement.executeQuery()) {
+                if (!result.next()) {
+                    return null;
+                }
+                return new VanillaRepositoryProvisioningCatalogEntry(
+                        UUID.fromString(result.getString("repository_id")),
+                        result.getString("canonical_path"),
+                        result.getString("principal_id"),
+                        result.getString("key_fingerprint"));
+            }
+        }
+    }
+
+    private static void requireUnclaimedCatalogIdentity(
+            Connection connection,
+            VanillaRepositoryProvisioningCatalogEntry requested) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                SELECT repository_id
+                FROM catalog_repository
+                WHERE canonical_path = ? OR repository_id = ?
+                LIMIT 1
+                """)) {
+            statement.setString(1, requested.canonicalPath());
+            statement.setString(2, requested.repositoryId().toString());
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    throw new VanillaRepositoryProvisioningCatalogConflictException();
+                }
+            }
+        }
+    }
+
+    private static void createGroupHierarchy(
+            Connection connection,
+            String canonicalRepositoryPath) throws SQLException {
+        String[] segments = canonicalRepositoryPath.split("/", -1);
+        if (segments.length < 2) {
+            throw new VanillaRepositoryProvisioningCatalogConflictException();
+        }
+        try (PreparedStatement insert = connection.prepareStatement("""
+                INSERT OR IGNORE INTO namespace_group(path, parent_path)
+                VALUES (?, ?)
+                """)) {
+            String parent = null;
+            for (int length = 1; length < segments.length; length++) {
+                String path = String.join("/", Arrays.copyOfRange(segments, 0, length));
+                insert.setString(1, path);
+                if (parent == null) {
+                    insert.setNull(2, java.sql.Types.VARCHAR);
+                } else {
+                    insert.setString(2, parent);
+                }
+                insert.executeUpdate();
+                parent = path;
+            }
+        }
+    }
+
+    private static void insertVanillaCatalogState(
+            Connection connection,
+            VanillaRepositoryProvisioningCatalogEntry requested) throws SQLException {
+        int nameSeparator = requested.canonicalPath().lastIndexOf('/');
+        String groupPath = requested.canonicalPath().substring(0, nameSeparator);
+        String repositoryName = requested.canonicalPath().substring(nameSeparator + 1);
+        try (PreparedStatement repository = connection.prepareStatement("""
+                    INSERT INTO catalog_repository(
+                        repository_id, group_path, name, canonical_path)
+                    VALUES (?, ?, ?, ?)
+                    """);
+                PreparedStatement intent = connection.prepareStatement("""
+                    INSERT INTO vanilla_repository_provisioning(
+                        repository_id, canonical_path, principal_id, key_fingerprint)
+                    VALUES (?, ?, ?, ?)
+                    """);
+                PreparedStatement grant = connection.prepareStatement("""
+                    INSERT INTO current_repository_permission_grant(
+                        principal_id, repository_id, permission)
+                    VALUES (?, ?, ?)
+                    """)) {
+            repository.setString(1, requested.repositoryId().toString());
+            repository.setString(2, groupPath);
+            repository.setString(3, repositoryName);
+            repository.setString(4, requested.canonicalPath());
+            repository.executeUpdate();
+
+            intent.setString(1, requested.repositoryId().toString());
+            intent.setString(2, requested.canonicalPath());
+            intent.setString(3, requested.principalId());
+            intent.setString(4, requested.keyFingerprint());
+            intent.executeUpdate();
+
+            for (RepositoryPermission permission : List.of(
+                    RepositoryPermission.REPOSITORY_READ,
+                    RepositoryPermission.REPOSITORY_PUSH)) {
+                grant.setString(1, requested.principalId());
+                grant.setString(2, requested.repositoryId().toString());
+                grant.setString(3, permission.name());
+                grant.executeUpdate();
+            }
+        }
+    }
+
     private Connection open() throws SQLException {
         Connection connection = DriverManager.getConnection(jdbcUrl);
         try {
@@ -479,6 +680,15 @@ public final class SqliteNamespaceCatalogAdapter
 
     private static void rollbackPreservingOriginalFailure(
             Connection connection, SQLException originalFailure) {
+        try {
+            connection.rollback();
+        } catch (SQLException rollbackFailure) {
+            originalFailure.addSuppressed(rollbackFailure);
+        }
+    }
+
+    private static void rollbackPreservingOriginalFailure(
+            Connection connection, RuntimeException originalFailure) {
         try {
             connection.rollback();
         } catch (SQLException rollbackFailure) {

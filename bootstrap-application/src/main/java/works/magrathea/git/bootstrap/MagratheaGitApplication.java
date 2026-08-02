@@ -19,7 +19,7 @@ public class MagratheaGitApplication {
                 System.out,
                 System.err,
                 () -> SpringApplication.run(MagratheaGitApplication.class, args));
-        if (result.localAdminCommand() && result.exitCode() != LocalAdminCommand.SUCCESS) {
+        if (result.osLocalCommand() && result.exitCode() != LocalAdminCommand.SUCCESS) {
             System.exit(result.exitCode());
         }
     }
@@ -33,14 +33,24 @@ public class MagratheaGitApplication {
             PrintStream standardError,
             Runnable webStartup) {
         Objects.requireNonNull(webStartup, "webStartup");
-        LocalAdminCommand command = new LocalAdminCommand();
-        if (command.accepts(args)) {
+        LocalAdminCommand localAdmin = new LocalAdminCommand();
+        if (localAdmin.accepts(args)) {
             return new LaunchResult(
                     true,
-                    command.execute(
+                    localAdmin.execute(
                             args,
                             standardInput,
                             consoleSecretSource,
+                            standardOutput,
+                            standardError));
+        }
+        SshGitProvisionCommand sshGitProvisioning = new SshGitProvisionCommand();
+        if (sshGitProvisioning.accepts(args)) {
+            return new LaunchResult(
+                    true,
+                    sshGitProvisioning.execute(
+                            args,
+                            standardInput,
                             standardOutput,
                             standardError));
         }
@@ -49,5 +59,9 @@ public class MagratheaGitApplication {
     }
 
     public record LaunchResult(boolean localAdminCommand, int exitCode) {
+        /** True when any stopped-service OS-local command was selected before Spring startup. */
+        public boolean osLocalCommand() {
+            return localAdminCommand;
+        }
     }
 }

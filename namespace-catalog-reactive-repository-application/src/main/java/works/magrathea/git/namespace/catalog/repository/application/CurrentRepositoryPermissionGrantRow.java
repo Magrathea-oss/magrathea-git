@@ -16,8 +16,10 @@ public record CurrentRepositoryPermissionGrantRow(
         if (principalId.isBlank()) {
             throw new IllegalArgumentException("principalId must not be blank");
         }
-        if (permission != RepositoryPermission.REPOSITORY_PUSH) {
-            throw new IllegalArgumentException("Only direct REPOSITORY_PUSH grants are supported");
+        if (permission != RepositoryPermission.REPOSITORY_READ
+                && permission != RepositoryPermission.REPOSITORY_PUSH) {
+            throw new IllegalArgumentException(
+                    "Only direct REPOSITORY_READ and REPOSITORY_PUSH grants are supported");
         }
     }
 }

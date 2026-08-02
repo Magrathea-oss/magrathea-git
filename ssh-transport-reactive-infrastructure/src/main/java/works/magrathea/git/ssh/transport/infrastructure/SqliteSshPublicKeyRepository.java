@@ -13,8 +13,11 @@ import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.identity.access.domain.SshPublicKey;
 import works.magrathea.git.identity.access.domain.SshPublicKeyFingerprint;
 import works.magrathea.git.identity.access.repository.application.SshPublicKeyRepository;
+import works.magrathea.git.ssh.transport.application.AcceptedSshPublicKey;
+import works.magrathea.git.ssh.transport.application.VanillaWriterKeyPort;
 
-public final class SqliteSshPublicKeyRepository implements SshPublicKeyRepository, AutoCloseable {
+public final class SqliteSshPublicKeyRepository
+        implements SshPublicKeyRepository, VanillaWriterKeyPort, AutoCloseable {
 
     private static final int SQLITE_BUSY = 5;
     private static final int SQLITE_LOCKED = 6;
@@ -56,22 +59,71 @@ public final class SqliteSshPublicKeyRepository implements SshPublicKeyRepositor
         Objects.requireNonNull(key, "key");
         Objects.requireNonNull(fingerprint, "fingerprint");
         Objects.requireNonNull(principal, "principal");
+        if (!key.fingerprint().equals(fingerprint) || principal.isBlank()) {
+            throw new IllegalArgumentException(
+                    "SSH public key, fingerprint, and principal must be an exact identity");
+        }
         return blocking(() -> {
             try (Connection connection = open();
                  PreparedStatement statement = connection.prepareStatement("""
-                         INSERT OR REPLACE INTO ssh_public_key
-                         (fingerprint, algorithm, key_bytes, principal, active)
+                         INSERT INTO ssh_public_key
+                             (fingerprint, algorithm, key_bytes, principal, active)
                          VALUES (?, ?, ?, ?, ?)
+                         ON CONFLICT(fingerprint) DO UPDATE SET
+                             active = excluded.active
+                         WHERE ssh_public_key.algorithm = excluded.algorithm
+                           AND ssh_public_key.key_bytes = excluded.key_bytes
+                           AND ssh_public_key.principal = excluded.principal
                          """)) {
                 statement.setString(1, fingerprint.hex());
                 statement.setString(2, key.algorithm());
                 statement.setBytes(3, key.keyBytes());
                 statement.setString(4, principal);
                 statement.setInt(5, active ? 1 : 0);
-                statement.executeUpdate();
+                if (statement.executeUpdate() != 1) {
+                    throw new SQLException("SSH public-key fingerprint cannot be rebound");
+                }
             }
             return null;
         }).then();
+    }
+
+    @Override
+    public Mono<AcceptedSshPublicKey> find(SshPublicKeyFingerprint fingerprint) {
+        Objects.requireNonNull(fingerprint, "fingerprint");
+        return blocking(() -> {
+            try (Connection connection = open();
+                 PreparedStatement statement = connection.prepareStatement("""
+                         SELECT algorithm, key_bytes, principal, active
+                         FROM ssh_public_key
+                         WHERE fingerprint = ?
+                         """)) {
+                statement.setString(1, fingerprint.hex());
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()) {
+                        return null;
+                    }
+                    return new AcceptedSshPublicKey(
+                            new SshPublicKey(
+                                    result.getString("algorithm"),
+                                    result.getBytes("key_bytes")),
+                            fingerprint,
+                            result.getString("principal"),
+                            result.getBoolean("active"));
+                }
+            }
+        });
+    }
+
+    @Override
+    public Mono<AcceptedSshPublicKey> registerActive(
+            SshPublicKey key,
+            SshPublicKeyFingerprint fingerprint,
+            String principalId) {
+        return save(key, fingerprint, principalId, true)
+                .then(find(fingerprint))
+                .switchIfEmpty(Mono.error(new IllegalStateException(
+                        "Accepted SSH public key was not persisted")));
     }
 
     @Override
