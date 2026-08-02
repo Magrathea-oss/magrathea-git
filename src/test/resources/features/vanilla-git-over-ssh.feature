@@ -38,7 +38,7 @@ Feature: Use a provisioned vanilla Git repository over restricted SSH
     And there remains exactly one catalog mapping, one writer principal, one active key, two direct grants, and one bare repository for that repository UUID
     And the complete catalog, principal, key, grant, governance, repository-ref, and repository-object state is unchanged after every replay
 
-  @REQ-SSH-SVC-005 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-SSH-SVC-005 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Standard Git clients exchange commits through the real restricted SSH endpoint
     Given owner-only installation data contains the empty ungoverned repository "engineering/platform/road-runner" provisioned for writer principal "alice"
     And that data contains an active key for "alice", exact direct "REPOSITORY_READ" and "REPOSITORY_PUSH" grants, and a persistent SSH host key
