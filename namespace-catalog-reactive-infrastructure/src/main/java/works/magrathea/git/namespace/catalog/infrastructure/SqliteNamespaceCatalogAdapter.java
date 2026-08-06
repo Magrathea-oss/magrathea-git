@@ -31,13 +31,24 @@ import works.magrathea.git.namespace.catalog.repository.application.GroupPermiss
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogQueryRepository;
+import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogCommandRepository;
+import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogPage;
+import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogQueryRepository;
+import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
+import works.magrathea.git.namespace.catalog.domain.GroupId;
+import works.magrathea.git.namespace.catalog.domain.GroupRoute;
+import works.magrathea.git.namespace.catalog.domain.GroupSlug;
+import works.magrathea.git.namespace.catalog.domain.InstallationRootScope;
+import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 
 /** SQLite command/query adapter whose blocking JDBC work is isolated from event-loop threads. */
 public final class SqliteNamespaceCatalogAdapter
         implements NamespaceCatalogCommandRepository,
                 NamespaceCatalogQueryRepository,
+                NamespaceGroupCatalogCommandRepository,
+                NamespaceGroupCatalogQueryRepository,
                 CurrentGroupPermissionQueryRepository,
                 CurrentRepositoryPermissionCommandRepository,
                 CurrentRepositoryPermissionQueryRepository,
@@ -154,6 +165,21 @@ public final class SqliteNamespaceCatalogAdapter
                             SELECT RAISE(ABORT, 'lifetime governance family is immutable');
                         END
                         """);
+                statement.executeUpdate("""
+                        CREATE TABLE IF NOT EXISTS namespace_group_catalog (
+                            group_id TEXT PRIMARY KEY,
+                            slug TEXT NOT NULL,
+                            scope TEXT NOT NULL
+                                CHECK (scope IN ('INSTALLATION_ROOT')),
+                            parent_group_id TEXT,
+                            canonical_route TEXT NOT NULL,
+                            UNIQUE (scope, slug)
+                        )
+                        """);
+                statement.executeUpdate("""
+                        CREATE INDEX IF NOT EXISTS namespace_group_catalog_root_lookup
+                        ON namespace_group_catalog(scope, slug)
+                        """);
             }
             return null;
         }).then();
@@ -174,6 +200,119 @@ public final class SqliteNamespaceCatalogAdapter
             }
             return null;
         }).then();
+    }
+
+    @Override
+    public Mono<NamespaceGroupRow> createRootGroup(NamespaceGroupRow group) {
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    INSERT INTO namespace_group_catalog(
+                        group_id, slug, scope, parent_group_id, canonical_route)
+                    VALUES (?, ?, ?, ?, ?)
+                    """)) {
+                statement.setString(1, group.id().value().toString());
+                statement.setString(2, group.slug().value());
+                statement.setString(3, "INSTALLATION_ROOT");
+                statement.setNull(4, java.sql.Types.VARCHAR);
+                statement.setString(5, group.route().canonicalPath());
+                try {
+                    statement.executeUpdate();
+                } catch (SQLException failure) {
+                    if (isUniqueConstraintViolation(failure)) {
+                        throw new works.magrathea.git.namespace.catalog.application
+                                .GroupCatalogSiblingConflictException(
+                                "A root group already reserves that slug under the installation-root scope");
+                    }
+                    throw failure;
+                }
+                return group;
+            }
+        });
+    }
+
+    @Override
+    public Mono<NamespaceGroupCatalogPage> findRootGroups(int limit) {
+        if (limit <= 0) {
+            throw new IllegalArgumentException("page limit must be positive");
+        }
+        return blocking(() -> {
+            List<NamespaceGroupRow> rows = new ArrayList<>();
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    SELECT group_id, slug, canonical_route
+                    FROM namespace_group_catalog
+                    WHERE scope = 'INSTALLATION_ROOT'
+                    ORDER BY slug
+                    LIMIT ?
+                    """)) {
+                statement.setInt(1, limit + 1);
+                try (ResultSet results = statement.executeQuery()) {
+                    while (results.next()) {
+                        rows.add(rootRowFrom(results));
+                    }
+                }
+            }
+            boolean hasMore = rows.size() > limit;
+            if (hasMore) {
+                rows.remove(rows.size() - 1);
+            }
+            return new NamespaceGroupCatalogPage(List.copyOf(rows), limit, hasMore);
+        });
+    }
+
+    @Override
+    public Mono<NamespaceGroupRow> findGroupById(GroupId id) {
+        Objects.requireNonNull(id, "id");
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    SELECT group_id, slug, scope, canonical_route
+                    FROM namespace_group_catalog
+                    WHERE group_id = ?
+                    """)) {
+                statement.setString(1, id.value().toString());
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()) {
+                        return null;
+                    }
+                    String scope = result.getString("scope");
+                    if (!"INSTALLATION_ROOT".equals(scope)) {
+                        throw new IllegalStateException(
+                                "Subgroup rows require a domain admitSubgroup factory");
+                    }
+                    return rootRowFrom(result);
+                }
+            }
+        });
+    }
+
+    @Override
+    public Mono<NamespaceGroupCatalogPage> findSubgroups(GroupId parentId, int limit) {
+        Objects.requireNonNull(parentId, "parentId");
+        if (limit <= 0) {
+            throw new IllegalArgumentException("page limit must be positive");
+        }
+        return blocking(() -> {
+            List<NamespaceGroupRow> rows = new ArrayList<>();
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    SELECT group_id, slug, parent_group_id, canonical_route
+                    FROM namespace_group_catalog
+                    WHERE parent_group_id = ?
+                    ORDER BY slug
+                    LIMIT ?
+                    """)) {
+                statement.setString(1, parentId.value().toString());
+                statement.setInt(2, limit + 1);
+                try (ResultSet results = statement.executeQuery()) {
+                    while (results.next()) {
+                        rows.add(subgroupRowFrom(results));
+                    }
+                }
+            }
+            boolean hasMore = rows.size() > limit;
+            if (hasMore) {
+                rows.remove(rows.size() - 1);
+            }
+            return new NamespaceGroupCatalogPage(List.copyOf(rows), limit, hasMore);
+        });
     }
 
     @Override
@@ -708,6 +847,34 @@ public final class SqliteNamespaceCatalogAdapter
             }
         }
         return false;
+    }
+
+    /** True when the failure is a SQLite unique-constraint violation (code 2067). */
+    private static boolean isUniqueConstraintViolation(SQLException failure) {
+        return failure.getErrorCode() == 2067
+                || (failure.getErrorCode() & 0xff) == 19
+                        && failure.getMessage() != null
+                        && failure.getMessage().contains("UNIQUE");
+    }
+
+    /** Reconstructs a root {@link NamespaceGroupRow} from a result-set row. */
+    private static NamespaceGroupRow rootRowFrom(ResultSet results) throws SQLException {
+        GroupId id = GroupId.of(UUID.fromString(results.getString("group_id")));
+        GroupSlug slug = GroupSlug.of(results.getString("slug"));
+        GroupRoute route = new GroupRoute(List.copyOf(
+                Arrays.asList(results.getString("canonical_route").split("/"))));
+        return new NamespaceGroupRow(id, slug, InstallationRootScope.INSTANCE, route);
+    }
+
+    /** Reconstructs a subgroup {@link NamespaceGroupRow} from a result-set row. */
+    private static NamespaceGroupRow subgroupRowFrom(ResultSet results) throws SQLException {
+        GroupId id = GroupId.of(UUID.fromString(results.getString("group_id")));
+        GroupSlug slug = GroupSlug.of(results.getString("slug"));
+        GroupId parentId = GroupId.of(UUID.fromString(results.getString("parent_group_id")));
+        SubgroupScope scope = SubgroupScope.of(parentId);
+        GroupRoute route = new GroupRoute(List.copyOf(
+                Arrays.asList(results.getString("canonical_route").split("/"))));
+        return new NamespaceGroupRow(id, slug, scope, route);
     }
 
     private <T> Mono<T> blocking(SqlCallable<T> work) {

@@ -42,6 +42,10 @@ import works.magrathea.git.identity.access.infrastructure.SqliteLocalCredentialE
 import works.magrathea.git.web.experience.adapter.LocalCredentialExchangeHttpAdapter;
 import works.magrathea.git.web.experience.adapter.RestApiAuthorizationPort;
 import works.magrathea.git.web.experience.adapter.RestApiRootHandler;
+import works.magrathea.git.web.experience.adapter.GroupCatalogAuthorizationPort;
+import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
+import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
+import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 
 /** Production runtime assembly for REQ-AUTH-002 exchange and REQ-AUTH-003 admission. */
 @Configuration(proxyBeanMethods = false)
@@ -221,6 +225,49 @@ public class LocalAuthenticationConfiguration {
         return handler.routes();
     }
 
+    @Bean(destroyMethod = "close")
+    SqliteNamespaceCatalogAdapter namespaceCatalogSqliteAdapter(
+            LocalAuthenticationProperties properties) {
+        SqliteNamespaceCatalogAdapter adapter = new SqliteNamespaceCatalogAdapter(
+                "jdbc:sqlite:" + properties.dataDirectory().resolve("namespace-catalog.sqlite"),
+                properties.sqlite().threadCap(),
+                properties.sqlite().queueCap());
+        adapter.initialize().block();
+        return adapter;
+    }
+
+    @Bean
+    GroupCatalogService groupCatalogService(
+            SqliteNamespaceCatalogAdapter namespaceCatalogSqliteAdapter) {
+        return new GroupCatalogService(
+                namespaceCatalogSqliteAdapter, namespaceCatalogSqliteAdapter);
+    }
+
+    @Bean
+    GroupCatalogAuthorizationPort groupCatalogAuthorizationPort(
+            SqliteLocalCredentialExchangeRepository localCredentialExchangeRepository) {
+        return new LocalGroupCatalogAuthorizationPort(
+                localCredentialExchangeRepository);
+    }
+
+    @Bean
+    NamespaceCatalogRestHandler namespaceCatalogRestHandler(
+            LocalAuthenticationProperties properties,
+            GroupCatalogService groupCatalogService,
+            GroupCatalogAuthorizationPort groupCatalogAuthorizationPort) {
+        return new NamespaceCatalogRestHandler(
+                properties.publicOrigin(),
+                groupCatalogService,
+                groupCatalogService,
+                groupCatalogAuthorizationPort);
+    }
+
+    @Bean
+    RouterFunction<ServerResponse> namespaceCatalogRestRoutes(
+            NamespaceCatalogRestHandler handler) {
+        return handler.routes();
+    }
+
     @Bean
     LocalCredentialExchangeHttpAdapter localCredentialExchangeHttpAdapter(
             ExchangeLocalCredentialUseCase useCase,
@@ -245,6 +292,12 @@ public class LocalAuthenticationConfiguration {
                         .permitAll()
                         .pathMatchers(HttpMethod.POST, LocalCredentialExchangeHttpAdapter.EXCHANGE_PATH)
                         .permitAll()
+                        .pathMatchers(HttpMethod.GET, NamespaceCatalogRestHandler.ROOT_LISTING_PATH)
+                        .authenticated()
+                        .pathMatchers(HttpMethod.GET, NamespaceCatalogRestHandler.ROOT_LISTING_PATH + "/**")
+                        .authenticated()
+                        .pathMatchers(HttpMethod.POST, NamespaceCatalogRestHandler.ROOT_LISTING_PATH)
+                        .authenticated()
                         .anyExchange()
                         .denyAll())
                 .oauth2ResourceServer(resourceServer -> resourceServer

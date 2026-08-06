@@ -1,0 +1,52 @@
+package works.magrathea.git.bootstrap;
+
+import java.util.Set;
+import java.util.UUID;
+import reactor.core.publisher.Mono;
+import works.magrathea.git.identity.access.repository.application.LocalBearerPrincipalRepository;
+import works.magrathea.git.namespace.catalog.domain.GroupId;
+import works.magrathea.git.web.experience.adapter.GroupCatalogAuthorizationPort;
+
+/**
+ * LOCAL-mode authorization ACL for the namespace-catalog REST surface.
+ *
+ * <p>Delegates to the identity ACL to identify the single immutable local
+ * administrator: only that principal holds root-group creation authorization,
+ * while any authenticated principal may list and read groups. This is a typed
+ * authorization ACL and contains no domain decisions or adapter policy.</p>
+ */
+public final class LocalGroupCatalogAuthorizationPort
+        implements GroupCatalogAuthorizationPort {
+
+    private static final String CREATE_ROOT_GROUP = "CREATE_ROOT_GROUP";
+    private static final String LIST_GROUPS = "LIST_GROUPS";
+    private static final String READ_GROUP = "READ_GROUP";
+
+    private final LocalBearerPrincipalRepository principalRepository;
+
+    public LocalGroupCatalogAuthorizationPort(
+            LocalBearerPrincipalRepository principalRepository) {
+        this.principalRepository = principalRepository;
+    }
+
+    @Override
+    public Mono<Set<String>> resolveCurrentPrincipalCapabilities(
+            String principalId, GroupId groupId) {
+        UUID claimed;
+        try {
+            claimed = UUID.fromString(principalId);
+        } catch (IllegalArgumentException failure) {
+            return Mono.just(Set.of());
+        }
+        return principalRepository.findActiveImmutableAdministrator(claimed)
+                .map(admin -> {
+                    if (admin.isPresent()) {
+                        return Set.of(CREATE_ROOT_GROUP, LIST_GROUPS, READ_GROUP);
+                    }
+                    // Authenticated non-administrator: may list and read groups.
+                    // No private-group ACL exists yet; concealment is deferred to
+                    // the permission/subgroup slice.
+                    return Set.of(LIST_GROUPS, READ_GROUP);
+                });
+    }
+}

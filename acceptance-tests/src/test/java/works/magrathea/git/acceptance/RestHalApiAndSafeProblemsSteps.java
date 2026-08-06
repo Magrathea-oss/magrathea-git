@@ -26,7 +26,7 @@ public final class RestHalApiAndSafeProblemsSteps {
     private RestApiRootHandler apiRootHandler;
     private RestApiAuthorizationPort authorizationPort;
 
-    @Before("@REQ-API-003")
+    @Before("@REQ-API-003 or @REQ-WEB-017")
     public void prepareProblemBuilder() {
         problemBuilder = new ProblemBuilder();
     }
@@ -210,6 +210,72 @@ public final class RestHalApiAndSafeProblemsSteps {
     @Given("authenticated principal {string} submits a request with a mutation carrying a stale expected repository revision")
     public void principalSubmitsStaleState(String principal) {
         condition = "stale-state";
+    }
+
+    // =========================================================================
+    // REQ-WEB-017: Conceal absent and unreadable groups behind one safe 404
+    // =========================================================================
+
+    @Given("authenticated principal {string} submits a request for an absent group or an unreadable private group")
+    public void principalSubmitsGroupResourceNotFound(String principal) {
+        condition = "resource-not-found";
+    }
+
+    @Then("the response is indistinguishable for an absent group and an unreadable group")
+    public void responseIndistinguishableForAbsentAndUnreadable() {
+        Map<String, Object> body = checked(problemResponse);
+        Object type = body.get("type");
+        Object title = body.get("title");
+        Object status = body.get("status");
+        if (!"urn:magrathea-git:problem:resource-not-found".equals(type)
+                || !"Resource Not Found".equals(title)
+                || !Integer.valueOf(404).equals(status)) {
+            throw new AssertionError(
+                    "Concealed 404 shape is not stable: type=" + type
+                            + " title=" + title + " status=" + status);
+        }
+        if (body.containsKey("groupId") || body.containsKey("groupPath")
+                || body.containsKey("parentGroupId")) {
+            throw new AssertionError(
+                    "Concealed 404 body reveals group-existence detail");
+        }
+    }
+
+    @Then("the response contains no stack trace, database or Git path, hash, token, key material, account-existence detail, or internal authorization reasoning")
+    public void responseContainsNoForbiddenMaterialForGroups() {
+        Map<String, Object> body = checked(problemResponse);
+        for (Map.Entry<String, Object> entry : body.entrySet()) {
+            String key = entry.getKey();
+            Object value = entry.getValue();
+            if (key.contains("stack")
+                    || key.contains("trace")
+                    || key.contains("path")
+                    || key.contains("hash")
+                    || key.contains("token")
+                    || key.contains("secret")
+                    || key.contains("credential")
+                    || key.contains("password")
+                    || key.contains("authorization")
+                    || key.contains("permission")
+                    || key.contains("account")) {
+                throw new AssertionError(
+                        "Concealed 404 response contains forbidden field: " + key);
+            }
+            if (value instanceof String text) {
+                if (text.contains("Exception")
+                        || text.contains("stack")
+                        || text.contains("/home/")
+                        || text.contains("/data/")
+                        || text.contains("sha256:")
+                        || text.contains("sha1:")
+                        || text.contains("Bearer ")
+                        || text.contains("authorization")) {
+                    throw new AssertionError(
+                            "Concealed 404 response value contains forbidden material: "
+                                    + key + "=" + text);
+                }
+            }
+        }
     }
 
     @When("the API rejects the request")
