@@ -1,5 +1,6 @@
 package works.magrathea.git.namespace.catalog.domain;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -14,6 +15,12 @@ public record GroupRoute(List<String> segments) {
 
     public static GroupRoute forRootSlug(GroupSlug slug) {
         return new GroupRoute(List.of(slug.value()));
+    }
+
+    public static GroupRoute forSubgroupSlug(List<String> ancestorSegments, GroupSlug slug) {
+        List<String> segments = new ArrayList<>(ancestorSegments);
+        segments.add(slug.value());
+        return new GroupRoute(segments);
     }
 
     public String canonicalPath() {

@@ -1,5 +1,7 @@
 package works.magrathea.git.namespace.catalog.domain;
 
+import java.util.List;
+
 /**
  * Aggregate root for a namespace-catalog {@code Group}. Identity is stable via an
  * immutable {@link GroupId}; the aggregate carries its slug, scope, and canonical
@@ -9,10 +11,10 @@ public final class Group {
 
     private final GroupId id;
     private final GroupSlug slug;
-    private final InstallationRootScope scope;
+    private final GroupScope scope;
     private final GroupRoute route;
 
-    private Group(GroupId id, GroupSlug slug, InstallationRootScope scope, GroupRoute route) {
+    private Group(GroupId id, GroupSlug slug, GroupScope scope, GroupRoute route) {
         this.id = id;
         this.slug = slug;
         this.scope = scope;
@@ -36,11 +38,21 @@ public final class Group {
         return slug;
     }
 
-    public InstallationRootScope scope() {
+    public GroupScope scope() {
         return scope;
     }
 
     public GroupRoute route() {
         return route;
+    }
+
+    /**
+     * Admits a {@code Subgroup} of a parent {@code Group} with the given stable
+     * identity and slug. The scope carries the immutable parent {@link GroupId}
+     * and the canonical route is derived from the immutable ancestor slugs plus
+     * the local slug.
+     */
+    public static Group admitSubgroup(GroupId id, GroupSlug slug, SubgroupScope parentScope, List<String> ancestorSlugs) {
+        return new Group(id, slug, parentScope, GroupRoute.forSubgroupSlug(ancestorSlugs, slug));
     }
 }
