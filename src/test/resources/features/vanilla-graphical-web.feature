@@ -1,107 +1,146 @@
 @UC-VANILLA-GRAPHICAL-WEB
-Feature: Deliver the first local-first vanilla graphical web release
-  A single-node, single-administrator installation serves one original Magrathea Git
-  single-page application from the same browser origin as its HAL/RFC 9457 API.
-  These scenarios cover the graphical capabilities of that release: LOCAL browser
-  sign-in and authenticated discovery, root and nested group management, durable
-  online vanilla repository creation, graphical repository browsing, and the
-  non-functional familiar GitHub-like presentation with an original identity.
-  They reuse the established LOCAL bearer, HAL, vanilla SSH, and group capability
-  language from the security, REST, nested-group, and SSH features without
-  duplicating their negative matrices.
+Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST API
+  Web clients and the same-origin single-page application manage root groups and
+  nested subgroups through bounded, one-level REST endpoints. Every group is a stable
+  UUID-backed aggregate root; the canonical route is derived routing/display data and
+  is resolved to stable GroupId before any authorization decision. HAL affordances
+  describe what the current principal may presently attempt, while the server remains
+  the authority, and rejected requests return stable safe RFC 9457 problems.
 
-  @REQ-WEB-004 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: Sign in through LOCAL bearer and discover only authenticated capabilities
-    Given the packaged installation runs in "LOCAL" mode with exactly one immutable local-administrator UUID "86bbc59a-fdb8-47f7-9254-ece0389a637d"
-    And the production bundle serves the Magrathea Git single-page application and its HAL/RFC 9457 API from the same browser origin "https://git.example.test"
-    And no browser credential, refresh token, or server-side session exists for the single-page application
-    When an anonymous browser opens the API discovery entry at "/api"
-    Then the response has media type "application/hal+json"
-    And it advertises only the required HAL "self" link and one LOCAL credential-exchange affordance
-    And it discloses no group, repository, administration, or other authenticated capability link
-    And the credential-exchange target is discoverable without constructing or already knowing its path
-    When the browser performs the credential exchange and retains the returned bearer token only in JavaScript process memory
-    And a protected authenticated request to "/api" carries that bearer token
-    Then the server validates the bearer and resolves the immutable local-administrator UUID before current authorization
-    And the authenticated discovery advertises current-principal and root-groups navigation links
-    And it advertises only capabilities the current principal may presently attempt
-    When a protected request to "/api" carries no bearer token
-    Then that request is denied with a generic 401 and a standards-compliant "WWW-Authenticate" challenge
-    And no token is written to any browser store, cookie, URL, service-worker cache, or refresh-token channel
-    When the browser page is reloaded or closed
-    Then the memory-only bearer is lost and the same-origin single-page application requires sign-in again before any protected request
+  # NOTE (re-author): this feature file was re-authored to focus on the
+  # namespace-catalog group/subgroup REST API + HATEOAS + safe problems layer, per the
+  # gherkin-writer delegation for branch javaspec-reqweb005. It replaces the earlier
+  # graphical-release draft (REQ-WEB-004..009) whose overlapping create/409/denied/404/
+  # one-level-navigation scenarios are now specified here at the REST endpoint level.
+  # Out-of-scope graphical scenarios (LOCAL sign-in, online vanilla repository creation,
+  # repository browsing, and GitHub-like presentation) were removed from this REST
+  # feature and must be reconciled by bdd-java-planner/arc42 against ADR 0017 before
+  # committing; the derived appendix/README were already stale and did not list REQ-WEB-004..009.
+  # REST endpoints are NOT implemented (no namespace-catalog adapter module exists yet);
+  # status tags are therefore honestly @not-implemented.
 
-  @REQ-WEB-005 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: Create and list root groups under an administrator-only namespace
+  # Domain facts reused from authoritative contracts:
+  # - GroupId is a stable immutable UUID; slug grammar is [A-Za-z0-9][A-Za-z0-9._-]{0,63}.
+  # - Scope is sealed: the installation-root scope for root groups vs a parent GroupId for subgroups.
+  # - Canonical route is derived from immutable ancestor slugs + own slug; never authorization identity.
+  # - Bounded one-level navigation: immediate children only, never a recursive descendant tree.
+  # - One shared sibling slug namespace per parent scope (a child group and a repository cannot share a slug).
+  # - Route -> stable GroupId resolution happens BEFORE authorization; authorization by stable GroupId at execution time.
+  # - HAL links use self + urn:magrathea-git:rel:<kebab-case>; mutation links are authorization-filtered affordances.
+
+  @REQ-WEB-010 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: List root groups as a bounded one-level page
     Given the authenticated local-administrator UUID "86bbc59a-fdb8-47f7-9254-ece0389a637d" is the sole administrator
-    And the installation root scope is the namespace for root groups
+    And the installation root scope is the namespace scope for root groups
+    And the root group "engineering" exists with stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
+    When the administrator requests the root-group listing
+    Then the response lists only root groups with their stable GroupIds and canonical routes
+    And the listing is bounded and states whether it is complete or truncated
+    And it contains only immediate root groups and never a recursive descendant tree
+    And a client reaches deeper groups by following links one level at a time
+
+  @REQ-WEB-011 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Fetch one group by stable GroupId after route-to-identity resolution
+    Given the group "engineering/platform/security" has stable GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a"
+    And an inbound canonical route may locate a parent but authorization uses the resolved GroupId, not the route
+    When the administrator requests the group by its stable GroupId
+    Then the representation is authorized against the stable GroupId at execution time before any projection is built
+    And it presents the stable GroupId, the admitted slug, and the canonical route derived from ancestor slugs and its own slug
+    And it contains only the immediate child groups and immediate repositories of that group
+    And it contains no recursive descendant tree
+    And it advertises only capability links the current principal may presently attempt
+
+  @REQ-WEB-012 @functional-requirement @not-implemented
+  Scenario: Create a root group under the administrator-only installation-root scope
+    Given the authenticated local-administrator UUID "86bbc59a-fdb8-47f7-9254-ece0389a637d" holds root-group creation authorization for the installation-root scope
     When the administrator creates root group "engineering" with the admitted root slug "engineering"
     Then the response returns one stable immutable UUID "GroupId" that is the root-group aggregate identity
-    And the root group has canonical route data derived from its immutable slug and the installation root scope
+    And the root group's scope is the installation-root scope
+    And its canonical route is derived from the immutable root slug and the installation-root scope
     And the root slug "engineering" satisfies the admitted grammar "[A-Za-z0-9][A-Za-z0-9._-]{0,63}"
-    When the administrator attempts to create root group "engineering" again under the root scope
-    Then the attempt is rejected with a 409 "namespace-name-conflict" problem and no duplicate identity or route is created
-    When an anonymous or non-administrator principal attempts to create a root group
-    Then the attempt is denied without creating a group, a reservation, or any route data
-    When the authenticated administrator lists root groups
-    Then the bounded root-group page lists only the admitted root groups with their stable identities and canonical routes
-    And a request for an absent or an unreadable root group returns an indistinguishable generic 404
+    And the shared sibling namespace under the installation-root scope reserves the admitted slug "engineering" for the child group
 
-  @REQ-WEB-006 @functional-requirement @not-implemented
-  Scenario: Create nested subgroups and navigate one level at a time under parent GroupId authorization
+  @REQ-WEB-013 @functional-requirement @not-implemented
+  Scenario: List immediate subgroups of a parent one level at a time
     Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
-    And the authenticated administrator currently holds subgroup-creation authorization for that stable parent GroupId
+    And subgroup "engineering/platform" exists below that root
+    When the administrator requests the immediate subgroups of "engineering"
+    Then the response lists only the immediate child groups of "engineering"
+    And each subgroup carries its own stable GroupId and immutable parent GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
+    And the listing is bounded and states whether it is complete or truncated
+    And it never embeds a recursive descendant tree
+
+  @REQ-WEB-014 @functional-requirement @not-implemented
+  Scenario: Create a subgroup under a stable parent with immutable v0.1 parent and slug
+    Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
+    And the authenticated local administrator currently holds subgroup-creation authorization for that stable parent GroupId
     When the administrator creates subgroup "platform" under "engineering"
     Then subgroup "platform" receives its own stable GroupId and immutable parent GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
     And the shared sibling namespace under parent GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6" reserves the admitted slug "platform" for the child group
-    When the administrator attempts to create a repository also named "platform" under the same parent
-    Then the attempt is rejected with a 409 sibling-conflict because one child group and one repository share one sibling namespace
-    When the administrator creates subgroup "security" below "platform" at an arbitrary depth
-    Then the new subgroup is created below the parent subgroup and the model has no business-defined fixed depth
+    And the admitted slug "platform" satisfies the grammar "[A-Za-z0-9][A-Za-z0-9._-]{0,63}"
+    And the subgroup's canonical route is derived from the immutable ancestor slugs and its own slug
     And every nested creation is authorized again against the stable parent GroupId at execution time
-    When the administrator opens the "platform" group page
-    Then the representation contains breadcrumbs from the visible root to the current group
-    And it contains only the immediate child groups and immediate repositories of "platform"
-    And it contains no recursive descendant tree, and deeper groups are reached by following links one level at a time
+    And the model has no business-defined fixed depth and permits arbitrary nesting through one-level navigation
 
-  @REQ-WEB-007 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: Create an online vanilla repository through a durable idempotent protocol
-    Given the authenticated local administrator holds repository-creation authorization for stable parent GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
-    And the request facts are the immutable principal UUID, stable parent GroupId, validated repository slug, explicit "VANILLA" repository kind, and a UUID idempotency key
-    When the administrator creates repository "road-runner" in "engineering" with an "Idempotency-Key" header carrying a UUID
-    Then the response returns one stable repository UUID that is the catalog identity
-    And the creator is granted direct "REPOSITORY_READ" and "REPOSITORY_PUSH"
-    And one compatible bare hosted repository is provisioned addressed only by the stable repository UUID
-    And the canonical clone URI is "ssh://git@127.0.0.1:29418/~/engineering/road-runner.git"
-    And no governance profile, Governance Git document, binding, or governance call is created or read for the "VANILLA" repository
-    When the same request with the same key and the same facts is replayed
-    Then it returns the exact recorded result for the same repository UUID and performs no duplicate reservation, grant, or provisioning
-    When the same idempotency key is presented with different facts
-    Then it is rejected with a 409 idempotency-conflict and no further effect
-    When two different idempotency keys target the same sibling slug concurrently
-    Then at most one reservation is acquired for the shared sibling namespace and one attempt succeeds while the other receives a 409 conflict
-    And recovery retries only the exact durable plan and advances it forward-only from the "RECOVERY_REQUIRED" catalog state to verified "READY"
+  @REQ-WEB-015 @functional-requirement @not-implemented
+  Scenario: Reject a duplicate slug within the shared sibling namespace
+    Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
+    And one child group and one repository share one sibling slug namespace under that stable parent scope
+    And subgroup "engineering/platform" already reserves the admitted slug "platform"
+    When the administrator attempts to create another child reserving the admitted slug "platform" under the same parent scope
+    Then the attempt is rejected with a 409 sibling-conflict problem
+    And no duplicate group identity, reservation, or canonical route is created
+    And no silent normalization, renaming, or type-based fallback resolves the conflict
 
-  @REQ-WEB-008 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: Browse a vanilla repository graphically from one captured commit
-    Given repository "engineering/road-runner" exists with stable repository UUID and explicit "VANILLA" repository kind
-    And its default branch is "main" and its canonical clone URI is "ssh://git@127.0.0.1:29418/~/engineering/road-runner.git"
-    When the administrator opens the repository overview page
-    Then it presents the stable repository UUID, admitted slug, canonical route, "VANILLA" repository kind, default branch, and exact canonical clone URI
-    When the administrator opens the code tree and "README.md"
-    Then the tree entries and README content are all read from one captured commit and none from a later ref value
-    When the administrator opens commit history
-    Then the bounded all-parent history is anchored to the exact captured commit and states whether it is "COMPLETE" or "TRUNCATED" and the bound that applies
-    And the history contains every reachable parent from the captured commit and omits commits that are not ancestors
-    When the repository is empty
-    Then the repository page returns a "200 EMPTY" representation with clone instructions and never a "404"
+  @REQ-WEB-016 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Deny group creation to a principal without current authorization
+    Given the installation runs in "LOCAL" mode with exactly one immutable local-administrator UUID
+    And the installation-root scope is the namespace scope for root groups
+    And root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
+    When an anonymous or non-administrator principal attempts to create a root group or a subgroup
+    Then the attempt is denied without creating a group, a reservation, or any route data
+    And no browser-held principal name, namespace path, prior page, or previously emitted capability link is used as authorization evidence
 
-  @REQ-WEB-009 @non-functional-requirement @not-implemented
-  Scenario: Present a familiar GitHub-like web experience with original Magrathea Git identity
-    Given the production bundle serves the Magrathea Git single-page application from the API origin
-    When a collaborator opens the web experience
-    Then the information architecture for repositories, groups, and history follows familiar GitHub-like conventions to reduce learning cost
-    And the product name, visual identity, components, assets, and copy are original Magrathea Git presentation
-    And semantic icons are used for repository and group affordances
-    And no GitHub, Octocat, or Invertocat name, logo, mascot, lockup, or other mark is presented as Magrathea Git branding
-    And the experience neither claims nor implies affiliation with, endorsement by, or sponsorship by GitHub
+  @REQ-WEB-017 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Conceal absent and unreadable groups behind one generic safe 404 problem
+    Given authenticated principal "alice" submits a request for an absent group or an unreadable private group
+    When the API rejects the request
+    Then the response status is 404
+    And its media type is "application/problem+json"
+    And its type is "urn:magrathea-git:problem:resource-not-found"
+    And its title and safe extension shape are stable for that problem type
+    And its instance is only an opaque "urn:uuid:<correlation-id>"
+    And the response is indistinguishable for an absent group and an unreadable group
+    And the response contains no stack trace, database or Git path, hash, token, key material, account-existence detail, or internal authorization reasoning
+
+  @REQ-WEB-018 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Advertise HATEOAS links that are authorization-filtered affordances
+    Given the configured public origin is "https://git.example.test"
+    And authenticated principal "alice" may read the group "engineering/platform" but may not administer the installation
+    When "alice" requests a group representation
+    Then the representation's "_links" object contains a "self" link using the configured public origin
+    And every advertised link uses either a registered relation or a "urn:magrathea-git:rel:<kebab-case-name>" relation
+    And it advertises only resources and actions "alice" may presently attempt
+    And it omits the installation-administration link
+    And each mutation link is only an authorized affordance, not an authorization grant
+    And following a link repeats authentication, resolution, and execution-time authorization against current state
+    And omitting a link never acts as the enforcement boundary
+
+  @REQ-WEB-019 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Serialize group representations through reactive WebFlux codecs
+    Given the namespace-catalog REST endpoints are served by a Spring WebFlux reactive application
+    When the administrator requests a group representation or listing
+    Then the response is produced by reactive codecs with media type "application/hal+json" for discovery and "application/json" for group payloads
+    And one group fetch emits one result and one group-navigation request emits one bounded page
+    And production code does not block an event-loop thread and performs no internal subscribe or block
+    And blocking persistence or projection work runs behind its dedicated bounded scheduler
+
+  @REQ-WEB-020 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Have the same-origin single-page application consume the group REST API
+    Given the packaged installation serves the Magrathea Git single-page application and its HAL/RFC 9457 API from the same browser origin "https://git.example.test"
+    When the single-page application opens a group page
+    Then it navigates the namespace by following one-level links and never requests a recursive group tree
+    And it renders breadcrumbs from the visible root to the current group and immediate child groups and repositories
+    And it retains the returned bearer token only in JavaScript process memory and sends it only as an Authorization bearer credential
+    And a page reload or close loses the memory-only bearer and requires sign-in again before any protected request
+    And it renders no Governance, Policy, or pull-request link for "VANILLA" repositories
