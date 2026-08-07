@@ -105,7 +105,7 @@ Status: *implementation-informed and incomplete*. Nine of the ten API/security r
 |QS-PERF-4 |Reactive availability |Argon2, signing-key, token-validation, issuer-I/O, or principal-resolution work is deliberately held while an independent event-loop request/heartbeat runs. |The independent event-loop work completes; held work remains on its dedicated bounded scheduler and overload follows an explicit bounded outcome. |Implemented-and-validated by `REQ-REACTIVE-001` for three Identity and Access blocking workloads and controlled saturation. Broader adapter/cancellation/load evidence remains absent. The former held-work timeout came from a fixture latch/cleanup race that is now repaired, and no production scheduler defect was found
 |===
 
-The current generated executable inventory is *103: 74 implemented-and-validated / 5 implemented-not-e2e-validated / 4 partial / 1 placeholder / 19 not implemented*, with zero Gherkin `needs-review`. Of the ten API/security requirements, nine are implemented-and-validated; only `REQ-API-002` remains not implemented. Release targeting is a product decision, not an inference from inventory counts.
+The current generated executable inventory is *114: 83 implemented-and-validated / 5 implemented-not-e2e-validated / 5 partial / 1 placeholder / 20 not implemented*, with zero Gherkin `needs-review`. Of the ten API/security requirements, nine are implemented-and-validated; only `REQ-API-002` remains not implemented. The namespace-catalog REST layer adds `REQ-WEB-010..017`/019 implemented-and-validated, `REQ-WEB-018` partial, and `REQ-WEB-020` not implemented. Release targeting is a product decision, not an inference from inventory counts.
 
 == Validation Approach
 

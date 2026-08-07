@@ -2,22 +2,22 @@
 :toc:
 :sectanchors:
 
-Status: *implementation-informed / generated from current Gherkin*. This appendix was reconciled on 2026-08-02 against full HEAD `5a92e5519f575777aee1b3ee67bb59307c8bf469` and every `.feature` file directly under `src/test/resources/features`. The feature files remain the normative executable source; this page is a derived catalogue and evidence summary.
+Status: *implementation-informed / generated from current Gherkin*. This appendix was regenerated on branch `javaspec-reqweb005` at HEAD `9a024ee` from every `.feature` file directly under `src/test/resources/features`, including the re-authored `vanilla-graphical-web.feature` (REQ-WEB-010..020). The feature files remain the normative executable source; this page is a derived catalogue and evidence summary. The prior reconciliation against HEAD `5a92e5519f575777aee1b3ee67bb59307c8bf469` is superseded.
 
 == Reconciled Inventory
 
-* *20 feature files*
-* *103 repository-unique requirements*
-* *177 concrete cases* after expanding Scenario Outlines
-* *90 functional-tagged* and *87 non-functional-tagged* requirements (classifications overlap)
-* *74 `@implemented-and-validated`*
+* *21 feature files*
+* *114 repository-unique requirements*
+* *188 concrete cases* after expanding Scenario Outlines
+* *101 functional-tagged* and *94 non-functional-tagged* requirements (classifications overlap)
+* *83 `@implemented-and-validated`*
 * *5 `@implemented-not-e2e-validated`*
-* *4 `@partial`*
+* *5 `@partial`*
 * *1 `@placeholder`*
-* *19 `@not-implemented`*
+* *20 `@not-implemented`*
 * *0 `@needs-review`*
 
-Every scenario definition has exactly one repository-unique `@REQ-*` ID, at least one functional/non-functional classification, and exactly one effective status after scenario-level override of any feature-level status. `REQ-GOV-032.1..032.2`, `REQ-GOV-033.1..033.6`, and `REQ-GOV-034.1..034.8` are distinct requirements; no umbrella ID is counted in addition to them. Declared tags are not stronger than observed behavior.
+Every scenario definition has exactly one repository-unique `@REQ-*` ID, at least one functional/non-functional classification, and exactly one effective status after scenario-level override of any feature-level status. `REQ-GOV-032.1..032.2`, `REQ-GOV-033.1..033.6`, and `REQ-GOV-034.1..034.8` are distinct requirements; no umbrella ID is counted in addition to them. `REQ-WEB-010..020` are the namespace-catalog REST-API requirements of `vanilla-graphical-web.feature`; the superseded draft IDs `REQ-WEB-004..009` are reconciled separately (see <<REQ-WEB-004..009-RECONCILIATION>>). Declared tags are not stronger than observed behavior.
 
 === Current validation evidence
 
@@ -30,6 +30,7 @@ Every scenario definition has exactly one repository-unique `@REQ-*` ID, at leas
 * `REQ-GOV-036.1` is a placeholder; `REQ-GOV-036.2/.3` are partial/unsafe. `REQ-GOV-034.1..034.8` remain not implemented even though their fixture/glue can execute syntactically.
 * `REQ-GOV-041` validates the exact packaged `magrathea:git-flow@1.0.0` source: 2,699 bytes, SHA-256 `2ddc38fd72dd17de809aca56b7493709585e08c30be52e3960167017928acc28`, through the frozen v1 path.
 * Merge-result tree correctness is production-backed and acceptance-validated for the `REQ-GOV-031` feature representative, release `REQ-GOV-015`, hotfix `REQ-GOV-016`, and protected-main PR `REQ-GOV-013`. Those slices do not implement generic v3 maintenance completion; cross-repository integration remains partial/unsafe.
+* `REQ-WEB-010..017` and `REQ-WEB-019` implement-and-validate the namespace-catalog group/subgroup REST API: bounded one-level root/subgroup listings and group fetch after route-to-`GroupId` resolution, root/subgroup creation under installation-root or stable-parent authorization, cross-kind sibling-conflict 409, denial of non-administrator creation, concealed safe 404, and reactive WebFlux codec serialization without event-loop blocking. `REQ-WEB-018` is `@partial`: HAL `_links` wiring exists in `NamespaceCatalogRestHandler` but has no dedicated acceptance suite (evidence only via the `REQ-WEB-010/011` link steps). `REQ-WEB-020` is `@not-implemented`: the same-origin SPA frontend is deferred.
 
 == Use-Case Overview
 
@@ -67,6 +68,7 @@ rectangle "Magrathea Git" {
   usecase "UC-BOUNDED-WORKFLOW-VARIANTS\nFull Git Flow\nand bounded workflow variants" as UC18
   usecase "UC-CROSS-REPOSITORY-INTEGRATION\nCross-repository authorization, transfer,\nand promotion" as UC19
   usecase "UC-VANILLA-GIT-OVER-SSH\nStopped-service provisioning and\nstandard Git collaboration" as UC20
+  usecase "UC-VANILLA-GRAPHICAL-WEB\nNamespace-catalog group/subgroup REST API\nand HAL affordances" as UC21
 }
 Collaborator --> UC1
 Collaborator --> UC2
@@ -89,6 +91,7 @@ Collaborator --> UC18
 Collaborator --> UC19
 InstallOperator --> UC20
 GitClient --> UC20
+ApiClient --> UC21
 @enduml
 ----
 
@@ -117,6 +120,7 @@ GitClient --> UC20
 |[[UC-BOUNDED-WORKFLOW-VARIANTS]]`UC-BOUNDED-WORKFLOW-VARIANTS` |Collaborator / profile author |Full Git Flow and bounded workflow variants |26 |F 26; NF 26 |xref:../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature[`full-git-flow-and-bounded-workflow-variants.feature`]
 |[[UC-CROSS-REPOSITORY-INTEGRATION]]`UC-CROSS-REPOSITORY-INTEGRATION` |Collaborator |Cross-repository authorization, transfer, and promotion |3 |F 3; NF 0 |xref:../../src/test/resources/features/cross-repository-integration.feature[`cross-repository-integration.feature`]
 |[[UC-VANILLA-GIT-OVER-SSH]]`UC-VANILLA-GIT-OVER-SSH` |Installation operator / SSH Git client |Stopped-service ungoverned provisioning, standard Git collaboration, and graceful restart |3 |F 3; NF 3 |xref:../../src/test/resources/features/vanilla-git-over-ssh.feature[`vanilla-git-over-ssh.feature`]
+|[[UC-VANILLA-GRAPHICAL-WEB]]`UC-VANILLA-GRAPHICAL-WEB` |API client / administrator |Namespace-catalog group/subgroup REST API, HAL affordances, and safe problems |11 |F 11; NF 7 |xref:../../src/test/resources/features/vanilla-graphical-web.feature[`vanilla-graphical-web.feature`]
 |===
 
 == Feature Inventory by Effective Status
@@ -144,6 +148,7 @@ GitClient --> UC20
 |xref:../../src/test/resources/features/ssh-public-key-identity.feature[`ssh-public-key-identity.feature`] |4 |6 |`REQ-SSH-ID-001`, `REQ-SSH-ID-002`, `REQ-SSH-ID-003`, `REQ-SSH-ID-004` |— |— |— |—
 |xref:../../src/test/resources/features/stateless-local-and-oidc-security.feature[`stateless-local-and-oidc-security.feature`] |7 |37 |`REQ-AUTH-001`, `REQ-AUTH-002`, `REQ-AUTH-003`, `REQ-AUTH-004`, `REQ-AUTH-005`, `REQ-SEC-001`, `REQ-REACTIVE-001` |— |— |— |—
 |xref:../../src/test/resources/features/vanilla-git-over-ssh.feature[`vanilla-git-over-ssh.feature`] |3 |3 |`REQ-REPO-004`, `REQ-SSH-SVC-005`, `REQ-SSH-SVC-006` |— |— |— |—
+|xref:../../src/test/resources/features/vanilla-graphical-web.feature[`vanilla-graphical-web.feature`] |11 |11 |`REQ-WEB-010`, `REQ-WEB-011`, `REQ-WEB-012`, `REQ-WEB-013`, `REQ-WEB-014`, `REQ-WEB-015`, `REQ-WEB-016`, `REQ-WEB-017`, `REQ-WEB-019` |— |`REQ-WEB-018` |— |`REQ-WEB-020`
 |===
 
 == Use-Case-to-Gherkin Scenario Catalogue
@@ -192,6 +197,17 @@ GitClient --> UC20
 |[[REQ-WEB-001]]`REQ-WEB-001` |xref:#UC-WEB-NAVIGATION[`UC-WEB-NAVIGATION`] |F |Navigate from a nested group to repository code |xref:../../src/test/resources/features/github-familiar-original-web-navigation.feature[`github-familiar-original-web-navigation.feature`] |Scenario |`@not-implemented` |Not-implemented; no completion evidence is claimed.
 |[[REQ-WEB-002]]`REQ-WEB-002` |xref:#UC-WEB-NAVIGATION[`UC-WEB-NAVIGATION`] |F |Move between code and pull request work without losing repository context |xref:../../src/test/resources/features/github-familiar-original-web-navigation.feature[`github-familiar-original-web-navigation.feature`] |Scenario |`@not-implemented` |Not-implemented; no completion evidence is claimed.
 |[[REQ-WEB-003]]`REQ-WEB-003` |xref:#UC-WEB-NAVIGATION[`UC-WEB-NAVIGATION`] |NF |Present a familiar collaboration experience with an original Magrathea Git identity |xref:../../src/test/resources/features/github-familiar-original-web-navigation.feature[`github-familiar-original-web-navigation.feature`] |Scenario |`@not-implemented` |Not-implemented; no completion evidence is claimed.
+|[[REQ-WEB-010]]`REQ-WEB-010` |xref:#UC-VANILLA-GRAPHICAL-WEB[`UC-VANILLA-GRAPHICAL-WEB`] |F, NF |List root groups as a bounded one-level page |xref:../../src/test/resources/features/vanilla-graphical-web.feature[`vanilla-graphical-web.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
+|[[REQ-WEB-011]]`REQ-WEB-011` |xref:#UC-VANILLA-GRAPHICAL-WEB[`UC-VANILLA-GRAPHICAL-WEB`] |F, NF |Fetch one group by stable GroupId after route-to-identity resolution |xref:../../src/test/resources/features/vanilla-graphical-web.feature[`vanilla-graphical-web.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
+|[[REQ-WEB-012]]`REQ-WEB-012` |xref:#UC-VANILLA-GRAPHICAL-WEB[`UC-VANILLA-GRAPHICAL-WEB`] |F |Create a root group under the administrator-only installation-root scope |xref:../../src/test/resources/features/vanilla-graphical-web.feature[`vanilla-graphical-web.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
+|[[REQ-WEB-013]]`REQ-WEB-013` |xref:#UC-VANILLA-GRAPHICAL-WEB[`UC-VANILLA-GRAPHICAL-WEB`] |F |List immediate subgroups of a parent one level at a time |xref:../../src/test/resources/features/vanilla-graphical-web.feature[`vanilla-graphical-web.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
+|[[REQ-WEB-014]]`REQ-WEB-014` |xref:#UC-VANILLA-GRAPHICAL-WEB[`UC-VANILLA-GRAPHICAL-WEB`] |F |Create a subgroup under a stable parent with immutable v0.1 parent and slug |xref:../../src/test/resources/features/vanilla-graphical-web.feature[`vanilla-graphical-web.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
+|[[REQ-WEB-015]]`REQ-WEB-015` |xref:#UC-VANILLA-GRAPHICAL-WEB[`UC-VANILLA-GRAPHICAL-WEB`] |F |Reject a duplicate slug within the shared sibling namespace |xref:../../src/test/resources/features/vanilla-graphical-web.feature[`vanilla-graphical-web.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
+|[[REQ-WEB-016]]`REQ-WEB-016` |xref:#UC-VANILLA-GRAPHICAL-WEB[`UC-VANILLA-GRAPHICAL-WEB`] |F, NF |Deny group creation to a principal without current authorization |xref:../../src/test/resources/features/vanilla-graphical-web.feature[`vanilla-graphical-web.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
+|[[REQ-WEB-017]]`REQ-WEB-017` |xref:#UC-VANILLA-GRAPHICAL-WEB[`UC-VANILLA-GRAPHICAL-WEB`] |F, NF |Conceal absent and unreadable groups behind one generic safe 404 problem |xref:../../src/test/resources/features/vanilla-graphical-web.feature[`vanilla-graphical-web.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
+|[[REQ-WEB-018]]`REQ-WEB-018` |xref:#UC-VANILLA-GRAPHICAL-WEB[`UC-VANILLA-GRAPHICAL-WEB`] |F, NF |Advertise HATEOAS links that are authorization-filtered affordances |xref:../../src/test/resources/features/vanilla-graphical-web.feature[`vanilla-graphical-web.feature`] |Scenario |`@partial` |Partial: HAL `_links` wiring exists in `NamespaceCatalogRestHandler` but has no dedicated acceptance suite; evidence only via the `REQ-WEB-010/011` link steps.
+|[[REQ-WEB-019]]`REQ-WEB-019` |xref:#UC-VANILLA-GRAPHICAL-WEB[`UC-VANILLA-GRAPHICAL-WEB`] |F, NF |Serialize group representations through reactive WebFlux codecs |xref:../../src/test/resources/features/vanilla-graphical-web.feature[`vanilla-graphical-web.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
+|[[REQ-WEB-020]]`REQ-WEB-020` |xref:#UC-VANILLA-GRAPHICAL-WEB[`UC-VANILLA-GRAPHICAL-WEB`] |F, NF |Have the same-origin single-page application consume the group REST API |xref:../../src/test/resources/features/vanilla-graphical-web.feature[`vanilla-graphical-web.feature`] |Scenario |`@not-implemented` |Not-implemented: same-origin SPA frontend deferred to a later slice; no completion evidence is claimed.
 |[[REQ-GOV-018]]`REQ-GOV-018` |xref:#UC-GOVERNANCE-PERSISTENCE[`UC-GOVERNANCE-PERSISTENCE`] |F, NF |Rebuild governance projections from durable authority after restart |xref:../../src/test/resources/features/governance-git-operational-boundaries.feature[`governance-git-operational-boundaries.feature`] |Scenario |`@implemented-and-validated` |Implemented-and-validated; selected by the current default test evidence.
 |[[REQ-GOV-019]]`REQ-GOV-019` |xref:#UC-GOVERNANCE-PERSISTENCE[`UC-GOVERNANCE-PERSISTENCE`] |F, NF |Governance Git is never exposed as a hosted repository |xref:../../src/test/resources/features/governance-git-operational-boundaries.feature[`governance-git-operational-boundaries.feature`] |Scenario Outline (6 cases) |`@not-implemented` |Not-implemented; no completion evidence is claimed.
 |[[REQ-GOV-020]]`REQ-GOV-020` |xref:#UC-GOVERNANCE-PERSISTENCE[`UC-GOVERNANCE-PERSISTENCE`] |F, NF |Quarantine receive-pack when pinned governance authority cannot be verified |xref:../../src/test/resources/features/governance-git-operational-boundaries.feature[`governance-git-operational-boundaries.feature`] |Scenario Outline (4 cases) |`@partial` |Partial: bounded authority-verification/quarantine slice only; universal fencing remains absent.
@@ -262,6 +278,23 @@ GitClient --> UC20
 === `REQ-GOV-039` Normative Contract
 
 The normative contract is the single xref:../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature[`REQ-GOV-039` scenario] and its tables. The catalogue entry <<REQ-GOV-039,REQ-GOV-039>> records the current declared and observed status; this compatibility anchor does not duplicate or promote that Story-BDD contract.
+
+== REQ-WEB-004..009 Reconciliation (vanilla-graphical-web re-author)
+
+Status: *documented decision / needs-review*. The former graphical-release draft `REQ-WEB-004..009` in `vanilla-graphical-web.feature` was removed when the feature was re-authored to the namespace-catalog REST-API focus (`REQ-WEB-010..020`). Disposition against xref:../adr/0017-deliver-the-first-local-first-vanilla-graphical-release.md[ADR-0017]:
+
+[cols="2,3,3,4,2",options="header"]
+|===
+|Former ID |Former scenario |Disposition |Current owner / evidence |Status
+|`REQ-WEB-004` |LOCAL browser sign-in, anonymous discovery, memory-only bearer |Dropped as distinct ID; behavior owned by other features |`stateless-local-and-oidc-security.feature` (`REQ-AUTH-001..005`, `REQ-SEC-001`) and `rest-hal-api-and-safe-problems.feature` (`REQ-API-001`); same-origin SPA integration deferred |Dropped / owned elsewhere; SPA deferred (`planned`)
+|`REQ-WEB-005` |Root-group create/list/409/denied/404 |Merged into REST re-specification |`REQ-WEB-010`, `REQ-WEB-012`, `REQ-WEB-016`, `REQ-WEB-017` |Superseded
+|`REQ-WEB-006` |Nested subgroups + one-level navigation |Merged into REST re-specification |`REQ-WEB-011`, `REQ-WEB-013`, `REQ-WEB-014`, `REQ-WEB-015`, `REQ-WEB-016` |Superseded
+|`REQ-WEB-007` |Online vanilla repository creation (durable idempotent protocol) |Deferred, not dropped |ADR-0017 v0.1 release condition; no REST repository-creation endpoint exists. Current evidence is stopped-service `REQ-REPO-004` only |Deferred / planned
+|`REQ-WEB-008` |Graphical repository browsing from one captured commit |Deferred, not dropped |Core owned by `repository-creation-and-browsing.feature` (`REQ-REPO-002/003`); browser presentation planned under ADR-0017 |Deferred / planned
+|`REQ-WEB-009` |GitHub-like presentation with original identity |Dropped as distinct ID; behavior owned by another feature |`github-familiar-original-web-navigation.feature` (`REQ-WEB-001..003`) |Dropped / owned elsewhere (`not-implemented`)
+|===
+
+The `REQ-WEB-004..009` IDs are **not** part of the current 114-requirement inventory; they are superseded draft IDs. Dropping or merging them removes no ADR-0017 release condition: LOCAL sign-in, vanilla creation, browsing, and GitHub-like presentation all remain accepted/planned release goals owned by the features listed above. **Flag for human review:** the disposition of `REQ-WEB-007` (online vanilla repository creation) and `REQ-WEB-008` (graphical browsing) as *deferred rather than dropped* is a judgment call; confirm whether a future REST repository-creation/browsing slice should re-introduce them as new IDs before committing. No new ADR is required because ADR-0017 already owns the release decision; `adr-writer` was not invoked.
 
 == ADR-0016 Repair Evidence Boundary
 
