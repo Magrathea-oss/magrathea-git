@@ -17,6 +17,7 @@ import org.springframework.test.web.reactive.server.EntityExchangeResult;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import org.springframework.web.reactive.function.server.RouterFunctions;
 import org.springframework.web.server.WebHandler;
+import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
 import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
@@ -24,7 +25,6 @@ import works.magrathea.git.namespace.catalog.domain.GroupSlug;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
-import works.magrathea.git.web.experience.adapter.GroupCatalogAuthorizationPort;
 import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
 
 /**
@@ -65,14 +65,13 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
         database = Files.createTempFile("req-web-", ".sqlite");
         adapter = new SqliteNamespaceCatalogAdapter("jdbc:sqlite:" + database, 1, 16);
         adapter.initialize().block();
-        catalog = new GroupCatalogService(adapter, adapter);
         principalId = principal;
         capabilities = caps;
         GroupCatalogAuthorizationPort port =
                 (principalIdValue, groupId) -> Mono.just(capabilities);
+        catalog = new GroupCatalogService(adapter, adapter, port);
         handler = new NamespaceCatalogRestHandler(
-                java.net.URI.create("https://git.example.test"),
-                catalog, catalog, port);
+                java.net.URI.create("https://git.example.test"), catalog);
         WebHandler routes = RouterFunctions.toWebHandler(handler.routes());
         WebHandler auth = exchange -> routes.handle(exchange.mutate()
                 .principal(Mono.just((Principal) () -> principalId))

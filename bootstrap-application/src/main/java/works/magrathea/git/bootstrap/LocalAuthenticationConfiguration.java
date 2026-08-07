@@ -42,8 +42,8 @@ import works.magrathea.git.identity.access.infrastructure.SqliteLocalCredentialE
 import works.magrathea.git.web.experience.adapter.LocalCredentialExchangeHttpAdapter;
 import works.magrathea.git.web.experience.adapter.RestApiAuthorizationPort;
 import works.magrathea.git.web.experience.adapter.RestApiRootHandler;
-import works.magrathea.git.web.experience.adapter.GroupCatalogAuthorizationPort;
 import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
+import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 
@@ -241,9 +241,11 @@ public class LocalAuthenticationConfiguration {
 
     @Bean
     GroupCatalogService groupCatalogService(
-            SqliteNamespaceCatalogAdapter namespaceCatalogSqliteAdapter) {
+            SqliteNamespaceCatalogAdapter namespaceCatalogSqliteAdapter,
+            GroupCatalogAuthorizationPort groupCatalogAuthorizationPort) {
         return new GroupCatalogService(
-                namespaceCatalogSqliteAdapter, namespaceCatalogSqliteAdapter);
+                namespaceCatalogSqliteAdapter, namespaceCatalogSqliteAdapter,
+                groupCatalogAuthorizationPort);
     }
 
     @Bean
@@ -256,13 +258,10 @@ public class LocalAuthenticationConfiguration {
     @Bean
     NamespaceCatalogRestHandler namespaceCatalogRestHandler(
             LocalAuthenticationProperties properties,
-            GroupCatalogService groupCatalogService,
-            GroupCatalogAuthorizationPort groupCatalogAuthorizationPort) {
+            GroupCatalogService groupCatalogService) {
         return new NamespaceCatalogRestHandler(
                 properties.publicOrigin(),
-                groupCatalogService,
-                groupCatalogService,
-                groupCatalogAuthorizationPort);
+                groupCatalogService);
     }
 
     @Bean

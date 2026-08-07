@@ -1,11 +1,11 @@
-package works.magrathea.git.web.experience.adapter;
+package works.magrathea.git.namespace.catalog.application;
 
 import java.util.Set;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
 
 /**
- * Resolves the current principal's namespace-catalog REST capabilities.
+ * Application-level authorization ACL for the namespace-catalog group REST slice.
  *
  * <p>Capabilities are opaque string tokens (e.g. {@code CREATE_ROOT_GROUP},
  * {@code READ_GROUP}, {@code LIST_GROUPS}) and are resolved against the stable
@@ -13,8 +13,9 @@ import works.magrathea.git.namespace.catalog.domain.GroupId;
  * derived from a browser-held path, prior page, or previously emitted link.</p>
  *
  * <p>Implementations delegate to existing authorization/ACL ports and must not
- * contain domain decisions or policy logic. This is the typed authorization ACL
- * behind the thin adapter; the adapter itself performs no authorization policy.</p>
+ * contain domain decisions or policy logic. The {@link GroupCatalogService}
+ * application orchestrator resolves this ACL and enforces capabilities before any
+ * projection or command; the thin REST adapter performs no authorization policy.</p>
  */
 @FunctionalInterface
 public interface GroupCatalogAuthorizationPort {

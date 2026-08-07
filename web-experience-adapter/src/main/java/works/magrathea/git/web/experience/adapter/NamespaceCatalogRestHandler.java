@@ -13,8 +13,9 @@ import org.springframework.web.reactive.function.server.RouterFunctions;
 import org.springframework.web.reactive.function.server.ServerRequest;
 import org.springframework.web.reactive.function.server.ServerResponse;
 import reactor.core.publisher.Mono;
-import works.magrathea.git.namespace.catalog.application.GroupCatalogCommands;
-import works.magrathea.git.namespace.catalog.application.GroupCatalogQueries;
+import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationDeniedException;
+import works.magrathea.git.namespace.catalog.application.GroupCatalogResourceNotFoundException;
+import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogSiblingConflictException;
 import works.magrathea.git.namespace.catalog.application.GroupPage;
 import works.magrathea.git.namespace.catalog.application.RepositoryPage;
@@ -28,11 +29,12 @@ import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
  * Thin WebFlux RouterFunction adapter for the namespace-catalog group REST API.
  *
  * <p>Adapters follow {@code extract -> delegate -> response}: each handler
- * extracts the principal identity and request value, delegates to the application
- * use case and the typed {@link GroupCatalogAuthorizationPort} ACL, then maps the
- * outcome to a reactive {@link ServerResponse} through configured codecs. The
- * adapter contains no domain rules, orchestration, persistence, or authorization
- * policy.</p>
+ * extracts the principal identity and request value, delegates to the
+ * {@link GroupCatalogService} application orchestrator, then maps the outcome to
+ * a reactive {@link ServerResponse} through configured codecs. ACL resolution,
+ * authorization enforcement, and multi-query orchestration ({@code Mono.zip})
+ * live in the application layer; the adapter performs no authorization policy,
+ * orchestration, persistence, or domain rules.</p>
  *
  * <p>Reactive cardinality is preserved: one group fetch emits one result
  * ({@code Mono}); one group-navigation request emits one bounded page. No
@@ -79,30 +81,21 @@ public final class NamespaceCatalogRestHandler {
             MediaType.APPLICATION_PROBLEM_JSON;
 
     private final URI publicOrigin;
-    private final GroupCatalogCommands commands;
-    private final GroupCatalogQueries queries;
-    private final GroupCatalogAuthorizationPort authorizationPort;
+    private final GroupCatalogService service;
     private final int pageLimit;
 
     public NamespaceCatalogRestHandler(
             URI publicOrigin,
-            GroupCatalogCommands commands,
-            GroupCatalogQueries queries,
-            GroupCatalogAuthorizationPort authorizationPort) {
-        this(publicOrigin, commands, queries, authorizationPort, DEFAULT_PAGE_LIMIT);
+            GroupCatalogService service) {
+        this(publicOrigin, service, DEFAULT_PAGE_LIMIT);
     }
 
     public NamespaceCatalogRestHandler(
             URI publicOrigin,
-            GroupCatalogCommands commands,
-            GroupCatalogQueries queries,
-            GroupCatalogAuthorizationPort authorizationPort,
+            GroupCatalogService service,
             int pageLimit) {
         this.publicOrigin = Objects.requireNonNull(publicOrigin, "publicOrigin");
-        this.commands = Objects.requireNonNull(commands, "commands");
-        this.queries = Objects.requireNonNull(queries, "queries");
-        this.authorizationPort = Objects.requireNonNull(
-                authorizationPort, "authorizationPort");
+        this.service = Objects.requireNonNull(service, "service");
         if (!publicOrigin.isAbsolute() || publicOrigin.getHost() == null) {
             throw new IllegalArgumentException(
                     "An absolute public origin URI is required");
@@ -125,7 +118,10 @@ public final class NamespaceCatalogRestHandler {
 
     private Mono<ServerResponse> listRootGroups(ServerRequest request) {
         return principalId(request)
-                .flatMap(this::buildRootGroupListing)
+                .flatMap(principalId -> service.listRootGroups(principalId)
+                        .map(result -> pageRepresentation(
+                                ROOT_LISTING_PATH, result.page(),
+                                result.capabilities(), true, false)))
                 .flatMap(body -> ServerResponse.ok()
                         .contentType(HAL_JSON)
                         .bodyValue(body))
@@ -134,8 +130,12 @@ public final class NamespaceCatalogRestHandler {
 
     private Mono<ServerResponse> fetchGroup(ServerRequest request) {
         return principalId(request)
-                .flatMap(principalId -> buildGroupRepresentation(
-                        principalId, groupId(request)))
+                .flatMap(principalId -> service.findGroupDetail(
+                        principalId, groupId(request))
+                        .map(detail -> groupRepresentation(
+                                detail.group().id(), detail.group(),
+                                detail.capabilities(), detail.children(),
+                                detail.repositories())))
                 .flatMap(body -> ServerResponse.ok()
                         .contentType(APPLICATION_JSON)
                         .bodyValue(body))
@@ -144,8 +144,15 @@ public final class NamespaceCatalogRestHandler {
 
     private Mono<ServerResponse> listSubgroups(ServerRequest request) {
         return principalId(request)
-                .flatMap(principalId -> buildSubgroupListing(
-                        principalId, groupId(request)))
+                .flatMap(principalId -> {
+                    GroupId parentId = groupId(request);
+                    return service.listSubgroups(principalId, parentId)
+                            .map(result -> pageRepresentation(
+                                    String.format(SUBGROUP_LISTING_TEMPLATE,
+                                            parentId.value().toString()),
+                                    result.page(), result.capabilities(),
+                                    false, true));
+                })
                 .flatMap(body -> ServerResponse.ok()
                         .contentType(HAL_JSON)
                         .bodyValue(body))
@@ -155,8 +162,11 @@ public final class NamespaceCatalogRestHandler {
     private Mono<ServerResponse> createRootGroup(ServerRequest request) {
         return principalId(request)
                 .flatMap(principalId -> request.bodyToMono(CreateRootGroupRequest.class)
-                        .flatMap(payload -> buildCreateRootGroup(
-                                principalId, GroupSlug.of(payload.slug()))))
+                        .flatMap(payload -> service.createRootGroup(
+                                principalId, GroupSlug.of(payload.slug()))
+                                .map(result -> groupRepresentation(
+                                        result.group().id(), result.group(),
+                                        result.capabilities()))))
                 .flatMap(body -> ServerResponse.status(HttpStatus.CREATED)
                         .contentType(APPLICATION_JSON)
                         .bodyValue(body))
@@ -166,140 +176,16 @@ public final class NamespaceCatalogRestHandler {
     private Mono<ServerResponse> createSubgroup(ServerRequest request) {
         return principalId(request)
                 .flatMap(principalId -> request.bodyToMono(CreateSubgroupRequest.class)
-                        .flatMap(payload -> buildCreateSubgroup(
-                                principalId, groupId(request), GroupSlug.of(payload.slug()))))
+                        .flatMap(payload -> service.createSubgroup(
+                                principalId, groupId(request),
+                                GroupSlug.of(payload.slug()))
+                                .map(result -> groupRepresentation(
+                                        result.group().id(), result.group(),
+                                        result.capabilities()))))
                 .flatMap(body -> ServerResponse.status(HttpStatus.CREATED)
                         .contentType(APPLICATION_JSON)
                         .bodyValue(body))
                 .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
-    }
-
-    /**
-     * Builds the bounded root-group listing representation for the given principal.
-     *
-     * @param principalId the authenticated principal identifier
-     * @return a {@code Mono} emitting the HAL page representation
-     */
-    public Mono<Map<String, Object>> buildRootGroupListing(String principalId) {
-        Objects.requireNonNull(principalId, "principalId");
-        return authorizationPort.resolveCurrentPrincipalCapabilities(principalId, null)
-                .flatMap(caps -> queries.listRootGroups(pageLimit)
-                        .map(page -> pageRepresentation(
-                                ROOT_LISTING_PATH, page, caps, true, false)));
-    }
-
-    /**
-     * Builds the group representation for the given principal and stable {@link GroupId}.
-     *
-     * <p>Route-to-identity resolution is already complete before this call: the
-     * request carries a stable {@link GroupId}, and authorization is delegated
-     * against that identity at execution time before any projection is built.
-     * Absent and unreadable groups collapse to the same {@link ResourceNotFoundException}
-     * so the concealed RFC 9457 404 is indistinguishable.</p>
-     *
-     * @param principalId the authenticated principal identifier
-     * @param groupId     the stable group identity
-     * @return the group payload, or a concealed 404 error for absent/unreadable groups
-     */
-    public Mono<Map<String, Object>> buildGroupRepresentation(
-            String principalId, GroupId groupId) {
-        Objects.requireNonNull(principalId, "principalId");
-        Objects.requireNonNull(groupId, "groupId");
-        return authorizationPort.resolveCurrentPrincipalCapabilities(principalId, groupId)
-                .flatMap(caps -> {
-                    if (!caps.contains(CAPABILITY_READ_GROUP)) {
-                        return Mono.error(new ResourceNotFoundException(
-                                "group is absent or not readable"));
-                    }
-                    Mono<Group> group = queries.findGroupById(groupId)
-                            .switchIfEmpty(Mono.error(new ResourceNotFoundException(
-                                    "group is absent or not readable")));
-                    // Bounded one-level page of immediate child groups and
-                    // immediate repositories of this group. Neither ever
-                    // projects a recursive descendant tree.
-                    Mono<GroupPage> children = queries.listSubgroups(groupId, pageLimit);
-                    Mono<RepositoryPage> repositories =
-                            queries.listRepositories(groupId, pageLimit);
-                    return Mono.zip(group, children, repositories)
-                            .map(tuple -> groupRepresentation(
-                                    groupId, tuple.getT1(), caps,
-                                    tuple.getT2(), tuple.getT3()));
-                });
-    }
-
-    /**
-     * Builds the immediate-subgroup listing page for the given principal and parent.
-     *
-     * @param principalId the authenticated principal identifier
-     * @param parentId    the stable parent {@link GroupId}
-     * @return the bounded one-level HAL page representation
-     */
-    public Mono<Map<String, Object>> buildSubgroupListing(
-            String principalId, GroupId parentId) {
-        Objects.requireNonNull(principalId, "principalId");
-        Objects.requireNonNull(parentId, "parentId");
-        return authorizationPort.resolveCurrentPrincipalCapabilities(principalId, parentId)
-                .flatMap(caps -> queries.listSubgroups(parentId, pageLimit)
-                        .map(page -> pageRepresentation(
-                                String.format(SUBGROUP_LISTING_TEMPLATE,
-                                        parentId.value().toString()),
-                                page, caps, false, true)));
-    }
-
-    /**
-     * Builds the created root-group representation for the given principal.
-     *
-     * @param principalId the authenticated principal identifier
-     * @param slug        the admitted root slug, validated by the domain grammar
-     * @return the created group payload, or a 403 denial when the principal lacks
-     *         root-group creation authorization
-     */
-    public Mono<Map<String, Object>> buildCreateRootGroup(
-            String principalId, GroupSlug slug) {
-        Objects.requireNonNull(principalId, "principalId");
-        Objects.requireNonNull(slug, "slug");
-        return authorizationPort.resolveCurrentPrincipalCapabilities(principalId, null)
-                .flatMap(caps -> {
-                    if (!caps.contains(CAPABILITY_CREATE_ROOT_GROUP)) {
-                        return Mono.error(new GroupCatalogAuthorizationDeniedException(
-                                "principal may not create root groups"));
-                    }
-                    return commands.createRootGroup(slug)
-                            .map(group -> groupRepresentation(
-                                    group.id(), group, caps));
-                });
-    }
-
-    /**
-     * Builds the created subgroup representation for the given principal.
-     *
-     * <p>Authorization is resolved against the stable parent {@link GroupId} at
-     * execution time before any subgroup, reservation, or route is created. An
-     * absent parent collapses to the concealed 404; an unauthorized principal is
-     * denied with a 403 before anything is created.</p>
-     *
-     * @param principalId the authenticated principal identifier
-     * @param parentId    the stable parent {@link GroupId}
-     * @param slug        the admitted subgroup slug, validated by the domain grammar
-     * @return the created subgroup payload, or a denial/404 error
-     */
-    public Mono<Map<String, Object>> buildCreateSubgroup(
-            String principalId, GroupId parentId, GroupSlug slug) {
-        Objects.requireNonNull(principalId, "principalId");
-        Objects.requireNonNull(parentId, "parentId");
-        Objects.requireNonNull(slug, "slug");
-        return authorizationPort.resolveCurrentPrincipalCapabilities(principalId, parentId)
-                .flatMap(caps -> {
-                    if (!caps.contains(CAPABILITY_CREATE_SUBGROUP)) {
-                        return Mono.error(new GroupCatalogAuthorizationDeniedException(
-                                "principal may not create subgroups"));
-                    }
-                    return commands.createSubgroup(parentId, slug)
-                            .switchIfEmpty(Mono.error(new ResourceNotFoundException(
-                                    "parent group is absent or not readable")))
-                            .map(group -> groupRepresentation(
-                                    group.id(), group, caps));
-                });
     }
 
     private Map<String, Object> pageRepresentation(
@@ -460,7 +346,8 @@ public final class NamespaceCatalogRestHandler {
     }
 
     private static Mono<ServerResponse> problemResponse(Throwable error) {
-        if (error instanceof ResourceNotFoundException) {
+        if (error instanceof ResourceNotFoundException
+                || error instanceof GroupCatalogResourceNotFoundException) {
             return problem(HttpStatus.NOT_FOUND,
                     "urn:magrathea-git:problem:resource-not-found",
                     "Resource Not Found",

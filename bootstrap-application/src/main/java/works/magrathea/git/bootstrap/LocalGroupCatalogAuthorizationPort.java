@@ -5,15 +5,20 @@ import java.util.UUID;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.identity.access.repository.application.LocalBearerPrincipalRepository;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
-import works.magrathea.git.web.experience.adapter.GroupCatalogAuthorizationPort;
+import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 
 /**
  * LOCAL-mode authorization ACL for the namespace-catalog REST surface.
  *
  * <p>Delegates to the identity ACL to identify the single immutable local
- * administrator: only that principal holds root-group creation authorization,
- * while any authenticated principal may list and read groups. This is a typed
- * authorization ACL and contains no domain decisions or adapter policy.</p>
+ * administrator: only that principal holds root-group/subgroup creation
+ * authorization and {@code READ_GROUP}, while any authenticated principal may
+ * {@code LIST_GROUPS}. A non-administrator is NOT granted {@code READ_GROUP}: no
+ * private-group/permission ACL exists yet, so the system cannot distinguish
+ * readable from unreadable groups for a non-administrator; withholding
+ * {@code READ_GROUP} keeps absent and unreadable group fetches behind the same
+ * concealed RFC 9457 404 (REQ-WEB-017). This is a typed authorization ACL and
+ * contains no domain decisions or adapter policy.</p>
  */
 public final class LocalGroupCatalogAuthorizationPort
         implements GroupCatalogAuthorizationPort {

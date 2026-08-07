@@ -41,15 +41,20 @@ public interface NamespaceGroupCatalogQueryRepository {
     Mono<NamespaceGroupRow> findGroupById(GroupId id);
 
     /**
-     * Lists repositories located directly in a group's namespace path.
+     * Lists repositories located directly in a group's namespace path as a
+     * bounded one-level page.
      *
      * <p>This is an immediate, non-recursive sibling query: only repositories
      * whose {@code group_path} equals {@code groupPath} are returned, never
      * repositories nested in descendant subgroups. The result is emitted as a
-     * {@code Flux} (0..N) and is bounded by the caller into a one-level page.</p>
+     * {@code Flux} (0..N) that carries at most {@code limit + 1} rows, so a
+     * downstream page can detect truncation without ever materializing the full
+     * repository set: the limit is applied at the storage/query level, never
+     * after eagerly loading every row.</p>
      *
      * @param groupPath the canonical namespace path of the parent group
-     * @return the immediate repositories of that group, 0..N
+     * @param limit     the maximum number of repositories in one page
+     * @return the immediate repositories of that group, 0..N but bounded by {@code limit + 1}
      */
-    Flux<RepositoryRow> findRepositoriesIn(NamespacePath groupPath);
+    Flux<RepositoryRow> findRepositoriesIn(NamespacePath groupPath, int limit);
 }

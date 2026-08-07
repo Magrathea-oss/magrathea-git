@@ -232,6 +232,43 @@ public final class SqliteNamespaceCatalogAdapter
                         CREATE INDEX IF NOT EXISTS namespace_sibling_reservation_lookup
                         ON namespace_sibling_reservation(parent_scope, sibling_slug)
                         """);
+            // Idempotent migration/backfill: reserve every sibling slug already
+            // present in the pre-upgrade catalog so that, after upgrade, an
+            // opposite-kind creation cannot coexist with a pre-upgrade sibling
+            // collision. INSERT OR IGNORE keeps the backfill idempotent and safe
+            // when a pre-upgrade database already holds a cross-type collision
+            // (the first reservation wins and no migration error is raised).
+            // Root groups key their reservation under the installation-root
+            // scope; subgroups key it under their parent's canonical route
+            // (route minus the subgroup's own slug).
+            statement.executeUpdate("""
+                        INSERT OR IGNORE INTO namespace_sibling_reservation(
+                            parent_scope, sibling_slug)
+                        SELECT 'INSTALLATION_ROOT', slug
+                        FROM namespace_group_catalog
+                        WHERE scope = 'INSTALLATION_ROOT'
+                        """);
+            statement.executeUpdate("""
+                        INSERT OR IGNORE INTO namespace_sibling_reservation(
+                            parent_scope, sibling_slug)
+                        SELECT
+                            CASE WHEN scope = 'INSTALLATION_ROOT'
+                                 THEN NULL
+                                 ELSE substr(canonical_route, 1,
+                                     length(canonical_route) - length(slug) - 1)
+                            END,
+                            slug
+                        FROM namespace_group_catalog
+                        WHERE scope != 'INSTALLATION_ROOT'
+                        """);
+            // Repositories reserve (group_path, name), matching the sibling key
+            // used at repository-creation time under the shared namespace.
+            statement.executeUpdate("""
+                        INSERT OR IGNORE INTO namespace_sibling_reservation(
+                            parent_scope, sibling_slug)
+                        SELECT group_path, name
+                        FROM catalog_repository
+                        """);
         }
     }
 
@@ -618,6 +655,9 @@ public final class SqliteNamespaceCatalogAdapter
 
     @Override
     public Flux<RepositoryRow> findRepositoriesIn(NamespacePath groupPath) {
+        // Unbounded sibling query used by repository-placement (REQ-NS-001) and
+        // CQRS read-model callers that genuinely need the full immediate set;
+        // the group REST bounded page uses the (limit) overload below.
         return blocking(() -> {
             List<RepositoryRow> repositories = new ArrayList<>();
             try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
@@ -637,6 +677,48 @@ public final class SqliteNamespaceCatalogAdapter
                     }
                 }
             }
+            return List.copyOf(repositories);
+        }).flatMapMany(Flux::fromIterable);
+    }
+
+    /**
+     * Lists the immediate repositories of a group as a bounded one-level page.
+     *
+     * <p>The {@code LIMIT} is applied at the SQL query level as {@code limit + 1}
+     * so a downstream page can detect truncation while never materializing the
+     * full repository set. The returned {@code Flux} carries at most
+     * {@code limit + 1} rows; the caller keeps one bounded page.</p>
+     */
+    @Override
+    public Flux<RepositoryRow> findRepositoriesIn(NamespacePath groupPath, int limit) {
+        Objects.requireNonNull(groupPath, "groupPath");
+        if (limit <= 0) {
+            throw new IllegalArgumentException("page limit must be positive");
+        }
+        return blocking(() -> {
+            List<RepositoryRow> repositories = new ArrayList<>();
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    SELECT repository_id, name, canonical_path
+                    FROM catalog_repository
+                    WHERE group_path = ?
+                    ORDER BY name
+                    LIMIT ?
+                    """)) {
+                statement.setString(1, groupPath.canonicalPath());
+                statement.setInt(2, limit + 1);
+                try (ResultSet results = statement.executeQuery()) {
+                    while (results.next()) {
+                        repositories.add(new RepositoryRow(
+                                UUID.fromString(results.getString("repository_id")),
+                                groupPath,
+                                results.getString("name"),
+                                parsePath(results.getString("canonical_path"))));
+                    }
+                }
+            }
+            // At most limit+1 rows were read from the result set; the page is
+            // bounded at the storage level and never eagerly materializes the
+            // full repository set.
             return List.copyOf(repositories);
         }).flatMapMany(Flux::fromIterable);
     }
