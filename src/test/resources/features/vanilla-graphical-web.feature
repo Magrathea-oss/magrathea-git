@@ -17,10 +17,14 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST 
   # feature and must be reconciled by bdd-java-planner/arc42 against ADR 0017 before
   # committing; the derived appendix/README were already stale and did not list REQ-WEB-004..009.
   # REST endpoints are now implemented and validated for REQ-WEB-010..017 and REQ-WEB-019:
-  # story-driven slices ba880ff + 2715816; spec-driven Group aggregate GREEN a636e1c + 38f850e.
-  # Acceptance suites green: 010/10, 011/10, 012/9, 013/9, 014/11, 015/9, 016/8, 017/10, 019/8; full surefire BUILD SUCCESS.
-  # REQ-WEB-018 is @partial: HATEOAS link wiring exists in NamespaceCatalogRestHandler but has no dedicated
-  # acceptance suite yet (evidence only via the REQ-WEB-010/011 link steps).
+  # story-driven commit 1f8ffe6 (real-routing validated: each acceptance suite binds WebTestClient to the real
+  # NamespaceCatalogRestHandler RouterFunction routes, so every request is routed by the real path templates);
+  # spec-driven Group aggregate GREEN a636e1c + 38f850e.
+  # Acceptance suites green (one scenario per suite, all steps passing): 010/10, 011/10, 012/9, 013/9, 014/11,
+  # 015/9, 016/8, 017/12, 019/8; full surefire BUILD SUCCESS.
+  # REQ-WEB-018 is @partial: HATEOAS link wiring exists in NamespaceCatalogRestHandler but has NO dedicated
+  # acceptance suite yet (evidence only via the REQ-WEB-010/011 link steps). This is an EXPLICIT user-approved
+  # deferral; it must not be claimed validated until a dedicated REQ-WEB-018 acceptance suite exists.
   # REQ-WEB-020 is @not-implemented: the same-origin SPA frontend is deferred to a later slice.
 
   # Domain facts reused from authoritative contracts:
