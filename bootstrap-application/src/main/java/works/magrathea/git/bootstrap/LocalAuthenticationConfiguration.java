@@ -298,6 +298,8 @@ public class LocalAuthenticationConfiguration {
                         .authenticated()
                         .pathMatchers(HttpMethod.POST, NamespaceCatalogRestHandler.ROOT_LISTING_PATH)
                         .authenticated()
+                        .pathMatchers(HttpMethod.POST, NamespaceCatalogRestHandler.ROOT_LISTING_PATH + "/**")
+                        .authenticated()
                         .anyExchange()
                         .denyAll())
                 .oauth2ResourceServer(resourceServer -> resourceServer

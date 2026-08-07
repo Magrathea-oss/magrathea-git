@@ -20,4 +20,14 @@ public interface NamespaceGroupCatalogCommandRepository {
      * @return the persisted row on success, or a typed conflict error
      */
     Mono<NamespaceGroupRow> createRootGroup(NamespaceGroupRow group);
+
+    /**
+     * Persists a subgroup row, reserving its slug in the shared sibling
+     * namespace of its immutable parent scope. A duplicate slug under the same
+     * parent scope fails with a typed conflict (HTTP 409).
+     *
+     * @param subgroup the subgroup {@link NamespaceGroupRow} to persist
+     * @return the persisted row on success, or a typed conflict error
+     */
+    Mono<NamespaceGroupRow> createSubgroup(NamespaceGroupRow subgroup);
 }

@@ -1,11 +1,14 @@
 package works.magrathea.git.namespace.catalog.application;
 
+import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.GroupSlug;
 import works.magrathea.git.namespace.catalog.domain.InstallationRootScope;
+import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
@@ -37,6 +40,26 @@ public final class GroupCatalogService
         Group admitted = Group.admitRoot(id, slug);
         NamespaceGroupRow row = toRow(admitted);
         return commands.createRootGroup(row).map(GroupCatalogService::toGroup);
+    }
+
+    @Override
+    public Mono<Group> createSubgroup(GroupId parentId, GroupSlug slug) {
+        Objects.requireNonNull(parentId, "parentId");
+        Objects.requireNonNull(slug, "slug");
+        // Resolve the stable parent first so the subgroup's immutable parent
+        // scope and derived ancestor route come from verified current state.
+        // When the parent is absent the command emits empty and nothing is
+        // created, reserved, or routed.
+        return queries.findGroupById(parentId)
+                .flatMap(parent -> {
+                    GroupId id = GroupId.of(UUID.randomUUID());
+                    SubgroupScope scope = SubgroupScope.of(parentId);
+                    Group admitted = Group.admitSubgroup(
+                            id, slug, scope, parent.route().segments());
+                    NamespaceGroupRow row = toRow(admitted);
+                    return commands.createSubgroup(row)
+                            .map(GroupCatalogService::toGroup);
+                });
     }
 
     @Override
@@ -81,15 +104,19 @@ public final class GroupCatalogService
      * Reconstructs a domain {@link Group} from current-state row.
      *
      * <p>Root rows are reconstructed through the verified {@code admitRoot} factory.
-     * A subgroup row cannot yet be reconstructed: the domain admits only root
-     * groups until a {@code admitSubgroup} factory is added by the domain owner
-     * (spec-driven). This guard keeps subgroup behavior out of application code.</p>
+     * Subgroup rows are reconstructed through the verified {@code admitSubgroup}
+     * factory: the immutable parent scope is carried by the row and the ancestor
+     * slugs are derived from the canonical route minus the subgroup's own slug.
+     * This keeps domain construction inside verified domain behavior, never in
+     * application code.</p>
      */
     private static Group toGroup(NamespaceGroupRow row) {
         if (row.scope() instanceof InstallationRootScope) {
             return Group.admitRoot(row.id(), row.slug());
         }
-        throw new IllegalStateException(
-                "Subgroup rows require a domain admitSubgroup factory");
+        SubgroupScope scope = (SubgroupScope) row.scope();
+        List<String> segments = row.route().segments();
+        List<String> ancestorSlugs = segments.subList(0, segments.size() - 1);
+        return Group.admitSubgroup(row.id(), row.slug(), scope, ancestorSlugs);
     }
 }

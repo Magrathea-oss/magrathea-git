@@ -21,6 +21,7 @@ import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.GroupSlug;
 import works.magrathea.git.namespace.catalog.domain.InstallationRootScope;
+import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 
 /**
  * Thin WebFlux RouterFunction adapter for the namespace-catalog group REST API.
@@ -56,6 +57,7 @@ public final class NamespaceCatalogRestHandler {
             "urn:magrathea-git:rel:child-groups-navigation";
 
     static final String CAPABILITY_CREATE_ROOT_GROUP = "CREATE_ROOT_GROUP";
+    static final String CAPABILITY_CREATE_SUBGROUP = "CREATE_SUBGROUP";
     static final String CAPABILITY_LIST_GROUPS = "LIST_GROUPS";
     static final String CAPABILITY_READ_GROUP = "READ_GROUP";
 
@@ -108,6 +110,7 @@ public final class NamespaceCatalogRestHandler {
                 .GET(GROUP_FETCH_TEMPLATE, this::fetchGroup)
                 .GET(SUBGROUP_LISTING_TEMPLATE, this::listSubgroups)
                 .POST(ROOT_LISTING_PATH, this::createRootGroup)
+                .POST(SUBGROUP_LISTING_TEMPLATE, this::createSubgroup)
                 .build();
     }
 
@@ -151,6 +154,17 @@ public final class NamespaceCatalogRestHandler {
                 .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
     }
 
+    private Mono<ServerResponse> createSubgroup(ServerRequest request) {
+        return principalId(request)
+                .flatMap(principalId -> request.bodyToMono(CreateSubgroupRequest.class)
+                        .flatMap(payload -> buildCreateSubgroup(
+                                principalId, groupId(request), GroupSlug.of(payload.slug()))))
+                .flatMap(body -> ServerResponse.status(HttpStatus.CREATED)
+                        .contentType(APPLICATION_JSON)
+                        .bodyValue(body))
+                .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
+    }
+
     /**
      * Builds the bounded root-group listing representation for the given principal.
      *
@@ -162,7 +176,7 @@ public final class NamespaceCatalogRestHandler {
         return authorizationPort.resolveCurrentPrincipalCapabilities(principalId, null)
                 .flatMap(caps -> queries.listRootGroups(pageLimit)
                         .map(page -> pageRepresentation(
-                                ROOT_LISTING_PATH, page, caps, true)));
+                                ROOT_LISTING_PATH, page, caps, true, false)));
     }
 
     /**
@@ -211,7 +225,7 @@ public final class NamespaceCatalogRestHandler {
                         .map(page -> pageRepresentation(
                                 String.format(SUBGROUP_LISTING_TEMPLATE,
                                         parentId.value().toString()),
-                                page, caps, false)));
+                                page, caps, false, true)));
     }
 
     /**
@@ -238,18 +252,57 @@ public final class NamespaceCatalogRestHandler {
                 });
     }
 
+    /**
+     * Builds the created subgroup representation for the given principal.
+     *
+     * <p>Authorization is resolved against the stable parent {@link GroupId} at
+     * execution time before any subgroup, reservation, or route is created. An
+     * absent parent collapses to the concealed 404; an unauthorized principal is
+     * denied with a 403 before anything is created.</p>
+     *
+     * @param principalId the authenticated principal identifier
+     * @param parentId    the stable parent {@link GroupId}
+     * @param slug        the admitted subgroup slug, validated by the domain grammar
+     * @return the created subgroup payload, or a denial/404 error
+     */
+    public Mono<Map<String, Object>> buildCreateSubgroup(
+            String principalId, GroupId parentId, GroupSlug slug) {
+        Objects.requireNonNull(principalId, "principalId");
+        Objects.requireNonNull(parentId, "parentId");
+        Objects.requireNonNull(slug, "slug");
+        return authorizationPort.resolveCurrentPrincipalCapabilities(principalId, parentId)
+                .flatMap(caps -> {
+                    if (!caps.contains(CAPABILITY_CREATE_SUBGROUP)) {
+                        return Mono.error(new GroupCatalogAuthorizationDeniedException(
+                                "principal may not create subgroups"));
+                    }
+                    return commands.createSubgroup(parentId, slug)
+                            .switchIfEmpty(Mono.error(new ResourceNotFoundException(
+                                    "parent group is absent or not readable")))
+                            .map(group -> groupRepresentation(
+                                    group.id(), group, caps));
+                });
+    }
+
     private Map<String, Object> pageRepresentation(
             String path,
             GroupPage page,
             Set<String> capabilities,
-            boolean advertiseCreateRootGroup) {
+            boolean advertiseCreateRootGroup,
+            boolean advertiseCreateSubgroup) {
         HalRepresentation hal = HalRepresentation.atOrigin(publicOrigin)
                 .self(URI.create(path));
         if (advertiseCreateRootGroup
                 && capabilities.contains(CAPABILITY_CREATE_ROOT_GROUP)) {
             hal = hal.urnLink("create-root-group", URI.create(ROOT_LISTING_PATH));
         }
-        Map<String, Object> links = hal.build();
+        if (advertiseCreateSubgroup
+                && capabilities.contains(CAPABILITY_CREATE_SUBGROUP)) {
+            hal = hal.urnLink("create-subgroup", URI.create(path));
+        }
+        Map<String, Object> built = hal.build();
+        @SuppressWarnings("unchecked")
+        Map<String, Object> links = (Map<String, Object>) built.get("_links");
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("_links", links);
         result.put("page", Map.of(
@@ -273,7 +326,14 @@ public final class NamespaceCatalogRestHandler {
                     URI.create(String.format(SUBGROUP_LISTING_TEMPLATE,
                             groupId.value().toString())));
         }
-        Map<String, Object> links = hal.build();
+        if (capabilities.contains(CAPABILITY_CREATE_SUBGROUP)) {
+            hal = hal.urnLink("create-subgroup",
+                    URI.create(String.format(SUBGROUP_LISTING_TEMPLATE,
+                            groupId.value().toString())));
+        }
+        Map<String, Object> built = hal.build();
+        @SuppressWarnings("unchecked")
+        Map<String, Object> links = (Map<String, Object>) built.get("_links");
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("groupId", groupId.value().toString());
         result.put("slug", group.slug().value());
@@ -281,6 +341,9 @@ public final class NamespaceCatalogRestHandler {
                 group.scope() instanceof InstallationRootScope
                         ? "installation-root"
                         : "subgroup");
+        if (group.scope() instanceof SubgroupScope subgroupScope) {
+            result.put("parentGroupId", subgroupScope.parentId().value().toString());
+        }
         result.put("route", group.route().canonicalPath());
         result.put("_links", links);
         return Map.copyOf(result);
@@ -291,6 +354,9 @@ public final class NamespaceCatalogRestHandler {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("groupId", groupId.value().toString());
         result.put("slug", group.slug().value());
+        if (group.scope() instanceof SubgroupScope subgroupScope) {
+            result.put("parentGroupId", subgroupScope.parentId().value().toString());
+        }
         result.put("route", group.route().canonicalPath());
         result.put("_links", Map.of(
                 "self", Map.of(
@@ -372,6 +438,13 @@ public final class NamespaceCatalogRestHandler {
     /** Inbound transport shape for {@code POST /api/groups}; never used for policy. */
     public record CreateRootGroupRequest(String slug) {
         public CreateRootGroupRequest {
+            Objects.requireNonNull(slug, "slug");
+        }
+    }
+
+    /** Inbound transport shape for {@code POST /api/groups/{groupId}/groups}; never used for policy. */
+    public record CreateSubgroupRequest(String slug) {
+        public CreateSubgroupRequest {
             Objects.requireNonNull(slug, "slug");
         }
     }

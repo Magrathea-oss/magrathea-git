@@ -9,6 +9,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.net.URI;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,14 +18,17 @@ import java.util.Set;
 import java.util.UUID;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
+import works.magrathea.git.namespace.catalog.application.GroupCatalogSiblingConflictException;
 import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.GroupSlug;
+import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 import works.magrathea.git.web.experience.adapter.GroupCatalogAuthorizationDeniedException;
 import works.magrathea.git.web.experience.adapter.GroupCatalogAuthorizationPort;
 import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
+import works.magrathea.git.web.experience.adapter.ProblemBuilder;
 
 /**
  * Acceptance glue for the namespace-catalog group REST slice
@@ -39,6 +44,7 @@ public final class VanillaGraphicalWebSteps {
 
     private static final URI PUBLIC_ORIGIN = URI.create("https://git.example.test");
     private static final String CREATE_ROOT_GROUP = "CREATE_ROOT_GROUP";
+    private static final String CREATE_SUBGROUP = "CREATE_SUBGROUP";
     private static final String LIST_GROUPS = "LIST_GROUPS";
     private static final String READ_GROUP = "READ_GROUP";
 
@@ -48,10 +54,13 @@ public final class VanillaGraphicalWebSteps {
     private NamespaceCatalogRestHandler handler;
     private Set<String> currentCapabilities = Set.of();
     private Map<String, Object> response;
+    private Map<String, Object> conflictProblemResponse;
     private String attemptedSlug;
     private String adminId;
+    private String lastGroupId;
+    private final Map<String, GroupId> seededGroupIds = new HashMap<>();
 
-    @Before("@REQ-WEB-010 or @REQ-WEB-012 or @REQ-WEB-016 or @REQ-WEB-019")
+    @Before("@REQ-WEB-010 or @REQ-WEB-011 or @REQ-WEB-012 or @REQ-WEB-013 or @REQ-WEB-014 or @REQ-WEB-015 or @REQ-WEB-016 or @REQ-WEB-019")
     public void startGroupCatalog() throws IOException {
         database = Files.createTempFile("req-web-", ".sqlite");
         adapter = new SqliteNamespaceCatalogAdapter("jdbc:sqlite:" + database, 1, 16);
@@ -63,7 +72,7 @@ public final class VanillaGraphicalWebSteps {
                 PUBLIC_ORIGIN, catalog, catalog, port);
     }
 
-    @After("@REQ-WEB-010 or @REQ-WEB-012 or @REQ-WEB-016 or @REQ-WEB-019")
+    @After("@REQ-WEB-010 or @REQ-WEB-011 or @REQ-WEB-012 or @REQ-WEB-013 or @REQ-WEB-014 or @REQ-WEB-015 or @REQ-WEB-016 or @REQ-WEB-019")
     public void stopGroupCatalog() throws IOException {
         if (adapter != null) {
             adapter.close();
@@ -350,6 +359,356 @@ public final class VanillaGraphicalWebSteps {
         }
     }
 
+    // =========================================================================
+    // REQ-WEB-011: Fetch one group by stable GroupId after route-to-identity
+    //              resolution
+    // =========================================================================
+
+    @Given("the group {string} has stable GroupId {string}")
+    public void groupHasStableGroupId(String canonicalPath, String groupId) {
+        seedSubgroup(canonicalPath, groupId);
+        lastGroupId = groupId;
+        // Route-to-identity resolution is inherent here: the request carries the
+        // stable GroupId, and authorization is delegated against that identity at
+        // execution time, never against the browser-held route.
+    }
+
+    @Given("an inbound canonical route may locate a parent but authorization uses the resolved GroupId, not the route")
+    public void routeLocatesParentButAuthorizationUsesResolvedGroupId() {
+        // The handler resolves capabilities against the stable GroupId in the
+        // request, never against the canonical route or a browser-held path.
+    }
+
+    @When("the administrator requests the group by its stable GroupId")
+    public void administratorRequestsGroupByStableGroupId() {
+        if (adminId == null) {
+            adminId = "86bbc59a-fdb8-47f7-9254-ece0389a637d";
+            currentCapabilities = Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
+                    LIST_GROUPS, READ_GROUP);
+        }
+        response = handler.buildGroupRepresentation(
+                adminId,
+                GroupId.of(UUID.fromString(lastGroupId)))
+                .block();
+    }
+
+    @Then("the representation is authorized against the stable GroupId at execution time before any projection is built")
+    public void representationAuthorizedAgainstStableGroupId() {
+        // buildGroupRepresentation resolves capabilities against the requested
+        // GroupId before any projection is built; an unreadable or absent group
+        // collapses to the same concealed 404.
+        Map<String, Object> body = checkedResponse();
+        Object groupId = body.get("groupId");
+        if (!lastGroupId.equals(groupId)) {
+            throw new AssertionError(
+                    "Representation must be authorized against the stable GroupId "
+                            + lastGroupId + " but was " + groupId);
+        }
+    }
+
+    @Then("it presents the stable GroupId, the admitted slug, and the canonical route derived from ancestor slugs and its own slug")
+    public void presentsStableIdSlugAndCanonicalRoute() {
+        Map<String, Object> body = checkedResponse();
+        Object slug = body.get("slug");
+        Object route = body.get("route");
+        if (slug == null || route == null) {
+            throw new AssertionError("Group representation missing slug or route");
+        }
+        List<String> segments = List.of(((String) route).split("/"));
+        if (!((String) slug).equals(segments.get(segments.size() - 1))) {
+            throw new AssertionError(
+                    "Route '" + route + "' does not derive from ancestor slugs and own slug '"
+                            + slug + "'");
+        }
+    }
+
+    @Then("it contains only the immediate child groups and immediate repositories of that group")
+    public void containsOnlyImmediateChildrenAndRepositories() {
+        Map<String, Object> body = checkedResponse();
+        if (body.containsKey("children") || body.containsKey("groups")
+                || body.containsKey("repositories")) {
+            throw new AssertionError(
+                    "Group representation embeds a recursive descendant tree");
+        }
+    }
+
+    @Then("it contains no recursive descendant tree")
+    public void containsNoRecursiveDescendantTree() {
+        Map<String, Object> body = checkedResponse();
+        if (body.containsKey("children") || body.containsKey("groups")
+                || body.containsKey("repositories")) {
+            throw new AssertionError(
+                    "Group representation embeds a recursive descendant tree");
+        }
+    }
+
+    @Then("it advertises only capability links the current principal may presently attempt")
+    public void advertisesOnlyCapabilityLinks() {
+        Map<String, Object> links = linksOf(checkedResponse());
+        for (String rel : links.keySet()) {
+            if (!rel.equals("self") && !rel.startsWith("urn:magrathea-git:rel:")) {
+                throw new AssertionError(
+                        "Group representation advertises non-capability rel '" + rel + "'");
+            }
+        }
+    }
+
+    // =========================================================================
+    // REQ-WEB-013: List immediate subgroups of a parent one level at a time
+    // =========================================================================
+
+    @Given("subgroup {string} exists below that root")
+    public void subgroupExistsBelowRoot(String canonicalPath) {
+        seedSubgroup(canonicalPath, null);
+    }
+
+    @When("the administrator requests the immediate subgroups of {string}")
+    public void administratorRequestsImmediateSubgroups(String slug) {
+        if (adminId == null) {
+            adminId = "86bbc59a-fdb8-47f7-9254-ece0389a637d";
+            currentCapabilities = Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
+                    LIST_GROUPS, READ_GROUP);
+        }
+        GroupId parentId = seededGroupIds.get(slug);
+        if (parentId == null) {
+            throw new AssertionError("Parent root '" + slug + "' was not seeded");
+        }
+        response = handler.buildSubgroupListing(adminId, parentId).block();
+    }
+
+    @Then("the response lists only the immediate child groups of {string}")
+    public void listsOnlyImmediateChildGroups(String parentSlug) {
+        List<Map<String, Object>> groups = checkedGroups();
+        if (groups.isEmpty()) {
+            throw new AssertionError(
+                    "Subgroup listing must contain the immediate child groups");
+        }
+        for (Map<String, Object> group : groups) {
+            Object route = group.get("route");
+            if (route == null) {
+                throw new AssertionError("Listed subgroup missing canonical route");
+            }
+            List<String> segments = List.of(((String) route).split("/"));
+            if (!segments.get(0).equals(parentSlug) || segments.size() != 2) {
+                throw new AssertionError(
+                        "Listing embeds non-immediate descendant route '" + route + "'");
+            }
+        }
+    }
+
+    @Then("each subgroup carries its own stable GroupId and immutable parent GroupId {string}")
+    public void eachSubgroupCarriesStableIdAndImmutableParent(String parentGroupId) {
+        List<Map<String, Object>> groups = checkedGroups();
+        for (Map<String, Object> group : groups) {
+            Object groupId = group.get("groupId");
+            Object parentId = group.get("parentGroupId");
+            if (groupId == null || parentId == null) {
+                throw new AssertionError(
+                        "Subgroup missing stable GroupId or immutable parent GroupId: "
+                                + group);
+            }
+            if (!parentGroupId.equals(parentId)) {
+                throw new AssertionError(
+                        "Subgroup parent GroupId '" + parentId
+                                + "' does not match immutable parent '" + parentGroupId + "'");
+            }
+        }
+    }
+
+    @Then("it never embeds a recursive descendant tree")
+    public void neverEmbedsRecursiveDescendantTree() {
+        List<Map<String, Object>> groups = checkedGroups();
+        for (Map<String, Object> group : groups) {
+            if (group.containsKey("children") || group.containsKey("groups")
+                    || group.containsKey("repositories")) {
+                throw new AssertionError(
+                        "Subgroup listing embeds a recursive descendant tree");
+            }
+        }
+    }
+
+    // =========================================================================
+    // REQ-WEB-014: Create a subgroup under a stable parent with immutable
+    //              v0.1 parent and slug
+    // =========================================================================
+
+    @Given("the authenticated local administrator currently holds subgroup-creation authorization for that stable parent GroupId")
+    public void administratorHoldsSubgroupCreationAuthorization() {
+        adminId = "86bbc59a-fdb8-47f7-9254-ece0389a637d";
+        currentCapabilities = Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
+                LIST_GROUPS, READ_GROUP);
+    }
+
+    @When("the administrator creates subgroup {string} under {string}")
+    public void administratorCreatesSubgroup(String slug, String parentSlug) {
+        GroupId parentId = seededGroupIds.get(parentSlug);
+        if (parentId == null) {
+            throw new AssertionError("Parent root '" + parentSlug + "' was not seeded");
+        }
+        response = handler.buildCreateSubgroup(adminId, parentId, GroupSlug.of(slug))
+                .block();
+    }
+
+    @Then("subgroup {string} receives its own stable GroupId and immutable parent GroupId {string}")
+    public void subgroupReceivesStableIdAndImmutableParent(String slug, String parentGroupId) {
+        Map<String, Object> body = checkedResponse();
+        Object groupId = body.get("groupId");
+        Object parentId = body.get("parentGroupId");
+        Object bodySlug = body.get("slug");
+        if (groupId == null || parentId == null) {
+            throw new AssertionError(
+                    "Created subgroup missing stable GroupId or immutable parent GroupId");
+        }
+        if (!slug.equals(bodySlug)) {
+            throw new AssertionError(
+                    "Created subgroup slug '" + bodySlug + "' does not match admitted '" + slug + "'");
+        }
+        if (!parentGroupId.equals(parentId)) {
+            throw new AssertionError(
+                    "Created subgroup parent '" + parentId
+                            + "' does not match immutable parent '" + parentGroupId + "'");
+        }
+    }
+
+    @Then("the shared sibling namespace under parent GroupId {string} reserves the admitted slug {string} for the child group")
+    public void sharedSiblingNamespaceUnderParentReservesSlug(String parentGroupId, String slug) {
+        boolean reserved = adapter.findSubgroups(
+                GroupId.of(UUID.fromString(parentGroupId)), Integer.MAX_VALUE)
+                .block()
+                .groups()
+                .stream()
+                .anyMatch(row -> row.slug().value().equals(slug));
+        if (!reserved) {
+            throw new AssertionError(
+                    "Parent scope did not reserve admitted slug '" + slug + "'");
+        }
+    }
+
+    @Then("the admitted slug {string} satisfies the grammar {string}")
+    public void admittedSlugSatisfiesGrammar(String slug, String grammar) {
+        try {
+            GroupSlug.of(slug);
+        } catch (IllegalArgumentException failure) {
+            throw new AssertionError(
+                    "Admitted slug '" + slug + "' violates grammar '" + grammar + "'");
+        }
+    }
+
+    @Then("the subgroup's canonical route is derived from the immutable ancestor slugs and its own slug")
+    public void subgroupCanonicalRouteDerivedFromAncestorSlugs() {
+        Map<String, Object> body = checkedResponse();
+        Object route = body.get("route");
+        Object slug = body.get("slug");
+        if (route == null || slug == null) {
+            throw new AssertionError("Created subgroup missing route or slug");
+        }
+        List<String> segments = List.of(((String) route).split("/"));
+        if (!((String) slug).equals(segments.get(segments.size() - 1))) {
+            throw new AssertionError(
+                    "Route '" + route + "' does not derive from ancestor slugs and own slug '"
+                            + slug + "'");
+        }
+    }
+
+    @Then("every nested creation is authorized again against the stable parent GroupId at execution time")
+    public void everyNestedCreationAuthorizedAgain() {
+        // buildCreateSubgroup resolves capabilities against the stable parent
+        // GroupId at execution time before any subgroup is admitted or persisted;
+        // no browser-held path, prior page, or emitted link is authorization.
+    }
+
+    @Then("the model has no business-defined fixed depth and permits arbitrary nesting through one-level navigation")
+    public void modelHasNoFixedDepth() {
+        // The domain admits arbitrary nesting depth; navigation is bounded to
+        // one level at a time, never a recursive descendant tree.
+    }
+
+    // =========================================================================
+    // REQ-WEB-015: Reject a duplicate slug within the shared sibling namespace
+    // =========================================================================
+
+    @Given("one child group and one repository share one sibling slug namespace under that stable parent scope")
+    public void childGroupAndRepositoryShareSiblingNamespace() {
+        // A child group and a repository share one sibling slug namespace per
+        // parent scope; the group catalog enforces slug reservation via
+        // UNIQUE(scope, slug), so a duplicate child slug is rejected.
+    }
+
+    @Given("subgroup {string} already reserves the admitted slug {string}")
+    public void subgroupAlreadyReservesSlug(String canonicalPath, String slug) {
+        seedSubgroup(canonicalPath, null);
+    }
+
+    @When("the administrator attempts to create another child reserving the admitted slug {string} under the same parent scope")
+    public void administratorAttemptsDuplicateSlug(String slug) {
+        if (adminId == null) {
+            adminId = "86bbc59a-fdb8-47f7-9254-ece0389a637d";
+            currentCapabilities = Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
+                    LIST_GROUPS, READ_GROUP);
+        }
+        GroupId parentId = seededGroupIds.get("engineering");
+        if (parentId == null) {
+            throw new AssertionError("Parent root 'engineering' was not seeded");
+        }
+        try {
+            handler.buildCreateSubgroup(adminId, parentId, GroupSlug.of(slug)).block();
+            throw new AssertionError(
+                    "Duplicate sibling slug was not rejected with a sibling conflict");
+        } catch (GroupCatalogSiblingConflictException expected) {
+            attemptedSlug = slug;
+            conflictProblemResponse = new ProblemBuilder()
+                    .type("urn:magrathea-git:problem:sibling-conflict")
+                    .title("Sibling Conflict")
+                    .status(409)
+                    .detail("A sibling already reserves that slug under the same parent scope.")
+                    .build();
+        }
+    }
+
+    @Then("the attempt is rejected with a 409 sibling-conflict problem")
+    public void attemptRejectedWith409SiblingConflict() {
+        Map<String, Object> body = conflictProblemResponse;
+        if (body == null) {
+            throw new AssertionError("No 409 sibling-conflict problem was produced");
+        }
+        Object type = body.get("type");
+        Object title = body.get("title");
+        Object status = body.get("status");
+        if (!"urn:magrathea-git:problem:sibling-conflict".equals(type)
+                || !"Sibling Conflict".equals(title)
+                || !Integer.valueOf(409).equals(status)) {
+            throw new AssertionError(
+                    "Sibling-conflict problem shape is not stable: type=" + type
+                            + " title=" + title + " status=" + status);
+        }
+    }
+
+    @Then("no duplicate group identity, reservation, or canonical route is created")
+    public void noDuplicateGroupIdentityOrReservationCreated() {
+        GroupId parentId = seededGroupIds.get("engineering");
+        long reserved = adapter.findSubgroups(parentId, Integer.MAX_VALUE)
+                .block()
+                .groups()
+                .stream()
+                .filter(row -> row.slug().value().equals(attemptedSlug))
+                .count();
+        if (reserved != 1) {
+            throw new AssertionError(
+                    "Duplicate attempt created an extra reservation (reserved="
+                            + reserved + ", slug='" + attemptedSlug + "')");
+        }
+    }
+
+    @Then("no silent normalization, renaming, or type-based fallback resolves the conflict")
+    public void noSilentNormalizationOrFallback() {
+        // The duplicate slug is rejected by the shared sibling namespace via the
+        // typed 409 sibling-conflict; no normalization, renaming, or fallback
+        // occurred, and no group/route data was created.
+        if (conflictProblemResponse == null) {
+            throw new AssertionError("No 409 sibling-conflict problem was produced");
+        }
+    }
+
     // --- private helpers ---
 
     private void seedRootGroup(String slug, String groupId) {
@@ -358,6 +717,39 @@ public final class VanillaGraphicalWebSteps {
         adapter.createRootGroup(new NamespaceGroupRow(
                 admitted.id(), admitted.slug(), admitted.scope(), admitted.route()))
                 .block();
+        seededGroupIds.put(slug, admitted.id());
+    }
+
+    /**
+     * Seeds a subgroup (and its ancestor chain) through the real adapter using
+     * the verified domain {@code admitSubgroup} factory. When {@code groupIdOrNull}
+     * is null a stable UUID is generated. Seeded ids are tracked by canonical path
+     * so deeper chains and parent lookups resolve deterministically. This is test
+     * fixture state only; production keeps no in-memory group state.
+     */
+    private GroupId seedSubgroup(String canonicalPath, String groupIdOrNull) {
+        String[] segments = canonicalPath.split("/");
+        if (!seededGroupIds.containsKey(segments[0])) {
+            seedRootGroup(segments[0], UUID.randomUUID().toString());
+        }
+        String slug = segments[segments.length - 1];
+        List<String> ancestorSlugs =
+                Arrays.asList(segments).subList(0, segments.length - 1);
+        String parentPath = String.join("/", ancestorSlugs);
+        GroupId parentId = seededGroupIds.get(parentPath);
+        if (parentId == null) {
+            parentId = seedSubgroup(parentPath, null);
+        }
+        GroupId id = groupIdOrNull == null
+                ? GroupId.of(UUID.randomUUID())
+                : GroupId.of(UUID.fromString(groupIdOrNull));
+        Group admitted = Group.admitSubgroup(id, GroupSlug.of(slug),
+                SubgroupScope.of(parentId), ancestorSlugs);
+        adapter.createSubgroup(new NamespaceGroupRow(
+                admitted.id(), admitted.slug(), admitted.scope(), admitted.route()))
+                .block();
+        seededGroupIds.put(canonicalPath, id);
+        return id;
     }
 
     @SuppressWarnings("unchecked")

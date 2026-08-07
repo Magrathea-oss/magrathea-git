@@ -169,8 +169,7 @@ public final class SqliteNamespaceCatalogAdapter
                         CREATE TABLE IF NOT EXISTS namespace_group_catalog (
                             group_id TEXT PRIMARY KEY,
                             slug TEXT NOT NULL,
-                            scope TEXT NOT NULL
-                                CHECK (scope IN ('INSTALLATION_ROOT')),
+                            scope TEXT NOT NULL,
                             parent_group_id TEXT,
                             canonical_route TEXT NOT NULL,
                             UNIQUE (scope, slug)
@@ -179,6 +178,10 @@ public final class SqliteNamespaceCatalogAdapter
                 statement.executeUpdate("""
                         CREATE INDEX IF NOT EXISTS namespace_group_catalog_root_lookup
                         ON namespace_group_catalog(scope, slug)
+                        """);
+                statement.executeUpdate("""
+                        CREATE INDEX IF NOT EXISTS namespace_group_catalog_parent_lookup
+                        ON namespace_group_catalog(parent_group_id, slug)
                         """);
             }
             return null;
@@ -231,6 +234,39 @@ public final class SqliteNamespaceCatalogAdapter
     }
 
     @Override
+    public Mono<NamespaceGroupRow> createSubgroup(NamespaceGroupRow subgroup) {
+        return blocking(() -> {
+            if (!(subgroup.scope() instanceof SubgroupScope scope)) {
+                throw new IllegalArgumentException(
+                        "createSubgroup requires a SubgroupScope row");
+            }
+            String parentId = scope.parentId().value().toString();
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    INSERT INTO namespace_group_catalog(
+                        group_id, slug, scope, parent_group_id, canonical_route)
+                    VALUES (?, ?, ?, ?, ?)
+                    """)) {
+                statement.setString(1, subgroup.id().value().toString());
+                statement.setString(2, subgroup.slug().value());
+                statement.setString(3, parentId);
+                statement.setString(4, parentId);
+                statement.setString(5, subgroup.route().canonicalPath());
+                try {
+                    statement.executeUpdate();
+                } catch (SQLException failure) {
+                    if (isUniqueConstraintViolation(failure)) {
+                        throw new works.magrathea.git.namespace.catalog.application
+                                .GroupCatalogSiblingConflictException(
+                                "A sibling already reserves that slug under the same parent scope");
+                    }
+                    throw failure;
+                }
+                return subgroup;
+            }
+        });
+    }
+
+    @Override
     public Mono<NamespaceGroupCatalogPage> findRootGroups(int limit) {
         if (limit <= 0) {
             throw new IllegalArgumentException("page limit must be positive");
@@ -264,7 +300,7 @@ public final class SqliteNamespaceCatalogAdapter
         Objects.requireNonNull(id, "id");
         return blocking(() -> {
             try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
-                    SELECT group_id, slug, scope, canonical_route
+                    SELECT group_id, slug, scope, parent_group_id, canonical_route
                     FROM namespace_group_catalog
                     WHERE group_id = ?
                     """)) {
@@ -274,11 +310,10 @@ public final class SqliteNamespaceCatalogAdapter
                         return null;
                     }
                     String scope = result.getString("scope");
-                    if (!"INSTALLATION_ROOT".equals(scope)) {
-                        throw new IllegalStateException(
-                                "Subgroup rows require a domain admitSubgroup factory");
+                    if ("INSTALLATION_ROOT".equals(scope)) {
+                        return rootRowFrom(result);
                     }
-                    return rootRowFrom(result);
+                    return subgroupRowFrom(result);
                 }
             }
         });

@@ -19,6 +19,7 @@ public final class LocalGroupCatalogAuthorizationPort
         implements GroupCatalogAuthorizationPort {
 
     private static final String CREATE_ROOT_GROUP = "CREATE_ROOT_GROUP";
+    private static final String CREATE_SUBGROUP = "CREATE_SUBGROUP";
     private static final String LIST_GROUPS = "LIST_GROUPS";
     private static final String READ_GROUP = "READ_GROUP";
 
@@ -41,7 +42,8 @@ public final class LocalGroupCatalogAuthorizationPort
         return principalRepository.findActiveImmutableAdministrator(claimed)
                 .map(admin -> {
                     if (admin.isPresent()) {
-                        return Set.of(CREATE_ROOT_GROUP, LIST_GROUPS, READ_GROUP);
+                        return Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
+                                LIST_GROUPS, READ_GROUP);
                     }
                     // Authenticated non-administrator: may list and read groups.
                     // No private-group ACL exists yet; concealment is deferred to
