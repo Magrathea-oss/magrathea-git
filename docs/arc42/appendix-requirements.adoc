@@ -281,7 +281,7 @@ The normative contract is the single xref:../../src/test/resources/features/full
 
 == REQ-WEB-004..009 Reconciliation (vanilla-graphical-web re-author)
 
-Status: *documented decision / needs-review*. The former graphical-release draft `REQ-WEB-004..009` in `vanilla-graphical-web.feature` was removed when the feature was re-authored to the namespace-catalog REST-API focus (`REQ-WEB-010..020`). Disposition against xref:../adr/0017-deliver-the-first-local-first-vanilla-graphical-release.md[ADR-0017]:
+Status: *confirmed / user-confirmed decision*. The former graphical-release draft `REQ-WEB-004..009` in `vanilla-graphical-web.feature` was removed when the feature was re-authored to the namespace-catalog REST-API focus (`REQ-WEB-010..020`). Disposition against xref:../adr/0017-deliver-the-first-local-first-vanilla-graphical-release.md[ADR-0017]:
 
 [cols="2,3,3,4,2",options="header"]
 |===
@@ -294,7 +294,7 @@ Status: *documented decision / needs-review*. The former graphical-release draft
 |`REQ-WEB-009` |GitHub-like presentation with original identity |Dropped as distinct ID; behavior owned by another feature |`github-familiar-original-web-navigation.feature` (`REQ-WEB-001..003`) |Dropped / owned elsewhere (`not-implemented`)
 |===
 
-The `REQ-WEB-004..009` IDs are **not** part of the current 114-requirement inventory; they are superseded draft IDs. Dropping or merging them removes no ADR-0017 release condition: LOCAL sign-in, vanilla creation, browsing, and GitHub-like presentation all remain accepted/planned release goals owned by the features listed above. **Flag for human review:** the disposition of `REQ-WEB-007` (online vanilla repository creation) and `REQ-WEB-008` (graphical browsing) as *deferred rather than dropped* is a judgment call; confirm whether a future REST repository-creation/browsing slice should re-introduce them as new IDs before committing. No new ADR is required because ADR-0017 already owns the release decision; `adr-writer` was not invoked.
+The `REQ-WEB-004..009` IDs are **not** part of the current 114-requirement inventory; they are superseded draft IDs. Dropping or merging them removes no ADR-0017 release condition: LOCAL sign-in, vanilla creation, browsing, and GitHub-like presentation all remain accepted/planned release goals owned by the features listed above. **Disposition confirmed by the user:** `REQ-WEB-004` is dropped/covered, `REQ-WEB-005` and `REQ-WEB-006` are merged into the REST re-specification, `REQ-WEB-007` and `REQ-WEB-008` are deferred (not dropped) — a future REST repository-creation/browsing slice may re-introduce them as new IDs — and `REQ-WEB-009` is dropped/covered. No new ADR is required because ADR-0017 already owns the release decision; `adr-writer` was not invoked.
 
 == ADR-0016 Repair Evidence Boundary
 
