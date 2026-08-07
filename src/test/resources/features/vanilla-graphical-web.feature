@@ -16,8 +16,12 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST 
   # repository browsing, and GitHub-like presentation) were removed from this REST
   # feature and must be reconciled by bdd-java-planner/arc42 against ADR 0017 before
   # committing; the derived appendix/README were already stale and did not list REQ-WEB-004..009.
-  # REST endpoints are NOT implemented (no namespace-catalog adapter module exists yet);
-  # status tags are therefore honestly @not-implemented.
+  # REST endpoints are now implemented and validated for REQ-WEB-010..017 and REQ-WEB-019:
+  # story-driven slices ba880ff + 2715816; spec-driven Group aggregate GREEN a636e1c + 38f850e.
+  # Acceptance suites green: 010/10, 011/10, 012/9, 013/9, 014/11, 015/9, 016/8, 017/10, 019/8; full surefire BUILD SUCCESS.
+  # REQ-WEB-018 is @partial: HATEOAS link wiring exists in NamespaceCatalogRestHandler but has no dedicated
+  # acceptance suite yet (evidence only via the REQ-WEB-010/011 link steps).
+  # REQ-WEB-020 is @not-implemented: the same-origin SPA frontend is deferred to a later slice.
 
   # Domain facts reused from authoritative contracts:
   # - GroupId is a stable immutable UUID; slug grammar is [A-Za-z0-9][A-Za-z0-9._-]{0,63}.
@@ -28,7 +32,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST 
   # - Route -> stable GroupId resolution happens BEFORE authorization; authorization by stable GroupId at execution time.
   # - HAL links use self + urn:magrathea-git:rel:<kebab-case>; mutation links are authorization-filtered affordances.
 
-  @REQ-WEB-010 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-010 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: List root groups as a bounded one-level page
     Given the authenticated local-administrator UUID "86bbc59a-fdb8-47f7-9254-ece0389a637d" is the sole administrator
     And the installation root scope is the namespace scope for root groups
@@ -39,7 +43,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST 
     And it contains only immediate root groups and never a recursive descendant tree
     And a client reaches deeper groups by following links one level at a time
 
-  @REQ-WEB-011 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-011 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Fetch one group by stable GroupId after route-to-identity resolution
     Given the group "engineering/platform/security" has stable GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a"
     And an inbound canonical route may locate a parent but authorization uses the resolved GroupId, not the route
@@ -50,7 +54,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST 
     And it contains no recursive descendant tree
     And it advertises only capability links the current principal may presently attempt
 
-  @REQ-WEB-012 @functional-requirement @not-implemented
+  @REQ-WEB-012 @functional-requirement @implemented-and-validated
   Scenario: Create a root group under the administrator-only installation-root scope
     Given the authenticated local-administrator UUID "86bbc59a-fdb8-47f7-9254-ece0389a637d" holds root-group creation authorization for the installation-root scope
     When the administrator creates root group "engineering" with the admitted root slug "engineering"
@@ -60,7 +64,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST 
     And the root slug "engineering" satisfies the admitted grammar "[A-Za-z0-9][A-Za-z0-9._-]{0,63}"
     And the shared sibling namespace under the installation-root scope reserves the admitted slug "engineering" for the child group
 
-  @REQ-WEB-013 @functional-requirement @not-implemented
+  @REQ-WEB-013 @functional-requirement @implemented-and-validated
   Scenario: List immediate subgroups of a parent one level at a time
     Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
     And subgroup "engineering/platform" exists below that root
@@ -70,7 +74,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST 
     And the listing is bounded and states whether it is complete or truncated
     And it never embeds a recursive descendant tree
 
-  @REQ-WEB-014 @functional-requirement @not-implemented
+  @REQ-WEB-014 @functional-requirement @implemented-and-validated
   Scenario: Create a subgroup under a stable parent with immutable v0.1 parent and slug
     Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
     And the authenticated local administrator currently holds subgroup-creation authorization for that stable parent GroupId
@@ -82,7 +86,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST 
     And every nested creation is authorized again against the stable parent GroupId at execution time
     And the model has no business-defined fixed depth and permits arbitrary nesting through one-level navigation
 
-  @REQ-WEB-015 @functional-requirement @not-implemented
+  @REQ-WEB-015 @functional-requirement @implemented-and-validated
   Scenario: Reject a duplicate slug within the shared sibling namespace
     Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
     And one child group and one repository share one sibling slug namespace under that stable parent scope
@@ -92,7 +96,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST 
     And no duplicate group identity, reservation, or canonical route is created
     And no silent normalization, renaming, or type-based fallback resolves the conflict
 
-  @REQ-WEB-016 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-016 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Deny group creation to a principal without current authorization
     Given the installation runs in "LOCAL" mode with exactly one immutable local-administrator UUID
     And the installation-root scope is the namespace scope for root groups
@@ -101,7 +105,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST 
     Then the attempt is denied without creating a group, a reservation, or any route data
     And no browser-held principal name, namespace path, prior page, or previously emitted capability link is used as authorization evidence
 
-  @REQ-WEB-017 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-017 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Conceal absent and unreadable groups behind one generic safe 404 problem
     Given authenticated principal "alice" submits a request for an absent group or an unreadable private group
     When the API rejects the request
@@ -113,7 +117,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST 
     And the response is indistinguishable for an absent group and an unreadable group
     And the response contains no stack trace, database or Git path, hash, token, key material, account-existence detail, or internal authorization reasoning
 
-  @REQ-WEB-018 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-018 @functional-requirement @non-functional-requirement @partial
   Scenario: Advertise HATEOAS links that are authorization-filtered affordances
     Given the configured public origin is "https://git.example.test"
     And authenticated principal "alice" may read the group "engineering/platform" but may not administer the installation
@@ -126,7 +130,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST 
     And following a link repeats authentication, resolution, and execution-time authorization against current state
     And omitting a link never acts as the enforcement boundary
 
-  @REQ-WEB-019 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-019 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Serialize group representations through reactive WebFlux codecs
     Given the namespace-catalog REST endpoints are served by a Spring WebFlux reactive application
     When the administrator requests a group representation or listing
