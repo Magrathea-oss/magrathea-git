@@ -87,16 +87,49 @@ public final class SqliteNamespaceCatalogAdapter
         return busyTimeoutMilliseconds;
     }
 
+    /**
+     * Initializes the SQLite schema lazily and idempotently.
+     *
+     * <p>The DDL is applied through {@link #ensureSchema} which runs only once
+     * per adapter (guarded by {@code schemaReady}). Production bootstrap never
+     * blocks on this publisher: the schema is created on the first blocking
+     * connection {@link #open()} used by a request, so no startup {@code block()}
+     * occurs in application/bootstrap chains. Test code may {@code block()} here
+     * in the acceptance harness.</p>
+     */
     public Mono<Void> initialize() {
         return blocking(() -> {
-            try (Connection connection = open(); Statement statement = connection.createStatement()) {
-                statement.executeUpdate("""
-                        CREATE TABLE IF NOT EXISTS namespace_group (
-                            path TEXT PRIMARY KEY,
-                            parent_path TEXT REFERENCES namespace_group(path)
-                        )
-                        """);
-                statement.executeUpdate("""
+            try (Connection connection = open()) {
+                ensureSchema(connection);
+            }
+            return null;
+        }).then();
+    }
+
+    private volatile boolean schemaReady;
+
+    private void ensureSchema(Connection connection) throws SQLException {
+        if (schemaReady) {
+            return;
+        }
+        synchronized (this) {
+            if (schemaReady) {
+                return;
+            }
+            applySchema(connection);
+            schemaReady = true;
+        }
+    }
+
+    private void applySchema(Connection connection) throws SQLException {
+        try (Statement statement = connection.createStatement()) {
+            statement.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS namespace_group (
+                        path TEXT PRIMARY KEY,
+                        parent_path TEXT REFERENCES namespace_group(path)
+                    )
+                    """);
+            statement.executeUpdate("""
                         CREATE TABLE IF NOT EXISTS catalog_repository (
                             repository_id TEXT PRIMARY KEY,
                             group_path TEXT NOT NULL REFERENCES namespace_group(path),
@@ -105,7 +138,7 @@ public final class SqliteNamespaceCatalogAdapter
                             UNIQUE (group_path, name)
                         )
                         """);
-                statement.executeUpdate("""
+            statement.executeUpdate("""
                         CREATE TABLE IF NOT EXISTS current_group_permission_grant (
                             principal_id TEXT NOT NULL,
                             permission_scope TEXT NOT NULL REFERENCES namespace_group(path),
@@ -116,12 +149,12 @@ public final class SqliteNamespaceCatalogAdapter
                             PRIMARY KEY (principal_id, permission_scope, permission)
                         )
                         """);
-                statement.executeUpdate("""
+            statement.executeUpdate("""
                         CREATE INDEX IF NOT EXISTS current_group_permission_scope_lookup
                         ON current_group_permission_grant(
                             permission_scope, permission, principal_id)
                         """);
-                statement.executeUpdate("""
+            statement.executeUpdate("""
                         CREATE TABLE IF NOT EXISTS current_repository_permission_grant (
                             principal_id TEXT NOT NULL,
                             repository_id TEXT NOT NULL REFERENCES catalog_repository(repository_id),
@@ -132,12 +165,12 @@ public final class SqliteNamespaceCatalogAdapter
                             PRIMARY KEY (principal_id, repository_id, permission)
                         )
                         """);
-                statement.executeUpdate("""
+            statement.executeUpdate("""
                         CREATE INDEX IF NOT EXISTS current_repository_permission_lookup
                         ON current_repository_permission_grant(
                             repository_id, permission, principal_id)
                         """);
-                statement.executeUpdate("""
+            statement.executeUpdate("""
                         CREATE TABLE IF NOT EXISTS vanilla_repository_provisioning (
                             repository_id TEXT PRIMARY KEY
                                 REFERENCES catalog_repository(repository_id),
@@ -146,7 +179,7 @@ public final class SqliteNamespaceCatalogAdapter
                             key_fingerprint TEXT NOT NULL
                         )
                         """);
-                statement.executeUpdate("""
+            statement.executeUpdate("""
                         CREATE TABLE IF NOT EXISTS repository_governance_metadata (
                             repository_id TEXT PRIMARY KEY
                                 REFERENCES catalog_repository(repository_id),
@@ -157,7 +190,7 @@ public final class SqliteNamespaceCatalogAdapter
                                     'GOVERNANCE_WRITABLE'))
                         )
                         """);
-                statement.executeUpdate("""
+            statement.executeUpdate("""
                         CREATE TRIGGER IF NOT EXISTS immutable_repository_governance_family
                         BEFORE UPDATE OF lifetime_governance_family
                         ON repository_governance_metadata
@@ -165,7 +198,7 @@ public final class SqliteNamespaceCatalogAdapter
                             SELECT RAISE(ABORT, 'lifetime governance family is immutable');
                         END
                         """);
-                statement.executeUpdate("""
+            statement.executeUpdate("""
                         CREATE TABLE IF NOT EXISTS namespace_group_catalog (
                             group_id TEXT PRIMARY KEY,
                             slug TEXT NOT NULL,
@@ -175,17 +208,31 @@ public final class SqliteNamespaceCatalogAdapter
                             UNIQUE (scope, slug)
                         )
                         """);
-                statement.executeUpdate("""
+            statement.executeUpdate("""
                         CREATE INDEX IF NOT EXISTS namespace_group_catalog_root_lookup
                         ON namespace_group_catalog(scope, slug)
                         """);
-                statement.executeUpdate("""
+            statement.executeUpdate("""
                         CREATE INDEX IF NOT EXISTS namespace_group_catalog_parent_lookup
                         ON namespace_group_catalog(parent_group_id, slug)
                         """);
-            }
-            return null;
-        }).then();
+            // Shared sibling slug namespace: one reservation per parent scope
+            // so a child-group slug and a repository name cannot both exist
+            // under the same parent scope. Both group creation and repository
+            // creation insert here; UNIQUE(parent_scope, sibling_slug) is the
+            // cross-type collision guard that maps to HTTP 409.
+            statement.executeUpdate("""
+                        CREATE TABLE IF NOT EXISTS namespace_sibling_reservation (
+                            parent_scope TEXT NOT NULL,
+                            sibling_slug TEXT NOT NULL,
+                            UNIQUE (parent_scope, sibling_slug)
+                        )
+                        """);
+            statement.executeUpdate("""
+                        CREATE INDEX IF NOT EXISTS namespace_sibling_reservation_lookup
+                        ON namespace_sibling_reservation(parent_scope, sibling_slug)
+                        """);
+        }
     }
 
     @Override
@@ -208,27 +255,37 @@ public final class SqliteNamespaceCatalogAdapter
     @Override
     public Mono<NamespaceGroupRow> createRootGroup(NamespaceGroupRow group) {
         return blocking(() -> {
-            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
-                    INSERT INTO namespace_group_catalog(
-                        group_id, slug, scope, parent_group_id, canonical_route)
-                    VALUES (?, ?, ?, ?, ?)
-                    """)) {
-                statement.setString(1, group.id().value().toString());
-                statement.setString(2, group.slug().value());
-                statement.setString(3, "INSTALLATION_ROOT");
-                statement.setNull(4, java.sql.Types.VARCHAR);
-                statement.setString(5, group.route().canonicalPath());
+            try (Connection connection = open()) {
+                connection.setAutoCommit(false);
                 try {
-                    statement.executeUpdate();
+                    try (PreparedStatement statement = connection.prepareStatement("""
+                            INSERT INTO namespace_group_catalog(
+                                group_id, slug, scope, parent_group_id, canonical_route)
+                            VALUES (?, ?, ?, ?, ?)
+                            """)) {
+                        statement.setString(1, group.id().value().toString());
+                        statement.setString(2, group.slug().value());
+                        statement.setString(3, "INSTALLATION_ROOT");
+                        statement.setNull(4, java.sql.Types.VARCHAR);
+                        statement.setString(5, group.route().canonicalPath());
+                        statement.executeUpdate();
+                    }
+                    insertSiblingReservation(connection, "INSTALLATION_ROOT",
+                            group.slug().value());
+                    connection.commit();
+                    return group;
                 } catch (SQLException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
                     if (isUniqueConstraintViolation(failure)) {
                         throw new works.magrathea.git.namespace.catalog.application
                                 .GroupCatalogSiblingConflictException(
                                 "A root group already reserves that slug under the installation-root scope");
                     }
                     throw failure;
+                } catch (RuntimeException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
                 }
-                return group;
             }
         });
     }
@@ -241,27 +298,44 @@ public final class SqliteNamespaceCatalogAdapter
                         "createSubgroup requires a SubgroupScope row");
             }
             String parentId = scope.parentId().value().toString();
-            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
-                    INSERT INTO namespace_group_catalog(
-                        group_id, slug, scope, parent_group_id, canonical_route)
-                    VALUES (?, ?, ?, ?, ?)
-                    """)) {
-                statement.setString(1, subgroup.id().value().toString());
-                statement.setString(2, subgroup.slug().value());
-                statement.setString(3, parentId);
-                statement.setString(4, parentId);
-                statement.setString(5, subgroup.route().canonicalPath());
+            // The shared sibling namespace is keyed by the parent group's
+            // canonical path (route minus the subgroup's own slug), matching the
+            // repository catalog's group_path so a group slug and a repository
+            // name collide under the same parent scope.
+            List<String> routeSegments = subgroup.route().segments();
+            String parentScope = String.join("/",
+                    routeSegments.subList(0, routeSegments.size() - 1));
+            try (Connection connection = open()) {
+                connection.setAutoCommit(false);
                 try {
-                    statement.executeUpdate();
+                    try (PreparedStatement statement = connection.prepareStatement("""
+                            INSERT INTO namespace_group_catalog(
+                                group_id, slug, scope, parent_group_id, canonical_route)
+                            VALUES (?, ?, ?, ?, ?)
+                            """)) {
+                        statement.setString(1, subgroup.id().value().toString());
+                        statement.setString(2, subgroup.slug().value());
+                        statement.setString(3, parentId);
+                        statement.setString(4, parentId);
+                        statement.setString(5, subgroup.route().canonicalPath());
+                        statement.executeUpdate();
+                    }
+                    insertSiblingReservation(connection, parentScope,
+                            subgroup.slug().value());
+                    connection.commit();
+                    return subgroup;
                 } catch (SQLException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
                     if (isUniqueConstraintViolation(failure)) {
                         throw new works.magrathea.git.namespace.catalog.application
                                 .GroupCatalogSiblingConflictException(
                                 "A sibling already reserves that slug under the same parent scope");
                     }
                     throw failure;
+                } catch (RuntimeException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
                 }
-                return subgroup;
             }
         });
     }
@@ -355,15 +429,22 @@ public final class SqliteNamespaceCatalogAdapter
         return blocking(() -> {
             try (Connection connection = open()) {
                 connection.setAutoCommit(false);
-                try (PreparedStatement statement = connection.prepareStatement("""
-                        INSERT INTO catalog_repository(repository_id, group_path, name, canonical_path)
-                        VALUES (?, ?, ?, ?)
-                        """)) {
-                    statement.setString(1, repository.repositoryId().toString());
-                    statement.setString(2, repository.groupPath().canonicalPath());
-                    statement.setString(3, repository.name());
-                    statement.setString(4, repository.canonicalPath().canonicalPath());
-                    statement.executeUpdate();
+                try {
+                    try (PreparedStatement statement = connection.prepareStatement("""
+                            INSERT INTO catalog_repository(repository_id, group_path, name, canonical_path)
+                            VALUES (?, ?, ?, ?)
+                            """)) {
+                        statement.setString(1, repository.repositoryId().toString());
+                        statement.setString(2, repository.groupPath().canonicalPath());
+                        statement.setString(3, repository.name());
+                        statement.setString(4, repository.canonicalPath().canonicalPath());
+                        statement.executeUpdate();
+                    }
+                    // Reserve the repository name in the shared sibling
+                    // namespace so a group slug cannot later reuse it under the
+                    // same parent scope.
+                    insertSiblingReservation(connection,
+                            repository.groupPath().canonicalPath(), repository.name());
                     connection.commit();
                     return repository;
                 } catch (SQLException failure) {
@@ -373,6 +454,9 @@ public final class SqliteNamespaceCatalogAdapter
                                 .sqliteBusyOrLockedDuringCreateRepository(
                                         busyTimeoutMilliseconds, failure);
                     }
+                    throw failure;
+                } catch (RuntimeException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
                     throw failure;
                 }
             }
@@ -496,28 +580,35 @@ public final class SqliteNamespaceCatalogAdapter
         return blocking(() -> {
             try (Connection connection = open()) {
                 connection.setAutoCommit(false);
-                try (PreparedStatement repositoryInsert = connection.prepareStatement("""
-                            INSERT INTO catalog_repository(repository_id, group_path, name, canonical_path)
-                            VALUES (?, ?, ?, ?)
-                            """);
-                        PreparedStatement metadataInsert = connection.prepareStatement("""
-                            INSERT INTO repository_governance_metadata(
-                                repository_id, lifetime_governance_family, write_state)
-                            VALUES (?, ?, ?)
-                            """)) {
-                    repositoryInsert.setString(1, repository.repositoryId().toString());
-                    repositoryInsert.setString(2, repository.groupPath().canonicalPath());
-                    repositoryInsert.setString(3, repository.name());
-                    repositoryInsert.setString(4, repository.canonicalPath().canonicalPath());
-                    repositoryInsert.executeUpdate();
+                try {
+                    try (PreparedStatement repositoryInsert = connection.prepareStatement("""
+                                INSERT INTO catalog_repository(repository_id, group_path, name, canonical_path)
+                                VALUES (?, ?, ?, ?)
+                                """);
+                            PreparedStatement metadataInsert = connection.prepareStatement("""
+                                INSERT INTO repository_governance_metadata(
+                                    repository_id, lifetime_governance_family, write_state)
+                                VALUES (?, ?, ?)
+                                """)) {
+                        repositoryInsert.setString(1, repository.repositoryId().toString());
+                        repositoryInsert.setString(2, repository.groupPath().canonicalPath());
+                        repositoryInsert.setString(3, repository.name());
+                        repositoryInsert.setString(4, repository.canonicalPath().canonicalPath());
+                        repositoryInsert.executeUpdate();
 
-                    metadataInsert.setString(1, governanceMetadata.repositoryId().toString());
-                    metadataInsert.setString(2, governanceMetadata.lifetimeGovernanceFamily());
-                    metadataInsert.setString(3, governanceMetadata.writeState());
-                    metadataInsert.executeUpdate();
+                        metadataInsert.setString(1, governanceMetadata.repositoryId().toString());
+                        metadataInsert.setString(2, governanceMetadata.lifetimeGovernanceFamily());
+                        metadataInsert.setString(3, governanceMetadata.writeState());
+                        metadataInsert.executeUpdate();
+                    }
+                    insertSiblingReservation(connection,
+                            repository.groupPath().canonicalPath(), repository.name());
                     connection.commit();
                     return governanceMetadata;
                 } catch (SQLException failure) {
+                    connection.rollback();
+                    throw failure;
+                } catch (RuntimeException failure) {
                     connection.rollback();
                     throw failure;
                 }
@@ -796,6 +887,9 @@ public final class SqliteNamespaceCatalogAdapter
         int nameSeparator = requested.canonicalPath().lastIndexOf('/');
         String groupPath = requested.canonicalPath().substring(0, nameSeparator);
         String repositoryName = requested.canonicalPath().substring(nameSeparator + 1);
+        // Reserve the repository name in the shared sibling namespace so a
+        // group slug cannot later reuse it under the same parent scope.
+        insertSiblingReservation(connection, groupPath, repositoryName);
         try (PreparedStatement repository = connection.prepareStatement("""
                     INSERT INTO catalog_repository(
                         repository_id, group_path, name, canonical_path)
@@ -841,6 +935,10 @@ public final class SqliteNamespaceCatalogAdapter
                 statement.execute("PRAGMA busy_timeout = " + busyTimeoutMilliseconds);
                 statement.execute("PRAGMA foreign_keys = ON");
             }
+            // Apply the schema lazily and idempotently on the first connection so
+            // production bootstrap never blocks on initialize(); each blocking
+            // call opens a connection that triggers the one-time DDL if needed.
+            ensureSchema(connection);
             return connection;
         } catch (SQLException failure) {
             try {
@@ -890,6 +988,62 @@ public final class SqliteNamespaceCatalogAdapter
                 || (failure.getErrorCode() & 0xff) == 19
                         && failure.getMessage() != null
                         && failure.getMessage().contains("UNIQUE");
+    }
+
+    /**
+     * Inserts one reservation in the shared sibling namespace keyed by
+     * {@code (parentScope, siblingSlug)}. A duplicate reservation (already held
+     * by a child group or a repository under the same parent scope) fails with a
+     * typed {@link GroupCatalogSiblingConflictException} that the REST surface
+     * maps to HTTP 409.
+     */
+    private static void insertSiblingReservation(
+            Connection connection,
+            String parentScope,
+            String siblingSlug) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                INSERT INTO namespace_sibling_reservation(parent_scope, sibling_slug)
+                VALUES (?, ?)
+                """)) {
+            statement.setString(1, parentScope);
+            statement.setString(2, siblingSlug);
+            try {
+                statement.executeUpdate();
+            } catch (SQLException failure) {
+                if (isUniqueConstraintViolation(failure)) {
+                    throw new works.magrathea.git.namespace.catalog.application
+                            .GroupCatalogSiblingConflictException(
+                            "A sibling already reserves that slug under the same parent scope");
+                }
+                throw failure;
+            }
+        }
+    }
+
+    /**
+     * Counts shared-sibling reservations for {@code (parentScope, siblingSlug)}.
+     * Used by acceptance steps to verify that a rejected cross-type collision
+     * created no extra reservation. This is a read-only infrastructure query;
+     * production chains never call it.
+     */
+    public Mono<Long> countSiblingReservations(String parentScope, String siblingSlug) {
+        Objects.requireNonNull(parentScope, "parentScope");
+        Objects.requireNonNull(siblingSlug, "siblingSlug");
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    SELECT COUNT(*) FROM namespace_sibling_reservation
+                    WHERE parent_scope = ? AND sibling_slug = ?
+                    """)) {
+                statement.setString(1, parentScope);
+                statement.setString(2, siblingSlug);
+                try (ResultSet results = statement.executeQuery()) {
+                    if (!results.next()) {
+                        return 0L;
+                    }
+                    return results.getLong(1);
+                }
+            }
+        });
     }
 
     /** Reconstructs a root {@link NamespaceGroupRow} from a result-set row. */

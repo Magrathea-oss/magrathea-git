@@ -232,7 +232,10 @@ public class LocalAuthenticationConfiguration {
                 "jdbc:sqlite:" + properties.dataDirectory().resolve("namespace-catalog.sqlite"),
                 properties.sqlite().threadCap(),
                 properties.sqlite().queueCap());
-        adapter.initialize().block();
+        // The SQLite schema is applied lazily and idempotently on the first
+        // blocking connection (see SqliteNamespaceCatalogAdapter#open), so no
+        // startup block() occurs here; REQ-WEB-019 requires production bootstrap
+        // chains never block an event-loop thread.
         return adapter;
     }
 

@@ -1,0 +1,240 @@
+package works.magrathea.git.acceptance;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.Principal;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import reactor.core.publisher.Mono;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.reactive.server.EntityExchangeResult;
+import org.springframework.test.web.reactive.server.WebTestClient;
+import org.springframework.web.reactive.function.server.RouterFunctions;
+import org.springframework.web.server.WebHandler;
+import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
+import works.magrathea.git.namespace.catalog.domain.Group;
+import works.magrathea.git.namespace.catalog.domain.GroupId;
+import works.magrathea.git.namespace.catalog.domain.GroupSlug;
+import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
+import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
+import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
+import works.magrathea.git.web.experience.adapter.GroupCatalogAuthorizationPort;
+import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
+
+/**
+ * Real RouterFunction acceptance harness for the namespace-catalog group REST
+ * slice (REQ-WEB-010..017,019).
+ *
+ * <p>Drives the actual {@link NamespaceCatalogRestHandler} RouterFunction through
+ * {@link WebTestClient#bindToWebHandler} so every step performs a real HTTP-style
+ * exchange: a {@code GET}/{@code POST} request is routed by the real path templates,
+ * bodies are decoded through the configured Jackson reactive codecs, and the real
+ * {@code ServerResponse} media types/status/body are captured and asserted. It never
+ * calls the {@code build*} methods directly and never synthesizes a response body.</p>
+ *
+ * <p>The RouterFunction WebHandler is wrapped once to inject the authenticated
+ * {@link Principal} (the handler delegates authorization to the typed ACL); the
+ * security filter chain itself is validated by the LOCAL bearer admission suites.
+ * Blocking JDBC runs behind the adapter's dedicated bounded scheduler; this harness
+ * is test code and may {@code block()} on the reactive publishers.</p>
+ */
+final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
+
+    static final String CREATE_ROOT_GROUP = "CREATE_ROOT_GROUP";
+    static final String CREATE_SUBGROUP = "CREATE_SUBGROUP";
+    static final String LIST_GROUPS = "LIST_GROUPS";
+    static final String READ_GROUP = "READ_GROUP";
+
+    private static final ObjectMapper JSON = JsonMapper.builder().build();
+
+    private Path database;
+    private SqliteNamespaceCatalogAdapter adapter;
+    private GroupCatalogService catalog;
+    private NamespaceCatalogRestHandler handler;
+    private WebTestClient client;
+    private String principalId;
+    private volatile Set<String> capabilities = Set.of();
+
+    void start(String principal, Set<String> caps) throws IOException {
+        database = Files.createTempFile("req-web-", ".sqlite");
+        adapter = new SqliteNamespaceCatalogAdapter("jdbc:sqlite:" + database, 1, 16);
+        adapter.initialize().block();
+        catalog = new GroupCatalogService(adapter, adapter);
+        principalId = principal;
+        capabilities = caps;
+        GroupCatalogAuthorizationPort port =
+                (principalIdValue, groupId) -> Mono.just(capabilities);
+        handler = new NamespaceCatalogRestHandler(
+                java.net.URI.create("https://git.example.test"),
+                catalog, catalog, port);
+        WebHandler routes = RouterFunctions.toWebHandler(handler.routes());
+        WebHandler auth = exchange -> routes.handle(exchange.mutate()
+                .principal(Mono.just((Principal) () -> principalId))
+                .build());
+        client = WebTestClient.bindToWebHandler(auth).configureClient().build();
+    }
+
+    void setPrincipal(String principal) {
+        principalId = principal;
+    }
+
+    void setCapabilities(Set<String> caps) {
+        capabilities = caps;
+    }
+
+    String principal() {
+        return principalId;
+    }
+
+    SqliteNamespaceCatalogAdapter adapter() {
+        return adapter;
+    }
+
+    GroupCatalogService catalog() {
+        return catalog;
+    }
+
+    /** Seeds a root group through the real adapter and returns its stable id. */
+    GroupId seedRootGroup(String slug, String groupId) {
+        Group admitted = Group.admitRoot(
+                GroupId.of(UUID.fromString(groupId)), GroupSlug.of(slug));
+        adapter.createRootGroup(new NamespaceGroupRow(
+                admitted.id(), admitted.slug(), admitted.scope(), admitted.route()))
+                .block();
+        return admitted.id();
+    }
+
+    /** Seeds a subgroup (and its ancestor chain) through the real adapter. */
+    GroupId seedSubgroup(String canonicalPath, String groupIdOrNull) {
+        String[] segments = canonicalPath.split("/");
+        String slug = segments[segments.length - 1];
+        java.util.List<String> ancestorSlugs =
+                java.util.Arrays.asList(segments).subList(0, segments.length - 1);
+        String parentPath = String.join("/", ancestorSlugs);
+        // Root group for the top segment (stable id from caller if supplied).
+        GroupId parentId;
+        if (segments.length == 1) {
+            parentId = GroupId.of(UUID.randomUUID());
+            Group root = Group.admitRoot(parentId, GroupSlug.of(slug));
+            adapter.createRootGroup(new NamespaceGroupRow(
+                    root.id(), root.slug(), root.scope(), root.route()))
+                    .block();
+        } else {
+            // Seed ancestor chain through the real adapter (deterministic paths).
+            parentId = seedSubgroup(parentPath, null);
+        }
+        GroupId id = groupIdOrNull == null
+                ? GroupId.of(UUID.randomUUID())
+                : GroupId.of(UUID.fromString(groupIdOrNull));
+        Group admitted = Group.admitSubgroup(
+                id, GroupSlug.of(slug), SubgroupScope.of(parentId), ancestorSlugs);
+        adapter.createSubgroup(new NamespaceGroupRow(
+                admitted.id(), admitted.slug(), admitted.scope(), admitted.route()))
+                .block();
+        return id;
+    }
+
+    // ---------------------------------------------------------------------
+    // Real RouterFunction exchanges (never build*() calls)
+    // ---------------------------------------------------------------------
+
+    ExchangeResult listRootGroups() {
+        return exchange(client.get().uri("/api/groups"));
+    }
+
+    ExchangeResult fetchGroup(String groupId) {
+        return exchange(client.get().uri("/api/groups/{groupId}", groupId));
+    }
+
+    ExchangeResult fetchAbsentGroup(String groupId) {
+        return exchange(client.get().uri("/api/groups/{groupId}", groupId));
+    }
+
+    ExchangeResult listSubgroups(String parentId) {
+        return exchange(client.get().uri("/api/groups/{groupId}/groups", parentId));
+    }
+
+    ExchangeResult createRootGroup(String slug) {
+        return exchange(client.post().uri("/api/groups")
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(Map.of("slug", slug)));
+    }
+
+    ExchangeResult createSubgroup(String parentId, String slug) {
+        return exchange(client.post().uri("/api/groups/{groupId}/groups", parentId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(Map.of("slug", slug)));
+    }
+
+    private ExchangeResult exchange(WebTestClient.RequestHeadersSpec<?> request) {
+        EntityExchangeResult<byte[]> result = request
+                .exchange()
+                .expectBody()
+                .returnResult();
+        String body = new String(
+                java.util.Optional.ofNullable(result.getResponseBody())
+                        .orElseGet(() -> new byte[0]),
+                StandardCharsets.UTF_8);
+        HttpHeaders headers = result.getResponseHeaders();
+        MediaType contentType = headers.getContentType();
+        String mediaType = contentType == null ? null : contentType.toString();
+        Map<String, Object> json = null;
+        if (mediaType != null && mediaType.contains("json") && !body.isEmpty()) {
+            try {
+                json = JSON.readValue(body, Map.class);
+            } catch (Exception failure) {
+                throw new AssertionError(
+                        "Real response body is not JSON for status "
+                                + result.getStatus().value() + ": " + body,
+                        failure);
+            }
+        }
+        return new ExchangeResult(
+                result.getStatus().value(), mediaType, body, json);
+    }
+
+    @Override
+    public void close() throws IOException {
+        if (adapter != null) {
+            adapter.close();
+        }
+        if (database != null) {
+            Files.deleteIfExists(database);
+        }
+    }
+
+    /** Captured observable outcome of one real RouterFunction exchange. */
+    record ExchangeResult(int status, String mediaType, String body,
+            Map<String, Object> json) {
+
+        Map<String, Object> checkedJson() {
+            if (json == null) {
+                throw new AssertionError(
+                        "No JSON body produced for status " + status + ": " + body);
+            }
+            return json;
+        }
+
+        void requireStatus(int expected) {
+            if (status != expected) {
+                throw new AssertionError(
+                        "Expected status " + expected + " but real exchange returned "
+                                + status + " body=" + body);
+            }
+        }
+
+        void requireMediaType(String expected) {
+            if (!expected.equals(mediaType)) {
+                throw new AssertionError(
+                        "Expected media type '" + expected + "' but real exchange "
+                                + "returned '" + mediaType + "'");
+            }
+        }
+    }
+}

@@ -26,4 +26,11 @@ public final class SharedScenarioContext {
 
     /** The candidate profile semantic hash set by compatible-version-available Given step. */
     public static String candidateHash;
+
+    /**
+     * The real RouterFunction acceptance harness for the namespace-catalog group
+     * REST slice. Created by {@code VanillaGraphicalWebSteps} and read by
+     * {@code RestHalApiAndSafeProblemsSteps} for the REQ-WEB-017 safe-404 exchange.
+     */
+    public static NamespaceCatalogRestAcceptanceHarness namespaceCatalogRestHarness;
 }

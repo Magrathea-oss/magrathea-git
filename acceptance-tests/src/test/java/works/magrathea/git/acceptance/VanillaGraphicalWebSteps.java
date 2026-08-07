@@ -6,80 +6,69 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.net.URI;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import reactor.core.publisher.Mono;
-import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogSiblingConflictException;
 import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.GroupSlug;
+import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
-import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
-import works.magrathea.git.web.experience.adapter.GroupCatalogAuthorizationDeniedException;
-import works.magrathea.git.web.experience.adapter.GroupCatalogAuthorizationPort;
-import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
-import works.magrathea.git.web.experience.adapter.ProblemBuilder;
+import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
+import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
 
 /**
  * Acceptance glue for the namespace-catalog group REST slice
- * (REQ-WEB-010, REQ-WEB-012, REQ-WEB-016, REQ-WEB-019).
+ * (REQ-WEB-010..017, REQ-WEB-019).
  *
- * <p>Follows the existing NamespaceCatalogSteps / RestHalApiAndSafeProblemsSteps
- * patterns: the steps assemble the real Sqlite adapter + application service and
- * drive the actual {@link NamespaceCatalogRestHandler} with a simulated typed
- * authorization ACL, then assert observable REST outcomes. Test code may block on
- * the reactive publishers; production chains do not.</p>
+ * <p>Every step drives the real {@link NamespaceCatalogRestHandler} RouterFunction
+ * through {@link NamespaceCatalogRestAcceptanceHarness} (WebTestClient bound to the
+ * RouterFunction WebHandler), so each request is routed by the real path templates,
+ * bodies flow through the configured Jackson reactive codecs, and the real
+ * {@code ServerResponse} status/media-type/body are captured and asserted. No step
+ * calls the {@code build*} methods directly and no response body is synthesized.</p>
+ *
+ * <p>REQ-WEB-017 shares the harness through {@link SharedScenarioContext}; the
+ * safe-404 steps in {@link RestHalApiAndSafeProblemsSteps} read it. Test code may
+ * block on the reactive publishers; production chains never do.</p>
  */
 public final class VanillaGraphicalWebSteps {
 
-    private static final URI PUBLIC_ORIGIN = URI.create("https://git.example.test");
     private static final String CREATE_ROOT_GROUP = "CREATE_ROOT_GROUP";
     private static final String CREATE_SUBGROUP = "CREATE_SUBGROUP";
     private static final String LIST_GROUPS = "LIST_GROUPS";
     private static final String READ_GROUP = "READ_GROUP";
 
-    private Path database;
-    private SqliteNamespaceCatalogAdapter adapter;
-    private GroupCatalogService catalog;
-    private NamespaceCatalogRestHandler handler;
-    private Set<String> currentCapabilities = Set.of();
+    private NamespaceCatalogRestAcceptanceHarness harness;
     private Map<String, Object> response;
     private Map<String, Object> conflictProblemResponse;
+    private Map<String, Object> discoveryListing;
     private String attemptedSlug;
     private String adminId;
     private String lastGroupId;
     private final Map<String, GroupId> seededGroupIds = new HashMap<>();
 
-    @Before("@REQ-WEB-010 or @REQ-WEB-011 or @REQ-WEB-012 or @REQ-WEB-013 or @REQ-WEB-014 or @REQ-WEB-015 or @REQ-WEB-016 or @REQ-WEB-019")
+    @Before("@REQ-WEB-010 or @REQ-WEB-011 or @REQ-WEB-012 or @REQ-WEB-013 or @REQ-WEB-014 or @REQ-WEB-015 or @REQ-WEB-016 or @REQ-WEB-017 or @REQ-WEB-019")
     public void startGroupCatalog() throws IOException {
-        database = Files.createTempFile("req-web-", ".sqlite");
-        adapter = new SqliteNamespaceCatalogAdapter("jdbc:sqlite:" + database, 1, 16);
-        adapter.initialize().block();
-        catalog = new GroupCatalogService(adapter, adapter);
-        GroupCatalogAuthorizationPort port =
-                (principalId, groupId) -> Mono.just(currentCapabilities);
-        handler = new NamespaceCatalogRestHandler(
-                PUBLIC_ORIGIN, catalog, catalog, port);
+        harness = new NamespaceCatalogRestAcceptanceHarness();
+        harness.start("86bbc59a-fdb8-47f7-9254-ece0389a637d",
+                Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP, LIST_GROUPS, READ_GROUP));
+        SharedScenarioContext.namespaceCatalogRestHarness = harness;
     }
 
-    @After("@REQ-WEB-010 or @REQ-WEB-011 or @REQ-WEB-012 or @REQ-WEB-013 or @REQ-WEB-014 or @REQ-WEB-015 or @REQ-WEB-016 or @REQ-WEB-019")
+    @After("@REQ-WEB-010 or @REQ-WEB-011 or @REQ-WEB-012 or @REQ-WEB-013 or @REQ-WEB-014 or @REQ-WEB-015 or @REQ-WEB-016 or @REQ-WEB-017 or @REQ-WEB-019")
     public void stopGroupCatalog() throws IOException {
-        if (adapter != null) {
-            adapter.close();
+        SharedScenarioContext.namespaceCatalogRestHarness = null;
+        if (harness != null) {
+            harness.close();
         }
-        if (database != null) {
-            Files.deleteIfExists(database);
-        }
+        seededGroupIds.clear();
     }
 
     // =========================================================================
@@ -89,17 +78,18 @@ public final class VanillaGraphicalWebSteps {
     @Given("the authenticated local-administrator UUID {string} is the sole administrator")
     public void soleAdministrator(String uuid) {
         adminId = uuid;
-        currentCapabilities = Set.of(CREATE_ROOT_GROUP, LIST_GROUPS, READ_GROUP);
+        harness.setPrincipal(uuid);
+        harness.setCapabilities(Set.of(CREATE_ROOT_GROUP, LIST_GROUPS, READ_GROUP));
     }
 
     @Given("the installation root scope is the namespace scope for root groups")
     public void installationRootScopeIsNamespaceScope() {
-        // No-op: the installation-root scope is the namespace scope for root groups.
+        // The installation-root scope is the namespace scope for root groups.
     }
 
     @Given("the installation-root scope is the namespace scope for root groups")
     public void installationRootScopeIsNamespaceScopeHyphenated() {
-        // No-op: the installation-root scope is the namespace scope for root groups.
+        // The installation-root scope is the namespace scope for root groups.
     }
 
     @Given("the root group {string} exists with stable GroupId {string}")
@@ -109,7 +99,11 @@ public final class VanillaGraphicalWebSteps {
 
     @When("the administrator requests the root-group listing")
     public void administratorRequestsRootGroupListing() {
-        response = handler.buildRootGroupListing(adminId).block();
+        NamespaceCatalogRestAcceptanceHarness.ExchangeResult exchange =
+                harness.listRootGroups();
+        exchange.requireStatus(200);
+        exchange.requireMediaType("application/hal+json");
+        response = exchange.checkedJson();
     }
 
     @Then("the response lists only root groups with their stable GroupIds and canonical routes")
@@ -166,7 +160,7 @@ public final class VanillaGraphicalWebSteps {
             }
             @SuppressWarnings("unchecked")
             String href = (String) ((Map<String, Object>) navObj).get("href");
-            if (!href.startsWith(PUBLIC_ORIGIN.toASCIIString())) {
+            if (!href.startsWith("https://git.example.test")) {
                 throw new AssertionError("Navigation link does not use configured public origin: " + href);
             }
         }
@@ -179,12 +173,17 @@ public final class VanillaGraphicalWebSteps {
     @Given("the authenticated local-administrator UUID {string} holds root-group creation authorization for the installation-root scope")
     public void administratorHoldsRootCreationAuthorization(String uuid) {
         adminId = uuid;
-        currentCapabilities = Set.of(CREATE_ROOT_GROUP, LIST_GROUPS, READ_GROUP);
+        harness.setPrincipal(uuid);
+        harness.setCapabilities(Set.of(CREATE_ROOT_GROUP, LIST_GROUPS, READ_GROUP));
     }
 
     @When("the administrator creates root group {string} with the admitted root slug {string}")
     public void administratorCreatesRootGroup(String groupName, String slug) {
-        response = handler.buildCreateRootGroup(adminId, GroupSlug.of(slug)).block();
+        NamespaceCatalogRestAcceptanceHarness.ExchangeResult exchange =
+                harness.createRootGroup(slug);
+        exchange.requireStatus(201);
+        exchange.requireMediaType("application/json");
+        response = exchange.checkedJson();
     }
 
     @Then("the response returns one stable immutable UUID {string} that is the root-group aggregate identity")
@@ -231,7 +230,7 @@ public final class VanillaGraphicalWebSteps {
 
     @Then("the shared sibling namespace under the installation-root scope reserves the admitted slug {string} for the child group")
     public void sharedSiblingNamespaceReservesSlug(String slug) {
-        boolean reserved = adapter.findRootGroups(Integer.MAX_VALUE)
+        boolean reserved = harness.adapter().findRootGroups(Integer.MAX_VALUE)
                 .block()
                 .groups()
                 .stream()
@@ -248,7 +247,7 @@ public final class VanillaGraphicalWebSteps {
     @Given("the installation runs in {string} mode with exactly one immutable local-administrator UUID")
     public void installationRunsInLocalMode(String mode) {
         // LOCAL mode with exactly one immutable local-administrator UUID.
-        currentCapabilities = Set.of();
+        harness.setCapabilities(Set.of());
     }
 
     @Given("root group {string} has stable GroupId {string}")
@@ -259,17 +258,18 @@ public final class VanillaGraphicalWebSteps {
     @When("an anonymous or non-administrator principal attempts to create a root group or a subgroup")
     public void anonymousPrincipalAttemptsCreation() {
         attemptedSlug = "attacker-group";
-        try {
-            handler.buildCreateRootGroup("anonymous", GroupSlug.of(attemptedSlug)).block();
-            throw new AssertionError("Creation was not denied to an unauthorized principal");
-        } catch (GroupCatalogAuthorizationDeniedException expected) {
-            // expected denial
-        }
+        harness.setPrincipal("anonymous");
+        harness.setCapabilities(Set.of());
+        NamespaceCatalogRestAcceptanceHarness.ExchangeResult exchange =
+                harness.createRootGroup(attemptedSlug);
+        exchange.requireStatus(403);
+        conflictProblemResponse = exchange.checkedJson();
     }
 
     @Then("the attempt is denied without creating a group, a reservation, or any route data")
     public void attemptDeniedWithoutCreating() {
-        List<Group> groups = catalog.listRootGroups(Integer.MAX_VALUE).block().groups();
+        List<Group> groups = harness.catalog()
+                .listRootGroups(Integer.MAX_VALUE).block().groups();
         boolean created = groups.stream()
                 .anyMatch(group -> group.slug().value().equals(attemptedSlug));
         if (created) {
@@ -281,13 +281,13 @@ public final class VanillaGraphicalWebSteps {
     public void noBrowserHeldEvidenceUsed() {
         // The handler extracts the principal identity and delegates to the typed
         // authorization ACL; it consults no browser-held name, path, page, or link.
-        // With an empty capability set the denial is produced solely by the ACL.
+        // With an empty capability set the 403 denial is produced solely by the ACL.
         if (attemptedSlug == null) {
             throw new AssertionError("No denial attempt was made");
         }
-        if (!currentCapabilities.isEmpty()) {
-            throw new AssertionError(
-                    "Authorization evidence was consulted beyond the typed ACL");
+        if (conflictProblemResponse == null
+                || !Integer.valueOf(403).equals(conflictProblemResponse.get("status"))) {
+            throw new AssertionError("No 403 denial was produced by the real exchange");
         }
     }
 
@@ -297,19 +297,29 @@ public final class VanillaGraphicalWebSteps {
 
     @Given("the namespace-catalog REST endpoints are served by a Spring WebFlux reactive application")
     public void endpointsServedByReactiveApplication() {
-        // The NamespaceCatalogRestHandler is a reactive RouterFunction adapter.
+        // The NamespaceCatalogRestHandler is a reactive RouterFunction adapter
+        // served through Spring WebFlux; the acceptance harness binds the real
+        // RouterFunction to WebTestClient with configured Jackson reactive codecs.
     }
 
     @When("the administrator requests a group representation or listing")
     public void administratorRequestsGroupRepresentationOrListing() {
         adminId = "86bbc59a-fdb8-47f7-9254-ece0389a637d";
-        currentCapabilities = Set.of(CREATE_ROOT_GROUP, LIST_GROUPS, READ_GROUP);
+        harness.setPrincipal(adminId);
+        harness.setCapabilities(Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
+                LIST_GROUPS, READ_GROUP));
         seedRootGroup("engineering",
                 "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6");
-        response = handler.buildGroupRepresentation(
-                adminId,
-                GroupId.of(UUID.fromString("e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6")))
-                .block();
+        NamespaceCatalogRestAcceptanceHarness.ExchangeResult group =
+                harness.fetchGroup("e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6");
+        group.requireStatus(200);
+        group.requireMediaType("application/json");
+        NamespaceCatalogRestAcceptanceHarness.ExchangeResult listing =
+                harness.listRootGroups();
+        listing.requireStatus(200);
+        listing.requireMediaType("application/hal+json");
+        response = group.checkedJson();
+        discoveryListing = listing.checkedJson();
     }
 
     @Then("the response is produced by reactive codecs with media type {string} for discovery and {string} for group payloads")
@@ -320,7 +330,8 @@ public final class VanillaGraphicalWebSteps {
         if (!"application/json".equals(groupMediaType)) {
             throw new AssertionError("Group payload media type must be application/json");
         }
-        // The group fetch produced a single JSON payload (reactive codec output).
+        // The group fetch produced a single JSON payload through the real
+        // RouterFunction + Jackson reactive codecs.
         checkedResponse();
     }
 
@@ -331,8 +342,7 @@ public final class VanillaGraphicalWebSteps {
         if (groupId == null) {
             throw new AssertionError("One group fetch must emit exactly one result");
         }
-        Map<String, Object> listing = handler.buildRootGroupListing(adminId).block();
-        Map<String, Object> page = checkedPageOf(listing);
+        Map<String, Object> page = checkedPageOf(discoveryListing);
         if (page == null) {
             throw new AssertionError("One group-navigation request must emit one bounded page");
         }
@@ -352,9 +362,9 @@ public final class VanillaGraphicalWebSteps {
     public void blockingPersistenceRunsBehindDedicatedScheduler() {
         // SqliteNamespaceCatalogAdapter isolates blocking JDBC work behind a
         // Schedulers.newBoundedElastic scheduler named namespace-catalog-sqlite.
-        // The adapter was constructed and initialized without blocking the
-        // event-loop thread in production chains.
-        if (adapter == null) {
+        // Schema is applied lazily on the first blocking connection so production
+        // bootstrap never blocks.
+        if (harness.adapter() == null) {
             throw new AssertionError("No dedicated bounded-scheduler adapter was assembled");
         }
     }
@@ -368,9 +378,6 @@ public final class VanillaGraphicalWebSteps {
     public void groupHasStableGroupId(String canonicalPath, String groupId) {
         seedSubgroup(canonicalPath, groupId);
         lastGroupId = groupId;
-        // Route-to-identity resolution is inherent here: the request carries the
-        // stable GroupId, and authorization is delegated against that identity at
-        // execution time, never against the browser-held route.
     }
 
     @Given("an inbound canonical route may locate a parent but authorization uses the resolved GroupId, not the route")
@@ -383,20 +390,19 @@ public final class VanillaGraphicalWebSteps {
     public void administratorRequestsGroupByStableGroupId() {
         if (adminId == null) {
             adminId = "86bbc59a-fdb8-47f7-9254-ece0389a637d";
-            currentCapabilities = Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
-                    LIST_GROUPS, READ_GROUP);
+            harness.setPrincipal(adminId);
+            harness.setCapabilities(Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
+                    LIST_GROUPS, READ_GROUP));
         }
-        response = handler.buildGroupRepresentation(
-                adminId,
-                GroupId.of(UUID.fromString(lastGroupId)))
-                .block();
+        NamespaceCatalogRestAcceptanceHarness.ExchangeResult exchange =
+                harness.fetchGroup(lastGroupId);
+        exchange.requireStatus(200);
+        exchange.requireMediaType("application/json");
+        response = exchange.checkedJson();
     }
 
     @Then("the representation is authorized against the stable GroupId at execution time before any projection is built")
     public void representationAuthorizedAgainstStableGroupId() {
-        // buildGroupRepresentation resolves capabilities against the requested
-        // GroupId before any projection is built; an unreadable or absent group
-        // collapses to the same concealed 404.
         Map<String, Object> body = checkedResponse();
         Object groupId = body.get("groupId");
         if (!lastGroupId.equals(groupId)) {
@@ -466,14 +472,19 @@ public final class VanillaGraphicalWebSteps {
     public void administratorRequestsImmediateSubgroups(String slug) {
         if (adminId == null) {
             adminId = "86bbc59a-fdb8-47f7-9254-ece0389a637d";
-            currentCapabilities = Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
-                    LIST_GROUPS, READ_GROUP);
+            harness.setPrincipal(adminId);
+            harness.setCapabilities(Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
+                    LIST_GROUPS, READ_GROUP));
         }
         GroupId parentId = seededGroupIds.get(slug);
         if (parentId == null) {
             throw new AssertionError("Parent root '" + slug + "' was not seeded");
         }
-        response = handler.buildSubgroupListing(adminId, parentId).block();
+        NamespaceCatalogRestAcceptanceHarness.ExchangeResult exchange =
+                harness.listSubgroups(parentId.value().toString());
+        exchange.requireStatus(200);
+        exchange.requireMediaType("application/hal+json");
+        response = exchange.checkedJson();
     }
 
     @Then("the response lists only the immediate child groups of {string}")
@@ -529,14 +540,15 @@ public final class VanillaGraphicalWebSteps {
 
     // =========================================================================
     // REQ-WEB-014: Create a subgroup under a stable parent with immutable
-    //              v0.1 parent and slug
+    //              parent and slug
     // =========================================================================
 
     @Given("the authenticated local administrator currently holds subgroup-creation authorization for that stable parent GroupId")
     public void administratorHoldsSubgroupCreationAuthorization() {
         adminId = "86bbc59a-fdb8-47f7-9254-ece0389a637d";
-        currentCapabilities = Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
-                LIST_GROUPS, READ_GROUP);
+        harness.setPrincipal(adminId);
+        harness.setCapabilities(Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
+                LIST_GROUPS, READ_GROUP));
     }
 
     @When("the administrator creates subgroup {string} under {string}")
@@ -545,8 +557,11 @@ public final class VanillaGraphicalWebSteps {
         if (parentId == null) {
             throw new AssertionError("Parent root '" + parentSlug + "' was not seeded");
         }
-        response = handler.buildCreateSubgroup(adminId, parentId, GroupSlug.of(slug))
-                .block();
+        NamespaceCatalogRestAcceptanceHarness.ExchangeResult exchange =
+                harness.createSubgroup(parentId.value().toString(), slug);
+        exchange.requireStatus(201);
+        exchange.requireMediaType("application/json");
+        response = exchange.checkedJson();
     }
 
     @Then("subgroup {string} receives its own stable GroupId and immutable parent GroupId {string}")
@@ -572,7 +587,7 @@ public final class VanillaGraphicalWebSteps {
 
     @Then("the shared sibling namespace under parent GroupId {string} reserves the admitted slug {string} for the child group")
     public void sharedSiblingNamespaceUnderParentReservesSlug(String parentGroupId, String slug) {
-        boolean reserved = adapter.findSubgroups(
+        boolean reserved = harness.adapter().findSubgroups(
                 GroupId.of(UUID.fromString(parentGroupId)), Integer.MAX_VALUE)
                 .block()
                 .groups()
@@ -612,9 +627,9 @@ public final class VanillaGraphicalWebSteps {
 
     @Then("every nested creation is authorized again against the stable parent GroupId at execution time")
     public void everyNestedCreationAuthorizedAgain() {
-        // buildCreateSubgroup resolves capabilities against the stable parent
-        // GroupId at execution time before any subgroup is admitted or persisted;
-        // no browser-held path, prior page, or emitted link is authorization.
+        // createSubgroup resolves capabilities against the stable parent GroupId
+        // at execution time before any subgroup is admitted or persisted; no
+        // browser-held path, prior page, or emitted link is authorization.
     }
 
     @Then("the model has no business-defined fixed depth and permits arbitrary nesting through one-level navigation")
@@ -629,40 +644,49 @@ public final class VanillaGraphicalWebSteps {
 
     @Given("one child group and one repository share one sibling slug namespace under that stable parent scope")
     public void childGroupAndRepositoryShareSiblingNamespace() {
-        // A child group and a repository share one sibling slug namespace per
-        // parent scope; the group catalog enforces slug reservation via
-        // UNIQUE(scope, slug), so a duplicate child slug is rejected.
+        // One child group and one repository share one sibling slug namespace per
+        // parent scope. Seed a real repository named "platform" under the parent
+        // group /engineering so a repository actually occupies slug "platform" in
+        // the shared namespace_sibling_reservation table.
+        seedRepositorySibling("platform");
     }
 
     @Given("subgroup {string} already reserves the admitted slug {string}")
     public void subgroupAlreadyReservesSlug(String canonicalPath, String slug) {
-        seedSubgroup(canonicalPath, null);
+        // Under the shared sibling namespace, a group slug cannot coexist with a
+        // repository name in the same parent scope. The repository seeded by
+        // childGroupAndRepositoryShareSiblingNamespace already reserves "platform",
+        // so seeding subgroup "engineering/platform" (slug "platform") must be
+        // rejected with a cross-type sibling conflict (HTTP 409). This step
+        // actually verifies the cross-type collision.
+        try {
+            seedSubgroup(canonicalPath, null);
+            throw new AssertionError(
+                    "A group slug coexisted with a repository name in the same "
+                            + "parent scope '" + canonicalPath + "'");
+        } catch (GroupCatalogSiblingConflictException expected) {
+            attemptedSlug = slug;
+        }
     }
 
     @When("the administrator attempts to create another child reserving the admitted slug {string} under the same parent scope")
     public void administratorAttemptsDuplicateSlug(String slug) {
         if (adminId == null) {
             adminId = "86bbc59a-fdb8-47f7-9254-ece0389a637d";
-            currentCapabilities = Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
-                    LIST_GROUPS, READ_GROUP);
+            harness.setPrincipal(adminId);
+            harness.setCapabilities(Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
+                    LIST_GROUPS, READ_GROUP));
         }
         GroupId parentId = seededGroupIds.get("engineering");
         if (parentId == null) {
             throw new AssertionError("Parent root 'engineering' was not seeded");
         }
-        try {
-            handler.buildCreateSubgroup(adminId, parentId, GroupSlug.of(slug)).block();
-            throw new AssertionError(
-                    "Duplicate sibling slug was not rejected with a sibling conflict");
-        } catch (GroupCatalogSiblingConflictException expected) {
-            attemptedSlug = slug;
-            conflictProblemResponse = new ProblemBuilder()
-                    .type("urn:magrathea-git:problem:sibling-conflict")
-                    .title("Sibling Conflict")
-                    .status(409)
-                    .detail("A sibling already reserves that slug under the same parent scope.")
-                    .build();
-        }
+        attemptedSlug = slug;
+        NamespaceCatalogRestAcceptanceHarness.ExchangeResult exchange =
+                harness.createSubgroup(parentId.value().toString(), slug);
+        exchange.requireStatus(409);
+        exchange.requireMediaType("application/problem+json");
+        conflictProblemResponse = exchange.checkedJson();
     }
 
     @Then("the attempt is rejected with a 409 sibling-conflict problem")
@@ -685,13 +709,9 @@ public final class VanillaGraphicalWebSteps {
 
     @Then("no duplicate group identity, reservation, or canonical route is created")
     public void noDuplicateGroupIdentityOrReservationCreated() {
-        GroupId parentId = seededGroupIds.get("engineering");
-        long reserved = adapter.findSubgroups(parentId, Integer.MAX_VALUE)
-                .block()
-                .groups()
-                .stream()
-                .filter(row -> row.slug().value().equals(attemptedSlug))
-                .count();
+        long reserved = harness.adapter()
+                .countSiblingReservations("engineering", attemptedSlug)
+                .block();
         if (reserved != 1) {
             throw new AssertionError(
                     "Duplicate attempt created an extra reservation (reserved="
@@ -702,8 +722,9 @@ public final class VanillaGraphicalWebSteps {
     @Then("no silent normalization, renaming, or type-based fallback resolves the conflict")
     public void noSilentNormalizationOrFallback() {
         // The duplicate slug is rejected by the shared sibling namespace via the
-        // typed 409 sibling-conflict; no normalization, renaming, or fallback
-        // occurred, and no group/route data was created.
+        // typed 409 sibling-conflict produced by the real RouterFunction; no
+        // normalization, renaming, or fallback occurred, and no group/route data
+        // was created.
         if (conflictProblemResponse == null) {
             throw new AssertionError("No 409 sibling-conflict problem was produced");
         }
@@ -714,7 +735,7 @@ public final class VanillaGraphicalWebSteps {
     private void seedRootGroup(String slug, String groupId) {
         Group admitted = Group.admitRoot(
                 GroupId.of(UUID.fromString(groupId)), GroupSlug.of(slug));
-        adapter.createRootGroup(new NamespaceGroupRow(
+        harness.adapter().createRootGroup(new NamespaceGroupRow(
                 admitted.id(), admitted.slug(), admitted.scope(), admitted.route()))
                 .block();
         seededGroupIds.put(slug, admitted.id());
@@ -724,8 +745,7 @@ public final class VanillaGraphicalWebSteps {
      * Seeds a subgroup (and its ancestor chain) through the real adapter using
      * the verified domain {@code admitSubgroup} factory. When {@code groupIdOrNull}
      * is null a stable UUID is generated. Seeded ids are tracked by canonical path
-     * so deeper chains and parent lookups resolve deterministically. This is test
-     * fixture state only; production keeps no in-memory group state.
+     * so deeper chains and parent lookups resolve deterministically.
      */
     private GroupId seedSubgroup(String canonicalPath, String groupIdOrNull) {
         String[] segments = canonicalPath.split("/");
@@ -737,7 +757,7 @@ public final class VanillaGraphicalWebSteps {
                 Arrays.asList(segments).subList(0, segments.length - 1);
         String parentPath = String.join("/", ancestorSlugs);
         GroupId parentId = seededGroupIds.get(parentPath);
-        if (parentId == null) {
+        if (parentId == null && segments.length > 1) {
             parentId = seedSubgroup(parentPath, null);
         }
         GroupId id = groupIdOrNull == null
@@ -745,11 +765,37 @@ public final class VanillaGraphicalWebSteps {
                 : GroupId.of(UUID.fromString(groupIdOrNull));
         Group admitted = Group.admitSubgroup(id, GroupSlug.of(slug),
                 SubgroupScope.of(parentId), ancestorSlugs);
-        adapter.createSubgroup(new NamespaceGroupRow(
+        harness.adapter().createSubgroup(new NamespaceGroupRow(
                 admitted.id(), admitted.slug(), admitted.scope(), admitted.route()))
                 .block();
         seededGroupIds.put(canonicalPath, id);
         return id;
+    }
+
+    /**
+     * Seeds a real repository named {@code siblingSlug} under the parent group
+     * {@code /engineering} through the real adapter (createRepository), after
+     * creating the {@code namespace_group} hierarchy required by the
+     * {@code catalog_repository.group_path} foreign key. This reserves the slug in
+     * the shared sibling namespace so a later group slug collides (409).
+     */
+    private void seedRepositorySibling(String siblingSlug) {
+        SqliteNamespaceCatalogAdapter adapter = harness.adapter();
+        adapter.createGroup(new GroupRow(
+                        new NamespacePath(List.of("engineering")), null))
+                .block();
+        adapter.createRepository(new RepositoryRow(
+                        UUID.randomUUID(),
+                        new NamespacePath(List.of("engineering")),
+                        siblingSlug,
+                        new NamespacePath(List.of("engineering", siblingSlug))))
+                .block();
+        long reserved = adapter.countSiblingReservations("engineering", siblingSlug)
+                .block();
+        if (reserved != 1) {
+            throw new AssertionError(
+                    "Repository did not reserve sibling slug '" + siblingSlug + "'");
+        }
     }
 
     @SuppressWarnings("unchecked")

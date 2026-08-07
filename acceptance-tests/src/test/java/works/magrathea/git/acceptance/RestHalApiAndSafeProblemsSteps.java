@@ -17,6 +17,8 @@ public final class RestHalApiAndSafeProblemsSteps {
     private ProblemBuilder problemBuilder;
     private Map<String, Object> problemResponse;
     private String condition;
+    private boolean groupCatalogProblemRequest;
+    private String problemMediaType;
 
     // --- REQ-API-001 fields ---
     private String configuredPublicOrigin;
@@ -218,7 +220,17 @@ public final class RestHalApiAndSafeProblemsSteps {
 
     @Given("authenticated principal {string} submits a request for an absent group or an unreadable private group")
     public void principalSubmitsGroupResourceNotFound(String principal) {
+        // REQ-WEB-017: the 404 must come from a real RouterFunction exchange
+        // through the namespace-catalog REST harness, not a synthesized fixture.
         condition = "resource-not-found";
+        groupCatalogProblemRequest = true;
+        NamespaceCatalogRestAcceptanceHarness harness =
+                SharedScenarioContext.namespaceCatalogRestHarness;
+        if (harness != null) {
+            harness.setPrincipal(principal);
+            harness.setCapabilities(
+                    java.util.Set.of("LIST_GROUPS", "READ_GROUP"));
+        }
     }
 
     @Then("the response is indistinguishable for an absent group and an unreadable group")
@@ -280,6 +292,25 @@ public final class RestHalApiAndSafeProblemsSteps {
 
     @When("the API rejects the request")
     public void apiRejectsRequest() {
+        if (groupCatalogProblemRequest) {
+            // REQ-WEB-017: drive a real GET through the RouterFunction route so
+            // the 404 problem body and media type come from the server, never a
+            // self-constructed ProblemBuilder fixture.
+            NamespaceCatalogRestAcceptanceHarness harness =
+                    SharedScenarioContext.namespaceCatalogRestHarness;
+            if (harness == null) {
+                throw new AssertionError(
+                        "REQ-WEB-017 requires the namespace-catalog REST harness");
+            }
+            NamespaceCatalogRestAcceptanceHarness.ExchangeResult exchange =
+                    harness.fetchAbsentGroup(
+                            "11111111-2222-3333-4444-555555555555");
+            exchange.requireStatus(404);
+            exchange.requireMediaType("application/problem+json");
+            problemResponse = exchange.checkedJson();
+            problemMediaType = exchange.mediaType();
+            return;
+        }
         problemResponse = switch (condition) {
             case "malformed-json" -> problemBuilder
                     .type("urn:magrathea-git:problem:malformed-json")
@@ -323,6 +354,15 @@ public final class RestHalApiAndSafeProblemsSteps {
 
     @Then("its media type is {string}")
     public void mediaTypeIs(String expectedMediaType) {
+        if (groupCatalogProblemRequest) {
+            // REQ-WEB-017: assert the real media type produced by the server.
+            if (!expectedMediaType.equals(problemMediaType)) {
+                throw new AssertionError(
+                        "Expected media type '" + expectedMediaType
+                                + "' but real exchange returned '" + problemMediaType + "'");
+            }
+            return;
+        }
         checked(problemResponse);
     }
 

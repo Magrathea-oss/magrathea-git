@@ -47,8 +47,16 @@ import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 public final class NamespaceCatalogRestHandler {
 
     public static final String ROOT_LISTING_PATH = "/api/groups";
+    // HATEOAS link templates (URI patterns, not RouterFunction patterns):
+    // each %s is replaced with a stable GroupId when advertising an affordance.
     static final String GROUP_FETCH_TEMPLATE = "/api/groups/%s";
     static final String SUBGROUP_LISTING_TEMPLATE = "/api/groups/%s/groups";
+
+    // RouterFunction path templates registered in routes(): these carry a real
+    // {groupId} path variable so inbound requests with a stable UUID reach the
+    // handlers. They are intentionally distinct from the %s link templates above.
+    static final String GROUP_FETCH_ROUTE = "/api/groups/{groupId}";
+    static final String SUBGROUP_LISTING_ROUTE = "/api/groups/{groupId}/groups";
 
     static final String SELF_REL = "self";
     static final String CREATE_ROOT_GROUP_REL =
@@ -107,10 +115,10 @@ public final class NamespaceCatalogRestHandler {
     public RouterFunction<ServerResponse> routes() {
         return RouterFunctions.route()
                 .GET(ROOT_LISTING_PATH, this::listRootGroups)
-                .GET(GROUP_FETCH_TEMPLATE, this::fetchGroup)
-                .GET(SUBGROUP_LISTING_TEMPLATE, this::listSubgroups)
+                .GET(GROUP_FETCH_ROUTE, this::fetchGroup)
+                .GET(SUBGROUP_LISTING_ROUTE, this::listSubgroups)
                 .POST(ROOT_LISTING_PATH, this::createRootGroup)
-                .POST(SUBGROUP_LISTING_TEMPLATE, this::createSubgroup)
+                .POST(SUBGROUP_LISTING_ROUTE, this::createSubgroup)
                 .build();
     }
 
