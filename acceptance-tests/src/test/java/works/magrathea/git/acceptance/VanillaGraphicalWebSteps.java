@@ -6,6 +6,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -260,10 +261,25 @@ public final class VanillaGraphicalWebSteps {
         attemptedSlug = "attacker-group";
         harness.setPrincipal("anonymous");
         harness.setCapabilities(Set.of());
-        NamespaceCatalogRestAcceptanceHarness.ExchangeResult exchange =
+        // Root-group creation denial (403) through the real RouterFunction route.
+        NamespaceCatalogRestAcceptanceHarness.ExchangeResult root =
                 harness.createRootGroup(attemptedSlug);
-        exchange.requireStatus(403);
-        conflictProblemResponse = exchange.checkedJson();
+        root.requireStatus(403);
+        root.requireMediaType("application/problem+json");
+        // Subgroup stable-parent denial (403): a non-administrator attempting to
+        // create a subgroup under an existing stable parent GroupId must be
+        // denied without any mutation. Authorization is resolved against the
+        // stable parent GroupId at execution time.
+        GroupId parentId = seededGroupIds.get("engineering");
+        if (parentId == null) {
+            throw new AssertionError(
+                    "Parent root 'engineering' was not seeded");
+        }
+        NamespaceCatalogRestAcceptanceHarness.ExchangeResult subgroup =
+                harness.createSubgroup(parentId.value().toString(), "attacker-subgroup");
+        subgroup.requireStatus(403);
+        subgroup.requireMediaType("application/problem+json");
+        conflictProblemResponse = root.checkedJson();
     }
 
     @Then("the attempt is denied without creating a group, a reservation, or any route data")
@@ -274,6 +290,20 @@ public final class VanillaGraphicalWebSteps {
                 .anyMatch(group -> group.slug().value().equals(attemptedSlug));
         if (created) {
             throw new AssertionError("Denied attempt still created group/reservation/route for '" + attemptedSlug + "'");
+        }
+        // The denied subgroup attempt must not have created any subgroup under
+        // the stable parent 'engineering' (no mutation, no reservation, no route).
+        GroupId parentId = seededGroupIds.get("engineering");
+        if (parentId == null) {
+            throw new AssertionError(
+                    "Parent root 'engineering' was not seeded");
+        }
+        long subgroupCount = harness.adapter()
+                .findSubgroups(parentId, Integer.MAX_VALUE).block().groups().size();
+        if (subgroupCount != 0) {
+            throw new AssertionError(
+                    "Denied subgroup attempt still created a subgroup under "
+                            + "'engineering' (count=" + subgroupCount + ")");
         }
     }
 
@@ -394,6 +424,11 @@ public final class VanillaGraphicalWebSteps {
             harness.setCapabilities(Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
                     LIST_GROUPS, READ_GROUP));
         }
+        // Seed one immediate child subgroup and one immediate repository under
+        // the fetched group so the representation genuinely carries immediate
+        // children and repositories (REQ-WEB-011), never a recursive tree.
+        seedSubgroup("engineering/platform/security/ops", null);
+        seedImmediateRepository("engineering/platform/security", "docs");
         NamespaceCatalogRestAcceptanceHarness.ExchangeResult exchange =
                 harness.fetchGroup(lastGroupId);
         exchange.requireStatus(200);
@@ -431,20 +466,75 @@ public final class VanillaGraphicalWebSteps {
     @Then("it contains only the immediate child groups and immediate repositories of that group")
     public void containsOnlyImmediateChildrenAndRepositories() {
         Map<String, Object> body = checkedResponse();
-        if (body.containsKey("children") || body.containsKey("groups")
-                || body.containsKey("repositories")) {
+        Object childrenObj = body.get("children");
+        Object reposObj = body.get("repositories");
+        if (childrenObj == null || reposObj == null) {
             throw new AssertionError(
-                    "Group representation embeds a recursive descendant tree");
+                    "Group representation must include immediate child groups "
+                            + "and immediate repositories (REQ-WEB-011)");
+        }
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> children =
+                (List<Map<String, Object>>) childrenObj;
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> repos =
+                (List<Map<String, Object>>) reposObj;
+        if (children.isEmpty()) {
+            throw new AssertionError(
+                    "Group representation must contain immediate child groups");
+        }
+        if (repos.isEmpty()) {
+            throw new AssertionError(
+                    "Group representation must contain immediate repositories");
+        }
+        for (Map<String, Object> child : children) {
+            if (child.containsKey("children")
+                    || child.containsKey("groups")
+                    || child.containsKey("repositories")) {
+                throw new AssertionError(
+                        "Child summary embeds a recursive descendant tree");
+            }
+        }
+        for (Map<String, Object> repo : repos) {
+            if (repo.containsKey("children")
+                    || repo.containsKey("groups")
+                    || repo.containsKey("repositories")) {
+                throw new AssertionError(
+                        "Repository entry embeds a recursive descendant tree");
+            }
         }
     }
 
     @Then("it contains no recursive descendant tree")
     public void containsNoRecursiveDescendantTree() {
         Map<String, Object> body = checkedResponse();
-        if (body.containsKey("children") || body.containsKey("groups")
-                || body.containsKey("repositories")) {
+        Object childrenObj = body.get("children");
+        Object reposObj = body.get("repositories");
+        if (childrenObj == null || reposObj == null) {
             throw new AssertionError(
-                    "Group representation embeds a recursive descendant tree");
+                    "Group representation missing immediate children/repositories");
+        }
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> children =
+                (List<Map<String, Object>>) childrenObj;
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> repos =
+                (List<Map<String, Object>>) reposObj;
+        for (Map<String, Object> child : children) {
+            if (child.containsKey("children")
+                    || child.containsKey("groups")
+                    || child.containsKey("repositories")) {
+                throw new AssertionError(
+                        "Group representation embeds a recursive descendant tree");
+            }
+        }
+        for (Map<String, Object> repo : repos) {
+            if (repo.containsKey("children")
+                    || repo.containsKey("groups")
+                    || repo.containsKey("repositories")) {
+                throw new AssertionError(
+                        "Group representation embeds a recursive descendant tree");
+            }
         }
     }
 
@@ -627,15 +717,53 @@ public final class VanillaGraphicalWebSteps {
 
     @Then("every nested creation is authorized again against the stable parent GroupId at execution time")
     public void everyNestedCreationAuthorizedAgain() {
-        // createSubgroup resolves capabilities against the stable parent GroupId
-        // at execution time before any subgroup is admitted or persisted; no
-        // browser-held path, prior page, or emitted link is authorization.
+        // The created subgroup must carry the immutable stable parent GroupId
+        // (never a route or slug), proving authorization was resolved against
+        // the stable parent GroupId at execution time.
+        Map<String, Object> body = checkedResponse();
+        Object parentGroupId = body.get("parentGroupId");
+        if (!"e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6".equals(parentGroupId)) {
+            throw new AssertionError(
+                    "Created subgroup was not authorized against the stable "
+                            + "parent GroupId: parentGroupId=" + parentGroupId);
+        }
+        // Re-authorize a second nested creation against the stable parent
+        // GroupId at execution time through the real RouterFunction route; the
+        // handler resolves capabilities against that stable parent identity
+        // before any subgroup, reservation, or route is created.
+        NamespaceCatalogRestAcceptanceHarness.ExchangeResult nested =
+                harness.createSubgroup((String) parentGroupId, "nested");
+        nested.requireStatus(201);
     }
 
     @Then("the model has no business-defined fixed depth and permits arbitrary nesting through one-level navigation")
     public void modelHasNoFixedDepth() {
-        // The domain admits arbitrary nesting depth; navigation is bounded to
-        // one level at a time, never a recursive descendant tree.
+        // Real arbitrary-depth check: create a subgroup at depth > 1 under the
+        // just-created subgroup and verify its stable parent GroupId and
+        // canonical route derive from the ancestor slugs. This proves the model
+        // has no business-defined fixed depth; navigation stays bounded one-level.
+        Map<String, Object> body = checkedResponse();
+        Object createdGroupId = body.get("groupId");
+        if (createdGroupId == null) {
+            throw new AssertionError(
+                    "Created subgroup missing stable GroupId");
+        }
+        NamespaceCatalogRestAcceptanceHarness.ExchangeResult nested =
+                harness.createSubgroup((String) createdGroupId, "security");
+        nested.requireStatus(201);
+        Map<String, Object> nestedBody = nested.checkedJson();
+        Object parentGroupId = nestedBody.get("parentGroupId");
+        if (!createdGroupId.equals(parentGroupId)) {
+            throw new AssertionError(
+                    "Depth-2 subgroup was not authorized against the stable "
+                            + "parent GroupId: parentGroupId=" + parentGroupId);
+        }
+        Object route = nestedBody.get("route");
+        if (!"engineering/platform/security".equals(route)) {
+            throw new AssertionError(
+                    "Depth-2 canonical route '" + route
+                            + "' is not derived from ancestor slugs");
+        }
     }
 
     // =========================================================================
@@ -796,6 +924,34 @@ public final class VanillaGraphicalWebSteps {
             throw new AssertionError(
                     "Repository did not reserve sibling slug '" + siblingSlug + "'");
         }
+    }
+
+    /**
+     * Seeds a repository located directly in the given group's canonical path
+     * (immediate, non-recursive) through the real adapter. The repository name
+     * is reserved in the shared sibling namespace under that parent scope.
+     *
+     * <p>{@code catalog_repository.group_path} references {@code namespace_group(path)},
+     * so the group-path hierarchy rows are created first through the real adapter.</p>
+     */
+    private void seedImmediateRepository(String canonicalGroupPath, String repoName) {
+        NamespacePath groupPath = new NamespacePath(List.of(canonicalGroupPath.split("/")));
+        List<String> segments = groupPath.segments();
+        List<String> prefix = new ArrayList<>();
+        for (int i = 0; i < segments.size(); i++) {
+            prefix.add(segments.get(i));
+            NamespacePath path = new NamespacePath(List.copyOf(prefix));
+            NamespacePath parent = i == 0
+                    ? null
+                    : new NamespacePath(List.copyOf(prefix.subList(0, i)));
+            harness.adapter().createGroup(new GroupRow(path, parent)).block();
+        }
+        List<String> repoSegments = new ArrayList<>(groupPath.segments());
+        repoSegments.add(repoName);
+        NamespacePath canonicalPath = new NamespacePath(List.copyOf(repoSegments));
+        harness.adapter().createRepository(new RepositoryRow(
+                UUID.randomUUID(), groupPath, repoName, canonicalPath))
+                .block();
     }
 
     @SuppressWarnings("unchecked")

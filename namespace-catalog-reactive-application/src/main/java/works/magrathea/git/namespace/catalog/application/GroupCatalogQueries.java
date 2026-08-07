@@ -37,4 +37,18 @@ public interface GroupCatalogQueries {
      * @return the bounded one-level page
      */
     Mono<GroupPage> listSubgroups(GroupId parentId, int limit);
+
+    /**
+     * Lists the immediate repositories of one group as a bounded one-level page.
+     *
+     * <p>Only repositories whose {@code group_path} equals the group's canonical
+     * namespace path are included; repositories nested in descendant subgroups
+     * are never projected. When the group is absent the query emits empty and no
+     * repository page is built.</p>
+     *
+     * @param groupId the stable {@link GroupId} of the parent group
+     * @param limit   the maximum number of repositories in one page
+     * @return the bounded one-level repository page
+     */
+    Mono<RepositoryPage> listRepositories(GroupId groupId, int limit);
 }

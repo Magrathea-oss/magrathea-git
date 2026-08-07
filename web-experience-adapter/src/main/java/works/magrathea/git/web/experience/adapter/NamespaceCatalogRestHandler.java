@@ -17,6 +17,7 @@ import works.magrathea.git.namespace.catalog.application.GroupCatalogCommands;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogQueries;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogSiblingConflictException;
 import works.magrathea.git.namespace.catalog.application.GroupPage;
+import works.magrathea.git.namespace.catalog.application.RepositoryPage;
 import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.GroupSlug;
@@ -210,10 +211,19 @@ public final class NamespaceCatalogRestHandler {
                         return Mono.error(new ResourceNotFoundException(
                                 "group is absent or not readable"));
                     }
-                    return queries.findGroupById(groupId)
+                    Mono<Group> group = queries.findGroupById(groupId)
                             .switchIfEmpty(Mono.error(new ResourceNotFoundException(
-                                    "group is absent or not readable")))
-                            .map(group -> groupRepresentation(groupId, group, caps));
+                                    "group is absent or not readable")));
+                    // Bounded one-level page of immediate child groups and
+                    // immediate repositories of this group. Neither ever
+                    // projects a recursive descendant tree.
+                    Mono<GroupPage> children = queries.listSubgroups(groupId, pageLimit);
+                    Mono<RepositoryPage> repositories =
+                            queries.listRepositories(groupId, pageLimit);
+                    return Mono.zip(group, children, repositories)
+                            .map(tuple -> groupRepresentation(
+                                    groupId, tuple.getT1(), caps,
+                                    tuple.getT2(), tuple.getT3()));
                 });
     }
 
@@ -323,8 +333,21 @@ public final class NamespaceCatalogRestHandler {
         return Map.copyOf(result);
     }
 
+    /**
+     * Group representation for a freshly created group (no immediate children or
+     * repositories yet): delegates to the bounded one-level form with empty pages.
+     */
     private Map<String, Object> groupRepresentation(
             GroupId groupId, Group group, Set<String> capabilities) {
+        return groupRepresentation(
+                groupId, group, capabilities,
+                new GroupPage(java.util.List.of(), pageLimit, false),
+                new RepositoryPage(java.util.List.of(), pageLimit, false));
+    }
+
+    private Map<String, Object> groupRepresentation(
+            GroupId groupId, Group group, Set<String> capabilities,
+            GroupPage children, RepositoryPage repositories) {
         HalRepresentation hal = HalRepresentation.atOrigin(publicOrigin)
                 .self(URI.create(String.format(GROUP_FETCH_TEMPLATE,
                         groupId.value().toString())));
@@ -353,7 +376,47 @@ public final class NamespaceCatalogRestHandler {
             result.put("parentGroupId", subgroupScope.parentId().value().toString());
         }
         result.put("route", group.route().canonicalPath());
+        // Bounded one-level immediate children and repositories (never a
+        // recursive descendant tree), authorization-filtered affordances.
+        result.put("children", children.groups().stream()
+                .map(child -> childSummary(child.id(), child, capabilities))
+                .toList());
+        result.put("repositories", repositories.repositories().stream()
+                .map(repo -> Map.of(
+                        "repositoryId", repo.repositoryId().toString(),
+                        "name", repo.name(),
+                        "canonicalPath", repo.canonicalPath()))
+                .toList());
         result.put("_links", links);
+        return Map.copyOf(result);
+    }
+
+    /**
+     * One-level summary of an immediate child {@link Group} with
+     * authorization-filtered {@code _links}. Never nests deeper descendants.
+     */
+    private Map<String, Object> childSummary(
+            GroupId groupId, Group group, Set<String> capabilities) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("groupId", groupId.value().toString());
+        result.put("slug", group.slug().value());
+        if (group.scope() instanceof SubgroupScope subgroupScope) {
+            result.put("parentGroupId", subgroupScope.parentId().value().toString());
+        }
+        result.put("route", group.route().canonicalPath());
+        Map<String, Object> links = new LinkedHashMap<>();
+        links.put(SELF_REL, Map.of(
+                "href", publicOrigin.resolve(String.format(
+                        GROUP_FETCH_TEMPLATE, groupId.value().toString())).toASCIIString(),
+                "templated", false));
+        if (capabilities.contains(CAPABILITY_READ_GROUP)
+                || capabilities.contains(CAPABILITY_LIST_GROUPS)) {
+            links.put(CHILD_GROUPS_NAVIGATION_REL, Map.of(
+                    "href", publicOrigin.resolve(String.format(
+                            SUBGROUP_LISTING_TEMPLATE, groupId.value().toString())).toASCIIString(),
+                    "templated", false));
+        }
+        result.put("_links", Map.copyOf(links));
         return Map.copyOf(result);
     }
 

@@ -1,7 +1,9 @@
 package works.magrathea.git.namespace.catalog.repository.application;
 
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
+import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 
 /**
  * Query port for the current-state namespace group catalog.
@@ -37,4 +39,17 @@ public interface NamespaceGroupCatalogQueryRepository {
      * @return the row, or {@code Mono.empty()} when absent
      */
     Mono<NamespaceGroupRow> findGroupById(GroupId id);
+
+    /**
+     * Lists repositories located directly in a group's namespace path.
+     *
+     * <p>This is an immediate, non-recursive sibling query: only repositories
+     * whose {@code group_path} equals {@code groupPath} are returned, never
+     * repositories nested in descendant subgroups. The result is emitted as a
+     * {@code Flux} (0..N) and is bounded by the caller into a one-level page.</p>
+     *
+     * @param groupPath the canonical namespace path of the parent group
+     * @return the immediate repositories of that group, 0..N
+     */
+    Flux<RepositoryRow> findRepositoriesIn(NamespacePath groupPath);
 }

@@ -8,10 +8,12 @@ import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.GroupSlug;
 import works.magrathea.git.namespace.catalog.domain.InstallationRootScope;
+import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
 
 /**
  * Application orchestration for the namespace group catalog REST slice.
@@ -93,6 +95,34 @@ public final class GroupCatalogService
                                 .toList(),
                         page.limit(),
                         page.hasMore()));
+    }
+
+    @Override
+    public Mono<RepositoryPage> listRepositories(GroupId groupId, int limit) {
+        Objects.requireNonNull(groupId, "groupId");
+        if (limit <= 0) {
+            throw new IllegalArgumentException("page limit must be positive");
+        }
+        return queries.findGroupById(groupId)
+                .flatMap(group -> {
+                    NamespacePath groupPath =
+                            new NamespacePath(group.route().segments());
+                    return queries.findRepositoriesIn(groupPath)
+                            .take(limit + 1)
+                            .map(row -> new RepositoryListItem(
+                                    row.repositoryId(),
+                                    row.name(),
+                                    row.canonicalPath().canonicalPath()))
+                            .collectList()
+                            .map(items -> {
+                                boolean hasMore = items.size() > limit;
+                                List<RepositoryListItem> bounded = hasMore
+                                        ? List.copyOf(items.subList(0, limit))
+                                        : items;
+                                return new RepositoryPage(
+                                        bounded, limit, hasMore);
+                            });
+                });
     }
 
     private static NamespaceGroupRow toRow(Group group) {

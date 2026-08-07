@@ -45,10 +45,13 @@ public final class LocalGroupCatalogAuthorizationPort
                         return Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
                                 LIST_GROUPS, READ_GROUP);
                     }
-                    // Authenticated non-administrator: may list and read groups.
-                    // No private-group ACL exists yet; concealment is deferred to
-                    // the permission/subgroup slice.
-                    return Set.of(LIST_GROUPS, READ_GROUP);
+                    // Authenticated non-administrator: may list root groups, but
+                    // is NOT granted READ_GROUP. No private-group/permission ACL
+                    // exists yet, so the system cannot distinguish readable from
+                    // unreadable groups for a non-administrator; withholding
+                    // READ_GROUP keeps absent and unreadable group fetches behind
+                    // the same concealed RFC 9457 404 (REQ-WEB-017).
+                    return Set.of(LIST_GROUPS);
                 });
     }
 }

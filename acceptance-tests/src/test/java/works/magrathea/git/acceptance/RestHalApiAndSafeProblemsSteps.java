@@ -19,6 +19,12 @@ public final class RestHalApiAndSafeProblemsSteps {
     private String condition;
     private boolean groupCatalogProblemRequest;
     private String problemMediaType;
+    private String existingGroupId;
+    private Map<String, Object> absentProblemBody;
+
+    /** Absent group UUID: no {@code namespace_group_catalog} row exists. */
+    private static final String ABSENT_GROUP_ID =
+            "11111111-2222-3333-4444-555555555555";
 
     // --- REQ-API-001 fields ---
     private String configuredPublicOrigin;
@@ -228,8 +234,14 @@ public final class RestHalApiAndSafeProblemsSteps {
                 SharedScenarioContext.namespaceCatalogRestHarness;
         if (harness != null) {
             harness.setPrincipal(principal);
-            harness.setCapabilities(
-                    java.util.Set.of("LIST_GROUPS", "READ_GROUP"));
+            // The non-administrator principal is NOT granted READ_GROUP, so an
+            // existing group is unreadable and must collapse to the same
+            // concealed 404 as an absent group (REQ-WEB-017).
+            harness.setCapabilities(java.util.Set.of("LIST_GROUPS"));
+            // Seed an existing group so both branches (absent and
+            // existing-unreadable) are exercised against current state.
+            existingGroupId = "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6";
+            harness.seedRootGroup("engineering", existingGroupId);
         }
     }
 
@@ -250,6 +262,22 @@ public final class RestHalApiAndSafeProblemsSteps {
                 || body.containsKey("parentGroupId")) {
             throw new AssertionError(
                     "Concealed 404 body reveals group-existence detail");
+        }
+        // The absent branch and the existing-unreadable branch must be
+        // indistinguishable except for the opaque per-response instance.
+        if (absentProblemBody == null) {
+            throw new AssertionError(
+                    "REQ-WEB-017 requires an absent-group 404 body to compare");
+        }
+        Map<String, Object> absentWithout =
+                copyWithout(absentProblemBody, "instance");
+        Map<String, Object> existingWithout =
+                copyWithout(problemResponse, "instance");
+        if (!absentWithout.equals(existingWithout)) {
+            throw new AssertionError(
+                    "Absent and unreadable group 404 bodies are not "
+                            + "indistinguishable: absent=" + absentProblemBody
+                            + " existing=" + problemResponse);
         }
     }
 
@@ -293,22 +321,40 @@ public final class RestHalApiAndSafeProblemsSteps {
     @When("the API rejects the request")
     public void apiRejectsRequest() {
         if (groupCatalogProblemRequest) {
-            // REQ-WEB-017: drive a real GET through the RouterFunction route so
-            // the 404 problem body and media type come from the server, never a
-            // self-constructed ProblemBuilder fixture.
+            // REQ-WEB-017: drive real GETs through the RouterFunction route so
+            // the 404 problem bodies and media types come from the server, never
+            // a self-constructed ProblemBuilder fixture. Both the absent branch
+            // and the existing-unreadable branch must produce one identical safe
+            // 404 (same type/title/status/body shape, opaque urn:uuid instance).
             NamespaceCatalogRestAcceptanceHarness harness =
                     SharedScenarioContext.namespaceCatalogRestHarness;
             if (harness == null) {
                 throw new AssertionError(
                         "REQ-WEB-017 requires the namespace-catalog REST harness");
             }
-            NamespaceCatalogRestAcceptanceHarness.ExchangeResult exchange =
-                    harness.fetchAbsentGroup(
-                            "11111111-2222-3333-4444-555555555555");
-            exchange.requireStatus(404);
-            exchange.requireMediaType("application/problem+json");
-            problemResponse = exchange.checkedJson();
-            problemMediaType = exchange.mediaType();
+            NamespaceCatalogRestAcceptanceHarness.ExchangeResult absent =
+                    harness.fetchAbsentGroup(ABSENT_GROUP_ID);
+            absent.requireStatus(404);
+            absent.requireMediaType("application/problem+json");
+            Map<String, Object> absentBody = absent.checkedJson();
+            absentProblemBody = absentBody;
+
+            NamespaceCatalogRestAcceptanceHarness.ExchangeResult existing =
+                    harness.fetchAbsentGroup(existingGroupId);
+            existing.requireStatus(404);
+            existing.requireMediaType("application/problem+json");
+            Map<String, Object> existingBody = existing.checkedJson();
+
+            if (!copyWithout(absentBody, "instance")
+                    .equals(copyWithout(existingBody, "instance"))) {
+                throw new AssertionError(
+                        "Absent and unreadable group 404 bodies are not "
+                                + "indistinguishable: absent=" + absentBody
+                                + " existing=" + existingBody);
+            }
+            // Validate the existing-unreadable branch as the primary response.
+            problemResponse = existingBody;
+            problemMediaType = existing.mediaType();
             return;
         }
         problemResponse = switch (condition) {
