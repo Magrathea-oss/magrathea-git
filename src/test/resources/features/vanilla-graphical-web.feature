@@ -1,11 +1,12 @@
 @UC-VANILLA-GRAPHICAL-WEB
-Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST API
-  Web clients and the same-origin single-page application manage root groups and
-  nested subgroups through bounded, one-level REST endpoints. Every group is a stable
-  UUID-backed aggregate root; the canonical route is derived routing/display data and
-  is resolved to stable GroupId before any authorization decision. HAL affordances
-  describe what the current principal may presently attempt, while the server remains
-  the authority, and rejected requests return stable safe RFC 9457 problems.
+Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted repositories through the REST API
+  Web clients and the same-origin single-page application manage root groups, nested
+  subgroups, and hosted repositories through bounded, one-level REST endpoints. Every
+  group and repository is a stable UUID-backed aggregate root; the canonical route is
+  derived routing/display data and is resolved to stable GroupId or repository identity
+  before any authorization decision. HAL affordances describe what the current
+  principal may presently attempt, while the server remains the authority, and
+  rejected requests return stable safe RFC 9457 problems.
 
   # NOTE (re-author): this feature file was re-authored to focus on the
   # namespace-catalog group/subgroup REST API + HATEOAS + safe problems layer, per the
@@ -35,6 +36,25 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST 
   # - One shared sibling slug namespace per parent scope (a child group and a repository cannot share a slug).
   # - Route -> stable GroupId resolution happens BEFORE authorization; authorization by stable GroupId at execution time.
   # - HAL links use self + urn:magrathea-git:rel:<kebab-case>; mutation links are authorization-filtered affordances.
+
+  # Repository REST facts reused from authoritative contracts:
+  # - RepositoryId is a stable immutable UUID; repository name grammar is [A-Za-z0-9][A-Za-z0-9._-]{0,99} (bounded transport shape).
+  # - Canonical path is derived from immutable ancestor slugs + the admitted repository name; never authorization identity.
+  # - One shared sibling namespace per parent scope: a repository name and a child-group slug collide and map to HTTP 409.
+  # - Stable repository identity is resolved BEFORE authorization for fetch (REQ-NS-003); absent/unreadable -> concealed safe 404.
+  # - In LOCAL mode only the sole immutable admin holds CREATE_REPOSITORY/READ_REPOSITORY; non-admins get LIST_REPOSITORIES only.
+  # - Repository listing is bounded one-level HAL (self + create-repository affordance); detail uses self + repositories-navigation/create.
+
+  # NOTE (repository REST slice, roadmap step 2): this file extends REQ-WEB-010..020
+  # with the repository REST surface REQ-WEB-021..029 — list/create/fetch repositories
+  # under the namespace-catalog REST handler, shared-sibling 409, stable-identity fetch
+  # before authorization, authorization-filtered repository HATEOAS links, and reactive
+  # WebFlux codec serialization. Production/application/infrastructure/bootstrap are
+  # implemented by story-driven commit 1fb9353 (full reactor green: 8565 tests, 0 failures),
+  # but the executable acceptance scenarios do NOT yet run: no acceptance glue/suites
+  # exist for REQ-WEB-021..029, so every new scenario is honestly tagged @not-implemented
+  # and must not be claimed validated until story-driven adds step definitions/suites
+  # and the relevant acceptance runner passes.
 
   @REQ-WEB-010 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: List root groups as a bounded one-level page
@@ -152,3 +172,114 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy through the REST 
     And it retains the returned bearer token only in JavaScript process memory and sends it only as an Authorization bearer credential
     And a page reload or close loses the memory-only bearer and requires sign-in again before any protected request
     And it renders no Governance, Policy, or pull-request link for "VANILLA" repositories
+
+  @REQ-WEB-021 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: List repositories of a group as a bounded one-level HAL page
+    Given the authenticated local-administrator UUID "86bbc59a-fdb8-47f7-9254-ece0389a637d" is the sole administrator
+    And root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
+    And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
+    And repository "engineering/platform/road-runner" exists in that subgroup with stable repositoryId "11111111-2222-3333-4444-555555555555"
+    When the administrator requests the repository listing of the subgroup "engineering/platform"
+    Then the response lists only immediate repositories of that subgroup with their stable repositoryIds, names, and canonical routes
+    And the listing is bounded and states whether it is complete or truncated through a "page" object
+    And it contains only immediate repositories and never a recursive descendant tree
+    And each repository summary carries a "self" link to its stable repository identity
+    And the listing advertises the "urn:magrathea-git:rel:create-repository" mutation affordance only because the administrator may create repositories
+    And a client reaches deeper repositories or groups by following links one level at a time
+
+  @REQ-WEB-022 @functional-requirement @not-implemented
+  Scenario: Create a repository under a stable parent group
+    Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
+    And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
+    And the authenticated local administrator currently holds repository-creation authorization for that stable parent GroupId
+    When the administrator creates repository "road-runner" under "engineering/platform"
+    Then the response returns one stable immutable UUID "repositoryId" that is the repository aggregate identity
+    And the repository's immutable parent GroupId is "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
+    And the admitted repository name "road-runner" satisfies the bounded transport grammar "[A-Za-z0-9][A-Za-z0-9._-]{0,99}"
+    And its canonical path is derived from the immutable ancestor slugs plus the admitted name and equals "engineering/platform/road-runner"
+    And the shared sibling namespace under parent GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d" reserves the admitted name "road-runner"
+    And every repository creation is authorized again against the stable parent GroupId at execution time
+    And the response status is 201 Created with media type "application/json"
+
+  @REQ-WEB-023 @functional-requirement @not-implemented
+  Scenario: Create a repository below several subgroup levels with a derived canonical path
+    Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
+    And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
+    And subgroup "engineering/platform/security" has stable GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a"
+    When the administrator creates repository "key-service" under "engineering/platform/security"
+    Then the repository has the canonical path "engineering/platform/security/key-service"
+    And it is listed in the "engineering/platform/security" group
+    And its immutable parent GroupId is "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a"
+    And the canonical path is derived from the immutable ancestor slugs "engineering", "platform", and "security" plus the admitted name
+
+  @REQ-WEB-024 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Reject a duplicate repository name within the shared sibling namespace
+    Given subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
+    And one child group and one repository share one sibling slug namespace under that stable parent scope
+    And repository "engineering/platform/road-runner" already reserves the admitted name "road-runner"
+    When the administrator attempts to create another repository reserving the admitted name "road-runner" under the same parent scope
+    Then the attempt is rejected with a 409 sibling-conflict problem
+    And its media type is "application/problem+json"
+    And its type is "urn:magrathea-git:problem:sibling-conflict"
+    And its title and safe extension shape are stable for that problem type
+    And no duplicate repository identity, reservation, or canonical path is created
+    And no silent normalization, renaming, or type-based fallback resolves the conflict
+    And a child-group slug and a repository name cannot both reserve the same sibling under one parent scope
+
+  @REQ-WEB-025 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Deny repository creation to a principal without current authorization
+    Given the installation runs in "LOCAL" mode with exactly one immutable local-administrator UUID
+    And an authenticated non-administrator principal is granted only LIST_REPOSITORIES and never CREATE_REPOSITORY or READ_REPOSITORY
+    And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
+    When the non-administrator attempts to create a repository under that stable parent group
+    Then the attempt is denied without creating a repository, a reservation, or any canonical route data
+    And the response status is 403 with media type "application/problem+json"
+    And its type is "urn:magrathea-git:problem:forbidden"
+    And no browser-held principal name, namespace path, prior page, or previously emitted capability link is used as authorization evidence
+
+  @REQ-WEB-026 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Conceal absent and unreadable repositories behind one generic safe 404 problem
+    Given authenticated principal "alice" submits a request for an absent repository or an unreadable private repository
+    And "alice" has no READ_REPOSITORY capability for that repository
+    When the API rejects the request
+    Then the response status is 404
+    And its media type is "application/problem+json"
+    And its type is "urn:magrathea-git:problem:resource-not-found"
+    And its title and safe extension shape are stable for that problem type
+    And its instance is only an opaque "urn:uuid:<correlation-id>"
+    And the response is indistinguishable for an absent repository and an unreadable repository
+    And no repository storage path or canonical route is used as authorization evidence
+    And the response contains no stack trace, database or Git path, hash, token, key material, account-existence detail, or internal authorization reasoning
+
+  @REQ-WEB-027 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Fetch one repository by stable identity after route-to-identity resolution before authorization
+    Given repository "engineering/platform/security/key-service" has stable repositoryId "22222222-3333-4444-5555-666666666666"
+    And an inbound canonical route or storage path may be present but authorization uses the resolved stable repository identity, not the route
+    When the administrator requests the repository by its stable repositoryId
+    Then the stable repository identity is resolved before any authorization decision
+    And the representation is authorized against the stable repository identity at execution time before any projection is built
+    And it presents the stable repositoryId, the admitted name, the immutable parent GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a", and the canonical path "engineering/platform/security/key-service"
+    And it contains no recursive descendant tree
+
+  @REQ-WEB-028 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Advertise repository HATEOAS links that are authorization-filtered affordances
+    Given the configured public origin is "https://git.example.test"
+    And the authenticated local administrator may read and create repositories
+    And authenticated principal "alice" may list repositories but may not create or read repository details
+    When the administrator requests a repository detail and "alice" requests the same repository listing
+    Then the detail representation's "_links" object contains a "self" link using the configured public origin
+    And it advertises "urn:magrathea-git:rel:repositories-navigation" and "urn:magrathea-git:rel:create-repository" only because the administrator may read/list/create repositories
+    And the listing requested by "alice" omits the "urn:magrathea-git:rel:create-repository" affordance because she may not create repositories
+    And every advertised link uses either a registered relation or a "urn:magrathea-git:rel:<kebab-case-name>" relation
+    And each mutation link is only an authorized affordance, not an authorization grant
+    And following a link repeats authentication, resolution, and execution-time authorization against current state
+    And omitting a link never acts as the enforcement boundary
+
+  @REQ-WEB-029 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Serialize repository representations through reactive WebFlux codecs
+    Given the namespace-catalog REST endpoints are served by a Spring WebFlux reactive application
+    When the administrator requests a repository representation or listing
+    Then the response is produced by reactive codecs with media type "application/hal+json" for the repository listing and "application/json" for repository payloads
+    And one repository fetch emits one result and one repository-listing request emits one bounded page
+    And production code does not block an event-loop thread and performs no internal subscribe or block
+    And blocking persistence or projection work runs behind its dedicated bounded scheduler

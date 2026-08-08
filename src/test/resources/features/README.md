@@ -7,17 +7,17 @@ Each scenario has one repository-unique stable `@REQ-*` identifier, at least one
 ## Current inventory
 
 - **21 feature files**
-- **115 unique requirements**
-- **101 functional-tagged / 95 non-functional-tagged requirements** (classifications overlap)
-- **189 concrete cases** after expanding Scenario Outlines
+- **124 unique requirements**
+- **110 functional-tagged / 102 non-functional-tagged requirements** (classifications overlap)
+- **198 concrete cases** after expanding Scenario Outlines
 - **84 `@implemented-and-validated`**
 - **5 `@implemented-not-e2e-validated`**
 - **5 `@partial`**
 - **1 `@placeholder`**
-- **20 `@not-implemented`**
+- **29 `@not-implemented`**
 - **0 `@needs-review`**
 
-`REQ-GOV-032.1..032.2`, `REQ-GOV-033.1..033.6`, and `REQ-GOV-034.1..034.8` are distinct source IDs and reconcile without duplicates. `REQ-GOV-030` is now a generic workflow-neutral v3 requirement and is not implemented; `REQ-GOV-035` alone remains partial with a focused IT RED in that feature. `REQ-GOV-036.1` is placeholder, `.2/.3` are partial; `REQ-GOV-037` is not implemented with a focused IT RED; and `REQ-GOV-034.1..034.8` remain not implemented despite syntactic fixture/glue execution. `REQ-REPO-004` and `REQ-SSH-SVC-005/006` are implemented-and-validated for stopped-service vanilla provisioning, external host-socket Git interoperability, and process-level restart persistence; Docker bridge E2E remains narrower unvalidated deployment evidence. `vanilla-graphical-web.feature` carries the namespace-catalog group/subgroup REST-API requirements `REQ-WEB-010..020`: `REQ-WEB-010..017` and `REQ-WEB-019` are implemented-and-validated, `REQ-WEB-018` is partial (HAL `_links` wiring without a dedicated acceptance suite), and `REQ-WEB-020` is not implemented (same-origin SPA deferred). The superseded draft IDs `REQ-WEB-004..009` were removed in the re-author and are reconciled against ADR 0017 (see the ARC42 appendix); they are not part of the 114-requirement inventory.
+`REQ-GOV-032.1..032.2`, `REQ-GOV-033.1..033.6`, and `REQ-GOV-034.1..034.8` are distinct source IDs and reconcile without duplicates. `REQ-GOV-030` is now a generic workflow-neutral v3 requirement and is not implemented; `REQ-GOV-035` alone remains partial with a focused IT RED in that feature. `REQ-GOV-036.1` is placeholder, `.2/.3` are partial; `REQ-GOV-037` is not implemented with a focused IT RED; and `REQ-GOV-034.1..034.8` remain not implemented despite syntactic fixture/glue execution. `REQ-REPO-004` and `REQ-SSH-SVC-005/006` are implemented-and-validated for stopped-service vanilla provisioning, external host-socket Git interoperability, and process-level restart persistence; Docker bridge E2E remains narrower unvalidated deployment evidence. `vanilla-graphical-web.feature` carries the namespace-catalog REST-API requirements `REQ-WEB-010..029`: `REQ-WEB-010..017` and `REQ-WEB-019` are implemented-and-validated, `REQ-WEB-018` is partial (HAL `_links` wiring without a dedicated acceptance suite), and `REQ-WEB-020` is not implemented (same-origin SPA deferred). The repository REST surface `REQ-WEB-021..029` (roadmap step 2 — list/create/fetch repositories under the namespace-catalog REST handler, shared-sibling 409, stable-identity fetch before authorization, authorization-filtered repository HATEOAS links, reactive WebFlux codec serialization) is authored here but is `@not-implemented`: production/application/infrastructure/bootstrap exist at commit `1fb9353` (full reactor green), yet no acceptance glue/suites run these scenarios yet, so they must not be claimed validated until story-driven adds step definitions/suites and the relevant acceptance runner passes. The superseded draft IDs `REQ-WEB-004..009` were removed in the re-author and are reconciled against ADR 0017 (see the ARC42 appendix); they are not part of the 124-requirement inventory.
 
 | Feature file | REQs | Cases | Implemented-and-validated | Implemented-not-e2e-validated | Partial | Placeholder | Not implemented |
 | --- | ---: | ---: | --- | --- | --- | --- | --- |
@@ -41,6 +41,6 @@ Each scenario has one repository-unique stable `@REQ-*` identifier, at least one
 | `ssh-public-key-identity.feature` | 4 | 6 | REQ-SSH-ID-001, REQ-SSH-ID-002, REQ-SSH-ID-003, REQ-SSH-ID-004 | — | — | — | — |
 | `stateless-local-and-oidc-security.feature` | 7 | 37 | REQ-AUTH-001, REQ-AUTH-002, REQ-AUTH-003, REQ-AUTH-004, REQ-AUTH-005, REQ-SEC-001, REQ-REACTIVE-001 | — | — | — | — |
 | `vanilla-git-over-ssh.feature` | 3 | 3 | REQ-REPO-004, REQ-SSH-SVC-005, REQ-SSH-SVC-006 | — | — | — | — |
-| `vanilla-graphical-web.feature` | 11 | 11 | REQ-WEB-010, REQ-WEB-011, REQ-WEB-012, REQ-WEB-013, REQ-WEB-014, REQ-WEB-015, REQ-WEB-016, REQ-WEB-017, REQ-WEB-019 | — | REQ-WEB-018 | — | REQ-WEB-020 |
+| `vanilla-graphical-web.feature` | 20 | 20 | REQ-WEB-010, REQ-WEB-011, REQ-WEB-012, REQ-WEB-013, REQ-WEB-014, REQ-WEB-015, REQ-WEB-016, REQ-WEB-017, REQ-WEB-019 | — | REQ-WEB-018 | — | REQ-WEB-020, REQ-WEB-021, REQ-WEB-022, REQ-WEB-023, REQ-WEB-024, REQ-WEB-025, REQ-WEB-026, REQ-WEB-027, REQ-WEB-028, REQ-WEB-029 |
 
 Detailed mapping, observed evidence boundaries, and links to every scenario are in [`docs/arc42/appendix-requirements.adoc`](../../../../docs/arc42/appendix-requirements.adoc).
