@@ -1048,6 +1048,8 @@ public final class SqliteNamespaceCatalogAdapter
 
     private Connection open() throws SQLException {
         Connection connection = DriverManager.getConnection(jdbcUrl);
+        boolean handedOff = false;
+        Throwable pendingFailure = null;
         try {
             try (Statement statement = connection.createStatement()) {
                 statement.execute("PRAGMA busy_timeout = " + busyTimeoutMilliseconds);
@@ -1057,14 +1059,27 @@ public final class SqliteNamespaceCatalogAdapter
             // production bootstrap never blocks on initialize(); each blocking
             // call opens a connection that triggers the one-time DDL if needed.
             ensureSchema(connection);
+            handedOff = true;
             return connection;
-        } catch (SQLException failure) {
-            try {
-                connection.close();
-            } catch (SQLException closeFailure) {
-                failure.addSuppressed(closeFailure);
-            }
+        } catch (SQLException | RuntimeException failure) {
+            // A typed migration-collision (a RuntimeException) is raised while
+            // schemaReady stays false, so a retry re-opens and re-runs the DDL.
+            // Both the SQLite failure and the runtime collision must release the
+            // connection deterministically; the finally below closes it when the
+            // connection was never handed off, and any close failure is attached
+            // to the in-flight exception instead of masking it.
+            pendingFailure = failure;
             throw failure;
+        } finally {
+            if (!handedOff) {
+                try {
+                    connection.close();
+                } catch (SQLException closeFailure) {
+                    if (pendingFailure != null) {
+                        pendingFailure.addSuppressed(closeFailure);
+                    }
+                }
+            }
         }
     }
 
