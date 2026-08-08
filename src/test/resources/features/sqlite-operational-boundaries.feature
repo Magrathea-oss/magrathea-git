@@ -44,3 +44,12 @@ Feature: Operate SQLite safely behind reactive application boundaries
     When the independent connection releases the writer lock and a fresh direct-authority metadata snapshot is read
     Then repository "engineering/platform/road-runner" is absent and the complete metadata snapshot is identical to the baseline
     And the attempted transaction was rolled back without any partial repository or associated metadata row
+
+  @REQ-SQLITE-004 @non-functional-requirement @implemented-and-validated
+  Scenario: A legacy sibling collision fails closed and releases every JDBC connection it opens
+    Given a legacy SQLite catalog already holds a cross-type sibling collision under one parent scope before the namespace-catalog migration backfill
+    And the production namespace catalog adapter is pointed at that legacy catalog through a recording JDBC boundary that counts opened and closed connections
+    When a request that must apply the migration schema against the persistent collision is issued
+    Then it raises the typed migration-collision error and releases the JDBC connection it opened
+    When the same request is repeated several times against the persistent collision
+    Then every repeated attempt raises the typed migration-collision error and no leaked connection accumulates
