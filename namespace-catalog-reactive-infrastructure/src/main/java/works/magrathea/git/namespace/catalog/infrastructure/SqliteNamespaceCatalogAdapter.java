@@ -232,12 +232,48 @@ public final class SqliteNamespaceCatalogAdapter
                         CREATE INDEX IF NOT EXISTS namespace_sibling_reservation_lookup
                         ON namespace_sibling_reservation(parent_scope, sibling_slug)
                         """);
+            // Legacy migration guard: a pre-upgrade catalog may already hold a
+            // cross-type sibling collision (a child-group slug and a repository
+            // name sharing the same parent scope). The backfill must fail closed
+            // on such a collision instead of silently letting INSERT OR IGNORE
+            // keep both source rows while reserving only the first slug. The
+            // detection runs before any backfill write so a failing migration
+            // leaves the source tables untouched and stays idempotent on retry.
+            try (ResultSet results = statement.executeQuery("""
+                    SELECT subgroup_sibling.parent_scope, subgroup_sibling.slug
+                    FROM (
+                        SELECT
+                            CASE WHEN scope = 'INSTALLATION_ROOT'
+                                 THEN NULL
+                                 ELSE substr(canonical_route, 1,
+                                     length(canonical_route) - length(slug) - 1)
+                            END AS parent_scope,
+                            slug
+                        FROM namespace_group_catalog
+                        WHERE scope != 'INSTALLATION_ROOT'
+                    ) AS subgroup_sibling
+                    JOIN (
+                        SELECT group_path AS parent_scope, name AS slug
+                        FROM catalog_repository
+                    ) AS repository_sibling
+                      ON subgroup_sibling.parent_scope = repository_sibling.parent_scope
+                     AND subgroup_sibling.slug = repository_sibling.slug
+                    LIMIT 1
+                    """)) {
+                if (results.next()) {
+                    String parentScope = results.getString(1);
+                    String slug = results.getString(2);
+                    throw new NamespaceCatalogMigrationCollisionException(
+                            "Legacy sibling collision: a child group and a repository share "
+                                    + "the same parent scope (parentScope='" + parentScope
+                                    + "', slug='" + slug + "'); migration fails closed");
+                }
+            }
             // Idempotent migration/backfill: reserve every sibling slug already
             // present in the pre-upgrade catalog so that, after upgrade, an
             // opposite-kind creation cannot coexist with a pre-upgrade sibling
             // collision. INSERT OR IGNORE keeps the backfill idempotent and safe
-            // when a pre-upgrade database already holds a cross-type collision
-            // (the first reservation wins and no migration error is raised).
+            // when no pre-upgrade cross-type collision exists.
             // Root groups key their reservation under the installation-root
             // scope; subgroups key it under their parent's canonical route
             // (route minus the subgroup's own slug).
