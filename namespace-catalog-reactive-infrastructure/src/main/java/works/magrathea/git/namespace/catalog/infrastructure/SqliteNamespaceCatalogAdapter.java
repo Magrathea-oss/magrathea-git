@@ -467,6 +467,30 @@ public final class SqliteNamespaceCatalogAdapter
     }
 
     @Override
+    public Mono<NamespaceGroupRow> findGroupByCanonicalPath(NamespacePath path) {
+        Objects.requireNonNull(path, "path");
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    SELECT group_id, slug, scope, parent_group_id, canonical_route
+                    FROM namespace_group_catalog
+                    WHERE canonical_route = ?
+                    """)) {
+                statement.setString(1, path.canonicalPath());
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()) {
+                        return null;
+                    }
+                    String scope = result.getString("scope");
+                    if ("INSTALLATION_ROOT".equals(scope)) {
+                        return rootRowFrom(result);
+                    }
+                    return subgroupRowFrom(result);
+                }
+            }
+        });
+    }
+
+    @Override
     public Mono<NamespaceGroupCatalogPage> findSubgroups(GroupId parentId, int limit) {
         Objects.requireNonNull(parentId, "parentId");
         if (limit <= 0) {
@@ -511,7 +535,21 @@ public final class SqliteNamespaceCatalogAdapter
                         statement.setString(2, repository.groupPath().canonicalPath());
                         statement.setString(3, repository.name());
                         statement.setString(4, repository.canonicalPath().canonicalPath());
-                        statement.executeUpdate();
+                        try {
+                            statement.executeUpdate();
+                        } catch (SQLException failure) {
+                            // A second repository already reserves the same
+                            // (group_path, name); map the same-kind collision to
+                            // the shared sibling-conflict so the REST surface
+                            // returns HTTP 409 (REQ-WEB-015 / shared sibling
+                            // namespace) rather than an opaque 500.
+                            if (isUniqueConstraintViolation(failure)) {
+                                throw new works.magrathea.git.namespace.catalog.application
+                                        .GroupCatalogSiblingConflictException(
+                                        "A repository already reserves that name under the same parent scope");
+                            }
+                            throw failure;
+                        }
                     }
                     // Reserve the repository name in the shared sibling
                     // namespace so a group slug cannot later reuse it under the
@@ -768,6 +806,30 @@ public final class SqliteNamespaceCatalogAdapter
                     WHERE canonical_path = ?
                     """)) {
                 statement.setString(1, canonicalPath.canonicalPath());
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()) {
+                        return null;
+                    }
+                    return new RepositoryRow(
+                            UUID.fromString(result.getString("repository_id")),
+                            parsePath(result.getString("group_path")),
+                            result.getString("name"),
+                            parsePath(result.getString("canonical_path")));
+                }
+            }
+        });
+    }
+
+    @Override
+    public Mono<RepositoryRow> findRepositoryById(java.util.UUID repositoryId) {
+        Objects.requireNonNull(repositoryId, "repositoryId");
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
+                    SELECT repository_id, group_path, name, canonical_path
+                    FROM catalog_repository
+                    WHERE repository_id = ?
+                    """)) {
+                statement.setString(1, repositoryId.toString());
                 try (ResultSet result = statement.executeQuery()) {
                     if (!result.next()) {
                         return null;

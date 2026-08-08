@@ -27,6 +27,9 @@ public final class LocalGroupCatalogAuthorizationPort
     private static final String CREATE_SUBGROUP = "CREATE_SUBGROUP";
     private static final String LIST_GROUPS = "LIST_GROUPS";
     private static final String READ_GROUP = "READ_GROUP";
+    private static final String CREATE_REPOSITORY = "CREATE_REPOSITORY";
+    private static final String LIST_REPOSITORIES = "LIST_REPOSITORIES";
+    private static final String READ_REPOSITORY = "READ_REPOSITORY";
 
     private final LocalBearerPrincipalRepository principalRepository;
 
@@ -48,15 +51,19 @@ public final class LocalGroupCatalogAuthorizationPort
                 .map(admin -> {
                     if (admin.isPresent()) {
                         return Set.of(CREATE_ROOT_GROUP, CREATE_SUBGROUP,
-                                LIST_GROUPS, READ_GROUP);
+                                LIST_GROUPS, READ_GROUP,
+                                CREATE_REPOSITORY, LIST_REPOSITORIES,
+                                READ_REPOSITORY);
                     }
-                    // Authenticated non-administrator: may list root groups, but
-                    // is NOT granted READ_GROUP. No private-group/permission ACL
-                    // exists yet, so the system cannot distinguish readable from
-                    // unreadable groups for a non-administrator; withholding
-                    // READ_GROUP keeps absent and unreadable group fetches behind
-                    // the same concealed RFC 9457 404 (REQ-WEB-017).
-                    return Set.of(LIST_GROUPS);
+                    // Authenticated non-administrator: may list root groups and
+                    // repositories, but is NOT granted READ_GROUP or
+                    // READ_REPOSITORY. No private-group/permission ACL exists
+                    // yet, so the system cannot distinguish readable from
+                    // unreadable groups/repositories for a non-administrator;
+                    // withholding READ_GROUP/READ_REPOSITORY keeps absent and
+                    // unreadable fetches behind the same concealed RFC 9457 404
+                    // (REQ-WEB-017).
+                    return Set.of(LIST_GROUPS, LIST_REPOSITORIES);
                 });
     }
 }

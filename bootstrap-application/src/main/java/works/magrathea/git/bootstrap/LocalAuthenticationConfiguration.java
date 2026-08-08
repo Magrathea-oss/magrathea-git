@@ -245,7 +245,8 @@ public class LocalAuthenticationConfiguration {
             GroupCatalogAuthorizationPort groupCatalogAuthorizationPort) {
         return new GroupCatalogService(
                 namespaceCatalogSqliteAdapter, namespaceCatalogSqliteAdapter,
-                groupCatalogAuthorizationPort);
+                groupCatalogAuthorizationPort,
+                namespaceCatalogSqliteAdapter, namespaceCatalogSqliteAdapter);
     }
 
     @Bean

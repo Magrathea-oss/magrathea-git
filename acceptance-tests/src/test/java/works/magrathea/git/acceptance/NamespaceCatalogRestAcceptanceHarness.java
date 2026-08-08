@@ -5,10 +5,15 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.Principal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import reactor.core.publisher.Mono;
+import works.magrathea.git.namespace.catalog.domain.NamespacePath;
+import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 import org.springframework.http.HttpHeaders;
@@ -69,7 +74,8 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
         capabilities = caps;
         GroupCatalogAuthorizationPort port =
                 (principalIdValue, groupId) -> Mono.just(capabilities);
-        catalog = new GroupCatalogService(adapter, adapter, port);
+        catalog = new GroupCatalogService(
+                adapter, adapter, port, adapter, adapter);
         handler = new NamespaceCatalogRestHandler(
                 java.net.URI.create("https://git.example.test"), catalog);
         WebHandler routes = RouterFunctions.toWebHandler(handler.routes());
@@ -169,6 +175,56 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
         return exchange(client.post().uri("/api/groups/{groupId}/groups", parentId)
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(Map.of("slug", slug)));
+    }
+
+    // ---------------------------------------------------------------------
+    // Repository REST exchanges (real RouterFunction routes)
+    // ---------------------------------------------------------------------
+
+    ExchangeResult listRepositories(String groupId) {
+        return exchange(client.get().uri("/api/groups/{groupId}/repositories", groupId));
+    }
+
+    ExchangeResult createRepository(String groupId, String name) {
+        return exchange(client.post().uri("/api/groups/{groupId}/repositories", groupId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(Map.of("name", name)));
+    }
+
+    ExchangeResult fetchRepository(String repositoryId) {
+        return exchange(client.get().uri("/api/repositories/{repositoryId}", repositoryId));
+    }
+
+    ExchangeResult fetchAbsentRepository(String repositoryId) {
+        return exchange(client.get().uri("/api/repositories/{repositoryId}", repositoryId));
+    }
+
+    /**
+     * Seeds a repository located directly in the given group's canonical path
+     * (immediate, non-recursive) through the real adapter, creating the
+     * {@code namespace_group(path)} rows the {@code catalog_repository.group_path}
+     * foreign key requires and reserving the name in the shared sibling namespace.
+     * Returns the created {@link RepositoryRow} so glue can resolve its stable id.
+     */
+    RepositoryRow seedRepository(String canonicalGroupPath, String repoName) {
+        NamespacePath groupPath =
+                new NamespacePath(List.of(canonicalGroupPath.split("/")));
+        List<String> segments = groupPath.segments();
+        List<String> prefix = new ArrayList<>();
+        for (int i = 0; i < segments.size(); i++) {
+            prefix.add(segments.get(i));
+            NamespacePath path = new NamespacePath(List.copyOf(prefix));
+            NamespacePath parent = i == 0
+                    ? null
+                    : new NamespacePath(List.copyOf(prefix.subList(0, i)));
+            adapter.createGroup(new GroupRow(path, parent)).block();
+        }
+        List<String> repoSegments = new ArrayList<>(groupPath.segments());
+        repoSegments.add(repoName);
+        NamespacePath canonicalPath = new NamespacePath(List.copyOf(repoSegments));
+        RepositoryRow created = adapter.createRepository(new RepositoryRow(
+                UUID.randomUUID(), groupPath, repoName, canonicalPath)).block();
+        return created;
     }
 
     private ExchangeResult exchange(WebTestClient.RequestHeadersSpec<?> request) {

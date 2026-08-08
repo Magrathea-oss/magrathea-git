@@ -1,9 +1,11 @@
 package works.magrathea.git.namespace.catalog.application;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
@@ -11,6 +13,9 @@ import works.magrathea.git.namespace.catalog.domain.GroupSlug;
 import works.magrathea.git.namespace.catalog.domain.InstallationRootScope;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
+import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
+import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogCommandRepository;
+import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
@@ -39,28 +44,45 @@ public final class GroupCatalogService
             "CREATE_SUBGROUP";
     private static final String CAPABILITY_READ_GROUP =
             "READ_GROUP";
+    private static final String CAPABILITY_CREATE_REPOSITORY =
+            "CREATE_REPOSITORY";
+    private static final String CAPABILITY_LIST_REPOSITORIES =
+            "LIST_REPOSITORIES";
+    private static final String CAPABILITY_READ_REPOSITORY =
+            "READ_REPOSITORY";
 
     private final NamespaceGroupCatalogCommandRepository commands;
     private final NamespaceGroupCatalogQueryRepository queries;
     private final GroupCatalogAuthorizationPort authorizationPort;
+    private final NamespaceCatalogCommandRepository repositoryCommands;
+    private final NamespaceCatalogQueryRepository repositoryQueries;
     private final int pageLimit;
 
     public GroupCatalogService(
             NamespaceGroupCatalogCommandRepository commands,
             NamespaceGroupCatalogQueryRepository queries,
-            GroupCatalogAuthorizationPort authorizationPort) {
-        this(commands, queries, authorizationPort, DEFAULT_PAGE_LIMIT);
+            GroupCatalogAuthorizationPort authorizationPort,
+            NamespaceCatalogCommandRepository repositoryCommands,
+            NamespaceCatalogQueryRepository repositoryQueries) {
+        this(commands, queries, authorizationPort, DEFAULT_PAGE_LIMIT,
+                repositoryCommands, repositoryQueries);
     }
 
     public GroupCatalogService(
             NamespaceGroupCatalogCommandRepository commands,
             NamespaceGroupCatalogQueryRepository queries,
             GroupCatalogAuthorizationPort authorizationPort,
-            int pageLimit) {
+            int pageLimit,
+            NamespaceCatalogCommandRepository repositoryCommands,
+            NamespaceCatalogQueryRepository repositoryQueries) {
         this.commands = Objects.requireNonNull(commands, "commands");
         this.queries = Objects.requireNonNull(queries, "queries");
         this.authorizationPort = Objects.requireNonNull(
                 authorizationPort, "authorizationPort");
+        this.repositoryCommands = Objects.requireNonNull(
+                repositoryCommands, "repositoryCommands");
+        this.repositoryQueries = Objects.requireNonNull(
+                repositoryQueries, "repositoryQueries");
         if (pageLimit <= 0) {
             throw new IllegalArgumentException("pageLimit must be positive");
         }
@@ -278,6 +300,149 @@ public final class GroupCatalogService
                             .map(group -> new GroupCatalogCreationResult(
                                     group, caps));
                 });
+    }
+
+    /**
+     * Authorized bounded repository listing for one group (one level, never a
+     * descendant tree).
+     *
+     * <p>Enforces {@code LIST_REPOSITORIES} against the stable {@link GroupId}
+     * at execution time. An absent group collapses to the concealed
+     * {@link GroupCatalogResourceNotFoundException} so the safe RFC 9457 404 is
+     * indistinguishable from an unreadable one.</p>
+     */
+    public Mono<RepositoryCatalogPageResult> listRepositories(
+            String principalId, GroupId groupId) {
+        Objects.requireNonNull(principalId, "principalId");
+        Objects.requireNonNull(groupId, "groupId");
+        return authorizationPort.resolveCurrentPrincipalCapabilities(
+                principalId, groupId)
+                .flatMap(caps -> {
+                    if (!caps.contains(CAPABILITY_LIST_REPOSITORIES)) {
+                        return Mono.error(new GroupCatalogResourceNotFoundException(
+                                "repositories are absent or not readable"));
+                    }
+                    return listRepositories(groupId, pageLimit)
+                            .switchIfEmpty(Mono.error(
+                                    new GroupCatalogResourceNotFoundException(
+                                            "group is absent or not readable")))
+                            .map(page -> new RepositoryCatalogPageResult(
+                                    page, caps));
+                });
+    }
+
+    /**
+     * Authorized repository creation under a stable parent group.
+     *
+     * <p>Enforces {@code CREATE_REPOSITORY} against the stable parent
+     * {@link GroupId} at execution time, resolves the parent group, derives the
+     * canonical path from the immutable ancestor slugs plus the admitted name,
+     * and persists through the narrow repository command port. A duplicate slug
+     * in the shared sibling namespace fails with a typed sibling-conflict that
+     * the REST surface maps to HTTP 409. An absent parent collapses to the
+     * concealed {@link GroupCatalogResourceNotFoundException}.</p>
+     */
+    public Mono<RepositoryCatalogDetail> createRepository(
+            String principalId, GroupId parentGroupId, String repositoryName) {
+        Objects.requireNonNull(principalId, "principalId");
+        Objects.requireNonNull(parentGroupId, "parentGroupId");
+        Objects.requireNonNull(repositoryName, "repositoryName");
+        return authorizationPort.resolveCurrentPrincipalCapabilities(
+                principalId, parentGroupId)
+                .flatMap(caps -> {
+                    if (!caps.contains(CAPABILITY_CREATE_REPOSITORY)) {
+                        return Mono.error(new GroupCatalogAuthorizationDeniedException(
+                                "principal may not create repositories"));
+                    }
+                    return queries.findGroupById(parentGroupId)
+                            .switchIfEmpty(Mono.error(
+                                    new GroupCatalogResourceNotFoundException(
+                                            "parent group is absent or not readable")))
+                            .flatMap(parent -> {
+                                NamespacePath groupPath =
+                                        new NamespacePath(parent.route().segments());
+                                List<String> canonicalSegments =
+                                        new ArrayList<>(groupPath.segments());
+                                canonicalSegments.add(repositoryName);
+                                NamespacePath canonicalPath =
+                                        new NamespacePath(List.copyOf(canonicalSegments));
+                                RepositoryRow row = new RepositoryRow(
+                                        UUID.randomUUID(), groupPath, repositoryName,
+                                        canonicalPath);
+                                // catalog_repository.group_path references
+                                // namespace_group(path); a group admitted through
+                                // the REST group aggregate may not yet carry that
+                                // legacy row, so ensure it before persisting.
+                                return ensureGroupRows(groupPath)
+                                        .then(repositoryCommands.createRepository(row))
+                                        .map(repo -> new RepositoryCatalogDetail(
+                                                repo.repositoryId(), repo.name(),
+                                                repo.canonicalPath().canonicalPath(),
+                                                parentGroupId, caps));
+                            });
+                });
+    }
+
+    /**
+     * Authorized repository fetch by stable identity.
+     *
+     * <p>The stable repository identity is resolved ({@code findRepositoryById})
+     * BEFORE any authorization decision, so a canonical namespace route or
+     * storage path can never be used as authorization evidence (REQ-NS-003).
+     * Absent and unreadable repositories collapse to the same concealed
+     * {@link GroupCatalogResourceNotFoundException} so the safe RFC 9457 404 is
+     * indistinguishable. The parent {@link GroupId} is resolved only to advertise
+     * HATEOAS navigation links; it carries no authorization evidence.</p>
+     */
+    public Mono<RepositoryCatalogDetail> findRepositoryDetail(
+            String principalId, UUID repositoryId) {
+        Objects.requireNonNull(principalId, "principalId");
+        Objects.requireNonNull(repositoryId, "repositoryId");
+        return repositoryQueries.findRepositoryById(repositoryId)
+                .switchIfEmpty(Mono.error(
+                        new GroupCatalogResourceNotFoundException(
+                                "repository is absent or not readable")))
+                .flatMap(repo -> authorizationPort
+                        .resolveCurrentPrincipalCapabilities(principalId, null)
+                        .flatMap(caps -> {
+                            if (!caps.contains(CAPABILITY_READ_REPOSITORY)) {
+                                return Mono.error(
+                                        new GroupCatalogResourceNotFoundException(
+                                                "repository is absent or not readable"));
+                            }
+                            return queries.findGroupByCanonicalPath(repo.groupPath())
+                                    .map(parentRow -> new RepositoryCatalogDetail(
+                                            repo.repositoryId(), repo.name(),
+                                            repo.canonicalPath().canonicalPath(),
+                                            parentRow.id(), caps))
+                                    .switchIfEmpty(Mono.just(new RepositoryCatalogDetail(
+                                            repo.repositoryId(), repo.name(),
+                                            repo.canonicalPath().canonicalPath(),
+                                            null, caps)));
+                        }));
+    }
+
+    /**
+     * Ensures the legacy {@code namespace_group(path)} rows exist for the given
+     * canonical group path so {@code catalog_repository.group_path} satisfies
+     * its foreign key. Each row is an idempotent {@code INSERT OR IGNORE}; this
+     * is application orchestration, never a domain decision or adapter policy.
+     */
+    private Mono<Void> ensureGroupRows(NamespacePath groupPath) {
+        List<String> segments = groupPath.segments();
+        List<GroupRow> rows = new ArrayList<>();
+        List<String> prefix = new ArrayList<>();
+        for (int i = 0; i < segments.size(); i++) {
+            prefix.add(segments.get(i));
+            NamespacePath path = new NamespacePath(List.copyOf(prefix));
+            NamespacePath parent = i == 0
+                    ? null
+                    : new NamespacePath(List.copyOf(prefix.subList(0, i)));
+            rows.add(new GroupRow(path, parent));
+        }
+        return Flux.fromIterable(rows)
+                .concatMap(repositoryCommands::createGroup)
+                .then();
     }
 
     private static NamespaceGroupRow toRow(Group group) {

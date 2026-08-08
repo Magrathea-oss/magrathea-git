@@ -525,6 +525,11 @@ public final class PragmaticCqrsMetadataSteps {
         }
 
         @Override
+        public Mono<RepositoryRow> findRepositoryById(java.util.UUID repositoryId) {
+            return Mono.defer(() -> queries.findRepositoryById(repositoryId));
+        }
+
+        @Override
         public Mono<NamespacePath> findCurrentPermissionScope(
                 String principalId,
                 UUID repositoryId,
@@ -609,6 +614,11 @@ public final class PragmaticCqrsMetadataSteps {
         @Override
         public Mono<RepositoryRow> findRepositoryByCanonicalPath(NamespacePath canonicalPath) {
             return Mono.defer(() -> queries.findRepositoryByCanonicalPath(canonicalPath));
+        }
+
+        @Override
+        public Mono<RepositoryRow> findRepositoryById(java.util.UUID repositoryId) {
+            return Mono.defer(() -> queries.findRepositoryById(repositoryId));
         }
 
         @Override

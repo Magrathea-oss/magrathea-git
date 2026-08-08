@@ -41,6 +41,18 @@ public interface NamespaceGroupCatalogQueryRepository {
     Mono<NamespaceGroupRow> findGroupById(GroupId id);
 
     /**
+     * Resolves one group by its canonical namespace route.
+     *
+     * <p>Used to map a repository's parent-group canonical path back to a stable
+     * {@link GroupId} for HATEOAS navigation links. Returns {@code Mono.empty()}
+     * when no group row carries that canonical route.</p>
+     *
+     * @param path the canonical route (namespace path) of the group
+     * @return the row, or empty when absent
+     */
+    Mono<NamespaceGroupRow> findGroupByCanonicalPath(NamespacePath path);
+
+    /**
      * Lists repositories located directly in a group's namespace path as a
      * bounded one-level page.
      *

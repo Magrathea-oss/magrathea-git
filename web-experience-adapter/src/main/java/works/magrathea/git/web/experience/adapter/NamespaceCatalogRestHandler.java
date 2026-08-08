@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.reactive.function.server.RouterFunction;
@@ -18,6 +19,7 @@ import works.magrathea.git.namespace.catalog.application.GroupCatalogResourceNot
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogSiblingConflictException;
 import works.magrathea.git.namespace.catalog.application.GroupPage;
+import works.magrathea.git.namespace.catalog.application.RepositoryCatalogDetail;
 import works.magrathea.git.namespace.catalog.application.RepositoryPage;
 import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
@@ -55,22 +57,44 @@ public final class NamespaceCatalogRestHandler {
     static final String GROUP_FETCH_TEMPLATE = "/api/groups/%s";
     static final String SUBGROUP_LISTING_TEMPLATE = "/api/groups/%s/groups";
 
+    // Repository REST link templates (URI patterns): %s is a stable GroupId for
+    // the listing template or a stable repository identity for the fetch one.
+    static final String REPOSITORY_LISTING_TEMPLATE = "/api/groups/%s/repositories";
+    static final String REPOSITORY_FETCH_TEMPLATE = "/api/repositories/%s";
+
     // RouterFunction path templates registered in routes(): these carry a real
     // {groupId} path variable so inbound requests with a stable UUID reach the
     // handlers. They are intentionally distinct from the %s link templates above.
     static final String GROUP_FETCH_ROUTE = "/api/groups/{groupId}";
     static final String SUBGROUP_LISTING_ROUTE = "/api/groups/{groupId}/groups";
+    static final String REPOSITORY_LISTING_ROUTE =
+            "/api/groups/{groupId}/repositories";
+    static final String REPOSITORY_FETCH_ROUTE = "/api/repositories/{repositoryId}";
 
     static final String SELF_REL = "self";
     static final String CREATE_ROOT_GROUP_REL =
             "urn:magrathea-git:rel:create-root-group";
     static final String CHILD_GROUPS_NAVIGATION_REL =
             "urn:magrathea-git:rel:child-groups-navigation";
+    static final String CREATE_REPOSITORY_REL =
+            "urn:magrathea-git:rel:create-repository";
+    static final String REPOSITORIES_NAVIGATION_REL =
+            "urn:magrathea-git:rel:repositories-navigation";
 
     static final String CAPABILITY_CREATE_ROOT_GROUP = "CREATE_ROOT_GROUP";
     static final String CAPABILITY_CREATE_SUBGROUP = "CREATE_SUBGROUP";
     static final String CAPABILITY_LIST_GROUPS = "LIST_GROUPS";
     static final String CAPABILITY_READ_GROUP = "READ_GROUP";
+    static final String CAPABILITY_CREATE_REPOSITORY = "CREATE_REPOSITORY";
+    static final String CAPABILITY_LIST_REPOSITORIES = "LIST_REPOSITORIES";
+    static final String CAPABILITY_READ_REPOSITORY = "READ_REPOSITORY";
+
+    // Bounded repository-name transport shape (REQ-API-003): at most 100 chars,
+    // starting with an alphanumeric and using only [A-Za-z0-9._-]. This is
+    // transport-shape validation only; it performs no I/O or policy work.
+    static final int MAX_REPOSITORY_NAME_LENGTH = 100;
+    private static final java.util.regex.Pattern REPOSITORY_NAME_GRAMMAR =
+            java.util.regex.Pattern.compile("[A-Za-z0-9][A-Za-z0-9._-]{0,99}");
 
     static final int DEFAULT_PAGE_LIMIT = 50;
 
@@ -113,6 +137,9 @@ public final class NamespaceCatalogRestHandler {
                 .GET(SUBGROUP_LISTING_ROUTE, this::listSubgroups)
                 .POST(ROOT_LISTING_PATH, this::createRootGroup)
                 .POST(SUBGROUP_LISTING_ROUTE, this::createSubgroup)
+                .GET(REPOSITORY_LISTING_ROUTE, this::listRepositories)
+                .POST(REPOSITORY_LISTING_ROUTE, this::createRepository)
+                .GET(REPOSITORY_FETCH_ROUTE, this::fetchRepository)
                 .build();
     }
 
@@ -186,6 +213,149 @@ public final class NamespaceCatalogRestHandler {
                         .contentType(APPLICATION_JSON)
                         .bodyValue(body))
                 .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
+    }
+
+    private Mono<ServerResponse> listRepositories(ServerRequest request) {
+        return principalId(request)
+                .flatMap(principalId -> {
+                    GroupId parentId = groupId(request);
+                    return service.listRepositories(principalId, parentId)
+                            .map(result -> repositoryPageRepresentation(
+                                    parentId, result.page(), result.capabilities()));
+                })
+                .flatMap(body -> ServerResponse.ok()
+                        .contentType(HAL_JSON)
+                        .bodyValue(body))
+                .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
+    }
+
+    private Mono<ServerResponse> createRepository(ServerRequest request) {
+        return principalId(request)
+                .flatMap(principalId -> request.bodyToMono(CreateRepositoryRequest.class)
+                        .flatMap(payload -> {
+                            String name = validateRepositoryName(payload.name());
+                            GroupId parentId = groupId(request);
+                            return service.createRepository(
+                                    principalId, parentId, name)
+                                    .map(RepositoryCatalogDetail ->
+                                            repositoryDetailRepresentation(
+                                                    RepositoryCatalogDetail));
+                        }))
+                .flatMap(body -> ServerResponse.status(HttpStatus.CREATED)
+                        .contentType(APPLICATION_JSON)
+                        .bodyValue(body))
+                .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
+    }
+
+    private Mono<ServerResponse> fetchRepository(ServerRequest request) {
+        return principalId(request)
+                .flatMap(principalId -> service.findRepositoryDetail(
+                        principalId, repositoryId(request))
+                        .map(detail -> repositoryDetailRepresentation(detail)))
+                .flatMap(body -> ServerResponse.ok()
+                        .contentType(APPLICATION_JSON)
+                        .bodyValue(body))
+                .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
+    }
+
+    /**
+     * Bounded one-level repository listing representation with authorization-
+     * filtered HATEOAS {@code _links}: self, plus a {@code create-repository}
+     * mutation affordance only when the principal may create repositories.
+     */
+    private Map<String, Object> repositoryPageRepresentation(
+            GroupId parentGroupId,
+            RepositoryPage page,
+            Set<String> capabilities) {
+        HalRepresentation hal = HalRepresentation.atOrigin(publicOrigin)
+                .self(URI.create(String.format(REPOSITORY_LISTING_TEMPLATE,
+                        parentGroupId.value().toString())));
+        if (capabilities.contains(CAPABILITY_CREATE_REPOSITORY)) {
+            hal = hal.urnLink("create-repository",
+                    URI.create(String.format(REPOSITORY_LISTING_TEMPLATE,
+                            parentGroupId.value().toString())));
+        }
+        Map<String, Object> built = hal.build();
+        @SuppressWarnings("unchecked")
+        Map<String, Object> links = (Map<String, Object>) built.get("_links");
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("_links", links);
+        result.put("page", Map.of(
+                "limit", page.limit(),
+                "complete", page.complete(),
+                "truncated", page.truncated()));
+        result.put("repositories", page.repositories().stream()
+                .map(repo -> repositorySummary(repo.repositoryId(), repo.name(),
+                        repo.canonicalPath(), parentGroupId, capabilities))
+                .toList());
+        return Map.copyOf(result);
+    }
+
+    /**
+     * Repository representation (created or fetched by stable identity) with
+     * authorization-filtered HATEOAS {@code _links}. The {@code repositories-
+     * navigation} and {@code create-repository} affordances are only advertised
+     * when the principal may read/list/create repositories; omitting a link
+     * never acts as the enforcement boundary.
+     */
+    private Map<String, Object> repositoryDetailRepresentation(
+            RepositoryCatalogDetail detail) {
+        Set<String> capabilities = detail.capabilities();
+        HalRepresentation hal = HalRepresentation.atOrigin(publicOrigin)
+                .self(URI.create(String.format(REPOSITORY_FETCH_TEMPLATE,
+                        detail.repositoryId().toString())));
+        if (detail.parentGroupId() != null
+                && (capabilities.contains(CAPABILITY_READ_REPOSITORY)
+                        || capabilities.contains(CAPABILITY_LIST_REPOSITORIES))) {
+            hal = hal.urnLink("repositories-navigation",
+                    URI.create(String.format(REPOSITORY_LISTING_TEMPLATE,
+                            detail.parentGroupId().value().toString())));
+        }
+        if (detail.parentGroupId() != null
+                && capabilities.contains(CAPABILITY_CREATE_REPOSITORY)) {
+            hal = hal.urnLink("create-repository",
+                    URI.create(String.format(REPOSITORY_LISTING_TEMPLATE,
+                            detail.parentGroupId().value().toString())));
+        }
+        Map<String, Object> built = hal.build();
+        @SuppressWarnings("unchecked")
+        Map<String, Object> links = (Map<String, Object>) built.get("_links");
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("repositoryId", detail.repositoryId().toString());
+        result.put("name", detail.name());
+        result.put("canonicalPath", detail.canonicalPath());
+        if (detail.parentGroupId() != null) {
+            result.put("parentGroupId", detail.parentGroupId().value().toString());
+        }
+        result.put("_links", links);
+        return Map.copyOf(result);
+    }
+
+    /**
+     * One-level repository summary with its {@code self} link; used inside a
+     * bounded listing. Never nests children or a descendant tree.
+     */
+    private Map<String, Object> repositorySummary(
+            UUID repositoryId, String name, String canonicalPath,
+            GroupId parentGroupId, Set<String> capabilities) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("repositoryId", repositoryId.toString());
+        result.put("name", name);
+        result.put("canonicalPath", canonicalPath);
+        Map<String, Object> links = new LinkedHashMap<>();
+        links.put(SELF_REL, Map.of(
+                "href", publicOrigin.resolve(String.format(
+                        REPOSITORY_FETCH_TEMPLATE, repositoryId.toString())).toASCIIString(),
+                "templated", false));
+        if (capabilities.contains(CAPABILITY_READ_REPOSITORY)) {
+            links.put(REPOSITORIES_NAVIGATION_REL, Map.of(
+                    "href", publicOrigin.resolve(String.format(
+                            REPOSITORY_LISTING_TEMPLATE,
+                            parentGroupId.value().toString())).toASCIIString(),
+                    "templated", false));
+        }
+        result.put("_links", Map.copyOf(links));
+        return Map.copyOf(result);
     }
 
     private Map<String, Object> pageRepresentation(
@@ -345,6 +515,35 @@ public final class NamespaceCatalogRestHandler {
         }
     }
 
+    /**
+     * Resolves the stable repository identity from the {@code {repositoryId}}
+     * path variable BEFORE any authorization decision (REQ-NS-003). A malformed
+     * UUID collapses to the concealed {@link ResourceNotFoundException} 404.
+     */
+    private static UUID repositoryId(ServerRequest request) {
+        String value = request.pathVariable("repositoryId");
+        try {
+            return UUID.fromString(value);
+        } catch (IllegalArgumentException failure) {
+            throw new ResourceNotFoundException("repository is absent or not readable");
+        }
+    }
+
+    /**
+     * Transport-shape validation for the repository name (REQ-API-003): bounded
+     * Jakarta shape only, no I/O or policy work. An invalid shape maps to the
+     * {@code invalid-request-shape} 400 via {@code IllegalArgumentException}.
+     */
+    private static String validateRepositoryName(String name) {
+        if (name == null || name.isEmpty()
+                || name.length() > MAX_REPOSITORY_NAME_LENGTH
+                || !REPOSITORY_NAME_GRAMMAR.matcher(name).matches()) {
+            throw new IllegalArgumentException(
+                    "repository name does not match the bounded transport shape");
+        }
+        return name;
+    }
+
     private static Mono<ServerResponse> problemResponse(Throwable error) {
         if (error instanceof ResourceNotFoundException
                 || error instanceof GroupCatalogResourceNotFoundException) {
@@ -404,6 +603,13 @@ public final class NamespaceCatalogRestHandler {
     public record CreateSubgroupRequest(String slug) {
         public CreateSubgroupRequest {
             Objects.requireNonNull(slug, "slug");
+        }
+    }
+
+    /** Inbound transport shape for {@code POST /api/groups/{groupId}/repositories}; never used for policy. */
+    public record CreateRepositoryRequest(String name) {
+        public CreateRepositoryRequest {
+            Objects.requireNonNull(name, "name");
         }
     }
 }

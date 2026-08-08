@@ -257,6 +257,11 @@ final class NestedNamespaceAuthorizationHarness implements AutoCloseable {
         }
 
         @Override
+        public Mono<RepositoryRow> findRepositoryById(java.util.UUID repositoryId) {
+            return Mono.defer(() -> delegate.findRepositoryById(repositoryId));
+        }
+
+        @Override
         public Mono<NamespacePath> findCurrentPermissionScope(
                 String principalId,
                 UUID repositoryId,
