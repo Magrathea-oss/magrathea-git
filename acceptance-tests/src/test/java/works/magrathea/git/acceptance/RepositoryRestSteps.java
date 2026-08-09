@@ -705,6 +705,26 @@ public final class RepositoryRestSteps {
                     "Representation was not authorized against the stable "
                             + "repository identity: repositoryId=" + body.get("repositoryId"));
         }
+        // REQ-WEB-027: the READ_REPOSITORY authorization decision must have been
+        // scoped to the resolved repository's owning GroupId at execution time,
+        // never null. Assert the ACL argument the port was actually called with
+        // (not just the returned body) equals the owning group resolved from
+        // current state.
+        GroupId authzGroup = harness().lastAuthorizationGroupId();
+        if (authzGroup == null) {
+            throw new AssertionError(
+                    "READ_REPOSITORY was authorized against a null group scope; "
+                            + "authorization must be scoped to the resolved "
+                            + "repository's owning GroupId, never null (REQ-WEB-027)");
+        }
+        Object parentGroupId = body.get("parentGroupId");
+        if (parentGroupId == null
+                || !parentGroupId.equals(authzGroup.value().toString())) {
+            throw new AssertionError(
+                    "READ_REPOSITORY ACL argument '" + authzGroup.value()
+                            + "' does not match the resolved repository's owning "
+                            + "GroupId '" + parentGroupId + "' (REQ-WEB-027)");
+        }
     }
 
     @Then("it presents the stable repositoryId, the admitted name, the immutable parent GroupId {string}, and the canonical path {string}")
@@ -798,6 +818,43 @@ public final class RepositoryRestSteps {
             throw new AssertionError(
                     "Listing requested by '" + alice + "' must omit '" + createRel
                             + "' because she may not create repositories");
+        }
+        // Per-item detail-link filtering (REQ-WEB-028): alice has LIST_REPOSITORIES
+        // without READ_REPOSITORY, so each repository summary must omit its
+        // repository-detail "self" link (and detail navigation affordance). The
+        // listing must never advertise a detail resource she cannot access.
+        Object reposObj = aliceListingResponse.get("repositories");
+        if (reposObj == null) {
+            throw new AssertionError(
+                    "Listing response for '" + alice + "' is missing 'repositories'");
+        }
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> repos = (List<Map<String, Object>>) reposObj;
+        if (repos.isEmpty()) {
+            throw new AssertionError(
+                    "REQ-WEB-028 requires a non-empty repository listing");
+        }
+        for (Map<String, Object> item : repos) {
+            Object itemLinksObj = item.get("_links");
+            if (itemLinksObj == null) {
+                throw new AssertionError(
+                        "Repository summary in '" + alice + "' listing is missing "
+                                + "'_links': " + item);
+            }
+            @SuppressWarnings("unchecked")
+            Map<String, Object> itemLinks = (Map<String, Object>) itemLinksObj;
+            if (itemLinks.containsKey("self")) {
+                throw new AssertionError(
+                        "Listing for '" + alice + "' must omit each repository-detail "
+                                + "'self' link because she lacks READ_REPOSITORY "
+                                + "(REQ-WEB-028): " + item);
+            }
+            if (itemLinks.containsKey("urn:magrathea-git:rel:repositories-navigation")) {
+                throw new AssertionError(
+                        "Listing for '" + alice + "' must omit repositories-navigation "
+                                + "link because she lacks READ_REPOSITORY "
+                                + "(REQ-WEB-028): " + item);
+            }
         }
     }
 

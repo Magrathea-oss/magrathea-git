@@ -332,8 +332,15 @@ public final class NamespaceCatalogRestHandler {
     }
 
     /**
-     * One-level repository summary with its {@code self} link; used inside a
-     * bounded listing. Never nests children or a descendant tree.
+     * One-level repository summary with authorization-filtered {@code _links}
+     * used inside a bounded listing; never nests children or a descendant tree.
+     *
+     * <p>The repository-detail {@code self} link is emitted only when the current
+     * principal has {@code READ_REPOSITORY} for the repository's owning group; a
+     * principal granted only {@code LIST_REPOSITORIES} (without {@code READ_REPOSITORY})
+     * sees a listing that omits each item's detail link so the page never
+     * advertises a detail resource that principal cannot access (REQ-WEB-028).
+     * Omitting a link never acts as the enforcement boundary.</p>
      */
     private Map<String, Object> repositorySummary(
             UUID repositoryId, String name, String canonicalPath,
@@ -343,11 +350,11 @@ public final class NamespaceCatalogRestHandler {
         result.put("name", name);
         result.put("canonicalPath", canonicalPath);
         Map<String, Object> links = new LinkedHashMap<>();
-        links.put(SELF_REL, Map.of(
-                "href", publicOrigin.resolve(String.format(
-                        REPOSITORY_FETCH_TEMPLATE, repositoryId.toString())).toASCIIString(),
-                "templated", false));
         if (capabilities.contains(CAPABILITY_READ_REPOSITORY)) {
+            links.put(SELF_REL, Map.of(
+                    "href", publicOrigin.resolve(String.format(
+                            REPOSITORY_FETCH_TEMPLATE, repositoryId.toString())).toASCIIString(),
+                    "templated", false));
             links.put(REPOSITORIES_NAVIGATION_REL, Map.of(
                     "href", publicOrigin.resolve(String.format(
                             REPOSITORY_LISTING_TEMPLATE,

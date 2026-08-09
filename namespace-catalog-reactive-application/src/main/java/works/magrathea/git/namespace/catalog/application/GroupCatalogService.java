@@ -389,10 +389,15 @@ public final class GroupCatalogService
      * <p>The stable repository identity is resolved ({@code findRepositoryById})
      * BEFORE any authorization decision, so a canonical namespace route or
      * storage path can never be used as authorization evidence (REQ-NS-003).
-     * Absent and unreadable repositories collapse to the same concealed
-     * {@link GroupCatalogResourceNotFoundException} so the safe RFC 9457 404 is
-     * indistinguishable. The parent {@link GroupId} is resolved only to advertise
-     * HATEOAS navigation links; it carries no authorization evidence.</p>
+     * The owning group's stable {@link GroupId} is then resolved from the
+     * repository row's canonical group path so {@code READ_REPOSITORY} is
+     * authorized against that resolved owning {@link GroupId} at execution time,
+     * never {@code null} (REQ-WEB-027). Absent and unreadable repositories, and
+     * repositories whose owning group has no catalog row, all collapse to the
+     * same concealed {@link GroupCatalogResourceNotFoundException} so the safe
+     * RFC 9457 404 is indistinguishable. The parent {@link GroupId} carries no
+     * authorization evidence; only the capability set against that stable
+     * owning group is used.</p>
      */
     public Mono<RepositoryCatalogDetail> findRepositoryDetail(
             String principalId, UUID repositoryId) {
@@ -402,24 +407,29 @@ public final class GroupCatalogService
                 .switchIfEmpty(Mono.error(
                         new GroupCatalogResourceNotFoundException(
                                 "repository is absent or not readable")))
-                .flatMap(repo -> authorizationPort
-                        .resolveCurrentPrincipalCapabilities(principalId, null)
-                        .flatMap(caps -> {
-                            if (!caps.contains(CAPABILITY_READ_REPOSITORY)) {
-                                return Mono.error(
-                                        new GroupCatalogResourceNotFoundException(
-                                                "repository is absent or not readable"));
-                            }
-                            return queries.findGroupByCanonicalPath(repo.groupPath())
-                                    .map(parentRow -> new RepositoryCatalogDetail(
+                .flatMap(repo -> queries.findGroupByCanonicalPath(repo.groupPath())
+                        // Resolve the owning group's stable GroupId BEFORE any
+                        // authorization decision so READ_REPOSITORY is evaluated
+                        // against the resolved repository's owning group
+                        // (REQ-WEB-027), never null. An unresolvable owning group
+                        // collapses to the concealed 404.
+                        .switchIfEmpty(Mono.error(
+                                new GroupCatalogResourceNotFoundException(
+                                        "repository is absent or not readable")))
+                        .flatMap(parentRow -> authorizationPort
+                                .resolveCurrentPrincipalCapabilities(
+                                        principalId, parentRow.id())
+                                .flatMap(caps -> {
+                                    if (!caps.contains(CAPABILITY_READ_REPOSITORY)) {
+                                        return Mono.error(
+                                                new GroupCatalogResourceNotFoundException(
+                                                        "repository is absent or not readable"));
+                                    }
+                                    return Mono.just(new RepositoryCatalogDetail(
                                             repo.repositoryId(), repo.name(),
                                             repo.canonicalPath().canonicalPath(),
-                                            parentRow.id(), caps))
-                                    .switchIfEmpty(Mono.just(new RepositoryCatalogDetail(
-                                            repo.repositoryId(), repo.name(),
-                                            repo.canonicalPath().canonicalPath(),
-                                            null, caps)));
-                        }));
+                                            parentRow.id(), caps));
+                                })));
     }
 
     /**

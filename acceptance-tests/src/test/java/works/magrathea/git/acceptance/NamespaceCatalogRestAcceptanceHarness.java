@@ -66,14 +66,21 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
     private String principalId;
     private volatile Set<String> capabilities = Set.of();
 
+    /** The stable GroupId the ACL was actually resolved against on the last call. */
+    private volatile GroupId lastAuthorizationGroupId;
+
     void start(String principal, Set<String> caps) throws IOException {
         database = Files.createTempFile("req-web-", ".sqlite");
         adapter = new SqliteNamespaceCatalogAdapter("jdbc:sqlite:" + database, 1, 16);
         adapter.initialize().block();
         principalId = principal;
         capabilities = caps;
+        lastAuthorizationGroupId = null;
         GroupCatalogAuthorizationPort port =
-                (principalIdValue, groupId) -> Mono.just(capabilities);
+                (principalIdValue, groupId) -> {
+                    lastAuthorizationGroupId = groupId;
+                    return Mono.just(capabilities);
+                };
         catalog = new GroupCatalogService(
                 adapter, adapter, port, adapter, adapter);
         handler = new NamespaceCatalogRestHandler(
@@ -87,6 +94,16 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
 
     void setPrincipal(String principal) {
         principalId = principal;
+    }
+
+    /**
+     * The stable {@link GroupId} the authorization ACL was actually resolved
+     * against on the last {@code resolveCurrentPrincipalCapabilities} call.
+     * {@code null} records a call that was scoped to the installation-root
+     * context (the {@code null} argument), never a repository's owning group.
+     */
+    GroupId lastAuthorizationGroupId() {
+        return lastAuthorizationGroupId;
     }
 
     void setCapabilities(Set<String> caps) {
