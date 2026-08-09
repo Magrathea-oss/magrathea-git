@@ -49,12 +49,12 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
   # with the repository REST surface REQ-WEB-021..029 — list/create/fetch repositories
   # under the namespace-catalog REST handler, shared-sibling 409, stable-identity fetch
   # before authorization, authorization-filtered repository HATEOAS links, and reactive
-  # WebFlux codec serialization. Production/application/infrastructure/bootstrap are
-  # implemented by story-driven commit 1fb9353 (full reactor green: 8565 tests, 0 failures),
-  # but the executable acceptance scenarios do NOT yet run: no acceptance glue/suites
-  # exist for REQ-WEB-021..029, so every new scenario is honestly tagged @not-implemented
-  # and must not be claimed validated until story-driven adds step definitions/suites
-  # and the relevant acceptance runner passes.
+  # WebFlux codec serialization. REQ-WEB-021..029 are now @implemented-and-validated:
+  # story-driven commit 01dd03b wires real acceptance glue/suites that bind WebTestClient
+  # to the real RouterFunction routes (RED -> GREEN: ReqWeb028 1 undefined -> 13/13 passed;
+  # 37 scenarios green across 34 suites; full reactor BUILD SUCCESS). Every repository REST
+  # scenario therefore passes through real routes, real ServerResponse status/media-type/body
+  # via Jackson codecs, with no fixtures.
 
   @REQ-WEB-010 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: List root groups as a bounded one-level page
@@ -173,7 +173,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And a page reload or close loses the memory-only bearer and requires sign-in again before any protected request
     And it renders no Governance, Policy, or pull-request link for "VANILLA" repositories
 
-  @REQ-WEB-021 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-021 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: List repositories of a group as a bounded one-level HAL page
     Given the authenticated local-administrator UUID "86bbc59a-fdb8-47f7-9254-ece0389a637d" is the sole administrator
     And root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
@@ -187,7 +187,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And the listing advertises the "urn:magrathea-git:rel:create-repository" mutation affordance only because the administrator may create repositories
     And a client reaches deeper repositories or groups by following links one level at a time
 
-  @REQ-WEB-022 @functional-requirement @not-implemented
+  @REQ-WEB-022 @functional-requirement @implemented-and-validated
   Scenario: Create a repository under a stable parent group
     Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
     And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
@@ -201,7 +201,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And every repository creation is authorized again against the stable parent GroupId at execution time
     And the response status is 201 Created with media type "application/json"
 
-  @REQ-WEB-023 @functional-requirement @not-implemented
+  @REQ-WEB-023 @functional-requirement @implemented-and-validated
   Scenario: Create a repository below several subgroup levels with a derived canonical path
     Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
     And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
@@ -212,7 +212,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And its immutable parent GroupId is "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a"
     And the canonical path is derived from the immutable ancestor slugs "engineering", "platform", and "security" plus the admitted name
 
-  @REQ-WEB-024 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-024 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Reject a duplicate repository name within the shared sibling namespace
     Given subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
     And one child group and one repository share one sibling slug namespace under that stable parent scope
@@ -226,7 +226,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And no silent normalization, renaming, or type-based fallback resolves the conflict
     And a child-group slug and a repository name cannot both reserve the same sibling under one parent scope
 
-  @REQ-WEB-025 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-025 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Deny repository creation to a principal without current authorization
     Given the installation runs in "LOCAL" mode with exactly one immutable local-administrator UUID
     And an authenticated non-administrator principal is granted only LIST_REPOSITORIES and never CREATE_REPOSITORY or READ_REPOSITORY
@@ -237,7 +237,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And its type is "urn:magrathea-git:problem:forbidden"
     And no browser-held principal name, namespace path, prior page, or previously emitted capability link is used as authorization evidence
 
-  @REQ-WEB-026 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-026 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Conceal absent and unreadable repositories behind one generic safe 404 problem
     Given authenticated principal "alice" submits a request for an absent repository or an unreadable private repository
     And "alice" has no READ_REPOSITORY capability for that repository
@@ -251,7 +251,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And no repository storage path or canonical route is used as authorization evidence
     And the response contains no stack trace, database or Git path, hash, token, key material, account-existence detail, or internal authorization reasoning
 
-  @REQ-WEB-027 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-027 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Fetch one repository by stable identity after route-to-identity resolution before authorization
     Given repository "engineering/platform/security/key-service" has stable repositoryId "22222222-3333-4444-5555-666666666666"
     And an inbound canonical route or storage path may be present but authorization uses the resolved stable repository identity, not the route
@@ -261,7 +261,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And it presents the stable repositoryId, the admitted name, the immutable parent GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a", and the canonical path "engineering/platform/security/key-service"
     And it contains no recursive descendant tree
 
-  @REQ-WEB-028 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-028 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Advertise repository HATEOAS links that are authorization-filtered affordances
     Given the configured public origin is "https://git.example.test"
     And the authenticated local administrator may read and create repositories
@@ -275,7 +275,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And following a link repeats authentication, resolution, and execution-time authorization against current state
     And omitting a link never acts as the enforcement boundary
 
-  @REQ-WEB-029 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-029 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Serialize repository representations through reactive WebFlux codecs
     Given the namespace-catalog REST endpoints are served by a Spring WebFlux reactive application
     When the administrator requests a repository representation or listing
