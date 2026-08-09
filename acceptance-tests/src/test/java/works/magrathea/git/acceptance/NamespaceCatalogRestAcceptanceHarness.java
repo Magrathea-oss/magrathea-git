@@ -207,6 +207,17 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
      * Returns the created {@link RepositoryRow} so glue can resolve its stable id.
      */
     RepositoryRow seedRepository(String canonicalGroupPath, String repoName) {
+        return seedRepository(canonicalGroupPath, repoName, UUID.randomUUID().toString());
+    }
+
+    /**
+     * Seeds a repository located directly in the given group's canonical path with
+     * an explicit stable repository identity (immediate, non-recursive) through the
+     * real adapter. The repository name is reserved in the shared sibling namespace
+     * under that parent scope. Returns the created {@link RepositoryRow}.
+     */
+    RepositoryRow seedRepository(String canonicalGroupPath, String repoName,
+            String repositoryId) {
         NamespacePath groupPath =
                 new NamespacePath(List.of(canonicalGroupPath.split("/")));
         List<String> segments = groupPath.segments();
@@ -223,7 +234,8 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
         repoSegments.add(repoName);
         NamespacePath canonicalPath = new NamespacePath(List.copyOf(repoSegments));
         RepositoryRow created = adapter.createRepository(new RepositoryRow(
-                UUID.randomUUID(), groupPath, repoName, canonicalPath)).block();
+                UUID.fromString(repositoryId), groupPath, repoName, canonicalPath))
+                .block();
         return created;
     }
 

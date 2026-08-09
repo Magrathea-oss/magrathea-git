@@ -10,10 +10,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import works.magrathea.git.namespace.catalog.application.CreateRepositoryCommand;
 import works.magrathea.git.namespace.catalog.application.NamespaceCatalogService;
 import works.magrathea.git.namespace.catalog.application.RepositoryCreationResult;
 import works.magrathea.git.namespace.catalog.application.RepositoryListItem;
+import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 
@@ -57,11 +59,50 @@ public final class NamespaceCatalogSteps {
 
     @Then("the repository has the canonical path {string}")
     public void repositoryHasCanonicalPath(String expectedPath) {
+        if (SharedScenarioContext.repositoryResponse != null) {
+            // REQ-WEB-023: the repository REST detail response carries canonicalPath.
+            requireEqual(expectedPath,
+                    SharedScenarioContext.repositoryResponse.get("canonicalPath"),
+                    "repository REST canonical path");
+            return;
+        }
         requireEqual(expectedPath, creationResult.canonicalPath(), "command result canonical path");
     }
 
     @Then("it is listed in the {string} group")
     public void repositoryIsListedInGroup(String groupPath) {
+        if (SharedScenarioContext.repositoryResponse != null) {
+            // REQ-WEB-023: assert the created repository is listed in the REST
+            // listing of the parent subgroup through the real RouterFunction route.
+            NamespaceCatalogRestAcceptanceHarness harness =
+                    SharedScenarioContext.namespaceCatalogRestHarness;
+            GroupId parentId =
+                    SharedScenarioContext.repositorySeededGroupIds == null
+                            ? null
+                            : SharedScenarioContext.repositorySeededGroupIds.get(groupPath);
+            if (harness == null || parentId == null) {
+                throw new AssertionError(
+                        "REQ-WEB-023 requires the REST harness and seeded subgroup '"
+                                + groupPath + "'");
+            }
+            NamespaceCatalogRestAcceptanceHarness.ExchangeResult listing =
+                    harness.listRepositories(parentId.value().toString());
+            listing.requireStatus(200);
+            listing.requireMediaType("application/hal+json");
+            Map<String, Object> body = listing.checkedJson();
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> repos =
+                    (List<Map<String, Object>>) body.get("repositories");
+            boolean present = repos.stream().anyMatch(r ->
+                    "key-service".equals(r.get("name"))
+                            && "engineering/platform/security/key-service"
+                                    .equals(r.get("canonicalPath")));
+            if (!present) {
+                throw new AssertionError(
+                        "Created repository was absent from the REST listing: " + repos);
+            }
+            return;
+        }
         List<RepositoryListItem> listed = catalog.listRepositories(path(groupPath)).collectList().block();
         boolean present = listed.stream().anyMatch(item ->
                 item.repositoryId().equals(creationResult.repositoryId())

@@ -26,6 +26,10 @@ public final class RestHalApiAndSafeProblemsSteps {
     private static final String ABSENT_GROUP_ID =
             "11111111-2222-3333-4444-555555555555";
 
+    /** Absent repository UUID: no {@code catalog_repository} row exists. */
+    private static final String ABSENT_REPOSITORY_ID =
+            "99999999-8888-7777-6666-555555555555";
+
     // --- REQ-API-001 fields ---
     private String configuredPublicOrigin;
     private String currentPrincipal;
@@ -283,7 +287,7 @@ public final class RestHalApiAndSafeProblemsSteps {
 
     @Then("the response contains no stack trace, database or Git path, hash, token, key material, account-existence detail, or internal authorization reasoning")
     public void responseContainsNoForbiddenMaterialForGroups() {
-        Map<String, Object> body = checked(problemResponse);
+        Map<String, Object> body = checked(effectiveProblemResponse());
         for (Map.Entry<String, Object> entry : body.entrySet()) {
             String key = entry.getKey();
             Object value = entry.getValue();
@@ -320,6 +324,45 @@ public final class RestHalApiAndSafeProblemsSteps {
 
     @When("the API rejects the request")
     public void apiRejectsRequest() {
+        if (SharedScenarioContext.repositoryProblemScenario) {
+            // REQ-WEB-026: drive real GETs through the repository RouterFunction
+            // route so the 404 problem bodies and media types come from the server,
+            // never a self-constructed ProblemBuilder fixture. Both the absent
+            // branch and the existing-unreadable branch must produce one identical
+            // safe 404 (same type/title/status/body shape, opaque urn:uuid instance).
+            NamespaceCatalogRestAcceptanceHarness harness =
+                    SharedScenarioContext.namespaceCatalogRestHarness;
+            if (harness == null) {
+                throw new AssertionError(
+                        "REQ-WEB-026 requires the namespace-catalog REST harness");
+            }
+            NamespaceCatalogRestAcceptanceHarness.ExchangeResult absent =
+                    harness.fetchAbsentRepository(ABSENT_REPOSITORY_ID);
+            absent.requireStatus(404);
+            absent.requireMediaType("application/problem+json");
+            Map<String, Object> absentBody = absent.checkedJson();
+
+            NamespaceCatalogRestAcceptanceHarness.ExchangeResult existing =
+                    harness.fetchAbsentRepository(
+                            SharedScenarioContext.repositoryExistingId);
+            existing.requireStatus(404);
+            existing.requireMediaType("application/problem+json");
+            Map<String, Object> existingBody = existing.checkedJson();
+
+            if (!copyWithout(absentBody, "instance")
+                    .equals(copyWithout(existingBody, "instance"))) {
+                throw new AssertionError(
+                        "Absent and unreadable repository 404 bodies are not "
+                                + "indistinguishable: absent=" + absentBody
+                                + " existing=" + existingBody);
+            }
+            SharedScenarioContext.repositoryAbsentProblemBody = absentBody;
+            SharedScenarioContext.repositoryProblemResponse = existingBody;
+            SharedScenarioContext.repositoryProblemMediaType = existing.mediaType();
+            SharedScenarioContext.repositoryProblemKind = "resource-not-found";
+            SharedScenarioContext.repositoryProblemId = ABSENT_REPOSITORY_ID;
+            return;
+        }
         if (groupCatalogProblemRequest) {
             // REQ-WEB-017: drive real GETs through the RouterFunction route so
             // the 404 problem bodies and media types come from the server, never
@@ -390,7 +433,7 @@ public final class RestHalApiAndSafeProblemsSteps {
 
     @Then("the response status is {int}")
     public void responseStatusIs(int expectedStatus) {
-        Map<String, Object> body = checked(problemResponse);
+        Map<String, Object> body = checked(effectiveProblemResponse());
         Object actual = body.get("status");
         if (!Integer.valueOf(expectedStatus).equals(actual)) {
             throw new AssertionError(
@@ -400,6 +443,19 @@ public final class RestHalApiAndSafeProblemsSteps {
 
     @Then("its media type is {string}")
     public void mediaTypeIs(String expectedMediaType) {
+        if (SharedScenarioContext.repositoryProblemResponse != null) {
+            // REQ-WEB-024/026: assert the real repository problem media type
+            // produced by the server.
+            if (!expectedMediaType.equals(
+                    SharedScenarioContext.repositoryProblemMediaType)) {
+                throw new AssertionError(
+                        "Expected media type '" + expectedMediaType
+                                + "' but real repository exchange returned '"
+                                + SharedScenarioContext.repositoryProblemMediaType
+                                + "'");
+            }
+            return;
+        }
         if (groupCatalogProblemRequest) {
             // REQ-WEB-017: assert the real media type produced by the server.
             if (!expectedMediaType.equals(problemMediaType)) {
@@ -414,7 +470,7 @@ public final class RestHalApiAndSafeProblemsSteps {
 
     @Then("its type is {string}")
     public void typeIs(String expectedType) {
-        Map<String, Object> body = checked(problemResponse);
+        Map<String, Object> body = checked(effectiveProblemResponse());
         Object actual = body.get("type");
         if (!expectedType.equals(actual)) {
             throw new AssertionError(
@@ -424,6 +480,40 @@ public final class RestHalApiAndSafeProblemsSteps {
 
     @Then("its title and safe extension shape are stable for that problem type")
     public void titleAndExtensionShapeAreStable() {
+        if (SharedScenarioContext.repositoryProblemResponse != null) {
+            // REQ-WEB-024/026: prove stability by re-driving the real repository
+            // problem request through the RouterFunction; the shape must be
+            // identical except for the opaque per-response instance.
+            Map<String, Object> body =
+                    checked(SharedScenarioContext.repositoryProblemResponse);
+            NamespaceCatalogRestAcceptanceHarness harness =
+                    SharedScenarioContext.namespaceCatalogRestHarness;
+            if (harness == null) {
+                throw new AssertionError(
+                        "Repository problem stability requires the REST harness");
+            }
+            NamespaceCatalogRestAcceptanceHarness.ExchangeResult again;
+            switch (SharedScenarioContext.repositoryProblemKind) {
+                case "sibling-conflict" -> again = harness.createRepository(
+                        SharedScenarioContext.repositoryProblemParentId,
+                        SharedScenarioContext.repositoryProblemName);
+                case "resource-not-found" -> again = harness.fetchAbsentRepository(
+                        SharedScenarioContext.repositoryProblemId);
+                default -> throw new AssertionError(
+                        "Unknown repository problem kind: "
+                                + SharedScenarioContext.repositoryProblemKind);
+            }
+            Object status = body.get("status");
+            again.requireStatus(status instanceof Number
+                    ? ((Number) status).intValue() : -1);
+            Map<String, Object> againBody = again.checkedJson();
+            if (!copyWithout(body, "instance")
+                    .equals(copyWithout(againBody, "instance"))) {
+                throw new AssertionError(
+                        "Repeated repository problem produced a different response");
+            }
+            return;
+        }
         Map<String, Object> body = checked(problemResponse);
         Object title = body.get("title");
         if (title == null || !(title instanceof String)) {
@@ -439,7 +529,7 @@ public final class RestHalApiAndSafeProblemsSteps {
 
     @Then("its instance is only an opaque {string}")
     public void instanceIsOpaque(String instancePattern) {
-        Map<String, Object> body = checked(problemResponse);
+        Map<String, Object> body = checked(effectiveProblemResponse());
         Object instance = body.get("instance");
         if (instance == null || !(instance instanceof String)) {
             throw new AssertionError("Missing or non-string instance in problem response");
@@ -629,6 +719,18 @@ public final class RestHalApiAndSafeProblemsSteps {
             throw new AssertionError("No problem response built");
         }
         return response;
+    }
+
+    /**
+     * Returns the effective problem response: the shared real repository problem
+     * when a repository REST scenario (REQ-WEB-024/025/026) is active, otherwise
+     * the class-local synthesized/group problem.
+     */
+    private Map<String, Object> effectiveProblemResponse() {
+        if (SharedScenarioContext.repositoryProblemResponse != null) {
+            return SharedScenarioContext.repositoryProblemResponse;
+        }
+        return problemResponse;
     }
 
     @SuppressWarnings("unchecked")

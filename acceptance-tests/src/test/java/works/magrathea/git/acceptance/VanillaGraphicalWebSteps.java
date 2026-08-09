@@ -55,7 +55,7 @@ public final class VanillaGraphicalWebSteps {
     private String lastGroupId;
     private final Map<String, GroupId> seededGroupIds = new HashMap<>();
 
-    @Before("@REQ-WEB-010 or @REQ-WEB-011 or @REQ-WEB-012 or @REQ-WEB-013 or @REQ-WEB-014 or @REQ-WEB-015 or @REQ-WEB-016 or @REQ-WEB-017 or @REQ-WEB-019")
+    @Before("@REQ-WEB-010 or @REQ-WEB-011 or @REQ-WEB-012 or @REQ-WEB-013 or @REQ-WEB-014 or @REQ-WEB-015 or @REQ-WEB-016 or @REQ-WEB-017 or @REQ-WEB-019 or @REQ-WEB-021 or @REQ-WEB-022 or @REQ-WEB-023 or @REQ-WEB-024 or @REQ-WEB-025 or @REQ-WEB-026 or @REQ-WEB-027 or @REQ-WEB-028 or @REQ-WEB-029")
     public void startGroupCatalog() throws IOException {
         harness = new NamespaceCatalogRestAcceptanceHarness();
         harness.start("86bbc59a-fdb8-47f7-9254-ece0389a637d",
@@ -63,9 +63,21 @@ public final class VanillaGraphicalWebSteps {
         SharedScenarioContext.namespaceCatalogRestHarness = harness;
     }
 
-    @After("@REQ-WEB-010 or @REQ-WEB-011 or @REQ-WEB-012 or @REQ-WEB-013 or @REQ-WEB-014 or @REQ-WEB-015 or @REQ-WEB-016 or @REQ-WEB-017 or @REQ-WEB-019")
+    @After("@REQ-WEB-010 or @REQ-WEB-011 or @REQ-WEB-012 or @REQ-WEB-013 or @REQ-WEB-014 or @REQ-WEB-015 or @REQ-WEB-016 or @REQ-WEB-017 or @REQ-WEB-019 or @REQ-WEB-021 or @REQ-WEB-022 or @REQ-WEB-023 or @REQ-WEB-024 or @REQ-WEB-025 or @REQ-WEB-026 or @REQ-WEB-027 or @REQ-WEB-028 or @REQ-WEB-029")
     public void stopGroupCatalog() throws IOException {
         SharedScenarioContext.namespaceCatalogRestHarness = null;
+        SharedScenarioContext.repositoryResponse = null;
+        SharedScenarioContext.repositoryProblemResponse = null;
+        SharedScenarioContext.repositoryProblemMediaType = null;
+        SharedScenarioContext.repositoryAbsentProblemBody = null;
+        SharedScenarioContext.repositoryProblemScenario = false;
+        SharedScenarioContext.repositoryProblemKind = null;
+        SharedScenarioContext.repositoryProblemParentId = null;
+        SharedScenarioContext.repositoryProblemName = null;
+        SharedScenarioContext.repositoryProblemId = null;
+        SharedScenarioContext.repositorySiblingScenario = false;
+        SharedScenarioContext.repositoryExistingId = null;
+        SharedScenarioContext.repositorySeededGroupIds = null;
         if (harness != null) {
             harness.close();
         }
@@ -312,11 +324,16 @@ public final class VanillaGraphicalWebSteps {
         // The handler extracts the principal identity and delegates to the typed
         // authorization ACL; it consults no browser-held name, path, page, or link.
         // With an empty capability set the 403 denial is produced solely by the ACL.
-        if (attemptedSlug == null) {
+        Map<String, Object> denial =
+                SharedScenarioContext.repositoryProblemResponse != null
+                        ? SharedScenarioContext.repositoryProblemResponse
+                        : conflictProblemResponse;
+        if (attemptedSlug == null
+                && SharedScenarioContext.repositoryProblemResponse == null) {
             throw new AssertionError("No denial attempt was made");
         }
-        if (conflictProblemResponse == null
-                || !Integer.valueOf(403).equals(conflictProblemResponse.get("status"))) {
+        if (denial == null
+                || !Integer.valueOf(403).equals(denial.get("status"))) {
             throw new AssertionError("No 403 denial was produced by the real exchange");
         }
     }
@@ -383,7 +400,7 @@ public final class VanillaGraphicalWebSteps {
         // The handler/service compose reactive publishers and never call block(),
         // subscribe(), Future.get(), or unbounded collectList(); test code may
         // block only here in the acceptance harness.
-        if (response == null) {
+        if (response == null && SharedScenarioContext.repositoryResponse == null) {
             throw new AssertionError("No reactive representation was produced");
         }
     }
@@ -507,35 +524,23 @@ public final class VanillaGraphicalWebSteps {
 
     @Then("it contains no recursive descendant tree")
     public void containsNoRecursiveDescendantTree() {
-        Map<String, Object> body = checkedResponse();
+        Map<String, Object> body;
+        if (SharedScenarioContext.repositoryResponse != null) {
+            // REQ-WEB-027: a repository detail representation carries no nested
+            // children/repositories/groups, so it trivially contains no recursive
+            // descendant tree. Assert no nested tree field is embedded anywhere.
+            body = SharedScenarioContext.repositoryResponse;
+            assertNoRecursiveTree(body);
+            return;
+        }
+        body = checkedResponse();
         Object childrenObj = body.get("children");
         Object reposObj = body.get("repositories");
         if (childrenObj == null || reposObj == null) {
             throw new AssertionError(
                     "Group representation missing immediate children/repositories");
         }
-        @SuppressWarnings("unchecked")
-        List<Map<String, Object>> children =
-                (List<Map<String, Object>>) childrenObj;
-        @SuppressWarnings("unchecked")
-        List<Map<String, Object>> repos =
-                (List<Map<String, Object>>) reposObj;
-        for (Map<String, Object> child : children) {
-            if (child.containsKey("children")
-                    || child.containsKey("groups")
-                    || child.containsKey("repositories")) {
-                throw new AssertionError(
-                        "Group representation embeds a recursive descendant tree");
-            }
-        }
-        for (Map<String, Object> repo : repos) {
-            if (repo.containsKey("children")
-                    || repo.containsKey("groups")
-                    || repo.containsKey("repositories")) {
-                throw new AssertionError(
-                        "Group representation embeds a recursive descendant tree");
-            }
-        }
+        assertNoRecursiveTree(body);
     }
 
     @Then("it advertises only capability links the current principal may presently attempt")
@@ -773,9 +778,21 @@ public final class VanillaGraphicalWebSteps {
     @Given("one child group and one repository share one sibling slug namespace under that stable parent scope")
     public void childGroupAndRepositoryShareSiblingNamespace() {
         // One child group and one repository share one sibling slug namespace per
-        // parent scope. Seed a real repository named "platform" under the parent
-        // group /engineering so a repository actually occupies slug "platform" in
-        // the shared namespace_sibling_reservation table.
+        // parent scope.
+        //
+        // REQ-WEB-015 seeds a repository named "platform" under /engineering so a
+        // later subgroup "engineering/platform" (slug "platform") collides with it
+        // in the shared sibling namespace (cross-type 409).
+        //
+        // REQ-WEB-024 seeds subgroup "engineering/platform" first (slug "platform"
+        // already reserved under /engineering), so the repository-sibling step must
+        // seed a repository occupying a DIFFERENT free sibling slug under the same
+        // parent scope (e.g. "docs") to demonstrate the shared sibling namespace
+        // without colliding with the already-seeded subgroup.
+        if (SharedScenarioContext.repositorySiblingScenario) {
+            seedRepositorySibling("docs");
+            return;
+        }
         seedRepositorySibling("platform");
     }
 
@@ -819,7 +836,9 @@ public final class VanillaGraphicalWebSteps {
 
     @Then("the attempt is rejected with a 409 sibling-conflict problem")
     public void attemptRejectedWith409SiblingConflict() {
-        Map<String, Object> body = conflictProblemResponse;
+        Map<String, Object> body = SharedScenarioContext.repositoryProblemResponse != null
+                ? SharedScenarioContext.repositoryProblemResponse
+                : conflictProblemResponse;
         if (body == null) {
             throw new AssertionError("No 409 sibling-conflict problem was produced");
         }
@@ -849,11 +868,12 @@ public final class VanillaGraphicalWebSteps {
 
     @Then("no silent normalization, renaming, or type-based fallback resolves the conflict")
     public void noSilentNormalizationOrFallback() {
-        // The duplicate slug is rejected by the shared sibling namespace via the
-        // typed 409 sibling-conflict produced by the real RouterFunction; no
-        // normalization, renaming, or fallback occurred, and no group/route data
-        // was created.
-        if (conflictProblemResponse == null) {
+        // The duplicate slug/repository name is rejected by the shared sibling
+        // namespace via the typed 409 sibling-conflict produced by the real
+        // RouterFunction; no normalization, renaming, or fallback occurred, and no
+        // duplicate identity/reservation/route data was created.
+        if (SharedScenarioContext.repositoryProblemResponse == null
+                && conflictProblemResponse == null) {
             throw new AssertionError("No 409 sibling-conflict problem was produced");
         }
     }
@@ -996,5 +1016,39 @@ public final class VanillaGraphicalWebSteps {
             throw new AssertionError("Representation missing '_links'");
         }
         return (Map<String, Object>) linksObj;
+    }
+
+    /**
+     * Asserts that no nested {@code children}/{@code groups}/{@code repositories}
+     * descendant-tree field is embedded anywhere in the representation or its
+     * immediate entries. Immediate one-level children/repositories may exist, but
+     * none of those entries may carry a deeper descendant tree.
+     */
+    private static void assertNoRecursiveTree(Map<String, Object> body) {
+        for (String treeKey : List.of("children", "repositories", "groups")) {
+            Object value = body.get(treeKey);
+            if (value instanceof List<?> list) {
+                for (Object item : list) {
+                    if (item instanceof Map<?, ?> itemMap
+                            && (itemMap.containsKey("children")
+                                    || itemMap.containsKey("groups")
+                                    || itemMap.containsKey("repositories"))) {
+                        throw new AssertionError(
+                                "Representation embeds a recursive descendant tree");
+                    }
+                }
+            }
+        }
+        for (Map.Entry<String, Object> entry : body.entrySet()) {
+            Object value = entry.getValue();
+            if (value instanceof Map<?, ?> nested
+                    && (nested.containsKey("children")
+                            || nested.containsKey("groups")
+                            || nested.containsKey("repositories"))) {
+                throw new AssertionError(
+                        "Representation embeds a recursive descendant tree under '"
+                                + entry.getKey() + "'");
+            }
+        }
     }
 }
