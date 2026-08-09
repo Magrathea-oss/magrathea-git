@@ -55,6 +55,7 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
     static final String CREATE_SUBGROUP = "CREATE_SUBGROUP";
     static final String LIST_GROUPS = "LIST_GROUPS";
     static final String READ_GROUP = "READ_GROUP";
+    static final String READ_REPOSITORY = "READ_REPOSITORY";
 
     private static final ObjectMapper JSON = JsonMapper.builder().build();
 
@@ -69,6 +70,12 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
     /** The stable GroupId the ACL was actually resolved against on the last call. */
     private volatile GroupId lastAuthorizationGroupId;
 
+    /** The owning GroupId the ACL was called with when READ_REPOSITORY was denied. */
+    private volatile GroupId deniedRepositoryReadGroupId;
+
+    /** The owning GroupId resolved for the repository most recently seeded. */
+    private volatile GroupId lastSeededRepositoryGroupId;
+
     void start(String principal, Set<String> caps) throws IOException {
         database = Files.createTempFile("req-web-", ".sqlite");
         adapter = new SqliteNamespaceCatalogAdapter("jdbc:sqlite:" + database, 1, 16);
@@ -76,9 +83,14 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
         principalId = principal;
         capabilities = caps;
         lastAuthorizationGroupId = null;
+        deniedRepositoryReadGroupId = null;
+        lastSeededRepositoryGroupId = null;
         GroupCatalogAuthorizationPort port =
                 (principalIdValue, groupId) -> {
                     lastAuthorizationGroupId = groupId;
+                    if (!capabilities.contains(READ_REPOSITORY)) {
+                        deniedRepositoryReadGroupId = groupId;
+                    }
                     return Mono.just(capabilities);
                 };
         catalog = new GroupCatalogService(
@@ -104,6 +116,22 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
      */
     GroupId lastAuthorizationGroupId() {
         return lastAuthorizationGroupId;
+    }
+
+    /**
+     * The owning {@link GroupId} the ACL was called with when its returned
+     * capabilities lacked READ_REPOSITORY. Non-null proves findRepositoryDetail
+     * reached the ACL against a resolved owning group and the denial path (not an
+     * unresolved-owner 404) produced the concealed resource-not-found response
+     * (REQ-WEB-026).
+     */
+    GroupId deniedRepositoryReadGroupId() {
+        return deniedRepositoryReadGroupId;
+    }
+
+    /** The owning {@link GroupId} resolved for the repository most recently seeded. */
+    GroupId lastSeededRepositoryGroupId() {
+        return lastSeededRepositoryGroupId;
     }
 
     void setCapabilities(Set<String> caps) {
@@ -239,14 +267,45 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
                 new NamespacePath(List.of(canonicalGroupPath.split("/")));
         List<String> segments = groupPath.segments();
         List<String> prefix = new ArrayList<>();
+        GroupId parentGroupId = null;
         for (int i = 0; i < segments.size(); i++) {
             prefix.add(segments.get(i));
             NamespacePath path = new NamespacePath(List.copyOf(prefix));
             NamespacePath parent = i == 0
                     ? null
                     : new NamespacePath(List.copyOf(prefix.subList(0, i)));
+            // Legacy namespace_group(path) row required by the catalog_repository
+            // foreign key (idempotent INSERT OR IGNORE).
             adapter.createGroup(new GroupRow(path, parent)).block();
+            // Canonical namespace_group_catalog row so findRepositoryDetail
+            // resolves the repository's owning group to a stable GroupId
+            // (REQ-WEB-026/027). Idempotent: reuse an already-cataloged group
+            // rather than re-creating it, since a subgroup may already have been
+            // seeded with a caller-supplied stable GroupId by another Given step.
+            NamespaceGroupRow existing = adapter.findGroupByCanonicalPath(path).block();
+            if (existing == null) {
+                GroupId id = GroupId.of(UUID.randomUUID());
+                if (i == 0) {
+                    Group root = Group.admitRoot(id, GroupSlug.of(segments.get(0)));
+                    adapter.createRootGroup(new NamespaceGroupRow(
+                            root.id(), root.slug(), root.scope(), root.route()))
+                            .block();
+                } else {
+                    Group admitted = Group.admitSubgroup(
+                            id, GroupSlug.of(segments.get(i)),
+                            SubgroupScope.of(parentGroupId),
+                            segments.subList(0, i));
+                    adapter.createSubgroup(new NamespaceGroupRow(
+                            admitted.id(), admitted.slug(), admitted.scope(),
+                            admitted.route()))
+                            .block();
+                }
+                parentGroupId = id;
+            } else {
+                parentGroupId = existing.id();
+            }
         }
+        lastSeededRepositoryGroupId = parentGroupId;
         List<String> repoSegments = new ArrayList<>(groupPath.segments());
         repoSegments.add(repoName);
         NamespacePath canonicalPath = new NamespacePath(List.copyOf(repoSegments));

@@ -641,6 +641,29 @@ public final class RepositoryRestSteps {
                     "Absent and unreadable repository 404 bodies are not "
                             + "indistinguishable: absent=" + absent + " existing=" + body);
         }
+        // REQ-WEB-026 evidence: the existing-unreadable branch must exercise the
+        // ACL denial path against a RESOLVED owning GroupId (so the concealed 404
+        // is produced by denying READ_REPOSITORY), never an unresolved-owner 404.
+        // The harness records the owning GroupId the ACL was actually called with
+        // when its returned capabilities lacked READ_REPOSITORY.
+        GroupId deniedGroup = harness().deniedRepositoryReadGroupId();
+        if (deniedGroup == null) {
+            throw new AssertionError(
+                    "REQ-WEB-026 denial path not exercised: the ACL was never "
+                            + "called with a resolved owning GroupId whose "
+                            + "capabilities lacked READ_REPOSITORY; the "
+                            + "existing-unreadable 404 came from an "
+                            + "unresolved-owner path instead");
+        }
+        GroupId seededGroup = harness().lastSeededRepositoryGroupId();
+        if (seededGroup == null || !seededGroup.equals(deniedGroup)) {
+            throw new AssertionError(
+                    "REQ-WEB-026 denial path was not scoped to the existing "
+                            + "repository's resolved owning GroupId: denied="
+                            + (seededGroup == null ? "null" : deniedGroup.value())
+                            + " seeded="
+                            + (seededGroup == null ? "null" : seededGroup.value()));
+        }
     }
 
     @Then("no repository storage path or canonical route is used as authorization evidence")
