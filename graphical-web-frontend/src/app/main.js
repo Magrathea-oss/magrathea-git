@@ -1,55 +1,40 @@
-// graphical-web SPA boot (REQ-WEB-020). Scaffold entry point: mounts the
-// sign-in region, breadcrumbs, and view region, then wires the one-level
-// HAL router into the views. Full rendering and navigation are TODO seams
-// for the core/UI coder.
-
-import { getToken, isAuthenticated, mountSignInForm } from './auth.js';
+import { isAuthenticated, renderSignInForm, clearToken } from './auth.js';
+import { createHalClient } from './hal-client.js';
 import { createRouter } from './router.js';
-import { renderBreadcrumbs, buildBreadcrumbs } from './breadcrumbs.js';
-import { guardRepositoryRendering } from './vanilla-render-guard.js';
-import { renderGroupView } from '../views/groups.js';
-import { renderRepositoryView } from '../views/repositories.js';
+import { renderGroupsView } from './views/groups.js';
+import { renderRepositoriesView } from './views/repositories.js';
+import { renderBreadcrumbs } from './breadcrumbs.js';
 
 const appRoot = document.querySelector('#app');
-const signInRegion = appRoot?.querySelector('#sign-in-region');
-const breadcrumbsRegion = appRoot?.querySelector('#breadcrumbs');
-const viewRegion = appRoot?.querySelector('#view-region');
+const signInRegion = document.querySelector('#sign-in-region');
+const breadcrumbRegion = document.querySelector('#breadcrumbs');
+const viewRegion = document.querySelector('#view-region');
 
-const router = createRouter({
-  onView(next) {
-    // TODO(core-coder): dispatch next.representation to the right view:
-    // group page -> renderGroupView, repository page -> renderRepositoryView.
-    switch (next?.view) {
-      case 'group':
-        renderGroupView(viewRegion, next.representation);
-        break;
-      case 'repository':
-        renderRepositoryView(viewRegion, next.representation);
-        break;
-      default:
-        break;
-    }
-    // TODO(core-coder): rebuild and render the breadcrumb trail from the
-    // one-level representation (visible root -> current group + children).
-    const trail = buildBreadcrumbs({
-      visibleRoot: next?.trail?.visibleRoot ?? null,
-      currentGroup: next?.trail?.currentGroup ?? null,
-      immediateChildren: next?.trail?.immediateChildren ?? [],
-    });
-    renderBreadcrumbs(breadcrumbsRegion, trail);
-  },
-});
+import { getToken } from './auth.js';
+const halClient = createHalClient({ getToken });
 
-// Boot: show the sign-in form only while unauthenticated; the memory-only
-// token (auth.js) is never persisted, so every reload starts signed out.
-function boot() {
-  if (signInRegion && !isAuthenticated()) {
-    signInRegion.hidden = false;
-    mountSignInForm(signInRegion);
+const router = createRouter({ rootEl: appRoot, halClient, render });
+
+function render(state) {
+  renderBreadcrumbs(breadcrumbRegion, state.breadcrumbs ?? []);
+  if (state.kind === 'groups') {
+    renderGroupsView({ region: viewRegion, state, router });
+  } else {
+    renderRepositoriesView({ region: viewRegion, state });
   }
-  // TODO(core-coder): initial navigation — fetch the visible root group and
-  // render its one-level children as the first page.
 }
 
-boot();
-export { appRoot, signInRegion, breadcrumbsRegion, viewRegion, router, getToken };
+function boot() {
+  if (!isAuthenticated()) {
+    renderSignInForm(signInRegion);
+    return;
+  }
+  signInRegion.innerHTML = '<button id="sign-out">Sign out</button>';
+  signInRegion.querySelector('#sign-out').addEventListener('click', () => {
+    clearToken();
+    window.location.reload();
+  });
+  router.goHome();
+}
+
+window.addEventListener('DOMContentLoaded', boot);

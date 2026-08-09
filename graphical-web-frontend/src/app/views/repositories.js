@@ -1,0 +1,15 @@
+import { isVanillaRepository, stripVanillaGovernanceLinks, renderGuardedLinks } from '../vanilla-render-guard.js';
+
+export function renderRepositoriesView({ region, state }) {
+  const repos = state.representation?.repositories ?? state.representation?.children?.repositories ?? [];
+  region.innerHTML = `<ul class="repositories">${
+    repos.map((repo) => {
+      const guarded = stripVanillaGovernanceLinks(repo);
+      return `<li>
+        <span class="repo-name">${repo.name ?? 'Repository'}</span>
+        <span class="repo-links">${renderGuardedLinks(guarded)}</span>
+        ${isVanillaRepository(repo) ? '<span class="vanilla-tag">VANILLA</span>' : ''}
+      </li>`;
+    }).join('')
+  }</ul>`;
+}

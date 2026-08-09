@@ -1,26 +1,59 @@
-// One-level HAL link router for the graphical-web SPA (REQ-WEB-020).
-//
-// navigate() follows exactly one HAL `_links` relation and updates the current
-// view. It never expands a recursive descendant tree: the "children" of a
-// group are always only its immediate child groups/repositories.
+// router.js — navigate the namespace by following ONE-LEVEL HAL links.
+// We never request a recursive group tree: each view fetches only the
+// immediate children of the current node via the HAL _links affordances.
 
-import { createHalClient } from './hal-client.js';
+export function createRouter({ rootEl, halClient, render }) {
+  let state = { kind: 'groups', href: null, title: 'Groups', breadcrumbs: [] };
 
-export function createRouter({ client = createHalClient(), onView = null } = {}) {
-  let current = { path: '/', title: 'Root', representation: null };
+  function navigate(next) {
+    state = next;
+    rootEl.dataset.kind = next.kind;
+    render(next);
+  }
 
   return {
-    current() {
-      return current;
+    state() {
+      return state;
     },
-
-    // TODO(core-coder): implement navigate(halLink) — resolve the ONE
-    // relation (e.g. "child-group" or "repositories"), fetch that path, and
-    // call onView(next). The route table and view mounting live here.
-    async navigate(_halLink) {
-      // Scaffold only: the route table maps relation -> fetch + view.
-      // Implementation fetches one level and sets `current`, then renders.
-      return current;
+    // goGroup(groupHref, title) — follow the group _links["child-groups"] /
+    // immediate-children affordance for the NEXT level only.
+    async goGroup(groupHref, title, trail) {
+      const representation = await halClient.fetchHref(groupHref);
+      const childGroups = representation?._links?.['child-groups']?.href
+        ?? representation?._links?.groups?.href;
+      const childRepos = representation?._links?.['repositories']?.href;
+      navigate({
+        kind: 'groups',
+        href: groupHref,
+        title,
+        breadcrumbs: [...trail, { href: groupHref, title }],
+        representation,
+        childGroupsHref: childGroups ?? null,
+        childReposHref: childRepos ?? null,
+      });
     },
+    async goRepository(repoHref, title, trail) {
+      const representation = await halClient.fetchHref(repoHref);
+      navigate({
+        kind: 'repositories',
+        href: repoHref,
+        title,
+        breadcrumbs: [...trail, { href: repoHref, title }],
+        representation,
+      });
+    },
+    async goHome() {
+      const root = await halClient.fetchRoot();
+      navigate({
+        kind: 'groups',
+        href: root?.href ?? null,
+        title: 'Groups',
+        breadcrumbs: [{ href: root?.href ?? null, title: 'Groups' }],
+        representation: root,
+        childGroupsHref: root?.href ?? null,
+        childReposHref: root?._links?.repositories?.href ?? null,
+      });
+    },
+    navigate,
   };
 }

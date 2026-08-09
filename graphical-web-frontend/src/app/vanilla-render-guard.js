@@ -1,32 +1,36 @@
-// Render guard for repository links (REQ-WEB-020 / VANILLA repositories).
-//
-// A "VANILLA" repository exposes no Governance, Policy, or pull-request
-// affordances in the graphical web. This guard drops those relation links
-// before the view renders them so the UI never suggests actions VANILLA
-// repositories cannot perform.
+// vanilla-render-guard.js — for "VANILLA" repositories the UI renders NO
+// Governance, Policy, or pull-request affordance links, even if the HAL
+// representation advertises them.
 
-export const VANILLA_GUARDED_RELS = new Set([
-  'governance',
-  'policy',
-  'pull-request',
-  'pull-requests',
-  'create-pull-request',
-]);
+const GUARDED_RELS = new Set(['governance', 'policy', 'pull-request', 'pull-requests']);
 
 export function isVanillaRepository(representation) {
-  const kind = representation?.repositoryKind ?? representation?.kind ?? null;
-  return kind === 'VANILLA' || kind === 'vanilla';
+  const kind = representation?.kind ?? representation?.repositoryKind ?? representation?.name ?? '';
+  return /VANILLA/i.test(kind);
 }
 
-export function filterLinkRelsForRepository(repository, rels = []) {
-  if (!isVanillaRepository(repository)) {
-    return rels;
+export function stripVanillaGovernanceLinks(representation) {
+  if (!isVanillaRepository(representation)) {
+    return representation;
   }
-  return rels.filter((rel) => !VANILLA_GUARDED_RELS.has(rel));
+  const links = representation?._links;
+  if (!links) {
+    return representation;
+  }
+  const filtered = { ...representation };
+  filtered._links = Object.fromEntries(
+    Object.entries(links).filter(([rel]) => !GUARDED_RELS.has(rel)),
+  );
+  return filtered;
 }
 
-// TODO(core-coder): render-time guard. Apply filterLinkRelsForRepository to
-// every repository link the views render; keep non-VANILLA rels untouched.
-export function guardRepositoryRendering(_repository, _links) {
-  // Scaffold only.
+export function renderGuardedLinks(representation) {
+  const links = stripVanillaGovernanceLinks(representation)?._links ?? {};
+  const allowed = Object.entries(links).filter(([rel]) => !GUARDED_RELS.has(rel));
+  if (allowed.length === 0) {
+    return '<p class="muted">No actions available for this repository.</p>';
+  }
+  return allowed
+    .map(([rel, link]) => `<a href="${encodeURI(link?.href ?? '')}" data-rel="${rel}">${rel}</a>`)
+    .join(' ');
 }
