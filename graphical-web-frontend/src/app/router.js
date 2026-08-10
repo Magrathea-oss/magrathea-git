@@ -6,8 +6,24 @@
 //   GET /api/groups/{groupId}/repositories -> repositories listing { repositories: [...] }
 //   GET /api/repositories/{repositoryId}   -> DENIED by the backend (403 READ_REPOSITORY),
 //      so the preview renders repository info from the group listing instead.
+const REPOSITORIES_NAVIGATION_REL = 'urn:magrathea-git:rel:repositories-navigation';
+
 function emptyRootRepresentation() {
   return { groups: [] };
+}
+
+function repositoryNavigation(representation) {
+  const links = representation?._links;
+  if (!Object.prototype.hasOwnProperty.call(links ?? {}, REPOSITORIES_NAVIGATION_REL)) {
+    return null;
+  }
+
+  const advertised = links[REPOSITORIES_NAVIGATION_REL];
+  const candidates = Array.isArray(advertised) ? advertised : [advertised];
+  const link = candidates.find(
+    (candidate) => typeof candidate?.href === 'string' && candidate.href.trim(),
+  );
+  return { href: link?.href ?? null };
 }
 
 function emptyGroupRepresentation(groupHref) {
@@ -43,8 +59,14 @@ export function createRouter({ rootEl, halClient, render }) {
     }
   }
 
-  async function fetchReposOrNull(groupHref) {
+  async function fetchReposOrNull(group, groupHref) {
+    const advertised = repositoryNavigation(group);
     try {
+      if (advertised !== null) {
+        return advertised.href == null
+          ? null
+          : await halClient.fetchHref(advertised.href);
+      }
       return await halClient.fetchRepos(groupHref);
     } catch {
       return null;
@@ -59,17 +81,16 @@ export function createRouter({ rootEl, halClient, render }) {
         && Array.isArray(state.representation?.groups)
         ? state.representation
         : emptyRootRepresentation();
-      if (state !== null) {
-        navigate({
-          kind: 'groups',
-          href: null,
-          title: 'Groups',
-          representation: retainedRoot,
-          offline: false,
-          loading: true,
-          breadcrumbs: [],
-        });
-      }
+      await Promise.resolve();
+      navigate({
+        kind: 'groups',
+        href: null,
+        title: 'Groups',
+        representation: retainedRoot,
+        offline: false,
+        loading: true,
+        breadcrumbs: [],
+      });
 
       const { representation, offline } = await fetchRoot();
       navigate({
@@ -108,7 +129,7 @@ export function createRouter({ rootEl, halClient, render }) {
       }
 
       const { representation: group, offline } = await fetchGroup(groupHref);
-      const repos = await fetchReposOrNull(groupHref);
+      const repos = await fetchReposOrNull(group, groupHref);
       navigate({
         kind: 'groups',
         href: groupHref,
