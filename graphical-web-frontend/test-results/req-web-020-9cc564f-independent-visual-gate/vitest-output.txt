@@ -11,4 +11,3 @@ COMMAND: cd graphical-web-frontend && CI=1 NO_COLOR=1 npm test
       Tests  28 passed (28)
    Start at  17:08:32
    Duration  169ms (transform 184ms, setup 0ms, import 278ms, tests 115ms, environment 0ms)
-
