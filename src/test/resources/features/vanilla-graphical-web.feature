@@ -26,7 +26,8 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
   # REQ-WEB-018 is @partial: HATEOAS link wiring exists in NamespaceCatalogRestHandler but has NO dedicated
   # acceptance suite yet (evidence only via the REQ-WEB-010/011 link steps). This is an EXPLICIT user-approved
   # deferral; it must not be claimed validated until a dedicated REQ-WEB-018 acceptance suite exists.
-  # REQ-WEB-020 is @not-implemented: the same-origin SPA frontend is deferred to a later slice.
+  # REQ-WEB-020 is @not-implemented: the approved graphical forge template is specified below;
+  # the current illustrative live-data preview is not requirement-complete evidence.
 
   # Domain facts reused from authoritative contracts:
   # - GroupId is a stable immutable UUID; slug grammar is [A-Za-z0-9][A-Za-z0-9._-]{0,63}.
@@ -164,14 +165,31 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And blocking persistence or projection work runs behind its dedicated bounded scheduler
 
   @REQ-WEB-020 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: Have the same-origin single-page application consume the group REST API
+  Scenario: Present an original, live, and accessible Magrathea forge shell
     Given the packaged installation serves the Magrathea Git single-page application and its HAL/RFC 9457 API from the same browser origin "https://git.example.test"
-    When the single-page application opens a group page
-    Then it navigates the namespace by following one-level links and never requests a recursive group tree
-    And it renders breadcrumbs from the visible root to the current group and immediate child groups and repositories
-    And it retains the returned bearer token only in JavaScript process memory and sends it only as an Authorization bearer credential
+    And the current root-groups HAL representation contains group "engineering"
+    And the current "engineering" group representation contains immediate child group "platform" and repository summary "road-runner"
+    And repository "engineering/road-runner" has kind "VANILLA"
+    When a collaborator opens the namespace catalog and follows the advertised link to group "engineering"
+    Then an original Magrathea-branded forge shell separates global navigation and search from contextual breadcrumbs and a clear group and repository hierarchy
+    And deliberate typography, spacing, color, depth, and interaction states provide a coherent application visual system materially more polished than the illustrative preview
+    And the available groups, immediate child groups, and repository summaries come from the current HAL representations without production hardcoded data or a silent sample-data fallback
+    And namespace navigation follows same-origin HAL links one level at a time, never constructs a route where a link is advertised, and never requests a recursive group tree
+    And the shell presents each data state truthfully and usefully:
+      | state               | presentation                                                          |
+      | loading             | retained page context and an explicit progress indication              |
+      | empty               | an explanation that the live collection contains no items              |
+      | unavailable/offline | a safe retryable message rather than sample data or a blank shell       |
+      | truncated           | an explicit indication that more live items exist beyond the bounded page |
+    And any forge capability not backed by an advertised current HAL relation and implemented frontend behavior, including issues, merge requests, CI/CD, activity, stars, notifications, administration, and settings, is visibly disabled or text-labelled "Planned" with no working link, handler, or fabricated count
+    And semantic landmarks, visible keyboard focus, readable contrast, correct link and button semantics, and non-pointer-only interaction make the shell accessible
+    And desktop and mobile layouts preserve the current context, useful content, and truthful capability state without overlap or obscured controls
+    And any icon is an original or generic local asset with reviewable provenance, never copied GitHub or GitLab branding, a vendor mark, or trade dress
+    And the browser retains the returned bearer token only in JavaScript process memory and sends it only in the Authorization header as a bearer credential
+    And no bearer token is persisted in browser storage, cookies, URLs, service-worker caches, refresh state, or a server-side session
     And a page reload or close loses the memory-only bearer and requires sign-in again before any protected request
-    And it renders no Governance, Policy, or pull-request link for "VANILLA" repositories
+    And the preview provides no embedded login interface or alternative authentication mechanism
+    And it renders no Governance, Policy, or pull-request link for the "VANILLA" repository
 
   @REQ-WEB-021 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: List repositories of a group as a bounded one-level HAL page
