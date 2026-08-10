@@ -7,8 +7,9 @@
       name="description"
       content="Magrathea Git live namespace catalog"
     />
-    <meta name="theme-color" content="#102f35" />
+    <meta name="theme-color" content="#08282d" />
     <title>Namespace catalog · Magrathea Git</title>
+    <link rel="icon" href="/magrathea-orbit.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
@@ -18,18 +19,21 @@
       <div class="header-inner">
         <a class="brand" href="/" aria-label="Magrathea Git home">
           <span class="brand-mark" aria-hidden="true">
-            <span class="brand-orbit"></span>
-            <span class="brand-core"></span>
+            <img src="/magrathea-orbit.svg" alt="" width="44" height="44" />
           </span>
           <span class="brand-copy">
             <strong>Magrathea</strong>
-            <span>source constellation</span>
+            <span>Git forge</span>
           </span>
         </a>
 
         <nav class="global-navigation" aria-label="Global navigation">
           <a class="global-navigation-link" href="/" aria-current="page">
-            Namespace catalog
+            <span class="global-navigation-signal" aria-hidden="true"></span>
+            <span class="global-navigation-copy">
+              <small>Explore</small>
+              <span>Catalog</span>
+            </span>
           </a>
         </nav>
 
@@ -37,27 +41,33 @@
           <label class="visually-hidden" for="global-search">
             Search namespaces and repositories
           </label>
+          <span class="global-search-label" aria-hidden="true">Search</span>
           <input
             id="global-search"
             type="search"
             aria-label="Search namespaces and repositories (planned)"
             aria-describedby="global-search-status"
-            placeholder="Search is planned"
+            placeholder="Search namespaces and repositories"
             disabled
           />
           <span id="global-search-status" class="planned-token">Planned</span>
         </div>
 
-        <span class="shell-status">Live catalog shell</span>
+        <span class="shell-status">
+          <span class="shell-status-signal" aria-hidden="true"></span>
+          HAL catalog
+        </span>
       </div>
     </header>
 
-    <main id="app" class="app-main">
+    <main id="app" class="app-main" aria-label="Forge workspace">
       <div class="context-bar">
-        <span class="context-label">Current location</span>
+        <span class="context-mark" aria-hidden="true"></span>
+        <span class="context-label">Location</span>
         <nav id="breadcrumbs" class="breadcrumbs" aria-label="Context breadcrumbs">
           <ol class="breadcrumb-list">
             <li class="breadcrumb-item">
+              <span class="crumb-home-mark" aria-hidden="true"></span>
               <span class="crumb crumb--current" aria-current="page">Namespace catalog</span>
             </li>
           </ol>

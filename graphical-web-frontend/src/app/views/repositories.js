@@ -13,7 +13,7 @@ import {
 } from './shell-components.js';
 
 const NAVIGATION_RELATIONS = new Map([
-  ['self', 'Repository API representation'],
+  ['self', 'Repository representation'],
   ['urn:magrathea-git:rel:repositories-navigation', 'Repository collection'],
 ]);
 
@@ -44,13 +44,13 @@ function createFact(term, value) {
 
 function createRepositoryNavigation(repository) {
   const section = createViewElement('section', {
-    className: 'catalog-section',
+    className: 'catalog-section catalog-section--navigation',
     attributes: { 'aria-labelledby': 'repository-navigation-title' },
   });
   appendViewChildren(section, createSectionHeading({
     id: 'repository-navigation-title',
     title: 'Advertised navigation',
-    description: 'Only current HAL relations supported by this presentation are shown.',
+    description: 'Current supported relations only; no destination is inferred.',
   }));
 
   const guarded = stripVanillaGovernanceLinks(repository);
@@ -94,13 +94,13 @@ export function renderRepositoriesView({ state, region }) {
 
   const repository = state.representation ?? {};
   const title = repositoryTitle(state, repository);
-  const view = createViewElement('div', { className: 'view-stack' });
+  const view = createViewElement('div', { className: 'view-stack view-stack--repository' });
   setViewAttribute(region, 'aria-busy', state.loading === true ? 'true' : 'false');
 
   appendViewChildren(view, createPageHeader({
-    eyebrow: 'Repository summary',
+    eyebrow: 'Live repository summary',
     title,
-    description: 'Current repository information supplied by the namespace catalog.',
+    description: 'Repository identity supplied by the current namespace response.',
   }));
 
   if (state.offline === true) {
@@ -121,15 +121,15 @@ export function renderRepositoriesView({ state, region }) {
   }
 
   const factsSection = createViewElement('section', {
-    className: 'catalog-section repository-summary',
+    className: 'catalog-section catalog-section--repository repository-summary',
     attributes: { 'aria-labelledby': 'repository-context-title' },
   });
   appendViewChildren(factsSection, createSectionHeading({
     id: 'repository-context-title',
     title: 'Repository context',
-    description: 'Identity and path values are shown only when supplied by the live representation.',
+    description: 'Only identity and path values present in the live representation are shown.',
   }));
-  appendViewChildren(factsSection, createEntityMarker('R'));
+  appendViewChildren(factsSection, createEntityMarker('repository'));
 
   const facts = createViewElement('dl', { className: 'repository-facts' });
   if (repository.name) {
@@ -161,11 +161,14 @@ export function renderRepositoriesView({ state, region }) {
   if (isVanillaRepository(repository)) {
     appendViewChildren(factsSection, createViewElement('p', {
       className: 'guard-note',
-      text: 'Restricted repository affordances are omitted for this repository kind.',
+      text: 'This repository kind exposes only its currently advertised, supported navigation.',
     }));
   }
 
-  appendViewChildren(view, factsSection, createRepositoryNavigation(repository));
-  appendViewChildren(view, createPlannedCapabilities());
+  const liveGrid = createViewElement('div', {
+    className: 'live-content-grid live-content-grid--repository',
+  });
+  appendViewChildren(liveGrid, factsSection, createRepositoryNavigation(repository));
+  appendViewChildren(view, liveGrid, createPlannedCapabilities());
   appendViewChildren(region, view);
 }

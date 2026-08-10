@@ -43,24 +43,67 @@ function trailWithCurrent(state, title, href) {
   return trail;
 }
 
+function createDisclosure() {
+  return createViewElement('span', {
+    className: 'entity-disclosure',
+    attributes: { 'aria-hidden': 'true' },
+  });
+}
+
+function createEntityCard({
+  type,
+  label,
+  metadata,
+  href,
+  inertMessage,
+  onActivate,
+}) {
+  const item = createViewElement('li', { className: 'entity-list-item' });
+  const card = createViewElement(href ? 'a' : 'div', {
+    className: `entity-card entity-card--${type}${href ? ' entity-card--linked' : ' entity-card--inert'}`,
+    attributes: href
+      ? { href, 'data-hal-relation': 'self' }
+      : undefined,
+  });
+  const body = createViewElement('span', { className: 'entity-card-body' });
+
+  appendViewChildren(
+    body,
+    createViewElement('span', { className: 'entity-meta', text: metadata }),
+    createViewElement('span', {
+      className: `entity-title${href ? ' entity-title--link' : ' entity-title--inert'}`,
+      text: label,
+    }),
+  );
+  appendViewChildren(card, createEntityMarker(type), body);
+
+  if (href) {
+    appendViewChildren(card, createDisclosure());
+    if (typeof onActivate === 'function') {
+      card.addEventListener('click', onActivate);
+    }
+  } else {
+    appendViewChildren(card, createViewElement('span', {
+      className: 'entity-state',
+      text: inertMessage,
+    }));
+  }
+
+  appendViewChildren(item, card);
+  return item;
+}
+
 function createGroupItem({ group, kind, router, trail }) {
-  const item = createViewElement('li', { className: 'entity-card entity-card--group' });
-  const body = createViewElement('div', { className: 'entity-card-body' });
   const label = groupLabel(group);
   const href = advertisedHref(group);
-
-  appendViewChildren(item, createEntityMarker('G'));
-  if (href) {
-    const link = createViewElement('a', {
-      className: 'entity-title entity-title--link',
-      text: label,
-      attributes: {
-        href,
-        'data-hal-relation': 'self',
-      },
-    });
-    if (typeof router?.goGroup === 'function') {
-      link.addEventListener('click', (event) => {
+  return createEntityCard({
+    type: 'group',
+    label,
+    metadata: kind,
+    href,
+    inertMessage: 'No link advertised',
+    onActivate: typeof router?.goGroup === 'function'
+      ? (event) => {
         if (!isUnmodifiedPrimaryActivation(event)) {
           return;
         }
@@ -69,41 +112,25 @@ function createGroupItem({ group, kind, router, trail }) {
           ? trail
           : [...trail, { title: label, href }];
         void router.goGroup(href, label, destinationTrail);
-      });
-    }
-    appendViewChildren(body, link);
-  } else {
-    appendViewChildren(body, createViewElement('span', {
-      className: 'entity-title entity-title--inert',
-      text: label,
-    }));
-  }
-  appendViewChildren(body, createViewElement('span', {
-    className: 'entity-meta',
-    text: kind,
-  }));
-  appendViewChildren(item, body);
-  return item;
+      }
+      : null,
+  });
 }
 
 function createRepositoryItem({ repository, router, trail }) {
-  const item = createViewElement('li', { className: 'entity-card entity-card--repository' });
-  const body = createViewElement('div', { className: 'entity-card-body' });
   const label = repositoryLabel(repository);
   const href = advertisedHref(repository);
+  const kind = repository?.kind ?? repository?.repositoryKind;
+  const metadata = kind ? `${kind} repository` : 'Repository summary';
 
-  appendViewChildren(item, createEntityMarker('R'));
-  if (href) {
-    const link = createViewElement('a', {
-      className: 'entity-title entity-title--link',
-      text: label,
-      attributes: {
-        href,
-        'data-hal-relation': 'self',
-      },
-    });
-    if (typeof router?.goRepository === 'function') {
-      link.addEventListener('click', (event) => {
+  return createEntityCard({
+    type: 'repository',
+    label,
+    metadata,
+    href,
+    inertMessage: 'Summary only',
+    onActivate: typeof router?.goRepository === 'function'
+      ? (event) => {
         if (!isUnmodifiedPrimaryActivation(event)) {
           return;
         }
@@ -112,28 +139,22 @@ function createRepositoryItem({ repository, router, trail }) {
           ? trail
           : [...trail, { title: label, href }];
         void router.goRepository(repository, label, destinationTrail);
-      });
-    }
-    appendViewChildren(body, link);
-  } else {
-    appendViewChildren(body, createViewElement('span', {
-      className: 'entity-title entity-title--inert',
-      text: label,
-    }));
-  }
-
-  const metadata = repository?.kind ?? repository?.repositoryKind ?? 'Repository summary';
-  appendViewChildren(body, createViewElement('span', {
-    className: 'entity-meta',
-    text: metadata,
-  }));
-  appendViewChildren(item, body);
-  return item;
+      }
+      : null,
+  });
 }
 
-function createCollectionSection({ id, title, description, items, emptyPanel, renderItem }) {
+function createCollectionSection({
+  id,
+  title,
+  description,
+  items,
+  emptyPanel,
+  renderItem,
+  variant,
+}) {
   const section = createViewElement('section', {
-    className: 'catalog-section',
+    className: `catalog-section catalog-section--${variant}`,
     attributes: { 'aria-labelledby': id },
   });
   appendViewChildren(section, createSectionHeading({ id, title, description }));
@@ -198,15 +219,17 @@ export function renderGroupsView({ state, region, router }) {
     : (state.title ?? representation.route ?? representation.slug ?? 'Group');
   const currentHref = advertisedHref(representation);
   const nextTrail = trailWithCurrent(state, pageTitle, currentHref);
-  const view = createViewElement('div', { className: 'view-stack' });
+  const view = createViewElement('div', {
+    className: `view-stack ${isHome ? 'view-stack--root' : 'view-stack--group'}`,
+  });
 
   setViewAttribute(region, 'aria-busy', state.loading === true ? 'true' : 'false');
   appendViewChildren(view, createPageHeader({
-    eyebrow: isHome ? 'Namespace catalog' : 'Current group',
+    eyebrow: isHome ? 'Live namespace directory' : 'Current group',
     title: pageTitle,
     description: isHome
-      ? 'Live root groups advertised by the current namespace catalog.'
-      : 'Immediate groups and repositories from the current representation, loaded one level at a time.',
+      ? 'Root groups advertised by the current namespace response.'
+      : 'Immediate groups and repository summaries, loaded one level at a time.',
   }));
 
   if (state.offline === true) {
@@ -234,14 +257,15 @@ export function renderGroupsView({ state, region, router }) {
     const emptyPanel = state.loading === true ? null : createStatusPanel({
       tone: 'empty',
       title: 'No live groups',
-      message: 'The current root collection contains no live groups. New items will appear here when the API advertises them.',
+      message: 'The current root collection contains no live groups. New items will appear when the API advertises them.',
     });
     appendViewChildren(view, createCollectionSection({
       id: 'root-groups-title',
       title: 'Root groups',
-      description: 'Choose an advertised group link to inspect its immediate contents.',
+      description: 'Follow an advertised group to inspect its immediate contents.',
       items: groups,
       emptyPanel,
+      variant: 'groups',
       renderItem: (group) => createGroupItem({
         group,
         kind: 'Root group',
@@ -264,19 +288,20 @@ export function renderGroupsView({ state, region, router }) {
       title: 'No immediate child groups',
       message: 'The current live group representation contains no immediate child groups.',
     });
-    appendViewChildren(view, createCollectionSection({
+    const childrenSection = createCollectionSection({
       id: 'child-groups-title',
       title: 'Immediate child groups',
-      description: 'Only this group’s direct children are shown; deeper groups load after following an advertised link.',
+      description: 'Direct children only; deeper groups load from their advertised links.',
       items: children,
       emptyPanel: childEmpty,
+      variant: 'groups',
       renderItem: (group) => createGroupItem({
         group,
         kind: 'Immediate child group',
         router,
         trail: nextTrail,
       }),
-    }));
+    });
 
     const repositories = repositoryCollection(state, representation);
     let repositoryEmpty = null;
@@ -293,14 +318,19 @@ export function renderGroupsView({ state, region, router }) {
         message: 'The current live group contains no immediate repository summaries.',
       });
     }
-    appendViewChildren(view, createCollectionSection({
+    const repositoriesSection = createCollectionSection({
       id: 'repositories-title',
       title: 'Repositories',
-      description: 'Repository summaries remain inert unless the current representation advertises a navigation link.',
+      description: 'Current summaries; only advertised destinations are interactive.',
       items: repositories.items,
       emptyPanel: repositoryEmpty,
+      variant: 'repositories',
       renderItem: (repository) => createRepositoryItem({ repository, router, trail: nextTrail }),
-    }));
+    });
+
+    const liveGrid = createViewElement('div', { className: 'live-content-grid' });
+    appendViewChildren(liveGrid, childrenSection, repositoriesSection);
+    appendViewChildren(view, liveGrid);
 
     if (isTruncated(representation.page)) {
       appendViewChildren(view, createStatusPanel({

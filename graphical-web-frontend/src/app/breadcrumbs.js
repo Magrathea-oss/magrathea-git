@@ -15,24 +15,36 @@ export function renderBreadcrumbs(region, trail = []) {
   const list = createViewElement('ol', { className: 'breadcrumb-list' });
 
   crumbs.forEach((crumb, index) => {
-    const item = createViewElement('li', { className: 'breadcrumb-item' });
+    const item = createViewElement('li', {
+      className: `breadcrumb-item${index === 0 ? ' breadcrumb-item--root' : ''}`,
+    });
     const label = crumb?.title ?? 'Namespace catalog';
     const href = typeof crumb?.href === 'string' && crumb.href.trim()
       ? crumb.href
       : null;
     const isCurrent = index === crumbs.length - 1;
 
+    if (index === 0) {
+      appendViewChildren(item, createViewElement('span', {
+        className: 'crumb-home-mark',
+        attributes: { 'aria-hidden': 'true' },
+      }));
+    }
+
     if (!isCurrent && href) {
       appendViewChildren(item, createViewElement('a', {
         className: 'crumb',
         text: label,
-        attributes: { href },
+        attributes: { href, title: label },
       }));
     } else {
       appendViewChildren(item, createViewElement('span', {
-        className: `crumb${isCurrent ? ' crumb--current' : ''}`,
+        className: `crumb${isCurrent ? ' crumb--current' : ' crumb--inert'}`,
         text: label,
-        attributes: isCurrent ? { 'aria-current': 'page' } : undefined,
+        attributes: {
+          title: label,
+          ...(isCurrent ? { 'aria-current': 'page' } : {}),
+        },
       }));
     }
     appendViewChildren(list, item);

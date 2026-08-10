@@ -67,30 +67,63 @@ export function clearView(node) {
   }
 }
 
+function createHeadingArtwork() {
+  const artwork = createViewElement('span', {
+    className: 'page-heading-artwork',
+    attributes: { 'aria-hidden': 'true' },
+  });
+  appendViewChildren(
+    artwork,
+    createViewElement('span', { className: 'page-orbit page-orbit--outer' }),
+    createViewElement('span', { className: 'page-orbit page-orbit--inner' }),
+    createViewElement('span', { className: 'page-star page-star--one' }),
+    createViewElement('span', { className: 'page-star page-star--two' }),
+    createViewElement('span', { className: 'page-star page-star--three' }),
+  );
+  return artwork;
+}
+
 export function createPageHeader({ eyebrow, title, description }) {
   const header = createViewElement('div', { className: 'page-heading' });
+  const copy = createViewElement('div', { className: 'page-heading-copy' });
   if (eyebrow) {
-    appendViewChildren(header, createViewElement('p', {
-      className: 'page-eyebrow',
-      text: eyebrow,
-    }));
+    const eyebrowElement = createViewElement('p', { className: 'page-eyebrow' });
+    appendViewChildren(
+      eyebrowElement,
+      createViewElement('span', {
+        className: 'page-eyebrow-signal',
+        attributes: { 'aria-hidden': 'true' },
+      }),
+    );
+    eyebrowElement.append(String(eyebrow));
+    appendViewChildren(copy, eyebrowElement);
   }
-  appendViewChildren(header, createViewElement('h1', { text: title }));
+  appendViewChildren(copy, createViewElement('h1', { text: title }));
   if (description) {
-    appendViewChildren(header, createViewElement('p', {
+    appendViewChildren(copy, createViewElement('p', {
       className: 'page-description',
       text: description,
     }));
   }
+  appendViewChildren(header, copy, createHeadingArtwork());
   return header;
 }
 
 export function createSectionHeading({ id, title, description }) {
   const header = createViewElement('div', { className: 'section-heading' });
-  appendViewChildren(header, createViewElement('h2', {
-    text: title,
-    attributes: id ? { id } : undefined,
-  }));
+  const titleRow = createViewElement('div', { className: 'section-title-row' });
+  appendViewChildren(
+    titleRow,
+    createViewElement('span', {
+      className: 'section-heading-signal',
+      attributes: { 'aria-hidden': 'true' },
+    }),
+    createViewElement('h2', {
+      text: title,
+      attributes: id ? { id } : undefined,
+    }),
+  );
+  appendViewChildren(header, titleRow);
   if (description) {
     appendViewChildren(header, createViewElement('p', { text: description }));
   }
@@ -162,32 +195,43 @@ export function createPlannedCapabilities() {
   });
   appendViewChildren(section, createSectionHeading({
     id: 'planned-capabilities-title',
-    title: 'Forge horizon',
-    description: 'These capabilities are visible for orientation but are not available in this shell.',
+    title: 'Planned capabilities',
+    description: 'Roadmap only; these destinations are not active in the current shell.',
   }));
 
   const list = createViewElement('ul', { className: 'capability-list' });
   for (const capability of PLANNED_CAPABILITIES) {
-    const item = createViewElement('li', { className: 'capability-item' });
+    const item = createViewElement('li', {
+      className: 'capability-item',
+      attributes: { 'aria-disabled': 'true' },
+    });
     const copy = createViewElement('span', { className: 'capability-copy' });
     copy.append(`${capability} `);
     appendViewChildren(copy, createViewElement('span', {
       className: 'planned-token',
       text: 'Planned',
     }));
-    appendViewChildren(item, copy);
+    appendViewChildren(
+      item,
+      createViewElement('span', { className: 'capability-dot', attributes: { 'aria-hidden': 'true' } }),
+      copy,
+    );
     appendViewChildren(list, item);
   }
   appendViewChildren(section, list);
   return section;
 }
 
-export function createEntityMarker(label) {
-  return createViewElement('span', {
-    className: 'entity-marker',
-    text: label,
+export function createEntityMarker(kind) {
+  const normalizedKind = kind === 'repository' ? 'repository' : 'group';
+  const marker = createViewElement('span', {
+    className: `entity-marker entity-marker--${normalizedKind}`,
     attributes: { 'aria-hidden': 'true' },
   });
+  appendViewChildren(marker, createViewElement('span', {
+    className: 'entity-marker-glyph',
+  }));
+  return marker;
 }
 
 export function advertisedHref(resource) {
