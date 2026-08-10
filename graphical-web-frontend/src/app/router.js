@@ -6,7 +6,18 @@
 //   GET /api/groups/{groupId}/repositories -> repositories listing { repositories: [...] }
 //   GET /api/repositories/{repositoryId}   -> DENIED by the backend (403 READ_REPOSITORY),
 //      so the preview renders repository info from the group listing instead.
-import { resolveSample } from './sample.js';
+function emptyRootRepresentation() {
+  return { groups: [] };
+}
+
+function emptyGroupRepresentation(groupHref) {
+  const representation = { children: [] };
+  if (typeof groupHref === 'string' && groupHref.length > 0) {
+    // Preserve the exact advertised relation for retry; never derive a route.
+    representation._links = { self: { href: groupHref } };
+  }
+  return representation;
+}
 
 export function createRouter({ rootEl, halClient, render }) {
   let state = null;
@@ -16,19 +27,19 @@ export function createRouter({ rootEl, halClient, render }) {
     render(state);
   }
 
-  async function fetchOrNull(href) {
+  async function fetchGroup(groupHref) {
     try {
-      return { representation: await halClient.fetchHref(href), offline: false };
+      return { representation: await halClient.fetchHref(groupHref), offline: false };
     } catch {
-      return { representation: resolveSample(href), offline: true };
+      return { representation: emptyGroupRepresentation(groupHref), offline: true };
     }
   }
 
-  async function fetchRootOrNull() {
+  async function fetchRoot() {
     try {
       return { representation: await halClient.fetchRoot(), offline: false };
     } catch {
-      return { representation: resolveSample('/sample/groups'), offline: true };
+      return { representation: emptyRootRepresentation(), offline: true };
     }
   }
 
@@ -43,27 +54,70 @@ export function createRouter({ rootEl, halClient, render }) {
   return {
     // Home: the live root listing carries the root groups inline (`groups`).
     async goHome() {
-      const { representation, offline } = await fetchRootOrNull();
+      const retainedRoot = state?.kind === 'groups'
+        && state.href == null
+        && Array.isArray(state.representation?.groups)
+        ? state.representation
+        : emptyRootRepresentation();
+      if (state !== null) {
+        navigate({
+          kind: 'groups',
+          href: null,
+          title: 'Groups',
+          representation: retainedRoot,
+          offline: false,
+          loading: true,
+          breadcrumbs: [],
+        });
+      }
+
+      const { representation, offline } = await fetchRoot();
       navigate({
         kind: 'groups',
+        href: null,
         title: 'Groups',
         representation,
         offline,
+        loading: false,
+        breadcrumbs: [],
       });
     },
 
     // Group: the live group detail carries subgroups inline (`children`);
     // repositories are a separate listing fetched alongside the group.
     async goGroup(groupHref, title, trail = []) {
-      const { representation: group, offline } = await fetchOrNull(groupHref);
+      const sameGroup = state?.kind === 'groups' && state.href === groupHref;
+      const pageTitle = title ?? (sameGroup ? state.title : null) ?? 'Group';
+      const breadcrumbs = Array.isArray(trail) ? trail : [];
+      const loadingState = {
+        kind: 'groups',
+        href: groupHref,
+        title: pageTitle,
+        representation: sameGroup
+          ? state.representation
+          : emptyGroupRepresentation(groupHref),
+        offline: false,
+        loading: true,
+        breadcrumbs,
+      };
+      if (sameGroup && state.repositories != null) {
+        loadingState.repositories = state.repositories;
+      }
+      if (state !== null) {
+        navigate(loadingState);
+      }
+
+      const { representation: group, offline } = await fetchGroup(groupHref);
       const repos = await fetchReposOrNull(groupHref);
       navigate({
         kind: 'groups',
-        title: title ?? group?.slug ?? 'Group',
+        href: groupHref,
+        title: title ?? group?.slug ?? pageTitle,
         representation: group,
         repositories: repos,
         offline,
-        breadcrumbs: trail,
+        loading: false,
+        breadcrumbs,
       });
     },
 
@@ -74,7 +128,9 @@ export function createRouter({ rootEl, halClient, render }) {
         kind: 'repositories',
         title: title ?? repository?.name ?? 'Repository',
         representation: repository,
-        breadcrumbs: trail,
+        offline: false,
+        loading: false,
+        breadcrumbs: Array.isArray(trail) ? trail : [],
       });
     },
   };
