@@ -52,6 +52,9 @@ export async function signIn(credentials) {
 }
 
 export function renderSignInForm(region) {
+  // index.html keeps #sign-in-region hidden until boot; the form must become
+  // visible or the first screen renders blank (REQ-WEB-020).
+  region.hidden = false;
   region.innerHTML = `
     <form id="sign-in-form" class="signin">
       <h2>Sign in</h2>
