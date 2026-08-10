@@ -1,0 +1,170 @@
+{
+  "schema": "req-web-020-independent-visual-gate-v1",
+  "requirement": "REQ-WEB-020",
+  "baselineId": "BL-REQWEB020-FORGE-TEMPLATE-v1",
+  "validatedCommit": "9cc564f32c3259a270b3d8b083687922c92ffa43",
+  "typedOutcome": "VISUAL_QUALITY_FAILURE",
+  "completionStatus": "partial",
+  "canonicalGherkinStatus": "@not-implemented",
+  "gateRationale": "The production bundle is clean, responsive, semantically structured, truthful about unavailable behavior, and technically stable in the controlled browser fixture. It does not, however, deliver the graphically compelling mature-forge template or the visual craft demonstrated by the jvmspec.github.io quality reference. Semantic tests and browser-security checks therefore do not promote the gate to PASS.",
+  "singleCardQualityAnswer": {
+    "meetsReferenceBar": false,
+    "finding": "The sparse one-group root state is a conventional white sheet with one half-width G/title/type card. The eight Planned capability tiles and unused whitespace carry more visual weight than the live namespace. It is orderly, but it is not a distinctive or compelling forge experience comparable to the captured JavaSpec reference."
+  },
+  "acceptanceCriteria": [
+    {
+      "id": "AC-UI-01",
+      "verdict": "FAIL",
+      "positiveEvidence": [
+        "Original Magrathea text-and-CSS brand mark is present with no GitHub/GitLab branding.",
+        "Global navigation, a planned search landmark, breadcrumbs, group hierarchy, repository hierarchy, and a repository summary view are present."
+      ],
+      "blockingFinding": "The mature-forge information architecture is too shallow: the global navigation contains only Namespace catalog, search is disabled, and group/repository views offer no useful contextual forge navigation beyond breadcrumbs and raw advertised links."
+    },
+    {
+      "id": "AC-UI-02",
+      "verdict": "FAIL",
+      "positiveEvidence": [
+        "Consistent color tokens, spacing, rounded surfaces, loading/empty/offline/truncated treatments, hover elevation, and visible focus styling are rendered.",
+        "Desktop and mobile compositions avoid horizontal overflow and clipped controls."
+      ],
+      "blockingFinding": "The visual language remains generic and sparse. A single live entity occupies only 6% of the desktop view-region area, entity identity is reduced to G/R letter badges, and the composition lacks the distinctive typography, illustration/iconography, layered hierarchy, density, and interaction affordances visible in the captured quality reference."
+    },
+    {
+      "id": "AC-UI-03",
+      "verdict": "PASS_FIXTURE_BOUND",
+      "evidence": "The built router rendered fixture-supplied root groups, immediate engineering child groups, and repository summaries after exact same-origin HAL requests. Offline rendering contained no sample entities. This is controlled-HAL evidence, not packaged-backend E2E evidence."
+    },
+    {
+      "id": "AC-UI-04",
+      "verdict": "PASS",
+      "evidence": "Each inspected state rendered eight capabilities as text-labelled Planned items with zero enabled nested controls or fabricated counts. Search was disabled and labelled Planned."
+    },
+    {
+      "id": "AC-UI-05",
+      "verdict": "PASS_BOUNDARY",
+      "evidence": "The bundle rendered zero img elements, zero svg elements, zero external stylesheets, no external UI resources, and no GitHub/GitLab/Octocat/Tanuki text. The identity and G/R markers are local CSS/text constructs. Their visual sophistication is separately insufficient under AC-UI-02."
+    },
+    {
+      "id": "AC-UI-06",
+      "verdict": "PASS_BROWSER_BOUNDED",
+      "evidence": "Chrome exposed banner, main, distinct Global navigation and Context breadcrumbs landmarks, a search landmark, ordered headings, status/alert roles, and correct links/buttons. Eight keyboard Tab observations showed a 3px visible focus outline; the skip link became visible and its next Tab stop after activation was engineering. Sampled contrast bottomed at 4.73:1. Across all 12 scenarios there were zero horizontal-overflow, onscreen-control-overlap, or horizontally clipped-control findings. Full assistive-technology testing was not run."
+    },
+    {
+      "id": "AC-UI-07",
+      "verdict": "PARTIAL_FIXTURE_BOUND",
+      "evidence": "All 19 fixture API requests carried a redacted Bearer Authorization header and remained on the fixture origin; the deliberate cross-origin HAL activation produced no cross-origin request. All inspected pages had empty localStorage, sessionStorage, cookies, and service-worker registrations; there were zero login controls and zero /_internal credential-exchange requests.",
+      "remainingGap": "The harness injects a test-only in-memory bearer into the served bundle, so packaged sign-in/token issuance, caller integration, and reload/close credential loss are not browser E2E validated."
+    },
+    {
+      "id": "AC-UI-08",
+      "verdict": "FAIL",
+      "positiveEvidence": "Vitest passed 8 files/28 tests, the Vite 8.1.4 production build passed, and useful desktop/mobile/state screenshots were captured in Chrome 149.",
+      "blockingFinding": "The required visual-quality gate failed and packaged backend/authentication E2E evidence is absent."
+    }
+  ],
+  "quantitativeEvidence": {
+    "desktopSingleRoot": {
+      "viewport": "1440x900",
+      "viewRegion": "1136x632.36",
+      "liveEntityCards": 1,
+      "firstCard": "522.61x84",
+      "entityAreaRatioWithinView": 0.06,
+      "globalNavigationLinks": 1,
+      "searchEnabled": false
+    },
+    "mobileSingleRoot": {
+      "viewport": "390x844",
+      "headerHeight": 192.94,
+      "contextBarBottom": 278.11,
+      "viewRegionTop": 294.11,
+      "liveCatalogSectionHeight": 171.05,
+      "plannedCapabilitySectionHeight": 553.8,
+      "documentHeight": 1282
+    },
+    "mobileEngineering": {
+      "viewport": "390x844",
+      "viewRegionTop": 297.09,
+      "repositoriesSectionTop": 919.03,
+      "plannedCapabilitySectionTop": 1343.73,
+      "documentHeight": 1949
+    },
+    "browserChecks": {
+      "scenarios": 12,
+      "minimumSampledContrastRatio": 4.73,
+      "horizontalOverflowFindings": 0,
+      "onscreenControlOverlapFindings": 0,
+      "horizontallyClippedControlFindings": 0,
+      "unexpectedCrossOriginRequests": 0,
+      "loginControls": 0,
+      "storageOrServiceWorkerFindings": 0,
+      "plannedCapabilities": 8,
+      "plannedCapabilityEnabledControls": 0
+    },
+    "qualityReference": {
+      "url": "https://jvmspec.github.io/",
+      "httpStatus": 200,
+      "viewport": "1440x900",
+      "screenshot": "quality-reference-jvmspec-1440x900.png"
+    }
+  },
+  "presentationFindings": [
+    {
+      "id": "VQ-01",
+      "severity": "blocking",
+      "finding": "Sparse live data is visually underweighted. On desktop the lone entity card uses half of one row and 6% of the view-region area; the Planned horizon becomes the dominant product surface.",
+      "candidateFocusedRed": "Add a reviewed desktop visual-regression contract for a one-group HAL state that requires live namespace context to remain the primary composition and planned capabilities to be visibly subordinate without inventing production data."
+    },
+    {
+      "id": "VQ-02",
+      "severity": "blocking",
+      "finding": "The shell does not yet communicate mature-forge information architecture. One global link, disabled search, breadcrumbs, and entity cards are not enough contextual navigation or orientation for group and repository work.",
+      "candidateFocusedRed": "Add a browser/component contract for a distinct, accessible group/repository contextual-navigation region whose unsupported destinations remain disabled or Planned."
+    },
+    {
+      "id": "VQ-03",
+      "severity": "blocking",
+      "finding": "The identity is original but not visually distinctive enough. System-UI typography, G/R letter badges, repeated pale cards, and one shallow shadow do not match the captured reference's bespoke composition, typographic hierarchy, layered depth, and meaningful visual artifact.",
+      "candidateFocusedRed": "Adopt reviewer-approved desktop and mobile golden screenshots for the root and engineering states, plus a provenance assertion for any new local generic visual assets."
+    },
+    {
+      "id": "VQ-04",
+      "severity": "major",
+      "finding": "Mobile prioritization is weak. The shell and context consume about 281px before content; in the engineering state the Repositories section starts at y=919, below the 844px first viewport, while the disabled search remains prominent.",
+      "candidateFocusedRed": "Add a 390x844 responsive contract for a compact shell and deliberate first-viewport information priority, with no overlap and with both current-group context and repository orientation discoverable without the planned search dominating."
+    },
+    {
+      "id": "VQ-05",
+      "severity": "minor",
+      "finding": "Chrome requested /favicon.ico and received 404, leaving the otherwise original identity without a complete browser-level mark.",
+      "candidateFocusedRed": "Add a production-build boundary check for a local, provenance-labelled favicon or an explicit data/local icon declaration."
+    }
+  ],
+  "stateEvidence": {
+    "rootSingleDesktop": "desktop-root-single-1440x900.png",
+    "rootUsefulDesktop": "desktop-root-useful-1440x900.png",
+    "rootSingleMobile": "mobile-root-single-390x844.png",
+    "engineeringDesktop": "desktop-engineering-group-1440x900.png",
+    "engineeringMobile": "mobile-engineering-group-390x844.png",
+    "loading": "desktop-loading-1440x900.png",
+    "empty": "desktop-empty-1440x900.png",
+    "offline": "desktop-offline-1440x900.png",
+    "truncatedRoot": "desktop-truncated-root-1440x900.png",
+    "truncatedGroup": "desktop-truncated-group-bottom-1440x900.png",
+    "vanillaRepository": "desktop-repository-vanilla-1440x900.png",
+    "crossOriginBlocked": "desktop-cross-origin-blocked-1440x900.png",
+    "keyboardFocus": "desktop-keyboard-focus-skip-1440x900.png",
+    "hover": "desktop-root-single-hover-1440x900.png"
+  },
+  "notEndToEndValidated": [
+    "Packaged installation serving the SPA and HAL API together",
+    "Real backend data, authorization, and error contracts",
+    "Sign-in, bearer issuance, and caller-to-SPA token handoff",
+    "Reload/close loss of a real memory-only credential",
+    "Real deployment cookies, CSP, caching, and service-worker behavior",
+    "Manual screen-reader and assistive-technology workflows",
+    "The full Cucumber REQ-WEB-020 scenario, which remains @not-implemented"
+  ],
+  "rawEvidence": "raw-browser-observations.json",
+  "hashManifest": "SHA256SUMS"
+}

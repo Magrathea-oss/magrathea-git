@@ -1,0 +1,19 @@
+COMMAND: cd graphical-web-frontend && NO_COLOR=1 npm run build
+
+> @magrathea-git/graphical-web@0.1.0 build
+> vite build
+
+vite v8.1.4 building client environment for production...
+
+transforming...✓ 13 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  2.53 kB │ gzip: 0.86 kB
+dist/assets/index-Bl4QnlIy.css  14.19 kB │ gzip: 3.77 kB
+dist/assets/index-Jvi3gks_.js   15.89 kB │ gzip: 5.21 kB
+
+✓ built in 30ms
+DIST OUTPUT:
+assets/index-Bl4QnlIy.css	14199 bytes
+assets/index-Jvi3gks_.js	15891 bytes
+index.html	2536 bytes

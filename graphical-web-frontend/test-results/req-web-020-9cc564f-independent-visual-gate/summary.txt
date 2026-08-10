@@ -1,0 +1,18 @@
+REQ-WEB-020 INDEPENDENT GRAPHICAL-TEMPLATE GATE
+
+Target: 9cc564f32c3259a270b3d8b083687922c92ffa43
+Baseline: BL-REQWEB020-FORGE-TEMPLATE-v1
+Receipt SHA-256: f067499fe6342be3a9d05d6596aad6df1bcf570f55afe0c2fe54b9f692166d61
+Browser: Google Chrome 149.0.7827.155, headless=new via Chrome DevTools Protocol
+Outcome: VISUAL_QUALITY_FAILURE
+Requirement status: partial; canonical Gherkin remains @not-implemented
+
+Vitest: PASS — 8 files, 28 tests
+Vite production build: PASS — Vite 8.1.4, 13 modules transformed
+Browser state coverage: root, useful root, engineering group, repository, loading, empty, offline, root/group truncation, cross-origin HAL rejection, keyboard focus, desktop 1440x900, mobile 390x844
+
+The current sparse single-card layout does not meet the jvmspec.github.io visual-quality bar. It is clean and responsive, but the one live entity occupies only 6% of the desktop view region; the eight Planned capability tiles and whitespace dominate. Global/context navigation is too shallow for a mature forge, G/R letter badges and system typography are generic, and mobile spends about 281px on shell/context before content while repository orientation begins below the first 844px viewport.
+
+Security/accessibility supporting checks were positive within the controlled fixture: 19/19 API requests used a redacted bearer on the fixture origin, the hostile cross-origin HAL link generated no cross-origin request, browser storage/cookies/service workers stayed empty, no login or credential-exchange request appeared, sampled contrast was at least 4.73:1, keyboard focus was visible, and no horizontal overflow, onscreen control overlap, or clipped horizontal controls were found. The test-only in-memory bearer substitution means packaged authentication, real backend integration, and reload credential-loss behavior are not E2E validated.
+
+See visual-gate-report.json for AC-UI-01..08 and presentation findings, raw-browser-observations.json for CDP observations, provenance.json for execution boundaries, and SHA256SUMS for artifact hashes.
