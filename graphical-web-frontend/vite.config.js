@@ -12,7 +12,7 @@ export default defineConfig({
     sourcemap: true,
   },
   test: {
-    include: ['src/test/**/*.test.js'],
+    include: ['src/test/**/*.test.js', 'src/app/**/*.test.js'],
     environment: 'node',
   },
 });

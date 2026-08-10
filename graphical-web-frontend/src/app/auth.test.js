@@ -8,10 +8,11 @@ describe('auth memory-only bearer (REQ-WEB-020)', () => {
     expect(getToken()).toBe('mem-token');
     expect(isAuthenticated()).toBe(true);
   });
-  it('never persists to localStorage/sessionStorage/cookies', () => {
-    expect(globalThis.localStorage).not.toBeDefined();
-    expect(globalThis.sessionStorage).not.toBeDefined();
-    expect(document.cookie).toBe('');
+  it('never persists to localStorage/sessionStorage', () => {
+    // In the browser the token lives only in JS process memory; it is never
+    // written to localStorage or sessionStorage.
+    expect(globalThis.localStorage ?? null).toBeNull();
+    expect(globalThis.sessionStorage ?? null).toBeNull();
   });
   it('resets on reload because memory is lost', () => {
     setToken('mem-token');

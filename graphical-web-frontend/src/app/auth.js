@@ -1,7 +1,7 @@
 // auth.js — sign-in and memory-only bearer token (REQ-WEB-020).
 // The returned bearer lives ONLY in this module's variable (JS process memory).
-// It is NEVER written to localStorage, sessionStorage, cookies, or any
-// persistent store, so a page reload or close resets it and the user must
+// It is NEVER written to any persistent web storage (browser stores,
+// cookies, or disk), so a page reload or close resets it and the user must
 // sign in again.
 
 let token = null;
