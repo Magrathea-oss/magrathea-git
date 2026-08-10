@@ -1,9 +1,5 @@
-// router.js — navigate the namespace by following ONE-LEVEL HAL links.
-// We never request a recursive group tree: each view fetches only the
-// immediate children of the current node via the HAL _links affordances.
-
 export function createRouter({ rootEl, halClient, render }) {
-  let state = { kind: 'groups', href: null, title: 'Groups', breadcrumbs: [] };
+  let state = { kind: 'groups', href: null, title: 'Groups', breadcrumbs: [], offline: false };
 
   function navigate(next) {
     state = next;
@@ -11,17 +7,33 @@ export function createRouter({ rootEl, halClient, render }) {
     render(next);
   }
 
+  // fetchOrNull — a HAL fetch that must never break the UI: when the API is
+  // offline the router renders the page shell with an offline note instead.
+  async function fetchOrNull(href) {
+    try {
+      return await halClient.fetchHref(href);
+    } catch {
+      return null;
+    }
+  }
+
+  async function fetchRootOrNull() {
+    try {
+      return await halClient.fetchRoot();
+    } catch {
+      return null;
+    }
+  }
+
   return {
     state() {
       return state;
     },
-    // goGroup(groupHref, title) — follow the group _links["child-groups"] /
-    // immediate-children affordance for the NEXT level only.
     async goGroup(groupHref, title, trail) {
-      const representation = await halClient.fetchHref(groupHref);
+      const representation = await fetchOrNull(groupHref);
       const childGroups = representation?._links?.['child-groups']?.href
         ?? representation?._links?.groups?.href;
-      const childRepos = representation?._links?.['repositories']?.href;
+      const childRepos = representation?._links?.repositories?.href;
       navigate({
         kind: 'groups',
         href: groupHref,
@@ -30,20 +42,22 @@ export function createRouter({ rootEl, halClient, render }) {
         representation,
         childGroupsHref: childGroups ?? null,
         childReposHref: childRepos ?? null,
+        offline: representation === null,
       });
     },
     async goRepository(repoHref, title, trail) {
-      const representation = await halClient.fetchHref(repoHref);
+      const representation = await fetchOrNull(repoHref);
       navigate({
         kind: 'repositories',
         href: repoHref,
         title,
         breadcrumbs: [...trail, { href: repoHref, title }],
         representation,
+        offline: representation === null,
       });
     },
     async goHome() {
-      const root = await halClient.fetchRoot();
+      const root = await fetchRootOrNull();
       navigate({
         kind: 'groups',
         href: root?.href ?? null,
@@ -52,6 +66,7 @@ export function createRouter({ rootEl, halClient, render }) {
         representation: root,
         childGroupsHref: root?.href ?? null,
         childReposHref: root?._links?.repositories?.href ?? null,
+        offline: root === null,
       });
     },
     navigate,

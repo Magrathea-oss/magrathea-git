@@ -6,7 +6,7 @@ export function renderGroupsView({ region, state, router }) {
     ...childrenGroups.map((g) => ({ title: g.title ?? g.name ?? 'Group', href: g.href ?? g })),
     ...(reposHref ? [{ title: 'Repositories', href: reposHref }] : []),
   ];
-  region.innerHTML = `<ul class="children">${
+  region.innerHTML = `${state.offline ? '<p class="offline-note">API offline — connect the backend to load live data.</p>' : ''}<ul class="children">${
     rows.map((row) => `<li><button class="child-link" data-href="${encodeURI(row.href ?? '')}">${row.title}</button></li>`).join('')
   }</ul>`;
   region.querySelectorAll('.child-link').forEach((button) => {
