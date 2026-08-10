@@ -26,8 +26,15 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
   # REQ-WEB-018 is @partial: HATEOAS link wiring exists in NamespaceCatalogRestHandler but has NO dedicated
   # acceptance suite yet (evidence only via the REQ-WEB-010/011 link steps). This is an EXPLICIT user-approved
   # deferral; it must not be claimed validated until a dedicated REQ-WEB-018 acceptance suite exists.
-  # REQ-WEB-020 is @not-implemented: the approved graphical forge template is specified below;
-  # the current illustrative live-data preview is not requirement-complete evidence.
+  # REQ-WEB-020 is @implemented-not-e2e-validated: its dedicated Cucumber suite passes
+  # 1 scenario/19 steps against packaged-runtime commit 4b8ebb4. The current-run report at
+  # acceptance-tests/target/req-web-020/current-run.json has SHA-256
+  # a72c5c90f98a1a1e664287a1de90d3c2ff7f61b2595e2eb77f47c280c4936000.
+  # Exact Maven-built classpath assets are served through live WebFlux and exercised in Chrome;
+  # independent visual gate commit 05d3da2 validates the production bundle on desktop and mobile.
+  # HAL and principal data remain controlled same-origin fixtures, and Chrome receives a labelled
+  # test-only process-memory bearer substitution. Real token issuance, real backend authorization,
+  # deployment TLS, and manual assistive-technology E2E remain unvalidated.
 
   # Domain facts reused from authoritative contracts:
   # - GroupId is a stable immutable UUID; slug grammar is [A-Za-z0-9][A-Za-z0-9._-]{0,63}.
@@ -164,7 +171,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And production code does not block an event-loop thread and performs no internal subscribe or block
     And blocking persistence or projection work runs behind its dedicated bounded scheduler
 
-  @REQ-WEB-020 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-020 @functional-requirement @non-functional-requirement @implemented-not-e2e-validated
   Scenario: Present an original, live, and accessible Magrathea forge shell
     Given the packaged installation serves the Magrathea Git single-page application and its HAL/RFC 9457 API from the same browser origin "https://git.example.test"
     And the current root-groups HAL representation contains group "engineering"
