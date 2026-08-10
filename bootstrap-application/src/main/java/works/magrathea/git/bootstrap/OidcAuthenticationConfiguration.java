@@ -226,6 +226,12 @@ public class OidcAuthenticationConfiguration {
             ServerAuthenticationEntryPoint oidcAuthenticationEntryPoint,
             ServerAccessDeniedHandler oidcAccessDeniedHandler) {
         return http.authorizeExchange(exchanges -> exchanges
+                        .pathMatchers(
+                                HttpMethod.GET,
+                                OidcApiHttpAdapter.SHELL_PATH,
+                                OidcApiHttpAdapter.INDEX_PATH,
+                                OidcApiHttpAdapter.ASSETS_PATH)
+                        .permitAll()
                         .pathMatchers(HttpMethod.GET, OidcApiHttpAdapter.API_PATH)
                         .hasAuthority(OidcBearerAuthenticationManager.BOUND_PRINCIPAL_AUTHORITY)
                         .anyExchange()

@@ -40,6 +40,7 @@ import works.magrathea.git.identity.access.infrastructure.LocalAdministratorReco
 import works.magrathea.git.identity.access.infrastructure.OwnerOnlyInstallationLock;
 import works.magrathea.git.identity.access.infrastructure.SqliteLocalCredentialExchangeRepository;
 import works.magrathea.git.web.experience.adapter.LocalCredentialExchangeHttpAdapter;
+import works.magrathea.git.web.experience.adapter.OidcApiHttpAdapter;
 import works.magrathea.git.web.experience.adapter.RestApiAuthorizationPort;
 import works.magrathea.git.web.experience.adapter.RestApiRootHandler;
 import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
@@ -285,12 +286,29 @@ public class LocalAuthenticationConfiguration {
     }
 
     @Bean
+    OidcApiHttpAdapter graphicalWebHttpAdapter() {
+        return new OidcApiHttpAdapter();
+    }
+
+    @Bean
+    RouterFunction<ServerResponse> graphicalWebRoutes(
+            OidcApiHttpAdapter adapter) {
+        return adapter.routes();
+    }
+
+    @Bean
     SecurityWebFilterChain statelessLocalCredentialExchangeSecurity(
             ServerHttpSecurity http,
             ReactiveAuthenticationManager localBearerAuthenticationManager,
             ServerAuthenticationConverter localBearerTokenConverter,
             ServerAuthenticationEntryPoint localBearerAuthenticationEntryPoint) {
         return http.authorizeExchange(exchanges -> exchanges
+                        .pathMatchers(
+                                HttpMethod.GET,
+                                OidcApiHttpAdapter.SHELL_PATH,
+                                OidcApiHttpAdapter.INDEX_PATH,
+                                OidcApiHttpAdapter.ASSETS_PATH)
+                        .permitAll()
                         .pathMatchers(HttpMethod.GET, LocalCredentialExchangeHttpAdapter.DISCOVERY_PATH)
                         .permitAll()
                         .pathMatchers(HttpMethod.POST, LocalCredentialExchangeHttpAdapter.EXCHANGE_PATH)
