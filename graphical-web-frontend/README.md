@@ -1,8 +1,11 @@
 # graphical-web-frontend
 
-Vanilla JavaScript single-page application for the Magrathea Git graphical web
-experience (REQ-WEB-020). Plain ES modules render the live HAL namespace
-catalog without a frontend framework.
+Vanilla JavaScript single-page application implementing the browser-bounded
+graphical layout for the Magrathea Git forge shell (REQ-WEB-020). Plain ES
+modules render the HAL namespace catalog without a frontend framework. REQ-WEB-020
+is not delivered as a production capability: the layout is validated browser-bounded
+as test-only infrastructure (fixture-bound only, no production bearer ingress), and
+the canonical Gherkin declares `@not-implemented`.
 
 ## Current frontend modules
 
@@ -100,9 +103,12 @@ remains an explicit integration boundary owned outside this build scaffold.
   wiring, packaged-JAR contents, or Java static-route behavior.
 - **Authentication:** the memory-only module contract has Vitest coverage;
   real sign-in, token delivery, reload loss, and authenticated packaged-browser
-  behavior are not end-to-end validated.
-- **Cucumber:** the dedicated REQ-WEB-020 scenario remains RED and the canonical
-  requirement remains `@not-implemented`; no Cucumber GREEN or end-to-end
+  behavior are not end-to-end validated; the layout has no production bearer
+  ingress (a bearer exists only as test-only fixture injection).
+- **Cucumber:** the dedicated REQ-WEB-020 suite validates the graphical layout
+  only as test-only infrastructure (browser-bounded, fixture-bound, no production
+  bearer ingress). The canonical requirement remains `@not-implemented`; REQ-WEB-020
+  is not delivered as a production capability, and no Cucumber GREEN or end-to-end
   completion is claimed here.
 
 Java routes, security wiring, Maven packaging, and Cucumber glue remain owned by

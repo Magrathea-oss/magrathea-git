@@ -23,8 +23,10 @@ function render(state) {
 }
 
 function boot() {
-  // Preview mode: login is excluded for now (REQ-WEB-020 is @not-implemented).
-  // The SPA opens directly on the namespace group page.
+  // Preview mode: login is excluded. The graphical layout is validated
+  // browser-bounded as test-only infrastructure; REQ-WEB-020 is not delivered
+  // as a production capability (@not-implemented, fixture-bound only, no
+  // production bearer ingress). The SPA opens directly on the namespace group page.
   router.goHome();
 }
 
