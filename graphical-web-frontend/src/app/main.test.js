@@ -1,4 +1,7 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const TEST_MEMORY_TOKEN = 'test-only-main-memory-token';
+const LEGACY_EXCHANGE_PATH = '/_internal/local-credential-exchange';
 
 function makeEl(tag) {
   return {
@@ -22,35 +25,42 @@ function makeEl(tag) {
 function stubDocument() {
   const regions = {
     '#app': makeEl('section'),
-    '#sign-in-region': makeEl('section'),
     '#breadcrumbs': makeEl('nav'),
     '#view-region': makeEl('section'),
   };
-  global.document = {
-    querySelector: (sel) => regions[sel] ?? makeEl('section'),
+  vi.stubGlobal('document', {
+    querySelector: (selector) => regions[selector] ?? null,
     createElement: (tag) => makeEl(tag),
-  };
+  });
   return regions;
 }
 
 function stubWindow() {
   const handlers = {};
-  global.window = {
-    addEventListener: (event, cb) => {
-      handlers[event] = cb;
+  vi.stubGlobal('window', {
+    location: { origin: 'https://preview.magrathea.test' },
+    addEventListener: (event, callback) => {
+      handlers[event] = callback;
     },
-  };
+  });
   return handlers;
 }
 
 function stubFetch() {
-  global.fetch = vi.fn(async (path, init) => {
-    if (path === '/_internal/local-credential-exchange') {
-      return { ok: true, json: async () => ({ access_token: 'tok', token_type: 'Bearer', expires_in: 900 }) };
+  const calls = [];
+  vi.stubGlobal('fetch', vi.fn(async (path, init = {}) => {
+    calls.push({ path, init });
+    if (path === LEGACY_EXCHANGE_PATH) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ access_token: 'legacy-exchanged-token', token_type: 'Bearer', expires_in: 900 }),
+      };
     }
     if (path === '/api/groups') {
       return {
         ok: true,
+        status: 200,
         json: async () => ({
           groups: [
             {
@@ -63,8 +73,17 @@ function stubFetch() {
         }),
       };
     }
-    throw new Error('unexpected fetch: ' + path);
-  });
+    throw new Error(`unexpected fetch: ${path}`);
+  }));
+  return calls;
+}
+
+function collectText(element) {
+  let text = element.textContent || '';
+  for (const child of element.children || []) {
+    text += collectText(child);
+  }
+  return text;
 }
 
 describe('main.js live boot (REQ-WEB-020)', () => {
@@ -72,29 +91,36 @@ describe('main.js live boot (REQ-WEB-020)', () => {
     vi.resetModules();
   });
 
-  it('boots, fetches the live root and renders groups into #view-region', async () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('boots with a test-only memory token and sends it on the API request without credential exchange', async () => {
     const regions = stubDocument();
     const handlers = stubWindow();
-    stubFetch();
+    const calls = stubFetch();
+    const { setToken } = await import('./auth.js');
+    setToken(TEST_MEMORY_TOKEN);
 
     await import('./main.js');
-    expect(handlers.DOMContentLoaded).toBeTruthy();
+    expect(handlers.DOMContentLoaded).toBeTypeOf('function');
     handlers.DOMContentLoaded();
 
-    // wait for the async goHome -> fetch -> render chain
     await vi.waitFor(() => {
-      expect(regions['#view-region'].children.length).toBeGreaterThan(0);
+      expect(collectText(regions['#view-region'])).toContain('engineering');
     });
 
-    function collectText(el) {
-      let out = el.textContent || '';
-      for (const c of el.children || []) {
-        out += collectText(c);
-      }
-      return out;
-    }
-    const renderedText = collectText(regions['#view-region']);
-    console.log('RENDERED TEXT:', JSON.stringify(renderedText));
-    expect(renderedText).toContain('engineering');
+    expect(calls.map(({ path, init }) => ({
+      path,
+      method: init.method ?? 'GET',
+      authorization: new Headers(init.headers ?? {}).get('authorization'),
+    }))).toEqual([
+      {
+        path: '/api/groups',
+        method: 'GET',
+        authorization: `Bearer ${TEST_MEMORY_TOKEN}`,
+      },
+    ]);
   });
 });
