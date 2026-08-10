@@ -19,6 +19,10 @@ import static org.springframework.web.reactive.function.server.RequestPredicates
  */
 public final class OidcApiHttpAdapter {
 
+  /** Base path of the REST API protected by OIDC. */
+  public static final String API_PATH = "/api/**";
+
+
     public RouterFunction<ServerResponse> routes() {
         return RouterFunctions
             .resources("/app/**", new ClassPathResource("static-graphical-web/"))
