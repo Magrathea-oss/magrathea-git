@@ -1,0 +1,179 @@
+{
+  "schema": "req-web-020-independent-visual-gate-v2",
+  "requirement": "REQ-WEB-020",
+  "baselineId": "BL-REQWEB020-FORGE-TEMPLATE-v1",
+  "baselineReceiptSha256": "f067499fe6342be3a9d05d6596aad6df1bcf570f55afe0c2fe54b9f692166d61",
+  "validatedCommit": "b7e1d86b0b09f54a85eb6d3ef7de04e14be7c385",
+  "typedOutcome": "VISUAL_QUALITY_PASS_BROWSER_BOUNDED",
+  "completionStatus": "partial",
+  "visualPresentationStatus": "implemented-and-browser-validated",
+  "canonicalGherkinStatus": "@not-implemented",
+  "gateRationale": "The clean presentation revision materially resolves the prior visual-quality findings. The real-Chrome desktop and mobile captures now present a deliberate, original forge application hierarchy with useful live data ahead of a compact roadmap surface. The Magrathea orbit identity, dark workspace headers, group/repository differentiation, typographic hierarchy, spacing, depth, states, and interaction treatments are coherent and comparable in craft to the captured JavaSpec reference without copying its marketing layout.",
+  "qualityReferenceAssessment": {
+    "meetsReferenceBar": true,
+    "reference": "https://jvmspec.github.io/",
+    "httpStatus": 200,
+    "screenshot": "quality-reference-jvmspec-1440x900.png",
+    "assessment": "JavaSpec remains the more theatrical marketing composition, while Magrathea is a data-dense application template. The current shell reaches a comparable polish bar through an app-specific hero/context hierarchy, original orbit language, strong live entity panels, responsive prioritization, and complete truthful state surfaces.",
+    "tradeDressAssessment": "No GitHub/GitLab names, logos, vendor marks, external UI resources, or copied layout were observed. Familiar forge concepts are expressed through original Magrathea shapes, teal/orange role coding, local artwork, and HAL-oriented navigation."
+  },
+  "richerStylingCoherence": {
+    "verdict": "COHERENT_NOT_ORNAMENTAL",
+    "evidence": [
+      "The orbit motif consistently identifies Magrathea in the favicon, brand mark, hero artwork, and small navigation signals.",
+      "Teal group markers and orange repository markers encode information type rather than decorative variation.",
+      "Depth and dark surfaces establish shell, current context, live collection, and subordinate roadmap layers without obscuring data.",
+      "Loading, empty, unavailable, truncated, repository, hover, and focus treatments reuse the same token system."
+    ]
+  },
+  "acceptanceCriteria": [
+    {
+      "id": "AC-UI-01",
+      "verdict": "PASS_BROWSER_BOUNDED",
+      "evidence": "Chrome rendered an original Magrathea shell with the implemented Catalog global destination, visibly Planned search, HAL catalog status, context breadcrumbs, page-level workspace header, and clear root/group/repository hierarchy. Group live children and repositories are paired at desktop and ordered deliberately on mobile."
+    },
+    {
+      "id": "AC-UI-02",
+      "verdict": "PASS_BROWSER_BOUNDED",
+      "evidence": "Current desktop/mobile/reference captures establish deliberate typography, spacing, color, depth, hover/focus, and truthful loading/empty/offline/truncated compositions. The single-root entity ratio rose from 0.06 to 0.20 and the desktop Planned height fell from 199.36px to 96.08px."
+    },
+    {
+      "id": "AC-UI-03",
+      "verdict": "PASS_FIXTURE_BOUND",
+      "evidence": "The production bundle rendered controlled HAL root groups, immediate children, and repository summaries. It followed the advertised nonconventional repository relation exactly five times, including its query, rather than synthesizing the conventional path. The production bundle contains none of the controlled entity labels."
+    },
+    {
+      "id": "AC-UI-04",
+      "verdict": "PASS",
+      "evidence": "Every inspected state exposed exactly eight text-labelled Planned capabilities with zero enabled nested controls or fabricated counts; global search remained disabled and Planned."
+    },
+    {
+      "id": "AC-UI-05",
+      "verdict": "PASS",
+      "evidence": "The only image/fav icon is local magrathea-orbit.svg; its declared, source, and dist SHA-256 values match. Provenance identifies original Magrathea artwork with no third-party source."
+    },
+    {
+      "id": "AC-UI-06",
+      "verdict": "PASS_BROWSER_BOUNDED",
+      "evidence": "Chrome exposed banner/main, distinctly named global/context navigation, search, ordered headings, regions, and state status/alert roles. Focus rings were visible, skip navigation reached live content, Enter on the root card loaded engineering and its repositories, the minimum sampled contrast was 4.81:1, and all 12 scenarios had no horizontal overflow, onscreen control overlap, or horizontal clipping."
+    },
+    {
+      "id": "AC-UI-07",
+      "verdict": "PARTIAL_FIXTURE_BOUND",
+      "evidence": "All 21 protected fixture requests carried a redacted Bearer header and stayed same-origin; the hostile cross-origin activation made no cross-origin request. All pages had empty browser storage, cookies, and service-worker registrations, and no login UI.",
+      "remainingGap": "The harness performs one clearly test-only in-memory substitution in the served JavaScript. Packaged sign-in/token issuance, caller handoff, and reload/close loss of a real credential remain outside this browser gate."
+    },
+    {
+      "id": "AC-UI-08",
+      "verdict": "PASS_BROWSER_BOUNDED",
+      "evidence": "The full frontend suite passed 8 files/28 tests, Vite 8.1.4 transformed 13 modules, and real Chrome 149 captured useful desktop/mobile root, group, repository, and state views.",
+      "remainingGap": "This does not promote the canonical @not-implemented Cucumber scenario or certify a packaged backend/authentication E2E flow."
+    }
+  ],
+  "quantitativeEvidence": {
+    "browser": {
+      "product": "Chrome/149.0.7827.155",
+      "scenarios": 12,
+      "minimumSampledContrastRatio": 4.81,
+      "horizontalOverflowFindings": 0,
+      "onscreenControlOverlapFindings": 0,
+      "horizontallyClippedControlFindings": 0,
+      "unexpectedCrossOriginRequests": 0,
+      "pageErrors": 0,
+      "storageCookieOrServiceWorkerFindings": 0,
+      "loginControls": 0,
+      "protectedFixtureRequests": 21,
+      "protectedRequestsWithBearer": 21,
+      "nonconventionalAdvertisedRepositoryRequests": 5,
+      "faviconAndBrandAssetHttp200": true,
+      "expectedOfflineConsoleError": "One controlled HTTP 503 resource message occurred only in the deliberate offline scenario."
+    },
+    "desktopSingleRoot": {
+      "shellHeight": 73,
+      "shellAndContextBottom": 132.19,
+      "viewRegionTop": 144.19,
+      "pageHeadingTop": 144.19,
+      "pageHeadingHeight": 164,
+      "firstLiveSectionTop": 324.19,
+      "firstEntityTop": 414.36,
+      "liveSectionArea": 286119.04,
+      "liveSectionViewportArea": 286119.04,
+      "liveSectionViewportRatio": 0.22,
+      "entityArea": 133837.94,
+      "entityViewportRatio": 0.1,
+      "plannedSectionTop": 566.55,
+      "plannedSectionHeight": 96.08,
+      "plannedSectionArea": 121445.12,
+      "plannedSectionViewportArea": 121445.12,
+      "plannedSectionViewportRatio": 0.09,
+      "plannedToLiveAreaRatio": 0.42
+    },
+    "desktopRepositoryVanilla": {
+      "forbiddenLinkCount": 0,
+      "forbiddenTextMatches": [],
+      "advertisedLinks": 1
+    },
+    "priorDeltaEvidence": "comparison-with-9cc564f.json"
+  },
+  "priorFailureResolution": [
+    {
+      "id": "VQ-01",
+      "verdict": "RESOLVED",
+      "finding": "The single live root card now spans the live panel and occupies 20% of the view region, up from 6%; Planned is a compact secondary strip rather than the dominant product surface."
+    },
+    {
+      "id": "VQ-02",
+      "verdict": "RESOLVED_FOR_APPROVED_SCOPE",
+      "finding": "The shell now layers global Catalog/search/status, location breadcrumbs, current workspace context, group/repository panels, advertised repository navigation, and truthful roadmap affordances. Unsupported destinations remain Planned rather than fake links."
+    },
+    {
+      "id": "VQ-03",
+      "verdict": "RESOLVED",
+      "finding": "G/R letters were replaced by semantic CSS glyphs; an original, provenance-bound orbit mark, rounded display hierarchy, custom hero artwork, role-coded panels, and coherent depth now provide a distinctive Magrathea identity."
+    },
+    {
+      "id": "VQ-04",
+      "verdict": "RESOLVED",
+      "finding": "Mobile shell/context bottom moved from about 281px to 108.98px. The engineering repository section moved from y=919.03 to y=625.61 and is discoverable in the first 844px viewport; Planned begins at y=983.09 below that viewport."
+    },
+    {
+      "id": "VQ-05",
+      "verdict": "RESOLVED",
+      "finding": "The local SVG favicon loaded with HTTP 200 and shares the reviewed original brand asset."
+    }
+  ],
+  "stateEvidence": {
+    "rootSingleDesktop": "desktop-root-single-1440x900.png",
+    "rootUsefulDesktop": "desktop-root-useful-1440x900.png",
+    "rootSingleMobile": "mobile-root-single-390x844.png",
+    "engineeringDesktop": "desktop-engineering-group-1440x900.png",
+    "engineeringMobile": "mobile-engineering-group-390x844.png",
+    "loading": "desktop-loading-1440x900.png",
+    "empty": "desktop-empty-1440x900.png",
+    "offline": "desktop-offline-1440x900.png",
+    "truncatedRoot": "desktop-truncated-root-1440x900.png",
+    "truncatedGroup": "desktop-truncated-group-bottom-1440x900.png",
+    "vanillaRepository": "desktop-repository-vanilla-1440x900.png",
+    "crossOriginBlocked": "desktop-cross-origin-blocked-1440x900.png",
+    "keyboardFocus": "desktop-keyboard-focus-skip-1440x900.png",
+    "hover": "desktop-root-single-hover-1440x900.png",
+    "qualityReference": "quality-reference-jvmspec-1440x900.png"
+  },
+  "browserBoundedRisks": [
+    "Mobile Planned badges are intentionally very small (7.36px computed) but secondary, labelled, and sampled at 6.67:1 contrast; zoom/reflow beyond the two requested viewports was not independently exercised.",
+    "No manual screen-reader, speech-input, or forced-colors session was run; semantics were inspected through Chrome's accessibility tree."
+  ],
+  "notEndToEndValidated": [
+    "Packaged installation serving the SPA and HAL/RFC 9457 API together",
+    "Real backend data, authorization, and error contracts",
+    "Sign-in, bearer issuance, and caller-to-SPA token handoff",
+    "Reload/close loss of a real memory-only credential",
+    "Real deployment CSP, caching, cookies, and service-worker policy",
+    "Manual assistive-technology workflows",
+    "The canonical Cucumber REQ-WEB-020 scenario, which remains @not-implemented"
+  ],
+  "rawEvidence": "raw-browser-observations.json",
+  "buildBoundaryEvidence": "build-boundary-observations.json",
+  "comparisonEvidence": "comparison-with-9cc564f.json",
+  "hashManifest": "SHA256SUMS"
+}

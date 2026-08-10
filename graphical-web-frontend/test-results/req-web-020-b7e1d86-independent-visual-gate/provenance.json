@@ -1,0 +1,89 @@
+{
+  "schema": "req-web-020-validation-provenance-v2",
+  "baseline": {
+    "id": "BL-REQWEB020-FORGE-TEMPLATE-v1",
+    "receipt": "docs/baseline-reqweb020-forge-template-receipt.md",
+    "receiptSha256": "f067499fe6342be3a9d05d6596aad6df1bcf570f55afe0c2fe54b9f692166d61"
+  },
+  "target": {
+    "commit": "b7e1d86b0b09f54a85eb6d3ef7de04e14be7c385",
+    "tree": "df2b7411f2967d72a5031d12fa5f20ee9782fd1e",
+    "preValidationWorktree": "clean",
+    "canonicalRequirementStatus": "@not-implemented"
+  },
+  "priorComparison": {
+    "commit": "9cc564f32c3259a270b3d8b083687922c92ffa43",
+    "outcome": "VISUAL_QUALITY_FAILURE",
+    "evidenceDirectory": "graphical-web-frontend/test-results/req-web-020-9cc564f-independent-visual-gate"
+  },
+  "environment": {
+    "os": "Linux 7.1.2-2-cachyos x86_64",
+    "node": "v22.23.0",
+    "npm": "10.9.8",
+    "python": "Python 3.14.6",
+    "browser": "Google Chrome 149.0.7827.155",
+    "browserMode": "headless=new via Chrome DevTools Protocol",
+    "browserUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.0.0 Safari/537.36"
+  },
+  "commands": [
+    "cd graphical-web-frontend && CI=1 NO_COLOR=1 npm test",
+    "cd graphical-web-frontend && CI=1 NO_COLOR=1 npm run build",
+    "python3 graphical-web-frontend/test-results/req-web-020-b7e1d86-independent-visual-gate/fixture-server.py --dist graphical-web-frontend/dist --port 18020",
+    "node graphical-web-frontend/test-results/req-web-020-b7e1d86-independent-visual-gate/browser-gate.mjs --base-url http://127.0.0.1:18020 --output graphical-web-frontend/test-results/req-web-020-b7e1d86-independent-visual-gate --chrome /usr/bin/google-chrome-stable",
+    "python3 graphical-web-frontend/test-results/req-web-020-b7e1d86-independent-visual-gate/generate-reports.py"
+  ],
+  "results": {
+    "vitest": "PASS: 8 files, 28 tests",
+    "viteBuild": "PASS: Vite 8.1.4, 13 modules transformed",
+    "browserScenarios": 12,
+    "browserStartedAt": "2026-08-10T15:54:26.194Z",
+    "browserFinishedAt": "2026-08-10T15:54:38.215Z",
+    "qualityReference": "https://jvmspec.github.io/ captured at 1440x900",
+    "typedOutcome": "VISUAL_QUALITY_PASS_BROWSER_BOUNDED"
+  },
+  "fixtureBoundary": {
+    "kind": "controlled same-origin HAL fixture",
+    "productionDistModified": false,
+    "bearerInjection": "One clearly test-only non-secret module-local in-memory substitution in the served JavaScript response",
+    "originalBundleSha256": "45b5635ac5a6d0259b7f9c42167076aaa1da28bff97445694924728c18c10b9f",
+    "servedInjectedBundleSha256": "d525754e4c682385a49375fab61b2a9789239f653378a0c7f495060d99cd1362",
+    "substitutionCount": 1,
+    "repositoryRelation": "/hal/engineering/repository-summaries?view=controlled; deliberately nonconventional to detect route synthesis",
+    "requestCredentialValues": "redacted",
+    "packagedBackendOrAuthenticationE2EClaim": false
+  },
+  "sourceAndBuildHashes": {
+    "graphical-web-frontend/package.json": "a8199bd5de875e0aa0d6258b0097b8161c426a2bc01b9ef477bb54506367b115",
+    "graphical-web-frontend/package-lock.json": "73d2b2f756173eef4315355d4a5cfbcd124c6e7cb49d0b0bf7bff66eb92bec9b",
+    "graphical-web-frontend/index.html": "9a98cb2b43c6fd39d74a6c606257689432af9a2c7bb344b9a76d31cac45511e7",
+    "graphical-web-frontend/style.css": "148f13efded91bdd0838d91de11131a3ed87b884890872241be46c97070cd7a6",
+    "graphical-web-frontend/src/app/auth.js": "8e4249831ab626cb878458f1ff5d414a4789ff78923410de90cc4d539b4f5a40",
+    "graphical-web-frontend/src/app/hal-client.js": "1f543b1083356bdd4229eedccc15619c363ec6806f1961d40a41a154bfc862e7",
+    "graphical-web-frontend/src/app/router.js": "fcd78bd1c8221e3e60cf959a8dd8f44d5251fe2a2f74a56d44a26677828b9671",
+    "graphical-web-frontend/src/app/breadcrumbs.js": "9b8f4220c7bd489a683ba5297ac968265c2e89fb554e6ad04bad0960270ce508",
+    "graphical-web-frontend/src/app/views/groups.js": "f1e911685bac39b96b2fe089911443fc4160356328a4d042c5f357e8830469f3",
+    "graphical-web-frontend/src/app/views/repositories.js": "564d3c5f4710630295188e785513d5eaba10c78d19dbae1423d820aca5e4846f",
+    "graphical-web-frontend/src/app/views/shell-components.js": "a37fd407e81b0fd1b383a9eee463bbfba14c583ae7ec0290e93e53d9c24f0491",
+    "graphical-web-frontend/public/magrathea-orbit.svg": "c1cfdeb21e057dff9372d10bba63013522d25330dc784cc5649da7c2f10639d9",
+    "graphical-web-frontend/public/magrathea-orbit.provenance.json": "949679adbb1ab8ac1c2ba9aa789c03060650111339fda9f97fcf57bac10ca53a",
+    "graphical-web-frontend/dist/index.html": "4fcaa64a34531007768ec617f7706c2c4ac14ada7656e31d684c8f698244d0d2",
+    "graphical-web-frontend/dist/assets/index-C3LnD6_1.js": "45b5635ac5a6d0259b7f9c42167076aaa1da28bff97445694924728c18c10b9f",
+    "graphical-web-frontend/dist/assets/index-DBUJxiXK.css": "51931db27be7f720170b253687ebbae7c0b7fac9471e5b2bd0a9b662d4ade8fc",
+    "graphical-web-frontend/dist/magrathea-orbit.svg": "c1cfdeb21e057dff9372d10bba63013522d25330dc784cc5649da7c2f10639d9"
+  },
+  "artifactBoundary": {
+    "directory": "graphical-web-frontend/test-results/req-web-020-b7e1d86-independent-visual-gate",
+    "productionFilesChanged": false,
+    "javaGherkinDocsBaselineChanged": false,
+    "packageOrLockFilesChanged": false,
+    "priorEvidenceChanged": false,
+    "privatePathsStored": false,
+    "secretsStored": false,
+    "preCommitStatus": "only the separately named new evidence directory is present"
+  },
+  "limitations": [
+    "The fixture supplies same-origin HAL representations instead of a packaged backend.",
+    "The retained Vitest log replaces the private repository prefix with <repo>; the retained Vite log strips terminal control codes only.",
+    "Packaged authentication, Cucumber E2E, and real deployment behavior are not claimed."
+  ]
+}

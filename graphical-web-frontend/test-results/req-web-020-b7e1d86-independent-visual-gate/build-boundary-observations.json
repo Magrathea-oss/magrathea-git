@@ -1,0 +1,80 @@
+{
+  "schema": "req-web-020-build-boundary-observations-v1",
+  "validatedCommit": "b7e1d86b0b09f54a85eb6d3ef7de04e14be7c385",
+  "validatedTree": "df2b7411f2967d72a5031d12fa5f20ee9782fd1e",
+  "frontendTestResult": "PASS: 8 files, 28 tests",
+  "productionBuildResult": "PASS: Vite 8.1.4, 13 modules transformed",
+  "sourceHashes": {
+    "graphical-web-frontend/package.json": "a8199bd5de875e0aa0d6258b0097b8161c426a2bc01b9ef477bb54506367b115",
+    "graphical-web-frontend/package-lock.json": "73d2b2f756173eef4315355d4a5cfbcd124c6e7cb49d0b0bf7bff66eb92bec9b",
+    "graphical-web-frontend/index.html": "9a98cb2b43c6fd39d74a6c606257689432af9a2c7bb344b9a76d31cac45511e7",
+    "graphical-web-frontend/style.css": "148f13efded91bdd0838d91de11131a3ed87b884890872241be46c97070cd7a6",
+    "graphical-web-frontend/src/app/auth.js": "8e4249831ab626cb878458f1ff5d414a4789ff78923410de90cc4d539b4f5a40",
+    "graphical-web-frontend/src/app/hal-client.js": "1f543b1083356bdd4229eedccc15619c363ec6806f1961d40a41a154bfc862e7",
+    "graphical-web-frontend/src/app/router.js": "fcd78bd1c8221e3e60cf959a8dd8f44d5251fe2a2f74a56d44a26677828b9671",
+    "graphical-web-frontend/src/app/breadcrumbs.js": "9b8f4220c7bd489a683ba5297ac968265c2e89fb554e6ad04bad0960270ce508",
+    "graphical-web-frontend/src/app/views/groups.js": "f1e911685bac39b96b2fe089911443fc4160356328a4d042c5f357e8830469f3",
+    "graphical-web-frontend/src/app/views/repositories.js": "564d3c5f4710630295188e785513d5eaba10c78d19dbae1423d820aca5e4846f",
+    "graphical-web-frontend/src/app/views/shell-components.js": "a37fd407e81b0fd1b383a9eee463bbfba14c583ae7ec0290e93e53d9c24f0491",
+    "graphical-web-frontend/public/magrathea-orbit.svg": "c1cfdeb21e057dff9372d10bba63013522d25330dc784cc5649da7c2f10639d9",
+    "graphical-web-frontend/public/magrathea-orbit.provenance.json": "949679adbb1ab8ac1c2ba9aa789c03060650111339fda9f97fcf57bac10ca53a"
+  },
+  "productionBuildHashes": {
+    "dist/index.html": "4fcaa64a34531007768ec617f7706c2c4ac14ada7656e31d684c8f698244d0d2",
+    "dist/assets/index-C3LnD6_1.js": "45b5635ac5a6d0259b7f9c42167076aaa1da28bff97445694924728c18c10b9f",
+    "dist/assets/index-DBUJxiXK.css": "51931db27be7f720170b253687ebbae7c0b7fac9471e5b2bd0a9b662d4ade8fc",
+    "dist/magrathea-orbit.svg": "c1cfdeb21e057dff9372d10bba63013522d25330dc784cc5649da7c2f10639d9"
+  },
+  "bundleBoundary": {
+    "bundleRelativePath": "dist/assets/index-C3LnD6_1.js",
+    "bundleSha256": "45b5635ac5a6d0259b7f9c42167076aaa1da28bff97445694924728c18c10b9f",
+    "testBearerMarkerCountBeforeFixtureInjection": 1,
+    "testBearerValuePresentInDist": false,
+    "sensitivePatternPresence": {
+      "preview-admin-secret": false,
+      "/_internal/local-credential-exchange": false
+    },
+    "persistentBrowserApiPresence": {
+      "localStorage": false,
+      "sessionStorage": false,
+      "document.cookie": false,
+      "indexedDB": false
+    },
+    "vendorBrandPresence": {
+      "GitHub": false,
+      "GitLab": false,
+      "Octocat": false,
+      "Tanuki": false
+    },
+    "controlledFixtureLabelPresence": {
+      "engineering": false,
+      "road-runner": false,
+      "product-design": false,
+      "research-lab": false,
+      "developer-experience": false
+    }
+  },
+  "originalAssetBoundary": {
+    "asset": "graphical-web-frontend/public/magrathea-orbit.svg",
+    "actualSha256": "c1cfdeb21e057dff9372d10bba63013522d25330dc784cc5649da7c2f10639d9",
+    "declaredSha256": "c1cfdeb21e057dff9372d10bba63013522d25330dc784cc5649da7c2f10639d9",
+    "hashMatchesDeclaration": true,
+    "distSha256": "c1cfdeb21e057dff9372d10bba63013522d25330dc784cc5649da7c2f10639d9",
+    "origin": "Original Magrathea artwork created for REQ-WEB-020",
+    "thirdPartySource": null,
+    "faviconAndBrandAssetResponses": {
+      "count": 13,
+      "allHttp200": true
+    }
+  },
+  "worktreeBoundaryBeforeEvidenceCommit": {
+    "trackedChangesOutsideEvidence": [],
+    "untrackedFilesOutsideEvidence": [],
+    "onlyNewEvidenceDirectoryPresent": true
+  },
+  "commandLogHandling": {
+    "vitestRepositoryPrefix": "Replaced with <repo> in the retained log.",
+    "viteTerminalControlCodes": "Stripped from the retained log.",
+    "semanticOutputChanged": false
+  }
+}

@@ -1,0 +1,22 @@
+REQ-WEB-020 INDEPENDENT GRAPHICAL-TEMPLATE GATE
+
+Target: b7e1d86b0b09f54a85eb6d3ef7de04e14be7c385
+Baseline: BL-REQWEB020-FORGE-TEMPLATE-v1
+Receipt SHA-256: f067499fe6342be3a9d05d6596aad6df1bcf570f55afe0c2fe54b9f692166d61
+Browser: Chrome/149.0.7827.155, headless=new via Chrome DevTools Protocol
+Outcome: VISUAL_QUALITY_PASS_BROWSER_BOUNDED
+Requirement status: partial; canonical Gherkin remains @not-implemented
+
+Vitest: PASS — 8 files, 28 tests
+Vite production build: PASS — Vite 8.1.4, 13 modules transformed
+Browser state coverage: root, useful root, engineering group, repository, loading, empty, offline, root/group truncation, cross-origin HAL rejection, keyboard focus/Enter activation, desktop 1440x900, mobile 390x844
+
+The presentation clears the browser-bounded visual bar. Compared with the prior failure, desktop shell/context bottom moved from 161px to 132.19px; the single live entity rose from 0.06 to 0.20 of the view region; Planned height fell from 199.36px to 96.08px. On mobile engineering, repositories moved from y=919.03 to y=625.61 and Planned moved from y=1343.73 to y=983.09, below the first viewport.
+
+The styling is coherent rather than ornamental: original orbit artwork and semantic CSS glyphs reinforce Magrathea identity; teal/orange distinguish groups, repositories, and status; live data owns the primary panels; and the compact Planned strip remains visibly inert. No competitor branding, vendor assets, external UI resources, production fixture labels, persistent-browser APIs, preview secret, or legacy credential-exchange path was found in the production bundle.
+
+Supporting browser checks: all 21 protected fixture requests used a redacted Bearer header on the fixture origin; the deliberately nonconventional advertised repository relation was followed exactly; hostile cross-origin HAL generated no request; storage/cookies/service workers remained empty; the local favicon/brand asset loaded with HTTP 200; minimum sampled contrast was 4.81:1; and all 12 scenarios had no horizontal overflow, overlap, or clipped horizontal control.
+
+This outcome certifies only the graphical-template and controlled-browser boundary. It explicitly does not certify a packaged backend, real authentication/token handoff or reload loss, deployment policy, manual assistive technology, or the canonical Cucumber E2E scenario.
+
+See visual-gate-report.json, comparison-with-9cc564f.json, raw-browser-observations.json, build-boundary-observations.json, provenance.json, and SHA256SUMS.
