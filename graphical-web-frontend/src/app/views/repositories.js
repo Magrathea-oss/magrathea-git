@@ -3,7 +3,7 @@
 // The live backend denies repository detail (403 READ_REPOSITORY), so the
 // preview renders the repository item already present in the group listing
 // (name + canonicalPath) without fetching a denied detail representation.
-export function renderRepositoriesView(state, { region }) {
+export function renderRepositoriesView({ state, region }) {
   region.innerHTML = '';
 
   const repository = state.representation ?? {};

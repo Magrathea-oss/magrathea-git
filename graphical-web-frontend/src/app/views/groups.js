@@ -7,7 +7,7 @@
 //
 // Repository detail is denied by the backend (403 READ_REPOSITORY), so repo
 // cards show name + canonicalPath only and do NOT navigate to a detail page.
-export function renderGroupsView(state, { region, router }) {
+export function renderGroupsView({ state, region, router }) {
   region.innerHTML = '';
 
   const representation = state.representation ?? {};
