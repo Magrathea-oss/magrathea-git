@@ -1,0 +1,11 @@
+REQ-WEB-020 bounded browser outcome: BROWSER_VALIDATION_FAILURE
+Git HEAD: a440ded9fd39eddb1afa748bb2f2421a4a0e01ef
+Baseline SHA-256: f067499fe6342be3a9d05d6596aad6df1bcf570f55afe0c2fe54b9f692166d61
+Browser: Chrome/149.0.7827.155
+Server: CONTROLLED_TEST_ONLY_HAL_FIXTURE at http://127.0.0.1:44111
+Viewports: desktop 1440x900; mobile 390x844
+Checks: 23 PASS, 3 FAIL
+FAIL BROWSER-STATE-LOADING-COLD: A cold production-bundle load presents current context and an explicit accessible progress indication while HAL is pending.
+FAIL BROWSER-HAL-REPOSITORY-RELATION-FOLLOWING: When a repositories-navigation HAL relation is advertised, the production bundle follows that exact relation instead of synthesizing a repository-list route.
+FAIL BROWSER-PRODUCTION-BUNDLE-NO-EMBEDDED-PREVIEW-SECRET: The production bundle does not embed a reusable preview username/secret authentication mechanism.
+Release boundary: packaged same-origin Cucumber/browser gate not run; REQ-WEB-020 remains partial.

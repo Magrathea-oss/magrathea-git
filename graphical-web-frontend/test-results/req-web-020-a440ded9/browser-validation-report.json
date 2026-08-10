@@ -1,0 +1,1868 @@
+{
+  "schemaVersion": 1,
+  "runStartedAt": "2026-08-10T14:15:49.452Z",
+  "runCompletedAt": "2026-08-10T14:15:55.099Z",
+  "requirement": "REQ-WEB-020",
+  "gate": "Bounded real-browser validation of the production Vite build",
+  "typedOutcome": "BROWSER_VALIDATION_FAILURE",
+  "requirementStatus": "partial",
+  "startedFromCleanExpectedHead": true,
+  "identity": {
+    "gitHead": "a440ded9fd39eddb1afa748bb2f2421a4a0e01ef",
+    "expectedGitHead": "a440ded9fd39eddb1afa748bb2f2421a4a0e01ef",
+    "gitTree": "7233752e42b427586560f2fd988e466540317a18",
+    "baselineReceipt": {
+      "path": "docs/baseline-reqweb020-forge-template-receipt.md",
+      "expectedSha256": "f067499fe6342be3a9d05d6596aad6df1bcf570f55afe0c2fe54b9f692166d61",
+      "observedSha256": "f067499fe6342be3a9d05d6596aad6df1bcf570f55afe0c2fe54b9f692166d61"
+    },
+    "browser": {
+      "executable": "/usr/bin/google-chrome-stable",
+      "versionCommand": "Google Chrome 149.0.7827.155",
+      "devtoolsBrowser": "Chrome/149.0.7827.155",
+      "protocolVersion": "1.3",
+      "headless": true
+    },
+    "node": "v22.23.0",
+    "packageLockSha256": "73d2b2f756173eef4315355d4a5cfbcd124c6e7cb49d0b0bf7bff66eb92bec9b",
+    "productionBuildFiles": [
+      {
+        "path": "graphical-web-frontend/dist/index.html",
+        "bytes": 2536,
+        "sha256": "620f9443f48734054269e3a971c2c0bd292a25e18cb727256387f1332cef45f5"
+      },
+      {
+        "path": "graphical-web-frontend/dist/assets/index-Bl4QnlIy.css",
+        "bytes": 14199,
+        "sha256": "800de64aa88442ba13265219d146bf1cd25d8d5c9686c9de8339a6ffe3acb9ed"
+      },
+      {
+        "path": "graphical-web-frontend/dist/assets/index-DqlXNfAi.js",
+        "bytes": 15913,
+        "sha256": "58adf4e03a3530d02c3396ad4619e7242e5213aeb8a812d6ca0ea438dbba3605"
+      }
+    ]
+  },
+  "execution": {
+    "unitSuite": {
+      "command": "cd graphical-web-frontend && npm test",
+      "exitCode": 0,
+      "result": "8 files passed; 27 tests passed",
+      "logFile": "vitest-output.txt"
+    },
+    "productionBuild": {
+      "command": "cd graphical-web-frontend && npm run build",
+      "exitCode": 0,
+      "result": "Vite 8.1.4; 13 modules transformed; production assets emitted",
+      "logFile": "vite-build-output.txt"
+    },
+    "browserServer": {
+      "url": "http://127.0.0.1:44111",
+      "mode": "CONTROLLED_TEST_ONLY_HAL_FIXTURE_SERVING_PRODUCTION_DIST",
+      "transport": "HTTP loopback, same-origin static assets/API",
+      "inputLabelHeader": "X-Browser-Test-Input: REQ-WEB-020 controlled fixture; not packaged-backend evidence",
+      "disclaimer": "HAL-shaped fixture data validates the browser presentation boundary only. It is not evidence for the packaged Java backend, authentication, HTTPS deployment, or the release hard gate."
+    },
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1,
+        "mobile": false
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1,
+        "mobile": true
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "filename": "desktop-1440x900-live-group.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1,
+        "mobile": false
+      },
+      "capturedCssPixels": {
+        "width": 1440,
+        "height": 1157
+      },
+      "bytes": 153734,
+      "sha256": "5459276f031c53ce1e9025d62090737a59956c7eb8449ef76e0200486237b818"
+    },
+    {
+      "filename": "mobile-390x844-live-group.png",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1,
+        "mobile": true
+      },
+      "capturedCssPixels": {
+        "width": 390,
+        "height": 1677
+      },
+      "bytes": 125910,
+      "sha256": "4f4a49a250a01db7ad65992d1e5a889a49c72b733ff07b5335773ac4f9f37c14"
+    }
+  ],
+  "checks": [
+    {
+      "id": "BROWSER-STATE-LOADING-COLD",
+      "criterion": "A cold production-bundle load presents current context and an explicit accessible progress indication while HAL is pending.",
+      "outcome": "FAIL",
+      "evidence": {
+        "text": "",
+        "heading": null,
+        "status": null,
+        "ariaBusy": null
+      }
+    },
+    {
+      "id": "BROWSER-SHELL-HIERARCHY",
+      "criterion": "The production bundle renders original Magrathea global and contextual hierarchy with useful live root content.",
+      "outcome": "PASS",
+      "evidence": {
+        "title": "Namespace catalog · Magrathea Git",
+        "bodyText": "Skip to namespace content\nMagrathea\nSOURCE CONSTELLATION\nNamespace catalog\nSearch namespaces and repositories\nPLANNED\nLIVE CATALOG SHELL\nCURRENT LOCATION\nNamespace catalog\n\nNAMESPACE CATALOG\n\nGroups\n\nLive root groups advertised by the current namespace catalog.\n\nRoot groups\n\nChoose an advertised group link to inspect its immediate contents.\n\nG\nengineering\nROOT GROUP\nForge horizon\n\nThese capabilities are visible for orientation but are not available in this shell.\n\nIssues\nPLANNED\nMerge requests\nPLANNED\nCI/CD\nPLANNED\nActivity\nPLANNED\nStars\nPLANNED\nNotifications\nPLANNED\nAdministration\nPLANNED\nSettings\nPLANNED",
+        "h1": "Groups",
+        "groupHref": "http://127.0.0.1:44111/api/groups/11111111-1111-4111-8111-111111111111",
+        "landmarks": {
+          "header": 1,
+          "main": 1,
+          "navLabels": [
+            "Global navigation",
+            "Context breadcrumbs"
+          ],
+          "searches": 2
+        },
+        "search": {
+          "disabled": true,
+          "label": "Search namespaces and repositories (planned)",
+          "status": "Planned"
+        },
+        "login": {
+          "forms": 0,
+          "passwordInputs": 0,
+          "signInText": false
+        }
+      }
+    },
+    {
+      "id": "BROWSER-NO-EMBEDDED-LOGIN",
+      "criterion": "The rendered production bundle provides no embedded login interface.",
+      "outcome": "PASS",
+      "evidence": {
+        "forms": 0,
+        "passwordInputs": 0,
+        "signInText": false
+      }
+    },
+    {
+      "id": "BROWSER-PLANNED-GLOBAL-SEARCH",
+      "criterion": "Unsupported global search is semantic, disabled, and visibly Planned.",
+      "outcome": "PASS",
+      "evidence": {
+        "disabled": true,
+        "label": "Search namespaces and repositories (planned)",
+        "status": "Planned"
+      }
+    },
+    {
+      "id": "BROWSER-KEYBOARD-FOCUS",
+      "criterion": "Keyboard Tab reaches the live HAL group link and each reached control exposes a visible focus ring.",
+      "outcome": "PASS",
+      "evidence": {
+        "focusSequence": [
+          {
+            "tag": "A",
+            "className": "skip-link",
+            "text": "Skip to namespace content",
+            "disabled": false,
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(255, 255, 255)",
+            "boxShadow": "rgba(18, 47, 53, 0.12) 0px 18px 50px 0px",
+            "rect": {
+              "left": 12,
+              "top": 12,
+              "width": 248.234375,
+              "height": 48.796875
+            }
+          },
+          {
+            "tag": "A",
+            "className": "brand",
+            "text": "Magrathea Git home",
+            "disabled": false,
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(255, 191, 71)",
+            "boxShadow": "rgb(16, 47, 53) 0px 0px 0px 1px",
+            "rect": {
+              "left": 152,
+              "top": 20.796875,
+              "width": 218.125,
+              "height": 42.390625
+            }
+          },
+          {
+            "tag": "A",
+            "className": "global-navigation-link",
+            "text": "Namespace catalog",
+            "disabled": false,
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(255, 191, 71)",
+            "boxShadow": "rgb(16, 47, 53) 0px 0px 0px 1px",
+            "rect": {
+              "left": 394.125,
+              "top": 20,
+              "width": 164.9375,
+              "height": 44
+            }
+          },
+          {
+            "tag": "A",
+            "className": "entity-title entity-title--link",
+            "text": "engineering",
+            "disabled": false,
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(255, 191, 71)",
+            "boxShadow": "rgb(16, 47, 53) 0px 0px 0px 1px",
+            "rect": {
+              "left": 256.390625,
+              "top": 471.609375,
+              "width": 94.828125,
+              "height": 21.171875
+            }
+          }
+        ],
+        "focusFailures": []
+      }
+    },
+    {
+      "id": "BROWSER-STATE-LOADING-RETAINED",
+      "criterion": "One-level navigation retains destination context and exposes an accessible loading status.",
+      "outcome": "PASS",
+      "evidence": {
+        "h1": "engineering",
+        "breadcrumbs": "Groups engineering",
+        "statusText": "Updating engineering…",
+        "statusRole": "status",
+        "statusLabel": "Updating engineering",
+        "ariaBusy": "true"
+      }
+    },
+    {
+      "id": "BROWSER-LIVE-HAL-CONTENT",
+      "criterion": "The production bundle renders current group, immediate child, and repository summary values from controlled HAL-shaped responses.",
+      "outcome": "PASS",
+      "evidence": {
+        "h1": "engineering",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "engineering"
+          },
+          {
+            "tag": "H2",
+            "text": "Immediate child groups"
+          },
+          {
+            "tag": "H2",
+            "text": "Repositories"
+          },
+          {
+            "tag": "H2",
+            "text": "Forge horizon"
+          }
+        ],
+        "breadcrumbs": "Groups engineering",
+        "child": {
+          "text": "engineering/platform",
+          "href": "http://127.0.0.1:44111/api/groups/22222222-2222-4222-8222-222222222222"
+        },
+        "repository": {
+          "text": "engineering/road-runner",
+          "href": "http://127.0.0.1:44111/api/repositories/33333333-3333-4333-8333-333333333333"
+        },
+        "planned": [
+          {
+            "text": "Issues PLANNED",
+            "controls": 0
+          },
+          {
+            "text": "Merge requests PLANNED",
+            "controls": 0
+          },
+          {
+            "text": "CI/CD PLANNED",
+            "controls": 0
+          },
+          {
+            "text": "Activity PLANNED",
+            "controls": 0
+          },
+          {
+            "text": "Stars PLANNED",
+            "controls": 0
+          },
+          {
+            "text": "Notifications PLANNED",
+            "controls": 0
+          },
+          {
+            "text": "Administration PLANNED",
+            "controls": 0
+          },
+          {
+            "text": "Settings PLANNED",
+            "controls": 0
+          }
+        ],
+        "truncated": true,
+        "vendorText": false,
+        "localVisualAssets": {
+          "images": 0
+        }
+      }
+    },
+    {
+      "id": "BROWSER-PLANNED-CAPABILITIES",
+      "criterion": "All eight unsupported forge capabilities remain inert and visibly Planned without fabricated counts.",
+      "outcome": "PASS",
+      "evidence": {
+        "planned": [
+          {
+            "text": "Issues PLANNED",
+            "controls": 0
+          },
+          {
+            "text": "Merge requests PLANNED",
+            "controls": 0
+          },
+          {
+            "text": "CI/CD PLANNED",
+            "controls": 0
+          },
+          {
+            "text": "Activity PLANNED",
+            "controls": 0
+          },
+          {
+            "text": "Stars PLANNED",
+            "controls": 0
+          },
+          {
+            "text": "Notifications PLANNED",
+            "controls": 0
+          },
+          {
+            "text": "Administration PLANNED",
+            "controls": 0
+          },
+          {
+            "text": "Settings PLANNED",
+            "controls": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "BROWSER-STATE-TRUNCATED-REPOSITORIES",
+      "criterion": "A truncated repository page explicitly says that more live items remain.",
+      "outcome": "PASS",
+      "evidence": {
+        "truncatedTextPresent": true
+      }
+    },
+    {
+      "id": "BROWSER-ORIGINAL-ASSETS",
+      "criterion": "The rendered shell contains no vendor branding and loads no image/vendor-icon asset.",
+      "outcome": "PASS",
+      "evidence": {
+        "vendorText": false,
+        "localVisualAssets": {
+          "images": 0
+        }
+      }
+    },
+    {
+      "id": "BROWSER-DESKTOP-LAYOUT",
+      "criterion": "At 1440x900, controls are in bounds, unobscured, non-overlapping, and the page has no horizontal overflow.",
+      "outcome": "PASS",
+      "evidence": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "scrollWidth": 1425,
+          "scrollHeight": 1157
+        },
+        "controls": [
+          {
+            "tag": "A",
+            "className": "brand",
+            "text": "Magrathea Git home"
+          },
+          {
+            "tag": "A",
+            "className": "global-navigation-link",
+            "text": "Namespace catalog"
+          },
+          {
+            "tag": "INPUT",
+            "className": "",
+            "text": "Search namespaces and repositories (planned)"
+          },
+          {
+            "tag": "A",
+            "className": "crumb",
+            "text": "Groups"
+          },
+          {
+            "tag": "A",
+            "className": "entity-title entity-title--link",
+            "text": "engineering/platform"
+          },
+          {
+            "tag": "A",
+            "className": "entity-title entity-title--link",
+            "text": "engineering/road-runner"
+          }
+        ],
+        "horizontalOverflow": false,
+        "obscured": [],
+        "outOfBounds": [],
+        "overlaps": []
+      }
+    },
+    {
+      "id": "BROWSER-DESKTOP-CONTRAST-BOUNDARY",
+      "criterion": "A bounded computed-color audit meets WCAG text contrast thresholds for representative shell/content text.",
+      "outcome": "PASS",
+      "evidence": {
+        "note": "Computed solid-color sample only; not a full accessibility certification.",
+        "samples": [
+          {
+            "name": "brand",
+            "selector": ".brand-copy strong",
+            "ratio": 13.51,
+            "threshold": 4.5,
+            "pass": true,
+            "foreground": "rgb(244, 251, 248)",
+            "background": "16,47,53"
+          },
+          {
+            "name": "global navigation",
+            "selector": ".global-navigation-link",
+            "ratio": 11.56,
+            "threshold": 4.5,
+            "pass": true,
+            "foreground": "rgb(220, 235, 234)",
+            "background": "16,47,53"
+          },
+          {
+            "name": "context label",
+            "selector": ".context-label",
+            "ratio": 4.73,
+            "threshold": 4.5,
+            "pass": true,
+            "foreground": "rgb(98, 117, 116)",
+            "background": "251,252,251"
+          },
+          {
+            "name": "page heading",
+            "selector": ".page-heading h1",
+            "ratio": 15.72,
+            "threshold": 3,
+            "pass": true,
+            "foreground": "rgb(19, 38, 40)",
+            "background": "255,255,255"
+          },
+          {
+            "name": "section heading",
+            "selector": ".section-heading h2",
+            "ratio": 15.72,
+            "threshold": 3,
+            "pass": true,
+            "foreground": "rgb(19, 38, 40)",
+            "background": "255,255,255"
+          },
+          {
+            "name": "page description",
+            "selector": ".page-description",
+            "ratio": 7.95,
+            "threshold": 4.5,
+            "pass": true,
+            "foreground": "rgb(63, 85, 85)",
+            "background": "255,255,255"
+          },
+          {
+            "name": "entity link",
+            "selector": ".entity-title--link",
+            "ratio": 8.22,
+            "threshold": 4.5,
+            "pass": true,
+            "foreground": "rgb(12, 87, 82)",
+            "background": "251,253,252"
+          },
+          {
+            "name": "entity metadata",
+            "selector": ".entity-meta",
+            "ratio": 4.76,
+            "threshold": 4.5,
+            "pass": true,
+            "foreground": "rgb(98, 117, 116)",
+            "background": "251,253,252"
+          },
+          {
+            "name": "planned token",
+            "selector": ".planned-token",
+            "ratio": 7.36,
+            "threshold": 4.5,
+            "pass": true,
+            "foreground": "rgb(109, 70, 8)",
+            "background": "255,240,207"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BROWSER-VANILLA-REPOSITORY-GUARD",
+      "criterion": "A VANILLA repository summary remains useful and exposes no Governance, Policy, or pull-request control.",
+      "outcome": "PASS",
+      "evidence": {
+        "bodyText": "REPOSITORY SUMMARY\n\nengineering/road-runner\n\nCurrent repository information supplied by the namespace catalog.\n\nRepository context\n\nIdentity and path values are shown only when supplied by the live representation.\n\nR\nNAME\nroad-runner\nCANONICAL PATH\nengineering/road-runner\nKIND\nVANILLA\n\nRestricted repository affordances are omitted for this repository kind.\n\nAdvertised navigation\n\nOnly current HAL relations supported by this presentation are shown.\n\nRepository API representation\nRepository collection\nForge horizon\n\nThese capabilities are visible for orientation but are not available in this shell.\n\nIssues\nPLANNED\nMerge requests\nPLANNED\nCI/CD\nPLANNED\nActivity\nPLANNED\nStars\nPLANNED\nNotifications\nPLANNED\nAdministration\nPLANNED\nSettings\nPLANNED",
+        "h1": "engineering/road-runner",
+        "facts": "NAME\nroad-runner\nCANONICAL PATH\nengineering/road-runner\nKIND\nVANILLA",
+        "guardNote": "Restricted repository affordances are omitted for this repository kind.",
+        "advertised": [
+          {
+            "text": "Repository API representation",
+            "href": "http://127.0.0.1:44111/api/repositories/33333333-3333-4333-8333-333333333333",
+            "rel": "self"
+          },
+          {
+            "text": "Repository collection",
+            "href": "http://127.0.0.1:44111/browser-test-hal/repository-list/11111111-1111-4111-8111-111111111111",
+            "rel": "urn:magrathea-git:rel:repositories-navigation"
+          }
+        ],
+        "forbiddenControls": []
+      }
+    },
+    {
+      "id": "BROWSER-MOBILE-CONTEXT",
+      "criterion": "At 390x844, current group context, immediate child, repository, and Planned state remain visible.",
+      "outcome": "PASS",
+      "evidence": {
+        "h1": "engineering",
+        "breadcrumbs": "Groups engineering",
+        "child": true,
+        "repository": true,
+        "plannedCount": 8,
+        "headerDisplay": "block"
+      }
+    },
+    {
+      "id": "BROWSER-MOBILE-LAYOUT",
+      "criterion": "At 390x844, controls are in bounds, unobscured, non-overlapping, and the page has no horizontal overflow.",
+      "outcome": "PASS",
+      "evidence": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "scrollWidth": 390,
+          "scrollHeight": 1677
+        },
+        "controls": [
+          {
+            "tag": "A",
+            "className": "brand",
+            "text": "Magrathea Git home"
+          },
+          {
+            "tag": "A",
+            "className": "global-navigation-link",
+            "text": "Namespace catalog"
+          },
+          {
+            "tag": "INPUT",
+            "className": "",
+            "text": "Search namespaces and repositories (planned)"
+          },
+          {
+            "tag": "A",
+            "className": "crumb",
+            "text": "Groups"
+          },
+          {
+            "tag": "A",
+            "className": "entity-title entity-title--link",
+            "text": "engineering/platform"
+          },
+          {
+            "tag": "A",
+            "className": "entity-title entity-title--link",
+            "text": "engineering/road-runner"
+          }
+        ],
+        "horizontalOverflow": false,
+        "obscured": [],
+        "outOfBounds": [],
+        "overlaps": []
+      }
+    },
+    {
+      "id": "BROWSER-STATE-EMPTY",
+      "criterion": "An empty current root collection explains that it contains no live groups.",
+      "outcome": "PASS",
+      "evidence": {
+        "text": "NAMESPACE CATALOG\n\nGroups\n\nLive root groups advertised by the current namespace catalog.\n\nRoot groups\n\nChoose an advertised group link to inspect its immediate contents.\n\nNo live groups\n\nThe current root collection contains no live groups. New items will appear here when the API advertises them.\n\nForge horizon\n\nThese capabilities are visible for orientation but are not available in this shell.\n\nIssues\nPLANNED\nMerge requests\nPLANNED\nCI/CD\nPLANNED\nActivity\nPLANNED\nStars\nPLANNED\nNotifications\nPLANNED\nAdministration\nPLANNED\nSettings\nPLANNED",
+        "entityCards": 0,
+        "statusRoles": [
+          "No live groups\n\nThe current root collection contains no live groups. New items will appear here when the API advertises them."
+        ]
+      }
+    },
+    {
+      "id": "BROWSER-STATE-TRUNCATED-ROOT",
+      "criterion": "A truncated root page explicitly says that additional live groups remain beyond the bounded page.",
+      "outcome": "PASS",
+      "evidence": {
+        "text": "NAMESPACE CATALOG\n\nGroups\n\nLive root groups advertised by the current namespace catalog.\n\nRoot groups\n\nChoose an advertised group link to inspect its immediate contents.\n\nG\nengineering\nROOT GROUP\nBounded page truncated\n\nAdditional live groups remain beyond this bounded page.\n\nForge horizon\n\nThese capabilities are visible for orientation but are not available in this shell.\n\nIssues\nPLANNED\nMerge requests\nPLANNED\nCI/CD\nPLANNED\nActivity\nPLANNED\nStars\nPLANNED\nNotifications\nPLANNED\nAdministration\nPLANNED\nSettings\nPLANNED",
+        "entityCards": 1,
+        "notice": [
+          "Bounded page truncated\n\nAdditional live groups remain beyond this bounded page."
+        ]
+      }
+    },
+    {
+      "id": "BROWSER-STATE-OFFLINE-NO-FALLBACK",
+      "criterion": "An unavailable HAL root produces a safe alert and Retry button with no silent sample fallback.",
+      "outcome": "PASS",
+      "evidence": {
+        "text": "NAMESPACE CATALOG\n\nGroups\n\nLive root groups advertised by the current namespace catalog.\n\nLive catalog unavailable\n\nThe current namespace data could not load. No sample catalog is shown; retry when the service is available.\n\nRetry live data\nForge horizon\n\nThese capabilities are visible for orientation but are not available in this shell.\n\nIssues\nPLANNED\nMerge requests\nPLANNED\nCI/CD\nPLANNED\nActivity\nPLANNED\nStars\nPLANNED\nNotifications\nPLANNED\nAdministration\nPLANNED\nSettings\nPLANNED",
+        "entityCards": 0,
+        "retry": {
+          "count": 1,
+          "text": "Retry live data"
+        },
+        "alertRole": "alert",
+        "sampleValuesPresent": false
+      }
+    },
+    {
+      "id": "BROWSER-OFFLINE-RETRY",
+      "criterion": "The offline action retries live HAL data and replaces the unavailable state on success.",
+      "outcome": "PASS",
+      "evidence": {
+        "h1": "Groups",
+        "engineering": true,
+        "offlineAlert": false
+      }
+    },
+    {
+      "id": "BROWSER-NO-PERSISTENT-CREDENTIAL-ARTIFACT",
+      "criterion": "The controlled run observes no browser storage, cookie, cache, service worker, or credential-bearing URL artifact.",
+      "outcome": "PASS",
+      "evidence": {
+        "localStorageKeys": [],
+        "sessionStorageKeys": [],
+        "cookie": "",
+        "cacheKeys": [],
+        "serviceWorkers": 0,
+        "url": "http://127.0.0.1:44111/?browser-test-case=offline-root",
+        "browserCookieCount": 0,
+        "limitation": "Controlled fixture only; not packaged authentication evidence."
+      }
+    },
+    {
+      "id": "BROWSER-ACCESSIBILITY-TREE",
+      "criterion": "Chrome exposes named banner/main/navigation/search/link semantics for the rendered production bundle.",
+      "outcome": "PASS",
+      "evidence": {
+        "nodes": [
+          {
+            "role": "link",
+            "name": "Skip to namespace content",
+            "ignored": false
+          },
+          {
+            "role": "banner",
+            "name": "",
+            "ignored": false
+          },
+          {
+            "role": "main",
+            "name": "",
+            "ignored": false
+          },
+          {
+            "role": "link",
+            "name": "Magrathea Git home",
+            "ignored": false
+          },
+          {
+            "role": "navigation",
+            "name": "Global navigation",
+            "ignored": false
+          },
+          {
+            "role": "search",
+            "name": "Global search",
+            "ignored": false
+          },
+          {
+            "role": "navigation",
+            "name": "Context breadcrumbs",
+            "ignored": false
+          },
+          {
+            "role": "link",
+            "name": "Namespace catalog",
+            "ignored": false
+          },
+          {
+            "role": "searchbox",
+            "name": "Search namespaces and repositories (planned)",
+            "ignored": false
+          },
+          {
+            "role": "heading",
+            "name": "Groups",
+            "ignored": false
+          },
+          {
+            "role": "heading",
+            "name": "Root groups",
+            "ignored": false
+          },
+          {
+            "role": "heading",
+            "name": "Forge horizon",
+            "ignored": false
+          },
+          {
+            "role": "link",
+            "name": "engineering",
+            "ignored": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "BROWSER-NETWORK-BOUNDARY",
+      "criterion": "The browser loads only same-origin production assets and controlled API responses, with no unexpected request failures.",
+      "outcome": "PASS",
+      "evidence": {
+        "externalResponses": [],
+        "loadingFailures": [],
+        "expectedHttpFailures": [
+          {
+            "case": "offline-root",
+            "method": "GET",
+            "url": "http://127.0.0.1:44111/api/groups",
+            "status": 503,
+            "mimeType": "application/problem+json",
+            "fromDiskCache": false,
+            "fromServiceWorker": false
+          }
+        ],
+        "unexpectedHttpFailures": []
+      }
+    },
+    {
+      "id": "BROWSER-CONSOLE-BOUNDARY",
+      "criterion": "Chrome reports no unexpected console warning/error or uncaught runtime exception.",
+      "outcome": "PASS",
+      "evidence": {
+        "expectedOfflineErrors": [
+          {
+            "case": "offline-root",
+            "type": "error",
+            "source": "network",
+            "url": "http://127.0.0.1:44111/api/groups",
+            "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+          }
+        ],
+        "unexpected": [],
+        "runtimeExceptions": []
+      }
+    },
+    {
+      "id": "BROWSER-CONTROLLED-BEARER-BOUNDARY",
+      "criterion": "Within the controlled fixture only, API requests use Authorization: Bearer while static and credential-exchange requests do not carry it.",
+      "outcome": "PASS",
+      "evidence": {
+        "apiRequestCount": 11,
+        "nonApiWithAuthorization": [],
+        "credentialExchangeCount": 6,
+        "limitation": "This test-only token exchange is not authentication or packaged-backend evidence."
+      }
+    },
+    {
+      "id": "BROWSER-HAL-REPOSITORY-RELATION-FOLLOWING",
+      "criterion": "When a repositories-navigation HAL relation is advertised, the production bundle follows that exact relation instead of synthesizing a repository-list route.",
+      "outcome": "FAIL",
+      "evidence": {
+        "advertisedRepositoryPath": "/browser-test-hal/repository-list/11111111-1111-4111-8111-111111111111",
+        "requestedAdvertisedRepositoryPath": false,
+        "synthesizedRepositoryPath": "/api/groups/11111111-1111-4111-8111-111111111111/repositories",
+        "requestedSynthesizedRepositoryPath": true,
+        "note": "The controlled group representation deliberately advertises a non-conventional repositories-navigation path."
+      }
+    },
+    {
+      "id": "BROWSER-PRODUCTION-BUNDLE-NO-EMBEDDED-PREVIEW-SECRET",
+      "criterion": "The production bundle does not embed a reusable preview username/secret authentication mechanism.",
+      "outcome": "FAIL",
+      "evidence": {
+        "previewSecretLiteralPresent": true,
+        "credentialExchangePathPresent": true,
+        "note": "This is a hard-release boundary finding; the controlled fixture cannot certify authentication."
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "BROWSER-STATE-LOADING-COLD",
+      "criterion": "A cold production-bundle load presents current context and an explicit accessible progress indication while HAL is pending.",
+      "evidence": {
+        "text": "",
+        "heading": null,
+        "status": null,
+        "ariaBusy": null
+      }
+    },
+    {
+      "id": "BROWSER-HAL-REPOSITORY-RELATION-FOLLOWING",
+      "criterion": "When a repositories-navigation HAL relation is advertised, the production bundle follows that exact relation instead of synthesizing a repository-list route.",
+      "evidence": {
+        "advertisedRepositoryPath": "/browser-test-hal/repository-list/11111111-1111-4111-8111-111111111111",
+        "requestedAdvertisedRepositoryPath": false,
+        "synthesizedRepositoryPath": "/api/groups/11111111-1111-4111-8111-111111111111/repositories",
+        "requestedSynthesizedRepositoryPath": true,
+        "note": "The controlled group representation deliberately advertises a non-conventional repositories-navigation path."
+      }
+    },
+    {
+      "id": "BROWSER-PRODUCTION-BUNDLE-NO-EMBEDDED-PREVIEW-SECRET",
+      "criterion": "The production bundle does not embed a reusable preview username/secret authentication mechanism.",
+      "evidence": {
+        "previewSecretLiteralPresent": true,
+        "credentialExchangePathPresent": true,
+        "note": "This is a hard-release boundary finding; the controlled fixture cannot certify authentication."
+      }
+    }
+  ],
+  "browserEvidence": {
+    "console": {
+      "all": [
+        {
+          "case": "offline-root",
+          "type": "error",
+          "source": "network",
+          "url": "http://127.0.0.1:44111/api/groups",
+          "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        }
+      ],
+      "expectedOfflineErrors": [
+        {
+          "case": "offline-root",
+          "type": "error",
+          "source": "network",
+          "url": "http://127.0.0.1:44111/api/groups",
+          "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        }
+      ],
+      "unexpected": [],
+      "exceptions": []
+    },
+    "network": {
+      "responseCount": 41,
+      "responses": [
+        {
+          "case": "cold-load",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/?browser-test-case=cold-load",
+          "status": 200,
+          "mimeType": "text/html",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "cold-load",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/assets/index-Bl4QnlIy.css",
+          "status": 200,
+          "mimeType": "text/css",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "cold-load",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/assets/index-DqlXNfAi.js",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "cold-load",
+          "method": "POST",
+          "url": "http://127.0.0.1:44111/_internal/local-credential-exchange",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "cold-load",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/favicon.ico",
+          "status": 204,
+          "mimeType": "text/plain",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "cold-load",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/api/groups",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "desktop-live-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/?browser-test-case=desktop-live-root",
+          "status": 200,
+          "mimeType": "text/html",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "desktop-live-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/assets/index-Bl4QnlIy.css",
+          "status": 200,
+          "mimeType": "text/css",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "desktop-live-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/assets/index-DqlXNfAi.js",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "desktop-live-root",
+          "method": "POST",
+          "url": "http://127.0.0.1:44111/_internal/local-credential-exchange",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "desktop-live-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/api/groups",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "desktop-live-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/favicon.ico",
+          "status": 204,
+          "mimeType": "text/plain",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "desktop-live-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/api/groups/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "desktop-live-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/api/groups/11111111-1111-4111-8111-111111111111/repositories",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "mobile-live-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/?browser-test-case=mobile-live-root",
+          "status": 200,
+          "mimeType": "text/html",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "mobile-live-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/assets/index-Bl4QnlIy.css",
+          "status": 200,
+          "mimeType": "text/css",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "mobile-live-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/assets/index-DqlXNfAi.js",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "mobile-live-root",
+          "method": "POST",
+          "url": "http://127.0.0.1:44111/_internal/local-credential-exchange",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "mobile-live-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/api/groups",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "mobile-live-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/favicon.ico",
+          "status": 204,
+          "mimeType": "text/plain",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "mobile-live-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/api/groups/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "mobile-live-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/api/groups/11111111-1111-4111-8111-111111111111/repositories",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "empty-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/?browser-test-case=empty-root",
+          "status": 200,
+          "mimeType": "text/html",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "empty-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/assets/index-Bl4QnlIy.css",
+          "status": 200,
+          "mimeType": "text/css",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "empty-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/assets/index-DqlXNfAi.js",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "empty-root",
+          "method": "POST",
+          "url": "http://127.0.0.1:44111/_internal/local-credential-exchange",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "empty-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/api/groups",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "empty-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/favicon.ico",
+          "status": 204,
+          "mimeType": "text/plain",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "truncated-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/?browser-test-case=truncated-root",
+          "status": 200,
+          "mimeType": "text/html",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "truncated-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/assets/index-Bl4QnlIy.css",
+          "status": 200,
+          "mimeType": "text/css",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "truncated-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/assets/index-DqlXNfAi.js",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "truncated-root",
+          "method": "POST",
+          "url": "http://127.0.0.1:44111/_internal/local-credential-exchange",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "truncated-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/api/groups",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "truncated-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/favicon.ico",
+          "status": 204,
+          "mimeType": "text/plain",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "offline-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/?browser-test-case=offline-root",
+          "status": 200,
+          "mimeType": "text/html",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "offline-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/assets/index-Bl4QnlIy.css",
+          "status": 200,
+          "mimeType": "text/css",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "offline-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/assets/index-DqlXNfAi.js",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "offline-root",
+          "method": "POST",
+          "url": "http://127.0.0.1:44111/_internal/local-credential-exchange",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "offline-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/api/groups",
+          "status": 503,
+          "mimeType": "application/problem+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "offline-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/favicon.ico",
+          "status": 204,
+          "mimeType": "text/plain",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "case": "offline-retry-live",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/api/groups",
+          "status": 200,
+          "mimeType": "application/hal+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        }
+      ],
+      "expectedHttpFailures": [
+        {
+          "case": "offline-root",
+          "method": "GET",
+          "url": "http://127.0.0.1:44111/api/groups",
+          "status": 503,
+          "mimeType": "application/problem+json",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        }
+      ],
+      "unexpectedHttpFailures": [],
+      "loadingFailures": [],
+      "externalResponses": []
+    },
+    "fixture": {
+      "requestCount": 41,
+      "requests": [
+        {
+          "case": "cold-load",
+          "fixtureMode": "slow-root",
+          "method": "GET",
+          "pathname": "/",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "cold-load",
+          "fixtureMode": "slow-root",
+          "method": "GET",
+          "pathname": "/assets/index-Bl4QnlIy.css",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "cold-load",
+          "fixtureMode": "slow-root",
+          "method": "GET",
+          "pathname": "/assets/index-DqlXNfAi.js",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "cold-load",
+          "fixtureMode": "slow-root",
+          "method": "POST",
+          "pathname": "/_internal/local-credential-exchange",
+          "authorization": null,
+          "contentType": "application/json",
+          "bodyBytes": 52,
+          "bodySha256": "d5d553ed62a73590a663edd3f31ade7862cae6340adeb1163bf606386089675a"
+        },
+        {
+          "case": "cold-load",
+          "fixtureMode": "slow-root",
+          "method": "GET",
+          "pathname": "/api/groups",
+          "authorization": "Bearer <redacted>",
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "cold-load",
+          "fixtureMode": "slow-root",
+          "method": "GET",
+          "pathname": "/favicon.ico",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "desktop-live-root",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "desktop-live-root",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/assets/index-Bl4QnlIy.css",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "desktop-live-root",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/assets/index-DqlXNfAi.js",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "desktop-live-root",
+          "fixtureMode": "live",
+          "method": "POST",
+          "pathname": "/_internal/local-credential-exchange",
+          "authorization": null,
+          "contentType": "application/json",
+          "bodyBytes": 52,
+          "bodySha256": "d5d553ed62a73590a663edd3f31ade7862cae6340adeb1163bf606386089675a"
+        },
+        {
+          "case": "desktop-live-root",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/api/groups",
+          "authorization": "Bearer <redacted>",
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "desktop-live-root",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/favicon.ico",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "desktop-live-root",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/api/groups/11111111-1111-4111-8111-111111111111",
+          "authorization": "Bearer <redacted>",
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "desktop-live-root",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/api/groups/11111111-1111-4111-8111-111111111111/repositories",
+          "authorization": "Bearer <redacted>",
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "mobile-live-root",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "mobile-live-root",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/assets/index-Bl4QnlIy.css",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "mobile-live-root",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/assets/index-DqlXNfAi.js",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "mobile-live-root",
+          "fixtureMode": "live",
+          "method": "POST",
+          "pathname": "/_internal/local-credential-exchange",
+          "authorization": null,
+          "contentType": "application/json",
+          "bodyBytes": 52,
+          "bodySha256": "d5d553ed62a73590a663edd3f31ade7862cae6340adeb1163bf606386089675a"
+        },
+        {
+          "case": "mobile-live-root",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/api/groups",
+          "authorization": "Bearer <redacted>",
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "mobile-live-root",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/favicon.ico",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "mobile-live-root",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/api/groups/11111111-1111-4111-8111-111111111111",
+          "authorization": "Bearer <redacted>",
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "mobile-live-root",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/api/groups/11111111-1111-4111-8111-111111111111/repositories",
+          "authorization": "Bearer <redacted>",
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "empty-root",
+          "fixtureMode": "empty",
+          "method": "GET",
+          "pathname": "/",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "empty-root",
+          "fixtureMode": "empty",
+          "method": "GET",
+          "pathname": "/assets/index-Bl4QnlIy.css",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "empty-root",
+          "fixtureMode": "empty",
+          "method": "GET",
+          "pathname": "/assets/index-DqlXNfAi.js",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "empty-root",
+          "fixtureMode": "empty",
+          "method": "POST",
+          "pathname": "/_internal/local-credential-exchange",
+          "authorization": null,
+          "contentType": "application/json",
+          "bodyBytes": 52,
+          "bodySha256": "d5d553ed62a73590a663edd3f31ade7862cae6340adeb1163bf606386089675a"
+        },
+        {
+          "case": "empty-root",
+          "fixtureMode": "empty",
+          "method": "GET",
+          "pathname": "/api/groups",
+          "authorization": "Bearer <redacted>",
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "empty-root",
+          "fixtureMode": "empty",
+          "method": "GET",
+          "pathname": "/favicon.ico",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "truncated-root",
+          "fixtureMode": "truncated",
+          "method": "GET",
+          "pathname": "/",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "truncated-root",
+          "fixtureMode": "truncated",
+          "method": "GET",
+          "pathname": "/assets/index-Bl4QnlIy.css",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "truncated-root",
+          "fixtureMode": "truncated",
+          "method": "GET",
+          "pathname": "/assets/index-DqlXNfAi.js",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "truncated-root",
+          "fixtureMode": "truncated",
+          "method": "POST",
+          "pathname": "/_internal/local-credential-exchange",
+          "authorization": null,
+          "contentType": "application/json",
+          "bodyBytes": 52,
+          "bodySha256": "d5d553ed62a73590a663edd3f31ade7862cae6340adeb1163bf606386089675a"
+        },
+        {
+          "case": "truncated-root",
+          "fixtureMode": "truncated",
+          "method": "GET",
+          "pathname": "/api/groups",
+          "authorization": "Bearer <redacted>",
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "truncated-root",
+          "fixtureMode": "truncated",
+          "method": "GET",
+          "pathname": "/favicon.ico",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "offline-root",
+          "fixtureMode": "offline",
+          "method": "GET",
+          "pathname": "/",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "offline-root",
+          "fixtureMode": "offline",
+          "method": "GET",
+          "pathname": "/assets/index-Bl4QnlIy.css",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "offline-root",
+          "fixtureMode": "offline",
+          "method": "GET",
+          "pathname": "/assets/index-DqlXNfAi.js",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "offline-root",
+          "fixtureMode": "offline",
+          "method": "POST",
+          "pathname": "/_internal/local-credential-exchange",
+          "authorization": null,
+          "contentType": "application/json",
+          "bodyBytes": 52,
+          "bodySha256": "d5d553ed62a73590a663edd3f31ade7862cae6340adeb1163bf606386089675a"
+        },
+        {
+          "case": "offline-root",
+          "fixtureMode": "offline",
+          "method": "GET",
+          "pathname": "/api/groups",
+          "authorization": "Bearer <redacted>",
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "offline-root",
+          "fixtureMode": "offline",
+          "method": "GET",
+          "pathname": "/favicon.ico",
+          "authorization": null,
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        },
+        {
+          "case": "offline-retry-live",
+          "fixtureMode": "live",
+          "method": "GET",
+          "pathname": "/api/groups",
+          "authorization": "Bearer <redacted>",
+          "contentType": null,
+          "bodyBytes": 0,
+          "bodySha256": null
+        }
+      ],
+      "responseRepresentations": [
+        {
+          "case": "cold-load",
+          "fixtureMode": "slow-root",
+          "pathname": "/_internal/local-credential-exchange",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 105,
+          "sha256": "8c465a76e81fc4f7615990ef1e095e372703622fcaafeccd838ff2cb3e56d44d"
+        },
+        {
+          "case": "cold-load",
+          "fixtureMode": "slow-root",
+          "pathname": "/api/groups",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 515,
+          "sha256": "5f4e88c818ca0a87d0ce2c8288dfe4945d5150ac57e82f2563ed56495ca24ee4"
+        },
+        {
+          "case": "desktop-live-root",
+          "fixtureMode": "live",
+          "pathname": "/_internal/local-credential-exchange",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 105,
+          "sha256": "8c465a76e81fc4f7615990ef1e095e372703622fcaafeccd838ff2cb3e56d44d"
+        },
+        {
+          "case": "desktop-live-root",
+          "fixtureMode": "live",
+          "pathname": "/api/groups",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 515,
+          "sha256": "5f4e88c818ca0a87d0ce2c8288dfe4945d5150ac57e82f2563ed56495ca24ee4"
+        },
+        {
+          "case": "desktop-live-root",
+          "fixtureMode": "live",
+          "pathname": "/api/groups/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 1182,
+          "sha256": "3cd7741cc9204fe5d2a81878014bb7b96cb5c9103542bec174a48bc0d3c4a3ee"
+        },
+        {
+          "case": "desktop-live-root",
+          "fixtureMode": "live",
+          "pathname": "/api/groups/11111111-1111-4111-8111-111111111111/repositories",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 1014,
+          "sha256": "97736cc99feee00f82937353cbaeda993a163340b0beb9edc617a67b720466f1"
+        },
+        {
+          "case": "mobile-live-root",
+          "fixtureMode": "live",
+          "pathname": "/_internal/local-credential-exchange",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 105,
+          "sha256": "8c465a76e81fc4f7615990ef1e095e372703622fcaafeccd838ff2cb3e56d44d"
+        },
+        {
+          "case": "mobile-live-root",
+          "fixtureMode": "live",
+          "pathname": "/api/groups",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 515,
+          "sha256": "5f4e88c818ca0a87d0ce2c8288dfe4945d5150ac57e82f2563ed56495ca24ee4"
+        },
+        {
+          "case": "mobile-live-root",
+          "fixtureMode": "live",
+          "pathname": "/api/groups/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 1182,
+          "sha256": "3cd7741cc9204fe5d2a81878014bb7b96cb5c9103542bec174a48bc0d3c4a3ee"
+        },
+        {
+          "case": "mobile-live-root",
+          "fixtureMode": "live",
+          "pathname": "/api/groups/11111111-1111-4111-8111-111111111111/repositories",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 1014,
+          "sha256": "97736cc99feee00f82937353cbaeda993a163340b0beb9edc617a67b720466f1"
+        },
+        {
+          "case": "empty-root",
+          "fixtureMode": "empty",
+          "pathname": "/_internal/local-credential-exchange",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 105,
+          "sha256": "8c465a76e81fc4f7615990ef1e095e372703622fcaafeccd838ff2cb3e56d44d"
+        },
+        {
+          "case": "empty-root",
+          "fixtureMode": "empty",
+          "pathname": "/api/groups",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 148,
+          "sha256": "d8a3e4028b1582fc4ecb3d12540e365c14935538d4724365b057de6ba8fc43cc"
+        },
+        {
+          "case": "truncated-root",
+          "fixtureMode": "truncated",
+          "pathname": "/_internal/local-credential-exchange",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 105,
+          "sha256": "8c465a76e81fc4f7615990ef1e095e372703622fcaafeccd838ff2cb3e56d44d"
+        },
+        {
+          "case": "truncated-root",
+          "fixtureMode": "truncated",
+          "pathname": "/api/groups",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 515,
+          "sha256": "4062255f0006e0ea8b5323c0312fb5d4077bce484c6679e80b09fbc565762abb"
+        },
+        {
+          "case": "offline-root",
+          "fixtureMode": "offline",
+          "pathname": "/_internal/local-credential-exchange",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 105,
+          "sha256": "8c465a76e81fc4f7615990ef1e095e372703622fcaafeccd838ff2cb3e56d44d"
+        },
+        {
+          "case": "offline-root",
+          "fixtureMode": "offline",
+          "pathname": "/api/groups",
+          "status": 503,
+          "contentType": "application/problem+json",
+          "bytes": 115,
+          "sha256": "46b643b8cbf73a98e3d6e56c079cd0e24ee1c525a90703bffe04c035f8fe0a55"
+        },
+        {
+          "case": "offline-retry-live",
+          "fixtureMode": "live",
+          "pathname": "/api/groups",
+          "status": 200,
+          "contentType": "application/hal+json",
+          "bytes": 515,
+          "sha256": "5f4e88c818ca0a87d0ce2c8288dfe4945d5150ac57e82f2563ed56495ca24ee4"
+        }
+      ]
+    }
+  },
+  "infrastructureError": null,
+  "chromeStderr": [
+    "DevTools listening on ws://127.0.0.1:45711/devtools/browser/3de135c2-ecd6-4f07-8cc9-f464cf448a48",
+    "[4025924:4025946:0810/161552.861145:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT",
+    "[4025924:4025946:0810/161552.861772:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR",
+    "[4025924:4025946:0810/161552.862210:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR"
+  ],
+  "releaseBoundary": {
+    "packagedSameOriginCucumberBrowserGateSatisfied": false,
+    "authenticationCertified": false,
+    "packagedBackendCertified": false,
+    "requiredStatus": "partial"
+  }
+}

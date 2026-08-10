@@ -1,0 +1,12 @@
+
+> @magrathea-git/graphical-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.10 /home/paperboy/workspace/projects/magrathea/git-clean/graphical-web-frontend
+
+
+ Test Files  8 passed (8)
+      Tests  27 passed (27)
+   Start at  15:59:15
+   Duration  171ms (transform 182ms, setup 0ms, import 253ms, tests 103ms, environment 0ms)
