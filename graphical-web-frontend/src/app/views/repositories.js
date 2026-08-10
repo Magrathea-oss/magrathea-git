@@ -2,7 +2,7 @@ import { isVanillaRepository, stripVanillaGovernanceLinks, renderGuardedLinks } 
 
 export function renderRepositoriesView({ region, state }) {
   const repos = state.representation?.repositories ?? state.representation?.children?.repositories ?? [];
-  region.innerHTML = `${state.offline ? '<p class="offline-note">API offline — connect the backend to load live data.</p>' : ''}<ul class="repositories">${
+  region.innerHTML = `${state.offline ? (state.sample ? '<p class="offline-note">Sample data (API offline) — REQ-WEB-020 is @not-implemented; connect the backend for live data.</p>' : '<p class="offline-note">API offline — connect the backend to load live data.</p>') : ''}<ul class="repositories">${
     repos.map((repo) => {
       const guarded = stripVanillaGovernanceLinks(repo);
       return `<li>

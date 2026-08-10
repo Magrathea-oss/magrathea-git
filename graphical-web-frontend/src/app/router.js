@@ -1,5 +1,7 @@
+import { resolveSample } from './sample.js';
+
 export function createRouter({ rootEl, halClient, render }) {
-  let state = { kind: 'groups', href: null, title: 'Groups', breadcrumbs: [], offline: false };
+  let state = { kind: 'groups', href: null, title: 'Groups', breadcrumbs: [], offline: false, sample: false };
 
   function navigate(next) {
     state = next;
@@ -13,7 +15,7 @@ export function createRouter({ rootEl, halClient, render }) {
     try {
       return await halClient.fetchHref(href);
     } catch {
-      return null;
+      return resolveSample(href);
     }
   }
 
@@ -21,7 +23,7 @@ export function createRouter({ rootEl, halClient, render }) {
     try {
       return await halClient.fetchRoot();
     } catch {
-      return null;
+      return resolveSample('/sample/groups');
     }
   }
 
@@ -43,6 +45,7 @@ export function createRouter({ rootEl, halClient, render }) {
         childGroupsHref: childGroups ?? null,
         childReposHref: childRepos ?? null,
         offline: representation === null,
+        sample: representation !== null && representation !== undefined,
       });
     },
     async goRepository(repoHref, title, trail) {
@@ -54,6 +57,7 @@ export function createRouter({ rootEl, halClient, render }) {
         breadcrumbs: [...trail, { href: repoHref, title }],
         representation,
         offline: representation === null,
+        sample: representation !== null && representation !== undefined,
       });
     },
     async goHome() {
@@ -67,6 +71,7 @@ export function createRouter({ rootEl, halClient, render }) {
         childGroupsHref: root?.href ?? null,
         childReposHref: root?._links?.repositories?.href ?? null,
         offline: root === null,
+        sample: root !== null && root !== undefined,
       });
     },
     navigate,
