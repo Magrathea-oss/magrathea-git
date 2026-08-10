@@ -25,22 +25,8 @@ function render(state) {
 }
 
 function boot() {
-  // The SPA opens on the namespace group page (REQ-WEB-020 scenario); sign-in
-  // is an affordance, not a gate.
-  if (isAuthenticated()) {
-    signInRegion.hidden = false;
-    signInRegion.innerHTML = '<button id="sign-out">Sign out</button>';
-    signInRegion.querySelector('#sign-out').addEventListener('click', () => {
-      clearToken();
-      window.location.reload();
-    });
-  } else {
-    signInRegion.hidden = false;
-    signInRegion.innerHTML = '<button id="sign-in">Sign in</button>';
-    signInRegion.querySelector('#sign-in').addEventListener('click', () => {
-      renderSignInForm(signInRegion);
-    });
-  }
+  // Preview mode: login is excluded for now (REQ-WEB-020 is @not-implemented).
+  // The SPA opens directly on the namespace group page.
   router.goHome();
 }
 

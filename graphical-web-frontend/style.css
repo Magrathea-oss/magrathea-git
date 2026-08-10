@@ -243,3 +243,53 @@ ul.repositories li:hover {
   font-size: 12px;
   font-weight: 500;
 }
+
+/* GitLab-style tab bar */
+nav.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+
+nav.tabs .tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 6px 10px;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+nav.tabs .tab.active {
+  color: var(--gitlab-blue);
+  border-bottom-color: var(--gitlab-blue);
+  font-weight: 600;
+}
+
+nav.tabs .tab:hover {
+  color: var(--gitlab-blue);
+}
+
+/* Breadcrumb links */
+nav.breadcrumbs a.crumb {
+  background: #f3f6f9;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 10px;
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+nav.breadcrumbs a.crumb:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+p.counts {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+}

@@ -15,6 +15,7 @@ export function resolveSample(href) {
         ],
         repositories: { href: '/sample/groups/repositories' },
       },
+      _counts: { groups: 2, repositories: 2 },
     },
     '/sample/groups/engineering': {
       _links: {
@@ -23,18 +24,21 @@ export function resolveSample(href) {
         ],
         repositories: { href: '/sample/groups/engineering/repositories' },
       },
+      _counts: { groups: 1, repositories: 2 },
     },
     '/sample/groups/engineering/platform': {
       _links: {
         'child-groups': [],
         repositories: { href: '/sample/groups/engineering/platform/repositories' },
       },
+      _counts: { groups: 0, repositories: 1 },
     },
     '/sample/groups/science': {
       _links: {
         'child-groups': [],
         repositories: { href: '/sample/groups/science/repositories' },
       },
+      _counts: { groups: 0, repositories: 1 },
     },
     '/sample/groups/repositories': {
       repositories: [{ name: 'road-runner' }, { name: 'key-service' }],
