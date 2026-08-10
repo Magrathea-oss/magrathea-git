@@ -1,38 +1,23 @@
-export function renderRepositoriesView({ region, state, router }) {
-  const repos = state.representation?.repositories ?? [];
-  const parentCrumb = state.breadcrumbs?.[state.breadcrumbs.length - 2] ?? null;
-  const note = state.offline
-    ? (state.sample
-      ? '<p class="offline-note">Sample data (API offline) — REQ-WEB-020 is @not-implemented; connect the backend for live data.</p>'
-      : '<p class="offline-note">API offline — connect the backend to load live data.</p>')
-    : '';
-  const crumbs = state.breadcrumbs
-    .map((c, i) => `<a href="${c.href}" data-crumb="${i}" class="crumb">${c.title}</a>`)
-    .join(' / ');
-  const groupsTab = parentCrumb
-    ? `<button class="tab groups-tab" data-href="${parentCrumb.href}" data-title="${parentCrumb.title}">Groups</button>`
-    : '';
-  const items = repos
-    .map((repo) => `<li><span class="repo-name">📦 ${repo.name}</span><span class="vanilla-tag">VANILLA</span></li>`)
-    .join('');
-  region.innerHTML = `${note}
-    <nav class="tabs">${groupsTab}<span class="tab active">Repositories</span></nav>
-    <nav class="breadcrumbs">${crumbs}</nav>
-    <h1>${state.title}</h1>
-    <ul class="repositories">${items}</ul>
-  `;
-  region.querySelectorAll('.groups-tab').forEach((button) => {
-    button.addEventListener('click', async () => {
-      await router.goGroup(button.dataset.href, button.dataset.title, state.breadcrumbs.slice(0, -1));
-    });
-  });
-  region.querySelectorAll('.crumb').forEach((a) => {
-    a.addEventListener('click', async (event) => {
-      event.preventDefault();
-      const href = a.getAttribute('href');
-      if (href && href !== state.href) {
-        await router.goGroup(href, a.textContent, state.breadcrumbs.slice(0, Number(a.dataset.crumb)));
-      }
-    });
-  });
+// views/repositories.js — render repository info for the live backend model.
+//
+// The live backend denies repository detail (403 READ_REPOSITORY), so the
+// preview renders the repository item already present in the group listing
+// (name + canonicalPath) without fetching a denied detail representation.
+export function renderRepositoriesView(state, { region }) {
+  region.innerHTML = '';
+
+  const repository = state.representation ?? {};
+  const heading = document.createElement('h2');
+  heading.textContent = repository.name ?? 'Repository';
+  region.append(heading);
+
+  const card = document.createElement('div');
+  card.className = 'repo-card';
+  card.textContent = repository.canonicalPath ?? repository.name ?? 'Repository';
+  region.append(card);
+
+  const note = document.createElement('p');
+  note.className = 'offline-note';
+  note.textContent = 'Repository detail is not available in this preview (the backend denies it).';
+  region.append(note);
 }

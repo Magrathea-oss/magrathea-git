@@ -1,47 +1,73 @@
-export function renderGroupsView({ region, state, router }) {
-  const childrenGroups = state.representation?._links?.['child-groups']
-    ?? state.representation?._links?.groups ?? [];
-  const childReposHref = state.representation?._links?.repositories?.href;
-  const groupsCount = state.representation?._counts?.groups ?? childrenGroups.length ?? 0;
-  const reposCount = state.representation?._counts?.repositories ?? 0;
-  const note = state.offline
-    ? (state.sample
-      ? '<p class="offline-note">Sample data (API offline) — REQ-WEB-020 is @not-implemented; connect the backend for live data.</p>'
-      : '<p class="offline-note">API offline — connect the backend to load live data.</p>')
-    : '';
-  const crumbs = state.breadcrumbs
-    .map((c, i) => `<a href="${c.href}" data-crumb="${i}" class="crumb">${c.title}</a>`)
-    .join(' / ');
-  const children = childrenGroups
-    .map((g) => `<li><button class="child-link" data-href="${g.href}" data-title="${g.title}">📁 ${g.title}</button></li>`)
-    .join('');
-  const reposTab = childReposHref
-    ? `<button class="tab repositories-tab" data-href="${childReposHref}">Repositories</button>`
-    : '';
-  region.innerHTML = `${note}
-    <nav class="tabs"><span class="tab active">Groups</span>${reposTab}</nav>
-    <nav class="breadcrumbs">${crumbs}</nav>
-    <h1>${state.title}</h1>
-    <p class="counts">${groupsCount} group${groupsCount === 1 ? '' : 's'} · ${reposCount} repositor${reposCount === 1 ? 'y' : 'ies'}</p>
-    <ul class="children">${children}</ul>
-  `;
-  region.querySelectorAll('.child-link').forEach((button) => {
-    button.addEventListener('click', async () => {
-      await router.goGroup(button.dataset.href, button.dataset.title, state.breadcrumbs);
+// views/groups.js — render the groups view for the live backend model.
+//
+// LIVE MODEL:
+//   Home  -> state.representation.groups    (root groups, inline)
+//   Group -> state.representation.children  (subgroups, inline)
+//           state.repositories.repositories (repositories, separate listing)
+//
+// Repository detail is denied by the backend (403 READ_REPOSITORY), so repo
+// cards show name + canonicalPath only and do NOT navigate to a detail page.
+export function renderGroupsView(state, { region, router }) {
+  region.innerHTML = '';
+
+  const representation = state.representation ?? {};
+  const rootGroups = representation.groups ?? [];
+  const children = representation.children ?? [];
+  const repos = state.repositories?.repositories ?? [];
+  const isHome = rootGroups.length > 0;
+
+  const heading = document.createElement('h2');
+  heading.textContent = isHome ? 'Groups' : 'Group';
+  region.append(heading);
+
+  const list = document.createElement('div');
+  list.className = 'group-list';
+
+  if (isHome) {
+    rootGroups.forEach((group) => {
+      const card = document.createElement('button');
+      card.className = 'group-card';
+      card.dataset.href = group._links?.self?.href ?? '';
+      card.textContent = group.route ?? group.slug ?? 'Group';
+      card.addEventListener('click', () => {
+        if (card.dataset.href) {
+          router.goGroup(card.dataset.href, group.route ?? group.slug ?? 'Group');
+        }
+      });
+      list.append(card);
     });
-  });
-  region.querySelectorAll('.repositories-tab').forEach((button) => {
-    button.addEventListener('click', async () => {
-      await router.goRepository(button.dataset.href, 'Repositories', state.breadcrumbs);
+  } else {
+    children.forEach((child) => {
+      const card = document.createElement('button');
+      card.className = 'group-card';
+      card.dataset.href = child._links?.self?.href ?? '';
+      card.textContent = child.route ?? child.slug ?? 'Group';
+      card.addEventListener('click', () => {
+        if (card.dataset.href) {
+          router.goGroup(card.dataset.href, child.route ?? child.slug ?? 'Group');
+        }
+      });
+      list.append(card);
     });
-  });
-  region.querySelectorAll('.crumb').forEach((a) => {
-    a.addEventListener('click', async (event) => {
-      event.preventDefault();
-      const href = a.getAttribute('href');
-      if (href && href !== state.href) {
-        await router.goGroup(href, a.textContent, state.breadcrumbs.slice(0, Number(a.dataset.crumb)));
-      }
+  }
+
+  const reposHeading = document.createElement('h3');
+  reposHeading.textContent = 'Repositories';
+  list.append(reposHeading);
+
+  if (repos.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'empty';
+    empty.textContent = 'No repositories';
+    list.append(empty);
+  } else {
+    repos.forEach((repo) => {
+      const card = document.createElement('div');
+      card.className = 'repo-card';
+      card.textContent = repo.canonicalPath ?? repo.name ?? 'Repository';
+      list.append(card);
     });
-  });
+  }
+
+  region.append(list);
 }

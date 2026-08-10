@@ -1,79 +1,81 @@
+// router.js — navigation for the Magrathea Git graphical-web preview.
+//
+// LIVE MODEL (backend):
+//   GET /api/groups                        -> root listing { groups: [...], _links }
+//   GET /api/groups/{groupId}              -> group detail { children: [...], _links }
+//   GET /api/groups/{groupId}/repositories -> repositories listing { repositories: [...] }
+//   GET /api/repositories/{repositoryId}   -> DENIED by the backend (403 READ_REPOSITORY),
+//      so the preview renders repository info from the group listing instead.
 import { resolveSample } from './sample.js';
 
 export function createRouter({ rootEl, halClient, render }) {
-  let state = { kind: 'groups', href: null, title: 'Groups', breadcrumbs: [], offline: false, sample: false };
+  let state = null;
 
-  function navigate(next) {
-    state = next;
-    rootEl.dataset.kind = next.kind;
-    render(next);
+  function navigate(nextState) {
+    state = nextState;
+    render(state);
   }
 
-  // fetchOrNull — a HAL fetch that must never break the UI: when the API is
-  // offline the router renders the page shell with an offline note instead.
   async function fetchOrNull(href) {
     try {
-      return await halClient.fetchHref(href);
+      return { representation: await halClient.fetchHref(href), offline: false };
     } catch {
-      return resolveSample(href);
+      return { representation: resolveSample(href), offline: true };
     }
   }
 
   async function fetchRootOrNull() {
     try {
-      return await halClient.fetchRoot();
+      return { representation: await halClient.fetchRoot(), offline: false };
     } catch {
-      return resolveSample('/sample/groups');
+      return { representation: resolveSample('/sample/groups'), offline: true };
+    }
+  }
+
+  async function fetchReposOrNull(groupHref) {
+    try {
+      return await halClient.fetchRepos(groupHref);
+    } catch {
+      return null;
     }
   }
 
   return {
-    state() {
-      return state;
-    },
-    async goGroup(groupHref, title, trail) {
-      const representation = await fetchOrNull(groupHref);
-      const childGroups = representation?._links?.['child-groups']?.href
-        ?? representation?._links?.groups?.href;
-      const childRepos = representation?._links?.repositories?.href;
+    // Home: the live root listing carries the root groups inline (`groups`).
+    async goHome() {
+      const { representation, offline } = await fetchRootOrNull();
       navigate({
         kind: 'groups',
-        href: groupHref,
-        title,
-        breadcrumbs: [...trail, { href: groupHref, title }],
+        title: 'Groups',
         representation,
-        childGroupsHref: childGroups ?? null,
-        childReposHref: childRepos ?? null,
-        offline: representation === null,
-        sample: representation !== null && representation !== undefined,
+        offline,
       });
     },
-    async goRepository(repoHref, title, trail) {
-      const representation = await fetchOrNull(repoHref);
+
+    // Group: the live group detail carries subgroups inline (`children`);
+    // repositories are a separate listing fetched alongside the group.
+    async goGroup(groupHref, title, trail = []) {
+      const { representation: group, offline } = await fetchOrNull(groupHref);
+      const repos = await fetchReposOrNull(groupHref);
+      navigate({
+        kind: 'groups',
+        title: title ?? group?.slug ?? 'Group',
+        representation: group,
+        repositories: repos,
+        offline,
+        breadcrumbs: trail,
+      });
+    },
+
+    // Repository: the live backend denies repository detail (403), so the
+    // preview renders the repository info already present in the listing.
+    async goRepository(repository, title, trail = []) {
       navigate({
         kind: 'repositories',
-        href: repoHref,
-        title,
-        breadcrumbs: [...trail, { href: repoHref, title }],
-        representation,
-        offline: representation === null,
-        sample: representation !== null && representation !== undefined,
+        title: title ?? repository?.name ?? 'Repository',
+        representation: repository,
+        breadcrumbs: trail,
       });
     },
-    async goHome() {
-      const root = await fetchRootOrNull();
-      navigate({
-        kind: 'groups',
-        href: root?.href ?? null,
-        title: 'Groups',
-        breadcrumbs: [{ href: root?.href ?? null, title: 'Groups' }],
-        representation: root,
-        childGroupsHref: root?.href ?? null,
-        childReposHref: root?._links?.repositories?.href ?? null,
-        offline: root === null,
-        sample: root !== null && root !== undefined,
-      });
-    },
-    navigate,
   };
 }
