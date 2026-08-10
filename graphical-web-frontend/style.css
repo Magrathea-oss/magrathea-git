@@ -1,111 +1,148 @@
-/* Magrathea Git namespace browser — REQ-WEB-020 preview styling.
-   This is illustrative UI for the @not-implemented SPA slice; it does not
-   change validated REST behaviour. */
+/* Magrathea Git namespace browser — GitLab-style preview UI.
+   Illustrative styling for the @not-implemented REQ-WEB-020 SPA slice;
+   the groups/subgroups model mirrors GitLab namespaces. It does not change
+   validated REST behaviour. */
 :root {
-  --bg: #f6f8fa;
+  --gitlab-blue: #386cb0;
+  --gitlab-indigo: #1e3190;
+  --gitlab-dark: #25335c;
+  --gitlab-orange: #fc6100;
+  --bg: #f0f2f5;
   --card: #ffffff;
-  --ink: #1f2328;
-  --muted: #656d76;
-  --line: #d9dee3;
-  --accent: #1f6feb;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --line: #dce0e5;
+  --line-strong: #c1c9d0;
+  --accent: var(--gitlab-blue);
   --accent-ink: #ffffff;
-  --amber-bg: #fff8e1;
-  --amber-line: #f0c94e;
-  --sample-bg: #e8f4fd;
-  --sample-line: #4e9bdd;
-  --radius: 10px;
+  --radius: 8px;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background: var(--bg);
   color: var(--ink);
   line-height: 1.5;
 }
 
-#app {
-  max-width: 960px;
-  margin: 24px auto;
-  padding: 0 16px;
+/* GitLab-style top bar */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--gitlab-indigo);
+  color: #fff;
+  padding: 10px 24px;
 }
 
-/* Header bar (sign-in region) */
+.app-header .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.app-header .logo .mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fc6100 0%, #fc6100 45%, #386cb0 45%, #386cb0 100%);
+  display: inline-block;
+}
+
+.app-header .search {
+  flex: 1;
+  min-width: 180px;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.app-header .search::placeholder { color: rgba(255, 255, 255, 0.7); }
+
 #sign-in-region {
   display: flex;
   justify-content: flex-end;
   align-items: center;
   gap: 10px;
-  margin-bottom: 16px;
 }
 
 #sign-in-region button {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border: none;
-  border-radius: 8px;
-  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  padding: 6px 12px;
   font-size: 14px;
   cursor: pointer;
 }
 
+#sign-in-region button:hover { background: rgba(255, 255, 255, 0.26); }
+
 #sign-in-region form {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 12px;
   display: flex;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 #sign-in-region input {
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: 6px;
   padding: 6px 10px;
   font-size: 14px;
 }
 
-#sign-in-region .signin-error {
-  color: #b42318;
+#sign-in-region form button {
+  background: var(--gitlab-orange);
+  color: #fff;
+  border: none;
 }
 
-/* Offline / sample note */
+#sign-in-region .signin-error { color: #fc6100; }
+
+.app-main {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+/* Offline / sample note (GitLab banner) */
 .offline-note {
   margin: 0 0 16px;
   padding: 10px 14px;
   border-radius: var(--radius);
-  border: 1px solid var(--amber-line);
-  background: var(--amber-bg);
-  color: #5a4500;
+  border: 1px solid var(--line-strong);
+  background: #e8edf5;
+  color: #33415c;
   font-size: 14px;
 }
 
-.offline-note.sample-note,
-p.offline-note:not(:first-of-type) {
-  background: var(--sample-bg);
-  border-color: var(--sample-line);
-  color: #0b3e6b;
-}
+p.offline-note { border-color: var(--gitlab-blue); background: #eaf1fb; color: #24436e; }
 
-/* Main content card */
+/* Content card */
 #view-region {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
 }
 
 #view-region h1 {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   font-size: 20px;
+  color: var(--gitlab-dark);
 }
 
-/* Breadcrumbs */
+/* Breadcrumbs (GitLab style) */
 nav.breadcrumbs {
   display: flex;
   flex-wrap: wrap;
@@ -117,71 +154,92 @@ nav.breadcrumbs {
 
 nav.breadcrumbs a,
 nav.breadcrumbs span {
-  background: #eff2f5;
+  background: #f3f6f9;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 4px 10px;
+  border-radius: 4px;
+  padding: 3px 10px;
   font-size: 13px;
   text-decoration: none;
   color: var(--ink);
 }
 
 nav.breadcrumbs a:hover {
-  background: #e1e7ee;
-  border-color: #b7c0c9;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-/* Children / repositories lists */
+/* Group cards (GitLab Groups page) */
 ul.children,
 ul.repositories {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
-ul.children li a,
+ul.children li,
 ul.repositories li {
-  display: block;
-  background: #fbfcfd;
+  background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 10px 14px;
-  text-decoration: none;
-  color: var(--ink);
-}
-
-ul.children li a:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(31, 111, 235, 0.15);
-}
-
-ul.repositories li {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 10px;
 }
 
-ul.repositories li::before {
-  content: "📦";
-  margin-right: 10px;
-}
-
-/* Repositories link */
-a.repositories-link {
-  display: inline-block;
-  margin-top: 14px;
-  background: #eff2f5;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 12px;
-  text-decoration: none;
-  color: var(--ink);
-  font-size: 14px;
-}
-
-a.repositories-link:hover {
+ul.children li:hover,
+ul.repositories li:hover {
   border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(56, 108, 176, 0.14);
+}
+
+.child-link,
+.repositories-link {
+  background: transparent;
+  border: none;
   color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 0;
+  cursor: pointer;
+}
+
+.child-link::before,
+.repositories-link::before {
+  content: "📁";
+  margin-right: 6px;
+  color: var(--muted);
+}
+
+.repositories-link {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  background: #f3f6f9;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.repositories-link::before { content: "📦"; }
+
+.repo-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.repo-name::before { content: "📦"; margin-right: 6px; color: var(--muted); }
+
+.vanilla-tag {
+  margin-left: auto;
+  background: #eaf1fb;
+  color: var(--gitlab-blue);
+  border: 1px solid #c8d7ed;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
 }

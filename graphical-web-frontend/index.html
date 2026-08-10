@@ -8,10 +8,12 @@
       <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <main id="app">
-      <!-- Scaffold shell: main.js boots the SPA and mounts the views here. -->
+        <header class="app-header">
+      <span class="logo"><span class="mark"></span> Magrathea Git</span>
+      <input class="search" type="search" placeholder="Search groups, repositories…" aria-label="Search" />
       <section id="sign-in-region" hidden></section>
-      <nav id="breadcrumbs" aria-label="Breadcrumbs"></nav>
+    </header>
+    <main class="app-main">
       <section id="view-region" aria-live="polite"></section>
     </main>
     <script type="module" src="/src/app/main.js"></script>
