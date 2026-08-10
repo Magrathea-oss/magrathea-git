@@ -1,77 +1,110 @@
 # graphical-web-frontend
 
-Vanilla-JS single-page application for the Magrathea Git **graphical-web**
-(REQ-WEB-020). No framework: plain ES modules render into the DOM.
+Vanilla JavaScript single-page application for the Magrathea Git graphical web
+experience (REQ-WEB-020). Plain ES modules render the live HAL namespace
+catalog without a frontend framework.
 
-This is a **scaffold**. Entry points, the memory-only auth contract, the
-one-level HAL router shape, the breadcrumb builder, and the VANILLA render
-guard are wired; the full SPA logic is marked with `TODO(core-coder)` /
-`TODO(ui-coder)` seams below.
+## Current frontend modules
 
-## Structure
-
-| Path | Purpose |
+| Path | Implemented responsibility |
 | --- | --- |
-| `index.html` | SPA shell: `#sign-in-region`, `#breadcrumbs`, `#view-region` |
-| `src/app/main.js` | Boot: mounts regions, wires router into views |
-| `src/app/auth.js` | Memory-only bearer-token store (never persisted) |
-| `src/app/hal-client.js` | One-level HAL fetch client; `Authorization: Bearer` only |
-| `src/app/router.js` | One-level HAL link navigation (never recursive) |
-| `src/app/breadcrumbs.js` | Visible root -> current group + immediate children |
-| `src/app/vanilla-render-guard.js` | Drops Governance/Policy/PR rels for VANILLA repos |
-| `src/views/groups.js` | Group page view (scaffold) |
-| `src/views/repositories.js` | Repository page view (scaffold) |
-| `src/test/*.test.js` | Structural contract tests (`pnpm test`) |
-| `scripts/copy-dist.mjs` | Copies `dist/` into the adapter classpath (build seam) |
+| `index.html`, `style.css` | Accessible forge shell, responsive presentation, and Vite entry points |
+| `public/magrathea-orbit.svg` | Original Magrathea favicon and brand artwork |
+| `public/magrathea-orbit.provenance.json` | Provenance for the original artwork |
+| `src/app/main.js` | Browser boot and view dispatch |
+| `src/app/auth.js` | Module-local, memory-only bearer state |
+| `src/app/hal-client.js` | Same-origin HAL requests with caller-supplied bearer authorization |
+| `src/app/router.js` | Root, immediate-group, and repository-summary navigation through advertised HAL links |
+| `src/app/breadcrumbs.js` | Accessible context breadcrumb rendering |
+| `src/app/vanilla-render-guard.js` | Suppression of unsupported governance, policy, and pull-request affordances for VANILLA repositories |
+| `src/app/views/` | Live group/repository views, loading and failure states, bounded-page notices, and visibly inert planned capabilities |
+| `src/app/*.test.js`, `src/test/auth.test.js` | Vitest behavior and presentation checks |
+| `vite.config.js` | `/app/` production base and same-origin development proxy |
+| `scripts/copy-dist.mjs` | Manual staging of an existing production build into generated adapter classes |
 
-## REQ-WEB-020 behavior mapping
+The runtime imports the renderers under `src/app/views/`; they are the current
+view implementation.
 
-- **Memory-only token**: `auth.js` keeps the bearer in a module variable; no
-  localStorage/sessionStorage/cookie. Reload or close loses it -> sign-in
-  again. Verified by `src/test/auth.test.js`.
-- **One-level HAL navigation**: `router.js` follows exactly one `_links`
-  relation per page; immediate children only, no recursive descendant tree.
-  Verified by `src/test/router.test.js`.
-- **Bearer credential**: `hal-client.js` attaches the token exclusively as
-  `Authorization: Bearer <token>` and refuses anonymous protected requests.
-  Verified by `src/test/hal-client.test.js`.
-- **Breadcrumbs**: `breadcrumbs.js` builds visible root -> current group plus
-  immediate child groups/repositories. Verified by `src/test/breadcrumbs.test.js`.
-- **VANILLA render guard**: `vanilla-render-guard.js` hides Governance, Policy,
-  and pull-request affordances for VANILLA repositories.
-  Verified by `src/test/vanilla-render-guard.test.js`.
+## Commands
 
-## TODO seams
+Run these commands from the repository root:
 
-- `auth.js` `mountSignInForm` — sign-in form + local credential exchange fetch
-  (`TODO(core-coder)`).
-- `hal-client.js` — group/root/repository fetch implementations
-  (`TODO(core-coder)`); endpoint paths are placeholders.
-- `router.js` `navigate` — route table, one-level fetch, `onView` dispatch
-  (`TODO(core-coder)`).
-- `main.js` — initial navigation and view dispatch (`TODO(core-coder)`).
-- `views/*.js` — DOM rendering (`TODO(ui-coder)`).
-- `breadcrumbs.js` `renderBreadcrumbs` — DOM rendering (`TODO(ui-coder)`).
-- Browser-level tests (DOM interactions, navigation clicks, sign-in flow)
-  belong to the frontend-tester seam and are intentionally not scaffolded.
+```bash
+npm --prefix graphical-web-frontend ci
+npm --prefix graphical-web-frontend run dev
+npm --prefix graphical-web-frontend test
+npm --prefix graphical-web-frontend run build
+npm --prefix graphical-web-frontend run package:static
+```
 
-## Tooling
+`npm ci` installs the exact Vite 8.1.4 and Vitest 4.1.10 versions recorded in
+`package-lock.json`. The development server listens on port 5174 and proxies
+same-origin `/api/**` and `/_internal/**` requests to
+`http://127.0.0.1:8081`.
 
-- `pnpm dev` — Vite dev server (vanilla JS).
-- `pnpm test` — vitest unit tests (node environment, no DOM).
-- `pnpm build` — Vite production build into `dist/` (base `/app/`).
-- `pnpm package:static` — copies `dist/` into
-  `web-experience-adapter/src/main/resources/graphical-web/` so the packaged
-  jar serves the SPA from the same origin as the API
-  (`GraphicalWebStaticRoutes`, `/` and `/app/**`).
+`package:static` does not run `build`; run the production build first. This
+separation makes the manual staging boundary explicit and allows `dist/` to be
+inspected before it is copied.
 
-Requires `pnpm install` (vite 8.1.4, vitest 4.1.10) before the first run; no
-lockfile is committed at scaffold time.
+## Production URL and classpath contract
 
-## Adapter integration (delegated)
+Vite builds with the stable base `/app/`. The generated `dist/index.html`
+therefore references:
 
-The same-origin static route (`GraphicalWebStaticRoutes` in
-`web-experience-adapter/`, bean + security wiring in
-`bootstrap-application/`) is owned by the story-driven lane. This scaffold's
-Java-side spec is in `adapter-static-serving-handoff.md`; the adapter
-classpath resources are refreshed by `pnpm build && pnpm package:static`.
+- hashed JavaScript and CSS under `/app/assets/`;
+- the byte-preserved original favicon and brand artwork at
+  `/app/magrathea-orbit.svg`.
+
+The frontend-side adapter contract is:
+
+| Browser resource | Generated classpath resource |
+| --- | --- |
+| SPA shell served at `/` or `/index.html` | `classpath:/graphical-web/index.html` |
+| `/app/**` static requests | resources rooted at `classpath:/graphical-web/` |
+
+After `npm --prefix graphical-web-frontend run build`, the manual command
+`npm --prefix graphical-web-frontend run package:static` replaces only:
+
+```text
+web-experience-adapter/target/classes/graphical-web/
+```
+
+with the contents of `graphical-web-frontend/dist/`. Both `dist/` and Maven
+`target/` are generated, ignored outputs. The staging command never writes to
+`web-experience-adapter/src/main/resources` and does not turn build artifacts
+into mutable source-tree inputs. A normal Maven `clean` removes the staged
+classpath files.
+
+## Memory-token boundary
+
+`src/app/auth.js` is the sole frontend token-state boundary. Its exported
+`setToken`, `getToken`, and `clearToken` operations hold a bearer only in the
+loaded JavaScript module. The HAL client reads that value for each protected
+request, rejects a missing or blank value before network activity, and sends a
+present value only through `Authorization: Bearer ...`.
+
+No token is embedded by Vite or `package:static`, and the frontend does not use
+`localStorage`, `sessionStorage`, cookies, IndexedDB, or URL parameters for
+credentials. Test composition can inject a clearly test-only bearer by calling
+`setToken` before browser boot. Production `main.js` does not implement sign-in,
+token issuance, exchange, refresh, or injection; that runtime composition
+remains an explicit integration boundary owned outside this build scaffold.
+
+## Validation status and withheld claims
+
+- **Frontend visual/build evidence:** browser-bounded visual validation passed
+  for production source commit `b7e1d86`; this build-contract change does not
+  change that validated application, UI, HAL, or auth source.
+- **Static staging:** the build and manual copy contract is implemented, but
+  copying files into `target/classes` alone does not prove Maven lifecycle
+  wiring, packaged-JAR contents, or Java static-route behavior.
+- **Authentication:** the memory-only module contract has Vitest coverage;
+  real sign-in, token delivery, reload loss, and authenticated packaged-browser
+  behavior are not end-to-end validated.
+- **Cucumber:** the dedicated REQ-WEB-020 scenario remains RED and the canonical
+  requirement remains `@not-implemented`; no Cucumber GREEN or end-to-end
+  completion is claimed here.
+
+Java routes, security wiring, Maven packaging, and Cucumber glue remain owned by
+their respective backend and acceptance-test lanes. They must consume the
+`classpath:/graphical-web/` contract before packaged serving can be claimed.

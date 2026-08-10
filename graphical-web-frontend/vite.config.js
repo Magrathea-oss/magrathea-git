@@ -1,11 +1,12 @@
-// vite.config.js — Vite dev-server configuration for the Magrathea Git
+// vite.config.js — build and dev-server configuration for the Magrathea Git
 // graphical-web preview.
 //
-// The live backend runs at http://127.0.0.1:8081 (see the web-experience
-// adapter). The SPA fetches same-origin paths (/api/..., /_internal/...);
-// the proxy forwards those to the backend so the browser never makes a
-// cross-origin request (the backend has no CORS configuration).
+// The frontend-to-adapter contract maps built resources below /app/** from
+// classpath:/graphical-web/. The live backend runs at http://127.0.0.1:8081;
+// in development, same-origin API requests are proxied to that backend so the
+// browser never crosses an origin boundary.
 export default {
+  base: '/app/',
   server: {
     port: 5174,
     proxy: {

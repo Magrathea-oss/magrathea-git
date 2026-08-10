@@ -41,12 +41,22 @@ Imports: `org.springframework.core.io.ClassPathResource`,
 `org.springframework.web.reactive.function.server.{RequestPredicates, RouterFunction, RouterFunctions, ServerRequest, ServerResponse}`,
 `reactor.core.publisher.Mono`.
 
-## 2. Classpath resources
+## 2. Generated classpath resources
 
-`web-experience-adapter/src/main/resources/graphical-web/` — the SPA shell
-(`index.html`) and built assets. At scaffold time only a placeholder
-`index.html` is needed; `graphical-web-frontend/scripts/copy-dist.mjs` refreshes
-this directory from the Vite `dist/` output (`pnpm build && pnpm package:static`).
+`web-experience-adapter/target/classes/graphical-web/` contains the generated
+SPA shell (`index.html`), hashed assets, and original favicon. From the
+repository root, run:
+
+```bash
+npm --prefix graphical-web-frontend run build
+npm --prefix graphical-web-frontend run package:static
+```
+
+`package:static` replaces that generated directory with the already-built
+`dist/` contents. It never writes frontend artifacts into
+`web-experience-adapter/src/main/resources`; a normal Maven `clean` removes the
+staged output. This manual copy does not itself wire the Maven lifecycle or
+prove packaged-JAR contents.
 
 ## 3. Bootstrap bean wiring
 
@@ -83,7 +93,10 @@ add:
 This is required: the current `.anyExchange().denyAll()` would otherwise block
 the anonymous SPA shell and assets.
 
-## 5. Acceptance check
+## 5. Java-side acceptance target
 
-`GET /` returns the SPA shell (200, text/html) without credentials; `GET /app/**`
-serves assets; all API routes still require the local credential exchange.
+After the story-driven lane wires and packages this contract, `GET /` must
+return the SPA shell (200, `text/html`) without credentials; `GET /app/**` must
+serve the generated assets; and all protected API routes must still require
+the configured authentication mechanism. The frontend staging command alone
+is not evidence for this packaged behavior.
