@@ -3,20 +3,75 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Magrathea Git graphical-web namespace browser (REQ-WEB-020)" />
-    <title>Magrathea Git — graphical-web</title>
-      <link rel="stylesheet" href="/style.css" />
+    <meta
+      name="description"
+      content="Magrathea Git live namespace catalog"
+    />
+    <meta name="theme-color" content="#102f35" />
+    <title>Namespace catalog · Magrathea Git</title>
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-        <header class="app-header">
-      <span class="logo"><span class="mark"></span> Magrathea Git</span>
-      <input class="search" type="search" placeholder="Search groups, repositories…" aria-label="Search" />
-      <nav id="breadcrumbs" aria-label="Breadcrumbs"></nav>
-      <section id="sign-in-region" hidden></section>
+    <a class="skip-link" href="#view-region">Skip to namespace content</a>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Magrathea Git home">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-orbit"></span>
+            <span class="brand-core"></span>
+          </span>
+          <span class="brand-copy">
+            <strong>Magrathea</strong>
+            <span>source constellation</span>
+          </span>
+        </a>
+
+        <nav class="global-navigation" aria-label="Global navigation">
+          <a class="global-navigation-link" href="/" aria-current="page">
+            Namespace catalog
+          </a>
+        </nav>
+
+        <div class="global-search" role="search" aria-label="Global search">
+          <label class="visually-hidden" for="global-search">
+            Search namespaces and repositories
+          </label>
+          <input
+            id="global-search"
+            type="search"
+            aria-label="Search namespaces and repositories (planned)"
+            aria-describedby="global-search-status"
+            placeholder="Search is planned"
+            disabled
+          />
+          <span id="global-search-status" class="planned-token">Planned</span>
+        </div>
+
+        <span class="shell-status">Live catalog shell</span>
+      </div>
     </header>
-    <main class="app-main">
-      <section id="view-region" aria-live="polite"></section>
+
+    <main id="app" class="app-main">
+      <div class="context-bar">
+        <span class="context-label">Current location</span>
+        <nav id="breadcrumbs" class="breadcrumbs" aria-label="Context breadcrumbs">
+          <ol class="breadcrumb-list">
+            <li class="breadcrumb-item">
+              <span class="crumb crumb--current" aria-current="page">Namespace catalog</span>
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <section
+        id="view-region"
+        class="view-region"
+        aria-live="polite"
+        aria-atomic="false"
+      ></section>
     </main>
+
     <script type="module" src="/src/app/main.js"></script>
   </body>
 </html>
