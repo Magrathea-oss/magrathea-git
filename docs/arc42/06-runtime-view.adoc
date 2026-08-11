@@ -1,7 +1,7 @@
 = 6. Runtime View
 :toc:
 
-Status: *Gherkin-informed / implementation-informed and incomplete*. The current generated inventory is 93 implemented-and-validated, 6 implemented-not-e2e-validated, 5 partial, 1 placeholder, and 19 not implemented across 124 repository-unique requirements and 198 concrete cases. Runtime evidence remains bounded to each named requirement. The ungoverned vanilla Git-over-SSH path is validated through stopped-service provisioning, a production host socket, and graceful process replacement; Docker bridge E2E is not. Universal governed-push fencing/reconciliation, server-atomic multi-command behavior, generic v3 maintenance completion, signing, cross-repository safety, semantic parity, conformance/legal-action queries, canonical explanation delivery, and family migration remain partial or not implemented as recorded in the requirements appendix.
+Status: *Gherkin-informed / implementation-informed and incomplete*. The current generated inventory is 93 implemented-and-validated, 5 implemented-not-e2e-validated, 5 partial, 1 placeholder, and 20 not implemented across 124 repository-unique requirements and 198 concrete cases. Runtime evidence remains bounded to each named requirement. The ungoverned vanilla Git-over-SSH path is validated through stopped-service provisioning, a production host socket, and graceful process replacement; Docker bridge E2E is not. Universal governed-push fencing/reconciliation, server-atomic multi-command behavior, generic v3 maintenance completion, signing, cross-repository safety, semantic parity, conformance/legal-action queries, canonical explanation delivery, and family migration remain partial or not implemented as recorded in the requirements appendix.
 
 == Planned v0.1 Browser and VANILLA Creation Journey (ADR-0017)
 
@@ -392,7 +392,7 @@ The slice establishes neither universal mutation fencing/reconciliation nor acce
 
 Current Structurizr view: `ProtectedMainPolicyDenial`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
 
-Status: *implementation-informed / implemented-not-e2e-validated*. The current generated inventory is 93 implemented-and-validated, 6 implemented-not-e2e-validated, 5 partial, 1 placeholder, and 19 not implemented.
+Status: *implementation-informed / implemented-not-e2e-validated*. The current generated inventory is 93 implemented-and-validated, 5 implemented-not-e2e-validated, 5 partial, 1 placeholder, and 20 not implemented.
 
 . The scenario-private Governance Git publishes exact `magrathea:protected-main-via-pr` 1.1.0 and binds the repository at immutable revision 2 to semantic hash `sha256:665e98a35646320aedeb2ad443804afd663d3ef55f8eade4157c2c24e1ad087d`. This is not global catalog or production-bootstrap evidence.
 . Alice retains current direct repository-scoped `REPOSITORY_PUSH`, and the repository remains `GOVERNANCE_WRITABLE`. The authenticated SSH principal supplies both `actorId` and `principalId` only in this slice; this is not a universal identity-equivalence rule.
@@ -410,7 +410,7 @@ This fast-forward slice deliberately excludes the separate implemented `REQ-PUSH
 
 == Protected-Main Force/Delete Policy Denial (`REQ-PUSH-004`)
 
-Status: *implementation-informed / validation-only / implemented-not-e2e-validated*. The current generated inventory is 93 implemented-and-validated, 6 implemented-not-e2e-validated, 5 partial, 1 placeholder, and 19 not implemented.
+Status: *implementation-informed / validation-only / implemented-not-e2e-validated*. The current generated inventory is 93 implemented-and-validated, 5 implemented-not-e2e-validated, 5 partial, 1 placeholder, and 20 not implemented.
 
 The unchanged production `LocalBareSshGitProtocolAdapter` already supports exactly two protected-main policy-denial examples. They do not duplicate the raw four-form policy matrix owned by `REQ-GOV-012` or the production fast-forward denial owned by `REQ-PUSH-003`.
 
@@ -433,7 +433,7 @@ Non-goals are creation or fast-forward duplication, allowed force or deletion, f
 
 Current Structurizr view: `StaleExpectedOldRejection`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow].
 
-Status: *implementation-informed / implemented-not-e2e-validated*. The current generated inventory is 93 implemented-and-validated, 6 implemented-not-e2e-validated, 5 partial, 1 placeholder, and 19 not implemented across 124 requirements.
+Status: *implementation-informed / implemented-not-e2e-validated*. The current generated inventory is 93 implemented-and-validated, 5 implemented-not-e2e-validated, 5 partial, 1 placeholder, and 20 not implemented across 124 requirements.
 
 . One in-process command enters production `LocalBareSshGitProtocolAdapter`. Exact `refs/heads/feature/navigation` starts at real commit A; real B and C are distinct sibling descendants created independently from A. The complete initial ref snapshot is retained.
 . Alice has current direct stable-UUID `REPOSITORY_PUSH`; the repository is `GOVERNANCE_WRITABLE` and bound to exact immutable `magrathea:protected-main-via-pr` 1.1.0, whose exact rule allows `feature/navigation`.

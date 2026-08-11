@@ -1,7 +1,7 @@
 = 9. Architecture Decisions
 :toc:
 
-Status: *draft index*. ADR bodies are maintained under `docs/adr`. Current executable inventory is 124 requirements: 93 implemented-and-validated, 6 implemented-not-e2e-validated, 5 partial, 1 placeholder, and 19 not implemented; xref:appendix-requirements.adoc[the generated appendix] owns reconciliation.
+Status: *draft index*. ADR bodies are maintained under `docs/adr`. Current executable inventory is 124 requirements: 93 implemented-and-validated, 5 implemented-not-e2e-validated, 5 partial, 1 placeholder, and 20 not implemented; xref:appendix-requirements.adoc[the generated appendix] owns reconciliation.
 
 [cols="1,4,2",options="header"]
 |===
