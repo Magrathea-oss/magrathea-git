@@ -113,3 +113,125 @@ describe('hal-client browser security boundary (REQ-WEB-020)', () => {
     expect(calls.map(({ path }) => path)).toEqual(['/api/groups/1']);
   });
 });
+
+describe('hal-client create affordances (REQ-WEB-020)', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('createRootGroup posts the admitted slug to the advertised create-root-group href', async () => {
+    const calls = [];
+    const fetchMock = vi.fn(async (path, init = {}) => {
+      calls.push({ path, init });
+      if (path === '/api/groups') {
+        return response({
+          groups: [],
+          _links: { 'urn:magrathea-git:rel:create-root-group': { href: '/api/groups/create' } },
+        });
+      }
+      return response({ slug: 'engineering', _links: {} });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const client = createHalClient({ getToken: () => 'test-only-memory-token' });
+
+    const created = await client.createRootGroup('engineering');
+
+    expect(created.slug).toBe('engineering');
+    const [listingCall, createCall] = calls;
+    expect(listingCall.path).toBe('/api/groups');
+    expect(createCall.path).toBe('/api/groups/create');
+    expect(createCall.init.method).toBe('POST');
+    expect(new Headers(createCall.init.headers).get('content-type')).toContain('application/json');
+    expect(JSON.parse(createCall.init.body)).toEqual({ slug: 'engineering' });
+  });
+
+  it('createSubgroup posts the admitted slug to the advertised create-subgroup href', async () => {
+    const calls = [];
+    const fetchMock = vi.fn(async (path, init = {}) => {
+      calls.push({ path, init });
+      if (path === '/api/groups/1') {
+        return response({
+          slug: 'engineering',
+          children: [],
+          _links: { 'urn:magrathea-git:rel:create-subgroup': { href: '/api/groups/1/children' } },
+        });
+      }
+      return response({ slug: 'platform', _links: {} });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const client = createHalClient({ getToken: () => 'test-only-memory-token' });
+
+    const created = await client.createSubgroup('/api/groups/1', 'platform');
+
+    expect(created.slug).toBe('platform');
+    const [groupCall, createCall] = calls;
+    expect(groupCall.path).toBe('/api/groups/1');
+    expect(createCall.path).toBe('/api/groups/1/children');
+    expect(createCall.init.method).toBe('POST');
+    expect(JSON.parse(createCall.init.body)).toEqual({ slug: 'platform' });
+  });
+
+  it('createRepository posts the admitted name to the advertised create-repository href', async () => {
+    const calls = [];
+    const fetchMock = vi.fn(async (path, init = {}) => {
+      calls.push({ path, init });
+      if (path === '/api/groups/1') {
+        return response({
+          slug: 'engineering',
+          children: [],
+          _links: { 'urn:magrathea-git:rel:create-repository': { href: '/api/groups/1/repositories' } },
+        });
+      }
+      return response({ name: 'road-runner', _links: {} });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const client = createHalClient({ getToken: () => 'test-only-memory-token' });
+
+    const created = await client.createRepository('/api/groups/1', 'road-runner');
+
+    expect(created.name).toBe('road-runner');
+    const [groupCall, createCall] = calls;
+    expect(groupCall.path).toBe('/api/groups/1');
+    expect(createCall.path).toBe('/api/groups/1/repositories');
+    expect(createCall.init.method).toBe('POST');
+    expect(JSON.parse(createCall.init.body)).toEqual({ name: 'road-runner' });
+  });
+
+  it('refuses to create when the representation advertises no create affordance', async () => {
+    const fetchMock = vi.fn(async (path) => response({ groups: [], _links: {} }));
+    vi.stubGlobal('fetch', fetchMock);
+    const client = createHalClient({ getToken: () => 'test-only-memory-token' });
+
+    await expect(client.createRootGroup('engineering')).rejects.toThrow();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects a cross-origin create href before fetching it', async () => {
+    const calls = [];
+    const fetchMock = vi.fn(async (path) => {
+      calls.push(path);
+      if (path === '/api/groups') {
+        return response({
+          groups: [],
+          _links: {
+            'urn:magrathea-git:rel:create-root-group': { href: 'https://untrusted.example/api/groups/create' },
+          },
+        });
+      }
+      return response();
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('window', { location: { origin: 'https://preview.magrathea.test' } });
+    const client = createHalClient({ getToken: () => 'test-only-memory-token' });
+
+    let error;
+    try {
+      await client.createRootGroup('engineering');
+    } catch (e) {
+      error = e;
+    }
+    expect.soft(error).toBeInstanceOf(Error);
+    expect(calls).toEqual(['/api/groups']);
+  });
+});

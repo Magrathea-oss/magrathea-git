@@ -1,6 +1,14 @@
 // hal-client.js — same-origin HAL requests authenticated by caller-owned
 // process-memory bearer state (REQ-WEB-020).
 
+// HATEOAS mutation rels advertised by the namespace-catalog REST API. Each
+// create-* affordance is an authorization-filtered link the current principal
+// may presently attempt; a missing affordance never acts as an enforcement
+// boundary and the client never synthesizes a route where a link is absent.
+export const CREATE_ROOT_GROUP_REL = 'urn:magrathea-git:rel:create-root-group';
+export const CREATE_SUBGROUP_REL = 'urn:magrathea-git:rel:create-subgroup';
+export const CREATE_REPOSITORY_REL = 'urn:magrathea-git:rel:create-repository';
+
 export function createHalClient({ getToken }) {
   async function request(path, init = {}) {
     const token = getToken();
@@ -57,5 +65,58 @@ export function createHalClient({ getToken }) {
     return readJson(response);
   }
 
-  return { fetchRoot, fetchHref, fetchRepos };
+  // advertisedHref — the exact href advertised for a HAL rel, or null when the
+  // current representation advertises no such affordance. The client never
+  // derives a route where a link is advertised but absent.
+  function advertisedHref(representation, rel) {
+    const links = representation?._links;
+    if (!Object.prototype.hasOwnProperty.call(links ?? {}, rel)) {
+      return null;
+    }
+    const advertised = links[rel];
+    const candidates = Array.isArray(advertised) ? advertised : [advertised];
+    const link = candidates.find(
+      (candidate) => typeof candidate?.href === 'string' && candidate.href.trim(),
+    );
+    return link?.href ?? null;
+  }
+
+  // postAffordance — POST a JSON body to the advertised create-* href of the
+  // current representation. Requires a non-blank advertised link (never a
+  // synthesized route) and returns the created representation.
+  async function postAffordance(representation, rel, body) {
+    const href = advertisedHref(representation, rel);
+    if (href == null) {
+      throw new Error(`no advertised ${rel} affordance`);
+    }
+    const response = await request(toRelative(href), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    return readJson(response);
+  }
+
+  // createRootGroup — fetch the live root listing, then POST the admitted root
+  // slug to the advertised create-root-group affordance.
+  async function createRootGroup(slug) {
+    const root = await fetchRoot();
+    return postAffordance(root, CREATE_ROOT_GROUP_REL, { slug });
+  }
+
+  // createSubgroup — fetch the live parent group, then POST the admitted slug
+  // to its advertised create-subgroup affordance.
+  async function createSubgroup(groupHref, slug) {
+    const group = await fetchHref(groupHref);
+    return postAffordance(group, CREATE_SUBGROUP_REL, { slug });
+  }
+
+  // createRepository — fetch the live parent group, then POST the admitted name
+  // to its advertised create-repository affordance.
+  async function createRepository(groupHref, name) {
+    const group = await fetchHref(groupHref);
+    return postAffordance(group, CREATE_REPOSITORY_REL, { name });
+  }
+
+  return { fetchRoot, fetchHref, fetchRepos, createRootGroup, createSubgroup, createRepository };
 }

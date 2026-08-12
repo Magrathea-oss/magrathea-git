@@ -26,16 +26,18 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
   # REQ-WEB-018 is @partial: HATEOAS link wiring exists in NamespaceCatalogRestHandler but has NO dedicated
   # acceptance suite yet (evidence only via the REQ-WEB-010/011 link steps). This is an EXPLICIT user-approved
   # deferral; it must not be claimed validated until a dedicated REQ-WEB-018 acceptance suite exists.
-  # REQ-WEB-020 is @not-implemented as a production capability. The packaged static-serving,
-  # security, and Cucumber integration is TEST-ONLY layout infrastructure: its dedicated suite
-  # validates the graphical layout only (1 scenario/19 steps against packaged-runtime commit
-  # 4b8ebb4; current-run report at acceptance-tests/target/req-web-020/current-run.json SHA-256
-  # a72c5c90f98a1a1e664287a1de90d3c2ff7f61b2595e2eb77f47c280c4936000; independent visual gate
-  # commit 05d3da2 validates the production bundle on desktop and mobile). This integration is
-  # NOT production promotion evidence. The canonical scenario is fixture-bound only: HAL and
-  # principal data remain controlled same-origin fixtures, and Chrome receives a labelled
-  # test-only process-memory bearer substitution, so it cannot reach live HAL behavior without
-  # test-only bearer injection. REQ-WEB-020 is therefore not delivered as a production capability.
+  # REQ-WEB-020 is re-authored (per gherkin-writer delegation) as a real management capability:
+  # the same-origin SPA renders create forms for a root group, a subgroup, and a repository and
+  # submits them to the live REST API via the advertised create-root-group/create-subgroup/
+  # create-repository HATEOAS affordances, then reloads the live listing to show the new item.
+  # Login is excluded only to speed up real local tests via a labelled test-only process-memory
+  # bearer substitution with no login UI. Declared status is @not-implemented: the SPA create
+  # forms, live HATEOAS submission, and post-create live reload are RED-baseline behavior and are
+  # not yet implemented. The backend REST endpoints REQ-WEB-010..029 are @implemented-and-validated
+  # input evidence, not the frontend management capability itself. The packaged static-serving,
+  # security, and Cucumber integration remains TEST-ONLY layout infrastructure (validates the
+  # graphical layout only, 1 scenario/19 steps against packaged-runtime commit 4b8ebb4; independent
+  # visual gate commit 05d3da2) and is NOT production promotion evidence for REQ-WEB-020.
 
   # Domain facts reused from authoritative contracts:
   # - GroupId is a stable immutable UUID; slug grammar is [A-Za-z0-9][A-Za-z0-9._-]{0,63}.
@@ -173,16 +175,22 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And blocking persistence or projection work runs behind its dedicated bounded scheduler
 
   @REQ-WEB-020 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: Present an original, live, and accessible Magrathea forge shell
-    Given the packaged installation serves the Magrathea Git single-page application and its HAL/RFC 9457 API from the same browser origin "https://git.example.test"
-    And the current root-groups HAL representation contains group "engineering"
-    And the current "engineering" group representation contains immediate child group "platform" and repository summary "road-runner"
-    And repository "engineering/road-runner" has kind "VANILLA"
-    When a collaborator opens the namespace catalog and follows the advertised link to group "engineering"
-    Then an original Magrathea-branded forge shell separates global navigation and search from contextual breadcrumbs and a clear group and repository hierarchy
-    And deliberate typography, spacing, color, depth, and interaction states provide a coherent application visual system materially more polished than the illustrative preview
-    And the available groups, immediate child groups, and repository summaries come from the current HAL representations without production hardcoded data or a silent sample-data fallback
-    And namespace navigation follows same-origin HAL links one level at a time, never constructs a route where a link is advertised, and never requests a recursive group tree
+  Scenario: Manage the namespace catalog and hosted repositories through live create forms and HAL affordances
+    Given the same-origin Magrathea Git single-page application and its HAL/RFC 9457 API are served from one browser origin "https://git.example.test"
+    And the principal is represented by a labelled test-only process-memory bearer substitution because login is excluded to speed up real local tests
+    And the current root-groups HAL representation advertises the "urn:magrathea-git:rel:create-root-group" affordance because the principal may create root groups
+    And the current "engineering" group representation advertises "urn:magrathea-git:rel:child-groups-navigation", "urn:magrathea-git:rel:create-subgroup", and "urn:magrathea-git:rel:create-repository" because the principal may navigate and create subgroups and repositories
+    And the current "engineering" group representation advertises "urn:magrathea-git:rel:repositories-navigation" because the principal may list repositories
+    And repository "engineering/platform/road-runner" has kind "VANILLA"
+    When the collaborator opens the namespace catalog and manages the group/subgroup hierarchy and hosted repositories through the web REST API
+    Then the single-page application follows the advertised child-groups-navigation and repositories-navigation links one level at a time and never constructs a route where a link is advertised
+    And it renders a create form for a root group, a create form for a subgroup, and a create form for a repository, each backed only by an advertised create-* HAL affordance and implemented frontend behavior
+    And submitting the root-group form posts to the advertised create-root-group affordance and creates root group "engineering"
+    And submitting the subgroup form posts to the advertised create-subgroup affordance and creates subgroup "engineering/platform"
+    And submitting the repository form posts to the advertised create-repository affordance and creates repository "engineering/platform/road-runner"
+    And each form submission follows the advertised HAL link and never constructs a route where a link is advertised
+    And after each create the single-page application reloads the live listing and shows the newly created group or repository among the live items
+    And the live listings come from the current HAL representations without production hardcoded data or a silent sample-data fallback
     And the shell presents each data state truthfully and usefully:
       | state               | presentation                                                          |
       | loading             | retained page context and an explicit progress indication              |
@@ -193,10 +201,10 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And semantic landmarks, visible keyboard focus, readable contrast, correct link and button semantics, and non-pointer-only interaction make the shell accessible
     And desktop and mobile layouts preserve the current context, useful content, and truthful capability state without overlap or obscured controls
     And any icon is an original or generic local asset with reviewable provenance, never copied GitHub or GitLab branding, a vendor mark, or trade dress
-    And the browser retains the returned bearer token only in JavaScript process memory and sends it only in the Authorization header as a bearer credential
-    And no bearer token is persisted in browser storage, cookies, URLs, service-worker caches, refresh state, or a server-side session
-    And a page reload or close loses the memory-only bearer and requires sign-in again before any protected request
-    And the preview provides no embedded login interface or alternative authentication mechanism
+    And the browser retains the labelled test-only bearer substitution only in JavaScript process memory and sends it only in the Authorization header as a bearer credential
+    And no bearer is persisted in browser storage, cookies, URLs, service-worker caches, refresh state, or a server-side session
+    And a page reload or close loses the memory-only test substitution and requires a fresh test-only substitution before any protected request
+    And the shell provides no login interface or alternative authentication mechanism because login is excluded to speed up real local tests
     And it renders no Governance, Policy, or pull-request link for the "VANILLA" repository
 
   @REQ-WEB-021 @functional-requirement @non-functional-requirement @implemented-and-validated

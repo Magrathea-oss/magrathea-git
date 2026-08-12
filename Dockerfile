@@ -1,5 +1,16 @@
 # syntax=docker/dockerfile:1
 FROM maven:3.9.11-eclipse-temurin-21 AS build
+
+# Pin Node.js 22.x LTS for graphical-web-frontend (npm ci / npm run build / npm run package:static)
+ENV NODE_VERSION=22.14.0
+RUN curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.gz" \
+        -o /tmp/node.tar.gz \
+    && mkdir -p /opt/node \
+    && tar -xzf /tmp/node.tar.gz -C /opt/node --strip-components=1 \
+    && ln -s /opt/node/bin/node /usr/local/bin/node \
+    && ln -s /opt/node/bin/npm /usr/local/bin/npm \
+    && rm -f /tmp/node.tar.gz
+
 WORKDIR /workspace
 COPY . .
 RUN mvn --batch-mode --no-transfer-progress \
