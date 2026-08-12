@@ -222,6 +222,66 @@ export function createPlannedCapabilities() {
   return section;
 }
 
+// createEntityForm — a create form backed ONLY by an advertised create-*
+// affordance href from router state. It never constructs a route where a
+// link is absent: the affordance is attached as data-create-affordance and
+// submission delegates the admitted value to the supplied router action.
+export function createEntityForm({
+  affordance,
+  headingLabel,
+  fieldLabel,
+  fieldName,
+  placeholder,
+  submitLabel = 'Create',
+  onSubmit,
+}) {
+  const form = createViewElement('form', {
+    className: 'create-form',
+    attributes: {
+      'data-create-affordance': affordance,
+      'aria-label': headingLabel,
+    },
+  });
+
+  const field = createViewElement('label', {
+    className: 'create-field',
+    text: fieldLabel,
+  });
+  const input = createViewElement('input', {
+    className: 'create-input',
+    attributes: {
+      type: 'text',
+      name: fieldName,
+      placeholder,
+      required: true,
+      'aria-label': fieldLabel,
+    },
+  });
+  appendViewChildren(field, input);
+
+  const submit = createViewElement('button', {
+    className: 'button button--primary',
+    text: submitLabel,
+    attributes: { type: 'submit' },
+  });
+  appendViewChildren(form, field, submit);
+
+  form.addEventListener('submit', (event) => {
+    if (typeof event?.preventDefault === 'function') {
+      event.preventDefault();
+    }
+    const value = typeof input?.value === 'string' ? input.value.trim() : '';
+    if (value.length === 0 || typeof onSubmit !== 'function') {
+      return;
+    }
+    onSubmit(value);
+    if (typeof input?.value === 'string') {
+      input.value = '';
+    }
+  });
+  return form;
+}
+
 export function createEntityMarker(kind) {
   const normalizedKind = kind === 'repository' ? 'repository' : 'group';
   const marker = createViewElement('span', {

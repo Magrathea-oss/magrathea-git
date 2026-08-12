@@ -2,6 +2,7 @@ import { isVanillaRepository, stripVanillaGovernanceLinks } from '../vanilla-ren
 import {
   appendViewChildren,
   clearView,
+  createEntityForm,
   createEntityMarker,
   createLoadingStatus,
   createPageHeader,
@@ -89,7 +90,46 @@ function createRepositoryNavigation(repository) {
   return section;
 }
 
-export function renderRepositoriesView({ state, region }) {
+// repositoryCreateForm — a create-repository form backed ONLY by an advertised
+// create-repository affordance from router state `create.*`. It needs a group
+// context href to submit through the router; without both it stays absent, so
+// no route is ever synthesized where a link is advertised but unusable.
+function repositoryCreateForm({ state, router }) {
+  const affordance = state?.create?.repository;
+  const groupHref = state?.groupHref;
+  if (typeof affordance !== 'string' || !affordance.trim()) {
+    return null;
+  }
+  if (typeof groupHref !== 'string' || !groupHref.trim()) {
+    return null;
+  }
+  if (typeof router?.createRepository !== 'function') {
+    return null;
+  }
+
+  const section = createViewElement('section', {
+    className: 'catalog-section catalog-section--create',
+    attributes: { 'aria-labelledby': 'create-repository-title' },
+  });
+  appendViewChildren(section, createSectionHeading({
+    id: 'create-repository-title',
+    title: 'Create',
+    description: 'Backed only by the advertised create-repository affordance of the current context.',
+  }));
+  const grid = createViewElement('div', { className: 'create-form-grid' });
+  appendViewChildren(grid, createEntityForm({
+    affordance,
+    headingLabel: 'Create repository',
+    fieldLabel: 'Repository name',
+    fieldName: 'name',
+    placeholder: 'repository-name',
+    onSubmit: (name) => { void router.createRepository(groupHref, name); },
+  }));
+  appendViewChildren(section, grid);
+  return section;
+}
+
+export function renderRepositoriesView({ state, region, router = {} }) {
   clearView(region);
 
   const repository = state.representation ?? {};
@@ -169,6 +209,7 @@ export function renderRepositoriesView({ state, region }) {
     className: 'live-content-grid live-content-grid--repository',
   });
   appendViewChildren(liveGrid, factsSection, createRepositoryNavigation(repository));
+  appendViewChildren(view, repositoryCreateForm({ state, router }));
   appendViewChildren(view, liveGrid, createPlannedCapabilities());
   appendViewChildren(region, view);
 }

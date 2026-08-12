@@ -2,6 +2,7 @@ import {
   advertisedHref,
   appendViewChildren,
   clearView,
+  createEntityForm,
   createEntityMarker,
   createLoadingStatus,
   createPageHeader,
@@ -195,6 +196,74 @@ function repositoryCollection(state, representation) {
   return { items: [], page: null, unavailable: false };
 }
 
+// createFormsSection — create forms backed ONLY by an advertised create-*
+// affordance from router state `create.*`. Each form delegates its admitted
+// value to the router create action, which posts and then reloads the live
+// listing so the new item appears among live items. No form renders without
+// an advertised affordance, and never a synthesized route.
+function createFormsSection({ state, representation, router }) {
+  const rootAffordance = state?.create?.rootGroup;
+  const subgroupAffordance = state?.create?.subgroup;
+  const repositoryAffordance = state?.create?.repository;
+  const groupHref = advertisedHref(representation);
+
+  const forms = [];
+  if (typeof rootAffordance === 'string' && rootAffordance.trim()) {
+    forms.push(createEntityForm({
+      affordance: rootAffordance,
+      headingLabel: 'Create root group',
+      fieldLabel: 'Root group slug',
+      fieldName: 'slug',
+      placeholder: 'new-group-slug',
+      onSubmit: typeof router?.createRootGroup === 'function'
+        ? (slug) => { void router.createRootGroup(slug); }
+        : null,
+    }));
+  }
+  if (typeof subgroupAffordance === 'string' && subgroupAffordance.trim() && groupHref != null) {
+    forms.push(createEntityForm({
+      affordance: subgroupAffordance,
+      headingLabel: 'Create subgroup',
+      fieldLabel: 'Subgroup slug',
+      fieldName: 'slug',
+      placeholder: 'child-group-slug',
+      onSubmit: typeof router?.createSubgroup === 'function'
+        ? (slug) => { void router.createSubgroup(groupHref, slug); }
+        : null,
+    }));
+  }
+  if (typeof repositoryAffordance === 'string' && repositoryAffordance.trim() && groupHref != null) {
+    forms.push(createEntityForm({
+      affordance: repositoryAffordance,
+      headingLabel: 'Create repository',
+      fieldLabel: 'Repository name',
+      fieldName: 'name',
+      placeholder: 'repository-name',
+      onSubmit: typeof router?.createRepository === 'function'
+        ? (name) => { void router.createRepository(groupHref, name); }
+        : null,
+    }));
+  }
+
+  if (forms.length === 0) {
+    return null;
+  }
+
+  const section = createViewElement('section', {
+    className: 'catalog-section catalog-section--create',
+    attributes: { 'aria-labelledby': 'create-title' },
+  });
+  appendViewChildren(section, createSectionHeading({
+    id: 'create-title',
+    title: 'Create',
+    description: 'Forms appear only when the current representation advertises a create-* affordance.',
+  }));
+  const grid = createViewElement('div', { className: 'create-form-grid' });
+  appendViewChildren(grid, ...forms);
+  appendViewChildren(section, grid);
+  return section;
+}
+
 function retryAction({ isHome, representation, state, router, pageTitle }) {
   if (isHome && typeof router?.goHome === 'function') {
     return () => { void router.goHome(); };
@@ -348,6 +417,7 @@ export function renderGroupsView({ state, region, router }) {
     }
   }
 
+  appendViewChildren(view, createFormsSection({ state, representation, router }));
   appendViewChildren(view, createPlannedCapabilities());
   appendViewChildren(region, view);
 }

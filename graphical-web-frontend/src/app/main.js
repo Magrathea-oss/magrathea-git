@@ -18,7 +18,7 @@ function render(state) {
   if (state.kind === 'groups') {
     renderGroupsView({ region: viewRegion, state, router });
   } else {
-    renderRepositoriesView({ region: viewRegion, state });
+    renderRepositoriesView({ region: viewRegion, state, router });
   }
 }
 

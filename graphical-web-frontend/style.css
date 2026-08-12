@@ -736,6 +736,42 @@ button {
   background: linear-gradient(90deg, #587b78, var(--accent-bright));
 }
 
+.catalog-section--create::before {
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent-bright));
+}
+
+.create-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-4);
+}
+
+.create-form {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: rgb(255 255 255 / 92%);
+}
+
+.create-field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 720;
+  font-size: 0.82rem;
+  color: var(--night-ink);
+}
+
+.create-input {
+  min-height: 2.35rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  background: #ffffff;
+  color: var(--night-ink);
+}
+
 .view-stack--root > .catalog-section {
   padding: clamp(1.1rem, 2.2vw, 1.55rem);
 }
