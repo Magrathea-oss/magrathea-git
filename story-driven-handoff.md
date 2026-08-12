@@ -1,77 +1,48 @@
 # Handoff: story-driven → bdd-java-planner
 
 ## Status
-BLOCKED — POM ownership boundary
+STOP — `SPECIFICATION_AMBIGUITY` (REQ-WEB-020 scenario is not executable against the real backend HAL; no glue written, no fake fixture).
 
-## Task
-Fix `CompiledPolicyPersistenceFieldsTest.java` compilation error.
+## What was done this slice
+- Confirmed the RED baseline for the re-authored REQ-WEB-020 management scenario: `ReqWeb020AcceptanceTest` runs **198 tests / 1 error / 197 skipped** — all 25 scenario steps are **undefined** (0 matching glue). The existing `ReqWeb020PackagedRuntimeSteps` glue targets the OLD layout-only scenario text and no longer matches.
+- Investigated whether the re-authored scenario can be driven against the REAL NamespaceCatalogRestHandler + real Sqlite persistence + real SPA (the task's requirement), reading the real handler and frontend source.
+- Deleted the temporary non-compiling probe `ReqWeb020HalProbe.java` (it was untracked and broke `test-compile`); restoring `test-compile` GREEN.
+- Determined the scenario is internally inconsistent AND inconsistent with the real backend HAL contracts, so writing glue that "passes" would require weakening Gherkin or changing off-limits backend HAL. Per story-driven discipline, returned `SPECIFICATION_AMBIGUITY` instead of fabricating progress.
 
-## Issue
-The test file at `repository-governance-reactive-application/src/test/java/works/magrathea/git/governance/application/CompiledPolicyPersistenceFieldsTest.java` has two compilation errors:
+## Concrete contradictions (feature src/test/resources/features/vanilla-graphical-web.feature)
 
-### Error 1: Missing javaspec test dependency
-The module `repository-governance-reactive-application/pom.xml` has NO test dependencies. The file uses `org.junit.jupiter.api.*` imports but JUnit 5 is not available. The parent POM provides javaspec in dependency management.
+1. **Group detail HAL (lines 182-183)** assert the `engineering` GROUP representation advertises `urn:magrathea-git:rel:create-repository` and `urn:magrathea-git:rel:repositories-navigation`. The real `NamespaceCatalogRestHandler.groupRepresentation` (web-experience-adapter/.../NamespaceCatalogRestHandler.java) advertises only `self` + `child-groups-navigation` + `create-subgroup`. `create-repository` and `repositories-navigation` are advertised only on the repository LISTING page and repository DETAIL (REQ-WEB-021/028, @implemented-and-validated). So these Given steps cannot pass against the real backend.
 
-**Required fix to pom.xml**: Add javaspec and javaspec-junit-platform-engine test dependencies, plus javaspec-maven-plugin build plugin. This is owned by `bdd-java-scaffolder`.
+2. **Repository `kind` (line 184)** asserts repository `engineering/platform/road-runner` has kind `VANILLA`. The real backend repository representations (listing summary + detail) expose NO `kind` field, so the VANILLA suppression and kind rendering cannot be driven from real HAL.
 
-### Error 2: Domain record constructor mismatch
-The test uses a 6-argument `LifecycleReintegrationDeclaration(...)` constructor that does not exist. The domain record (`CompiledPolicy.LifecycleReintegrationDeclaration` and `lifecycle.LifecycleReintegrationDeclaration`) has only 4 parameters. The test expects:
-- A "new" format with `interaction` (LifecycleCompletionInteraction) and `noReleaseTargetRef` (String) fields
-- A "legacy" format with 4 args
+3. **Given seeds vs Then creates (internal contradiction)**: Given (lines 182-184) establishes `engineering` group and `engineering/platform/road-runner` repository as current state, while Then (lines 188-190) submits create forms that "create root group `engineering`", "create subgroup `engineering/platform`", and "create repository `engineering/platform/road-runner`" — each guaranteed to 409 sibling-conflict because the items already exist. Even the charitable "start-empty" reading fails at create-repository (see #1).
 
-The `CompiledPolicyPersistenceFields.encode()` method also does not serialize these new fields, and `decode()` uses the 4-arg constructor.
+Also: the frontend `router.goGroup` derives `create.repository` from the GROUP representation (`advertisedHref(group, CREATE_REPOSITORY_REL)`), which the real backend never advertises; the repository create form would not render against the real backend without a frontend change to read it from the repository-listing representation.
 
-**This test was written for a planned feature** (adding interaction/noReleaseTargetRef to the reintegration record). The domain record, encode, and decode all need updating.
+## Recommendation
+Delegate `gherkin-writer` to reconcile the REQ-WEB-020 scenario with the real HAL contracts before any browser glue:
+- Re-word lines 182-183 to place `create-repository` / `repositories-navigation` on the repository listing/detail representation (consistent with REQ-WEB-021/028), or declare them on the group's repository-listing surface explicitly.
+- Resolve the create-vs-seeded conflict: either start the catalog empty and create engineering → platform → road-runner sequentially, or create distinct items.
+- Add `kind` to the backend repository representation (backend/domain change, currently off-limits per planner) OR drop the `kind`/VANILLA steps from REQ-WEB-020 if kind is not part of the backend contract.
+- Frontend: `goGroup` should derive the repository create form affordance from the repository-listing representation (where the real backend advertises create-repository), not from the group representation.
 
-## Required Actions
+After gherkin-writer reconciliation, re-delegate `story-driven` to write the live-REST glue + harness (real SPA + real NamespaceCatalogRestHandler + memory bearer + CDP) and re-run RED→GREEN.
 
-### Action 1 (bdd-java-scaffolder): Update pom.xml
-Add to `repository-governance-reactive-application/pom.xml`:
-```xml
-<dependency>
-    <groupId>io.github.jvmspec</groupId>
-    <artifactId>javaspec</artifactId>
-    <scope>test</scope>
-</dependency>
-<dependency>
-    <groupId>io.github.jvmspec</groupId>
-    <artifactId>javaspec-junit-platform-engine</artifactId>
-    <scope>test</scope>
-</dependency>
-```
-And in `<build><plugins>`:
-```xml
-<plugin>
-    <groupId>io.github.jvmspec</groupId>
-    <artifactId>javaspec-maven-plugin</artifactId>
-</plugin>
-```
-
-### Action 2 (spec-driven): Add fields to LifecycleReintegrationDeclaration
-Add `interaction` (LifecycleCompletionInteraction) and `noReleaseTargetRef` (String) fields to both:
-- `CompiledPolicy.LifecycleReintegrationDeclaration` (inner record)
-- `lifecycle.LifecycleReintegrationDeclaration` (package record)
-
-### Action 3 (story-driven): Update encode/decode and rewrite test
-After domain record is updated:
-1. Update `CompiledPolicyPersistenceFields.encode()` to serialize `interaction` and `noReleaseTargetRef`
-2. Update `CompiledPolicyPersistenceFields.decode()` to use 6-arg constructor for new format and 4-arg for legacy (backward compatible)
-3. Rewrite test file as javaspec spec (`CompiledPolicyPersistenceFieldsSpec.java` extending `CompiledPolicyPersistenceFieldsSpecSupport`)
-4. Delete old `CompiledPolicyPersistenceFieldsTest.java`
-
-### Action 4 (story-driven): Verify
-Run `mvn test -pl repository-governance-reactive-application -am` after all changes.
-
-## Delegation Request
-Please delegate:
-1. `bdd-java-planner` → `bdd-java-scaffolder`: pom.xml update (Action 1)
-2. `bdd-java-planner` → `spec-driven`: domain record extension (Action 2)
-3. Back to `story-driven`: encode/decode update + test rewrite + verification (Action 3-4)
+## Verification evidence
+- `./mvnw -q test-compile` → **PASS** (exit 0) after deleting the probe.
+- REQ-WEB-020 acceptance: `./mvnw -pl acceptance-tests -am test -Dtest=ReqWeb020AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false` → **RED**, `tests=198 errors=1 skipped=197 failures=0`; scenario steps all undefined (25 steps, 0 matching glue).
 
 ## Provenance
-- implementationPromptVersion: bdd-java-story-driven-v6
-- workflowName: bdd-java
-- toolRegistryStatus: TOOL_REGISTRY_UNAVAILABLE
-- captureMode: UNAVAILABLE
-- datasetRecordingRequested: false
-- datasetWriterStatus: NOT_APPLICABLE_STORY_DRIVEN
+- `implementationPromptVersion: bdd-java-story-driven-v6`
+- `workflowName: bdd-java`
+- `toolRegistryFingerprint: UNAVAILABLE (no harness tool registry trace supplied)`
+- `captureMode: UNAVAILABLE (no harness raw-event-stream trace variables supplied)`
+- `implementationTraceId: unavailable` ; `rawEventStreamLocation: unavailable`
+- `baseCommit: 130ce9be1002b1c430d7f739aea788940a90a2b3` ; `baseTree: 82cb4e524aee5fc05bf45affaf37d0a716a641b0`
+- `finalCommit: 130ce9be1002b1c430d7f739aea788940a90a2b3` ; `finalTree: 82cb4e524aee5fc05bf45affaf37d0a716a641b0` (working tree clean; no production/glue changes)
+- `filesChanged: none (probe ReqWeb020HalProbe.java deleted; it was untracked)` ; `preEditHashes/postEditHashes: none`
+- `redEvidence: ReqWeb020AcceptanceTest tests=198 errors=1 skipped=197, scenario steps 0/25 matched`
+- `greenEvidence: none — scenario not executable as written against real backend`
+- `verificationCommands: ./mvnw -q test-compile (PASS); ./mvnw -pl acceptance-tests -am test -Dtest=ReqWeb020AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false (RED)`
+- `datasetRecordingRequested: false`
+- `datasetWriterStatus: NOT_APPLICABLE_STORY_DRIVEN`

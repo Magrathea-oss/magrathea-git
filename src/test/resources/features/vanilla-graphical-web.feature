@@ -38,6 +38,18 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
   # security, and Cucumber integration remains TEST-ONLY layout infrastructure (validates the
   # graphical layout only, 1 scenario/19 steps against packaged-runtime commit 4b8ebb4; independent
   # visual gate commit 05d3da2) and is NOT production promotion evidence for REQ-WEB-020.
+  #
+  # NOTE (reconciliation, gherkin-writer): REQ-WEB-020 scenario re-worded to be executable against the
+  # real backend HAL (NamespaceCatalogRestHandler/web-experience-adapter, branch javaspec-reqweb005).
+  # The group detail representation advertises ONLY self + child-groups-navigation + create-subgroup;
+  # create-repository and repositories-navigation live on the repository-listing/detail surface only
+  # (REQ-WEB-021/028), so the group-representation Given no longer claims them. The catalog now starts
+  # EMPTY and engineering -> engineering/platform -> engineering/platform/road-runner are created
+  # sequentially through the advertised create-root-group/create-subgroup/create-repository affordances,
+  # resolving the prior create-vs-seeded 409 conflict. The kind "VANILLA" marker is removed: real backend
+  # repository representations expose no kind field. The governance/policy/pull-request suppression is
+  # re-expressed as an AUTHORIZATION-FILTERED behavior: the SPA renders no such affordance unless the
+  # current HAL representation advertises the relation. Declared status remains @not-implemented.
 
   # Domain facts reused from authoritative contracts:
   # - GroupId is a stable immutable UUID; slug grammar is [A-Za-z0-9][A-Za-z0-9._-]{0,63}.
@@ -178,10 +190,10 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
   Scenario: Manage the namespace catalog and hosted repositories through live create forms and HAL affordances
     Given the same-origin Magrathea Git single-page application and its HAL/RFC 9457 API are served from one browser origin "https://git.example.test"
     And the principal is represented by a labelled test-only process-memory bearer substitution because login is excluded to speed up real local tests
+    And the catalog starts empty with no root group, subgroup, or repository seeded
     And the current root-groups HAL representation advertises the "urn:magrathea-git:rel:create-root-group" affordance because the principal may create root groups
-    And the current "engineering" group representation advertises "urn:magrathea-git:rel:child-groups-navigation", "urn:magrathea-git:rel:create-subgroup", and "urn:magrathea-git:rel:create-repository" because the principal may navigate and create subgroups and repositories
-    And the current "engineering" group representation advertises "urn:magrathea-git:rel:repositories-navigation" because the principal may list repositories
-    And repository "engineering/platform/road-runner" has kind "VANILLA"
+    And a group detail representation advertises only "urn:magrathea-git:rel:child-groups-navigation" and "urn:magrathea-git:rel:create-subgroup" because the principal may navigate and create subgroups, and never advertises "urn:magrathea-git:rel:create-repository" or "urn:magrathea-git:rel:repositories-navigation" on a group detail
+    And a group repository-listing surface advertises "urn:magrathea-git:rel:repositories-navigation" and "urn:magrathea-git:rel:create-repository" because the principal may list and create repositories, per REQ-WEB-021 and REQ-WEB-028
     When the collaborator opens the namespace catalog and manages the group/subgroup hierarchy and hosted repositories through the web REST API
     Then the single-page application follows the advertised child-groups-navigation and repositories-navigation links one level at a time and never constructs a route where a link is advertised
     And it renders a create form for a root group, a create form for a subgroup, and a create form for a repository, each backed only by an advertised create-* HAL affordance and implemented frontend behavior
@@ -205,7 +217,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And no bearer is persisted in browser storage, cookies, URLs, service-worker caches, refresh state, or a server-side session
     And a page reload or close loses the memory-only test substitution and requires a fresh test-only substitution before any protected request
     And the shell provides no login interface or alternative authentication mechanism because login is excluded to speed up real local tests
-    And it renders no Governance, Policy, or pull-request link for the "VANILLA" repository
+    And it renders no governance, policy, or pull-request affordance for a repository unless the current HAL representation advertises the corresponding relation, because authorization filters links and capabilities not backed by an advertised current HAL relation and implemented frontend behavior are visibly disabled or text-labelled "Planned" with no working link, handler, or fabricated count
 
   @REQ-WEB-021 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: List repositories of a group as a bounded one-level HAL page
