@@ -185,12 +185,16 @@ export function createRouter({ rootEl, halClient, render }) {
         subgroup: advertisedHref(group, CREATE_SUBGROUP_REL),
         // The real backend group detail advertises ONLY self +
         // child-groups-navigation + create-subgroup; it NEVER advertises
-        // create-repository or repositories-navigation (REQ-WEB-020
-        // reconciliation). The repository create affordance is therefore never
-        // derived from the group representation; it is read from the
-        // repository-listing/detail representation on goRepository instead.
-        repository: null,
+        // create-repository (REQ-WEB-020 reconciliation). The repository create
+        // affordance is therefore never derived from the group representation; it
+        // is read from the fetched repository-listing representation
+        // (state.repositories), which advertises create-repository on the group's
+        // repository-listing href (REQ-WEB-021/028). It is exposed only when that
+        // listing advertises it, and stays null otherwise so no form renders.
+        repository: advertisedHref(repos, CREATE_REPOSITORY_REL),
       },
+      // groupHref stays the navigation target for the post-create reload.
+      groupHref: groupHref,
     });
   }
 

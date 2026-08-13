@@ -192,6 +192,57 @@ describe('router create actions (REQ-WEB-020)', () => {
     expect(rendered.create.repository).toBeNull();
   });
 
+  it('goGroup exposes the create-repository affordance from the fetched repository-listing representation, and createRepository posts to it then reloads the live group', async () => {
+    // The real backend group detail advertises ONLY self + child-groups-navigation
+    // + create-subgroup; it NEVER advertises create-repository. The repository create
+    // affordance is therefore read from the fetched repository-listing representation
+    // (state.repositories), never from the group representation. groupHref stays the
+    // navigation target for the post-create reload.
+    const group = {
+      slug: 'engineering',
+      children: [],
+      _links: { self: { href: '/api/groups/1' } },
+    };
+    const listing = {
+      repositories: [],
+      _links: {
+        'urn:magrathea-git:rel:create-repository': {
+          href: '/api/groups/1/repositories',
+        },
+      },
+    };
+    const calls = [];
+    const hrefCalls = [];
+    const halClient = {
+      fetchRoot: async () => null,
+      fetchHref: async (href) => {
+        hrefCalls.push(href);
+        return group;
+      },
+      fetchRepos: async () => listing,
+      createRepository: async (href, name) => {
+        calls.push('create-repo:' + href + ':' + name);
+        return { name };
+      },
+    };
+    let rendered = null;
+    const router = createRouter({ rootEl: {}, halClient, render: (s) => { rendered = s; } });
+
+    await router.goGroup('/api/groups/1', 'engineering', []);
+
+    // The repository create affordance comes from the repository-listing surface
+    // (state.repositories), never from the group detail, which advertises no
+    // create-repository link (REQ-WEB-020 reconciliation).
+    expect(rendered.create.repository).toBe('/api/groups/1/repositories');
+    // groupHref stays the navigation target for the post-create reload.
+    expect(rendered.groupHref).toBe('/api/groups/1');
+
+    await router.createRepository('/api/groups/1/repositories', 'comet-store');
+    expect(calls).toEqual(['create-repo:/api/groups/1/repositories:comet-store']);
+    // The reload targets the live parent group, not the repository-listing create-* href.
+    expect(hrefCalls).toContain('/api/groups/1');
+  });
+
   it('goRepository derives the create-repository affordance, group context, and repositories-navigation from the repository-listing representation', async () => {
     // The real backend repository-listing/detail representation advertises
     // repositories-navigation + create-repository at the group's repository-listing
