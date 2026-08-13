@@ -172,14 +172,21 @@ describe('hal-client create affordances (REQ-WEB-020)', () => {
     expect(JSON.parse(createCall.init.body)).toEqual({ slug: 'platform' });
   });
 
-  it('createRepository posts the admitted name to the advertised create-repository href', async () => {
+  it('createRepository posts the admitted name to the advertised create-repository href on the repository-listing surface', async () => {
+    // The real backend (NamespaceCatalogRestHandler) advertises create-repository
+    // only on the repository-listing surface (GET /api/groups/{parentGroupId}/repositories),
+    // never on a group detail. createRepository therefore fetches the repository-listing
+    // href, reads its advertised create-repository link, and POSTs the admitted name
+    // to that exact advertised href (REPOSITORY_LISTING_ROUTE).
     const calls = [];
     const fetchMock = vi.fn(async (path, init = {}) => {
       calls.push({ path, init });
-      if (path === '/api/groups/1') {
+      if (path === '/api/groups/1/repositories') {
+        if (init.method === 'POST') {
+          return response({ name: 'road-runner', _links: {} });
+        }
         return response({
-          slug: 'engineering',
-          children: [],
+          repositories: [],
           _links: { 'urn:magrathea-git:rel:create-repository': { href: '/api/groups/1/repositories' } },
         });
       }
@@ -188,14 +195,26 @@ describe('hal-client create affordances (REQ-WEB-020)', () => {
     vi.stubGlobal('fetch', fetchMock);
     const client = createHalClient({ getToken: () => 'test-only-memory-token' });
 
-    const created = await client.createRepository('/api/groups/1', 'road-runner');
+    const created = await client.createRepository('/api/groups/1/repositories', 'road-runner');
 
     expect(created.name).toBe('road-runner');
-    const [groupCall, createCall] = calls;
-    expect(groupCall.path).toBe('/api/groups/1');
+    const [listingCall, createCall] = calls;
+    expect(listingCall.path).toBe('/api/groups/1/repositories');
+    expect(listingCall.init.method).toBeUndefined();
     expect(createCall.path).toBe('/api/groups/1/repositories');
     expect(createCall.init.method).toBe('POST');
+    expect(new Headers(createCall.init.headers).get('content-type')).toContain('application/json');
     expect(JSON.parse(createCall.init.body)).toEqual({ name: 'road-runner' });
+  });
+
+  it('refuses to create a repository when the repository-listing advertises no create-repository affordance', async () => {
+    const fetchMock = vi.fn(async (path) => response({ repositories: [], _links: {} }));
+    vi.stubGlobal('fetch', fetchMock);
+    const client = createHalClient({ getToken: () => 'test-only-memory-token' });
+
+    await expect(client.createRepository('/api/groups/1/repositories', 'road-runner')).rejects.toThrow();
+    // Only the listing fetch happens; no POST is synthesized where no link is advertised.
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it('refuses to create when the representation advertises no create affordance', async () => {

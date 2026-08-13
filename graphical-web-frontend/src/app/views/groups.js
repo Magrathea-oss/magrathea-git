@@ -240,7 +240,7 @@ function createFormsSection({ state, representation, router }) {
       fieldName: 'name',
       placeholder: 'repository-name',
       onSubmit: typeof router?.createRepository === 'function'
-        ? (name) => { void router.createRepository(groupHref, name); }
+        ? (name) => { void router.createRepository(repositoryAffordance, name); }
         : null,
     }));
   }

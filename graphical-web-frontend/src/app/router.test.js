@@ -93,23 +93,59 @@ describe('router create actions (REQ-WEB-020)', () => {
     expect(rendered.representation.children.map((c) => c.slug)).toContain('platform');
   });
 
-  it('createRepository posts to the client then reloads the live group listing with the new repository', async () => {
+  it('createRepository posts the repository-listing create-* href to the client then reloads the live parent group', async () => {
+    // The repository create form passes the advertised create-repository href on the
+    // repository-listing surface (router state create.repository) to the client, not a
+    // group href: the client fetches that listing, reads its advertised create-repository
+    // link, and POSTs there. After a successful create the router reloads the live parent
+    // group (derived group href) so the new repository appears.
     const calls = [];
+    const hrefCalls = [];
+    const repository = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/road-runner',
+      parentGroupId: 'a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d',
+      _links: {
+        self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' },
+        'urn:magrathea-git:rel:repositories-navigation': {
+          href: '/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories',
+        },
+        'urn:magrathea-git:rel:create-repository': {
+          href: '/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories',
+        },
+      },
+    };
     const halClient = {
       fetchRoot: async () => null,
-      fetchHref: async (href) => ({ slug: 'engineering', children: [], _links: {} }),
-      fetchRepos: async () => ({ repositories: [{ name: 'road-runner' }] }),
-      createRepository: async (href, name) => { calls.push('create-repo:' + href + ':' + name); return { name }; },
+      fetchHref: async (href) => {
+        hrefCalls.push(href);
+        return { slug: 'engineering', children: [], _links: {} };
+      },
+      fetchRepos: async () => ({ repositories: [{ name: 'comet-store' }] }),
+      createRepository: async (href, name) => {
+        calls.push('create-repo:' + href + ':' + name);
+        return { name };
+      },
     };
     let rendered = null;
     const router = createRouter({ rootEl: {}, halClient, render: (s) => { rendered = s; } });
 
-    await router.createRepository('/api/groups/1', 'road-runner');
+    await router.goRepository(repository, 'road-runner', []);
+    await router.createRepository(
+      '/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories',
+      'comet-store',
+    );
 
-    expect(calls).toEqual(['create-repo:/api/groups/1:road-runner']);
+    expect(calls).toEqual([
+      'create-repo:/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories:comet-store',
+    ]);
+    // The reload targets the derived parent group href, never the repository-listing
+    // create-* href passed for submission.
+    expect(hrefCalls).toEqual(['/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d']);
     expect(rendered.kind).toBe('groups');
     expect(rendered.representation.children).toEqual([]);
-    expect(rendered.repositories.repositories.map((r) => r.name)).toContain('road-runner');
+    expect(rendered.repositories.repositories.map((r) => r.name)).toContain('comet-store');
   });
 
   it('exposes the advertised create-root-group href on the home state', async () => {

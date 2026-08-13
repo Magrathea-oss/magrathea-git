@@ -233,9 +233,15 @@ export function createRouter({ rootEl, halClient, render }) {
     await goGroup(groupHref, null, state?.breadcrumbs ?? []);
   }
 
-  async function createRepository(groupHref, name) {
-    await halClient.createRepository(groupHref, name);
-    await goGroup(groupHref, null, state?.breadcrumbs ?? []);
+  // createRepository — submit through the advertised create-repository affordance on
+  // the repository-listing surface: the listing href comes from router state
+  // create.repository (never a derived route), and the HAL client fetches that listing,
+  // reads its advertised create-repository link, and POSTs there. After a successful
+  // create the router reloads the live parent group (derived group href) so the new
+  // repository appears among the repository listing.
+  async function createRepository(listingHref, name) {
+    await halClient.createRepository(listingHref, name);
+    await goGroup(state?.groupHref, null, state?.breadcrumbs ?? []);
   }
 
   return {

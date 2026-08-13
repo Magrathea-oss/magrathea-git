@@ -123,7 +123,7 @@ function repositoryCreateForm({ state, router }) {
     fieldLabel: 'Repository name',
     fieldName: 'name',
     placeholder: 'repository-name',
-    onSubmit: (name) => { void router.createRepository(groupHref, name); },
+    onSubmit: (name) => { void router.createRepository(affordance, name); },
   }));
   appendViewChildren(section, grid);
   return section;

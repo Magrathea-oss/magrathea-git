@@ -111,11 +111,14 @@ export function createHalClient({ getToken }) {
     return postAffordance(group, CREATE_SUBGROUP_REL, { slug });
   }
 
-  // createRepository — fetch the live parent group, then POST the admitted name
-  // to its advertised create-repository affordance.
-  async function createRepository(groupHref, name) {
-    const group = await fetchHref(groupHref);
-    return postAffordance(group, CREATE_REPOSITORY_REL, { name });
+  // createRepository — fetch the live repository-listing surface (which the real
+  // backend advertises create-repository on), then POST the admitted name to its
+  // advertised create-repository affordance. The repository-listing href is the
+  // surface that advertises create-repository; the client never derives a route
+  // from a group detail (which the real backend never advertises create-repository on).
+  async function createRepository(listingHref, name) {
+    const listing = await fetchHref(listingHref);
+    return postAffordance(listing, CREATE_REPOSITORY_REL, { name });
   }
 
   return { fetchRoot, fetchHref, fetchRepos, createRootGroup, createSubgroup, createRepository };

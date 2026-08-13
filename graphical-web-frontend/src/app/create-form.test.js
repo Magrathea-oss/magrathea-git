@@ -150,7 +150,7 @@ describe('create forms (REQ-WEB-020)', () => {
     expect(forms(region)).toHaveLength(0);
   });
 
-  it('renders subgroup and repository create forms from advertised affordances and submits via the router with the group href', () => {
+  it('renders subgroup and repository create forms from advertised affordances and submits via the router', () => {
     const calls = [];
     const router = {
       createSubgroup: async (href, slug) => calls.push(['sub', href, slug]),
@@ -189,9 +189,12 @@ describe('create forms (REQ-WEB-020)', () => {
     inputByName(repoForm, 'name').value = 'road-runner';
     repoForm.dispatch('submit');
 
+    // The repository create form passes the advertised repository-listing create-*
+    // href (state.create.repository), not a group href, to the router so submission
+    // follows the advertised create-repository link.
     expect(calls).toEqual([
       ['sub', '/api/groups/1', 'platform'],
-      ['repo', '/api/groups/1', 'road-runner'],
+      ['repo', '/api/groups/1/repositories', 'road-runner'],
     ]);
   });
 
@@ -235,7 +238,9 @@ describe('create forms (REQ-WEB-020)', () => {
     expect(form).toBeTruthy();
     inputByName(form, 'name').value = 'comet-store';
     form.dispatch('submit');
-    expect(calls).toEqual([['repo', '/api/groups/1', 'comet-store']]);
+    // The repository view form passes the advertised repository-listing create-*
+    // href (state.create.repository), not the derived group href, to the router.
+    expect(calls).toEqual([['repo', '/api/groups/1/repositories', 'comet-store']]);
 
     const absentState = { ...state, create: { repository: null } };
     const absentRegion = new TestElement('section');
