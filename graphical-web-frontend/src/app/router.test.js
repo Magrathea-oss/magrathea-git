@@ -129,13 +129,17 @@ describe('router create actions (REQ-WEB-020)', () => {
     expect(rendered.create.rootGroup).toBe('/api/groups/create');
   });
 
-  it('exposes the advertised create-subgroup and create-repository hrefs on the group state', async () => {
+  it('exposes the advertised create-subgroup href and never the create-repository href on the group state', async () => {
+    // The real backend group detail advertises ONLY self + child-groups-navigation
+    // + create-subgroup; it NEVER advertises create-repository or
+    // repositories-navigation (REQ-WEB-020 reconciliation). The router must read
+    // create.subgroup from the group detail and must never derive create.repository
+    // from the group representation.
     const group = {
       slug: 'engineering',
       children: [],
       _links: {
         'urn:magrathea-git:rel:create-subgroup': { href: '/api/groups/1/children' },
-        'urn:magrathea-git:rel:create-repository': { href: '/api/groups/1/repositories' },
       },
     };
     const halClient = {
@@ -149,6 +153,79 @@ describe('router create actions (REQ-WEB-020)', () => {
     await router.goGroup('/api/groups/1', 'engineering', []);
 
     expect(rendered.create.subgroup).toBe('/api/groups/1/children');
-    expect(rendered.create.repository).toBe('/api/groups/1/repositories');
+    expect(rendered.create.repository).toBeNull();
+  });
+
+  it('goRepository derives the create-repository affordance, group context, and repositories-navigation from the repository-listing representation', async () => {
+    // The real backend repository-listing/detail representation advertises
+    // repositories-navigation + create-repository at the group's repository-listing
+    // href (REQ-WEB-021/028). The repository view derives create.repository from that
+    // advertised affordance, exposes repositories-navigation for one-level
+    // navigation, and derives the needed parent group href from the advertised link.
+    const repository = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      parentGroupId: 'a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d',
+      _links: {
+        self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' },
+        'urn:magrathea-git:rel:repositories-navigation': {
+          href: '/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories',
+        },
+        'urn:magrathea-git:rel:create-repository': {
+          href: '/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories',
+        },
+      },
+    };
+    const halClient = {
+      fetchRoot: async () => null,
+      fetchHref: async () => null,
+      fetchRepos: async () => null,
+    };
+    let rendered = null;
+    const router = createRouter({ rootEl: {}, halClient, render: (s) => { rendered = s; } });
+
+    await router.goRepository(repository, 'road-runner', []);
+
+    expect(rendered.kind).toBe('repositories');
+    expect(rendered.create.repository)
+      .toBe('/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories');
+    expect(rendered.groupHref)
+      .toBe('/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d');
+    expect(rendered.repositoriesNavigation.href)
+      .toBe('/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories');
+  });
+
+  it('goRepository exposes no create-repository affordance when the repository-listing representation does not advertise it (one-level navigation follows advertised links only)', async () => {
+    const repository = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      parentGroupId: 'a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d',
+      _links: {
+        self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' },
+        'urn:magrathea-git:rel:repositories-navigation': {
+          href: '/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories',
+        },
+      },
+    };
+    const halClient = {
+      fetchRoot: async () => null,
+      fetchHref: async () => null,
+      fetchRepos: async () => null,
+    };
+    let rendered = null;
+    const router = createRouter({ rootEl: {}, halClient, render: (s) => { rendered = s; } });
+
+    await router.goRepository(repository, 'road-runner', []);
+
+    expect(rendered.create.repository).toBeNull();
+    // The parent group href is still derived from the advertised
+    // repositories-navigation link, but the repository create form stays absent
+    // because create.repository is null (no advertised create-repository affordance).
+    expect(rendered.groupHref)
+      .toBe('/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d');
+    expect(rendered.repositoriesNavigation.href)
+      .toBe('/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories');
   });
 });

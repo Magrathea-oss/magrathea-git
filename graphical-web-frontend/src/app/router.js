@@ -54,6 +54,24 @@ function advertisedHref(representation, rel) {
   return link?.href ?? null;
 }
 
+// groupContextHref — the parent group href needed to submit a repository create,
+// derived from the repository-listing/detail representation's advertised
+// repositories-navigation (or create-repository) link. The real backend
+// (NamespaceCatalogRestHandler) advertises these at the group's repository-listing
+// href (e.g. /api/groups/{parentGroupId}/repositories); the parent group href is
+// the directory of that advertised link. Returns null when the representation
+// advertises no such link, so a create form is never synthesized from an absent
+// affordance.
+function groupContextHref(repository) {
+  const navigation = repositoryNavigation(repository);
+  const href = navigation?.href ?? advertisedHref(repository, CREATE_REPOSITORY_REL);
+  if (typeof href !== 'string' || href.trim().length === 0) {
+    return null;
+  }
+  const group = href.replace(/\/repositories\/?$/, '');
+  return group === href ? null : group;
+}
+
 export function createRouter({ rootEl, halClient, render }) {
   let state = null;
 
@@ -165,13 +183,25 @@ export function createRouter({ rootEl, halClient, render }) {
       breadcrumbs,
       create: {
         subgroup: advertisedHref(group, CREATE_SUBGROUP_REL),
-        repository: advertisedHref(group, CREATE_REPOSITORY_REL),
+        // The real backend group detail advertises ONLY self +
+        // child-groups-navigation + create-subgroup; it NEVER advertises
+        // create-repository or repositories-navigation (REQ-WEB-020
+        // reconciliation). The repository create affordance is therefore never
+        // derived from the group representation; it is read from the
+        // repository-listing/detail representation on goRepository instead.
+        repository: null,
       },
     });
   }
 
-  // Repository: the live backend denies repository detail (403), so the
-  // preview renders the repository info already present in the listing.
+  // Repository: the repository-listing/detail surface. The real backend
+  // (NamespaceCatalogRestHandler) advertises repositories-navigation and
+  // create-repository on the repository-listing/detail representation (REQ-WEB-021/028),
+  // so create.repository is derived from THIS representation, never from the group
+  // representation (which advertises neither). The parent group href needed to
+  // submit a create is derived from the same advertised links; repositories-navigation
+  // is exposed for one-level navigation. Each create-* href is exposed only when the
+  // current representation advertises it.
   async function goRepository(repository, title, trail = []) {
     navigate({
       kind: 'repositories',
@@ -180,6 +210,11 @@ export function createRouter({ rootEl, halClient, render }) {
       offline: false,
       loading: false,
       breadcrumbs: Array.isArray(trail) ? trail : [],
+      groupHref: groupContextHref(repository),
+      repositoriesNavigation: repositoryNavigation(repository),
+      create: {
+        repository: advertisedHref(repository, CREATE_REPOSITORY_REL),
+      },
     });
   }
 
