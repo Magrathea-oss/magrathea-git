@@ -1,6 +1,5 @@
 package works.magrathea.git.acceptance;
 
-import io.cucumber.datatable.DataTable;
 import io.cucumber.java.AfterAll;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -100,43 +99,14 @@ public final class ReqWeb020PackagedRuntimeSteps {
         harness.assertOneLevelAdvertisedNavigation();
     }
 
-    @Then("the shell presents each data state truthfully and usefully:")
-    public void shellPresentsTruthfulStates(DataTable states) {
-        harness.assertTruthfulStates(states.asMaps(String.class, String.class));
-    }
-
-    @Then(
-            "^any forge capability not backed by an advertised current HAL relation and implemented"
-                    + " frontend behavior, including issues, merge requests, CI/CD, activity,"
-                    + " stars, notifications, administration, and settings, is visibly disabled or"
-                    + " text-labelled \"([^\"]+)\" with no working link, handler, or fabricated count$")
-    public void unsupportedCapabilitiesArePlanned(String label) {
-        if (!"Planned".equals(label)) {
-            throw new AssertionError("The approved unsupported-capability label changed: " + label);
-        }
-        harness.assertPlannedCapabilities();
-    }
-
-    @Then(
-            "semantic landmarks, visible keyboard focus, readable contrast, correct link and button"
-                    + " semantics, and non-pointer-only interaction make the shell accessible")
-    public void shellIsAccessiblyOperable() {
-        harness.assertAccessibility();
-    }
-
-    @Then(
-            "desktop and mobile layouts preserve the current context, useful content, and truthful"
-                    + " capability state without overlap or obscured controls")
-    public void desktopAndMobileRemainUseful() {
-        harness.assertDesktopAndMobileLayouts();
-    }
-
-    @Then(
-            "any icon is an original or generic local asset with reviewable provenance, never"
-                    + " copied GitHub or GitLab branding, a vendor mark, or trade dress")
-    public void iconsAreLocalAndProvenanceBound() {
-        harness.assertOriginalAssetProvenance();
-    }
+    // NOTE (story-driven): the old graphical-release layout steps that shared
+    // identical Then wording with the re-authored REQ-WEB-020 management scenario
+    // (truthful-states, forge-capability Planned, accessibility, responsive,
+    // provenance) were removed because the management scenario is now the single
+    // source of truth and those duplicate step definitions conflicted with the
+    // new management glue. The old-layout feature scenarios (REQ-WEB-004..009)
+    // were re-authored away by gherkin-writer; the packaged-runtime Given/When
+    // steps below remain orphaned and are never matched by a current feature.
 
     @Then(
             "the browser retains the returned bearer token only in JavaScript process memory and"
