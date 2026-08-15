@@ -196,7 +196,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         repositoryPolicyPorts = component "Repository Policy Browser Ports" "Defines injectable catalog, preview, command, and history boundaries for browser adapters." "TypeScript interfaces"
         halClient = component "Vanilla HAL Client" "Makes same-origin HAL requests authenticated by caller-owned in-memory bearer and follows only advertised create-* affordances." "Vanilla ES modules; browser fetch"
         router = component "Vanilla Navigation and Create Router" "Navigates home, group, and repository surfaces through advertised HAL links and drives create-* actions with live reload." "Vanilla ES modules"
-        vanillaViews = component "Vanilla Group and Repository Views" "Renders live group and repository pages, create forms, loading, offline, and inert planned states from representations." "Vanilla ES modules; accessible DOM"
+        vanillaViews = component "Vanilla Group and Repository Views" "Renders live group and repository pages, create forms, and truthful loading, empty, offline, truncated, and inert planned states from representations." "Vanilla ES modules; accessible DOM"
       }
 
       webExperience = container "Web Experience API" "Exposes the stateless reactive HAL API for repository, collaboration, governance, and administration workflows." "Java 21; Spring Boot 4 WebFlux; OAuth 2 resource server" "Bounded Context" {
