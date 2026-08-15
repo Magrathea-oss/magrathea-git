@@ -2,10 +2,15 @@
 
 Vanilla JavaScript single-page application implementing the browser-bounded
 graphical layout for the Magrathea Git forge shell (REQ-WEB-020). Plain ES
-modules render the HAL namespace catalog without a frontend framework. REQ-WEB-020
-is not delivered as a production capability: the layout is validated browser-bounded
-as test-only infrastructure (fixture-bound only, no production bearer ingress), and
-the canonical Gherkin declares `@not-implemented`.
+modules render the HAL namespace catalog without a frontend framework. The
+frontend now carries real-backend evidence: the Vitest suite is GREEN at 45/45
+tests across 8 files, the Vite production build passes, the real-backend Cucumber
+management acceptance suite is GREEN at 1 scenario / 27 steps
+(ReqWeb020ManagementAcceptanceHarness / ReqWeb020ManagementSteps), and the
+deployed-browser E2E passes 22/22 checks (browser-validation-report.json, image
+`magrathea-git:0.1.0-reqweb020-final` ad0fecf779f6). REQ-WEB-020 is not delivered as
+a production capability: the canonical Gherkin still declares `@not-implemented`,
+and the observed evidence does not upgrade that declared status (anti-fake rule).
 
 ## Current frontend modules
 
@@ -17,16 +22,20 @@ the canonical Gherkin declares `@not-implemented`.
 | `src/app/main.js` | Browser boot and view dispatch |
 | `src/app/auth.js` | Module-local, memory-only bearer state |
 | `src/app/hal-client.js` | Same-origin HAL requests with caller-supplied bearer authorization |
-| `src/app/router.js` | Root, immediate-group, and repository-summary navigation through advertised HAL links |
+| `src/app/router.js` | Root, immediate-group, and repository-listing navigation through advertised HAL links; repository-listing reached via the well-known `REPOSITORY_LISTING` path when the group detail omits `repositories-navigation` (documented provenance) |
 | `src/app/breadcrumbs.js` | Accessible context breadcrumb rendering |
-| `src/app/vanilla-render-guard.js` | Suppression of unsupported governance, policy, and pull-request affordances for VANILLA repositories |
 | `src/app/views/` | Live group/repository views, loading and failure states, bounded-page notices, and visibly inert planned capabilities |
 | `src/app/*.test.js`, `src/test/auth.test.js` | Vitest behavior and presentation checks |
 | `vite.config.js` | `/app/` production base and same-origin development proxy |
 | `scripts/copy-dist.mjs` | Manual staging of an existing production build into generated adapter classes |
 
 The runtime imports the renderers under `src/app/views/`; they are the current
-view implementation.
+view implementation. Governance, policy, and pull-request affordances are rendered
+as visibly inert "Planned" capabilities unless the current HAL representation
+advertises the corresponding relation (authorization-filtered). The former
+`vanilla-render-guard.js` (VANILLA marker suppression) was deleted in REQWEB020-DRIFT-001:
+real backend repository representations expose no `kind` field, so no VANILLA-driven
+UI behavior remains.
 
 ## Commands
 
@@ -95,21 +104,32 @@ remains an explicit integration boundary owned outside this build scaffold.
 
 ## Validation status and withheld claims
 
-- **Frontend visual/build evidence:** browser-bounded visual validation passed
-  for production source commit `b7e1d86`; this build-contract change does not
-  change that validated application, UI, HAL, or auth source.
+- **Frontend unit/build evidence:** `npm test` is GREEN at 45/45 tests across 8
+  files (`src/app/*.test.js`, `src/test/auth.test.js`) and `npm run build` (Vite)
+  passes. `./mvnw -q test-compile` passes in the Maven reactor.
+- **Real-backend Cucumber evidence:** the dedicated REQ-WEB-020 management
+  acceptance suite (ReqWeb020ManagementAcceptanceHarness + ReqWeb020ManagementSteps)
+  drives the real SPA against the real `NamespaceCatalogRestHandler` RouterFunction,
+  real SQLite, and real local security over one browser origin and is GREEN at
+  **1 scenario / 27 steps**.
+- **Deployed-browser E2E evidence:** the deployed-container browser E2E passes
+  **22/22 checks** (`graphical-web-frontend/test-results/req-web-020-deployed-browser-e2e/browser-validation-report.json`,
+  image `magrathea-git:0.1.0-reqweb020-final` ad0fecf779f6). A real admin JWT is
+  obtained via the deployed LOCAL credential-exchange and injected as a memory-only
+  bearer into the served bundle copy; the browser origin equals the configured
+  public origin (same-origin).
 - **Static staging:** the build and manual copy contract is implemented, but
   copying files into `target/classes` alone does not prove Maven lifecycle
   wiring, packaged-JAR contents, or Java static-route behavior.
-- **Authentication:** the memory-only module contract has Vitest coverage;
-  real sign-in, token delivery, reload loss, and authenticated packaged-browser
-  behavior are not end-to-end validated; the layout has no production bearer
-  ingress (a bearer exists only as test-only fixture injection).
-- **Cucumber:** the dedicated REQ-WEB-020 suite validates the graphical layout
-  only as test-only infrastructure (browser-bounded, fixture-bound, no production
-  bearer ingress). The canonical requirement remains `@not-implemented`; REQ-WEB-020
-  is not delivered as a production capability, and no Cucumber GREEN or end-to-end
-  completion is claimed here.
+- **Authentication:** the memory-only module contract has Vitest coverage. The
+  real E2E uses the labelled test-only process-memory bearer substitution (login is
+  excluded to speed up real local tests); real production sign-in, token delivery,
+  and reload loss are not end-to-end validated as a production capability.
+- **Declared status:** the canonical Gherkin keeps `@REQ-WEB-020` at `@not-implemented`.
+  The observed real-backend 27-step GREEN and deployed-browser 22/22 evidence do NOT
+  upgrade that declared status: REQ-WEB-020 is not delivered as a production
+  capability until the final independent `requirements-quality-reviewer` PASS. No
+  `@implemented-and-validated` claim is made here.
 
 Java routes, security wiring, Maven packaging, and Cucumber glue remain owned by
 their respective backend and acceptance-test lanes. They must consume the

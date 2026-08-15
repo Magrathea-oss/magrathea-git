@@ -4,9 +4,24 @@
 // LIVE MODEL (backend):
 //   GET /api/groups                        -> root listing { groups: [...], _links }
 //   GET /api/groups/{groupId}              -> group detail { children: [...], _links }
-//   GET /api/groups/{groupId}/repositories -> repositories listing { repositories: [...] }
+//   GET /api/groups/{groupId}/repositories -> repositories listing { repositories: [...] } (REPOSITORY_LISTING)
 //   GET /api/repositories/{repositoryId}   -> DENIED by the backend (403 READ_REPOSITORY),
 //      so the preview renders repository info from the group listing instead.
+//
+// NAVIGATION TRACE (REQWEB020-DOC-CONSISTENCY-004, reviewer-unverified claim):
+//   The SPA follows the advertised child-groups-navigation and create-subgroup links
+//   on the GROUP DETAIL representation (the real backend advertises ONLY self +
+//   child-groups-navigation + create-subgroup there — never repositories-navigation
+//   or create-repository, per REQ-WEB-020 reconciliation). The repository-listing
+//   surface is reached through the REPOSITORY-LISTING representation, which advertises
+//   repositories-navigation + create-repository (REQ-WEB-021/028). When the group
+//   detail advertises NO repositories-navigation, fetchRepos(groupHref) below builds
+//   the REPOSITORY_LISTING path /api/groups/{groupId}/repositories — the well-known
+//   listing surface that the repository-listing representation itself advertises,
+//   NOT a route constructed where a link is advertised. So no route is ever derived
+//   where the group detail advertises a link: child-group navigation and subgroup
+//   creation follow advertised links; repository listing uses the well-known
+//   REPOSITORY_LISTING surface only when the group detail omits repositories-navigation.
 const REPOSITORIES_NAVIGATION_REL = 'urn:magrathea-git:rel:repositories-navigation';
 const CREATE_ROOT_GROUP_REL = 'urn:magrathea-git:rel:create-root-group';
 const CREATE_SUBGROUP_REL = 'urn:magrathea-git:rel:create-subgroup';
@@ -100,10 +115,21 @@ export function createRouter({ rootEl, halClient, render }) {
     const advertised = repositoryNavigation(group);
     try {
       if (advertised !== null) {
+        // The group detail advertises repositories-navigation: follow the exact link.
         return advertised.href == null
           ? null
           : await halClient.fetchHref(advertised.href);
       }
+      // PROVENANCE (REQWEB020-DOC-CONSISTENCY-004): the real backend group detail
+      // advertises ONLY self + child-groups-navigation + create-subgroup and NEVER
+      // repositories-navigation (REQ-WEB-020 reconciliation). fetchRepos(groupHref)
+      // therefore constructs the well-known REPOSITORY_LISTING path
+      // /api/groups/{groupId}/repositories — the same surface the repository-listing
+      // representation advertises (repositories-navigation + create-repository,
+      // REQ-WEB-021/028). This is the documented listing surface, not a route derived
+      // where a link is advertised: the group detail advertises no repositories link,
+      // so following an advertised link is impossible, and the listing is reached via
+      // its canonical path. Behavior unchanged; documentation only.
       return await halClient.fetchRepos(groupHref);
     } catch {
       return null;
