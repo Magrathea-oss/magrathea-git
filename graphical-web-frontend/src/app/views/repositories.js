@@ -1,4 +1,3 @@
-import { isVanillaRepository, stripVanillaGovernanceLinks } from '../vanilla-render-guard.js';
 import {
   appendViewChildren,
   clearView,
@@ -54,8 +53,7 @@ function createRepositoryNavigation(repository) {
     description: 'Current supported relations only; no destination is inferred.',
   }));
 
-  const guarded = stripVanillaGovernanceLinks(repository);
-  const links = Object.entries(guarded?._links ?? {})
+  const links = Object.entries(repository?._links ?? {})
     .filter(([relation]) => NAVIGATION_RELATIONS.has(relation))
     .map(([relation, link]) => ({
       relation,
@@ -196,13 +194,6 @@ export function renderRepositoriesView({ state, region, router = {} }) {
     }));
   } else {
     appendViewChildren(factsSection, facts);
-  }
-
-  if (isVanillaRepository(repository)) {
-    appendViewChildren(factsSection, createViewElement('p', {
-      className: 'guard-note',
-      text: 'This repository kind exposes only its currently advertised, supported navigation.',
-    }));
   }
 
   const liveGrid = createViewElement('div', {

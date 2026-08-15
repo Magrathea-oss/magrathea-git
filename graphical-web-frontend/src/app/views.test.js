@@ -77,4 +77,39 @@ describe('view renderers (REQ-WEB-020)', () => {
     expect(() => renderRepositoriesView({ state, region })).not.toThrow();
     expect(region.append).toHaveBeenCalled();
   });
+
+  // REQ-WEB020-DRIFT-001: kind/VANILLA-driven UI behavior was removed. The
+  // repository view must NOT infer a VANILLA repository kind from the
+  // representation.name fallback and must NOT render a repository-kind guard
+  // note. Governance/policy/pull-request affordances appear only when the
+  // current HAL representation advertises the corresponding relation.
+  it('repositories view does not infer VANILLA kind from representation.name (drift fix)', () => {
+    const created = stubDom();
+    const region = stubRegion();
+    const state = {
+      representation: {
+        name: 'repo-vanilla-1',
+        _links: {
+          self: { href: '/r/repo-vanilla-1' },
+        },
+      },
+      offline: false,
+    };
+    renderRepositoriesView({ state, region });
+
+    function collect(nodes, acc = []) {
+      for (const node of nodes) {
+        if (typeof node?.className === 'string') {
+          acc.push(node);
+        }
+        if (Array.isArray(node?.children)) {
+          collect(node.children, acc);
+        }
+      }
+      return acc;
+    }
+
+    const guardNotes = collect(created).filter((node) => node.className === 'guard-note');
+    expect(guardNotes).toHaveLength(0);
+  });
 });
