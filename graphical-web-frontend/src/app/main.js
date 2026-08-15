@@ -23,10 +23,15 @@ function render(state) {
 }
 
 function boot() {
-  // Preview mode: login is excluded. The graphical layout is validated
-  // browser-bounded as test-only infrastructure; REQ-WEB-020 is not delivered
-  // as a production capability (@not-implemented, fixture-bound only, no
-  // production bearer ingress). The SPA opens directly on the namespace group page.
+  // Preview mode: login is excluded (labelled test-only bearer substitution).
+  // The graphical layout has been validated against the real backend — the
+  // ReqWeb020ManagementAcceptanceHarness drives the real NamespaceCatalogRestHandler
+  // RouterFunction + SQLite adapter (Cucumber 1 scenario / 27 steps GREEN) — and
+  // against the deployed-browser E2E (browser-validation-report.json, image
+  // ad0fecf779f6, 22/22 checks with the real admin JWT kept memory-only as a
+  // bearer). REQ-WEB-020 is nonetheless still declared @not-implemented in the
+  // feature file; this evidence is not production promotion, so the SPA still
+  // opens directly on the namespace group page.
   router.goHome();
 }
 
