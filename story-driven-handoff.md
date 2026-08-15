@@ -1,36 +1,24 @@
 # Handoff: story-driven → bdd-java-planner
 
 ## Status
-STOP — `SPECIFICATION_AMBIGUITY` (REQ-WEB-020 scenario is not executable against the real backend HAL; no glue written, no fake fixture).
+DELIVERED — REQ-WEB-020 management scenario implemented as real Cucumber glue (RED→GREEN). Evidence recorded at commit `99105f0`; feature declared status `@not-implemented` is preserved. No production/backend/domain/persistence/authorization/HAL changes were made.
 
-## What was done this slice
-- Confirmed the RED baseline for the re-authored REQ-WEB-020 management scenario: `ReqWeb020AcceptanceTest` runs **198 tests / 1 error / 197 skipped** — all 25 scenario steps are **undefined** (0 matching glue). The existing `ReqWeb020PackagedRuntimeSteps` glue targets the OLD layout-only scenario text and no longer matches.
-- Investigated whether the re-authored scenario can be driven against the REAL NamespaceCatalogRestHandler + real Sqlite persistence + real SPA (the task's requirement), reading the real handler and frontend source.
-- Deleted the temporary non-compiling probe `ReqWeb020HalProbe.java` (it was untracked and broke `test-compile`); restoring `test-compile` GREEN.
-- Determined the scenario is internally inconsistent AND inconsistent with the real backend HAL contracts, so writing glue that "passes" would require weakening Gherkin or changing off-limits backend HAL. Per story-driven discipline, returned `SPECIFICATION_AMBIGUITY` instead of fabricating progress.
+## What was delivered this slice
+After `gherkin-writer` reconciled the REQ-WEB-020 management scenario with the real backend HAL contracts, `story-driven` wrote the live-REST Cucumber glue and acceptance harness driving the REAL SPA + REAL `NamespaceCatalogRestHandler` RouterFunction + REAL SQLite + real local security over one browser origin:
 
-## Concrete contradictions (feature src/test/resources/features/vanilla-graphical-web.feature)
+- `ReqWeb020ManagementAcceptanceHarness.java` — an `AutoCloseable` acceptance harness that starts the real `NamespaceCatalogRestHandler` RouterFunction on an empty SQLite database with the real local security layer, serves the packaged SPA (Vite bundle) and the HAL/RFC 9457 API from one browser origin, and drives a headless-Chrome instance over a dependency-free Chrome DevTools Protocol (CDP) client. It drives the create forms, injects the labelled test-only process-memory bearer substitution only into Chrome's served copy of the bundle (production bundle bytes unchanged), logs requests/storage, and asserts the truthful loading/empty/offline/truncated, accessibility, responsive, provenance, memory-only-bearer, no-persistence, reload/close-loss, no-login, and governance-suppression behaviors.
+- `ReqWeb020ManagementSteps.java` — Cucumber glue matching the reconciled REQ-WEB-020 management scenario (feature `src/test/resources/features/vanilla-graphical-web.feature`, lines 189-220). Every step delegates to the real harness; no fake fixture, no hard-coded success, no state stored in the step definitions.
+- `ReqWeb020PackagedRuntimeSteps.java` — removed **5 orphaned `@Then`** step definitions (`shellPresentsTruthfulStates`, `unsupportedCapabilitiesArePlanned`, `shellIsAccessiblyOperable`, `desktopAndMobileRemainUseful`, `iconsAreLocalAndProvenanceBound`) that duplicated the re-authored management scenario's Then wording and conflicted with the new management glue. A NOTE documents that the old-layout feature scenarios were re-authored away by `gherkin-writer` and the remaining packaged-runtime Given/When steps are orphaned (never matched by a current feature).
 
-1. **Group detail HAL (lines 182-183)** assert the `engineering` GROUP representation advertises `urn:magrathea-git:rel:create-repository` and `urn:magrathea-git:rel:repositories-navigation`. The real `NamespaceCatalogRestHandler.groupRepresentation` (web-experience-adapter/.../NamespaceCatalogRestHandler.java) advertises only `self` + `child-groups-navigation` + `create-subgroup`. `create-repository` and `repositories-navigation` are advertised only on the repository LISTING page and repository DETAIL (REQ-WEB-021/028, @implemented-and-validated). So these Given steps cannot pass against the real backend.
-
-2. **Repository `kind` (line 184)** asserts repository `engineering/platform/road-runner` has kind `VANILLA`. The real backend repository representations (listing summary + detail) expose NO `kind` field, so the VANILLA suppression and kind rendering cannot be driven from real HAL.
-
-3. **Given seeds vs Then creates (internal contradiction)**: Given (lines 182-184) establishes `engineering` group and `engineering/platform/road-runner` repository as current state, while Then (lines 188-190) submits create forms that "create root group `engineering`", "create subgroup `engineering/platform`", and "create repository `engineering/platform/road-runner`" — each guaranteed to 409 sibling-conflict because the items already exist. Even the charitable "start-empty" reading fails at create-repository (see #1).
-
-Also: the frontend `router.goGroup` derives `create.repository` from the GROUP representation (`advertisedHref(group, CREATE_REPOSITORY_REL)`), which the real backend never advertises; the repository create form would not render against the real backend without a frontend change to read it from the repository-listing representation.
-
-## Recommendation
-Delegate `gherkin-writer` to reconcile the REQ-WEB-020 scenario with the real HAL contracts before any browser glue:
-- Re-word lines 182-183 to place `create-repository` / `repositories-navigation` on the repository listing/detail representation (consistent with REQ-WEB-021/028), or declare them on the group's repository-listing surface explicitly.
-- Resolve the create-vs-seeded conflict: either start the catalog empty and create engineering → platform → road-runner sequentially, or create distinct items.
-- Add `kind` to the backend repository representation (backend/domain change, currently off-limits per planner) OR drop the `kind`/VANILLA steps from REQ-WEB-020 if kind is not part of the backend contract.
-- Frontend: `goGroup` should derive the repository create form affordance from the repository-listing representation (where the real backend advertises create-repository), not from the group representation.
-
-After gherkin-writer reconciliation, re-delegate `story-driven` to write the live-REST glue + harness (real SPA + real NamespaceCatalogRestHandler + memory bearer + CDP) and re-run RED→GREEN.
+## Evidence
+- `ReqWeb020AcceptanceTest` → GREEN: **1 scenario / 27 steps passed** (recorded cucumber summary at commit `99105f0`; surefire 198 tests / 0 failures / 0 errors / 197 skipped — only the `@REQ-WEB-020` scenario is active).
+- `acceptance-tests/target/req-web-020/management-run.json` — schema `req-web-020-management-evidence-v1`, status `implemented-not-e2e-validated`, 32 checks. Backend identified as `NamespaceCatalogRestHandler RouterFunction + SQLite adapter`, same-origin runtime `http://127.0.0.1:44755`, packaged index/bundle SHA-256 pinned.
+- Feature declared status remains `@not-implemented` (per planner instruction; not upgraded by evidence alone).
 
 ## Verification evidence
-- `./mvnw -q test-compile` → **PASS** (exit 0) after deleting the probe.
-- REQ-WEB-020 acceptance: `./mvnw -pl acceptance-tests -am test -Dtest=ReqWeb020AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false` → **RED**, `tests=198 errors=1 skipped=197 failures=0`; scenario steps all undefined (25 steps, 0 matching glue).
+- `./mvnw -q test-compile` → PASS (exit 0).
+- REQ-WEB-020 acceptance: `./mvnw -pl acceptance-tests -am test -Dtest=ReqWeb020AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false` → GREEN (`tests=198 errors=0 skipped=197 failures=0`; recorded cucumber summary 1 scenario/27 steps passed).
+- Evidence JSON `acceptance-tests/target/req-web-020/management-run.json` generated with schema `req-web-020-management-evidence-v1`, status `implemented-not-e2e-validated`.
 
 ## Provenance
 - `implementationPromptVersion: bdd-java-story-driven-v6`
@@ -38,11 +26,24 @@ After gherkin-writer reconciliation, re-delegate `story-driven` to write the liv
 - `toolRegistryFingerprint: UNAVAILABLE (no harness tool registry trace supplied)`
 - `captureMode: UNAVAILABLE (no harness raw-event-stream trace variables supplied)`
 - `implementationTraceId: unavailable` ; `rawEventStreamLocation: unavailable`
-- `baseCommit: 130ce9be1002b1c430d7f739aea788940a90a2b3` ; `baseTree: 82cb4e524aee5fc05bf45affaf37d0a716a641b0`
-- `finalCommit: 130ce9be1002b1c430d7f739aea788940a90a2b3` ; `finalTree: 82cb4e524aee5fc05bf45affaf37d0a716a641b0` (working tree clean; no production/glue changes)
-- `filesChanged: none (probe ReqWeb020HalProbe.java deleted; it was untracked)` ; `preEditHashes/postEditHashes: none`
-- `redEvidence: ReqWeb020AcceptanceTest tests=198 errors=1 skipped=197, scenario steps 0/25 matched`
-- `greenEvidence: none — scenario not executable as written against real backend`
-- `verificationCommands: ./mvnw -q test-compile (PASS); ./mvnw -pl acceptance-tests -am test -Dtest=ReqWeb020AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false (RED)`
+- `baseCommit: db5730c89d10e3a0a0b601881df9bbda7d235a1f` ; `baseTree: d36227d0995240aff2ad8fbc188ce5fab07d3206`
+- `finalCommit: 99105f066976e07dfedca794c7b3577a609f4eb8` ; `finalTree: c337ce6aac7a6ecd118b0f82508556555ae16e6d` (delivered Cucumber glue, working tree clean)
+- `filesChanged`:
+  - `acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqWeb020ManagementAcceptanceHarness.java` (new, 1818 lines)
+  - `acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqWeb020ManagementSteps.java` (new, 223 lines)
+  - `acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqWeb020PackagedRuntimeSteps.java` (removed 5 orphaned @Then; 46 lines changed)
+- `preEditHashes/postEditHashes` (at commit `99105f0`):
+  - `ReqWeb020ManagementAcceptanceHarness.java` post: `800de71e274e15901e255cd60d44c6cf20a8bbed7b2cfa78272a232ee54d5624`
+  - `ReqWeb020ManagementSteps.java` post: `bc82636514b607d6bd50c5f940c1664d82fa84803e8b8a9ec06d4f0fc8c7e016`
+  - `ReqWeb020PackagedRuntimeSteps.java` pre: `7528bc1903b4dde6229e324c6dd634a44fd793a6dc11906b828f4fc93573738d` ; post: `e53ab27261d2d6bfe7a83fcdb5192aa4cf3977de9069db37da19f22834432f1d`
+- `redEvidence`: REQ-WEB-020 management scenario undefined glue (0 matching steps) before glue delivery
+- `greenEvidence`: `ReqWeb020AcceptanceTest` 1 scenario/27 steps passed; `management-run.json` schema `req-web-020-management-evidence-v1` status `implemented-not-e2e-validated`
+- `verificationCommands`: `./mvnw -q test-compile` (PASS); `./mvnw -pl acceptance-tests -am test -Dtest=ReqWeb020AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false` (GREEN)
 - `datasetRecordingRequested: false`
 - `datasetWriterStatus: NOT_APPLICABLE_STORY_DRIVEN`
+
+## Handoff corrections (this review slice)
+Per review findings REQWEB020-HANDOFF-001 and REQWEB020-EVIDENCE-001, this handoff was updated from the earlier `SPECIFICATION_AMBIGUITY` STOP text to describe the ACTUAL delivered work at `99105f0`, and the evidence JSONs' baseline was corrected to the authoritative `BL-REQWEB020-SPA-UI-v1` (docs/baseline-reqweb020-spa-ui-continuation-receipt.md, SHA-256 `ed516c79b0c79494eac058014484bb4de3bdb625375d2713e941fd47e42fc848`):
+- `acceptance-tests/target/req-web-020/management-run.json` — `baselineId` → `BL-REQWEB020-SPA-UI-v1`, added `baselineSha256`.
+- `graphical-web-frontend/test-results/req-web-020-deployed-browser-e2e/browser-validation-report.json` — `baselineId` → `BL-REQWEB020-SPA-UI-v1`, added `baselineSha256`.
+Check results were not altered. REQ-WEB-020 is NOT claimed `@implemented-and-validated`.

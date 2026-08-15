@@ -1,7 +1,8 @@
 {
   "schema": "req-web-020-management-evidence-v1",
   "requirement": "REQ-WEB-020",
-  "baselineId": "BL-REQWEB020-MANAGEMENT-v1",
+  "baselineId": "BL-REQWEB020-SPA-UI-v1",
+  "baselineSha256": "ed516c79b0c79494eac058014484bb4de3bdb625375d2713e941fd47e42fc848",
   "generatedAt": "2026-08-15T06:47:29.907Z",
   "status": "implemented-not-e2e-validated",
   "realBackend": "NamespaceCatalogRestHandler RouterFunction + SQLite adapter (packaged Docker container, LOCAL auth)",
