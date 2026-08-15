@@ -187,13 +187,16 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         sqlitePullRequestRepositoryAdapter = component "SQLite Pull Request Repository Adapter" "Persists/queries PRs, comments, approvals, checks, merge permissions, and merge audit." "Xerial SQLite JDBC; bounded Reactor scheduler" "Component,Planned"
       }
 
-      browserFrontend = container "Browser Frontend" "Provides same-origin LOCAL login, bounded namespace navigation, exact-commit repository pages, and governed workflows through injectable ports." "React 19.2.7; TypeScript 6.0.2; Vite 8.1.4; production assets served by Web Experience API" {
+      browserFrontend = container "Browser Frontend" "Provides same-origin LOCAL login, bounded namespace navigation, repository-listing and create-* management, exact-commit repository pages, and governed workflows through injectable ports." "React 19.2.7; TypeScript 6.0.2; Vite 8.1.4 Policy scaffold; vanilla ES modules graphical SPA; production assets served by Web Experience API" {
         frontendShell = component "Application Shell and Routes" "Preserves group and repository context across original application routes." "React 19.2.7; React Router 7.18.1; TypeScript 6.0.2"
         localFirstUi = component "Local-First Namespace and Repository UI" "Keeps the LOCAL bearer in memory and renders breadcrumbs, immediate children, exact-commit tree and history, and escaped README text." "React 19.2.7; accessible TypeScript components" "Component,Planned"
         localFirstBrowserPorts = component "Local-First Browser Ports" "Defines HAL discovery, LOCAL login, group and VANILLA creation, bounded navigation, and exact-commit repository-page boundaries." "TypeScript interfaces" "Component,Planned"
         repositoryPolicyUi = component "Repository Policy UI" "Renders profile identity, policy previews, and explicit loading, empty, and error states." "React 19.2.7; accessible TypeScript components"
         repositoryPolicyState = component "Repository Policy State and Contracts" "Defines immutable policy identity, selection, preview, and staleness contracts." "TypeScript 6.0.2 immutable contracts and pure functions"
         repositoryPolicyPorts = component "Repository Policy Browser Ports" "Defines injectable catalog, preview, command, and history boundaries for browser adapters." "TypeScript interfaces"
+        halClient = component "Vanilla HAL Client" "Makes same-origin HAL requests authenticated by caller-owned in-memory bearer and follows only advertised create-* affordances." "Vanilla ES modules; browser fetch"
+        router = component "Vanilla Navigation and Create Router" "Navigates home, group, and repository surfaces through advertised HAL links and drives create-* actions with live reload." "Vanilla ES modules"
+        vanillaViews = component "Vanilla Group and Repository Views" "Renders live group and repository pages, create forms, loading, offline, and inert planned states from representations." "Vanilla ES modules; accessible DOM"
       }
 
       webExperience = container "Web Experience API" "Exposes the stateless reactive HAL API for repository, collaboration, governance, and administration workflows." "Java 21; Spring Boot 4 WebFlux; OAuth 2 resource server" "Bounded Context" {
@@ -234,6 +237,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       tags "Planned"
     }
     administrator -> magrathea.browserFrontend.frontendShell "Navigates the administration experience" "Browser interaction"
+    administrator -> magrathea.browserFrontend.router "Navigates and manages the vanilla graphical SPA" "Browser interaction"
     administrator -> magrathea.webExperience.localCredentialExchangeHttpAdapter "Discovers and submits local credentials" "HTTPS; HAL+JSON"
     administrator -> magrathea.webExperience.localBearerAdmissionBoundary "Presents a local bearer credential for API admission" "HTTPS; Authorization: Bearer"
     installationOperator -> magrathea.identityAccess.localAdministratorCommandAdapter "Runs packaged stopped-service local-administrator recovery" "OS-local CLI; TTY or stdin"
@@ -253,7 +257,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.browserFrontend.localFirstBrowserPorts -> magrathea.webExperience.localBearerAdmissionBoundary "Sends only the memory-held bearer on protected same-origin requests" "HTTPS; Authorization: Bearer" {
       tags "Planned"
     }
-    magrathea.webExperience.sameOriginApplicationHttpAdapter -> magrathea.browserFrontend.frontendShell "Serves packaged production assets from the API origin" "HTTPS; static assets" {
+    magrathea.webExperience.sameOriginApplicationHttpAdapter -> magrathea.browserFrontend.router "Serves the packaged vanilla SPA shell and assets from the API origin" "HTTPS; static assets" {
       tags "Planned"
     }
     magrathea.browserFrontend.frontendShell -> magrathea.browserFrontend.repositoryPolicyUi "Routes repository Policy navigation while retaining repository context"
@@ -262,6 +266,11 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.browserFrontend.repositoryPolicyPorts -> magrathea.webExperience "Discovers and follows authorized API links through the browser adapter" "HTTPS; HAL+JSON; OAuth 2 bearer token" {
       tags "Planned"
     }
+    magrathea.browserFrontend.router -> magrathea.browserFrontend.halClient "Delegates same-origin HAL fetches and create-* submissions" "In-process module call"
+    magrathea.browserFrontend.router -> magrathea.browserFrontend.vanillaViews "Dispatches the current group and repository state to views" "In-process module call"
+    magrathea.browserFrontend.halClient -> magrathea.browserFrontend.vanillaViews "Feeds live representations to group and repository views" "In-process module call"
+    magrathea.browserFrontend.halClient -> magrathea.webExperience.sameOriginApplicationHttpAdapter "Requests same-origin HAL listings and submits create-* affordances" "HTTPS; HAL+JSON; Authorization: Bearer"
+    magrathea.browserFrontend.halClient -> magrathea.webExperience.localBearerAdmissionBoundary "Presents only the caller-owned in-memory bearer" "HTTPS; Authorization: Bearer"
     magrathea.browserFrontend -> oidcIssuer "Obtains API access tokens as an OAuth public client with PKCE" "HTTPS; OAuth 2 Authorization Code; PKCE S256" {
       tags "Planned"
     }
@@ -1074,13 +1083,16 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     }
 
     component magrathea.browserFrontend "BrowserFrontendComponents" {
-      title "C3 Browser Frontend: Local-First and Repository Policy Experiences"
-      description "Shows same-origin LOCAL login, memory-only bearer use, bounded namespace and exact-commit pages, plus the separate repository Policy experience."
+      title "C3 Browser Frontend: Local-First, Vanilla Graphical SPA, and Repository Policy Experiences"
+      description "Shows same-origin LOCAL login, memory-only bearer use, bounded namespace and repository-listing pages, vanilla SPA create-* management, exact-commit pages, plus the separate repository Policy experience."
       include collaborator
       include administrator
       include magrathea.browserFrontend.frontendShell
       include magrathea.browserFrontend.localFirstUi
       include magrathea.browserFrontend.localFirstBrowserPorts
+      include magrathea.browserFrontend.halClient
+      include magrathea.browserFrontend.router
+      include magrathea.browserFrontend.vanillaViews
       include magrathea.browserFrontend.repositoryPolicyUi
       include magrathea.browserFrontend.repositoryPolicyState
       include magrathea.browserFrontend.repositoryPolicyPorts
@@ -1495,10 +1507,10 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     dynamic magrathea.gitRepository "VanillaRepositoryCreation" {
       title "Runtime: Recoverable Vanilla Repository Creation"
       description "Two short SQLite transitions surround UUID-only bare provisioning. VANILLA bypasses Repository Governance; open durable work is retried forward."
-      administrator -> magrathea.browserFrontend.frontendShell "1. Open the same-origin production SPA"
-      magrathea.browserFrontend.frontendShell -> magrathea.browserFrontend.localFirstUi "2. Choose group and VANILLA creation"
-      magrathea.browserFrontend.localFirstUi -> magrathea.browserFrontend.localFirstBrowserPorts "3. Send the memory-held LOCAL bearer"
-      magrathea.browserFrontend.localFirstBrowserPorts -> magrathea.webExperience.localBearerAdmissionBoundary "4. Present the bearer on a protected same-origin request"
+      administrator -> magrathea.browserFrontend.router "1. Open the same-origin vanilla SPA"
+      magrathea.browserFrontend.router -> magrathea.browserFrontend.halClient "2. Choose group and VANILLA creation through the advertised create-repository affordance"
+      magrathea.browserFrontend.halClient -> magrathea.browserFrontend.vanillaViews "3. Render the live repository-listing surface"
+      magrathea.browserFrontend.halClient -> magrathea.webExperience.localBearerAdmissionBoundary "4. Present the memory-held bearer on a protected same-origin request"
       magrathea.webExperience.localBearerAdmissionBoundary -> magrathea.webExperience.sameOriginApplicationHttpAdapter "5. Revalidate the current administrator UUID"
       magrathea.webExperience.sameOriginApplicationHttpAdapter -> magrathea.gitRepository.vanillaRepositoryCreationUseCase "6. Delegate stable-parent and UUID idempotency facts"
       magrathea.gitRepository.vanillaRepositoryCreationUseCase -> magrathea.identityAccess "7. Reauthorize; obtain typed direct creator-grant facts"
@@ -1508,6 +1520,22 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       magrathea.gitRepository.vanillaRepositoryCreationReconciler -> magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter "11. Load durable RECOVERY_REQUIRED plans"
       magrathea.gitRepository.vanillaRepositoryCreationReconciler -> magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter "12. Retry the exact UUID-only provisioning plan"
       magrathea.gitRepository.vanillaRepositoryCreationReconciler -> magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter "13. Advance only verified work to READY"
+      autoLayout lr
+    }
+
+    dynamic magrathea.browserFrontend "VanillaSpaCreateFlow" {
+      title "Runtime: Vanilla SPA Create-* Flow via Advertised HAL Affordances"
+      description "The vanilla SPA discovers only advertised create-root-group, create-subgroup, and create-repository relations and posts to those exact affordances; after each create it reloads the live listing."
+      administrator -> magrathea.browserFrontend.router "1. Open the same-origin vanilla SPA"
+      magrathea.browserFrontend.router -> magrathea.browserFrontend.halClient "2. Fetch the root or group listing and read only advertised create-* relations"
+      magrathea.browserFrontend.halClient -> magrathea.webExperience.localBearerAdmissionBoundary "3. Send the caller-owned in-memory bearer on protected same-origin requests"
+      magrathea.browserFrontend.halClient -> magrathea.webExperience.sameOriginApplicationHttpAdapter "4. Request the HAL representation and its advertised create-* affordances" "HTTPS; HAL+JSON; Authorization: Bearer"
+      magrathea.browserFrontend.router -> magrathea.browserFrontend.vanillaViews "5. Render the create form only when the current representation advertises the affordance"
+      magrathea.browserFrontend.router -> magrathea.browserFrontend.halClient "6. Submit the admitted slug or name through the advertised create-* link"
+      magrathea.browserFrontend.halClient -> magrathea.webExperience.sameOriginApplicationHttpAdapter "7. POST to the exact advertised create-* href" "HTTPS; HAL+JSON; Authorization: Bearer"
+      magrathea.webExperience.sameOriginApplicationHttpAdapter -> magrathea.namespaceCatalog.namespaceCatalogService "8. Delegate group creation and repository-listing delegation" "Reactor Mono"
+      magrathea.browserFrontend.router -> magrathea.browserFrontend.halClient "9. Reload the live listing so the new item appears"
+      magrathea.browserFrontend.router -> magrathea.browserFrontend.vanillaViews "10. Re-render the live group or repository-listing page"
       autoLayout lr
     }
 
