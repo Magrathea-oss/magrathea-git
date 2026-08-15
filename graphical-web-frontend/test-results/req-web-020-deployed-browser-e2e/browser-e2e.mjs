@@ -38,6 +38,19 @@ function sleep(ms) {
   return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
 }
 
+async function fetchRetry(url, options = {}, attempts = 6) {
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await fetch(url, options);
+    } catch (error) {
+      lastError = error;
+      await sleep(1000 * attempt);
+    }
+  }
+  throw lastError;
+}
+
 function sha256(buf) {
   return createHash('sha256').update(buf).digest('hex');
 }
@@ -416,7 +429,7 @@ async function main() {
   // Obtain the real LOCAL bearer via the real credential-exchange endpoint.
   let realBearer = bearer;
   if (!realBearer && adminSecret) {
-    const exchange = await fetch(baseUrl + '/_internal/local-credential-exchange', {
+    const exchange = await fetchRetry(baseUrl + '/_internal/local-credential-exchange', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username: adminUsername, secret: adminSecret }),
@@ -432,11 +445,11 @@ async function main() {
   const TOKEN_REPLACEMENT = `var e="${realBearer}";function t(){return e}`;
 
   // Discover the served bundle path from the packaged index.
-  const indexHtml = await fetch(baseUrl + '/').then((r) => r.text());
+  const indexHtml = await fetchRetry(baseUrl + '/').then((r) => r.text());
   const scriptMatch = indexHtml.match(/src="(\/app\/assets\/[^"]+\.js)"/);
   if (!scriptMatch) throw new Error('packaged index has no hashed bundle');
   bundlePath = scriptMatch[1];
-  const originalBundle = Buffer.from(await fetch(baseUrl + bundlePath).then((r) => r.arrayBuffer()));
+  const originalBundle = Buffer.from(await fetchRetry(baseUrl + bundlePath).then((r) => r.arrayBuffer()));
   lastOriginalBundleSha = sha256(originalBundle);
   const markerCount = originalBundle.toString('utf8').split(TOKEN_MARKER).length - 1;
   if (markerCount !== 1) throw new Error(`bundle has ${markerCount} bearer markers, expected exactly 1`);
@@ -614,7 +627,7 @@ async function main() {
     }
 
     async function apiJson(path, method = 'GET', body) {
-      const response = await fetch(baseUrl + path, {
+      const response = await fetchRetry(baseUrl + path, {
         method,
         headers: { Authorization: 'Bearer ' + realBearer, 'Content-Type': 'application/json' },
         body: body ? JSON.stringify(body) : undefined,
@@ -837,7 +850,7 @@ async function main() {
     checks.noCredentialPersistence = true;
 
     // security probe: anonymous protected request must be denied.
-    const anonymous = await fetch(baseUrl + '/api/groups');
+    const anonymous = await fetchRetry(baseUrl + '/api/groups');
     if (anonymous.status < 400) throw new Error('anonymous protected request was not denied');
     checks.securityProbe = true;
 
@@ -970,7 +983,8 @@ async function main() {
     const report = {
       schema: 'req-web-020-management-evidence-v1',
       requirement: 'REQ-WEB-020',
-      baselineId: 'BL-REQWEB020-MANAGEMENT-v1',
+      baselineId: 'BL-REQWEB020-SPA-UI-v1',
+      baselineSha256: 'ed516c79b0c79494eac058014484bb4de3bdb625375d2713e941fd47e42fc848',
       generatedAt: new Date().toISOString(),
       status: 'implemented-not-e2e-validated',
       realBackend: 'NamespaceCatalogRestHandler RouterFunction + SQLite adapter (packaged Docker container, LOCAL auth)',
@@ -979,7 +993,7 @@ async function main() {
       publicOriginSubstitution: 'deployed container public-origin equals the browser origin (same-origin)',
       browser: chrome.version.Browser,
       protocolVersion: chrome.version['Protocol-Version'],
-      image: 'magrathea-git:0.1.0-reqweb020 (fecbcca2d5e2)',
+      image: 'magrathea-git:0.1.0-reqweb020-final (ad0fecf779f6)',
       packagedIndexSha256: sha256(Buffer.from(indexHtml, 'utf8')),
       packagedBundleSha256: lastOriginalBundleSha,
       apiRequestCount: requests.filter((r) => r.path.startsWith('/api/')).length,
