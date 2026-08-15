@@ -134,6 +134,7 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
     private CdpBrowser browser;
     private final Map<String, Boolean> evidence = new LinkedHashMap<>();
     private int securityProbeCount;
+    private int apiRequestTotal;
     private boolean reloadLostBearer;
     private boolean closeLostBearer;
     private Map<String, Object> engineeringSnapshot;
@@ -662,7 +663,10 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
 
     void assertReloadAndCloseLoseBearer() {
         // offline reload without injection already proved reload loses the
-        // memory bearer; verify a fresh browser process also loses it.
+        // memory bearer; verify a fresh browser process also loses it. Before
+        // replacing the browser, accumulate its API traffic so the evidence
+        // reflects the actual fresh run rather than only the final offline process.
+        apiRequestTotal += apiRequestCount();
         browser.close();
         browser = CdpBrowser.launch(sha256(packagedBundle));
         browser.setBearerInjection(false);
@@ -710,7 +714,9 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
             Map<String, Object> report = new LinkedHashMap<>();
             report.put("schema", "req-web-020-management-evidence-v1");
             report.put("requirement", "REQ-WEB-020");
-            report.put("baselineId", "BL-REQWEB020-MANAGEMENT-v1");
+            report.put("baselineId", "BL-REQWEB020-SPA-UI-v1");
+            report.put("baselineSha256",
+                    "ed516c79b0c79494eac058014484bb4de3bdb625375d2713e941fd47e42fc848");
             report.put("generatedAt", Instant.now().toString());
             report.put("status", "implemented-not-e2e-validated");
             report.put("realBackend", "NamespaceCatalogRestHandler RouterFunction + SQLite adapter");
@@ -725,8 +731,7 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
             report.put("browser", browser == null ? "unavailable" : browser.product());
             report.put("securityProbeCount", securityProbeCount);
             report.put("apiRequestCount", browser == null ? 0
-                    : browser.requests().stream()
-                            .filter(request -> request.path().startsWith("/api/")).count());
+                    : apiRequestTotal + apiRequestCount());
             report.put("reloadLostBearer", reloadLostBearer);
             report.put("closeLostBearer", closeLostBearer);
             report.put("checks", Map.copyOf(evidence));
