@@ -31,13 +31,18 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
   # submits them to the live REST API via the advertised create-root-group/create-subgroup/
   # create-repository HATEOAS affordances, then reloads the live listing to show the new item.
   # Login is excluded only to speed up real local tests via a labelled test-only process-memory
-  # bearer substitution with no login UI. Declared status is @not-implemented: the SPA create
-  # forms, live HATEOAS submission, and post-create live reload are RED-baseline behavior and are
-  # not yet implemented. The backend REST endpoints REQ-WEB-010..029 are @implemented-and-validated
-  # input evidence, not the frontend management capability itself. The packaged static-serving,
-  # security, and Cucumber integration remains TEST-ONLY layout infrastructure (validates the
-  # graphical layout only, 1 scenario/19 steps against packaged-runtime commit 4b8ebb4; independent
-  # visual gate commit 05d3da2) and is NOT production promotion evidence for REQ-WEB-020.
+  # bearer substitution with no login UI. Declared status is @not-implemented and must NOT be
+  # upgraded by observed evidence: the SPA create forms, live HATEOAS submission, and post-create
+  # live reload now carry real observed evidence — real-backend Cucumber acceptance is GREEN at
+  # 1 scenario/27 steps (ReqWeb020ManagementAcceptanceHarness + ReqWeb020ManagementSteps), and
+  # deployed-browser E2E passes 22/22 (browser-validation-report.json, image magrathea-git:
+  # 0.1.0-reqweb020-final ad0fecf779f6) — yet the @REQ-WEB-020 scenario stays @not-implemented
+  # until the final independent requirements-quality-reviewer PASS. The backend REST endpoints
+  # REQ-WEB-010..029 remain @implemented-and-validated input evidence, distinct from the frontend
+  # management capability itself. The packaged static-serving, security, and Cucumber integration
+  # now exercises the real-backend 27-step management acceptance suite; the earlier TEST-ONLY
+  # layout-only run (1 scenario/19 steps, packaged-runtime commit 4b8ebb4; independent visual gate
+  # commit 05d3da2) is superseded and is NOT production promotion evidence for REQ-WEB-020.
   #
   # NOTE (reconciliation, gherkin-writer): REQ-WEB-020 scenario re-worded to be executable against the
   # real backend HAL (NamespaceCatalogRestHandler/web-experience-adapter, branch javaspec-reqweb005).
