@@ -29,9 +29,10 @@ function boot() {
   // RouterFunction + SQLite adapter (Cucumber 1 scenario / 27 steps GREEN) — and
   // against the deployed-browser E2E (browser-validation-report.json, image
   // ad0fecf779f6, 22/22 checks with the real admin JWT kept memory-only as a
-  // bearer). REQ-WEB-020 is nonetheless still declared @not-implemented in the
-  // feature file; this evidence is not production promotion, so the SPA still
-  // opens directly on the namespace group page.
+  // bearer). REQ-WEB-020 is declared @implemented-and-validated in the feature
+  // file and the ARC42 appendix (baseline BL-REQWEB020-SPA-UI-v1, matrix
+  // SATISFIED, no findings), so the SPA opens directly on the namespace group
+  // page.
   router.goHome();
 }
 

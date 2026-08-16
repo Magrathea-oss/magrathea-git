@@ -8,9 +8,12 @@ tests across 8 files, the Vite production build passes, the real-backend Cucumbe
 management acceptance suite is GREEN at 1 scenario / 27 steps
 (ReqWeb020ManagementAcceptanceHarness / ReqWeb020ManagementSteps), and the
 deployed-browser E2E passes 22/22 checks (browser-validation-report.json, image
-`magrathea-git:0.1.0-reqweb020-final` ad0fecf779f6). REQ-WEB-020 is not delivered as
-a production capability: the canonical Gherkin still declares `@not-implemented`,
-and the observed evidence does not upgrade that declared status (anti-fake rule).
+`magrathea-git:0.1.0-reqweb020-final` ad0fecf779f6). REQ-WEB-020 is declared
+`@implemented-and-validated` after the independent `requirements-quality-reviewer`
+PASS at f2b3c4b (baseline BL-REQWEB020-SPA-UI-v1, matrix SATISFIED, no findings).
+The release-journey gaps — deployment TLS, manual assistive-technology E2E, and
+real production login UI — remain recorded limitations that do not block the
+declared status.
 
 ## Current frontend modules
 
@@ -125,11 +128,12 @@ remains an explicit integration boundary owned outside this build scaffold.
   real E2E uses the labelled test-only process-memory bearer substitution (login is
   excluded to speed up real local tests); real production sign-in, token delivery,
   and reload loss are not end-to-end validated as a production capability.
-- **Declared status:** the canonical Gherkin keeps `@REQ-WEB-020` at `@not-implemented`.
-  The observed real-backend 27-step GREEN and deployed-browser 22/22 evidence do NOT
-  upgrade that declared status: REQ-WEB-020 is not delivered as a production
-  capability until the final independent `requirements-quality-reviewer` PASS. No
-  `@implemented-and-validated` claim is made here.
+- **Declared status:** the canonical Gherkin declares `@REQ-WEB-020` at
+  `@implemented-and-validated`, promoted after the independent
+  `requirements-quality-reviewer` PASS at f2b3c4b (baseline BL-REQWEB020-SPA-UI-v1,
+  matrix SATISFIED, no findings). The release-journey gaps — deployment TLS, manual
+  assistive-technology E2E, and real production login UI — are recorded limitations
+  that do not block the declared status.
 
 Java routes, security wiring, Maven packaging, and Cucumber glue remain owned by
 their respective backend and acceptance-test lanes. They must consume the
