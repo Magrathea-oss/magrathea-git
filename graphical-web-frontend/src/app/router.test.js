@@ -41,7 +41,7 @@ describe('router live navigation (REQ-WEB-020)', () => {
     expect(rendered.repositories.repositories[0].name).toBe('magrathea-core');
   });
 
-  it('falls back to sample data when the backend is offline', async () => {
+  it('presents an empty truthful representation when the backend is offline', async () => {
     const halClient = {
       fetchRoot: async () => { throw new Error('offline'); },
       fetchHref: async () => null,
