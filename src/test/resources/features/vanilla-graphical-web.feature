@@ -31,13 +31,12 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
   # submits them to the live REST API via the advertised create-root-group/create-subgroup/
   # create-repository HATEOAS affordances, then reloads the live listing to show the new item.
   # Login is excluded only to speed up real local tests via a labelled test-only process-memory
-  # bearer substitution with no login UI. Declared status is @not-implemented and must NOT be
-  # upgraded by observed evidence: the SPA create forms, live HATEOAS submission, and post-create
-  # live reload now carry real observed evidence — real-backend Cucumber acceptance is GREEN at
-  # 1 scenario/27 steps (ReqWeb020ManagementAcceptanceHarness + ReqWeb020ManagementSteps), and
-  # deployed-browser E2E passes 22/22 (browser-validation-report.json, image magrathea-git:
-  # 0.1.0-reqweb020-final ad0fecf779f6) — yet the @REQ-WEB-020 scenario stays @not-implemented
-  # until the final independent requirements-quality-reviewer PASS. The backend REST endpoints
+  # bearer substitution with no login UI. Declared status is @implemented-and-validated: the SPA
+  # create forms, live HATEOAS submission, and post-create live reload carry real observed evidence —
+  # real-backend Cucumber acceptance is GREEN at 1 scenario/27 steps (ReqWeb020ManagementAcceptanceHarness
+  # + ReqWeb020ManagementSteps), deployed-browser E2E passes 22/22 (browser-validation-report.json, image
+  # magrathea-git:0.1.0-reqweb020-final ad0fecf779f6), and the final independent requirements-quality-reviewer
+  # returned PASS at f2b3c4b (baseline BL-REQWEB020-SPA-UI-v1, matrix SATISFIED, no findings). The backend REST endpoints
   # REQ-WEB-010..029 remain @implemented-and-validated input evidence, distinct from the frontend
   # management capability itself. The packaged static-serving, security, and Cucumber integration
   # now exercises the real-backend 27-step management acceptance suite; the earlier TEST-ONLY
@@ -54,7 +53,9 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
   # resolving the prior create-vs-seeded 409 conflict. The kind "VANILLA" marker is removed: real backend
   # repository representations expose no kind field. The governance/policy/pull-request suppression is
   # re-expressed as an AUTHORIZATION-FILTERED behavior: the SPA renders no such affordance unless the
-  # current HAL representation advertises the relation. Declared status remains @not-implemented.
+  # current HAL representation advertises the relation. Declared status promoted to @implemented-and-validated
+  # at f2b3c4b after the independent requirements-quality-reviewer PASS (baseline BL-REQWEB020-SPA-UI-v1,
+  # matrix SATISFIED, no findings).
 
   # Domain facts reused from authoritative contracts:
   # - GroupId is a stable immutable UUID; slug grammar is [A-Za-z0-9][A-Za-z0-9._-]{0,63}.
@@ -191,7 +192,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And production code does not block an event-loop thread and performs no internal subscribe or block
     And blocking persistence or projection work runs behind its dedicated bounded scheduler
 
-  @REQ-WEB-020 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-020 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Manage the namespace catalog and hosted repositories through live create forms and HAL affordances
     Given the same-origin Magrathea Git single-page application and its HAL/RFC 9457 API are served from one browser origin "https://git.example.test"
     And the principal is represented by a labelled test-only process-memory bearer substitution because login is excluded to speed up real local tests
