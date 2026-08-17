@@ -2,6 +2,7 @@ package works.magrathea.git.bootstrap;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -44,9 +45,20 @@ import works.magrathea.git.web.experience.adapter.OidcApiHttpAdapter;
 import works.magrathea.git.web.experience.adapter.RestApiAuthorizationPort;
 import works.magrathea.git.web.experience.adapter.RestApiRootHandler;
 import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
+import works.magrathea.git.web.experience.adapter.RepositoryBrowsingRestHandler;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
+import works.magrathea.git.namespace.catalog.application.RepositoryAuthorizationOutcome;
+import works.magrathea.git.namespace.catalog.application.RepositorySummaryAvailable;
+import works.magrathea.git.namespace.catalog.application.RequestRepositorySummaryUseCase;
+import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingUseCases;
+import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort;
+import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Allowed;
+import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Decision;
+import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Denied;
+import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryReadAdapter;
 
 /** Production runtime assembly for REQ-AUTH-002 exchange and REQ-AUTH-003 admission. */
 @Configuration(proxyBeanMethods = false)
@@ -56,6 +68,10 @@ import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatal
         name = "enabled",
         havingValue = "true")
 public class LocalAuthenticationConfiguration {
+
+    private static final int DEFAULT_TREE_LIMIT = 64;
+    private static final int DEFAULT_HISTORY_LIMIT = 32;
+    private static final int DEFAULT_BLOB_LIMIT = 4096;
 
     /** Acquires complete LOCAL state before identity beans and holds it until context shutdown. */
     @Bean(destroyMethod = "close")
@@ -272,6 +288,75 @@ public class LocalAuthenticationConfiguration {
         return handler.routes();
     }
 
+    /**
+     * Production {@link RepositoryReadAuthorizationPort}: resolves the canonical
+     * repository route to its stable repository identity and evaluates the
+     * current {@code REPOSITORY_READ} permission before hosted Git is accessed
+     * (REQ-WEB-001 / REQ-NS-002/003). Denied or unresolved routes produce
+     * {@link Denied}, never a storage probe.
+     */
+    @Bean
+    RepositoryReadAuthorizationPort repositoryReadAuthorizationPort(
+            SqliteNamespaceCatalogAdapter namespaceCatalogSqliteAdapter) {
+        RequestRepositorySummaryUseCase summaries =
+                new RequestRepositorySummaryUseCase(namespaceCatalogSqliteAdapter);
+        return (principalId, canonicalRoute) -> summaries.request(
+                        principalId,
+                        new NamespacePath(List.of(canonicalRoute.split("/"))))
+                .map(result -> {
+                    if (result instanceof RepositorySummaryAvailable available
+                            && available.authorizationDecision().outcome()
+                            == RepositoryAuthorizationOutcome.ALLOWED) {
+                        return (Decision) new Allowed(
+                                available.summary().repositoryId());
+                    }
+                    return (Decision) new Denied();
+                })
+                .switchIfEmpty(Mono.fromSupplier(Denied::new));
+    }
+
+    @Bean(destroyMethod = "close")
+    LocalBareHostedRepositoryReadAdapter hostedRepositoryReadAdapter(
+            LocalAuthenticationProperties properties) {
+        // Hosted Git reads are storage-bound, like the catalog adapter: they use
+        // the sqlite bounded capacity and run behind their own dedicated
+        // scheduler, never on the event-loop threads.
+        LocalAuthenticationProperties.Capacity capacity = properties.sqlite();
+        return new LocalBareHostedRepositoryReadAdapter(
+                properties.dataDirectory().resolve("hosted-repositories"),
+                capacity.threadCap(),
+                capacity.queueCap());
+    }
+
+    @Bean
+    RepositoryBrowsingUseCases repositoryBrowsingUseCases(
+            RepositoryReadAuthorizationPort repositoryReadAuthorizationPort,
+            LocalBareHostedRepositoryReadAdapter hostedRepositoryReadAdapter,
+            LocalAuthenticationProperties properties) {
+        return new RepositoryBrowsingUseCases(
+                repositoryReadAuthorizationPort,
+                hostedRepositoryReadAdapter,
+                new RepositoryBrowsingUseCases.Limits(
+                        DEFAULT_TREE_LIMIT, DEFAULT_HISTORY_LIMIT, DEFAULT_BLOB_LIMIT));
+    }
+
+    @Bean
+    RepositoryBrowsingRestHandler repositoryBrowsingRestHandler(
+            LocalAuthenticationProperties properties,
+            GroupCatalogService groupCatalogService,
+            RepositoryBrowsingUseCases repositoryBrowsingUseCases) {
+        return new RepositoryBrowsingRestHandler(
+                properties.publicOrigin(),
+                groupCatalogService,
+                repositoryBrowsingUseCases);
+    }
+
+    @Bean
+    RouterFunction<ServerResponse> repositoryBrowsingRestRoutes(
+            RepositoryBrowsingRestHandler handler) {
+        return handler.routes();
+    }
+
     @Bean
     LocalCredentialExchangeHttpAdapter localCredentialExchangeHttpAdapter(
             ExchangeLocalCredentialUseCase useCase,
@@ -352,6 +437,12 @@ public class LocalAuthenticationConfiguration {
                         .pathMatchers(HttpMethod.POST, NamespaceCatalogRestHandler.ROOT_LISTING_PATH)
                         .authenticated()
                         .pathMatchers(HttpMethod.POST, NamespaceCatalogRestHandler.ROOT_LISTING_PATH + "/**")
+                        .authenticated()
+                        .pathMatchers(
+                                HttpMethod.GET,
+                                RepositoryBrowsingRestHandler.TREE_ROUTE,
+                                RepositoryBrowsingRestHandler.FILE_ROUTE,
+                                RepositoryBrowsingRestHandler.COMMITS_ROUTE)
                         .authenticated()
                         .anyExchange()
                         .denyAll())

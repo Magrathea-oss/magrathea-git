@@ -62,6 +62,15 @@ public final class NamespaceCatalogRestHandler {
     static final String REPOSITORY_LISTING_TEMPLATE = "/api/groups/%s/repositories";
     static final String REPOSITORY_FETCH_TEMPLATE = "/api/repositories/%s";
 
+    // Repository code-view navigation link templates (URI patterns): %s is the
+    // stable repository identity. These affordances are advertised on the
+    // repository detail (page) representation and point to routes owned by
+    // {@link RepositoryBrowsingRestHandler} (REQ-WEB-001).
+    static final String REPOSITORY_CODE_TREE_TEMPLATE = "/api/repositories/%s/tree";
+    static final String REPOSITORY_COMMITS_TEMPLATE = "/api/repositories/%s/commits";
+    static final String REPOSITORY_PULL_REQUESTS_TEMPLATE =
+            "/api/repositories/%s/pull-requests";
+
     // RouterFunction path templates registered in routes(): these carry a real
     // {groupId} path variable so inbound requests with a stable UUID reach the
     // handlers. They are intentionally distinct from the %s link templates above.
@@ -80,6 +89,12 @@ public final class NamespaceCatalogRestHandler {
             "urn:magrathea-git:rel:create-repository";
     static final String REPOSITORIES_NAVIGATION_REL =
             "urn:magrathea-git:rel:repositories-navigation";
+    static final String CODE_TREE_REL =
+            "urn:magrathea-git:rel:code-tree";
+    static final String COMMITS_REL =
+            "urn:magrathea-git:rel:commits";
+    static final String PULL_REQUESTS_REL =
+            "urn:magrathea-git:rel:pull-requests";
 
     static final String CAPABILITY_CREATE_ROOT_GROUP = "CREATE_ROOT_GROUP";
     static final String CAPABILITY_CREATE_SUBGROUP = "CREATE_SUBGROUP";
@@ -316,6 +331,20 @@ public final class NamespaceCatalogRestHandler {
             hal = hal.urnLink("create-repository",
                     URI.create(String.format(REPOSITORY_LISTING_TEMPLATE,
                             detail.parentGroupId().value().toString())));
+        }
+        // Repository code-view navigation affordances (REQ-WEB-001): a principal
+        // who may READ_REPOSITORY may navigate from the repository page to the
+        // code file-tree, commits, and pull-requests sections. Each advertised
+        // link points to a repository code-view surface; omitting a link never
+        // acts as the enforcement boundary.
+        if (capabilities.contains(CAPABILITY_READ_REPOSITORY)) {
+            String repositoryId = detail.repositoryId().toString();
+            hal = hal.urnLink("code-tree",
+                    URI.create(String.format(REPOSITORY_CODE_TREE_TEMPLATE, repositoryId)))
+                    .urnLink("commits",
+                            URI.create(String.format(REPOSITORY_COMMITS_TEMPLATE, repositoryId)))
+                    .urnLink("pull-requests",
+                            URI.create(String.format(REPOSITORY_PULL_REQUESTS_TEMPLATE, repositoryId)));
         }
         Map<String, Object> built = hal.build();
         @SuppressWarnings("unchecked")
