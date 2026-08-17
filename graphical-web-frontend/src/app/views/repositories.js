@@ -436,6 +436,12 @@ function createRepositoryPage({ state, router }) {
   const code = state?.code ?? { tree: null, commits: null, pullRequests: null };
   const activeSection = state?.section ?? 'code';
 
+  // Forge-familiar tab chrome: the repository sections are grouped in a semantic
+  // nav landmark with an accessible name; the active section carries aria-current.
+  const tabNav = createViewElement('nav', {
+    className: 'repository-tab-nav',
+    attributes: { 'aria-label': 'Repository sections' },
+  });
   const tabs = createViewElement('ul', { className: 'repository-tabs' });
   appendViewChildren(
     tabs,
@@ -461,7 +467,8 @@ function createRepositoryPage({ state, router }) {
       onActivate: typeof router?.goPullRequests === 'function' ? () => void router.goPullRequests() : null,
     }),
   );
-  appendViewChildren(section, tabs);
+  appendViewChildren(tabNav, tabs);
+  appendViewChildren(section, tabNav);
 
   if (activeSection === 'commits') {
     appendViewChildren(section, createCommitsSection({ state }));

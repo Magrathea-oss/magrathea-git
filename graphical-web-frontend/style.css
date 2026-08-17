@@ -272,6 +272,28 @@ button {
   text-decoration: none;
 }
 
+/* Planned primary-nav item (Explore): a truthful, inert discover surface. */
+.global-navigation-link--planned {
+  border-color: rgb(255 255 255 / 12%);
+  border-style: dashed;
+  background: rgb(255 255 255 / 3%);
+  color: #b7cdca;
+  cursor: not-allowed;
+}
+
+.global-navigation-link--planned .global-navigation-copy span {
+  color: #cfe0de;
+}
+
+.global-navigation-link--planned .planned-token {
+  min-height: 1.1rem;
+  padding: 0.08rem 0.3rem;
+  border-color: #e4c58b;
+  color: #725024;
+  background: #fff4df;
+  font-size: 0.5rem;
+}
+
 .global-navigation-signal {
   position: relative;
   width: 0.72rem;
@@ -1375,6 +1397,225 @@ button {
   font-weight: 740;
 }
 
+/* Forge-familiar repository page chrome (REQ-WEB-003): familiar tab, file-tree,
+   blob and commit-list presentation. All glyphs are local geometric artwork; no
+   third-party forge trade dress is reproduced. */
+.repository-page {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.repository-tab-nav {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-medium);
+  background: var(--surface);
+}
+
+.repository-tabs {
+  margin: 0;
+  padding: 0 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.repository-tab-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.repository-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.7rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 740;
+  text-decoration: none;
+}
+
+.repository-tab:hover {
+  color: var(--ink);
+  background: var(--surface-tint);
+  text-decoration: none;
+}
+
+.repository-tab--active {
+  color: var(--accent-strong);
+}
+
+.repository-tab--active::after {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0;
+  left: 0.6rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent);
+  content: "";
+}
+
+.repository-tab--inert {
+  color: var(--ink-muted);
+  font-weight: 720;
+}
+
+.repository-section {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-medium);
+  background: var(--surface);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.file-browser-path {
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  color: var(--ink-soft);
+  background: var(--surface-soft);
+  font-size: 0.82rem;
+  font-weight: 740;
+}
+
+.file-browser-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
+
+.file-browser-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.6rem;
+  padding: 0.4rem 0.7rem;
+}
+
+.file-browser-item + .file-browser-item {
+  border-top: 1px solid var(--line);
+}
+
+.file-kind {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+}
+
+.file-kind::before {
+  content: "";
+  display: block;
+}
+
+.file-kind--dir::before {
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 1.5px solid var(--accent-strong);
+  border-radius: 0.18rem;
+}
+
+.file-kind--file::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1.5px solid var(--ink-muted);
+  border-radius: 0.08rem;
+  transform: rotate(45deg);
+}
+
+.file-browser-entry {
+  min-width: 0;
+  color: var(--accent-strong);
+  font-size: 0.86rem;
+  font-weight: 740;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.file-browser-entry--inert {
+  color: var(--ink-soft);
+}
+
+button.file-browser-entry {
+  border: 0;
+  padding: 0.2rem 0.3rem;
+  background: none;
+}
+
+.file-blob-heading {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 760;
+}
+
+.file-blob {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  color: var(--ink);
+  background: var(--surface-soft);
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.commit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
+
+.commit-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0.5rem 0.7rem;
+}
+
+.commit-item + .commit-item {
+  border-top: 1px solid var(--line);
+}
+
+.commit-object-id {
+  padding: 0.18rem 0.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.35rem;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 740;
+}
+
+.commit-parents {
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
+
 .guard-note {
   margin: 0;
   padding: 0.68rem 0.8rem;
@@ -1534,6 +1775,11 @@ button {
 
   .global-navigation-copy span {
     font-size: 0.74rem;
+  }
+
+  .global-navigation-link--planned .planned-token {
+    padding-inline: 0.26rem;
+    font-size: 0.44rem;
   }
 
   .global-search {
@@ -1803,6 +2049,44 @@ button {
 
   .repository-fact dd {
     font-size: 0.84rem;
+  }
+
+  /* Mobile repository tab chrome: keep controls visible and scourable, no
+     obscured controls (REQ-WEB-003 responsive layout). */
+  .repository-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .repository-tab {
+    min-height: 2.4rem;
+    padding: 0.34rem 0.6rem;
+    white-space: nowrap;
+  }
+
+  .repository-section {
+    padding: 0.75rem;
+  }
+
+  .repository-page {
+    gap: 0.55rem;
+  }
+
+  .file-browser-item {
+    min-height: 2.4rem;
+    padding: 0.34rem 0.55rem;
+  }
+
+  .commit-item {
+    min-height: 2.6rem;
+    padding: 0.42rem 0.55rem;
+  }
+
+  .file-blob {
+    padding: 0.7rem 0.75rem;
+    font-size: 0.76rem;
   }
 
   .advertised-link {
