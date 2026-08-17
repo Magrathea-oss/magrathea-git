@@ -254,3 +254,64 @@ describe('hal-client create affordances (REQ-WEB-020)', () => {
     expect(calls).toEqual(['/api/groups']);
   });
 });
+
+describe('hal-client repository code-view surfaces (REQ-WEB-001)', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('fetchTree follows the advertised code-tree href with the documented path query (one level at a time)', async () => {
+    const calls = [];
+    const fetchMock = vi.fn(async (path) => {
+      calls.push(path);
+      return response({ entries: [{ path: 'src', kind: 'DIRECTORY' }], _links: {} });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('window', { location: { origin: 'https://preview.magrathea.test' } });
+    const client = createHalClient({ getToken: () => 'test-only-memory-token' });
+
+    const tree = await client.fetchTree('/api/repositories/1/tree', 'src/main');
+
+    expect(tree.entries[0].kind).toBe('DIRECTORY');
+    expect(calls).toEqual(['/api/repositories/1/tree?path=src%2Fmain']);
+  });
+
+  it('fetchCommits follows the advertised commits href', async () => {
+    const calls = [];
+    const fetchMock = vi.fn(async (path) => {
+      calls.push(path);
+      return response({ commits: [{ objectId: 'abc123', parents: [] }], _links: {} });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('window', { location: { origin: 'https://preview.magrathea.test' } });
+    const client = createHalClient({ getToken: () => 'test-only-memory-token' });
+
+    const history = await client.fetchCommits('/api/repositories/1/commits');
+
+    expect(history.commits[0].objectId).toBe('abc123');
+    expect(calls).toEqual(['/api/repositories/1/commits']);
+  });
+
+  it('fetchFile opens the documented blob surface with the captured commit id and path', async () => {
+    const calls = [];
+    const fetchMock = vi.fn(async (path) => {
+      calls.push(path);
+      return response({ path: 'src/main/App.java', content: '', _links: {} });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('window', { location: { origin: 'https://preview.magrathea.test' } });
+    const client = createHalClient({ getToken: () => 'test-only-memory-token' });
+
+    const file = await client.fetchFile(
+      '11111111-2222-3333-4444-555555555555',
+      'abc123',
+      'src/main/App.java',
+    );
+
+    expect(file.path).toBe('src/main/App.java');
+    expect(calls).toEqual([
+      '/api/repositories/11111111-2222-3333-4444-555555555555/file?commitId=abc123&path=src%2Fmain%2FApp.java',
+    ]);
+  });
+});

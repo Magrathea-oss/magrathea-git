@@ -121,5 +121,66 @@ export function createHalClient({ getToken }) {
     return postAffordance(listing, CREATE_REPOSITORY_REL, { name });
   }
 
-  return { fetchRoot, fetchHref, fetchRepos, createRootGroup, createSubgroup, createRepository };
+  // withQuery — append documented query parameters to a same-origin path. The
+  // repository code-view routes (RepositoryBrowsingRestHandler) accept path/ref/
+  // commitId query parameters on their advertised base routes; adding a documented
+  // parameter never synthesizes a route where a link is absent.
+  function withQuery(path, params = {}) {
+    const queryStart = path.indexOf('?');
+    const base = queryStart === -1 ? path : path.slice(0, queryStart);
+    const existing = queryStart === -1 ? '' : path.slice(queryStart + 1);
+    const parts = existing ? [existing] : [];
+    for (const [key, value] of Object.entries(params)) {
+      if (typeof value === 'string' && value.trim()) {
+        parts.push(`${key}=${encodeURIComponent(value)}`);
+      }
+    }
+    return parts.length === 0 ? base : `${base}?${parts.join('&')}`;
+  }
+
+  // Repository code-view REST surfaces (REQ-WEB-001). Each fetch stays same-origin
+  // with the caller-owned memory bearer and follows an advertised code-tree/commits
+  // href when one exists.
+  //
+  // fetchTree — browse the file tree one level at a time. The advertised code-tree
+  // href (e.g. /api/repositories/{id}/tree) is followed with the documented path
+  // query so the current representation's entries are rendered one level at a time;
+  // it never constructs a route where a code-tree link is absent.
+  async function fetchTree(treeHref, path = '') {
+    const response = await request(withQuery(toRelative(treeHref), { path }));
+    return readJson(response);
+  }
+
+  // fetchCommits — follow the advertised commits href to the bounded commit-history
+  // surface.
+  async function fetchCommits(commitsHref) {
+    const response = await request(toRelative(commitsHref));
+    return readJson(response);
+  }
+
+  // fetchFile — open the documented repository blob surface
+  // /api/repositories/{repositoryId}/file?commitId=...&path=...
+  // (RepositoryBrowsingRestHandler FILE_ROUTE). The current tree/file/commits
+  // representations advertise code-tree and commits but never a file relation, so
+  // the blob is reached through the documented well-known file surface built from
+  // the live repository identity — the same documented-surface precedent the router
+  // uses for the REPOSITORY_LISTING path — not a navigation affordance synthesized
+  // where a link is advertised.
+  async function fetchFile(repositoryId, commitId, path) {
+    const href = `/api/repositories/${repositoryId}/file`;
+    const response = await request(withQuery(toRelative(href), { commitId, path }));
+    return readJson(response);
+  }
+
+  return {
+    fetchRoot,
+    fetchHref,
+    fetchRepos,
+    fetchTree,
+    fetchCommits,
+    fetchFile,
+    createRootGroup,
+    createSubgroup,
+    createRepository,
+  };
 }

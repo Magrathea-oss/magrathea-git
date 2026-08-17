@@ -26,6 +26,9 @@ const REPOSITORIES_NAVIGATION_REL = 'urn:magrathea-git:rel:repositories-navigati
 const CREATE_ROOT_GROUP_REL = 'urn:magrathea-git:rel:create-root-group';
 const CREATE_SUBGROUP_REL = 'urn:magrathea-git:rel:create-subgroup';
 const CREATE_REPOSITORY_REL = 'urn:magrathea-git:rel:create-repository';
+const CODE_TREE_REL = 'urn:magrathea-git:rel:code-tree';
+const COMMITS_REL = 'urn:magrathea-git:rel:commits';
+const PULL_REQUESTS_REL = 'urn:magrathea-git:rel:pull-requests';
 
 function emptyRootRepresentation() {
   return { groups: [] };
@@ -232,20 +235,204 @@ export function createRouter({ rootEl, halClient, render }) {
   // submit a create is derived from the same advertised links; repositories-navigation
   // is exposed for one-level navigation. Each create-* href is exposed only when the
   // current representation advertises it.
+  //
+  // REQ-WEB-001: clicking a repository summary (its advertised self link) opens the
+  // repository page. The detail representation advertises the code-view navigation
+  // affordances (code-tree, commits, pull-requests), so the router fetches the live
+  // detail through the advertised self link and exposes them. When no self link is
+  // advertised, or the detail cannot be fetched, the summary is rendered truthfully
+  // (offline/empty) and no code affordance is synthesized where a link is absent.
   async function goRepository(repository, title, trail = []) {
-    navigate({
+    const selfHref = advertisedHref(repository, 'self');
+    const summary = {
       kind: 'repositories',
       title: title ?? repository?.name ?? 'Repository',
       representation: repository,
       offline: false,
-      loading: false,
+      loading: selfHref != null,
       breadcrumbs: Array.isArray(trail) ? trail : [],
       groupHref: groupContextHref(repository),
       repositoriesNavigation: repositoryNavigation(repository),
       create: {
         repository: advertisedHref(repository, CREATE_REPOSITORY_REL),
       },
+      code: {
+        tree: advertisedHref(repository, CODE_TREE_REL),
+        commits: advertisedHref(repository, COMMITS_REL),
+        pullRequests: advertisedHref(repository, PULL_REQUESTS_REL),
+      },
+      section: 'code',
+    };
+    navigate(summary);
+
+    if (selfHref == null) {
+      navigate({ ...summary, loading: false });
+      return;
+    }
+
+    let detail;
+    try {
+      detail = await halClient.fetchHref(selfHref);
+    } catch {
+      navigate({ ...summary, loading: false, offline: true });
+      return;
+    }
+
+    const resolved = detail && typeof detail === 'object' ? detail : repository;
+    navigate({
+      kind: 'repositories',
+      title: title ?? resolved?.name ?? repository?.name ?? 'Repository',
+      representation: resolved,
+      offline: false,
+      loading: false,
+      breadcrumbs: Array.isArray(trail) ? trail : [],
+      groupHref: groupContextHref(resolved) ?? groupContextHref(repository),
+      repositoriesNavigation: repositoryNavigation(resolved)
+        ?? repositoryNavigation(repository),
+      create: {
+        repository: advertisedHref(resolved, CREATE_REPOSITORY_REL)
+          ?? advertisedHref(repository, CREATE_REPOSITORY_REL),
+      },
+      code: {
+        tree: advertisedHref(resolved, CODE_TREE_REL)
+          ?? advertisedHref(repository, CODE_TREE_REL),
+        commits: advertisedHref(resolved, COMMITS_REL)
+          ?? advertisedHref(repository, COMMITS_REL),
+        pullRequests: advertisedHref(resolved, PULL_REQUESTS_REL)
+          ?? advertisedHref(repository, PULL_REQUESTS_REL),
+      },
+      section: 'code',
     });
+    // The repository page opens on the Code section; load the root file tree
+    // through the advertised code-tree link (one level at a time).
+    await openDirectory('');
+  }
+
+  // Repository code-view navigation (REQ-WEB-001/002). Each action follows an
+  // advertised code-view link of the current repository representation; it never
+  // constructs a route where a link is absent.
+
+  // openDirectory — browse the file tree one level at a time. It follows the
+  // advertised code-tree link with the documented path query (the tree endpoint
+  // returns entries for exactly one level). Without an advertised code-tree link
+  // the section stays empty/offline rather than synthesizing a route.
+  async function openDirectory(path) {
+    const treeHref = state?.code?.tree;
+    const tree = state?.tree ?? { representation: null, offline: false, loading: false };
+    const hasTree = typeof treeHref === 'string' && treeHref.trim() !== '';
+    navigate({
+      ...state,
+      section: 'code',
+      tree: { ...tree, loading: hasTree },
+    });
+    if (!hasTree || typeof halClient?.fetchTree !== 'function') {
+      navigate({
+        ...state,
+        section: 'code',
+        tree: { representation: null, offline: true, loading: false },
+      });
+      return;
+    }
+    try {
+      const representation = await halClient.fetchTree(treeHref, path);
+      navigate({
+        ...state,
+        section: 'code',
+        tree: { representation, offline: false, loading: false },
+      });
+    } catch {
+      navigate({
+        ...state,
+        section: 'code',
+        tree: { representation: null, offline: true, loading: false },
+      });
+    }
+  }
+
+  // openFile — open the blob content for a file entry through the documented file
+  // surface, using the captured commit id carried by the current tree page and the
+  // stable repository identity of the live representation. Without a captured
+  // commit id the blob stays absent/offline (no synthesized route).
+  async function openFile(path) {
+    const repositoryId = state?.representation?.repositoryId;
+    const commitId = state?.tree?.representation?.commitId;
+    const hasIdentity = typeof repositoryId === 'string' && repositoryId.trim() !== ''
+      && typeof commitId === 'string' && commitId.trim() !== '';
+    navigate({
+      ...state,
+      section: 'code',
+      blob: { representation: null, offline: false, loading: hasIdentity },
+    });
+    if (!hasIdentity || typeof halClient?.fetchFile !== 'function') {
+      navigate({
+        ...state,
+        section: 'code',
+        blob: { representation: null, offline: true, loading: false },
+      });
+      return;
+    }
+    try {
+      const representation = await halClient.fetchFile(repositoryId, commitId, path);
+      navigate({
+        ...state,
+        section: 'code',
+        blob: { representation, offline: false, loading: false },
+      });
+    } catch {
+      navigate({
+        ...state,
+        section: 'code',
+        blob: { representation: null, offline: true, loading: false },
+      });
+    }
+  }
+
+  // goCommits — follow the advertised commits href to the bounded commit-history
+  // surface. Without an advertised commits link the section stays empty/offline.
+  async function goCommits() {
+    const commitsHref = state?.code?.commits;
+    const hasCommits = typeof commitsHref === 'string' && commitsHref.trim() !== '';
+    navigate({
+      ...state,
+      section: 'commits',
+      commits: { representation: null, offline: false, loading: hasCommits },
+    });
+    if (!hasCommits || typeof halClient?.fetchCommits !== 'function') {
+      navigate({
+        ...state,
+        section: 'commits',
+        commits: { representation: null, offline: true, loading: false },
+      });
+      return;
+    }
+    try {
+      const representation = await halClient.fetchCommits(commitsHref);
+      navigate({
+        ...state,
+        section: 'commits',
+        commits: { representation, offline: false, loading: false },
+      });
+    } catch {
+      navigate({
+        ...state,
+        section: 'commits',
+        commits: { representation: null, offline: true, loading: false },
+      });
+    }
+  }
+
+  // goPullRequests — open the advertised pull-requests section. Pull requests is a
+  // repository-page navigation affordance (REQ-WEB-001), but no live pull-requests
+  // endpoint is implemented yet (REQ-WEB-002 @not-implemented), so opening the
+  // section renders a truthful planned state rather than a fabricated list.
+  async function goPullRequests() {
+    navigate({ ...state, section: 'pull-requests' });
+  }
+
+  // goCode — return to the repository code (file browser) section, preserving
+  // repository context (REQ-WEB-002).
+  async function goCode() {
+    navigate({ ...state, section: 'code' });
   }
 
   // Create actions: each reads the advertised create-* affordance from the
@@ -278,6 +465,11 @@ export function createRouter({ rootEl, halClient, render }) {
     goHome,
     goGroup,
     goRepository,
+    openDirectory,
+    openFile,
+    goCode,
+    goCommits,
+    goPullRequests,
     createRootGroup,
     createSubgroup,
     createRepository,

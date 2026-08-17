@@ -140,9 +140,13 @@ describe('router create actions (REQ-WEB-020)', () => {
     expect(calls).toEqual([
       'create-repo:/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories:comet-store',
     ]);
-    // The reload targets the derived parent group href, never the repository-listing
-    // create-* href passed for submission.
-    expect(hrefCalls).toEqual(['/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d']);
+    // goRepository now fetches the repository detail through its advertised self link
+    // (REQ-WEB-001); the createRepository reload still targets the derived parent
+    // group href, never the repository-listing create-* href passed for submission.
+    expect(hrefCalls).toEqual([
+      '/api/repositories/11111111-2222-3333-4444-555555555555',
+      '/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d',
+    ]);
     expect(rendered.kind).toBe('groups');
     expect(rendered.representation.children).toEqual([]);
     expect(rendered.repositories.repositories.map((r) => r.name)).toContain('comet-store');
@@ -314,5 +318,226 @@ describe('router create actions (REQ-WEB-020)', () => {
       .toBe('/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d');
     expect(rendered.repositoriesNavigation.href)
       .toBe('/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories');
+  });
+});
+
+describe('router repository code-view navigation (REQ-WEB-001)', () => {
+  it('goRepository fetches the repository detail via the advertised self link and exposes code-tree/commits/pull-requests affordances', async () => {
+    const repository = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      parentGroupId: 'a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d',
+      _links: { self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' } },
+    };
+    const detail = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      parentGroupId: 'a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d',
+      _links: {
+        self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' },
+        'urn:magrathea-git:rel:code-tree': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/tree' },
+        'urn:magrathea-git:rel:commits': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/commits' },
+        'urn:magrathea-git:rel:pull-requests': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests' },
+      },
+    };
+    const hrefCalls = [];
+    const treeCalls = [];
+    const halClient = {
+      fetchRoot: async () => null,
+      fetchHref: async (href) => { hrefCalls.push(href); return detail; },
+      fetchRepos: async () => null,
+      fetchTree: async (href, path) => {
+        treeCalls.push(`${href}:${path}`);
+        return { entries: [], _links: {} };
+      },
+    };
+    let rendered = null;
+    const router = createRouter({ rootEl: {}, halClient, render: (s) => { rendered = s; } });
+
+    await router.goRepository(repository, 'road-runner', []);
+
+    expect(hrefCalls).toEqual(['/api/repositories/11111111-2222-3333-4444-555555555555']);
+    expect(rendered.kind).toBe('repositories');
+    expect(rendered.representation).toBe(detail);
+    expect(rendered.code.tree)
+      .toBe('/api/repositories/11111111-2222-3333-4444-555555555555/tree');
+    expect(rendered.code.commits)
+      .toBe('/api/repositories/11111111-2222-3333-4444-555555555555/commits');
+    expect(rendered.code.pullRequests)
+      .toBe('/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests');
+    expect(rendered.section).toBe('code');
+    // The root file tree is loaded through the advertised code-tree link (one level at a time).
+    expect(treeCalls).toEqual(['/api/repositories/11111111-2222-3333-4444-555555555555/tree:']);
+  });
+
+  it('goRepository stays truthful when the detail fetch fails or no self link is advertised', async () => {
+    const repository = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      _links: { self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' } },
+    };
+    const halClient = {
+      fetchRoot: async () => null,
+      fetchHref: async () => { throw new Error('offline'); },
+      fetchRepos: async () => null,
+    };
+    let rendered = null;
+    const router = createRouter({ rootEl: {}, halClient, render: (s) => { rendered = s; } });
+
+    await router.goRepository(repository, 'road-runner', []);
+
+    expect(rendered.offline).toBe(true);
+    expect(rendered.representation).toBe(repository);
+  });
+
+  it('goCommits follows the advertised commits href and loads the commit history surface', async () => {
+    const repository = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      _links: { self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' } },
+    };
+    const detail = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      _links: {
+        'urn:magrathea-git:rel:code-tree': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/tree' },
+        'urn:magrathea-git:rel:commits': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/commits' },
+      },
+    };
+    const calls = [];
+    const halClient = {
+      fetchRoot: async () => null,
+      fetchHref: async () => detail,
+      fetchRepos: async () => null,
+      fetchTree: async () => ({ entries: [], _links: {} }),
+      fetchCommits: async (href) => {
+        calls.push('commits:' + href);
+        return { commits: [{ objectId: 'abc123', parents: [] }], _links: {} };
+      },
+    };
+    let rendered = null;
+    const router = createRouter({ rootEl: {}, halClient, render: (s) => { rendered = s; } });
+
+    await router.goRepository(repository, 'road-runner', []);
+    await router.goCommits();
+
+    expect(calls).toEqual(['commits:/api/repositories/11111111-2222-3333-4444-555555555555/commits']);
+    expect(rendered.section).toBe('commits');
+    expect(rendered.commits.representation.commits[0].objectId).toBe('abc123');
+  });
+
+  it('openDirectory fetches the file tree one level at a time through the advertised code-tree link', async () => {
+    const repository = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      _links: { self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' } },
+    };
+    const detail = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      _links: {
+        'urn:magrathea-git:rel:code-tree': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/tree' },
+      },
+    };
+    const treeCalls = [];
+    const halClient = {
+      fetchRoot: async () => null,
+      fetchHref: async () => detail,
+      fetchRepos: async () => null,
+      fetchTree: async (href, path) => {
+        treeCalls.push(`${href}:${path}`);
+        return { entries: [{ path: 'App.java', kind: 'FILE' }], _links: {} };
+      },
+    };
+    let rendered = null;
+    const router = createRouter({ rootEl: {}, halClient, render: (s) => { rendered = s; } });
+
+    await router.goRepository(repository, 'road-runner', []);
+    await router.openDirectory('src/main');
+
+    expect(treeCalls).toContain('/api/repositories/11111111-2222-3333-4444-555555555555/tree:src/main');
+    expect(rendered.section).toBe('code');
+    expect(rendered.tree.representation.entries[0].path).toBe('App.java');
+  });
+
+  it('openFile opens the documented blob surface with the captured commit id and path', async () => {
+    const repository = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      _links: { self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' } },
+    };
+    const detail = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      _links: {
+        'urn:magrathea-git:rel:code-tree': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/tree' },
+      },
+    };
+    const fileCalls = [];
+    const halClient = {
+      fetchRoot: async () => null,
+      fetchHref: async () => detail,
+      fetchRepos: async () => null,
+      fetchTree: async () => ({
+        commitId: 'abc123',
+        entries: [],
+        _links: {},
+      }),
+      fetchFile: async (repositoryId, commitId, path) => {
+        fileCalls.push(`${repositoryId}:${commitId}:${path}`);
+        return { content: '', path, _links: {} };
+      },
+    };
+    let rendered = null;
+    const router = createRouter({ rootEl: {}, halClient, render: (s) => { rendered = s; } });
+
+    await router.goRepository(repository, 'road-runner', []);
+    await router.openFile('src/main/App.java');
+
+    expect(fileCalls).toEqual(['11111111-2222-3333-4444-555555555555:abc123:src/main/App.java']);
+    expect(rendered.section).toBe('code');
+    expect(rendered.blob.representation.path).toBe('src/main/App.java');
+  });
+
+  it('goPullRequests opens the advertised pull-requests section without fabricating a live list', async () => {
+    const repository = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      _links: { self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' } },
+    };
+    const detail = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      _links: {
+        'urn:magrathea-git:rel:code-tree': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/tree' },
+        'urn:magrathea-git:rel:pull-requests': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests' },
+      },
+    };
+    const halClient = {
+      fetchRoot: async () => null,
+      fetchHref: async () => detail,
+      fetchRepos: async () => null,
+      fetchTree: async () => ({ entries: [], _links: {} }),
+    };
+    let rendered = null;
+    const router = createRouter({ rootEl: {}, halClient, render: (s) => { rendered = s; } });
+
+    await router.goRepository(repository, 'road-runner', []);
+    await router.goPullRequests();
+
+    expect(rendered.section).toBe('pull-requests');
+    // No live pull-requests endpoint exists; no fabricated list is loaded.
+    expect(rendered.pullRequests).toBeUndefined();
   });
 });

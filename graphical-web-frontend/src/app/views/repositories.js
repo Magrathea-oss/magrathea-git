@@ -9,12 +9,20 @@ import {
   createSectionHeading,
   createStatusPanel,
   createViewElement,
+  isUnmodifiedPrimaryActivation,
   setViewAttribute,
 } from './shell-components.js';
+
+const CODE_TREE_REL = 'urn:magrathea-git:rel:code-tree';
+const COMMITS_REL = 'urn:magrathea-git:rel:commits';
+const PULL_REQUESTS_REL = 'urn:magrathea-git:rel:pull-requests';
 
 const NAVIGATION_RELATIONS = new Map([
   ['self', 'Repository representation'],
   ['urn:magrathea-git:rel:repositories-navigation', 'Repository collection'],
+  [CODE_TREE_REL, 'Code (file tree)'],
+  [COMMITS_REL, 'Commits'],
+  [PULL_REQUESTS_REL, 'Pull requests'],
 ]);
 
 function repositoryTitle(state, repository) {
@@ -127,6 +135,345 @@ function repositoryCreateForm({ state, router }) {
   return section;
 }
 
+// Repository code-view (REQ-WEB-001): the repository page presents GitHub-familiar
+// Code / Commits / Pull requests sections. Each section is interactive only when the
+// current repository representation advertises its code-view affordance; a missing
+// affordance renders inert so no route is ever constructed where a link is absent.
+
+// treeEntryHref — the advertised code-tree href with the documented path query for a
+// one-level directory browse; returns null when no code-tree affordance is advertised.
+function treeEntryHref(treeHref, path) {
+  if (typeof treeHref !== 'string' || !treeHref.trim()) {
+    return null;
+  }
+  const queryStart = treeHref.indexOf('?');
+  const base = queryStart === -1 ? treeHref : treeHref.slice(0, queryStart);
+  const existing = queryStart === -1 ? '' : treeHref.slice(queryStart + 1);
+  const parts = existing ? [existing] : [];
+  if (typeof path === 'string' && path.trim()) {
+    parts.push(`path=${encodeURIComponent(path)}`);
+  }
+  return parts.length === 0 ? base : `${base}?${parts.join('&')}`;
+}
+
+function decodeBase64(content) {
+  if (typeof content !== 'string' || content.trim() === '') {
+    return '';
+  }
+  try {
+    if (typeof atob === 'function' && typeof TextDecoder !== 'undefined') {
+      const binary = atob(content);
+      const bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+  } catch {
+    // fall through to the raw base64 payload
+  }
+  return content;
+}
+
+function createRepositoryTab({ label, rel, href, active, onActivate }) {
+  const item = createViewElement('li', { className: 'repository-tab-item' });
+  const className = `repository-tab${active ? ' repository-tab--active' : ''}`;
+  if (href && typeof onActivate === 'function') {
+    const link = createViewElement('a', {
+      className,
+      text: label,
+      attributes: {
+        href,
+        'data-hal-relation': rel,
+        ...(active ? { 'aria-current': 'page' } : {}),
+      },
+    });
+    link.addEventListener('click', (event) => {
+      if (!isUnmodifiedPrimaryActivation(event)) {
+        return;
+      }
+      event?.preventDefault?.();
+      onActivate();
+    });
+    appendViewChildren(item, link);
+  } else {
+    appendViewChildren(item, createViewElement('span', {
+      className: `${className} repository-tab--inert`,
+      text: label,
+      attributes: active ? { 'aria-current': 'page' } : undefined,
+    }));
+  }
+  return item;
+}
+
+function createCodeSection({ state, router }) {
+  const section = createViewElement('section', {
+    className: 'repository-section repository-section--code',
+    attributes: { 'aria-labelledby': 'repository-code-title' },
+  });
+  appendViewChildren(section, createSectionHeading({
+    id: 'repository-code-title',
+    title: 'Code',
+    description: 'Repository file browser; directories and files open one level at a time through the advertised code-view surface.',
+  }));
+
+  const tree = state?.tree ?? { representation: null, offline: false, loading: false };
+  if (tree.loading === true) {
+    appendViewChildren(section, createLoadingStatus('Code'));
+  }
+  if (tree.offline === true) {
+    appendViewChildren(section, createStatusPanel({
+      tone: 'danger',
+      title: 'Code unavailable',
+      message: 'The file tree could not be loaded. Return to the repository page and retry.',
+      role: 'alert',
+      live: 'assertive',
+    }));
+  }
+
+  const representation = tree.representation;
+  if (representation != null) {
+    const pathLabel = representation.treePath ?? '';
+    appendViewChildren(section, createViewElement('p', {
+      className: 'file-browser-path',
+      text: pathLabel ? `Browsing ${pathLabel}` : 'Repository root',
+    }));
+
+    const entries = Array.isArray(representation.entries) ? representation.entries : [];
+    if (entries.length === 0) {
+      appendViewChildren(section, createStatusPanel({
+        tone: 'empty',
+        title: 'Empty directory',
+        message: 'The current tree level contains no entries.',
+      }));
+    } else {
+      const list = createViewElement('ul', { className: 'file-browser-list' });
+      for (const entry of entries) {
+        const item = createViewElement('li', { className: 'file-browser-item' });
+        const path = entry?.path ?? '';
+        const kind = entry?.kind ?? '';
+        const isDirectory = kind === 'DIRECTORY' || kind === 'TREE';
+        const marker = createViewElement('span', {
+          className: `file-kind file-kind--${isDirectory ? 'dir' : 'file'}`,
+          attributes: { 'aria-hidden': 'true' },
+        });
+
+        if (isDirectory) {
+          const href = treeEntryHref(state?.code?.tree, path);
+          if (href && typeof router?.openDirectory === 'function') {
+            const link = createViewElement('a', {
+              className: 'file-browser-entry file-browser-entry--directory',
+              text: path,
+              attributes: { href, 'data-hal-relation': CODE_TREE_REL },
+            });
+            link.addEventListener('click', (event) => {
+              if (!isUnmodifiedPrimaryActivation(event)) {
+                return;
+              }
+              event?.preventDefault?.();
+              void router.openDirectory(path);
+            });
+            appendViewChildren(item, marker, link);
+          } else {
+            appendViewChildren(item, marker, createViewElement('span', {
+              className: 'file-browser-entry file-browser-entry--inert',
+              text: path,
+            }));
+          }
+        } else if (typeof router?.openFile === 'function') {
+          const button = createViewElement('button', {
+            className: 'file-browser-entry',
+            text: path,
+            attributes: { type: 'button', 'data-hal-relation': 'urn:magrathea-git:rel:file' },
+          });
+          button.addEventListener('click', () => void router.openFile(path));
+          appendViewChildren(item, marker, button);
+        } else {
+          appendViewChildren(item, marker, createViewElement('span', {
+            className: 'file-browser-entry',
+            text: path,
+          }));
+        }
+        appendViewChildren(list, item);
+      }
+      appendViewChildren(section, list);
+    }
+  } else if (!tree.loading && !tree.offline) {
+    appendViewChildren(section, createStatusPanel({
+      tone: 'empty',
+      title: 'No code tree',
+      message: 'The current representation advertises no code-tree surface to browse.',
+    }));
+  }
+
+  const blob = state?.blob;
+  if (blob?.loading === true) {
+    appendViewChildren(section, createLoadingStatus('File'));
+  } else if (blob?.offline === true) {
+    appendViewChildren(section, createStatusPanel({
+      tone: 'danger',
+      title: 'File unavailable',
+      message: 'The requested file could not be loaded.',
+      role: 'alert',
+      live: 'assertive',
+    }));
+  } else if (blob?.representation != null) {
+    const file = blob.representation;
+    appendViewChildren(section, createViewElement('h3', {
+      className: 'file-blob-heading',
+      text: file.path ?? 'File',
+    }));
+    appendViewChildren(section, createViewElement('pre', {
+      className: 'file-blob',
+      text: decodeBase64(file.content ?? ''),
+    }));
+  }
+
+  return section;
+}
+
+function createCommitsSection({ state }) {
+  const section = createViewElement('section', {
+    className: 'repository-section repository-section--commits',
+    attributes: { 'aria-labelledby': 'repository-commits-title' },
+  });
+  appendViewChildren(section, createSectionHeading({
+    id: 'repository-commits-title',
+    title: 'Commits',
+    description: 'Bounded commit history from the live repository representation; only values present in the response are shown.',
+  }));
+
+  const commits = state?.commits ?? { representation: null, offline: false, loading: false };
+  if (commits.loading === true) {
+    appendViewChildren(section, createLoadingStatus('Commits'));
+  }
+  if (commits.offline === true) {
+    appendViewChildren(section, createStatusPanel({
+      tone: 'danger',
+      title: 'Commits unavailable',
+      message: 'The commit history could not be loaded.',
+      role: 'alert',
+      live: 'assertive',
+    }));
+  }
+
+  const representation = commits.representation;
+  if (representation != null) {
+    const list = Array.isArray(representation.commits) ? representation.commits : [];
+    if (list.length === 0) {
+      appendViewChildren(section, createStatusPanel({
+        tone: 'empty',
+        title: 'No commits',
+        message: 'The current branch history contains no commit records.',
+      }));
+    } else {
+      const commitList = createViewElement('ul', { className: 'commit-list' });
+      for (const commit of list) {
+        const item = createViewElement('li', { className: 'commit-item' });
+        const objectId = commit?.objectId ?? '';
+        const parents = Array.isArray(commit?.parents) ? commit.parents : [];
+        appendViewChildren(item, createViewElement('code', {
+          className: 'commit-object-id',
+          text: objectId ? objectId.slice(0, 12) : '—',
+        }));
+        appendViewChildren(item, createViewElement('span', {
+          className: 'commit-parents',
+          text: parents.length === 0 ? 'root commit' : `${parents.length} parent(s)`,
+        }));
+        appendViewChildren(commitList, item);
+      }
+      appendViewChildren(section, commitList);
+    }
+    if (representation.page?.truncated === true) {
+      appendViewChildren(section, createStatusPanel({
+        tone: 'notice',
+        title: 'Commit history truncated',
+        message: 'Additional commits remain beyond this bounded page.',
+      }));
+    }
+  } else if (!commits.loading && !commits.offline) {
+    appendViewChildren(section, createStatusPanel({
+      tone: 'empty',
+      title: 'No commit history',
+      message: 'The current representation advertises no commits affordance to load.',
+    }));
+  }
+
+  return section;
+}
+
+function createPullRequestsSection({ state }) {
+  const section = createViewElement('section', {
+    className: 'repository-section repository-section--pull-requests',
+    attributes: { 'aria-labelledby': 'repository-pull-requests-title' },
+  });
+  appendViewChildren(section, createSectionHeading({
+    id: 'repository-pull-requests-title',
+    title: 'Pull requests',
+    description: 'Advertised repository navigation; pull-request work is not yet live in this shell.',
+  }));
+  appendViewChildren(section, createStatusPanel({
+    tone: 'empty',
+    title: 'Pull requests advertised, not yet live',
+    message: 'The repository detail advertises a pull-requests affordance, but no pull-request endpoint is implemented in this shell yet.',
+  }));
+  return section;
+}
+
+// createRepositoryPage — the GitHub-familiar repository page: Code / Commits / Pull
+// requests sections presented as advertised navigation affordances, with the active
+// section rendered below the tab list. A section is interactive only when its
+// affordance is advertised; otherwise it stays inert/empty (no route is constructed
+// where a link is absent).
+function createRepositoryPage({ state, router }) {
+  const section = createViewElement('section', {
+    className: 'repository-page',
+    attributes: { 'aria-labelledby': 'repository-page-title' },
+  });
+  appendViewChildren(section, createSectionHeading({
+    id: 'repository-page-title',
+    title: 'Repository collaboration',
+    description: 'GitHub-familiar sections are shown only when the current representation advertises their code-view affordance.',
+  }));
+
+  const code = state?.code ?? { tree: null, commits: null, pullRequests: null };
+  const activeSection = state?.section ?? 'code';
+
+  const tabs = createViewElement('ul', { className: 'repository-tabs' });
+  appendViewChildren(
+    tabs,
+    createRepositoryTab({
+      label: 'Code',
+      rel: CODE_TREE_REL,
+      href: code.tree,
+      active: activeSection === 'code',
+      onActivate: typeof router?.goCode === 'function' ? () => void router.goCode() : null,
+    }),
+    createRepositoryTab({
+      label: 'Commits',
+      rel: COMMITS_REL,
+      href: code.commits,
+      active: activeSection === 'commits',
+      onActivate: typeof router?.goCommits === 'function' ? () => void router.goCommits() : null,
+    }),
+    createRepositoryTab({
+      label: 'Pull requests',
+      rel: PULL_REQUESTS_REL,
+      href: code.pullRequests,
+      active: activeSection === 'pull-requests',
+      onActivate: typeof router?.goPullRequests === 'function' ? () => void router.goPullRequests() : null,
+    }),
+  );
+  appendViewChildren(section, tabs);
+
+  if (activeSection === 'commits') {
+    appendViewChildren(section, createCommitsSection({ state }));
+  } else if (activeSection === 'pull-requests') {
+    appendViewChildren(section, createPullRequestsSection({ state }));
+  } else {
+    appendViewChildren(section, createCodeSection({ state, router }));
+  }
+
+  return section;
+}
+
 export function renderRepositoriesView({ state, region, router = {} }) {
   clearView(region);
 
@@ -136,9 +483,9 @@ export function renderRepositoriesView({ state, region, router = {} }) {
   setViewAttribute(region, 'aria-busy', state.loading === true ? 'true' : 'false');
 
   appendViewChildren(view, createPageHeader({
-    eyebrow: 'Live repository summary',
+    eyebrow: 'Live repository page',
     title,
-    description: 'Repository identity supplied by the current namespace response.',
+    description: 'Repository identity supplied by the current namespace response; code, commits, and pull-request sections are advertised affordances.',
   }));
 
   if (state.offline === true) {
@@ -200,7 +547,8 @@ export function renderRepositoriesView({ state, region, router = {} }) {
     className: 'live-content-grid live-content-grid--repository',
   });
   appendViewChildren(liveGrid, factsSection, createRepositoryNavigation(repository));
+  appendViewChildren(view, liveGrid, createRepositoryPage({ state, router }));
   appendViewChildren(view, repositoryCreateForm({ state, router }));
-  appendViewChildren(view, liveGrid, createPlannedCapabilities());
+  appendViewChildren(view, createPlannedCapabilities());
   appendViewChildren(region, view);
 }

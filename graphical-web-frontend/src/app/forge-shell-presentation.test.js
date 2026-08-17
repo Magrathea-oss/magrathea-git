@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { readFile } from 'node:fs/promises';
 import { createRouter } from './router.js';
 import { renderGroupsView } from './views/groups.js';
+import { renderRepositoriesView } from './views/repositories.js';
 
 // This is a lower-level presentation contract. It verifies rendered semantics
 // and truthful UI states; it does not certify layout, contrast, or visual polish.
@@ -523,5 +524,171 @@ describe('forge-shell presentation contract (REQ-WEB-020)', () => {
     expect(normalizedText(region)).toMatch(
       /truncated\b|(?:more|additional)\b.*(?:available|exist|remain|beyond)\b/i,
     );
+  });
+});
+
+describe('repository page presentation (REQ-WEB-001)', () => {
+  beforeEach(() => installTestDocument());
+
+  function renderRepository(state) {
+    const region = new TestElement('section');
+    const router = {
+      goCode() {},
+      goCommits() {},
+      goPullRequests() {},
+      openDirectory() {},
+      openFile() {},
+    };
+    renderRepositoriesView({ state, region, router });
+    return region;
+  }
+
+  it('identifies the full repository path and presents Code/Commits/Pull requests as advertised navigation affordances', () => {
+    const region = renderRepository({
+      kind: 'repositories',
+      title: 'road-runner',
+      representation: {
+        repositoryId: '11111111-2222-3333-4444-555555555555',
+        name: 'road-runner',
+        canonicalPath: 'engineering/platform/road-runner',
+        _links: {
+          'urn:magrathea-git:rel:code-tree': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/tree' },
+          'urn:magrathea-git:rel:commits': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/commits' },
+          'urn:magrathea-git:rel:pull-requests': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests' },
+        },
+      },
+      offline: false,
+      section: 'code',
+      code: {
+        tree: '/api/repositories/11111111-2222-3333-4444-555555555555/tree',
+        commits: '/api/repositories/11111111-2222-3333-4444-555555555555/commits',
+        pullRequests: '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests',
+      },
+      tree: {
+        representation: {
+          treePath: '',
+          entries: [
+            { path: 'src', kind: 'DIRECTORY', mode: '040755', objectId: 'abc111' },
+            { path: 'pom.xml', kind: 'FILE', mode: '100644', objectId: 'abc222' },
+          ],
+        },
+        offline: false,
+        loading: false,
+      },
+    });
+
+    const normalized = normalizedText(region);
+    expect.soft(normalized, 'the repository page must identify the full path')
+      .toContain('engineering/platform/road-runner');
+    expect.soft(normalized, 'the repository page must present a Code section')
+      .toMatch(/\bcode\b/i);
+    expect.soft(normalized, 'the repository page must present a Commits section')
+      .toMatch(/\bcommits\b/i);
+    expect.soft(normalized, 'the repository page must present a Pull requests section')
+      .toMatch(/pull requests/i);
+
+    const tabLinks = allElements(region).filter((node) => (
+      node.tagName === 'A' && /repository-tab/.test(node.className)
+    ));
+    expect.soft(tabLinks, 'advertised repository sections must render as navigation links')
+      .toHaveLength(3);
+
+    // The file browser renders one level at a time from the live tree entries.
+    expect.soft(normalized).toContain('src');
+    expect.soft(normalized).toContain('pom.xml');
+  });
+
+  it('keeps repository sections inert when the current representation advertises no code affordances', () => {
+    const region = renderRepository({
+      kind: 'repositories',
+      title: 'road-runner',
+      representation: {
+        repositoryId: '11111111-2222-3333-4444-555555555555',
+        name: 'road-runner',
+        canonicalPath: 'engineering/platform/road-runner',
+        _links: { self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' } },
+      },
+      offline: false,
+      section: 'code',
+      code: { tree: null, commits: null, pullRequests: null },
+    });
+
+    const tabLinks = allElements(region).filter((node) => (
+      node.tagName === 'A' && /repository-tab/.test(node.className)
+    ));
+    const tabButtons = allElements(region).filter((node) => (
+      node.tagName === 'BUTTON' && /repository-tab/.test(node.className)
+    ));
+    expect.soft([...tabLinks, ...tabButtons], 'no code affordance means no interactive section tab')
+      .toHaveLength(0);
+  });
+
+  it('renders the commits history surface from live commit values without fabricated metadata', () => {
+    const region = renderRepository({
+      kind: 'repositories',
+      title: 'road-runner',
+      representation: {
+        repositoryId: '11111111-2222-3333-4444-555555555555',
+        name: 'road-runner',
+        canonicalPath: 'engineering/platform/road-runner',
+        _links: {},
+      },
+      offline: false,
+      section: 'commits',
+      code: {
+        tree: '/api/repositories/11111111-2222-3333-4444-555555555555/tree',
+        commits: '/api/repositories/11111111-2222-3333-4444-555555555555/commits',
+        pullRequests: '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests',
+      },
+      commits: {
+        representation: {
+          ref: 'refs/heads/main',
+          capturedTip: 'abc123',
+          commits: [
+            { objectId: 'abc123', parents: ['def456'] },
+          ],
+        },
+        offline: false,
+        loading: false,
+      },
+    });
+
+    const normalized = normalizedText(region);
+    expect.soft(normalized, 'the commits section must show the live commit object id')
+      .toContain('abc123');
+  });
+
+  it('renders blob content decoded from the documented file surface', () => {
+    const region = renderRepository({
+      kind: 'repositories',
+      title: 'road-runner',
+      representation: {
+        repositoryId: '11111111-2222-3333-4444-555555555555',
+        name: 'road-runner',
+        canonicalPath: 'engineering/platform/road-runner',
+        _links: {},
+      },
+      offline: false,
+      section: 'code',
+      code: { tree: '/api/repositories/11111111-2222-3333-4444-555555555555/tree', commits: null, pullRequests: null },
+      tree: {
+        representation: { treePath: 'src/main', entries: [] },
+        offline: false,
+        loading: false,
+      },
+      blob: {
+        representation: {
+          path: 'src/main/App.java',
+          content: 'aGVsbG8gTWFncmF0aGVh',
+          commitId: 'abc123',
+        },
+        offline: false,
+        loading: false,
+      },
+    });
+
+    const normalized = normalizedText(region);
+    expect.soft(normalized, 'the blob content must be decoded from the live file representation')
+      .toContain('hello Magrathea');
   });
 });
