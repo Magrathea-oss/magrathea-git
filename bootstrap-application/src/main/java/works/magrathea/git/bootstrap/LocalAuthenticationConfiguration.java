@@ -296,6 +296,38 @@ public class LocalAuthenticationConfiguration {
         return adapter.routes();
     }
 
+    /**
+     * Wires the stateless LOCAL bearer-token resource-server filter chain for the
+     * REST API.
+     *
+     * <p>Chain behavior:
+     * <ul>
+     *   <li>permitAll for the SPA shell ({@code /}, {@code /index.html},
+     *       {@code /app/**}), the {@code /api} discovery GET, and the
+     *       {@code POST /_internal/local-credential-exchange} exchange;</li>
+     *   <li>authenticated() for the namespace-catalog listing and mutations
+     *       (GET/POST on the root listing path and its descendants);</li>
+     *   <li>denyAll for everything else;</li>
+     *   <li>oauth2ResourceServer configured with the LOCAL bearer converter and
+     *       entry point;</li>
+     *   <li>NoOp security context; CSRF, basic, form, logout, and requestCache
+     *       all disabled.</li>
+     * </ul>
+     *
+     * <p>Design coupling: this bean AND the REST handler beans
+     * ({@code RestApiRootHandler}, {@code NamespaceCatalogRestHandler},
+     * {@code OidcApiHttpAdapter}, {@code LocalCredentialExchangeHttpAdapter} plus
+     * their {@code RouterFunction} beans) are all wired inside this single
+     * {@code LocalAuthenticationConfiguration}, which is
+     * {@code @ConditionalOnProperty(magrathea.local-authentication.enabled=true)}.
+     * Consequently the REST API does not exist independently of the LOCAL
+     * authentication configuration: disabling authentication ({@code enabled=false})
+     * removes the whole API (404) rather than opening it, and
+     * {@code SecurityModeValidator} rejects any no-auth mode
+     * ({@code hasDisabledSecurityFallback()} is always false). Security is
+     * intentionally fused with API composition and cannot be switched off from
+     * configuration.
+     */
     @Bean
     SecurityWebFilterChain statelessLocalCredentialExchangeSecurity(
             ServerHttpSecurity http,
