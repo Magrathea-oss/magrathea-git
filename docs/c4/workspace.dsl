@@ -187,16 +187,16 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         sqlitePullRequestRepositoryAdapter = component "SQLite Pull Request Repository Adapter" "Persists/queries PRs, comments, approvals, checks, merge permissions, and merge audit." "Xerial SQLite JDBC; bounded Reactor scheduler" "Component,Planned"
       }
 
-      browserFrontend = container "Browser Frontend" "Provides same-origin LOCAL login, bounded namespace navigation, repository-listing and create-* management, exact-commit repository pages, and governed workflows through injectable ports." "React 19.2.7; TypeScript 6.0.2; Vite 8.1.4 Policy scaffold; vanilla ES modules graphical SPA; production assets served by Web Experience API" {
+      browserFrontend = container "Browser Frontend" "Provides same-origin LOCAL login, bounded namespace navigation, repository-listing and create-* management, a GitHub-familiar repository code-view (file tree, blob, commits, pull-requests), and governed workflows through injectable ports." "React 19.2.7; TypeScript 6.0.2; Vite 8.1.4 Policy scaffold; vanilla ES modules graphical SPA; production assets served by Web Experience API" {
         frontendShell = component "Application Shell and Routes" "Preserves group and repository context across original application routes." "React 19.2.7; React Router 7.18.1; TypeScript 6.0.2"
         localFirstUi = component "Local-First Namespace and Repository UI" "Keeps the LOCAL bearer in memory and renders breadcrumbs, immediate children, exact-commit tree and history, and escaped README text." "React 19.2.7; accessible TypeScript components" "Component,Planned"
         localFirstBrowserPorts = component "Local-First Browser Ports" "Defines HAL discovery, LOCAL login, group and VANILLA creation, bounded navigation, and exact-commit repository-page boundaries." "TypeScript interfaces" "Component,Planned"
         repositoryPolicyUi = component "Repository Policy UI" "Renders profile identity, policy previews, and explicit loading, empty, and error states." "React 19.2.7; accessible TypeScript components"
         repositoryPolicyState = component "Repository Policy State and Contracts" "Defines immutable policy identity, selection, preview, and staleness contracts." "TypeScript 6.0.2 immutable contracts and pure functions"
         repositoryPolicyPorts = component "Repository Policy Browser Ports" "Defines injectable catalog, preview, command, and history boundaries for browser adapters." "TypeScript interfaces"
-        halClient = component "Vanilla HAL Client" "Makes same-origin HAL requests authenticated by caller-owned in-memory bearer and follows only advertised create-* affordances." "Vanilla ES modules; browser fetch"
-        router = component "Vanilla Navigation and Create Router" "Navigates home, group, and repository surfaces through advertised HAL links and drives create-* actions with live reload." "Vanilla ES modules"
-        vanillaViews = component "Vanilla Group and Repository Views" "Renders live group and repository pages, create forms, and truthful loading, empty, offline, truncated, and inert planned states from representations." "Vanilla ES modules; accessible DOM"
+        halClient = component "Vanilla HAL Client" "Makes same-origin HAL requests authenticated by caller-owned in-memory bearer; follows advertised create-* affordances and fetches repository code-view tree, commit, and file representations." "Vanilla ES modules; browser fetch"
+        router = component "Vanilla Navigation and Create Router" "Navigates home, group, and repository surfaces through advertised HAL links (goRepository, openDirectory, openFile, goCode, goCommits, goPullRequests) and drives create-* actions with live reload." "Vanilla ES modules"
+        vanillaViews = component "Vanilla Group and Repository Views" "Renders live group and repository pages, create forms, and the repository code-view with Code/Commits/Pull-requests tabs, a one-level file browser, decoded blob, bounded commit list, and truthful planned PR state; GitHub-familiar IA with original Magrathea branding." "Vanilla ES modules; accessible DOM"
       }
 
       webExperience = container "Web Experience API" "Exposes the stateless reactive HAL API for repository, collaboration, governance, and administration workflows." "Java 21; Spring Boot 4 WebFlux; OAuth 2 resource server" "Bounded Context" {
@@ -210,6 +210,9 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         restApiAuthorizationPort = component "REST API Authorization Port" "Defines REST-specific execution-time permission queries distinct from SSH/transport authorization ports." "Java interface; Reactor Mono" "Component,Planned"
         policyPanelHandler = component "Policy Panel Handler" "Handles /api/repositories/{repositoryId}/policy endpoints for profile preview, upgrade diff, conformance report, and policy history." "Java 21; Spring WebFlux functional routing" "Component,Planned"
         policyPanelAuthorizationPort = component "Policy Panel Authorization Port" "Defines REST-specific authorization for policy panel views distinct from mutation authorization ports." "Java interface; Reactor Mono" "Component,Planned"
+        repositoryBrowsingRestHandler = component "Repository Browsing REST Handler" "Thin WebFlux adapter for repository code-view REST routes tree/file/commits; delegates to browsing use cases and maps failures to RFC 9457 problems." "Java 21; Spring WebFlux functional routing"
+        namespaceCatalogRestHandler = component "Namespace Catalog REST Handler" "Thin WebFlux adapter for namespace-catalog group and repository REST API; repository detail advertises code-tree, commits, and pull-requests HAL relations." "Java 21; Spring WebFlux functional routing"
+        localAuthenticationConfiguration = component "Local Authentication Configuration" "Wires the stateless LOCAL resource-server filter chain, RepositoryReadAuthorizationPort, browsing use cases, and REST handler beans." "Spring Boot configuration; Java 21"
       }
 
       metadataStore = container "SQLite Metadata Database" "Stores catalog, access, sibling reservations, creation WAL/idempotency, collaboration, governance audit, lifecycle, quarantine, and recovery metadata." "SQLite via synchronous Xerial JDBC; WAL-backed durable volume" "Database"
@@ -267,9 +270,11 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       tags "Planned"
     }
     magrathea.browserFrontend.router -> magrathea.browserFrontend.halClient "Delegates same-origin HAL fetches and create-* submissions" "In-process module call"
-    magrathea.browserFrontend.router -> magrathea.browserFrontend.vanillaViews "Dispatches the current group and repository state to views" "In-process module call"
-    magrathea.browserFrontend.halClient -> magrathea.browserFrontend.vanillaViews "Feeds live representations to group and repository views" "In-process module call"
+    magrathea.browserFrontend.router -> magrathea.browserFrontend.vanillaViews "Dispatches repository code-view sections (Code, Commits, Pull-requests) and group state to views" "In-process module call"
+    magrathea.browserFrontend.halClient -> magrathea.browserFrontend.vanillaViews "Feeds live group, repository, and code-view tree/blob/commit representations to views" "In-process module call"
     magrathea.browserFrontend.halClient -> magrathea.webExperience.sameOriginApplicationHttpAdapter "Requests same-origin HAL listings and submits create-* affordances" "HTTPS; HAL+JSON; Authorization: Bearer"
+    magrathea.browserFrontend.halClient -> magrathea.webExperience.repositoryBrowsingRestHandler "Requests repository code-view tree, commits, and file representations" "HTTPS; HAL+JSON; Authorization: Bearer"
+    magrathea.browserFrontend.halClient -> magrathea.webExperience.namespaceCatalogRestHandler "Requests group and repository listing and detail representations" "HTTPS; HAL+JSON; Authorization: Bearer"
     magrathea.browserFrontend.halClient -> magrathea.webExperience.localBearerAdmissionBoundary "Presents only the caller-owned in-memory bearer" "HTTPS; Authorization: Bearer"
     magrathea.browserFrontend -> oidcIssuer "Obtains API access tokens as an OAuth public client with PKCE" "HTTPS; OAuth 2 Authorization Code; PKCE S256" {
       tags "Planned"
@@ -287,18 +292,12 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.webExperience.sameOriginApplicationHttpAdapter -> magrathea.gitRepository.vanillaRepositoryCreationUseCase "Delegates explicit VANILLA creation with stable IDs and idempotency" "Reactor Mono" {
       tags "Planned"
     }
-    magrathea.webExperience.sameOriginApplicationHttpAdapter -> magrathea.gitRepository.repositoryBrowsingUseCases "Delegates one exact-commit repository page request" "Reactor Mono" {
-      tags "Planned"
-    }
     magrathea.webExperience.sameOriginApplicationHttpAdapter -> magrathea.webExperience.problemBuilder "Maps typed failures to safe problem responses" "In-process Java call" {
       tags "Planned"
     }
     magrathea.webExperience.oidcBearerAdmissionBoundary -> magrathea.identityAccess.oidcBearerAuthenticationManager "Delegates the bearer credential; maps invalid to 401 and no-admission to 403" "Spring Security reactive authentication"
     magrathea.webExperience.oidcBearerAdmissionBoundary -> magrathea.webExperience.oidcApiHttpAdapter "Continues only UUID-admitted requests without retaining security context" "Spring WebFlux filter chain"
     magrathea.webExperience -> magrathea.namespaceCatalog "Uses hierarchy, canonical repository routes, and catalog lifecycle use cases" "In-process application port"
-    magrathea.webExperience -> magrathea.gitRepository.repositoryBrowsingUseCases "Delegates bounded repository browsing requests" "In-process application port" {
-      tags "Planned"
-    }
     magrathea.webExperience -> magrathea.repositoryGovernance "For governed repositories, lists profiles, previews policy, and inspects history" "In-process application port"
     magrathea.webExperience -> magrathea.codeReview "Uses pull request, discussion, review, and merge use cases" "In-process application port"
     magrathea.webExperience -> magrathea.codeReview.openPullRequestUseCase "Uses open pull request use case" "In-process application port" {
@@ -350,6 +349,19 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.webExperience.policyPanelAuthorizationPort -> magrathea.identityAccess "Resolves principal permissions for policy panel views" "In-process application port" {
       tags "Planned"
     }
+    apiClient -> magrathea.webExperience.repositoryBrowsingRestHandler "Requests repository tree, file, or bounded commit surfaces" "HTTPS; Authorization: Bearer; HAL+JSON"
+    magrathea.webExperience.repositoryBrowsingRestHandler -> magrathea.gitRepository.repositoryBrowsingUseCases "Delegates principal, canonical route, and one tree/file/history read request" "Reactor Mono"
+    magrathea.webExperience.repositoryBrowsingRestHandler -> magrathea.namespaceCatalog.namespaceCatalogService "Resolves canonical repository route before authorization" "Reactor Mono"
+    magrathea.webExperience.repositoryBrowsingRestHandler -> magrathea.webExperience.problemBuilder "Maps typed browsing failures to RFC 9457 problems" "In-process Java call"
+    magrathea.webExperience.repositoryBrowsingRestHandler -> magrathea.webExperience.localBearerAdmissionBoundary "Routes the three browsing routes through authenticated() LOCAL admission" "Spring Security WebFlux"
+    magrathea.webExperience.namespaceCatalogRestHandler -> magrathea.namespaceCatalog.namespaceCatalogService "Delegates group and repository catalog requests" "Reactor Mono"
+    magrathea.webExperience.namespaceCatalogRestHandler -> magrathea.webExperience.repositoryBrowsingRestHandler "Advertises additive code-tree, commits, and pull-requests HAL navigation relations on repository detail" "HAL link templates"
+    magrathea.webExperience.namespaceCatalogRestHandler -> magrathea.webExperience.localBearerAdmissionBoundary "Routes catalog listing and mutations through authenticated() LOCAL admission" "Spring Security WebFlux"
+    magrathea.webExperience.localAuthenticationConfiguration -> magrathea.webExperience.repositoryBrowsingRestHandler "Wires the REST browsing routes and their authenticated() admission" "Spring Boot configuration"
+    magrathea.webExperience.localAuthenticationConfiguration -> magrathea.webExperience.namespaceCatalogRestHandler "Wires the namespace-catalog REST routes and their authenticated() admission" "Spring Boot configuration"
+    magrathea.webExperience.localAuthenticationConfiguration -> magrathea.gitRepository.repositoryReadAuthorizationPort "Wires production route-to-UUID REPOSITORY_READ admission" "Reactor Mono"
+    magrathea.webExperience.localAuthenticationConfiguration -> magrathea.gitRepository.repositoryBrowsingUseCases "Wires browsing use cases with read authorization and the hosted read adapter" "Reactor Mono"
+    magrathea.webExperience.localAuthenticationConfiguration -> magrathea.webExperience.localBearerAdmissionBoundary "Wires the stateless LOCAL resource-server filter chain" "Spring Security WebFlux"
 
     magrathea.sshTransport.restrictedSshGitCommandBoundary -> magrathea.sshTransport.publicKeySshSessionAuthentication "Requires the accepted public-key principal from the SSH session" "Apache MINA SSHD session attribute"
     magrathea.sshTransport.publicKeySshSessionAuthentication -> magrathea.identityAccess "Resolves an accepted non-revoked key to a principal" "Reactive identity repository port"
@@ -1010,21 +1022,28 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
 
     component magrathea.webExperience "WebExperienceRestApiComponents" {
       title "C3 Web Experience API: Same-Origin HAL and Problem Responses"
-      description "Shows production SPA delivery, bearer-admitted local-first HAL operations, authorization-filtered discovery, and safe RFC 9457 responses."
+      description "Shows production SPA delivery, bearer-admitted local-first HAL operations, the repository code-view and namespace-catalog REST handlers, authorization-filtered discovery, and safe RFC 9457 responses."
       include apiClient
       include administrator
       include magrathea.browserFrontend.frontendShell
       include magrathea.browserFrontend.localFirstBrowserPorts
+      include magrathea.browserFrontend.halClient
+      include magrathea.browserFrontend.router
+      include magrathea.browserFrontend.vanillaViews
       include magrathea.webExperience.localCredentialExchangeHttpAdapter
       include magrathea.webExperience.localBearerAdmissionBoundary
       include magrathea.webExperience.sameOriginApplicationHttpAdapter
       include magrathea.webExperience.restApiRootHandler
       include magrathea.webExperience.problemBuilder
       include magrathea.webExperience.restApiAuthorizationPort
+      include magrathea.webExperience.repositoryBrowsingRestHandler
+      include magrathea.webExperience.namespaceCatalogRestHandler
+      include magrathea.webExperience.localAuthenticationConfiguration
       include magrathea.webExperience.oidcBearerAdmissionBoundary
       include magrathea.namespaceCatalog.namespaceCatalogService
       include magrathea.gitRepository.vanillaRepositoryCreationUseCase
       include magrathea.gitRepository.repositoryBrowsingUseCases
+      include magrathea.gitRepository.repositoryReadAuthorizationPort
       include magrathea.identityAccess
       autoLayout lr
     }
@@ -1084,7 +1103,7 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
 
     component magrathea.browserFrontend "BrowserFrontendComponents" {
       title "C3 Browser Frontend: Local-First, Vanilla Graphical SPA, and Repository Policy Experiences"
-      description "Shows same-origin LOCAL login, memory-only bearer use, bounded namespace and repository-listing pages, vanilla SPA create-* management, exact-commit pages, plus the separate repository Policy experience."
+      description "Shows same-origin LOCAL login, memory-only bearer use, bounded namespace and repository-listing pages, vanilla SPA create-* management, the GitHub-familiar repository code-view (tree/blob/commits/pull-requests), plus the separate repository Policy experience."
       include collaborator
       include administrator
       include magrathea.browserFrontend.frontendShell
@@ -1542,14 +1561,16 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     dynamic magrathea.gitRepository "RepositoryBrowsing" {
       title "Runtime: Authorized Immutable Repository Browsing Core"
       description "Core reads reauthorize before UUID-only JGit access. Tree/file stay on one captured commit; history is deterministic, finite, all-parent, and includes merged side reachability."
-      magrathea.webExperience -> magrathea.gitRepository.repositoryBrowsingUseCases "1. Delegate principal, canonical route, and a core read request"
-      magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.gitRepository.repositoryReadAuthorizationPort "2. Require a fresh decision; denial invokes no hosted storage"
-      magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.namespaceCatalog "3. Resolve stable UUID and current REPOSITORY_READ"
-      magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.gitRepository.localBareHostedRepositoryReadAdapter "4. After allowance, pass UUID; reject unsafe Git-internal paths before storage"
-      magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "5. Capture all refs and symbolic HEAD target or exact main tip"
-      magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "6. Read captured tree/file despite main movement; reject non-tree/non-blob paths"
-      magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "7. Walk all-parent history with merged sides; return COMPLETE/TRUNCATED"
-      magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "8. Re-read refs, require equality, close resources, emit immutable results"
+      apiClient -> magrathea.webExperience.repositoryBrowsingRestHandler "1. GET tree/file/commits with Authorization Bearer"
+      magrathea.webExperience.repositoryBrowsingRestHandler -> magrathea.namespaceCatalog "2. Resolve canonical repository route before authorization"
+      magrathea.webExperience.repositoryBrowsingRestHandler -> magrathea.gitRepository.repositoryBrowsingUseCases "3. Delegate principal, canonical route, and a core read request"
+      magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.gitRepository.repositoryReadAuthorizationPort "4. Require a fresh decision; denial invokes no hosted storage"
+      magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.namespaceCatalog "5. Resolve stable UUID and current REPOSITORY_READ"
+      magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.gitRepository.localBareHostedRepositoryReadAdapter "6. After allowance, pass UUID; reject unsafe Git-internal paths before storage"
+      magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "7. Capture all refs and symbolic HEAD target or exact main tip"
+      magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "8. Read captured tree/file despite main movement; reject non-tree/non-blob paths"
+      magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "9. Walk all-parent history with merged sides; return COMPLETE/TRUNCATED"
+      magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "10. Re-read refs, require equality, close resources, emit immutable results"
       autoLayout lr
     }
 
