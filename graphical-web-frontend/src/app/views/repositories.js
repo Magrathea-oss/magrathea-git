@@ -430,7 +430,7 @@ function createRepositoryPage({ state, router }) {
   appendViewChildren(section, createSectionHeading({
     id: 'repository-page-title',
     title: 'Repository collaboration',
-    description: 'GitHub-familiar sections are shown only when the current representation advertises their code-view affordance.',
+    description: 'Familiar collaboration sections are shown only when the current representation advertises their code-view affordance.',
   }));
 
   const code = state?.code ?? { tree: null, commits: null, pullRequests: null };

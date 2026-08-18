@@ -1,0 +1,158 @@
+{
+  "schema": "req-web-001-003-browser-validation-v1",
+  "requirements": [
+    "REQ-WEB-001",
+    "REQ-WEB-002",
+    "REQ-WEB-003"
+  ],
+  "baselineId": "BL-REQWEB-GHFAM-IA-v1",
+  "mode": "local-harness",
+  "note": "Repository-browsing REST endpoints (tree/file/commits) exist in code but are not deployed; validated against the freshly served build with those endpoints stubbed with representative data (local harness), NOT the stale deployed container.",
+  "generatedAt": "2026-08-18T01:38:20.680Z",
+  "status": "implemented-not-e2e-validated",
+  "browser": "Chrome/151.0.7922.108",
+  "protocolVersion": "1.3",
+  "servedOrigin": "http://127.0.0.1:43971",
+  "packagedIndexSha256": "874b11e92a27d9e72fe9b6e79093f20b38e6996552f661cfc1c24cd2358c1946",
+  "packagedBundleSha256": "250545e4d9db80192f6a7738a083c809c1a3045afcdc6f4ed83dce243f83bcea",
+  "bearerInjection": {
+    "marker": "var e=null;function t(){return e}",
+    "injectedResponseCount": 1,
+    "injectionCount": 1
+  },
+  "apiRequestCount": 15,
+  "apiRequests": [
+    {
+      "method": "GET",
+      "path": "/api/groups",
+      "search": "",
+      "status": 200,
+      "stub": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/groups/g-engineering",
+      "search": "",
+      "status": 200,
+      "stub": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/groups/g-engineering/repositories",
+      "search": "",
+      "status": 200,
+      "stub": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/groups/g-platform",
+      "search": "",
+      "status": 200,
+      "stub": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/groups/g-platform/repositories",
+      "search": "",
+      "status": 200,
+      "stub": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/repositories/11111111-2222-3333-4444-555555555555",
+      "search": "",
+      "status": 200,
+      "stub": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/repositories/11111111-2222-3333-4444-555555555555/tree",
+      "search": "",
+      "status": 200,
+      "stub": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/repositories/11111111-2222-3333-4444-555555555555/file",
+      "search": "commitId=deadbeefcafebabe&path=pom.xml",
+      "status": 200,
+      "stub": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/repositories/11111111-2222-3333-4444-555555555555/tree",
+      "search": "path=src",
+      "status": 200,
+      "stub": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/repositories/11111111-2222-3333-4444-555555555555/file",
+      "search": "commitId=deadbeefcafebabe&path=App.java",
+      "status": 404,
+      "stub": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/repositories/11111111-2222-3333-4444-555555555555/commits",
+      "search": "",
+      "status": 200,
+      "stub": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/groups/g-platform/repositories",
+      "search": "",
+      "status": 200,
+      "stub": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/groups/g-platform/repositories",
+      "search": "",
+      "status": 201,
+      "stub": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/groups/g-platform",
+      "search": "",
+      "status": 200,
+      "stub": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/groups/g-platform/repositories",
+      "search": "",
+      "status": 200,
+      "stub": true
+    }
+  ],
+  "checks": {
+    "rootListing": true,
+    "createFormsOnRoot": true,
+    "groupPage": true,
+    "createFormsOnGroup": true,
+    "repositorySummary": true,
+    "repositoryPagePath": true,
+    "repositoryTabs": true,
+    "oneLevelTree": true,
+    "blobDecodes": true,
+    "directoryBrowse": true,
+    "blobUnavailableTruthful": true,
+    "commitsSection": true,
+    "pullRequestsPlanned": true,
+    "returnToCode": true,
+    "breadcrumbIa": true,
+    "headerIa": true,
+    "originalBranding": true,
+    "noVendorMarks": true,
+    "createFormOnRepository": true,
+    "liveReload": true
+  },
+  "limitations": [
+    "REST browsing endpoints stubbed with representative data; real JGit tree/blob/commits behavior is not exercised on the test machine.",
+    "Live reload verified against the stateful local stub (create -> re-fetch shows the created item), not the deployed container.",
+    "REQ-WEB-020 deployed-container E2E evidence (browser-validation-report.json, 22/22) remains authoritative for real-backend management flows."
+  ]
+}
