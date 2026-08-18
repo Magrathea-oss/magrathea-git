@@ -473,6 +473,30 @@ function routeApi(method, pathname, search) {
     });
   }
 
+  // ---- PR listing/detail (REQ-WEB-002) — the stubbed new surface ----
+  if (method === 'GET' && pathname === `/api/repositories/${REPO_ID}/pull-requests`) {
+    return jsonResponse({
+      repositoryId: REPO_ID,
+      pullRequests: ['42', '41'],
+      page: { truncated: false },
+      _links: { self: { href: `/api/repositories/${REPO_ID}/pull-requests` } },
+    });
+  }
+  if (method === 'GET' && pathname === `/api/repositories/${REPO_ID}/pull-requests/42`) {
+    return jsonResponse({
+      pullRequestId: '42',
+      number: 42,
+      title: 'Introduce Road-Runner adapter',
+      status: 'OPEN',
+      canonicalPath: 'engineering/platform/road-runner',
+      _links: {
+        self: { href: `/api/repositories/${REPO_ID}/pull-requests/42` },
+        [CODE_TREE_REL]: { href: `/api/repositories/${REPO_ID}/tree` },
+        [PULL_REQUESTS_REL]: { href: `/api/repositories/${REPO_ID}/pull-requests` },
+      },
+    });
+  }
+
   // ---- Mutation affordances (REQ-WEB-020 regression: live reload after create) ----
   if (method === 'POST' && pathname === '/api/groups') {
     const slug = 'regression-root';
@@ -739,6 +763,19 @@ async function main() {
         if (!clicked) throw new Error('Chrome could not open file entry ' + label);
       }
 
+      async function clickPullRequest(prId) {
+        const idQuoted = JSON.stringify(prId);
+        const clicked = await evaluate(cdp, `
+          (() => {
+            const id = ${idQuoted};
+            const target = document.querySelector('.pull-request-entry[data-pull-request-id="' + id + '"]');
+            if (!target) return false;
+            target.click();
+            return true;
+          })()`);
+        if (!clicked) throw new Error('Chrome could not open pull request ' + prId);
+      }
+
       async function snapshot() {
         return evaluate(cdp, SNAPSHOT_EXPRESSION);
       }
@@ -858,16 +895,24 @@ async function main() {
       checks.commitsSection = true;
       await screenshot(cdp, resolve(outputDir, 'desktop-repository-commits-1440x900.png'));
 
-      // ---- Pull requests section: truthful planned/inert state ----
+      // ---- Pull requests section: live open-PR listing (REQ-WEB-002) ----
       await clickTab('Pull requests');
-      await waitForExpression(cdp, `document.body?.innerText.includes('not yet live')`, 20_000);
+      await waitForExpression(cdp, `document.body?.innerText.includes('PR 42')`, 20_000);
       const pr = await snapshot();
-      if (!pr.plannedPullRequests.includes('not yet live') && !pr.plannedPullRequests.includes('advertised')) {
-        throw new Error('pull requests section not truthful planned state; got ' + JSON.stringify(pr.plannedPullRequests));
+      if (!pr.bodyText.includes('PR 42')) {
+        throw new Error('pull-requests listing did not render PR 42; got ' + JSON.stringify(pr.bodyText.slice(0, 160)));
       }
-      if (!pr.bodyText.includes('Pull requests advertised, not yet live')) throw new Error('pull requests planned copy missing');
-      checks.pullRequestsPlanned = true;
+      checks.pullRequestsList = true;
       await screenshot(cdp, resolve(outputDir, 'desktop-repository-pull-requests-1440x900.png'));
+
+      // ---- Open pull request 42 (REQ-WEB-002: PR detail preserves repository context) ----
+      await clickPullRequest('42');
+      await waitForExpression(cdp, `document.body?.innerText.includes('engineering/platform/road-runner') && document.body?.innerText.includes('PR 42')`, 20_000);
+      const prDetail = await snapshot();
+      if (!prDetail.bodyText.includes('engineering/platform/road-runner')) throw new Error('PR detail lost repository context');
+      if (!prDetail.bodyText.includes('PR 42')) throw new Error('PR detail missing PR number');
+      checks.prDetailContext = true;
+      await screenshot(cdp, resolve(outputDir, 'desktop-repository-pr-42-1440x900.png'));
 
       // ---- Return to Code preserving repository context (REQ-WEB-002) ----
       await clickTab('Code');
