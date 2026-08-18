@@ -40,11 +40,13 @@ import works.magrathea.git.identity.access.infrastructure.LocalAccessTokenDecode
 import works.magrathea.git.identity.access.infrastructure.LocalAdministratorRecoveryState;
 import works.magrathea.git.identity.access.infrastructure.OwnerOnlyInstallationLock;
 import works.magrathea.git.identity.access.infrastructure.SqliteLocalCredentialExchangeRepository;
+import works.magrathea.git.code.review.infrastructure.SqlitePullRequestRepositoryAdapter;
 import works.magrathea.git.web.experience.adapter.LocalCredentialExchangeHttpAdapter;
 import works.magrathea.git.web.experience.adapter.OidcApiHttpAdapter;
 import works.magrathea.git.web.experience.adapter.RestApiAuthorizationPort;
 import works.magrathea.git.web.experience.adapter.RestApiRootHandler;
 import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
+import works.magrathea.git.web.experience.adapter.PullRequestRestHandler;
 import works.magrathea.git.web.experience.adapter.RepositoryBrowsingRestHandler;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
@@ -357,6 +359,40 @@ public class LocalAuthenticationConfiguration {
         return handler.routes();
     }
 
+    /**
+     * Durable SQLite adapter for the pull-request lifecycle and read/view
+     * authorization ports (REQ-WEB-002 / REQ-PR). Blocking JDBC work is isolated
+     * on its own dedicated bounded scheduler, never on the event-loop threads.
+     */
+    @Bean(destroyMethod = "close")
+    SqlitePullRequestRepositoryAdapter pullRequestSqliteAdapter(
+            LocalAuthenticationProperties properties) {
+        return new SqlitePullRequestRepositoryAdapter(
+                "jdbc:sqlite:" + properties.dataDirectory().resolve("pull-requests.sqlite"),
+                properties.sqlite().threadCap(),
+                properties.sqlite().queueCap());
+    }
+
+    @Bean
+    PullRequestRestHandler pullRequestRestHandler(
+            LocalAuthenticationProperties properties,
+            GroupCatalogService groupCatalogService,
+            SqlitePullRequestRepositoryAdapter pullRequestSqliteAdapter) {
+        return new PullRequestRestHandler(
+                properties.publicOrigin(),
+                groupCatalogService,
+                pullRequestSqliteAdapter,
+                pullRequestSqliteAdapter,
+                pullRequestSqliteAdapter,
+                pullRequestSqliteAdapter);
+    }
+
+    @Bean
+    RouterFunction<ServerResponse> pullRequestRestRoutes(
+            PullRequestRestHandler handler) {
+        return handler.routes();
+    }
+
     @Bean
     LocalCredentialExchangeHttpAdapter localCredentialExchangeHttpAdapter(
             ExchangeLocalCredentialUseCase useCase,
@@ -442,7 +478,9 @@ public class LocalAuthenticationConfiguration {
                                 HttpMethod.GET,
                                 RepositoryBrowsingRestHandler.TREE_ROUTE,
                                 RepositoryBrowsingRestHandler.FILE_ROUTE,
-                                RepositoryBrowsingRestHandler.COMMITS_ROUTE)
+                                RepositoryBrowsingRestHandler.COMMITS_ROUTE,
+                                PullRequestRestHandler.PULL_REQUESTS_ROUTE,
+                                PullRequestRestHandler.PULL_REQUEST_ROUTE)
                         .authenticated()
                         .anyExchange()
                         .denyAll())

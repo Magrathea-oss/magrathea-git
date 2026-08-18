@@ -1,24 +1,46 @@
 # Handoff: story-driven → bdd-java-planner
 
 ## Status
-DELIVERED — REQ-WEB-020 management scenario implemented as real Cucumber glue (RED→GREEN). Evidence recorded at commit `99105f0`; feature declared status `@not-implemented` is preserved. No production/backend/domain/persistence/authorization/HAL changes were made.
+DELIVERED — backend PR REST slice for REQ-WEB-002 (pull-request listing + detail) implemented as real Cucumber glue + thin REST handler (RED→GREEN). Evidence recorded on branch `javaspec-reqweb005` (HEAD `d881b53`, changes uncommitted). Feature declared status `@not-implemented` preserved (frontend does not yet render the PR surface; backend slice is `implemented-not-e2e-validated`). No dataset/training artifacts created; `datasetRecordingRequested: false`.
 
 ## What was delivered this slice
-After `gherkin-writer` reconciled the REQ-WEB-020 management scenario with the real backend HAL contracts, `story-driven` wrote the live-REST Cucumber glue and acceptance harness driving the REAL SPA + REAL `NamespaceCatalogRestHandler` RouterFunction + REAL SQLite + real local security over one browser origin:
+Option B (live PR surface, no deferral). The pull-requests HAL rel advertised on the repository detail now resolves to a real handler, and the fake link-only PR acceptance was replaced with real route evidence.
 
-- `ReqWeb020ManagementAcceptanceHarness.java` — an `AutoCloseable` acceptance harness that starts the real `NamespaceCatalogRestHandler` RouterFunction on an empty SQLite database with the real local security layer, serves the packaged SPA (Vite bundle) and the HAL/RFC 9457 API from one browser origin, and drives a headless-Chrome instance over a dependency-free Chrome DevTools Protocol (CDP) client. It drives the create forms, injects the labelled test-only process-memory bearer substitution only into Chrome's served copy of the bundle (production bundle bytes unchanged), logs requests/storage, and asserts the truthful loading/empty/offline/truncated, accessibility, responsive, provenance, memory-only-bearer, no-persistence, reload/close-loss, no-login, and governance-suppression behaviors.
-- `ReqWeb020ManagementSteps.java` — Cucumber glue matching the reconciled REQ-WEB-020 management scenario (feature `src/test/resources/features/vanilla-graphical-web.feature`, lines 189-220). Every step delegates to the real harness; no fake fixture, no hard-coded success, no state stored in the step definitions.
-- `ReqWeb020PackagedRuntimeSteps.java` — removed **5 orphaned `@Then`** step definitions (`shellPresentsTruthfulStates`, `unsupportedCapabilitiesArePlanned`, `shellIsAccessiblyOperable`, `desktopAndMobileRemainUseful`, `iconsAreLocalAndProvenanceBound`) that duplicated the re-authored management scenario's Then wording and conflicted with the new management glue. A NOTE documents that the old-layout feature scenarios were re-authored away by `gherkin-writer` and the remaining packaged-runtime Given/When steps are orphaned (never matched by a current feature).
+- `PullRequestRestHandler.java` (new, web-experience-adapter) — thin WebFlux RouterFunction adapter following `extract -> delegate -> response`:
+  - `GET /api/repositories/{repositoryId}/pull-requests` lists open PR IDs via `ListOpenPullRequestsPort`, gated by `ResolvePrincipalReadPermissionPort.mayRead`.
+  - `GET /api/repositories/{repositoryId}/pull-requests/{pullRequestId}` opens PR detail via `LoadPullRequestPort`, gated by `ResolvePrincipalViewPullRequestPort.mayView`.
+  - Stable repository identity resolved via `GroupCatalogService.findRepositoryDetail` BEFORE any authorization decision (REQ-NS-003); reads re-authorized at execution time by the code-review authorization ports; malformed UUID collapses to concealed 404.
+  - Detail representation preserves `canonicalPath` + `repositoryId` (repository context) and advertises `code-tree` + `pull-requests` rels so the principal can return to repository code (REQ-WEB-002).
+  - Reactive cardinality: `Mono` per 0..1 request; no `block`/`subscribe`/unbounded collect in production chains; blocking JDBC runs on the adapter's dedicated bounded scheduler.
+- `PullRequestAccessDeniedException.java` (new, web-experience-adapter) — maps read/view denial to `403 Forbidden`; the adapter relays port denials, performs no policy.
+- `LocalAuthenticationConfiguration.java` (modified) — wired `SqlitePullRequestRepositoryAdapter` (bounded-scheduler JDBC), `PullRequestRestHandler`, and `pullRequestRestRoutes` as beans; added both PR routes to the authenticated() security matchers.
+- `ReqWeb002AcceptanceTest.java` (new) — Cucumber JUnit-platform runner filtered `@REQ-WEB-002`, glue `works.magrathea.git.repository.browsing.rest.acceptance`.
+- `RepositoryBrowsingRestSteps.java` (modified) — REQ-WEB-002 step definitions delegating to the real harness.
+- `RepositoryBrowsingRestAcceptanceHarness.java` (modified) — seeds a real SQLite PR store (open PR 42 + read/view permissions), wires the real `PullRequestRestHandler` into the RouterFunction, and replaces the anti-fake `requireCommitsAndPullRequestsSections` (link-presence-only) with real listing + detail route exchanges asserting PR 42 opens.
 
-## Evidence
-- `ReqWeb020AcceptanceTest` → GREEN: **1 scenario / 27 steps passed** (recorded cucumber summary at commit `99105f0`; surefire 198 tests / 0 failures / 0 errors / 197 skipped — only the `@REQ-WEB-020` scenario is active).
-- `acceptance-tests/target/req-web-020/management-run.json` — schema `req-web-020-management-evidence-v1`, status `implemented-not-e2e-validated`, 32 checks. Backend identified as `NamespaceCatalogRestHandler RouterFunction + SQLite adapter`, same-origin runtime `http://127.0.0.1:44755`, packaged index/bundle SHA-256 pinned.
-- Feature declared status remains `@not-implemented` (per planner instruction; not upgraded by evidence alone).
+## RED evidence
+- Baseline `./mvnw -q test-compile` → PASS (exit 0, HEAD d881b53, git clean apart from telemetry dirs).
+- REQ-WEB-001 baseline: 1 scenario / 9 steps GREEN before changes.
+- Active RED (`ReqWeb002AcceptanceTest`, explicit selector): `Expected status 200 but real exchange returned 500` at the pull-requests listing step and again at the PR detail step — the PR routes were absent (no `PullRequestRestHandler`). 1 scenario failed, listing/detail routes both non-200.
 
-## Verification evidence
-- `./mvnw -q test-compile` → PASS (exit 0).
-- REQ-WEB-020 acceptance: `./mvnw -pl acceptance-tests -am test -Dtest=ReqWeb020AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false` → GREEN (`tests=198 errors=0 skipped=197 failures=0`; recorded cucumber summary 1 scenario/27 steps passed).
-- Evidence JSON `acceptance-tests/target/req-web-020/management-run.json` generated with schema `req-web-020-management-evidence-v1`, status `implemented-not-e2e-validated`.
+## GREEN evidence (verification commands + outcomes)
+- `./mvnw -q test-compile` → PASS (exit 0; includes Vite build + copy-dist).
+- `./mvnw -pl acceptance-tests -am test -Dtest=ReqWeb001AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false` → GREEN: **1 scenario / 9 steps passed** (anti-fake PR-section fix included).
+- `./mvnw -pl acceptance-tests -am test -Dtest=ReqWeb002AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false` → GREEN: **1 scenario / 6 steps passed**.
+- `./mvnw -pl acceptance-tests -am test -Dtest=ReqAuth001AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false` → GREEN: **1 scenario / 11 steps passed** — full production Spring context assembles with the new beans (no wiring/assembly regression).
+- `git diff --check` → clean; `git diff --stat` shows 3 modified files (+239/-8) plus 3 new files.
+
+## Changed files (this slice)
+- New: `web-experience-adapter/.../adapter/PullRequestRestHandler.java`
+- New: `web-experience-adapter/.../adapter/PullRequestAccessDeniedException.java`
+- New: `acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqWeb002AcceptanceTest.java`
+- Modified: `bootstrap-application/.../bootstrap/LocalAuthenticationConfiguration.java`
+- Modified: `acceptance-tests/.../rest/acceptance/RepositoryBrowsingRestSteps.java`
+- Modified: `acceptance-tests/.../rest/acceptance/RepositoryBrowsingRestAcceptanceHarness.java`
+
+## Status wording
+- Backend PR REST surface: `implemented-not-e2e-validated` (validated at real-RouterFunction acceptance level; full production-boot e2e of the PR routes not yet exercised, though the production context assembles).
+- REQ-WEB-002 feature declared status: preserved `@not-implemented` (frontend does not render the PR surface yet).
 
 ## Provenance
 - `implementationPromptVersion: bdd-java-story-driven-v6`
@@ -26,24 +48,16 @@ After `gherkin-writer` reconciled the REQ-WEB-020 management scenario with the r
 - `toolRegistryFingerprint: UNAVAILABLE (no harness tool registry trace supplied)`
 - `captureMode: UNAVAILABLE (no harness raw-event-stream trace variables supplied)`
 - `implementationTraceId: unavailable` ; `rawEventStreamLocation: unavailable`
-- `baseCommit: db5730c89d10e3a0a0b601881df9bbda7d235a1f` ; `baseTree: d36227d0995240aff2ad8fbc188ce5fab07d3206`
-- `finalCommit: 99105f066976e07dfedca794c7b3577a609f4eb8` ; `finalTree: c337ce6aac7a6ecd118b0f82508556555ae16e6d` (delivered Cucumber glue, working tree clean)
-- `filesChanged`:
-  - `acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqWeb020ManagementAcceptanceHarness.java` (new, 1818 lines)
-  - `acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqWeb020ManagementSteps.java` (new, 223 lines)
-  - `acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqWeb020PackagedRuntimeSteps.java` (removed 5 orphaned @Then; 46 lines changed)
-- `preEditHashes/postEditHashes` (at commit `99105f0`):
-  - `ReqWeb020ManagementAcceptanceHarness.java` post: `800de71e274e15901e255cd60d44c6cf20a8bbed7b2cfa78272a232ee54d5624`
-  - `ReqWeb020ManagementSteps.java` post: `bc82636514b607d6bd50c5f940c1664d82fa84803e8b8a9ec06d4f0fc8c7e016`
-  - `ReqWeb020PackagedRuntimeSteps.java` pre: `7528bc1903b4dde6229e324c6dd634a44fd793a6dc11906b828f4fc93573738d` ; post: `e53ab27261d2d6bfe7a83fcdb5192aa4cf3977de9069db37da19f22834432f1d`
-- `redEvidence`: REQ-WEB-020 management scenario undefined glue (0 matching steps) before glue delivery
-- `greenEvidence`: `ReqWeb020AcceptanceTest` 1 scenario/27 steps passed; `management-run.json` schema `req-web-020-management-evidence-v1` status `implemented-not-e2e-validated`
-- `verificationCommands`: `./mvnw -q test-compile` (PASS); `./mvnw -pl acceptance-tests -am test -Dtest=ReqWeb020AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false` (GREEN)
-- `datasetRecordingRequested: false`
+- `baseCommit: d881b536f13fb19a25dfd8b0fab96ce5d03837ca` ; `baseTree: 112f4b7cdb987dbbbab8be90e82499e281169b8b`
+- `finalCommit: d881b536f13fb19a25dfd8b0fab96ce5d03837ca` (HEAD unchanged; working tree carries the slice changes, not committed) ; `finalTree: 112f4b7cdb987dbbbab8be90e82499e281169b8b` (tree unchanged at HEAD)
+- `redEvidence`: REQ-WEB-002 runner 1 scenario failed, PR listing/detail routes 500/absent
+- `greenEvidence`: REQ-WEB-001 1/1 scenario 9/9 steps; REQ-WEB-002 1/1 scenario 6/6 steps; REQ-AUTH-001 1/1 scenario 11/11 steps; reactor test-compile EXIT=0
+- `verificationCommands`: see GREEN evidence above
+- `preEditHashes` (HEAD): harness `35969602f3868a0d3341100078de46dbf759117f`, steps `af19b5b8bbca75c33e512f359a96693672ff0180`, config `9201f4feeae8864cf0ba733349c7ab59c35bdb6c`
+- `postEditHashes` (working tree): harness `6ad0522e74c62c93cf123e784ef6f706b43f8e77`, steps `68b6deb1fb7e0c50f4b0b766eb9b6f208b05a7e6`, config `29f5c1da3bcae90ac449b1a89c0da56f899f803b`, runner `84f09fd079e31359f1c24f7b2368583d6c76e6a0`, handler `5a933d0aa554e68d58e0a4c85026a71a5365fce5`, denied-exc `29b91a507f02378aceb5b41a76f3d290eef1f3cb`
+- `datasetRecordingRequested: false` (mandatory for every story-driven handoff)
 - `datasetWriterStatus: NOT_APPLICABLE_STORY_DRIVEN`
 
-## Handoff corrections (this review slice)
-Per review findings REQWEB020-HANDOFF-001 and REQWEB020-EVIDENCE-001, this handoff was updated from the earlier `SPECIFICATION_AMBIGUITY` STOP text to describe the ACTUAL delivered work at `99105f0`, and the evidence JSONs' baseline was corrected to the authoritative `BL-REQWEB020-SPA-UI-v1` (docs/baseline-reqweb020-spa-ui-continuation-receipt.md, SHA-256 `ed516c79b0c79494eac058014484bb4de3bdb625375d2713e941fd47e42fc848`):
-- `acceptance-tests/target/req-web-020/management-run.json` — `baselineId` → `BL-REQWEB020-SPA-UI-v1`, added `baselineSha256`.
-- `graphical-web-frontend/test-results/req-web-020-deployed-browser-e2e/browser-validation-report.json` — `baselineId` → `BL-REQWEB020-SPA-UI-v1`, added `baselineSha256`.
-Check results were not altered. REQ-WEB-020 is NOT claimed `@implemented-and-validated`.
+## Next step for planner
+- Frontend must render the PR listing/detail surface for REQ-WEB-002 to promote to `@implemented-and-validated`; until then the feature status remains `@not-implemented`.
+- Independent `requirements-quality-reviewer` run against baseline `BL-REQWEB-GHFAM-IA-v1` before milestone promotion.

@@ -32,6 +32,11 @@ import org.springframework.web.server.WebHandler;
 import reactor.core.publisher.Mono;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
+import works.magrathea.git.code.review.infrastructure.SqlitePullRequestRepositoryAdapter;
+import works.magrathea.git.code.review.repository.application.ListOpenPullRequestsPort;
+import works.magrathea.git.code.review.repository.application.LoadPullRequestPort;
+import works.magrathea.git.code.review.repository.application.ResolvePrincipalReadPermissionPort;
+import works.magrathea.git.code.review.repository.application.ResolvePrincipalViewPullRequestPort;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingUseCases;
 import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort;
 import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Allowed;
@@ -59,6 +64,7 @@ import works.magrathea.git.namespace.catalog.repository.application.NamespaceGro
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
 import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
+import works.magrathea.git.web.experience.adapter.PullRequestRestHandler;
 import works.magrathea.git.web.experience.adapter.RepositoryBrowsingRestHandler;
 
 /**
@@ -98,7 +104,12 @@ final class RepositoryBrowsingRestAcceptanceHarness implements AutoCloseable {
     private LocalBareHostedRepositoryReadAdapter hostedReads;
     private RepositoryBrowsingUseCases browsing;
     private RepositoryBrowsingRestHandler handler;
+    private SqlitePullRequestRepositoryAdapter prStore;
     private WebTestClient client;
+
+    private static final String PR_42 = "42";
+    private static final String PR_SOURCE_REF = "refs/heads/feature/navigation";
+    private static final String PR_TARGET_REF = "refs/heads/main";
 
     private String principalId = "alice";
     private NamespacePath groupPath;
@@ -155,13 +166,27 @@ final class RepositoryBrowsingRestAcceptanceHarness implements AutoCloseable {
                 java.net.URI.create("https://git.example.test"),
                 catalog, browsing);
 
+        // Pull-request surface (REQ-WEB-002): a real SQLite store is seeded with
+        // open PR 42 and the current principal's read/view permissions so the
+        // pull-requests listing/detail routes can be exercised end to end.
+        prStore = new SqlitePullRequestRepositoryAdapter(
+                "jdbc:sqlite:" + scenarioRoot.resolve("pull-requests.sqlite"), 1, 32);
+        prStore.initialize().block();
+
+        PullRequestRestHandler prHandler = new PullRequestRestHandler(
+                java.net.URI.create("https://git.example.test"), catalog,
+                (ListOpenPullRequestsPort) prStore,
+                (LoadPullRequestPort) prStore,
+                (ResolvePrincipalReadPermissionPort) prStore,
+                (ResolvePrincipalViewPullRequestPort) prStore);
+
         // The repository page and group page surfaces come from the real
         // namespace-catalog REST handler; the code-view routes come from the
         // repository-browsing handler. Both are driven through one WebTestClient.
         NamespaceCatalogRestHandler catalogHandler = new NamespaceCatalogRestHandler(
                 java.net.URI.create("https://git.example.test"), catalog);
         WebHandler routes = RouterFunctions.toWebHandler(
-                handler.routes().and(catalogHandler.routes()));
+                handler.routes().and(catalogHandler.routes()).and(prHandler.routes()));
         WebHandler auth = exchange -> routes.handle(exchange.mutate()
                 .principal(Mono.just((Principal) () -> principalId))
                 .build());
@@ -225,6 +250,10 @@ final class RepositoryBrowsingRestAcceptanceHarness implements AutoCloseable {
                 .block();
         provisioning.provision(roadRunnerId).block();
         seedRoadRunnerCommits();
+        // Every repository page opens a pull-requests section that must actually
+        // open a real open PR (anti-fake acceptance), so seed PR data and the
+        // principal's read/view permissions for the repository.
+        seedPullRequest();
     }
 
     private void seedRoadRunnerCommits() {
@@ -300,6 +329,46 @@ final class RepositoryBrowsingRestAcceptanceHarness implements AutoCloseable {
     ExchangeResult browseCommits(String repositoryId) {
         return exchange(client.get().uri(
                 "/api/repositories/{repositoryId}/commits", repositoryId));
+    }
+
+    /** GET /api/repositories/{repositoryId}/pull-requests — the open-PR listing. */
+    ExchangeResult openPullRequests(String repositoryId) {
+        return exchange(client.get().uri(
+                "/api/repositories/{repositoryId}/pull-requests", repositoryId));
+    }
+
+    /** GET /api/repositories/{repositoryId}/pull-requests/{pullRequestId} — PR detail. */
+    ExchangeResult openPullRequest(String repositoryId, String pullRequestId) {
+        return exchange(client.get().uri(
+                "/api/repositories/{repositoryId}/pull-requests/{pullRequestId}",
+                repositoryId, pullRequestId));
+    }
+
+    /** Seeds an open pull request and the principal's read/view permissions. */
+    void seedPullRequest() {
+        prStore.open(roadRunnerId.toString(), PR_42, PR_SOURCE_REF, PR_TARGET_REF,
+                "0000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000", "Improve navigation")
+                .block();
+        prStore.setReadPermission(roadRunnerId.toString(), principalId, true).block();
+        prStore.setViewPermission(roadRunnerId.toString(), PR_42, principalId, true).block();
+    }
+
+    /**
+     * Establishes the REQ-WEB-002 code-view context: nested group, repository,
+     * open PR 42, and the repository page. The repository path is parsed from the
+     * full canonical path {@code group/subgroup/repository}.
+     */
+    void prepareCodeView(String fullPath) {
+        String[] segments = fullPath.split("/");
+        require(segments.length == 3, "expected group/subgroup/repository path");
+        seedGroup(segments[0] + "/" + segments[1]);
+        seedRepository(segments[0] + "/" + segments[1], segments[2]);
+        openRepositoryPage();
+    }
+
+    String roadRunnerFullPath() {
+        return roadRunnerPath.canonicalPath();
     }
 
     private ExchangeResult exchange(WebTestClient.RequestHeadersSpec<?> request) {
@@ -386,12 +455,82 @@ final class RepositoryBrowsingRestAcceptanceHarness implements AutoCloseable {
         require(commits != null && !commits.isEmpty(), "commits section lists history");
         requireEqual(roadRunnerCommitId, commits.get(0).get("objectId"),
                 "commits section anchored to captured tip");
-        // pull-requests is a navigation affordance advertised on the repository
-        // page; its listing REST surface is REQ-WEB-002 scope.
-        Map<String, Object> pageLinks = (Map<String, Object>) repositoryPage.get("_links");
-        require(pageLinks != null
-                        && pageLinks.containsKey("urn:magrathea-git:rel:pull-requests"),
-                "pull-requests section is reachable via the advertised navigation");
+        // pull-requests is advertised on the repository page; the section actually
+        // opens only when its listing/detail REST surface returns a real open PR.
+        requirePullRequestsSection(expectedPath);
+    }
+
+    /**
+     * Exercises the real pull-requests listing and detail routes and asserts a
+     * real open PR opens (REQ-WEB-002). A link alone is not acceptance evidence.
+     */
+    void requirePullRequestsSection(String expectedPath) {
+        ExchangeResult listing = openPullRequests(roadRunnerId.toString());
+        listing.requireStatus(200);
+        Map<String, Object> listingJson = listing.checkedJson();
+        requireEqual(expectedPath, listingJson.get("canonicalPath"),
+                "pull-requests canonical path");
+        List<String> openIds = (List<String>) listingJson.get("pullRequests");
+        require(openIds != null && openIds.contains(PR_42),
+                "pull-requests section lists open PR " + PR_42
+                        + " body=" + listing.body);
+
+        ExchangeResult detail = openPullRequest(roadRunnerId.toString(), PR_42);
+        detail.requireStatus(200);
+        Map<String, Object> detailJson = detail.checkedJson();
+        requireEqual(expectedPath, detailJson.get("canonicalPath"),
+                "pull-request detail canonical path");
+        requireEqual(PR_42, detailJson.get("pullRequestId"),
+                "pull-request detail identity");
+        requireEqual("OPEN", detailJson.get("status"),
+                "pull-request detail status");
+    }
+
+    void requirePullRequestDetail(String expectedPath, String pullRequestId) {
+        requireEqual(PR_42, pullRequestId, "scenario pull request identity");
+        ExchangeResult detail = openPullRequest(roadRunnerId.toString(), pullRequestId);
+        detail.requireStatus(200);
+        Map<String, Object> json = detail.checkedJson();
+        requireEqual(expectedPath, json.get("canonicalPath"),
+                "pull-request detail canonical path");
+        requireEqual(roadRunnerId.toString(), json.get("repositoryId"),
+                "pull-request detail stable repository identity");
+        requireEqual(pullRequestId, json.get("pullRequestId"),
+                "pull-request detail identity");
+        requireEqual("OPEN", json.get("status"), "pull-request detail status");
+    }
+
+    void requireRepositoryContextPreserved(String expectedPath, String pullRequestId) {
+        requireEqual(PR_42, pullRequestId, "scenario pull request identity");
+        Map<String, Object> json = openPullRequest(
+                roadRunnerId.toString(), pullRequestId).checkedJson();
+        requireEqual(expectedPath, json.get("canonicalPath"),
+                "pull-request detail preserves repository path");
+        requireEqual(roadRunnerId.toString(), json.get("repositoryId"),
+                "pull-request detail preserves repository identity");
+        Map<String, Object> links = (Map<String, Object>) json.get("_links");
+        require(links != null && links.containsKey("urn:magrathea-git:rel:code-tree")
+                        && links.containsKey("urn:magrathea-git:rel:pull-requests"),
+                "pull-request detail preserves code/pull-requests breadcrumb context");
+    }
+
+    void requireReturnToCode(String expectedPath, String pullRequestId) {
+        requireEqual(PR_42, pullRequestId, "scenario pull request identity");
+        Map<String, Object> json = openPullRequest(
+                roadRunnerId.toString(), pullRequestId).checkedJson();
+        Map<String, Object> links = (Map<String, Object>) json.get("_links");
+        require(links != null && links.containsKey("urn:magrathea-git:rel:code-tree"),
+                "pull-request detail advertises return-to-code navigation");
+        // Following the advertised code-tree link lands on the real code route.
+        ExchangeResult code = browseTree(roadRunnerId.toString());
+        code.requireStatus(200);
+        Map<String, Object> codeJson = code.checkedJson();
+        requireEqual(expectedPath, codeJson.get("canonicalPath"),
+                "return-to-code canonical path");
+        List<Map<String, Object>> entries =
+                (List<Map<String, Object>>) codeJson.get("entries");
+        require(entries != null && !entries.isEmpty(),
+                "return-to-code reopens the file browser");
     }
 
     void requireFileOpenable() {
@@ -421,6 +560,12 @@ final class RepositoryBrowsingRestAcceptanceHarness implements AutoCloseable {
         }
         try {
             if (catalogStore != null) catalogStore.close();
+        } catch (RuntimeException closeFailure) {
+            if (failure != null) failure.addSuppressed(closeFailure);
+            else failure = closeFailure;
+        }
+        try {
+            if (prStore != null) prStore.close();
         } catch (RuntimeException closeFailure) {
             if (failure != null) failure.addSuppressed(closeFailure);
             else failure = closeFailure;

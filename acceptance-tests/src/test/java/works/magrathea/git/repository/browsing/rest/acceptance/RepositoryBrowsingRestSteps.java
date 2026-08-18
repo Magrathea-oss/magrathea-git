@@ -74,4 +74,52 @@ public final class RepositoryBrowsingRestSteps {
     public void canOpenCommitsAndPullRequests(String principalId, String fullPath) {
         harness().requireCommitsAndPullRequestsSections(fullPath);
     }
+
+    // ---- REQ-WEB-002: move between code and pull request work ----
+
+    @Given("principal {string} is viewing the code of repository {string}")
+    public void principalIsViewingCode(String principalId, String fullPath) {
+        requirePrincipal("alice", principalId);
+        harness().prepareCodeView(fullPath);
+    }
+
+    @When("{string} navigates from the code section to the pull requests section")
+    public void navigatesToPullRequests(String principalId) {
+        requirePrincipal("alice", principalId);
+        harness().requirePullRequestsSection(harness().roadRunnerFullPath());
+    }
+
+    @When("opens pull request {string}")
+    public void opensPullRequest(String pullRequestId) {
+        harness().requirePullRequestDetail(harness().roadRunnerFullPath(), pullRequestId);
+    }
+
+    @Then("the page still identifies repository {string}")
+    public void pageStillIdentifiesRepository(String fullPath) {
+        requireEqual(fullPath, harness().roadRunnerFullPath(), "repository path");
+    }
+
+    @Then("the repository identifier and its GitHub-familiar breadcrumb or tab context are preserved")
+    public void repositoryContextPreserved() {
+        harness().requireRepositoryContextPreserved(
+                harness().roadRunnerFullPath(), "42");
+    }
+
+    @Then("{string} can return from pull request {string} to the repository code section")
+    public void canReturnToCode(String principalId, String pullRequestId) {
+        requirePrincipal("alice", principalId);
+        requireEqual("42", pullRequestId, "scenario pull request identity");
+        harness().requireReturnToCode(harness().roadRunnerFullPath(), pullRequestId);
+    }
+
+    private static void requirePrincipal(String expected, String actual) {
+        requireEqual(expected, actual, "scenario principal");
+    }
+
+    private static void requireEqual(String expected, String actual, String label) {
+        if (!expected.equals(actual)) {
+            throw new AssertionError(label + " expected '" + expected
+                    + "' but was '" + actual + "'");
+        }
+    }
 }
