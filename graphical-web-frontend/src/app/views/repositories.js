@@ -399,7 +399,7 @@ function createCommitsSection({ state }) {
   return section;
 }
 
-function createPullRequestsSection({ state }) {
+function createPullRequestsSection({ state, router }) {
   const section = createViewElement('section', {
     className: 'repository-section repository-section--pull-requests',
     attributes: { 'aria-labelledby': 'repository-pull-requests-title' },
@@ -407,13 +407,116 @@ function createPullRequestsSection({ state }) {
   appendViewChildren(section, createSectionHeading({
     id: 'repository-pull-requests-title',
     title: 'Pull requests',
-    description: 'Advertised repository navigation; pull-request work is not yet live in this shell.',
+    description: 'Open pull requests from the live repository representation; only values present in the response are shown.',
   }));
-  appendViewChildren(section, createStatusPanel({
-    tone: 'empty',
-    title: 'Pull requests advertised, not yet live',
-    message: 'The repository detail advertises a pull-requests affordance, but no pull-request endpoint is implemented in this shell yet.',
-  }));
+
+  const pullRequests = state?.pullRequests ?? {
+    representation: null,
+    offline: false,
+    loading: false,
+  };
+  if (pullRequests.loading === true) {
+    appendViewChildren(section, createLoadingStatus('Pull requests'));
+  }
+  if (pullRequests.offline === true) {
+    appendViewChildren(section, createStatusPanel({
+      tone: 'danger',
+      title: 'Pull requests unavailable',
+      message: 'The open pull-request listing could not be loaded.',
+      role: 'alert',
+      live: 'assertive',
+    }));
+  }
+
+  const listing = pullRequests.representation;
+  if (listing != null) {
+    const list = Array.isArray(listing.pullRequests) ? listing.pullRequests : [];
+    if (list.length === 0) {
+      appendViewChildren(section, createStatusPanel({
+        tone: 'empty',
+        title: 'No open pull requests',
+        message: 'The current repository has no open pull requests.',
+      }));
+    } else {
+      const prList = createViewElement('ul', { className: 'pull-request-list' });
+      for (const id of list) {
+        const item = createViewElement('li', { className: 'pull-request-item' });
+        const label = `PR ${id}`;
+        if (typeof router?.openPullRequest === 'function') {
+          const button = createViewElement('button', {
+            className: 'pull-request-entry',
+            text: label,
+            attributes: { type: 'button', 'data-pull-request-id': String(id) },
+          });
+          button.addEventListener('click', () => void router.openPullRequest(String(id)));
+          appendViewChildren(item, button);
+        } else {
+          appendViewChildren(item, createViewElement('span', {
+            className: 'pull-request-entry pull-request-entry--inert',
+            text: label,
+          }));
+        }
+        appendViewChildren(prList, item);
+      }
+      appendViewChildren(section, prList);
+    }
+    if (listing.page?.truncated === true) {
+      appendViewChildren(section, createStatusPanel({
+        tone: 'notice',
+        title: 'Pull requests truncated',
+        message: 'Additional open pull requests remain beyond this bounded page.',
+      }));
+    }
+  } else if (!pullRequests.loading && !pullRequests.offline) {
+    appendViewChildren(section, createStatusPanel({
+      tone: 'empty',
+      title: 'No pull-request listing',
+      message: 'The current representation advertises no pull-requests affordance to load.',
+    }));
+  }
+
+  // PR detail — identifies the repository canonical path + PR number and renders
+  // only values present in the live detail response (REQ-WEB-002).
+  const detail = state?.pullRequestDetail;
+  if (detail?.loading === true) {
+    appendViewChildren(section, createLoadingStatus('Pull request'));
+  } else if (detail?.offline === true) {
+    appendViewChildren(section, createStatusPanel({
+      tone: 'danger',
+      title: 'Pull request unavailable',
+      message: 'The requested pull request could not be loaded.',
+      role: 'alert',
+      live: 'assertive',
+    }));
+  } else if (detail?.representation != null) {
+    const pr = detail.representation;
+    const repository = state?.representation ?? {};
+    const canonicalPath = repository.canonicalPath ?? repository.canonicalRoute ?? '';
+    const prLabel = `PR ${pr.pullRequestId ?? ''}`;
+    appendViewChildren(section, createViewElement('h3', {
+      className: 'pull-request-detail-heading',
+      text: prLabel,
+    }));
+    if (pr.title) {
+      appendViewChildren(section, createViewElement('p', {
+        className: 'pull-request-title',
+        text: pr.title,
+      }));
+    }
+    appendViewChildren(section, createViewElement('p', {
+      className: 'pull-request-context',
+      text: canonicalPath
+        ? `${canonicalPath} · ${prLabel}`
+        : prLabel,
+    }));
+    if (pr.status) {
+      appendViewChildren(section, createViewElement('p', {
+        className: 'pull-request-status',
+        text: `Status: ${pr.status}`,
+      }));
+    }
+  }
+
   return section;
 }
 
@@ -473,7 +576,7 @@ function createRepositoryPage({ state, router }) {
   if (activeSection === 'commits') {
     appendViewChildren(section, createCommitsSection({ state }));
   } else if (activeSection === 'pull-requests') {
-    appendViewChildren(section, createPullRequestsSection({ state }));
+    appendViewChildren(section, createPullRequestsSection({ state, router }));
   } else {
     appendViewChildren(section, createCodeSection({ state, router }));
   }

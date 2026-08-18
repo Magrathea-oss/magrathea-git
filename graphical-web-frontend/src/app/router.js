@@ -421,12 +421,81 @@ export function createRouter({ rootEl, halClient, render }) {
     }
   }
 
-  // goPullRequests — open the advertised pull-requests section. Pull requests is a
-  // repository-page navigation affordance (REQ-WEB-001), but no live pull-requests
-  // endpoint is implemented yet (REQ-WEB-002 @not-implemented), so opening the
-  // section renders a truthful planned state rather than a fabricated list.
+  // goPullRequests — fetch the live open-PR listing from the advertised
+  // pull-requests href (REQ-WEB-002). It follows the advertised link one level at
+  // a time; without an advertised pull-requests link the section stays truthful
+  // (empty/offline) rather than synthesizing a route where a link is absent.
   async function goPullRequests() {
-    navigate({ ...state, section: 'pull-requests' });
+    const pullRequestsHref = state?.code?.pullRequests;
+    const hasPullRequests =
+      typeof pullRequestsHref === 'string' && pullRequestsHref.trim() !== '';
+    navigate({
+      ...state,
+      section: 'pull-requests',
+      pullRequests: { representation: null, offline: false, loading: hasPullRequests },
+    });
+    if (!hasPullRequests || typeof halClient?.fetchPullRequests !== 'function') {
+      navigate({
+        ...state,
+        section: 'pull-requests',
+        pullRequests: { representation: null, offline: true, loading: false },
+      });
+      return;
+    }
+    try {
+      const representation = await halClient.fetchPullRequests(pullRequestsHref);
+      navigate({
+        ...state,
+        section: 'pull-requests',
+        pullRequests: { representation, offline: false, loading: false },
+      });
+    } catch {
+      navigate({
+        ...state,
+        section: 'pull-requests',
+        pullRequests: { representation: null, offline: true, loading: false },
+      });
+    }
+  }
+
+  // openPullRequest — open one pull-request detail while preserving repository
+  // context (REQ-WEB-002). The detail is reached from the advertised pull-requests
+  // href with the documented PR id (PullRequestRestHandler PULL_REQUEST_ROUTE);
+  // it never constructs a route where a pull-requests link is absent.
+  async function openPullRequest(pullRequestId) {
+    const pullRequestsHref = state?.code?.pullRequests;
+    const hasListing =
+      typeof pullRequestsHref === 'string' && pullRequestsHref.trim() !== '';
+    navigate({
+      ...state,
+      section: 'pull-requests',
+      pullRequestDetail: { representation: null, offline: false, loading: hasListing },
+    });
+    if (!hasListing || typeof halClient?.fetchPullRequest !== 'function') {
+      navigate({
+        ...state,
+        section: 'pull-requests',
+        pullRequestDetail: { representation: null, offline: true, loading: false },
+      });
+      return;
+    }
+    try {
+      const representation = await halClient.fetchPullRequest(
+        pullRequestsHref,
+        pullRequestId,
+      );
+      navigate({
+        ...state,
+        section: 'pull-requests',
+        pullRequestDetail: { representation, offline: false, loading: false },
+      });
+    } catch {
+      navigate({
+        ...state,
+        section: 'pull-requests',
+        pullRequestDetail: { representation: null, offline: true, loading: false },
+      });
+    }
   }
 
   // goCode — return to the repository code (file browser) section, preserving
@@ -470,6 +539,7 @@ export function createRouter({ rootEl, halClient, render }) {
     goCode,
     goCommits,
     goPullRequests,
+    openPullRequest,
     createRootGroup,
     createSubgroup,
     createRepository,

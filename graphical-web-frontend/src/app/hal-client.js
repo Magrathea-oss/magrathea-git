@@ -158,6 +158,38 @@ export function createHalClient({ getToken }) {
     return readJson(response);
   }
 
+  // Pull-request REST surfaces (REQ-WEB-002). Each fetch stays same-origin with
+  // the caller-owned memory bearer and follows an advertised pull-requests href
+  // when one exists.
+  //
+  // fetchPullRequests — follow the advertised pull-requests href to the open-PR
+  // listing (GET /api/repositories/{repositoryId}/pull-requests). The repository
+  // detail advertises a pull-requests rel resolving to the live listing route;
+  // it never constructs a route where a pull-requests link is absent.
+  async function fetchPullRequests(pullRequestsHref) {
+    const response = await request(toRelative(pullRequestsHref));
+    return readJson(response);
+  }
+
+  // fetchPullRequest — open one pull-request detail while preserving repository
+  // context. The listing representation advertises self + code-tree but never a
+  // per-PR rel, so the detail is reached through the documented well-known surface
+  // /api/repositories/{repositoryId}/pull-requests/{pullRequestId}
+  // (PullRequestRestHandler PULL_REQUEST_ROUTE) built from the live listing href —
+  // the same documented-surface precedent the client uses for the repository blob
+  // (fetchFile), never a route derived where a link is advertised. If the caller
+  // already passes the detail href itself, it is fetched directly.
+  async function fetchPullRequest(href, pullRequestId) {
+    const path = toRelative(href);
+    const base = path.replace(/\/$/, '');
+    if (base.endsWith(`/${encodeURIComponent(pullRequestId)}`)) {
+      const response = await request(base);
+      return readJson(response);
+    }
+    const response = await request(`${base}/${encodeURIComponent(pullRequestId)}`);
+    return readJson(response);
+  }
+
   // fetchFile — open the documented repository blob surface
   // /api/repositories/{repositoryId}/file?commitId=...&path=...
   // (RepositoryBrowsingRestHandler FILE_ROUTE). The current tree/file/commits
@@ -178,6 +210,8 @@ export function createHalClient({ getToken }) {
     fetchRepos,
     fetchTree,
     fetchCommits,
+    fetchPullRequests,
+    fetchPullRequest,
     fetchFile,
     createRootGroup,
     createSubgroup,

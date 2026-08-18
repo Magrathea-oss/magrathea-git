@@ -293,6 +293,63 @@ describe('hal-client repository code-view surfaces (REQ-WEB-001)', () => {
     expect(calls).toEqual(['/api/repositories/1/commits']);
   });
 
+  it('fetchPullRequests follows the advertised pull-requests href to the open-PR listing (REQ-WEB-002)', async () => {
+    const calls = [];
+    const fetchMock = vi.fn(async (path) => {
+      calls.push(path);
+      return response({
+        repositoryId: '11111111-2222-3333-4444-555555555555',
+        canonicalPath: 'engineering/platform/road-runner',
+        pullRequests: ['42'],
+        _links: {},
+      });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('window', { location: { origin: 'https://preview.magrathea.test' } });
+    const client = createHalClient({ getToken: () => 'test-only-memory-token' });
+
+    const listing = await client.fetchPullRequests(
+      '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests',
+    );
+
+    expect(listing.repositoryId).toBe('11111111-2222-3333-4444-555555555555');
+    expect(listing.pullRequests).toEqual(['42']);
+    expect(calls).toEqual([
+      '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests',
+    ]);
+  });
+
+  it('fetchPullRequest opens the PR detail from the advertised pull-requests listing href (REQ-WEB-002)', async () => {
+    const calls = [];
+    const fetchMock = vi.fn(async (path) => {
+      calls.push(path);
+      return response({
+        repositoryId: '11111111-2222-3333-4444-555555555555',
+        canonicalPath: 'engineering/platform/road-runner',
+        pullRequestId: '42',
+        sourceRef: 'feature/roadmap',
+        targetRef: 'main',
+        status: 'OPEN',
+        title: 'Add roadmap',
+        _links: {},
+      });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('window', { location: { origin: 'https://preview.magrathea.test' } });
+    const client = createHalClient({ getToken: () => 'test-only-memory-token' });
+
+    const detail = await client.fetchPullRequest(
+      '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests',
+      '42',
+    );
+
+    expect(detail.pullRequestId).toBe('42');
+    expect(detail.title).toBe('Add roadmap');
+    expect(calls).toEqual([
+      '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests/42',
+    ]);
+  });
+
   it('fetchFile opens the documented blob surface with the captured commit id and path', async () => {
     const calls = [];
     const fetchMock = vi.fn(async (path) => {

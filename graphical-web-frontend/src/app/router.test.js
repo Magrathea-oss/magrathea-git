@@ -508,7 +508,7 @@ describe('router repository code-view navigation (REQ-WEB-001)', () => {
     expect(rendered.blob.representation.path).toBe('src/main/App.java');
   });
 
-  it('goPullRequests opens the advertised pull-requests section without fabricating a live list', async () => {
+  it('goPullRequests fetches the live open-PR listing from the advertised pull-requests link (REQ-WEB-002)', async () => {
     const repository = {
       repositoryId: '11111111-2222-3333-4444-555555555555',
       name: 'road-runner',
@@ -524,11 +524,21 @@ describe('router repository code-view navigation (REQ-WEB-001)', () => {
         'urn:magrathea-git:rel:pull-requests': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests' },
       },
     };
+    const calls = [];
     const halClient = {
       fetchRoot: async () => null,
       fetchHref: async () => detail,
       fetchRepos: async () => null,
       fetchTree: async () => ({ entries: [], _links: {} }),
+      fetchPullRequests: async (href) => {
+        calls.push('pull-requests:' + href);
+        return {
+          repositoryId: '11111111-2222-3333-4444-555555555555',
+          canonicalPath: 'engineering/platform/road-runner',
+          pullRequests: ['42'],
+          _links: {},
+        };
+      },
     };
     let rendered = null;
     const router = createRouter({ rootEl: {}, halClient, render: (s) => { rendered = s; } });
@@ -537,7 +547,103 @@ describe('router repository code-view navigation (REQ-WEB-001)', () => {
     await router.goPullRequests();
 
     expect(rendered.section).toBe('pull-requests');
-    // No live pull-requests endpoint exists; no fabricated list is loaded.
-    expect(rendered.pullRequests).toBeUndefined();
+    expect(calls).toEqual([
+      'pull-requests:/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests',
+    ]);
+    expect(rendered.pullRequests.representation.pullRequests).toEqual(['42']);
+    expect(rendered.pullRequests.offline).toBe(false);
+  });
+
+  it('openPullRequest fetches and renders the PR detail while preserving repository context (REQ-WEB-002)', async () => {
+    const repository = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      _links: { self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' } },
+    };
+    const detail = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      _links: {
+        'urn:magrathea-git:rel:code-tree': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/tree' },
+        'urn:magrathea-git:rel:pull-requests': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests' },
+      },
+    };
+    const prCalls = [];
+    const halClient = {
+      fetchRoot: async () => null,
+      fetchHref: async () => detail,
+      fetchRepos: async () => null,
+      fetchTree: async () => ({ entries: [], _links: {} }),
+      fetchPullRequests: async () => ({
+        repositoryId: '11111111-2222-3333-4444-555555555555',
+        pullRequests: ['42'],
+        _links: {},
+      }),
+      fetchPullRequest: async (href, id) => {
+        prCalls.push(`${href}:${id}`);
+        return {
+          repositoryId: '11111111-2222-3333-4444-555555555555',
+          canonicalPath: 'engineering/platform/road-runner',
+          pullRequestId: '42',
+          sourceRef: 'feature/roadmap',
+          targetRef: 'main',
+          status: 'OPEN',
+          title: 'Add roadmap',
+          _links: {},
+        };
+      },
+    };
+    let rendered = null;
+    const router = createRouter({ rootEl: {}, halClient, render: (s) => { rendered = s; } });
+
+    await router.goRepository(repository, 'road-runner', []);
+    await router.goPullRequests();
+    await router.openPullRequest('42');
+
+    expect(rendered.section).toBe('pull-requests');
+    expect(prCalls).toEqual([
+      '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests:42',
+    ]);
+    expect(rendered.pullRequestDetail.representation.pullRequestId).toBe('42');
+    expect(rendered.pullRequestDetail.representation.title).toBe('Add roadmap');
+    // Repository context is preserved: the PR detail still carries the repository identity.
+    expect(rendered.representation).toBe(detail);
+    expect(rendered.code.pullRequests)
+      .toBe('/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests');
+  });
+
+  it('goPullRequests stays truthful (offline) when the repository advertises no pull-requests link', async () => {
+    const repository = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      _links: { self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' } },
+    };
+    const detail = {
+      repositoryId: '11111111-2222-3333-4444-555555555555',
+      name: 'road-runner',
+      canonicalPath: 'engineering/platform/road-runner',
+      _links: {
+        'urn:magrathea-git:rel:code-tree': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/tree' },
+      },
+    };
+    const halClient = {
+      fetchRoot: async () => null,
+      fetchHref: async () => detail,
+      fetchRepos: async () => null,
+      fetchTree: async () => ({ entries: [], _links: {} }),
+      fetchPullRequests: async () => { throw new Error('should not be called'); },
+    };
+    let rendered = null;
+    const router = createRouter({ rootEl: {}, halClient, render: (s) => { rendered = s; } });
+
+    await router.goRepository(repository, 'road-runner', []);
+    await router.goPullRequests();
+
+    expect(rendered.section).toBe('pull-requests');
+    expect(rendered.pullRequests.representation).toBeNull();
+    expect(rendered.pullRequests.offline).toBe(true);
   });
 });

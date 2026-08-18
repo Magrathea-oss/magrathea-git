@@ -78,6 +78,51 @@ describe('view renderers (REQ-WEB-020)', () => {
     expect(region.append).toHaveBeenCalled();
   });
 
+  it('repositories view renders the live open-PR listing and a PR detail (REQ-WEB-002)', () => {
+    stubDom();
+    const region = stubRegion();
+    const state = {
+      representation: {
+        repositoryId: '11111111-2222-3333-4444-555555555555',
+        name: 'road-runner',
+        canonicalPath: 'engineering/platform/road-runner',
+        _links: { self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' } },
+      },
+      offline: false,
+      loading: false,
+      section: 'pull-requests',
+      code: {
+        tree: '/api/repositories/11111111-2222-3333-4444-555555555555/tree',
+        commits: null,
+        pullRequests: '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests',
+      },
+      pullRequests: {
+        representation: {
+          repositoryId: '11111111-2222-3333-4444-555555555555',
+          canonicalPath: 'engineering/platform/road-runner',
+          pullRequests: ['42'],
+        },
+        offline: false,
+        loading: false,
+      },
+      pullRequestDetail: {
+        representation: {
+          repositoryId: '11111111-2222-3333-4444-555555555555',
+          canonicalPath: 'engineering/platform/road-runner',
+          pullRequestId: '42',
+          title: 'Add roadmap',
+          status: 'OPEN',
+          sourceRef: 'feature/roadmap',
+          targetRef: 'main',
+        },
+        offline: false,
+        loading: false,
+      },
+    };
+    expect(() => renderRepositoriesView({ state, region })).not.toThrow();
+    expect(region.append).toHaveBeenCalled();
+  });
+
   // REQ-WEB020-DRIFT-001: kind/VANILLA-driven UI behavior was removed. The
   // repository view must NOT infer a VANILLA repository kind from the
   // representation.name fallback and must NOT render a repository-kind guard
