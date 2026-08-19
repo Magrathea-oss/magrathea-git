@@ -428,6 +428,11 @@ public class LocalAuthenticationConfiguration {
      *       {@code POST /_internal/local-credential-exchange} exchange;</li>
      *   <li>authenticated() for the namespace-catalog listing and mutations
      *       (GET/POST on the root listing path and its descendants);</li>
+     *   <li>authenticated() for the repository-detail route
+     *       ({@code GET /api/repositories/{repositoryId}}) and the repository code-view
+     *       routes (tree/file/commits and pull-requests listing/detail) so an authenticated
+     *       principal may fetch a repository page and its code-view surfaces; everything
+     *       else falls to denyAll;</li>
      *   <li>denyAll for everything else;</li>
      *   <li>oauth2ResourceServer configured with the LOCAL bearer converter and
      *       entry point;</li>
@@ -476,6 +481,7 @@ public class LocalAuthenticationConfiguration {
                         .authenticated()
                         .pathMatchers(
                                 HttpMethod.GET,
+                                NamespaceCatalogRestHandler.REPOSITORY_FETCH_ROUTE,
                                 RepositoryBrowsingRestHandler.TREE_ROUTE,
                                 RepositoryBrowsingRestHandler.FILE_ROUTE,
                                 RepositoryBrowsingRestHandler.COMMITS_ROUTE,

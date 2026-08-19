@@ -78,7 +78,7 @@ public final class NamespaceCatalogRestHandler {
     static final String SUBGROUP_LISTING_ROUTE = "/api/groups/{groupId}/groups";
     static final String REPOSITORY_LISTING_ROUTE =
             "/api/groups/{groupId}/repositories";
-    static final String REPOSITORY_FETCH_ROUTE = "/api/repositories/{repositoryId}";
+    public static final String REPOSITORY_FETCH_ROUTE = "/api/repositories/{repositoryId}";
 
     static final String SELF_REL = "self";
     static final String CREATE_ROOT_GROUP_REL =

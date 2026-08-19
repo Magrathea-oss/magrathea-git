@@ -147,6 +147,20 @@ Business Need: Protect each installation with one explicit stateless authenticat
     And production functional and annotated HTTP route mappings contain no recovery or password-reset route
     And method-appropriate live HTTP probes of recovery and password-reset candidate surfaces are indistinguishable from an unmapped control and leave the principal, credential, signing material, and audit marker unchanged
 
+  @REQ-AUTH-006 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Expose the repository-detail route only to an authenticated principal
+    Given "LOCAL" mode is configured for installation "8eaa35a0-9cf0-45b9-862f-14d3cb90f9a1"
+    And its immutable local administrator principal is "86bbc59a-fdb8-47f7-9254-ece0389a637d"
+    And the local access-token profile requires exactly header member set "{alg,typ,kid}" and no other header member, with a trusted ES256 signature under the current opaque "kid" and exact type "magrathea-local-access+jwt"
+    And it requires exactly claim member set "{iss,sub,aud,iat,nbf,exp,jti}" and no other claim member, with the exact installation issuer, administrator subject, and installation API audience
+    And "jti" is a canonical unpadded base64url value that decodes to at least 16 bytes, while issuance randomness remains REQ-AUTH-002 behavior
+    And "iat" and "nbf" may not be more than the configured 30 seconds in the future, "nbf" equals "iat", "exp" is exactly 15 minutes after "iat", and the token contains no role or permission grant
+    And "LOCAL" mode has no persistent security context from a prior request
+    When an anonymous real production WebFlux HTTP GET request to "/api/repositories/11111111-2222-3333-4444-555555555555" for the repository-detail route is sent
+    Then that repository-detail route requires authentication and returns the generic 401 bearer challenge
+    When the admitted local administrator requests that repository-detail route with a current valid bearer
+    Then the repository-detail route is authenticated-and-exposed and reaches the repository handler rather than the deny-all boundary
+
   @REQ-SEC-001 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario Outline: Validate one security mode and its network trust boundary before listener bind
     Given the installation has <configuration>

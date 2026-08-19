@@ -16,6 +16,11 @@ public final class LocalBearerAdmissionSteps {
         harness.close();
     }
 
+    @After("@REQ-AUTH-006")
+    public void closeRepositoryDetailHarness() throws Exception {
+        harness.close();
+    }
+
     @Given("{string} mode is configured for installation {string}")
     public void localModeIsConfiguredForInstallation(String mode, String installationId)
             throws Exception {
@@ -128,5 +133,35 @@ public final class LocalBearerAdmissionSteps {
                     + " session, or alternate authentication path is created or accepted")
     public void noAlternateAuthenticationStateOrPath(String sessionType) {
         harness.assertNoAlternateAuthenticationState(sessionType);
+    }
+
+    // ---------------------------------------------------------------------
+    // REQ-AUTH-006: the repository-detail route must be authenticated-and-exposed
+    // through the real LOCAL security filter chain, not swallowed by denyAll.
+    // ---------------------------------------------------------------------
+
+    @Given(
+            "^an anonymous real production WebFlux HTTP GET request to \"([^\"]+)\" for the"
+                    + " repository-detail route is sent$")
+    public void anonymousRepositoryDetailGetIsSent(String path) {
+        harness.probeAnonymousRepositoryDetail(path);
+    }
+
+    @Then("^that repository-detail route requires authentication and returns the generic 401"
+            + " bearer challenge$")
+    public void repositoryDetailRouteRequiresAuthentication() {
+        harness.assertAnonymousRepositoryDetailRequiresAuthentication();
+    }
+
+    @When("^the admitted local administrator requests that repository-detail route with a"
+            + " current valid bearer$")
+    public void admittedLocalAdministratorRequestsRepositoryDetail() {
+        harness.probeAdmittedRepositoryDetail();
+    }
+
+    @Then("^the repository-detail route is authenticated-and-exposed and reaches the repository"
+            + " handler rather than the deny-all boundary$")
+    public void repositoryDetailRouteAuthenticatedAndExposed() {
+        harness.assertRepositoryDetailAuthenticatedAndExposed();
     }
 }

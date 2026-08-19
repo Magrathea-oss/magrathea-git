@@ -86,6 +86,9 @@ final class LocalBearerAdmissionAcceptanceHarness implements AutoCloseable {
     private String presentedCarrier;
     private SignedJWT presentedToken;
     private String expectedOutcome;
+    private String repositoryDetailPath;
+    private HttpExchange anonymousRepositoryDetail;
+    private HttpExchange admittedRepositoryDetail;
 
     void configureLocalInstallation(String mode, String installation) throws IOException {
         assertEquals("LOCAL", mode, "The exact authentication mode changed");
@@ -328,6 +331,55 @@ final class LocalBearerAdmissionAcceptanceHarness implements AutoCloseable {
                 "A prior bearer request created server-side authentication state");
         assertEquals(anonymousDiscovery.body(), afterCredential.body(),
                 "A prior bearer request changed later anonymous discovery");
+    }
+
+    // ---------------------------------------------------------------------
+    // REQ-AUTH-006: repository-detail route exposure through the real security
+    // filter chain and the real NamespaceCatalogRestHandler RouterFunction.
+    // ---------------------------------------------------------------------
+
+    void probeAnonymousRepositoryDetail(String path) {
+        repositoryDetailPath = path;
+        startProductionRuntime();
+        anonymousRepositoryDetail = get(path, request -> request);
+    }
+
+    void assertAnonymousRepositoryDetailRequiresAuthentication() {
+        assertNotNull(anonymousRepositoryDetail,
+                "The anonymous repository-detail probe did not complete");
+        assertEquals(401, anonymousRepositoryDetail.status(),
+                "The repository-detail route was not protected by authentication");
+        assertEquals("Bearer",
+                anonymousRepositoryDetail.header(HttpHeaders.WWW_AUTHENTICATE),
+                "The repository-detail route lacked the generic bearer challenge");
+    }
+
+    void probeAdmittedRepositoryDetail() {
+        requireRepositoryDetailPath();
+        assertNotNull(anonymousRepositoryDetail,
+                "The repository-detail route was not probed anonymously first");
+        Instant issuedAt = Instant.now().truncatedTo(ChronoUnit.SECONDS).minusSeconds(1);
+        String token = productionToken(issuedAt).compactToken();
+        admittedRepositoryDetail = get(repositoryDetailPath, request -> request.header(
+                HttpHeaders.AUTHORIZATION, "Bearer " + token));
+    }
+
+    void assertRepositoryDetailAuthenticatedAndExposed() {
+        assertNotNull(admittedRepositoryDetail,
+                "The admitted repository-detail probe did not complete");
+        int status = admittedRepositoryDetail.status();
+        assertTrue(status != 403,
+                "The repository-detail route fell to the deny-all 403 boundary");
+        assertTrue(status != 401,
+                "The repository-detail route was not admitted for a current valid bearer");
+        assertEquals(404, status,
+                "An absent repository should reach the repository handler and return"
+                        + " the concealed 404, not the deny-all boundary");
+    }
+
+    private void requireRepositoryDetailPath() {
+        assertNotNull(repositoryDetailPath,
+                "The repository-detail route path was not configured");
     }
 
     @Override
