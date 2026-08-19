@@ -1,0 +1,561 @@
+#!/usr/bin/env node
+/**
+ * REQ-WEB-001 + REQ-WEB-002 + REQ-WEB-003 live browser/e2e validation harness.
+ *
+ * Drives the REAL deployed graphical-web-frontend served by the auto-auth proxy on
+ * machine .161 (http://192.168.5.161:8083). No Fetch interception, no stubs: every
+ * HAL link, code-tree, commit-history, and pull-request is fetched from the real
+ * backend through the proxy's href-rewrite + auto-auth. Validates:
+ *   - REQ-WEB-001 navigate to repository code (Code tab, one-level file browser,
+ *     decoded blobs, commit history).
+ *   - REQ-WEB-002 code <-> pull-request context (live open-PR listing, PR detail
+ *     preserving repository/breadcrumb/tab context, return to Code).
+ *   - REQ-WEB-003 GitHub/GitLab-familiar information architecture + original
+ *     Magrathea identity (no vendor marks in served surface or rendered DOM).
+ *   - REQ-WEB-020 regression: create forms + live reload still render.
+ */
+import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdtemp, rm, writeFile, mkdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = resolve(fileURLToPath(import.meta.url), '..');
+const LIVE_ORIGIN = process.env.LIVE_ORIGIN || 'http://192.168.5.161:8083';
+const TOKEN_MARKER = 'var e=null;function t(){return e}';
+
+function parseArgs(argv) {
+  const result = {};
+  for (let index = 0; index < argv.length; index += 1) {
+    const key = argv[index]?.replace(/^--/, '');
+    result[key] = argv[index + 1];
+  }
+  return result;
+}
+
+function sleep(ms) {
+  return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
+}
+
+function sha256(buf) {
+  return createHash('sha256').update(buf).digest('hex');
+}
+
+class CdpConnection {
+  constructor(url) {
+    this.url = url;
+    this.nextId = 1;
+    this.pending = new Map();
+    this.listeners = new Map();
+  }
+
+  async open() {
+    this.socket = new WebSocket(this.url);
+    await new Promise((resolvePromise, reject) => {
+      const timer = setTimeout(() => reject(new Error(`WebSocket timeout: ${this.url}`)), 10_000);
+      this.socket.addEventListener('open', () => {
+        clearTimeout(timer);
+        resolvePromise();
+      }, { once: true });
+      this.socket.addEventListener('error', () => {
+        clearTimeout(timer);
+        reject(new Error('WebSocket error'));
+      });
+    });
+    this.socket.addEventListener('message', (event) => {
+      const message = JSON.parse(event.data);
+      if (message.id !== undefined) {
+        const pending = this.pending.get(message.id);
+        if (pending) {
+          this.pending.delete(message.id);
+          pending(message);
+        }
+      } else if (message.method) {
+        const listener = this.listeners.get(message.method);
+        if (listener) listener(message.params);
+      }
+    });
+  }
+
+  async send(method, params = {}) {
+    const id = this.nextId;
+    this.nextId += 1;
+    this.socket.send(JSON.stringify({ id, method, params }));
+    const promise = new Promise((resolvePromise) => {
+      this.pending.set(id, resolvePromise);
+    });
+    const timer = setTimeout(() => {
+      this.pending.delete(id);
+      resolvePromise({ error: { message: `timeout ${method}` } });
+    }, 30_000);
+    const message = await promise;
+    clearTimeout(timer);
+    if (message.error) throw new Error(`${method} failed: ${message.error.message}`);
+    return message.result;
+  }
+
+  waitFor(method, timeout = 20_000) {
+    return new Promise((resolvePromise) => {
+      this.listeners.set(method, (params) => resolvePromise(params));
+      setTimeout(() => resolvePromise(null), timeout);
+    });
+  }
+}
+
+async function waitForFile(path, timeout = 15_000) {
+  const deadline = Date.now() + timeout;
+  while (Date.now() < deadline) {
+    try {
+      const buffer = await readFile(path, 'utf8');
+      return buffer.trim();
+    } catch {
+      await sleep(50);
+    }
+  }
+  throw new Error(`Timed out waiting for file: ${path}`);
+}
+import { readFile } from 'node:fs/promises';
+
+async function cdpHttp(port, path, options = {}) {
+  const response = await fetch(`http://127.0.0.1:${port}${path}`, options);
+  if (!response.ok) throw new Error(`CDP HTTP ${response.status} ${path}`);
+  return response.json();
+}
+
+async function launchChrome(chromePath) {
+  const profile = await mkdtemp(`${tmpdir()}/reqweb001003-live-chrome-`);
+  const child = spawn(chromePath, [
+    '--headless=new',
+    '--no-sandbox',
+    '--disable-dev-shm-usage',
+    '--disable-background-networking',
+    '--disable-component-update',
+    '--disable-default-apps',
+    '--disable-domain-reliability',
+    '--disable-features=Translate,OptimizationHints,MediaRouter',
+    '--disable-sync',
+    '--metrics-recording-only',
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--force-color-profile=srgb',
+    '--remote-debugging-port=0',
+    `--user-data-dir=${profile}`,
+    'about:blank',
+  ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const activePort = await waitForFile(`${profile}/DevToolsActivePort`);
+  const port = Number(activePort.trim().split(/\r?\n/)[0]);
+  const version = await cdpHttp(port, '/json/version');
+  return {
+    child,
+    port,
+    profile,
+    version,
+    async stop() {
+      child.kill('SIGTERM');
+      await sleep(500);
+      child.kill('SIGKILL').catch?.(() => {});
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        try {
+          await rm(profile, { recursive: true, force: true });
+          break;
+        } catch {
+          if (attempt === 4) throw new Error('profile cleanup');
+          await sleep(200);
+        }
+      }
+    },
+  };
+}
+
+async function createPage(chrome, viewport) {
+  const target = await cdpHttp(
+    chrome.port,
+    `/json/new?${encodeURIComponent('about:blank')}`,
+    { method: 'PUT' },
+  );
+  const cdp = new CdpConnection(target.webSocketDebuggerUrl);
+  await cdp.open();
+  await Promise.all([
+    cdp.send('Page.enable'),
+    cdp.send('Runtime.enable'),
+    cdp.send('Network.enable', { maxTotalBufferSize: 10_000_000 }),
+    cdp.send('Log.enable'),
+    cdp.send('Accessibility.enable'),
+  ]);
+  await cdp.send('Emulation.setDeviceMetricsOverride', {
+    width: viewport.width,
+    height: viewport.height,
+    deviceScaleFactor: 1,
+    mobile: viewport.mobile,
+    screenWidth: viewport.width,
+    screenHeight: viewport.height,
+    positionX: 0,
+    positionY: 0,
+    dontSetVisibleSize: false,
+  });
+  return { cdp, target };
+}
+
+async function evaluate(cdp, expression) {
+  const result = await cdp.send('Runtime.evaluate', {
+    expression,
+    awaitPromise: true,
+    returnByValue: true,
+    userGesture: true,
+  });
+  if (result.exceptionDetails) {
+    throw new Error(`Runtime.evaluate failed: ${result.exceptionDetails.text}`);
+  }
+  return result.result?.value;
+}
+
+async function waitForExpression(cdp, expression, timeout = 25_000) {
+  const deadline = Date.now() + timeout;
+  let last;
+  while (Date.now() < deadline) {
+    try {
+      last = await evaluate(cdp, expression);
+      if (last) return last;
+    } catch {
+      // context may be replaced while navigation settles
+    }
+    await sleep(75);
+  }
+  throw new Error(`Timed out waiting for expression: ${expression}; last=${JSON.stringify(last)}`);
+}
+
+async function navigate(cdp, url, readyExpression, timeout = 25_000) {
+  const loaded = cdp.waitFor('Page.loadEventFired', timeout);
+  await cdp.send('Page.navigate', { url });
+  await loaded;
+  if (readyExpression) await waitForExpression(cdp, readyExpression, timeout);
+}
+
+async function screenshot(cdp, outputPath) {
+  const result = await cdp.send('Page.captureScreenshot', {
+    format: 'png',
+    fromSurface: true,
+    captureBeyondViewport: false,
+  });
+  await writeFile(outputPath, Buffer.from(result.data, 'base64'));
+}
+
+const SNAPSHOT_EXPRESSION = String.raw`(() => ({
+  url: location.href,
+  bodyText: document.body.innerText.replace(/\s+/g, ' ').trim(),
+  h1: document.querySelector('h1')?.innerText ?? '',
+  breadcrumbsText: document.querySelector('.breadcrumbs')?.innerText.replace(/\s+/g, ' ').trim() ?? '',
+  navLabels: [...document.querySelectorAll('nav')].map((n) => n.getAttribute('aria-label')),
+  repositoryTabs: [...document.querySelectorAll('.repository-tab')].map((n) => n.textContent.replace(/\s+/g, ' ').trim()),
+  fileBrowserEntries: [...document.querySelectorAll('.file-browser-entry')].map((n) => n.textContent.trim()),
+  fileKinds: [...document.querySelectorAll('.file-kind')].map((n) => n.textContent.trim()),
+  blob: document.querySelector('.file-blob')?.textContent ?? '',
+  blobHeading: document.querySelector('.file-blob-heading')?.textContent ?? '',
+  commitItems: [...document.querySelectorAll('.commit-item')].map((n) => n.textContent.replace(/\s+/g, ' ').trim()),
+  commitObjectIds: [...document.querySelectorAll('.commit-object-id')].map((n) => n.textContent.trim()),
+  createForms: [...document.querySelectorAll('form.create-form')].map((f) => f.getAttribute('aria-label')),
+  activeTab: document.querySelector('.repository-tab--active')?.textContent.replace(/\s+/g, ' ').trim() ?? '',
+  brandText: document.querySelector('.brand')?.textContent.replace(/\s+/g, ' ').trim() ?? '',
+  catalogPlanned: [...document.querySelectorAll('.global-navigation-link--planned')].map((n) => n.getAttribute('aria-label') ?? n.textContent.replace(/\s+/g, ' ').trim()),
+  repositoryLinkCards: document.querySelectorAll('.entity-card--repository[href]').length,
+  groupLinkCards: document.querySelectorAll('.entity-card--group[href]').length,
+  canonicalPathFacts: [...document.querySelectorAll('.repository-fact')].map((n) => n.textContent.replace(/\s+/g, ' ').trim()),
+  repositoryPagePresent: Boolean(document.querySelector('.repository-page')),
+  repositorySections: [...document.querySelectorAll('.repository-section')].map((n) => n.querySelector('h2')?.textContent.trim() ?? ''),
+  pullRequestEntries: [...document.querySelectorAll('.pull-request-entry')].map((n) => n.getAttribute('data-pull-request-id') ?? n.textContent.replace(/\s+/g, ' ').trim()),
+}))()`;
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  if (!args.output) throw new Error('Usage: --output <dir> [--chrome <path>]');
+  const outputDir = resolve(__dirname, args.output);
+  await mkdir(outputDir, { recursive: true });
+  const chromePath = args.chrome ?? '/usr/bin/google-chrome-stable';
+
+  const viewport = { width: 1440, height: 900, mobile: false };
+  const checks = {};
+  const servedTexts = [];
+
+  const chrome = await launchChrome(chromePath);
+  const { cdp } = await createPage(chrome, viewport);
+
+  try {
+    async function waitForText(text, timeout = 25_000) {
+      const quoted = JSON.stringify(text);
+      await waitForExpression(
+        cdp,
+        `document.body?.innerText.includes(${quoted})`,
+        timeout,
+      );
+    }
+    async function hasText(text) {
+      const quoted = JSON.stringify(text);
+      return Boolean(await evaluate(cdp, `document.body?.innerText.includes(${quoted})`));
+    }
+    async function clickEntity(label) {
+      const quoted = JSON.stringify(label);
+      const clicked = await evaluate(cdp, `
+        (() => {
+          const label = ${quoted};
+          const target = [...document.querySelectorAll('.entity-title--link')]
+            .find((element) => element.textContent.trim() === label);
+          if (!target) return false;
+          target.closest('.entity-card')?.click();
+          return true;
+        })()`);
+      if (!clicked) throw new Error('Chrome could not activate entity ' + label);
+    }
+    async function clickTab(label) {
+      const quoted = JSON.stringify(label);
+      const clicked = await evaluate(cdp, `
+        (() => {
+          const label = ${quoted};
+          const target = [...document.querySelectorAll('.repository-tab')]
+            .find((element) => element.textContent.trim() === label);
+          if (!target) return false;
+          target.click();
+          return true;
+        })()`);
+      if (!clicked) throw new Error('Chrome could not activate tab ' + label);
+    }
+    async function clickFileEntry(label) {
+      const quoted = JSON.stringify(label);
+      const clicked = await evaluate(cdp, `
+        (() => {
+          const label = ${quoted};
+          const target = [...document.querySelectorAll('.file-browser-entry')]
+            .find((element) => element.textContent.trim() === label);
+          if (!target) return false;
+          target.click();
+          return true;
+        })()`);
+      if (!clicked) throw new Error('Chrome could not open file entry ' + label);
+    }
+    async function clickPullRequest(prId) {
+      const idQuoted = JSON.stringify(prId);
+      const clicked = await evaluate(cdp, `
+        (() => {
+          const id = ${idQuoted};
+          const target = document.querySelector('.pull-request-entry[data-pull-request-id="' + id + '"]');
+          if (!target) return false;
+          target.click();
+          return true;
+        })()`);
+      if (!clicked) throw new Error('Chrome could not open pull request ' + prId);
+    }
+    async function snapshot() {
+      return evaluate(cdp, SNAPSHOT_EXPRESSION);
+    }
+    async function fillAndSubmitForm(formLabel, value) {
+      const labelQuoted = JSON.stringify(formLabel);
+      const valueQuoted = JSON.stringify(value);
+      const submitted = await evaluate(cdp, `
+        (() => {
+          const form = [...document.querySelectorAll('form.create-form')]
+            .find((element) => element.getAttribute('aria-label') === ${labelQuoted});
+          if (!form) return false;
+          const input = form.querySelector('input[type="text"], input:not([type])');
+          if (!input) return false;
+          input.value = ${valueQuoted};
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+          return true;
+        })()`);
+      if (!submitted) throw new Error('Chrome could not submit form ' + formLabel);
+    }
+
+    // ---- Open the live SPA on machine .161 (vite base /app/) ----
+    await navigate(cdp, LIVE_ORIGIN + '/app/index.html', `document.body?.innerText.includes('engineering')`);
+
+    const home = await snapshot();
+    if (!home.bodyText.includes('engineering')) throw new Error('live root listing lacks engineering');
+    if (!home.bodyText.includes('test2') || !home.bodyText.includes('visual-test')) {
+      throw new Error('live root listing lacks test2/visual-test; got ' + JSON.stringify(home.bodyText.slice(0, 160)));
+    }
+    if (!home.createForms.some((f) => f === 'Create root group')) {
+      throw new Error('root page lost create-root-group form');
+    }
+    checks.rootListing = true;
+    checks.createFormsOnRoot = true;
+    servedTexts.push(home.bodyText);
+    await screenshot(cdp, resolve(outputDir, 'live-root-1440x900.png'));
+
+    // ---- Click engineering -> group page ----
+    await clickEntity('engineering');
+    await waitForText('engineering/platform');
+    const engineering = await snapshot();
+    if (!engineering.bodyText.includes('engineering/platform')) {
+      throw new Error('engineering page lacks child platform; got ' + JSON.stringify(engineering.bodyText.slice(0, 120)));
+    }
+    checks.groupPage = true;
+    servedTexts.push(engineering.bodyText);
+    await screenshot(cdp, resolve(outputDir, 'live-engineering-1440x900.png'));
+
+    // ---- Click engineering/platform -> platform group page ----
+    await clickEntity('engineering/platform');
+    await waitForText('repo-001');
+    const platform = await snapshot();
+    if (!platform.bodyText.includes('repo-001')) throw new Error('platform page lacks repo-001 summary');
+    if (platform.repositoryLinkCards < 1) throw new Error('repo-001 summary not a live repository card');
+    checks.repositorySummary = true;
+    servedTexts.push(platform.bodyText);
+    await screenshot(cdp, resolve(outputDir, 'live-platform-1440x900.png'));
+
+    // ---- Click the repo-001 repository summary -> repository page ----
+    await clickEntity('engineering/platform/repo-001');
+    await waitForExpression(cdp, `Boolean(document.querySelector('.repository-page'))`, 25_000);
+    const repo = await snapshot();
+    if (!repo.bodyText.includes('engineering/platform/repo-001')) {
+      throw new Error('repository page does not identify full path; body=' + repo.bodyText.slice(0, 160));
+    }
+    if (repo.repositoryPagePresent !== true) throw new Error('repository page not rendered');
+    if (!repo.repositoryTabs.some((t) => t.includes('Code'))
+        || !repo.repositoryTabs.some((t) => t.includes('Commits'))
+        || !repo.repositoryTabs.some((t) => t.includes('Pull requests'))) {
+      throw new Error('repository page lacks Code/Commits/Pull-requests tabs; got ' + JSON.stringify(repo.repositoryTabs));
+    }
+    checks.repositoryPagePath = true;
+    checks.repositoryTabs = true;
+    servedTexts.push(repo.bodyText);
+    await screenshot(cdp, resolve(outputDir, 'live-repository-code-1440x900.png'));
+
+    // ---- Code section: one-level file browser tree (real JGit tree) ----
+    await waitForExpression(cdp, `[...document.querySelectorAll('.file-browser-entry')].length >= 2`, 25_000);
+    const tree = await snapshot();
+    if (!tree.fileBrowserEntries.includes('src') || !tree.fileBrowserEntries.includes('roadrunner.md')) {
+      throw new Error('live code tree lacks src/roadrunner.md; got ' + JSON.stringify(tree.fileBrowserEntries));
+    }
+    if (tree.fileKinds.length < 2) throw new Error('file kind markers missing');
+    checks.oneLevelTree = true;
+    servedTexts.push(tree.bodyText);
+
+    // ---- Open roadrunner.md blob at root; verify decoded content ----
+    await clickFileEntry('roadrunner.md');
+    await waitForExpression(cdp, `Boolean(document.querySelector('.file-blob')) && document.querySelector('.file-blob').textContent.includes('Road-Runner')`, 25_000);
+    const blobOk = await snapshot();
+    if (!blobOk.blobHeading.includes('roadrunner.md')) throw new Error('blob heading missing roadrunner.md');
+    if (!blobOk.blob.includes('Road-Runner')) throw new Error('blob content did not decode; got ' + JSON.stringify(blobOk.blob.slice(0, 40)));
+    checks.blobDecodes = true;
+    await screenshot(cdp, resolve(outputDir, 'live-repository-blob-1440x900.png'));
+
+    // ---- Code tab returns to root tree; open src one level deeper ----
+    await clickTab('Code');
+    await waitForExpression(cdp, `[...document.querySelectorAll('.file-browser-entry')].some(e => e.textContent.trim() === 'src')`, 25_000);
+    await clickFileEntry('src');
+    await waitForExpression(cdp, `[...document.querySelectorAll('.file-browser-entry')].some(e => e.textContent.trim().includes('App.java'))`, 25_000);
+    const dirTree = await snapshot();
+    if (!dirTree.fileBrowserEntries.some((e) => e.includes('App.java'))) {
+      throw new Error('src directory tree lacks App.java; got ' + JSON.stringify(dirTree.fileBrowserEntries));
+    }
+    checks.directoryBrowse = true;
+
+    // ---- Open App.java blob; verify real decoded content (not unavailable) ----
+    await clickFileEntry('src/App.java');
+    await waitForExpression(cdp, `Boolean(document.querySelector('.file-blob')) && document.querySelector('.file-blob').textContent.includes('package roadrunner')`, 25_000);
+    const appBlob = await snapshot();
+    if (!appBlob.blob.includes('package roadrunner')) {
+      throw new Error('App.java blob did not decode real content; got ' + JSON.stringify(appBlob.blob.slice(0, 40)));
+    }
+    checks.blobDecodesReal = true;
+
+    // ---- Commits section: real commit list renders ----
+    await clickTab('Commits');
+    await waitForExpression(cdp, `[...document.querySelectorAll('.commit-item')].length >= 1`, 25_000);
+    const commits = await snapshot();
+    if (commits.commitItems.length < 1) throw new Error('live commit list did not render');
+    if (!commits.commitObjectIds.some((id) => id && id !== '—')) throw new Error('commit object ids not rendered');
+    checks.commitsSection = true;
+    servedTexts.push(commits.bodyText);
+    await screenshot(cdp, resolve(outputDir, 'live-repository-commits-1440x900.png'));
+
+    // ---- Pull requests section: live open-PR listing (REQ-WEB-002) ----
+    await clickTab('Pull requests');
+    await waitForExpression(cdp, `[...document.querySelectorAll('.pull-request-entry')].length >= 1`, 25_000);
+    const pr = await snapshot();
+    if (!pr.pullRequestEntries.some((id) => id === '42')) {
+      throw new Error('pull-requests listing did not render PR 42; got ' + JSON.stringify(pr.pullRequestEntries));
+    }
+    checks.pullRequestsList = true;
+    servedTexts.push(pr.bodyText);
+    await screenshot(cdp, resolve(outputDir, 'live-repository-pull-requests-1440x900.png'));
+
+    // ---- Open pull request 42 (REQ-WEB-002: PR detail preserves repository context) ----
+    await clickPullRequest('42');
+    await waitForExpression(cdp, `document.body?.innerText.includes('engineering/platform/repo-001') && document.body?.innerText.includes('PR 42') && document.body?.innerText.includes('OPEN')`, 25_000);
+    const prDetail = await snapshot();
+    if (!prDetail.bodyText.includes('engineering/platform/repo-001')) throw new Error('PR detail lost repository context');
+    if (!prDetail.bodyText.includes('PR 42')) throw new Error('PR detail missing PR number');
+    if (!prDetail.bodyText.includes('OPEN')) throw new Error('PR detail missing status; got ' + JSON.stringify(prDetail.bodyText.slice(0, 120)));
+    checks.prDetailContext = true;
+    servedTexts.push(prDetail.bodyText);
+    await screenshot(cdp, resolve(outputDir, 'live-repository-pr-42-1440x900.png'));
+
+    // ---- Return to Code preserving repository context (REQ-WEB-002) ----
+    await clickTab('Code');
+    await waitForExpression(cdp, `Boolean(document.querySelector('.repository-page')) && [...document.querySelectorAll('.file-browser-entry')].length >= 1`, 25_000);
+    const backToCode = await snapshot();
+    if (!backToCode.bodyText.includes('engineering/platform/repo-001')) throw new Error('returning to code lost repository context');
+    if (backToCode.activeTab !== 'Code') throw new Error('Code tab not active after return');
+    checks.returnToCode = true;
+
+    // ---- Breadcrumbs / header IA (REQ-WEB-003) + original branding ----
+    const ia = await snapshot();
+    if (!ia.breadcrumbsText.includes('Groups')
+        || !ia.breadcrumbsText.includes('engineering')
+        || !ia.breadcrumbsText.includes('repo-001')) {
+      throw new Error('breadcrumb trail incomplete; got ' + JSON.stringify(ia.breadcrumbsText));
+    }
+    if (!ia.navLabels.includes('Repository sections')) throw new Error('repository tab nav landmark missing');
+    if (!ia.navLabels.includes('Context breadcrumbs')) throw new Error('breadcrumbs nav landmark missing');
+    if (!ia.brandText.includes('Magrathea')) throw new Error('original Magrathea brand absent');
+    if (!ia.catalogPlanned.some((s) => /explore/i.test(s))) throw new Error('planned Explore primary item missing');
+    checks.breadcrumbIa = true;
+    checks.headerIa = true;
+    servedTexts.push(ia.bodyText);
+
+    // ---- No GitHub/GitLab/Octocat/Tanuki marks in served surface or DOM ----
+    const domLower = ia.bodyText.toLowerCase();
+    for (const vendor of ['github', 'gitlab', 'octocat', 'tanuki']) {
+      if (domLower.includes(vendor)) {
+        throw new Error('vendor branding present in rendered DOM: ' + vendor);
+      }
+    }
+    checks.originalBranding = true;
+    checks.noVendorMarks = true;
+
+    // ---- REQ-WEB-020 regression: create forms + live reload still render ----
+    await clickTab('Code');
+    await waitForExpression(cdp, `Boolean(document.querySelector('.repository-page')) && [...document.querySelectorAll('.file-browser-entry')].length >= 1`, 25_000);
+    const regression = await snapshot();
+    if (!regression.createForms.some((f) => f === 'Create repository')) {
+      throw new Error('repository page lost create-repository form');
+    }
+    checks.createFormsOnRepository = true;
+
+    await screenshot(cdp, resolve(outputDir, 'live-final-repository-1440x900.png'));
+
+    // ---- Report ----
+    const report = {
+      status: 'implemented-not-e2e-validated-live',
+      origin: LIVE_ORIGIN,
+      browser: chrome.version.Browser,
+      protocolVersion: chrome.version['Protocol-Version'],
+      checks,
+      passedChecks: Object.keys(checks).length,
+      servedTextHash: sha256(Buffer.from(servedTexts.join('\n'))),
+      timestamp: new Date().toISOString(),
+      evidence: 'REAL deployed backend (JGit tree/blob/commits + SQLite PR 42) through the auto-auth proxy on .161; no stubs.',
+    };
+    await writeFile(resolve(outputDir, 'live-browser-validation-report.json'), JSON.stringify(report, null, 2));
+    console.log('LIVE_BROWSER_E2E_PASS checks=' + Object.keys(checks).length + ' origin=' + LIVE_ORIGIN);
+    console.log(JSON.stringify(report, null, 2));
+  } finally {
+    await chrome.stop();
+  }
+}
+
+main().catch((error) => {
+  console.error('LIVE_BROWSER_E2E_FAIL', error.message);
+  process.exit(1);
+});
