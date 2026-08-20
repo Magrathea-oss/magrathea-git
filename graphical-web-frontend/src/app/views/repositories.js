@@ -50,7 +50,46 @@ function createFact(term, value) {
   return wrapper;
 }
 
-function createRepositoryNavigation(repository) {
+// repositoryNavigationAction — the router action a supported advertised relation
+// maps to, or null when no working activation exists in this shell. Every
+// advertised navigation item either becomes a genuine working link or renders
+// as truthful inert text; no item may LOOK like a link yet dead-click (AC-LINK-1).
+function repositoryNavigationAction(relation, repository, { state, router }) {
+  switch (relation) {
+    case CODE_TREE_REL:
+      return typeof router?.goCode === 'function'
+        ? () => { void router.goCode(); }
+        : null;
+    case COMMITS_REL:
+      return typeof router?.goCommits === 'function'
+        ? () => { void router.goCommits(); }
+        : null;
+    case PULL_REQUESTS_REL:
+      return typeof router?.goPullRequests === 'function'
+        ? () => { void router.goPullRequests(); }
+        : null;
+    case 'self':
+      // The repository representation is the current page; clicking reloads it
+      // through the router so the advertised self link is a working route.
+      return typeof router?.goRepository === 'function'
+        ? () => { void router.goRepository(repository, null, state?.breadcrumbs ?? []); }
+        : null;
+    case 'urn:magrathea-git:rel:repositories-navigation':
+      if (typeof router?.goGroup === 'function'
+        && typeof state?.groupHref === 'string'
+        && state.groupHref.trim()) {
+        const trail = Array.isArray(state?.breadcrumbs)
+          ? state.breadcrumbs.slice(0, -1)
+          : [];
+        return () => { void router.goGroup(state.groupHref, null, trail); };
+      }
+      return null;
+    default:
+      return null;
+  }
+}
+
+function createRepositoryNavigation({ repository, state, router }) {
   const section = createViewElement('section', {
     className: 'catalog-section catalog-section--navigation',
     attributes: { 'aria-labelledby': 'repository-navigation-title' },
@@ -58,7 +97,7 @@ function createRepositoryNavigation(repository) {
   appendViewChildren(section, createSectionHeading({
     id: 'repository-navigation-title',
     title: 'Advertised navigation',
-    description: 'Current supported relations only; no destination is inferred.',
+    description: 'Current supported relations only; every item is a working route or a truthful inert state.',
   }));
 
   const links = Object.entries(repository?._links ?? {})
@@ -67,6 +106,7 @@ function createRepositoryNavigation(repository) {
       relation,
       href: linkHref(link),
       label: NAVIGATION_RELATIONS.get(relation),
+      action: repositoryNavigationAction(relation, repository, { state, router }),
     }))
     .filter(({ href }) => href != null);
 
@@ -80,16 +120,34 @@ function createRepositoryNavigation(repository) {
   }
 
   const list = createViewElement('ul', { className: 'advertised-link-list' });
-  for (const { relation, href, label } of links) {
+  for (const { relation, href, label, action } of links) {
     const item = createViewElement('li');
-    appendViewChildren(item, createViewElement('a', {
-      className: 'advertised-link',
-      text: label,
-      attributes: {
-        href,
-        'data-hal-relation': relation,
-      },
-    }));
+    if (typeof action === 'function') {
+      const link = createViewElement('a', {
+        className: 'advertised-link',
+        text: label,
+        attributes: { href, 'data-hal-relation': relation },
+      });
+      link.addEventListener('click', (event) => {
+        if (!isUnmodifiedPrimaryActivation(event)) {
+          return;
+        }
+        event?.preventDefault?.();
+        action();
+      });
+      appendViewChildren(item, link);
+    } else {
+      // Truthful inert state: a non-link element, never a dead click that LOOKS
+      // like a link (AC-LINK-1). The current self representation is marked as the
+      // current location; other unsupported relations are marked disabled.
+      appendViewChildren(item, createViewElement('span', {
+        className: 'advertised-link-inert',
+        text: label,
+        attributes: relation === 'self'
+          ? { 'aria-current': 'page' }
+          : { 'aria-disabled': 'true' },
+      }));
+    }
     appendViewChildren(list, item);
   }
   appendViewChildren(section, list);
@@ -277,19 +335,29 @@ function createCodeSection({ state, router }) {
               text: path,
             }));
           }
-        } else if (typeof router?.openFile === 'function') {
-          const button = createViewElement('button', {
-            className: 'file-browser-entry',
-            text: path,
-            attributes: { type: 'button', 'data-hal-relation': 'urn:magrathea-git:rel:file' },
-          });
-          button.addEventListener('click', () => void router.openFile(path));
-          appendViewChildren(item, marker, button);
         } else {
-          appendViewChildren(item, marker, createViewElement('span', {
-            className: 'file-browser-entry',
-            text: path,
-          }));
+          // A file entry is interactive only when the blob surface has a working
+          // identity (stable repository id + captured commit id). Without both,
+          // openFile would always fail, so the entry renders as a truthful inert
+          // span instead of a clickable-looking dead control (AC-LINK-1).
+          const repositoryId = state?.representation?.repositoryId;
+          const commitId = state?.tree?.representation?.commitId;
+          const hasFileIdentity = typeof repositoryId === 'string' && repositoryId.trim() !== ''
+            && typeof commitId === 'string' && commitId.trim() !== '';
+          if (typeof router?.openFile === 'function' && hasFileIdentity) {
+            const button = createViewElement('button', {
+              className: 'file-browser-entry',
+              text: path,
+              attributes: { type: 'button', 'data-hal-relation': 'urn:magrathea-git:rel:file' },
+            });
+            button.addEventListener('click', () => void router.openFile(path));
+            appendViewChildren(item, marker, button);
+          } else {
+            appendViewChildren(item, marker, createViewElement('span', {
+              className: 'file-browser-entry file-browser-entry--inert',
+              text: path,
+            }));
+          }
         }
         appendViewChildren(list, item);
       }
@@ -656,7 +724,7 @@ export function renderRepositoriesView({ state, region, router = {} }) {
   const liveGrid = createViewElement('div', {
     className: 'live-content-grid live-content-grid--repository',
   });
-  appendViewChildren(liveGrid, factsSection, createRepositoryNavigation(repository));
+  appendViewChildren(liveGrid, factsSection, createRepositoryNavigation({ repository, state, router }));
   appendViewChildren(view, liveGrid, createRepositoryPage({ state, router }));
   appendViewChildren(view, repositoryCreateForm({ state, router }));
   appendViewChildren(view, createPlannedCapabilities());

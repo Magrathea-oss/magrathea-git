@@ -691,4 +691,135 @@ describe('repository page presentation (REQ-WEB-001)', () => {
     expect.soft(normalized, 'the blob content must be decoded from the live file representation')
       .toContain('hello Magrathea');
   });
+
+  it('wires advertised repository navigation links to working router actions (AC-LINK-1)', () => {
+    const invoked = [];
+    const router = {
+      goCode() { invoked.push('code'); },
+      goCommits() { invoked.push('commits'); },
+      goPullRequests() { invoked.push('pull-requests'); },
+      goGroup() { invoked.push('group'); },
+      goRepository() { invoked.push('repository'); },
+      openDirectory() {},
+      openFile() {},
+    };
+    const region = new TestElement('section');
+    renderRepositoriesView({
+      region,
+      router,
+      state: {
+        kind: 'repositories',
+        title: 'road-runner',
+        representation: {
+          repositoryId: '11111111-2222-3333-4444-555555555555',
+          name: 'road-runner',
+          canonicalPath: 'engineering/platform/road-runner',
+          _links: {
+            self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' },
+            'urn:magrathea-git:rel:repositories-navigation': { href: '/api/groups/22222222-2222-3333-4444-555555555555/repositories' },
+            'urn:magrathea-git:rel:code-tree': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/tree' },
+            'urn:magrathea-git:rel:commits': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/commits' },
+            'urn:magrathea-git:rel:pull-requests': { href: '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests' },
+          },
+        },
+        offline: false,
+        groupHref: '/api/groups/22222222-2222-3333-4444-555555555555',
+        breadcrumbs: [{ title: 'engineering', href: '/api/groups/22222222-2222-3333-4444-555555555555' }],
+        section: 'code',
+        code: {
+          tree: '/api/repositories/11111111-2222-3333-4444-555555555555/tree',
+          commits: '/api/repositories/11111111-2222-3333-4444-555555555555/commits',
+          pullRequests: '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests',
+        },
+      },
+    });
+
+    const links = allElements(region).filter((node) => (
+      node.tagName === 'A' && /advertised-link/.test(node.className)
+    ));
+    expect.soft(links, 'each supported advertised relation must render as a link')
+      .toHaveLength(5);
+    expect.soft(invoked, 'no router action runs before a click').toHaveLength(0);
+
+    // Every advertised link must carry a working click activation (preventDefault
+    // + router action), never a dead click to a raw HAL endpoint.
+    for (const link of links) {
+      const handlers = link.listeners?.get?.('click') ?? [];
+      expect.soft(
+        handlers.length,
+        `advertised navigation link must not be a dead click: ${accessibleName(link)}`,
+      ).toBeGreaterThan(0);
+      const primary = handlers[0];
+      primary({ button: 0, preventDefault() {} });
+    }
+
+    expect.soft(invoked.length, 'every advertised link click must reach a router action')
+      .toBe(5);
+    expect.soft(invoked).toContain('code');
+    expect.soft(invoked).toContain('commits');
+    expect.soft(invoked).toContain('pull-requests');
+    expect.soft(invoked).toContain('group');
+    expect.soft(invoked).toContain('repository');
+  });
+
+  it('renders a file entry inert when no repository/commit identity can open the blob (AC-LINK-1)', () => {
+    const region = new TestElement('section');
+    const router = {
+      goCode() {},
+      goCommits() {},
+      goPullRequests() {},
+      openDirectory() {},
+      openFile() {},
+    };
+    renderRepositoriesView({
+      region,
+      router,
+      state: {
+        kind: 'repositories',
+        title: 'road-runner',
+        representation: {
+          repositoryId: '11111111-2222-3333-4444-555555555555',
+          name: 'road-runner',
+          canonicalPath: 'engineering/platform/road-runner',
+          _links: {},
+        },
+        offline: false,
+        section: 'code',
+        code: { tree: '/api/repositories/11111111-2222-3333-4444-555555555555/tree', commits: null, pullRequests: null },
+        tree: {
+          representation: {
+            treePath: '',
+            entries: [
+              { path: 'src', kind: 'DIRECTORY', mode: '040755', objectId: 'abc111' },
+              { path: 'pom.xml', kind: 'FILE', mode: '100644', objectId: 'abc222' },
+            ],
+          },
+          offline: false,
+          loading: false,
+        },
+      },
+    });
+
+    // No captured commit id in the tree representation → the file entry must not
+    // render as a clickable-looking control; it stays a truthful inert span.
+    const fileButtons = allElements(region).filter((node) => (
+      node.tagName === 'BUTTON' && /file-browser-entry/.test(node.className)
+    ));
+    const fileInert = allElements(region).filter((node) => (
+      node.tagName === 'SPAN'
+      && /file-browser-entry--inert/.test(node.className)
+      && normalizedText(node) === 'pom.xml'
+    ));
+    expect.soft(fileButtons, 'a file entry without blob identity must not be a clickable button')
+      .toHaveLength(0);
+    expect.soft(fileInert, 'a file entry without blob identity must render as a truthful inert span')
+      .toHaveLength(1);
+
+    // The directory still opens through the advertised code-tree link.
+    const dirLinks = allElements(region).filter((node) => (
+      node.tagName === 'A' && /file-browser-entry--directory/.test(node.className)
+    ));
+    expect.soft(dirLinks, 'a directory entry must still open through the advertised code-tree link')
+      .toHaveLength(1);
+  });
 });

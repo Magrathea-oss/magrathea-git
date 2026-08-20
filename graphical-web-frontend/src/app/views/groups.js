@@ -60,9 +60,13 @@ function createEntityCard({
   onActivate,
 }) {
   const item = createViewElement('li', { className: 'entity-list-item' });
-  const card = createViewElement(href ? 'a' : 'div', {
-    className: `entity-card entity-card--${type}${href ? ' entity-card--linked' : ' entity-card--inert'}`,
-    attributes: href
+  // A card is interactive only when it carries an href AND a working activation
+  // handler. An href without a handler would be a dead click that LOOKS like a
+  // link, so such a card renders as a truthful inert element instead (AC-LINK-1).
+  const interactive = Boolean(href) && typeof onActivate === 'function';
+  const card = createViewElement(interactive ? 'a' : 'div', {
+    className: `entity-card entity-card--${type}${interactive ? ' entity-card--linked' : ' entity-card--inert'}`,
+    attributes: interactive
       ? { href, 'data-hal-relation': 'self' }
       : undefined,
   });
@@ -72,17 +76,15 @@ function createEntityCard({
     body,
     createViewElement('span', { className: 'entity-meta', text: metadata }),
     createViewElement('span', {
-      className: `entity-title${href ? ' entity-title--link' : ' entity-title--inert'}`,
+      className: `entity-title${interactive ? ' entity-title--link' : ' entity-title--inert'}`,
       text: label,
     }),
   );
   appendViewChildren(card, createEntityMarker(type), body);
 
-  if (href) {
+  if (interactive) {
     appendViewChildren(card, createDisclosure());
-    if (typeof onActivate === 'function') {
-      card.addEventListener('click', onActivate);
-    }
+    card.addEventListener('click', onActivate);
   } else {
     appendViewChildren(card, createViewElement('span', {
       className: 'entity-state',
