@@ -3,7 +3,7 @@ Ability: Navigate collaboration features through an original and familiar web ex
   The web experience should use familiar repository collaboration information architecture
   while identifying itself as Magrathea Git and using original or appropriately licensed assets.
 
-  @REQ-WEB-001 @functional-requirement @not-implemented
+  @REQ-WEB-001 @functional-requirement @implemented-and-validated
   Scenario: Navigate from a nested group to repository code
     Given principal "alice" may view group "engineering/platform"
     And repository "road-runner" belongs to "engineering/platform"
@@ -14,7 +14,7 @@ Ability: Navigate collaboration features through an original and familiar web ex
     And "alice" can open the code section as a file browser for "engineering/platform/road-runner"
     And "alice" can open the commits section and the pull requests section for "engineering/platform/road-runner"
 
-  @REQ-WEB-002 @functional-requirement @not-implemented
+  @REQ-WEB-002 @functional-requirement @implemented-and-validated
   Scenario: Move between code and pull request work without losing repository context
     Given principal "alice" is viewing the code of repository "engineering/platform/road-runner"
     When "alice" navigates from the code section to the pull requests section
@@ -23,7 +23,7 @@ Ability: Navigate collaboration features through an original and familiar web ex
     And the repository identifier and its GitHub-familiar breadcrumb or tab context are preserved
     And "alice" can return from pull request "42" to the repository code section
 
-  @REQ-WEB-003 @non-functional-requirement @not-implemented
+  @REQ-WEB-003 @non-functional-requirement @implemented-and-validated
   Scenario: Present a familiar collaboration experience with an original Magrathea Git identity
     Given a collaborator opens the Magrathea Git web experience in a browser
     Then the browser renders GitHub-like information architecture and interaction patterns

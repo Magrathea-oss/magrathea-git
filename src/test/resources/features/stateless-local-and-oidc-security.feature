@@ -147,7 +147,7 @@ Business Need: Protect each installation with one explicit stateless authenticat
     And production functional and annotated HTTP route mappings contain no recovery or password-reset route
     And method-appropriate live HTTP probes of recovery and password-reset candidate surfaces are indistinguishable from an unmapped control and leave the principal, credential, signing material, and audit marker unchanged
 
-  @REQ-AUTH-006 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-AUTH-006 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Expose the repository-detail route only to an authenticated principal
     Given "LOCAL" mode is configured for installation "8eaa35a0-9cf0-45b9-862f-14d3cb90f9a1"
     And its immutable local administrator principal is "86bbc59a-fdb8-47f7-9254-ece0389a637d"
