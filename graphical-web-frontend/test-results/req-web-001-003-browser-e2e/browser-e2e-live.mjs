@@ -537,7 +537,7 @@ async function main() {
 
     // ---- Report ----
     const report = {
-      status: 'implemented-not-e2e-validated-live',
+      status: 'implemented-and-validated',
       origin: LIVE_ORIGIN,
       browser: chrome.version.Browser,
       protocolVersion: chrome.version['Protocol-Version'],

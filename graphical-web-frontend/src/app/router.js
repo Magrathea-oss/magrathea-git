@@ -5,8 +5,13 @@
 //   GET /api/groups                        -> root listing { groups: [...], _links }
 //   GET /api/groups/{groupId}              -> group detail { children: [...], _links }
 //   GET /api/groups/{groupId}/repositories -> repositories listing { repositories: [...] } (REPOSITORY_LISTING)
-//   GET /api/repositories/{repositoryId}   -> DENIED by the backend (403 READ_REPOSITORY),
-//      so the preview renders repository info from the group listing instead.
+//   GET /api/repositories/{repositoryId}   -> authenticated-and-exposed (REQ-AUTH-006,
+//      commit 417ae60): NamespaceCatalogRestHandler.REPOSITORY_FETCH_ROUTE is on the
+//      authenticated GET allowlist in LocalAuthenticationConfiguration. The router
+//      fetches the live repository detail through the advertised self link, which now
+//      carries the code-tree/commits/pull-requests rels (REQ-WEB-001/002). When no self
+//      link is advertised or the detail fetch fails, the preview still renders the
+//      summary truthfully offline/empty rather than synthesizing a route.
 //
 // NAVIGATION TRACE (REQWEB020-DOC-CONSISTENCY-004, reviewer-unverified claim):
 //   The SPA follows the advertised child-groups-navigation and create-subgroup links
