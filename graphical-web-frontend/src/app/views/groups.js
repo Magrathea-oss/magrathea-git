@@ -35,11 +35,14 @@ function isTruncated(page) {
   return page?.truncated === true || page?.complete === false;
 }
 
+// trailWithCurrent — appends the current group page as a group crumb. Breadcrumb
+// crumbs carry a `kind` so the shell can dispatch a click to the right router
+// action (AC-LINK-1); the current page is the last crumb and never a link.
 function trailWithCurrent(state, title, href) {
   const trail = Array.isArray(state.breadcrumbs) ? [...state.breadcrumbs] : [];
   const last = trail.at(-1);
   if (last?.title !== title || last?.href !== href) {
-    trail.push({ title, href: href ?? '' });
+    trail.push({ title, href: href ?? '', kind: 'group' });
   }
   return trail;
 }
@@ -113,7 +116,7 @@ function createGroupItem({ group, kind, router, trail }) {
         event?.preventDefault?.();
         const destinationTrail = trail.at(-1)?.title === label
           ? trail
-          : [...trail, { title: label, href }];
+          : [...trail, { title: label, href, kind: 'group' }];
         void router.goGroup(href, label, destinationTrail);
       }
       : null,
@@ -140,7 +143,7 @@ function createRepositoryItem({ repository, router, trail }) {
         event?.preventDefault?.();
         const destinationTrail = trail.at(-1)?.title === label
           ? trail
-          : [...trail, { title: label, href }];
+          : [...trail, { title: label, href, kind: 'repository', representation: repository }];
         void router.goRepository(repository, label, destinationTrail);
       }
       : null,

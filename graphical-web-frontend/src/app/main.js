@@ -14,7 +14,7 @@ const halClient = createHalClient({ getToken });
 const router = createRouter({ rootEl: appRoot, halClient, render });
 
 function render(state) {
-  renderBreadcrumbs(breadcrumbRegion, state.breadcrumbs ?? []);
+  renderBreadcrumbs(breadcrumbRegion, state.breadcrumbs ?? [], router);
   if (state.kind === 'groups') {
     renderGroupsView({ region: viewRegion, state, router });
   } else {
