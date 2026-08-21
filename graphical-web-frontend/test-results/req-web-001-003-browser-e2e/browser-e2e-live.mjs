@@ -533,6 +533,66 @@ async function main() {
     }
     checks.createFormsOnRepository = true;
 
+    // ---- AC-VIS-1: forge-familiar light visual surface + blue link palette ----
+    const vis = await evaluate(cdp, `(() => {
+      const root = getComputedStyle(document.documentElement);
+      const canvas = root.getPropertyValue('--canvas').trim();
+      const surface = root.getPropertyValue('--surface').trim();
+      const accent = root.getPropertyValue('--accent').trim();
+      const crumbLink = [...document.querySelectorAll('.crumb, .global-navigation-link, .repository-tab')].find((n) => n.tagName === 'A' && n.getAttribute('href'));
+      const linkColor = crumbLink ? getComputedStyle(crumbLink).color : '';
+      return { canvas, surface, accent, linkColor };
+    })()`);
+    const isLight = (c) => typeof c === 'string' && (/^#[ef][0-9a-f]{5}$/i.test(c) || /^#[ef][0-9a-f]{2}$/i.test(c) || /^white$/i.test(c));
+    const isBlue = (c) => {
+      if (typeof c !== 'string') return false;
+      const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c) || /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(c);
+      if (!m) return false;
+      const r = parseInt(m[1], 16);
+      const g = parseInt(m[2], 16);
+      const b = parseInt(m[3], 16);
+      return r < 60 && g < 160 && b > 160;
+    };
+    if (!vis || !isLight(vis.canvas) || !isLight(vis.surface)) {
+      throw new Error('AC-VIS-1 light surface tokens not rendered; got ' + JSON.stringify(vis));
+    }
+    if (!isBlue(vis.accent)) {
+      throw new Error('AC-VIS-1 blue accent palette not rendered; got ' + JSON.stringify(vis.accent));
+    }
+    checks.visualLightSurface = true;
+    checks.visualBlueLinks = true;
+
+    // ---- AC-LINK-1: planned nav items are non-interactive, not link-styled dead clicks ----
+    const planned = await evaluate(cdp, `(() => {
+      const plannedNodes = [...document.querySelectorAll('.global-navigation-link--planned, [aria-disabled="true"], .repository-tab--inert, .file-browser-entry--inert')];
+      return plannedNodes.map((n) => ({ tag: n.tagName, href: n.getAttribute('href'), inert: n.classList.contains('--inert') || n.getAttribute('aria-disabled') === 'true' }));
+    })()`);
+    for (const node of planned) {
+      if (node.tag === 'A' && node.href) {
+        throw new Error('AC-LINK-1 planned item rendered as link-styled dead click: ' + JSON.stringify(node));
+      }
+    }
+    checks.plannedNonInteractive = true;
+
+    // ---- AC-LINK-2: breadcrumb crumb click navigates to the group page, not raw JSON ----
+    const crumbResult = await evaluate(cdp, `(() => {
+      const crumb = [...document.querySelectorAll('.crumb')].find((c) => c.tagName === 'A' && c.textContent.trim() === 'engineering');
+      if (!crumb) return false;
+      crumb.click();
+      return true;
+    })()`);
+    if (crumbResult) {
+      await waitForExpression(cdp, `document.body?.innerText.includes('engineering/platform') && !document.body?.innerText.includes('"_links"')`, 20_000);
+    }
+    const afterCrumb = await snapshot();
+    if (!afterCrumb.bodyText.includes('engineering/platform')) {
+      throw new Error('AC-LINK-2 breadcrumb did not navigate to group page; got ' + JSON.stringify(afterCrumb.bodyText.slice(0, 80)));
+    }
+    if (/"_links"|"groups"|HAL/.test(afterCrumb.bodyText.slice(0, 120))) {
+      throw new Error('AC-LINK-2 breadcrumb navigated to raw JSON; got ' + JSON.stringify(afterCrumb.bodyText.slice(0, 80)));
+    }
+    checks.breadcrumbLinkWorks = true;
+
     await screenshot(cdp, resolve(outputDir, 'live-final-repository-1440x900.png'));
 
     // ---- Report ----

@@ -22,10 +22,14 @@
     "headerIa": true,
     "originalBranding": true,
     "noVendorMarks": true,
-    "createFormsOnRepository": true
+    "createFormsOnRepository": true,
+    "visualLightSurface": true,
+    "visualBlueLinks": true,
+    "plannedNonInteractive": true,
+    "breadcrumbLinkWorks": true
   },
-  "passedChecks": 19,
-  "servedTextHash": "323a116359c062165dcef1497e3f76a2c86a931a7e3a9700b201137dc0c83f18",
-  "timestamp": "2026-08-20T10:12:51.710Z",
+  "passedChecks": 23,
+  "servedTextHash": "0be29400e4caa91636d829996704dd35fc8394b7d8401f6b7275c6ca82708541",
+  "timestamp": "2026-08-21T01:07:14.689Z",
   "evidence": "REAL deployed backend (JGit tree/blob/commits + SQLite PR 42) through the auto-auth proxy on .161; no stubs."
 }
