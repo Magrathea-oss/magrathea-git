@@ -26,10 +26,13 @@
     "visualLightSurface": true,
     "visualBlueLinks": true,
     "plannedNonInteractive": true,
-    "breadcrumbLinkWorks": true
+    "breadcrumbLinkWorks": true,
+    "brandLinkWorks": true,
+    "catalogLinkWorks": true,
+    "anchorInventoryComplete": true
   },
-  "passedChecks": 23,
+  "passedChecks": 26,
   "servedTextHash": "0be29400e4caa91636d829996704dd35fc8394b7d8401f6b7275c6ca82708541",
-  "timestamp": "2026-08-21T01:07:14.689Z",
+  "timestamp": "2026-08-21T11:58:30.278Z",
   "evidence": "REAL deployed backend (JGit tree/blob/commits + SQLite PR 42) through the auto-auth proxy on .161; no stubs."
 }
