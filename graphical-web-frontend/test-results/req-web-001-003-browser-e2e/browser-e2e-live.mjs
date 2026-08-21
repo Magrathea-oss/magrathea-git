@@ -595,6 +595,184 @@ async function main() {
 
     await screenshot(cdp, resolve(outputDir, 'live-final-repository-1440x900.png'));
 
+    // ---- AC-LINK-2 exhaustive: brand + Catalog primary anchors navigate to the
+    // working SPA home (not a 404 / raw JSON), and every clickable a[href] on the
+    // served root + repository pages resolves to a working route or truthful inert
+    // state (no dead link-styled anchor). Reviewer findings RQR-WEB003-LINK-001 +
+    // RQR-WEB003-E2E-001: the previous live E2E never activated the brand or
+    // Catalog, so href="/" -> HTTP 404 went undetected.
+
+    async function clickBrand() {
+      const clicked = await evaluate(cdp, `(() => {
+        const brand = document.querySelector('.brand');
+        if (!brand) return false;
+        brand.click();
+        return true;
+      })()`);
+      if (!clicked) throw new Error('Chrome could not activate the brand anchor');
+    }
+    async function waitForRenderedRoot(timeout = 25_000) {
+      await waitForExpression(cdp, `document.body?.innerText
+        && document.body.innerText.includes('engineering')
+        && !document.body.innerText.includes('404')
+        && !document.body.innerText.includes('"_links"')`, timeout);
+    }
+    // Return to the deployed root (namespace catalog) via the brand anchor's full
+    // document navigation; the brand is present on every served page.
+    async function restoreRootPage() {
+      await clickBrand();
+      await waitForRenderedRoot();
+    }
+    // Return to the repository page deterministically from the deployed root:
+    // engineering -> engineering/platform -> repo-001 (full reload via brand).
+    async function restoreRepositoryPage() {
+      if (await evaluate(cdp, `Boolean(document.querySelector('.repository-page'))`)) return;
+      await restoreRootPage();
+      await clickEntity('engineering');
+      await waitForText('engineering/platform');
+      await clickEntity('engineering/platform');
+      await waitForText('repo-001');
+      await clickEntity('engineering/platform/repo-001');
+      await waitForExpression(cdp, `Boolean(document.querySelector('.repository-page'))`, 25_000);
+    }
+
+    // Enumerate every clickable a[href] on the current served page and assert each
+    // resolves to a working route or a truthful inert state. Truthful inert states
+    // are spans, never a[href]; no anchor may LOOK like a link yet dead-click.
+    //   - inert-styled a[href]            -> dead link-styled anchor (FAIL)
+    //   - in-page #fragment               -> truthful only if the target exists
+    //   - router-managed /api or urn: href -> wired click (preventDefault + router
+    //     re-render, never a document navigation to raw HAL JSON)
+    //   - document/resource href         -> must resolve over the wire (200, non-404)
+    async function assertAnchorInventory(pageLabel, pageMarkerExpr, restore) {
+      const anchors = await evaluate(cdp, `(() => {
+        const list = [...document.querySelectorAll('a[href]')];
+        return list.map((a) => {
+          const cls = a.getAttribute('class') ?? '';
+          const href = a.getAttribute('href') ?? '';
+          const inert = a.getAttribute('aria-disabled') === 'true'
+            || /--inert|--planned/.test(cls)
+            || a.classList.contains('global-navigation-link--planned');
+          return {
+            href,
+            className: cls,
+            inert,
+            fragment: href.startsWith('#'),
+            api: href.startsWith('/api/') || href.startsWith('urn:'),
+          };
+        });
+      })()`);
+      if (!Array.isArray(anchors) || anchors.length === 0) {
+        throw new Error('anchor inventory: no a[href] anchors found on ' + pageLabel);
+      }
+      const dead = [];
+      for (const node of anchors) {
+        if (node.inert) {
+          dead.push({ href: node.href, reason: 'inert item rendered as link-styled a[href]' });
+          continue;
+        }
+        if (node.fragment) {
+          const id = node.href.slice(1);
+          const exists = await evaluate(cdp, `Boolean(document.getElementById(${JSON.stringify(id)}))`);
+          if (!exists) dead.push({ href: node.href, reason: 'in-page fragment target missing' });
+          continue;
+        }
+        if (node.api) {
+          const wired = await evaluate(cdp, `(async () => {
+            const beforeUrl = location.href;
+            const anchor = [...document.querySelectorAll('a[href]')]
+              .find((a) => a.getAttribute('href') === ${JSON.stringify(node.href)});
+            if (!anchor) return { missing: true };
+            anchor.click();
+            await new Promise((r) => setTimeout(r, 200));
+            const urlChanged = location.href !== beforeUrl;
+            const rawJson = document.body.innerText.includes('"_links"')
+              || document.body.innerText.includes('"groups"')
+              || document.body.innerText.includes('"HAL"');
+            return { missing: false, wired: !urlChanged && !rawJson };
+          })()`);
+          if (wired.missing) {
+            await restore();
+            continue;
+          }
+          if (!wired.wired) {
+            dead.push({ href: node.href, reason: 'router anchor dead-clicked to raw HAL endpoint' });
+          }
+          // An away-probe re-renders the SPA on another page; return to the surface
+          // being inventoried so the next anchor is found on the same page.
+          if (!(await evaluate(cdp, pageMarkerExpr))) {
+            await restore();
+          }
+          continue;
+        }
+        // Document/resource href must resolve over the wire (200, non-404).
+        const resolved = new URL(node.href, LIVE_ORIGIN + '/app/index.html').href;
+        try {
+          const response = await fetch(resolved);
+          const text = await response.text();
+          if (response.status === 404 || text.trim().length === 0) {
+            dead.push({ href: node.href, reason: 'document href 404/empty' });
+          }
+        } catch {
+          dead.push({ href: node.href, reason: 'document href not resolvable' });
+        }
+      }
+      if (dead.length > 0) {
+        throw new Error('anchor inventory: dead link-styled anchors on ' + pageLabel + ': ' + JSON.stringify(dead));
+      }
+    }
+
+    // (a) Activate the brand anchor: it must land on the rendered root (namespace
+    // catalog), not a 404 page or raw JSON.
+    await clickBrand();
+    await waitForRenderedRoot();
+    const brandHome = await snapshot();
+    if (!brandHome.bodyText.includes('engineering')) {
+      throw new Error('brand anchor did not reach rendered root listing');
+    }
+    if (/"_links"|"groups"|HAL|404/.test(brandHome.bodyText.slice(0, 120))) {
+      throw new Error('brand anchor landed on 404/raw JSON; got ' + JSON.stringify(brandHome.bodyText.slice(0, 80)));
+    }
+    checks.brandLinkWorks = true;
+
+    // (a) Activate the Catalog primary anchor (the non-planned global nav link with
+    // an href): it must land on the rendered root, not a 404 page or raw JSON.
+    const catalogClicked = await evaluate(cdp, `(() => {
+      const catalog = [...document.querySelectorAll('.global-navigation-link')]
+        .find((n) => n.tagName === 'A' && n.getAttribute('href'));
+      if (!catalog) return false;
+      catalog.click();
+      return true;
+    })()`);
+    if (!catalogClicked) throw new Error('Chrome could not activate the Catalog anchor');
+    await waitForRenderedRoot();
+    const catalogHome = await snapshot();
+    if (!catalogHome.bodyText.includes('engineering')) {
+      throw new Error('Catalog anchor did not reach rendered root listing');
+    }
+    if (/"_links"|"groups"|HAL|404/.test(catalogHome.bodyText.slice(0, 120))) {
+      throw new Error('Catalog anchor landed on 404/raw JSON; got ' + JSON.stringify(catalogHome.bodyText.slice(0, 80)));
+    }
+    checks.catalogLinkWorks = true;
+
+    // (b) Anchor inventory on the served root page.
+    await assertAnchorInventory(
+      'served root page',
+      `document.body?.innerText.includes('engineering') && !document.body?.innerText.includes('engineering/platform')`,
+      restoreRootPage,
+    );
+
+    // (b) Anchor inventory on the served repository page.
+    await restoreRepositoryPage();
+    await assertAnchorInventory(
+      'served repository page',
+      `Boolean(document.querySelector('.repository-page'))`,
+      restoreRepositoryPage,
+    );
+    checks.anchorInventoryComplete = true;
+
+    await screenshot(cdp, resolve(outputDir, 'live-link-integrity-1440x900.png'));
+
     // ---- Report ----
     const report = {
       status: 'implemented-and-validated',
