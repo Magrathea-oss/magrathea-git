@@ -29,10 +29,11 @@
     "breadcrumbLinkWorks": true,
     "brandLinkWorks": true,
     "catalogLinkWorks": true,
-    "anchorInventoryComplete": true
+    "anchorInventoryComplete": true,
+    "manticoreGitVisible": true
   },
-  "passedChecks": 26,
-  "servedTextHash": "0be29400e4caa91636d829996704dd35fc8394b7d8401f6b7275c6ca82708541",
-  "timestamp": "2026-08-21T11:58:30.278Z",
+  "passedChecks": 27,
+  "servedTextHash": "9fe7e0b9d47ea396fdf9c8da5e3fc389ff5664400cfecba99f5fd0845a59dd36",
+  "timestamp": "2026-08-21T23:12:46.598Z",
   "evidence": "REAL deployed backend (JGit tree/blob/commits + SQLite PR 42) through the auto-auth proxy on .161; no stubs."
 }

@@ -773,6 +773,30 @@ async function main() {
 
     await screenshot(cdp, resolve(outputDir, 'live-link-integrity-1440x900.png'));
 
+    // ---- NEW DATA: manticore/magrathea/git visible + browsable (group -> subgroup -> repo) ----
+    await restoreRootPage();
+    await clickEntity('manticore');
+    await waitForText('manticore/magrathea');
+    const manticorePage = await snapshot();
+    if (!manticorePage.bodyText.includes('magrathea')) {
+      throw new Error('manticore page lacks magrathea subgroup; got ' + JSON.stringify(manticorePage.bodyText.slice(0, 120)));
+    }
+    await clickEntity('manticore/magrathea');
+    await waitForText('manticore/magrathea/git');
+    const magratheaPage = await snapshot();
+    if (!magratheaPage.bodyText.includes('git') || !magratheaPage.bodyText.includes('manticore/magrathea/git')) {
+      throw new Error('magrathea page lacks git repository; got ' + JSON.stringify(magratheaPage.bodyText.slice(0, 120)));
+    }
+    await clickEntity('manticore/magrathea/git');
+    await waitForText('manticore/magrathea/git');
+    await waitForExpression(cdp, `document.body?.innerText.includes('pom.xml') && Boolean(document.querySelector('.repository-page'))`, 25_000);
+    const gitRepo = await snapshot();
+    if (gitRepo.repositoryPagePresent !== true || !gitRepo.bodyText.includes('pom.xml')) {
+      throw new Error('git repository page not rendered with real tree; got ' + JSON.stringify(gitRepo.bodyText.slice(0, 120)));
+    }
+    checks.manticoreGitVisible = true;
+    await screenshot(cdp, resolve(outputDir, 'live-manticore-git-1440x900.png'));
+
     // ---- Report ----
     const report = {
       status: 'implemented-and-validated',
