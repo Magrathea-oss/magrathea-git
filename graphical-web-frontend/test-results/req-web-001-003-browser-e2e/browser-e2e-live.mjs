@@ -20,11 +20,104 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = resolve(__filename, '..');
 const LIVE_ORIGIN = process.env.LIVE_ORIGIN || 'http://192.168.5.161:8083';
 const LIVE_ENTRY = `${LIVE_ORIGIN}/app/index.html`;
-const BASELINE_ID = 'BL-REQWEB-FORGE-UX-MANUAL-FAILURE-v1';
+const BASELINE_ID = 'BL-REQWEB-FORGE-UX-V3-APPROVAL-v1';
 const REQUIREMENT_ID = 'REQ-WEB-003';
 const TRUSTED_EVENT_BINDING = '__reqWebPhysicalActivation';
 const REPOSITORY_PATH = 'manticore/magrathea/git';
 const PARENT_NAMESPACE = 'manticore/magrathea';
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
+const OBJECT_ID_PATTERN = /^[0-9a-f]{40}$/u;
+const UNAVAILABLE_REPOSITORY_ID = '00000000-0000-4000-8000-000000000000';
+const EXPECTED_WIDGETS = Object.freeze({
+  live: Object.freeze([
+    'repository-identity',
+    'current-ref',
+    'latest-commit',
+    'file-workbench',
+    'project-document',
+    'about-summary',
+    'repository-collection-action',
+    'refresh-repository-action',
+  ]),
+  derivedLive: Object.freeze([
+    'code-navigation',
+    'commits-navigation',
+    'pull-requests-navigation',
+    'repository-pulse',
+  ]),
+  planned: Object.freeze([
+    'planned-clone-access',
+    'planned-branches-tags',
+    'planned-contributors-membership',
+    'planned-releases',
+    'planned-external-checks',
+    'planned-external-artifacts',
+    'planned-governance-settings',
+  ]),
+});
+const EXPECTED_SEMANTIC_ICON_IDS = Object.freeze([
+  'semantic-repository',
+  'semantic-codebase',
+  'semantic-cli',
+  'semantic-users',
+  'semantic-settings',
+]);
+const EXPECTED_FORGE_ICON_IDS = Object.freeze([
+  'forge-orbit',
+  'forge-code',
+  'forge-branch-ref',
+  'forge-commit',
+  'forge-pull-request',
+  'forge-file',
+  'forge-directory',
+  'forge-release',
+  'forge-package-artifact',
+  'forge-check-status',
+  'forge-collection',
+  'forge-refresh',
+]);
+const SEMANTIC_DESTINATION_KEYS = Object.freeze([
+  'manticore',
+  'manticore/magrathea',
+  'repository-code',
+  'repository-commits',
+  'project.md',
+  'pull-requests',
+  'pull-request-42',
+]);
+const SAME_DESTINATION_ACTION_NAMES = new Set([
+  'desktop:code',
+  'narrow:code',
+  'keyboard-desktop:code-current',
+  'keyboard-narrow:code-current',
+]);
+const EXPECTED_POINTER_ACTIONS = Object.freeze({
+  desktop: Object.freeze([
+    'desktop:manticore',
+    'desktop:manticore-magrathea',
+    'desktop:manticore-magrathea-git',
+    'desktop:code',
+    'desktop:commits',
+    'desktop:project-md',
+    'desktop:pull-requests',
+    'desktop:pull-request-42',
+    'desktop:repository-collection',
+    'desktop:groups-breadcrumb',
+  ]),
+  narrow: Object.freeze([
+    'narrow:manticore',
+    'narrow:manticore-magrathea',
+    'narrow:manticore-magrathea-git',
+    'narrow:code',
+    'narrow:commits',
+    'narrow:project-md',
+    'narrow:pull-requests',
+    'narrow:pull-request-42',
+    'narrow:repository-collection',
+    'narrow:groups-breadcrumb',
+  ]),
+  v3: Object.freeze(['desktop:refresh-repository', 'narrow:refresh-repository']),
+});
 const ACTIONABLE_SELECTOR = [
   'a[href]',
   'button:not([disabled])',
@@ -68,6 +161,130 @@ function bounded(value, maximum = 400) {
 
 function locator(selector, text = null, exact = true) {
   return { selector, text, exact };
+}
+
+function sameStringSet(actual, expected) {
+  return actual.length === expected.length
+    && new Set(actual).size === actual.length
+    && expected.every((value) => actual.includes(value));
+}
+
+function requiredInventory(actualNames, expectedNames) {
+  const counts = new Map();
+  for (const name of actualNames) counts.set(name, (counts.get(name) ?? 0) + 1);
+  return {
+    passed: actualNames.length === expectedNames.length
+      && expectedNames.every((name) => counts.get(name) === 1),
+    expected: expectedNames,
+    actual: actualNames,
+    missing: expectedNames.filter((name) => !counts.has(name)),
+    unexpected: actualNames.filter((name) => !expectedNames.includes(name)),
+    duplicates: [...counts.entries()].filter(([, count]) => count > 1)
+      .map(([name, count]) => ({ name, count })),
+  };
+}
+
+function decodeJwtPart(value) {
+  const normalized = value.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = `${normalized}${'='.repeat((4 - (normalized.length % 4)) % 4)}`;
+  return JSON.parse(Buffer.from(padded, 'base64').toString('utf8'));
+}
+
+async function inspectDeploymentAssets() {
+  const evidence = {
+    index: null,
+    bundle: null,
+    stylesheet: null,
+    bearer: null,
+    contentHashedBundle: false,
+    passed: false,
+    error: null,
+  };
+  try {
+    const indexResponse = await fetch(LIVE_ENTRY, { cache: 'no-store' });
+    const indexSource = await indexResponse.text();
+    const bearerMatches = [...indexSource.matchAll(/__MAGRATHEA_TEST_BEARER__\s*=\s*"([^"]+)"/g)];
+    const moduleMatch = indexSource.match(/<script[^>]+type="module"[^>]+src="([^"]+\.js)"/i);
+    const stylesheetMatch = indexSource.match(/<link[^>]+href="([^"]+\.css)"/i);
+    const bundleUrl = moduleMatch == null ? null : new URL(moduleMatch[1], LIVE_ENTRY);
+    const stylesheetUrl = stylesheetMatch == null ? null : new URL(stylesheetMatch[1], LIVE_ENTRY);
+    const bearer = bearerMatches.length === 1 ? bearerMatches[0][1] : null;
+    let tokenHeader = null;
+    let tokenClaims = null;
+    if (bearer != null && bearer.split('.').length === 3) {
+      tokenHeader = decodeJwtPart(bearer.split('.')[0]);
+      tokenClaims = decodeJwtPart(bearer.split('.')[1]);
+    }
+
+    const bundleResponse = bundleUrl == null ? null : await fetch(bundleUrl);
+    const bundleSource = bundleResponse == null ? '' : await bundleResponse.text();
+    const stylesheetResponse = stylesheetUrl == null ? null : await fetch(stylesheetUrl);
+    const stylesheetSource = stylesheetResponse == null ? '' : await stylesheetResponse.text();
+    const now = Math.floor(Date.now() / 1000);
+    const tokenTtlSeconds = Number(tokenClaims?.exp) - Number(tokenClaims?.iat);
+    const contentHashedBundle = bundleUrl != null
+      && /^index-[A-Za-z0-9_-]{8,}\.js$/.test(bundleUrl.pathname.split('/').at(-1) ?? '');
+    const requiredTokens = ['#eef3ef', '#0c776e', '#08282d'];
+
+    evidence.index = {
+      url: LIVE_ENTRY,
+      status: indexResponse.status,
+      cacheControl: indexResponse.headers.get('cache-control'),
+      sha256WithEphemeralBearerRemoved: sha256(Buffer.from(
+        indexSource.replace(/__MAGRATHEA_TEST_BEARER__\s*=\s*"[^"]+"/g, '__MAGRATHEA_TEST_BEARER__="<ephemeral>"'),
+      )),
+      bearerInjectionCount: bearerMatches.length,
+    };
+    evidence.bundle = bundleUrl == null ? null : {
+      url: bundleUrl.href,
+      status: bundleResponse.status,
+      cacheControl: bundleResponse.headers.get('cache-control'),
+      sha256: sha256(Buffer.from(bundleSource)),
+      bytes: Buffer.byteLength(bundleSource),
+      containsInjectedBearer: bearer != null && bundleSource.includes(bearer),
+      containsJwtLiteral: /eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/.test(bundleSource),
+    };
+    evidence.stylesheet = stylesheetUrl == null ? null : {
+      url: stylesheetUrl.href,
+      status: stylesheetResponse.status,
+      cacheControl: stylesheetResponse.headers.get('cache-control'),
+      sha256: sha256(Buffer.from(stylesheetSource)),
+      bytes: Buffer.byteLength(stylesheetSource),
+      requiredMagratheaTokens: Object.fromEntries(
+        requiredTokens.map((token) => [token, stylesheetSource.toLowerCase().includes(token)]),
+      ),
+    };
+    evidence.bearer = {
+      presentOnlyInNoStoreIndex: bearer != null
+        && /no-store/i.test(indexResponse.headers.get('cache-control') ?? ''),
+      algorithm: tokenHeader?.alg ?? null,
+      type: tokenHeader?.typ ?? null,
+      issuedAt: Number.isFinite(Number(tokenClaims?.iat)) ? Number(tokenClaims.iat) : null,
+      expiresAt: Number.isFinite(Number(tokenClaims?.exp)) ? Number(tokenClaims.exp) : null,
+      tokenTtlSeconds,
+      currentlyValid: Number(tokenClaims?.iat) <= now && now < Number(tokenClaims?.exp),
+      hasEphemeralId: normalizedText(tokenClaims?.jti).length > 0,
+      persistedTokenValue: false,
+    };
+    evidence.contentHashedBundle = contentHashedBundle;
+    evidence.passed = indexResponse.ok
+      && bearerMatches.length === 1
+      && evidence.bearer.presentOnlyInNoStoreIndex
+      && evidence.bearer.currentlyValid
+      && tokenTtlSeconds > 0
+      && tokenTtlSeconds <= 900
+      && evidence.bearer.hasEphemeralId
+      && bundleResponse?.ok === true
+      && contentHashedBundle
+      && /immutable/i.test(bundleResponse.headers.get('cache-control') ?? '')
+      && evidence.bundle.containsInjectedBearer === false
+      && evidence.bundle.containsJwtLiteral === false
+      && stylesheetResponse?.ok === true
+      && requiredTokens.every((token) => evidence.stylesheet.requiredMagratheaTokens[token]);
+  } catch (error) {
+    evidence.error = String(error?.message ?? error);
+  }
+  return evidence;
 }
 
 function sourcePolicy(source) {
@@ -294,23 +511,139 @@ async function waitForExpression(cdp, expression, timeout = 20_000) {
   throw new Error(`Timed out waiting for expression; last=${JSON.stringify(lastValue)}; expression=${expression}`);
 }
 
-async function directOpen(cdp, url) {
-  await cdp.send('Page.navigate', { url });
-  await waitForExpression(cdp, `document.readyState === 'complete'`, 20_000);
-  await sleep(150);
+function destinationReadyExpression(key) {
+  const repositoryTitle = `document.querySelector('.view-stack--repository h1, [data-widget-id="repository-identity"] h1')?.textContent.trim() === ${JSON.stringify(REPOSITORY_PATH)}`;
+  const codeSelected = `(
+    document.querySelector('.repository-tab--active')?.textContent.trim() === 'Code'
+    || document.querySelector('[data-widget-id="code-navigation"]')?.getAttribute('aria-current') === 'page'
+  )`;
+  const commitsSelected = `(
+    document.querySelector('.repository-tab--active')?.textContent.trim() === 'Commits'
+    || document.querySelector('[data-widget-id="commits-navigation"]')?.getAttribute('aria-current') === 'page'
+  )`;
+  const pullRequestsSelected = `(
+    document.querySelector('.repository-tab--active')?.textContent.trim() === 'Pull requests'
+    || document.querySelector('[data-widget-id="pull-requests-navigation"]')?.getAttribute('aria-current') === 'page'
+  )`;
+  const settled = `document.readyState === 'complete'
+    && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`;
+  switch (key) {
+    case 'groups':
+      return `${settled} && Boolean(document.querySelector('.view-stack--root'))
+        && document.querySelector('#view-region h1')?.textContent.trim() === 'Groups'`;
+    case 'manticore':
+      return `${settled} && Boolean(document.querySelector('.view-stack--group'))
+        && document.querySelector('#view-region h1')?.textContent.trim() === 'manticore'`;
+    case 'manticore/magrathea':
+    case 'repository-collection':
+      return `${settled} && Boolean(document.querySelector('.view-stack--group'))
+        && document.querySelector('#view-region h1')?.textContent.trim() === ${JSON.stringify(PARENT_NAMESPACE)}
+        && document.body.innerText.includes(${JSON.stringify(REPOSITORY_PATH)})`;
+    case 'repository-code':
+      return `${settled} && ${repositoryTitle} && ${codeSelected}
+        && (document.querySelectorAll('.file-browser-entry').length > 0
+          || document.querySelectorAll('[data-widget-id="file-workbench"] tbody tr').length > 0)`;
+    case 'repository-commits':
+      return `${settled} && ${repositoryTitle} && ${commitsSelected}
+        && document.querySelectorAll('.commit-item').length > 0`;
+    case 'project.md':
+      return `${settled} && ${repositoryTitle} && ${codeSelected}
+        && (document.querySelector('.file-blob-heading')?.textContent.trim() === 'project.md'
+          || document.querySelector('[data-widget-id="project-document"]')?.innerText.includes('project.md'))
+        && !document.body.innerText.includes('File unavailable')`;
+    case 'pull-requests':
+      return `${settled} && ${repositoryTitle} && ${pullRequestsSelected}
+        && [...document.querySelectorAll('.pull-request-entry')]
+          .some((node) => node.getAttribute('data-pull-request-id') === '42'
+            || /(?:PR|Pull request)\\s*#?42\\b/i.test(node.textContent))`;
+    case 'pull-request-42':
+      return `${settled} && ${repositoryTitle} && ${pullRequestsSelected}
+        && Boolean(document.querySelector('.pull-request-detail-heading'))
+        && /42/.test(document.querySelector('.pull-request-detail-heading')?.textContent ?? '')
+        && Boolean(document.querySelector('.pull-request-status'))`;
+    case 'unavailable-repository':
+      return `${settled}
+        && /unavailable|not found|forbidden|could not be loaded/i.test(document.body.innerText)`;
+    default:
+      throw new Error(`Unknown destination readiness key: ${key}`);
+  }
 }
 
-async function waitForApplicationSettled(cdp, timeout = 25_000) {
-  await waitForExpression(cdp, `Boolean(document.querySelector('#view-region'))
-    && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'
-    && Boolean(document.querySelector('#view-region h1'))`, timeout);
+async function waitForDestination(cdp, key, timeout = 25_000) {
+  return waitForExpression(cdp, destinationReadyExpression(key), timeout);
+}
+
+async function documentIdentity(cdp) {
+  const frameTree = await cdp.send('Page.getFrameTree');
+  const runtime = await evaluate(cdp, `(() => ({
+    href: document.URL,
+    readyState: document.readyState,
+    timeOrigin: performance.timeOrigin,
+    navigationStart: performance.getEntriesByType('navigation')[0]?.startTime ?? null,
+  }))()`);
+  return {
+    loaderId: frameTree.frameTree?.frame?.loaderId ?? null,
+    frameId: frameTree.frameTree?.frame?.id ?? null,
+    ...runtime,
+  };
+}
+
+async function waitForFreshDocument(cdp, before, timeout = 20_000) {
+  const deadline = Date.now() + timeout;
+  let latest = null;
+  while (Date.now() < deadline) {
+    try {
+      latest = await documentIdentity(cdp);
+      if (latest.readyState === 'complete'
+        && latest.loaderId != null
+        && latest.loaderId !== before.loaderId
+        && latest.timeOrigin !== before.timeOrigin) {
+        return latest;
+      }
+    } catch {
+      // A full navigation temporarily replaces the execution context.
+    }
+    await sleep(50);
+  }
+  throw new Error(`Fresh document was not observed; before=${JSON.stringify(before)} latest=${JSON.stringify(latest)}`);
+}
+
+async function directOpen(cdp, url, destinationKey) {
+  const before = await documentIdentity(cdp);
+  let blank = before;
+  if (before.href !== 'about:blank') {
+    await cdp.send('Page.navigate', { url: 'about:blank' });
+    blank = await waitForFreshDocument(cdp, before);
+  }
+  const navigation = await cdp.send('Page.navigate', { url });
+  const after = await waitForFreshDocument(cdp, blank);
+  await waitForDestination(cdp, destinationKey);
+  return {
+    url,
+    destinationKey,
+    before,
+    blank: before.href === 'about:blank' ? null : blank,
+    after,
+    navigationLoaderId: navigation.loaderId ?? null,
+    freshDocument: after.loaderId !== blank.loaderId && after.timeOrigin !== blank.timeOrigin,
+  };
+}
+
+async function reloadDestination(cdp, destinationKey) {
+  const before = await documentIdentity(cdp);
+  await cdp.send('Page.reload', { ignoreCache: true });
+  const after = await waitForFreshDocument(cdp, before);
+  await waitForDestination(cdp, destinationKey);
+  return {
+    destinationKey,
+    before,
+    after,
+    freshDocument: after.loaderId !== before.loaderId && after.timeOrigin !== before.timeOrigin,
+  };
 }
 
 async function openRoot(cdp) {
-  await directOpen(cdp, LIVE_ENTRY);
-  await waitForExpression(cdp, `Boolean(document.querySelector('.view-stack--root'))
-    && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'
-    && document.querySelector('h1')?.textContent.trim() === 'Groups'`, 25_000);
+  return directOpen(cdp, LIVE_ENTRY, 'groups');
 }
 
 async function captureScreenshot(cdp, outputPath) {
@@ -337,8 +670,8 @@ const SNAPSHOT_EXPRESSION = String.raw`(() => {
     return style.display !== 'none' && style.visibility !== 'hidden'
       && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
   };
-  const breadcrumbs = [...document.querySelectorAll('.breadcrumb-item')].map((item) => {
-    const crumb = item.querySelector('.crumb');
+  const breadcrumbs = [...document.querySelectorAll('.breadcrumb-item, .namespace-breadcrumbs li')].map((item) => {
+    const crumb = item.querySelector('.crumb, a, [aria-current="page"]');
     return {
       text: text(crumb),
       tag: crumb?.tagName ?? null,
@@ -348,14 +681,14 @@ const SNAPSHOT_EXPRESSION = String.raw`(() => {
         || crumb?.classList.contains('crumb--inert') === true,
     };
   });
-  const repositoryTitle = text(document.querySelector('.view-stack--repository h1'));
-  const activeTab = text(document.querySelector('.repository-tab--active'));
-  const blobHeading = text(document.querySelector('.file-blob-heading'));
+  const repositoryTitle = text(document.querySelector('.view-stack--repository h1, [data-widget-id="repository-identity"] h1'));
+  const activeTab = text(document.querySelector('.repository-tab--active, [data-widget-id="code-navigation"][aria-current="page"], [data-widget-id="commits-navigation"][aria-current="page"], [data-widget-id="pull-requests-navigation"][aria-current="page"]'));
+  const blobHeading = text(document.querySelector('.file-blob-heading, [data-widget-id="project-document"] header strong'));
   const pullRequestDetail = text(document.querySelector('.pull-request-detail-heading'));
-  const currentRef = text(document.querySelector('[data-repository-ref], .repository-ref'));
-  const latestCommit = text(document.querySelector('[data-latest-commit], .latest-commit-summary'));
+  const currentRef = text(document.querySelector('[data-repository-ref], .repository-ref, [data-widget-id="current-ref"]'));
+  const latestCommit = text(document.querySelector('[data-latest-commit], .latest-commit-summary, [data-widget-id="latest-commit"]'));
   const bodyText = text(document.body);
-  const shellNodes = [...document.querySelectorAll('.app-header, .context-bar, .repository-header, .repository-tab-nav')];
+  const shellNodes = [...document.querySelectorAll('.app-header, .global-bar, .context-bar, .repository-header, .repository-identity, .repository-tab-nav, .section-tabs')];
   return {
     url: location.href,
     documentTitle: document.title,
@@ -367,9 +700,9 @@ const SNAPSHOT_EXPRESSION = String.raw`(() => {
     currentRef,
     latestCommit,
     entityTitles: [...document.querySelectorAll('.entity-title--link')].map(text),
-    fileEntries: [...document.querySelectorAll('.file-browser-entry')].map(text),
+    fileEntries: [...document.querySelectorAll('.file-browser-entry, [data-widget-id="file-workbench"] tbody a')].map(text),
     blobHeading,
-    blobText: text(document.querySelector('.file-blob')).slice(0, 500),
+    blobText: text(document.querySelector('.file-blob, [data-widget-id="project-document"]')).slice(0, 1200),
     commitItems: [...document.querySelectorAll('.commit-item')].map(text).slice(0, 12),
     pullRequestEntries: [...document.querySelectorAll('.pull-request-entry')].map((node) => ({
       text: text(node),
@@ -381,7 +714,7 @@ const SNAPSHOT_EXPRESSION = String.raw`(() => {
       .some((node) => text(node) === 'Repository collection' && visible(node)),
     rootView: Boolean(document.querySelector('.view-stack--root')),
     groupView: Boolean(document.querySelector('.view-stack--group')),
-    repositoryView: Boolean(document.querySelector('.repository-page')),
+    repositoryView: Boolean(document.querySelector('.repository-page, [data-widget-id="repository-identity"]')),
     unavailable: [...document.querySelectorAll('.status-panel')].map(text)
       .filter((value) => /unavailable|forbidden|not found/i.test(value)),
     genericPlannedCapabilityGridCount: document.querySelectorAll('.repository-page .capability-section').length,
@@ -432,6 +765,9 @@ function summarizeSnapshot(value) {
     pullRequestEntries: value.pullRequestEntries,
     pullRequestDetail: value.pullRequestDetail,
     pullRequestStatus: value.pullRequestStatus,
+    rootView: value.rootView,
+    groupView: value.groupView,
+    repositoryView: value.repositoryView,
     unavailable: value.unavailable,
     bodyExcerpt: bounded(value.bodyText, 260),
   };
@@ -451,6 +787,9 @@ function compactLocation(value) {
     pullRequestEntries: value.pullRequestEntries,
     pullRequestDetail: value.pullRequestDetail,
     pullRequestStatus: value.pullRequestStatus,
+    rootView: value.rootView,
+    groupView: value.groupView,
+    repositoryView: value.repositoryView,
     unavailable: value.unavailable,
   };
 }
@@ -470,12 +809,16 @@ function compactAction(value) {
       elementFromPoint: value.admission.elementFromPoint,
       hitActionableAncestor: value.admission.hitActionableAncestor,
       hitBelongsToActionable: value.admission.hitBelongsToActionable,
+      hitBelongsToTarget: value.admission.hitBelongsToTarget,
+      selectedCurrent: value.admission.selectedCurrent,
+      mode: value.admission.mode,
       viewport: value.admission.viewport,
     },
     focus: value.focus,
     tabStopsTraversed: value.tabPath?.length,
     trustedEvent: value.trustedEvent,
     trustedActivation: value.trustedActivation,
+    selectedInertInspection: value.selectedInertInspection,
     ready: value.ready,
     readyError: value.readyError,
     visibleContextChanged: value.visibleContextChanged,
@@ -493,6 +836,7 @@ function createRecorder(cdp) {
   const requests = [];
   const requestById = new Map();
   const trustedEvents = new Map();
+  const bodyReads = new Set();
 
   function add(kind, details = {}) {
     sequence += 1;
@@ -521,6 +865,10 @@ function createRecorder(cdp) {
       mimeType: null,
       finished: false,
       loadingFailed: null,
+      responseBodySha256: null,
+      responseBodyBytes: null,
+      responseJson: null,
+      responseBodyError: null,
     };
     requests.push(record);
     requestById.set(String(requestId), record);
@@ -548,6 +896,33 @@ function createRecorder(cdp) {
     const record = requestById.get(String(requestId));
     if (record) record.finished = true;
     add('network-finished', { requestId: String(requestId) });
+    if (!record || !/\/api\//.test(record.url) || !(record.status >= 200 && record.status < 300)) return;
+    const bodyRead = cdp.send('Network.getResponseBody', { requestId }).then((result) => {
+      const bytes = result.base64Encoded
+        ? Buffer.from(result.body ?? '', 'base64')
+        : Buffer.from(result.body ?? '', 'utf8');
+      record.responseBodySha256 = sha256(bytes);
+      record.responseBodyBytes = bytes.length;
+      try {
+        record.responseJson = JSON.parse(bytes.toString('utf8'));
+      } catch (error) {
+        record.responseBodyError = `non-JSON response: ${String(error?.message ?? error)}`;
+      }
+      add('network-body-captured', {
+        requestId: String(requestId),
+        url: record.url,
+        bytes: bytes.length,
+        sha256: record.responseBodySha256,
+      });
+    }).catch((error) => {
+      record.responseBodyError = String(error?.message ?? error);
+      add('network-body-capture-failed', {
+        requestId: String(requestId),
+        url: record.url,
+        error: record.responseBodyError,
+      });
+    }).finally(() => bodyReads.delete(bodyRead));
+    bodyReads.add(bodyRead);
   });
   cdp.on('Network.loadingFailed', ({ requestId, errorText, blockedReason, canceled }) => {
     const record = requestById.get(String(requestId));
@@ -611,7 +986,8 @@ function createRecorder(cdp) {
         && /^https?:/i.test(request.url)
         && request.finished !== true
         && request.status == null);
-      if (relevantPending.length === 0 && Date.now() - lastActivityAt >= quietFor) return;
+      if (relevantPending.length === 0 && bodyReads.size === 0
+        && Date.now() - lastActivityAt >= quietFor) return;
       await sleep(50);
     }
   }
@@ -713,6 +1089,9 @@ function targetExpression(targetLocator, operation) {
       const hitBelongsToActionable = Boolean(hit && actionable
         && (hit === actionable || actionable.contains(hit))
         && hitActionable === actionable);
+      const hitBelongsToTarget = Boolean(hit && target && (hit === target || target.contains(hit)));
+      const selectedCurrent = target?.getAttribute?.('aria-current') === 'page'
+        || target?.querySelector?.('[aria-current="page"]') != null;
       return {
         locator,
         matchCount: matches.length,
@@ -724,6 +1103,8 @@ function targetExpression(targetLocator, operation) {
         elementFromPoint: identify(hit),
         hitActionableAncestor: identify(hitActionable),
         hitBelongsToActionable,
+        hitBelongsToTarget,
+        selectedCurrent,
         center,
         viewport: { width: innerWidth, height: innerHeight },
       };`}
@@ -765,6 +1146,7 @@ async function physicalActivate({
   readyExpression,
   viewportName,
   journey,
+  allowSelectedInert = false,
 }) {
   const actionId = `${viewportName}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
   const startSequence = recorder.currentSequence();
@@ -772,7 +1154,7 @@ async function physicalActivate({
   await evaluate(cdp, targetExpression(targetLocator, 'scroll'));
   await sleep(80);
   const admission = await evaluate(cdp, targetExpression(targetLocator, 'inspect'));
-  admission.admitted = Boolean(
+  const actionableAdmission = Boolean(
     admission.matchCount === 1
       && admission.visiblyRendered
       && admission.visibleBoundingBox?.fullyInsideViewport
@@ -781,20 +1163,34 @@ async function physicalActivate({
       && admission.elementFromPoint
       && admission.hitBelongsToActionable,
   );
+  const selectedInertInspection = Boolean(
+    allowSelectedInert
+      && admission.matchCount === 1
+      && admission.visiblyRendered
+      && admission.visibleBoundingBox?.fullyInsideViewport
+      && admission.actionableAncestor == null
+      && admission.selectedCurrent
+      && admission.elementFromPoint
+      && admission.hitBelongsToTarget,
+  );
+  admission.admitted = actionableAdmission || selectedInertInspection;
+  admission.mode = actionableAdmission ? 'trusted-pointer'
+    : selectedInertInspection ? 'selected-inert-inspection' : null;
   admission.failure = admission.admitted ? null
     : admission.matchCount === 0 ? 'target missing'
       : admission.matchCount > 1 ? 'target locator is ambiguous'
-        : !admission.visiblyRendered ? 'target has no visible actionable bounding box'
+        : !admission.visiblyRendered ? 'target has no visible bounding box'
           : !admission.visibleBoundingBox?.fullyInsideViewport ? 'target bounding box is outside the viewport'
-            : !admission.actionableAncestor ? 'target has no actionable ancestor'
-              : !admission.actionableEnabled ? 'actionable ancestor is disabled or ignores pointer input'
-                : !admission.elementFromPoint ? 'elementFromPoint found no rendered hit target'
-                  : 'elementFromPoint is covered by another actionable target';
+            : !admission.actionableAncestor && !allowSelectedInert ? 'target has no actionable ancestor'
+              : !admission.actionableAncestor && !admission.selectedCurrent ? 'inert target is not the selected current destination'
+                : !admission.actionableEnabled && admission.actionableAncestor ? 'actionable ancestor is disabled or ignores pointer input'
+                  : !admission.elementFromPoint ? 'elementFromPoint found no rendered hit target'
+                    : 'elementFromPoint is covered by another target';
 
   let trustedEvent = null;
   let ready = false;
   let readyError = null;
-  if (admission.admitted) {
+  if (actionableAdmission) {
     await armTrustedClickObservation(cdp, actionId);
     const { x, y } = admission.center;
     await cdp.send('Input.dispatchMouseEvent', {
@@ -809,6 +1205,8 @@ async function physicalActivate({
       clickCount: 1, pointerType: 'mouse',
     });
     trustedEvent = await recorder.waitForTrustedEvent(actionId);
+  }
+  if (admission.admitted) {
     try {
       if (readyExpression) await waitForExpression(cdp, readyExpression, 20_000);
       ready = true;
@@ -835,6 +1233,7 @@ async function physicalActivate({
     admission,
     trustedEvent,
     trustedActivation: trustedEvent?.isTrusted === true && trustedEvent?.type === 'click',
+    selectedInertInspection,
     ready,
     readyError,
     visibleContextChanged: before.signature !== after.signature,
@@ -878,10 +1277,41 @@ async function focusState(cdp, targetLocator) {
     const implicitRole = tag === 'A' && actionable?.hasAttribute('href') ? 'link'
       : tag === 'BUTTON' ? 'button'
         : tag === 'INPUT' ? 'textbox' : null;
+    const parseColor = (value) => {
+      const match = String(value ?? '').match(/rgba?\\(\\s*(\\d+(?:\\.\\d+)?)\\s*,\\s*(\\d+(?:\\.\\d+)?)\\s*,\\s*(\\d+(?:\\.\\d+)?)/i);
+      return match == null ? null : match.slice(1, 4).map(Number);
+    };
+    const luminance = (rgb) => {
+      const channels = rgb.map((channel) => {
+        const value = channel / 255;
+        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    };
+    const ratio = (left, right) => {
+      if (left == null || right == null) return null;
+      const values = [luminance(left), luminance(right)].sort((a, b) => b - a);
+      return (values[0] + 0.05) / (values[1] + 0.05);
+    };
+    const effectiveBackground = (node) => {
+      for (let current = node; current; current = current.parentElement) {
+        const color = parseColor(getComputedStyle(current).backgroundColor);
+        if (color != null && getComputedStyle(current).backgroundColor !== 'rgba(0, 0, 0, 0)') return color;
+      }
+      return [255, 255, 255];
+    };
+    const background = effectiveBackground(actionable);
+    const targetBox = target?.getBoundingClientRect() ?? null;
+    const targetStyle = target ? getComputedStyle(target) : null;
     return {
       targetPresent: Boolean(target),
       actionablePresent: Boolean(actionable),
       focused: Boolean(actionable && active === actionable),
+      targetSelectedCurrent: target?.getAttribute?.('aria-current') === 'page'
+        || target?.querySelector?.('[aria-current="page"]') != null,
+      targetVisiblyRendered: Boolean(target && targetBox.width > 0 && targetBox.height > 0
+        && targetStyle.display !== 'none' && targetStyle.visibility !== 'hidden'
+        && Number(targetStyle.opacity) !== 0),
       tag,
       text: normalize(actionable?.textContent),
       accessibleName: actionable?.getAttribute('aria-label') ?? normalize(actionable?.textContent),
@@ -893,11 +1323,20 @@ async function focusState(cdp, targetLocator) {
       outlineWidth: style?.outlineWidth ?? null,
       outlineColor: style?.outlineColor ?? null,
       boxShadow: style?.boxShadow ?? null,
+      textContrast: ratio(parseColor(style?.color), background),
+      focusContrast: ratio(parseColor(style?.outlineColor), background),
     };
   })()`);
 }
 
-async function keyboardActivate({ cdp, recorder, name, targetLocator, readyExpression }) {
+async function keyboardActivate({
+  cdp,
+  recorder,
+  name,
+  targetLocator,
+  readyExpression,
+  allowSelectedInert = false,
+}) {
   const startSequence = recorder.currentSequence();
   const before = await snapshot(cdp);
   const tabPath = [];
@@ -918,10 +1357,22 @@ async function keyboardActivate({ cdp, recorder, name, targetLocator, readyExpre
   let trustedEvent = null;
   let ready = false;
   let readyError = null;
+  const selectedInertInspection = Boolean(allowSelectedInert
+    && focus.targetPresent
+    && !focus.actionablePresent
+    && focus.targetSelectedCurrent
+    && focus.targetVisiblyRendered);
   if (focus.focused) {
     await armTrustedClickObservation(cdp, actionId);
     await pressKey(cdp, 'Enter', 'Enter', 13);
     trustedEvent = await recorder.waitForTrustedEvent(actionId);
+    try {
+      await waitForExpression(cdp, readyExpression, 20_000);
+      ready = true;
+    } catch (error) {
+      readyError = String(error?.message ?? error);
+    }
+  } else if (selectedInertInspection) {
     try {
       await waitForExpression(cdp, readyExpression, 20_000);
       ready = true;
@@ -941,6 +1392,7 @@ async function keyboardActivate({ cdp, recorder, name, targetLocator, readyExpre
     focus,
     trustedEvent,
     trustedActivation: trustedEvent?.isTrusted === true,
+    selectedInertInspection,
     ready,
     readyError,
     visibleContextChanged: before.signature !== after.signature,
@@ -964,37 +1416,93 @@ function rootBreadcrumbCorrect(value) {
 }
 
 function repositoryBreadcrumbCorrect(value) {
-  const expected = ['Groups', 'manticore', PARENT_NAMESPACE, REPOSITORY_PATH];
+  const legacy = ['Groups', 'manticore', PARENT_NAMESPACE, REPOSITORY_PATH];
+  const segmented = ['manticore', 'magrathea', 'git'];
   const crumbs = value?.breadcrumbs ?? [];
-  return expected.every((label, index) => crumbs[index]?.text === label)
-    && crumbs.length === expected.length
-    && crumbs.at(-1)?.current === true;
+  const labels = crumbs.map((crumb) => crumb.text);
+  return value?.repositoryTitle === REPOSITORY_PATH
+    && crumbs.at(-1)?.current === true
+    && ((labels.length === legacy.length && legacy.every((label, index) => labels[index] === label))
+      || (labels.length === segmented.length
+        && segmented.every((label, index) => labels[index] === label)));
 }
 
-function routeText(url) {
+function parseCanonicalHash(url) {
   try {
-    const parsed = new URL(url);
-    return decodeURIComponent(`${parsed.pathname}${parsed.search}${parsed.hash}`).toLowerCase();
-  } catch {
-    return '';
+    const parsedUrl = new URL(url);
+    const hash = parsedUrl.hash;
+    if (!hash.startsWith('#/') || hash.includes('?')) return { valid: false, reason: 'non-canonical hash' };
+    const rawSegments = hash.slice(2).split('/');
+    if (rawSegments.some((segment) => segment === '')) return { valid: false, reason: 'empty route segment' };
+    const segments = rawSegments.map((segment) => {
+      const decoded = decodeURIComponent(segment);
+      if (encodeURIComponent(decoded) !== segment) throw new Error('non-canonical encoding');
+      return decoded;
+    });
+    const canonicalUuid = (value) => typeof value === 'string' && UUID_PATTERN.test(value);
+    // Identity routes require a canonical lowercase UUID; display paths never substitute for identity.
+    if (segments[0] === 'groups') {
+      if (segments.length === 1) return { valid: true, kind: 'groups', hash };
+      if (segments.length === 2 && canonicalUuid(segments[1])) {
+        return { valid: true, kind: 'group', groupId: segments[1], hash };
+      }
+      return { valid: false, reason: 'invalid group identity route', hash };
+    }
+    if (segments[0] !== 'repositories' || !canonicalUuid(segments[1])) {
+      return { valid: false, reason: 'invalid repository identity route', hash };
+    }
+    const repositoryId = segments[1];
+    if (segments[2] === 'code' && segments.length === 3) {
+      return { valid: true, kind: 'repository-code', repositoryId, hash };
+    }
+    if (segments[2] === 'commits' && segments.length === 3) {
+      return { valid: true, kind: 'repository-commits', repositoryId, hash };
+    }
+    if (segments[2] === 'blob' && segments.length >= 5 && OBJECT_ID_PATTERN.test(segments[3])) {
+      return {
+        valid: true,
+        kind: 'repository-blob',
+        repositoryId,
+        commitId: segments[3],
+        pathSegments: segments.slice(4),
+        hash,
+      };
+    }
+    if (segments[2] === 'pull-requests' && segments.length === 3) {
+      return { valid: true, kind: 'repository-pull-requests', repositoryId, hash };
+    }
+    if (segments[2] === 'pull-requests' && segments.length === 4
+      && normalizedText(segments[3]).length > 0) {
+      return {
+        valid: true,
+        kind: 'repository-pull-request',
+        repositoryId,
+        pullRequestId: segments[3],
+        hash,
+      };
+    }
+    return { valid: false, reason: 'unknown repository destination', hash };
+  } catch (error) {
+    return { valid: false, reason: String(error?.message ?? error) };
   }
 }
 
-function canonicalRouteMatches(destination, url) {
-  const route = routeText(url);
-  const namespaceTokens = destination.canonicalPath?.toLowerCase().split('/').filter(Boolean) ?? [];
-  let cursor = 0;
-  const namespacePresent = namespaceTokens.every((token) => {
-    const found = route.indexOf(token, cursor);
-    if (found < 0) return false;
-    cursor = found + token.length;
-    return true;
-  });
-  if (!namespacePresent) return false;
-  if (destination.section === 'commits' && !/commit/.test(route)) return false;
-  if (destination.section === 'pull-requests' && !/pull|request|pr/.test(route)) return false;
-  if (destination.file && !route.includes(destination.file.toLowerCase())) return false;
-  if (destination.pullRequest && !route.includes(String(destination.pullRequest))) return false;
+function canonicalRouteMatches(destinationKey, url) {
+  const route = parseCanonicalHash(url);
+  const expectedKinds = {
+    manticore: 'group',
+    'manticore/magrathea': 'group',
+    'repository-collection': 'group',
+    'repository-code': 'repository-code',
+    'repository-commits': 'repository-commits',
+    'project.md': 'repository-blob',
+    'pull-requests': 'repository-pull-requests',
+    'pull-request-42': 'repository-pull-request',
+    groups: 'groups',
+  };
+  if (!route.valid || route.kind !== expectedKinds[destinationKey]) return false;
+  if (destinationKey === 'project.md') return route.pathSegments?.join('/') === 'project.md';
+  if (destinationKey === 'pull-request-42') return route.pullRequestId === '42';
   return true;
 }
 
@@ -1006,21 +1514,21 @@ function destinationMatches(key, value) {
       return value?.groupView === true && value?.h1 === PARENT_NAMESPACE;
     case 'repository-code':
       return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
-        && value?.activeTab === 'Code' && /\bmain\b/i.test(value?.currentRef ?? '');
+        && /^Code\b/i.test(value?.activeTab ?? '') && /\bmain\b/i.test(value?.currentRef ?? '');
     case 'repository-commits':
       return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
-        && value?.activeTab === 'Commits' && (value?.commitItems?.length ?? 0) > 0;
+        && /^Commits\b/i.test(value?.activeTab ?? '') && (value?.commitItems?.length ?? 0) > 0;
     case 'project.md':
       return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
-        && value?.activeTab === 'Code' && value?.blobHeading === 'project.md'
+        && /^Code\b/i.test(value?.activeTab ?? '') && value?.blobHeading === 'project.md'
         && normalizedText(value?.blobText).length > 0;
     case 'pull-requests':
       return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
-        && value?.activeTab === 'Pull requests'
+        && /^Pull requests\b/i.test(value?.activeTab ?? '')
         && value?.pullRequestEntries?.some((entry) => entry.id === '42');
     case 'pull-request-42':
       return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
-        && value?.activeTab === 'Pull requests'
+        && /^Pull requests\b/i.test(value?.activeTab ?? '')
         && /42/.test(value?.pullRequestDetail ?? '')
         && normalizedText(value?.pullRequestStatus).length > 0;
     case 'repository-collection':
@@ -1031,6 +1539,523 @@ function destinationMatches(key, value) {
     default:
       return false;
   }
+}
+
+async function inspectV3Surface(cdp, viewportName) {
+  const expectedWidgets = [...EXPECTED_WIDGETS.live, ...EXPECTED_WIDGETS.derivedLive, ...EXPECTED_WIDGETS.planned];
+  const expectedPlanned = [...EXPECTED_WIDGETS.planned];
+  return evaluate(cdp, `(() => {
+    const viewportName = ${JSON.stringify(viewportName)};
+    const expectedWidgets = ${JSON.stringify(expectedWidgets)};
+    const expectedPlanned = ${JSON.stringify(expectedPlanned)};
+    const text = (node) => String(node?.textContent ?? '').replace(/\\s+/g, ' ').trim();
+    const accessibleText = (node) => [
+      text(node),
+      node?.getAttribute?.('aria-label'),
+      node?.getAttribute?.('title'),
+      ...[...(node?.querySelectorAll?.('[aria-label], [title]') ?? [])]
+        .flatMap((child) => [child.getAttribute('aria-label'), child.getAttribute('title')]),
+    ].filter(Boolean).join(' ').replace(/\\s+/g, ' ').trim();
+    const visible = (node) => {
+      if (!node) return false;
+      const style = getComputedStyle(node);
+      const box = node.getBoundingClientRect();
+      return style.display !== 'none' && style.visibility !== 'hidden'
+        && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
+    };
+    const rect = (node) => node == null ? null : (() => {
+      const box = node.getBoundingClientRect();
+      return {
+        top: box.top, right: box.right, bottom: box.bottom, left: box.left,
+        width: box.width, height: box.height,
+      };
+    })();
+    const follows = (left, right) => Boolean(left && right
+      && (left.compareDocumentPosition(right) & Node.DOCUMENT_POSITION_FOLLOWING));
+    const widget = (id) => document.querySelector('[data-widget-id="' + id + '"]');
+    const widgetNodes = [...document.querySelectorAll('[data-widget-id]')];
+    const widgetIds = widgetNodes.map((node) => node.dataset.widgetId);
+    const widgetDetails = Object.fromEntries(expectedWidgets.map((id) => {
+      const node = widget(id);
+      return [id, {
+        present: Boolean(node),
+        visible: visible(node),
+        tag: node?.tagName ?? null,
+        text: text(node),
+        accessibleText: accessibleText(node),
+        rect: rect(node),
+      }];
+    }));
+
+    const planned = expectedPlanned.map((id) => {
+      const node = widget(id);
+      const actionables = node == null ? [] : [...node.querySelectorAll(
+        'a, button, input, select, textarea, [href], [role="link"], [role="button"], [tabindex]'
+      )];
+      const handlerAttributes = node == null ? [] : [node, ...node.querySelectorAll('*')]
+        .flatMap((candidate) => candidate.getAttributeNames()
+          .filter((name) => name.toLowerCase().startsWith('on'))
+          .map((name) => ({ tag: candidate.tagName, attribute: name })));
+      const content = text(node);
+      const missingRelationReason = /(?:no|missing|without|not)\\b[^.]{0,100}\\brelation\\b|relation\\b[^.]{0,100}\\b(?:missing|unavailable|not advertised)/i.test(content);
+      return {
+        id,
+        present: Boolean(node),
+        visible: visible(node),
+        text: content,
+        plannedLabelVisible: /\\bPlanned\\b/i.test(content),
+        numberFree: !/\\d/.test(content),
+        missingRelationReason,
+        plannedActionableCount: actionables.length,
+        actionableTags: actionables.map((candidate) => candidate.tagName),
+        hrefCount: node == null ? 0 : node.querySelectorAll('[href]').length,
+        handlerAttributes,
+        dataInteraction: node?.getAttribute('data-interaction') ?? null,
+      };
+    });
+    const plannedActionableCount = planned.reduce((total, item) => total + item.plannedActionableCount, 0);
+
+    const imageNodes = [...document.querySelectorAll('[data-icon-id]')];
+    const icons = imageNodes.map((node) => {
+      const closestLabel = node.closest('[data-widget-id], a, button, header, section, nav, li');
+      const source = node.getAttribute('src');
+      let resolvedSource = null;
+      try { resolvedSource = source == null ? null : new URL(source, document.baseURI).href; } catch {}
+      return {
+        id: node.getAttribute('data-icon-id'),
+        tag: node.tagName,
+        source,
+        resolvedSource,
+        local: resolvedSource != null && new URL(resolvedSource).origin === location.origin,
+        complete: node.tagName === 'IMG' && node.complete && node.naturalWidth > 0 && node.naturalHeight > 0,
+        alt: node.getAttribute('alt'),
+        ariaHidden: node.getAttribute('aria-hidden'),
+        visible: visible(node),
+        rect: rect(node),
+        visibleLabel: visible(closestLabel) ? text(closestLabel) : '',
+      };
+    });
+    const provenanceNode = document.querySelector(
+      'link[data-icon-provenance][href], [data-icon-provenance-href]'
+    );
+    const provenanceReference = provenanceNode?.getAttribute('href')
+      ?? provenanceNode?.getAttribute('data-icon-provenance-href')
+      ?? null;
+    let provenanceHref = null;
+    try { provenanceHref = provenanceReference == null ? null : new URL(provenanceReference, document.baseURI).href; } catch {}
+
+    const expectedControlWidgetIds = [
+      'code-navigation', 'commits-navigation', 'pull-requests-navigation',
+      'latest-commit', 'repository-collection-action', 'refresh-repository-action',
+    ];
+    const controlNodes = [];
+    for (const id of expectedControlWidgetIds) {
+      const node = widget(id);
+      if (node?.matches('a[href], button:not([disabled]), [role="link"], [role="button"]')) controlNodes.push(node);
+      else if (node) controlNodes.push(...node.querySelectorAll('a[href], button:not([disabled]), [role="link"], [role="button"]'));
+    }
+    const workbench = widget('file-workbench');
+    if (workbench) controlNodes.push(...workbench.querySelectorAll('tbody a[href], [data-source-position] a[href]'));
+    const uniqueControls = [...new Set(controlNodes)].filter(visible);
+    const controls = uniqueControls.map((node) => ({
+      label: node.getAttribute('aria-label') ?? text(node),
+      tag: node.tagName,
+      rect: rect(node),
+    }));
+    const undersizedJourneyTargets = controls.filter((control) => (
+      control.rect.width < 44 || control.rect.height < 44
+    ));
+    const overlaps = [];
+    for (let leftIndex = 0; leftIndex < controls.length; leftIndex += 1) {
+      for (let rightIndex = leftIndex + 1; rightIndex < controls.length; rightIndex += 1) {
+        const left = controls[leftIndex];
+        const right = controls[rightIndex];
+        const horizontal = Math.min(left.rect.right, right.rect.right) - Math.max(left.rect.left, right.rect.left);
+        const vertical = Math.min(left.rect.bottom, right.rect.bottom) - Math.max(left.rect.top, right.rect.top);
+        if (horizontal > 2 && vertical > 2) overlaps.push([left.label, right.label]);
+      }
+    }
+
+    const parseColor = (value) => {
+      const match = String(value ?? '').match(/rgba?\\(\\s*(\\d+(?:\\.\\d+)?)\\s*,\\s*(\\d+(?:\\.\\d+)?)\\s*,\\s*(\\d+(?:\\.\\d+)?)(?:\\s*,\\s*(\\d*(?:\\.\\d+)?))?/i);
+      if (match == null) return null;
+      return { rgb: match.slice(1, 4).map(Number), alpha: match[4] == null || match[4] === '' ? 1 : Number(match[4]) };
+    };
+    const luminance = (rgb) => {
+      const values = rgb.map((channel) => {
+        const value = channel / 255;
+        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * values[0] + 0.7152 * values[1] + 0.0722 * values[2];
+    };
+    const ratio = (left, right) => {
+      const values = [luminance(left), luminance(right)].sort((a, b) => b - a);
+      return (values[0] + 0.05) / (values[1] + 0.05);
+    };
+    const background = (node) => {
+      for (let current = node; current; current = current.parentElement) {
+        const parsed = parseColor(getComputedStyle(current).backgroundColor);
+        if (parsed != null && parsed.alpha >= 0.99) return parsed.rgb;
+      }
+      return [255, 255, 255];
+    };
+    const contrastCandidates = widgetNodes.flatMap((root) => [root, ...root.querySelectorAll(
+      'a, button, h1, h2, h3, p, span, strong, small, dt, dd, code'
+    )]).filter((node) => visible(node) && text(node).length > 0 && [...node.children].every((child) => !visible(child) || text(child).length === 0));
+    const contrastSamples = [...new Set(contrastCandidates)].map((node) => {
+      const style = getComputedStyle(node);
+      const foreground = parseColor(style.color)?.rgb ?? [0, 0, 0];
+      return {
+        text: text(node).slice(0, 100),
+        ratio: ratio(foreground, background(node)),
+        color: style.color,
+        background: getComputedStyle(node).backgroundColor,
+      };
+    });
+
+    const primary = widget('file-workbench')?.closest('section, main, article, div') ?? widget('file-workbench');
+    const about = widget('about-summary');
+    const pulse = widget('repository-pulse');
+    const plannedShelf = widget('planned-clone-access')?.closest('section, aside, ul') ?? widget('planned-clone-access');
+    const repositoryIdentity = widget('repository-identity');
+    const codeNavigation = widget('code-navigation');
+    const projectDocument = widget('project-document');
+    const documentWidth = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+    const clippedWidgets = expectedWidgets.map((id) => ({ id, rect: rect(widget(id)) }))
+      .filter((item) => item.rect != null && (item.rect.left < -1 || item.rect.right > innerWidth + 1));
+    const resourceUrls = [...new Set([
+      ...performance.getEntriesByType('resource').map((entry) => entry.name),
+      ...[...document.querySelectorAll('script[src], link[href], img[src]')].map((node) => {
+        const reference = node.getAttribute('src') ?? node.getAttribute('href');
+        try { return new URL(reference, document.baseURI).href; } catch { return null; }
+      }).filter(Boolean),
+    ])];
+    const externalResources = resourceUrls.filter((url) => {
+      try { return new URL(url).origin !== location.origin; } catch { return true; }
+    });
+    const ownedChrome = [...document.querySelectorAll(
+      '.app-header, .global-bar, .repository-chrome, .repository-identity, .section-tabs, .repository-tab-nav, .planned-shelf'
+    )].map(text).join(' ');
+    const activeWidget = widget('code-navigation');
+    return {
+      viewportName,
+      viewport: { width: innerWidth, height: innerHeight },
+      documentWidth,
+      horizontalOverflow: documentWidth > innerWidth + 1,
+      widgetIds,
+      widgetDetails,
+      duplicateWidgetIds: widgetIds.filter((id, index) => widgetIds.indexOf(id) !== index),
+      unexpectedWidgetIds: widgetIds.filter((id) => !expectedWidgets.includes(id)),
+      missingWidgetIds: expectedWidgets.filter((id) => !widgetIds.includes(id)),
+      planned,
+      plannedActionableCount,
+      icons,
+      provenanceHref,
+      controls,
+      undersizedJourneyTargets,
+      overlaps,
+      contrastSamples,
+      lowTextContrast: contrastSamples.filter((sample) => sample.ratio < 4.5),
+      clippedWidgets,
+      sourceOrder: {
+        productBeforeRepository: follows(document.querySelector('.app-header, .global-bar'), repositoryIdentity),
+        repositoryBeforeNavigation: follows(repositoryIdentity, codeNavigation),
+        navigationBeforePrimary: follows(codeNavigation, primary),
+        primaryBeforeSecondary: follows(primary, about) && follows(primary, pulse) && follows(primary, plannedShelf),
+        projectAfterWorkbench: follows(widget('file-workbench'), projectDocument),
+      },
+      layout: {
+        primary: rect(primary),
+        about: rect(about),
+        pulse: rect(pulse),
+        planned: rect(plannedShelf),
+        repositoryIdentity: rect(repositoryIdentity),
+        codeNavigation: rect(codeNavigation),
+        projectDocument: rect(projectDocument),
+      },
+      rootRows: [...(workbench?.querySelectorAll('tbody tr, [data-source-position]') ?? [])]
+        .map((row) => text(row.querySelector('a, [data-entry-name]') ?? row).split(/\\s+/)[0]),
+      selectedState: {
+        codeText: text(activeWidget),
+        ariaCurrent: activeWidget?.getAttribute('aria-current') ?? null,
+        selectedClass: /active|selected|current/i.test(activeWidget?.className ?? ''),
+      },
+      visibleLabelsAndStateNotIconOnly: icons.length > 0
+        && icons.every((icon) => icon.visibleLabel.length > 0)
+        && text(activeWidget).length > 0
+        && activeWidget?.getAttribute('aria-current') === 'page'
+        && planned.every((item) => item.plannedLabelVisible),
+      externalResources,
+      ownedChrome,
+      vendorIdentifiersInOwnedChrome: ['github', 'gitlab', 'octocat', 'invertocat', 'tanuki', 'jenkins', 'nexus']
+        .filter((vendor) => ownedChrome.toLowerCase().includes(vendor)),
+      bodyBackground: getComputedStyle(document.body).backgroundColor,
+    };
+  })()`);
+}
+
+async function inspectZoomedIcons(cdp, pageScaleFactor = 2) {
+  try {
+    await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor });
+    await sleep(150);
+    return await evaluate(cdp, `(() => {
+      const icons = [...document.querySelectorAll('[data-icon-id]')].map((node) => {
+        const box = node.getBoundingClientRect();
+        return {
+          id: node.getAttribute('data-icon-id'),
+          complete: node.tagName === 'IMG' && node.complete && node.naturalWidth > 0 && node.naturalHeight > 0,
+          cssWidth: box.width,
+          cssHeight: box.height,
+          scaledWidth: box.width * (visualViewport?.scale ?? 1),
+          scaledHeight: box.height * (visualViewport?.scale ?? 1),
+          clippedHorizontally: box.left < -1 || box.right > innerWidth + 1,
+        };
+      });
+      return {
+        requestedPageScaleFactor: ${JSON.stringify(pageScaleFactor)},
+        observedPageScaleFactor: visualViewport?.scale ?? 1,
+        icons,
+      };
+    })()`);
+  } finally {
+    await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 });
+  }
+}
+
+function latestJsonRequest(requests, predicate) {
+  return [...requests].reverse().find((request) => request.status >= 200
+    && request.status < 300
+    && request.responseJson != null
+    && predicate(new URL(request.url), request.responseJson)) ?? null;
+}
+
+function deriveBackendTruth(requests, repositoryId) {
+  const repository = latestJsonRequest(requests, (url) => (
+    url.pathname === `/api/repositories/${repositoryId}`
+  ));
+  const tree = latestJsonRequest(requests, (url) => (
+    url.pathname === `/api/repositories/${repositoryId}/tree`
+  ));
+  const commits = latestJsonRequest(requests, (url) => (
+    url.pathname === `/api/repositories/${repositoryId}/commits`
+  ));
+  const project = latestJsonRequest(requests, (url) => (
+    url.pathname === `/api/repositories/${repositoryId}/file`
+      && url.searchParams.get('path') === 'project.md'
+  ));
+  const pullRequests = latestJsonRequest(requests, (url) => (
+    url.pathname === `/api/repositories/${repositoryId}/pull-requests`
+  ));
+  let projectText = null;
+  try {
+    projectText = project?.responseJson?.content == null
+      ? null : Buffer.from(project.responseJson.content, 'base64').toString('utf8');
+  } catch {
+    projectText = null;
+  }
+  return {
+    repositoryId,
+    repository: repository == null ? null : {
+      canonicalPath: repository.responseJson.canonicalPath,
+      repositoryId: repository.responseJson.repositoryId,
+      parentGroupId: repository.responseJson.parentGroupId,
+      relations: Object.keys(repository.responseJson._links ?? {}),
+      bodySha256: repository.responseBodySha256,
+    },
+    tree: tree == null ? null : {
+      canonicalPath: tree.responseJson.canonicalPath,
+      repositoryId: tree.responseJson.repositoryId,
+      ref: tree.responseJson.ref,
+      commitId: tree.responseJson.commitId,
+      entries: (tree.responseJson.entries ?? []).map((entry) => ({ path: entry.path, kind: entry.kind })),
+      complete: tree.responseJson.page?.complete === true && tree.responseJson.page?.truncated === false,
+      boundary: 'one returned root level',
+      bodySha256: tree.responseBodySha256,
+    },
+    commits: commits == null ? null : {
+      canonicalPath: commits.responseJson.canonicalPath,
+      repositoryId: commits.responseJson.repositoryId,
+      ref: commits.responseJson.ref,
+      capturedTip: commits.responseJson.capturedTip,
+      objectIds: (commits.responseJson.commits ?? []).map((commit) => commit.objectId),
+      complete: commits.responseJson.page?.complete === true && commits.responseJson.page?.truncated === false,
+      boundary: 'complete bounded returned history',
+      bodySha256: commits.responseBodySha256,
+    },
+    project: project == null ? null : {
+      canonicalPath: project.responseJson.canonicalPath,
+      repositoryId: project.responseJson.repositoryId,
+      path: project.responseJson.path,
+      commitId: project.responseJson.commitId,
+      text: projectText,
+      bodySha256: project.responseBodySha256,
+    },
+    pullRequests: pullRequests == null ? null : {
+      canonicalPath: pullRequests.responseJson.canonicalPath,
+      repositoryId: pullRequests.responseJson.repositoryId,
+      openIds: pullRequests.responseJson.pullRequests ?? [],
+      boundary: 'current open pull-request collection',
+      bodySha256: pullRequests.responseBodySha256,
+    },
+  };
+}
+
+async function inspectIconProvenance(surface) {
+  const expectedIds = [...EXPECTED_SEMANTIC_ICON_IDS, ...EXPECTED_FORGE_ICON_IDS];
+  const registryUrl = surface.provenanceHref ?? `${LIVE_ORIGIN}/app/icon-provenance.json`;
+  const evidence = {
+    registryUrl,
+    registryStatus: null,
+    baselineId: null,
+    ids: [],
+    copiedCount: 0,
+    customCount: 0,
+    assets: [],
+    passed: false,
+    error: null,
+  };
+  try {
+    const response = await fetch(registryUrl);
+    evidence.registryStatus = response.status;
+    if (!response.ok) throw new Error(`icon provenance returned ${response.status}`);
+    const registry = await response.json();
+    const assets = Array.isArray(registry.assets) ? registry.assets : [];
+    evidence.baselineId = registry.proposal?.baselineId
+      ?? registry.proposal?.approvalBaselineId
+      ?? registry.baselineId
+      ?? null;
+    evidence.ids = assets.map((asset) => asset.semanticId);
+    evidence.copiedCount = assets.filter((asset) => asset.assetStatus === 'copied').length;
+    evidence.customCount = assets.filter((asset) => asset.assetStatus === 'custom').length;
+    const displayedById = new Map(surface.icons.map((icon) => [icon.id, icon]));
+    evidence.assets = await Promise.all(assets.map(async (asset) => {
+      const displayed = displayedById.get(asset.semanticId);
+      const assetUrl = displayed?.resolvedSource
+        ?? new URL(asset.localPath ?? '', registryUrl).href;
+      const assetResponse = await fetch(assetUrl);
+      const bytes = Buffer.from(await assetResponse.arrayBuffer());
+      const folded = bytes.toString('utf8').toLowerCase();
+      const actualSha256 = sha256(bytes);
+      const licenseStatus = normalizedText(asset.licenseStatus ?? asset.declaredLicenseStatus);
+      return {
+        id: asset.semanticId,
+        assetStatus: asset.assetStatus,
+        url: assetUrl,
+        local: new URL(assetUrl).origin === LIVE_ORIGIN,
+        status: assetResponse.status,
+        contentType: assetResponse.headers.get('content-type'),
+        actualSha256,
+        localHashMatches: actualSha256 === asset.localSha256,
+        sourceHashMatches: asset.sourceSha256 === asset.localSha256,
+        licenseStatus,
+        publicLicenseMetadataNeedsReview: asset.assetStatus !== 'copied'
+          || /needs-review|needs review/i.test(licenseStatus),
+        noExternalSvgReference: !/(?:href|src)\s*=\s*["']\s*(?:https?:)?\/\//i.test(folded)
+          && !/url\(\s*["']?(?:https?:)?\/\//i.test(folded)
+          && !/<(?:script|image|foreignobject)\b/i.test(folded),
+        noVendorIdentifier: !['github', 'gitlab', 'octocat', 'invertocat', 'tanuki', 'jenkins', 'nexus']
+          .some((vendor) => folded.includes(vendor)),
+      };
+    }));
+    evidence.passed = evidence.baselineId === BASELINE_ID
+      && sameStringSet(evidence.ids, expectedIds)
+      && evidence.copiedCount === 5
+      && evidence.customCount === 12
+      && evidence.assets.length === 17
+      && evidence.assets.every((asset) => asset.local
+        && asset.status >= 200 && asset.status < 300
+        && asset.localHashMatches
+        && asset.sourceHashMatches
+        && asset.publicLicenseMetadataNeedsReview
+        && asset.noExternalSvgReference
+        && asset.noVendorIdentifier);
+  } catch (error) {
+    evidence.error = String(error?.message ?? error);
+  }
+  return evidence;
+}
+
+async function inspectCredentialPersistence(cdp) {
+  return evaluate(cdp, `(() => {
+    const jwt = /eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+/;
+    const local = Object.fromEntries(Object.keys(localStorage).map((key) => [key, localStorage.getItem(key)]));
+    const session = Object.fromEntries(Object.keys(sessionStorage).map((key) => [key, sessionStorage.getItem(key)]));
+    const cookies = document.cookie;
+    const serialized = JSON.stringify({ local, session, cookies });
+    return {
+      localStorageKeys: Object.keys(local),
+      sessionStorageKeys: Object.keys(session),
+      cookieNames: cookies.split(';').map((value) => value.split('=')[0].trim()).filter(Boolean),
+      bearerPersisted: jwt.test(serialized) || /bearer|authorization/i.test(serialized),
+    };
+  })()`);
+}
+
+async function exerciseUnavailableResponse(cdp, recorder, initialSurface) {
+  const startSequence = recorder.currentSequence();
+  const url = `${LIVE_ENTRY}#/repositories/${UNAVAILABLE_REPOSITORY_ID}/code`;
+  let navigation = null;
+  let readyError = null;
+  try {
+    navigation = await directOpen(cdp, url, 'unavailable-repository');
+  } catch (error) {
+    readyError = String(error?.message ?? error);
+  }
+  await recorder.waitForQuiet(startSequence);
+  const endSequence = recorder.currentSequence();
+  const state = await evaluate(cdp, `(() => {
+    const text = (node) => String(node?.textContent ?? '').replace(/\\s+/g, ' ').trim();
+    const derivedIds = ${JSON.stringify(EXPECTED_WIDGETS.derivedLive)};
+    const derived = derivedIds.map((id) => {
+      const node = document.querySelector('[data-widget-id="' + id + '"]');
+      return { id, present: Boolean(node), text: text(node) };
+    });
+    const body = text(document.body);
+    const staleDerivedValues = derived.filter((item) => item.present
+      && (/\\b3\\b/.test(item.text) || /\\b2\\b/.test(item.text) || /\\b1\\b/.test(item.text)));
+    return {
+      bodyExcerpt: body.slice(0, 800),
+      disclosedUnavailable: /unavailable|not found|forbidden|could not be loaded/i.test(body),
+      staleRepositoryIdentity: body.includes(${JSON.stringify(REPOSITORY_PATH)}),
+      derived,
+      staleDerivedValues,
+    };
+  })()`);
+  const gate = recorder.evidenceBetween(startSequence, endSequence);
+  const expectedFailures = gate.failedResponses.filter((request) => {
+    try { return new URL(request.url).pathname.includes(UNAVAILABLE_REPOSITORY_ID); } catch { return false; }
+  });
+  const unexpectedFailedResponses = gate.failedResponses.filter((request) => !expectedFailures.includes(request));
+  const expectedNetworkConsoleErrors = gate.consoleAndRuntimeErrors.filter((error) => (
+    error.source === 'network'
+      && error.url?.includes(UNAVAILABLE_REPOSITORY_ID)
+      && /404|not found/i.test(error.text ?? '')
+  ));
+  const unexpectedConsoleAndRuntimeErrors = gate.consoleAndRuntimeErrors.filter((error) => (
+    !expectedNetworkConsoleErrors.includes(error)
+  ));
+  const initialDerivedPresent = EXPECTED_WIDGETS.derivedLive.every((id) => (
+    initialSurface.widgetDetails[id]?.present && initialSurface.widgetDetails[id]?.visible
+  ));
+  return {
+    url,
+    navigation,
+    readyError,
+    initialDerivedPresent,
+    expectedFailures,
+    unexpectedFailedResponses,
+    expectedNetworkConsoleErrors,
+    unexpectedConsoleAndRuntimeErrors,
+    ...state,
+    passed: initialDerivedPresent
+      && navigation?.freshDocument === true
+      && expectedFailures.length > 0
+      && unexpectedFailedResponses.length === 0
+      && unexpectedConsoleAndRuntimeErrors.length === 0
+      && state.disclosedUnavailable
+      && !state.staleRepositoryIdentity
+      && state.staleDerivedValues.length === 0,
+  };
 }
 
 async function inspectNarrowLayout(cdp) {
@@ -1051,9 +2076,12 @@ async function inspectNarrowLayout(cdp) {
         && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
     };
     const selectors = [
-      '.app-header a[href]', '.breadcrumbs a[href]', '.repository-tab-nav a[href]',
-      '.repository-context-actions a[href]', '.repository-section--code button:not([disabled])',
-      '.repository-section--code a[href]',
+      '.app-header a[href]', '.global-bar a[href]', '.breadcrumbs a[href]',
+      '.repository-tab-nav a[href]', '.section-tabs a[href]',
+      '.repository-context-actions a[href]', '[data-widget-id="repository-collection-action"]',
+      '[data-widget-id="refresh-repository-action"]',
+      '.repository-section--code button:not([disabled])', '.repository-section--code a[href]',
+      '[data-widget-id="file-workbench"] a[href]',
     ].join(',');
     const controls = [...document.querySelectorAll(selectors)].filter(visible).map((node) => ({
       text: text(node), rect: rect(node),
@@ -1069,16 +2097,19 @@ async function inspectNarrowLayout(cdp) {
       }
     }
     const clipped = controls.filter(({ rect: box }) => box.left < -1 || box.right > innerWidth + 1);
-    const title = document.querySelector('.repository-header h1');
-    const current = document.querySelector('.crumb--current');
-    const activeTab = document.querySelector('.repository-tab--active');
-    const ref = document.querySelector('[data-repository-ref], .repository-ref');
+    const repositoryIdentity = document.querySelector('[data-widget-id="repository-identity"]');
+    const title = document.querySelector('.repository-header h1, [data-widget-id="repository-identity"] h1');
+    const current = document.querySelector('.crumb--current, [data-widget-id="repository-identity"] [aria-current="page"]');
+    const activeTab = document.querySelector('.repository-tab--active, [data-widget-id="code-navigation"][aria-current="page"]');
+    const ref = document.querySelector('[data-repository-ref], .repository-ref, [data-widget-id="current-ref"]');
     return {
       viewport: { width: innerWidth, height: innerHeight },
       title: text(title),
       currentBreadcrumb: text(current),
       activeTab: text(activeTab),
       selectedRef: text(ref),
+      repositoryIdentityVisible: repositoryIdentity == null
+        ? visible(title) : visible(repositoryIdentity),
       titleVisible: visible(title),
       breadcrumbVisible: visible(current),
       activeTabVisible: visible(activeTab),
@@ -1090,27 +2121,46 @@ async function inspectNarrowLayout(cdp) {
   })()`);
 }
 
-async function exerciseHistory(cdp) {
+async function exerciseHistory(cdp, {
+  expectedBackKey: expectedBackKey = 'pull-request-42',
+  expectedForwardKey: expectedForwardKey = 'repository-collection',
+} = {}) {
   const initial = await cdp.send('Page.getNavigationHistory');
   const result = {
+    expectedBackKey,
+    expectedForwardKey,
     before: {
       currentIndex: initial.currentIndex,
       entries: (initial.entries ?? []).map(({ id, url, title }) => ({ id, url, title })),
     },
     back: null,
     forward: null,
+    backReady: false,
+    forwardReady: false,
+    errors: [],
   };
   const currentEntry = initial.entries?.[initial.currentIndex];
   const previousEntry = initial.entries?.[initial.currentIndex - 1];
-  if (!currentEntry || !previousEntry) return result;
-  await cdp.send('Page.navigateToHistoryEntry', { entryId: previousEntry.id });
-  await sleep(400);
-  await waitForExpression(cdp, `document.readyState === 'complete'`, 10_000);
-  result.back = summarizeSnapshot(await snapshot(cdp));
-  await cdp.send('Page.navigateToHistoryEntry', { entryId: currentEntry.id });
-  await sleep(400);
-  await waitForExpression(cdp, `document.readyState === 'complete'`, 10_000);
-  result.forward = summarizeSnapshot(await snapshot(cdp));
+  if (!currentEntry || !previousEntry) {
+    result.errors.push('Immediate Back/Forward entries are missing');
+    return result;
+  }
+  try {
+    await cdp.send('Page.navigateToHistoryEntry', { entryId: previousEntry.id });
+    await waitForDestination(cdp, expectedBackKey);
+    result.back = summarizeSnapshot(await snapshot(cdp));
+    result.backReady = destinationMatches(expectedBackKey, await snapshot(cdp));
+  } catch (error) {
+    result.errors.push(`Back: ${String(error?.message ?? error)}`);
+  }
+  try {
+    await cdp.send('Page.navigateToHistoryEntry', { entryId: currentEntry.id });
+    await waitForDestination(cdp, expectedForwardKey);
+    result.forward = summarizeSnapshot(await snapshot(cdp));
+    result.forwardReady = destinationMatches(expectedForwardKey, await snapshot(cdp));
+  } catch (error) {
+    result.errors.push(`Forward: ${String(error?.message ?? error)}`);
+  }
   return result;
 }
 
@@ -1118,25 +2168,43 @@ async function exerciseDirectOpenAndReload(cdp, destinations) {
   const results = [];
   for (const destination of destinations) {
     const directStartUrl = destination.snapshot?.url;
+    const result = {
+      key: destination.key,
+      url: directStartUrl ?? null,
+      directMatches: false,
+      reloadMatches: false,
+      directFreshDocument: false,
+      reloadFreshDocument: false,
+      directNavigation: null,
+      reloadNavigation: null,
+      direct: null,
+      reload: null,
+      errors: [],
+    };
     if (!directStartUrl) {
-      results.push({ key: destination.key, url: null, directMatches: false, reloadMatches: false });
+      result.errors.push('Required destination URL is missing');
+      results.push(result);
       continue;
     }
-    await directOpen(cdp, directStartUrl);
-    await waitForApplicationSettled(cdp);
-    const directSnapshot = await snapshot(cdp);
-    await cdp.send('Page.reload', { ignoreCache: true });
-    await waitForExpression(cdp, `document.readyState === 'complete'`, 20_000);
-    await waitForApplicationSettled(cdp);
-    const reloadSnapshot = await snapshot(cdp);
-    results.push({
-      key: destination.key,
-      url: directStartUrl,
-      directMatches: destinationMatches(destination.key, directSnapshot),
-      reloadMatches: destinationMatches(destination.key, reloadSnapshot),
-      direct: summarizeSnapshot(directSnapshot),
-      reload: summarizeSnapshot(reloadSnapshot),
-    });
+    try {
+      result.directNavigation = await directOpen(cdp, directStartUrl, destination.key);
+      const directSnapshot = await snapshot(cdp);
+      result.direct = summarizeSnapshot(directSnapshot);
+      result.directMatches = destinationMatches(destination.key, directSnapshot);
+      result.directFreshDocument = result.directNavigation.freshDocument === true;
+    } catch (error) {
+      result.errors.push(`Direct open: ${String(error?.message ?? error)}`);
+    }
+    try {
+      result.reloadNavigation = await reloadDestination(cdp, destination.key);
+      const reloadSnapshot = await snapshot(cdp);
+      result.reload = summarizeSnapshot(reloadSnapshot);
+      result.reloadMatches = destinationMatches(destination.key, reloadSnapshot);
+      result.reloadFreshDocument = result.reloadNavigation.freshDocument === true;
+    } catch (error) {
+      result.errors.push(`Reload: ${String(error?.message ?? error)}`);
+    }
+    results.push(result);
   }
   return results;
 }
@@ -1155,25 +2223,46 @@ async function main() {
 
   const checks = {};
   const checkEvidence = {};
+  const checkCategories = {};
   const failedAcceptance = {};
   const actions = [];
   const keyboardActions = [];
   const artifacts = [];
   const destinations = { desktop: [], narrow: [] };
 
-  function recordCheck(name, passed, evidence) {
+  function recordCheck(name, passed, evidence, category = 'retained') {
     checks[name] = passed === true;
     checkEvidence[name] = evidence;
-    if (passed !== true) failedAcceptance[name] = { passed: false, evidenceKey: name };
+    checkCategories[name] = category;
+    if (passed !== true) failedAcceptance[name] = {
+      passed: false,
+      evidenceKey: name,
+      category,
+    };
   }
 
+  const deploymentEvidence = await inspectDeploymentAssets();
   const chrome = await launchChrome(chromePath);
   const { cdp } = await createPage(chrome, VIEWPORTS.desktop);
   const recorder = createRecorder(cdp);
 
-  async function pointer(name, targetLocator, readyExpression, viewportName, journey) {
+  async function pointer(
+    name,
+    targetLocator,
+    readyExpression,
+    viewportName,
+    journey,
+    options = {},
+  ) {
     const result = await physicalActivate({
-      cdp, recorder, name, targetLocator, readyExpression, viewportName, journey,
+      cdp,
+      recorder,
+      name,
+      targetLocator,
+      readyExpression,
+      viewportName,
+      journey,
+      allowSelectedInert: options.allowSelectedInert === true,
     });
     actions.push(result);
     return result;
@@ -1205,9 +2294,7 @@ async function main() {
     return pointer(
       `${prefix}:manticore-magrathea-git`,
       locator('.entity-title--link', REPOSITORY_PATH),
-      `document.querySelector('.view-stack--repository h1')?.textContent.trim() === ${JSON.stringify(REPOSITORY_PATH)}
-        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'
-        && Boolean(document.querySelector('.repository-page'))`,
+      destinationReadyExpression('repository-code'),
       viewportName,
       journey,
     );
@@ -1217,14 +2304,11 @@ async function main() {
     // Brand and Catalog are exercised from a non-root context with physical input.
     await openRoot(cdp);
     const initialRoot = await snapshot(cdp);
-    artifacts.push(await captureScreenshot(cdp, resolve(outputDir, 'live-red-root-1440x900.png')));
     await openManticore('desktop-brand-setup', 'desktop', 'brand-from-non-root');
     const brand = await pointer(
       'desktop:brand-home-from-manticore',
       locator('.brand'),
-      `Boolean(document.querySelector('.view-stack--root'))
-        && document.querySelector('h1')?.textContent.trim() === 'Groups'
-        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
+      destinationReadyExpression('groups'),
       'desktop',
       'brand-from-non-root',
     );
@@ -1232,10 +2316,8 @@ async function main() {
     await openManticore('desktop-catalog-setup', 'desktop', 'catalog-from-non-root');
     const catalog = await pointer(
       'desktop:catalog-home-from-manticore',
-      locator('.global-navigation-link', 'Catalog', false),
-      `Boolean(document.querySelector('.view-stack--root'))
-        && document.querySelector('h1')?.textContent.trim() === 'Groups'
-        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
+      locator('.global-navigation-link, .global-navigation__link', 'Catalog', false),
+      destinationReadyExpression('groups'),
       'desktop',
       'catalog-from-non-root',
     );
@@ -1246,14 +2328,14 @@ async function main() {
     const groupsAction = await pointer(
       'desktop:groups-breadcrumb',
       locator('.crumb', 'Groups'),
-      `Boolean(document.querySelector('.view-stack--root'))
-        && document.querySelector('h1')?.textContent.trim() === 'Groups'
-        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
+      destinationReadyExpression('groups'),
       'desktop',
       'desktop-required',
     );
 
-    // Main desktop repository journey.
+    // Main desktop repository journey. Following the repository is the Code
+    // destination; the selected Code control is an idempotent inspection, not a
+    // fabricated repository-overview transition.
     await openRoot(cdp);
     const desktopRoot = await snapshot(cdp);
     const desktopManticore = await openManticore('desktop', 'desktop', 'desktop-required');
@@ -1263,23 +2345,32 @@ async function main() {
     const desktopGit = await openGit('desktop', 'desktop', 'desktop-required');
     const desktopRepositoryInitial = await snapshot(cdp);
     destinations.desktop.push({ key: 'repository-code', snapshot: desktopRepositoryInitial, action: desktopGit.name });
+    const desktopV3Surface = await inspectV3Surface(cdp, 'desktop');
+    const desktopZoom = await inspectZoomedIcons(cdp);
+    const iconProvenance = await inspectIconProvenance(desktopV3Surface);
     artifacts.push(await captureScreenshot(cdp, resolve(outputDir, 'live-red-repository-code-1440x900.png')));
 
+    const desktopRefresh = await pointer(
+      'desktop:refresh-repository',
+      locator('[data-widget-id="refresh-repository-action"]', 'Refresh repository', false),
+      destinationReadyExpression('repository-code'),
+      'desktop',
+      'v3-required',
+    );
     const desktopCode = await pointer(
       'desktop:code',
-      locator('.repository-tab', 'Code'),
-      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Code'
-        && document.querySelectorAll('.file-browser-entry').length > 0`,
+      locator('.repository-tab, [data-widget-id="code-navigation"]', 'Code', false),
+      destinationReadyExpression('repository-code'),
       'desktop',
       'desktop-required',
+      { allowSelectedInert: true },
     );
-    destinations.desktop[2] = { key: 'repository-code', snapshot: await snapshot(cdp), action: desktopCode.name };
+    const desktopCodeInspection = await snapshot(cdp);
 
     const desktopCommits = await pointer(
       'desktop:commits',
-      locator('.repository-tab', 'Commits'),
-      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Commits'
-        && document.querySelectorAll('.commit-item').length > 0`,
+      locator('.repository-tab, [data-widget-id="commits-navigation"]', 'Commits', false),
+      destinationReadyExpression('repository-commits'),
       'desktop',
       'desktop-required',
     );
@@ -1288,35 +2379,30 @@ async function main() {
 
     await pointer(
       'desktop:code-before-latest-commit',
-      locator('.repository-tab', 'Code'),
-      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Code'
-        && Boolean(document.querySelector('.latest-commit-summary'))`,
+      locator('.repository-tab, [data-widget-id="code-navigation"]', 'Code', false),
+      destinationReadyExpression('repository-code'),
       'desktop',
       'desktop-supporting',
     );
     const latestCommit = await pointer(
       'desktop:latest-commit',
-      locator('.latest-commit-summary'),
-      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Commits'
-        && document.querySelectorAll('.commit-item').length > 0`,
+      locator('.latest-commit-summary, [data-widget-id="latest-commit"]'),
+      destinationReadyExpression('repository-commits'),
       'desktop',
       'desktop-supporting',
     );
 
     await pointer(
       'desktop:code-before-project-file',
-      locator('.repository-tab', 'Code'),
-      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Code'
-        && [...document.querySelectorAll('.file-browser-entry')]
-          .some((node) => node.textContent.trim() === 'project.md')`,
+      locator('.repository-tab, [data-widget-id="code-navigation"]', 'Code', false),
+      destinationReadyExpression('repository-code'),
       'desktop',
       'desktop-supporting',
     );
     const projectFile = await pointer(
       'desktop:project-md',
-      locator('.file-browser-entry', 'project.md'),
-      `document.querySelector('.file-blob-heading')?.textContent.trim() === 'project.md'
-        || document.body.innerText.includes('File unavailable')`,
+      locator('.file-browser-entry, [data-widget-id="file-workbench"] a', 'project.md', false),
+      destinationReadyExpression('project.md'),
       'desktop',
       'desktop-required',
     );
@@ -1325,22 +2411,18 @@ async function main() {
 
     const pullRequests = await pointer(
       'desktop:pull-requests',
-      locator('.repository-tab', 'Pull requests'),
-      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Pull requests'
-        && (document.querySelectorAll('.pull-request-entry').length > 0
-          || document.body.innerText.includes('Pull requests unavailable'))`,
+      locator('.repository-tab, [data-widget-id="pull-requests-navigation"]', 'Pull requests', false),
+      destinationReadyExpression('pull-requests'),
       'desktop',
       'desktop-required',
     );
     const pullRequestsSnapshot = await snapshot(cdp);
     destinations.desktop.push({ key: 'pull-requests', snapshot: pullRequestsSnapshot, action: pullRequests.name });
-    artifacts.push(await captureScreenshot(cdp, resolve(outputDir, 'live-red-pull-requests-1440x900.png')));
 
     const pullRequest42 = await pointer(
       'desktop:pull-request-42',
-      locator('.pull-request-entry', 'PR 42'),
-      `Boolean(document.querySelector('.pull-request-detail-heading'))
-        || document.body.innerText.includes('Pull request unavailable')`,
+      locator('.pull-request-entry', 'PR 42', false),
+      destinationReadyExpression('pull-request-42'),
       'desktop',
       'desktop-required',
     );
@@ -1349,19 +2431,21 @@ async function main() {
 
     const repositoryCollection = await pointer(
       'desktop:repository-collection',
-      locator('.repository-context-action', 'Repository collection'),
-      `Boolean(document.querySelector('.view-stack--group'))
-        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
+      locator('.repository-context-action, [data-widget-id="repository-collection-action"]', 'Repository collection', false),
+      destinationReadyExpression('repository-collection'),
       'desktop',
-      'desktop-supporting',
+      'desktop-required',
     );
     const collectionSnapshot = await snapshot(cdp);
     destinations.desktop.push({ key: 'repository-collection', snapshot: collectionSnapshot, action: repositoryCollection.name });
     destinations.desktop.push({ key: 'groups', snapshot: groupsAction.after, action: groupsAction.name });
 
-    const historyExercise = await exerciseHistory(cdp);
+    const historyExercise = await exerciseHistory(cdp, {
+      expectedBackKey: 'pull-request-42',
+      expectedForwardKey: 'repository-collection',
+    });
 
-    // Narrow physical-pointer journey repeats every advertised destination.
+    // Narrow physical-pointer journey repeats every active destination.
     await setViewport(cdp, VIEWPORTS.narrow);
     await openRoot(cdp);
     const narrowManticore = await openManticore('narrow', 'narrow', 'narrow-required');
@@ -1372,129 +2456,161 @@ async function main() {
     const narrowRepositoryInitial = await snapshot(cdp);
     destinations.narrow.push({ key: 'repository-code', snapshot: narrowRepositoryInitial, action: narrowGit.name });
     const narrowLayout = await inspectNarrowLayout(cdp);
+    const narrowV3Surface = await inspectV3Surface(cdp, 'narrow');
+    const narrowZoom = await inspectZoomedIcons(cdp);
     artifacts.push(await captureScreenshot(cdp, resolve(outputDir, 'live-red-repository-code-390x844.png')));
 
-    const narrowCode = await pointer(
-      'narrow:code', locator('.repository-tab', 'Code'),
-      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Code'
-        && document.querySelectorAll('.file-browser-entry').length > 0`,
-      'narrow', 'narrow-required',
+    const narrowRefresh = await pointer(
+      'narrow:refresh-repository',
+      locator('[data-widget-id="refresh-repository-action"]', 'Refresh repository', false),
+      destinationReadyExpression('repository-code'),
+      'narrow',
+      'v3-required',
     );
-    destinations.narrow[2] = { key: 'repository-code', snapshot: await snapshot(cdp), action: narrowCode.name };
+    const narrowCode = await pointer(
+      'narrow:code',
+      locator('.repository-tab, [data-widget-id="code-navigation"]', 'Code', false),
+      destinationReadyExpression('repository-code'),
+      'narrow',
+      'narrow-required',
+      { allowSelectedInert: true },
+    );
+    const narrowCodeInspection = await snapshot(cdp);
     const narrowCommits = await pointer(
-      'narrow:commits', locator('.repository-tab', 'Commits'),
-      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Commits'
-        && document.querySelectorAll('.commit-item').length > 0`,
-      'narrow', 'narrow-required',
+      'narrow:commits',
+      locator('.repository-tab, [data-widget-id="commits-navigation"]', 'Commits', false),
+      destinationReadyExpression('repository-commits'),
+      'narrow',
+      'narrow-required',
     );
     destinations.narrow.push({ key: 'repository-commits', snapshot: await snapshot(cdp), action: narrowCommits.name });
     await pointer(
-      'narrow:code-before-project-file', locator('.repository-tab', 'Code'),
-      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Code'
-        && [...document.querySelectorAll('.file-browser-entry')]
-          .some((node) => node.textContent.trim() === 'project.md')`,
-      'narrow', 'narrow-supporting',
+      'narrow:code-before-project-file',
+      locator('.repository-tab, [data-widget-id="code-navigation"]', 'Code', false),
+      destinationReadyExpression('repository-code'),
+      'narrow',
+      'narrow-supporting',
     );
     const narrowProject = await pointer(
-      'narrow:project-md', locator('.file-browser-entry', 'project.md'),
-      `document.querySelector('.file-blob-heading')?.textContent.trim() === 'project.md'
-        || document.body.innerText.includes('File unavailable')`,
-      'narrow', 'narrow-required',
+      'narrow:project-md',
+      locator('.file-browser-entry, [data-widget-id="file-workbench"] a', 'project.md', false),
+      destinationReadyExpression('project.md'),
+      'narrow',
+      'narrow-required',
     );
     destinations.narrow.push({ key: 'project.md', snapshot: await snapshot(cdp), action: narrowProject.name });
     const narrowPullRequests = await pointer(
-      'narrow:pull-requests', locator('.repository-tab', 'Pull requests'),
-      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Pull requests'
-        && (document.querySelectorAll('.pull-request-entry').length > 0
-          || document.body.innerText.includes('Pull requests unavailable'))`,
-      'narrow', 'narrow-required',
+      'narrow:pull-requests',
+      locator('.repository-tab, [data-widget-id="pull-requests-navigation"]', 'Pull requests', false),
+      destinationReadyExpression('pull-requests'),
+      'narrow',
+      'narrow-required',
     );
     destinations.narrow.push({ key: 'pull-requests', snapshot: await snapshot(cdp), action: narrowPullRequests.name });
     const narrowPr42 = await pointer(
-      'narrow:pull-request-42', locator('.pull-request-entry', 'PR 42'),
-      `Boolean(document.querySelector('.pull-request-detail-heading'))
-        || document.body.innerText.includes('Pull request unavailable')`,
-      'narrow', 'narrow-required',
+      'narrow:pull-request-42',
+      locator('.pull-request-entry', 'PR 42', false),
+      destinationReadyExpression('pull-request-42'),
+      'narrow',
+      'narrow-required',
     );
     destinations.narrow.push({ key: 'pull-request-42', snapshot: await snapshot(cdp), action: narrowPr42.name });
     const narrowCollection = await pointer(
-      'narrow:repository-collection', locator('.repository-context-action', 'Repository collection'),
-      `Boolean(document.querySelector('.view-stack--group'))
-        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
-      'narrow', 'narrow-supporting',
+      'narrow:repository-collection',
+      locator('.repository-context-action, [data-widget-id="repository-collection-action"]', 'Repository collection', false),
+      destinationReadyExpression('repository-collection'),
+      'narrow',
+      'narrow-required',
     );
     destinations.narrow.push({ key: 'repository-collection', snapshot: await snapshot(cdp), action: narrowCollection.name });
     const narrowGroups = await pointer(
-      'narrow:groups-breadcrumb', locator('.crumb', 'Groups'),
-      `Boolean(document.querySelector('.view-stack--root'))
-        && document.querySelector('h1')?.textContent.trim() === 'Groups'
-        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
-      'narrow', 'narrow-required',
+      'narrow:groups-breadcrumb',
+      locator('.crumb', 'Groups'),
+      destinationReadyExpression('groups'),
+      'narrow',
+      'narrow-required',
     );
     destinations.narrow.push({ key: 'groups', snapshot: await snapshot(cdp), action: narrowGroups.name });
 
-    // Browser URLs captured at the actual destinations are directly opened and
-    // reloaded. This deliberately demonstrates whether URL state alone restores
-    // each view; no client state is injected.
+    // Direct-open and reload cover exactly the seven semantic destinations.
+    // Repository entry and selected Code are one destination; repository
+    // collection aliases the already-known parent namespace destination.
     await setViewport(cdp, VIEWPORTS.desktop);
-    const restoration = await exerciseDirectOpenAndReload(cdp, destinations.desktop.filter(
-      (destination) => destination.key !== 'groups',
-    ));
+    const desktopSemanticDestinations = SEMANTIC_DESTINATION_KEYS.map((key) => (
+      destinations.desktop.find((destination) => destination.key === key)
+    )).filter(Boolean);
+    const restoration = await exerciseDirectOpenAndReload(cdp, desktopSemanticDestinations);
 
-    // Narrow keyboard-only traversal uses actual Tab and Enter key events.
-    await setViewport(cdp, VIEWPORTS.narrow);
-    await openRoot(cdp);
-    const keyboardSteps = [
-      {
-        name: 'keyboard:manticore', target: locator('.entity-title--link', 'manticore'),
-        ready: `document.querySelector('.view-stack--group h1')?.textContent.trim() === 'manticore'
-          && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
-      },
-      {
-        name: 'keyboard:manticore-magrathea', target: locator('.entity-title--link', PARENT_NAMESPACE),
-        ready: `document.querySelector('.view-stack--group h1')?.textContent.trim() === ${JSON.stringify(PARENT_NAMESPACE)}
-          && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
-      },
-      {
-        name: 'keyboard:manticore-magrathea-git', target: locator('.entity-title--link', REPOSITORY_PATH),
-        ready: `document.querySelector('.view-stack--repository h1')?.textContent.trim() === ${JSON.stringify(REPOSITORY_PATH)}
-          && Boolean(document.querySelector('.repository-page'))`,
-      },
-      {
-        name: 'keyboard:commits', target: locator('.repository-tab', 'Commits'),
-        ready: `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Commits'
-          && document.querySelectorAll('.commit-item').length > 0`,
-      },
-      {
-        name: 'keyboard:code', target: locator('.repository-tab', 'Code'),
-        ready: `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Code'
-          && [...document.querySelectorAll('.file-browser-entry')]
-            .some((node) => node.textContent.trim() === 'project.md')`,
-      },
-      {
-        name: 'keyboard:project-md', target: locator('.file-browser-entry', 'project.md'),
-        ready: `document.querySelector('.file-blob-heading')?.textContent.trim() === 'project.md'
-          || document.body.innerText.includes('File unavailable')`,
-      },
-      {
-        name: 'keyboard:pull-requests', target: locator('.repository-tab', 'Pull requests'),
-        ready: `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Pull requests'
-          && (document.querySelectorAll('.pull-request-entry').length > 0
-            || document.body.innerText.includes('Pull requests unavailable'))`,
-      },
-      {
-        name: 'keyboard:pull-request-42', target: locator('.pull-request-entry', 'PR 42'),
-        ready: `Boolean(document.querySelector('.pull-request-detail-heading'))
-          || document.body.innerText.includes('Pull request unavailable')`,
-      },
-    ];
-    for (const step of keyboardSteps) {
-      const result = await keyboardActivate({
-        cdp, recorder, name: step.name, targetLocator: step.target, readyExpression: step.ready,
-      });
-      keyboardActions.push(result);
-      if (!result.ready) break;
+    async function runKeyboardJourney(viewportName, viewport) {
+      await setViewport(cdp, viewport);
+      await openRoot(cdp);
+      const prefix = `keyboard-${viewportName}`;
+      const steps = [
+        {
+          name: `${prefix}:manticore`,
+          target: locator('.entity-title--link', 'manticore'),
+          ready: destinationReadyExpression('manticore'),
+        },
+        {
+          name: `${prefix}:manticore-magrathea`,
+          target: locator('.entity-title--link', PARENT_NAMESPACE),
+          ready: destinationReadyExpression('manticore/magrathea'),
+        },
+        {
+          name: `${prefix}:manticore-magrathea-git`,
+          target: locator('.entity-title--link', REPOSITORY_PATH),
+          ready: destinationReadyExpression('repository-code'),
+        },
+        {
+          name: `${prefix}:code-current`,
+          target: locator('.repository-tab, [data-widget-id="code-navigation"]', 'Code', false),
+          ready: destinationReadyExpression('repository-code'),
+          allowSelectedInert: true,
+        },
+        {
+          name: `${prefix}:commits`,
+          target: locator('.repository-tab, [data-widget-id="commits-navigation"]', 'Commits', false),
+          ready: destinationReadyExpression('repository-commits'),
+        },
+        {
+          name: `${prefix}:code`,
+          target: locator('.repository-tab, [data-widget-id="code-navigation"]', 'Code', false),
+          ready: destinationReadyExpression('repository-code'),
+        },
+        {
+          name: `${prefix}:project-md`,
+          target: locator('.file-browser-entry, [data-widget-id="file-workbench"] a', 'project.md', false),
+          ready: destinationReadyExpression('project.md'),
+        },
+        {
+          name: `${prefix}:pull-requests`,
+          target: locator('.repository-tab, [data-widget-id="pull-requests-navigation"]', 'Pull requests', false),
+          ready: destinationReadyExpression('pull-requests'),
+        },
+        {
+          name: `${prefix}:pull-request-42`,
+          target: locator('.pull-request-entry', 'PR 42', false),
+          ready: destinationReadyExpression('pull-request-42'),
+        },
+      ];
+      for (const step of steps) {
+        const result = await keyboardActivate({
+          cdp,
+          recorder,
+          name: step.name,
+          targetLocator: step.target,
+          readyExpression: step.ready,
+          allowSelectedInert: step.allowSelectedInert === true,
+        });
+        keyboardActions.push(result);
+      }
+      return steps.map((step) => step.name);
     }
+
+    const expectedDesktopKeyboardActions = await runKeyboardJourney('desktop', VIEWPORTS.desktop);
+    const expectedNarrowKeyboardActions = await runKeyboardJourney('narrow', VIEWPORTS.narrow);
+    const unavailableProbe = await exerciseUnavailableResponse(cdp, recorder, desktopV3Surface);
+    const credentialPersistence = await inspectCredentialPersistence(cdp);
 
     const allRequests = recorder.allRequests();
     const forbiddenGroupsRepositoryRequests = allRequests.filter((request) => {
@@ -1505,62 +2621,129 @@ async function main() {
       }
     });
     const actionByName = (name) => actions.find((action) => action.name === name);
-    const desktopRequired = actions.filter((action) => action.journey === 'desktop-required');
-    const narrowRequired = actions.filter((action) => action.journey === 'narrow-required');
+    const desktopRequired = EXPECTED_POINTER_ACTIONS.desktop.map(actionByName).filter(Boolean);
+    const narrowRequired = EXPECTED_POINTER_ACTIONS.narrow.map(actionByName).filter(Boolean);
+    const v3Required = EXPECTED_POINTER_ACTIONS.v3.map(actionByName).filter(Boolean);
+    const desktopActionInventory = requiredInventory(
+      desktopRequired.map((action) => action.name),
+      EXPECTED_POINTER_ACTIONS.desktop,
+    );
+    const narrowActionInventory = requiredInventory(
+      narrowRequired.map((action) => action.name),
+      EXPECTED_POINTER_ACTIONS.narrow,
+    );
+    const v3ActionInventory = requiredInventory(
+      v3Required.map((action) => action.name),
+      EXPECTED_POINTER_ACTIONS.v3,
+    );
+    const keyboardExpected = [...expectedDesktopKeyboardActions, ...expectedNarrowKeyboardActions];
+    const keyboardActionInventory = requiredInventory(
+      keyboardActions.map((action) => action.name),
+      keyboardExpected,
+    );
+    const restorationInventory = requiredInventory(
+      restoration.map((result) => result.key),
+      SEMANTIC_DESTINATION_KEYS,
+    );
     const repositorySnapshots = destinations.desktop
       .filter((destination) => ['repository-code', 'repository-commits', 'project.md', 'pull-requests', 'pull-request-42']
         .includes(destination.key))
       .map((destination) => destination.snapshot);
-    const routeExpectations = [
-      { key: 'manticore', canonicalPath: 'manticore' },
-      { key: 'manticore/magrathea', canonicalPath: PARENT_NAMESPACE },
-      { key: 'repository-code', canonicalPath: REPOSITORY_PATH, section: 'code' },
-      { key: 'repository-commits', canonicalPath: REPOSITORY_PATH, section: 'commits' },
-      { key: 'project.md', canonicalPath: REPOSITORY_PATH, section: 'code', file: 'project.md' },
-      { key: 'pull-requests', canonicalPath: REPOSITORY_PATH, section: 'pull-requests' },
-      { key: 'pull-request-42', canonicalPath: REPOSITORY_PATH, section: 'pull-requests', pullRequest: 42 },
-      { key: 'repository-collection', canonicalPath: PARENT_NAMESPACE },
-    ];
     const routeEvidence = destinations.desktop
       .filter((destination) => destination.key !== 'groups')
-      .map((destination) => {
-        const expected = routeExpectations.find((candidate) => candidate.key === destination.key);
-        return {
-          key: destination.key,
-          url: destination.snapshot?.url,
-          canonical: expected ? canonicalRouteMatches(expected, destination.snapshot?.url) : false,
-        };
-      });
-    const successfulRequiredActions = [...desktopRequired, ...narrowRequired]
-      .filter((action) => action.trustedActivation && action.ready);
+      .map((destination) => ({
+        key: destination.key,
+        url: destination.snapshot?.url,
+        parsed: parseCanonicalHash(destination.snapshot?.url),
+        canonical: canonicalRouteMatches(destination.key, destination.snapshot?.url),
+      }));
+    const routeByKey = Object.fromEntries(routeEvidence.map((route) => [route.key, route]));
+    const repositoryRoutes = routeEvidence.filter((route) => route.parsed?.repositoryId != null);
+    const repositoryIds = [...new Set(repositoryRoutes.map((route) => route.parsed.repositoryId))];
+    const manticoreGroupId = routeByKey.manticore?.parsed?.groupId ?? null;
+    const parentGroupId = routeByKey['manticore/magrathea']?.parsed?.groupId ?? null;
+    const collectionGroupId = routeByKey['repository-collection']?.parsed?.groupId ?? null;
+    const identityRouteEvidence = {
+      repositoryIds,
+      manticoreGroupId,
+      parentGroupId,
+      collectionGroupId,
+      groupIdentitiesDistinct: manticoreGroupId != null && parentGroupId != null
+        && manticoreGroupId !== parentGroupId,
+      repositoryIdentityStable: repositoryIds.length === 1,
+      repositoryCollectionAliasesParent: parentGroupId != null && collectionGroupId === parentGroupId,
+    };
+    const repositoryId = repositoryIds[0] ?? null;
+    const backendTruth = repositoryId == null ? deriveBackendTruth([], '')
+      : deriveBackendTruth(allRequests, repositoryId);
+    const changingRequiredActions = [...desktopRequired, ...narrowRequired]
+      .filter((action) => !SAME_DESTINATION_ACTION_NAMES.has(action.name));
+    const currentCodeInspections = [desktopCode, narrowCode];
     const apiEvidence = allRequests.filter((request) => /\/api\//.test(request.url)).map((request) => ({
       method: request.method,
       url: request.url,
       status: request.status,
       loadingFailed: request.loadingFailed,
+      responseBodyCaptured: request.responseJson != null,
+      responseBodySha256: request.responseBodySha256,
+      responseBodyBytes: request.responseBodyBytes,
+      responseBodyError: request.responseBodyError,
     }));
     const relevantBackendEvidence = {
-      tree: apiEvidence.filter((request) => /\/tree(?:\?|$)/.test(request.url)),
-      commits: apiEvidence.filter((request) => /\/commits(?:\?|$)/.test(request.url)),
-      files: apiEvidence.filter((request) => /\/file(?:\?|$)/.test(request.url)),
-      pullRequests: apiEvidence.filter((request) => /\/pull-requests(?:\/|\?|$)/.test(request.url)),
+      tree: apiEvidence.filter((request) => request.url.includes(`/repositories/${repositoryId}/`)
+        && /\/tree(?:\?|$)/.test(request.url)),
+      commits: apiEvidence.filter((request) => request.url.includes(`/repositories/${repositoryId}/`)
+        && /\/commits(?:\?|$)/.test(request.url)),
+      files: apiEvidence.filter((request) => request.url.includes(`/repositories/${repositoryId}/`)
+        && /\/file(?:\?|$)/.test(request.url)),
+      pullRequests: apiEvidence.filter((request) => request.url.includes(`/repositories/${repositoryId}/`)
+        && /\/pull-requests(?:\/|\?|$)/.test(request.url)),
     };
 
-    recordCheck('harnessRejectsSyntheticActivation', harnessSourcePolicy.passed, harnessSourcePolicy);
+    recordCheck('harnessRejectsSyntheticActivation', harnessSourcePolicy.passed, harnessSourcePolicy, 'harness');
+    recordCheck(
+      'harnessRequiredActionInventoriesComplete',
+      desktopActionInventory.passed
+        && narrowActionInventory.passed
+        && v3ActionInventory.passed
+        && keyboardActionInventory.passed
+        && restorationInventory.passed,
+      {
+        desktopActionInventory,
+        narrowActionInventory,
+        v3ActionInventory,
+        keyboardActionInventory,
+        restorationInventory,
+      },
+      'harness',
+    );
     recordCheck(
       'desktopPhysicalPointerAdmission',
-      desktopRequired.every((action) => action.admission?.admitted === true),
+      desktopActionInventory.passed
+        && desktopRequired.length === EXPECTED_POINTER_ACTIONS.desktop.length
+        && desktopRequired.every((action) => action.admission?.admitted === true),
       desktopRequired.map((action) => ({ name: action.name, admitted: action.admission?.admitted, failure: action.admission?.failure })),
     );
     recordCheck(
       'narrowPhysicalPointerAdmission',
-      narrowRequired.every((action) => action.admission?.admitted === true),
+      narrowActionInventory.passed
+        && narrowRequired.length === EXPECTED_POINTER_ACTIONS.narrow.length
+        && narrowRequired.every((action) => action.admission?.admitted === true),
       narrowRequired.map((action) => ({ name: action.name, admitted: action.admission?.admitted, failure: action.admission?.failure })),
     );
     recordCheck(
       'allPointerEventsTrusted',
-      [...desktopRequired, ...narrowRequired].every((action) => action.trustedActivation === true),
-      [...desktopRequired, ...narrowRequired].map((action) => ({ name: action.name, trustedEvent: action.trustedEvent })),
+      [...desktopRequired, ...narrowRequired].length
+        === EXPECTED_POINTER_ACTIONS.desktop.length + EXPECTED_POINTER_ACTIONS.narrow.length
+        && [...desktopRequired, ...narrowRequired].every((action) => (
+          action.trustedActivation === true || (SAME_DESTINATION_ACTION_NAMES.has(action.name)
+            && action.selectedInertInspection === true)
+        )),
+      [...desktopRequired, ...narrowRequired].map((action) => ({
+        name: action.name,
+        trustedEvent: action.trustedEvent,
+        selectedInertInspection: action.selectedInertInspection,
+      })),
     );
     recordCheck(
       'brandReturnsHomeFromNonRoot',
@@ -1651,21 +2834,63 @@ async function main() {
     );
     recordCheck(
       'canonicalDeepLinkRoutes',
-      routeEvidence.every((route) => route.canonical),
-      routeEvidence,
+      routeEvidence.length === 8
+        && routeEvidence.every((route) => route.canonical)
+        && identityRouteEvidence.repositoryIdentityStable
+        && identityRouteEvidence.groupIdentitiesDistinct
+        && identityRouteEvidence.repositoryCollectionAliasesParent,
+      { routes: routeEvidence, identities: identityRouteEvidence },
     );
-    const advertisedDesktopLocations = destinations.desktop.filter((destination) => destination.key !== 'groups');
-    const uniqueDesktopUrls = new Set(advertisedDesktopLocations.map((destination) => destination.snapshot?.url));
+    const semanticDesktopLocations = SEMANTIC_DESTINATION_KEYS.map((key) => (
+      destinations.desktop.find((destination) => destination.key === key)
+    )).filter(Boolean);
+    const uniqueSemanticUrls = new Set(semanticDesktopLocations.map((destination) => destination.snapshot?.url));
     recordCheck(
       'distinctBrowserLocations',
-      uniqueDesktopUrls.size === advertisedDesktopLocations.length,
-      { expectedDistinct: advertisedDesktopLocations.length, observedDistinct: uniqueDesktopUrls.size, locations: advertisedDesktopLocations.map((destination) => ({ key: destination.key, url: destination.snapshot?.url })) },
+      semanticDesktopLocations.length === SEMANTIC_DESTINATION_KEYS.length
+        && uniqueSemanticUrls.size === SEMANTIC_DESTINATION_KEYS.length
+        && desktopGit.after?.url === desktopCode.after?.url
+        && narrowGit.after?.url === narrowCode.after?.url
+        && routeByKey['manticore/magrathea']?.url === routeByKey['repository-collection']?.url,
+      {
+        expectedDistinct: SEMANTIC_DESTINATION_KEYS.length,
+        observedDistinct: uniqueSemanticUrls.size,
+        locations: semanticDesktopLocations.map((destination) => ({
+          key: destination.key,
+          url: destination.snapshot?.url,
+        })),
+        aliases: {
+          repositoryEntryAndSelectedCodeDesktop: [desktopGit.after?.url, desktopCode.after?.url],
+          repositoryEntryAndSelectedCodeNarrow: [narrowGit.after?.url, narrowCode.after?.url],
+          parentNamespaceAndRepositoryCollection: [
+            routeByKey['manticore/magrathea']?.url,
+            routeByKey['repository-collection']?.url,
+          ],
+        },
+      },
+    );
+    recordCheck(
+      'currentCodeInspectionKeepsSingleSemanticDestination',
+      currentCodeInspections.length === 2
+        && currentCodeInspections.every((action) => action.ready
+          && destinationMatches('repository-code', action.after)
+          && action.before?.url === action.after?.url
+          && (action.trustedActivation || action.selectedInertInspection)),
+      currentCodeInspections.map((action) => compactAction(action)),
     );
     recordCheck(
       'activationChangesVisibleContextAndUrl',
-      successfulRequiredActions.length > 0
-        && successfulRequiredActions.every((action) => action.visibleContextChanged && action.browserUrlChanged),
-      successfulRequiredActions.map((action) => ({ name: action.name, visibleContextChanged: action.visibleContextChanged, browserUrlChanged: action.browserUrlChanged, beforeUrl: action.before?.url, afterUrl: action.after?.url })),
+      changingRequiredActions.length
+        === EXPECTED_POINTER_ACTIONS.desktop.length + EXPECTED_POINTER_ACTIONS.narrow.length - 2
+        && changingRequiredActions.every((action) => action.trustedActivation
+          && action.ready && action.visibleContextChanged && action.browserUrlChanged),
+      changingRequiredActions.map((action) => ({
+        name: action.name,
+        visibleContextChanged: action.visibleContextChanged,
+        browserUrlChanged: action.browserUrlChanged,
+        beforeUrl: action.before?.url,
+        afterUrl: action.after?.url,
+      })),
     );
     const allUserActions = [...actions, ...keyboardActions];
     recordCheck(
@@ -1675,23 +2900,47 @@ async function main() {
     );
     recordCheck(
       'browserBackRestoresPreviousDestination',
-      historyExercise.back != null && destinationMatches('pull-requests', historyExercise.back),
+      historyExercise.expectedBackKey === 'pull-request-42'
+        && historyExercise.backReady
+        && canonicalRouteMatches('pull-request-42', historyExercise.back?.url)
+        && historyExercise.back?.pullRequestDetail === 'PR 42',
       historyExercise,
     );
     recordCheck(
       'browserForwardRestoresNextDestination',
-      historyExercise.forward != null && destinationMatches('repository-collection', historyExercise.forward),
+      historyExercise.expectedForwardKey === 'repository-collection'
+        && historyExercise.forwardReady
+        && canonicalRouteMatches('repository-collection', historyExercise.forward?.url)
+        && historyExercise.forward?.h1 === PARENT_NAMESPACE,
       historyExercise,
     );
     recordCheck(
       'directOpenRestoresEveryDestination',
-      restoration.every((result) => result.directMatches),
+      restorationInventory.passed
+        && restoration.length === SEMANTIC_DESTINATION_KEYS.length
+        && restoration.every((result) => result.directMatches && result.directFreshDocument),
       restoration,
     );
     recordCheck(
       'reloadRestoresEveryDestination',
-      restoration.every((result) => result.reloadMatches),
+      restorationInventory.passed
+        && restoration.length === SEMANTIC_DESTINATION_KEYS.length
+        && restoration.every((result) => result.reloadMatches && result.reloadFreshDocument),
       restoration,
+    );
+    recordCheck(
+      'harnessFreshDocumentEvidenceComplete',
+      restorationInventory.passed
+        && restoration.every((result) => result.directNavigation?.freshDocument === true
+          && result.reloadNavigation?.freshDocument === true
+          && result.errors.length === 0),
+      restoration.map((result) => ({
+        key: result.key,
+        directFreshDocument: result.directFreshDocument,
+        reloadFreshDocument: result.reloadFreshDocument,
+        errors: result.errors,
+      })),
+      'harness',
     );
     recordCheck(
       'repositoryWorkSurfaceHasNoGenericCapabilityGrid',
@@ -1710,10 +2959,9 @@ async function main() {
     recordCheck(
       'narrowCanonicalContextVisible',
       narrowLayout.title === REPOSITORY_PATH
-        && narrowLayout.currentBreadcrumb === REPOSITORY_PATH
-        && narrowLayout.activeTab === 'Code'
+        && /^Code\b/i.test(narrowLayout.activeTab)
         && /\bmain\b/i.test(narrowLayout.selectedRef)
-        && narrowLayout.titleVisible && narrowLayout.breadcrumbVisible
+        && narrowLayout.repositoryIdentityVisible && narrowLayout.breadcrumbVisible
         && narrowLayout.activeTabVisible && narrowLayout.selectedRefVisible,
       narrowLayout,
     );
@@ -1724,33 +2972,82 @@ async function main() {
     );
     recordCheck(
       'keyboardJourneyOperable',
-      keyboardActions.length === keyboardSteps.length
-        && keyboardActions.every((action) => action.focus?.focused && action.trustedActivation && action.ready),
-      keyboardActions.map((action) => ({ name: action.name, focus: action.focus, trustedEvent: action.trustedEvent, ready: action.ready, readyError: action.readyError })),
+      keyboardActionInventory.passed
+        && keyboardActions.length === keyboardExpected.length
+        && keyboardActions.every((action) => action.ready
+          && ((action.focus?.focused && action.trustedActivation)
+            || (SAME_DESTINATION_ACTION_NAMES.has(action.name)
+              && action.selectedInertInspection))),
+      keyboardActions.map((action) => ({
+        name: action.name,
+        focus: action.focus,
+        trustedEvent: action.trustedEvent,
+        selectedInertInspection: action.selectedInertInspection,
+        ready: action.ready,
+        readyError: action.readyError,
+      })),
     );
-    const reachedKeyboardActions = keyboardActions.filter((action) => action.focus?.targetPresent === true);
+    const reachedKeyboardActions = keyboardActions.filter((action) => (
+      action.focus?.targetPresent === true && !action.selectedInertInspection
+    ));
     recordCheck(
       'visibleKeyboardFocus',
-      reachedKeyboardActions.length > 0
+      reachedKeyboardActions.length >= keyboardExpected.length - 2
         && reachedKeyboardActions.every((action) => action.focus?.focusVisible
           && action.focus?.outlineStyle !== 'none'
           && Number.parseFloat(action.focus?.outlineWidth) >= 2),
-      keyboardActions.map((action) => ({ name: action.name, targetPresent: action.focus?.targetPresent, focusVisible: action.focus?.focusVisible, outlineStyle: action.focus?.outlineStyle, outlineWidth: action.focus?.outlineWidth, outlineColor: action.focus?.outlineColor, boxShadow: action.focus?.boxShadow })),
+      keyboardActions.map((action) => ({
+        name: action.name,
+        targetPresent: action.focus?.targetPresent,
+        focusVisible: action.focus?.focusVisible,
+        outlineStyle: action.focus?.outlineStyle,
+        outlineWidth: action.focus?.outlineWidth,
+        outlineColor: action.focus?.outlineColor,
+        boxShadow: action.focus?.boxShadow,
+        textContrast: action.focus?.textContrast,
+        focusContrast: action.focus?.focusContrast,
+      })),
     );
     recordCheck(
       'accessibleActionNamesRolesAndStates',
-      reachedKeyboardActions.length > 0
+      reachedKeyboardActions.length >= keyboardExpected.length - 2
         && reachedKeyboardActions.every((action) => normalizedText(action.focus?.accessibleName).length > 0
           && ['link', 'button'].includes(action.focus?.role)
           && action.focus?.disabled === false),
-      keyboardActions.map((action) => ({ name: action.name, targetPresent: action.focus?.targetPresent, accessibleName: action.focus?.accessibleName, role: action.focus?.role, disabled: action.focus?.disabled, current: action.focus?.current })),
+      keyboardActions.map((action) => ({
+        name: action.name,
+        targetPresent: action.focus?.targetPresent,
+        accessibleName: action.focus?.accessibleName,
+        role: action.focus?.role,
+        disabled: action.focus?.disabled,
+        current: action.focus?.current,
+      })),
     );
     recordCheck(
       'realBackendRepositoryResourcesAvailable',
-      ['tree', 'commits', 'files', 'pullRequests'].every((kind) => relevantBackendEvidence[kind].length > 0
-        && relevantBackendEvidence[kind].some((request) => request.status >= 200 && request.status < 300)
-        && relevantBackendEvidence[kind].every((request) => request.status == null || request.status < 400)),
-      relevantBackendEvidence,
+      repositoryId != null
+        && ['tree', 'commits', 'files', 'pullRequests'].every((kind) => relevantBackendEvidence[kind].length > 0
+          && relevantBackendEvidence[kind].some((request) => request.status >= 200 && request.status < 300)
+          && relevantBackendEvidence[kind].every((request) => request.status == null || request.status < 400))
+        && backendTruth.repository != null
+        && backendTruth.tree != null
+        && backendTruth.commits != null
+        && backendTruth.project != null
+        && backendTruth.pullRequests != null,
+      { requests: relevantBackendEvidence, truth: backendTruth },
+    );
+    recordCheck(
+      'harnessBackendResponseBodiesCaptured',
+      repositoryId != null
+        && [
+          backendTruth.repository,
+          backendTruth.tree,
+          backendTruth.commits,
+          backendTruth.project,
+          backendTruth.pullRequests,
+        ].every((representation) => representation?.bodySha256 != null),
+      backendTruth,
+      'harness',
     );
     const shellLower = desktopRepositoryInitial.shellOwnedText.toLowerCase();
     recordCheck(
@@ -1759,52 +3056,412 @@ async function main() {
         && !['github', 'gitlab', 'octocat', 'invertocat', 'tanuki'].some((vendor) => shellLower.includes(vendor)),
       { shellOwnedText: desktopRepositoryInitial.shellOwnedText },
     );
+    const expectedWidgetIds = [
+      ...EXPECTED_WIDGETS.live,
+      ...EXPECTED_WIDGETS.derivedLive,
+      ...EXPECTED_WIDGETS.planned,
+    ];
+    const expectedIconIds = [...EXPECTED_SEMANTIC_ICON_IDS, ...EXPECTED_FORGE_ICON_IDS];
+    const widgetMatrixMatches = (surface) => sameStringSet(surface.widgetIds, expectedWidgetIds)
+      && surface.missingWidgetIds.length === 0
+      && surface.unexpectedWidgetIds.length === 0
+      && surface.duplicateWidgetIds.length === 0;
+    const widgetText = (id) => desktopV3Surface.widgetDetails[id]?.accessibleText ?? '';
+    const expectedProjectDocument = normalizedText(
+      backendTruth.project?.text?.replace(/^#\s*/u, '') ?? '',
+    );
+    const projectSummary = expectedProjectDocument.match(
+      /Magrathea Git is a local-first Git forge with a GitHub\/GitLab-familiar graphical web experience\./u,
+    )?.[0] ?? null;
+    const treePaths = backendTruth.tree?.entries?.map((entry) => entry.path) ?? [];
+    const treeCount = treePaths.length;
+    const commitCount = backendTruth.commits?.objectIds?.length ?? 0;
+    const openPullRequestIds = backendTruth.pullRequests?.openIds ?? [];
+    const derivedEvidence = {
+      treeCount,
+      commitCount,
+      openPullRequestCount: openPullRequestIds.length,
+      code: widgetText('code-navigation'),
+      commits: widgetText('commits-navigation'),
+      pullRequests: widgetText('pull-requests-navigation'),
+      pulse: widgetText('repository-pulse'),
+    };
+    const plannedEvidence = desktopV3Surface.planned;
+    const displayedIconIds = [...new Set(desktopV3Surface.icons.map((icon) => icon.id))];
+    const semanticDisplayed = displayedIconIds.filter((id) => EXPECTED_SEMANTIC_ICON_IDS.includes(id));
+    const forgeDisplayed = displayedIconIds.filter((id) => EXPECTED_FORGE_ICON_IDS.includes(id));
+    const refreshActions = [desktopRefresh, narrowRefresh];
+    const refreshRequests = refreshActions.flatMap((action) => action.actionGate?.requests ?? [])
+      .filter((request) => repositoryId != null
+        && request.url.includes(`/api/repositories/${repositoryId}`));
+    const desktopSidebarIsSupporting = desktopV3Surface.layout.primary != null
+      && desktopV3Surface.layout.about != null
+      && desktopV3Surface.layout.about.left >= desktopV3Surface.layout.primary.right - 2;
+    const narrowSidebarFollowsPrimary = narrowV3Surface.layout.projectDocument != null
+      && narrowV3Surface.layout.about != null
+      && narrowV3Surface.layout.about.top >= narrowV3Surface.layout.projectDocument.bottom - 2;
+    const actionableKeyboardFocus = reachedKeyboardActions.filter((action) => action.focus?.focused);
+
     recordCheck(
-      'plannedControlsTruthfullyNonInteractive',
-      desktopRepositoryInitial.plannedControls.length > 0
-        && desktopRepositoryInitial.plannedControls.every((control) => control.disabled
-          && control.href == null && /planned/i.test(control.text)),
-      desktopRepositoryInitial.plannedControls,
+      'v3WidgetMatrixExact',
+      widgetMatrixMatches(desktopV3Surface)
+        && widgetMatrixMatches(narrowV3Surface)
+        && desktopV3Surface.widgetIds.length === 19
+        && narrowV3Surface.widgetIds.length === 19,
+      { desktop: desktopV3Surface.widgetIds, narrow: narrowV3Surface.widgetIds },
+      'v3',
+    );
+    recordCheck(
+      'v3HierarchyMatchesApprovedSemantics',
+      widgetMatrixMatches(desktopV3Surface)
+        && Object.values(desktopV3Surface.sourceOrder).every(Boolean)
+        && desktopV3Surface.selectedState.ariaCurrent === 'page'
+        && /Code/i.test(desktopV3Surface.selectedState.codeText),
+      {
+        sourceOrder: desktopV3Surface.sourceOrder,
+        selectedState: desktopV3Surface.selectedState,
+        layout: desktopV3Surface.layout,
+      },
+      'v3',
+    );
+    recordCheck(
+      'v3LiveRepositoryIdentityRefCommitAndFilesTruthful',
+      backendTruth.repository?.canonicalPath === REPOSITORY_PATH
+        && backendTruth.repository?.repositoryId === repositoryId
+        && backendTruth.tree?.canonicalPath === REPOSITORY_PATH
+        && backendTruth.tree?.repositoryId === repositoryId
+        && backendTruth.tree?.ref === 'refs/heads/main'
+        && backendTruth.tree?.complete
+        && backendTruth.commits?.capturedTip === backendTruth.tree?.commitId
+        && treePaths.join('|') === 'pom.xml|project.md|src'
+        && desktopV3Surface.rootRows.join('|') === treePaths.join('|')
+        && widgetText('repository-identity').includes(REPOSITORY_PATH)
+        && /\bmain\b/i.test(widgetText('current-ref'))
+        && widgetText('latest-commit').includes(backendTruth.tree?.commitId ?? '__missing__')
+        && desktopV3Surface.widgetDetails['file-workbench']?.visible,
+      { backendTruth, repositoryIdentity: widgetText('repository-identity'), currentRef: widgetText('current-ref'), latestCommit: widgetText('latest-commit'), rootRows: desktopV3Surface.rootRows },
+      'v3',
+    );
+    recordCheck(
+      'v3LiveProjectDocumentAndAboutTruthful',
+      expectedProjectDocument.length > 0
+        && projectSummary != null
+        && backendTruth.project?.path === 'project.md'
+        && backendTruth.project?.commitId === backendTruth.tree?.commitId
+        && widgetText('project-document').includes(expectedProjectDocument)
+        && widgetText('about-summary').includes(projectSummary)
+        && /project\.md/i.test(widgetText('about-summary')),
+      {
+        projectPath: backendTruth.project?.path,
+        projectCommit: backendTruth.project?.commitId,
+        expectedProjectDocument,
+        projectWidget: widgetText('project-document'),
+        projectSummary,
+        aboutWidget: widgetText('about-summary'),
+      },
+      'v3',
+    );
+    recordCheck(
+      'v3LiveRepositoryCollectionAndRefreshTruthful',
+      desktopV3Surface.widgetDetails['repository-collection-action']?.visible
+        && desktopV3Surface.widgetDetails['repository-collection-action']?.tag === 'A'
+        && desktopV3Surface.widgetDetails['refresh-repository-action']?.visible
+        && desktopV3Surface.widgetDetails['refresh-repository-action']?.tag === 'BUTTON'
+        && backendTruth.repository?.relations.includes('urn:magrathea-git:rel:repositories-navigation')
+        && backendTruth.repository?.relations.includes('self')
+        && refreshActions.length === 2
+        && refreshActions.every((action) => action.admission?.admitted
+          && action.trustedActivation && action.ready && action.actionGate?.passed)
+        && refreshRequests.some((request) => request.status >= 200 && request.status < 300),
+      {
+        collection: desktopV3Surface.widgetDetails['repository-collection-action'],
+        refresh: desktopV3Surface.widgetDetails['refresh-repository-action'],
+        relations: backendTruth.repository?.relations,
+        refreshActions: refreshActions.map(compactAction),
+        refreshRequests,
+      },
+      'v3',
+    );
+    recordCheck(
+      'v3DerivedLiveCountsAndBoundariesTruthful',
+      treeCount === 3
+        && commitCount === 2
+        && openPullRequestIds.length === 1
+        && openPullRequestIds[0] === '42'
+        && backendTruth.tree?.complete
+        && backendTruth.commits?.complete
+        && /\b3\b/.test(derivedEvidence.code)
+        && /root/i.test(derivedEvidence.code)
+        && /complete/i.test(derivedEvidence.code)
+        && /\b2\b/.test(derivedEvidence.commits)
+        && /bounded/i.test(derivedEvidence.commits)
+        && /complete/i.test(derivedEvidence.commits)
+        && /\b1\b/.test(derivedEvidence.pullRequests)
+        && /open/i.test(derivedEvidence.pullRequests)
+        && /current|collection/i.test(derivedEvidence.pullRequests)
+        && /\b3\b/.test(derivedEvidence.pulse)
+        && /\b2\b/.test(derivedEvidence.pulse)
+        && /\b1\b/.test(derivedEvidence.pulse)
+        && /root/i.test(derivedEvidence.pulse)
+        && /bounded/i.test(derivedEvidence.pulse)
+        && /current|collection/i.test(derivedEvidence.pulse),
+      { backendTruth, derivedEvidence },
+      'v3',
+    );
+    recordCheck(
+      'v3UnavailableResponseClearsStaleValues',
+      unavailableProbe.passed,
+      unavailableProbe,
+      'v3',
+    );
+    recordCheck(
+      'v3PlannedWidgetInventoryVisible',
+      plannedEvidence.length === 7
+        && plannedEvidence.every((item) => item.present && item.visible)
+        && plannedEvidence.some((item) => item.id === 'planned-external-checks'
+          && /External checks/i.test(item.text))
+        && plannedEvidence.some((item) => item.id === 'planned-external-artifacts'
+          && /External artifacts/i.test(item.text)),
+      plannedEvidence,
+      'v3',
+    );
+    recordCheck(
+      'v3PlannedWidgetsInertNumberFreeWithReasons',
+      plannedEvidence.length === 7
+        && desktopV3Surface.plannedActionableCount === 0
+        && plannedEvidence.every((item) => item.plannedLabelVisible
+          && item.numberFree
+          && item.missingRelationReason
+          && item.plannedActionableCount === 0
+          && item.hrefCount === 0
+          && item.handlerAttributes.length === 0)
+        && plannedEvidence.every((item) => !/jenkins|nexus/i.test(item.text)),
+      plannedEvidence,
+      'v3',
+    );
+    recordCheck(
+      'v3IconInventoryExactAndLocallyServed',
+      sameStringSet(displayedIconIds, expectedIconIds)
+        && sameStringSet(semanticDisplayed, EXPECTED_SEMANTIC_ICON_IDS)
+        && sameStringSet(forgeDisplayed, EXPECTED_FORGE_ICON_IDS)
+        && desktopV3Surface.icons.length >= 17
+        && desktopV3Surface.icons.every((icon) => icon.tag === 'IMG'
+          && icon.local && icon.complete && icon.visible
+          && icon.alt === '' && icon.ariaHidden === 'true'),
+      { displayedIconIds, semanticDisplayed, forgeDisplayed, icons: desktopV3Surface.icons },
+      'v3',
+    );
+    recordCheck(
+      'v3IconsProvenanceBound',
+      iconProvenance.passed,
+      iconProvenance,
+      'v3',
+    );
+    recordCheck(
+      'v3LabelsVisibleAndStateNotIconOnly',
+      desktopV3Surface.visibleLabelsAndStateNotIconOnly
+        && narrowV3Surface.visibleLabelsAndStateNotIconOnly
+        && plannedEvidence.every((item) => item.plannedLabelVisible)
+        && unavailableProbe.disclosedUnavailable,
+      {
+        desktop: desktopV3Surface.visibleLabelsAndStateNotIconOnly,
+        narrow: narrowV3Surface.visibleLabelsAndStateNotIconOnly,
+        planned: plannedEvidence.map((item) => ({ id: item.id, text: item.text })),
+        unavailableDisclosure: unavailableProbe.disclosedUnavailable,
+      },
+      'v3',
+    );
+    recordCheck(
+      'v3OriginalLocalResourceAndVendorBoundary',
+      desktopV3Surface.externalResources.length === 0
+        && narrowV3Surface.externalResources.length === 0
+        && desktopV3Surface.vendorIdentifiersInOwnedChrome.length === 0
+        && narrowV3Surface.vendorIdentifiersInOwnedChrome.length === 0
+        && iconProvenance.assets.length === 17
+        && iconProvenance.assets.every((asset) => asset.local
+          && asset.noExternalSvgReference && asset.noVendorIdentifier),
+      {
+        desktopExternalResources: desktopV3Surface.externalResources,
+        narrowExternalResources: narrowV3Surface.externalResources,
+        desktopVendorIdentifiers: desktopV3Surface.vendorIdentifiersInOwnedChrome,
+        narrowVendorIdentifiers: narrowV3Surface.vendorIdentifiersInOwnedChrome,
+        iconAssets: iconProvenance.assets,
+      },
+      'v3',
+    );
+    recordCheck(
+      'v3Desktop1440x900Layout',
+      desktopV3Surface.viewport.width === 1440
+        && desktopV3Surface.viewport.height === 900
+        && widgetMatrixMatches(desktopV3Surface)
+        && !desktopV3Surface.horizontalOverflow
+        && desktopV3Surface.clippedWidgets.length === 0
+        && desktopV3Surface.overlaps.length === 0
+        && desktopSidebarIsSupporting
+        && desktopV3Surface.layout.projectDocument?.top < 900
+        && desktopV3Surface.layout.about?.top < 900
+        && desktopV3Surface.layout.pulse?.top < 900
+        && desktopV3Surface.layout.planned?.top < 900,
+      desktopV3Surface,
+      'v3',
+    );
+    recordCheck(
+      'v3Narrow390x844Layout',
+      narrowV3Surface.viewport.width === 390
+        && narrowV3Surface.viewport.height === 844
+        && widgetMatrixMatches(narrowV3Surface)
+        && !narrowV3Surface.horizontalOverflow
+        && narrowV3Surface.clippedWidgets.length === 0
+        && narrowV3Surface.overlaps.length === 0
+        && narrowSidebarFollowsPrimary,
+      narrowV3Surface,
+      'v3',
+    );
+    recordCheck(
+      'v3MobileJourneyTargetsAtLeast44Px',
+      narrowV3Surface.controls.length === 9
+        && narrowV3Surface.undersizedJourneyTargets.length === 0,
+      {
+        controls: narrowV3Surface.controls,
+        undersizedJourneyTargets: narrowV3Surface.undersizedJourneyTargets,
+      },
+      'v3',
+    );
+    recordCheck(
+      'v3ContrastAndFocusIndicators',
+      desktopV3Surface.contrastSamples.length > 0
+        && narrowV3Surface.contrastSamples.length > 0
+        && desktopV3Surface.lowTextContrast.length === 0
+        && narrowV3Surface.lowTextContrast.length === 0
+        && actionableKeyboardFocus.length >= keyboardExpected.length - 2
+        && actionableKeyboardFocus.every((action) => action.focus?.textContrast >= 4.5
+          && action.focus?.focusContrast >= 3),
+      {
+        desktopLowTextContrast: desktopV3Surface.lowTextContrast,
+        narrowLowTextContrast: narrowV3Surface.lowTextContrast,
+        keyboard: actionableKeyboardFocus.map((action) => ({
+          name: action.name,
+          textContrast: action.focus?.textContrast,
+          focusContrast: action.focus?.focusContrast,
+        })),
+      },
+      'v3',
+    );
+    const zoomPass = (zoom) => zoom.observedPageScaleFactor >= 1.9
+      && sameStringSet([...new Set(zoom.icons.map((icon) => icon.id))], expectedIconIds)
+      && zoom.icons.every((icon) => icon.complete
+        && icon.scaledWidth >= 16 && icon.scaledHeight >= 16
+        && !icon.clippedHorizontally);
+    recordCheck(
+      'v3IconsLegibleAtRegisteredSizesAndZoom',
+      zoomPass(desktopZoom) && zoomPass(narrowZoom),
+      { desktopZoom, narrowZoom },
+      'v3',
+    );
+    recordCheck(
+      'v3PrimaryBeforeSecondarySourceOrder',
+      desktopV3Surface.sourceOrder.primaryBeforeSecondary
+        && desktopV3Surface.sourceOrder.projectAfterWorkbench
+        && narrowV3Surface.sourceOrder.primaryBeforeSecondary
+        && narrowV3Surface.sourceOrder.projectAfterWorkbench,
+      { desktop: desktopV3Surface.sourceOrder, narrow: narrowV3Surface.sourceOrder },
+      'v3',
+    );
+    recordCheck(
+      'v3MagratheaTokensRetained',
+      deploymentEvidence.stylesheet != null
+        && ['#eef3ef', '#0c776e', '#08282d'].every((token) => (
+          deploymentEvidence.stylesheet.requiredMagratheaTokens[token] === true
+        )),
+      deploymentEvidence.stylesheet,
+      'v3',
+    );
+    recordCheck(
+      'v3DynamicBearerEphemeralAndBundleContentHashed',
+      deploymentEvidence.passed && credentialPersistence.bearerPersisted === false,
+      { deployment: deploymentEvidence, credentialPersistence },
+      'v3',
     );
 
     const failedChecks = Object.entries(checks).filter(([, passed]) => !passed).map(([name]) => name);
     const passedChecks = Object.entries(checks).filter(([, passed]) => passed).map(([name]) => name);
+    const categoryInventory = Object.fromEntries(['harness', 'retained', 'v3'].map((category) => {
+      const names = Object.keys(checks).filter((name) => checkCategories[name] === category);
+      const passed = names.filter((name) => checks[name]);
+      const failed = names.filter((name) => !checks[name]);
+      return [category, {
+        total: names.length,
+        passed: passed.length,
+        failed: failed.length,
+        passedChecks: passed,
+        failedChecks: failed,
+      }];
+    }));
+    const failedHarnessChecks = categoryInventory.harness.failedChecks;
+    const failedRetainedChecks = categoryInventory.retained.failedChecks;
+    const failedV3Checks = categoryInventory.v3.failedChecks;
     const report = {
-      schema: 'req-web-003-trusted-browser-red-v1',
+      schema: 'req-web-003-v3-live-browser-red-v1',
       status: failedChecks.length === 0 ? 'implemented-and-validated' : 'partial',
       outcome: failedChecks.length === 0 ? 'GREEN' : 'RED',
       baselineId: BASELINE_ID,
       requirement: REQUIREMENT_ID,
-      scenario: 'Navigate a task-focused repository through reliable browser locations',
+      scenario: 'Work in a truthful and reliably navigable repository workspace',
       origin: LIVE_ORIGIN,
       browser: chrome.version.Browser,
       protocolVersion: chrome.version['Protocol-Version'],
       generatedAt: new Date().toISOString(),
       checks,
+      checkCategories,
       passedChecks: passedChecks.length,
       passedCheckNames: passedChecks,
       failedChecks,
+      failedHarnessChecks,
+      failedRetainedChecks,
+      failedV3Checks,
+      remainingHarnessDefectCount: failedHarnessChecks.length,
       failedAcceptance,
       checkInventory: {
         total: Object.keys(checks).length,
         passed: passedChecks.length,
         failed: failedChecks.length,
+        byCategory: categoryInventory,
+      },
+      failureSeparation: {
+        harnessDefects: failedHarnessChecks,
+        retainedBehaviorFailures: failedRetainedChecks,
+        exactV3Failures: failedV3Checks,
       },
       acceptanceEvidence: {
         rootBreadcrumbs: checkEvidence.rootGroupsBreadcrumbCorrect,
         canonicalRoutes: routeEvidence,
+        identityRoutes: identityRouteEvidence,
         distinctLocations: checkEvidence.distinctBrowserLocations,
+        currentCodeSingleDestination: checkEvidence.currentCodeInspectionKeepsSingleSemanticDestination,
         repositoryCollection: checkEvidence.repositoryCollectionPreservesFullNamespace,
-        repositoryWorkSurface: {
-          genericPlannedCapabilityGridCount: desktopRepositoryInitial.genericPlannedCapabilityGridCount,
-          advertisedNavigationHeadingCount: desktopRepositoryInitial.advertisedNavigationHeadingCount,
-          createAnotherRepositoryCount: desktopRepositoryInitial.createAnotherRepositoryCount,
-        },
         narrowLayout,
+      },
+      v3Evidence: {
+        backendTruth,
+        desktopSurface: desktopV3Surface,
+        narrowSurface: narrowV3Surface,
+        desktopZoom,
+        narrowZoom,
+        iconProvenance,
+        unavailableProbe,
+        deployment: deploymentEvidence,
+        credentialPersistence,
       },
       harnessSource: {
         sha256: sha256(Buffer.from(harnessSource)),
         policy: harnessSourcePolicy,
+      },
+      requiredInventories: {
+        desktopActionInventory,
+        narrowActionInventory,
+        v3ActionInventory,
+        keyboardActionInventory,
+        restorationInventory,
       },
       actions: actions.map(compactAction),
       keyboardActions: keyboardActions.map(compactAction),
@@ -1821,17 +3478,27 @@ async function main() {
         })),
       },
       historyExercise: {
+        expectedBackKey: historyExercise.expectedBackKey,
+        expectedForwardKey: historyExercise.expectedForwardKey,
         before: historyExercise.before,
+        backReady: historyExercise.backReady,
+        forwardReady: historyExercise.forwardReady,
         back: compactLocation(historyExercise.back),
         forward: compactLocation(historyExercise.forward),
+        errors: historyExercise.errors,
       },
       restoration: restoration.map((result) => ({
         key: result.key,
         url: result.url,
         directMatches: result.directMatches,
         reloadMatches: result.reloadMatches,
+        directFreshDocument: result.directFreshDocument,
+        reloadFreshDocument: result.reloadFreshDocument,
+        directNavigation: result.directNavigation,
+        reloadNavigation: result.reloadNavigation,
         direct: compactLocation(result.direct),
         reload: compactLocation(result.reload),
+        errors: result.errors,
       })),
       backendEvidence: relevantBackendEvidence,
       forbiddenGroupsRepositoryRequests: forbiddenGroupsRepositoryRequests.map((request) => ({
@@ -1839,7 +3506,7 @@ async function main() {
       })),
       uncaughtOrConsoleErrors: recorder.allErrors(),
       artifacts,
-      evidenceBoundary: 'Real deployed frontend and backend through the .161 auto-auth proxy; cache disabled; no Fetch interception, fixtures, stubs, DOM activation, direct location assignment, or synthetic link submission.',
+      evidenceBoundary: 'Real deployed frontend and backend through the .161 auto-auth proxy; cache disabled; trusted CDP physical pointer and keyboard input; destination-specific readiness and fresh loader evidence; no Fetch interception, fixtures, stubs, DOM activation, direct location assignment, or synthetic link submission. The two PNGs are semantic RED context only and are not pixel-identity assertions.',
       datasetRecordingRequested: false,
       datasetWriterStatus: 'NOT_APPLICABLE_FRONTEND',
     };
@@ -1848,7 +3515,7 @@ async function main() {
 
     if (failedChecks.length > 0) {
       throw new Error(
-        `${BASELINE_ID} RED; passed=${passedChecks.length}/${Object.keys(checks).length}; failed acceptance checks=${failedChecks.join(',')}`,
+        `${BASELINE_ID} RED; passed=${passedChecks.length}/${Object.keys(checks).length}; harness=${failedHarnessChecks.join(',') || 'none'}; retained=${failedRetainedChecks.join(',') || 'none'}; V3=${failedV3Checks.join(',') || 'none'}`,
       );
     }
     console.log(`LIVE_BROWSER_E2E_PASS ${BASELINE_ID} checks=${passedChecks.length}`);
