@@ -28,6 +28,11 @@ const PARENT_NAMESPACE = 'manticore/magrathea';
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
 const OBJECT_ID_PATTERN = /^[0-9a-f]{40}$/u;
 const UNAVAILABLE_REPOSITORY_ID = '00000000-0000-4000-8000-000000000000';
+const EXPECTED_ICON_PROVENANCE_SHA256 = 'a77426caa85b1d8555c3afb12c2b73778817a2ba8af1f7a8cc3d7b0c24780f9d';
+const LAYOUT_STABILITY_TIMEOUT_MS = 3_000;
+const LAYOUT_STABILITY_SAMPLE_INTERVAL_MS = 80;
+const LAYOUT_STABLE_SAMPLE_COUNT = 3;
+const LAYOUT_STABILITY_TOLERANCE_PX = 0.5;
 const EXPECTED_WIDGETS = Object.freeze({
   live: Object.freeze([
     'repository-identity',
@@ -90,6 +95,17 @@ const SAME_DESTINATION_ACTION_NAMES = new Set([
   'narrow:code',
   'keyboard-desktop:code-current',
   'keyboard-narrow:code-current',
+]);
+const EXPECTED_MOBILE_JOURNEY_ITEMS = Object.freeze([
+  Object.freeze({ key: 'code-navigation', expectedMode: 'selected-current-inert' }),
+  Object.freeze({ key: 'commits-navigation', expectedMode: 'actionable' }),
+  Object.freeze({ key: 'pull-requests-navigation', expectedMode: 'actionable' }),
+  Object.freeze({ key: 'latest-commit', expectedMode: 'actionable' }),
+  Object.freeze({ key: 'repository-collection-action', expectedMode: 'actionable' }),
+  Object.freeze({ key: 'refresh-repository-action', expectedMode: 'actionable' }),
+  Object.freeze({ key: 'file:pom.xml', expectedMode: 'actionable' }),
+  Object.freeze({ key: 'file:project.md', expectedMode: 'actionable' }),
+  Object.freeze({ key: 'directory:src', expectedMode: 'actionable' }),
 ]);
 const EXPECTED_POINTER_ACTIONS = Object.freeze({
   desktop: Object.freeze([
@@ -302,7 +318,17 @@ function sourcePolicy(source) {
     boundingBox: source.includes('getBoundingClientRect'),
     hitTest: source.includes('elementFromPoint'),
     actionableAncestor: source.includes('actionableAncestor'),
+    stableCoordinateAdmission: source.includes('waitForStablePointerAdmission')
+      && source.includes('sameSemanticActionableTarget'),
     trustedEvent: source.includes('isTrusted'),
+    trustedEventMatchesAdmission: source.includes('eventMatchesAdmission')
+      && source.includes('eventTargetMatchesHitTest')
+      && source.includes('eventActionableMatchesAdmission'),
+    destinationSpecificFreshReadiness: source.includes('canonicalDestinationHashExpression')
+      && source.includes("document.querySelector('.file-blob-heading')")
+      && source.includes("document.querySelector('.file-blob')"),
+    explicitProvenanceDiscovery: source.includes('explicitProvenanceReference')
+      && source.includes('EXPECTED_ICON_PROVENANCE_SHA256'),
     networkGate: source.includes('Network.responseReceived') && source.includes('Network.loadingFailed'),
     consoleGate: source.includes('Runtime.exceptionThrown') && source.includes('Log.entryAdded'),
   };
@@ -511,53 +537,82 @@ async function waitForExpression(cdp, expression, timeout = 20_000) {
   throw new Error(`Timed out waiting for expression; last=${JSON.stringify(lastValue)}; expression=${expression}`);
 }
 
-function destinationReadyExpression(key) {
+function canonicalDestinationHashExpression(key, expectedUrl = null) {
+  if (expectedUrl != null) {
+    const expectedHash = new URL(expectedUrl).hash;
+    if (expectedHash) return `location.hash === ${JSON.stringify(expectedHash)}`;
+  }
+  const uuid = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
+  const objectId = '[0-9a-f]{40}';
+  const patterns = {
+    groups: '^#/groups$',
+    manticore: `^#/groups/${uuid}$`,
+    'manticore/magrathea': `^#/groups/${uuid}$`,
+    'repository-collection': `^#/groups/${uuid}$`,
+    'repository-code': `^#/repositories/${uuid}/code$`,
+    'repository-commits': `^#/repositories/${uuid}/commits(?:/${objectId})?$`,
+    'project.md': `^#/repositories/${uuid}/blob/${objectId}/project\\.md$`,
+    'pull-requests': `^#/repositories/${uuid}/pull-requests$`,
+    'pull-request-42': `^#/repositories/${uuid}/pull-requests/42$`,
+  };
+  const pattern = patterns[key];
+  if (pattern == null) return 'true';
+  return `new RegExp(${JSON.stringify(pattern)}, 'u').test(location.hash)`;
+}
+
+function destinationReadyExpression(key, expectedUrl = null) {
   const repositoryTitle = `document.querySelector('.view-stack--repository h1, [data-widget-id="repository-identity"] h1')?.textContent.trim() === ${JSON.stringify(REPOSITORY_PATH)}`;
-  const codeSelected = `(
-    document.querySelector('.repository-tab--active')?.textContent.trim() === 'Code'
-    || document.querySelector('[data-widget-id="code-navigation"]')?.getAttribute('aria-current') === 'page'
+  const tabSemanticLabel = (widgetId) => `(() => {
+    const tab = document.querySelector('[data-widget-id="${widgetId}"]');
+    const normalize = (value) => String(value ?? '').replace(/\\s+/g, ' ').trim();
+    const dedicated = tab?.querySelector('.repository-tab-label, .section-tab__label');
+    if (dedicated) return normalize(dedicated.textContent);
+    const ariaLabel = normalize(tab?.getAttribute('aria-label'));
+    if (ariaLabel) return ariaLabel;
+    const labelledBy = normalize(tab?.getAttribute('aria-labelledby'));
+    return labelledBy ? normalize(document.getElementById(labelledBy)?.textContent) : '';
+  })()`;
+  const selectedTab = (widgetId, label) => `(
+    ${tabSemanticLabel(widgetId)} === ${JSON.stringify(label)}
+    && document.querySelector('[data-widget-id="${widgetId}"]')?.getAttribute('aria-current') === 'page'
   )`;
-  const commitsSelected = `(
-    document.querySelector('.repository-tab--active')?.textContent.trim() === 'Commits'
-    || document.querySelector('[data-widget-id="commits-navigation"]')?.getAttribute('aria-current') === 'page'
-  )`;
-  const pullRequestsSelected = `(
-    document.querySelector('.repository-tab--active')?.textContent.trim() === 'Pull requests'
-    || document.querySelector('[data-widget-id="pull-requests-navigation"]')?.getAttribute('aria-current') === 'page'
-  )`;
+  const codeSelected = selectedTab('code-navigation', 'Code');
+  const commitsSelected = selectedTab('commits-navigation', 'Commits');
+  const pullRequestsSelected = selectedTab('pull-requests-navigation', 'Pull requests');
   const settled = `document.readyState === 'complete'
     && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`;
+  const canonicalHash = canonicalDestinationHashExpression(key, expectedUrl);
   switch (key) {
     case 'groups':
-      return `${settled} && Boolean(document.querySelector('.view-stack--root'))
+      return `${settled} && ${canonicalHash} && Boolean(document.querySelector('.view-stack--root'))
         && document.querySelector('#view-region h1')?.textContent.trim() === 'Groups'`;
     case 'manticore':
-      return `${settled} && Boolean(document.querySelector('.view-stack--group'))
+      return `${settled} && ${canonicalHash} && Boolean(document.querySelector('.view-stack--group'))
         && document.querySelector('#view-region h1')?.textContent.trim() === 'manticore'`;
     case 'manticore/magrathea':
     case 'repository-collection':
-      return `${settled} && Boolean(document.querySelector('.view-stack--group'))
+      return `${settled} && ${canonicalHash} && Boolean(document.querySelector('.view-stack--group'))
         && document.querySelector('#view-region h1')?.textContent.trim() === ${JSON.stringify(PARENT_NAMESPACE)}
         && document.body.innerText.includes(${JSON.stringify(REPOSITORY_PATH)})`;
     case 'repository-code':
-      return `${settled} && ${repositoryTitle} && ${codeSelected}
+      return `${settled} && ${canonicalHash} && ${repositoryTitle} && ${codeSelected}
         && (document.querySelectorAll('.file-browser-entry').length > 0
           || document.querySelectorAll('[data-widget-id="file-workbench"] tbody tr').length > 0)`;
     case 'repository-commits':
-      return `${settled} && ${repositoryTitle} && ${commitsSelected}
+      return `${settled} && ${canonicalHash} && ${repositoryTitle} && ${commitsSelected}
         && document.querySelectorAll('.commit-item').length > 0`;
     case 'project.md':
-      return `${settled} && ${repositoryTitle} && ${codeSelected}
-        && (document.querySelector('.file-blob-heading')?.textContent.trim() === 'project.md'
-          || document.querySelector('[data-widget-id="project-document"]')?.innerText.includes('project.md'))
+      return `${settled} && ${canonicalHash} && ${repositoryTitle} && ${codeSelected}
+        && document.querySelector('.file-blob-heading')?.textContent.trim() === 'project.md'
+        && String(document.querySelector('.file-blob')?.textContent ?? '').trim().length > 0
         && !document.body.innerText.includes('File unavailable')`;
     case 'pull-requests':
-      return `${settled} && ${repositoryTitle} && ${pullRequestsSelected}
+      return `${settled} && ${canonicalHash} && ${repositoryTitle} && ${pullRequestsSelected}
         && [...document.querySelectorAll('.pull-request-entry')]
           .some((node) => node.getAttribute('data-pull-request-id') === '42'
             || /(?:PR|Pull request)\\s*#?42\\b/i.test(node.textContent))`;
     case 'pull-request-42':
-      return `${settled} && ${repositoryTitle} && ${pullRequestsSelected}
+      return `${settled} && ${canonicalHash} && ${repositoryTitle} && ${pullRequestsSelected}
         && Boolean(document.querySelector('.pull-request-detail-heading'))
         && /42/.test(document.querySelector('.pull-request-detail-heading')?.textContent ?? '')
         && Boolean(document.querySelector('.pull-request-status'))`;
@@ -569,8 +624,8 @@ function destinationReadyExpression(key) {
   }
 }
 
-async function waitForDestination(cdp, key, timeout = 25_000) {
-  return waitForExpression(cdp, destinationReadyExpression(key), timeout);
+async function waitForDestination(cdp, key, timeout = 25_000, expectedUrl = null) {
+  return waitForExpression(cdp, destinationReadyExpression(key, expectedUrl), timeout);
 }
 
 async function documentIdentity(cdp) {
@@ -617,7 +672,7 @@ async function directOpen(cdp, url, destinationKey) {
   }
   const navigation = await cdp.send('Page.navigate', { url });
   const after = await waitForFreshDocument(cdp, blank);
-  await waitForDestination(cdp, destinationKey);
+  await waitForDestination(cdp, destinationKey, 25_000, url);
   return {
     url,
     destinationKey,
@@ -633,7 +688,7 @@ async function reloadDestination(cdp, destinationKey) {
   const before = await documentIdentity(cdp);
   await cdp.send('Page.reload', { ignoreCache: true });
   const after = await waitForFreshDocument(cdp, before);
-  await waitForDestination(cdp, destinationKey);
+  await waitForDestination(cdp, destinationKey, 25_000, before.href);
   return {
     destinationKey,
     before,
@@ -682,8 +737,22 @@ const SNAPSHOT_EXPRESSION = String.raw`(() => {
     };
   });
   const repositoryTitle = text(document.querySelector('.view-stack--repository h1, [data-widget-id="repository-identity"] h1'));
-  const activeTab = text(document.querySelector('.repository-tab--active, [data-widget-id="code-navigation"][aria-current="page"], [data-widget-id="commits-navigation"][aria-current="page"], [data-widget-id="pull-requests-navigation"][aria-current="page"]'));
-  const blobHeading = text(document.querySelector('.file-blob-heading, [data-widget-id="project-document"] header strong'));
+  const activeTabNode = document.querySelector('.repository-tab--active, [data-widget-id="code-navigation"][aria-current="page"], [data-widget-id="commits-navigation"][aria-current="page"], [data-widget-id="pull-requests-navigation"][aria-current="page"]');
+  const tabSemanticLabel = (node) => {
+    const dedicated = node?.querySelector('.repository-tab-label, .section-tab__label');
+    if (dedicated) return text(dedicated);
+    const ariaLabel = String(node?.getAttribute('aria-label') ?? '').trim();
+    if (ariaLabel) return ariaLabel;
+    const labelledBy = String(node?.getAttribute('aria-labelledby') ?? '').trim();
+    return labelledBy ? text(document.getElementById(labelledBy)) : '';
+  };
+  const activeTab = tabSemanticLabel(activeTabNode);
+  const activeTabText = text(activeTabNode);
+  const activeTabMetricText = text(activeTabNode?.querySelector('.repository-tab-metric-value, .section-tab__metric-value'));
+  const activeTabMetricMatch = activeTabMetricText.match(/\d+/u);
+  const activeTabMetric = activeTabMetricMatch == null ? null : Number(activeTabMetricMatch[0]);
+  const activeTabMetricBoundary = text(activeTabNode?.querySelector('.repository-tab-metric-boundary, .section-tab__metric-boundary'));
+  const blobHeading = text(document.querySelector('.file-blob-heading'));
   const pullRequestDetail = text(document.querySelector('.pull-request-detail-heading'));
   const currentRef = text(document.querySelector('[data-repository-ref], .repository-ref, [data-widget-id="current-ref"]'));
   const latestCommit = text(document.querySelector('[data-latest-commit], .latest-commit-summary, [data-widget-id="latest-commit"]'));
@@ -697,6 +766,9 @@ const SNAPSHOT_EXPRESSION = String.raw`(() => {
     breadcrumbs,
     repositoryTitle,
     activeTab,
+    activeTabText,
+    activeTabMetric,
+    activeTabMetricBoundary,
     currentRef,
     latestCommit,
     entityTitles: [...document.querySelectorAll('.entity-title--link')].map(text),
@@ -756,11 +828,16 @@ function summarizeSnapshot(value) {
     breadcrumbs: value.breadcrumbs,
     repositoryTitle: value.repositoryTitle,
     activeTab: value.activeTab,
+    activeTabText: value.activeTabText,
+    activeTabMetric: value.activeTabMetric,
+    activeTabMetricBoundary: value.activeTabMetricBoundary,
     currentRef: value.currentRef,
     latestCommit: value.latestCommit,
     entityTitles: value.entityTitles,
     fileEntries: value.fileEntries,
     blobHeading: value.blobHeading,
+    blobContentLength: normalizedText(value.blobText).length,
+    blobExcerpt: bounded(value.blobText, 160),
     commitCount: value.commitItems?.length ?? 0,
     pullRequestEntries: value.pullRequestEntries,
     pullRequestDetail: value.pullRequestDetail,
@@ -781,8 +858,13 @@ function compactLocation(value) {
     breadcrumbs: value.breadcrumbs,
     repositoryTitle: value.repositoryTitle,
     activeTab: value.activeTab,
+    activeTabText: value.activeTabText,
+    activeTabMetric: value.activeTabMetric,
+    activeTabMetricBoundary: value.activeTabMetricBoundary,
     currentRef: value.currentRef,
     blobHeading: value.blobHeading,
+    blobContentLength: value.blobContentLength,
+    blobExcerpt: value.blobExcerpt,
     commitCount: value.commitCount,
     pullRequestEntries: value.pullRequestEntries,
     pullRequestDetail: value.pullRequestDetail,
@@ -806,17 +888,24 @@ function compactAction(value) {
       matchCount: value.admission.matchCount,
       visibleBoundingBox: value.admission.visibleBoundingBox,
       actionableAncestor: value.admission.actionableAncestor,
+      actionableSemanticKey: value.admission.actionableSemanticKey,
       elementFromPoint: value.admission.elementFromPoint,
+      hitSemanticKey: value.admission.hitSemanticKey,
       hitActionableAncestor: value.admission.hitActionableAncestor,
+      hitActionableSemanticKey: value.admission.hitActionableSemanticKey,
       hitBelongsToActionable: value.admission.hitBelongsToActionable,
       hitBelongsToTarget: value.admission.hitBelongsToTarget,
       selectedCurrent: value.admission.selectedCurrent,
       mode: value.admission.mode,
+      layoutStability: value.admission.layoutStability,
       viewport: value.admission.viewport,
     },
     focus: value.focus,
     tabStopsTraversed: value.tabPath?.length,
     trustedEvent: value.trustedEvent,
+    eventTargetMatchesHitTest: value.eventTargetMatchesHitTest,
+    eventActionableMatchesAdmission: value.eventActionableMatchesAdmission,
+    eventMatchesAdmission: value.eventMatchesAdmission,
     trustedActivation: value.trustedActivation,
     selectedInertInspection: value.selectedInertInspection,
     ready: value.ready,
@@ -1046,9 +1135,19 @@ function targetExpression(targetLocator, operation) {
   return `(() => {
     const locator = ${serialized};
     const normalize = (value) => String(value ?? '').replace(/\\s+/g, ' ').trim();
+    const tabSemanticLabel = (node) => {
+      const dedicated = node?.querySelector?.('.repository-tab-label, .section-tab__label');
+      if (dedicated) return normalize(dedicated.textContent);
+      const ariaLabel = normalize(node?.getAttribute?.('aria-label'));
+      if (ariaLabel) return ariaLabel;
+      const labelledBy = normalize(node?.getAttribute?.('aria-labelledby'));
+      return labelledBy ? normalize(document.getElementById(labelledBy)?.textContent) : '';
+    };
+    const locatorLabel = (node) => tabSemanticLabel(node)
+      || normalize(node?.textContent ?? node?.getAttribute?.('aria-label'));
     const candidates = [...document.querySelectorAll(locator.selector)];
     const matches = locator.text == null ? candidates : candidates.filter((node) => {
-      const actual = normalize(node.textContent ?? node.getAttribute('aria-label'));
+      const actual = locatorLabel(node);
       return locator.exact ? actual === locator.text : actual.includes(locator.text);
     });
     const target = matches[0] ?? null;
@@ -1064,6 +1163,32 @@ function targetExpression(targetLocator, operation) {
         && center.y >= 0 && center.y <= innerHeight
         ? document.elementFromPoint(center.x, center.y) : null;
       const hitActionable = hit?.closest?.(${actionable}) ?? null;
+      const nodeKey = (node) => {
+        if (!node || node.nodeType !== Node.ELEMENT_NODE) return null;
+        const path = [];
+        for (let current = node; current && current.nodeType === Node.ELEMENT_NODE; current = current.parentElement) {
+          if (current === document.documentElement) {
+            path.unshift('html');
+            break;
+          }
+          const index = current.parentElement == null
+            ? 1 : [...current.parentElement.children].indexOf(current) + 1;
+          path.unshift(current.tagName.toLowerCase() + ':nth-child(' + index + ')');
+        }
+        return path.join('>');
+      };
+      const semanticKey = (node) => {
+        if (!node || node.nodeType !== Node.ELEMENT_NODE) return null;
+        const widget = node.closest?.('[data-widget-id]');
+        return JSON.stringify({
+          tag: node.tagName,
+          widgetId: node.getAttribute?.('data-widget-id') ?? widget?.getAttribute?.('data-widget-id') ?? null,
+          pullRequestId: node.getAttribute?.('data-pull-request-id') ?? null,
+          href: node.getAttribute?.('href') ?? null,
+          ariaLabel: node.getAttribute?.('aria-label') ?? null,
+          label: tabSemanticLabel(node) || normalize(node.textContent).slice(0, 240),
+        });
+      };
       const identify = (node) => node == null ? null : ({
         tag: node.tagName,
         text: normalize(node.textContent ?? node.getAttribute('aria-label')).slice(0, 240),
@@ -1072,6 +1197,8 @@ function targetExpression(targetLocator, operation) {
         ariaLabel: node.getAttribute?.('aria-label') ?? null,
         disabled: node.disabled === true || node.getAttribute?.('aria-disabled') === 'true',
         className: String(node.className ?? '').slice(0, 240),
+        nodeKey: nodeKey(node),
+        semanticKey: semanticKey(node),
       });
       const visibleBoundingBox = box == null ? null : {
         x: box.x, y: box.y, top: box.top, right: box.right,
@@ -1096,12 +1223,20 @@ function targetExpression(targetLocator, operation) {
         locator,
         matchCount: matches.length,
         target: identify(target),
+        targetNodeKey: nodeKey(target),
+        targetSemanticKey: semanticKey(target),
         visibleBoundingBox,
         visiblyRendered,
         actionableAncestor: identify(actionable),
+        actionableNodeKey: nodeKey(actionable),
+        actionableSemanticKey: semanticKey(actionable),
         actionableEnabled,
         elementFromPoint: identify(hit),
+        hitNodeKey: nodeKey(hit),
+        hitSemanticKey: semanticKey(hit),
         hitActionableAncestor: identify(hitActionable),
+        hitActionableNodeKey: nodeKey(hitActionable),
+        hitActionableSemanticKey: semanticKey(hitActionable),
         hitBelongsToActionable,
         hitBelongsToTarget,
         selectedCurrent,
@@ -1111,6 +1246,162 @@ function targetExpression(targetLocator, operation) {
   })()`;
 }
 
+function admitPointerSample(sample, allowSelectedInert) {
+  const actionableAdmission = Boolean(
+    sample?.matchCount === 1
+      && sample.visiblyRendered
+      && sample.visibleBoundingBox?.fullyInsideViewport
+      && sample.actionableAncestor
+      && sample.actionableEnabled
+      && sample.elementFromPoint
+      && sample.hitBelongsToActionable
+      && sample.actionableSemanticKey === sample.hitActionableSemanticKey,
+  );
+  const selectedInertInspection = Boolean(
+    allowSelectedInert
+      && sample?.matchCount === 1
+      && sample.visiblyRendered
+      && sample.visibleBoundingBox?.fullyInsideViewport
+      && sample.actionableAncestor == null
+      && sample.selectedCurrent
+      && sample.elementFromPoint
+      && sample.hitBelongsToTarget,
+  );
+  const admitted = actionableAdmission || selectedInertInspection;
+  return {
+    ...sample,
+    admitted,
+    mode: actionableAdmission ? 'trusted-pointer'
+      : selectedInertInspection ? 'selected-inert-inspection' : null,
+    failure: admitted ? null
+      : sample?.matchCount === 0 ? 'target missing'
+        : sample?.matchCount > 1 ? 'target locator is ambiguous'
+          : !sample?.visiblyRendered ? 'target has no visible bounding box'
+            : !sample?.visibleBoundingBox?.fullyInsideViewport ? 'target bounding box is outside the viewport'
+              : !sample?.actionableAncestor && !allowSelectedInert ? 'target has no actionable ancestor'
+                : !sample?.actionableAncestor && !sample?.selectedCurrent ? 'inert target is not the selected current destination'
+                  : !sample?.actionableEnabled && sample?.actionableAncestor ? 'actionable ancestor is disabled or ignores pointer input'
+                    : !sample?.elementFromPoint ? 'elementFromPoint found no rendered hit target'
+                      : sample?.actionableSemanticKey !== sample?.hitActionableSemanticKey
+                        ? 'hit-tested actionable target does not match the admitted semantic target'
+                        : 'elementFromPoint is covered by another target',
+  };
+}
+
+function sameSemanticActionableTarget(left, right) {
+  return left?.targetSemanticKey != null
+    && left.targetSemanticKey === right?.targetSemanticKey
+    && left.actionableSemanticKey === right?.actionableSemanticKey
+    && left.hitActionableSemanticKey === right?.hitActionableSemanticKey
+    && left.hitNodeKey === right?.hitNodeKey
+    && left.mode === right?.mode;
+}
+
+function stablePointerGeometry(left, right) {
+  const leftBox = left?.visibleBoundingBox;
+  const rightBox = right?.visibleBoundingBox;
+  if (leftBox == null || rightBox == null) return false;
+  return ['left', 'top', 'width', 'height', 'centerX', 'centerY'].every((field) => (
+    Math.abs(Number(leftBox[field]) - Number(rightBox[field])) <= LAYOUT_STABILITY_TOLERANCE_PX
+  ));
+}
+
+function expectedSemanticTarget(admission) {
+  return {
+    targetSemanticKey: admission?.targetSemanticKey ?? null,
+    actionableSemanticKey: admission?.actionableSemanticKey ?? null,
+  };
+}
+
+function matchesExpectedSemanticTarget(admission, expected) {
+  return expected == null || (
+    admission?.targetSemanticKey === expected.targetSemanticKey
+      && admission?.actionableSemanticKey === expected.actionableSemanticKey
+  );
+}
+
+async function waitForStablePointerAdmission(
+  cdp,
+  targetLocator,
+  allowSelectedInert,
+  expected = null,
+  timeout = LAYOUT_STABILITY_TIMEOUT_MS,
+) {
+  const deadline = Date.now() + timeout;
+  const observedSamples = [];
+  let stableSampleCount = 0;
+  let previous = null;
+  let last = null;
+  let admittedTarget = expected;
+  while (Date.now() < deadline) {
+    const inspected = await evaluate(cdp, targetExpression(targetLocator, 'inspect'));
+    const sample = admitPointerSample(inspected, allowSelectedInert);
+    last = sample;
+    if (sample.admitted && admittedTarget == null) admittedTarget = expectedSemanticTarget(sample);
+    const sameExpected = sample.admitted
+      && matchesExpectedSemanticTarget(sample, admittedTarget);
+    const stableWithPrevious = sameExpected
+      && previous != null
+      && sameSemanticActionableTarget(previous, sample)
+      && stablePointerGeometry(previous, sample);
+    stableSampleCount = sameExpected ? (stableWithPrevious ? stableSampleCount + 1 : 1) : 0;
+    previous = sameExpected ? sample : null;
+    observedSamples.push({
+      admitted: sample.admitted,
+      failure: sample.failure,
+      mode: sample.mode,
+      targetSemanticKey: sample.targetSemanticKey,
+      actionableSemanticKey: sample.actionableSemanticKey,
+      hitActionableSemanticKey: sample.hitActionableSemanticKey,
+      hitNodeKey: sample.hitNodeKey,
+      visibleBoundingBox: sample.visibleBoundingBox,
+    });
+    if (observedSamples.length > 12) observedSamples.shift();
+
+    if (stableSampleCount >= LAYOUT_STABLE_SAMPLE_COUNT) {
+      const recomputed = admitPointerSample(
+        await evaluate(cdp, targetExpression(targetLocator, 'inspect')),
+        allowSelectedInert,
+      );
+      const finalAdmission = recomputed.admitted
+        && matchesExpectedSemanticTarget(recomputed, admittedTarget)
+        && sameSemanticActionableTarget(sample, recomputed)
+        && stablePointerGeometry(sample, recomputed);
+      if (finalAdmission) {
+        return {
+          ...recomputed,
+          layoutStability: {
+            passed: true,
+            timeout,
+            requiredStableSamples: LAYOUT_STABLE_SAMPLE_COUNT,
+            stableSampleCount: stableSampleCount + 1,
+            expectedSemanticTarget: admittedTarget,
+            observedSamples,
+          },
+        };
+      }
+      stableSampleCount = 0;
+      previous = null;
+      last = recomputed;
+    }
+    await sleep(LAYOUT_STABILITY_SAMPLE_INTERVAL_MS);
+  }
+  return {
+    ...(last ?? {}),
+    admitted: false,
+    mode: null,
+    failure: `semantic pointer target did not remain stable for ${LAYOUT_STABLE_SAMPLE_COUNT} bounded samples`,
+    layoutStability: {
+      passed: false,
+      timeout,
+      requiredStableSamples: LAYOUT_STABLE_SAMPLE_COUNT,
+      stableSampleCount,
+      expectedSemanticTarget: admittedTarget,
+      observedSamples,
+    },
+  };
+}
+
 async function armTrustedClickObservation(cdp, actionId) {
   const binding = JSON.stringify(TRUSTED_EVENT_BINDING);
   const actionable = JSON.stringify(ACTIONABLE_SELECTOR);
@@ -1118,6 +1409,41 @@ async function armTrustedClickObservation(cdp, actionId) {
     const bindingName = ${binding};
     const actionId = ${JSON.stringify(actionId)};
     const actionableSelector = ${actionable};
+    const normalize = (value) => String(value ?? '').replace(/\\s+/g, ' ').trim();
+    const tabSemanticLabel = (node) => {
+      const dedicated = node?.querySelector?.('.repository-tab-label, .section-tab__label');
+      if (dedicated) return normalize(dedicated.textContent);
+      const ariaLabel = normalize(node?.getAttribute?.('aria-label'));
+      if (ariaLabel) return ariaLabel;
+      const labelledBy = normalize(node?.getAttribute?.('aria-labelledby'));
+      return labelledBy ? normalize(document.getElementById(labelledBy)?.textContent) : '';
+    };
+    const nodeKey = (node) => {
+      if (!node || node.nodeType !== Node.ELEMENT_NODE) return null;
+      const path = [];
+      for (let current = node; current && current.nodeType === Node.ELEMENT_NODE; current = current.parentElement) {
+        if (current === document.documentElement) {
+          path.unshift('html');
+          break;
+        }
+        const index = current.parentElement == null
+          ? 1 : [...current.parentElement.children].indexOf(current) + 1;
+        path.unshift(current.tagName.toLowerCase() + ':nth-child(' + index + ')');
+      }
+      return path.join('>');
+    };
+    const semanticKey = (node) => {
+      if (!node || node.nodeType !== Node.ELEMENT_NODE) return null;
+      const widget = node.closest?.('[data-widget-id]');
+      return JSON.stringify({
+        tag: node.tagName,
+        widgetId: node.getAttribute?.('data-widget-id') ?? widget?.getAttribute?.('data-widget-id') ?? null,
+        pullRequestId: node.getAttribute?.('data-pull-request-id') ?? null,
+        href: node.getAttribute?.('href') ?? null,
+        ariaLabel: node.getAttribute?.('aria-label') ?? null,
+        label: tabSemanticLabel(node) || normalize(node.textContent).slice(0, 240),
+      });
+    };
     const listener = (event) => {
       const actionable = event.target?.closest?.(actionableSelector) ?? null;
       globalThis[bindingName](JSON.stringify({
@@ -1127,10 +1453,14 @@ async function armTrustedClickObservation(cdp, actionId) {
         button: event.button,
         detail: event.detail,
         targetTag: event.target?.tagName ?? null,
-        targetText: String(event.target?.textContent ?? '').replace(/\\s+/g, ' ').trim().slice(0, 240),
+        targetText: normalize(event.target?.textContent).slice(0, 240),
+        targetNodeKey: nodeKey(event.target),
+        targetSemanticKey: semanticKey(event.target),
         actionableTag: actionable?.tagName ?? null,
-        actionableText: String(actionable?.textContent ?? '').replace(/\\s+/g, ' ').trim().slice(0, 240),
+        actionableText: normalize(actionable?.textContent).slice(0, 240),
         actionableHref: actionable?.getAttribute?.('href') ?? null,
+        actionableNodeKey: nodeKey(actionable),
+        actionableSemanticKey: semanticKey(actionable),
       }));
     };
     document.addEventListener('click', listener, { capture: true, once: true });
@@ -1152,50 +1482,32 @@ async function physicalActivate({
   const startSequence = recorder.currentSequence();
   const before = await snapshot(cdp);
   await evaluate(cdp, targetExpression(targetLocator, 'scroll'));
-  await sleep(80);
-  const admission = await evaluate(cdp, targetExpression(targetLocator, 'inspect'));
-  const actionableAdmission = Boolean(
-    admission.matchCount === 1
-      && admission.visiblyRendered
-      && admission.visibleBoundingBox?.fullyInsideViewport
-      && admission.actionableAncestor
-      && admission.actionableEnabled
-      && admission.elementFromPoint
-      && admission.hitBelongsToActionable,
-  );
-  const selectedInertInspection = Boolean(
-    allowSelectedInert
-      && admission.matchCount === 1
-      && admission.visiblyRendered
-      && admission.visibleBoundingBox?.fullyInsideViewport
-      && admission.actionableAncestor == null
-      && admission.selectedCurrent
-      && admission.elementFromPoint
-      && admission.hitBelongsToTarget,
-  );
-  admission.admitted = actionableAdmission || selectedInertInspection;
-  admission.mode = actionableAdmission ? 'trusted-pointer'
-    : selectedInertInspection ? 'selected-inert-inspection' : null;
-  admission.failure = admission.admitted ? null
-    : admission.matchCount === 0 ? 'target missing'
-      : admission.matchCount > 1 ? 'target locator is ambiguous'
-        : !admission.visiblyRendered ? 'target has no visible bounding box'
-          : !admission.visibleBoundingBox?.fullyInsideViewport ? 'target bounding box is outside the viewport'
-            : !admission.actionableAncestor && !allowSelectedInert ? 'target has no actionable ancestor'
-              : !admission.actionableAncestor && !admission.selectedCurrent ? 'inert target is not the selected current destination'
-                : !admission.actionableEnabled && admission.actionableAncestor ? 'actionable ancestor is disabled or ignores pointer input'
-                  : !admission.elementFromPoint ? 'elementFromPoint found no rendered hit target'
-                    : 'elementFromPoint is covered by another target';
 
-  let trustedEvent = null;
-  let ready = false;
-  let readyError = null;
-  if (actionableAdmission) {
-    await armTrustedClickObservation(cdp, actionId);
-    const { x, y } = admission.center;
+  const initialAdmission = await waitForStablePointerAdmission(
+    cdp,
+    targetLocator,
+    allowSelectedInert,
+  );
+  let finalAdmission = initialAdmission;
+  if (initialAdmission.mode === 'trusted-pointer') {
+    const { x, y } = initialAdmission.center;
     await cdp.send('Input.dispatchMouseEvent', {
       type: 'mouseMoved', x, y, button: 'none', buttons: 0, pointerType: 'mouse',
     });
+    finalAdmission = await waitForStablePointerAdmission(
+      cdp,
+      targetLocator,
+      allowSelectedInert,
+      expectedSemanticTarget(initialAdmission),
+    );
+  }
+  const admission = finalAdmission;
+  const selectedInertInspection = admission.mode === 'selected-inert-inspection';
+
+  let trustedEvent = null;
+  if (admission.mode === 'trusted-pointer') {
+    await armTrustedClickObservation(cdp, actionId);
+    const { x, y } = admission.center;
     await cdp.send('Input.dispatchMouseEvent', {
       type: 'mousePressed', x, y, button: 'left', buttons: 1,
       clickCount: 1, pointerType: 'mouse',
@@ -1206,15 +1518,37 @@ async function physicalActivate({
     });
     trustedEvent = await recorder.waitForTrustedEvent(actionId);
   }
-  if (admission.admitted) {
+  const eventTargetMatchesHitTest = Boolean(
+    trustedEvent
+      && trustedEvent.targetNodeKey === admission.hitNodeKey
+      && trustedEvent.targetSemanticKey === admission.hitSemanticKey,
+  );
+  const eventActionableMatchesAdmission = Boolean(
+    trustedEvent
+      && trustedEvent.actionableNodeKey === admission.actionableNodeKey
+      && trustedEvent.actionableSemanticKey === admission.actionableSemanticKey,
+  );
+  const eventMatchesAdmission = eventTargetMatchesHitTest
+    && eventActionableMatchesAdmission;
+  const trustedActivation = trustedEvent?.isTrusted === true
+    && trustedEvent?.type === 'click'
+    && eventMatchesAdmission;
+
+  let ready = false;
+  let readyError = null;
+  if (!admission.admitted) {
+    readyError = admission.failure;
+  } else if (admission.mode === 'trusted-pointer' && !trustedActivation) {
+    readyError = trustedEvent == null
+      ? 'trusted click event was not observed'
+      : 'trusted click target or actionable ancestor did not match final admission';
+  } else {
     try {
       if (readyExpression) await waitForExpression(cdp, readyExpression, 20_000);
       ready = true;
     } catch (error) {
       readyError = String(error?.message ?? error);
     }
-  } else {
-    readyError = admission.failure;
   }
   await recorder.waitForQuiet(startSequence);
   const endSequence = recorder.currentSequence();
@@ -1232,7 +1566,10 @@ async function physicalActivate({
     locator: targetLocator,
     admission,
     trustedEvent,
-    trustedActivation: trustedEvent?.isTrusted === true && trustedEvent?.type === 'click',
+    eventTargetMatchesHitTest,
+    eventActionableMatchesAdmission,
+    eventMatchesAdmission,
+    trustedActivation,
     selectedInertInspection,
     ready,
     readyError,
@@ -1265,9 +1602,18 @@ async function focusState(cdp, targetLocator) {
   return evaluate(cdp, `(() => {
     const locator = ${JSON.stringify(targetLocator)};
     const normalize = (value) => String(value ?? '').replace(/\\s+/g, ' ').trim();
+    const tabSemanticLabel = (node) => {
+      const dedicated = node?.querySelector?.('.repository-tab-label, .section-tab__label');
+      if (dedicated) return normalize(dedicated.textContent);
+      const ariaLabel = normalize(node?.getAttribute?.('aria-label'));
+      if (ariaLabel) return ariaLabel;
+      const labelledBy = normalize(node?.getAttribute?.('aria-labelledby'));
+      return labelledBy ? normalize(document.getElementById(labelledBy)?.textContent) : '';
+    };
     const candidates = [...document.querySelectorAll(locator.selector)];
     const target = (locator.text == null ? candidates : candidates.filter((node) => {
-      const actual = normalize(node.textContent ?? node.getAttribute('aria-label'));
+      const actual = tabSemanticLabel(node)
+        || normalize(node.textContent ?? node.getAttribute('aria-label'));
       return locator.exact ? actual === locator.text : actual.includes(locator.text);
     }))[0] ?? null;
     const actionable = target?.closest(${JSON.stringify(ACTIONABLE_SELECTOR)}) ?? null;
@@ -1514,21 +1860,21 @@ function destinationMatches(key, value) {
       return value?.groupView === true && value?.h1 === PARENT_NAMESPACE;
     case 'repository-code':
       return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
-        && /^Code\b/i.test(value?.activeTab ?? '') && /\bmain\b/i.test(value?.currentRef ?? '');
+        && value?.activeTab === 'Code' && /\bmain\b/i.test(value?.currentRef ?? '');
     case 'repository-commits':
       return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
-        && /^Commits\b/i.test(value?.activeTab ?? '') && (value?.commitItems?.length ?? 0) > 0;
+        && value?.activeTab === 'Commits' && (value?.commitItems?.length ?? 0) > 0;
     case 'project.md':
       return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
-        && /^Code\b/i.test(value?.activeTab ?? '') && value?.blobHeading === 'project.md'
+        && value?.activeTab === 'Code' && value?.blobHeading === 'project.md'
         && normalizedText(value?.blobText).length > 0;
     case 'pull-requests':
       return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
-        && /^Pull requests\b/i.test(value?.activeTab ?? '')
+        && value?.activeTab === 'Pull requests'
         && value?.pullRequestEntries?.some((entry) => entry.id === '42');
     case 'pull-request-42':
       return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
-        && /^Pull requests\b/i.test(value?.activeTab ?? '')
+        && value?.activeTab === 'Pull requests'
         && /42/.test(value?.pullRequestDetail ?? '')
         && normalizedText(value?.pullRequestStatus).length > 0;
     case 'repository-collection':
@@ -1548,6 +1894,7 @@ async function inspectV3Surface(cdp, viewportName) {
     const viewportName = ${JSON.stringify(viewportName)};
     const expectedWidgets = ${JSON.stringify(expectedWidgets)};
     const expectedPlanned = ${JSON.stringify(expectedPlanned)};
+    const expectedMobileJourneyItems = ${JSON.stringify(EXPECTED_MOBILE_JOURNEY_ITEMS)};
     const text = (node) => String(node?.textContent ?? '').replace(/\\s+/g, ' ').trim();
     const accessibleText = (node) => [
       text(node),
@@ -1641,27 +1988,67 @@ async function inspectV3Surface(cdp, viewportName) {
     const provenanceReference = provenanceNode?.getAttribute('href')
       ?? provenanceNode?.getAttribute('data-icon-provenance-href')
       ?? null;
+    const explicitProvenanceReference = typeof provenanceReference === 'string'
+      && provenanceReference.trim().length > 0;
     let provenanceHref = null;
-    try { provenanceHref = provenanceReference == null ? null : new URL(provenanceReference, document.baseURI).href; } catch {}
+    let provenanceSameOrigin = false;
+    try {
+      provenanceHref = explicitProvenanceReference
+        ? new URL(provenanceReference, document.baseURI).href : null;
+      provenanceSameOrigin = provenanceHref != null
+        && new URL(provenanceHref).origin === location.origin;
+    } catch {}
 
-    const expectedControlWidgetIds = [
-      'code-navigation', 'commits-navigation', 'pull-requests-navigation',
-      'latest-commit', 'repository-collection-action', 'refresh-repository-action',
-    ];
-    const controlNodes = [];
-    for (const id of expectedControlWidgetIds) {
-      const node = widget(id);
-      if (node?.matches('a[href], button:not([disabled]), [role="link"], [role="button"]')) controlNodes.push(node);
-      else if (node) controlNodes.push(...node.querySelectorAll('a[href], button:not([disabled]), [role="link"], [role="button"]'));
-    }
+    const actionableSelector = 'a[href], button:not([disabled]), [role="link"], [role="button"]';
     const workbench = widget('file-workbench');
-    if (workbench) controlNodes.push(...workbench.querySelectorAll('tbody a[href], [data-source-position] a[href]'));
-    const uniqueControls = [...new Set(controlNodes)].filter(visible);
-    const controls = uniqueControls.map((node) => ({
-      label: node.getAttribute('aria-label') ?? text(node),
-      tag: node.tagName,
-      rect: rect(node),
+    const workbenchEntries = [...(workbench?.querySelectorAll('.file-browser-entry') ?? [])];
+    const journeyNode = (key) => {
+      if (key.startsWith('file:')) {
+        const label = key.slice('file:'.length);
+        return workbenchEntries.find((node) => text(node) === label && node.tagName === 'A') ?? null;
+      }
+      if (key.startsWith('directory:')) {
+        const label = key.slice('directory:'.length);
+        return workbenchEntries.find((node) => text(node) === label && node.tagName === 'BUTTON') ?? null;
+      }
+      return widget(key);
+    };
+    const mobileJourneyRecords = expectedMobileJourneyItems.map(({ key, expectedMode }) => {
+      const node = journeyNode(key);
+      const actionable = node?.matches?.(actionableSelector)
+        ? node : node?.querySelector?.(actionableSelector) ?? null;
+      const selectedCurrent = node?.getAttribute?.('aria-current') === 'page'
+        && node?.hasAttribute?.('href') !== true
+        && actionable == null;
+      const mode = actionable != null ? 'actionable'
+        : selectedCurrent ? 'selected-current-inert' : 'missing-or-unapproved-inert';
+      return { key, expectedMode, mode, node, actionable };
+    });
+    const requiredActionableCount = expectedMobileJourneyItems
+      .filter((item) => item.expectedMode === 'actionable').length;
+    const mobileJourneyInventory = mobileJourneyRecords.map((item) => ({
+      key: item.key,
+      expectedMode: item.expectedMode,
+      observedMode: item.mode,
+      present: Boolean(item.node),
+      visible: visible(item.node),
+      label: item.node?.getAttribute?.('aria-label') ?? text(item.node),
+      tag: item.node?.tagName ?? null,
+      rect: rect(item.actionable ?? item.node),
     }));
+    const mobileJourneyInventoryComplete = mobileJourneyRecords.length === expectedMobileJourneyItems.length
+      && mobileJourneyRecords.every((item) => item.node != null
+        && visible(item.node)
+        && item.mode === item.expectedMode)
+      && new Set(mobileJourneyRecords.map((item) => item.node)).size === expectedMobileJourneyItems.length;
+    const controls = mobileJourneyRecords
+      .filter((item) => item.mode === 'actionable' && visible(item.actionable))
+      .map((item) => ({
+        key: item.key,
+        label: item.actionable.getAttribute('aria-label') ?? text(item.actionable),
+        tag: item.actionable.tagName,
+        rect: rect(item.actionable),
+      }));
     const undersizedJourneyTargets = controls.filter((control) => (
       control.rect.width < 44 || control.rect.height < 44
     ));
@@ -1750,7 +2137,13 @@ async function inspectV3Surface(cdp, viewportName) {
       planned,
       plannedActionableCount,
       icons,
+      provenanceReference,
+      explicitProvenanceReference,
       provenanceHref,
+      provenanceSameOrigin,
+      mobileJourneyInventory,
+      mobileJourneyInventoryComplete,
+      requiredActionableCount,
       controls,
       undersizedJourneyTargets,
       overlaps,
@@ -1900,64 +2293,126 @@ function deriveBackendTruth(requests, repositoryId) {
   };
 }
 
-async function inspectIconProvenance(surface) {
-  const expectedIds = [...EXPECTED_SEMANTIC_ICON_IDS, ...EXPECTED_FORGE_ICON_IDS];
-  const registryUrl = surface.provenanceHref ?? `${LIVE_ORIGIN}/app/icon-provenance.json`;
-  const evidence = {
-    registryUrl,
-    registryStatus: null,
-    baselineId: null,
-    ids: [],
-    copiedCount: 0,
-    customCount: 0,
-    assets: [],
-    passed: false,
-    error: null,
-  };
-  try {
-    const response = await fetch(registryUrl);
-    evidence.registryStatus = response.status;
-    if (!response.ok) throw new Error(`icon provenance returned ${response.status}`);
-    const registry = await response.json();
-    const assets = Array.isArray(registry.assets) ? registry.assets : [];
-    evidence.baselineId = registry.proposal?.baselineId
-      ?? registry.proposal?.approvalBaselineId
-      ?? registry.baselineId
-      ?? null;
-    evidence.ids = assets.map((asset) => asset.semanticId);
-    evidence.copiedCount = assets.filter((asset) => asset.assetStatus === 'copied').length;
-    evidence.customCount = assets.filter((asset) => asset.assetStatus === 'custom').length;
-    const displayedById = new Map(surface.icons.map((icon) => [icon.id, icon]));
-    evidence.assets = await Promise.all(assets.map(async (asset) => {
-      const displayed = displayedById.get(asset.semanticId);
-      const assetUrl = displayed?.resolvedSource
-        ?? new URL(asset.localPath ?? '', registryUrl).href;
+async function inspectDisplayedIconAssets(surface, expectedIds) {
+  const liveOrigin = new URL(LIVE_ORIGIN).origin;
+  const displayedById = new Map(surface.icons.map((icon) => [icon.id, icon]));
+  return Promise.all(expectedIds.map(async (id) => {
+    const displayed = displayedById.get(id);
+    const assetUrl = displayed?.resolvedSource ?? null;
+    if (assetUrl == null) {
+      return {
+        id,
+        url: null,
+        local: false,
+        status: null,
+        contentType: null,
+        actualSha256: null,
+        noExternalSvgReference: false,
+        noVendorIdentifier: false,
+        error: 'displayed icon URL is missing',
+      };
+    }
+    try {
       const assetResponse = await fetch(assetUrl);
       const bytes = Buffer.from(await assetResponse.arrayBuffer());
       const folded = bytes.toString('utf8').toLowerCase();
-      const actualSha256 = sha256(bytes);
-      const licenseStatus = normalizedText(asset.licenseStatus ?? asset.declaredLicenseStatus);
       return {
-        id: asset.semanticId,
-        assetStatus: asset.assetStatus,
+        id,
         url: assetUrl,
-        local: new URL(assetUrl).origin === LIVE_ORIGIN,
+        local: new URL(assetUrl).origin === liveOrigin,
         status: assetResponse.status,
         contentType: assetResponse.headers.get('content-type'),
-        actualSha256,
-        localHashMatches: actualSha256 === asset.localSha256,
-        sourceHashMatches: asset.sourceSha256 === asset.localSha256,
-        licenseStatus,
-        publicLicenseMetadataNeedsReview: asset.assetStatus !== 'copied'
-          || /needs-review|needs review/i.test(licenseStatus),
+        actualSha256: sha256(bytes),
         noExternalSvgReference: !/(?:href|src)\s*=\s*["']\s*(?:https?:)?\/\//i.test(folded)
           && !/url\(\s*["']?(?:https?:)?\/\//i.test(folded)
           && !/<(?:script|image|foreignobject)\b/i.test(folded),
         noVendorIdentifier: !['github', 'gitlab', 'octocat', 'invertocat', 'tanuki', 'jenkins', 'nexus']
           .some((vendor) => folded.includes(vendor)),
+        error: null,
       };
-    }));
-    evidence.passed = evidence.baselineId === BASELINE_ID
+    } catch (error) {
+      return {
+        id,
+        url: assetUrl,
+        local: new URL(assetUrl).origin === liveOrigin,
+        status: null,
+        contentType: null,
+        actualSha256: null,
+        noExternalSvgReference: false,
+        noVendorIdentifier: false,
+        error: String(error?.message ?? error),
+      };
+    }
+  }));
+}
+
+async function inspectIconProvenance(surface) {
+  const expectedIds = [...EXPECTED_SEMANTIC_ICON_IDS, ...EXPECTED_FORGE_ICON_IDS];
+  const displayedAssets = await inspectDisplayedIconAssets(surface, expectedIds);
+  const registryUrl = surface.provenanceHref;
+  const evidence = {
+    provenanceReference: surface.provenanceReference ?? null,
+    explicitProvenanceReference: surface.explicitProvenanceReference === true,
+    provenanceSameOrigin: surface.provenanceSameOrigin === true,
+    registryUrl,
+    registryStatus: null,
+    manifestSha256: null,
+    expectedManifestSha256: EXPECTED_ICON_PROVENANCE_SHA256,
+    baselineId: null,
+    authorizationStatus: null,
+    ids: [],
+    copiedCount: 0,
+    customCount: 0,
+    assets: displayedAssets,
+    passed: false,
+    error: null,
+  };
+  try {
+    if (!evidence.explicitProvenanceReference || registryUrl == null) {
+      throw new Error('document does not expose an explicit icon provenance metadata link');
+    }
+    if (!evidence.provenanceSameOrigin
+      || new URL(registryUrl).origin !== new URL(LIVE_ORIGIN).origin) {
+      throw new Error('icon provenance metadata link is not same-origin');
+    }
+    const response = await fetch(registryUrl);
+    evidence.registryStatus = response.status;
+    if (!response.ok) throw new Error(`icon provenance returned ${response.status}`);
+    const manifestBytes = Buffer.from(await response.arrayBuffer());
+    evidence.manifestSha256 = sha256(manifestBytes);
+    if (evidence.manifestSha256 !== EXPECTED_ICON_PROVENANCE_SHA256) {
+      throw new Error(`icon provenance manifest hash mismatch: ${evidence.manifestSha256}`);
+    }
+    const registry = JSON.parse(manifestBytes.toString('utf8'));
+    const assets = Array.isArray(registry.assets) ? registry.assets : [];
+    evidence.baselineId = registry.productionAuthorization?.receiptId
+      ?? registry.proposal?.approvalBaselineId
+      ?? registry.baselineId
+      ?? null;
+    evidence.authorizationStatus = registry.productionAuthorization?.status ?? null;
+    evidence.ids = assets.map((asset) => asset.semanticId);
+    evidence.copiedCount = assets.filter((asset) => asset.assetStatus === 'copied').length;
+    evidence.customCount = assets.filter((asset) => asset.assetStatus === 'custom').length;
+    const displayedById = new Map(displayedAssets.map((asset) => [asset.id, asset]));
+    evidence.assets = assets.map((asset) => {
+      const displayed = displayedById.get(asset.semanticId);
+      const licenseStatus = normalizedText(asset.licenseStatus ?? asset.declaredLicenseStatus);
+      return {
+        ...displayed,
+        id: asset.semanticId,
+        assetStatus: asset.assetStatus,
+        localHashMatches: displayed?.actualSha256 === asset.localSha256,
+        sourceHashMatches: asset.sourceSha256 === asset.localSha256,
+        licenseStatus,
+        publicLicenseMetadataNeedsReview: asset.assetStatus !== 'copied'
+          || /needs-review|needs review/i.test(licenseStatus),
+      };
+    });
+    evidence.passed = evidence.explicitProvenanceReference
+      && evidence.provenanceSameOrigin
+      && evidence.manifestSha256 === EXPECTED_ICON_PROVENANCE_SHA256
+      && evidence.baselineId === BASELINE_ID
+      && evidence.authorizationStatus === 'authorized'
       && sameStringSet(evidence.ids, expectedIds)
       && evidence.copiedCount === 5
       && evidence.customCount === 12
@@ -2793,10 +3248,21 @@ async function main() {
         && destinationMatches('repository-commits', destinations.narrow.find((item) => item.key === 'repository-commits')?.snapshot),
       { desktop: summarizeSnapshot(desktopCommitsSnapshot), narrow: summarizeSnapshot(destinations.narrow.find((item) => item.key === 'repository-commits')?.snapshot) },
     );
+    const latestCommitExpectedMetric = backendTruth.commits?.objectIds?.length ?? null;
+    const latestCommitMetricMatches = Number.isInteger(latestCommitExpectedMetric)
+      && latestCommitExpectedMetric > 0
+      && latestCommit.after?.activeTabMetric === latestCommitExpectedMetric
+      && latestCommit.after?.commitCount === latestCommitExpectedMetric;
     recordCheck(
       'latestCommitControlUsable',
-      latestCommit.ready && latestCommit.after?.activeTab === 'Commits' && latestCommit.after?.commitCount > 0,
-      latestCommit,
+      latestCommit.ready
+        && latestCommit.after?.activeTab === 'Commits'
+        && latestCommitMetricMatches,
+      {
+        ...latestCommit,
+        latestCommitExpectedMetric,
+        latestCommitMetricMatches,
+      },
     );
     recordCheck(
       'projectFileDestinationUsable',
@@ -3319,9 +3785,17 @@ async function main() {
     );
     recordCheck(
       'v3MobileJourneyTargetsAtLeast44Px',
-      narrowV3Surface.controls.length === 9
+      narrowV3Surface.mobileJourneyInventory.length === 9
+        && narrowV3Surface.mobileJourneyInventoryComplete
+        && narrowV3Surface.requiredActionableCount === 8
+        && narrowV3Surface.controls.length === narrowV3Surface.requiredActionableCount
+        && new Set(narrowV3Surface.controls.map((control) => control.key)).size
+          === narrowV3Surface.requiredActionableCount
         && narrowV3Surface.undersizedJourneyTargets.length === 0,
       {
+        mobileJourneyInventory: narrowV3Surface.mobileJourneyInventory,
+        mobileJourneyInventoryComplete: narrowV3Surface.mobileJourneyInventoryComplete,
+        requiredActionableCount: narrowV3Surface.requiredActionableCount,
         controls: narrowV3Surface.controls,
         undersizedJourneyTargets: narrowV3Surface.undersizedJourneyTargets,
       },

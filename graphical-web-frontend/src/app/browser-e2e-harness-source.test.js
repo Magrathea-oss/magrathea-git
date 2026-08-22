@@ -47,7 +47,7 @@ describe('REQ-WEB-003 browser harness source boundary', () => {
     expect(source).toContain('BL-REQWEB-FORGE-UX-V3-APPROVAL-v1');
   });
 
-  it('locks the repaired navigation semantics against identity-route and early-settle regressions', async () => {
+  it('locks navigation semantics to dedicated tab labels, metrics, and destination readiness', async () => {
     const source = await harnessSource('browser-e2e-live.mjs');
 
     expect(source).toContain('parseCanonicalHash');
@@ -56,7 +56,14 @@ describe('REQ-WEB-003 browser harness source boundary', () => {
     expect(source).toContain('SEMANTIC_DESTINATION_KEYS');
     expect(source).toContain("expectedBackKey: 'pull-request-42'");
     expect(source).toContain("expectedForwardKey: 'repository-collection'");
+    expect(source).toContain('tabSemanticLabel');
+    expect(source).toContain('activeTabMetric');
+    expect(source).toContain('latestCommitMetricMatches');
     expect(source).toContain('destinationReadyExpression');
+    expect(source).toContain('canonicalDestinationHashExpression');
+    expect(source).toContain("document.querySelector('.file-blob-heading')");
+    expect(source).toContain("document.querySelector('.file-blob')");
+    expect(source).toContain('blobContentLength');
     expect(source).toContain('waitForFreshDocument');
     expect(source).toContain('loaderId');
     expect(source).toContain('freshDocument');
@@ -64,7 +71,32 @@ describe('REQ-WEB-003 browser harness source boundary', () => {
     expect(source).toContain('restoration.length === SEMANTIC_DESTINATION_KEYS.length');
   });
 
-  it('pins the approved V3 widget, icon, unavailable-state, and deployment boundaries', async () => {
+  it('re-admits a stable semantic pointer target and binds the trusted event to it', async () => {
+    const source = await harnessSource('browser-e2e-live.mjs');
+
+    expect(source).toContain('LAYOUT_STABILITY_TIMEOUT_MS');
+    expect(source).toContain('waitForStablePointerAdmission');
+    expect(source).toContain('sameSemanticActionableTarget');
+    expect(source).toContain('stableSampleCount');
+    expect(source).toContain('eventMatchesAdmission');
+    expect(source).toContain('eventTargetMatchesHitTest');
+    expect(source).toContain('eventActionableMatchesAdmission');
+    expect(source).toContain('finalAdmission');
+    expect(source).not.toContain('target.click(');
+  });
+
+  it('requires an explicit same-origin, approved-hash icon provenance link', async () => {
+    const source = await harnessSource('browser-e2e-live.mjs');
+
+    expect(source).toContain('EXPECTED_ICON_PROVENANCE_SHA256');
+    expect(source).toContain('provenanceReference');
+    expect(source).toContain('provenanceSameOrigin');
+    expect(source).toContain('manifestSha256');
+    expect(source).toContain('explicitProvenanceReference');
+    expect(source).not.toContain("surface.provenanceHref ?? `${LIVE_ORIGIN}/app/icon-provenance.json`");
+  });
+
+  it('pins the approved V3 widget, unavailable-state, deployment, and mobile inventory boundaries', async () => {
     const source = await harnessSource('browser-e2e-live.mjs');
 
     expect(source).toContain('EXPECTED_WIDGETS');
@@ -80,12 +112,15 @@ describe('REQ-WEB-003 browser harness source boundary', () => {
     expect(source).toContain('tokenTtlSeconds');
     expect(source).toContain('contentHashedBundle');
     expect(source).toContain('primaryBeforeSecondary');
+    expect(source).toContain('mobileJourneyInventory');
+    expect(source).toContain('selected-current-inert');
+    expect(source).toContain('requiredActionableCount');
     expect(source).toContain('undersizedJourneyTargets');
     expect(source).toContain('focusContrast');
     expect(source).toContain('pageScaleFactor');
     expect(source).toContain('desktopV3Surface.widgetIds.length === 19');
     expect(source).toContain('iconProvenance.assets.length === 17');
-    expect(source).toContain('narrowV3Surface.controls.length === 9');
+    expect(source).toContain('narrowV3Surface.mobileJourneyInventory.length === 9');
     expect(source).toContain('initialDerivedPresent');
     expect(source).not.toContain('BL-REQWEB-FORGE-UX-MANUAL-FAILURE-v1');
   });
