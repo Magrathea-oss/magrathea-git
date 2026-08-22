@@ -1,0 +1,436 @@
+= Appendix: Complete Forge Experience Gap Analysis
+:toc:
+:sectanchors:
+
+Status: *analysis-informed / non-normative / needs-review*.
+
+This appendix persists the capability-gap analysis for baseline xref:../baseline-complete-forge-experience-gap-receipt.md[`BL-COMPLETE-FORGE-GAP-v1`] at SHA-256 `779ae81b96dc2b3dc342160562364752be48b11f6c4eee80549892f78eb78e1d`.
+It is a planning and decision artifact, not an executable requirement, ADR, implementation claim, release declaration, or vendor-parity commitment.
+
+[IMPORTANT]
+====
+The `.feature` files remain the normative source for executable requirements, classification, and declared implementation status.
+Every `FORGE-*` family below is a candidate only.
+A candidate becomes normative only after explicit approval and admission into Gherkin with a repository-unique `@REQ-*` ID, classification, effective status, and acceptance semantics.
+This analysis changes no requirement status.
+====
+
+== Evidence and Review Boundary
+
+[cols="2,5",options="header"]
+|===
+|Evidence |Boundary
+
+|Baseline receipt
+|`BL-COMPLETE-FORGE-GAP-v1`, SHA-256 `779ae81b96dc2b3dc342160562364752be48b11f6c4eee80549892f78eb78e1d`; defines the approved breadth, exclusions, and anti-overclaiming rules.
+
+|Domain analysis
+|LLM Wiki page `analyses/complete-modern-git-forge-gap-for-magrathea-git.md`, reviewed 2026-08-22, SHA-256 `f85ff655fbf6dc1a6c8edc973d6fafa0761b55bd9c894493f2ced1b31bff952c`; analysis snapshot is repository commit `a3218299bbb7469e8467ecc55c8ba70d7d16df40`.
+
+|Candidate-family and taxonomy research
+|LLM Wiki pages `requirements/complete-forge-candidate-requirement-families.md`, `concepts/complete-modern-git-forge-capability-taxonomy.md`, and `concepts/external-forge-execution-and-artifact-boundary.md`; recommendations remain non-normative.
+
+|Reference products
+|Official GitHub and GitLab documentation captured 2026-08-22 in immutable LLM Wiki source packets `SRC-2026-08-22-001` through `SRC-2026-08-22-057` supplies an attributable breadth lens for collaborator, administrator, operator, integrator, migration, and quality journeys. Vendor behavior is reference evidence, not Magrathea's domain model, branding, or mandatory one-for-one semantics.
+
+|External-boundary references
+|Official Jenkins API, credentials, authentication, integration, fingerprint, status, and checks material plus official Sonatype Nexus Repository API, webhook, privilege, token, search, and lifecycle material captured 2026-08-22 in immutable source packets `SRC-2026-08-22-058` through `SRC-2026-08-22-071`. Product-specific APIs inform a generic Jenkins-like/Nexus-like boundary; no provider is selected here.
+
+|Executable inventory
+|xref:appendix-requirements.adoc[The executable-requirements appendix] owns the derived catalogue. The reconciled source set contains 21 feature files, 125 repository-unique requirement IDs, and 199 concrete pickles: 105 plain scenarios plus 94 Scenario Outline rows.
+|===
+
+The 125 declared statuses remain exactly:
+
+* 98 `@implemented-and-validated`;
+* 5 `@implemented-not-e2e-validated`;
+* 5 `@partial`;
+* 1 `@placeholder`; and
+* 16 `@not-implemented`.
+
+These counts measure the current requirement inventory, not percentage completion of a modern forge.
+No top-level capability family is complete at GitHub/GitLab-comparable breadth.
+Magrathea has a meaningful validated kernel inside a much larger incomplete product surface.
+
+== Gap-disposition Language
+
+[cols="1,2,5",options="header"]
+|===
+|Code |Disposition |Meaning
+
+|`VK`
+|Existing validated kernel
+|One or more current `@implemented-and-validated` requirements provide real behavior at their exact stated boundary. They do not automatically complete the enclosing family.
+
+|`LR`
+|Lower-status current requirement
+|A matching current requirement is `implemented-not-e2e-validated`, `partial`, `placeholder`, or `not-implemented`. Its declared status is preserved exactly.
+
+|`NR`
+|No current requirement
+|No matching repository requirement was found. A route, DTO, fixture, planned label, method name, hardcoded fact, or low-level side effect does not fill the gap.
+
+|`DD`
+|Deliberate difference
+|Magrathea intentionally differs from a reference product, for example stable UUID identity, fixed SSH username `git`, shared subgroup/repository slug reservation, original branding, or the immutable v0.1 path lifecycle. A deliberate difference is not itself a defect, but any later reversal requires an explicit decision.
+
+|`EI`
+|Excluded internal implementation
+|The baseline deliberately excludes an internal CI execution engine and an internal package/artifact/container registry. The exclusion applies only to execution engines, registry protocols, bytes, and retention authority.
+
+|`RX`
+|Required external integration
+|A forge-facing integration contract is required even though execution or byte authority remains external. The candidate remains absent until approved into Gherkin and implemented.
+|===
+
+There are no current `config-only` requirements in the reconciled status totals. If configuration is later introduced without the corresponding behavior, it must be reported as `config-only`, not complete.
+
+[[complete-forge-family-matrix]]
+== Complete Capability-family Matrix
+
+[cols="2,3,1,2,5,2",options="header"]
+|===
+|Capability family |Current requirement/evidence mapping |Disposition |Honest family verdict |Primary gap and candidate backlog |Priority / dependency
+
+|Identity, onboarding, and profile
+|`REQ-AUTH-001..006`, `REQ-SSH-ID-001..004`, `REQ-SEC-001`
+|`VK + NR`
+|Partial
+|Strong LOCAL/OIDC/SSH admission is bounded to current flows. Multi-user lifecycle, invitation/onboarding, browser sign-in, profile/contact/privacy, SSH-key administration, scoped token lifecycle, strong authentication, sessions/devices, and offboarding are absent. Candidate: `FORGE-ID-*`.
+|P0 admission; P1 delivery. Depends on account model and identity-binding decisions.
+
+|Organizations, groups, membership, roles, and visibility
+|`REQ-NS-001..003`, `REQ-WEB-010..029`; `REQ-WEB-018` is partial
+|`VK + LR + NR + DD`
+|Partial
+|The stable nested `GroupId` catalogue and shared sibling reservation are real deliberate strengths. Membership/invitations/access requests, teams, role/permission provenance, expiry/deny/override, visibility/disclosure, sharing, settings, ownership continuity, and lifecycle are absent or ambiguous. Candidate: `FORGE-ORG-*`.
+|P0 gate; P1 delivery. Blocks almost every collaborative read/write family.
+
+|Repositories and Git transport
+|`REQ-REPO-001..004`, `REQ-SSH-SVC-001..006`, `REQ-PUSH-001..005`
+|`VK + LR + NR + DD`
+|Partial
+|Validated creation/browsing and a bounded one-ref vanilla SSH journey form the kernel. A complete online usable-repository postcondition, general settings/lifecycle, smart-HTTP decision, LFS, import/templates/mirrors, archives, integrity operations, multi-ref atomicity, crash recovery, quotas, and broad client/load evidence are missing. Candidate: `FORGE-REPO-*`.
+|P0 foundation; P1 delivery. Requires role/visibility semantics and recovery targets.
+
+|Code browsing, history, blame, and compare
+|`REQ-REPO-002/003`, `REQ-WEB-001`
+|`VK + NR`
+|Partial
+|Bounded tree/blob/all-parent history exists. Commit detail and patches, blame, compare/ahead-behind, branch/tag selector, syntax highlighting, line anchors, raw/download, rich safe rendering, editing, and code navigation are absent. Candidate slices belong to `FORGE-REPO-*` and `FORGE-SEARCH-*`.
+|P1 core browsing; P2 rich discovery. Depends on content-safety and resource limits.
+
+|Refs, tags, and rules
+|Selected `REQ-GOV-*` and `REQ-PUSH-*` exact ref effects
+|`VK + LR + NR + DD`
+|Partial
+|Policy-specific exact ref behavior is not a general branch/tag management product. Branch/tag list/create/delete/restore, default-branch changes, ruleset administration, protected-tag policy, signed commit/tag verification, and user-visible bypass/override semantics are incomplete or absent. Candidate: `FORGE-REF-*`.
+|P1. Depends on permission, signature-custody, and lifecycle decisions.
+
+|Forge Releases
+|Governance release-finish requirements are not forge Release publication requirements
+|`DD + NR + RX`
+|Absent
+|A forge `Release` aggregate, draft/publish lifecycle, exact tag/object binding, notes, contributors, discovery, and external asset identities/links are absent. `ReleaseFinish*` types describe repository-governance workflow effects and must not be counted as Releases. Candidate: `FORGE-RELEASE-*` plus `FORGE-NEXUS-*`.
+|P1. Depends on Release terminology, exact artifact identity, and Nexus boundary approval.
+
+|Issues and planning
+|No Issue, Label, Milestone, Board, or work-item requirement
+|`NR`
+|Absent
+|Issue lifecycle/discussion, assignment, labels, milestones, templates, cross-linking, search/import, and basic planning are absent. Advanced boards, hierarchy, roadmaps, custom fields, service workflows, and automation are separate depth. Candidates: `FORGE-ISSUE-*` then `FORGE-PLAN-*`.
+|Issues P1; advanced planning P2. Depends on identity, visibility, audit, and notifications.
+
+|Pull requests, review, and merge
+|`REQ-PR-001..006`, `REQ-WEB-002`, `REQ-GOV-013`; selected checks are scenario facts only
+|`VK + NR`
+|Partial
+|Core application lifecycle and read navigation exist. Production write UI/API, commit/file diffs, review threads/suggestions, reviewer assignment, approval rules, Code Owners, exact external checks, merge methods/queue, conflict resolution, auto-merge, and fork PRs are absent. Candidate: `FORGE-REVIEW-*`.
+|P1. Blocked by Pull Request aggregate/time admission and role/check semantics.
+
+|Content, discussions, wiki, Pages, and snippets
+|PR comments and bounded plain blob presentation only
+|`VK + NR`
+|Absent/partial
+|No general discussion, wiki, snippet, static Pages, rich safe document rendering, web editor, attachments, templates, moderation, or untrusted-content isolation contract exists. Candidate: `FORGE-CONTENT-*`.
+|P2. Depends on content security, quotas, retention, search, and notification decisions.
+
+|Forks, stars, and watch
+|No matching product requirements; cross-repository governance transfer is not a fork
+|`NR + DD`
+|Absent
+|Fork networks and permissions, upstream synchronization, stars/privacy, watch/subscription preferences, and social discovery are absent. Candidates: `FORGE-FORK-*`, `FORGE-STAR-*`, and `FORGE-WATCH-*`.
+|P2. Depends on repository lifecycle, visibility, identity, and notifications.
+
+|Search and explore
+|Bounded catalogue listings and a disabled planned search field are not search
+|`NR`
+|Absent
+|Global/repository/code/issue/PR/user search, ACL-filtered indexing, ranking, qualifiers, autocomplete, explore/topics, reindex/recovery, stale-index disclosure, and privacy erasure are absent. Candidate: `FORGE-SEARCH-*`.
+|P2. Depends on authoritative source events, visibility, quotas, and rebuild semantics.
+
+|Notifications and activity
+|No notification, subscription, inbox, delivery, or activity requirement
+|`NR`
+|Absent
+|Inbox, email/web delivery, preferences, mentions, review requests, activity/contribution feeds, outbox, deduplication, retry/dead letter, privacy, retention, and audit are absent. Candidates: `FORGE-NOTIFY-*` and `FORGE-ACTIVITY-*`.
+|P2. Depends on stable event contracts, identity, visibility, and operations.
+
+|Security, audit, and compliance
+|Narrow authentication, stable-ID authorization, policy audit, and startup checks; selected governance requirements remain lower status
+|`VK + LR + NR`
+|Partial
+|A complete grant/visibility model, unified platform audit schema/view/export/retention, credential administration, code/security finding ingestion, abuse controls, signature provenance, compliance controls, legal hold, data residency, incident operations, and named control objectives are absent or undecided. Candidates: `FORGE-API-SEC-*`, `FORGE-SECURITY-FINDINGS-*`, `FORGE-COMPLIANCE-*`, and optionally `FORGE-IAM-FEDERATION-*`.
+|P0 security admission; P3 advanced controls. Requires human security/compliance decisions.
+
+|Administration, backup, and observability
+|Offline administration, startup validation, graceful restart, bounded schedulers, and selected SQLite behavior
+|`VK + NR`
+|Partial
+|No complete admin surface, coordinated SQLite/WAL/hosted-Git/Governance-Git/secrets backup and restore, RPO/RTO, health/readiness/metrics/alerts, support bundle, upgrades, quotas, capacity, incident workflow, HA, or disaster-recovery contract exists. Candidate: `FORGE-AUDIT-OPS-*`; later `FORGE-HA-*` and `FORGE-GEO-DR-*`.
+|P0 operability gate; P3 HA/geo. Blocks broad durable collaboration claims.
+
+|Migration, import, export, and portability
+|`REQ-GOV-040` is not implemented; `REQ-GOV-036.*` is placeholder/partial and is not forge migration
+|`LR + NR + DD`
+|Absent
+|Git import, GitHub/GitLab forge import, project/group transfer, portable export, mirrors, identity mapping, resumable job state, per-item results, retry/cancel/rollback, and reconciliation are absent. Candidate: `FORGE-MIGRATE-*`.
+|P2. Depends on lifecycle, identity mapping, permissions, and versioned manifests.
+
+|Public API, CLI, webhooks, and apps
+|`REQ-API-001/003` validated; `REQ-API-002` not implemented; selected REST routes and OS-local commands only
+|`VK + LR + NR`
+|Partial/absent
+|Complete versioned REST/OpenAPI, GraphQL decision, pagination/filtering, conditional/idempotent requests, scopes/rate limits, collaborator/admin CLI, signed webhooks, app installation/permission/token lifecycle, OAuth delegation decision, integration inheritance, delivery history/test/resend, and safe outbound URL policy are absent. Candidates: `FORGE-API-SEC-*` and `FORGE-EXT-*`.
+|P0 security contract; P2 ecosystem. External integrations depend on it.
+
+|Accessibility, performance, resilience, and scale
+|`REQ-WEB-003/020`, `REQ-REACTIVE-001`, `REQ-SQLITE-*`, selected bounded/restart scenarios
+|`VK + NR`
+|Partial
+|No approved WCAG version/level and manual assistive-technology matrix, browser/device/localization support policy, latency/throughput/availability SLO, repository/pack/LFS limits, cancellation/load/soak evidence, capacity model, HA/failover, geo/DR, or scale trigger exists. Candidates: `FORGE-SCALE-*`, `FORGE-HA-*`, `FORGE-GEO-DR-*`, and `FORGE-LOCALIZATION-*` after target decisions.
+|P0 target gates; P3 delivery. Human targets are mandatory before measurable requirements.
+
+|External Jenkins-like CI integration
+|Fixed `build`/`security` facts are not an adapter, build identity, event contract, or check projection
+|`EI + RX + NR`
+|Required integration absent
+|Magrathea must own configuration, secret references, ACL translation, signed idempotent events, exact commit/build correlation, checks/status/deep links, retry/dead letter/reconciliation, degraded-state disclosure, audit, and lifecycle. It must not own job execution, agents, workspaces, or logs. Candidate: `FORGE-JENKINS-*`.
+|P0 security/architecture admission; P1 integration. Depends on check/merge policy and outage semantics.
+
+|External Nexus-like artifact integration
+|No integration configuration, artifact identity, release-asset link, or event adapter exists
+|`EI + RX + NR`
+|Required integration absent
+|Magrathea must own configuration, secret references, ACL translation, exact coordinate/digest plus commit/build/release correlation, safe metadata/deep links, signed events, retry/reconciliation, degraded-state disclosure, audit, and lifecycle. It must not own registry protocols, bytes, manifests, or retention. Candidate: `FORGE-NEXUS-*`.
+|P0 security/architecture admission; P1 integration. Depends on Release semantics and artifact authorization.
+|===
+
+== Deliberate Product Differences and Explicit Exclusions
+
+The following differences must not be silently rewritten as vendor-parity defects:
+
+* stable `GroupId` and `RepositoryId` are authorization and collaboration identities; routes and storage paths are not identities;
+* subgroup and repository slugs share one sibling namespace;
+* the SSH transport username is always `git`; the accepted public key identifies the principal;
+* original Magrathea branding and interaction identity remain mandatory; GitHub/GitLab familiarity is limited to information architecture and interaction conventions;
+* ADR-0017 deliberately keeps v0.1 group/repository paths immutable and excludes rename, move, delete, and redirect until a later explicit decision; and
+* Repository Governance lifecycle completion and forge Release publication are separate concepts.
+
+The following internal implementations are explicitly excluded:
+
+* an internal CI runner, orchestrator, pipeline scheduler, agent fleet, workspace, job execution runtime, or unbounded log service; and
+* an internal package manager, artifact repository, package registry, container registry, registry protocol endpoint, blob store, or retention/cleanup authority.
+
+The exclusions do *not* remove Magrathea's required integration responsibilities documented below.
+
+[[external-jenkins-boundary]]
+== Required External Jenkins-like Boundary
+
+Status: *candidate / required external integration / absent*.
+
+The external CI system is authoritative for queueing, orchestration, agents, job execution, workspaces, logs, test execution, and build outputs.
+Magrathea owns the forge-facing integration contract and exact check projection.
+
+[cols="2,5",options="header"]
+|===
+|Concern |Candidate Magrathea responsibility
+
+|Configuration and discovery
+|Instance/group/project configuration; validated HTTPS endpoint and TLS trust; controller/folder/job mapping; selected push/tag/PR events; connection test; feature discovery; inheritance/override; allowlist; versioned safe enable/disable/delete.
+
+|Authentication and secrets
+|Store only a secret reference. Use least-privilege API token or an explicitly approved mTLS/OIDC alternative. Provide one-time entry, rotation, revocation, expiry, and non-secret usage metadata. Define separate inbound callback verification. Never expose credentials in repositories, browsers, links, logs, or audit.
+
+|ACL translation
+|Separate permissions to configure, view, trigger, retry/cancel, and override. Map stable local `GroupId`/`RepositoryId` to an external resource identity through an ACL; never assume external roles are Magrathea roles.
+
+|Event delivery
+|Emit versioned push/tag/PR events with stable event ID, repository UUID, exact commit OID/ref, PR identity, and correlation ID. Use a transactional outbox for durable at-least-once delivery. Sign events, validate timestamps/replay windows, and expose delivery history, test, and resend.
+
+|Build identity
+|Correlate provider configuration, controller, job/folder, queue item, build number and attempt to the exact repository UUID, commit OID, ref, and PR head/base snapshot. A branch name or `latest` is never sufficient identity.
+
+|Checks and statuses
+|Project typed context/name plus provider identity, exact commit, attempt, state, timestamps, safe summary, and allowlisted deep link. Candidate states include queued, running, success, failure, cancelled, neutral, skipped, timed-out, stale, and unknown. Preserve history and derive current state without rewriting prior attempts.
+
+|Merge policy
+|Consume only current exact-commit checks. Missing, stale, unavailable, unverifiable, or mismatched results are never success. Decide fail-closed versus authorized override, including actor, reason, and audit.
+
+|Retry and idempotency
+|Use stable event/idempotency keys, receiver deduplication, bounded exponential backoff with jitter, transient/permanent response classification, dead-letter handling, operator retry, and duplicate-trigger protection.
+
+|Availability disclosure
+|Expose explicit `available`, `degraded`, `unavailable`, `misconfigured`, `unauthorized`, `rate-limited`, and `stale` states. Optional CI outage must not break Git browsing; a required unavailable check must block honestly and link to operator guidance.
+
+|Audit and lifecycle
+|Audit configuration changes, secret-rotation metadata, triggers, attempts, callbacks, state transitions, retries, overrides, disable/delete, and orphan cleanup. Repository transfer/archive/delete must reconcile mappings and outstanding builds.
+
+|Links and logs
+|Present allowlisted external job/build/console/test-report links. Do not ingest or proxy unbounded logs by default.
+|===
+
+[[external-nexus-boundary]]
+== Required External Nexus-like Boundary
+
+Status: *candidate / required external integration / absent*.
+
+The external artifact service is authoritative for package, artifact, and container repository definitions, protocols, manifests, bytes, retention, and cleanup.
+Magrathea may own forge Release metadata plus a projection of exact external artifact identities, digests, availability, provenance links, and safe deep links.
+
+[cols="2,5",options="header"]
+|===
+|Concern |Candidate Magrathea responsibility
+
+|Configuration and discovery
+|Instance/group/project provider configuration; validated HTTPS endpoint/TLS trust; selected repository and format mappings; browse/search capability discovery; connection test; inheritance/override; safe disable/delete.
+
+|Authentication and secrets
+|Use a least-privilege service account, user token, or explicitly approved OIDC/mTLS mechanism through a secret reference and rotation lifecycle. Decide separately whether browser links rely on external SSO or a tightly scoped exchange; never silently proxy credentials.
+
+|ACL translation
+|Map Magrathea view/configure/link permissions through an ACL to external repository, role, and content-selector semantics. External authorization remains authoritative for byte access; a forge page must not reveal a private coordinate.
+
+|Artifact identity
+|Use typed coordinates plus immutable digest: provider/configuration ID, external repository ID, format, namespace/group, name, version, classifier/extension or image repository, and SHA-256/OCI digest. A mutable tag or filename is insufficient identity.
+
+|Build and release correlation
+|Bind an external artifact to the exact Magrathea repository UUID, commit OID, CI build identity/attempt, and forge Release ID/tag object. Show producer and available provenance, SBOM, or attestation links without inventing trust.
+
+|Browse, search, and links
+|Present safe external browse/download links, metadata, digest, and availability without storing or streaming registry bytes by default. Enforce origin allowlists and disclose when external authorization differs.
+
+|Events and reconciliation
+|Accept signed versioned component/repository lifecycle events carrying stable event ID and timestamp; validate replay windows; deduplicate; correlate the exact digest; and use bounded polling reconciliation after missed delivery.
+
+|Retry and idempotency
+|Use exact association/rescan request-result keys, bounded retry/backoff, duplicate-association prevention, dead-letter handling, and operator retry.
+
+|Availability disclosure
+|Expose explicit unavailable, degraded, unauthorized, not-found, and stale states. A missing external artifact cannot appear as a valid downloadable Release asset. Optional artifact integration failure must not break core Git.
+
+|Audit and lifecycle
+|Audit configuration, secret metadata, coordinate association, digest changes, event delivery, relink/override, cleanup, provider migration, and archive/delete behavior. Define what happens when external retention removes bytes.
+
+|Protocol ownership
+|Keep Maven, npm, PyPI, OCI/Docker, and other package/registry upload/download endpoints outside Magrathea. Magrathea does not duplicate blob storage, manifests, retention, cleanup, or registry APIs.
+|===
+
+The planned structural boundary is recorded without mutable counts in xref:../c4/workspace.dsl[`docs/c4/workspace.dsl`]: a planned Integration Hub translates between Magrathea and generic Jenkins-like/Nexus-like external systems.
+No C3, runtime, or deployment view is admitted until approved Gherkin and deployment decisions provide a non-speculative flow.
+
+[[candidate-priorities]]
+== Candidate Priorities and Dependencies
+
+P0 is an admission and decision tier, not a claim that every named family should be implemented in one slice.
+P1 forms the smallest complete collaborative spine after P0 decisions.
+
+[cols="1,2,5",options="header"]
+|===
+|Tier |Candidate families |Intent and dependency
+
+|P0
+|`FORGE-ID-*`, `FORGE-ORG-*`, `FORGE-REPO-*`, `FORGE-AUDIT-OPS-*`, `FORGE-API-SEC-*`
+|Admit account, authorization, visibility, one complete usable-repository journey, platform audit/backup/restore/health, API/webhook security, Integration Hub, secrets, event reliability, and measurable product/quality targets. Resolve the gates below before broad implementation.
+
+|P1
+|`FORGE-REF-*`, `FORGE-ISSUE-*`, `FORGE-REVIEW-*`, `FORGE-RELEASE-*`, `FORGE-JENKINS-*`, `FORGE-NEXUS-*`; delivery increments of the P0 families
+|Deliver the collaborative spine: branch/tag administration, issues, complete PR review, forge Releases with external assets, exact external checks, platform audit, and recoverable operations. Requires stable identity, grants, visibility, lifecycle, exact external identities, and outage semantics.
+
+|P2
+|`FORGE-SEARCH-*`, `FORGE-NOTIFY-*`, `FORGE-ACTIVITY-*`, `FORGE-FORK-*`, `FORGE-STAR-*`, `FORGE-WATCH-*`, `FORGE-CONTENT-*`, `FORGE-EXT-*`, `FORGE-MIGRATE-*`, `FORGE-PLAN-*`
+|Add daily ecosystem usability after authoritative source events, visibility, lifecycle, operations, and collaboration models are stable.
+
+|P3
+|`FORGE-SECURITY-FINDINGS-*`, `FORGE-COMPLIANCE-*`, `FORGE-IAM-FEDERATION-*`, `FORGE-HA-*`, `FORGE-GEO-DR-*`, `FORGE-SCALE-*`, `FORGE-LOCALIZATION-*`
+|Add named enterprise, availability, geographic, scale, and localization depth only after target users, regulations, objectives, and evidence profiles are approved. Vendor enterprise features are not automatically mandatory.
+|===
+
+[cols="2,2,4,2",options="header"]
+|===
+|Decision gate |Typed stop while unresolved |Decision required |Unlocks
+
+|Membership and grant ownership
+|`DOMAIN_MODEL_INCONSISTENCY`
+|Choose Identity and Access versus Namespace Catalog aggregate/repository ownership for direct grants, group membership, share grants, effective-access projection, provenance, expiry, deny/override, and revocation.
+|Organizations, issues, PR review, search, notifications, integrations, and audit.
+
+|Visibility, roles, and lifecycle
+|`SPECIFICATION_AMBIGUITY`
+|Define personal versus organization namespace, role/permission catalogue, visibility values/inheritance/existence disclosure, sharing, owner continuity, rename/move/archive/delete/restore, and whether later scope reverses ADR-0017's immutable v0.1 paths.
+|Every actor-visible resource and migration policy.
+
+|Pull Request aggregate and time purity
+|`DOMAIN_MODEL_INCONSISTENCY`
+|Resolve the current record aggregate exception and ambient `Instant.now()` factory. Prefer an identity-bearing final aggregate with supplied time unless an explicit exception is approved; define exact head/base snapshot and review consistency boundaries.
+|Broad reviews, approvals, Code Owners, merge queue, and external checks.
+
+|External integration security
+|`SECURITY_DECISION_REQUIRED`
+|Approve Integration Hub ownership, secret custody, Jenkins/Nexus authentication, inbound/outbound signatures, replay windows, SSRF and origin allowlists, ACL translation, external SSO/deep links, outbox/WAL, retention, override, and incident semantics.
+|`FORGE-JENKINS-*`, `FORGE-NEXUS-*`, webhooks/apps, Releases, and required checks.
+
+|Accessibility targets
+|`HUMAN_DECISION_REQUIRED`
+|Select WCAG version/level, required task set, screen-reader/voice/zoom/high-contrast/browser matrix, manual review evidence, and remediation objective.
+|Measurable accessibility requirements and release gates.
+
+|SLO, recovery, and scale targets
+|`HUMAN_DECISION_REQUIRED`
+|Set latency, throughput, concurrency, availability, user/repository/storage/pack/LFS assumptions, RPO, RTO, restore rehearsal, capacity thresholds, supported browsers/clients, and HA/geo expectations.
+|Performance, resilience, backup, observability, scale, and deployment requirements.
+
+|Security and compliance scope
+|`SECURITY_DECISION_REQUIRED`
+|Name required security finding sources, audit retention/tamper/access controls, data residency, legal hold, separation of duties, incident evidence, and any applicable framework. No compliance claim follows without named evidence and human approval.
+|Security findings, compliance, federation, and evidence export.
+|===
+
+== Persistence and Boundary Admission Rules
+
+The candidate model uses explicit persistence patterns and does not infer event sourcing:
+
+* accounts, profiles, grants, issues, PRs, reviews, Releases, subscriptions, and integration configurations use current-state repositories;
+* effective access, listings, search, activity, notification views, external checks, and artifact browse state are rebuildable projections;
+* external delivery, webhook, notification, and migration attempts use WAL/idempotency/exact-result stores;
+* domain changes destined for another process use a transactional outbox when atomic capture is required;
+* security/administrative actions, overrides, merges, Releases, integration changes, and migration results use an audit-evidence store;
+* package/artifact/container bytes remain in the external artifact service; and
+* CI execution, workspaces, and logs remain in the external CI system.
+
+An append-only file, an `Event` suffix, audit history, webhook attempts, Git history, or activity feed is not event sourcing.
+Introducing an aggregate event store requires a separate approved decision and the workflow's event-sourcing admission gate.
+
+== Approval and Traceability Rule
+
+For any candidate selected for delivery:
+
+. confirm the affected Chapter 1 goal or obtain explicit goal/scope approval;
+. resolve every applicable decision gate above and record any architecture decision through an ADR;
+. assign one stable use-case family and repository-unique `@REQ-*` ID per production scenario;
+. state functional/non-functional classification and exactly one effective declared status;
+. preserve the boundary between Magrathea authority and external authority;
+. define meaningful RED evidence before production behavior changes; and
+. update this appendix from analysis status to a link to the new normative Gherkin rather than duplicating the requirement.
+
+Until then, every candidate remains `needs-review` or `blocked`, every current REQ status remains unchanged, and the overall complete-forge verdict remains *incomplete*.

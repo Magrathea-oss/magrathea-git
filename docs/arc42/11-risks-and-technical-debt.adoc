@@ -58,6 +58,63 @@ Status: *draft / implementation-informed / human review required*. Current Gherk
 |R-67 |A crash during vanilla receive-pack promotion/ref update is treated as safely recovered because graceful restart passed. |Unreachable/promoted objects, ambiguous refs, or missing terminal evidence may survive a crash. |Implement a durable fence and startup reconciliation with crash-point scenarios; do not equate graceful shutdown with crash recovery. |Critical actionable; graceful two-JVM restart is validated, crash-during-promotion recovery is absent
 |===
 
+== Complete-forge Gap Risks
+
+Status: *analysis-informed / human review required*. These risks persist the non-normative xref:appendix-complete-forge-experience-gap-analysis.adoc[complete-forge gap analysis] without promoting any requirement.
+
+[cols="2,3,2,3,2",options="header"]
+|===
+|ID |Risk or open assumption |Impact |Mitigation / next action |Status
+
+|R-FORGE-01
+|The 98 validated requirement IDs are interpreted as a product-completeness percentage even though the inventory is concentrated in bounded governance, authentication, namespace, and Git kernels.
+|A release can be described as a complete forge while normal collaborator, administrator, operator, integration, and migration journeys remain absent.
+|Use the family matrix, preserve exact per-ID status, and require approved end-to-end journey evidence rather than routes, counts, or isolated green slices.
+|High; no top-level family is complete.
+
+|R-FORGE-02
+|Membership/grant ownership, roles, visibility, disclosure, sharing, and resource lifecycle remain ambiguous across Identity and Access and Namespace Catalog.
+|Every downstream issue, review, search, notification, migration, and integration capability can leak resources or apply inconsistent authorization.
+|Resolve aggregate/repository ownership, ACL direction, effective-access projection, provenance, expiry, deny/override, owner continuity, and lifecycle before broadening collaboration.
+|Critical; blocked by `DOMAIN_MODEL_INCONSISTENCY` and `SPECIFICATION_AMBIGUITY`.
+
+|R-FORGE-03
+|The current `PullRequest` record aggregate and ambient `Instant.now()` factory are expanded without an approved aggregate exception or supplied-time boundary.
+|Review history, concurrency, replay, tests, and exact external-check correlation can become nondeterministic or transport-shaped.
+|Admit an identity-bearing aggregate shape and exact head/base/review consistency boundary before adding reviews, approvals, Code Owners, or merge queues.
+|High; `DOMAIN_MODEL_INCONSISTENCY`.
+
+|R-FORGE-04
+|A provider URL/token or fixed `build`/`security` fact is mistaken for a secure Jenkins-like/Nexus-like integration.
+|Duplicate builds, spoofed checks/artifacts, SSRF, credential disclosure, stale merge approval, missing audit, or private coordinate leakage can result.
+|Approve Integration Hub, secret custody, ACL translation, signatures/replay, origin allowlists, outbox/WAL, exact identities, retry/dead letter/reconciliation, outage/override, audit, and lifecycle before implementation.
+|Critical; `SECURITY_DECISION_REQUIRED`; both integrations absent.
+
+|R-FORGE-05
+|External authority boundaries erode and Magrathea begins executing CI work, proxying unbounded logs, serving registry protocols, or storing artifact/container bytes and retention state.
+|Scope explosion, duplicated authority, protocol/security burden, inconsistent retention, and unrecoverable cross-system state follow.
+|Enforce the baseline exclusion: external CI owns execution/agents/logs; external artifact service owns protocols/bytes/retention. Magrathea owns only the bounded forge integration contract.
+|High; confirmed constraint AC-T51.
+
+|R-FORGE-06
+|WCAG, SLO, capacity, browser/client, RPO, RTO, restore, availability, HA, geo, audit-retention, and compliance targets remain unset.
+|Quality requirements cannot be measured and bounded local evidence may be overclaimed as production suitability.
+|Obtain named human targets, then write measurable Gherkin and exercise representative load, accessibility, restore, failure, and operations profiles.
+|High; `HUMAN_DECISION_REQUIRED` and `SECURITY_DECISION_REQUIRED`.
+
+|R-FORGE-07
+|Repository-governance release completion is conflated with forge Release publication, or external artifact links are treated as internal registry assets.
+|Users receive misleading Release claims, wrong aggregate ownership, mutable artifact identity, or accidental registry implementation.
+|Keep `ReleaseFinish*` workflow documents distinct from a future forge `Release` aggregate; require exact tag/object plus provider coordinate/digest and Nexus authority.
+|High; candidate `FORGE-RELEASE-*` and `FORGE-NEXUS-*` absent.
+
+|R-FORGE-08
+|Candidate `FORGE-*` prose is implemented or reported as normative without user approval, ADR admission where needed, and Gherkin.
+|Requirement drift, unreviewed vendor semantics, duplicate IDs, and unsupported completion claims result.
+|Keep the gap appendix analysis-informed; candidates become normative only through explicit approval and repository-unique classified/status-tagged Gherkin followed by independent review.
+|High governance risk; current candidates are `needs-review` or blocked.
+|===
+
 == ADR-0017 Local-first Graphical Release Risks
 
 Status: *accepted architecture / planned implementation / human release review required*.
@@ -111,7 +168,7 @@ Status: *accepted planning / human and implementation review required*.
 |R-42 |A network bootstrap/default/recovery account is introduced or offline initialization/recovery races a live runtime. |Remote takeover of a fresh or recovered installation, split credential/key state, or unsafe concurrent service. |Confirmed one-shot OS-local stopped-service shared exclusive lock, secret via TTY/stdin, no HTTP endpoint, exact singleton identity, and architecture/security tests. |Critical; initialization is mitigated by validation-only `REQ-AUTH-001`. Recovery is mitigated by `REQ-AUTH-005`: packaged stdin/no-flag TTY dispatch, full-lifecycle runtime/recovery lock ownership, live-runtime refusal without byte changes, exact singleton identity, and no functional/annotated or live recovery/password-reset surface
 |R-43 |Local password, rate-limit, signing-key, rotation, or recovery state is weakly stored or handled on event loops. |Credential compromise, denial of service, or tokens surviving emergency recovery. |Exact Argon2id and ES256 profiles, separate bounded workers, owner-only atomic no-symlink key lifecycle, durable limiter, bounded public-key overlap, and removal of all old keys during recovery. |Critical; `REQ-AUTH-002` mitigates exchange/issuance/custody and `REQ-AUTH-003` exact current-key admission. `REQ-AUTH-005` mitigates emergency recovery through exact PHC/P-256/`kid` replacement, durable intent and exact audit, pre-bind incomplete-state refusal, same-secret resume, narrow post-`COMMIT` idempotence, orphan restart, no leakage/predecessor artifacts, and live old-token/credential rejection. Normal rotation policy and held-work/saturation/cancellation remain planned
 |R-44 |OIDC metadata/JWKS or direct TLS availability makes fail-closed startup/refresh operationally fragile. |Secure service outage or pressure to add unsafe fallback. |Provider compatibility check, certificate/key monitoring, bounded refresh/cache policy, explicit operator diagnostics without secret leakage, and no trust fallback. |High; `REQ-AUTH-004` validates 2-second connect/3-second response/256-KiB limits, cache expiry within 15 minutes with no stale use, concurrent refresh coalescing, and 10-second failure throttling. Production provider compatibility, monitoring/SLOs, and complete pre-bind TLS/startup validation remain pending
-|R-45 |Documentation retains an obsolete inventory denominator/status or treats historical targets as current capability. |Incorrect traceability and release reporting. |Generate from all feature files; require one unique ID, classification, and effective status per scenario; label old counts as historical. |Medium; reconciled current totals are 21 features, 125 requirements, 198 concrete cases, 111 functional-tagged, 103 non-functional-tagged, and 98/5/5/1/16 statuses. Ongoing drift control remains required
+|R-45 |Documentation retains an obsolete inventory denominator/status or treats historical targets as current capability. |Incorrect traceability and release reporting. |Generate from all feature files; require one unique ID, classification, and effective status per scenario; label old counts as historical. |Medium; reconciled current totals are 21 features, 125 requirements, 199 concrete cases, 111 functional-tagged, 103 non-functional-tagged, and 98/5/5/1/16 statuses. Ongoing drift control remains required
 |R-46 |Resolved: `CrashSafeLocalAdministratorRecoveryRepository.completeRecovery` now requires a held `OwnerOnlyInstallationLock` in its constructor and performs active-kid and prepared-path filesystem checks before SQLite `BEGIN`, making the transaction DB-only and conformant with ADR-0004/AC-T11. |Previously: longer writer-lock duration, filesystem failure while SQLite is open, and architecture/implementation conformance drift despite validated external behavior. |Fix applied in the narrow conformance update: filesystem verification moved before the SQLite transaction, the held lock is passed through `OfflineLocalAdministratorRecoverySession`, and the completion transaction is DB-only. Retain focused crash tests. |Resolved. `REQ-AUTH-005` behavior is implemented-and-validated and now conforms to the accepted transaction-boundary constraint
 |===
 

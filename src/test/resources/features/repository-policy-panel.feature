@@ -1,4 +1,4 @@
-@UC-REPOSITORY-POLICY-PANEL @not-implemented
+@UC-REPOSITORY-POLICY-PANEL
 Ability: Understand and change repository governance through one Policy panel
   The panel projects one governance model and never becomes an enforcement boundary.
   Every view is authorization-filtered and identifies the authoritative revision or freshness it represents.

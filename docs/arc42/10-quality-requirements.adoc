@@ -92,6 +92,45 @@ Status: *draft / backlog-informed / partially validated*. The current generated 
 |QS-PUSH-6 |Stale expected-old terminal integrity |One in-process allowed `refs/heads/feature/navigation` A-to-B command races with a controlled real JGit A-to-C update after admission and before pre-receive returns; B and C are distinct sibling descendants of A. |Persist accepted `PENDING` only after current authority/profile integrity and before effects. Promote B before JGit's final expected-old recheck. Require JGit 7.3 `LOCK_FAILURE`, `unpack ok`, and exact failed-to-lock status; inspect the retained rejected command rather than treating the empty successful post-receive subset as completion. Durably record only `REJECTED_STALE_EXPECTED_OLD` attempt/ref/A/B/C/result evidence; create no accepted completion or policy-denial audit. Known stale excludes unresolved pending and blocks later completion. Final refs equal initial except A-to-C; no ref points to B; promoted B remains ordinary/unreachable and cleanup performs no erasure/GC. |Implemented-not-e2e-validated for xref:appendix-requirements.adoc#REQ-PUSH-005[REQ-PUSH-005]. Historical focused `ReqPush005AcceptanceIT` RED failed after 14/25 steps with `IllegalArgumentException: Completion requires an attempt and command results`; RED log SHA-256 `aae9e30de446ac991fbfa64e3db58a397af5fac32427553d2ac6fb007e9eb95c`. The first explicitly selected GREEN passes 1/25. Renamed `ReqPush005AcceptanceTest` passes focused 1/25 and the PUSH001–005 regression 6/117; default acceptance-test discovery selects it. Fresh `TEST-works.magrathea.git.acceptance.ReqPush005AcceptanceTest.xml` has one active passing scenario and zero failures/errors. Final `./mvnw -B verify -Dstyle.color=never` passes all 26 reactor projects with 3,677 tests, 3,596 skipped, zero failures/errors, and total 18.358 s; log `/tmp/magrathea-req-push-005-final-full-verify.log` SHA-256 is `a4259f11ea06be87b142be22e492b2c55a6d13505b26e11eee54061eb8e116da`. Current generated inventory is 98 implemented-and-validated / 5 implemented-not-e2e-validated / 5 partial / 1 placeholder / 16 not implemented / 125 total. `StaleExpectedOldRejection` is the implementation-informed dynamic view. End-to-end governed-listener evidence, multi-command atomicity, universal fencing/startup reconciliation, terminal-persistence recovery, cleanup/GC of unreachable B, promotion failures, and arbitrary races remain unvalidated
 |===
 
+== Complete-forge Quality Decision Gates
+
+Status: *analysis-informed / non-normative / needs-review*. These are decision inputs for future measurable requirements, not new quality-scenario IDs and not status changes. See xref:appendix-complete-forge-experience-gap-analysis.adoc#candidate-priorities[the candidate priorities and gates].
+
+[cols="2,4,3,2",options="header"]
+|===
+|Decision area |Target that must be approved before Gherkin |Current bounded evidence |Gap status
+
+|Accessibility
+|Select WCAG version and conformance level, required forge task set, screen-reader/voice/keyboard/zoom/high-contrast/browser matrix, manual evidence, and remediation objective.
+|Automated semantic, keyboard, desktop/mobile, and truthful-state checks exist for selected SPA flows.
+|`HUMAN_DECISION_REQUIRED`; no complete WCAG claim.
+
+|Performance and capacity
+|Set latency/throughput/concurrency SLOs; target users, repositories, storage, object/pack/LFS sizes, monorepo profile, queue/connection limits, load/soak duration, and scale-out triggers.
+|Selected bounded schedulers, SQLite contention, finite reads, resource admission, and one-ref SSH behavior are validated only at named boundaries.
+|`HUMAN_DECISION_REQUIRED`; no product-wide SLO or capacity claim.
+
+|Availability, backup, and disaster recovery
+|Set availability objective, RPO, RTO, coordinated backup contents, restore reconciliation rules, rehearsal frequency, corruption cases, offsite/encryption policy, and HA/geo expectations.
+|Graceful restart and same-file reopen evidence are not backup, crash recovery, failover, or disaster recovery.
+|`HUMAN_DECISION_REQUIRED`; restore remains not implemented.
+
+|External delivery reliability
+|Set trigger/callback delivery objective, retry ceiling/backoff, replay window, dead-letter retention, reconciliation interval, provider outage behavior, and operator escalation for Jenkins-like/Nexus-like integrations.
+|No current external integration requirement or implementation exists.
+|Candidate and absent; `SECURITY_DECISION_REQUIRED` for signatures, secrets, SSRF, and overrides.
+
+|Exact correlation and merge/release integrity
+|Require exact repository UUID, commit OID, PR head/base snapshot, provider/build attempt, check context, artifact coordinates/digest, and forge Release/tag object identity. Define stale/missing/unavailable required-check semantics.
+|Current governance check facts are fixed scenario inputs, not provider results; no artifact projection exists.
+|Candidate and absent; never infer success from names, mutable refs, tags, or links.
+
+|Security, audit, and compliance
+|Name secret custody, token/key lifecycle, audit schema/retention/access/tamper controls, finding sources, incident evidence, data residency, legal hold, separation of duties, and applicable frameworks.
+|Narrow authentication, authorization, startup, and policy-audit evidence exists.
+|`SECURITY_DECISION_REQUIRED`; no unnamed compliance claim.
+|===
+
 [[req-web-020-quality-scenarios]]
 == REQ-WEB-020 Quality Scenarios
 

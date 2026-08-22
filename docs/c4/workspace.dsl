@@ -1,4 +1,4 @@
-workspace "Magrathea Git" "Designed architecture for a self-hosted Git collaboration system with bounded contexts for identity, namespace catalog, repository storage, governance, SSH transport, code review, and web experience." {
+workspace "Magrathea Git" "Designed self-hosted Git collaboration across identity, catalog, Git storage, governance, SSH, review, web, and external integration boundaries." {
 
   !identifiers hierarchical
 
@@ -9,8 +9,10 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     gitClient = softwareSystem "Git Client" "External developer tool that uses the Git smart protocol over SSH." "External"
     apiClient = softwareSystem "API Client" "External command-line or integration client that presents bearer credentials to the HTTP API." "External"
     oidcIssuer = softwareSystem "OIDC Issuer" "External identity authority that issues RFC 9068 access tokens and publishes trusted HTTPS discovery metadata and JWKS." "External,Trust Boundary"
+    ciSystem = softwareSystem "Jenkins-like CI System" "External CI authority that owns scheduling, orchestration, agents, build execution, and logs; Magrathea integrates without running jobs." "External,Planned,Trust Boundary"
+    artifactService = softwareSystem "Nexus-like Artifact Service" "External artifact authority that owns package, artifact, and container protocols, stored bytes, and retention; Magrathea stores only correlations and links." "External,Planned,Trust Boundary"
 
-    magrathea = softwareSystem "Magrathea Git" "Self-hosted Git collaboration with vanilla and governed repositories, restricted SSH transport, code review, and browser workflows." {
+    magrathea = softwareSystem "Magrathea Git" "Self-hosted Git collaboration with governed repositories, restricted SSH, code review, browser workflows, and external CI and artifact integration." {
       identityAccess = container "Identity and Access" "Owns immutable principals, credentials, login limits, SSH-key mappings, roles, current grants, tokens, authentication, and authorization decisions." "Java 21 bounded context; Spring Boot 4 integration" "Bounded Context" {
         localCredentialExchangeService = component "Local Credential Exchange Service" "Orchestrates exact-pair admission, credential verification, durable failure state, and local access-token issuance." "Java 21; Reactor Mono"
         localCredentialExchangeRepositoryPort = component "Local Credential Exchange Repository Port" "Defines exact username lookup and durable exact-pair limiter operations." "Java interface; Reactor Mono"
@@ -186,6 +188,8 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
         pullRequestReadAuthorizationPort = component "Pull Request Read Authorization Port" "Defines principal-to-PR view/comment permission and close permission checks." "Java interface; Reactor Mono" "Component,Planned"
         sqlitePullRequestRepositoryAdapter = component "SQLite Pull Request Repository Adapter" "Persists/queries PRs, comments, approvals, checks, merge permissions, and merge audit." "Xerial SQLite JDBC; bounded Reactor scheduler" "Component,Planned"
       }
+
+      integrationHub = container "Integration Hub" "Owns configuration, secret references, ACL translation, signed delivery, exact result correlation, recovery, degraded-state disclosure, audit and lifecycle." "Provider-neutral bounded context" "Bounded Context,Planned,Trust Boundary"
 
       browserFrontend = container "Browser Frontend" "Provides same-origin LOCAL login, bounded namespace navigation, repository-listing and create-* management, a GitHub-familiar repository code-view (file tree, blob, commits, pull-requests), and governed workflows through injectable ports." "React 19.2.7; TypeScript 6.0.2; Vite 8.1.4 Policy scaffold; vanilla ES modules graphical SPA; production assets served by Web Experience API" {
         frontendShell = component "Application Shell and Routes" "Preserves group and repository context across original application routes." "React 19.2.7; React Router 7.18.1; TypeScript 6.0.2"
@@ -390,6 +394,37 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
     magrathea.codeReview -> magrathea.gitRepository "Reads tips and diffs and requests expected-ID ref updates" "In-process application port"
     magrathea.codeReview -> magrathea.repositoryGovernance "Requests mutation decisions from current review, actor, binding, and ref facts" "In-process application port"
     magrathea.repositoryGovernance -> magrathea.identityAccess "Requests identity, authorization, and platform capability decisions" "In-process application port"
+
+    magrathea.gitRepository -> magrathea.integrationHub "Supplies exact repository, ref, and commit outcomes" "In-process application port" {
+      tags "Planned"
+    }
+    magrathea.integrationHub -> magrathea.identityAccess "Requests current authority for integration lifecycle actions" "In-process authorization port" {
+      tags "Planned"
+    }
+    magrathea.integrationHub -> magrathea.namespaceCatalog "Maps stable repository and group identities to external resources" "In-process ACL port" {
+      tags "Planned"
+    }
+    magrathea.codeReview -> magrathea.integrationHub "Reads exact-commit checks and provider health for merge decisions" "In-process query port" {
+      tags "Planned"
+    }
+    magrathea.webExperience -> magrathea.integrationHub "Uses configuration, status, links, audit, and lifecycle use cases" "In-process application port" {
+      tags "Planned"
+    }
+    magrathea.integrationHub -> ciSystem "Delivers signed idempotent events with retry, dead-letter, and reconciliation" "HTTPS webhook/API" {
+      tags "Planned"
+    }
+    ciSystem -> magrathea.integrationHub "Reports exact commit/build checks, status, and allowlisted deep links" "Signed HTTPS callback/API" {
+      tags "Planned"
+    }
+    magrathea.integrationHub -> artifactService "Reconciles exact build/artifact identities, status, and allowlisted deep links" "HTTPS artifact service API" {
+      tags "Planned"
+    }
+    artifactService -> magrathea.integrationHub "Reports lifecycle events with exact artifact digests" "Signed HTTPS webhook" {
+      tags "Planned"
+    }
+    ciSystem -> artifactService "Publishes and consumes build outputs" "Package, artifact, and container protocols" {
+      tags "Planned"
+    }
 
     magrathea.identityAccess.localCredentialExchangeService -> magrathea.identityAccess.localCredentialExchangeRepositoryPort "Uses durable credential lookup and exact-pair limiter operations" "Reactor Mono"
     magrathea.identityAccess.localCredentialExchangeService -> magrathea.identityAccess.sqliteLocalCredentialExchangeRepository "Checks, registers, and clears durable exact-pair login state" "Reactive port; JDBC on bounded scheduler"
@@ -888,32 +923,37 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
   views {
     systemContext magrathea "SystemContext" {
       title "C1 System Context: Magrathea Git"
-      description "Shows users, an installation operator, and external Git, API, and identity systems around Magrathea Git."
+      description "Shows users, installation operations, client and identity systems, and external CI and artifact authorities around Magrathea Git."
       include collaborator
       include administrator
       include installationOperator
       include gitClient
       include apiClient
       include oidcIssuer
+      include ciSystem
+      include artifactService
       include magrathea
       autoLayout lr
     }
 
     container magrathea "Containers" {
       title "C2 Containers: Magrathea Git"
-      description "Shows bounded contexts, API and identity trust boundaries, browser presentation, and separately owned durable stores."
+      description "Shows bounded contexts, presentation and trust boundaries, durable stores, and provider-neutral external CI and artifact integration."
       include collaborator
       include administrator
       include installationOperator
       include gitClient
       include apiClient
       include oidcIssuer
+      include ciSystem
+      include artifactService
       include magrathea.identityAccess
       include magrathea.namespaceCatalog
       include magrathea.gitRepository
       include magrathea.repositoryGovernance
       include magrathea.sshTransport
       include magrathea.codeReview
+      include magrathea.integrationHub
       include magrathea.browserFrontend
       include magrathea.webExperience
       include magrathea.metadataStore
@@ -922,6 +962,20 @@ workspace "Magrathea Git" "Designed architecture for a self-hosted Git collabora
       include magrathea.oidcTrustStore
       include magrathea.governanceGitStore
       include magrathea.bareRepositoryStore
+      autoLayout lr
+    }
+
+    container magrathea "ExternalIntegrationBoundary" {
+      title "C2 External CI and Artifact Integration Boundary"
+      description "Shows the provider-neutral Integration Hub as Magrathea's ACL between stable local identities and external CI execution and artifact-storage authorities."
+      include ciSystem
+      include artifactService
+      include magrathea.identityAccess
+      include magrathea.namespaceCatalog
+      include magrathea.gitRepository
+      include magrathea.codeReview
+      include magrathea.integrationHub
+      include magrathea.webExperience
       autoLayout lr
     }
 
