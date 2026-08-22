@@ -1,5 +1,6 @@
 import { getToken } from './auth.js';
 import { createHalClient } from './hal-client.js';
+import { admitEphemeralTestBearer } from './test-bearer-bootstrap.js';
 import { createRouter } from './router.js';
 import { createRouteHistory } from './route-history.js';
 import { renderGroupsView } from './views/groups.js';
@@ -55,16 +56,11 @@ function boot() {
   wireGroupsRoot(document.querySelector('.brand'));
   wireGroupsRoot(document.querySelector('.global-navigation-link[href]'));
 
-  // Preview mode: login is excluded (labelled test-only bearer substitution).
-  // The graphical layout has been validated against the real backend — the
-  // ReqWeb020ManagementAcceptanceHarness drives the real NamespaceCatalogRestHandler
-  // RouterFunction + SQLite adapter (Cucumber 1 scenario / 27 steps GREEN) — and
-  // against the deployed-browser E2E (browser-validation-report.json, image
-  // ad0fecf779f6, 22/22 checks with the real admin JWT kept memory-only as a
-  // bearer). REQ-WEB-020 is declared @implemented-and-validated in the feature
-  // file and the ARC42 appendix (baseline BL-REQWEB020-SPA-UI-v1, matrix
-  // SATISFIED, no findings). The router now restores the copied canonical hash
-  // before falling back to the Groups collection.
+  // The static production shell defines no __MAGRATHEA_TEST_BEARER__. An explicit
+  // test preview may provide it ephemerally before boot; admission moves it into
+  // process-memory auth and discards the global before router or HAL work starts.
+  // LOCAL and OIDC authentication configuration is otherwise unchanged.
+  admitEphemeralTestBearer();
   void router.start();
 }
 

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const TEST_MEMORY_TOKEN = 'test-only-main-memory-token';
+const EPHEMERAL_TEST_BEARER_GLOBAL = '__MAGRATHEA_TEST_BEARER__';
 const LEGACY_EXCHANGE_PATH = '/_internal/local-credential-exchange';
 
 function makeEl(tag) {
@@ -55,7 +56,14 @@ function stubWindow() {
 function stubFetch() {
   const calls = [];
   vi.stubGlobal('fetch', vi.fn(async (path, init = {}) => {
-    calls.push({ path, init });
+    calls.push({
+      path,
+      init,
+      testBearerGlobalPresent: Object.prototype.hasOwnProperty.call(
+        globalThis,
+        EPHEMERAL_TEST_BEARER_GLOBAL,
+      ),
+    });
     if (path === LEGACY_EXCHANGE_PATH) {
       return {
         ok: true,
@@ -98,20 +106,25 @@ describe('main.js live boot (REQ-WEB-020)', () => {
   });
 
   afterEach(() => {
+    delete globalThis[EPHEMERAL_TEST_BEARER_GLOBAL];
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
-  it('boots with a test-only memory token and sends it on the API request without credential exchange', async () => {
+  it('admits and clears the ephemeral test bearer before router startup makes its first HAL request', async () => {
     const regions = stubDocument();
     const handlers = stubWindow();
     const calls = stubFetch();
-    const { setToken } = await import('./auth.js');
-    setToken(TEST_MEMORY_TOKEN);
+    globalThis[EPHEMERAL_TEST_BEARER_GLOBAL] = TEST_MEMORY_TOKEN;
 
     await import('./main.js');
     expect(handlers.DOMContentLoaded).toBeTypeOf('function');
     handlers.DOMContentLoaded();
+
+    expect(Object.prototype.hasOwnProperty.call(
+      globalThis,
+      EPHEMERAL_TEST_BEARER_GLOBAL,
+    )).toBe(false);
 
     await vi.waitFor(() => {
       expect(collectText(regions['#view-region'])).toContain('engineering');
@@ -119,15 +132,17 @@ describe('main.js live boot (REQ-WEB-020)', () => {
 
     expect(regions['.brand'].href).toBe('#/groups');
     expect(regions['.global-navigation-link[href]'].href).toBe('#/groups');
-    expect(calls.map(({ path, init }) => ({
+    expect(calls.map(({ path, init, testBearerGlobalPresent }) => ({
       path,
       method: init.method ?? 'GET',
       authorization: new Headers(init.headers ?? {}).get('authorization'),
+      testBearerGlobalPresent,
     }))).toEqual([
       {
         path: '/api/groups',
         method: 'GET',
         authorization: `Bearer ${TEST_MEMORY_TOKEN}`,
+        testBearerGlobalPresent: false,
       },
     ]);
   });
