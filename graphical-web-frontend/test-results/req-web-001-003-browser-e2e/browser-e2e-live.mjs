@@ -10,9 +10,15 @@
  *     decoded blobs, commit history).
  *   - REQ-WEB-002 code <-> pull-request context (live open-PR listing, PR detail
  *     preserving repository/breadcrumb/tab context, return to Code).
- *   - REQ-WEB-003 GitHub/GitLab-familiar information architecture + original
- *     Magrathea identity (no vendor marks in served surface or rendered DOM).
+ *   - REQ-WEB-003 repository-first forge structure at desktop and narrow
+ *     viewports, keyboard/focus behavior, original Magrathea identity, and no
+ *     vendor marks in the rendered product surface.
  *   - REQ-WEB-020 regression: create forms + live reload still render.
+ *
+ * The retained 27 checks remain regression evidence. Structural checks for
+ * BL-REQWEB-FORGE-UX-STRUCTURE-v1 intentionally collect all failures before
+ * reporting RED, so backend/link regressions stay distinguishable from layout
+ * and interaction gaps.
  */
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -24,6 +30,38 @@ import { fileURLToPath } from 'node:url';
 const __dirname = resolve(fileURLToPath(import.meta.url), '..');
 const LIVE_ORIGIN = process.env.LIVE_ORIGIN || 'http://192.168.5.161:8083';
 const TOKEN_MARKER = 'var e=null;function t(){return e}';
+const STRUCTURE_BASELINE_ID = 'BL-REQWEB-FORGE-UX-STRUCTURE-v1';
+const CODE_TREE_REL = 'urn:magrathea-git:rel:code-tree';
+const COMMITS_REL = 'urn:magrathea-git:rel:commits';
+const RETAINED_CHECK_NAMES = Object.freeze([
+  'rootListing',
+  'createFormsOnRoot',
+  'groupPage',
+  'repositorySummary',
+  'repositoryPagePath',
+  'repositoryTabs',
+  'oneLevelTree',
+  'blobDecodes',
+  'directoryBrowse',
+  'blobDecodesReal',
+  'commitsSection',
+  'pullRequestsList',
+  'prDetailContext',
+  'returnToCode',
+  'breadcrumbIa',
+  'headerIa',
+  'originalBranding',
+  'noVendorMarks',
+  'createFormsOnRepository',
+  'plannedNonInteractive',
+  'breadcrumbLinkWorks',
+  'brandLinkWorks',
+  'catalogLinkWorks',
+  'anchorInventoryComplete',
+  'manticoreGitVisible',
+  'magratheaTemplateRetained',
+  'magratheaTealAccent',
+]);
 
 function parseArgs(argv) {
   const result = {};
@@ -276,6 +314,33 @@ async function main() {
   const viewport = { width: 1440, height: 900, mobile: false };
   const checks = {};
   const servedTexts = [];
+  const structuralAcceptance = {
+    baselineId: STRUCTURE_BASELINE_ID,
+    expected: {
+      compactRepositoryHeader: {
+        canonicalPathInHeading: true,
+        maxViewportHeightRatio: 0.18,
+        maxTitleToBodyFontRatio: 2.5,
+      },
+      primaryNavigation: {
+        labels: ['Code', 'Commits', 'Pull requests'],
+        directlyBelowHeaderMaxViewportGapRatio: 0.08,
+        abovePrimaryContent: true,
+      },
+      defaultCodeAboveFold: ['real ref identity', 'latest commit summary', 'real file row'],
+      repositoryActions: 'contextual; no separate generic Advertised navigation card',
+      projectReadme: 'after the real file list and derived from real file content when available',
+      creation: 'listing first; creation secondary and context-bound',
+      narrowViewport: { width: 390, height: 844, controlsOverlap: false },
+      keyboard: 'repository section navigation is operable with a visible focus indicator',
+    },
+    observed: {},
+    failures: {},
+  };
+  function recordStructuralCheck(name, passed, failure) {
+    checks[name] = passed === true;
+    if (passed !== true) structuralAcceptance.failures[name] = failure;
+  }
 
   const chrome = await launchChrome(chromePath);
   const { cdp } = await createPage(chrome, viewport);
@@ -364,6 +429,22 @@ async function main() {
         })()`);
       if (!submitted) throw new Error('Chrome could not submit form ' + formLabel);
     }
+    async function pressKey(key, code, windowsVirtualKeyCode) {
+      await cdp.send('Input.dispatchKeyEvent', {
+        type: 'rawKeyDown',
+        key,
+        code,
+        windowsVirtualKeyCode,
+        nativeVirtualKeyCode: windowsVirtualKeyCode,
+      });
+      await cdp.send('Input.dispatchKeyEvent', {
+        type: 'keyUp',
+        key,
+        code,
+        windowsVirtualKeyCode,
+        nativeVirtualKeyCode: windowsVirtualKeyCode,
+      });
+    }
 
     // ---- Open the live SPA on machine .161 (vite base /app/) ----
     await navigate(cdp, LIVE_ORIGIN + '/app/index.html', `document.body?.innerText.includes('engineering')`);
@@ -379,6 +460,35 @@ async function main() {
     checks.rootListing = true;
     checks.createFormsOnRoot = true;
     servedTexts.push(home.bodyText);
+    const rootListingPriority = await evaluate(cdp, `(() => {
+      const listing = document.querySelector('.view-stack--root > .catalog-section--groups');
+      const create = document.querySelector('.view-stack--root > .catalog-section--create');
+      const rect = (node) => node == null ? null : (() => {
+        const box = node.getBoundingClientRect();
+        return { top: box.top, bottom: box.bottom, width: box.width, height: box.height };
+      })();
+      const listingRect = rect(listing);
+      const createRect = rect(create);
+      const listingBeforeCreate = Boolean(listing && (!create
+        || (listing.compareDocumentPosition(create) & Node.DOCUMENT_POSITION_FOLLOWING)));
+      const primaryCreateControls = create == null ? 0
+        : create.querySelectorAll('.button--primary, [data-action-priority="primary"]').length;
+      const explicitSecondaryAction = Boolean(create?.querySelector(
+        '.button--secondary, [data-action-priority="secondary"], [data-contextual-action], details:not([open])',
+      ));
+      return {
+        listingPresent: Boolean(listing),
+        createPresent: Boolean(create),
+        listingCardCount: listing?.querySelectorAll('.entity-card').length ?? 0,
+        listingBeforeCreate,
+        listingRect,
+        createRect,
+        createToListingHeightRatio: listingRect && createRect && listingRect.height > 0
+          ? Number((createRect.height / listingRect.height).toFixed(3)) : null,
+        primaryCreateControls,
+        explicitSecondaryAction,
+      };
+    })()`);
     await screenshot(cdp, resolve(outputDir, 'live-root-1440x900.png'));
 
     // ---- Click engineering -> group page ----
@@ -400,6 +510,53 @@ async function main() {
     if (platform.repositoryLinkCards < 1) throw new Error('repo-001 summary not a live repository card');
     checks.repositorySummary = true;
     servedTexts.push(platform.bodyText);
+    const platformListingPriority = await evaluate(cdp, `(() => {
+      const listing = document.querySelector('.view-stack--group .catalog-section--repositories');
+      const create = document.querySelector('.view-stack--group > .catalog-section--create');
+      const rect = (node) => node == null ? null : (() => {
+        const box = node.getBoundingClientRect();
+        return { top: box.top, bottom: box.bottom, width: box.width, height: box.height };
+      })();
+      const listingRect = rect(listing);
+      const createRect = rect(create);
+      const listingBeforeCreate = Boolean(listing && (!create
+        || (listing.compareDocumentPosition(create) & Node.DOCUMENT_POSITION_FOLLOWING)));
+      const primaryCreateControls = create == null ? 0
+        : create.querySelectorAll('.button--primary, [data-action-priority="primary"]').length;
+      const explicitSecondaryAction = Boolean(create?.querySelector(
+        '.button--secondary, [data-action-priority="secondary"], [data-contextual-action], details:not([open])',
+      ));
+      return {
+        listingPresent: Boolean(listing),
+        createPresent: Boolean(create),
+        listingCardCount: listing?.querySelectorAll('.entity-card--repository').length ?? 0,
+        listingBeforeCreate,
+        listingRect,
+        createRect,
+        createToListingHeightRatio: listingRect && createRect && listingRect.height > 0
+          ? Number((createRect.height / listingRect.height).toFixed(3)) : null,
+        primaryCreateControls,
+        explicitSecondaryAction,
+      };
+    })()`);
+    structuralAcceptance.observed.listingPriority = {
+      rootGroups: rootListingPriority,
+      repositoryGroup: platformListingPriority,
+    };
+    const listingPages = [rootListingPriority, platformListingPriority];
+    recordStructuralCheck(
+      'listingPrecedesCreateControls',
+      listingPages.every((page) => page.listingPresent && page.listingBeforeCreate),
+      'Group/repository listings must precede any create controls.',
+    );
+    recordStructuralCheck(
+      'creationSecondaryToListing',
+      listingPages.every((page) => !page.createPresent || (
+        page.primaryCreateControls === 0
+        && (page.explicitSecondaryAction || page.createToListingHeightRatio <= 1)
+      )),
+      'Create is a full competing section with primary-styled controls instead of a secondary contextual action.',
+    );
     await screenshot(cdp, resolve(outputDir, 'live-platform-1440x900.png'));
 
     // ---- Click the repo-001 repository summary -> repository page ----
@@ -429,6 +586,257 @@ async function main() {
     if (tree.fileKinds.length < 2) throw new Error('file kind markers missing');
     checks.oneLevelTree = true;
     servedTexts.push(tree.bodyText);
+
+    // ---- BL-REQWEB-FORGE-UX-STRUCTURE-v1 desktop repository structure ----
+    // Semantic selectors establish the intended roles; relative geometry only
+    // distinguishes compact repository chrome from the current dashboard hero.
+    const repositoryStructure = await evaluate(cdp, `(async () => {
+      const canonicalPath = 'engineering/platform/repo-001';
+      const codeRel = ${JSON.stringify(CODE_TREE_REL)};
+      const commitsRel = ${JSON.stringify(COMMITS_REL)};
+      const rect = (node) => node == null ? null : (() => {
+        const box = node.getBoundingClientRect();
+        return {
+          top: box.top, right: box.right, bottom: box.bottom, left: box.left,
+          width: box.width, height: box.height,
+        };
+      })();
+      const visible = (node) => {
+        if (!node) return false;
+        const style = getComputedStyle(node);
+        const box = node.getBoundingClientRect();
+        return style.display !== 'none' && style.visibility !== 'hidden'
+          && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
+      };
+      const aboveFold = (node) => {
+        const box = rect(node);
+        return visible(node) && box.top >= 0 && box.bottom <= innerHeight;
+      };
+      const relationJson = async (relation) => {
+        const anchor = document.querySelector(
+          '.repository-tab[data-hal-relation="' + relation + '"]',
+        );
+        const href = anchor?.getAttribute('href') ?? '';
+        if (!href) return { ok: false, status: null, href, error: 'missing advertised relation' };
+        try {
+          const response = await fetch(href, {
+            headers: { Accept: 'application/hal+json, application/json' },
+          });
+          const json = await response.json();
+          return { ok: response.ok, status: response.status, href, json };
+        } catch (error) {
+          return { ok: false, status: null, href, error: String(error) };
+        }
+      };
+      const [treeTruth, commitTruth] = await Promise.all([
+        relationJson(codeRel),
+        relationJson(commitsRel),
+      ]);
+
+      const header = document.querySelector('.view-stack--repository > .page-heading');
+      const title = header?.querySelector('h1') ?? null;
+      const headerRect = rect(header);
+      const titleStyle = title ? getComputedStyle(title) : null;
+      const bodyStyle = getComputedStyle(document.body);
+      const bodyFontSize = Number.parseFloat(bodyStyle.fontSize) || 16;
+      const titleFontSize = Number.parseFloat(titleStyle?.fontSize ?? '') || 0;
+      const artwork = header?.querySelector('.page-heading-artwork') ?? null;
+      const tabNav = document.querySelector('nav[aria-label="Repository sections"]');
+      const tabNavRect = rect(tabNav);
+      const codeSection = document.querySelector('.repository-section--code');
+      const codeRect = rect(codeSection);
+      const navGap = headerRect && tabNavRect ? tabNavRect.top - headerRect.bottom : null;
+      const interveningMajorRegions = [...document.querySelectorAll(
+        '.live-content-grid--repository, .repository-page > .section-heading',
+      )].filter((node) => {
+        if (!headerRect || !tabNavRect || !visible(node)) return false;
+        const box = node.getBoundingClientRect();
+        return box.top >= headerRect.bottom - 1 && box.bottom <= tabNavRect.top + 1;
+      }).map((node) => node.querySelector('h2')?.textContent.trim()
+        || node.className
+        || node.tagName);
+
+      const refSelector = [
+        '[data-repository-ref]',
+        '[data-ref-name]',
+        '.repository-ref',
+        '.branch-selector',
+        '[aria-label*="repository ref" i]',
+        '[aria-label*="branch" i]',
+      ].join(',');
+      const refNode = document.querySelector(refSelector);
+      const refText = (refNode?.value ?? refNode?.textContent
+        ?? refNode?.getAttribute('aria-label') ?? '').replace(/\\s+/g, ' ').trim();
+      const expectedRef = treeTruth.json?.ref ?? '';
+      const shortRef = expectedRef.split('/').filter(Boolean).at(-1) ?? '';
+      const refMatchesBackend = Boolean(expectedRef && refNode && (
+        refText.includes(expectedRef) || (shortRef && refText.includes(shortRef))
+      ));
+
+      let latestNode = document.querySelector([
+        '[data-latest-commit]',
+        '.latest-commit',
+        '.latest-commit-summary',
+        '[aria-label*="latest commit" i]',
+      ].join(','));
+      if (!latestNode) {
+        const heading = [...document.querySelectorAll('h2, h3, h4')]
+          .find((node) => /^latest commit\b/i.test(node.textContent.trim()));
+        latestNode = heading?.closest('section, article, aside') ?? heading?.parentElement ?? null;
+      }
+      const latestText = latestNode?.textContent.replace(/\\s+/g, ' ').trim() ?? '';
+      const expectedTip = commitTruth.json?.capturedTip
+        ?? commitTruth.json?.commits?.[0]?.objectId
+        ?? treeTruth.json?.commitId
+        ?? '';
+      const tipMatchesBackend = Boolean(expectedTip && latestNode && [
+        expectedTip,
+        expectedTip.slice(0, 12),
+        expectedTip.slice(0, 7),
+      ].some((candidate) => candidate && latestText.includes(candidate)));
+
+      const firstFileRow = document.querySelector('.repository-section--code .file-browser-item');
+      const firstFileName = firstFileRow?.querySelector('.file-browser-entry')
+        ?.textContent.trim() ?? '';
+      const backendEntries = Array.isArray(treeTruth.json?.entries)
+        ? treeTruth.json.entries.map((entry) => entry?.path).filter(Boolean)
+        : [];
+      const genericNavigationTitles = [...document.querySelectorAll('h2, h3')]
+        .filter((node) => node.textContent.trim() === 'Advertised navigation')
+        .filter((node) => visible(node))
+        .map((node) => node.textContent.trim());
+      const uncontextualRelationControls = [...document.querySelectorAll('[data-hal-relation]')]
+        .filter((node) => visible(node))
+        .filter((node) => !node.closest(
+          '.repository-tab-nav, .repository-section, .breadcrumbs',
+        ))
+        .map((node) => ({
+          relation: node.getAttribute('data-hal-relation'),
+          text: node.textContent.replace(/\\s+/g, ' ').trim(),
+        }));
+
+      const headerHeightRatio = headerRect ? headerRect.height / innerHeight : null;
+      const titleToBodyFontRatio = titleFontSize / bodyFontSize;
+      const maxNavGap = innerHeight * 0.08;
+      return {
+        viewport: { width: innerWidth, height: innerHeight },
+        canonicalPath,
+        header: {
+          title: title?.textContent.trim() ?? '',
+          rect: headerRect,
+          heightToViewportRatio: headerHeightRatio == null
+            ? null : Number(headerHeightRatio.toFixed(3)),
+          titleFontSize,
+          bodyFontSize,
+          titleToBodyFontRatio: Number(titleToBodyFontRatio.toFixed(3)),
+          decorativeArtworkVisible: visible(artwork),
+          canonicalPathPresent: title?.textContent.trim() === canonicalPath,
+          compact: Boolean(headerRect
+            && headerHeightRatio <= 0.18
+            && titleToBodyFontRatio <= 2.5),
+        },
+        navigation: {
+          rect: tabNavRect,
+          labels: [...document.querySelectorAll('.repository-tab')]
+            .map((node) => node.textContent.replace(/\\s+/g, ' ').trim()),
+          gapAfterHeader: navGap,
+          maxAllowedGap: maxNavGap,
+          abovePrimaryContent: Boolean(tabNavRect && codeRect && tabNavRect.bottom <= codeRect.top),
+          interveningMajorRegions,
+          directlyBelowHeader: Boolean(navGap != null && navGap >= 0 && navGap <= maxNavGap
+            && tabNavRect && codeRect && tabNavRect.bottom <= codeRect.top
+            && interveningMajorRegions.length === 0),
+        },
+        activeTab: document.querySelector('.repository-tab--active')?.textContent.trim() ?? '',
+        backendTruth: {
+          tree: {
+            ok: treeTruth.ok,
+            status: treeTruth.status,
+            href: treeTruth.href,
+            ref: expectedRef,
+            commitId: treeTruth.json?.commitId ?? '',
+            entries: backendEntries,
+          },
+          commits: {
+            ok: commitTruth.ok,
+            status: commitTruth.status,
+            href: commitTruth.href,
+            ref: commitTruth.json?.ref ?? '',
+            capturedTip: expectedTip,
+            firstCommitId: commitTruth.json?.commits?.[0]?.objectId ?? '',
+          },
+        },
+        refIdentity: {
+          semanticCandidatePresent: Boolean(refNode),
+          text: refText,
+          rect: rect(refNode),
+          matchesBackend: refMatchesBackend,
+          aboveFold: aboveFold(refNode),
+        },
+        latestCommit: {
+          semanticCandidatePresent: Boolean(latestNode),
+          text: latestText,
+          rect: rect(latestNode),
+          matchesBackend: tipMatchesBackend,
+          aboveFold: aboveFold(latestNode),
+        },
+        firstFileRow: {
+          present: Boolean(firstFileRow),
+          name: firstFileName,
+          rect: rect(firstFileRow),
+          matchesBackend: backendEntries.includes(firstFileName),
+          aboveFold: aboveFold(firstFileRow),
+        },
+        contextualActions: {
+          genericAdvertisedNavigationCardCount: genericNavigationTitles.length,
+          uncontextualRelationControls,
+          contextual: genericNavigationTitles.length === 0
+            && uncontextualRelationControls.length === 0,
+        },
+      };
+    })()`);
+    structuralAcceptance.observed.desktopRepository = repositoryStructure;
+    recordStructuralCheck(
+      'repositoryHeaderCanonicalPath',
+      repositoryStructure.header.canonicalPathPresent,
+      'The compact repository header must identify the canonical repository path.',
+    );
+    recordStructuralCheck(
+      'repositoryHeaderCompact',
+      repositoryStructure.header.compact,
+      'The repository header exceeds compact relative height/type bounds and retains dashboard-hero composition.',
+    );
+    recordStructuralCheck(
+      'repositoryPrimaryNavDirectlyBelowHeader',
+      repositoryStructure.navigation.directlyBelowHeader,
+      'Repository section navigation is separated from the header by dashboard/context cards.',
+    );
+    recordStructuralCheck(
+      'realRefIdentityAboveFold',
+      repositoryStructure.activeTab === 'Code'
+        && repositoryStructure.refIdentity.matchesBackend
+        && repositoryStructure.refIdentity.aboveFold,
+      'Default Code does not expose the deployed tree ref identity above the 1440x900 fold.',
+    );
+    recordStructuralCheck(
+      'latestCommitSummaryAboveFold',
+      repositoryStructure.activeTab === 'Code'
+        && repositoryStructure.latestCommit.matchesBackend
+        && repositoryStructure.latestCommit.aboveFold,
+      'Default Code does not expose an above-fold latest-commit summary matching the deployed captured tip.',
+    );
+    recordStructuralCheck(
+      'realFileRowAboveFold',
+      repositoryStructure.activeTab === 'Code'
+        && repositoryStructure.firstFileRow.matchesBackend
+        && repositoryStructure.firstFileRow.aboveFold,
+      'The first real deployed file row is below the 1440x900 fold.',
+    );
+    recordStructuralCheck(
+      'contextualRepositoryActions',
+      repositoryStructure.contextualActions.contextual,
+      'A separate generic Advertised navigation card duplicates repository actions outside affected content.',
+    );
 
     // ---- Open roadrunner.md blob at root; verify decoded content ----
     await clickFileEntry('roadrunner.md');
@@ -583,16 +991,23 @@ async function main() {
       if (!clicked) throw new Error('Chrome could not activate the brand anchor');
     }
     async function waitForRenderedRoot(timeout = 25_000) {
-      await waitForExpression(cdp, `document.body?.innerText
-        && document.body.innerText.includes('engineering')
+      await waitForExpression(cdp, `Boolean(document.querySelector('.view-stack--root'))
+        && [...document.querySelectorAll('.entity-title--link')]
+          .some((node) => node.textContent.trim() === 'engineering')
         && !document.body.innerText.includes('404')
         && !document.body.innerText.includes('"_links"')`, timeout);
     }
     // Return to the deployed root (namespace catalog) via the brand anchor's full
-    // document navigation; the brand is present on every served page.
+    // document navigation; avoid reloading an already-rendered root because an
+    // immediate readiness probe could otherwise observe the outgoing document.
     async function restoreRootPage() {
+      const alreadyAtRoot = await evaluate(cdp, `Boolean(document.querySelector('.view-stack--root'))
+        && [...document.querySelectorAll('.entity-title--link')]
+          .some((node) => node.textContent.trim() === 'engineering')`);
+      if (alreadyAtRoot) return;
       await clickBrand();
       await waitForRenderedRoot();
+      await sleep(100);
     }
     // Return to the repository page deterministically from the deployed root:
     // engineering -> engineering/platform -> repo-001 (full reload via brand).
@@ -768,6 +1183,337 @@ async function main() {
     checks.manticoreGitVisible = true;
     await screenshot(cdp, resolve(outputDir, 'live-manticore-git-1440x900.png'));
 
+    // ---- Project description / README-style panel from real repository content ----
+    const projectPanel = await evaluate(cdp, `(() => {
+      const visible = (node) => {
+        if (!node) return false;
+        const style = getComputedStyle(node);
+        const box = node.getBoundingClientRect();
+        return style.display !== 'none' && style.visibility !== 'hidden'
+          && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
+      };
+      const rect = (node) => node == null ? null : (() => {
+        const box = node.getBoundingClientRect();
+        return { top: box.top, right: box.right, bottom: box.bottom, left: box.left,
+          width: box.width, height: box.height };
+      })();
+      const fileList = document.querySelector('.repository-section--code .file-browser-list');
+      const semanticSelectors = [
+        '[data-readme]',
+        '[data-project-description]',
+        '.readme-panel',
+        '.repository-readme',
+        '.project-readme',
+        'article[aria-label*="readme" i]',
+        'section[aria-label*="project description" i]',
+      ];
+      let panel = semanticSelectors.map((selector) => document.querySelector(selector))
+        .find((node) => visible(node)) ?? null;
+      if (!panel) {
+        const heading = [...document.querySelectorAll('h2, h3, h4')]
+          .find((node) => /^(readme|project description|about (this )?project)\b/i
+            .test(node.textContent.trim()));
+        panel = heading?.closest('section, article, aside') ?? null;
+      }
+      const fileListRect = rect(fileList);
+      const panelRect = rect(panel);
+      return {
+        fileListPresent: Boolean(fileList),
+        fileListRect,
+        panelPresent: Boolean(panel),
+        panelText: panel?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
+        panelRect,
+        panelAfterFileList: Boolean(fileListRect && panelRect
+          && panelRect.top >= fileListRect.bottom - 2),
+      };
+    })()`);
+    const projectSourcePath = gitRepo.fileBrowserEntries.find((entry) => /^readme(?:\..+)?$/i.test(entry))
+      ?? gitRepo.fileBrowserEntries.find((entry) => /^project\.md$/i.test(entry))
+      ?? null;
+    const projectSource = {
+      available: projectSourcePath != null,
+      path: projectSourcePath,
+      loadedThroughFileView: false,
+      contentSha256: null,
+      contentLength: 0,
+      tokenOverlapWithPanel: 0,
+      requiredTokenOverlap: 0,
+      error: null,
+    };
+    let projectSourceText = '';
+    if (projectSourcePath) {
+      try {
+        await clickFileEntry(projectSourcePath);
+        await waitForExpression(
+          cdp,
+          `document.querySelector('.file-blob-heading')?.textContent.includes(${JSON.stringify(projectSourcePath)})
+            && document.querySelector('.file-blob')?.textContent.length > 0`,
+          25_000,
+        );
+        const sourceSnapshot = await snapshot();
+        projectSourceText = sourceSnapshot.blob;
+        projectSource.loadedThroughFileView = projectSourceText.length > 0;
+        projectSource.contentSha256 = sha256(Buffer.from(projectSourceText));
+        projectSource.contentLength = projectSourceText.length;
+      } catch (error) {
+        projectSource.error = String(error?.message ?? error);
+      }
+    }
+    const stopWords = new Set([
+      'about', 'after', 'again', 'also', 'from', 'have', 'into', 'only', 'repository',
+      'that', 'their', 'there', 'these', 'this', 'through', 'with', 'would',
+    ]);
+    const contentTokens = (text) => [...new Set(
+      (text.toLowerCase().match(/[a-z0-9][a-z0-9-]{3,}/g) ?? [])
+        .filter((token) => !stopWords.has(token)),
+    )];
+    const sourceTokens = contentTokens(projectSourceText);
+    const panelTokens = new Set(contentTokens(projectPanel.panelText));
+    projectSource.tokenOverlapWithPanel = sourceTokens
+      .filter((token) => panelTokens.has(token)).length;
+    projectSource.requiredTokenOverlap = Math.min(3, sourceTokens.length);
+    structuralAcceptance.observed.projectReadme = {
+      canonicalPath: 'manticore/magrathea/git',
+      layout: projectPanel,
+      source: projectSource,
+    };
+    recordStructuralCheck(
+      'projectReadmeAfterFileList',
+      projectPanel.panelPresent && projectPanel.panelAfterFileList,
+      'manticore/magrathea/git has no project-description/README-style panel after its real file list.',
+    );
+    recordStructuralCheck(
+      'projectReadmeDerivedFromRealFile',
+      projectPanel.panelPresent && (
+        !projectSource.available
+        || (projectSource.loadedThroughFileView
+          && projectSource.tokenOverlapWithPanel >= projectSource.requiredTokenOverlap)
+      ),
+      'The project panel is absent or cannot be traced to the available real README/project file content.',
+    );
+
+    // Return to the real root tree before responsive and keyboard checks.
+    await clickTab('Code');
+    await waitForExpression(cdp, `[...document.querySelectorAll('.file-browser-entry')]
+      .some((entry) => entry.textContent.trim() === 'project.md')`, 25_000);
+
+    // ---- Narrow viewport: preserve repository context without overlap ----
+    const narrowViewport = { width: 390, height: 844, mobile: true };
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: narrowViewport.width,
+      height: narrowViewport.height,
+      deviceScaleFactor: 1,
+      mobile: narrowViewport.mobile,
+      screenWidth: narrowViewport.width,
+      screenHeight: narrowViewport.height,
+      positionX: 0,
+      positionY: 0,
+      dontSetVisibleSize: false,
+    });
+    await evaluate(cdp, 'window.scrollTo(0, 0)');
+    await sleep(200);
+    const narrowLayout = await evaluate(cdp, `(() => {
+      const rect = (node) => node == null ? null : (() => {
+        const box = node.getBoundingClientRect();
+        return { top: box.top, right: box.right, bottom: box.bottom, left: box.left,
+          width: box.width, height: box.height };
+      })();
+      const visible = (node) => {
+        if (!node) return false;
+        const style = getComputedStyle(node);
+        const box = node.getBoundingClientRect();
+        return style.display !== 'none' && style.visibility !== 'hidden'
+          && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
+      };
+      const fullyInInitialViewport = (node) => {
+        const box = rect(node);
+        return visible(node) && box.top >= 0 && box.bottom <= innerHeight
+          && box.left >= 0 && box.right <= innerWidth;
+      };
+      const context = document.querySelector('.context-bar');
+      const header = document.querySelector('.view-stack--repository > .page-heading');
+      const title = header?.querySelector('h1') ?? null;
+      const tabNav = document.querySelector('nav[aria-label="Repository sections"]');
+      const activeTab = document.querySelector('.repository-tab--active');
+      const currentCrumb = document.querySelector('.crumb--current');
+      const controlSelector = [
+        '.app-header a[href]',
+        '.app-header button:not([disabled])',
+        '.context-bar a[href]',
+        '.context-bar button:not([disabled])',
+        '.repository-tab-nav a[href]',
+        '.repository-tab-nav button:not([disabled])',
+        '.repository-section--code a[href]',
+        '.repository-section--code button:not([disabled])',
+        '.repository-section--code input:not([disabled])',
+      ].join(',');
+      const controls = [...document.querySelectorAll(controlSelector)]
+        .filter((node) => visible(node))
+        .map((node, index) => ({
+          index,
+          label: node.getAttribute('aria-label')
+            ?? node.textContent.replace(/\\s+/g, ' ').trim(),
+          rect: rect(node),
+        }));
+      const overlaps = [];
+      for (let left = 0; left < controls.length; left += 1) {
+        for (let right = left + 1; right < controls.length; right += 1) {
+          const a = controls[left].rect;
+          const b = controls[right].rect;
+          const overlapWidth = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const overlapHeight = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (overlapWidth > 2 && overlapHeight > 2) {
+            overlaps.push([controls[left].label, controls[right].label]);
+          }
+        }
+      }
+      const clippedControls = controls
+        .filter(({ rect: box }) => box.left < -1 || box.right > innerWidth + 1)
+        .map(({ label, rect: box }) => ({ label, rect: box }));
+      const canonicalPath = 'manticore/magrathea/git';
+      return {
+        viewport: { width: innerWidth, height: innerHeight },
+        canonicalPath,
+        canonicalTitle: title?.textContent.trim() ?? '',
+        currentCrumb: currentCrumb?.textContent.trim() ?? '',
+        activeSection: activeTab?.textContent.trim() ?? '',
+        contextRect: rect(context),
+        headerRect: rect(header),
+        tabNavRect: rect(tabNav),
+        activeTabRect: rect(activeTab),
+        contextInitiallyVisible: fullyInInitialViewport(context),
+        headerInitiallyVisible: fullyInInitialViewport(header),
+        tabNavInitiallyVisible: fullyInInitialViewport(tabNav),
+        activeTabInitiallyVisible: fullyInInitialViewport(activeTab),
+        canonicalPathVisible: title?.textContent.trim() === canonicalPath && visible(title)
+          && currentCrumb?.textContent.trim() === canonicalPath && visible(currentCrumb),
+        controls: controls.map(({ label, rect: box }) => ({ label, rect: box })),
+        overlaps,
+        clippedControls,
+      };
+    })()`);
+    structuralAcceptance.observed.narrowLayout = narrowLayout;
+    recordStructuralCheck(
+      'narrowHeaderNavContextVisible',
+      narrowLayout.canonicalPathVisible
+        && narrowLayout.activeSection === 'Code'
+        && narrowLayout.contextInitiallyVisible
+        && narrowLayout.headerInitiallyVisible
+        && narrowLayout.tabNavInitiallyVisible
+        && narrowLayout.activeTabInitiallyVisible,
+      'At 390x844, the repository section navigation is pushed below the initial viewport by dashboard cards.',
+    );
+    recordStructuralCheck(
+      'narrowControlsDoNotOverlap',
+      narrowLayout.overlaps.length === 0 && narrowLayout.clippedControls.length === 0,
+      'Available narrow-viewport controls overlap or extend outside the viewport.',
+    );
+
+    // ---- Keyboard-only repository navigation + browser-observed focus ring ----
+    const keyboardObservation = {
+      codeFocused: false,
+      tabFocus: null,
+      focusVisible: false,
+      focusOutline: null,
+      commitsActivated: false,
+      codeRestored: false,
+      canonicalPathPreserved: false,
+      error: null,
+    };
+    try {
+      keyboardObservation.codeFocused = await evaluate(cdp, `(() => {
+        const code = [...document.querySelectorAll('.repository-tab')]
+          .find((node) => node.textContent.trim() === 'Code');
+        if (!code || typeof code.focus !== 'function') return false;
+        code.focus();
+        return document.activeElement === code;
+      })()`);
+      await pressKey('Tab', 'Tab', 9);
+      await sleep(100);
+      const focusedTab = await evaluate(cdp, `(() => {
+        const active = document.activeElement;
+        const style = active ? getComputedStyle(active) : null;
+        return {
+          label: active?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
+          isRepositoryTab: Boolean(active?.matches?.('.repository-tab')),
+          focusVisible: Boolean(active?.matches?.(':focus-visible')),
+          outlineStyle: style?.outlineStyle ?? '',
+          outlineWidth: style?.outlineWidth ?? '',
+          outlineColor: style?.outlineColor ?? '',
+          boxShadow: style?.boxShadow ?? '',
+        };
+      })()`);
+      keyboardObservation.tabFocus = focusedTab;
+      keyboardObservation.focusVisible = focusedTab.isRepositoryTab
+        && focusedTab.label === 'Commits'
+        && focusedTab.focusVisible
+        && focusedTab.outlineStyle !== 'none'
+        && Number.parseFloat(focusedTab.outlineWidth) >= 2;
+      keyboardObservation.focusOutline = {
+        style: focusedTab.outlineStyle,
+        width: focusedTab.outlineWidth,
+        color: focusedTab.outlineColor,
+        boxShadow: focusedTab.boxShadow,
+      };
+      await pressKey('Enter', 'Enter', 13);
+      await waitForExpression(cdp, `document.querySelector('.repository-tab--active')
+        ?.textContent.trim() === 'Commits'
+        && document.querySelectorAll('.commit-item').length >= 1`, 25_000);
+      keyboardObservation.commitsActivated = true;
+      const focusedCodeForReturn = await evaluate(cdp, `(() => {
+        const code = [...document.querySelectorAll('.repository-tab')]
+          .find((node) => node.textContent.trim() === 'Code');
+        if (!code || typeof code.focus !== 'function') return false;
+        code.focus();
+        return document.activeElement === code;
+      })()`);
+      if (!focusedCodeForReturn) throw new Error('Code tab could not receive keyboard focus');
+      await pressKey('Enter', 'Enter', 13);
+      await waitForExpression(cdp, `document.querySelector('.repository-tab--active')
+        ?.textContent.trim() === 'Code'
+        && document.querySelectorAll('.file-browser-entry').length >= 1`, 25_000);
+      keyboardObservation.codeRestored = true;
+      keyboardObservation.canonicalPathPreserved = await evaluate(cdp,
+        `document.body.innerText.includes('manticore/magrathea/git')`);
+    } catch (error) {
+      keyboardObservation.error = String(error?.message ?? error);
+      try {
+        await clickTab('Code');
+        await waitForExpression(cdp, `document.querySelector('.repository-tab--active')
+          ?.textContent.trim() === 'Code'`, 10_000);
+      } catch {
+        // Preserve the primary keyboard failure in the report.
+      }
+    }
+    structuralAcceptance.observed.keyboard = keyboardObservation;
+    recordStructuralCheck(
+      'keyboardRepositoryNavigation',
+      keyboardObservation.codeFocused
+        && keyboardObservation.commitsActivated
+        && keyboardObservation.codeRestored
+        && keyboardObservation.canonicalPathPreserved,
+      'Code/Commits could not be traversed and activated with keyboard events while preserving context.',
+    );
+    recordStructuralCheck(
+      'visibleKeyboardFocus',
+      keyboardObservation.focusVisible,
+      'The keyboard-focused repository tab lacks a browser-observed visible focus indicator.',
+    );
+
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile,
+      screenWidth: viewport.width,
+      screenHeight: viewport.height,
+      positionX: 0,
+      positionY: 0,
+      dontSetVisibleSize: false,
+    });
+    await evaluate(cdp, 'window.scrollTo(0, 0)');
+    await sleep(100);
+
     // ---- AC-VIS-1: retain the original Magrathea template tokens and metadata ----
     // Run this after the UX/IA and link-integrity probes so a visual RED still
     // demonstrates that those independent interaction checks remain exercised.
@@ -808,31 +1554,57 @@ async function main() {
     const failedChecks = Object.entries(checks)
       .filter(([, passed]) => passed !== true)
       .map(([name]) => name);
+    const passedCheckNames = Object.entries(checks)
+      .filter(([, passed]) => passed === true)
+      .map(([name]) => name);
+    const retainedCheckResults = Object.fromEntries(
+      RETAINED_CHECK_NAMES.map((name) => [name, checks[name] === true]),
+    );
+    const retainedFailedChecks = Object.entries(retainedCheckResults)
+      .filter(([, passed]) => passed !== true)
+      .map(([name]) => name);
+    const structuralCheckNames = Object.keys(checks)
+      .filter((name) => !RETAINED_CHECK_NAMES.includes(name));
     const report = {
       status: failedChecks.length === 0 ? 'implemented-and-validated' : 'partial',
       outcome: failedChecks.length === 0 ? 'GREEN' : 'RED',
-      baselineId: 'BL-REQWEB-GHFAM-VISUAL-v1',
+      baselineId: STRUCTURE_BASELINE_ID,
+      retainedBaselineIds: ['BL-REQWEB-GHFAM-VISUAL-v1'],
+      requirements: ['REQ-WEB-001', 'REQ-WEB-002', 'REQ-WEB-003'],
       origin: LIVE_ORIGIN,
       browser: chrome.version.Browser,
       protocolVersion: chrome.version['Protocol-Version'],
       checks,
-      passedChecks: Object.values(checks).filter((passed) => passed === true).length,
+      passedChecks: passedCheckNames.length,
+      passedCheckNames,
       failedChecks,
+      checkInventory: {
+        total: Object.keys(checks).length,
+        retained: RETAINED_CHECK_NAMES.length,
+        retainedPassed: RETAINED_CHECK_NAMES.length - retainedFailedChecks.length,
+        retainedFailedChecks,
+        structural: structuralCheckNames.length,
+        structuralCheckNames,
+      },
+      structuralAcceptance,
       visualAcceptance: {
         expected: visualAcceptance.expected,
         observed: normalizedVisual,
       },
       servedTextHash: sha256(Buffer.from(servedTexts.join('\n'))),
       timestamp: new Date().toISOString(),
-      evidence: 'REAL deployed backend (JGit tree/blob/commits + SQLite PR 42) through the auto-auth proxy on .161; no stubs.',
+      evidence: 'REAL deployed backend (JGit tree/blob/commits + SQLite PR 42) through the auto-auth proxy on .161; no stubs. Relative geometry is bounded, not pixel-perfect vendor trade dress.',
+      datasetRecordingRequested: false,
+      datasetWriterStatus: 'NOT_APPLICABLE_FRONTEND',
     };
     await writeFile(resolve(outputDir, 'live-browser-validation-report.json'), JSON.stringify(report, null, 2) + '\n');
     if (failedChecks.length > 0) {
       throw new Error(
-        'AC-VIS-1 original Magrathea template not retained; failed checks='
-        + failedChecks.join(',')
-        + '; expected=' + JSON.stringify(visualAcceptance.expected)
-        + '; observed=' + JSON.stringify(normalizedVisual),
+        STRUCTURE_BASELINE_ID
+        + ' RED; failed checks=' + failedChecks.join(',')
+        + '; retained checks GREEN=' + report.checkInventory.retainedPassed
+        + '/' + report.checkInventory.retained
+        + '; structural failures=' + JSON.stringify(structuralAcceptance.failures),
       );
     }
     console.log('LIVE_BROWSER_E2E_PASS checks=' + report.passedChecks + ' origin=' + LIVE_ORIGIN);
