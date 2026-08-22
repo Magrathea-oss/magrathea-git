@@ -51,6 +51,32 @@ function sha256(buf) {
   return createHash('sha256').update(buf).digest('hex');
 }
 
+function assertLiveHarnessActivationPolicy(source) {
+  const forbidden = {
+    domActivationCalls: [...source.matchAll(/\.\s*click\s*\(|HTMLElement\.prototype\.click|\[['"]click['"]\]\s*\(/g)].length,
+    syntheticPointerDispatches: [...source.matchAll(/dispatchEvent\s*\(\s*new\s+(?:MouseEvent|PointerEvent|Event)\s*\(\s*['"]click['"]/g)].length,
+    directLocationAssignments: [...source.matchAll(/\b(?:window\.)?location(?:\.href)?\s*=(?!=)/g)].length,
+    directLocationMethods: [...source.matchAll(/\b(?:window\.)?location\.(?:assign|replace)\s*\(/g)].length,
+    syntheticNavigationSubmits: [...source.matchAll(/\.(?:requestSubmit|submit)\s*\(/g)].length,
+  };
+  const required = {
+    cdpPointerInput: source.includes('Input.dispatchMouseEvent'),
+    physicalPressRelease: source.includes('mousePressed') && source.includes('mouseReleased'),
+    visibleBoundingBox: source.includes('getBoundingClientRect'),
+    browserHitTest: source.includes('elementFromPoint'),
+    actionableAncestor: source.includes('actionableAncestor'),
+    trustedEvent: source.includes('isTrusted'),
+    perActionNetworkGate: source.includes('Network.responseReceived')
+      && source.includes('Network.loadingFailed'),
+    perActionConsoleGate: source.includes('Runtime.exceptionThrown')
+      && source.includes('Log.entryAdded'),
+  };
+  if (Object.values(forbidden).some((count) => count !== 0)
+      || Object.values(required).some((present) => present !== true)) {
+    throw new Error(`live browser harness activation policy failed: ${JSON.stringify({ forbidden, required })}`);
+  }
+}
+
 class CdpConnection {
   constructor(url) {
     this.url = url;
@@ -590,6 +616,8 @@ async function main() {
   await mkdir(outputDir, { recursive: true });
 
   const here = dirname(fileURLToPath(import.meta.url));
+  const liveHarnessSource = await readFile(resolve(here, 'browser-e2e-live.mjs'), 'utf8');
+  assertLiveHarnessActivationPolicy(liveHarnessSource);
   const distDir = resolve(here, '../../dist');
   const served = await startStaticServer(distDir);
 
@@ -721,59 +749,108 @@ async function main() {
         return Boolean(await evaluate(cdp, `document.body?.innerText.includes(${quoted})`));
       }
 
+      async function physicalActivate(targetLocator, description) {
+        const actionableSelector = [
+          'a[href]', 'button:not([disabled])', 'summary',
+          '[role="link"]', '[role="button"]',
+        ].join(',');
+        const serialized = JSON.stringify(targetLocator);
+        await evaluate(cdp, `(() => {
+          const locator = ${serialized};
+          const normalize = (value) => String(value ?? '').replace(/\\s+/g, ' ').trim();
+          const target = [...document.querySelectorAll(locator.selector)]
+            .find((node) => normalize(node.textContent) === locator.text);
+          target?.scrollIntoView({ block: 'center', inline: 'center', behavior: 'auto' });
+          return Boolean(target);
+        })()`);
+        await sleep(50);
+        const admission = await evaluate(cdp, `(() => {
+          const locator = ${serialized};
+          const actionableSelector = ${JSON.stringify(actionableSelector)};
+          const normalize = (value) => String(value ?? '').replace(/\\s+/g, ' ').trim();
+          const matches = [...document.querySelectorAll(locator.selector)]
+            .filter((node) => normalize(node.textContent) === locator.text);
+          const target = matches[0] ?? null;
+          const actionableAncestor = target?.closest(actionableSelector) ?? null;
+          const box = target?.getBoundingClientRect() ?? null;
+          const style = target ? getComputedStyle(target) : null;
+          const center = box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : null;
+          const hit = center ? document.elementFromPoint(center.x, center.y) : null;
+          const hitActionable = hit?.closest?.(actionableSelector) ?? null;
+          const admitted = Boolean(matches.length === 1 && target && actionableAncestor && box
+            && box.width > 0 && box.height > 0
+            && box.left >= 0 && box.top >= 0 && box.right <= innerWidth && box.bottom <= innerHeight
+            && style.display !== 'none' && style.visibility !== 'hidden'
+            && style.pointerEvents !== 'none'
+            && (hit === actionableAncestor || actionableAncestor.contains(hit))
+            && hitActionable === actionableAncestor);
+          return {
+            admitted,
+            matchCount: matches.length,
+            visibleBoundingBox: box ? {
+              left: box.left, top: box.top, right: box.right, bottom: box.bottom,
+              width: box.width, height: box.height,
+            } : null,
+            center,
+            elementFromPoint: hit ? {
+              tag: hit.tagName,
+              text: normalize(hit.textContent).slice(0, 160),
+            } : null,
+            actionableAncestor: actionableAncestor ? {
+              tag: actionableAncestor.tagName,
+              href: actionableAncestor.getAttribute('href'),
+              text: normalize(actionableAncestor.textContent).slice(0, 160),
+            } : null,
+          };
+        })()`);
+        if (!admission.admitted) {
+          throw new Error(`Chrome could not admit physical activation for ${description}: ${JSON.stringify(admission)}`);
+        }
+        await evaluate(cdp, `(() => {
+          globalThis.__reqWebLocalTrustedActivation = null;
+          document.addEventListener('click', (event) => {
+            globalThis.__reqWebLocalTrustedActivation = {
+              type: event.type,
+              isTrusted: event.isTrusted === true,
+              button: event.button,
+            };
+          }, { capture: true, once: true });
+          return true;
+        })()`);
+        const { x, y } = admission.center;
+        await cdp.send('Input.dispatchMouseEvent', {
+          type: 'mouseMoved', x, y, button: 'none', buttons: 0, pointerType: 'mouse',
+        });
+        await cdp.send('Input.dispatchMouseEvent', {
+          type: 'mousePressed', x, y, button: 'left', buttons: 1,
+          clickCount: 1, pointerType: 'mouse',
+        });
+        await cdp.send('Input.dispatchMouseEvent', {
+          type: 'mouseReleased', x, y, button: 'left', buttons: 0,
+          clickCount: 1, pointerType: 'mouse',
+        });
+        const trusted = await waitForExpression(
+          cdp,
+          `globalThis.__reqWebLocalTrustedActivation?.isTrusted === true`,
+          3_000,
+        );
+        if (!trusted) throw new Error(`Chrome did not observe a trusted event for ${description}`);
+      }
+
       async function clickEntity(label) {
-        const quoted = JSON.stringify(label);
-        const clicked = await evaluate(cdp, `
-          (() => {
-            const label = ${quoted};
-            const target = [...document.querySelectorAll('.entity-title--link')]
-              .find((element) => element.textContent.trim() === label);
-            if (!target) return false;
-            target.closest('.entity-card')?.click();
-            return true;
-          })()`);
-        if (!clicked) throw new Error('Chrome could not activate entity ' + label);
+        await physicalActivate({ selector: '.entity-title--link', text: label }, `entity ${label}`);
       }
 
       async function clickTab(label) {
-        const quoted = JSON.stringify(label);
-        const clicked = await evaluate(cdp, `
-          (() => {
-            const label = ${quoted};
-            const target = [...document.querySelectorAll('.repository-tab')]
-              .find((element) => element.textContent.trim() === label);
-            if (!target) return false;
-            target.click();
-            return true;
-          })()`);
-        if (!clicked) throw new Error('Chrome could not activate tab ' + label);
+        await physicalActivate({ selector: '.repository-tab', text: label }, `tab ${label}`);
       }
 
       async function clickFileEntry(label) {
-        const quoted = JSON.stringify(label);
-        const clicked = await evaluate(cdp, `
-          (() => {
-            const label = ${quoted};
-            const target = [...document.querySelectorAll('.file-browser-entry')]
-              .find((element) => element.textContent.trim() === label);
-            if (!target) return false;
-            target.click();
-            return true;
-          })()`);
-        if (!clicked) throw new Error('Chrome could not open file entry ' + label);
+        await physicalActivate({ selector: '.file-browser-entry', text: label }, `file entry ${label}`);
       }
 
       async function clickPullRequest(prId) {
-        const idQuoted = JSON.stringify(prId);
-        const clicked = await evaluate(cdp, `
-          (() => {
-            const id = ${idQuoted};
-            const target = document.querySelector('.pull-request-entry[data-pull-request-id="' + id + '"]');
-            if (!target) return false;
-            target.click();
-            return true;
-          })()`);
-        if (!clicked) throw new Error('Chrome could not open pull request ' + prId);
+        await physicalActivate({ selector: '.pull-request-entry', text: `PR ${prId}` }, `pull request ${prId}`);
       }
 
       async function snapshot() {

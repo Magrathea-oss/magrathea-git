@@ -1,83 +1,100 @@
 #!/usr/bin/env node
 /**
- * REQ-WEB-001 + REQ-WEB-002 + REQ-WEB-003 live browser/e2e validation harness.
+ * Truthful live browser RED gate for the single REQ-WEB-003 scenario.
  *
- * Drives the REAL deployed graphical-web-frontend served by the auto-auth proxy on
- * machine .161 (http://192.168.5.161:8083). No Fetch interception, no stubs: every
- * HAL link, code-tree, commit-history, and pull-request is fetched from the real
- * backend through the proxy's href-rewrite + auto-auth. Validates:
- *   - REQ-WEB-001 navigate to repository code (Code tab, one-level file browser,
- *     decoded blobs, commit history).
- *   - REQ-WEB-002 code <-> pull-request context (live open-PR listing, PR detail
- *     preserving repository/breadcrumb/tab context, return to Code).
- *   - REQ-WEB-003 repository-first forge structure at desktop and narrow
- *     viewports, keyboard/focus behavior, original Magrathea identity, and no
- *     vendor marks in the rendered product surface.
- *   - REQ-WEB-020 regression: create forms + live reload still render.
- *
- * The retained 27 checks remain regression evidence. Structural checks for
- * BL-REQWEB-FORGE-UX-STRUCTURE-v1 intentionally collect all failures before
- * reporting RED, so backend/link regressions stay distinguishable from layout
- * and interaction gaps.
+ * The harness drives the deployed .161 application and its real backend. User
+ * journey activation is performed only with Chrome DevTools Protocol physical
+ * mouse input at the admitted rendered-control centre. DOM activation methods,
+ * synthetic navigation, response interception, and client-side fixtures are not
+ * used. Every action records hit testing, the actionable ancestor, a trusted
+ * browser event, and an action-bounded console/network gate.
  */
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtemp, rm, writeFile, mkdir } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const __dirname = resolve(fileURLToPath(import.meta.url), '..');
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = resolve(__filename, '..');
 const LIVE_ORIGIN = process.env.LIVE_ORIGIN || 'http://192.168.5.161:8083';
-const TOKEN_MARKER = 'var e=null;function t(){return e}';
-const STRUCTURE_BASELINE_ID = 'BL-REQWEB-FORGE-UX-STRUCTURE-v1';
-const CODE_TREE_REL = 'urn:magrathea-git:rel:code-tree';
-const COMMITS_REL = 'urn:magrathea-git:rel:commits';
-const RETAINED_CHECK_NAMES = Object.freeze([
-  'rootListing',
-  'createFormsOnRoot',
-  'groupPage',
-  'repositorySummary',
-  'repositoryPagePath',
-  'repositoryTabs',
-  'oneLevelTree',
-  'blobDecodes',
-  'directoryBrowse',
-  'blobDecodesReal',
-  'commitsSection',
-  'pullRequestsList',
-  'prDetailContext',
-  'returnToCode',
-  'breadcrumbIa',
-  'headerIa',
-  'originalBranding',
-  'noVendorMarks',
-  'createFormsOnRepository',
-  'plannedNonInteractive',
-  'breadcrumbLinkWorks',
-  'brandLinkWorks',
-  'catalogLinkWorks',
-  'anchorInventoryComplete',
-  'manticoreGitVisible',
-  'magratheaTemplateRetained',
-  'magratheaTealAccent',
-]);
+const LIVE_ENTRY = `${LIVE_ORIGIN}/app/index.html`;
+const BASELINE_ID = 'BL-REQWEB-FORGE-UX-MANUAL-FAILURE-v1';
+const REQUIREMENT_ID = 'REQ-WEB-003';
+const TRUSTED_EVENT_BINDING = '__reqWebPhysicalActivation';
+const REPOSITORY_PATH = 'manticore/magrathea/git';
+const PARENT_NAMESPACE = 'manticore/magrathea';
+const ACTIONABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'summary',
+  'input:not([disabled])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[role="link"]',
+  '[role="button"]',
+].join(',');
+const VIEWPORTS = Object.freeze({
+  desktop: { width: 1440, height: 900, mobile: false },
+  narrow: { width: 390, height: 844, mobile: true },
+});
 
 function parseArgs(argv) {
-  const result = {};
+  const parsed = {};
   for (let index = 0; index < argv.length; index += 1) {
     const key = argv[index]?.replace(/^--/, '');
-    result[key] = argv[index + 1];
+    parsed[key] = argv[index + 1];
   }
-  return result;
+  return parsed;
 }
 
-function sleep(ms) {
-  return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
+function sleep(milliseconds) {
+  return new Promise((resolvePromise) => setTimeout(resolvePromise, milliseconds));
 }
 
-function sha256(buf) {
-  return createHash('sha256').update(buf).digest('hex');
+function sha256(value) {
+  return createHash('sha256').update(value).digest('hex');
+}
+
+function normalizedText(value) {
+  return String(value ?? '').replace(/\s+/g, ' ').trim();
+}
+
+function bounded(value, maximum = 400) {
+  const text = normalizedText(value);
+  return text.length <= maximum ? text : `${text.slice(0, maximum)}…`;
+}
+
+function locator(selector, text = null, exact = true) {
+  return { selector, text, exact };
+}
+
+function sourcePolicy(source) {
+  const forbidden = {
+    domClickCalls: [...source.matchAll(/\.\s*click\s*\(/g)].length,
+    directLocationAssignments: [...source.matchAll(/\b(?:window\.)?location(?:\.href)?\s*=(?!=)/g)].length,
+    directLocationMethods: [...source.matchAll(/\b(?:window\.)?location\.(?:assign|replace)\s*\(/g)].length,
+    syntheticSubmitDispatches: [...source.matchAll(/dispatchEvent\s*\(\s*new\s+(?:Event|SubmitEvent)\s*\(\s*['"]submit['"]/g)].length,
+    submitMethodCalls: [...source.matchAll(/\.(?:requestSubmit|submit)\s*\(/g)].length,
+    fetchInterception: [...source.matchAll(/Fetch\.(?:enable|fulfillRequest|continueRequest)/g)].length,
+  };
+  const required = {
+    cdpMouseInput: source.includes("Input.dispatchMouseEvent"),
+    pressedAndReleased: source.includes("mousePressed") && source.includes("mouseReleased"),
+    boundingBox: source.includes('getBoundingClientRect'),
+    hitTest: source.includes('elementFromPoint'),
+    actionableAncestor: source.includes('actionableAncestor'),
+    trustedEvent: source.includes('isTrusted'),
+    networkGate: source.includes('Network.responseReceived') && source.includes('Network.loadingFailed'),
+    consoleGate: source.includes('Runtime.exceptionThrown') && source.includes('Log.entryAdded'),
+  };
+  return {
+    passed: Object.values(forbidden).every((count) => count === 0)
+      && Object.values(required).every(Boolean),
+    forbidden,
+    required,
+  };
 }
 
 class CdpConnection {
@@ -98,46 +115,65 @@ class CdpConnection {
       }, { once: true });
       this.socket.addEventListener('error', () => {
         clearTimeout(timer);
-        reject(new Error('WebSocket error'));
-      });
+        reject(new Error(`WebSocket error: ${this.url}`));
+      }, { once: true });
     });
     this.socket.addEventListener('message', (event) => {
-      const message = JSON.parse(event.data);
-      if (message.id !== undefined) {
+      const message = JSON.parse(String(event.data));
+      if (message.id != null) {
         const pending = this.pending.get(message.id);
-        if (pending) {
-          this.pending.delete(message.id);
-          pending(message);
+        if (!pending) return;
+        this.pending.delete(message.id);
+        if (message.error) {
+          pending.reject(new Error(`${message.error.code ?? ''} ${message.error.message}`.trim()));
+        } else {
+          pending.resolve(message.result ?? {});
         }
-      } else if (message.method) {
-        const listener = this.listeners.get(message.method);
-        if (listener) listener(message.params);
+        return;
+      }
+      for (const callback of [...(this.listeners.get(message.method) ?? [])]) {
+        callback(message.params ?? {});
       }
     });
+    this.socket.addEventListener('close', () => {
+      for (const pending of this.pending.values()) {
+        pending.reject(new Error('CDP connection closed'));
+      }
+      this.pending.clear();
+    });
   }
 
-  async send(method, params = {}) {
+  send(method, params = {}) {
     const id = this.nextId;
     this.nextId += 1;
-    this.socket.send(JSON.stringify({ id, method, params }));
-    const promise = new Promise((resolvePromise) => {
-      this.pending.set(id, resolvePromise);
+    return new Promise((resolvePromise, reject) => {
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        reject(new Error(`${method} timed out`));
+      }, 30_000);
+      this.pending.set(id, {
+        resolve: (result) => {
+          clearTimeout(timer);
+          resolvePromise(result);
+        },
+        reject: (error) => {
+          clearTimeout(timer);
+          reject(new Error(`${method} failed: ${error.message}`));
+        },
+      });
+      this.socket.send(JSON.stringify({ id, method, params }));
     });
-    const timer = setTimeout(() => {
-      this.pending.delete(id);
-      resolvePromise({ error: { message: `timeout ${method}` } });
-    }, 30_000);
-    const message = await promise;
-    clearTimeout(timer);
-    if (message.error) throw new Error(`${method} failed: ${message.error.message}`);
-    return message.result;
   }
 
-  waitFor(method, timeout = 20_000) {
-    return new Promise((resolvePromise) => {
-      this.listeners.set(method, (params) => resolvePromise(params));
-      setTimeout(() => resolvePromise(null), timeout);
-    });
+  on(method, callback) {
+    const listeners = this.listeners.get(method) ?? [];
+    listeners.push(callback);
+    this.listeners.set(method, listeners);
+    return () => this.listeners.set(method, listeners.filter((candidate) => candidate !== callback));
+  }
+
+  close() {
+    this.socket?.close();
   }
 }
 
@@ -145,24 +181,22 @@ async function waitForFile(path, timeout = 15_000) {
   const deadline = Date.now() + timeout;
   while (Date.now() < deadline) {
     try {
-      const buffer = await readFile(path, 'utf8');
-      return buffer.trim();
+      return (await readFile(path, 'utf8')).trim();
     } catch {
       await sleep(50);
     }
   }
-  throw new Error(`Timed out waiting for file: ${path}`);
+  throw new Error(`Timed out waiting for ${path}`);
 }
-import { readFile } from 'node:fs/promises';
 
 async function cdpHttp(port, path, options = {}) {
   const response = await fetch(`http://127.0.0.1:${port}${path}`, options);
-  if (!response.ok) throw new Error(`CDP HTTP ${response.status} ${path}`);
+  if (!response.ok) throw new Error(`CDP HTTP ${response.status}: ${path}`);
   return response.json();
 }
 
 async function launchChrome(chromePath) {
-  const profile = await mkdtemp(`${tmpdir()}/reqweb001003-live-chrome-`);
+  const profile = await mkdtemp(`${tmpdir()}/reqweb003-physical-chrome-`);
   const child = spawn(chromePath, [
     '--headless=new',
     '--no-sandbox',
@@ -182,7 +216,7 @@ async function launchChrome(chromePath) {
     'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
   const activePort = await waitForFile(`${profile}/DevToolsActivePort`);
-  const port = Number(activePort.trim().split(/\r?\n/)[0]);
+  const port = Number(activePort.split(/\r?\n/)[0]);
   const version = await cdpHttp(port, '/json/version');
   return {
     child,
@@ -191,17 +225,9 @@ async function launchChrome(chromePath) {
     version,
     async stop() {
       child.kill('SIGTERM');
-      await sleep(500);
+      await sleep(400);
       child.kill('SIGKILL').catch?.(() => {});
-      for (let attempt = 0; attempt < 5; attempt += 1) {
-        try {
-          await rm(profile, { recursive: true, force: true });
-          break;
-        } catch {
-          if (attempt === 4) throw new Error('profile cleanup');
-          await sleep(200);
-        }
-      }
+      await rm(profile, { recursive: true, force: true });
     },
   };
 }
@@ -221,6 +247,13 @@ async function createPage(chrome, viewport) {
     cdp.send('Log.enable'),
     cdp.send('Accessibility.enable'),
   ]);
+  await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+  await cdp.send('Runtime.addBinding', { name: TRUSTED_EVENT_BINDING });
+  await setViewport(cdp, viewport);
+  return { cdp, target };
+}
+
+async function setViewport(cdp, viewport) {
   await cdp.send('Emulation.setDeviceMetricsOverride', {
     width: viewport.width,
     height: viewport.height,
@@ -232,7 +265,6 @@ async function createPage(chrome, viewport) {
     positionY: 0,
     dontSetVisibleSize: false,
   });
-  return { cdp, target };
 }
 
 async function evaluate(cdp, expression) {
@@ -240,7 +272,6 @@ async function evaluate(cdp, expression) {
     expression,
     awaitPromise: true,
     returnByValue: true,
-    userGesture: true,
   });
   if (result.exceptionDetails) {
     throw new Error(`Runtime.evaluate failed: ${result.exceptionDetails.text}`);
@@ -248,61 +279,867 @@ async function evaluate(cdp, expression) {
   return result.result?.value;
 }
 
-async function waitForExpression(cdp, expression, timeout = 25_000) {
+async function waitForExpression(cdp, expression, timeout = 20_000) {
   const deadline = Date.now() + timeout;
-  let last;
+  let lastValue;
   while (Date.now() < deadline) {
     try {
-      last = await evaluate(cdp, expression);
-      if (last) return last;
+      lastValue = await evaluate(cdp, expression);
+      if (lastValue) return lastValue;
     } catch {
-      // context may be replaced while navigation settles
+      // The execution context may be replaced by a real document navigation.
     }
-    await sleep(75);
+    await sleep(80);
   }
-  throw new Error(`Timed out waiting for expression: ${expression}; last=${JSON.stringify(last)}`);
+  throw new Error(`Timed out waiting for expression; last=${JSON.stringify(lastValue)}; expression=${expression}`);
 }
 
-async function navigate(cdp, url, readyExpression, timeout = 25_000) {
-  const loaded = cdp.waitFor('Page.loadEventFired', timeout);
+async function directOpen(cdp, url) {
   await cdp.send('Page.navigate', { url });
-  await loaded;
-  if (readyExpression) await waitForExpression(cdp, readyExpression, timeout);
+  await waitForExpression(cdp, `document.readyState === 'complete'`, 20_000);
+  await sleep(150);
 }
 
-async function screenshot(cdp, outputPath) {
+async function waitForApplicationSettled(cdp, timeout = 25_000) {
+  await waitForExpression(cdp, `Boolean(document.querySelector('#view-region'))
+    && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'
+    && Boolean(document.querySelector('#view-region h1'))`, timeout);
+}
+
+async function openRoot(cdp) {
+  await directOpen(cdp, LIVE_ENTRY);
+  await waitForExpression(cdp, `Boolean(document.querySelector('.view-stack--root'))
+    && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'
+    && document.querySelector('h1')?.textContent.trim() === 'Groups'`, 25_000);
+}
+
+async function captureScreenshot(cdp, outputPath) {
   const result = await cdp.send('Page.captureScreenshot', {
     format: 'png',
     fromSurface: true,
     captureBeyondViewport: false,
   });
-  await writeFile(outputPath, Buffer.from(result.data, 'base64'));
+  const bytes = Buffer.from(result.data, 'base64');
+  await writeFile(outputPath, bytes);
+  return {
+    file: outputPath.split('/').at(-1),
+    sha256: sha256(bytes),
+    bytes: bytes.length,
+  };
 }
 
-const SNAPSHOT_EXPRESSION = String.raw`(() => ({
-  url: location.href,
-  bodyText: document.body.innerText.replace(/\s+/g, ' ').trim(),
-  h1: document.querySelector('h1')?.innerText ?? '',
-  breadcrumbsText: document.querySelector('.breadcrumbs')?.innerText.replace(/\s+/g, ' ').trim() ?? '',
-  navLabels: [...document.querySelectorAll('nav')].map((n) => n.getAttribute('aria-label')),
-  repositoryTabs: [...document.querySelectorAll('.repository-tab')].map((n) => n.textContent.replace(/\s+/g, ' ').trim()),
-  fileBrowserEntries: [...document.querySelectorAll('.file-browser-entry')].map((n) => n.textContent.trim()),
-  fileKinds: [...document.querySelectorAll('.file-kind')].map((n) => n.textContent.trim()),
-  blob: document.querySelector('.file-blob')?.textContent ?? '',
-  blobHeading: document.querySelector('.file-blob-heading')?.textContent ?? '',
-  commitItems: [...document.querySelectorAll('.commit-item')].map((n) => n.textContent.replace(/\s+/g, ' ').trim()),
-  commitObjectIds: [...document.querySelectorAll('.commit-object-id')].map((n) => n.textContent.trim()),
-  createForms: [...document.querySelectorAll('form.create-form')].map((f) => f.getAttribute('aria-label')),
-  activeTab: document.querySelector('.repository-tab--active')?.textContent.replace(/\s+/g, ' ').trim() ?? '',
-  brandText: document.querySelector('.brand')?.textContent.replace(/\s+/g, ' ').trim() ?? '',
-  catalogPlanned: [...document.querySelectorAll('.global-navigation-link--planned')].map((n) => n.getAttribute('aria-label') ?? n.textContent.replace(/\s+/g, ' ').trim()),
-  repositoryLinkCards: document.querySelectorAll('.entity-card--repository[href]').length,
-  groupLinkCards: document.querySelectorAll('.entity-card--group[href]').length,
-  canonicalPathFacts: [...document.querySelectorAll('.repository-fact')].map((n) => n.textContent.replace(/\s+/g, ' ').trim()),
-  repositoryPagePresent: Boolean(document.querySelector('.repository-page')),
-  repositorySections: [...document.querySelectorAll('.repository-section')].map((n) => n.querySelector('h2')?.textContent.trim() ?? ''),
-  pullRequestEntries: [...document.querySelectorAll('.pull-request-entry')].map((n) => n.getAttribute('data-pull-request-id') ?? n.textContent.replace(/\s+/g, ' ').trim()),
-}))()`;
+const SNAPSHOT_EXPRESSION = String.raw`(() => {
+  const text = (node) => (node?.textContent ?? '').replace(/\s+/g, ' ').trim();
+  const visible = (node) => {
+    if (!node) return false;
+    const style = getComputedStyle(node);
+    const box = node.getBoundingClientRect();
+    return style.display !== 'none' && style.visibility !== 'hidden'
+      && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
+  };
+  const breadcrumbs = [...document.querySelectorAll('.breadcrumb-item')].map((item) => {
+    const crumb = item.querySelector('.crumb');
+    return {
+      text: text(crumb),
+      tag: crumb?.tagName ?? null,
+      href: crumb?.getAttribute('href') ?? null,
+      current: crumb?.getAttribute('aria-current') === 'page',
+      inert: crumb?.getAttribute('aria-disabled') === 'true'
+        || crumb?.classList.contains('crumb--inert') === true,
+    };
+  });
+  const repositoryTitle = text(document.querySelector('.view-stack--repository h1'));
+  const activeTab = text(document.querySelector('.repository-tab--active'));
+  const blobHeading = text(document.querySelector('.file-blob-heading'));
+  const pullRequestDetail = text(document.querySelector('.pull-request-detail-heading'));
+  const currentRef = text(document.querySelector('[data-repository-ref], .repository-ref'));
+  const latestCommit = text(document.querySelector('[data-latest-commit], .latest-commit-summary'));
+  const bodyText = text(document.body);
+  const shellNodes = [...document.querySelectorAll('.app-header, .context-bar, .repository-header, .repository-tab-nav')];
+  return {
+    url: location.href,
+    documentTitle: document.title,
+    h1: text(document.querySelector('#view-region h1')),
+    bodyText: bodyText.slice(0, 1200),
+    breadcrumbs,
+    repositoryTitle,
+    activeTab,
+    currentRef,
+    latestCommit,
+    entityTitles: [...document.querySelectorAll('.entity-title--link')].map(text),
+    fileEntries: [...document.querySelectorAll('.file-browser-entry')].map(text),
+    blobHeading,
+    blobText: text(document.querySelector('.file-blob')).slice(0, 500),
+    commitItems: [...document.querySelectorAll('.commit-item')].map(text).slice(0, 12),
+    pullRequestEntries: [...document.querySelectorAll('.pull-request-entry')].map((node) => ({
+      text: text(node),
+      id: node.getAttribute('data-pull-request-id'),
+    })),
+    pullRequestDetail,
+    pullRequestStatus: text(document.querySelector('.pull-request-status')),
+    repositoryCollectionVisible: [...document.querySelectorAll('.repository-context-action')]
+      .some((node) => text(node) === 'Repository collection' && visible(node)),
+    rootView: Boolean(document.querySelector('.view-stack--root')),
+    groupView: Boolean(document.querySelector('.view-stack--group')),
+    repositoryView: Boolean(document.querySelector('.repository-page')),
+    unavailable: [...document.querySelectorAll('.status-panel')].map(text)
+      .filter((value) => /unavailable|forbidden|not found/i.test(value)),
+    genericPlannedCapabilityGridCount: document.querySelectorAll('.repository-page .capability-section').length,
+    advertisedNavigationHeadingCount: [...document.querySelectorAll('.repository-page h2, .repository-page h3')]
+      .filter((node) => text(node) === 'Advertised navigation').length,
+    createAnotherRepositoryCount: [...document.querySelectorAll('.repository-page summary, .repository-page button, .repository-page h2, .repository-page h3')]
+      .filter((node) => /create another repository/i.test(text(node))).length,
+    shellOwnedText: shellNodes.map(text).join(' '),
+    plannedControls: [...document.querySelectorAll('.global-navigation-link--planned, [aria-disabled="true"]')]
+      .map((node) => ({
+        tag: node.tagName,
+        text: text(node),
+        href: node.getAttribute('href'),
+        disabled: node.getAttribute('aria-disabled') === 'true' || node.disabled === true,
+      })),
+    signature: [
+      text(document.querySelector('#view-region h1')),
+      activeTab,
+      currentRef,
+      blobHeading,
+      pullRequestDetail,
+      [...document.querySelectorAll('.file-browser-entry')].map(text).join('|'),
+      [...document.querySelectorAll('.commit-item')].map(text).join('|'),
+      [...document.querySelectorAll('.pull-request-entry')].map(text).join('|'),
+      [...document.querySelectorAll('.status-panel')].map(text).join('|'),
+    ].join(' :: '),
+  };
+})()`;
+
+async function snapshot(cdp) {
+  return evaluate(cdp, SNAPSHOT_EXPRESSION);
+}
+
+function summarizeSnapshot(value) {
+  if (!value) return null;
+  return {
+    url: value.url,
+    h1: value.h1,
+    breadcrumbs: value.breadcrumbs,
+    repositoryTitle: value.repositoryTitle,
+    activeTab: value.activeTab,
+    currentRef: value.currentRef,
+    latestCommit: value.latestCommit,
+    entityTitles: value.entityTitles,
+    fileEntries: value.fileEntries,
+    blobHeading: value.blobHeading,
+    commitCount: value.commitItems?.length ?? 0,
+    pullRequestEntries: value.pullRequestEntries,
+    pullRequestDetail: value.pullRequestDetail,
+    pullRequestStatus: value.pullRequestStatus,
+    unavailable: value.unavailable,
+    bodyExcerpt: bounded(value.bodyText, 260),
+  };
+}
+
+function compactLocation(value) {
+  if (!value) return null;
+  return {
+    url: value.url,
+    h1: value.h1,
+    breadcrumbs: value.breadcrumbs,
+    repositoryTitle: value.repositoryTitle,
+    activeTab: value.activeTab,
+    currentRef: value.currentRef,
+    blobHeading: value.blobHeading,
+    commitCount: value.commitCount,
+    pullRequestEntries: value.pullRequestEntries,
+    pullRequestDetail: value.pullRequestDetail,
+    pullRequestStatus: value.pullRequestStatus,
+    unavailable: value.unavailable,
+  };
+}
+
+function compactAction(value) {
+  return {
+    name: value.name,
+    viewport: value.viewport,
+    journey: value.journey,
+    locator: value.locator,
+    admission: value.admission == null ? undefined : {
+      admitted: value.admission.admitted,
+      failure: value.admission.failure,
+      matchCount: value.admission.matchCount,
+      visibleBoundingBox: value.admission.visibleBoundingBox,
+      actionableAncestor: value.admission.actionableAncestor,
+      elementFromPoint: value.admission.elementFromPoint,
+      hitActionableAncestor: value.admission.hitActionableAncestor,
+      hitBelongsToActionable: value.admission.hitBelongsToActionable,
+      viewport: value.admission.viewport,
+    },
+    focus: value.focus,
+    tabStopsTraversed: value.tabPath?.length,
+    trustedEvent: value.trustedEvent,
+    trustedActivation: value.trustedActivation,
+    ready: value.ready,
+    readyError: value.readyError,
+    visibleContextChanged: value.visibleContextChanged,
+    browserUrlChanged: value.browserUrlChanged,
+    before: compactLocation(value.before),
+    after: compactLocation(value.after),
+    actionGate: value.actionGate,
+  };
+}
+
+function createRecorder(cdp) {
+  let sequence = 0;
+  let lastActivityAt = Date.now();
+  const events = [];
+  const requests = [];
+  const requestById = new Map();
+  const trustedEvents = new Map();
+
+  function add(kind, details = {}) {
+    sequence += 1;
+    lastActivityAt = Date.now();
+    const event = { sequence, kind, ...details };
+    events.push(event);
+    return event;
+  }
+
+  cdp.on('Network.requestWillBeSent', ({ requestId, request, type, initiator, redirectResponse }) => {
+    if (redirectResponse) {
+      add('network-redirect', {
+        requestId: String(requestId),
+        status: redirectResponse.status,
+        url: redirectResponse.url,
+      });
+    }
+    const record = {
+      requestId: String(requestId),
+      startSequence: sequence + 1,
+      method: request?.method ?? 'GET',
+      url: request?.url ?? '',
+      type: type ?? null,
+      initiatorType: initiator?.type ?? null,
+      status: null,
+      mimeType: null,
+      finished: false,
+      loadingFailed: null,
+    };
+    requests.push(record);
+    requestById.set(String(requestId), record);
+    add('network-request', {
+      requestId: record.requestId,
+      method: record.method,
+      url: record.url,
+      type: record.type,
+    });
+  });
+  cdp.on('Network.responseReceived', ({ requestId, response, type }) => {
+    const record = requestById.get(String(requestId));
+    if (record) {
+      record.status = response?.status ?? null;
+      record.mimeType = response?.mimeType ?? null;
+    }
+    add('network-response', {
+      requestId: String(requestId),
+      status: response?.status ?? null,
+      url: response?.url ?? record?.url ?? '',
+      type: type ?? record?.type ?? null,
+    });
+  });
+  cdp.on('Network.loadingFinished', ({ requestId }) => {
+    const record = requestById.get(String(requestId));
+    if (record) record.finished = true;
+    add('network-finished', { requestId: String(requestId) });
+  });
+  cdp.on('Network.loadingFailed', ({ requestId, errorText, blockedReason, canceled }) => {
+    const record = requestById.get(String(requestId));
+    if (record) {
+      record.finished = true;
+      record.loadingFailed = errorText ?? 'unknown network failure';
+    }
+    add('network-failed', {
+      requestId: String(requestId),
+      url: record?.url ?? '',
+      errorText: errorText ?? '',
+      blockedReason: blockedReason ?? null,
+      canceled: canceled === true,
+    });
+  });
+  cdp.on('Log.entryAdded', ({ entry }) => {
+    if (entry?.level === 'error') {
+      add('console-error', {
+        source: entry.source ?? null,
+        text: bounded(entry.text, 600),
+        url: entry.url ?? null,
+      });
+    }
+  });
+  cdp.on('Runtime.consoleAPICalled', ({ type, args }) => {
+    if (type === 'error' || type === 'assert') {
+      add('console-error', {
+        source: 'console-api',
+        text: bounded((args ?? []).map((arg) => arg.value ?? arg.description ?? '').join(' '), 600),
+        url: null,
+      });
+    }
+  });
+  cdp.on('Runtime.exceptionThrown', ({ exceptionDetails }) => {
+    add('uncaught-exception', {
+      text: bounded(exceptionDetails?.exception?.description ?? exceptionDetails?.text, 800),
+      url: exceptionDetails?.url ?? null,
+      lineNumber: exceptionDetails?.lineNumber ?? null,
+      columnNumber: exceptionDetails?.columnNumber ?? null,
+    });
+  });
+  cdp.on('Runtime.bindingCalled', ({ name, payload }) => {
+    if (name !== TRUSTED_EVENT_BINDING) return;
+    try {
+      const parsed = JSON.parse(payload);
+      trustedEvents.set(parsed.actionId, parsed);
+      add('trusted-event', parsed);
+    } catch (error) {
+      add('binding-error', { text: String(error) });
+    }
+  });
+
+  function currentSequence() {
+    return sequence;
+  }
+
+  async function waitForQuiet(startSequence, timeout = 8_000, quietFor = 250) {
+    const deadline = Date.now() + timeout;
+    while (Date.now() < deadline) {
+      const relevantPending = requests.filter((request) => request.startSequence > startSequence
+        && /^https?:/i.test(request.url)
+        && request.finished !== true
+        && request.status == null);
+      if (relevantPending.length === 0 && Date.now() - lastActivityAt >= quietFor) return;
+      await sleep(50);
+    }
+  }
+
+  async function waitForTrustedEvent(actionId, timeout = 3_000) {
+    const deadline = Date.now() + timeout;
+    while (Date.now() < deadline) {
+      if (trustedEvents.has(actionId)) return trustedEvents.get(actionId);
+      await sleep(25);
+    }
+    return null;
+  }
+
+  function evidenceBetween(startSequence, endSequence = sequence) {
+    const relatedRequests = requests
+      .filter((request) => request.startSequence > startSequence
+        && request.startSequence <= endSequence
+        && /^https?:/i.test(request.url))
+      .map((request) => ({
+        method: request.method,
+        url: request.url,
+        type: request.type,
+        status: request.status,
+        loadingFailed: request.loadingFailed,
+      }));
+    const failedResponses = relatedRequests.filter((request) => (
+      Number(request.status) >= 400 || request.loadingFailed != null
+    ));
+    const consoleAndRuntimeErrors = events
+      .filter((event) => event.sequence > startSequence
+        && event.sequence <= endSequence
+        && (event.kind === 'console-error' || event.kind === 'uncaught-exception'))
+      .map(({ sequence: eventSequence, kind, ...event }) => ({ eventSequence, kind, ...event }));
+    return {
+      passed: failedResponses.length === 0 && consoleAndRuntimeErrors.length === 0,
+      requests: relatedRequests.slice(0, 30),
+      failedResponses,
+      consoleAndRuntimeErrors,
+    };
+  }
+
+  return {
+    currentSequence,
+    waitForQuiet,
+    waitForTrustedEvent,
+    evidenceBetween,
+    allRequests: () => requests.map((request) => ({ ...request })),
+    allErrors: () => events.filter((event) => event.kind === 'console-error'
+      || event.kind === 'uncaught-exception'),
+  };
+}
+
+function targetExpression(targetLocator, operation) {
+  const serialized = JSON.stringify(targetLocator);
+  const actionable = JSON.stringify(ACTIONABLE_SELECTOR);
+  return `(() => {
+    const locator = ${serialized};
+    const normalize = (value) => String(value ?? '').replace(/\\s+/g, ' ').trim();
+    const candidates = [...document.querySelectorAll(locator.selector)];
+    const matches = locator.text == null ? candidates : candidates.filter((node) => {
+      const actual = normalize(node.textContent ?? node.getAttribute('aria-label'));
+      return locator.exact ? actual === locator.text : actual.includes(locator.text);
+    });
+    const target = matches[0] ?? null;
+    ${operation === 'scroll' ? `
+      if (target) target.scrollIntoView({ block: 'center', inline: 'center', behavior: 'auto' });
+      return { found: Boolean(target), matchCount: matches.length };` : `
+      const actionable = target?.closest(${actionable}) ?? null;
+      const box = target?.getBoundingClientRect() ?? null;
+      const style = target ? getComputedStyle(target) : null;
+      const actionableStyle = actionable ? getComputedStyle(actionable) : null;
+      const center = box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : null;
+      const hit = center && center.x >= 0 && center.x <= innerWidth
+        && center.y >= 0 && center.y <= innerHeight
+        ? document.elementFromPoint(center.x, center.y) : null;
+      const hitActionable = hit?.closest?.(${actionable}) ?? null;
+      const identify = (node) => node == null ? null : ({
+        tag: node.tagName,
+        text: normalize(node.textContent ?? node.getAttribute('aria-label')).slice(0, 240),
+        href: node.getAttribute?.('href') ?? null,
+        role: node.getAttribute?.('role') ?? null,
+        ariaLabel: node.getAttribute?.('aria-label') ?? null,
+        disabled: node.disabled === true || node.getAttribute?.('aria-disabled') === 'true',
+        className: String(node.className ?? '').slice(0, 240),
+      });
+      const visibleBoundingBox = box == null ? null : {
+        x: box.x, y: box.y, top: box.top, right: box.right,
+        bottom: box.bottom, left: box.left, width: box.width, height: box.height,
+        centerX: center.x, centerY: center.y,
+        fullyInsideViewport: box.left >= 0 && box.top >= 0
+          && box.right <= innerWidth && box.bottom <= innerHeight,
+      };
+      const visiblyRendered = Boolean(target && box && box.width > 0 && box.height > 0
+        && style.display !== 'none' && style.visibility !== 'hidden'
+        && Number(style.opacity) !== 0 && style.pointerEvents !== 'none');
+      const actionableEnabled = Boolean(actionable && !actionable.disabled
+        && actionable.getAttribute('aria-disabled') !== 'true'
+        && actionableStyle.pointerEvents !== 'none');
+      const hitBelongsToActionable = Boolean(hit && actionable
+        && (hit === actionable || actionable.contains(hit))
+        && hitActionable === actionable);
+      return {
+        locator,
+        matchCount: matches.length,
+        target: identify(target),
+        visibleBoundingBox,
+        visiblyRendered,
+        actionableAncestor: identify(actionable),
+        actionableEnabled,
+        elementFromPoint: identify(hit),
+        hitActionableAncestor: identify(hitActionable),
+        hitBelongsToActionable,
+        center,
+        viewport: { width: innerWidth, height: innerHeight },
+      };`}
+  })()`;
+}
+
+async function armTrustedClickObservation(cdp, actionId) {
+  const binding = JSON.stringify(TRUSTED_EVENT_BINDING);
+  const actionable = JSON.stringify(ACTIONABLE_SELECTOR);
+  await evaluate(cdp, `(() => {
+    const bindingName = ${binding};
+    const actionId = ${JSON.stringify(actionId)};
+    const actionableSelector = ${actionable};
+    const listener = (event) => {
+      const actionable = event.target?.closest?.(actionableSelector) ?? null;
+      globalThis[bindingName](JSON.stringify({
+        actionId,
+        type: event.type,
+        isTrusted: event.isTrusted === true,
+        button: event.button,
+        detail: event.detail,
+        targetTag: event.target?.tagName ?? null,
+        targetText: String(event.target?.textContent ?? '').replace(/\\s+/g, ' ').trim().slice(0, 240),
+        actionableTag: actionable?.tagName ?? null,
+        actionableText: String(actionable?.textContent ?? '').replace(/\\s+/g, ' ').trim().slice(0, 240),
+        actionableHref: actionable?.getAttribute?.('href') ?? null,
+      }));
+    };
+    document.addEventListener('click', listener, { capture: true, once: true });
+    return true;
+  })()`);
+}
+
+async function physicalActivate({
+  cdp,
+  recorder,
+  name,
+  targetLocator,
+  readyExpression,
+  viewportName,
+  journey,
+}) {
+  const actionId = `${viewportName}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  const startSequence = recorder.currentSequence();
+  const before = await snapshot(cdp);
+  await evaluate(cdp, targetExpression(targetLocator, 'scroll'));
+  await sleep(80);
+  const admission = await evaluate(cdp, targetExpression(targetLocator, 'inspect'));
+  admission.admitted = Boolean(
+    admission.matchCount === 1
+      && admission.visiblyRendered
+      && admission.visibleBoundingBox?.fullyInsideViewport
+      && admission.actionableAncestor
+      && admission.actionableEnabled
+      && admission.elementFromPoint
+      && admission.hitBelongsToActionable,
+  );
+  admission.failure = admission.admitted ? null
+    : admission.matchCount === 0 ? 'target missing'
+      : admission.matchCount > 1 ? 'target locator is ambiguous'
+        : !admission.visiblyRendered ? 'target has no visible actionable bounding box'
+          : !admission.visibleBoundingBox?.fullyInsideViewport ? 'target bounding box is outside the viewport'
+            : !admission.actionableAncestor ? 'target has no actionable ancestor'
+              : !admission.actionableEnabled ? 'actionable ancestor is disabled or ignores pointer input'
+                : !admission.elementFromPoint ? 'elementFromPoint found no rendered hit target'
+                  : 'elementFromPoint is covered by another actionable target';
+
+  let trustedEvent = null;
+  let ready = false;
+  let readyError = null;
+  if (admission.admitted) {
+    await armTrustedClickObservation(cdp, actionId);
+    const { x, y } = admission.center;
+    await cdp.send('Input.dispatchMouseEvent', {
+      type: 'mouseMoved', x, y, button: 'none', buttons: 0, pointerType: 'mouse',
+    });
+    await cdp.send('Input.dispatchMouseEvent', {
+      type: 'mousePressed', x, y, button: 'left', buttons: 1,
+      clickCount: 1, pointerType: 'mouse',
+    });
+    await cdp.send('Input.dispatchMouseEvent', {
+      type: 'mouseReleased', x, y, button: 'left', buttons: 0,
+      clickCount: 1, pointerType: 'mouse',
+    });
+    trustedEvent = await recorder.waitForTrustedEvent(actionId);
+    try {
+      if (readyExpression) await waitForExpression(cdp, readyExpression, 20_000);
+      ready = true;
+    } catch (error) {
+      readyError = String(error?.message ?? error);
+    }
+  } else {
+    readyError = admission.failure;
+  }
+  await recorder.waitForQuiet(startSequence);
+  const endSequence = recorder.currentSequence();
+  let after;
+  try {
+    after = await snapshot(cdp);
+  } catch (error) {
+    after = { url: null, signature: '', bodyText: String(error) };
+  }
+  const actionEvidence = recorder.evidenceBetween(startSequence, endSequence);
+  return {
+    name,
+    viewport: viewportName,
+    journey,
+    locator: targetLocator,
+    admission,
+    trustedEvent,
+    trustedActivation: trustedEvent?.isTrusted === true && trustedEvent?.type === 'click',
+    ready,
+    readyError,
+    visibleContextChanged: before.signature !== after.signature,
+    browserUrlChanged: before.url !== after.url,
+    before: summarizeSnapshot(before),
+    after: summarizeSnapshot(after),
+    actionGate: actionEvidence,
+  };
+}
+
+async function pressKey(cdp, key, code, virtualKeyCode, modifiers = 0) {
+  const text = key === 'Enter' ? '\r' : undefined;
+  await cdp.send('Input.dispatchKeyEvent', {
+    type: key === 'Tab' ? 'rawKeyDown' : 'keyDown',
+    key,
+    code,
+    windowsVirtualKeyCode: virtualKeyCode,
+    nativeVirtualKeyCode: virtualKeyCode,
+    modifiers,
+    ...(text == null ? {} : { text, unmodifiedText: text }),
+  });
+  await cdp.send('Input.dispatchKeyEvent', {
+    type: 'keyUp', key, code, windowsVirtualKeyCode: virtualKeyCode,
+    nativeVirtualKeyCode: virtualKeyCode, modifiers,
+  });
+}
+
+async function focusState(cdp, targetLocator) {
+  return evaluate(cdp, `(() => {
+    const locator = ${JSON.stringify(targetLocator)};
+    const normalize = (value) => String(value ?? '').replace(/\\s+/g, ' ').trim();
+    const candidates = [...document.querySelectorAll(locator.selector)];
+    const target = (locator.text == null ? candidates : candidates.filter((node) => {
+      const actual = normalize(node.textContent ?? node.getAttribute('aria-label'));
+      return locator.exact ? actual === locator.text : actual.includes(locator.text);
+    }))[0] ?? null;
+    const actionable = target?.closest(${JSON.stringify(ACTIONABLE_SELECTOR)}) ?? null;
+    const active = document.activeElement;
+    const style = actionable ? getComputedStyle(actionable) : null;
+    const tag = actionable?.tagName ?? null;
+    const implicitRole = tag === 'A' && actionable?.hasAttribute('href') ? 'link'
+      : tag === 'BUTTON' ? 'button'
+        : tag === 'INPUT' ? 'textbox' : null;
+    return {
+      targetPresent: Boolean(target),
+      actionablePresent: Boolean(actionable),
+      focused: Boolean(actionable && active === actionable),
+      tag,
+      text: normalize(actionable?.textContent),
+      accessibleName: actionable?.getAttribute('aria-label') ?? normalize(actionable?.textContent),
+      role: actionable?.getAttribute('role') ?? implicitRole,
+      disabled: actionable?.disabled === true || actionable?.getAttribute('aria-disabled') === 'true',
+      current: actionable?.getAttribute('aria-current') ?? null,
+      focusVisible: Boolean(actionable?.matches?.(':focus-visible')),
+      outlineStyle: style?.outlineStyle ?? null,
+      outlineWidth: style?.outlineWidth ?? null,
+      outlineColor: style?.outlineColor ?? null,
+      boxShadow: style?.boxShadow ?? null,
+    };
+  })()`);
+}
+
+async function keyboardActivate({ cdp, recorder, name, targetLocator, readyExpression }) {
+  const startSequence = recorder.currentSequence();
+  const before = await snapshot(cdp);
+  const tabPath = [];
+  let focus = await focusState(cdp, targetLocator);
+  for (let index = 0; index < 80 && focus.targetPresent && !focus.focused; index += 1) {
+    await pressKey(cdp, 'Tab', 'Tab', 9);
+    await sleep(25);
+    const active = await evaluate(cdp, `(() => ({
+      tag: document.activeElement?.tagName ?? null,
+      text: String(document.activeElement?.textContent ?? document.activeElement?.getAttribute?.('aria-label') ?? '')
+        .replace(/\s+/g, ' ').trim().slice(0, 120),
+    }))()`);
+    if (tabPath.length < 20) tabPath.push(active);
+    focus = await focusState(cdp, targetLocator);
+  }
+
+  const actionId = `keyboard-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  let trustedEvent = null;
+  let ready = false;
+  let readyError = null;
+  if (focus.focused) {
+    await armTrustedClickObservation(cdp, actionId);
+    await pressKey(cdp, 'Enter', 'Enter', 13);
+    trustedEvent = await recorder.waitForTrustedEvent(actionId);
+    try {
+      await waitForExpression(cdp, readyExpression, 20_000);
+      ready = true;
+    } catch (error) {
+      readyError = String(error?.message ?? error);
+    }
+  } else {
+    readyError = focus.targetPresent ? 'target could not be reached with Tab' : 'target missing';
+  }
+  await recorder.waitForQuiet(startSequence);
+  const endSequence = recorder.currentSequence();
+  const after = await snapshot(cdp);
+  return {
+    name,
+    locator: targetLocator,
+    tabPath,
+    focus,
+    trustedEvent,
+    trustedActivation: trustedEvent?.isTrusted === true,
+    ready,
+    readyError,
+    visibleContextChanged: before.signature !== after.signature,
+    browserUrlChanged: before.url !== after.url,
+    before: summarizeSnapshot(before),
+    after: summarizeSnapshot(after),
+    actionGate: recorder.evidenceBetween(startSequence, endSequence),
+  };
+}
+
+function breadcrumbTexts(value) {
+  return (value?.breadcrumbs ?? []).map((crumb) => crumb.text);
+}
+
+function rootBreadcrumbCorrect(value) {
+  const crumbs = value?.breadcrumbs ?? [];
+  return value?.h1 === 'Groups'
+    && crumbs.length === 1
+    && crumbs[0]?.text === 'Groups'
+    && crumbs[0]?.current === true;
+}
+
+function repositoryBreadcrumbCorrect(value) {
+  const expected = ['Groups', 'manticore', PARENT_NAMESPACE, REPOSITORY_PATH];
+  const crumbs = value?.breadcrumbs ?? [];
+  return expected.every((label, index) => crumbs[index]?.text === label)
+    && crumbs.length === expected.length
+    && crumbs.at(-1)?.current === true;
+}
+
+function routeText(url) {
+  try {
+    const parsed = new URL(url);
+    return decodeURIComponent(`${parsed.pathname}${parsed.search}${parsed.hash}`).toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+function canonicalRouteMatches(destination, url) {
+  const route = routeText(url);
+  const namespaceTokens = destination.canonicalPath?.toLowerCase().split('/').filter(Boolean) ?? [];
+  let cursor = 0;
+  const namespacePresent = namespaceTokens.every((token) => {
+    const found = route.indexOf(token, cursor);
+    if (found < 0) return false;
+    cursor = found + token.length;
+    return true;
+  });
+  if (!namespacePresent) return false;
+  if (destination.section === 'commits' && !/commit/.test(route)) return false;
+  if (destination.section === 'pull-requests' && !/pull|request|pr/.test(route)) return false;
+  if (destination.file && !route.includes(destination.file.toLowerCase())) return false;
+  if (destination.pullRequest && !route.includes(String(destination.pullRequest))) return false;
+  return true;
+}
+
+function destinationMatches(key, value) {
+  switch (key) {
+    case 'manticore':
+      return value?.groupView === true && value?.h1 === 'manticore';
+    case 'manticore/magrathea':
+      return value?.groupView === true && value?.h1 === PARENT_NAMESPACE;
+    case 'repository-code':
+      return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
+        && value?.activeTab === 'Code' && /\bmain\b/i.test(value?.currentRef ?? '');
+    case 'repository-commits':
+      return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
+        && value?.activeTab === 'Commits' && (value?.commitItems?.length ?? 0) > 0;
+    case 'project.md':
+      return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
+        && value?.activeTab === 'Code' && value?.blobHeading === 'project.md'
+        && normalizedText(value?.blobText).length > 0;
+    case 'pull-requests':
+      return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
+        && value?.activeTab === 'Pull requests'
+        && value?.pullRequestEntries?.some((entry) => entry.id === '42');
+    case 'pull-request-42':
+      return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
+        && value?.activeTab === 'Pull requests'
+        && /42/.test(value?.pullRequestDetail ?? '')
+        && normalizedText(value?.pullRequestStatus).length > 0;
+    case 'repository-collection':
+      return value?.groupView === true && value?.h1 === PARENT_NAMESPACE
+        && value?.bodyText?.includes(REPOSITORY_PATH);
+    case 'groups':
+      return rootBreadcrumbCorrect(value);
+    default:
+      return false;
+  }
+}
+
+async function inspectNarrowLayout(cdp) {
+  await evaluate(cdp, `window.scrollTo(0, 0)`);
+  await sleep(100);
+  return evaluate(cdp, `(() => {
+    const text = (node) => String(node?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    const rect = (node) => node == null ? null : (() => {
+      const box = node.getBoundingClientRect();
+      return { top: box.top, right: box.right, bottom: box.bottom, left: box.left,
+        width: box.width, height: box.height };
+    })();
+    const visible = (node) => {
+      if (!node) return false;
+      const style = getComputedStyle(node);
+      const box = node.getBoundingClientRect();
+      return style.display !== 'none' && style.visibility !== 'hidden'
+        && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
+    };
+    const selectors = [
+      '.app-header a[href]', '.breadcrumbs a[href]', '.repository-tab-nav a[href]',
+      '.repository-context-actions a[href]', '.repository-section--code button:not([disabled])',
+      '.repository-section--code a[href]',
+    ].join(',');
+    const controls = [...document.querySelectorAll(selectors)].filter(visible).map((node) => ({
+      text: text(node), rect: rect(node),
+    }));
+    const overlaps = [];
+    for (let left = 0; left < controls.length; left += 1) {
+      for (let right = left + 1; right < controls.length; right += 1) {
+        const a = controls[left].rect;
+        const b = controls[right].rect;
+        const width = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const height = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (width > 2 && height > 2) overlaps.push([controls[left].text, controls[right].text]);
+      }
+    }
+    const clipped = controls.filter(({ rect: box }) => box.left < -1 || box.right > innerWidth + 1);
+    const title = document.querySelector('.repository-header h1');
+    const current = document.querySelector('.crumb--current');
+    const activeTab = document.querySelector('.repository-tab--active');
+    const ref = document.querySelector('[data-repository-ref], .repository-ref');
+    return {
+      viewport: { width: innerWidth, height: innerHeight },
+      title: text(title),
+      currentBreadcrumb: text(current),
+      activeTab: text(activeTab),
+      selectedRef: text(ref),
+      titleVisible: visible(title),
+      breadcrumbVisible: visible(current),
+      activeTabVisible: visible(activeTab),
+      selectedRefVisible: visible(ref),
+      controls,
+      overlaps,
+      clipped,
+    };
+  })()`);
+}
+
+async function exerciseHistory(cdp) {
+  const initial = await cdp.send('Page.getNavigationHistory');
+  const result = {
+    before: {
+      currentIndex: initial.currentIndex,
+      entries: (initial.entries ?? []).map(({ id, url, title }) => ({ id, url, title })),
+    },
+    back: null,
+    forward: null,
+  };
+  const currentEntry = initial.entries?.[initial.currentIndex];
+  const previousEntry = initial.entries?.[initial.currentIndex - 1];
+  if (!currentEntry || !previousEntry) return result;
+  await cdp.send('Page.navigateToHistoryEntry', { entryId: previousEntry.id });
+  await sleep(400);
+  await waitForExpression(cdp, `document.readyState === 'complete'`, 10_000);
+  result.back = summarizeSnapshot(await snapshot(cdp));
+  await cdp.send('Page.navigateToHistoryEntry', { entryId: currentEntry.id });
+  await sleep(400);
+  await waitForExpression(cdp, `document.readyState === 'complete'`, 10_000);
+  result.forward = summarizeSnapshot(await snapshot(cdp));
+  return result;
+}
+
+async function exerciseDirectOpenAndReload(cdp, destinations) {
+  const results = [];
+  for (const destination of destinations) {
+    const directStartUrl = destination.snapshot?.url;
+    if (!directStartUrl) {
+      results.push({ key: destination.key, url: null, directMatches: false, reloadMatches: false });
+      continue;
+    }
+    await directOpen(cdp, directStartUrl);
+    await waitForApplicationSettled(cdp);
+    const directSnapshot = await snapshot(cdp);
+    await cdp.send('Page.reload', { ignoreCache: true });
+    await waitForExpression(cdp, `document.readyState === 'complete'`, 20_000);
+    await waitForApplicationSettled(cdp);
+    const reloadSnapshot = await snapshot(cdp);
+    results.push({
+      key: destination.key,
+      url: directStartUrl,
+      directMatches: destinationMatches(destination.key, directSnapshot),
+      reloadMatches: destinationMatches(destination.key, reloadSnapshot),
+      direct: summarizeSnapshot(directSnapshot),
+      reload: summarizeSnapshot(reloadSnapshot),
+    });
+  }
+  return results;
+}
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
@@ -310,1306 +1147,713 @@ async function main() {
   const outputDir = resolve(__dirname, args.output);
   await mkdir(outputDir, { recursive: true });
   const chromePath = args.chrome ?? '/usr/bin/google-chrome-stable';
+  const harnessSource = await readFile(__filename, 'utf8');
+  const harnessSourcePolicy = sourcePolicy(harnessSource);
+  if (!harnessSourcePolicy.passed) {
+    throw new Error(`Harness activation policy failed: ${JSON.stringify(harnessSourcePolicy)}`);
+  }
 
-  const viewport = { width: 1440, height: 900, mobile: false };
   const checks = {};
-  const servedTexts = [];
-  const structuralAcceptance = {
-    baselineId: STRUCTURE_BASELINE_ID,
-    expected: {
-      compactRepositoryHeader: {
-        canonicalPathInHeading: true,
-        maxViewportHeightRatio: 0.18,
-        maxTitleToBodyFontRatio: 2.5,
-      },
-      primaryNavigation: {
-        labels: ['Code', 'Commits', 'Pull requests'],
-        directlyBelowHeaderMaxViewportGapRatio: 0.08,
-        abovePrimaryContent: true,
-      },
-      defaultCodeAboveFold: ['real ref identity', 'latest commit summary', 'real file row'],
-      repositoryActions: 'contextual; no separate generic Advertised navigation card',
-      projectReadme: 'after the real file list and derived from real file content when available',
-      creation: 'listing first; creation secondary and context-bound',
-      narrowViewport: { width: 390, height: 844, controlsOverlap: false },
-      keyboard: 'repository section navigation is operable with a visible focus indicator',
-    },
-    observed: {},
-    failures: {},
-  };
-  function recordStructuralCheck(name, passed, failure) {
+  const checkEvidence = {};
+  const failedAcceptance = {};
+  const actions = [];
+  const keyboardActions = [];
+  const artifacts = [];
+  const destinations = { desktop: [], narrow: [] };
+
+  function recordCheck(name, passed, evidence) {
     checks[name] = passed === true;
-    if (passed !== true) structuralAcceptance.failures[name] = failure;
+    checkEvidence[name] = evidence;
+    if (passed !== true) failedAcceptance[name] = { passed: false, evidenceKey: name };
   }
 
   const chrome = await launchChrome(chromePath);
-  const { cdp } = await createPage(chrome, viewport);
+  const { cdp } = await createPage(chrome, VIEWPORTS.desktop);
+  const recorder = createRecorder(cdp);
+
+  async function pointer(name, targetLocator, readyExpression, viewportName, journey) {
+    const result = await physicalActivate({
+      cdp, recorder, name, targetLocator, readyExpression, viewportName, journey,
+    });
+    actions.push(result);
+    return result;
+  }
+
+  async function openManticore(prefix, viewportName, journey) {
+    return pointer(
+      `${prefix}:manticore`,
+      locator('.entity-title--link', 'manticore'),
+      `document.querySelector('.view-stack--group h1')?.textContent.trim() === 'manticore'
+        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
+      viewportName,
+      journey,
+    );
+  }
+
+  async function openMagrathea(prefix, viewportName, journey) {
+    return pointer(
+      `${prefix}:manticore-magrathea`,
+      locator('.entity-title--link', PARENT_NAMESPACE),
+      `document.querySelector('.view-stack--group h1')?.textContent.trim() === ${JSON.stringify(PARENT_NAMESPACE)}
+        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
+      viewportName,
+      journey,
+    );
+  }
+
+  async function openGit(prefix, viewportName, journey) {
+    return pointer(
+      `${prefix}:manticore-magrathea-git`,
+      locator('.entity-title--link', REPOSITORY_PATH),
+      `document.querySelector('.view-stack--repository h1')?.textContent.trim() === ${JSON.stringify(REPOSITORY_PATH)}
+        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'
+        && Boolean(document.querySelector('.repository-page'))`,
+      viewportName,
+      journey,
+    );
+  }
 
   try {
-    async function waitForText(text, timeout = 25_000) {
-      const quoted = JSON.stringify(text);
-      await waitForExpression(
-        cdp,
-        `document.body?.innerText.includes(${quoted})`,
-        timeout,
-      );
-    }
-    async function hasText(text) {
-      const quoted = JSON.stringify(text);
-      return Boolean(await evaluate(cdp, `document.body?.innerText.includes(${quoted})`));
-    }
-    async function clickEntity(label) {
-      const quoted = JSON.stringify(label);
-      const clicked = await evaluate(cdp, `
-        (() => {
-          const label = ${quoted};
-          const target = [...document.querySelectorAll('.entity-title--link')]
-            .find((element) => element.textContent.trim() === label);
-          if (!target) return false;
-          target.closest('.entity-card')?.click();
-          return true;
-        })()`);
-      if (!clicked) throw new Error('Chrome could not activate entity ' + label);
-    }
-    async function clickTab(label) {
-      const quoted = JSON.stringify(label);
-      const clicked = await evaluate(cdp, `
-        (() => {
-          const label = ${quoted};
-          const target = [...document.querySelectorAll('.repository-tab')]
-            .find((element) => element.textContent.trim() === label);
-          if (!target) return false;
-          target.click();
-          return true;
-        })()`);
-      if (!clicked) throw new Error('Chrome could not activate tab ' + label);
-    }
-    async function clickFileEntry(label) {
-      const quoted = JSON.stringify(label);
-      const clicked = await evaluate(cdp, `
-        (() => {
-          const label = ${quoted};
-          const target = [...document.querySelectorAll('.file-browser-entry')]
-            .find((element) => element.textContent.trim() === label);
-          if (!target) return false;
-          target.click();
-          return true;
-        })()`);
-      if (!clicked) throw new Error('Chrome could not open file entry ' + label);
-    }
-    async function clickPullRequest(prId) {
-      const idQuoted = JSON.stringify(prId);
-      const clicked = await evaluate(cdp, `
-        (() => {
-          const id = ${idQuoted};
-          const target = document.querySelector('.pull-request-entry[data-pull-request-id="' + id + '"]');
-          if (!target) return false;
-          target.click();
-          return true;
-        })()`);
-      if (!clicked) throw new Error('Chrome could not open pull request ' + prId);
-    }
-    async function snapshot() {
-      return evaluate(cdp, SNAPSHOT_EXPRESSION);
-    }
-    async function fillAndSubmitForm(formLabel, value) {
-      const labelQuoted = JSON.stringify(formLabel);
-      const valueQuoted = JSON.stringify(value);
-      const submitted = await evaluate(cdp, `
-        (() => {
-          const form = [...document.querySelectorAll('form.create-form')]
-            .find((element) => element.getAttribute('aria-label') === ${labelQuoted});
-          if (!form) return false;
-          const input = form.querySelector('input[type="text"], input:not([type])');
-          if (!input) return false;
-          input.value = ${valueQuoted};
-          input.dispatchEvent(new Event('input', { bubbles: true }));
-          form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-          return true;
-        })()`);
-      if (!submitted) throw new Error('Chrome could not submit form ' + formLabel);
-    }
-    async function pressKey(key, code, windowsVirtualKeyCode) {
-      await cdp.send('Input.dispatchKeyEvent', {
-        type: 'rawKeyDown',
-        key,
-        code,
-        windowsVirtualKeyCode,
-        nativeVirtualKeyCode: windowsVirtualKeyCode,
-      });
-      await cdp.send('Input.dispatchKeyEvent', {
-        type: 'keyUp',
-        key,
-        code,
-        windowsVirtualKeyCode,
-        nativeVirtualKeyCode: windowsVirtualKeyCode,
-      });
-    }
-
-    // ---- Open the live SPA on machine .161 (vite base /app/) ----
-    await navigate(cdp, LIVE_ORIGIN + '/app/index.html', `document.body?.innerText.includes('engineering')`);
-
-    const home = await snapshot();
-    if (!home.bodyText.includes('engineering')) throw new Error('live root listing lacks engineering');
-    if (!home.bodyText.includes('test2') || !home.bodyText.includes('visual-test')) {
-      throw new Error('live root listing lacks test2/visual-test; got ' + JSON.stringify(home.bodyText.slice(0, 160)));
-    }
-    if (!home.createForms.some((f) => f === 'Create root group')) {
-      throw new Error('root page lost create-root-group form');
-    }
-    checks.rootListing = true;
-    checks.createFormsOnRoot = true;
-    servedTexts.push(home.bodyText);
-    const rootListingPriority = await evaluate(cdp, `(() => {
-      const listing = document.querySelector('.view-stack--root > .catalog-section--groups');
-      const create = document.querySelector('.view-stack--root > .catalog-section--create');
-      const rect = (node) => node == null ? null : (() => {
-        const box = node.getBoundingClientRect();
-        return { top: box.top, bottom: box.bottom, width: box.width, height: box.height };
-      })();
-      const listingRect = rect(listing);
-      const createRect = rect(create);
-      const listingBeforeCreate = Boolean(listing && (!create
-        || (listing.compareDocumentPosition(create) & Node.DOCUMENT_POSITION_FOLLOWING)));
-      const primaryCreateControls = create == null ? 0
-        : create.querySelectorAll('.button--primary, [data-action-priority="primary"]').length;
-      const explicitSecondaryAction = Boolean(create?.querySelector(
-        '.button--secondary, [data-action-priority="secondary"], [data-contextual-action], details:not([open])',
-      ));
-      return {
-        listingPresent: Boolean(listing),
-        createPresent: Boolean(create),
-        listingCardCount: listing?.querySelectorAll('.entity-card').length ?? 0,
-        listingBeforeCreate,
-        listingRect,
-        createRect,
-        createToListingHeightRatio: listingRect && createRect && listingRect.height > 0
-          ? Number((createRect.height / listingRect.height).toFixed(3)) : null,
-        primaryCreateControls,
-        explicitSecondaryAction,
-      };
-    })()`);
-    await screenshot(cdp, resolve(outputDir, 'live-root-1440x900.png'));
-
-    // ---- Click engineering -> group page ----
-    await clickEntity('engineering');
-    await waitForText('engineering/platform');
-    const engineering = await snapshot();
-    if (!engineering.bodyText.includes('engineering/platform')) {
-      throw new Error('engineering page lacks child platform; got ' + JSON.stringify(engineering.bodyText.slice(0, 120)));
-    }
-    checks.groupPage = true;
-    servedTexts.push(engineering.bodyText);
-    await screenshot(cdp, resolve(outputDir, 'live-engineering-1440x900.png'));
-
-    // ---- Click engineering/platform -> platform group page ----
-    await clickEntity('engineering/platform');
-    await waitForText('repo-001');
-    const platform = await snapshot();
-    if (!platform.bodyText.includes('repo-001')) throw new Error('platform page lacks repo-001 summary');
-    if (platform.repositoryLinkCards < 1) throw new Error('repo-001 summary not a live repository card');
-    checks.repositorySummary = true;
-    servedTexts.push(platform.bodyText);
-    const platformListingPriority = await evaluate(cdp, `(() => {
-      const listing = document.querySelector('.view-stack--group .catalog-section--repositories');
-      const create = document.querySelector('.view-stack--group > .catalog-section--create');
-      const rect = (node) => node == null ? null : (() => {
-        const box = node.getBoundingClientRect();
-        return { top: box.top, bottom: box.bottom, width: box.width, height: box.height };
-      })();
-      const listingRect = rect(listing);
-      const createRect = rect(create);
-      const listingBeforeCreate = Boolean(listing && (!create
-        || (listing.compareDocumentPosition(create) & Node.DOCUMENT_POSITION_FOLLOWING)));
-      const primaryCreateControls = create == null ? 0
-        : create.querySelectorAll('.button--primary, [data-action-priority="primary"]').length;
-      const explicitSecondaryAction = Boolean(create?.querySelector(
-        '.button--secondary, [data-action-priority="secondary"], [data-contextual-action], details:not([open])',
-      ));
-      return {
-        listingPresent: Boolean(listing),
-        createPresent: Boolean(create),
-        listingCardCount: listing?.querySelectorAll('.entity-card--repository').length ?? 0,
-        listingBeforeCreate,
-        listingRect,
-        createRect,
-        createToListingHeightRatio: listingRect && createRect && listingRect.height > 0
-          ? Number((createRect.height / listingRect.height).toFixed(3)) : null,
-        primaryCreateControls,
-        explicitSecondaryAction,
-      };
-    })()`);
-    structuralAcceptance.observed.listingPriority = {
-      rootGroups: rootListingPriority,
-      repositoryGroup: platformListingPriority,
-    };
-    const listingPages = [rootListingPriority, platformListingPriority];
-    recordStructuralCheck(
-      'listingPrecedesCreateControls',
-      listingPages.every((page) => page.listingPresent && page.listingBeforeCreate),
-      'Group/repository listings must precede any create controls.',
-    );
-    recordStructuralCheck(
-      'creationSecondaryToListing',
-      listingPages.every((page) => !page.createPresent || (
-        page.primaryCreateControls === 0
-        && (page.explicitSecondaryAction || page.createToListingHeightRatio <= 1)
-      )),
-      'Create is a full competing section with primary-styled controls instead of a secondary contextual action.',
-    );
-    await screenshot(cdp, resolve(outputDir, 'live-platform-1440x900.png'));
-
-    // ---- Click the repo-001 repository summary -> repository page ----
-    await clickEntity('engineering/platform/repo-001');
-    await waitForExpression(cdp, `Boolean(document.querySelector('.repository-page'))`, 25_000);
-    const repo = await snapshot();
-    if (!repo.bodyText.includes('engineering/platform/repo-001')) {
-      throw new Error('repository page does not identify full path; body=' + repo.bodyText.slice(0, 160));
-    }
-    if (repo.repositoryPagePresent !== true) throw new Error('repository page not rendered');
-    if (!repo.repositoryTabs.some((t) => t.includes('Code'))
-        || !repo.repositoryTabs.some((t) => t.includes('Commits'))
-        || !repo.repositoryTabs.some((t) => t.includes('Pull requests'))) {
-      throw new Error('repository page lacks Code/Commits/Pull-requests tabs; got ' + JSON.stringify(repo.repositoryTabs));
-    }
-    checks.repositoryPagePath = true;
-    checks.repositoryTabs = true;
-    servedTexts.push(repo.bodyText);
-    await screenshot(cdp, resolve(outputDir, 'live-repository-code-1440x900.png'));
-
-    // ---- Code section: one-level file browser tree (real JGit tree) ----
-    await waitForExpression(cdp, `[...document.querySelectorAll('.file-browser-entry')].length >= 2`, 25_000);
-    const tree = await snapshot();
-    if (!tree.fileBrowserEntries.includes('src') || !tree.fileBrowserEntries.includes('roadrunner.md')) {
-      throw new Error('live code tree lacks src/roadrunner.md; got ' + JSON.stringify(tree.fileBrowserEntries));
-    }
-    if (tree.fileKinds.length < 2) throw new Error('file kind markers missing');
-    checks.oneLevelTree = true;
-    servedTexts.push(tree.bodyText);
-
-    // ---- BL-REQWEB-FORGE-UX-STRUCTURE-v1 desktop repository structure ----
-    // Semantic selectors establish the intended roles; relative geometry only
-    // distinguishes compact repository chrome from the current dashboard hero.
-    const repositoryStructure = await evaluate(cdp, `(async () => {
-      const canonicalPath = 'engineering/platform/repo-001';
-      const codeRel = ${JSON.stringify(CODE_TREE_REL)};
-      const commitsRel = ${JSON.stringify(COMMITS_REL)};
-      const rect = (node) => node == null ? null : (() => {
-        const box = node.getBoundingClientRect();
-        return {
-          top: box.top, right: box.right, bottom: box.bottom, left: box.left,
-          width: box.width, height: box.height,
-        };
-      })();
-      const visible = (node) => {
-        if (!node) return false;
-        const style = getComputedStyle(node);
-        const box = node.getBoundingClientRect();
-        return style.display !== 'none' && style.visibility !== 'hidden'
-          && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
-      };
-      const aboveFold = (node) => {
-        const box = rect(node);
-        return visible(node) && box.top >= 0 && box.bottom <= innerHeight;
-      };
-      const relationJson = async (relation) => {
-        const anchor = document.querySelector(
-          '.repository-tab[data-hal-relation="' + relation + '"]',
-        );
-        const href = anchor?.getAttribute('href') ?? '';
-        if (!href) return { ok: false, status: null, href, error: 'missing advertised relation' };
-        try {
-          const response = await fetch(href, {
-            headers: { Accept: 'application/hal+json, application/json' },
-          });
-          const json = await response.json();
-          return { ok: response.ok, status: response.status, href, json };
-        } catch (error) {
-          return { ok: false, status: null, href, error: String(error) };
-        }
-      };
-      const [treeTruth, commitTruth] = await Promise.all([
-        relationJson(codeRel),
-        relationJson(commitsRel),
-      ]);
-
-      const header = document.querySelector('.view-stack--repository > .page-heading');
-      const title = header?.querySelector('h1') ?? null;
-      const headerRect = rect(header);
-      const titleStyle = title ? getComputedStyle(title) : null;
-      const bodyStyle = getComputedStyle(document.body);
-      const bodyFontSize = Number.parseFloat(bodyStyle.fontSize) || 16;
-      const titleFontSize = Number.parseFloat(titleStyle?.fontSize ?? '') || 0;
-      const artwork = header?.querySelector('.page-heading-artwork') ?? null;
-      const tabNav = document.querySelector('nav[aria-label="Repository sections"]');
-      const tabNavRect = rect(tabNav);
-      const codeSection = document.querySelector('.repository-section--code');
-      const codeRect = rect(codeSection);
-      const navGap = headerRect && tabNavRect ? tabNavRect.top - headerRect.bottom : null;
-      const interveningMajorRegions = [...document.querySelectorAll(
-        '.live-content-grid--repository, .repository-page > .section-heading',
-      )].filter((node) => {
-        if (!headerRect || !tabNavRect || !visible(node)) return false;
-        const box = node.getBoundingClientRect();
-        return box.top >= headerRect.bottom - 1 && box.bottom <= tabNavRect.top + 1;
-      }).map((node) => node.querySelector('h2')?.textContent.trim()
-        || node.className
-        || node.tagName);
-
-      const refSelector = [
-        '[data-repository-ref]',
-        '[data-ref-name]',
-        '.repository-ref',
-        '.branch-selector',
-        '[aria-label*="repository ref" i]',
-        '[aria-label*="branch" i]',
-      ].join(',');
-      const refNode = document.querySelector(refSelector);
-      const refText = (refNode?.value ?? refNode?.textContent
-        ?? refNode?.getAttribute('aria-label') ?? '').replace(/\\s+/g, ' ').trim();
-      const expectedRef = treeTruth.json?.ref ?? '';
-      const shortRef = expectedRef.split('/').filter(Boolean).at(-1) ?? '';
-      const refMatchesBackend = Boolean(expectedRef && refNode && (
-        refText.includes(expectedRef) || (shortRef && refText.includes(shortRef))
-      ));
-
-      let latestNode = document.querySelector([
-        '[data-latest-commit]',
-        '.latest-commit',
-        '.latest-commit-summary',
-        '[aria-label*="latest commit" i]',
-      ].join(','));
-      if (!latestNode) {
-        const heading = [...document.querySelectorAll('h2, h3, h4')]
-          .find((node) => /^latest commit\b/i.test(node.textContent.trim()));
-        latestNode = heading?.closest('section, article, aside') ?? heading?.parentElement ?? null;
-      }
-      const latestText = latestNode?.textContent.replace(/\\s+/g, ' ').trim() ?? '';
-      const expectedTip = commitTruth.json?.capturedTip
-        ?? commitTruth.json?.commits?.[0]?.objectId
-        ?? treeTruth.json?.commitId
-        ?? '';
-      const tipMatchesBackend = Boolean(expectedTip && latestNode && [
-        expectedTip,
-        expectedTip.slice(0, 12),
-        expectedTip.slice(0, 7),
-      ].some((candidate) => candidate && latestText.includes(candidate)));
-
-      const firstFileRow = document.querySelector('.repository-section--code .file-browser-item');
-      const firstFileName = firstFileRow?.querySelector('.file-browser-entry')
-        ?.textContent.trim() ?? '';
-      const backendEntries = Array.isArray(treeTruth.json?.entries)
-        ? treeTruth.json.entries.map((entry) => entry?.path).filter(Boolean)
-        : [];
-      const genericNavigationTitles = [...document.querySelectorAll('h2, h3')]
-        .filter((node) => node.textContent.trim() === 'Advertised navigation')
-        .filter((node) => visible(node))
-        .map((node) => node.textContent.trim());
-      const uncontextualRelationControls = [...document.querySelectorAll('[data-hal-relation]')]
-        .filter((node) => visible(node))
-        .filter((node) => !node.closest(
-          '.repository-tab-nav, .repository-section, .breadcrumbs',
-        ))
-        .map((node) => ({
-          relation: node.getAttribute('data-hal-relation'),
-          text: node.textContent.replace(/\\s+/g, ' ').trim(),
-        }));
-
-      const headerHeightRatio = headerRect ? headerRect.height / innerHeight : null;
-      const titleToBodyFontRatio = titleFontSize / bodyFontSize;
-      const maxNavGap = innerHeight * 0.08;
-      return {
-        viewport: { width: innerWidth, height: innerHeight },
-        canonicalPath,
-        header: {
-          title: title?.textContent.trim() ?? '',
-          rect: headerRect,
-          heightToViewportRatio: headerHeightRatio == null
-            ? null : Number(headerHeightRatio.toFixed(3)),
-          titleFontSize,
-          bodyFontSize,
-          titleToBodyFontRatio: Number(titleToBodyFontRatio.toFixed(3)),
-          decorativeArtworkVisible: visible(artwork),
-          canonicalPathPresent: title?.textContent.trim() === canonicalPath,
-          compact: Boolean(headerRect
-            && headerHeightRatio <= 0.18
-            && titleToBodyFontRatio <= 2.5),
-        },
-        navigation: {
-          rect: tabNavRect,
-          labels: [...document.querySelectorAll('.repository-tab')]
-            .map((node) => node.textContent.replace(/\\s+/g, ' ').trim()),
-          gapAfterHeader: navGap,
-          maxAllowedGap: maxNavGap,
-          abovePrimaryContent: Boolean(tabNavRect && codeRect && tabNavRect.bottom <= codeRect.top),
-          interveningMajorRegions,
-          directlyBelowHeader: Boolean(navGap != null && navGap >= 0 && navGap <= maxNavGap
-            && tabNavRect && codeRect && tabNavRect.bottom <= codeRect.top
-            && interveningMajorRegions.length === 0),
-        },
-        activeTab: document.querySelector('.repository-tab--active')?.textContent.trim() ?? '',
-        backendTruth: {
-          tree: {
-            ok: treeTruth.ok,
-            status: treeTruth.status,
-            href: treeTruth.href,
-            ref: expectedRef,
-            commitId: treeTruth.json?.commitId ?? '',
-            entries: backendEntries,
-          },
-          commits: {
-            ok: commitTruth.ok,
-            status: commitTruth.status,
-            href: commitTruth.href,
-            ref: commitTruth.json?.ref ?? '',
-            capturedTip: expectedTip,
-            firstCommitId: commitTruth.json?.commits?.[0]?.objectId ?? '',
-          },
-        },
-        refIdentity: {
-          semanticCandidatePresent: Boolean(refNode),
-          text: refText,
-          rect: rect(refNode),
-          matchesBackend: refMatchesBackend,
-          aboveFold: aboveFold(refNode),
-        },
-        latestCommit: {
-          semanticCandidatePresent: Boolean(latestNode),
-          text: latestText,
-          rect: rect(latestNode),
-          matchesBackend: tipMatchesBackend,
-          aboveFold: aboveFold(latestNode),
-        },
-        firstFileRow: {
-          present: Boolean(firstFileRow),
-          name: firstFileName,
-          rect: rect(firstFileRow),
-          matchesBackend: backendEntries.includes(firstFileName),
-          aboveFold: aboveFold(firstFileRow),
-        },
-        contextualActions: {
-          genericAdvertisedNavigationCardCount: genericNavigationTitles.length,
-          uncontextualRelationControls,
-          contextual: genericNavigationTitles.length === 0
-            && uncontextualRelationControls.length === 0,
-        },
-      };
-    })()`);
-    structuralAcceptance.observed.desktopRepository = repositoryStructure;
-    recordStructuralCheck(
-      'repositoryHeaderCanonicalPath',
-      repositoryStructure.header.canonicalPathPresent,
-      'The compact repository header must identify the canonical repository path.',
-    );
-    recordStructuralCheck(
-      'repositoryHeaderCompact',
-      repositoryStructure.header.compact,
-      'The repository header exceeds compact relative height/type bounds and retains dashboard-hero composition.',
-    );
-    recordStructuralCheck(
-      'repositoryPrimaryNavDirectlyBelowHeader',
-      repositoryStructure.navigation.directlyBelowHeader,
-      'Repository section navigation is separated from the header by dashboard/context cards.',
-    );
-    recordStructuralCheck(
-      'realRefIdentityAboveFold',
-      repositoryStructure.activeTab === 'Code'
-        && repositoryStructure.refIdentity.matchesBackend
-        && repositoryStructure.refIdentity.aboveFold,
-      'Default Code does not expose the deployed tree ref identity above the 1440x900 fold.',
-    );
-    recordStructuralCheck(
-      'latestCommitSummaryAboveFold',
-      repositoryStructure.activeTab === 'Code'
-        && repositoryStructure.latestCommit.matchesBackend
-        && repositoryStructure.latestCommit.aboveFold,
-      'Default Code does not expose an above-fold latest-commit summary matching the deployed captured tip.',
-    );
-    recordStructuralCheck(
-      'realFileRowAboveFold',
-      repositoryStructure.activeTab === 'Code'
-        && repositoryStructure.firstFileRow.matchesBackend
-        && repositoryStructure.firstFileRow.aboveFold,
-      'The first real deployed file row is below the 1440x900 fold.',
-    );
-    recordStructuralCheck(
-      'contextualRepositoryActions',
-      repositoryStructure.contextualActions.contextual,
-      'A separate generic Advertised navigation card duplicates repository actions outside affected content.',
+    // Brand and Catalog are exercised from a non-root context with physical input.
+    await openRoot(cdp);
+    const initialRoot = await snapshot(cdp);
+    artifacts.push(await captureScreenshot(cdp, resolve(outputDir, 'live-red-root-1440x900.png')));
+    await openManticore('desktop-brand-setup', 'desktop', 'brand-from-non-root');
+    const brand = await pointer(
+      'desktop:brand-home-from-manticore',
+      locator('.brand'),
+      `Boolean(document.querySelector('.view-stack--root'))
+        && document.querySelector('h1')?.textContent.trim() === 'Groups'
+        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
+      'desktop',
+      'brand-from-non-root',
     );
 
-    // ---- Open roadrunner.md blob at root; verify decoded content ----
-    await clickFileEntry('roadrunner.md');
-    await waitForExpression(cdp, `Boolean(document.querySelector('.file-blob')) && document.querySelector('.file-blob').textContent.includes('Road-Runner')`, 25_000);
-    const blobOk = await snapshot();
-    if (!blobOk.blobHeading.includes('roadrunner.md')) throw new Error('blob heading missing roadrunner.md');
-    if (!blobOk.blob.includes('Road-Runner')) throw new Error('blob content did not decode; got ' + JSON.stringify(blobOk.blob.slice(0, 40)));
-    checks.blobDecodes = true;
-    await screenshot(cdp, resolve(outputDir, 'live-repository-blob-1440x900.png'));
-
-    // ---- Code tab returns to root tree; open src one level deeper ----
-    await clickTab('Code');
-    await waitForExpression(cdp, `[...document.querySelectorAll('.file-browser-entry')].some(e => e.textContent.trim() === 'src')`, 25_000);
-    await clickFileEntry('src');
-    await waitForExpression(cdp, `[...document.querySelectorAll('.file-browser-entry')].some(e => e.textContent.trim().includes('App.java'))`, 25_000);
-    const dirTree = await snapshot();
-    if (!dirTree.fileBrowserEntries.some((e) => e.includes('App.java'))) {
-      throw new Error('src directory tree lacks App.java; got ' + JSON.stringify(dirTree.fileBrowserEntries));
-    }
-    checks.directoryBrowse = true;
-
-    // ---- Open App.java blob; verify real decoded content (not unavailable) ----
-    await clickFileEntry('src/App.java');
-    await waitForExpression(cdp, `Boolean(document.querySelector('.file-blob')) && document.querySelector('.file-blob').textContent.includes('package roadrunner')`, 25_000);
-    const appBlob = await snapshot();
-    if (!appBlob.blob.includes('package roadrunner')) {
-      throw new Error('App.java blob did not decode real content; got ' + JSON.stringify(appBlob.blob.slice(0, 40)));
-    }
-    checks.blobDecodesReal = true;
-
-    // ---- Commits section: real commit list renders ----
-    await clickTab('Commits');
-    await waitForExpression(cdp, `[...document.querySelectorAll('.commit-item')].length >= 1`, 25_000);
-    const commits = await snapshot();
-    if (commits.commitItems.length < 1) throw new Error('live commit list did not render');
-    if (!commits.commitObjectIds.some((id) => id && id !== '—')) throw new Error('commit object ids not rendered');
-    checks.commitsSection = true;
-    servedTexts.push(commits.bodyText);
-    await screenshot(cdp, resolve(outputDir, 'live-repository-commits-1440x900.png'));
-
-    // ---- Pull requests section: live open-PR listing (REQ-WEB-002) ----
-    await clickTab('Pull requests');
-    await waitForExpression(cdp, `[...document.querySelectorAll('.pull-request-entry')].length >= 1`, 25_000);
-    const pr = await snapshot();
-    if (!pr.pullRequestEntries.some((id) => id === '42')) {
-      throw new Error('pull-requests listing did not render PR 42; got ' + JSON.stringify(pr.pullRequestEntries));
-    }
-    checks.pullRequestsList = true;
-    servedTexts.push(pr.bodyText);
-    await screenshot(cdp, resolve(outputDir, 'live-repository-pull-requests-1440x900.png'));
-
-    // ---- Open pull request 42 (REQ-WEB-002: PR detail preserves repository context) ----
-    await clickPullRequest('42');
-    await waitForExpression(cdp, `document.body?.innerText.includes('engineering/platform/repo-001') && document.body?.innerText.includes('PR 42') && document.body?.innerText.includes('OPEN')`, 25_000);
-    const prDetail = await snapshot();
-    if (!prDetail.bodyText.includes('engineering/platform/repo-001')) throw new Error('PR detail lost repository context');
-    if (!prDetail.bodyText.includes('PR 42')) throw new Error('PR detail missing PR number');
-    if (!prDetail.bodyText.includes('OPEN')) throw new Error('PR detail missing status; got ' + JSON.stringify(prDetail.bodyText.slice(0, 120)));
-    checks.prDetailContext = true;
-    servedTexts.push(prDetail.bodyText);
-    await screenshot(cdp, resolve(outputDir, 'live-repository-pr-42-1440x900.png'));
-
-    // ---- Return to Code preserving repository context (REQ-WEB-002) ----
-    await clickTab('Code');
-    await waitForExpression(cdp, `Boolean(document.querySelector('.repository-page')) && [...document.querySelectorAll('.file-browser-entry')].length >= 1`, 25_000);
-    const backToCode = await snapshot();
-    if (!backToCode.bodyText.includes('engineering/platform/repo-001')) throw new Error('returning to code lost repository context');
-    if (backToCode.activeTab !== 'Code') throw new Error('Code tab not active after return');
-    checks.returnToCode = true;
-
-    // ---- Breadcrumbs / header IA (REQ-WEB-003) + original branding ----
-    const ia = await snapshot();
-    if (!ia.breadcrumbsText.includes('Groups')
-        || !ia.breadcrumbsText.includes('engineering')
-        || !ia.breadcrumbsText.includes('repo-001')) {
-      throw new Error('breadcrumb trail incomplete; got ' + JSON.stringify(ia.breadcrumbsText));
-    }
-    if (!ia.navLabels.includes('Repository sections')) throw new Error('repository tab nav landmark missing');
-    if (!ia.navLabels.includes('Context breadcrumbs')) throw new Error('breadcrumbs nav landmark missing');
-    if (!ia.brandText.includes('Magrathea')) throw new Error('original Magrathea brand absent');
-    if (!ia.catalogPlanned.some((s) => /explore/i.test(s))) throw new Error('planned Explore primary item missing');
-    checks.breadcrumbIa = true;
-    checks.headerIa = true;
-    servedTexts.push(ia.bodyText);
-
-    // ---- No GitHub/GitLab/Octocat/Tanuki marks in served surface or DOM ----
-    const domLower = ia.bodyText.toLowerCase();
-    for (const vendor of ['github', 'gitlab', 'octocat', 'tanuki']) {
-      if (domLower.includes(vendor)) {
-        throw new Error('vendor branding present in rendered DOM: ' + vendor);
-      }
-    }
-    checks.originalBranding = true;
-    checks.noVendorMarks = true;
-
-    // ---- REQ-WEB-020 regression: create forms + live reload still render ----
-    await clickTab('Code');
-    await waitForExpression(cdp, `Boolean(document.querySelector('.repository-page')) && [...document.querySelectorAll('.file-browser-entry')].length >= 1`, 25_000);
-    const regression = await snapshot();
-    if (!regression.createForms.some((f) => f === 'Create repository')) {
-      throw new Error('repository page lost create-repository form');
-    }
-    checks.createFormsOnRepository = true;
-
-    // ---- AC-LINK-1: planned nav items are non-interactive, not link-styled dead clicks ----
-    const planned = await evaluate(cdp, `(() => {
-      const plannedNodes = [...document.querySelectorAll('.global-navigation-link--planned, [aria-disabled="true"], .repository-tab--inert, .file-browser-entry--inert')];
-      return plannedNodes.map((n) => ({ tag: n.tagName, href: n.getAttribute('href'), inert: n.classList.contains('--inert') || n.getAttribute('aria-disabled') === 'true' }));
-    })()`);
-    for (const node of planned) {
-      if (node.tag === 'A' && node.href) {
-        throw new Error('AC-LINK-1 planned item rendered as link-styled dead click: ' + JSON.stringify(node));
-      }
-    }
-    checks.plannedNonInteractive = true;
-
-    // ---- AC-LINK-2: breadcrumb crumb click navigates to the group page, not raw JSON ----
-    const crumbResult = await evaluate(cdp, `(() => {
-      const crumb = [...document.querySelectorAll('.crumb')].find((c) => c.tagName === 'A' && c.textContent.trim() === 'engineering');
-      if (!crumb) return false;
-      crumb.click();
-      return true;
-    })()`);
-    if (crumbResult) {
-      await waitForExpression(cdp, `document.body?.innerText.includes('engineering/platform') && !document.body?.innerText.includes('"_links"')`, 20_000);
-    }
-    const afterCrumb = await snapshot();
-    if (!afterCrumb.bodyText.includes('engineering/platform')) {
-      throw new Error('AC-LINK-2 breadcrumb did not navigate to group page; got ' + JSON.stringify(afterCrumb.bodyText.slice(0, 80)));
-    }
-    if (/"_links"|"groups"|HAL/.test(afterCrumb.bodyText.slice(0, 120))) {
-      throw new Error('AC-LINK-2 breadcrumb navigated to raw JSON; got ' + JSON.stringify(afterCrumb.bodyText.slice(0, 80)));
-    }
-    checks.breadcrumbLinkWorks = true;
-
-    await screenshot(cdp, resolve(outputDir, 'live-final-repository-1440x900.png'));
-
-    // ---- AC-LINK-2 exhaustive: brand + Catalog primary anchors navigate to the
-    // working SPA home (not a 404 / raw JSON), and every clickable a[href] on the
-    // served root + repository pages resolves to a working route or truthful inert
-    // state (no dead link-styled anchor). Reviewer findings RQR-WEB003-LINK-001 +
-    // RQR-WEB003-E2E-001: the previous live E2E never activated the brand or
-    // Catalog, so href="/" -> HTTP 404 went undetected.
-
-    async function clickBrand() {
-      const clicked = await evaluate(cdp, `(() => {
-        const brand = document.querySelector('.brand');
-        if (!brand) return false;
-        brand.click();
-        return true;
-      })()`);
-      if (!clicked) throw new Error('Chrome could not activate the brand anchor');
-    }
-    async function waitForRenderedRoot(timeout = 25_000) {
-      await waitForExpression(cdp, `Boolean(document.querySelector('.view-stack--root'))
-        && [...document.querySelectorAll('.entity-title--link')]
-          .some((node) => node.textContent.trim() === 'engineering')
-        && !document.body.innerText.includes('404')
-        && !document.body.innerText.includes('"_links"')`, timeout);
-    }
-    // Return to the deployed root (namespace catalog) via the brand anchor's full
-    // document navigation; avoid reloading an already-rendered root because an
-    // immediate readiness probe could otherwise observe the outgoing document.
-    async function restoreRootPage() {
-      const alreadyAtRoot = await evaluate(cdp, `Boolean(document.querySelector('.view-stack--root'))
-        && [...document.querySelectorAll('.entity-title--link')]
-          .some((node) => node.textContent.trim() === 'engineering')`);
-      if (alreadyAtRoot) return;
-      await clickBrand();
-      await waitForRenderedRoot();
-      await sleep(100);
-    }
-    // Return to the repository page deterministically from the deployed root:
-    // engineering -> engineering/platform -> repo-001 (full reload via brand).
-    async function restoreRepositoryPage() {
-      if (await evaluate(cdp, `Boolean(document.querySelector('.repository-page'))`)) return;
-      await restoreRootPage();
-      await clickEntity('engineering');
-      await waitForText('engineering/platform');
-      await clickEntity('engineering/platform');
-      await waitForText('repo-001');
-      await clickEntity('engineering/platform/repo-001');
-      await waitForExpression(cdp, `Boolean(document.querySelector('.repository-page'))`, 25_000);
-    }
-
-    // Enumerate every clickable a[href] on the current served page and assert each
-    // resolves to a working route or a truthful inert state. Truthful inert states
-    // are spans, never a[href]; no anchor may LOOK like a link yet dead-click.
-    //   - inert-styled a[href]            -> dead link-styled anchor (FAIL)
-    //   - in-page #fragment               -> truthful only if the target exists
-    //   - router-managed /api or urn: href -> wired click (preventDefault + router
-    //     re-render, never a document navigation to raw HAL JSON)
-    //   - document/resource href         -> must resolve over the wire (200, non-404)
-    async function assertAnchorInventory(pageLabel, pageMarkerExpr, restore) {
-      const anchors = await evaluate(cdp, `(() => {
-        const list = [...document.querySelectorAll('a[href]')];
-        return list.map((a) => {
-          const cls = a.getAttribute('class') ?? '';
-          const href = a.getAttribute('href') ?? '';
-          const inert = a.getAttribute('aria-disabled') === 'true'
-            || /--inert|--planned/.test(cls)
-            || a.classList.contains('global-navigation-link--planned');
-          return {
-            href,
-            className: cls,
-            inert,
-            fragment: href.startsWith('#'),
-            api: href.startsWith('/api/') || href.startsWith('urn:'),
-          };
-        });
-      })()`);
-      if (!Array.isArray(anchors) || anchors.length === 0) {
-        throw new Error('anchor inventory: no a[href] anchors found on ' + pageLabel);
-      }
-      const dead = [];
-      for (const node of anchors) {
-        if (node.inert) {
-          dead.push({ href: node.href, reason: 'inert item rendered as link-styled a[href]' });
-          continue;
-        }
-        if (node.fragment) {
-          const id = node.href.slice(1);
-          const exists = await evaluate(cdp, `Boolean(document.getElementById(${JSON.stringify(id)}))`);
-          if (!exists) dead.push({ href: node.href, reason: 'in-page fragment target missing' });
-          continue;
-        }
-        if (node.api) {
-          const wired = await evaluate(cdp, `(async () => {
-            const beforeUrl = location.href;
-            const anchor = [...document.querySelectorAll('a[href]')]
-              .find((a) => a.getAttribute('href') === ${JSON.stringify(node.href)});
-            if (!anchor) return { missing: true };
-            anchor.click();
-            await new Promise((r) => setTimeout(r, 200));
-            const urlChanged = location.href !== beforeUrl;
-            const rawJson = document.body.innerText.includes('"_links"')
-              || document.body.innerText.includes('"groups"')
-              || document.body.innerText.includes('"HAL"');
-            return { missing: false, wired: !urlChanged && !rawJson };
-          })()`);
-          if (wired.missing) {
-            await restore();
-            continue;
-          }
-          if (!wired.wired) {
-            dead.push({ href: node.href, reason: 'router anchor dead-clicked to raw HAL endpoint' });
-          }
-          // An away-probe re-renders the SPA on another page; return to the surface
-          // being inventoried so the next anchor is found on the same page.
-          if (!(await evaluate(cdp, pageMarkerExpr))) {
-            await restore();
-          }
-          continue;
-        }
-        // Document/resource href must resolve over the wire (200, non-404).
-        const resolved = new URL(node.href, LIVE_ORIGIN + '/app/index.html').href;
-        try {
-          const response = await fetch(resolved);
-          const text = await response.text();
-          if (response.status === 404 || text.trim().length === 0) {
-            dead.push({ href: node.href, reason: 'document href 404/empty' });
-          }
-        } catch {
-          dead.push({ href: node.href, reason: 'document href not resolvable' });
-        }
-      }
-      if (dead.length > 0) {
-        throw new Error('anchor inventory: dead link-styled anchors on ' + pageLabel + ': ' + JSON.stringify(dead));
-      }
-    }
-
-    // (a) Activate the brand anchor: it must land on the rendered root (namespace
-    // catalog), not a 404 page or raw JSON.
-    await clickBrand();
-    await waitForRenderedRoot();
-    const brandHome = await snapshot();
-    if (!brandHome.bodyText.includes('engineering')) {
-      throw new Error('brand anchor did not reach rendered root listing');
-    }
-    if (/"_links"|"groups"|HAL|404/.test(brandHome.bodyText.slice(0, 120))) {
-      throw new Error('brand anchor landed on 404/raw JSON; got ' + JSON.stringify(brandHome.bodyText.slice(0, 80)));
-    }
-    checks.brandLinkWorks = true;
-
-    // (a) Activate the Catalog primary anchor (the non-planned global nav link with
-    // an href): it must land on the rendered root, not a 404 page or raw JSON.
-    const catalogClicked = await evaluate(cdp, `(() => {
-      const catalog = [...document.querySelectorAll('.global-navigation-link')]
-        .find((n) => n.tagName === 'A' && n.getAttribute('href'));
-      if (!catalog) return false;
-      catalog.click();
-      return true;
-    })()`);
-    if (!catalogClicked) throw new Error('Chrome could not activate the Catalog anchor');
-    await waitForRenderedRoot();
-    const catalogHome = await snapshot();
-    if (!catalogHome.bodyText.includes('engineering')) {
-      throw new Error('Catalog anchor did not reach rendered root listing');
-    }
-    if (/"_links"|"groups"|HAL|404/.test(catalogHome.bodyText.slice(0, 120))) {
-      throw new Error('Catalog anchor landed on 404/raw JSON; got ' + JSON.stringify(catalogHome.bodyText.slice(0, 80)));
-    }
-    checks.catalogLinkWorks = true;
-
-    // (b) Anchor inventory on the served root page.
-    await assertAnchorInventory(
-      'served root page',
-      `document.body?.innerText.includes('engineering') && !document.body?.innerText.includes('engineering/platform')`,
-      restoreRootPage,
+    await openManticore('desktop-catalog-setup', 'desktop', 'catalog-from-non-root');
+    const catalog = await pointer(
+      'desktop:catalog-home-from-manticore',
+      locator('.global-navigation-link', 'Catalog', false),
+      `Boolean(document.querySelector('.view-stack--root'))
+        && document.querySelector('h1')?.textContent.trim() === 'Groups'
+        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
+      'desktop',
+      'catalog-from-non-root',
     );
 
-    // (b) Anchor inventory on the served repository page.
-    await restoreRepositoryPage();
-    await assertAnchorInventory(
-      'served repository page',
-      `Boolean(document.querySelector('.repository-page'))`,
-      restoreRepositoryPage,
-    );
-    checks.anchorInventoryComplete = true;
-
-    await screenshot(cdp, resolve(outputDir, 'live-link-integrity-1440x900.png'));
-
-    // ---- NEW DATA: manticore/magrathea/git visible + browsable (group -> subgroup -> repo) ----
-    await restoreRootPage();
-    await clickEntity('manticore');
-    await waitForText('manticore/magrathea');
-    const manticorePage = await snapshot();
-    if (!manticorePage.bodyText.includes('magrathea')) {
-      throw new Error('manticore page lacks magrathea subgroup; got ' + JSON.stringify(manticorePage.bodyText.slice(0, 120)));
-    }
-    await clickEntity('manticore/magrathea');
-    await waitForText('manticore/magrathea/git');
-    const magratheaPage = await snapshot();
-    if (!magratheaPage.bodyText.includes('git') || !magratheaPage.bodyText.includes('manticore/magrathea/git')) {
-      throw new Error('magrathea page lacks git repository; got ' + JSON.stringify(magratheaPage.bodyText.slice(0, 120)));
-    }
-    await clickEntity('manticore/magrathea/git');
-    await waitForText('manticore/magrathea/git');
-    await waitForExpression(cdp, `document.body?.innerText.includes('pom.xml') && Boolean(document.querySelector('.repository-page'))`, 25_000);
-    const gitRepo = await snapshot();
-    if (gitRepo.repositoryPagePresent !== true || !gitRepo.bodyText.includes('pom.xml')) {
-      throw new Error('git repository page not rendered with real tree; got ' + JSON.stringify(gitRepo.bodyText.slice(0, 120)));
-    }
-    checks.manticoreGitVisible = true;
-    await screenshot(cdp, resolve(outputDir, 'live-manticore-git-1440x900.png'));
-
-    // ---- Project description / README-style panel from real repository content ----
-    const projectPanel = await evaluate(cdp, `(() => {
-      const visible = (node) => {
-        if (!node) return false;
-        const style = getComputedStyle(node);
-        const box = node.getBoundingClientRect();
-        return style.display !== 'none' && style.visibility !== 'hidden'
-          && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
-      };
-      const rect = (node) => node == null ? null : (() => {
-        const box = node.getBoundingClientRect();
-        return { top: box.top, right: box.right, bottom: box.bottom, left: box.left,
-          width: box.width, height: box.height };
-      })();
-      const fileList = document.querySelector('.repository-section--code .file-browser-list');
-      const semanticSelectors = [
-        '[data-readme]',
-        '[data-project-description]',
-        '.readme-panel',
-        '.repository-readme',
-        '.project-readme',
-        'article[aria-label*="readme" i]',
-        'section[aria-label*="project description" i]',
-      ];
-      let panel = semanticSelectors.map((selector) => document.querySelector(selector))
-        .find((node) => visible(node)) ?? null;
-      if (!panel) {
-        const heading = [...document.querySelectorAll('h2, h3, h4')]
-          .find((node) => /^(readme|project description|about (this )?project)\b/i
-            .test(node.textContent.trim()));
-        panel = heading?.closest('section, article, aside') ?? null;
-      }
-      const fileListRect = rect(fileList);
-      const panelRect = rect(panel);
-      return {
-        fileListPresent: Boolean(fileList),
-        fileListRect,
-        panelPresent: Boolean(panel),
-        panelText: panel?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
-        panelRect,
-        panelAfterFileList: Boolean(fileListRect && panelRect
-          && panelRect.top >= fileListRect.bottom - 2),
-      };
-    })()`);
-    const projectSourcePath = gitRepo.fileBrowserEntries.find((entry) => /^readme(?:\..+)?$/i.test(entry))
-      ?? gitRepo.fileBrowserEntries.find((entry) => /^project\.md$/i.test(entry))
-      ?? null;
-    const projectSource = {
-      available: projectSourcePath != null,
-      path: projectSourcePath,
-      loadedThroughFileView: false,
-      contentSha256: null,
-      contentLength: 0,
-      tokenOverlapWithPanel: 0,
-      requiredTokenOverlap: 0,
-      error: null,
-    };
-    let projectSourceText = '';
-    if (projectSourcePath) {
-      try {
-        await clickFileEntry(projectSourcePath);
-        await waitForExpression(
-          cdp,
-          `document.querySelector('.file-blob-heading')?.textContent.includes(${JSON.stringify(projectSourcePath)})
-            && document.querySelector('.file-blob')?.textContent.length > 0`,
-          25_000,
-        );
-        const sourceSnapshot = await snapshot();
-        projectSourceText = sourceSnapshot.blob;
-        projectSource.loadedThroughFileView = projectSourceText.length > 0;
-        projectSource.contentSha256 = sha256(Buffer.from(projectSourceText));
-        projectSource.contentLength = projectSourceText.length;
-      } catch (error) {
-        projectSource.error = String(error?.message ?? error);
-      }
-    }
-    const stopWords = new Set([
-      'about', 'after', 'again', 'also', 'from', 'have', 'into', 'only', 'repository',
-      'that', 'their', 'there', 'these', 'this', 'through', 'with', 'would',
-    ]);
-    const contentTokens = (text) => [...new Set(
-      (text.toLowerCase().match(/[a-z0-9][a-z0-9-]{3,}/g) ?? [])
-        .filter((token) => !stopWords.has(token)),
-    )];
-    const sourceTokens = contentTokens(projectSourceText);
-    const panelTokens = new Set(contentTokens(projectPanel.panelText));
-    projectSource.tokenOverlapWithPanel = sourceTokens
-      .filter((token) => panelTokens.has(token)).length;
-    projectSource.requiredTokenOverlap = Math.min(3, sourceTokens.length);
-    structuralAcceptance.observed.projectReadme = {
-      canonicalPath: 'manticore/magrathea/git',
-      layout: projectPanel,
-      source: projectSource,
-    };
-    recordStructuralCheck(
-      'projectReadmeAfterFileList',
-      projectPanel.panelPresent && projectPanel.panelAfterFileList,
-      'manticore/magrathea/git has no project-description/README-style panel after its real file list.',
-    );
-    recordStructuralCheck(
-      'projectReadmeDerivedFromRealFile',
-      projectPanel.panelPresent && (
-        !projectSource.available
-        || (projectSource.loadedThroughFileView
-          && projectSource.tokenOverlapWithPanel >= projectSource.requiredTokenOverlap)
-      ),
-      'The project panel is absent or cannot be traced to the available real README/project file content.',
+    // The Groups breadcrumb is activated from a non-root page. Any synthetic
+    // /api/groups/repositories request is captured inside this exact action gate.
+    await openManticore('desktop-groups-setup', 'desktop', 'groups-breadcrumb');
+    const groupsAction = await pointer(
+      'desktop:groups-breadcrumb',
+      locator('.crumb', 'Groups'),
+      `Boolean(document.querySelector('.view-stack--root'))
+        && document.querySelector('h1')?.textContent.trim() === 'Groups'
+        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
+      'desktop',
+      'desktop-required',
     );
 
-    // Return to the real root tree before responsive and keyboard checks.
-    await clickTab('Code');
-    await waitForExpression(cdp, `[...document.querySelectorAll('.file-browser-entry')]
-      .some((entry) => entry.textContent.trim() === 'project.md')`, 25_000);
+    // Main desktop repository journey.
+    await openRoot(cdp);
+    const desktopRoot = await snapshot(cdp);
+    const desktopManticore = await openManticore('desktop', 'desktop', 'desktop-required');
+    destinations.desktop.push({ key: 'manticore', snapshot: await snapshot(cdp), action: desktopManticore.name });
+    const desktopMagrathea = await openMagrathea('desktop', 'desktop', 'desktop-required');
+    destinations.desktop.push({ key: 'manticore/magrathea', snapshot: await snapshot(cdp), action: desktopMagrathea.name });
+    const desktopGit = await openGit('desktop', 'desktop', 'desktop-required');
+    const desktopRepositoryInitial = await snapshot(cdp);
+    destinations.desktop.push({ key: 'repository-code', snapshot: desktopRepositoryInitial, action: desktopGit.name });
+    artifacts.push(await captureScreenshot(cdp, resolve(outputDir, 'live-red-repository-code-1440x900.png')));
 
-    // ---- Narrow viewport: preserve repository context without overlap ----
-    const narrowViewport = { width: 390, height: 844, mobile: true };
-    await cdp.send('Emulation.setDeviceMetricsOverride', {
-      width: narrowViewport.width,
-      height: narrowViewport.height,
-      deviceScaleFactor: 1,
-      mobile: narrowViewport.mobile,
-      screenWidth: narrowViewport.width,
-      screenHeight: narrowViewport.height,
-      positionX: 0,
-      positionY: 0,
-      dontSetVisibleSize: false,
-    });
-    await evaluate(cdp, 'window.scrollTo(0, 0)');
-    await sleep(200);
-    const narrowLayout = await evaluate(cdp, `(() => {
-      const rect = (node) => node == null ? null : (() => {
-        const box = node.getBoundingClientRect();
-        return { top: box.top, right: box.right, bottom: box.bottom, left: box.left,
-          width: box.width, height: box.height };
-      })();
-      const visible = (node) => {
-        if (!node) return false;
-        const style = getComputedStyle(node);
-        const box = node.getBoundingClientRect();
-        return style.display !== 'none' && style.visibility !== 'hidden'
-          && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
-      };
-      const fullyInInitialViewport = (node) => {
-        const box = rect(node);
-        return visible(node) && box.top >= 0 && box.bottom <= innerHeight
-          && box.left >= 0 && box.right <= innerWidth;
-      };
-      const context = document.querySelector('.context-bar');
-      const header = document.querySelector('.view-stack--repository > .page-heading');
-      const title = header?.querySelector('h1') ?? null;
-      const tabNav = document.querySelector('nav[aria-label="Repository sections"]');
-      const activeTab = document.querySelector('.repository-tab--active');
-      const currentCrumb = document.querySelector('.crumb--current');
-      const controlSelector = [
-        '.app-header a[href]',
-        '.app-header button:not([disabled])',
-        '.context-bar a[href]',
-        '.context-bar button:not([disabled])',
-        '.repository-tab-nav a[href]',
-        '.repository-tab-nav button:not([disabled])',
-        '.repository-section--code a[href]',
-        '.repository-section--code button:not([disabled])',
-        '.repository-section--code input:not([disabled])',
-      ].join(',');
-      const controls = [...document.querySelectorAll(controlSelector)]
-        .filter((node) => visible(node))
-        .map((node, index) => ({
-          index,
-          label: node.getAttribute('aria-label')
-            ?? node.textContent.replace(/\\s+/g, ' ').trim(),
-          rect: rect(node),
-        }));
-      const overlaps = [];
-      for (let left = 0; left < controls.length; left += 1) {
-        for (let right = left + 1; right < controls.length; right += 1) {
-          const a = controls[left].rect;
-          const b = controls[right].rect;
-          const overlapWidth = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-          const overlapHeight = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-          if (overlapWidth > 2 && overlapHeight > 2) {
-            overlaps.push([controls[left].label, controls[right].label]);
-          }
-        }
-      }
-      const clippedControls = controls
-        .filter(({ rect: box }) => box.left < -1 || box.right > innerWidth + 1)
-        .map(({ label, rect: box }) => ({ label, rect: box }));
-      const canonicalPath = 'manticore/magrathea/git';
-      return {
-        viewport: { width: innerWidth, height: innerHeight },
-        canonicalPath,
-        canonicalTitle: title?.textContent.trim() ?? '',
-        currentCrumb: currentCrumb?.textContent.trim() ?? '',
-        activeSection: activeTab?.textContent.trim() ?? '',
-        contextRect: rect(context),
-        headerRect: rect(header),
-        tabNavRect: rect(tabNav),
-        activeTabRect: rect(activeTab),
-        contextInitiallyVisible: fullyInInitialViewport(context),
-        headerInitiallyVisible: fullyInInitialViewport(header),
-        tabNavInitiallyVisible: fullyInInitialViewport(tabNav),
-        activeTabInitiallyVisible: fullyInInitialViewport(activeTab),
-        canonicalPathVisible: title?.textContent.trim() === canonicalPath && visible(title)
-          && currentCrumb?.textContent.trim() === canonicalPath && visible(currentCrumb),
-        controls: controls.map(({ label, rect: box }) => ({ label, rect: box })),
-        overlaps,
-        clippedControls,
-      };
-    })()`);
-    structuralAcceptance.observed.narrowLayout = narrowLayout;
-    recordStructuralCheck(
-      'narrowHeaderNavContextVisible',
-      narrowLayout.canonicalPathVisible
-        && narrowLayout.activeSection === 'Code'
-        && narrowLayout.contextInitiallyVisible
-        && narrowLayout.headerInitiallyVisible
-        && narrowLayout.tabNavInitiallyVisible
-        && narrowLayout.activeTabInitiallyVisible,
-      'At 390x844, the repository section navigation is pushed below the initial viewport by dashboard cards.',
+    const desktopCode = await pointer(
+      'desktop:code',
+      locator('.repository-tab', 'Code'),
+      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Code'
+        && document.querySelectorAll('.file-browser-entry').length > 0`,
+      'desktop',
+      'desktop-required',
     );
-    recordStructuralCheck(
-      'narrowControlsDoNotOverlap',
-      narrowLayout.overlaps.length === 0 && narrowLayout.clippedControls.length === 0,
-      'Available narrow-viewport controls overlap or extend outside the viewport.',
+    destinations.desktop[2] = { key: 'repository-code', snapshot: await snapshot(cdp), action: desktopCode.name };
+
+    const desktopCommits = await pointer(
+      'desktop:commits',
+      locator('.repository-tab', 'Commits'),
+      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Commits'
+        && document.querySelectorAll('.commit-item').length > 0`,
+      'desktop',
+      'desktop-required',
+    );
+    const desktopCommitsSnapshot = await snapshot(cdp);
+    destinations.desktop.push({ key: 'repository-commits', snapshot: desktopCommitsSnapshot, action: desktopCommits.name });
+
+    await pointer(
+      'desktop:code-before-latest-commit',
+      locator('.repository-tab', 'Code'),
+      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Code'
+        && Boolean(document.querySelector('.latest-commit-summary'))`,
+      'desktop',
+      'desktop-supporting',
+    );
+    const latestCommit = await pointer(
+      'desktop:latest-commit',
+      locator('.latest-commit-summary'),
+      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Commits'
+        && document.querySelectorAll('.commit-item').length > 0`,
+      'desktop',
+      'desktop-supporting',
     );
 
-    // ---- Keyboard-only repository navigation + browser-observed focus ring ----
-    const keyboardObservation = {
-      codeFocused: false,
-      tabFocus: null,
-      focusVisible: false,
-      focusOutline: null,
-      commitsActivated: false,
-      codeRestored: false,
-      canonicalPathPreserved: false,
-      error: null,
-    };
-    try {
-      keyboardObservation.codeFocused = await evaluate(cdp, `(() => {
-        const code = [...document.querySelectorAll('.repository-tab')]
-          .find((node) => node.textContent.trim() === 'Code');
-        if (!code || typeof code.focus !== 'function') return false;
-        code.focus();
-        return document.activeElement === code;
-      })()`);
-      await pressKey('Tab', 'Tab', 9);
-      await sleep(100);
-      const focusedTab = await evaluate(cdp, `(() => {
-        const active = document.activeElement;
-        const style = active ? getComputedStyle(active) : null;
-        return {
-          label: active?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
-          isRepositoryTab: Boolean(active?.matches?.('.repository-tab')),
-          focusVisible: Boolean(active?.matches?.(':focus-visible')),
-          outlineStyle: style?.outlineStyle ?? '',
-          outlineWidth: style?.outlineWidth ?? '',
-          outlineColor: style?.outlineColor ?? '',
-          boxShadow: style?.boxShadow ?? '',
-        };
-      })()`);
-      keyboardObservation.tabFocus = focusedTab;
-      keyboardObservation.focusVisible = focusedTab.isRepositoryTab
-        && focusedTab.label === 'Commits'
-        && focusedTab.focusVisible
-        && focusedTab.outlineStyle !== 'none'
-        && Number.parseFloat(focusedTab.outlineWidth) >= 2;
-      keyboardObservation.focusOutline = {
-        style: focusedTab.outlineStyle,
-        width: focusedTab.outlineWidth,
-        color: focusedTab.outlineColor,
-        boxShadow: focusedTab.boxShadow,
-      };
-      await pressKey('Enter', 'Enter', 13);
-      await waitForExpression(cdp, `document.querySelector('.repository-tab--active')
-        ?.textContent.trim() === 'Commits'
-        && document.querySelectorAll('.commit-item').length >= 1`, 25_000);
-      keyboardObservation.commitsActivated = true;
-      const focusedCodeForReturn = await evaluate(cdp, `(() => {
-        const code = [...document.querySelectorAll('.repository-tab')]
-          .find((node) => node.textContent.trim() === 'Code');
-        if (!code || typeof code.focus !== 'function') return false;
-        code.focus();
-        return document.activeElement === code;
-      })()`);
-      if (!focusedCodeForReturn) throw new Error('Code tab could not receive keyboard focus');
-      await pressKey('Enter', 'Enter', 13);
-      await waitForExpression(cdp, `document.querySelector('.repository-tab--active')
-        ?.textContent.trim() === 'Code'
-        && document.querySelectorAll('.file-browser-entry').length >= 1`, 25_000);
-      keyboardObservation.codeRestored = true;
-      keyboardObservation.canonicalPathPreserved = await evaluate(cdp,
-        `document.body.innerText.includes('manticore/magrathea/git')`);
-    } catch (error) {
-      keyboardObservation.error = String(error?.message ?? error);
-      try {
-        await clickTab('Code');
-        await waitForExpression(cdp, `document.querySelector('.repository-tab--active')
-          ?.textContent.trim() === 'Code'`, 10_000);
-      } catch {
-        // Preserve the primary keyboard failure in the report.
-      }
-    }
-    structuralAcceptance.observed.keyboard = keyboardObservation;
-    recordStructuralCheck(
-      'keyboardRepositoryNavigation',
-      keyboardObservation.codeFocused
-        && keyboardObservation.commitsActivated
-        && keyboardObservation.codeRestored
-        && keyboardObservation.canonicalPathPreserved,
-      'Code/Commits could not be traversed and activated with keyboard events while preserving context.',
+    await pointer(
+      'desktop:code-before-project-file',
+      locator('.repository-tab', 'Code'),
+      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Code'
+        && [...document.querySelectorAll('.file-browser-entry')]
+          .some((node) => node.textContent.trim() === 'project.md')`,
+      'desktop',
+      'desktop-supporting',
     );
-    recordStructuralCheck(
-      'visibleKeyboardFocus',
-      keyboardObservation.focusVisible,
-      'The keyboard-focused repository tab lacks a browser-observed visible focus indicator.',
+    const projectFile = await pointer(
+      'desktop:project-md',
+      locator('.file-browser-entry', 'project.md'),
+      `document.querySelector('.file-blob-heading')?.textContent.trim() === 'project.md'
+        || document.body.innerText.includes('File unavailable')`,
+      'desktop',
+      'desktop-required',
     );
+    const projectSnapshot = await snapshot(cdp);
+    destinations.desktop.push({ key: 'project.md', snapshot: projectSnapshot, action: projectFile.name });
 
-    await cdp.send('Emulation.setDeviceMetricsOverride', {
-      width: viewport.width,
-      height: viewport.height,
-      deviceScaleFactor: 1,
-      mobile: viewport.mobile,
-      screenWidth: viewport.width,
-      screenHeight: viewport.height,
-      positionX: 0,
-      positionY: 0,
-      dontSetVisibleSize: false,
-    });
-    await evaluate(cdp, 'window.scrollTo(0, 0)');
-    await sleep(100);
+    const pullRequests = await pointer(
+      'desktop:pull-requests',
+      locator('.repository-tab', 'Pull requests'),
+      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Pull requests'
+        && (document.querySelectorAll('.pull-request-entry').length > 0
+          || document.body.innerText.includes('Pull requests unavailable'))`,
+      'desktop',
+      'desktop-required',
+    );
+    const pullRequestsSnapshot = await snapshot(cdp);
+    destinations.desktop.push({ key: 'pull-requests', snapshot: pullRequestsSnapshot, action: pullRequests.name });
+    artifacts.push(await captureScreenshot(cdp, resolve(outputDir, 'live-red-pull-requests-1440x900.png')));
 
-    // ---- AC-VIS-1: retain the original Magrathea template tokens and metadata ----
-    // Run this after the UX/IA and link-integrity probes so a visual RED still
-    // demonstrates that those independent interaction checks remain exercised.
-    const visualAcceptance = {
-      expected: {
-        canvas: '#eef3ef',
-        surface: ['#fff', '#ffffff', 'white', 'rgb(255, 255, 255)', 'rgba(255, 255, 255, 1)'],
-        accent: '#0c776e',
-        night: '#08282d',
-        themeColor: '#08282d',
+    const pullRequest42 = await pointer(
+      'desktop:pull-request-42',
+      locator('.pull-request-entry', 'PR 42'),
+      `Boolean(document.querySelector('.pull-request-detail-heading'))
+        || document.body.innerText.includes('Pull request unavailable')`,
+      'desktop',
+      'desktop-required',
+    );
+    const pullRequest42Snapshot = await snapshot(cdp);
+    destinations.desktop.push({ key: 'pull-request-42', snapshot: pullRequest42Snapshot, action: pullRequest42.name });
+
+    const repositoryCollection = await pointer(
+      'desktop:repository-collection',
+      locator('.repository-context-action', 'Repository collection'),
+      `Boolean(document.querySelector('.view-stack--group'))
+        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
+      'desktop',
+      'desktop-supporting',
+    );
+    const collectionSnapshot = await snapshot(cdp);
+    destinations.desktop.push({ key: 'repository-collection', snapshot: collectionSnapshot, action: repositoryCollection.name });
+    destinations.desktop.push({ key: 'groups', snapshot: groupsAction.after, action: groupsAction.name });
+
+    const historyExercise = await exerciseHistory(cdp);
+
+    // Narrow physical-pointer journey repeats every advertised destination.
+    await setViewport(cdp, VIEWPORTS.narrow);
+    await openRoot(cdp);
+    const narrowManticore = await openManticore('narrow', 'narrow', 'narrow-required');
+    destinations.narrow.push({ key: 'manticore', snapshot: await snapshot(cdp), action: narrowManticore.name });
+    const narrowMagrathea = await openMagrathea('narrow', 'narrow', 'narrow-required');
+    destinations.narrow.push({ key: 'manticore/magrathea', snapshot: await snapshot(cdp), action: narrowMagrathea.name });
+    const narrowGit = await openGit('narrow', 'narrow', 'narrow-required');
+    const narrowRepositoryInitial = await snapshot(cdp);
+    destinations.narrow.push({ key: 'repository-code', snapshot: narrowRepositoryInitial, action: narrowGit.name });
+    const narrowLayout = await inspectNarrowLayout(cdp);
+    artifacts.push(await captureScreenshot(cdp, resolve(outputDir, 'live-red-repository-code-390x844.png')));
+
+    const narrowCode = await pointer(
+      'narrow:code', locator('.repository-tab', 'Code'),
+      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Code'
+        && document.querySelectorAll('.file-browser-entry').length > 0`,
+      'narrow', 'narrow-required',
+    );
+    destinations.narrow[2] = { key: 'repository-code', snapshot: await snapshot(cdp), action: narrowCode.name };
+    const narrowCommits = await pointer(
+      'narrow:commits', locator('.repository-tab', 'Commits'),
+      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Commits'
+        && document.querySelectorAll('.commit-item').length > 0`,
+      'narrow', 'narrow-required',
+    );
+    destinations.narrow.push({ key: 'repository-commits', snapshot: await snapshot(cdp), action: narrowCommits.name });
+    await pointer(
+      'narrow:code-before-project-file', locator('.repository-tab', 'Code'),
+      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Code'
+        && [...document.querySelectorAll('.file-browser-entry')]
+          .some((node) => node.textContent.trim() === 'project.md')`,
+      'narrow', 'narrow-supporting',
+    );
+    const narrowProject = await pointer(
+      'narrow:project-md', locator('.file-browser-entry', 'project.md'),
+      `document.querySelector('.file-blob-heading')?.textContent.trim() === 'project.md'
+        || document.body.innerText.includes('File unavailable')`,
+      'narrow', 'narrow-required',
+    );
+    destinations.narrow.push({ key: 'project.md', snapshot: await snapshot(cdp), action: narrowProject.name });
+    const narrowPullRequests = await pointer(
+      'narrow:pull-requests', locator('.repository-tab', 'Pull requests'),
+      `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Pull requests'
+        && (document.querySelectorAll('.pull-request-entry').length > 0
+          || document.body.innerText.includes('Pull requests unavailable'))`,
+      'narrow', 'narrow-required',
+    );
+    destinations.narrow.push({ key: 'pull-requests', snapshot: await snapshot(cdp), action: narrowPullRequests.name });
+    const narrowPr42 = await pointer(
+      'narrow:pull-request-42', locator('.pull-request-entry', 'PR 42'),
+      `Boolean(document.querySelector('.pull-request-detail-heading'))
+        || document.body.innerText.includes('Pull request unavailable')`,
+      'narrow', 'narrow-required',
+    );
+    destinations.narrow.push({ key: 'pull-request-42', snapshot: await snapshot(cdp), action: narrowPr42.name });
+    const narrowCollection = await pointer(
+      'narrow:repository-collection', locator('.repository-context-action', 'Repository collection'),
+      `Boolean(document.querySelector('.view-stack--group'))
+        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
+      'narrow', 'narrow-supporting',
+    );
+    destinations.narrow.push({ key: 'repository-collection', snapshot: await snapshot(cdp), action: narrowCollection.name });
+    const narrowGroups = await pointer(
+      'narrow:groups-breadcrumb', locator('.crumb', 'Groups'),
+      `Boolean(document.querySelector('.view-stack--root'))
+        && document.querySelector('h1')?.textContent.trim() === 'Groups'
+        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
+      'narrow', 'narrow-required',
+    );
+    destinations.narrow.push({ key: 'groups', snapshot: await snapshot(cdp), action: narrowGroups.name });
+
+    // Browser URLs captured at the actual destinations are directly opened and
+    // reloaded. This deliberately demonstrates whether URL state alone restores
+    // each view; no client state is injected.
+    await setViewport(cdp, VIEWPORTS.desktop);
+    const restoration = await exerciseDirectOpenAndReload(cdp, destinations.desktop.filter(
+      (destination) => destination.key !== 'groups',
+    ));
+
+    // Narrow keyboard-only traversal uses actual Tab and Enter key events.
+    await setViewport(cdp, VIEWPORTS.narrow);
+    await openRoot(cdp);
+    const keyboardSteps = [
+      {
+        name: 'keyboard:manticore', target: locator('.entity-title--link', 'manticore'),
+        ready: `document.querySelector('.view-stack--group h1')?.textContent.trim() === 'manticore'
+          && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
       },
-      observed: await evaluate(cdp, `(() => {
-        const root = getComputedStyle(document.documentElement);
-        return {
-          canvas: root.getPropertyValue('--canvas').trim(),
-          surface: root.getPropertyValue('--surface').trim(),
-          accent: root.getPropertyValue('--accent').trim(),
-          night: root.getPropertyValue('--night').trim(),
-          themeColor: document.querySelector('meta[name="theme-color"]')?.getAttribute('content')?.trim() ?? '',
-        };
-      })()`),
-    };
-    const normalizedVisual = Object.fromEntries(
-      Object.entries(visualAcceptance.observed ?? {}).map(([name, value]) => [
-        name,
-        typeof value === 'string' ? value.toLowerCase() : '',
-      ]),
-    );
-    checks.magratheaTemplateRetained = Boolean(
-      normalizedVisual.canvas === visualAcceptance.expected.canvas
-      && visualAcceptance.expected.surface.includes(normalizedVisual.surface)
-      && normalizedVisual.night === visualAcceptance.expected.night
-      && normalizedVisual.themeColor === visualAcceptance.expected.themeColor,
-    );
-    checks.magratheaTealAccent = normalizedVisual.accent === visualAcceptance.expected.accent;
+      {
+        name: 'keyboard:manticore-magrathea', target: locator('.entity-title--link', PARENT_NAMESPACE),
+        ready: `document.querySelector('.view-stack--group h1')?.textContent.trim() === ${JSON.stringify(PARENT_NAMESPACE)}
+          && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
+      },
+      {
+        name: 'keyboard:manticore-magrathea-git', target: locator('.entity-title--link', REPOSITORY_PATH),
+        ready: `document.querySelector('.view-stack--repository h1')?.textContent.trim() === ${JSON.stringify(REPOSITORY_PATH)}
+          && Boolean(document.querySelector('.repository-page'))`,
+      },
+      {
+        name: 'keyboard:commits', target: locator('.repository-tab', 'Commits'),
+        ready: `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Commits'
+          && document.querySelectorAll('.commit-item').length > 0`,
+      },
+      {
+        name: 'keyboard:code', target: locator('.repository-tab', 'Code'),
+        ready: `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Code'
+          && [...document.querySelectorAll('.file-browser-entry')]
+            .some((node) => node.textContent.trim() === 'project.md')`,
+      },
+      {
+        name: 'keyboard:project-md', target: locator('.file-browser-entry', 'project.md'),
+        ready: `document.querySelector('.file-blob-heading')?.textContent.trim() === 'project.md'
+          || document.body.innerText.includes('File unavailable')`,
+      },
+      {
+        name: 'keyboard:pull-requests', target: locator('.repository-tab', 'Pull requests'),
+        ready: `document.querySelector('.repository-tab--active')?.textContent.trim() === 'Pull requests'
+          && (document.querySelectorAll('.pull-request-entry').length > 0
+            || document.body.innerText.includes('Pull requests unavailable'))`,
+      },
+      {
+        name: 'keyboard:pull-request-42', target: locator('.pull-request-entry', 'PR 42'),
+        ready: `Boolean(document.querySelector('.pull-request-detail-heading'))
+          || document.body.innerText.includes('Pull request unavailable')`,
+      },
+    ];
+    for (const step of keyboardSteps) {
+      const result = await keyboardActivate({
+        cdp, recorder, name: step.name, targetLocator: step.target, readyExpression: step.ready,
+      });
+      keyboardActions.push(result);
+      if (!result.ready) break;
+    }
 
-    // ---- Report ----
-    const failedChecks = Object.entries(checks)
-      .filter(([, passed]) => passed !== true)
-      .map(([name]) => name);
-    const passedCheckNames = Object.entries(checks)
-      .filter(([, passed]) => passed === true)
-      .map(([name]) => name);
-    const retainedCheckResults = Object.fromEntries(
-      RETAINED_CHECK_NAMES.map((name) => [name, checks[name] === true]),
+    const allRequests = recorder.allRequests();
+    const forbiddenGroupsRepositoryRequests = allRequests.filter((request) => {
+      try {
+        return new URL(request.url).pathname === '/api/groups/repositories';
+      } catch {
+        return false;
+      }
+    });
+    const actionByName = (name) => actions.find((action) => action.name === name);
+    const desktopRequired = actions.filter((action) => action.journey === 'desktop-required');
+    const narrowRequired = actions.filter((action) => action.journey === 'narrow-required');
+    const repositorySnapshots = destinations.desktop
+      .filter((destination) => ['repository-code', 'repository-commits', 'project.md', 'pull-requests', 'pull-request-42']
+        .includes(destination.key))
+      .map((destination) => destination.snapshot);
+    const routeExpectations = [
+      { key: 'manticore', canonicalPath: 'manticore' },
+      { key: 'manticore/magrathea', canonicalPath: PARENT_NAMESPACE },
+      { key: 'repository-code', canonicalPath: REPOSITORY_PATH, section: 'code' },
+      { key: 'repository-commits', canonicalPath: REPOSITORY_PATH, section: 'commits' },
+      { key: 'project.md', canonicalPath: REPOSITORY_PATH, section: 'code', file: 'project.md' },
+      { key: 'pull-requests', canonicalPath: REPOSITORY_PATH, section: 'pull-requests' },
+      { key: 'pull-request-42', canonicalPath: REPOSITORY_PATH, section: 'pull-requests', pullRequest: 42 },
+      { key: 'repository-collection', canonicalPath: PARENT_NAMESPACE },
+    ];
+    const routeEvidence = destinations.desktop
+      .filter((destination) => destination.key !== 'groups')
+      .map((destination) => {
+        const expected = routeExpectations.find((candidate) => candidate.key === destination.key);
+        return {
+          key: destination.key,
+          url: destination.snapshot?.url,
+          canonical: expected ? canonicalRouteMatches(expected, destination.snapshot?.url) : false,
+        };
+      });
+    const successfulRequiredActions = [...desktopRequired, ...narrowRequired]
+      .filter((action) => action.trustedActivation && action.ready);
+    const apiEvidence = allRequests.filter((request) => /\/api\//.test(request.url)).map((request) => ({
+      method: request.method,
+      url: request.url,
+      status: request.status,
+      loadingFailed: request.loadingFailed,
+    }));
+    const relevantBackendEvidence = {
+      tree: apiEvidence.filter((request) => /\/tree(?:\?|$)/.test(request.url)),
+      commits: apiEvidence.filter((request) => /\/commits(?:\?|$)/.test(request.url)),
+      files: apiEvidence.filter((request) => /\/file(?:\?|$)/.test(request.url)),
+      pullRequests: apiEvidence.filter((request) => /\/pull-requests(?:\/|\?|$)/.test(request.url)),
+    };
+
+    recordCheck('harnessRejectsSyntheticActivation', harnessSourcePolicy.passed, harnessSourcePolicy);
+    recordCheck(
+      'desktopPhysicalPointerAdmission',
+      desktopRequired.every((action) => action.admission?.admitted === true),
+      desktopRequired.map((action) => ({ name: action.name, admitted: action.admission?.admitted, failure: action.admission?.failure })),
     );
-    const retainedFailedChecks = Object.entries(retainedCheckResults)
-      .filter(([, passed]) => passed !== true)
-      .map(([name]) => name);
-    const structuralCheckNames = Object.keys(checks)
-      .filter((name) => !RETAINED_CHECK_NAMES.includes(name));
+    recordCheck(
+      'narrowPhysicalPointerAdmission',
+      narrowRequired.every((action) => action.admission?.admitted === true),
+      narrowRequired.map((action) => ({ name: action.name, admitted: action.admission?.admitted, failure: action.admission?.failure })),
+    );
+    recordCheck(
+      'allPointerEventsTrusted',
+      [...desktopRequired, ...narrowRequired].every((action) => action.trustedActivation === true),
+      [...desktopRequired, ...narrowRequired].map((action) => ({ name: action.name, trustedEvent: action.trustedEvent })),
+    );
+    recordCheck(
+      'brandReturnsHomeFromNonRoot',
+      brand.ready && brand.after?.h1 === 'Groups' && brand.after?.entityTitles?.includes('manticore'),
+      brand,
+    );
+    recordCheck(
+      'catalogReturnsHomeFromNonRoot',
+      catalog.ready && catalog.after?.h1 === 'Groups' && catalog.after?.entityTitles?.includes('manticore'),
+      catalog,
+    );
+    recordCheck(
+      'rootGroupsBreadcrumbCorrect',
+      [initialRoot, desktopRoot, brand.after, catalog.after, groupsAction.after, narrowGroups.after]
+        .every(rootBreadcrumbCorrect),
+      [initialRoot, desktopRoot, brand.after, catalog.after, groupsAction.after, narrowGroups.after]
+        .map((value) => ({ h1: value?.h1, breadcrumbs: value?.breadcrumbs })),
+    );
+    recordCheck(
+      'groupsNeverRequestsSyntheticRepositoryCollection',
+      forbiddenGroupsRepositoryRequests.length === 0,
+      forbiddenGroupsRepositoryRequests.map((request) => ({ url: request.url, status: request.status })),
+    );
+    recordCheck(
+      'canonicalNamespaceJourneyDesktop',
+      desktopManticore.ready && desktopMagrathea.ready && desktopGit.ready
+        && destinations.desktop.slice(0, 3).every((destination) => destinationMatches(destination.key, destination.snapshot)),
+      destinations.desktop.slice(0, 3).map((destination) => ({ key: destination.key, snapshot: summarizeSnapshot(destination.snapshot) })),
+    );
+    recordCheck(
+      'canonicalNamespaceJourneyNarrow',
+      narrowManticore.ready && narrowMagrathea.ready && narrowGit.ready
+        && destinations.narrow.slice(0, 3).every((destination) => destinationMatches(destination.key, destination.snapshot)),
+      destinations.narrow.slice(0, 3).map((destination) => ({ key: destination.key, snapshot: summarizeSnapshot(destination.snapshot) })),
+    );
+    recordCheck(
+      'repositoryCodeShowsMainLatestCommitAndProjectFile',
+      desktopRepositoryInitial.repositoryTitle === REPOSITORY_PATH
+        && /\bmain\b/i.test(desktopRepositoryInitial.currentRef)
+        && normalizedText(desktopRepositoryInitial.latestCommit).length > 0
+        && desktopRepositoryInitial.fileEntries.includes('project.md'),
+      summarizeSnapshot(desktopRepositoryInitial),
+    );
+    recordCheck(
+      'commitsDestinationUsable',
+      destinationMatches('repository-commits', desktopCommitsSnapshot)
+        && destinationMatches('repository-commits', destinations.narrow.find((item) => item.key === 'repository-commits')?.snapshot),
+      { desktop: summarizeSnapshot(desktopCommitsSnapshot), narrow: summarizeSnapshot(destinations.narrow.find((item) => item.key === 'repository-commits')?.snapshot) },
+    );
+    recordCheck(
+      'latestCommitControlUsable',
+      latestCommit.ready && latestCommit.after?.activeTab === 'Commits' && latestCommit.after?.commitCount > 0,
+      latestCommit,
+    );
+    recordCheck(
+      'projectFileDestinationUsable',
+      destinationMatches('project.md', projectSnapshot)
+        && destinationMatches('project.md', destinations.narrow.find((item) => item.key === 'project.md')?.snapshot),
+      { desktop: summarizeSnapshot(projectSnapshot), narrow: summarizeSnapshot(destinations.narrow.find((item) => item.key === 'project.md')?.snapshot) },
+    );
+    recordCheck(
+      'pullRequestsCollectionUsable',
+      destinationMatches('pull-requests', pullRequestsSnapshot)
+        && destinationMatches('pull-requests', destinations.narrow.find((item) => item.key === 'pull-requests')?.snapshot),
+      { desktop: summarizeSnapshot(pullRequestsSnapshot), narrow: summarizeSnapshot(destinations.narrow.find((item) => item.key === 'pull-requests')?.snapshot) },
+    );
+    recordCheck(
+      'pullRequest42Usable',
+      destinationMatches('pull-request-42', pullRequest42Snapshot)
+        && destinationMatches('pull-request-42', destinations.narrow.find((item) => item.key === 'pull-request-42')?.snapshot),
+      { desktop: summarizeSnapshot(pullRequest42Snapshot), narrow: summarizeSnapshot(destinations.narrow.find((item) => item.key === 'pull-request-42')?.snapshot) },
+    );
+    recordCheck(
+      'canonicalRepositoryBreadcrumbPreserved',
+      repositorySnapshots.every(repositoryBreadcrumbCorrect),
+      repositorySnapshots.map((value) => breadcrumbTexts(value)),
+    );
+    recordCheck(
+      'fullRepositoryTitlePreserved',
+      repositorySnapshots.every((value) => value?.repositoryTitle === REPOSITORY_PATH),
+      repositorySnapshots.map((value) => ({ title: value?.repositoryTitle, section: value?.activeTab, file: value?.blobHeading, pr: value?.pullRequestDetail })),
+    );
+    recordCheck(
+      'repositoryCollectionPreservesFullNamespace',
+      destinationMatches('repository-collection', collectionSnapshot)
+        && destinationMatches('repository-collection', destinations.narrow.find((item) => item.key === 'repository-collection')?.snapshot),
+      { desktop: summarizeSnapshot(collectionSnapshot), narrow: summarizeSnapshot(destinations.narrow.find((item) => item.key === 'repository-collection')?.snapshot) },
+    );
+    recordCheck(
+      'canonicalDeepLinkRoutes',
+      routeEvidence.every((route) => route.canonical),
+      routeEvidence,
+    );
+    const advertisedDesktopLocations = destinations.desktop.filter((destination) => destination.key !== 'groups');
+    const uniqueDesktopUrls = new Set(advertisedDesktopLocations.map((destination) => destination.snapshot?.url));
+    recordCheck(
+      'distinctBrowserLocations',
+      uniqueDesktopUrls.size === advertisedDesktopLocations.length,
+      { expectedDistinct: advertisedDesktopLocations.length, observedDistinct: uniqueDesktopUrls.size, locations: advertisedDesktopLocations.map((destination) => ({ key: destination.key, url: destination.snapshot?.url })) },
+    );
+    recordCheck(
+      'activationChangesVisibleContextAndUrl',
+      successfulRequiredActions.length > 0
+        && successfulRequiredActions.every((action) => action.visibleContextChanged && action.browserUrlChanged),
+      successfulRequiredActions.map((action) => ({ name: action.name, visibleContextChanged: action.visibleContextChanged, browserUrlChanged: action.browserUrlChanged, beforeUrl: action.before?.url, afterUrl: action.after?.url })),
+    );
+    const allUserActions = [...actions, ...keyboardActions];
+    recordCheck(
+      'perActionConsoleAndNetworkGate',
+      allUserActions.every((action) => action.actionGate?.passed === true),
+      allUserActions.filter((action) => action.actionGate?.passed !== true).map((action) => ({ name: action.name, gate: action.actionGate })),
+    );
+    recordCheck(
+      'browserBackRestoresPreviousDestination',
+      historyExercise.back != null && destinationMatches('pull-requests', historyExercise.back),
+      historyExercise,
+    );
+    recordCheck(
+      'browserForwardRestoresNextDestination',
+      historyExercise.forward != null && destinationMatches('repository-collection', historyExercise.forward),
+      historyExercise,
+    );
+    recordCheck(
+      'directOpenRestoresEveryDestination',
+      restoration.every((result) => result.directMatches),
+      restoration,
+    );
+    recordCheck(
+      'reloadRestoresEveryDestination',
+      restoration.every((result) => result.reloadMatches),
+      restoration,
+    );
+    recordCheck(
+      'repositoryWorkSurfaceHasNoGenericCapabilityGrid',
+      desktopRepositoryInitial.genericPlannedCapabilityGridCount === 0
+        && desktopRepositoryInitial.advertisedNavigationHeadingCount === 0,
+      {
+        genericPlannedCapabilityGridCount: desktopRepositoryInitial.genericPlannedCapabilityGridCount,
+        advertisedNavigationHeadingCount: desktopRepositoryInitial.advertisedNavigationHeadingCount,
+      },
+    );
+    recordCheck(
+      'repositoryWorkSurfaceHasNoUnrelatedCreateAnotherControl',
+      desktopRepositoryInitial.createAnotherRepositoryCount === 0,
+      { createAnotherRepositoryCount: desktopRepositoryInitial.createAnotherRepositoryCount },
+    );
+    recordCheck(
+      'narrowCanonicalContextVisible',
+      narrowLayout.title === REPOSITORY_PATH
+        && narrowLayout.currentBreadcrumb === REPOSITORY_PATH
+        && narrowLayout.activeTab === 'Code'
+        && /\bmain\b/i.test(narrowLayout.selectedRef)
+        && narrowLayout.titleVisible && narrowLayout.breadcrumbVisible
+        && narrowLayout.activeTabVisible && narrowLayout.selectedRefVisible,
+      narrowLayout,
+    );
+    recordCheck(
+      'narrowControlsUnobscured',
+      narrowLayout.overlaps.length === 0 && narrowLayout.clipped.length === 0,
+      narrowLayout,
+    );
+    recordCheck(
+      'keyboardJourneyOperable',
+      keyboardActions.length === keyboardSteps.length
+        && keyboardActions.every((action) => action.focus?.focused && action.trustedActivation && action.ready),
+      keyboardActions.map((action) => ({ name: action.name, focus: action.focus, trustedEvent: action.trustedEvent, ready: action.ready, readyError: action.readyError })),
+    );
+    const reachedKeyboardActions = keyboardActions.filter((action) => action.focus?.targetPresent === true);
+    recordCheck(
+      'visibleKeyboardFocus',
+      reachedKeyboardActions.length > 0
+        && reachedKeyboardActions.every((action) => action.focus?.focusVisible
+          && action.focus?.outlineStyle !== 'none'
+          && Number.parseFloat(action.focus?.outlineWidth) >= 2),
+      keyboardActions.map((action) => ({ name: action.name, targetPresent: action.focus?.targetPresent, focusVisible: action.focus?.focusVisible, outlineStyle: action.focus?.outlineStyle, outlineWidth: action.focus?.outlineWidth, outlineColor: action.focus?.outlineColor, boxShadow: action.focus?.boxShadow })),
+    );
+    recordCheck(
+      'accessibleActionNamesRolesAndStates',
+      reachedKeyboardActions.length > 0
+        && reachedKeyboardActions.every((action) => normalizedText(action.focus?.accessibleName).length > 0
+          && ['link', 'button'].includes(action.focus?.role)
+          && action.focus?.disabled === false),
+      keyboardActions.map((action) => ({ name: action.name, targetPresent: action.focus?.targetPresent, accessibleName: action.focus?.accessibleName, role: action.focus?.role, disabled: action.focus?.disabled, current: action.focus?.current })),
+    );
+    recordCheck(
+      'realBackendRepositoryResourcesAvailable',
+      ['tree', 'commits', 'files', 'pullRequests'].every((kind) => relevantBackendEvidence[kind].length > 0
+        && relevantBackendEvidence[kind].some((request) => request.status >= 200 && request.status < 300)
+        && relevantBackendEvidence[kind].every((request) => request.status == null || request.status < 400)),
+      relevantBackendEvidence,
+    );
+    const shellLower = desktopRepositoryInitial.shellOwnedText.toLowerCase();
+    recordCheck(
+      'originalMagratheaIdentityWithoutVendorMarks',
+      /magrathea/.test(shellLower)
+        && !['github', 'gitlab', 'octocat', 'invertocat', 'tanuki'].some((vendor) => shellLower.includes(vendor)),
+      { shellOwnedText: desktopRepositoryInitial.shellOwnedText },
+    );
+    recordCheck(
+      'plannedControlsTruthfullyNonInteractive',
+      desktopRepositoryInitial.plannedControls.length > 0
+        && desktopRepositoryInitial.plannedControls.every((control) => control.disabled
+          && control.href == null && /planned/i.test(control.text)),
+      desktopRepositoryInitial.plannedControls,
+    );
+
+    const failedChecks = Object.entries(checks).filter(([, passed]) => !passed).map(([name]) => name);
+    const passedChecks = Object.entries(checks).filter(([, passed]) => passed).map(([name]) => name);
     const report = {
+      schema: 'req-web-003-trusted-browser-red-v1',
       status: failedChecks.length === 0 ? 'implemented-and-validated' : 'partial',
       outcome: failedChecks.length === 0 ? 'GREEN' : 'RED',
-      baselineId: STRUCTURE_BASELINE_ID,
-      retainedBaselineIds: ['BL-REQWEB-GHFAM-VISUAL-v1'],
-      requirements: ['REQ-WEB-001', 'REQ-WEB-002', 'REQ-WEB-003'],
+      baselineId: BASELINE_ID,
+      requirement: REQUIREMENT_ID,
+      scenario: 'Navigate a task-focused repository through reliable browser locations',
       origin: LIVE_ORIGIN,
       browser: chrome.version.Browser,
       protocolVersion: chrome.version['Protocol-Version'],
+      generatedAt: new Date().toISOString(),
       checks,
-      passedChecks: passedCheckNames.length,
-      passedCheckNames,
+      passedChecks: passedChecks.length,
+      passedCheckNames: passedChecks,
       failedChecks,
+      failedAcceptance,
       checkInventory: {
         total: Object.keys(checks).length,
-        retained: RETAINED_CHECK_NAMES.length,
-        retainedPassed: RETAINED_CHECK_NAMES.length - retainedFailedChecks.length,
-        retainedFailedChecks,
-        structural: structuralCheckNames.length,
-        structuralCheckNames,
+        passed: passedChecks.length,
+        failed: failedChecks.length,
       },
-      structuralAcceptance,
-      visualAcceptance: {
-        expected: visualAcceptance.expected,
-        observed: normalizedVisual,
+      acceptanceEvidence: {
+        rootBreadcrumbs: checkEvidence.rootGroupsBreadcrumbCorrect,
+        canonicalRoutes: routeEvidence,
+        distinctLocations: checkEvidence.distinctBrowserLocations,
+        repositoryCollection: checkEvidence.repositoryCollectionPreservesFullNamespace,
+        repositoryWorkSurface: {
+          genericPlannedCapabilityGridCount: desktopRepositoryInitial.genericPlannedCapabilityGridCount,
+          advertisedNavigationHeadingCount: desktopRepositoryInitial.advertisedNavigationHeadingCount,
+          createAnotherRepositoryCount: desktopRepositoryInitial.createAnotherRepositoryCount,
+        },
+        narrowLayout,
       },
-      servedTextHash: sha256(Buffer.from(servedTexts.join('\n'))),
-      timestamp: new Date().toISOString(),
-      evidence: 'REAL deployed backend (JGit tree/blob/commits + SQLite PR 42) through the auto-auth proxy on .161; no stubs. Relative geometry is bounded, not pixel-perfect vendor trade dress.',
+      harnessSource: {
+        sha256: sha256(Buffer.from(harnessSource)),
+        policy: harnessSourcePolicy,
+      },
+      actions: actions.map(compactAction),
+      keyboardActions: keyboardActions.map(compactAction),
+      destinations: {
+        desktop: destinations.desktop.map((destination) => ({
+          key: destination.key,
+          action: destination.action,
+          snapshot: compactLocation(summarizeSnapshot(destination.snapshot)),
+        })),
+        narrow: destinations.narrow.map((destination) => ({
+          key: destination.key,
+          action: destination.action,
+          snapshot: compactLocation(summarizeSnapshot(destination.snapshot)),
+        })),
+      },
+      historyExercise: {
+        before: historyExercise.before,
+        back: compactLocation(historyExercise.back),
+        forward: compactLocation(historyExercise.forward),
+      },
+      restoration: restoration.map((result) => ({
+        key: result.key,
+        url: result.url,
+        directMatches: result.directMatches,
+        reloadMatches: result.reloadMatches,
+        direct: compactLocation(result.direct),
+        reload: compactLocation(result.reload),
+      })),
+      backendEvidence: relevantBackendEvidence,
+      forbiddenGroupsRepositoryRequests: forbiddenGroupsRepositoryRequests.map((request) => ({
+        method: request.method, url: request.url, status: request.status,
+      })),
+      uncaughtOrConsoleErrors: recorder.allErrors(),
+      artifacts,
+      evidenceBoundary: 'Real deployed frontend and backend through the .161 auto-auth proxy; cache disabled; no Fetch interception, fixtures, stubs, DOM activation, direct location assignment, or synthetic link submission.',
       datasetRecordingRequested: false,
       datasetWriterStatus: 'NOT_APPLICABLE_FRONTEND',
     };
-    await writeFile(resolve(outputDir, 'live-browser-validation-report.json'), JSON.stringify(report, null, 2) + '\n');
+    const reportPath = resolve(outputDir, 'live-browser-validation-report.json');
+    await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+
     if (failedChecks.length > 0) {
       throw new Error(
-        STRUCTURE_BASELINE_ID
-        + ' RED; failed checks=' + failedChecks.join(',')
-        + '; retained checks GREEN=' + report.checkInventory.retainedPassed
-        + '/' + report.checkInventory.retained
-        + '; structural failures=' + JSON.stringify(structuralAcceptance.failures),
+        `${BASELINE_ID} RED; passed=${passedChecks.length}/${Object.keys(checks).length}; failed acceptance checks=${failedChecks.join(',')}`,
       );
     }
-    console.log('LIVE_BROWSER_E2E_PASS checks=' + report.passedChecks + ' origin=' + LIVE_ORIGIN);
-    console.log(JSON.stringify(report, null, 2));
+    console.log(`LIVE_BROWSER_E2E_PASS ${BASELINE_ID} checks=${passedChecks.length}`);
   } finally {
+    cdp.close();
     await chrome.stop();
   }
 }
