@@ -1,6 +1,6 @@
 {
-  "status": "partial",
-  "outcome": "RED",
+  "status": "implemented-and-validated",
+  "outcome": "GREEN",
   "baselineId": "BL-REQWEB-FORGE-UX-STRUCTURE-v1",
   "retainedBaselineIds": [
     "BL-REQWEB-GHFAM-VISUAL-v1"
@@ -19,17 +19,17 @@
     "groupPage": true,
     "repositorySummary": true,
     "listingPrecedesCreateControls": true,
-    "creationSecondaryToListing": false,
+    "creationSecondaryToListing": true,
     "repositoryPagePath": true,
     "repositoryTabs": true,
     "oneLevelTree": true,
     "repositoryHeaderCanonicalPath": true,
-    "repositoryHeaderCompact": false,
-    "repositoryPrimaryNavDirectlyBelowHeader": false,
-    "realRefIdentityAboveFold": false,
-    "latestCommitSummaryAboveFold": false,
-    "realFileRowAboveFold": false,
-    "contextualRepositoryActions": false,
+    "repositoryHeaderCompact": true,
+    "repositoryPrimaryNavDirectlyBelowHeader": true,
+    "realRefIdentityAboveFold": true,
+    "latestCommitSummaryAboveFold": true,
+    "realFileRowAboveFold": true,
+    "contextualRepositoryActions": true,
     "blobDecodes": true,
     "directoryBrowse": true,
     "blobDecodesReal": true,
@@ -48,26 +48,33 @@
     "catalogLinkWorks": true,
     "anchorInventoryComplete": true,
     "manticoreGitVisible": true,
-    "projectReadmeAfterFileList": false,
-    "projectReadmeDerivedFromRealFile": false,
-    "narrowHeaderNavContextVisible": false,
-    "narrowControlsDoNotOverlap": false,
+    "projectReadmeAfterFileList": true,
+    "projectReadmeDerivedFromRealFile": true,
+    "narrowHeaderNavContextVisible": true,
+    "narrowControlsDoNotOverlap": true,
     "keyboardRepositoryNavigation": true,
     "visibleKeyboardFocus": true,
     "magratheaTemplateRetained": true,
     "magratheaTealAccent": true
   },
-  "passedChecks": 31,
+  "passedChecks": 42,
   "passedCheckNames": [
     "rootListing",
     "createFormsOnRoot",
     "groupPage",
     "repositorySummary",
     "listingPrecedesCreateControls",
+    "creationSecondaryToListing",
     "repositoryPagePath",
     "repositoryTabs",
     "oneLevelTree",
     "repositoryHeaderCanonicalPath",
+    "repositoryHeaderCompact",
+    "repositoryPrimaryNavDirectlyBelowHeader",
+    "realRefIdentityAboveFold",
+    "latestCommitSummaryAboveFold",
+    "realFileRowAboveFold",
+    "contextualRepositoryActions",
     "blobDecodes",
     "directoryBrowse",
     "blobDecodesReal",
@@ -86,24 +93,16 @@
     "catalogLinkWorks",
     "anchorInventoryComplete",
     "manticoreGitVisible",
+    "projectReadmeAfterFileList",
+    "projectReadmeDerivedFromRealFile",
+    "narrowHeaderNavContextVisible",
+    "narrowControlsDoNotOverlap",
     "keyboardRepositoryNavigation",
     "visibleKeyboardFocus",
     "magratheaTemplateRetained",
     "magratheaTealAccent"
   ],
-  "failedChecks": [
-    "creationSecondaryToListing",
-    "repositoryHeaderCompact",
-    "repositoryPrimaryNavDirectlyBelowHeader",
-    "realRefIdentityAboveFold",
-    "latestCommitSummaryAboveFold",
-    "realFileRowAboveFold",
-    "contextualRepositoryActions",
-    "projectReadmeAfterFileList",
-    "projectReadmeDerivedFromRealFile",
-    "narrowHeaderNavContextVisible",
-    "narrowControlsDoNotOverlap"
-  ],
+  "failedChecks": [],
   "checkInventory": {
     "total": 42,
     "retained": 27,
@@ -168,20 +167,20 @@
           "listingCardCount": 4,
           "listingBeforeCreate": true,
           "listingRect": {
-            "top": 324.1875,
-            "bottom": 530.546875,
+            "top": 288.0625,
+            "bottom": 454.40625,
             "width": 1264,
-            "height": 206.359375
+            "height": 166.34375
           },
           "createRect": {
-            "top": 546.546875,
-            "bottom": 807.90625,
+            "top": 467.203125,
+            "bottom": 545.15625,
             "width": 1264,
-            "height": 261.359375
+            "height": 77.953125
           },
-          "createToListingHeightRatio": 1.267,
-          "primaryCreateControls": 1,
-          "explicitSecondaryAction": false
+          "createToListingHeightRatio": 0.469,
+          "primaryCreateControls": 0,
+          "explicitSecondaryAction": true
         },
         "repositoryGroup": {
           "listingPresent": true,
@@ -189,20 +188,20 @@
           "listingCardCount": 50,
           "listingBeforeCreate": true,
           "listingRect": {
-            "top": 324.1875,
-            "bottom": 5495.0625,
-            "width": 624,
-            "height": 5170.875
+            "top": 288.0625,
+            "bottom": 4545.90625,
+            "width": 626,
+            "height": 4257.84375
           },
           "createRect": {
-            "top": 5600.796875,
-            "bottom": 5849.34375,
+            "top": 4645.234375,
+            "bottom": 4712.9375,
             "width": 1264,
-            "height": 248.546875
+            "height": 67.703125
           },
-          "createToListingHeightRatio": 0.048,
-          "primaryCreateControls": 2,
-          "explicitSecondaryAction": false
+          "createToListingHeightRatio": 0.016,
+          "primaryCreateControls": 0,
+          "explicitSecondaryAction": true
         }
       },
       "desktopRepository": {
@@ -215,42 +214,39 @@
           "title": "engineering/platform/repo-001",
           "rect": {
             "top": 144.1875,
-            "right": 1344.5,
-            "bottom": 330.75,
-            "left": 80.5,
+            "right": 1352,
+            "bottom": 220.1875,
+            "left": 88,
             "width": 1264,
-            "height": 186.5625
+            "height": 76
           },
-          "heightToViewportRatio": 0.207,
-          "titleFontSize": 58.4,
+          "heightToViewportRatio": 0.084,
+          "titleFontSize": 28,
           "bodyFontSize": 16,
-          "titleToBodyFontRatio": 3.65,
-          "decorativeArtworkVisible": true,
+          "titleToBodyFontRatio": 1.75,
+          "decorativeArtworkVisible": false,
           "canonicalPathPresent": true,
-          "compact": false
+          "compact": true
         },
         "navigation": {
           "rect": {
-            "top": 836.828125,
-            "right": 1344.5,
-            "bottom": 883.015625,
-            "left": 80.5,
+            "top": 228.984375,
+            "right": 1352,
+            "bottom": 270.171875,
+            "left": 88,
             "width": 1264,
-            "height": 46.1875
+            "height": 41.1875
           },
           "labels": [
             "Code",
             "Commits",
             "Pull requests"
           ],
-          "gapAfterHeader": 506.078125,
+          "gapAfterHeader": 8.796875,
           "maxAllowedGap": 72,
           "abovePrimaryContent": true,
-          "interveningMajorRegions": [
-            "Repository context",
-            "Repository collaboration"
-          ],
-          "directlyBelowHeader": false
+          "interveningMajorRegions": [],
+          "directlyBelowHeader": true
         },
         "activeTab": "Code",
         "backendTruth": {
@@ -276,58 +272,51 @@
           }
         },
         "refIdentity": {
-          "semanticCandidatePresent": false,
-          "text": "",
-          "rect": null,
-          "matchesBackend": false,
-          "aboveFold": false
+          "semanticCandidatePresent": true,
+          "text": "Ref main",
+          "rect": {
+            "top": 346.46875,
+            "right": 185.953125,
+            "bottom": 378.46875,
+            "left": 110.140625,
+            "width": 75.8125,
+            "height": 32
+          },
+          "matchesBackend": true,
+          "aboveFold": true
         },
         "latestCommit": {
-          "semanticCandidatePresent": false,
-          "text": "",
-          "rect": null,
-          "matchesBackend": false,
-          "aboveFold": false
+          "semanticCandidatePresent": true,
+          "text": "Latest commit 2cd2233ea81a",
+          "rect": {
+            "top": 394.34375,
+            "right": 1337.890625,
+            "bottom": 427.9375,
+            "left": 102.109375,
+            "width": 1235.78125,
+            "height": 33.59375
+          },
+          "matchesBackend": true,
+          "aboveFold": true
         },
         "firstFileRow": {
           "present": true,
           "name": "project-config.txt",
           "rect": {
-            "top": 1023.078125,
-            "right": 1326.5,
-            "bottom": 1064.671875,
-            "left": 98.5,
-            "width": 1228,
-            "height": 41.59375
+            "top": 478.6875,
+            "right": 1336.890625,
+            "bottom": 515.296875,
+            "left": 103.109375,
+            "width": 1233.78125,
+            "height": 36.609375
           },
           "matchesBackend": true,
-          "aboveFold": false
+          "aboveFold": true
         },
         "contextualActions": {
-          "genericAdvertisedNavigationCardCount": 1,
-          "uncontextualRelationControls": [
-            {
-              "relation": "urn:magrathea-git:rel:pull-requests",
-              "text": "Pull requests"
-            },
-            {
-              "relation": "urn:magrathea-git:rel:code-tree",
-              "text": "Code (file tree)"
-            },
-            {
-              "relation": "urn:magrathea-git:rel:commits",
-              "text": "Commits"
-            },
-            {
-              "relation": "urn:magrathea-git:rel:repositories-navigation",
-              "text": "Repository collection"
-            },
-            {
-              "relation": "self",
-              "text": "Repository representation"
-            }
-          ],
-          "contextual": false
+          "genericAdvertisedNavigationCardCount": 0,
+          "uncontextualRelationControls": [],
+          "contextual": true
         }
       },
       "projectReadme": {
@@ -335,17 +324,24 @@
         "layout": {
           "fileListPresent": true,
           "fileListRect": {
-            "top": 1022.078125,
-            "right": 1327.5,
-            "bottom": 1148.859375,
-            "left": 97.5,
-            "width": 1230,
-            "height": 126.78125
+            "top": 477.6875,
+            "right": 1330.390625,
+            "bottom": 589.90625,
+            "left": 94.609375,
+            "width": 1235.78125,
+            "height": 112.21875
           },
-          "panelPresent": false,
-          "panelText": "",
-          "panelRect": null,
-          "panelAfterFileList": false
+          "panelPresent": true,
+          "panelText": "Project description · project.md# Magrathea Git forge Magrathea Git is a local-first Git forge with a GitHub/GitLab-familiar graphical web experience. Repositories are hosted as bare git repositories; the Namespace Catalog owns stable group and repository identity; a reactive WebFlux backend exposes HATEOAS HAL representations for browsing trees, commits, and pull requests. This repository (manticore/magrathea/git) is the forge's own project repository.",
+          "panelRect": {
+            "top": 598.703125,
+            "right": 1330.390625,
+            "bottom": 816.28125,
+            "left": 94.609375,
+            "width": 1235.78125,
+            "height": 217.578125
+          },
+          "panelAfterFileList": true
         },
         "source": {
           "available": true,
@@ -353,7 +349,7 @@
           "loadedThroughFileView": true,
           "contentSha256": "84849a58301925cc971e98a9f227f155c68dbd0a610e2eddcb6559edf4dd2e67",
           "contentLength": 428,
-          "tokenOverlapWithPanel": 0,
+          "tokenOverlapWithPanel": 29,
           "requiredTokenOverlap": 3,
           "error": null
         }
@@ -368,49 +364,49 @@
         "currentCrumb": "manticore/magrathea/git",
         "activeSection": "Code",
         "contextRect": {
-          "top": 71.390625,
+          "top": 97.125,
           "right": 378,
-          "bottom": 108.984375,
+          "bottom": 134.71875,
           "left": 12,
           "width": 366,
           "height": 37.59375
         },
         "headerRect": {
-          "top": 117.78125,
+          "top": 143.515625,
           "right": 378,
-          "bottom": 305.59375,
+          "bottom": 204.28125,
           "left": 12,
           "width": 366,
-          "height": 187.8125
+          "height": 60.765625
         },
         "tabNavRect": {
-          "top": 995.84375,
+          "top": 215.46875,
           "right": 378,
-          "bottom": 1037.234375,
+          "bottom": 255.859375,
           "left": 12,
           "width": 366,
-          "height": 41.390625
+          "height": 40.390625
         },
         "activeTabRect": {
-          "top": 996.84375,
+          "top": 216.46875,
           "right": 70.515625,
-          "bottom": 1035.234375,
+          "bottom": 254.859375,
           "left": 18.59375,
           "width": 51.921875,
           "height": 38.390625
         },
         "contextInitiallyVisible": true,
         "headerInitiallyVisible": true,
-        "tabNavInitiallyVisible": false,
-        "activeTabInitiallyVisible": false,
+        "tabNavInitiallyVisible": true,
+        "activeTabInitiallyVisible": true,
         "canonicalPathVisible": true,
         "controls": [
           {
             "label": "Magrathea Git home",
             "rect": {
-              "top": 12.796875,
+              "top": 6.390625,
               "right": 135.640625,
-              "bottom": 48.796875,
+              "bottom": 42.390625,
               "left": 12,
               "width": 123.640625,
               "height": 36
@@ -419,10 +415,10 @@
           {
             "label": "Discover Catalog",
             "rect": {
-              "top": 12.390625,
-              "right": 160.59375,
-              "bottom": 49.1875,
-              "left": 84.203125,
+              "top": 44.9375,
+              "right": 88.390625,
+              "bottom": 81.734375,
+              "left": 12,
               "width": 76.390625,
               "height": 36.796875
             }
@@ -430,9 +426,9 @@
           {
             "label": "Groups",
             "rect": {
-              "top": 80.953125,
+              "top": 106.6875,
               "right": 78.734375,
-              "bottom": 99.421875,
+              "bottom": 125.15625,
               "left": 49.296875,
               "width": 29.4375,
               "height": 18.46875
@@ -441,9 +437,9 @@
           {
             "label": "manticore",
             "rect": {
-              "top": 80.953125,
+              "top": 106.6875,
               "right": 137.8125,
-              "bottom": 99.421875,
+              "bottom": 125.15625,
               "left": 98.5625,
               "width": 39.25,
               "height": 18.46875
@@ -452,9 +448,9 @@
           {
             "label": "manticore/magrathea",
             "rect": {
-              "top": 80.953125,
+              "top": 106.6875,
               "right": 245.890625,
-              "bottom": 99.421875,
+              "bottom": 125.15625,
               "left": 157.78125,
               "width": 88.109375,
               "height": 18.46875
@@ -463,9 +459,9 @@
           {
             "label": "Code",
             "rect": {
-              "top": 996.84375,
+              "top": 216.46875,
               "right": 70.515625,
-              "bottom": 1035.234375,
+              "bottom": 254.859375,
               "left": 18.59375,
               "width": 51.921875,
               "height": 38.390625
@@ -474,9 +470,9 @@
           {
             "label": "Commits",
             "rect": {
-              "top": 996.84375,
+              "top": 216.46875,
               "right": 150.46875,
-              "bottom": 1035.234375,
+              "bottom": 254.859375,
               "left": 72.90625,
               "width": 77.5625,
               "height": 38.390625
@@ -485,54 +481,82 @@
           {
             "label": "Pull requests",
             "rect": {
-              "top": 996.84375,
+              "top": 216.46875,
               "right": 256.84375,
-              "bottom": 1035.234375,
+              "bottom": 254.859375,
               "left": 152.859375,
               "width": 103.984375,
               "height": 38.390625
             }
           },
           {
+            "label": "Repository collection",
+            "rect": {
+              "top": 381.1875,
+              "right": 192.28125,
+              "bottom": 413.1875,
+              "left": 30.9375,
+              "width": 161.34375,
+              "height": 32
+            }
+          },
+          {
+            "label": "Refresh repository",
+            "rect": {
+              "top": 381.1875,
+              "right": 359.0625,
+              "bottom": 413.1875,
+              "left": 197.71875,
+              "width": 161.34375,
+              "height": 32
+            }
+          },
+          {
+            "label": "Latest commit 91a23c964cfa832e77e648598177706663ded758",
+            "rect": {
+              "top": 465.53125,
+              "right": 367.09375,
+              "bottom": 499.125,
+              "left": 22.90625,
+              "width": 344.1875,
+              "height": 33.59375
+            }
+          },
+          {
             "label": "pom.xml",
             "rect": {
-              "top": 1182.9375,
-              "right": 355.203125,
-              "bottom": 1209.953125,
-              "left": 61.1875,
-              "width": 294.015625,
+              "top": 551.453125,
+              "right": 356.828125,
+              "bottom": 578.46875,
+              "left": 59.5625,
+              "width": 297.265625,
               "height": 27.015625
             }
           },
           {
             "label": "project.md",
             "rect": {
-              "top": 1222.078125,
-              "right": 355.203125,
-              "bottom": 1249.09375,
-              "left": 61.1875,
-              "width": 294.015625,
+              "top": 589.0625,
+              "right": 356.828125,
+              "bottom": 616.078125,
+              "left": 59.5625,
+              "width": 297.265625,
               "height": 27.015625
             }
           },
           {
             "label": "src",
             "rect": {
-              "top": 1263.90625,
-              "right": 355.203125,
-              "bottom": 1284.546875,
-              "left": 61.1875,
-              "width": 294.015625,
+              "top": 629.046875,
+              "right": 356.828125,
+              "bottom": 649.6875,
+              "left": 59.5625,
+              "width": 297.265625,
               "height": 20.640625
             }
           }
         ],
-        "overlaps": [
-          [
-            "Magrathea Git home",
-            "Discover Catalog"
-          ]
-        ],
+        "overlaps": [],
         "clippedControls": []
       },
       "keyboard": {
@@ -559,19 +583,7 @@
         "error": null
       }
     },
-    "failures": {
-      "creationSecondaryToListing": "Create is a full competing section with primary-styled controls instead of a secondary contextual action.",
-      "repositoryHeaderCompact": "The repository header exceeds compact relative height/type bounds and retains dashboard-hero composition.",
-      "repositoryPrimaryNavDirectlyBelowHeader": "Repository section navigation is separated from the header by dashboard/context cards.",
-      "realRefIdentityAboveFold": "Default Code does not expose the deployed tree ref identity above the 1440x900 fold.",
-      "latestCommitSummaryAboveFold": "Default Code does not expose an above-fold latest-commit summary matching the deployed captured tip.",
-      "realFileRowAboveFold": "The first real deployed file row is below the 1440x900 fold.",
-      "contextualRepositoryActions": "A separate generic Advertised navigation card duplicates repository actions outside affected content.",
-      "projectReadmeAfterFileList": "manticore/magrathea/git has no project-description/README-style panel after its real file list.",
-      "projectReadmeDerivedFromRealFile": "The project panel is absent or cannot be traced to the available real README/project file content.",
-      "narrowHeaderNavContextVisible": "At 390x844, the repository section navigation is pushed below the initial viewport by dashboard cards.",
-      "narrowControlsDoNotOverlap": "Available narrow-viewport controls overlap or extend outside the viewport."
-    }
+    "failures": {}
   },
   "visualAcceptance": {
     "expected": {
@@ -595,8 +607,8 @@
       "themeColor": "#08282d"
     }
   },
-  "servedTextHash": "9fe7e0b9d47ea396fdf9c8da5e3fc389ff5664400cfecba99f5fd0845a59dd36",
-  "timestamp": "2026-08-22T07:23:44.634Z",
+  "servedTextHash": "c3b393d0c955d51146bb716ca787b270fa545b4f30d019a62f5d91a9d2cc2656",
+  "timestamp": "2026-08-22T08:58:34.055Z",
   "evidence": "REAL deployed backend (JGit tree/blob/commits + SQLite PR 42) through the auto-auth proxy on .161; no stubs. Relative geometry is bounded, not pixel-perfect vendor trade dress.",
   "datasetRecordingRequested": false,
   "datasetWriterStatus": "NOT_APPLICABLE_FRONTEND"

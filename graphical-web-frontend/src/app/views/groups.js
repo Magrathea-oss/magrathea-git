@@ -201,11 +201,28 @@ function repositoryCollection(state, representation) {
   return { items: [], page: null, unavailable: false };
 }
 
+// contextualizeCreateForm — retain the shared, fully functional form while
+// presenting its submit action as secondary to the live collection. The native
+// details disclosure below supplies keyboard and disclosure semantics without
+// adding an unsupported control or changing the advertised create affordance.
+function contextualizeCreateForm(form) {
+  setViewAttribute(form, 'data-contextual-action', 'create');
+  const submit = form?.children?.[form.children.length - 1];
+  if (submit != null) {
+    submit.className = String(submit.className ?? '')
+      .replace(/\bbutton--primary\b/g, 'button--secondary')
+      .replace(/\s+/g, ' ')
+      .trim();
+    setViewAttribute(submit, 'data-action-priority', 'secondary');
+  }
+  return form;
+}
+
 // createFormsSection — create forms backed ONLY by an advertised create-*
-// affordance from router state `create.*`. Each form delegates its admitted
-// value to the router create action, which posts and then reloads the live
-// listing so the new item appears among live items. No form renders without
-// an advertised affordance, and never a synthesized route.
+// affordance from router state `create.*`. Collections remain the primary page
+// content; available create actions stay rendered and functional inside one
+// collapsed, context-bound disclosure. No form renders without an advertised
+// affordance, and no route is synthesized.
 function createFormsSection({ state, representation, router }) {
   const rootAffordance = state?.create?.rootGroup;
   const subgroupAffordance = state?.create?.subgroup;
@@ -263,9 +280,21 @@ function createFormsSection({ state, representation, router }) {
     title: 'Create',
     description: 'Forms appear only when the current representation advertises a create-* affordance.',
   }));
+  const disclosure = createViewElement('details', {
+    className: 'contextual-actions contextual-actions--create',
+    attributes: {
+      'data-contextual-action': 'create',
+      'aria-label': 'Create in this collection',
+    },
+  });
+  appendViewChildren(disclosure, createViewElement('summary', {
+    className: 'contextual-actions-summary',
+    text: 'Create in this collection',
+  }));
   const grid = createViewElement('div', { className: 'create-form-grid' });
-  appendViewChildren(grid, ...forms);
-  appendViewChildren(section, grid);
+  appendViewChildren(grid, ...forms.map(contextualizeCreateForm));
+  appendViewChildren(disclosure, grid);
+  appendViewChildren(section, disclosure);
   return section;
 }
 

@@ -580,18 +580,15 @@ describe('repository page presentation (REQ-WEB-001)', () => {
     const normalized = normalizedText(region);
     expect.soft(normalized, 'the repository page must identify the full path')
       .toContain('engineering/platform/road-runner');
-    expect.soft(normalized, 'the repository page must present a Code section')
-      .toMatch(/\bcode\b/i);
-    expect.soft(normalized, 'the repository page must present a Commits section')
-      .toMatch(/\bcommits\b/i);
-    expect.soft(normalized, 'the repository page must present a Pull requests section')
-      .toMatch(/pull requests/i);
-
     const tabLinks = allElements(region).filter((node) => (
       node.tagName === 'A' && /repository-tab/.test(node.className)
     ));
     expect.soft(tabLinks, 'advertised repository sections must render as navigation links')
       .toHaveLength(3);
+    expect.soft(
+      tabLinks.map((link) => normalizedText(link)),
+      'the primary repository nav must expose the three supported sections',
+    ).toEqual(['Code', 'Commits', 'Pull requests']);
 
     // The file browser renders one level at a time from the live tree entries.
     expect.soft(normalized).toContain('src');
@@ -734,26 +731,30 @@ describe('repository page presentation (REQ-WEB-001)', () => {
       },
     });
 
-    const links = allElements(region).filter((node) => (
+    const primaryLinks = allElements(region).filter((node) => (
+      node.tagName === 'A' && /repository-tab/.test(node.className)
+    ));
+    const contextualLinks = allElements(region).filter((node) => (
       node.tagName === 'A' && /advertised-link/.test(node.className)
     ));
-    expect.soft(links, 'each supported advertised relation must render as a link')
-      .toHaveLength(5);
+    expect.soft(primaryLinks, 'code relations belong in the primary repository nav')
+      .toHaveLength(3);
+    expect.soft(contextualLinks, 'self and collection relations stay with repository content')
+      .toHaveLength(2);
     expect.soft(invoked, 'no router action runs before a click').toHaveLength(0);
 
-    // Every advertised link must carry a working click activation (preventDefault
-    // + router action), never a dead click to a raw HAL endpoint.
-    for (const link of links) {
+    // Primary section links and contextual self/collection links must all carry
+    // working router activation, never a dead click to a raw HAL endpoint.
+    for (const link of [...primaryLinks, ...contextualLinks]) {
       const handlers = link.listeners?.get?.('click') ?? [];
       expect.soft(
         handlers.length,
-        `advertised navigation link must not be a dead click: ${accessibleName(link)}`,
+        `repository link must not be a dead click: ${accessibleName(link)}`,
       ).toBeGreaterThan(0);
-      const primary = handlers[0];
-      primary({ button: 0, preventDefault() {} });
+      handlers[0]({ button: 0, preventDefault() {} });
     }
 
-    expect.soft(invoked.length, 'every advertised link click must reach a router action')
+    expect.soft(invoked.length, 'every repository link click must reach a router action')
       .toBe(5);
     expect.soft(invoked).toContain('code');
     expect.soft(invoked).toContain('commits');

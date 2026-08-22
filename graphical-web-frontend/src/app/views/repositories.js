@@ -2,9 +2,7 @@ import {
   appendViewChildren,
   clearView,
   createEntityForm,
-  createEntityMarker,
   createLoadingStatus,
-  createPageHeader,
   createPlannedCapabilities,
   createSectionHeading,
   createStatusPanel,
@@ -12,23 +10,20 @@ import {
   isUnmodifiedPrimaryActivation,
   setViewAttribute,
 } from './shell-components.js';
+import {
+  createRepositoryCodeOverview,
+  decodeBase64Utf8,
+} from '../repository-code-overview.js';
 
 const CODE_TREE_REL = 'urn:magrathea-git:rel:code-tree';
 const COMMITS_REL = 'urn:magrathea-git:rel:commits';
 const PULL_REQUESTS_REL = 'urn:magrathea-git:rel:pull-requests';
-
-const NAVIGATION_RELATIONS = new Map([
-  ['self', 'Repository representation'],
-  ['urn:magrathea-git:rel:repositories-navigation', 'Repository collection'],
-  [CODE_TREE_REL, 'Code (file tree)'],
-  [COMMITS_REL, 'Commits'],
-  [PULL_REQUESTS_REL, 'Pull requests'],
-]);
+const REPOSITORIES_NAVIGATION_REL = 'urn:magrathea-git:rel:repositories-navigation';
 
 function repositoryTitle(state, repository) {
-  return state.title
-    ?? repository.canonicalPath
+  return repository.canonicalPath
     ?? repository.canonicalRoute
+    ?? state.title
     ?? repository.name
     ?? 'Repository';
 }
@@ -40,41 +35,18 @@ function linkHref(link) {
     : null;
 }
 
-function createFact(term, value) {
-  const wrapper = createViewElement('div', { className: 'repository-fact' });
-  appendViewChildren(
-    wrapper,
-    createViewElement('dt', { text: term }),
-    createViewElement('dd', { text: value }),
-  );
-  return wrapper;
+function treeCommitId(tree) {
+  const candidate = tree?.commitId ?? tree?.capturedTip;
+  return typeof candidate === 'string' && candidate.trim() ? candidate : null;
 }
 
-// repositoryNavigationAction — the router action a supported advertised relation
-// maps to, or null when no working activation exists in this shell. Every
-// advertised navigation item either becomes a genuine working link or renders
-// as truthful inert text; no item may LOOK like a link yet dead-click (AC-LINK-1).
 function repositoryNavigationAction(relation, repository, { state, router }) {
   switch (relation) {
-    case CODE_TREE_REL:
-      return typeof router?.goCode === 'function'
-        ? () => { void router.goCode(); }
-        : null;
-    case COMMITS_REL:
-      return typeof router?.goCommits === 'function'
-        ? () => { void router.goCommits(); }
-        : null;
-    case PULL_REQUESTS_REL:
-      return typeof router?.goPullRequests === 'function'
-        ? () => { void router.goPullRequests(); }
-        : null;
     case 'self':
-      // The repository representation is the current page; clicking reloads it
-      // through the router so the advertised self link is a working route.
       return typeof router?.goRepository === 'function'
         ? () => { void router.goRepository(repository, null, state?.breadcrumbs ?? []); }
         : null;
-    case 'urn:magrathea-git:rel:repositories-navigation':
+    case REPOSITORIES_NAVIGATION_REL:
       if (typeof router?.goGroup === 'function'
         && typeof state?.groupHref === 'string'
         && state.groupHref.trim()) {
@@ -89,121 +61,180 @@ function repositoryNavigationAction(relation, repository, { state, router }) {
   }
 }
 
-function createRepositoryNavigation({ repository, state, router }) {
-  const section = createViewElement('section', {
-    className: 'catalog-section catalog-section--navigation',
-    attributes: { 'aria-labelledby': 'repository-navigation-title' },
+function createContextualRepositoryLink({ relation, label, repository, state, router }) {
+  const stateHref = relation === REPOSITORIES_NAVIGATION_REL
+    ? state?.repositoriesNavigation?.href
+    : null;
+  const href = linkHref(repository?._links?.[relation])
+    ?? (typeof stateHref === 'string' && stateHref.trim() ? stateHref : null);
+  if (href == null) return null;
+  const action = repositoryNavigationAction(relation, repository, { state, router });
+  if (typeof action !== 'function') {
+    return createViewElement('span', {
+      className: 'advertised-link-inert repository-context-action',
+      text: label,
+      attributes: relation === 'self'
+        ? { 'aria-current': 'page' }
+        : { 'aria-disabled': 'true' },
+    });
+  }
+
+  const link = createViewElement('a', {
+    className: 'advertised-link repository-context-action',
+    text: label,
+    attributes: { href, 'data-hal-relation': relation },
   });
-  appendViewChildren(section, createSectionHeading({
-    id: 'repository-navigation-title',
-    title: 'Advertised navigation',
-    description: 'Current supported relations only; every item is a working route or a truthful inert state.',
-  }));
-
-  const links = Object.entries(repository?._links ?? {})
-    .filter(([relation]) => NAVIGATION_RELATIONS.has(relation))
-    .map(([relation, link]) => ({
-      relation,
-      href: linkHref(link),
-      label: NAVIGATION_RELATIONS.get(relation),
-      action: repositoryNavigationAction(relation, repository, { state, router }),
-    }))
-    .filter(({ href }) => href != null);
-
-  if (links.length === 0) {
-    appendViewChildren(section, createStatusPanel({
-      tone: 'empty',
-      title: 'No available repository navigation',
-      message: 'The current representation does not advertise a repository link supported by this shell.',
-    }));
-    return section;
-  }
-
-  const list = createViewElement('ul', { className: 'advertised-link-list' });
-  for (const { relation, href, label, action } of links) {
-    const item = createViewElement('li');
-    if (typeof action === 'function') {
-      const link = createViewElement('a', {
-        className: 'advertised-link',
-        text: label,
-        attributes: { href, 'data-hal-relation': relation },
-      });
-      link.addEventListener('click', (event) => {
-        if (!isUnmodifiedPrimaryActivation(event)) {
-          return;
-        }
-        event?.preventDefault?.();
-        action();
-      });
-      appendViewChildren(item, link);
-    } else {
-      // Truthful inert state: a non-link element, never a dead click that LOOKS
-      // like a link (AC-LINK-1). The current self representation is marked as the
-      // current location; other unsupported relations are marked disabled.
-      appendViewChildren(item, createViewElement('span', {
-        className: 'advertised-link-inert',
-        text: label,
-        attributes: relation === 'self'
-          ? { 'aria-current': 'page' }
-          : { 'aria-disabled': 'true' },
-      }));
-    }
-    appendViewChildren(list, item);
-  }
-  appendViewChildren(section, list);
-  return section;
+  link.addEventListener('click', (event) => {
+    if (!isUnmodifiedPrimaryActivation(event)) return;
+    event?.preventDefault?.();
+    action();
+  });
+  return link;
 }
 
-// repositoryCreateForm — a create-repository form backed ONLY by an advertised
-// create-repository affordance from router state `create.*`. It needs a group
-// context href to submit through the router; without both it stays absent, so
-// no route is ever synthesized where a link is advertised but unusable.
-function repositoryCreateForm({ state, router }) {
+function contextualizeCreateForm(form) {
+  setViewAttribute(form, 'data-contextual-action', 'create');
+  const submit = form?.children?.[form.children.length - 1];
+  if (submit != null) {
+    submit.className = String(submit.className ?? '')
+      .replace(/\bbutton--primary\b/g, 'button--secondary')
+      .replace(/\s+/g, ' ')
+      .trim();
+    setViewAttribute(submit, 'data-action-priority', 'secondary');
+  }
+  return form;
+}
+
+function createRepositoryCreateDisclosure({ state, router }) {
   const affordance = state?.create?.repository;
   const groupHref = state?.groupHref;
-  if (typeof affordance !== 'string' || !affordance.trim()) {
-    return null;
-  }
-  if (typeof groupHref !== 'string' || !groupHref.trim()) {
-    return null;
-  }
-  if (typeof router?.createRepository !== 'function') {
+  if (typeof affordance !== 'string' || !affordance.trim()
+    || typeof groupHref !== 'string' || !groupHref.trim()
+    || typeof router?.createRepository !== 'function') {
     return null;
   }
 
-  const section = createViewElement('section', {
-    className: 'catalog-section catalog-section--create',
-    attributes: { 'aria-labelledby': 'create-repository-title' },
+  const disclosure = createViewElement('details', {
+    className: 'contextual-actions contextual-actions--repository-create',
+    attributes: {
+      'data-contextual-action': 'create-repository',
+      'aria-label': 'Repository creation action',
+    },
   });
-  appendViewChildren(section, createSectionHeading({
-    id: 'create-repository-title',
-    title: 'Create',
-    description: 'Backed only by the advertised create-repository affordance of the current context.',
+  appendViewChildren(disclosure, createViewElement('summary', {
+    className: 'contextual-actions-summary',
+    text: 'Create another repository',
   }));
-  const grid = createViewElement('div', { className: 'create-form-grid' });
-  appendViewChildren(grid, createEntityForm({
+  appendViewChildren(disclosure, contextualizeCreateForm(createEntityForm({
     affordance,
     headingLabel: 'Create repository',
     fieldLabel: 'Repository name',
     fieldName: 'name',
     placeholder: 'repository-name',
     onSubmit: (name) => { void router.createRepository(affordance, name); },
-  }));
-  appendViewChildren(section, grid);
-  return section;
+  })));
+  return disclosure;
 }
 
-// Repository code-view (REQ-WEB-001): the repository page presents GitHub-familiar
-// Code / Commits / Pull requests sections. Each section is interactive only when the
-// current repository representation advertises its code-view affordance; a missing
-// affordance renders inert so no route is ever constructed where a link is absent.
-
-// treeEntryHref — the advertised code-tree href with the documented path query for a
-// one-level directory browse; returns null when no code-tree affordance is advertised.
-function treeEntryHref(treeHref, path) {
-  if (typeof treeHref !== 'string' || !treeHref.trim()) {
-    return null;
+function overviewFromState(state) {
+  const input = {
+    tree: state?.rootTree?.representation ?? state?.tree?.representation,
+    commits: state?.commits?.representation,
+  };
+  const description = state?.projectDescription;
+  if (description?.offline === true) {
+    input.descriptionUnavailable = true;
+  } else if (description != null
+    && Object.prototype.hasOwnProperty.call(description, 'representation')
+    && description.representation !== undefined) {
+    input.descriptionFile = description.representation;
   }
+  return createRepositoryCodeOverview(input);
+}
+
+function createRepositoryContextToolbar({ state, router, overview }) {
+  const repository = state?.representation ?? {};
+  const toolbar = createViewElement('div', {
+    className: 'repository-context-toolbar',
+    attributes: { 'aria-label': 'Repository context and actions' },
+  });
+
+  if (overview.currentRef != null) {
+    appendViewChildren(toolbar, createViewElement('span', {
+      className: 'repository-ref',
+      text: `Ref ${overview.currentRef.shortName}`,
+      attributes: {
+        'data-repository-ref': overview.currentRef.name,
+        title: overview.currentRef.name,
+      },
+    }));
+  }
+
+  const actions = [
+    createContextualRepositoryLink({
+      relation: REPOSITORIES_NAVIGATION_REL,
+      label: 'Repository collection',
+      repository,
+      state,
+      router,
+    }),
+    createContextualRepositoryLink({
+      relation: 'self',
+      label: 'Refresh repository',
+      repository,
+      state,
+      router,
+    }),
+  ].filter(Boolean);
+  if (actions.length > 0) {
+    const navigation = createViewElement('nav', {
+      className: 'repository-context-actions',
+      attributes: { 'aria-label': 'Repository context actions' },
+    });
+    appendViewChildren(navigation, ...actions);
+    appendViewChildren(toolbar, navigation);
+  }
+
+  appendViewChildren(toolbar, createRepositoryCreateDisclosure({ state, router }));
+  return toolbar;
+}
+
+function createLatestCommitSummary({ overview, state, router }) {
+  const latest = overview.latestCommit;
+  if (latest == null) return null;
+  const label = `Latest commit ${latest.shortId}`;
+  const attributes = {
+    'data-latest-commit': latest.objectId,
+    'aria-label': `Latest commit ${latest.objectId}`,
+  };
+  if (typeof state?.code?.commits === 'string'
+    && state.code.commits.trim()
+    && typeof router?.goCommits === 'function') {
+    const link = createViewElement('a', {
+      className: 'latest-commit-summary',
+      text: label,
+      attributes: {
+        ...attributes,
+        href: state.code.commits,
+        'data-hal-relation': COMMITS_REL,
+      },
+    });
+    link.addEventListener('click', (event) => {
+      if (!isUnmodifiedPrimaryActivation(event)) return;
+      event?.preventDefault?.();
+      void router.goCommits();
+    });
+    return link;
+  }
+  return createViewElement('div', {
+    className: 'latest-commit-summary',
+    text: label,
+    attributes,
+  });
+}
+
+function treeEntryHref(treeHref, path) {
+  if (typeof treeHref !== 'string' || !treeHref.trim()) return null;
   const queryStart = treeHref.indexOf('?');
   const base = queryStart === -1 ? treeHref : treeHref.slice(0, queryStart);
   const existing = queryStart === -1 ? '' : treeHref.slice(queryStart + 1);
@@ -214,20 +245,9 @@ function treeEntryHref(treeHref, path) {
   return parts.length === 0 ? base : `${base}?${parts.join('&')}`;
 }
 
-function decodeBase64(content) {
-  if (typeof content !== 'string' || content.trim() === '') {
-    return '';
-  }
-  try {
-    if (typeof atob === 'function' && typeof TextDecoder !== 'undefined') {
-      const binary = atob(content);
-      const bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
-      return new TextDecoder('utf-8').decode(bytes);
-    }
-  } catch {
-    // fall through to the raw base64 payload
-  }
-  return content;
+function decodeBlob(content) {
+  if (typeof content !== 'string' || content === '') return '';
+  return decodeBase64Utf8(content) ?? content;
 }
 
 function createRepositoryTab({ label, rel, href, active, onActivate }) {
@@ -244,9 +264,7 @@ function createRepositoryTab({ label, rel, href, active, onActivate }) {
       },
     });
     link.addEventListener('click', (event) => {
-      if (!isUnmodifiedPrimaryActivation(event)) {
-        return;
-      }
+      if (!isUnmodifiedPrimaryActivation(event)) return;
       event?.preventDefault?.();
       onActivate();
     });
@@ -261,7 +279,105 @@ function createRepositoryTab({ label, rel, href, active, onActivate }) {
   return item;
 }
 
-function createCodeSection({ state, router }) {
+function createTreeEntry({ entry, state, router }) {
+  const item = createViewElement('li', { className: 'file-browser-item' });
+  const path = entry?.path ?? '';
+  const kind = String(entry?.kind ?? '').toUpperCase();
+  const isDirectory = kind === 'DIRECTORY' || kind === 'TREE';
+  const marker = createViewElement('span', {
+    className: `file-kind file-kind--${isDirectory ? 'dir' : 'file'}`,
+    attributes: { 'aria-hidden': 'true' },
+  });
+
+  if (isDirectory) {
+    const href = treeEntryHref(state?.code?.tree, path);
+    if (href && typeof router?.openDirectory === 'function') {
+      const link = createViewElement('a', {
+        className: 'file-browser-entry file-browser-entry--directory',
+        text: path,
+        attributes: { href, 'data-hal-relation': CODE_TREE_REL },
+      });
+      link.addEventListener('click', (event) => {
+        if (!isUnmodifiedPrimaryActivation(event)) return;
+        event?.preventDefault?.();
+        void router.openDirectory(path);
+      });
+      appendViewChildren(item, marker, link);
+    } else {
+      appendViewChildren(item, marker, createViewElement('span', {
+        className: 'file-browser-entry file-browser-entry--inert',
+        text: path,
+      }));
+    }
+    return item;
+  }
+
+  const repositoryId = state?.representation?.repositoryId;
+  const commitId = treeCommitId(state?.tree?.representation);
+  const hasFileIdentity = typeof repositoryId === 'string' && repositoryId.trim()
+    && commitId != null;
+  if (typeof router?.openFile === 'function' && hasFileIdentity) {
+    const button = createViewElement('button', {
+      className: 'file-browser-entry',
+      text: path,
+      attributes: {
+        type: 'button',
+        'data-hal-relation': 'urn:magrathea-git:rel:file',
+      },
+    });
+    button.addEventListener('click', () => void router.openFile(path));
+    appendViewChildren(item, marker, button);
+  } else {
+    appendViewChildren(item, marker, createViewElement('span', {
+      className: 'file-browser-entry file-browser-entry--inert',
+      text: path,
+    }));
+  }
+  return item;
+}
+
+function createProjectDescriptionPanel({ overview, state }) {
+  const description = overview.projectDescription;
+  if (description.status === 'absent') return null;
+  const sourcePath = description.candidate?.path ?? 'Project description';
+  const panel = createViewElement('article', {
+    className: 'repository-readme project-readme',
+    attributes: {
+      'data-readme': sourcePath,
+      'data-project-description': sourcePath,
+      'aria-label': `Project description from ${sourcePath}`,
+    },
+  });
+  appendViewChildren(panel, createViewElement('h3', {
+    className: 'repository-readme-heading',
+    text: `Project description · ${sourcePath}`,
+  }));
+
+  if (description.status === 'available') {
+    appendViewChildren(panel, createViewElement('p', {
+      className: 'repository-readme-content',
+      text: description.content,
+    }));
+  } else if (description.status === 'empty') {
+    appendViewChildren(panel, createStatusPanel({
+      tone: 'empty',
+      title: 'Project description is empty',
+      message: `${sourcePath} was loaded from the repository but contains no text.`,
+    }));
+  } else if (description.status === 'not-loaded'
+    && state?.projectDescription?.loading === true) {
+    appendViewChildren(panel, createLoadingStatus(sourcePath));
+  } else {
+    appendViewChildren(panel, createStatusPanel({
+      tone: 'notice',
+      title: 'Project description unavailable',
+      message: `${sourcePath} could not be read at the captured repository commit.`,
+    }));
+  }
+  return panel;
+}
+
+function createCodeSection({ state, router, overview }) {
   const section = createViewElement('section', {
     className: 'repository-section repository-section--code',
     attributes: { 'aria-labelledby': 'repository-code-title' },
@@ -269,13 +385,16 @@ function createCodeSection({ state, router }) {
   appendViewChildren(section, createSectionHeading({
     id: 'repository-code-title',
     title: 'Code',
-    description: 'Repository file browser; directories and files open one level at a time through the advertised code-view surface.',
+    description: 'Current repository files and project context from the live code surfaces.',
   }));
+  appendViewChildren(
+    section,
+    createRepositoryContextToolbar({ state, router, overview }),
+    createLatestCommitSummary({ overview, state, router }),
+  );
 
   const tree = state?.tree ?? { representation: null, offline: false, loading: false };
-  if (tree.loading === true) {
-    appendViewChildren(section, createLoadingStatus('Code'));
-  }
+  if (tree.loading === true) appendViewChildren(section, createLoadingStatus('Code'));
   if (tree.offline === true) {
     appendViewChildren(section, createStatusPanel({
       tone: 'danger',
@@ -295,71 +414,23 @@ function createCodeSection({ state, router }) {
     }));
 
     const entries = Array.isArray(representation.entries) ? representation.entries : [];
+    const overviewLoading = overview.projectDescription.status === 'not-loaded'
+      && state?.projectDescription?.loading === true;
     if (entries.length === 0) {
       appendViewChildren(section, createStatusPanel({
         tone: 'empty',
         title: 'Empty directory',
         message: 'The current tree level contains no entries.',
       }));
+    } else if (overviewLoading) {
+      // Keep the default repository overview coherent: the file rows and their
+      // derived project panel become observable together after the matching file
+      // request settles, rather than exposing a transient placeholder panel.
+      appendViewChildren(section, createLoadingStatus('Repository overview'));
     } else {
       const list = createViewElement('ul', { className: 'file-browser-list' });
       for (const entry of entries) {
-        const item = createViewElement('li', { className: 'file-browser-item' });
-        const path = entry?.path ?? '';
-        const kind = entry?.kind ?? '';
-        const isDirectory = kind === 'DIRECTORY' || kind === 'TREE';
-        const marker = createViewElement('span', {
-          className: `file-kind file-kind--${isDirectory ? 'dir' : 'file'}`,
-          attributes: { 'aria-hidden': 'true' },
-        });
-
-        if (isDirectory) {
-          const href = treeEntryHref(state?.code?.tree, path);
-          if (href && typeof router?.openDirectory === 'function') {
-            const link = createViewElement('a', {
-              className: 'file-browser-entry file-browser-entry--directory',
-              text: path,
-              attributes: { href, 'data-hal-relation': CODE_TREE_REL },
-            });
-            link.addEventListener('click', (event) => {
-              if (!isUnmodifiedPrimaryActivation(event)) {
-                return;
-              }
-              event?.preventDefault?.();
-              void router.openDirectory(path);
-            });
-            appendViewChildren(item, marker, link);
-          } else {
-            appendViewChildren(item, marker, createViewElement('span', {
-              className: 'file-browser-entry file-browser-entry--inert',
-              text: path,
-            }));
-          }
-        } else {
-          // A file entry is interactive only when the blob surface has a working
-          // identity (stable repository id + captured commit id). Without both,
-          // openFile would always fail, so the entry renders as a truthful inert
-          // span instead of a clickable-looking dead control (AC-LINK-1).
-          const repositoryId = state?.representation?.repositoryId;
-          const commitId = state?.tree?.representation?.commitId;
-          const hasFileIdentity = typeof repositoryId === 'string' && repositoryId.trim() !== ''
-            && typeof commitId === 'string' && commitId.trim() !== '';
-          if (typeof router?.openFile === 'function' && hasFileIdentity) {
-            const button = createViewElement('button', {
-              className: 'file-browser-entry',
-              text: path,
-              attributes: { type: 'button', 'data-hal-relation': 'urn:magrathea-git:rel:file' },
-            });
-            button.addEventListener('click', () => void router.openFile(path));
-            appendViewChildren(item, marker, button);
-          } else {
-            appendViewChildren(item, marker, createViewElement('span', {
-              className: 'file-browser-entry file-browser-entry--inert',
-              text: path,
-            }));
-          }
-        }
-        appendViewChildren(list, item);
+        appendViewChildren(list, createTreeEntry({ entry, state, router }));
       }
       appendViewChildren(section, list);
     }
@@ -370,6 +441,10 @@ function createCodeSection({ state, router }) {
       message: 'The current representation advertises no code-tree surface to browse.',
     }));
   }
+
+  // The real project description follows the real file list. It is projected
+  // only from a deterministic root candidate and a matching file response.
+  appendViewChildren(section, createProjectDescriptionPanel({ overview, state }));
 
   const blob = state?.blob;
   if (blob?.loading === true) {
@@ -390,14 +465,14 @@ function createCodeSection({ state, router }) {
     }));
     appendViewChildren(section, createViewElement('pre', {
       className: 'file-blob',
-      text: decodeBase64(file.content ?? ''),
+      text: decodeBlob(file.content ?? ''),
     }));
   }
 
   return section;
 }
 
-function createCommitsSection({ state }) {
+function createCommitsSection({ state, router, overview }) {
   const section = createViewElement('section', {
     className: 'repository-section repository-section--commits',
     attributes: { 'aria-labelledby': 'repository-commits-title' },
@@ -405,13 +480,12 @@ function createCommitsSection({ state }) {
   appendViewChildren(section, createSectionHeading({
     id: 'repository-commits-title',
     title: 'Commits',
-    description: 'Bounded commit history from the live repository representation; only values present in the response are shown.',
+    description: 'Bounded commit history from the live repository representation.',
   }));
+  appendViewChildren(section, createRepositoryContextToolbar({ state, router, overview }));
 
   const commits = state?.commits ?? { representation: null, offline: false, loading: false };
-  if (commits.loading === true) {
-    appendViewChildren(section, createLoadingStatus('Commits'));
-  }
+  if (commits.loading === true) appendViewChildren(section, createLoadingStatus('Commits'));
   if (commits.offline === true) {
     appendViewChildren(section, createStatusPanel({
       tone: 'danger',
@@ -437,14 +511,17 @@ function createCommitsSection({ state }) {
         const item = createViewElement('li', { className: 'commit-item' });
         const objectId = commit?.objectId ?? '';
         const parents = Array.isArray(commit?.parents) ? commit.parents : [];
-        appendViewChildren(item, createViewElement('code', {
-          className: 'commit-object-id',
-          text: objectId ? objectId.slice(0, 12) : '—',
-        }));
-        appendViewChildren(item, createViewElement('span', {
-          className: 'commit-parents',
-          text: parents.length === 0 ? 'root commit' : `${parents.length} parent(s)`,
-        }));
+        appendViewChildren(
+          item,
+          createViewElement('code', {
+            className: 'commit-object-id',
+            text: objectId ? objectId.slice(0, 12) : '—',
+          }),
+          createViewElement('span', {
+            className: 'commit-parents',
+            text: parents.length === 0 ? 'root commit' : `${parents.length} parent(s)`,
+          }),
+        );
         appendViewChildren(commitList, item);
       }
       appendViewChildren(section, commitList);
@@ -463,11 +540,10 @@ function createCommitsSection({ state }) {
       message: 'The current representation advertises no commits affordance to load.',
     }));
   }
-
   return section;
 }
 
-function createPullRequestsSection({ state, router }) {
+function createPullRequestsSection({ state, router, overview }) {
   const section = createViewElement('section', {
     className: 'repository-section repository-section--pull-requests',
     attributes: { 'aria-labelledby': 'repository-pull-requests-title' },
@@ -475,8 +551,9 @@ function createPullRequestsSection({ state, router }) {
   appendViewChildren(section, createSectionHeading({
     id: 'repository-pull-requests-title',
     title: 'Pull requests',
-    description: 'Open pull requests from the live repository representation; only values present in the response are shown.',
+    description: 'Open pull requests from the live repository representation.',
   }));
+  appendViewChildren(section, createRepositoryContextToolbar({ state, router, overview }));
 
   const pullRequests = state?.pullRequests ?? {
     representation: null,
@@ -543,8 +620,6 @@ function createPullRequestsSection({ state, router }) {
     }));
   }
 
-  // PR detail — identifies the repository canonical path + PR number and renders
-  // only values present in the live detail response (REQ-WEB-002).
   const detail = state?.pullRequestDetail;
   if (detail?.loading === true) {
     appendViewChildren(section, createLoadingStatus('Pull request'));
@@ -573,9 +648,7 @@ function createPullRequestsSection({ state, router }) {
     }
     appendViewChildren(section, createViewElement('p', {
       className: 'pull-request-context',
-      text: canonicalPath
-        ? `${canonicalPath} · ${prLabel}`
-        : prLabel,
+      text: canonicalPath ? `${canonicalPath} · ${prLabel}` : prLabel,
     }));
     if (pr.status) {
       appendViewChildren(section, createViewElement('p', {
@@ -584,31 +657,20 @@ function createPullRequestsSection({ state, router }) {
       }));
     }
   }
-
   return section;
 }
 
-// createRepositoryPage — the GitHub-familiar repository page: Code / Commits / Pull
-// requests sections presented as advertised navigation affordances, with the active
-// section rendered below the tab list. A section is interactive only when its
-// affordance is advertised; otherwise it stays inert/empty (no route is constructed
-// where a link is absent).
 function createRepositoryPage({ state, router }) {
   const section = createViewElement('section', {
     className: 'repository-page',
-    attributes: { 'aria-labelledby': 'repository-page-title' },
+    attributes: { 'aria-label': 'Repository collaboration' },
   });
-  appendViewChildren(section, createSectionHeading({
-    id: 'repository-page-title',
-    title: 'Repository collaboration',
-    description: 'Familiar collaboration sections are shown only when the current representation advertises their code-view affordance.',
-  }));
-
   const code = state?.code ?? { tree: null, commits: null, pullRequests: null };
   const activeSection = state?.section ?? 'code';
+  const overview = overviewFromState(state);
 
-  // Forge-familiar tab chrome: the repository sections are grouped in a semantic
-  // nav landmark with an accessible name; the active section carries aria-current.
+  // Primary repository navigation is the first repository-page child, directly
+  // after the compact repository header in the parent composition.
   const tabNav = createViewElement('nav', {
     className: 'repository-tab-nav',
     attributes: { 'aria-label': 'Repository sections' },
@@ -635,36 +697,61 @@ function createRepositoryPage({ state, router }) {
       rel: PULL_REQUESTS_REL,
       href: code.pullRequests,
       active: activeSection === 'pull-requests',
-      onActivate: typeof router?.goPullRequests === 'function' ? () => void router.goPullRequests() : null,
+      onActivate: typeof router?.goPullRequests === 'function'
+        ? () => void router.goPullRequests()
+        : null,
     }),
   );
   appendViewChildren(tabNav, tabs);
   appendViewChildren(section, tabNav);
 
   if (activeSection === 'commits') {
-    appendViewChildren(section, createCommitsSection({ state }));
+    appendViewChildren(section, createCommitsSection({ state, router, overview }));
   } else if (activeSection === 'pull-requests') {
-    appendViewChildren(section, createPullRequestsSection({ state, router }));
+    appendViewChildren(section, createPullRequestsSection({ state, router, overview }));
   } else {
-    appendViewChildren(section, createCodeSection({ state, router }));
+    appendViewChildren(section, createCodeSection({ state, router, overview }));
   }
-
   return section;
+}
+
+function createRepositoryHeader(title) {
+  const header = createViewElement('header', {
+    className: 'page-heading repository-header',
+    attributes: {
+      'data-repository-path': title,
+      'aria-labelledby': 'repository-page-title',
+    },
+  });
+  const copy = createViewElement('div', { className: 'page-heading-copy' });
+  const eyebrow = createViewElement('p', { className: 'page-eyebrow' });
+  appendViewChildren(
+    eyebrow,
+    createViewElement('span', {
+      className: 'page-eyebrow-signal',
+      attributes: { 'aria-hidden': 'true' },
+    }),
+  );
+  eyebrow.append('Repository');
+  appendViewChildren(
+    copy,
+    eyebrow,
+    createViewElement('h1', {
+      text: title,
+      attributes: { id: 'repository-page-title' },
+    }),
+  );
+  appendViewChildren(header, copy);
+  return header;
 }
 
 export function renderRepositoriesView({ state, region, router = {} }) {
   clearView(region);
-
   const repository = state.representation ?? {};
   const title = repositoryTitle(state, repository);
   const view = createViewElement('div', { className: 'view-stack view-stack--repository' });
   setViewAttribute(region, 'aria-busy', state.loading === true ? 'true' : 'false');
-
-  appendViewChildren(view, createPageHeader({
-    eyebrow: 'Live repository page',
-    title,
-    description: 'Repository identity supplied by the current namespace response; code, commits, and pull-request sections are advertised affordances.',
-  }));
+  appendViewChildren(view, createRepositoryHeader(title));
 
   if (state.offline === true) {
     appendViewChildren(view, createStatusPanel({
@@ -679,54 +766,8 @@ export function renderRepositoriesView({ state, region, router = {} }) {
     return;
   }
 
-  if (state.loading === true) {
-    appendViewChildren(view, createLoadingStatus(title));
-  }
-
-  const factsSection = createViewElement('section', {
-    className: 'catalog-section catalog-section--repository repository-summary',
-    attributes: { 'aria-labelledby': 'repository-context-title' },
-  });
-  appendViewChildren(factsSection, createSectionHeading({
-    id: 'repository-context-title',
-    title: 'Repository context',
-    description: 'Only identity and path values present in the live representation are shown.',
-  }));
-  appendViewChildren(factsSection, createEntityMarker('repository'));
-
-  const facts = createViewElement('dl', { className: 'repository-facts' });
-  if (repository.name) {
-    appendViewChildren(facts, createFact('Name', repository.name));
-  }
-  if (repository.canonicalPath ?? repository.canonicalRoute) {
-    appendViewChildren(facts, createFact(
-      'Canonical path',
-      repository.canonicalPath ?? repository.canonicalRoute,
-    ));
-  }
-  if (repository.kind ?? repository.repositoryKind) {
-    appendViewChildren(facts, createFact(
-      'Kind',
-      repository.kind ?? repository.repositoryKind,
-    ));
-  }
-
-  if ((facts.children?.length ?? 0) === 0) {
-    appendViewChildren(factsSection, createStatusPanel({
-      tone: 'empty',
-      title: 'No repository details',
-      message: 'The current representation contains no repository summary fields.',
-    }));
-  } else {
-    appendViewChildren(factsSection, facts);
-  }
-
-  const liveGrid = createViewElement('div', {
-    className: 'live-content-grid live-content-grid--repository',
-  });
-  appendViewChildren(liveGrid, factsSection, createRepositoryNavigation({ repository, state, router }));
-  appendViewChildren(view, liveGrid, createRepositoryPage({ state, router }));
-  appendViewChildren(view, repositoryCreateForm({ state, router }));
+  if (state.loading === true) appendViewChildren(view, createLoadingStatus(title));
+  appendViewChildren(view, createRepositoryPage({ state, router }));
   appendViewChildren(view, createPlannedCapabilities());
   appendViewChildren(region, view);
 }

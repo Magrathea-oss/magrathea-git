@@ -260,4 +260,14 @@ describe('GitHub-familiar visual/IA chrome (REQ-WEB-003)', () => {
       'a max-width media query must style the repository tabs for mobile',
     ).toBeGreaterThan(0);
   });
+
+  it('removes closed creation controls from layout and separates narrow brand and navigation rows', async () => {
+    const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
+    expect(css).toMatch(
+      /\.contextual-actions:not\(\[open\]\) > :not\(summary\)\s*\{\s*display:\s*none;/,
+    );
+    expect(css).toMatch(
+      /grid-template-areas:\s*"brand search"\s*"navigation navigation";/,
+    );
+  });
 });

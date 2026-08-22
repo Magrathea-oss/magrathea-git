@@ -201,6 +201,7 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         browser.setBearerInjection(true);
         browser.setViewport(1440, 900, false);
         browser.navigate(runtimeOrigin + "/", "No live groups");
+        browser.openCreateDisclosure("Groups");
         Map<String, Object> home = browser.snapshot();
         require(string(home, "bodyText").contains("No live groups")
                         && string(home, "bodyText").contains("contains no live groups"),
@@ -220,6 +221,7 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         // the live items (feature: after each create reload the live listing).
         browser.fillAndSubmitForm("Create root group", "engineering");
         browser.waitForText("engineering");
+        browser.openCreateDisclosure("Groups");
         Map<String, Object> afterRootCreate = browser.snapshot();
         require(string(afterRootCreate, "bodyText").contains("engineering"),
                 "The reloaded root listing does not show the new root group engineering");
@@ -233,6 +235,7 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         // repository-listing advertises create-repository, so the page renders
         // subgroup + repository create forms.
         browser.clickEntity("engineering");
+        browser.openCreateDisclosure("engineering");
         browser.waitForText("Subgroup slug");
         browser.waitForText("Repository name");
         assertGroupDetailHateoasShape();
@@ -255,9 +258,11 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         // Navigate to engineering/platform one level; its repository-listing
         // advertises create-repository, so the page renders the repository form.
         browser.clickEntity("engineering/platform");
+        browser.openCreateDisclosure("engineering/platform");
         browser.waitForText("Repository name");
         browser.fillAndSubmitForm("Create repository", "road-runner");
         browser.waitForText("road-runner");
+        browser.openCreateDisclosure("platform");
         Map<String, Object> platform = browser.snapshot();
         require(string(platform, "bodyText").contains("engineering/platform/road-runner"),
                 "The reloaded repository listing does not show road-runner");
@@ -1411,6 +1416,56 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                     })()
                     """.formatted(quoted));
             require(Boolean.TRUE.equals(clicked), "Chrome could not activate entity " + label);
+        }
+
+        /**
+         * Activates the current collection's secondary create disclosure before
+         * the harness inspects or submits one of its forms.
+         */
+        void openCreateDisclosure(String expectedHeading) {
+            String headingQuoted;
+            try {
+                headingQuoted = JSON.writeValueAsString(expectedHeading);
+            } catch (Exception failure) {
+                throw new IllegalStateException(
+                        "Create-disclosure heading could not be quoted", failure);
+            }
+            boolean disclosureReady = waitFor(() -> Boolean.TRUE.equals(evaluate("""
+                    (() => document.querySelector('.page-heading h1')?.textContent.trim() === %s
+                      && Boolean(document.querySelector(
+                        'details.contextual-actions--create')))()
+                    """.formatted(headingQuoted))),
+                    "secondary create disclosure for " + expectedHeading);
+            if (!disclosureReady) {
+                Object pageState = evaluate("""
+                        (() => ({
+                          heading: document.querySelector('.page-heading h1')
+                            ?.textContent.trim() ?? '',
+                          details: [...document.querySelectorAll('details')]
+                            .map((node) => node.className),
+                          forms: [...document.querySelectorAll('form.create-form')]
+                            .map((node) => node.getAttribute('aria-label')),
+                          body: document.body.innerText.replace(/\\s+/g, ' ')
+                            .trim().slice(0, 500)
+                        }))()
+                        """);
+                throw new AssertionError(
+                        "Chrome could not find the secondary create disclosure for "
+                                + expectedHeading + "; page=" + pageState);
+            }
+            Object opened = evaluate("""
+                    (() => {
+                      const disclosure = document.querySelector(
+                        'details.contextual-actions--create');
+                      if (!disclosure) return false;
+                      if (!disclosure.open) {
+                        disclosure.querySelector(':scope > summary')?.click();
+                      }
+                      return disclosure.open === true;
+                    })()
+                    """);
+            require(Boolean.TRUE.equals(opened),
+                    "Chrome could not activate the secondary create disclosure");
         }
 
         /** Fills the create-form input and submits the form backed by the given heading label. */
