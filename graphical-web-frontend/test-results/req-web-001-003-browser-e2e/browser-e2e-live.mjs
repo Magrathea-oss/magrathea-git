@@ -533,35 +533,6 @@ async function main() {
     }
     checks.createFormsOnRepository = true;
 
-    // ---- AC-VIS-1: forge-familiar light visual surface + blue link palette ----
-    const vis = await evaluate(cdp, `(() => {
-      const root = getComputedStyle(document.documentElement);
-      const canvas = root.getPropertyValue('--canvas').trim();
-      const surface = root.getPropertyValue('--surface').trim();
-      const accent = root.getPropertyValue('--accent').trim();
-      const crumbLink = [...document.querySelectorAll('.crumb, .global-navigation-link, .repository-tab')].find((n) => n.tagName === 'A' && n.getAttribute('href'));
-      const linkColor = crumbLink ? getComputedStyle(crumbLink).color : '';
-      return { canvas, surface, accent, linkColor };
-    })()`);
-    const isLight = (c) => typeof c === 'string' && (/^#[ef][0-9a-f]{5}$/i.test(c) || /^#[ef][0-9a-f]{2}$/i.test(c) || /^white$/i.test(c));
-    const isBlue = (c) => {
-      if (typeof c !== 'string') return false;
-      const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c) || /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(c);
-      if (!m) return false;
-      const r = parseInt(m[1], 16);
-      const g = parseInt(m[2], 16);
-      const b = parseInt(m[3], 16);
-      return r < 60 && g < 160 && b > 160;
-    };
-    if (!vis || !isLight(vis.canvas) || !isLight(vis.surface)) {
-      throw new Error('AC-VIS-1 light surface tokens not rendered; got ' + JSON.stringify(vis));
-    }
-    if (!isBlue(vis.accent)) {
-      throw new Error('AC-VIS-1 blue accent palette not rendered; got ' + JSON.stringify(vis.accent));
-    }
-    checks.visualLightSurface = true;
-    checks.visualBlueLinks = true;
-
     // ---- AC-LINK-1: planned nav items are non-interactive, not link-styled dead clicks ----
     const planned = await evaluate(cdp, `(() => {
       const plannedNodes = [...document.querySelectorAll('.global-navigation-link--planned, [aria-disabled="true"], .repository-tab--inert, .file-browser-entry--inert')];
@@ -797,20 +768,74 @@ async function main() {
     checks.manticoreGitVisible = true;
     await screenshot(cdp, resolve(outputDir, 'live-manticore-git-1440x900.png'));
 
+    // ---- AC-VIS-1: retain the original Magrathea template tokens and metadata ----
+    // Run this after the UX/IA and link-integrity probes so a visual RED still
+    // demonstrates that those independent interaction checks remain exercised.
+    const visualAcceptance = {
+      expected: {
+        canvas: '#eef3ef',
+        surface: ['#fff', '#ffffff', 'white', 'rgb(255, 255, 255)', 'rgba(255, 255, 255, 1)'],
+        accent: '#0c776e',
+        night: '#08282d',
+        themeColor: '#08282d',
+      },
+      observed: await evaluate(cdp, `(() => {
+        const root = getComputedStyle(document.documentElement);
+        return {
+          canvas: root.getPropertyValue('--canvas').trim(),
+          surface: root.getPropertyValue('--surface').trim(),
+          accent: root.getPropertyValue('--accent').trim(),
+          night: root.getPropertyValue('--night').trim(),
+          themeColor: document.querySelector('meta[name="theme-color"]')?.getAttribute('content')?.trim() ?? '',
+        };
+      })()`),
+    };
+    const normalizedVisual = Object.fromEntries(
+      Object.entries(visualAcceptance.observed ?? {}).map(([name, value]) => [
+        name,
+        typeof value === 'string' ? value.toLowerCase() : '',
+      ]),
+    );
+    checks.magratheaTemplateRetained = Boolean(
+      normalizedVisual.canvas === visualAcceptance.expected.canvas
+      && visualAcceptance.expected.surface.includes(normalizedVisual.surface)
+      && normalizedVisual.night === visualAcceptance.expected.night
+      && normalizedVisual.themeColor === visualAcceptance.expected.themeColor,
+    );
+    checks.magratheaTealAccent = normalizedVisual.accent === visualAcceptance.expected.accent;
+
     // ---- Report ----
+    const failedChecks = Object.entries(checks)
+      .filter(([, passed]) => passed !== true)
+      .map(([name]) => name);
     const report = {
-      status: 'implemented-and-validated',
+      status: failedChecks.length === 0 ? 'implemented-and-validated' : 'partial',
+      outcome: failedChecks.length === 0 ? 'GREEN' : 'RED',
+      baselineId: 'BL-REQWEB-GHFAM-VISUAL-v1',
       origin: LIVE_ORIGIN,
       browser: chrome.version.Browser,
       protocolVersion: chrome.version['Protocol-Version'],
       checks,
-      passedChecks: Object.keys(checks).length,
+      passedChecks: Object.values(checks).filter((passed) => passed === true).length,
+      failedChecks,
+      visualAcceptance: {
+        expected: visualAcceptance.expected,
+        observed: normalizedVisual,
+      },
       servedTextHash: sha256(Buffer.from(servedTexts.join('\n'))),
       timestamp: new Date().toISOString(),
       evidence: 'REAL deployed backend (JGit tree/blob/commits + SQLite PR 42) through the auto-auth proxy on .161; no stubs.',
     };
-    await writeFile(resolve(outputDir, 'live-browser-validation-report.json'), JSON.stringify(report, null, 2));
-    console.log('LIVE_BROWSER_E2E_PASS checks=' + Object.keys(checks).length + ' origin=' + LIVE_ORIGIN);
+    await writeFile(resolve(outputDir, 'live-browser-validation-report.json'), JSON.stringify(report, null, 2) + '\n');
+    if (failedChecks.length > 0) {
+      throw new Error(
+        'AC-VIS-1 original Magrathea template not retained; failed checks='
+        + failedChecks.join(',')
+        + '; expected=' + JSON.stringify(visualAcceptance.expected)
+        + '; observed=' + JSON.stringify(normalizedVisual),
+      );
+    }
+    console.log('LIVE_BROWSER_E2E_PASS checks=' + report.passedChecks + ' origin=' + LIVE_ORIGIN);
     console.log(JSON.stringify(report, null, 2));
   } finally {
     await chrome.stop();

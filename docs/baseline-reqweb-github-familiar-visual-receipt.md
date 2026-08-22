@@ -9,13 +9,17 @@ Parent baseline: `BL-REQWEB-GHFAM-IA-v1` (REQ-WEB-001/002/003, promoted `@implem
 
 > "i repository si vedono ma non ci assomiglia per niente a github e gitlab, inoltre molti link sono rotti."
 
-## Requirement refinement
+## User course correction (verbatim, bounded)
 
-REQ-WEB-003 (familiar collaboration IA + original Magrathea identity) is reopened for VISUAL resemblance. The promoted IA chrome (breadcrumbs, repository tab nav, header) does not visually evoke GitHub/GitLab because the visual system is a custom green/teal "Magrathea Git" theme (style.css `--canvas:#eef3ef`, `--accent:#0c776e`, etc.). The user expects the deployed SPA to LOOK familiar like GitHub/GitLab while retaining original Magrathea branding (no vendor marks/logos; evoke, do not copy).
+> "devi cambiare la ux come github/gitlab, non il template che andava bene com'era"
 
-## Acceptance criteria (new)
+## Requirement refinement (revised)
 
-- AC-VIS-1: The repository page visually evokes a GitHub/GitLab-familiar forge: light surface, familiar repo header/tab bar layout, file-browser breadcrumb, commit-list and pull-request styling, blue/neutral link palette — without copying any GitHub/GitLab logo, octocat/tanuki, or trademark mark (REQ-WEB-003 no-vendor-marks preserved).
+REQ-WEB-003 (familiar collaboration IA + original Magrathea identity) is reopened for UX resemblance. The user clarified that the ORIGINAL Magrathea visual template/theme (style.css green/teal `--canvas:#eef3ef`, `--accent:#0c776e`, etc.) was fine AS IT WAS and must NOT be changed into a GitHub/GitLab-clone visual theme. The GitHub/GitLab familiarity must come from the UX/interaction patterns (repository tab bar, file-browser breadcrumb, commit-list and pull-request navigation, header IA) while retaining original Magrathea branding and the original green/teal visual system. The prior visual-theme rewrite (commit c68a824, light surface + blue links) is REVERTED; only the GitHub/GitLab-like UX chrome and link-integrity are retained.
+
+## Acceptance criteria (revised)
+
+- AC-VIS-1: The repository page keeps the ORIGINAL Magrathea visual template/theme (green/teal surface, teal accent, no GitHub-clone palette). GitHub/GitLab familiarity is delivered by the UX/interaction patterns: repository page chrome (tab bar, file-browser breadcrumb, commit-list and pull-request styling), header IA, and navigation flow — without copying any GitHub/GitLab logo, octocat/tanuki, or trademark mark (REQ-WEB-003 no-vendor-marks preserved).
 - AC-LINK-1: No rendered element that looks like a link is inert/broken. Planned nav items (Explore, Search, Issues, Merge requests, CI/CD, Activity, Stars, Notifications, Administration, Settings) must either become functional affordances or be clearly non-interactive (no misleading link styling). Every clickable `a[href]` in the served surface must resolve to a working route or a truthful inert/empty state.
 - AC-LINK-2: Live browser E2E must verify link integrity: clicking each primary nav/tab/entity/file/PR affordance reaches a rendered state (not a dead click).
 
