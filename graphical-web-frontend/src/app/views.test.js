@@ -6,8 +6,10 @@ function stubDom() {
   const created = [];
   global.document = {
     createElement: (tag) => {
+      const attributes = new Map();
       const el = {
         tag,
+        tagName: String(tag).toUpperCase(),
         textContent: '',
         className: '',
         dataset: {},
@@ -18,6 +20,15 @@ function stubDom() {
           } else if (typeof child === 'string') {
             this.textContent += child;
           }
+        },
+        setAttribute(name, value) {
+          attributes.set(String(name), String(value));
+        },
+        getAttribute(name) {
+          return attributes.get(String(name)) ?? null;
+        },
+        hasAttribute(name) {
+          return attributes.has(String(name));
         },
         addEventListener() {},
       };

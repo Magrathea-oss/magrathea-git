@@ -15,6 +15,7 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.ConcurrentHashMap;
@@ -43,10 +44,15 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
     private final Path profile;
     private final String product;
     private final AtomicLong ids = new AtomicLong();
+    private final AtomicLong interactionIds = new AtomicLong();
     private final Map<Long, CompletableFuture<Map<String, Object>>> pending =
             new ConcurrentHashMap<>();
+    private final Map<String, String> requestUrls = new ConcurrentHashMap<>();
     private final List<String> failures = new CopyOnWriteArrayList<>();
     private final List<BrowserRequest> requests = new CopyOnWriteArrayList<>();
+    private final List<BrowserResponse> responses = new CopyOnWriteArrayList<>();
+    private final List<NetworkFailure> networkFailures = new CopyOnWriteArrayList<>();
+    private final List<ConsoleError> consoleErrors = new CopyOnWriteArrayList<>();
     private final List<String> resourceUrls = new CopyOnWriteArrayList<>();
     private final StringBuilder fragmentedText = new StringBuilder();
     private volatile WebSocket socket;
@@ -223,16 +229,22 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
     }
 
     void pressKey(String key, String code, int virtualKeyCode) {
+        pressKey(key, code, virtualKeyCode, 0);
+    }
+
+    void pressKey(String key, String code, int virtualKeyCode, int modifiers) {
         command("Input.dispatchKeyEvent", Map.of(
                 "type", "rawKeyDown",
                 "key", key,
                 "code", code,
+                "modifiers", modifiers,
                 "windowsVirtualKeyCode", virtualKeyCode,
                 "nativeVirtualKeyCode", virtualKeyCode));
         command("Input.dispatchKeyEvent", Map.of(
                 "type", "keyUp",
                 "key", key,
                 "code", code,
+                "modifiers", modifiers,
                 "windowsVirtualKeyCode", virtualKeyCode,
                 "nativeVirtualKeyCode", virtualKeyCode));
     }
@@ -247,6 +259,151 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
 
     void pressTab() {
         pressKey("Tab", "Tab", 9);
+    }
+
+    PointerActivation physicalClick(String targetExpression, String actionLabel) {
+        scrollTargetIntoViewport(targetExpression, actionLabel);
+        String probe = "__reqWeb003Pointer" + interactionIds.incrementAndGet();
+        Map<String, Object> target = evaluateMap("""
+                (() => {
+                  const node = (%s);
+                  const probe = %s;
+                  if (!(node instanceof Element)) return { found: false };
+                  const box = node.getBoundingClientRect();
+                  const x = box.left + box.width / 2;
+                  const y = box.top + box.height / 2;
+                  const hit = document.elementFromPoint(x, y);
+                  const text = node.textContent.replace(/\\s+/g, ' ').trim();
+                  const role = node.getAttribute('role')
+                    ?? (node.tagName === 'A' ? 'link'
+                      : (node.tagName === 'BUTTON' ? 'button' : 'generic'));
+                  const accessibleName = node.getAttribute('aria-label') ?? text;
+                  window[probe] = null;
+                  document.addEventListener('click', (event) => {
+                    const path = event.composedPath();
+                    window[probe] = {
+                      trusted: event.isTrusted,
+                      targetMatched: path.includes(node),
+                      eventTarget: event.target?.tagName ?? '',
+                      detail: event.detail
+                    };
+                  }, { capture: true, once: true });
+                  return {
+                    found: true,
+                    visible: box.width > 0 && box.height > 0
+                      && getComputedStyle(node).visibility !== 'hidden'
+                      && getComputedStyle(node).display !== 'none',
+                    hitWithinTarget: hit === node || node.contains(hit),
+                    hitTag: hit?.tagName ?? '',
+                    x, y, width: box.width, height: box.height,
+                    tag: node.tagName,
+                    text, role, accessibleName,
+                    ariaCurrent: node.getAttribute('aria-current') ?? '',
+                    ariaDisabled: node.getAttribute('aria-disabled') ?? ''
+                  };
+                })()
+                """.formatted(targetExpression, quote(probe)));
+        require(Boolean.TRUE.equals(target.get("found")),
+                "Chrome could not find pointer target " + actionLabel);
+        require(Boolean.TRUE.equals(target.get("visible")),
+                "Pointer target is not visible: " + actionLabel);
+        require(Boolean.TRUE.equals(target.get("hitWithinTarget")),
+                "Pointer hit testing was intercepted for " + actionLabel
+                        + " by " + target.get("hitTag"));
+
+        double x = number(target.get("x"));
+        double y = number(target.get("y"));
+        command("Input.dispatchMouseEvent", Map.of(
+                "type", "mouseMoved", "x", x, "y", y));
+        command("Input.dispatchMouseEvent", Map.of(
+                "type", "mousePressed", "x", x, "y", y,
+                "button", "left", "buttons", 1, "clickCount", 1));
+        command("Input.dispatchMouseEvent", Map.of(
+                "type", "mouseReleased", "x", x, "y", y,
+                "button", "left", "buttons", 0, "clickCount", 1));
+
+        String probeExpression = "window[" + quote(probe) + "] != null";
+        require(waitFor(() -> Boolean.TRUE.equals(evaluate(probeExpression)),
+                        "trusted pointer event for " + actionLabel),
+                "Chrome did not observe a pointer click for " + actionLabel);
+        Map<String, Object> event = evaluateMap(
+                "window[" + quote(probe) + "]");
+        require(Boolean.TRUE.equals(event.get("trusted")),
+                "Pointer click was not trusted for " + actionLabel);
+        require(Boolean.TRUE.equals(event.get("targetMatched")),
+                "Pointer click did not resolve through its labelled target for " + actionLabel);
+        return new PointerActivation(
+                actionLabel,
+                String.valueOf(target.get("tag")),
+                String.valueOf(target.get("text")),
+                String.valueOf(target.get("role")),
+                String.valueOf(target.get("accessibleName")),
+                String.valueOf(target.get("ariaCurrent")),
+                String.valueOf(target.get("ariaDisabled")),
+                number(target.get("width")),
+                number(target.get("height")),
+                true,
+                true);
+    }
+
+    KeyboardActivation keyboardActivate(String targetExpression, String actionLabel) {
+        for (int tab = 0; tab < 96; tab++) {
+            if (Boolean.TRUE.equals(evaluate("""
+                    (() => {
+                      const node = (%s);
+                      return node instanceof Element && document.activeElement === node;
+                    })()
+                    """.formatted(targetExpression)))) {
+                return activateFocusedTarget(targetExpression, actionLabel);
+            }
+            pressTab();
+            sleep(20);
+        }
+        throw new AssertionError(
+                "Keyboard Tab order did not reach " + actionLabel);
+    }
+
+    ObservationCheckpoint markObservations() {
+        return new ObservationCheckpoint(
+                requests.size(), responses.size(), networkFailures.size(), consoleErrors.size());
+    }
+
+    ActionObservations observationsSince(ObservationCheckpoint checkpoint) {
+        return new ActionObservations(
+                copySince(requests, checkpoint.requestIndex()),
+                copySince(responses, checkpoint.responseIndex()),
+                copySince(networkFailures, checkpoint.networkFailureIndex()),
+                copySince(consoleErrors, checkpoint.consoleErrorIndex()));
+    }
+
+    void back() {
+        navigateHistoryBy(-1);
+    }
+
+    void forward() {
+        navigateHistoryBy(1);
+    }
+
+    void setPageScaleFactor(double factor) {
+        command("Emulation.setPageScaleFactor", Map.of("pageScaleFactor", factor));
+    }
+
+    int directEventListenerCount(String targetExpression) {
+        Map<String, Object> evaluated = command("Runtime.evaluate", Map.of(
+                "expression", "(" + targetExpression + ")",
+                "returnByValue", false));
+        Map<String, Object> result = map(evaluated.get("result"));
+        String objectId = String.valueOf(result.get("objectId"));
+        require(!"null".equals(objectId) && !"null".equals(String.valueOf(result.get("subtype"))),
+                "Event-listener target is unavailable");
+        try {
+            Map<String, Object> listeners = command(
+                    "DOMDebugger.getEventListeners", Map.of("objectId", objectId));
+            Object value = listeners.get("listeners");
+            return value instanceof List<?> list ? list.size() : 0;
+        } finally {
+            command("Runtime.releaseObject", Map.of("objectId", objectId));
+        }
     }
 
     String product() {
@@ -286,6 +443,7 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
         command("Page.enable", Map.of());
         command("Runtime.enable", Map.of());
         command("Network.enable", Map.of());
+        command("Log.enable", Map.of());
         command("Network.setCacheDisabled", Map.of("cacheDisabled", true));
     }
 
@@ -306,8 +464,15 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
                     ? map(message.get("params")) : Map.of();
             switch (method) {
                 case "Network.requestWillBeSent" -> recordRequest(params);
-                case "Runtime.exceptionThrown" -> failures.add(
-                        "Chrome runtime exception: " + params.get("exceptionDetails"));
+                case "Network.responseReceived" -> recordResponse(params);
+                case "Network.loadingFailed" -> recordNetworkFailure(params);
+                case "Runtime.consoleAPICalled" -> recordConsoleCall(params);
+                case "Log.entryAdded" -> recordLogEntry(params);
+                case "Runtime.exceptionThrown" -> {
+                    String details = String.valueOf(params.get("exceptionDetails"));
+                    failures.add("Chrome runtime exception: " + details);
+                    consoleErrors.add(new ConsoleError("exception", details));
+                }
                 default -> {
                 }
             }
@@ -319,6 +484,8 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
     private void recordRequest(Map<String, Object> params) {
         Map<String, Object> request = map(params.get("request"));
         String url = String.valueOf(request.get("url"));
+        String requestId = String.valueOf(params.get("requestId"));
+        requestUrls.put(requestId, url);
         URI uri;
         try {
             uri = URI.create(url);
@@ -329,10 +496,7 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
                 ? map(request.get("headers")) : Map.of();
         boolean authorization = headers.keySet().stream()
                 .anyMatch(name -> name.equalsIgnoreCase(HttpHeaders.AUTHORIZATION));
-        String pathAndQuery = uri.getRawPath() == null ? "" : uri.getRawPath();
-        if (uri.getRawQuery() != null) {
-            pathAndQuery += "?" + uri.getRawQuery();
-        }
+        String pathAndQuery = pathAndQuery(uri);
         requests.add(new BrowserRequest(
                 url,
                 pathAndQuery,
@@ -341,6 +505,208 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
         if ("http".equals(uri.getScheme()) || "https".equals(uri.getScheme())) {
             resourceUrls.add(url);
         }
+    }
+
+    private void recordResponse(Map<String, Object> params) {
+        Map<String, Object> response = map(params.get("response"));
+        String url = String.valueOf(response.get("url"));
+        URI uri;
+        try {
+            uri = URI.create(url);
+        } catch (IllegalArgumentException ignored) {
+            return;
+        }
+        Object status = response.get("status");
+        responses.add(new BrowserResponse(
+                url,
+                pathAndQuery(uri),
+                status instanceof Number number ? number.intValue() : -1,
+                String.valueOf(response.getOrDefault("mimeType", ""))));
+    }
+
+    private void recordNetworkFailure(Map<String, Object> params) {
+        String requestId = String.valueOf(params.get("requestId"));
+        networkFailures.add(new NetworkFailure(
+                requestUrls.getOrDefault(requestId, "unknown"),
+                String.valueOf(params.getOrDefault("errorText", "unknown")),
+                Boolean.TRUE.equals(params.get("canceled"))));
+    }
+
+    private void recordConsoleCall(Map<String, Object> params) {
+        String type = String.valueOf(params.get("type"));
+        if (!Set.of("error", "assert").contains(type)) {
+            return;
+        }
+        Object arguments = params.get("args");
+        String message = arguments instanceof List<?> list
+                ? list.stream().map(String::valueOf).collect(java.util.stream.Collectors.joining(" "))
+                : String.valueOf(arguments);
+        consoleErrors.add(new ConsoleError(type, message));
+    }
+
+    private void recordLogEntry(Map<String, Object> params) {
+        Map<String, Object> entry = map(params.get("entry"));
+        if ("error".equals(String.valueOf(entry.get("level")))) {
+            consoleErrors.add(new ConsoleError(
+                    "log", String.valueOf(entry.getOrDefault("text", entry))));
+        }
+    }
+
+    private static String pathAndQuery(URI uri) {
+        String result = uri.getRawPath() == null ? "" : uri.getRawPath();
+        if (uri.getRawQuery() != null) {
+            result += "?" + uri.getRawQuery();
+        }
+        return result;
+    }
+
+    private KeyboardActivation activateFocusedTarget(
+            String targetExpression, String actionLabel) {
+        String probe = "__reqWeb003Keyboard" + interactionIds.incrementAndGet();
+        Map<String, Object> focus = evaluateMap("""
+                (() => {
+                  const node = (%s);
+                  const probe = %s;
+                  if (!(node instanceof Element) || document.activeElement !== node) {
+                    return { active: false };
+                  }
+                  const style = getComputedStyle(node);
+                  const text = node.textContent.replace(/\\s+/g, ' ').trim();
+                  const role = node.getAttribute('role')
+                    ?? (node.tagName === 'A' ? 'link'
+                      : (node.tagName === 'BUTTON' ? 'button' : 'generic'));
+                  window[probe] = { keyDown: null, click: null };
+                  node.addEventListener('keydown', (event) => {
+                    window[probe].keyDown = {
+                      trusted: event.isTrusted,
+                      key: event.key,
+                      targetMatched: event.target === node
+                    };
+                  }, { capture: true, once: true });
+                  node.addEventListener('click', (event) => {
+                    window[probe].click = {
+                      trusted: event.isTrusted,
+                      targetMatched: event.composedPath().includes(node)
+                    };
+                  }, { capture: true, once: true });
+                  return {
+                    active: true,
+                    focusVisible: node.matches(':focus-visible'),
+                    outlineStyle: style.outlineStyle,
+                    outlineWidth: style.outlineWidth,
+                    outlineColor: style.outlineColor,
+                    boxShadow: style.boxShadow,
+                    backgroundColor: style.backgroundColor,
+                    tag: node.tagName,
+                    text,
+                    role,
+                    accessibleName: node.getAttribute('aria-label') ?? text,
+                    ariaCurrent: node.getAttribute('aria-current') ?? '',
+                    ariaDisabled: node.getAttribute('aria-disabled') ?? ''
+                  };
+                })()
+                """.formatted(targetExpression, quote(probe)));
+        require(Boolean.TRUE.equals(focus.get("active")),
+                "Keyboard target was not focused: " + actionLabel);
+        pressEnter();
+        String probeExpression = "window[" + quote(probe) + "]";
+        require(waitFor(() -> Boolean.TRUE.equals(evaluate(
+                        probeExpression + ".keyDown != null"
+                                + " && " + probeExpression + ".click != null")),
+                        "trusted keyboard activation for " + actionLabel),
+                "Chrome did not observe keyboard activation for " + actionLabel);
+        Map<String, Object> event = evaluateMap(probeExpression);
+        Map<String, Object> keyDown = map(event.get("keyDown"));
+        Map<String, Object> click = map(event.get("click"));
+        require(Boolean.TRUE.equals(keyDown.get("trusted"))
+                        && Boolean.TRUE.equals(keyDown.get("targetMatched"))
+                        && "Enter".equals(keyDown.get("key")),
+                "Keyboard input was not a trusted Enter event for " + actionLabel);
+        require(Boolean.TRUE.equals(click.get("trusted"))
+                        && Boolean.TRUE.equals(click.get("targetMatched")),
+                "Keyboard activation did not produce a trusted click for " + actionLabel);
+        return new KeyboardActivation(
+                actionLabel,
+                String.valueOf(focus.get("tag")),
+                String.valueOf(focus.get("text")),
+                String.valueOf(focus.get("role")),
+                String.valueOf(focus.get("accessibleName")),
+                String.valueOf(focus.get("ariaCurrent")),
+                String.valueOf(focus.get("ariaDisabled")),
+                Boolean.TRUE.equals(focus.get("focusVisible")),
+                String.valueOf(focus.get("outlineStyle")),
+                String.valueOf(focus.get("outlineWidth")),
+                String.valueOf(focus.get("outlineColor")),
+                String.valueOf(focus.get("boxShadow")),
+                String.valueOf(focus.get("backgroundColor")),
+                true,
+                true);
+    }
+
+    private void scrollTargetIntoViewport(String targetExpression, String actionLabel) {
+        for (int attempt = 0; attempt < 12; attempt++) {
+            Map<String, Object> geometry = evaluateMap("""
+                    (() => {
+                      const node = (%s);
+                      if (!(node instanceof Element)) return { found: false };
+                      const box = node.getBoundingClientRect();
+                      return { found: true, top: box.top, bottom: box.bottom,
+                        left: box.left, right: box.right, width: box.width,
+                        height: box.height, viewportWidth: innerWidth,
+                        viewportHeight: innerHeight };
+                    })()
+                    """.formatted(targetExpression));
+            require(Boolean.TRUE.equals(geometry.get("found")),
+                    "Chrome could not find pointer target " + actionLabel);
+            double top = number(geometry.get("top"));
+            double bottom = number(geometry.get("bottom"));
+            double left = number(geometry.get("left"));
+            double right = number(geometry.get("right"));
+            double viewportWidth = number(geometry.get("viewportWidth"));
+            double viewportHeight = number(geometry.get("viewportHeight"));
+            require(left >= 0 && right <= viewportWidth,
+                    "Pointer target is horizontally clipped: " + actionLabel);
+            if (top >= 4 && bottom <= viewportHeight - 4) {
+                return;
+            }
+            double delta = top < 4
+                    ? Math.max(-600, top - 24)
+                    : Math.min(600, bottom - viewportHeight + 24);
+            command("Input.dispatchMouseEvent", Map.of(
+                    "type", "mouseWheel",
+                    "x", viewportWidth / 2,
+                    "y", viewportHeight / 2,
+                    "deltaX", 0,
+                    "deltaY", delta));
+            sleep(100);
+        }
+        throw new AssertionError(
+                "Physical wheel input could not reveal pointer target " + actionLabel);
+    }
+
+    private void navigateHistoryBy(int offset) {
+        Map<String, Object> history = command("Page.getNavigationHistory", Map.of());
+        int current = ((Number) history.get("currentIndex")).intValue();
+        Object rawEntries = history.get("entries");
+        require(rawEntries instanceof List<?>, "Chrome navigation history is unavailable");
+        List<?> entries = (List<?>) rawEntries;
+        int target = current + offset;
+        require(target >= 0 && target < entries.size(),
+                "Chrome cannot navigate history by " + offset);
+        Map<String, Object> entry = map(entries.get(target));
+        command("Page.navigateToHistoryEntry", Map.of("entryId", entry.get("id")));
+    }
+
+    private static <T> List<T> copySince(List<T> values, int index) {
+        int start = Math.min(Math.max(index, 0), values.size());
+        return List.copyOf(values.subList(start, values.size()));
+    }
+
+    private static double number(Object value) {
+        if (!(value instanceof Number number)) {
+            throw new AssertionError("Expected a browser number but observed " + value);
+        }
+        return number.doubleValue();
     }
 
     private Map<String, Object> command(String method, Map<String, Object> params) {
@@ -479,5 +845,60 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
 
     record BrowserRequest(
             String url, String pathAndQuery, String method, boolean authorizationPresent) {
+    }
+
+    record BrowserResponse(String url, String pathAndQuery, int status, String mimeType) {
+    }
+
+    record NetworkFailure(String url, String errorText, boolean canceled) {
+    }
+
+    record ConsoleError(String kind, String message) {
+    }
+
+    record ObservationCheckpoint(
+            int requestIndex,
+            int responseIndex,
+            int networkFailureIndex,
+            int consoleErrorIndex) {
+    }
+
+    record ActionObservations(
+            List<BrowserRequest> requests,
+            List<BrowserResponse> responses,
+            List<NetworkFailure> networkFailures,
+            List<ConsoleError> consoleErrors) {
+    }
+
+    record PointerActivation(
+            String actionLabel,
+            String tag,
+            String visibleText,
+            String role,
+            String accessibleName,
+            String ariaCurrent,
+            String ariaDisabled,
+            double width,
+            double height,
+            boolean trusted,
+            boolean hitTarget) {
+    }
+
+    record KeyboardActivation(
+            String actionLabel,
+            String tag,
+            String visibleText,
+            String role,
+            String accessibleName,
+            String ariaCurrent,
+            String ariaDisabled,
+            boolean focusVisible,
+            String outlineStyle,
+            String outlineWidth,
+            String outlineColor,
+            String boxShadow,
+            String backgroundColor,
+            boolean trustedKey,
+            boolean trustedClick) {
     }
 }

@@ -6,9 +6,10 @@
   "description": "Vanilla-JS single-page application for the Magrathea Git graphical-web (REQ-WEB-020). No framework: plain ES modules render into the DOM.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && npm run verify:icon-build",
     "test": "vitest run",
     "test:watch": "vitest",
+    "verify:icon-build": "node scripts/verify-icon-build.mjs",
     "package:static": "node scripts/copy-dist.mjs"
   },
   "devDependencies": {

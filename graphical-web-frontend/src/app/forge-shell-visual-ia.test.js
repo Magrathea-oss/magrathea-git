@@ -122,6 +122,23 @@ function normalizedText(node) {
   return String(node?.textContent ?? '').replace(/\s+/g, ' ').trim();
 }
 
+function relativeLuminance(hexColor) {
+  const channels = [1, 3, 5]
+    .map((offset) => Number.parseInt(hexColor.slice(offset, offset + 2), 16) / 255)
+    .map((channel) => (
+      channel <= 0.04045
+        ? channel / 12.92
+        : ((channel + 0.055) / 1.055) ** 2.4
+    ));
+  return (0.2126 * channels[0]) + (0.7152 * channels[1]) + (0.0722 * channels[2]);
+}
+
+function contrastRatio(foreground, background) {
+  const luminances = [relativeLuminance(foreground), relativeLuminance(background)]
+    .sort((left, right) => right - left);
+  return (luminances[0] + 0.05) / (luminances[1] + 0.05);
+}
+
 function renderRepository(state) {
   const region = new TestElement('section');
   const router = {
@@ -156,13 +173,17 @@ function repositoryTabChromeState() {
       commits: '/api/repositories/11111111-2222-3333-4444-555555555555/commits',
       pullRequests: '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests',
     },
-    tree: {
+    rootTree: {
       representation: {
+        repositoryId: '11111111-2222-3333-4444-555555555555',
+        ref: 'refs/heads/main',
+        commitId: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         treePath: '',
         entries: [
           { path: 'src', kind: 'DIRECTORY', mode: '040755', objectId: 'abc111' },
           { path: 'pom.xml', kind: 'FILE', mode: '100644', objectId: 'abc222' },
         ],
+        page: { complete: true, truncated: false },
       },
       offline: false,
       loading: false,
@@ -173,41 +194,19 @@ function repositoryTabChromeState() {
 describe('GitHub-familiar visual/IA chrome (REQ-WEB-003)', () => {
   beforeEach(() => installTestDocument());
 
-  it('exposes distinct Catalog and Explore primary-nav items with truthful planned state', async () => {
+  it('keeps the slim global bar to the approved Magrathea brand and Catalog destination', async () => {
     const html = await readFile(new URL('../../index.html', import.meta.url), 'utf8');
-    const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/i)?.[0] ?? '';
-    const primaryItems = [...nav.matchAll(/<(?:(?:a|span))\b[^>]*class="[^"]*global-navigation-link[^"]*"[^>]*>/g)]
+    const header = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/i)?.[0] ?? '';
+    const nav = header.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/i)?.[0] ?? '';
+    const primaryItems = [...nav.matchAll(/<a\b[^>]*class="[^"]*global-navigation-link[^"]*"[^>]*>/g)]
       .map((match) => match[0]);
 
-    // The Catalog primary item is the current live surface.
-    expect.soft(
-      primaryItems.some((tag) => /<a\b/.test(tag) && /\baria-current="page"/.test(tag)),
-      'Catalog must be a primary nav link marking the current page',
-    ).toBe(true);
-
-    // The header must expose a distinct Explore primary item in addition to Catalog.
-    expect.soft(
-      primaryItems.length >= 2,
-      'the primary nav must expose at least two distinct items (Catalog + Explore)',
-    ).toBe(true);
-
-    // A truthful Explore item must be planned/inert: a non-link span with aria-disabled.
-    expect.soft(
-      /\bexplore\b/i.test(nav),
-      'an Explore primary item copy must be present in the header nav',
-    ).toBe(true);
-    const plannedItems = primaryItems.filter((tag) => (
-      /<span\b/.test(tag)
-      && /\baria-disabled\s*=\s*"true"/.test(tag)
-    ));
-    expect.soft(
-      plannedItems.length,
-      'a truthful planned (non-link, aria-disabled) primary item must exist',
-    ).toBeGreaterThan(0);
-    expect.soft(
-      primaryItems.some((tag) => /<a\b/.test(tag) && /\bdisabled\b/.test(tag)),
-      'no planned primary item may be an enabled link',
-    ).toBe(false);
+    expect.soft(header).toMatch(/\bMagrathea\b/);
+    expect.soft(nav).toMatch(/\bCatalog\b/);
+    expect.soft(primaryItems).toHaveLength(1);
+    expect.soft(primaryItems[0]).toMatch(/\baria-current="page"/);
+    expect.soft(header).not.toMatch(/\b(?:Explore|HAL catalog)\b/i);
+    expect.soft(header).not.toMatch(/<input\b/i);
   });
 
   it('groups repository sections in a semantic tab nav landmark with an accessible name', () => {
@@ -223,51 +222,106 @@ describe('GitHub-familiar visual/IA chrome (REQ-WEB-003)', () => {
 
     const ariaLabel = tabNav[0]?.getAttribute?.('aria-label');
     expect.soft(ariaLabel, 'the repository tab nav needs an accessible name').toBeTruthy();
+    const tabControls = [...allElements(region)].filter((node) => (
+      ['A', 'SPAN'].includes(node.tagName)
+      && /repository-tab/.test(node.className)
+      && node.hasAttribute('data-widget-id')
+    ));
     expect.soft(
-      [...allElements(region)].filter((node) => node.tagName === 'A' && /repository-tab/.test(node.className)).length,
-      'the tab nav must still render the advertised Code/Commits/Pull requests affordances',
+      tabControls.length,
+      'the tab nav must still render the Code/Commits/Pull requests semantics',
     ).toBe(3);
+    expect.soft(tabControls[0].tagName, 'the selected Code tab is non-interactive')
+      .toBe('SPAN');
+    expect.soft(tabControls.slice(1).every((node) => node.tagName === 'A'))
+      .toBe(true);
   });
 
-  it('styles the repository page with GitHub-familiar tab, file-browser, blob and commit chrome', async () => {
+  it('defines the flat V3 repository workbench without obsolete hero or list-card rules', async () => {
     const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
     const requiredRules = [
-      '.repository-tabs',
-      '.repository-tab',
-      '.repository-tab--active',
-      '.repository-tab--inert',
-      '.file-browser-list',
-      '.file-browser-item',
+      '.repository-identity',
+      '.snapshot-identity',
+      '.section-tabs',
+      '.section-tab',
+      '.workspace-layout',
+      '.workbench-toolbar',
+      '.file-table',
       '.file-browser-entry',
-      '.file-kind',
+      '.project-document',
+      '.repository-sidebar',
+      '.pulse-metrics',
+      '.planned-item',
       '.file-blob',
       '.commit-list',
       '.commit-item',
-      '.commit-object-id',
     ];
     const missing = requiredRules.filter((rule) => !css.includes(rule));
-    expect(missing, 'GitHub-familiar repository chrome rules must exist in style.css')
+
+    expect(missing, 'production V3 repository presentation rules must exist in style.css')
       .toEqual([]);
-  });
-
-  it('keeps the repository tab chrome responsive on mobile without obscuring controls', async () => {
-    const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
-    const responsiveTabs = [...css.matchAll(/@media[\s\S]*?\.repository-tabs[\s\S]*?\}/g)].filter(
-      (match) => /max-width/.test(match[0].slice(0, 40)),
+    expect(css).toMatch(
+      /\.workspace-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(/s,
     );
-    expect.soft(
-      responsiveTabs.length,
-      'a max-width media query must style the repository tabs for mobile',
-    ).toBeGreaterThan(0);
+    expect(css).not.toContain('.repository-header.page-heading');
+    expect(css).not.toContain('.file-browser-list');
+    expect(css).not.toContain('.file-browser-item');
   });
 
-  it('removes closed creation controls from layout and separates narrow brand and navigation rows', async () => {
+  it('pins accessible V3 tokens, active microcopy contrast, focus and forced-color support', async () => {
+    const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
+
+    expect(css).toMatch(/--canvas:\s*#eef3ef;/i);
+    expect(css).toMatch(/--accent:\s*#0c776e;/i);
+    expect(css).toMatch(/--night:\s*#08282d;/i);
+    expect(css).toMatch(/--accent-strong:\s*#075f59;/i);
+    expect(css).toMatch(/--surface-accent:\s*#e2f1ec;/i);
+    expect(contrastRatio('#075f59', '#e2f1ec')).toBeGreaterThanOrEqual(6.46);
+    expect(contrastRatio('#10282b', '#eef3ef')).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#334e50', '#ffffff')).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#5d7272', '#ffffff')).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#674915', '#f6f0e6')).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#ffbd4a', '#08282d')).toBeGreaterThanOrEqual(3);
+    expect(css).toMatch(/:focus-visible[^{}]*\{[^}]*outline:\s*3px\s+solid/s);
+    expect(css).toContain('@media (forced-colors: active)');
+  });
+
+  it('provides one-column reflow and 44px repository targets at the V3 mobile breakpoint', async () => {
+    const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
+    const mobile = css.slice(css.indexOf('@media (max-width: 48rem)'));
+
+    expect(mobile).toMatch(
+      /\.workspace-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s,
+    );
+    expect(mobile).toMatch(/\.repository-tab[^{}]*\{[^}]*min-height:\s*2\.75rem/s);
+    expect(mobile).toMatch(/\.context-action[^{}]*\{[^}]*min-height:\s*2\.75rem/s);
+    expect(mobile).toMatch(/\.file-browser-entry[^{}]*\{[^}]*min-height:\s*2\.75rem/s);
+  });
+
+  it('uses only approved local shell icons and no external or vendor resources', async () => {
+    const [html, css] = await Promise.all([
+      readFile(new URL('../../index.html', import.meta.url), 'utf8'),
+      readFile(new URL('../../style.css', import.meta.url), 'utf8'),
+    ]);
+    const imageSources = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)]
+      .map((match) => match[1]);
+    const resourceReferences = [...html.matchAll(/\b(?:href|src)="([^"]+)"/gi)]
+      .map((match) => match[1]);
+
+    expect(imageSources).toHaveLength(2);
+    expect(imageSources.every((source) => (
+      source.startsWith('/app/assets/forge-icons-v3/icons/custom/')
+    ))).toBe(true);
+    expect(resourceReferences.some((reference) => /^(?:https?:)?\/\//i.test(reference)))
+      .toBe(false);
+    expect(css).not.toMatch(/url\(\s*['"]?(?:https?:)?\/\//i);
+    expect(`${html}\n${css}`).not.toMatch(/\b(?:github|gitlab|octocat|tanuki)\b/i);
+  });
+
+  it('keeps closed creation controls out of layout after shell simplification', async () => {
     const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
     expect(css).toMatch(
       /\.contextual-actions:not\(\[open\]\) > :not\(summary\)\s*\{\s*display:\s*none;/,
-    );
-    expect(css).toMatch(
-      /grid-template-areas:\s*"brand search"\s*"navigation navigation";/,
     );
   });
 });

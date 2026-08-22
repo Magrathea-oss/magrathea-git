@@ -262,7 +262,7 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         browser.waitForText("Repository name");
         browser.fillAndSubmitForm("Create repository", "road-runner");
         browser.waitForText("road-runner");
-        browser.openCreateDisclosure("platform");
+        browser.openCreateDisclosure("engineering/platform");
         Map<String, Object> platform = browser.snapshot();
         require(string(platform, "bodyText").contains("engineering/platform/road-runner"),
                 "The reloaded repository listing does not show road-runner");
@@ -500,10 +500,9 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         reloadLostBearer = true;
         evidence.put("offlineState", true);
 
-        // restore the memory bearer and reload online.
+        // Restore the memory bearer and return to the canonical root catalog online.
         browser.setBearerInjection(true);
-        browser.reload();
-        browser.waitForText("engineering");
+        browser.navigate(runtimeOrigin + "/", "engineering");
 
         // truncated: seed a bounded page over the real page-limit under engineering
         // and assert the explicit indication that more live items remain.
@@ -548,8 +547,7 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         // Navigate to the engineering page where a child-group navigation link
         // (platform) is exposed, then verify landmarks, contrast, heading order,
         // visible keyboard focus, and Enter-driven keyboard navigation.
-        browser.reload();
-        browser.waitForText("engineering");
+        browser.navigate(runtimeOrigin + "/", "engineering");
         browser.clickEntity("engineering");
         browser.waitForText("platform");
         Map<String, Object> page = browser.snapshot();
@@ -581,8 +579,7 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                 "Desktop layout lost current repository content");
 
         browser.setViewport(390, 844, true);
-        browser.reload();
-        browser.waitForText("engineering");
+        browser.navigate(runtimeOrigin + "/", "engineering");
         browser.clickEntity("engineering");
         browser.waitForText("engineering/platform");
         browser.clickEntity("engineering/platform");
@@ -1187,7 +1184,8 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                     plannedCount: planned.length,
                     plannedLabels: planned.map((node) => node.textContent.replace(/\\s+/g, ' ').trim()),
                     plannedEnabledControls: planned.flatMap((node) => [...node.querySelectorAll('a[href],button:not(:disabled),input:not(:disabled)')]).length,
-                    searchDisabled: document.querySelector('#global-search')?.disabled === true,
+                    searchDisabled: document.querySelector('#global-search') == null
+                      || document.querySelector('#global-search').disabled === true,
                     createForms,
                     createRootGroupForms: createForms.filter((form) => form.label === 'Create root group').length,
                     createSubgroupForms: createForms.filter((form) => form.label === 'Create subgroup').length,
@@ -1516,14 +1514,21 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         }
 
         void focusFirstEntity() {
-            require(Boolean.TRUE.equals(evaluate("""
-                    (() => {
-                      const target = document.querySelector('.entity-card--linked');
-                      if (!target) return false;
-                      target.focus();
-                      return document.activeElement === target;
-                    })()
-                    """)), "Chrome could not focus the first live entity link");
+            for (int tab = 0; tab < 64; tab++) {
+                if (Boolean.TRUE.equals(evaluate("""
+                        document.activeElement?.matches('.entity-card--linked') === true
+                        """))) {
+                    return;
+                }
+                command("Input.dispatchKeyEvent", Map.of(
+                        "type", "rawKeyDown", "key", "Tab", "code", "Tab",
+                        "windowsVirtualKeyCode", 9));
+                command("Input.dispatchKeyEvent", Map.of(
+                        "type", "keyUp", "key", "Tab", "code", "Tab",
+                        "windowsVirtualKeyCode", 9));
+                sleep(20);
+            }
+            throw new AssertionError("Chrome keyboard Tab order did not reach a live entity link");
         }
 
         void focusEntity(String label) {

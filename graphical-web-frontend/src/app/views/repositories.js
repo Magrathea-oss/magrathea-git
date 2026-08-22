@@ -8,30 +8,41 @@ import {
   isUnmodifiedPrimaryActivation,
   setViewAttribute,
 } from './shell-components.js';
-import {
-  createRepositoryCodeOverview,
-  decodeBase64Utf8,
-} from '../repository-code-overview.js';
+import { decodeBase64Utf8 } from '../repository-code-overview.js';
+import { createRepositoryWidgetProjection } from '../repository-widget-projection.js';
 import { format } from '../route-codec.js';
+import { createIconImage } from '../../ui/icon-registry.js';
 
 const CODE_TREE_REL = 'urn:magrathea-git:rel:code-tree';
 const COMMITS_REL = 'urn:magrathea-git:rel:commits';
 const PULL_REQUESTS_REL = 'urn:magrathea-git:rel:pull-requests';
 const REPOSITORIES_NAVIGATION_REL = 'urn:magrathea-git:rel:repositories-navigation';
 
+const PLANNED_RELATION_REASONS = Object.freeze({
+  'planned-clone-access': 'No authorized clone relation is advertised.',
+  'planned-branches-tags': 'No branches or tags management relation is advertised.',
+  'planned-contributors-membership': 'No contributor or membership relation is advertised.',
+  'planned-releases': 'No release collection relation is advertised.',
+  'planned-external-checks': 'No external check-provider or build-status relation is advertised.',
+  'planned-external-artifacts': 'No external artifact repository relation is advertised.',
+  'planned-governance-settings': 'No repository governance or settings relation is advertised.',
+});
+
+const PULSE_METRIC_PRESENTATION = Object.freeze({
+  commits: Object.freeze({ label: 'Commits', iconId: 'forge-commit' }),
+  'open-pull-requests': Object.freeze({
+    label: 'Open pull requests',
+    iconId: 'forge-pull-request',
+  }),
+  'root-entries': Object.freeze({ label: 'Root entries', iconId: 'forge-directory' }),
+});
+
 function repositoryTitle(state, repository) {
   return repository.canonicalPath
     ?? repository.canonicalRoute
-    ?? state.title
+    ?? state?.title
     ?? repository.name
     ?? 'Repository';
-}
-
-function linkHref(link) {
-  const candidate = Array.isArray(link) ? link[0] : link;
-  return typeof candidate?.href === 'string' && candidate.href.trim()
-    ? candidate.href
-    : null;
 }
 
 function treeCommitId(tree) {
@@ -84,143 +95,545 @@ function repositoryNavigationAction(relation, repository, { state, router }) {
   }
 }
 
-function createContextualRepositoryLink({ relation, label, repository, state, router }) {
-  const stateHref = relation === REPOSITORIES_NAVIGATION_REL
-    ? state?.repositoriesNavigation?.href
+function explicitEnvelopeStatus(envelope) {
+  return [
+    'live',
+    'loading',
+    'unavailable',
+    'forbidden',
+    'incomplete',
+  ].includes(envelope?.status)
+    ? envelope.status
     : null;
-  const halHref = linkHref(repository?._links?.[relation])
-    ?? (typeof stateHref === 'string' && stateHref.trim() ? stateHref : null);
-  if (halHref == null) return null;
-  const href = relation === REPOSITORIES_NAVIGATION_REL
-    ? groupRouteHref(state, repository)
-    : (state?.routeHref ?? repositoryRouteHref(state, 'repository-code'));
-  const action = repositoryNavigationAction(relation, repository, { state, router });
-  if (href == null || typeof action !== 'function') {
-    return createViewElement('span', {
-      className: 'advertised-link-inert repository-context-action',
-      text: label,
-      attributes: relation === 'self'
-        ? { 'aria-current': 'page' }
-        : { 'aria-disabled': 'true' },
-    });
-  }
-
-  const link = createViewElement('a', {
-    className: 'advertised-link repository-context-action',
-    text: label,
-    attributes: {
-      href,
-      'data-hal-relation': relation,
-      'data-hal-href': halHref,
-    },
-  });
-  link.addEventListener('click', (event) => {
-    if (!isUnmodifiedPrimaryActivation(event)) return;
-    event?.preventDefault?.();
-    action();
-  });
-  return link;
 }
 
-function overviewFromState(state) {
-  const input = {
-    tree: state?.rootTree?.representation ?? state?.tree?.representation,
-    commits: state?.commits?.representation,
+// Router state predates the V3 core projection and uses
+// { representation, loading, offline } result envelopes. Translate that
+// transport-facing shape once at this view boundary. Loading and failure flags
+// deliberately win over any retained representation so stale values never enter
+// the pure projection.
+function projectionEnvelope(envelope) {
+  const request = envelope?.request === undefined
+    ? {}
+    : { request: envelope.request };
+  if (envelope?.loading === true) {
+    return { status: 'loading', ...request };
+  }
+  if (envelope?.offline === true) {
+    return {
+      status: 'unavailable',
+      reason: envelope?.reason ?? 'unavailable',
+      ...request,
+    };
+  }
+
+  const explicitStatus = explicitEnvelopeStatus(envelope);
+  if (explicitStatus != null && explicitStatus !== 'live') {
+    return {
+      status: explicitStatus,
+      ...(envelope?.reason == null ? {} : { reason: envelope.reason }),
+      ...request,
+    };
+  }
+  if (envelope?.representation != null) {
+    return {
+      status: 'live',
+      representation: envelope.representation,
+      ...request,
+    };
+  }
+  return {
+    status: 'unavailable',
+    reason: envelope?.reason ?? 'unavailable',
+    ...request,
   };
-  const description = state?.projectDescription;
-  if (description?.offline === true) {
-    input.descriptionUnavailable = true;
-  } else if (description != null
-    && Object.prototype.hasOwnProperty.call(description, 'representation')
-    && description.representation !== undefined) {
-    input.descriptionFile = description.representation;
-  }
-  return createRepositoryCodeOverview(input);
 }
 
-function createRepositoryContextToolbar({ state, router, overview }) {
+function projectionFromState(state) {
+  return createRepositoryWidgetProjection({
+    repository: state?.representation,
+    rootTree: projectionEnvelope(state?.rootTree),
+    commits: projectionEnvelope(state?.commits),
+    pullRequests: projectionEnvelope(state?.pullRequests),
+    projectDescription: projectionEnvelope(state?.projectDescription),
+  });
+}
+
+function indexWidgets(projection) {
+  return Object.fromEntries(
+    projection.widgets.map((widget) => [widget.widgetId, widget]),
+  );
+}
+
+function widgetAttributes(widget, attributes = {}) {
+  return {
+    ...attributes,
+    'data-widget-id': widget.widgetId,
+    'data-widget-status': widget.status,
+    'data-widget-data-status': widget.data?.status ?? widget.status,
+  };
+}
+
+function createWidgetIcon(widget, {
+  label = widget.label,
+  actionable = false,
+  width = 20,
+  height = width,
+  className = null,
+} = {}) {
+  const image = createIconImage(widget.iconId, {
+    visibleLabel: label,
+    actionable,
+    width,
+    height,
+  });
+  if (className != null) image.className = className;
+  return image;
+}
+
+function readableReason(reason) {
+  if (typeof reason !== 'string' || !reason.trim()) return null;
+  return reason.replaceAll('-', ' ');
+}
+
+function availabilityMessage(data, label) {
+  if (data?.status === 'loading') return `${label} updating.`;
+  const reason = readableReason(data?.reason);
+  return `${label} unavailable${reason == null ? '' : `: ${reason}`}.`;
+}
+
+function createAvailabilityDisclosure(data, label, className = 'widget-availability') {
+  return createViewElement('p', {
+    className: `${className} ${className}--${data?.status ?? 'unavailable'}`,
+    text: availabilityMessage(data, label),
+    attributes: { role: 'status', 'aria-live': 'polite' },
+  });
+}
+
+function createRepositoryIdentity({ state, widgets }) {
+  const identity = widgets['repository-identity'];
+  const currentRef = widgets['current-ref'];
+  const latestCommit = widgets['latest-commit'];
   const repository = state?.representation ?? {};
-  const toolbar = createViewElement('div', {
-    className: 'repository-context-toolbar',
-    attributes: { 'aria-label': 'Repository context and actions' },
+  const title = identity.data.status === 'live'
+    ? identity.data.value.canonicalPath
+    : repositoryTitle(state, repository);
+  const header = createViewElement('header', {
+    className: 'page-heading repository-header repository-identity',
+    attributes: widgetAttributes(identity, {
+      'data-repository-path': title,
+      'aria-labelledby': 'repository-page-title',
+    }),
   });
 
-  if (overview.currentRef != null) {
-    appendViewChildren(toolbar, createViewElement('span', {
-      className: 'repository-ref',
-      text: `Ref ${overview.currentRef.shortName}`,
+  appendViewChildren(header, createWidgetIcon(identity, {
+    label: title,
+    width: 52,
+    height: 52,
+    className: 'repository-identity__icon glossy-asset',
+  }));
+
+  const copy = createViewElement('div', {
+    className: 'page-heading-copy repository-identity__copy',
+  });
+  const eyebrow = createViewElement('p', { className: 'page-eyebrow identity-eyebrow' });
+  appendViewChildren(
+    eyebrow,
+    createViewElement('span', {
+      className: 'page-eyebrow-signal',
+      attributes: { 'aria-hidden': 'true' },
+    }),
+  );
+  eyebrow.append('Repository');
+  appendViewChildren(copy, eyebrow, createViewElement('h1', {
+    text: title,
+    attributes: { id: 'repository-page-title' },
+  }));
+  if (identity.data.status !== 'live') {
+    appendViewChildren(copy, createAvailabilityDisclosure(
+      identity.data,
+      'Repository identity',
+      'identity-availability',
+    ));
+  }
+  appendViewChildren(header, copy);
+
+  const snapshot = createViewElement('div', {
+    className: 'snapshot-identity',
+  });
+  appendViewChildren(snapshot, createViewElement('span', { text: 'Exact snapshot' }));
+  if (currentRef.data.status === 'live' && latestCommit.data.status === 'live') {
+    const value = createViewElement('span', {
+      className: 'snapshot-identity__value',
       attributes: {
-        'data-repository-ref': overview.currentRef.name,
-        title: overview.currentRef.name,
+        'aria-label': `Exact snapshot ${currentRef.data.value.shortName} at commit ${latestCommit.data.value.objectId}`,
       },
-    }));
-  }
-
-  const actions = [
-    createContextualRepositoryLink({
-      relation: REPOSITORIES_NAVIGATION_REL,
-      label: 'Repository collection',
-      repository,
-      state,
-      router,
-    }),
-    createContextualRepositoryLink({
-      relation: 'self',
-      label: 'Refresh repository',
-      repository,
-      state,
-      router,
-    }),
-  ].filter(Boolean);
-  if (actions.length > 0) {
-    const navigation = createViewElement('nav', {
-      className: 'repository-context-actions',
-      attributes: { 'aria-label': 'Repository context actions' },
     });
-    appendViewChildren(navigation, ...actions);
-    appendViewChildren(toolbar, navigation);
+    appendViewChildren(
+      value,
+      createViewElement('code', { text: currentRef.data.value.shortName }),
+      createViewElement('span', { text: ' @ ' }),
+      createViewElement('code', { text: latestCommit.data.value.objectId }),
+    );
+    appendViewChildren(snapshot, value);
+  } else {
+    const snapshotData = currentRef.data.status === 'loading'
+      || latestCommit.data.status === 'loading'
+      ? { status: 'loading', reason: null }
+      : {
+        status: 'unavailable',
+        reason: currentRef.data.reason ?? latestCommit.data.reason,
+      };
+    appendViewChildren(snapshot, createAvailabilityDisclosure(
+      snapshotData,
+      'Exact snapshot',
+      'snapshot-availability',
+    ));
   }
-
-  return toolbar;
+  appendViewChildren(header, snapshot);
+  return header;
 }
 
-function createLatestCommitSummary({ overview, state, router }) {
-  const latest = overview.latestCommit;
-  if (latest == null) return null;
-  const label = `Latest commit ${latest.shortId}`;
-  const attributes = {
-    'data-latest-commit': latest.objectId,
-    'aria-label': `Latest commit ${latest.objectId}`,
-  };
-  const href = repositoryRouteHref(state, 'repository-commit', {
-    objectId: latest.objectId,
+function tabMetricPresentation(widget) {
+  switch (widget.widgetId) {
+    case 'code-navigation':
+      return { qualifier: 'root · complete', accessibleQualifier: 'complete root entries' };
+    case 'commits-navigation':
+      return {
+        qualifier: 'complete bounded history',
+        accessibleQualifier: 'commits in complete bounded history',
+      };
+    case 'pull-requests-navigation':
+      return {
+        qualifier: 'open · current collection',
+        accessibleQualifier: 'open pull requests in the current collection',
+      };
+    default:
+      return { qualifier: widget.data?.boundaryLabel ?? '', accessibleQualifier: '' };
+  }
+}
+
+function appendTabMetric(tab, widget) {
+  const data = widget.data;
+  if (data.status === 'derived-live' && Number.isInteger(data.value)) {
+    const presentation = tabMetricPresentation(widget);
+    const metric = createViewElement('span', {
+      className: 'repository-tab-metric section-tab__metric',
+      attributes: {
+        'aria-label': `${data.value} ${presentation.accessibleQualifier}`,
+      },
+    });
+    appendViewChildren(
+      metric,
+      createViewElement('span', {
+        className: 'repository-tab-metric-value',
+        text: `${data.value} `,
+      }),
+      createViewElement('span', {
+        className: 'repository-tab-metric-boundary',
+        text: presentation.qualifier,
+      }),
+    );
+    appendViewChildren(tab, metric);
+    return;
+  }
+  appendViewChildren(tab, createAvailabilityDisclosure(
+    data,
+    `${widget.label} count`,
+    'repository-tab-availability',
+  ));
+}
+
+function createRepositoryTab({ widget, rel, href, halHref, active, onActivate }) {
+  const item = createViewElement('li', { className: 'repository-tab-item' });
+  const className = [
+    'repository-tab',
+    'section-tab',
+    active ? 'repository-tab--active section-tab--active' : '',
+  ].filter(Boolean).join(' ');
+  const linkAvailable = !active
+    && widget.interactive
+    && href != null
+    && halHref != null
+    && typeof onActivate === 'function';
+  const attributes = widgetAttributes(widget, {
+    ...(active ? { 'aria-current': 'page' } : {}),
+    ...(halHref == null ? {} : {
+      'data-hal-relation': rel,
+      'data-hal-href': halHref,
+    }),
+    ...(!active && !linkAvailable ? { 'aria-disabled': 'true' } : {}),
   });
-  if (href != null
+  const tab = createViewElement(linkAvailable ? 'a' : 'span', {
+    className: `${className}${linkAvailable || active ? '' : ' repository-tab--inert'}`,
+    attributes: linkAvailable ? { ...attributes, href } : attributes,
+  });
+  appendViewChildren(
+    tab,
+    createWidgetIcon(widget, {
+      label: widget.label,
+      actionable: linkAvailable,
+      width: 20,
+      height: 20,
+    }),
+    createViewElement('span', {
+      className: 'repository-tab-label section-tab__label',
+      text: `${widget.label} `,
+    }),
+  );
+  appendTabMetric(tab, widget);
+  if (linkAvailable) {
+    tab.addEventListener('click', (event) => {
+      if (!isUnmodifiedPrimaryActivation(event)) return;
+      event?.preventDefault?.();
+      onActivate();
+    });
+  }
+  appendViewChildren(item, tab);
+  return item;
+}
+
+function createRepositoryTabs({ state, router, widgets }) {
+  const activeSection = state?.section ?? 'code';
+  const code = state?.code ?? { tree: null, commits: null, pullRequests: null };
+  const tabNav = createViewElement('nav', {
+    className: 'repository-tab-nav section-tabs',
+    attributes: { 'aria-label': 'Repository sections' },
+  });
+  const tabs = createViewElement('ul', {
+    className: 'repository-tabs section-tabs__inner',
+  });
+  appendViewChildren(
+    tabs,
+    createRepositoryTab({
+      widget: widgets['code-navigation'],
+      rel: CODE_TREE_REL,
+      href: repositoryRouteHref(state, 'repository-code'),
+      halHref: code.tree,
+      active: activeSection === 'code',
+      onActivate: typeof router?.goCode === 'function' ? () => { void router.goCode(); } : null,
+    }),
+    createRepositoryTab({
+      widget: widgets['commits-navigation'],
+      rel: COMMITS_REL,
+      href: repositoryRouteHref(state, 'repository-commits'),
+      halHref: code.commits,
+      active: activeSection === 'commits',
+      onActivate: typeof router?.goCommits === 'function'
+        ? () => { void router.goCommits(); }
+        : null,
+    }),
+    createRepositoryTab({
+      widget: widgets['pull-requests-navigation'],
+      rel: PULL_REQUESTS_REL,
+      href: repositoryRouteHref(state, 'repository-pull-requests'),
+      halHref: code.pullRequests,
+      active: activeSection === 'pull-requests',
+      onActivate: typeof router?.goPullRequests === 'function'
+        ? () => { void router.goPullRequests(); }
+        : null,
+    }),
+  );
+  appendViewChildren(tabNav, tabs);
+  return tabNav;
+}
+
+function appendFactValue(fact, widget, valueNode) {
+  appendViewChildren(
+    fact,
+    createWidgetIcon(widget, {
+      label: widget.label,
+      actionable: fact.tagName === 'A',
+      width: 20,
+      height: 20,
+    }),
+  );
+  const copy = createViewElement('span', { className: 'context-fact__copy' });
+  appendViewChildren(copy, createViewElement('span', { text: `${widget.label} ` }));
+  if (valueNode != null) {
+    appendViewChildren(copy, valueNode);
+  } else {
+    appendViewChildren(copy, createAvailabilityDisclosure(
+      widget.data,
+      widget.label,
+      'context-fact-availability',
+    ));
+  }
+  appendViewChildren(fact, copy);
+  return fact;
+}
+
+function createCurrentRefWidget(widget) {
+  const live = widget.data.status === 'live';
+  const fact = createViewElement('div', {
+    className: 'context-fact repository-ref',
+    attributes: widgetAttributes(widget, live
+      ? {
+        'data-repository-ref': widget.data.value.name,
+        title: widget.data.value.name,
+      }
+      : {}),
+  });
+  return appendFactValue(
+    fact,
+    widget,
+    live ? createViewElement('code', { text: widget.data.value.shortName }) : null,
+  );
+}
+
+function createLatestCommitWidget({ widget, state, router }) {
+  const live = widget.data.status === 'live';
+  const objectId = live ? widget.data.value.objectId : null;
+  const href = objectId == null
+    ? null
+    : repositoryRouteHref(state, 'repository-commit', { objectId });
+  const actionable = live
+    && widget.interactive
+    && href != null
     && typeof state?.code?.commits === 'string'
     && state.code.commits.trim()
-    && typeof router?.goCommit === 'function') {
-    const link = createViewElement('a', {
-      className: 'latest-commit-summary',
-      text: label,
-      attributes: {
-        ...attributes,
+    && typeof router?.goCommit === 'function';
+  const attributes = widgetAttributes(widget, live
+    ? {
+      'data-latest-commit': objectId,
+      'aria-label': `Latest commit ${objectId}`,
+      ...(actionable ? {
         href,
         'data-hal-relation': COMMITS_REL,
         'data-hal-href': state.code.commits,
-      },
-    });
-    link.addEventListener('click', (event) => {
-      if (!isUnmodifiedPrimaryActivation(event)) return;
-      event?.preventDefault?.();
-      void router.goCommit(latest.objectId);
-    });
-    return link;
-  }
-  return createViewElement('div', {
-    className: 'latest-commit-summary',
-    text: label,
+      } : {}),
+    }
+    : {});
+  const fact = createViewElement(actionable ? 'a' : 'div', {
+    className: `context-fact latest-commit-summary${actionable ? ' context-fact--link' : ''}`,
     attributes,
   });
+  appendFactValue(
+    fact,
+    widget,
+    live ? createViewElement('code', { text: widget.data.value.shortId }) : null,
+  );
+  if (actionable) {
+    fact.addEventListener('click', (event) => {
+      if (!isUnmodifiedPrimaryActivation(event)) return;
+      event?.preventDefault?.();
+      void router.goCommit(objectId);
+    });
+  }
+  return fact;
+}
+
+function appendContextActionContent(action, widget) {
+  appendViewChildren(
+    action,
+    createWidgetIcon(widget, {
+      label: widget.label,
+      actionable: action.tagName === 'A' || action.tagName === 'BUTTON',
+      width: 18,
+      height: 18,
+    }),
+    createViewElement('span', { text: widget.label }),
+  );
+  if (widget.data.status !== 'live') {
+    appendViewChildren(action, createAvailabilityDisclosure(
+      widget.data,
+      widget.label,
+      'context-action-availability',
+    ));
+  }
+  return action;
+}
+
+function createCollectionAction({ widget, state, router }) {
+  const repository = state?.representation ?? {};
+  const action = repositoryNavigationAction(
+    REPOSITORIES_NAVIGATION_REL,
+    repository,
+    { state, router },
+  );
+  const href = groupRouteHref(state, repository);
+  const halHref = widget.data.status === 'live' ? widget.data.value.href : null;
+  const actionable = widget.interactive
+    && href != null
+    && halHref != null
+    && typeof action === 'function';
+  const node = createViewElement(actionable ? 'a' : 'div', {
+    className: `context-action repository-context-action${actionable ? ' advertised-link' : ' advertised-link-inert'}`,
+    attributes: widgetAttributes(widget, actionable
+      ? {
+        href,
+        'data-hal-relation': REPOSITORIES_NAVIGATION_REL,
+        'data-hal-href': halHref,
+      }
+      : { 'aria-disabled': 'true' }),
+  });
+  appendContextActionContent(node, widget);
+  if (actionable) {
+    node.addEventListener('click', (event) => {
+      if (!isUnmodifiedPrimaryActivation(event)) return;
+      event?.preventDefault?.();
+      action();
+    });
+  }
+  return node;
+}
+
+function createRefreshAction({ widget, state, router }) {
+  const repository = state?.representation ?? {};
+  const action = repositoryNavigationAction('self', repository, { state, router });
+  const halHref = widget.data.status === 'live' ? widget.data.value.href : null;
+  const actionable = widget.interactive
+    && halHref != null
+    && typeof action === 'function';
+  const node = createViewElement(actionable ? 'button' : 'div', {
+    className: `context-action repository-context-action${actionable ? '' : ' advertised-link-inert'}`,
+    attributes: widgetAttributes(widget, actionable
+      ? {
+        type: 'button',
+        'data-hal-relation': 'self',
+        'data-hal-href': halHref,
+      }
+      : { 'aria-disabled': 'true' }),
+  });
+  appendContextActionContent(node, widget);
+  if (actionable) node.addEventListener('click', action);
+  return node;
+}
+
+function createRepositoryContextToolbar({ state, router, widgets }) {
+  const toolbar = createViewElement('header', {
+    className: 'repository-context-toolbar workbench-toolbar',
+    attributes: { 'aria-label': 'Repository context and actions' },
+  });
+  const facts = createViewElement('div', { className: 'source-context' });
+  appendViewChildren(
+    facts,
+    createCurrentRefWidget(widgets['current-ref']),
+    createLatestCommitWidget({
+      widget: widgets['latest-commit'],
+      state,
+      router,
+    }),
+  );
+  const actions = createViewElement('nav', {
+    className: 'repository-context-actions context-actions',
+    attributes: { 'aria-label': 'Repository context actions' },
+  });
+  appendViewChildren(
+    actions,
+    createCollectionAction({
+      widget: widgets['repository-collection-action'],
+      state,
+      router,
+    }),
+    createRefreshAction({
+      widget: widgets['refresh-repository-action'],
+      state,
+      router,
+    }),
+  );
+  appendViewChildren(toolbar, facts, actions);
+  return toolbar;
 }
 
 function treeEntryHref(treeHref, path) {
@@ -235,221 +648,191 @@ function treeEntryHref(treeHref, path) {
   return parts.length === 0 ? base : `${base}?${parts.join('&')}`;
 }
 
+function isDirectoryEntry(entry) {
+  const kind = String(entry?.kind ?? '').toUpperCase();
+  return kind === 'DIRECTORY' || kind === 'TREE';
+}
+
+function createFileEntryAction({ entry, commitId, state, router, interactive }) {
+  const path = typeof entry?.path === 'string' ? entry.path : '';
+  const directory = isDirectoryEntry(entry);
+  const halHref = directory ? treeEntryHref(state?.code?.tree, path) : null;
+  const fileHref = directory ? null : canonicalRouteHref({
+    kind: 'repository-blob',
+    repositoryId: state?.representation?.repositoryId,
+    commitId,
+    pathSegments: path.split('/'),
+  });
+  const directoryAction = directory
+    && interactive
+    && halHref != null
+    && typeof router?.openDirectory === 'function';
+  const fileAction = !directory
+    && interactive
+    && fileHref != null
+    && typeof router?.openFile === 'function';
+  const actionable = directoryAction || fileAction;
+  const action = createViewElement(
+    directoryAction ? 'button' : (fileAction ? 'a' : 'span'),
+    {
+      className: [
+        'file-browser-entry',
+        'file-entry',
+        directory ? 'file-browser-entry--directory' : 'file-browser-entry--file',
+        actionable ? '' : 'file-browser-entry--inert',
+      ].filter(Boolean).join(' '),
+      attributes: directoryAction
+        ? {
+          type: 'button',
+          'data-hal-relation': CODE_TREE_REL,
+          'data-hal-href': halHref,
+        }
+        : (fileAction
+          ? {
+            href: fileHref,
+            'data-hal-relation': 'urn:magrathea-git:rel:file',
+          }
+          : {}),
+    },
+  );
+  const iconId = directory ? 'forge-directory' : 'forge-file';
+  appendViewChildren(
+    action,
+    createIconImage(iconId, {
+      visibleLabel: path || (directory ? 'Directory' : 'File'),
+      actionable,
+      width: 20,
+      height: 20,
+    }),
+    createViewElement('span', {
+      text: path,
+      attributes: { 'data-entry-name': path },
+    }),
+  );
+  if (directoryAction) {
+    action.addEventListener('click', () => { void router.openDirectory(path); });
+  } else if (fileAction) {
+    action.addEventListener('click', (event) => {
+      if (!isUnmodifiedPrimaryActivation(event)) return;
+      event?.preventDefault?.();
+      void router.openFile(path);
+    });
+  }
+  return action;
+}
+
+function createFileTableRow({ entry, position, commitId, state, router, interactive }) {
+  const directory = isDirectoryEntry(entry);
+  const row = createViewElement('tr', {
+    attributes: { 'data-source-position': position },
+  });
+  const name = createViewElement('td');
+  appendViewChildren(name, createFileEntryAction({
+    entry,
+    commitId,
+    state,
+    router,
+    interactive,
+  }));
+  const kind = createViewElement('td');
+  appendViewChildren(kind, createViewElement('span', {
+    className: 'entry-kind',
+    text: directory ? 'Directory' : 'File',
+  }));
+  const snapshot = createViewElement('td', { className: 'snapshot-column' });
+  appendViewChildren(snapshot, createViewElement('span', {
+    className: 'snapshot-kind',
+    text: 'Exact tip',
+  }));
+  appendViewChildren(row, name, kind, snapshot);
+  return row;
+}
+
+function createFileWorkbench({ widget, codeMetric, state, router }) {
+  const section = createViewElement('section', {
+    className: 'file-browser repository-file-workbench',
+    attributes: widgetAttributes(widget, {
+      'aria-labelledby': 'repository-root-heading',
+    }),
+  });
+  const heading = createViewElement('header', { className: 'file-browser__heading' });
+  const identity = createViewElement('div', { className: 'root-identity' });
+  appendViewChildren(
+    identity,
+    createWidgetIcon(widget, {
+      label: widget.label,
+      width: 22,
+      height: 22,
+    }),
+    createViewElement('span', { text: 'Path' }),
+    createViewElement('h2', {
+      text: 'Repository root',
+      attributes: { id: 'repository-root-heading' },
+    }),
+  );
+  appendViewChildren(heading, identity);
+  if (widget.data.status === 'live'
+    && codeMetric.data.status === 'derived-live') {
+    appendViewChildren(heading, createViewElement('span', {
+      className: 'source-boundary-badge',
+      text: `${codeMetric.data.value} entries · ${widget.data.boundaryLabel}`,
+    }));
+  }
+  appendViewChildren(section, heading);
+
+  if (widget.data.status !== 'live') {
+    appendViewChildren(section, createAvailabilityDisclosure(
+      widget.data,
+      widget.label,
+      'file-workbench-availability',
+    ));
+    return section;
+  }
+
+  const table = createViewElement('table', {
+    className: 'file-table file-browser-table',
+  });
+  appendViewChildren(table, createViewElement('caption', {
+    className: 'visually-hidden',
+    text: `Complete root entries for the exact repository snapshot in source order`,
+  }));
+  const head = createViewElement('thead');
+  const headingRow = createViewElement('tr');
+  for (const label of ['Name', 'Kind', 'Snapshot']) {
+    appendViewChildren(headingRow, createViewElement('th', {
+      text: label,
+      attributes: { scope: 'col' },
+    }));
+  }
+  appendViewChildren(head, headingRow);
+  const body = createViewElement('tbody');
+  widget.data.value.entries.forEach((entry, index) => {
+    appendViewChildren(body, createFileTableRow({
+      entry,
+      position: index + 1,
+      commitId: widget.data.value.commitId,
+      state,
+      router,
+      interactive: widget.interactive,
+    }));
+  });
+  appendViewChildren(table, head, body);
+  appendViewChildren(section, table);
+  return section;
+}
+
 function decodeBlob(content) {
   if (typeof content !== 'string' || content === '') return '';
   return decodeBase64Utf8(content) ?? content;
 }
 
-function createRepositoryTab({ label, rel, href, halHref, active, onActivate }) {
-  const item = createViewElement('li', { className: 'repository-tab-item' });
-  const className = `repository-tab${active ? ' repository-tab--active' : ''}`;
-  if (href && halHref && typeof onActivate === 'function') {
-    const link = createViewElement('a', {
-      className,
-      text: label,
-      attributes: {
-        href,
-        'data-hal-relation': rel,
-        'data-hal-href': halHref,
-        ...(active ? { 'aria-current': 'page' } : {}),
-      },
-    });
-    link.addEventListener('click', (event) => {
-      if (!isUnmodifiedPrimaryActivation(event)) return;
-      event?.preventDefault?.();
-      onActivate();
-    });
-    appendViewChildren(item, link);
-  } else {
-    appendViewChildren(item, createViewElement('span', {
-      className: `${className} repository-tab--inert`,
-      text: label,
-      attributes: active ? { 'aria-current': 'page' } : undefined,
-    }));
-  }
-  return item;
-}
-
-function createTreeEntry({ entry, state, router }) {
-  const item = createViewElement('li', { className: 'file-browser-item' });
-  const path = entry?.path ?? '';
-  const kind = String(entry?.kind ?? '').toUpperCase();
-  const isDirectory = kind === 'DIRECTORY' || kind === 'TREE';
-  const marker = createViewElement('span', {
-    className: `file-kind file-kind--${isDirectory ? 'dir' : 'file'}`,
-    attributes: { 'aria-hidden': 'true' },
-  });
-
-  if (isDirectory) {
-    const halHref = treeEntryHref(state?.code?.tree, path);
-    if (halHref && typeof router?.openDirectory === 'function') {
-      const button = createViewElement('button', {
-        className: 'file-browser-entry file-browser-entry--directory',
-        text: path,
-        attributes: {
-          type: 'button',
-          'data-hal-relation': CODE_TREE_REL,
-          'data-hal-href': halHref,
-        },
-      });
-      button.addEventListener('click', () => void router.openDirectory(path));
-      appendViewChildren(item, marker, button);
-    } else {
-      appendViewChildren(item, marker, createViewElement('span', {
-        className: 'file-browser-entry file-browser-entry--inert',
-        text: path,
-      }));
-    }
-    return item;
-  }
-
-  const repositoryId = state?.representation?.repositoryId;
-  const commitId = treeCommitId(state?.tree?.representation);
-  const href = canonicalRouteHref({
-    kind: 'repository-blob',
-    repositoryId,
-    commitId,
-    pathSegments: typeof path === 'string' ? path.split('/') : [],
-  });
-  if (href != null && typeof router?.openFile === 'function') {
-    const link = createViewElement('a', {
-      className: 'file-browser-entry',
-      text: path,
-      attributes: {
-        href,
-        'data-hal-relation': 'urn:magrathea-git:rel:file',
-      },
-    });
-    link.addEventListener('click', (event) => {
-      if (!isUnmodifiedPrimaryActivation(event)) return;
-      event?.preventDefault?.();
-      void router.openFile(path);
-    });
-    appendViewChildren(item, marker, link);
-  } else {
-    appendViewChildren(item, marker, createViewElement('span', {
-      className: 'file-browser-entry file-browser-entry--inert',
-      text: path,
-    }));
-  }
-  return item;
-}
-
-function createProjectDescriptionPanel({ overview, state }) {
-  const description = overview.projectDescription;
-  if (description.status === 'absent') return null;
-  const sourcePath = description.candidate?.path ?? 'Project description';
-  const panel = createViewElement('article', {
-    className: 'repository-readme project-readme',
-    attributes: {
-      'data-readme': sourcePath,
-      'data-project-description': sourcePath,
-      'aria-label': `Project description from ${sourcePath}`,
-    },
-  });
-  appendViewChildren(panel, createViewElement('h3', {
-    className: 'repository-readme-heading',
-    text: `Project description · ${sourcePath}`,
-  }));
-
-  if (description.status === 'available') {
-    appendViewChildren(panel, createViewElement('p', {
-      className: 'repository-readme-content',
-      text: description.content,
-    }));
-  } else if (description.status === 'empty') {
-    appendViewChildren(panel, createStatusPanel({
-      tone: 'empty',
-      title: 'Project description is empty',
-      message: `${sourcePath} was loaded from the repository but contains no text.`,
-    }));
-  } else if (description.status === 'not-loaded'
-    && state?.projectDescription?.loading === true) {
-    appendViewChildren(panel, createLoadingStatus(sourcePath));
-  } else {
-    appendViewChildren(panel, createStatusPanel({
-      tone: 'notice',
-      title: 'Project description unavailable',
-      message: `${sourcePath} could not be read at the captured repository commit.`,
-    }));
-  }
-  return panel;
-}
-
-function createCodeSection({ state, router, overview }) {
-  const section = createViewElement('section', {
-    className: 'repository-section repository-section--code',
-    attributes: { 'aria-labelledby': 'repository-code-title' },
-  });
-  appendViewChildren(section, createSectionHeading({
-    id: 'repository-code-title',
-    title: 'Code',
-    description: 'Current repository files and project context from the live code surfaces.',
-  }));
-  appendViewChildren(
-    section,
-    createRepositoryContextToolbar({ state, router, overview }),
-    createLatestCommitSummary({ overview, state, router }),
-  );
-
-  const tree = state?.tree ?? { representation: null, offline: false, loading: false };
-  if (tree.loading === true) appendViewChildren(section, createLoadingStatus('Code'));
-  if (tree.offline === true) {
-    appendViewChildren(section, createStatusPanel({
-      tone: 'danger',
-      title: 'Code unavailable',
-      message: 'The file tree could not be loaded. Return to the repository page and retry.',
-      role: 'alert',
-      live: 'assertive',
-    }));
-  }
-
-  const representation = tree.representation;
-  if (representation != null) {
-    const pathLabel = representation.treePath ?? '';
-    appendViewChildren(section, createViewElement('p', {
-      className: 'file-browser-path',
-      text: pathLabel ? `Browsing ${pathLabel}` : 'Repository root',
-    }));
-
-    const entries = Array.isArray(representation.entries) ? representation.entries : [];
-    const overviewLoading = overview.projectDescription.status === 'not-loaded'
-      && state?.projectDescription?.loading === true;
-    if (entries.length === 0) {
-      appendViewChildren(section, createStatusPanel({
-        tone: 'empty',
-        title: 'Empty directory',
-        message: 'The current tree level contains no entries.',
-      }));
-    } else if (overviewLoading) {
-      // Keep the default repository overview coherent: the file rows and their
-      // derived project panel become observable together after the matching file
-      // request settles, rather than exposing a transient placeholder panel.
-      appendViewChildren(section, createLoadingStatus('Repository overview'));
-    } else {
-      const list = createViewElement('ul', { className: 'file-browser-list' });
-      for (const entry of entries) {
-        appendViewChildren(list, createTreeEntry({ entry, state, router }));
-      }
-      appendViewChildren(section, list);
-    }
-  } else if (!tree.loading && !tree.offline) {
-    appendViewChildren(section, createStatusPanel({
-      tone: 'empty',
-      title: 'No code tree',
-      message: 'The current representation advertises no code-tree surface to browse.',
-    }));
-  }
-
-  // The real project description follows the real file list. It is projected
-  // only from a deterministic root candidate and a matching file response.
-  appendViewChildren(section, createProjectDescriptionPanel({ overview, state }));
-
+function createBlobDetail(state) {
   const blob = state?.blob;
+  const container = createViewElement('div', { className: 'repository-blob-detail' });
   if (blob?.loading === true) {
-    appendViewChildren(section, createLoadingStatus('File'));
+    appendViewChildren(container, createLoadingStatus('File'));
   } else if (blob?.offline === true) {
-    appendViewChildren(section, createStatusPanel({
+    appendViewChildren(container, createStatusPanel({
       tone: 'danger',
       title: 'File unavailable',
       message: 'The requested file could not be loaded.',
@@ -458,22 +841,302 @@ function createCodeSection({ state, router, overview }) {
     }));
   } else if (blob?.representation != null) {
     const file = blob.representation;
-    appendViewChildren(section, createViewElement('h3', {
-      className: 'file-blob-heading',
-      text: file.path ?? 'File',
-    }));
-    appendViewChildren(section, createViewElement('pre', {
-      className: 'file-blob',
-      text: decodeBlob(file.content ?? ''),
+    appendViewChildren(
+      container,
+      createViewElement('h3', {
+        className: 'file-blob-heading',
+        text: file.path ?? 'File',
+      }),
+      createViewElement('pre', {
+        className: 'file-blob',
+        text: decodeBlob(file.content ?? ''),
+      }),
+    );
+  }
+  return container.children.length > 0 ? container : null;
+}
+
+function createProjectDocument(widget) {
+  const live = widget.data.status === 'live';
+  const path = live ? widget.data.value.path : 'Project document';
+  const article = createViewElement('article', {
+    className: 'repository-readme project-readme project-document',
+    attributes: widgetAttributes(widget, {
+      'aria-labelledby': 'project-document-title',
+      ...(live ? {
+        'data-readme': path,
+        'data-project-description': path,
+      } : {}),
+    }),
+  });
+  const header = createViewElement('header', { className: 'project-document__header' });
+  appendViewChildren(
+    header,
+    createWidgetIcon(widget, {
+      label: widget.label,
+      width: 20,
+      height: 20,
+    }),
+    createViewElement('h2', {
+      text: live ? path : widget.label,
+      attributes: { id: 'project-document-title' },
+    }),
+  );
+  if (live) {
+    appendViewChildren(header, createViewElement('span', {
+      className: 'project-document__meta',
+      text: 'Full file · exact commit',
     }));
   }
+  appendViewChildren(article, header);
+  if (live) {
+    appendViewChildren(article, createViewElement('pre', {
+      className: 'repository-readme-content project-document__content',
+      text: widget.data.value.content,
+    }));
+  } else {
+    appendViewChildren(article, createAvailabilityDisclosure(
+      widget.data,
+      widget.label,
+      'project-document-availability',
+    ));
+  }
+  return article;
+}
 
+function createAboutWidget(widget) {
+  const section = createViewElement('section', {
+    className: 'rail-widget about-widget repository-about',
+    attributes: widgetAttributes(widget, {
+      'aria-labelledby': 'repository-about-heading',
+    }),
+  });
+  const header = createViewElement('header', { className: 'rail-widget__header' });
+  appendViewChildren(
+    header,
+    createWidgetIcon(widget, {
+      label: widget.label,
+      width: 40,
+      height: 40,
+      className: 'glossy-asset',
+    }),
+    createViewElement('h2', {
+      text: widget.label,
+      attributes: { id: 'repository-about-heading' },
+    }),
+  );
+  appendViewChildren(section, header);
+  if (widget.data.status === 'live') {
+    appendViewChildren(
+      section,
+      createViewElement('p', { text: widget.data.value.content }),
+      createViewElement('p', {
+        className: 'widget-source',
+        text: `Source: ${widget.data.value.source.path} at the captured tip.`,
+      }),
+    );
+  } else {
+    appendViewChildren(section, createAvailabilityDisclosure(
+      widget.data,
+      widget.label,
+      'about-availability',
+    ));
+  }
   return section;
 }
 
-function createCommitsSection({ state, router, overview }) {
+function createPulseMetric(metric) {
+  const presentation = PULSE_METRIC_PRESENTATION[metric.metricId] ?? {
+    label: metric.metricId,
+    iconId: 'forge-check-status',
+  };
+  const row = createViewElement('div', {
+    className: `pulse-metric pulse-metric--${metric.status}`,
+    attributes: {
+      'data-metric-id': metric.metricId,
+      'data-metric-status': metric.status,
+    },
+  });
+  const term = createViewElement('dt');
+  appendViewChildren(
+    term,
+    createIconImage(presentation.iconId, {
+      visibleLabel: presentation.label,
+      width: 24,
+      height: 24,
+    }),
+    createViewElement('span', { text: `${presentation.label} ` }),
+  );
+  const description = createViewElement('dd');
+  if (metric.status === 'derived-live' && Number.isInteger(metric.value)) {
+    appendViewChildren(
+      description,
+      createViewElement('span', {
+        className: 'pulse-metric__value',
+        text: `${metric.value} `,
+      }),
+      createViewElement('span', {
+        className: 'pulse-metric__boundary',
+        text: metric.boundaryLabel,
+      }),
+    );
+  } else {
+    appendViewChildren(description, createAvailabilityDisclosure(
+      metric,
+      presentation.label,
+      'pulse-metric-availability',
+    ));
+  }
+  appendViewChildren(row, term, description);
+  return row;
+}
+
+function createRepositoryPulse(widget, pullRequestsNavigation) {
   const section = createViewElement('section', {
-    className: 'repository-section repository-section--commits',
+    className: 'rail-widget pulse-widget repository-pulse',
+    attributes: widgetAttributes(widget, {
+      'aria-labelledby': 'repository-pulse-heading',
+    }),
+  });
+  const header = createViewElement('header', {
+    className: 'rail-widget__header rail-widget__header--status',
+  });
+  appendViewChildren(
+    header,
+    createWidgetIcon(widget, {
+      label: widget.label,
+      width: 32,
+      height: 32,
+    }),
+    createViewElement('h2', {
+      text: widget.label,
+      attributes: { id: 'repository-pulse-heading' },
+    }),
+  );
+  const metrics = createViewElement('dl', { className: 'pulse-metrics' });
+  for (const metric of widget.data.metrics) {
+    appendViewChildren(metrics, createPulseMetric(metric));
+  }
+  appendViewChildren(section, header, metrics);
+
+  const itemIds = pullRequestsNavigation.data.status === 'derived-live'
+    ? pullRequestsNavigation.data.itemIds
+    : [];
+  if (itemIds.length > 0) {
+    appendViewChildren(section, createViewElement('p', {
+      className: 'open-pr-line',
+      text: `Current open review${itemIds.length === 1 ? '' : 's'}: ${itemIds.map((id) => `Pull request ${id}`).join(', ')}.`,
+    }));
+  }
+  return section;
+}
+
+function createPlannedWidget(widget) {
+  const row = createViewElement('div', {
+    className: 'planned-item repository-planned-widget',
+    attributes: widgetAttributes(widget, { 'data-interaction': 'none' }),
+  });
+  appendViewChildren(row, createWidgetIcon(widget, {
+    label: widget.label,
+    width: 32,
+    height: 32,
+    className: widget.iconId.startsWith('semantic-') ? 'glossy-asset' : null,
+  }));
+  const copy = createViewElement('div', { className: 'planned-item__copy' });
+  appendViewChildren(
+    copy,
+    createViewElement('span', {
+      className: 'planned-item__label',
+      text: `${widget.label} `,
+    }),
+    createViewElement('span', {
+      className: 'planned-item__reason',
+      text: `${PLANNED_RELATION_REASONS[widget.widgetId]
+        ?? 'No supporting relation is advertised.'} `,
+    }),
+  );
+  appendViewChildren(
+    row,
+    copy,
+    createViewElement('span', {
+      className: 'planned-badge',
+      text: 'Planned',
+    }),
+  );
+  return row;
+}
+
+function createPlannedRunway(projection) {
+  const section = createViewElement('section', {
+    className: 'rail-widget planned-shelf repository-runway',
+    attributes: { 'aria-labelledby': 'repository-runway-heading' },
+  });
+  const header = createViewElement('header', { className: 'planned-shelf__header' });
+  appendViewChildren(header, createViewElement('h2', {
+    text: 'Forge runway',
+    attributes: { id: 'repository-runway-heading' },
+  }));
+  appendViewChildren(
+    section,
+    header,
+    createViewElement('p', {
+      className: 'planned-intro',
+      text: 'Missing relations stay visible for review, inert, and number-free.',
+    }),
+  );
+  const rows = createViewElement('div', { className: 'planned-list' });
+  for (const widget of projection.widgets.filter((item) => item.status === 'planned')) {
+    appendViewChildren(rows, createPlannedWidget(widget));
+  }
+  appendViewChildren(section, rows);
+  return section;
+}
+
+function createRepositorySupportingColumn({ projection, widgets }) {
+  const aside = createViewElement('aside', {
+    className: 'repository-sidebar',
+    attributes: { 'aria-label': 'Repository summary and forge status' },
+  });
+  appendViewChildren(
+    aside,
+    createAboutWidget(widgets['about-summary']),
+    createRepositoryPulse(
+      widgets['repository-pulse'],
+      widgets['pull-requests-navigation'],
+    ),
+    createPlannedRunway(projection),
+  );
+  return aside;
+}
+
+function createCodeSection({ state, router, widgets }) {
+  const section = createViewElement('section', {
+    className: 'repository-section repository-section--code primary-work',
+    attributes: { 'aria-label': 'Repository code workspace' },
+  });
+  appendViewChildren(
+    section,
+    createRepositoryContextToolbar({ state, router, widgets }),
+    createFileWorkbench({
+      widget: widgets['file-workbench'],
+      codeMetric: widgets['code-navigation'],
+      state,
+      router,
+    }),
+    createBlobDetail(state),
+    createProjectDocument(widgets['project-document']),
+  );
+  return section;
+}
+
+function currentEnvelopeRepresentation(envelope) {
+  if (envelope?.loading === true || envelope?.offline === true) return null;
+  return envelope?.representation ?? null;
+}
+
+function createCommitsSection({ state, router, widgets }) {
+  const section = createViewElement('section', {
+    className: 'repository-section repository-section--commits primary-work',
     attributes: { 'aria-labelledby': 'repository-commits-title' },
   });
   appendViewChildren(section, createSectionHeading({
@@ -481,11 +1144,12 @@ function createCommitsSection({ state, router, overview }) {
     title: 'Commits',
     description: 'Bounded commit history from the live repository representation.',
   }));
-  appendViewChildren(section, createRepositoryContextToolbar({ state, router, overview }));
+  appendViewChildren(section, createRepositoryContextToolbar({ state, router, widgets }));
 
   const commits = state?.commits ?? { representation: null, offline: false, loading: false };
-  if (commits.loading === true) appendViewChildren(section, createLoadingStatus('Commits'));
-  if (commits.offline === true) {
+  if (commits.loading === true) {
+    appendViewChildren(section, createLoadingStatus('Commits'));
+  } else if (commits.offline === true) {
     appendViewChildren(section, createStatusPanel({
       tone: 'danger',
       title: 'Commits unavailable',
@@ -495,7 +1159,7 @@ function createCommitsSection({ state, router, overview }) {
     }));
   }
 
-  const representation = commits.representation;
+  const representation = currentEnvelopeRepresentation(commits);
   if (representation != null) {
     const list = Array.isArray(representation.commits) ? representation.commits : [];
     if (list.length === 0) {
@@ -590,9 +1254,9 @@ function createCommitsSection({ state, router, overview }) {
   return section;
 }
 
-function createPullRequestsSection({ state, router, overview }) {
+function createPullRequestsSection({ state, router, widgets }) {
   const section = createViewElement('section', {
-    className: 'repository-section repository-section--pull-requests',
+    className: 'repository-section repository-section--pull-requests primary-work',
     attributes: { 'aria-labelledby': 'repository-pull-requests-title' },
   });
   appendViewChildren(section, createSectionHeading({
@@ -600,7 +1264,7 @@ function createPullRequestsSection({ state, router, overview }) {
     title: 'Pull requests',
     description: 'Open pull requests from the live repository representation.',
   }));
-  appendViewChildren(section, createRepositoryContextToolbar({ state, router, overview }));
+  appendViewChildren(section, createRepositoryContextToolbar({ state, router, widgets }));
 
   const pullRequests = state?.pullRequests ?? {
     representation: null,
@@ -609,8 +1273,7 @@ function createPullRequestsSection({ state, router, overview }) {
   };
   if (pullRequests.loading === true) {
     appendViewChildren(section, createLoadingStatus('Pull requests'));
-  }
-  if (pullRequests.offline === true) {
+  } else if (pullRequests.offline === true) {
     appendViewChildren(section, createStatusPanel({
       tone: 'danger',
       title: 'Pull requests unavailable',
@@ -620,7 +1283,7 @@ function createPullRequestsSection({ state, router, overview }) {
     }));
   }
 
-  const listing = pullRequests.representation;
+  const listing = currentEnvelopeRepresentation(pullRequests);
   if (listing != null) {
     const list = Array.isArray(listing.pullRequests) ? listing.pullRequests : [];
     if (list.length === 0) {
@@ -719,103 +1382,41 @@ function createPullRequestsSection({ state, router, overview }) {
   return section;
 }
 
-function createRepositoryPage({ state, router }) {
+function createRepositoryPage({ state, router, projection, widgets }) {
   const section = createViewElement('section', {
     className: 'repository-page',
     attributes: { 'aria-label': 'Repository collaboration' },
   });
-  const code = state?.code ?? { tree: null, commits: null, pullRequests: null };
+  appendViewChildren(section, createRepositoryTabs({ state, router, widgets }));
+
   const activeSection = state?.section ?? 'code';
-  const overview = overviewFromState(state);
-
-  // Primary repository navigation is the first repository-page child, directly
-  // after the compact repository header in the parent composition.
-  const tabNav = createViewElement('nav', {
-    className: 'repository-tab-nav',
-    attributes: { 'aria-label': 'Repository sections' },
-  });
-  const tabs = createViewElement('ul', { className: 'repository-tabs' });
-  appendViewChildren(
-    tabs,
-    createRepositoryTab({
-      label: 'Code',
-      rel: CODE_TREE_REL,
-      href: repositoryRouteHref(state, 'repository-code'),
-      halHref: code.tree,
-      active: activeSection === 'code',
-      onActivate: typeof router?.goCode === 'function' ? () => void router.goCode() : null,
-    }),
-    createRepositoryTab({
-      label: 'Commits',
-      rel: COMMITS_REL,
-      href: repositoryRouteHref(state, 'repository-commits'),
-      halHref: code.commits,
-      active: activeSection === 'commits',
-      onActivate: typeof router?.goCommits === 'function' ? () => void router.goCommits() : null,
-    }),
-    createRepositoryTab({
-      label: 'Pull requests',
-      rel: PULL_REQUESTS_REL,
-      href: repositoryRouteHref(state, 'repository-pull-requests'),
-      halHref: code.pullRequests,
-      active: activeSection === 'pull-requests',
-      onActivate: typeof router?.goPullRequests === 'function'
-        ? () => void router.goPullRequests()
-        : null,
-    }),
-  );
-  appendViewChildren(tabNav, tabs);
-  appendViewChildren(section, tabNav);
-
+  const layout = createViewElement('div', { className: 'workspace-layout' });
   if (activeSection === 'commits') {
-    appendViewChildren(section, createCommitsSection({ state, router, overview }));
+    appendViewChildren(layout, createCommitsSection({ state, router, widgets }));
   } else if (activeSection === 'pull-requests') {
-    appendViewChildren(section, createPullRequestsSection({ state, router, overview }));
+    appendViewChildren(layout, createPullRequestsSection({ state, router, widgets }));
   } else {
-    appendViewChildren(section, createCodeSection({ state, router, overview }));
+    appendViewChildren(layout, createCodeSection({ state, router, widgets }));
   }
+  appendViewChildren(
+    layout,
+    createRepositorySupportingColumn({ projection, widgets }),
+  );
+  appendViewChildren(section, layout);
   return section;
-}
-
-function createRepositoryHeader(title) {
-  const header = createViewElement('header', {
-    className: 'page-heading repository-header',
-    attributes: {
-      'data-repository-path': title,
-      'aria-labelledby': 'repository-page-title',
-    },
-  });
-  const copy = createViewElement('div', { className: 'page-heading-copy' });
-  const eyebrow = createViewElement('p', { className: 'page-eyebrow' });
-  appendViewChildren(
-    eyebrow,
-    createViewElement('span', {
-      className: 'page-eyebrow-signal',
-      attributes: { 'aria-hidden': 'true' },
-    }),
-  );
-  eyebrow.append('Repository');
-  appendViewChildren(
-    copy,
-    eyebrow,
-    createViewElement('h1', {
-      text: title,
-      attributes: { id: 'repository-page-title' },
-    }),
-  );
-  appendViewChildren(header, copy);
-  return header;
 }
 
 export function renderRepositoriesView({ state, region, router = {} }) {
   clearView(region);
-  const repository = state.representation ?? {};
-  const title = repositoryTitle(state, repository);
-  const view = createViewElement('div', { className: 'view-stack view-stack--repository' });
-  setViewAttribute(region, 'aria-busy', state.loading === true ? 'true' : 'false');
-  appendViewChildren(view, createRepositoryHeader(title));
+  const projection = projectionFromState(state);
+  const widgets = indexWidgets(projection);
+  const view = createViewElement('div', {
+    className: 'view-stack view-stack--repository',
+  });
+  setViewAttribute(region, 'aria-busy', state?.loading === true ? 'true' : 'false');
+  appendViewChildren(view, createRepositoryIdentity({ state, widgets }));
 
-  if (state.offline === true) {
+  if (state?.offline === true) {
     appendViewChildren(view, createStatusPanel({
       tone: 'danger',
       title: 'Repository unavailable',
@@ -827,8 +1428,12 @@ export function renderRepositoriesView({ state, region, router = {} }) {
     return;
   }
 
-  if (state.loading === true) appendViewChildren(view, createLoadingStatus(title));
-  if (state.contextError) {
+  if (state?.loading === true) {
+    appendViewChildren(view, createLoadingStatus(
+      repositoryTitle(state, state?.representation ?? {}),
+    ));
+  }
+  if (state?.contextError) {
     appendViewChildren(view, createStatusPanel({
       tone: 'danger',
       title: 'Repository context incomplete',
@@ -837,6 +1442,11 @@ export function renderRepositoriesView({ state, region, router = {} }) {
       live: 'assertive',
     }));
   }
-  appendViewChildren(view, createRepositoryPage({ state, router }));
+  appendViewChildren(view, createRepositoryPage({
+    state,
+    router,
+    projection,
+    widgets,
+  }));
   appendViewChildren(region, view);
 }

@@ -249,13 +249,14 @@ const UNSUPPORTED_CAPABILITIES = [
 describe('forge-shell presentation contract (REQ-WEB-020)', () => {
   beforeEach(() => installTestDocument());
 
-  it('separates global navigation and search from contextual breadcrumbs with semantic landmarks', async () => {
+  it('keeps a minimal global Catalog landmark distinct from contextual breadcrumbs', async () => {
     const html = await readFile(new URL('../../index.html', import.meta.url), 'utf8');
     const header = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/i)?.[0] ?? '';
     const navigationTags = openingTags(html, 'nav');
     const navigationLabels = navigationTags.map((tag) => markupAttribute(tag, 'aria-label') ?? '');
-    const searchTags = openingTags(header, 'input')
-      .filter((tag) => markupAttribute(tag, 'type')?.toLowerCase() === 'search');
+    const globalNavigation = html.match(
+      /<nav\b[^>]*aria-label="Global navigation"[^>]*>[\s\S]*?<\/nav>/i,
+    )?.[0] ?? '';
 
     expect.soft(openingTags(html, 'header')).toHaveLength(1);
     expect.soft(openingTags(html, 'main')).toHaveLength(1);
@@ -267,11 +268,11 @@ describe('forge-shell presentation contract (REQ-WEB-020)', () => {
       navigationLabels.some((label) => /\b(?:breadcrumb|context)\w*\b/i.test(label)),
       'contextual breadcrumbs need a distinct accessible landmark name',
     ).toBe(true);
-    expect.soft(searchTags, 'global search must retain native search semantics').toHaveLength(1);
-    expect.soft(
-      searchTags.some((tag) => Boolean(markupAttribute(tag, 'aria-label'))),
-      'global search needs an accessible name',
-    ).toBe(true);
+    expect.soft(globalNavigation).toMatch(/\bCatalog\b/);
+    expect.soft(globalNavigation).not.toMatch(/\bExplore\b/i);
+    expect.soft(openingTags(header, 'input'), 'unsupported global search must be absent')
+      .toHaveLength(0);
+    expect.soft(header).not.toMatch(/\bHAL catalog\b/i);
   });
 
   it('keeps source branding original and provides keyboard-visible focus hooks', async () => {
@@ -570,13 +571,17 @@ describe('repository page presentation (REQ-WEB-001)', () => {
         commits: '/api/repositories/11111111-2222-3333-4444-555555555555/commits',
         pullRequests: '/api/repositories/11111111-2222-3333-4444-555555555555/pull-requests',
       },
-      tree: {
+      rootTree: {
         representation: {
+          repositoryId: '11111111-2222-3333-4444-555555555555',
+          ref: 'refs/heads/main',
+          commitId: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
           treePath: '',
           entries: [
             { path: 'src', kind: 'DIRECTORY', mode: '040755', objectId: 'abc111' },
             { path: 'pom.xml', kind: 'FILE', mode: '100644', objectId: 'abc222' },
           ],
+          page: { complete: true, truncated: false },
         },
         offline: false,
         loading: false,
@@ -586,15 +591,25 @@ describe('repository page presentation (REQ-WEB-001)', () => {
     const normalized = normalizedText(region);
     expect.soft(normalized, 'the repository page must identify the full path')
       .toContain('engineering/platform/road-runner');
-    const tabLinks = allElements(region).filter((node) => (
-      node.tagName === 'A' && /repository-tab/.test(node.className)
+    const tabs = allElements(region).filter((node) => (
+      /repository-tab/.test(node.className)
+      && ['A', 'SPAN'].includes(node.tagName)
+      && node.hasAttribute('data-widget-id')
     ));
-    expect.soft(tabLinks, 'advertised repository sections must render as navigation links')
+    expect.soft(tabs, 'the repository nav must render all three section semantics')
       .toHaveLength(3);
     expect.soft(
-      tabLinks.map((link) => normalizedText(link)),
+      tabs.map((tab) => tab.getAttribute('data-widget-id')),
       'the primary repository nav must expose the three supported sections',
-    ).toEqual(['Code', 'Commits', 'Pull requests']);
+    ).toEqual([
+      'code-navigation',
+      'commits-navigation',
+      'pull-requests-navigation',
+    ]);
+    expect.soft(tabs[0].tagName, 'the current Code tab must be non-interactive')
+      .toBe('SPAN');
+    expect.soft(tabs[0].getAttribute('aria-current')).toBe('page');
+    expect.soft(tabs.slice(1).every((tab) => tab.tagName === 'A')).toBe(true);
 
     // The file browser renders one level at a time from the live tree entries.
     expect.soft(normalized).toContain('src');
@@ -751,36 +766,47 @@ describe('repository page presentation (REQ-WEB-001)', () => {
     const primaryLinks = allElements(region).filter((node) => (
       node.tagName === 'A' && /repository-tab/.test(node.className)
     ));
+    const currentTab = allElements(region).find((node) => (
+      node.getAttribute('data-widget-id') === 'code-navigation'
+    ));
     const contextualLinks = allElements(region).filter((node) => (
       node.tagName === 'A' && /advertised-link/.test(node.className)
     ));
-    expect.soft(primaryLinks, 'code relations belong in the primary repository nav')
-      .toHaveLength(3);
-    expect.soft(contextualLinks, 'self and collection relations stay with repository content')
+    const refresh = allElements(region).find((node) => (
+      node.tagName === 'BUTTON'
+      && node.getAttribute('data-widget-id') === 'refresh-repository-action'
+    ));
+    expect.soft(primaryLinks, 'inactive code relations belong in the primary repository nav')
       .toHaveLength(2);
-    expect.soft(invoked, 'no router action runs before a click').toHaveLength(0);
+    expect.soft(currentTab?.tagName, 'the current Code destination is non-interactive')
+      .toBe('SPAN');
+    expect.soft(contextualLinks, 'repository collection stays a canonical contextual link')
+      .toHaveLength(1);
+    expect.soft(refresh?.tagName, 'repository refresh stays a keyboard-operable button')
+      .toBe('BUTTON');
+    expect.soft(invoked, 'no router action runs before activation').toHaveLength(0);
 
-    // Primary section links and contextual self/collection links must all carry
-    // working router activation, never a dead click to a raw HAL endpoint.
-    for (const link of [...primaryLinks, ...contextualLinks]) {
-      const handlers = link.listeners?.get?.('click') ?? [];
+    // Inactive section links, collection navigation, and refresh must all carry
+    // working router activation. The current Code tab deliberately carries none.
+    for (const control of [...primaryLinks, ...contextualLinks, refresh]) {
+      const handlers = control.listeners?.get?.('click') ?? [];
       expect.soft(
         handlers.length,
-        `repository link must not be a dead click: ${accessibleName(link)}`,
+        `repository control must not be dead: ${accessibleName(control)}`,
       ).toBeGreaterThan(0);
       handlers[0]({ button: 0, preventDefault() {} });
     }
 
-    expect.soft(invoked.length, 'every repository link click must reach a router action')
-      .toBe(5);
-    expect.soft(invoked).toContain('code');
+    expect.soft(invoked.length, 'every actionable repository control must reach a router action')
+      .toBe(4);
+    expect.soft(invoked).not.toContain('code');
     expect.soft(invoked).toContain('commits');
     expect.soft(invoked).toContain('pull-requests');
     expect.soft(invoked).toContain('group');
     expect.soft(invoked).toContain('repository');
   });
 
-  it('renders a file entry inert when no repository/commit identity can open the blob (AC-LINK-1)', () => {
+  it('withholds the file workbench when no exact commit identity can open blobs (AC-LINK-1)', () => {
     const region = new TestElement('section');
     const router = {
       goCode() {},
@@ -804,13 +830,15 @@ describe('repository page presentation (REQ-WEB-001)', () => {
         offline: false,
         section: 'code',
         code: { tree: '/api/repositories/11111111-2222-3333-4444-555555555555/tree', commits: null, pullRequests: null },
-        tree: {
+        rootTree: {
           representation: {
+            repositoryId: '11111111-2222-3333-4444-555555555555',
             treePath: '',
             entries: [
               { path: 'src', kind: 'DIRECTORY', mode: '040755', objectId: 'abc111' },
               { path: 'pom.xml', kind: 'FILE', mode: '100644', objectId: 'abc222' },
             ],
+            page: { complete: true, truncated: false },
           },
           offline: false,
           loading: false,
@@ -818,30 +846,16 @@ describe('repository page presentation (REQ-WEB-001)', () => {
       },
     });
 
-    // No captured commit id in the tree representation → the file entry must not
-    // render as a clickable-looking control; it stays a truthful inert span.
-    const fileButtons = allElements(region).filter((node) => (
-      node.tagName === 'BUTTON'
-      && /file-browser-entry/.test(node.className)
-      && normalizedText(node) === 'pom.xml'
+    // V3 requires an exact captured commit before exposing the workbench. The
+    // projection therefore withholds both stale-looking file and directory rows.
+    const workbench = allElements(region).find((node) => (
+      node.getAttribute('data-widget-id') === 'file-workbench'
     ));
-    const fileInert = allElements(region).filter((node) => (
-      node.tagName === 'SPAN'
-      && /file-browser-entry--inert/.test(node.className)
-      && normalizedText(node) === 'pom.xml'
+    const fileEntries = allElements(region).filter((node) => (
+      /file-browser-entry/.test(node.className)
     ));
-    expect.soft(fileButtons, 'a file entry without blob identity must not be a clickable button')
+    expect.soft(normalizedText(workbench)).toMatch(/commit unavailable/i);
+    expect.soft(fileEntries, 'no exact snapshot means no file or directory action')
       .toHaveLength(0);
-    expect.soft(fileInert, 'a file entry without blob identity must render as a truthful inert span')
-      .toHaveLength(1);
-
-    // A directory is application UI state rather than a route-codec destination,
-    // so it remains a real button backed by the advertised code-tree relation.
-    const dirButtons = allElements(region).filter((node) => (
-      node.tagName === 'BUTTON' && /file-browser-entry--directory/.test(node.className)
-    ));
-    expect.soft(dirButtons, 'a directory entry must still use the advertised code-tree action')
-      .toHaveLength(1);
-    expect.soft(attribute(dirButtons[0], 'data-hal-href')).toContain('/tree?path=src');
   });
 });

@@ -245,6 +245,10 @@ function treeCommitId(tree) {
   return nonBlankString(tree?.commitId) ?? nonBlankString(tree?.capturedTip);
 }
 
+function emptyResultEnvelope() {
+  return { representation: null, offline: false, loading: false };
+}
+
 function resultFromFailure() {
   return { representation: null, offline: true };
 }
@@ -494,6 +498,11 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
         commits: relationWithFallback(resolved, fallback, COMMITS_REL),
         pullRequests: relationWithFallback(resolved, fallback, PULL_REQUESTS_REL),
       },
+      tree: emptyResultEnvelope(),
+      rootTree: emptyResultEnvelope(),
+      commits: emptyResultEnvelope(),
+      pullRequests: emptyResultEnvelope(),
+      projectDescription: emptyResultEnvelope(),
       section: routeSection(descriptor),
     }, descriptor);
   }
@@ -679,7 +688,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
     if (candidate == null) {
       updateRepositoryState(pageToken, identity, (current) => ({
         ...current,
-        projectDescription: null,
+        projectDescription: emptyResultEnvelope(),
       }));
       return;
     }
@@ -726,14 +735,53 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
     });
   }
 
-  // The repository work surface loads the root tree and bounded commit history
-  // in parallel. Destination-specific detail is admitted only afterward.
+  async function fetchPullRequestsResult(href) {
+    if (nonBlankString(href) == null
+      || typeof halClient?.fetchPullRequests !== 'function') {
+      return resultFromFailure();
+    }
+    try {
+      return {
+        representation: await halClient.fetchPullRequests(href),
+        offline: false,
+      };
+    } catch {
+      return resultFromFailure();
+    }
+  }
+
+  function pullRequestsRequestIsCurrent(pageToken, identity, requestId, href) {
+    return repositoryPageIsCurrent(pageToken, identity)
+      && requestId === pullRequestsSequence
+      && state?.code?.pullRequests === href;
+  }
+
+  async function settlePullRequests(pageToken, identity, requestId, href) {
+    const result = await fetchPullRequestsResult(href);
+    if (!pullRequestsRequestIsCurrent(
+      pageToken,
+      identity,
+      requestId,
+      href,
+    )) return;
+    navigate({
+      ...state,
+      pullRequests: { ...result, loading: false },
+    });
+  }
+
+  // The repository work surface starts its root tree, bounded commit history,
+  // and current pull-request collection independently. Each result is published
+  // as soon as it settles, and the exact project document follows only its root
+  // tree dependency.
   async function loadDefaultRepositoryCode(pageToken, identity) {
     if (!repositoryPageIsCurrent(pageToken, identity)) return;
     const treeHref = state?.code?.tree;
     const commitsHref = state?.code?.commits;
+    const pullRequestsHref = state?.code?.pullRequests;
     const treeRequestId = ++treeSequence;
     const commitsRequestId = ++commitsSequence;
+    const pullRequestsRequestId = ++pullRequestsSequence;
     descriptionSequence += 1;
     blobSequence += 1;
 
@@ -754,40 +802,54 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
         offline: false,
         loading: nonBlankString(commitsHref) != null,
       },
-      projectDescription: null,
+      pullRequests: {
+        representation: null,
+        offline: false,
+        loading: nonBlankString(pullRequestsHref) != null,
+      },
+      projectDescription: emptyResultEnvelope(),
       blob: undefined,
       commitDetail: undefined,
     });
 
-    const [treeResult, commitsResult] = await Promise.all([
-      fetchTreeResult(treeHref, ''),
-      fetchCommitsResult(commitsHref),
-    ]);
-
-    const treeCurrent = repositoryPageIsCurrent(pageToken, identity)
-      && treeRequestId === treeSequence
-      && state?.code?.tree === treeHref;
-    if (treeCurrent) {
+    const settleTree = async () => {
+      const treeResult = await fetchTreeResult(treeHref, '');
+      const treeCurrent = repositoryPageIsCurrent(pageToken, identity)
+        && treeRequestId === treeSequence
+        && state?.code?.tree === treeHref;
+      if (!treeCurrent) return;
       navigate({
         ...state,
         tree: { ...treeResult, loading: false },
         rootTree: { ...treeResult, loading: false },
       });
-    }
+      if (treeResult.representation != null) {
+        await loadProjectDescription(pageToken, identity, treeResult.representation);
+      }
+    };
 
-    const commitsCurrent = repositoryPageIsCurrent(pageToken, identity)
-      && commitsRequestId === commitsSequence
-      && state?.code?.commits === commitsHref;
-    if (commitsCurrent) {
+    const settleCommits = async () => {
+      const commitsResult = await fetchCommitsResult(commitsHref);
+      const commitsCurrent = repositoryPageIsCurrent(pageToken, identity)
+        && commitsRequestId === commitsSequence
+        && state?.code?.commits === commitsHref;
+      if (!commitsCurrent) return;
       navigate({
         ...state,
         commits: { ...commitsResult, loading: false },
       });
-    }
+    };
 
-    if (treeCurrent && treeResult.representation != null) {
-      await loadProjectDescription(pageToken, identity, treeResult.representation);
-    }
+    await Promise.all([
+      settleTree(),
+      settleCommits(),
+      settlePullRequests(
+        pageToken,
+        identity,
+        pullRequestsRequestId,
+        pullRequestsHref,
+      ),
+    ]);
   }
 
   function selectCommitDetail(pageToken, identity, objectId) {
@@ -851,7 +913,9 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
   }
 
   async function loadPullRequests(pageToken, identity) {
-    if (!repositoryPageIsCurrent(pageToken, identity)) return;
+    if (!repositoryPageIsCurrent(pageToken, identity)
+      || state?.pullRequests?.representation != null
+      || state?.pullRequests?.loading === true) return;
     const href = state?.code?.pullRequests;
     const requestId = ++pullRequestsSequence;
     const canFetch = nonBlankString(href) != null
@@ -862,22 +926,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
       pullRequests: { representation: null, offline: !canFetch, loading: canFetch },
     });
     if (!canFetch) return;
-
-    let representation;
-    let offline = false;
-    try {
-      representation = await halClient.fetchPullRequests(href);
-    } catch {
-      representation = null;
-      offline = true;
-    }
-    if (!repositoryPageIsCurrent(pageToken, identity)
-      || requestId !== pullRequestsSequence
-      || state?.code?.pullRequests !== href) return;
-    navigate({
-      ...state,
-      pullRequests: { representation, offline, loading: false },
-    });
+    await settlePullRequests(pageToken, identity, requestId, href);
   }
 
   async function loadPullRequestDetail(pageToken, identity, pullRequestId) {
@@ -934,10 +983,8 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
         await loadBlobDestination(pageToken, identity, descriptor);
         break;
       case 'repository-pull-requests':
-        await loadPullRequests(pageToken, identity);
         break;
       case 'repository-pull-request':
-        await loadPullRequests(pageToken, identity);
         if (repositoryPageIsCurrent(pageToken, identity)) {
           await loadPullRequestDetail(pageToken, identity, descriptor.pullRequestId);
         }

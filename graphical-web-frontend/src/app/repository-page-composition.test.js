@@ -108,6 +108,7 @@ function repositoryState(section = 'code') {
       { path: 'README.md', kind: 'FILE' },
       { path: 'src', kind: 'TREE' },
     ],
+    page: { complete: true, truncated: false },
   };
   return {
     kind: 'repositories',
@@ -152,6 +153,7 @@ function repositoryState(section = 'code') {
         ref: 'refs/heads/main',
         capturedTip: commitId,
         commits: [{ objectId: commitId, parents: [] }],
+        page: { complete: true, truncated: false },
       },
       offline: false,
       loading: false,
@@ -231,7 +233,7 @@ describe('repository-first page composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', 
       byClass(codeSection, 'repository-context-toolbar')[0],
       byClass(codeSection, 'repository-ref')[0],
       byClass(codeSection, 'latest-commit-summary')[0],
-      byClass(codeSection, 'file-browser-list')[0],
+      byClass(codeSection, 'file-browser-table')[0],
       byClass(codeSection, 'repository-readme')[0],
     ].map((node) => ordered.indexOf(node));
     expect(indexes.every((index) => index >= 0)).toBe(true);
@@ -246,32 +248,35 @@ describe('repository-first page composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', 
     expect(readme.textContent).toContain('Road Runner project description');
   });
 
-  it('uses canonical contextual routes without generic navigation, planned, or create controls', () => {
+  it('uses canonical contextual actions and the approved inert runway without create controls', () => {
     const { region, router } = render('code');
     const elements = allElements(region);
     expect(region.textContent).not.toContain('Advertised navigation');
     expect(byClass(region, 'catalog-section--navigation')).toHaveLength(0);
 
     const contextualLinks = byClass(region, 'advertised-link');
-    expect(contextualLinks.map((link) => link.getAttribute('data-hal-relation')).sort())
-      .toEqual([REPOSITORIES_REL, SELF_REL].sort());
-    expect(contextualLinks.find((link) => link.getAttribute('data-hal-relation') === REPOSITORIES_REL)
-      ?.getAttribute('href'))
+    expect(contextualLinks.map((link) => link.getAttribute('data-hal-relation')))
+      .toEqual([REPOSITORIES_REL]);
+    expect(contextualLinks[0].getAttribute('href'))
       .toBe('#/groups/22222222-3333-4444-5555-666666666666');
-    expect(contextualLinks.find((link) => link.getAttribute('data-hal-relation') === REPOSITORIES_REL)
-      ?.getAttribute('data-hal-href'))
+    expect(contextualLinks[0].getAttribute('data-hal-href'))
       .toBe('/api/groups/22222222-3333-4444-5555-666666666666/repositories');
-    for (const link of contextualLinks) {
-      expect(ancestorWithClass(link, 'repository-section--code')).toBeTruthy();
-      link.dispatch('click');
-    }
-    expect(router.goRepository).toHaveBeenCalledTimes(1);
+    expect(ancestorWithClass(contextualLinks[0], 'repository-section--code')).toBeTruthy();
+    contextualLinks[0].dispatch('click');
     expect(router.goGroup).toHaveBeenCalledTimes(1);
+
+    const refresh = elements.find(
+      (node) => node.getAttribute('data-widget-id') === 'refresh-repository-action',
+    );
+    expect(refresh.tagName).toBe('BUTTON');
+    expect(ancestorWithClass(refresh, 'repository-section--code')).toBeTruthy();
+    refresh.dispatch('click');
+    expect(router.goRepository).toHaveBeenCalledTimes(1);
 
     expect(elements.filter((node) => node.tagName === 'FORM')).toHaveLength(0);
     expect(elements.filter((node) => node.tagName === 'DETAILS')).toHaveLength(0);
     expect(region.textContent).not.toContain('Create another repository');
-    expect(region.textContent).not.toContain('Planned capabilities');
+    expect(region.textContent).toContain('Forge runway');
   });
 
   it('exposes canonical route hashes on tabs, commits, blobs, and pull requests while retaining HAL hrefs', () => {
@@ -280,10 +285,12 @@ describe('repository-first page composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', 
     const { region: codeRegion } = render('code');
     const tabs = byClass(codeRegion, 'repository-tab');
     expect(tabs.map((tab) => tab.getAttribute('href'))).toEqual([
-      `#/repositories/${repositoryId}/code`,
+      null,
       `#/repositories/${repositoryId}/commits`,
       `#/repositories/${repositoryId}/pull-requests`,
     ]);
+    expect(tabs[0].tagName).toBe('SPAN');
+    expect(tabs[0].getAttribute('aria-current')).toBe('page');
     expect(tabs.map((tab) => tab.getAttribute('data-hal-href'))).toEqual([
       `/api/repositories/${repositoryId}/tree`,
       `/api/repositories/${repositoryId}/commits`,
@@ -341,6 +348,10 @@ describe('repository-first page composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', 
     expect(repositoryPage.children[0].tagName).toBe('NAV');
     expect(activeSection).toBeTruthy();
     expect(byClass(activeSection, 'repository-context-toolbar')).toHaveLength(1);
-    expect(byClass(activeSection, 'advertised-link')).toHaveLength(2);
+    expect(byClass(activeSection, 'advertised-link')).toHaveLength(1);
+    expect(allElements(activeSection).filter(
+      (node) => node.getAttribute('data-widget-id') === 'refresh-repository-action'
+        && node.tagName === 'BUTTON',
+    )).toHaveLength(1);
   });
 });

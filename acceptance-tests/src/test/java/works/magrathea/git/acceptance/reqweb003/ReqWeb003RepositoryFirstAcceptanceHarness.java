@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Base64;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -107,7 +108,7 @@ import works.magrathea.git.web.experience.adapter.RepositoryBrowsingRestHandler;
 final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
 
     private static final ObjectMapper JSON = JsonMapper.builder().build();
-    private static final String BASELINE_ID = "BL-REQWEB-FORGE-UX-STRUCTURE-v1";
+    private static final String BASELINE_ID = "BL-REQWEB-FORGE-UX-V3-APPROVAL-v1";
     private static final String PRINCIPAL = "alice";
     private static final String GROUP_PATH = "engineering/platform";
     private static final String REPOSITORY_NAME = "road-runner";
@@ -120,6 +121,15 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
             # Road Runner
 
             Road Runner is the repository-first Magrathea Git example project.
+            """;
+    private static final String PROJECT_FILE_PATH = "pom.xml";
+    private static final String PROJECT_FILE_CONTENT = """
+            <project>
+              <modelVersion>4.0.0</modelVersion>
+              <groupId>engineering.platform</groupId>
+              <artifactId>road-runner</artifactId>
+              <version>1.0.0</version>
+            </project>
             """;
     private static final String TEST_BEARER = "TEST_ONLY_REQ_WEB_003_MEMORY_BEARER";
     private static final String AUTHORIZATION = "Bearer " + TEST_BEARER;
@@ -152,6 +162,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
     private String stylePath;
     private GroupId platformGroupId;
     private UUID repositoryId;
+    private String baseCommitId;
     private String mainCommitId;
     private String featureCommitId;
     private Map<String, Object> groupSnapshot;
@@ -159,6 +170,19 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
     private Map<String, Object> treeTruth;
     private Map<String, Object> commitsTruth;
     private Map<String, Object> readmeTruth;
+    private Map<String, Object> repositoryTruth;
+    private Map<String, Object> pullRequestsTruth;
+    private Map<String, Object> pullRequestDetailTruth;
+    private Map<String, Object> staleDisclosureEvidence;
+    private Map<String, Object> iconManifest;
+    private List<String> initialHashTrace = List.of();
+    private int initialHistoryLength;
+    private int finalHistoryLength;
+    private String repositoryCardHash;
+    private ReqWeb003CdpBrowser.PointerActivation initialRepositoryPointer;
+    private final List<JourneyEvidence> journeyEvidence = new ArrayList<>();
+    private final List<RestorationEvidence> restorationEvidence = new ArrayList<>();
+    private final Map<String, Map<String, Object>> layoutEvidence = new LinkedHashMap<>();
     private Map<String, Object> codeJourneySnapshot;
     private Map<String, Object> commitsJourneySnapshot;
     private Map<String, Object> pullRequestsJourneySnapshot;
@@ -582,6 +606,1210 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 "Chrome loaded a cross-origin presentation resource");
     }
 
+    void assertAuthorizationFilteredRepositoryBoundaries() {
+        require(repositoryId != null && platformGroupId != null,
+                "The canonical nested SQLite catalog was not seeded");
+        require(catalogStore != null && pullRequestStore != null,
+                "The real SQLite catalog and pull-request stores are unavailable");
+        require(hostedReads != null && provisioning != null,
+                "The real JGit hosted-repository adapters are unavailable");
+        require(Files.isRegularFile(
+                        provisioning.repositoryDirectory(repositoryId).resolve("config")),
+                "The seeded hosted repository is not a physical bare JGit repository");
+        require(liveStatus("/api/repositories/" + repositoryId, null) == 401,
+                "The repository detail is not authorization-filtered");
+        require(liveStatus("/api/repositories/" + repositoryId, AUTHORIZATION) == 200,
+                "The authorized repository detail is unavailable");
+        require(liveStatus("/api/repositories/" + repositoryId + "/tree", null) == 401,
+                "The JGit tree response is not authorization-filtered");
+        require(liveStatus("/api/repositories/" + repositoryId + "/pull-requests", null) == 401,
+                "The SQLite pull-request response is not authorization-filtered");
+    }
+
+    void assertCompleteBoundedRepositoryFacts(
+            String refName, String documentPath, String pullRequestId) {
+        requireEquals("main", refName, "scenario ref");
+        requireEquals(README_PATH, documentPath, "scenario project document");
+        requireEquals(PULL_REQUEST_ID, pullRequestId, "scenario pull request");
+
+        repositoryTruth = apiJson("/api/repositories/" + repositoryId);
+        treeTruth = apiJson("/api/repositories/" + repositoryId + "/tree");
+        commitsTruth = apiJson("/api/repositories/" + repositoryId + "/commits");
+        readmeTruth = apiJson("/api/repositories/" + repositoryId
+                + "/file?commitId=" + mainCommitId + "&path=" + README_PATH);
+        pullRequestsTruth = apiJson("/api/repositories/" + repositoryId + "/pull-requests");
+        pullRequestDetailTruth = apiJson("/api/repositories/" + repositoryId
+                + "/pull-requests/" + PULL_REQUEST_ID);
+
+        requireEquals(repositoryId.toString(), repositoryTruth.get("repositoryId"),
+                "repository detail identity");
+        requireEquals(CANONICAL_PATH, repositoryTruth.get("canonicalPath"),
+                "repository detail canonical path");
+        requireEquals(MAIN_REF, treeTruth.get("ref"), "complete root-tree ref");
+        requireEquals(mainCommitId, treeTruth.get("commitId"),
+                "complete root-tree commit");
+        requireEquals("", treeTruth.get("treePath"), "complete root-tree path");
+        List<Map<String, Object>> entries = mapList(treeTruth.get("entries"));
+        requireEquals(List.of(README_PATH, PROJECT_FILE_PATH, "src"),
+                entries.stream().map(entry -> String.valueOf(entry.get("path"))).toList(),
+                "exact complete root-tree entries");
+        Map<String, Object> treePage = map(treeTruth.get("page"));
+        require(booleanValue(treePage.get("complete"))
+                        && !booleanValue(treePage.get("truncated"))
+                        && number(treePage, "limit") >= entries.size(),
+                "The root tree is not explicitly complete and bounded");
+
+        requireEquals(MAIN_REF, commitsTruth.get("ref"), "bounded history ref");
+        requireEquals(mainCommitId, commitsTruth.get("capturedTip"),
+                "bounded history captured tip");
+        List<Map<String, Object>> commits = mapList(commitsTruth.get("commits"));
+        require(commits.size() == 2,
+                "The complete bounded main history must contain exactly two commits");
+        requireEquals(List.of(mainCommitId, baseCommitId),
+                commits.stream().map(commit -> String.valueOf(commit.get("objectId"))).toList(),
+                "bounded history commit order");
+        requireEquals(List.of(baseCommitId), stringList(commits.get(0).get("parents")),
+                "main commit parent");
+        require(stringList(commits.get(1).get("parents")).isEmpty(),
+                "base commit must be a root commit");
+        Map<String, Object> historyPage = map(commitsTruth.get("page"));
+        require(booleanValue(historyPage.get("complete"))
+                        && !booleanValue(historyPage.get("truncated"))
+                        && number(historyPage, "limit") >= commits.size(),
+                "The commit history is not explicitly complete and bounded");
+
+        requireEquals(repositoryId.toString(), readmeTruth.get("repositoryId"),
+                "README repository identity");
+        requireEquals(mainCommitId, readmeTruth.get("commitId"),
+                "README exact commit");
+        requireEquals(README_PATH, readmeTruth.get("path"), "README exact path");
+        requireEquals(README_CONTENT, new String(Base64.getDecoder().decode(
+                        String.valueOf(readmeTruth.get("content"))), StandardCharsets.UTF_8),
+                "README exact bytes");
+
+        requireEquals(List.of(PULL_REQUEST_ID),
+                stringList(pullRequestsTruth.get("pullRequests")),
+                "complete current open pull-request collection");
+        require(pullRequestStore.count().block() == 1,
+                "The SQLite pull-request store must contain exactly PR 42");
+        requireEquals(PULL_REQUEST_ID, pullRequestDetailTruth.get("pullRequestId"),
+                "pull-request detail identity");
+        requireEquals("OPEN", pullRequestDetailTruth.get("status"),
+                "pull-request detail status");
+        requireEquals(FEATURE_REF, pullRequestDetailTruth.get("sourceRef"),
+                "pull-request source ref");
+        requireEquals(MAIN_REF, pullRequestDetailTruth.get("targetRef"),
+                "pull-request target ref");
+        requireEquals(featureCommitId, pullRequestDetailTruth.get("sourceTip"),
+                "pull-request source tip");
+        requireEquals(mainCommitId, pullRequestDetailTruth.get("targetTip"),
+                "pull-request target tip");
+        require(Boolean.TRUE.equals(((ResolvePrincipalReadPermissionPort) pullRequestStore)
+                        .mayRead(repositoryId.toString(), PRINCIPAL).block()),
+                "The current SQLite pull-request read permission is absent");
+        require(Boolean.TRUE.equals(((ResolvePrincipalViewPullRequestPort) pullRequestStore)
+                        .mayView(repositoryId.toString(), PULL_REQUEST_ID, PRINCIPAL).block()),
+                "The current SQLite PR 42 view permission is absent");
+
+        Path gitDirectory = provisioning.repositoryDirectory(repositoryId);
+        try (Repository repository = new FileRepositoryBuilder()
+                .setGitDir(gitDirectory.toFile()).setBare().build()) {
+            requireEquals(mainCommitId, repository.resolve(MAIN_REF).name(),
+                    "physical main ref");
+            requireEquals(featureCommitId, repository.resolve(FEATURE_REF).name(),
+                    "physical feature ref");
+        } catch (IOException failure) {
+            throw new AssertionError("The physical JGit refs could not be verified", failure);
+        }
+    }
+
+    void assertNoRepositoryFactSubstitution() {
+        String bundle = new String(packagedBundle, StandardCharsets.UTF_8);
+        String served = bundle.replace(TOKEN_MARKER, TOKEN_REPLACEMENT);
+        require(countOccurrences(bundle, TOKEN_MARKER) == 1
+                        && countOccurrences(served, TOKEN_REPLACEMENT) == 1,
+                "The labelled process-memory bearer substitution is not isolated");
+        for (String repositoryFact : List.of(
+                repositoryId.toString(), mainCommitId, featureCommitId,
+                README_CONTENT.strip(), CANONICAL_PATH)) {
+            require(!bundle.contains(repositoryFact),
+                    "The packaged SPA embeds a seeded repository fact: " + repositoryFact);
+        }
+        require(catalogStore.getClass() == SqliteNamespaceCatalogAdapter.class,
+                "The namespace facts do not use the real SQLite adapter");
+        require(pullRequestStore.getClass() == SqlitePullRequestRepositoryAdapter.class,
+                "The pull-request facts do not use the real SQLite adapter");
+        require(hostedReads.getClass() == LocalBareHostedRepositoryReadAdapter.class,
+                "The repository facts do not use the real JGit read adapter");
+    }
+
+    void followRepositoryFromCanonicalNamespace(
+            String principal,
+            String repositoryName,
+            String canonicalNamespace,
+            int width,
+            int height) {
+        requireEquals(PRINCIPAL, principal, "browser principal");
+        requireEquals(REPOSITORY_NAME, repositoryName, "browser repository");
+        requireEquals(GROUP_PATH, canonicalNamespace, "canonical namespace");
+        require(width == 1440 && height == 900,
+                "The initial approved viewport must be exactly 1440x900");
+        browser = ReqWeb003CdpBrowser.launch();
+        browser.setViewport(width, height, false);
+        browser.navigate(appUrl(groupHash()));
+        waitForGroupRepository();
+        require(Boolean.TRUE.equals(browser.evaluate(
+                        "globalThis.fetch.toString().includes('[native code]')"
+                                + " && navigator.serviceWorker?.controller == null")),
+                "The packaged browser boundary replaced Fetch or installed a service worker");
+        repositoryCardHash = String.valueOf(browser.evaluate(
+                "(" + repositoryEntityExpression() + ")?.getAttribute('href') ?? ''"));
+        requireEquals(codeHash(), repositoryCardHash,
+                "canonical repository-card destination");
+        initialHistoryLength = ((Number) browser.evaluate("history.length")).intValue();
+        String initialHash = String.valueOf(browser.evaluate("location.hash"));
+        ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint = browser.markObservations();
+        initialRepositoryPointer = browser.physicalClick(
+                repositoryEntityExpression(), "follow repository road-runner");
+        waitForDestination(Destination.CODE);
+        assertCleanActionGate("initial repository destination", checkpoint);
+        finalHistoryLength = ((Number) browser.evaluate("history.length")).intValue();
+        initialHashTrace = List.of(
+                initialHash, String.valueOf(browser.evaluate("location.hash")));
+        desktopRepositorySnapshot = browser.evaluateMap(v3RepositorySnapshotExpression());
+    }
+
+    void assertDefaultCodeWorkspace(String expectedCanonicalPath) {
+        requireEquals(CANONICAL_PATH, expectedCanonicalPath, "canonical repository path");
+        requireEquals(codeHash(), browser.evaluate("location.hash"),
+                "default Code canonical hash");
+        requireEquals(CANONICAL_PATH, desktopRepositorySnapshot.get("canonicalPath"),
+                "default Code repository identity");
+        requireEquals("Code", desktopRepositorySnapshot.get("activeSection"),
+                "default selected repository section");
+        require(number(desktopRepositorySnapshot, "rootEntryCount") == 3,
+                "The default Code workspace lacks the complete three-entry root tree");
+        require(!booleanValue(desktopRepositorySnapshot.get("overviewPresent")),
+                "A fabricated repository overview precedes the Code workspace");
+    }
+
+    void assertSingleSemanticCodeDestination() {
+        requireEquals(List.of(groupHash(), codeHash()), initialHashTrace,
+                "repository-to-Code observed hashes");
+        require(finalHistoryLength == initialHistoryLength + 1,
+                "Repository entry did not create exactly one Code history destination");
+        requireEquals(codeHash(), repositoryCardHash,
+                "repository link and Code deep link");
+        requireEquals("SPAN", desktopRepositorySnapshot.get("activeCodeTag"),
+                "selected Code surface semantic element");
+        requireEquals("page", desktopRepositorySnapshot.get("activeCodeCurrent"),
+                "selected Code surface state");
+        require(initialHashTrace.stream().noneMatch(hash ->
+                        hash.contains("overview") || hash.matches(".*/repositories/[^/]+$")),
+                "The repository journey entered a separate overview destination");
+    }
+
+    void assertV3Hierarchy(List<Map<String, String>> hierarchy) {
+        requireEquals(List.of(
+                        "product context",
+                        "repository context",
+                        "primary navigation",
+                        "primary work",
+                        "supporting status"),
+                hierarchy.stream().map(row -> row.get("level")).toList(),
+                "V3 hierarchy levels");
+        require(hierarchy.stream().allMatch(row -> row.get("content") != null
+                        && !row.get("content").isBlank()),
+                "A V3 hierarchy row lacks its documented content");
+        Map<String, Object> observed = browser.evaluateMap("""
+                (() => {
+                  const product = document.querySelector('.app-header');
+                  const collection = document.querySelector(
+                    '[data-widget-id="repository-collection-action"]');
+                  const repository = document.querySelector('.repository-identity');
+                  const snapshot = repository?.querySelector('.snapshot-identity');
+                  const navigation = document.querySelector(
+                    'nav[aria-label="Repository sections"]');
+                  const primary = document.querySelector('.primary-work');
+                  const supporting = document.querySelector('.repository-sidebar');
+                  const runway = supporting?.querySelector('.repository-runway');
+                  const ordered = (left, right) => Boolean(left && right
+                    && (left.compareDocumentPosition(right)
+                      & Node.DOCUMENT_POSITION_FOLLOWING));
+                  return {
+                    productVisible: Boolean(product && product.getBoundingClientRect().height > 0),
+                    collectionVisible: Boolean(collection),
+                    repositoryVisible: Boolean(repository),
+                    snapshotVisible: Boolean(snapshot),
+                    navigationVisible: Boolean(navigation),
+                    primaryVisible: Boolean(primary),
+                    supportingVisible: Boolean(supporting),
+                    runwayVisible: Boolean(runway),
+                    repositoryBeforeNavigation: ordered(repository, navigation),
+                    navigationBeforePrimary: ordered(navigation, primary),
+                    primaryBeforeSupporting: ordered(primary, supporting)
+                  };
+                })()
+                """);
+        for (String key : List.of(
+                "productVisible", "collectionVisible", "repositoryVisible",
+                "snapshotVisible", "navigationVisible", "primaryVisible",
+                "supportingVisible", "runwayVisible", "repositoryBeforeNavigation",
+                "navigationBeforePrimary", "primaryBeforeSupporting")) {
+            require(booleanValue(observed.get(key)),
+                    "The V3 hierarchy condition is absent: " + key);
+        }
+    }
+
+    void assertExactWidgetClassification(List<Map<String, String>> rows) {
+        Map<String, String> expectedStatusById = new LinkedHashMap<>();
+        for (Map<String, String> row : rows) {
+            String status = row.get("status");
+            int declaredCount = Integer.parseInt(row.get("count"));
+            List<String> labels = List.of(row.get("widgets").split("; "));
+            require(labels.size() == declaredCount,
+                    "Widget table count does not match its labels for " + status);
+            for (String label : labels) {
+                String previous = expectedStatusById.put(widgetId(label), status);
+                require(previous == null, "Widget appears in multiple statuses: " + label);
+            }
+        }
+        requireEquals(19, expectedStatusById.size(), "approved widget inventory size");
+
+        List<Map<String, Object>> observed = mapList(browser.evaluate("""
+                [...document.querySelectorAll('[data-widget-id]')].map((node) => ({
+                  id: node.getAttribute('data-widget-id'),
+                  status: node.getAttribute('data-widget-status'),
+                  dataStatus: node.getAttribute('data-widget-data-status'),
+                  tag: node.tagName,
+                  text: node.textContent.replace(/\s+/g, ' ').trim()
+                }))
+                """));
+        require(observed.size() == 19,
+                "The rendered workspace does not contain exactly 19 widget roots");
+        Map<String, String> observedStatusById = new LinkedHashMap<>();
+        for (Map<String, Object> widget : observed) {
+            String previous = observedStatusById.put(
+                    String.valueOf(widget.get("id")), String.valueOf(widget.get("status")));
+            require(previous == null,
+                    "A widget root is rendered more than once: " + widget.get("id"));
+        }
+        requireEquals(expectedStatusById, observedStatusById,
+                "exact live/derived-live/planned widget classification");
+        requireEquals(Map.of("live", 8L, "derived-live", 4L, "planned", 7L),
+                observed.stream().collect(java.util.stream.Collectors.groupingBy(
+                        widget -> String.valueOf(widget.get("status")),
+                        java.util.stream.Collectors.counting())),
+                "rendered widget classification counts");
+    }
+
+    void assertLiveWidgetsUseAuthorizedResponsesAndRelations() {
+        Map<String, Object> rendered = browser.evaluateMap(v3RepositorySnapshotExpression());
+        requireEquals(CANONICAL_PATH, rendered.get("canonicalPath"),
+                "repository identity widget");
+        requireEquals(MAIN_REF, rendered.get("currentRef"), "current-ref widget");
+        requireEquals(mainCommitId, rendered.get("latestCommit"),
+                "latest-commit widget");
+        requireEquals(List.of(README_PATH, PROJECT_FILE_PATH, "src"),
+                stringList(rendered.get("fileNames")), "file-workbench widget");
+        requireEquals(README_PATH, rendered.get("projectDocumentPath"),
+                "project-document widget source");
+        requireEquals(README_CONTENT.strip(),
+                String.valueOf(rendered.get("projectDocumentText")).strip(),
+                "project-document widget bytes");
+        require(String.valueOf(rendered.get("aboutText")).contains(
+                        "Road Runner is the repository-first Magrathea Git example project."),
+                "About is not derived from the exact project document");
+        requireEquals(link(repositoryTruth, "urn:magrathea-git:rel:repositories-navigation"),
+                rendered.get("collectionHalHref"), "repository collection relation");
+        requireEquals(link(repositoryTruth, "self"),
+                rendered.get("refreshHalHref"), "repository refresh relation");
+        requireEquals(link(repositoryTruth, "urn:magrathea-git:rel:code-tree"),
+                rendered.get("codeHalHref"), "Code advertised relation");
+        requireEquals(link(repositoryTruth, "urn:magrathea-git:rel:commits"),
+                rendered.get("commitsHalHref"), "Commits advertised relation");
+        requireEquals(link(repositoryTruth, "urn:magrathea-git:rel:pull-requests"),
+                rendered.get("pullRequestsHalHref"), "Pull requests advertised relation");
+
+        List<ReqWeb003CdpBrowser.BrowserRequest> protectedRequests = browser.requests().stream()
+                .filter(request -> request.pathAndQuery().startsWith("/api/repositories/"))
+                .toList();
+        require(!protectedRequests.isEmpty()
+                        && protectedRequests.stream().allMatch(
+                                ReqWeb003CdpBrowser.BrowserRequest::authorizationPresent),
+                "A live repository widget request omitted the authorized bearer boundary");
+    }
+
+    void assertDerivedValuesUseCompleteBoundaries() {
+        Map<String, Object> metrics = browser.evaluateMap(derivedMetricsExpression());
+        requireEquals(3L, number(metrics, "codeValue"), "Code root count");
+        requireEquals(2L, number(metrics, "commitsValue"), "bounded commit count");
+        requireEquals(1L, number(metrics, "pullRequestsValue"),
+                "current open pull-request count");
+        require(String.valueOf(metrics.get("codeText")).contains("root · complete"),
+                "Code count does not disclose its complete root boundary");
+        require(String.valueOf(metrics.get("commitsText")).contains(
+                        "complete bounded history"),
+                "Commit count does not disclose its complete bounded-history boundary");
+        require(String.valueOf(metrics.get("pullRequestsText")).contains(
+                        "current collection"),
+                "Pull-request count does not disclose its current-collection boundary");
+        require(booleanValue(map(treeTruth.get("page")).get("complete"))
+                        && booleanValue(map(commitsTruth.get("page")).get("complete"))
+                        && pullRequestStore.count().block() == 1,
+                "A derived value lacks a complete real source");
+    }
+
+    void assertRepositoryPulseBoundaries() {
+        Map<String, Object> metrics = browser.evaluateMap(derivedMetricsExpression());
+        Map<String, Object> pulseValues = map(metrics.get("pulseValues"));
+        require(number(pulseValues, "commits") == 2
+                        && number(pulseValues, "open-pull-requests") == 1
+                        && number(pulseValues, "root-entries") == 3,
+                "repository pulse values; observed=" + pulseValues);
+        Map<String, Object> boundaries = map(metrics.get("pulseBoundaries"));
+        require(String.valueOf(boundaries.get("commits")).contains(
+                        "complete bounded history")
+                        && String.valueOf(boundaries.get("open-pull-requests")).contains(
+                                "current collection")
+                        && String.valueOf(boundaries.get("root-entries")).contains(
+                                "complete root level"),
+                "Repository pulse overclaims wider repository totals");
+        require(!String.valueOf(metrics.get("pulseText")).toLowerCase(Locale.ROOT)
+                        .contains("total"),
+                "Repository pulse labels a bounded value as a repository total");
+    }
+
+    void assertUnavailableResponseClearsStaleValues() {
+        pullRequestStore.setReadPermission(repositoryId.toString(), PRINCIPAL, false).block();
+        try {
+            ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint = browser.markObservations();
+            browser.physicalClick(
+                    "document.querySelector('[data-widget-id=\"refresh-repository-action\"]')",
+                    "refresh repository after permission revocation");
+            browser.waitForExpression(
+                    "document.querySelector('[data-widget-id=\"pull-requests-navigation\"]')"
+                            + "?.getAttribute('data-widget-data-status') === 'unavailable'"
+                            + " && document.querySelector('[data-metric-id=\"open-pull-requests\"]')"
+                            + "?.getAttribute('data-metric-status') === 'unavailable'",
+                    "pull-request unavailable disclosure without stale values");
+            staleDisclosureEvidence = browser.evaluateMap("""
+                    (() => {
+                      const tab = document.querySelector(
+                        '[data-widget-id="pull-requests-navigation"]');
+                      const metric = document.querySelector(
+                        '[data-metric-id="open-pull-requests"]');
+                      return {
+                        tabText: tab?.textContent.replace(/\s+/g, ' ').trim() ?? '',
+                        metricText: metric?.textContent.replace(/\s+/g, ' ').trim() ?? '',
+                        tabValuePresent: Boolean(tab?.querySelector(
+                          '.repository-tab-metric-value')),
+                        metricValuePresent: Boolean(metric?.querySelector(
+                          '.pulse-metric__value')),
+                        openReviewLinePresent: Boolean(document.querySelector('.open-pr-line'))
+                      };
+                    })()
+                    """);
+            require(!booleanValue(staleDisclosureEvidence.get("tabValuePresent"))
+                            && !booleanValue(staleDisclosureEvidence.get("metricValuePresent"))
+                            && !booleanValue(staleDisclosureEvidence.get("openReviewLinePresent")),
+                    "A forbidden pull-request response retained stale value 1");
+            require(String.valueOf(staleDisclosureEvidence.get("tabText"))
+                            .toLowerCase(Locale.ROOT).contains("unavailable")
+                            && String.valueOf(staleDisclosureEvidence.get("metricText"))
+                                    .toLowerCase(Locale.ROOT).contains("unavailable"),
+                    "The stale value was cleared without a visible disclosed state");
+            assertExpectedForbiddenGate(
+                    "permission-revoked pull-request refresh", checkpoint);
+        } finally {
+            pullRequestStore.setReadPermission(repositoryId.toString(), PRINCIPAL, true).block();
+        }
+
+        ReqWeb003CdpBrowser.ObservationCheckpoint restore = browser.markObservations();
+        browser.physicalClick(
+                "document.querySelector('[data-widget-id=\"refresh-repository-action\"]')",
+                "restore current pull-request permission");
+        browser.waitForExpression(
+                "document.querySelector('[data-widget-id=\"pull-requests-navigation\"]')"
+                        + "?.querySelector('.repository-tab-metric-value')?.textContent.trim()"
+                        + " === '1'",
+                "restored current pull-request collection");
+        assertCleanActionGate("restored pull-request permission", restore);
+    }
+
+    void assertExternalPlannedWidgetsAreGeneric() {
+        Map<String, Object> external = browser.evaluateMap("""
+                (() => {
+                  const checks = document.querySelector(
+                    '[data-widget-id="planned-external-checks"]');
+                  const artifacts = document.querySelector(
+                    '[data-widget-id="planned-external-artifacts"]');
+                  const normalize = (node) => node?.textContent
+                    .replace(/\s+/g, ' ').trim() ?? '';
+                  return { checks: normalize(checks), artifacts: normalize(artifacts) };
+                })()
+                """);
+        require(String.valueOf(external.get("checks")).contains("External checks")
+                        && String.valueOf(external.get("checks")).contains("check-provider"),
+                "External checks do not represent an external check provider");
+        require(String.valueOf(external.get("artifacts")).contains("External artifacts")
+                        && String.valueOf(external.get("artifacts")).contains(
+                                "artifact repository"),
+                "External artifacts do not represent an external artifact repository");
+        String rendered = (external.get("checks") + " " + external.get("artifacts"))
+                .toLowerCase(Locale.ROOT);
+        require(!rendered.contains("jenkins") && !rendered.contains("nexus"),
+                "A planned external integration displays a vendor mark/name");
+    }
+
+    void assertPlannedWidgetsAreInertAndReasoned(String plannedLabel) {
+        requireEquals("Planned", plannedLabel, "planned label");
+        List<Map<String, Object>> planned = mapList(browser.evaluate("""
+                [...document.querySelectorAll(
+                  '[data-widget-status="planned"].repository-planned-widget')]
+                  .map((node) => ({
+                    id: node.getAttribute('data-widget-id'),
+                    tag: node.tagName,
+                    text: node.textContent.replace(/\s+/g, ' ').trim(),
+                    label: node.querySelector('.planned-item__label')
+                      ?.textContent.trim() ?? '',
+                    reason: node.querySelector('.planned-item__reason')
+                      ?.textContent.trim() ?? '',
+                    badge: node.querySelector('.planned-badge')
+                      ?.textContent.trim() ?? '',
+                    nestedInteractive: node.querySelectorAll(
+                      'a[href],button,input,select,textarea,[role="button"],'
+                      + '[tabindex]:not([tabindex="-1"])').length,
+                    inlineHandler: node.hasAttribute('onclick') || node.onclick != null,
+                    dataInteraction: node.getAttribute('data-interaction') ?? '',
+                    hasNumber: /[0-9]/u.test(node.textContent),
+                    hasFakeSurface: /(?:https?:[/][/]|git@|git clone|result:|identity:)/iu
+                      .test(node.textContent)
+                  }))
+                """));
+        require(planned.size() == 7, "The planned forge runway must contain exactly seven widgets");
+        String hash = String.valueOf(browser.evaluate("location.hash"));
+        for (int index = 0; index < planned.size(); index++) {
+            Map<String, Object> widget = planned.get(index);
+            requireEquals("DIV", widget.get("tag"),
+                    "planned widget semantic element " + widget.get("id"));
+            requireEquals(plannedLabel, widget.get("badge"),
+                    "planned widget visible state " + widget.get("id"));
+            require(!String.valueOf(widget.get("label")).isBlank()
+                            && String.valueOf(widget.get("reason")).toLowerCase(Locale.ROOT)
+                                    .contains("no ")
+                            && String.valueOf(widget.get("reason")).toLowerCase(Locale.ROOT)
+                                    .contains("relation"),
+                    "A planned widget lacks its visible label or missing-relation reason: "
+                            + widget);
+            require(number(widget, "nestedInteractive") == 0
+                            && !booleanValue(widget.get("inlineHandler"))
+                            && "none".equals(widget.get("dataInteraction"))
+                            && !booleanValue(widget.get("hasNumber"))
+                            && !booleanValue(widget.get("hasFakeSurface")),
+                    "A planned widget is interactive, numbered, or fabricated: " + widget);
+            String expression = "document.querySelectorAll("
+                    + "'[data-widget-status=\"planned\"].repository-planned-widget')["
+                    + index + "]";
+            require(browser.directEventListenerCount(expression) == 0,
+                    "A planned widget has a direct event handler: " + widget.get("id"));
+            ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint = browser.markObservations();
+            browser.physicalClick(expression, "inspect planned " + widget.get("label"));
+            requireEquals(hash, browser.evaluate("location.hash"),
+                    "planned widget inert hash " + widget.get("id"));
+            assertCleanActionGate("planned widget " + widget.get("id"), checkpoint);
+        }
+    }
+
+    void completeJourneyWithPhysicalPointerAndKeyboard(
+            int desktopWidth,
+            int desktopHeight,
+            int narrowWidth,
+            int narrowHeight,
+            String principal,
+            List<Map<String, String>> rows) {
+        requireEquals(PRINCIPAL, principal, "journey principal");
+        require(desktopWidth == 1440 && desktopHeight == 900
+                        && narrowWidth == 390 && narrowHeight == 844,
+                "The approved journey viewports changed");
+        require(rows.size() == 7, "The approved journey must contain exactly seven actions");
+        require(new LinkedHashSet<>(rows.stream()
+                        .map(row -> row.get("journey action")).toList()).size() == 7,
+                "The journey table contains a duplicate action");
+        journeyEvidence.clear();
+        layoutEvidence.clear();
+
+        for (int[] viewport : List.of(
+                new int[] {desktopWidth, desktopHeight},
+                new int[] {narrowWidth, narrowHeight})) {
+            int width = viewport[0];
+            int height = viewport[1];
+            for (String input : List.of("pointer", "keyboard")) {
+                for (Map<String, String> row : rows) {
+                    String action = row.get("journey action");
+                    String expectedDescription = row.get("expected destination");
+                    require(action != null && expectedDescription != null,
+                            "A journey row is missing its action or destination");
+                    ActionPlan plan = actionPlan(action);
+                    require(expectedDescriptionMatches(plan.destination(), expectedDescription),
+                            "Journey destination prose no longer matches " + action);
+                    navigateFresh(plan.source(), width, height);
+                    String startHash = String.valueOf(browser.evaluate("location.hash"));
+                    ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint =
+                            browser.markObservations();
+                    ReqWeb003CdpBrowser.PointerActivation pointer = null;
+                    ReqWeb003CdpBrowser.KeyboardActivation keyboard = null;
+                    boolean inertSelectedCode = false;
+                    if ("pointer".equals(input)) {
+                        pointer = browser.physicalClick(plan.targetExpression(), action);
+                    } else if (plan.inertSelectedCode()) {
+                        Map<String, Object> inert = browser.evaluateMap("""
+                                (() => {
+                                  const node = document.querySelector(
+                                    '[data-widget-id="code-navigation"]');
+                                  return {
+                                    tag: node?.tagName ?? '',
+                                    ariaCurrent: node?.getAttribute('aria-current') ?? '',
+                                    tabIndex: node?.tabIndex ?? 0,
+                                    interactive: Boolean(node?.matches(
+                                      'a[href],button,[role="button"],[tabindex]:not([tabindex="-1"])'))
+                                  };
+                                })()
+                                """);
+                        requireEquals("SPAN", inert.get("tag"),
+                                "selected Code semantic element");
+                        requireEquals("page", inert.get("ariaCurrent"),
+                                "selected Code current state");
+                        require(number(inert, "tabIndex") < 0
+                                        && !booleanValue(inert.get("interactive")),
+                                "The selected Code tab fabricates an interactive action");
+                        browser.pressTab();
+                        requireEquals(startHash, browser.evaluate("location.hash"),
+                                "keyboard inspection of selected Code");
+                        inertSelectedCode = true;
+                    } else {
+                        keyboard = browser.keyboardActivate(plan.targetExpression(), action);
+                    }
+                    waitForDestination(plan.destination());
+                    ReqWeb003CdpBrowser.ActionObservations observations =
+                            assertCleanActionGate(input + " " + action, checkpoint);
+                    String endHash = String.valueOf(browser.evaluate("location.hash"));
+                    requireEquals(hashFor(plan.destination()), endHash,
+                            "canonical destination for " + input + " " + action);
+                    Map<String, Object> context = browser.evaluateMap(
+                            destinationContextExpression());
+                    journeyEvidence.add(new JourneyEvidence(
+                            action,
+                            expectedDescription,
+                            input,
+                            width,
+                            height,
+                            startHash,
+                            endHash,
+                            plan.destination(),
+                            pointer,
+                            keyboard,
+                            inertSelectedCode,
+                            observations,
+                            context,
+                            true));
+                }
+            }
+            navigateFresh(Destination.CODE, width, height);
+            layoutEvidence.put(width + "x" + height,
+                    browser.evaluateMap(layoutSnapshotExpression()));
+        }
+    }
+
+    void assertJourneyPointerHitTesting() {
+        List<JourneyEvidence> pointer = journeyEvidence.stream()
+                .filter(evidence -> "pointer".equals(evidence.input())).toList();
+        require(pointer.size() == 14,
+                "Every journey action was not exercised by pointer at both viewports");
+        require(pointer.stream().allMatch(evidence -> evidence.pointer() != null
+                        && evidence.pointer().trusted()
+                        && evidence.pointer().hitTarget()
+                        && !evidence.pointer().visibleText().isBlank()),
+                "A journey pointer activation was untrusted, intercepted, or unlabelled");
+        require(initialRepositoryPointer != null
+                        && initialRepositoryPointer.trusted()
+                        && initialRepositoryPointer.hitTarget(),
+                "The initial repository entry was not a trusted hit-tested pointer action");
+    }
+
+    void assertSelectedCodeTabSemantics() {
+        List<JourneyEvidence> codeInspections = journeyEvidence.stream()
+                .filter(evidence -> evidence.action().startsWith("inspect the selected Code tab"))
+                .toList();
+        require(codeInspections.size() == 4,
+                "Selected Code was not inspected by both inputs at both viewports");
+        require(codeInspections.stream().allMatch(evidence ->
+                        evidence.startHash().equals(codeHash())
+                                && evidence.endHash().equals(codeHash())
+                                && ("pointer".equals(evidence.input())
+                                        || evidence.inertSelectedCode())),
+                "Selected Code changed its canonical location or fabricated an action");
+    }
+
+    void assertActiveJourneyDestinationsChangeDeepLink() {
+        for (JourneyEvidence evidence : journeyEvidence) {
+            if (evidence.action().startsWith("inspect the selected Code tab")) {
+                continue;
+            }
+            require(!evidence.startHash().equals(evidence.endHash()),
+                    "Active destination did not change its deep link: " + evidence.action());
+            requireEquals(hashFor(evidence.destination()), evidence.endHash(),
+                    "active destination canonical hash");
+            requireEquals(CANONICAL_PATH, evidence.context().get("canonicalPath"),
+                    "active destination repository identity");
+            require(!String.valueOf(evidence.context().get("visibleContext")).isBlank(),
+                    "Active destination lacks destination-specific visible context");
+        }
+    }
+
+    void assertDestinationReadinessBeforeGates() {
+        require(journeyEvidence.size() == 28,
+                "The complete two-input, two-viewport journey was not executed");
+        require(journeyEvidence.stream().allMatch(JourneyEvidence::destinationReady),
+                "An action gate ran before destination-specific content was ready");
+        for (JourneyEvidence evidence : journeyEvidence) {
+            require(destinationMatchesContext(evidence.destination(), evidence.context()),
+                    "Destination content did not settle before its gate: " + evidence);
+        }
+    }
+
+    void assertJourneyNetworkAndConsoleGates() {
+        for (JourneyEvidence evidence : journeyEvidence) {
+            require(evidence.observations().responses().stream()
+                            .noneMatch(response -> response.status() >= 400),
+                    "Journey action received a 4xx/5xx response: " + evidence);
+            require(evidence.observations().networkFailures().isEmpty(),
+                    "Journey action had a failed request: " + evidence);
+            require(evidence.observations().consoleErrors().isEmpty(),
+                    "Journey action had a related console error: " + evidence);
+        }
+    }
+
+    void assertJourneyAgreesWithRealResponses() {
+        for (JourneyEvidence evidence : journeyEvidence) {
+            Map<String, Object> context = evidence.context();
+            requireEquals(CANONICAL_PATH, context.get("canonicalPath"),
+                    "journey repository identity");
+            requireEquals(MAIN_REF, context.get("selectedRef"),
+                    "journey selected ref");
+            require(destinationMatchesContext(evidence.destination(), context),
+                    "journey visible context");
+        }
+        requireEquals(List.of(README_PATH, PROJECT_FILE_PATH, "src"),
+                mapList(treeTruth.get("entries")).stream()
+                        .map(entry -> String.valueOf(entry.get("path"))).toList(),
+                "journey Code response");
+        requireEquals(List.of(mainCommitId, baseCommitId),
+                mapList(commitsTruth.get("commits")).stream()
+                        .map(commit -> String.valueOf(commit.get("objectId"))).toList(),
+                "journey commit response");
+        requireEquals(List.of(PULL_REQUEST_ID),
+                stringList(pullRequestsTruth.get("pullRequests")),
+                "journey pull-request collection response");
+        requireEquals("OPEN", pullRequestDetailTruth.get("status"),
+                "journey pull-request detail response");
+    }
+
+    void assertPullRequestsUsableAtBothViewports(
+            String pullRequestId, String expectedCanonicalPath) {
+        requireEquals(PULL_REQUEST_ID, pullRequestId, "journey pull request");
+        requireEquals(CANONICAL_PATH, expectedCanonicalPath,
+                "journey canonical repository path");
+        for (int width : List.of(1440, 390)) {
+            for (String input : List.of("pointer", "keyboard")) {
+                require(journeyEvidence.stream().anyMatch(evidence ->
+                                evidence.width() == width
+                                        && input.equals(evidence.input())
+                                        && evidence.destination() == Destination.PULL_REQUESTS
+                                        && CANONICAL_PATH.equals(
+                                                evidence.context().get("canonicalPath"))),
+                        "Pull-request collection was not usable at " + width + " via " + input);
+                require(journeyEvidence.stream().anyMatch(evidence ->
+                                evidence.width() == width
+                                        && input.equals(evidence.input())
+                                        && evidence.destination() == Destination.PULL_REQUEST_DETAIL
+                                        && PULL_REQUEST_ID.equals(
+                                                evidence.context().get("selectedDetail"))
+                                        && CANONICAL_PATH.equals(
+                                                evidence.context().get("canonicalPath"))),
+                        "PR 42 detail was not usable at " + width + " via " + input);
+            }
+        }
+    }
+
+    void exerciseBackForwardReloadAndDirectOpen(String principal) {
+        requireEquals(PRINCIPAL, principal, "history principal");
+        restorationEvidence.clear();
+        navigateFresh(Destination.CODE, 1440, 900);
+        performPointerHistoryAction(
+                "history commits",
+                "document.querySelector('[data-widget-id=\"commits-navigation\"]')",
+                Destination.COMMITS);
+        performPointerHistoryAction(
+                "history pull requests",
+                "document.querySelector('[data-widget-id=\"pull-requests-navigation\"]')",
+                Destination.PULL_REQUESTS);
+        performPointerHistoryAction(
+                "history pull request 42",
+                "document.querySelector('[data-pull-request-id=\"42\"]')",
+                Destination.PULL_REQUEST_DETAIL);
+
+        for (Destination destination : List.of(
+                Destination.PULL_REQUESTS, Destination.COMMITS, Destination.CODE)) {
+            performRestoration("Back", destination, browser::back);
+        }
+        for (Destination destination : List.of(
+                Destination.COMMITS,
+                Destination.PULL_REQUESTS,
+                Destination.PULL_REQUEST_DETAIL)) {
+            performRestoration("Forward", destination, browser::forward);
+        }
+
+        for (Destination destination : List.of(
+                Destination.CODE,
+                Destination.COMMITS,
+                Destination.PULL_REQUESTS,
+                Destination.FILE,
+                Destination.PULL_REQUEST_DETAIL)) {
+            ReqWeb003CdpBrowser.ObservationCheckpoint direct = browser.markObservations();
+            navigateFresh(destination, 1440, 900);
+            ReqWeb003CdpBrowser.ActionObservations directObservations =
+                    assertCleanActionGate("direct open " + destination, direct);
+            restorationEvidence.add(new RestorationEvidence(
+                    "Direct open", destination, browser.evaluateMap(
+                            destinationContextExpression()), directObservations));
+
+            ReqWeb003CdpBrowser.ObservationCheckpoint reload = browser.markObservations();
+            browser.reload();
+            waitForDestination(destination);
+            ReqWeb003CdpBrowser.ActionObservations reloadObservations =
+                    assertCleanActionGate("reload " + destination, reload);
+            restorationEvidence.add(new RestorationEvidence(
+                    "Reload", destination, browser.evaluateMap(
+                            destinationContextExpression()), reloadObservations));
+        }
+    }
+
+    void assertRestoredDestinationContent() {
+        require(restorationEvidence.size() == 16,
+                "Back/Forward/reload/direct-open restoration evidence is incomplete");
+        for (Destination destination : List.of(
+                Destination.CODE,
+                Destination.COMMITS,
+                Destination.PULL_REQUESTS,
+                Destination.FILE,
+                Destination.PULL_REQUEST_DETAIL)) {
+            require(restorationEvidence.stream().anyMatch(evidence ->
+                            "Direct open".equals(evidence.operation())
+                                    && evidence.destination() == destination
+                                    && destinationMatchesContext(
+                                            destination, evidence.context())),
+                    "Direct open did not restore " + destination);
+            require(restorationEvidence.stream().anyMatch(evidence ->
+                            "Reload".equals(evidence.operation())
+                                    && evidence.destination() == destination
+                                    && destinationMatchesContext(
+                                            destination, evidence.context())),
+                    "Reload did not restore " + destination);
+        }
+        require(restorationEvidence.stream().filter(evidence ->
+                        "Back".equals(evidence.operation())).count() == 3,
+                "Browser Back evidence is incomplete");
+        require(restorationEvidence.stream().filter(evidence ->
+                        "Forward".equals(evidence.operation())).count() == 3,
+                "Browser Forward evidence is incomplete");
+    }
+
+    void assertRestoredRepositoryContext() {
+        for (RestorationEvidence evidence : restorationEvidence) {
+            requireEquals(hashFor(evidence.destination()),
+                    evidence.context().get("hash"),
+                    evidence.operation() + " canonical hash");
+            requireEquals(CANONICAL_PATH, evidence.context().get("canonicalPath"),
+                    evidence.operation() + " repository identity");
+            requireEquals(MAIN_REF, evidence.context().get("selectedRef"),
+                    evidence.operation() + " selected ref");
+            require(destinationMatchesContext(evidence.destination(), evidence.context()),
+                    evidence.operation() + " selected section/detail");
+            require(evidence.observations().responses().stream()
+                            .noneMatch(response -> response.status() >= 400)
+                            && evidence.observations().networkFailures().isEmpty()
+                            && evidence.observations().consoleErrors().isEmpty(),
+                    evidence.operation() + " produced a network or console failure");
+        }
+    }
+
+    void assertEveryActionIsVisiblyAndAccessiblyNamed() {
+        navigateFresh(Destination.CODE, 1440, 900);
+        List<Map<String, Object>> actions = mapList(browser.evaluate("""
+                [...document.querySelectorAll('a[href],button')]
+                  .filter((node) => {
+                    const style = getComputedStyle(node);
+                    const box = node.getBoundingClientRect();
+                    return style.display !== 'none' && style.visibility !== 'hidden'
+                      && box.width > 0 && box.height > 0;
+                  })
+                  .map((node) => {
+                    const text = node.textContent.replace(/\s+/g, ' ').trim();
+                    return {
+                      tag: node.tagName,
+                      role: node.getAttribute('role')
+                        ?? (node.tagName === 'A' ? 'link' : 'button'),
+                      visibleText: text,
+                      accessibleName: node.getAttribute('aria-label') ?? text,
+                      state: node.getAttribute('aria-current')
+                        ?? node.getAttribute('aria-pressed')
+                        ?? node.getAttribute('aria-expanded')
+                        ?? '' ,
+                      iconOnly: node.querySelector('img') != null && text === ''
+                    };
+                  })
+                """));
+        require(!actions.isEmpty(), "The workspace exposes no semantic actions");
+        for (Map<String, Object> action : actions) {
+            require(!String.valueOf(action.get("visibleText")).isBlank()
+                            && !String.valueOf(action.get("accessibleName")).isBlank()
+                            && Set.of("link", "button").contains(
+                                    String.valueOf(action.get("role")))
+                            && !booleanValue(action.get("iconOnly")),
+                    "An action is icon-only or lacks an accessible role/name: " + action);
+        }
+        require(journeyEvidence.stream().filter(evidence -> evidence.keyboard() != null)
+                        .allMatch(evidence -> !evidence.keyboard().visibleText().isBlank()
+                                && !evidence.keyboard().accessibleName().isBlank()
+                                && Set.of("link", "button").contains(
+                                        evidence.keyboard().role())),
+                "A keyboard journey action lacks visible and accessible naming");
+    }
+
+    void assertStatesAreNotIconOrColorOnly() {
+        Map<String, Object> states = browser.evaluateMap("""
+                (() => {
+                  const text = (selector) => document.querySelector(selector)
+                    ?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+                  return {
+                    selectionText: text('[data-widget-id="code-navigation"]'),
+                    selectionState: document.querySelector(
+                      '[data-widget-id="code-navigation"]')
+                      ?.getAttribute('aria-current') ?? '',
+                    liveText: text('[data-widget-id="current-ref"]'),
+                    derivedText: text('[data-widget-id="commits-navigation"]'),
+                    plannedText: text('[data-widget-id="planned-releases"]'),
+                    decorativeIcons: [...document.querySelectorAll('img[data-icon-id]')]
+                      .every((image) => image.getAttribute('alt') === ''
+                        && image.getAttribute('aria-hidden') === 'true')
+                  };
+                })()
+                """);
+        require(String.valueOf(states.get("selectionText")).contains("Code")
+                        && "page".equals(states.get("selectionState")),
+                "Selection is communicated only by icon or color");
+        require(String.valueOf(states.get("liveText")).contains("Current ref")
+                        && String.valueOf(states.get("derivedText")).contains(
+                                "complete bounded history")
+                        && String.valueOf(states.get("plannedText")).contains("Planned")
+                        && booleanValue(states.get("decorativeIcons")),
+                "Live, derived-live, or planned state is icon/color-only");
+        require(staleDisclosureEvidence != null
+                        && String.valueOf(staleDisclosureEvidence.get("tabText"))
+                                .toLowerCase(Locale.ROOT).contains("unavailable"),
+                "Failure state is icon/color-only or was not captured");
+    }
+
+    void assertKeyboardFocusAndContrast(
+            double requiredTextRatio,
+            int textDenominator,
+            int requiredIndicatorRatio,
+            int indicatorDenominator) {
+        require(requiredTextRatio == 4.5 && textDenominator == 1
+                        && requiredIndicatorRatio == 3 && indicatorDenominator == 1,
+                "The approved contrast thresholds changed");
+        List<ReqWeb003CdpBrowser.KeyboardActivation> keyboard = journeyEvidence.stream()
+                .map(JourneyEvidence::keyboard)
+                .filter(Objects::nonNull)
+                .toList();
+        require(keyboard.size() == 12,
+                "The six active keyboard paths were not exercised at both viewports");
+        for (ReqWeb003CdpBrowser.KeyboardActivation activation : keyboard) {
+            require(activation.focusVisible()
+                            && (!"none".equals(activation.outlineStyle())
+                                    && cssPixels(activation.outlineWidth()) >= 2
+                                || !"none".equals(activation.boxShadow())),
+                    "A keyboard action lacks a visible focus indicator: " + activation);
+        }
+
+        for (int[] viewport : List.of(new int[] {1440, 900}, new int[] {390, 844})) {
+            navigateFresh(Destination.CODE, viewport[0], viewport[1]);
+            Map<String, Object> contrast = browser.evaluateMap(contrastExpression());
+            require(doubleValue(contrast.get("minimumTextContrast")) >= requiredTextRatio,
+                    "Text contrast below 4.5:1 at " + viewport[0] + "x" + viewport[1]
+                            + ": " + contrast.get("minimumTextSample"));
+            require(doubleValue(contrast.get("focusIndicatorContrast"))
+                            >= requiredIndicatorRatio,
+                    "Focus indicator contrast below 3:1");
+            require(doubleValue(contrast.get("activeIndicatorContrast"))
+                            >= requiredIndicatorRatio,
+                    "Selected-state indicator contrast below 3:1");
+        }
+    }
+
+    void assertNarrowJourneyTargets(int requiredWidth, int requiredHeight) {
+        require(requiredWidth == 44 && requiredHeight == 44,
+                "The approved narrow target bound changed");
+        List<JourneyEvidence> narrowPointers = journeyEvidence.stream()
+                .filter(evidence -> evidence.width() == 390
+                        && "pointer".equals(evidence.input())).toList();
+        require(narrowPointers.size() == 7,
+                "All seven narrow journey targets were not measured");
+        for (JourneyEvidence evidence : narrowPointers) {
+            require(evidence.pointer().width() >= requiredWidth
+                            && evidence.pointer().height() >= requiredHeight,
+                    "Narrow target is smaller than 44x44 CSS pixels: " + evidence);
+        }
+    }
+
+    void assertResponsiveHierarchyAndSourceOrder() {
+        requireEquals(Set.of("1440x900", "390x844"), layoutEvidence.keySet(),
+                "responsive layout evidence viewports");
+        List<String> expectedFiles = mapList(treeTruth.get("entries")).stream()
+                .map(entry -> String.valueOf(entry.get("path"))).toList();
+        for (Map.Entry<String, Map<String, Object>> evidence : layoutEvidence.entrySet()) {
+            Map<String, Object> layout = evidence.getValue();
+            require(!booleanValue(layout.get("horizontalOverflow"))
+                            && number(layout, "clippedTargets") == 0
+                            && number(layout, "overlappingTargets") == 0,
+                    "Layout overflows, clips, or overlaps at " + evidence.getKey()
+                            + ": " + layout);
+            requireEquals(CANONICAL_PATH, layout.get("canonicalPath"),
+                    evidence.getKey() + " canonical path");
+            requireEquals(MAIN_REF, layout.get("selectedRef"),
+                    evidence.getKey() + " selected ref");
+            requireEquals("Code", layout.get("activeSection"),
+                    evidence.getKey() + " current section");
+            requireEquals(expectedFiles, stringList(layout.get("fileNames")),
+                    evidence.getKey() + " backend source order");
+            require(booleanValue(layout.get("hierarchyOrder"))
+                            && booleanValue(layout.get("labelsVisible"))
+                            && booleanValue(layout.get("activeTargetVisible")),
+                    "Hierarchy/source order or visible context is lost at " + evidence.getKey());
+        }
+    }
+
+    void assertIconsRemainLegibleAtRegisteredSizesAndZoom() {
+        navigateFresh(Destination.CODE, 1440, 900);
+        browser.waitForExpression(
+                "[...document.querySelectorAll('img[data-icon-id]')]"
+                        + ".every((image) => image.complete && image.naturalWidth > 0"
+                        + " && image.naturalHeight > 0)",
+                "all locally served icons");
+        Map<String, Object> normal = browser.evaluateMap(iconLegibilityExpression());
+        require(number(normal, "uniqueIcons") == 17
+                        && number(normal, "unloadedIcons") == 0
+                        && number(normal, "invalidRegisteredSizes") == 0
+                        && number(normal, "clippedIcons") == 0,
+                "An icon is unloaded, clipped, or lacks a registered CSS size: " + normal);
+        browser.setPageScaleFactor(2.0);
+        browser.waitForExpression("visualViewport.scale >= 1.9", "200 percent browser zoom");
+        Map<String, Object> zoomed = browser.evaluateMap(iconLegibilityExpression());
+        require(number(zoomed, "uniqueIcons") == 17
+                        && number(zoomed, "unloadedIcons") == 0
+                        && number(zoomed, "clippedIcons") == 0,
+                "An icon became illegible or clipped when zoomed: " + zoomed);
+        browser.setPageScaleFactor(1.0);
+    }
+
+    void assertExactLocalIconInventory() {
+        iconManifest = servedJson(
+                "/app/assets/forge-icons-v3/icon-provenance.json");
+        List<Map<String, Object>> assets = mapList(iconManifest.get("assets"));
+        require(assets.size() == 17,
+                "The served icon provenance inventory must contain exactly 17 assets");
+        long semantic = assets.stream().filter(asset ->
+                        String.valueOf(asset.get("semanticId")).startsWith("semantic-"))
+                .count();
+        long custom = assets.stream().filter(asset ->
+                        String.valueOf(asset.get("semanticId")).startsWith("forge-"))
+                .count();
+        require(semantic == 5 && custom == 12,
+                "The served inventory is not five Semantic Icons plus twelve forge icons");
+        Set<String> manifestIds = assets.stream()
+                .map(asset -> String.valueOf(asset.get("semanticId")))
+                .collect(java.util.stream.Collectors.toCollection(LinkedHashSet::new));
+        @SuppressWarnings("unchecked")
+        List<String> renderedIds = (List<String>) browser.evaluate("""
+                [...new Set([...document.querySelectorAll('img[data-icon-id]')]
+                  .map((image) => image.getAttribute('data-icon-id')))]
+                """);
+        requireEquals(manifestIds, new LinkedHashSet<>(renderedIds),
+                "rendered icon IDs versus served registry");
+
+        for (Map<String, Object> asset : assets) {
+            String id = String.valueOf(asset.get("semanticId"));
+            String localPath = String.valueOf(asset.get("localPath"));
+            byte[] bytes = liveBytes("/app/assets/forge-icons-v3/" + localPath);
+            requireEquals(asset.get("localSha256"), sha256(bytes),
+                    "served local icon hash " + id);
+            requireEquals(asset.get("sourceSha256"), sha256(bytes),
+                    "served source icon hash " + id);
+            String svg = new String(bytes, StandardCharsets.UTF_8);
+            require(svg.contains("<svg") && svg.contains("viewBox")
+                            && !Pattern.compile(
+                                    "<(?:script|image|foreignObject)\\b|"
+                                            + "(?:href|src)\\s*=\\s*[\"']"
+                                            + "(?:https?:|//|data:)",
+                                    Pattern.CASE_INSENSITIVE).matcher(svg).find(),
+                    "An icon is not a self-contained local SVG: " + id);
+        }
+        require(browser.resourceUrls().stream().allMatch(this::isSameOriginResource),
+                "Chrome loaded an external icon or presentation resource");
+    }
+
+    void assertCompleteAssetProvenanceAndAuthorization() {
+        require(iconManifest != null, "The served provenance registry was not loaded");
+        Map<String, Object> authorization = map(iconManifest.get("productionAuthorization"));
+        requireEquals(BASELINE_ID, authorization.get("receiptId"),
+                "icon owner-authorization receipt");
+        requireEquals("authorized", authorization.get("status"),
+                "icon production authorization status");
+        requireEquals("Magrathea production use", authorization.get("scope"),
+                "icon authorization scope");
+        require(!booleanValue(authorization.get("thirdPartyTrademarkAssetsAdmitted")),
+                "The registry admits a third-party trademark asset");
+        for (Map<String, Object> asset : mapList(iconManifest.get("assets"))) {
+            String id = String.valueOf(asset.get("semanticId"));
+            for (String field : List.of(
+                    "source", "author", "exactSourcePath", "localPath",
+                    "sourceSha256", "localSha256", "modifications", "licenseStatus")) {
+                require(asset.get(field) instanceof String value && !value.isBlank(),
+                        "Provenance field " + field + " is absent for " + id);
+            }
+            require(asset.get("intendedUiRoles") instanceof List<?> roles
+                            && !roles.isEmpty()
+                            && roles.stream().allMatch(role ->
+                                    String.valueOf(role).matches(".*\\b\\d+px\\b.*")),
+                    "Registered intended icon roles/sizes are absent for " + id);
+            if (id.startsWith("semantic-")) {
+                requireEquals(asset.get("sourceSha256"), asset.get("localSha256"),
+                        "byte-identical Semantic Icon " + id);
+                requireEquals("copied", asset.get("assetStatus"),
+                        "Semantic Icon copied status " + id);
+                require(String.valueOf(asset.get("source")).contains("Semantic Icons")
+                                && "Semantic Icons project".equals(asset.get("author")),
+                        "Generic Semantic Icon source/author " + id);
+            } else {
+                requireEquals("custom", asset.get("assetStatus"),
+                        "original Magrathea custom icon status " + id);
+                require(String.valueOf(asset.get("source")).contains("Original Magrathea")
+                                && String.valueOf(asset.get("author")).contains("Magrathea"),
+                        "Original Magrathea custom icon source/author " + id);
+            }
+        }
+    }
+
+    void assertMissingSpdxRemainsNeedsReview() {
+        Map<String, Object> authorization = map(iconManifest.get("productionAuthorization"));
+        requireEquals("needs-review",
+                authorization.get("exactPublicPackageSpdxIdentifier"),
+                "missing public-package SPDX status");
+        for (Map<String, Object> asset : mapList(iconManifest.get("assets"))) {
+            String license = String.valueOf(asset.get("licenseStatus"));
+            require(license.contains("authorized for Magrathea production use")
+                            && license.contains("needs-review")
+                            && !license.matches("(?i).*\\b(?:MIT|Apache-2\\.0|GPL-[0-9.]+)\\b.*"),
+                    "The registry invents or omits public license status for "
+                            + asset.get("semanticId"));
+        }
+    }
+
+    void assertOriginalMagratheaIdentityAndTokens(
+            String canvas, String accent, String night) {
+        Map<String, Object> identity = browser.evaluateMap("""
+                (() => {
+                  const root = getComputedStyle(document.documentElement);
+                  return {
+                    canvas: root.getPropertyValue('--canvas').trim(),
+                    accent: root.getPropertyValue('--accent').trim(),
+                    night: root.getPropertyValue('--night').trim(),
+                    brand: document.querySelector('.brand')?.textContent.trim() ?? '',
+                    brandName: document.querySelector('.brand')
+                      ?.getAttribute('aria-label') ?? '',
+                    title: document.title,
+                    theme: document.querySelector('meta[name="theme-color"]')
+                      ?.getAttribute('content') ?? ''
+                  };
+                })()
+                """);
+        requireEquals(canvas.toLowerCase(Locale.ROOT), identity.get("canvas"),
+                "Magrathea canvas token");
+        requireEquals(accent.toLowerCase(Locale.ROOT), identity.get("accent"),
+                "Magrathea accent token");
+        requireEquals(night.toLowerCase(Locale.ROOT), identity.get("night"),
+                "Magrathea night token");
+        requireEquals(night.toLowerCase(Locale.ROOT), identity.get("theme"),
+                "Magrathea browser theme token");
+        require(String.valueOf(identity.get("brand")).contains("Magrathea")
+                        && String.valueOf(identity.get("brandName")).contains("Magrathea Git")
+                        && String.valueOf(identity.get("title")).contains("Magrathea Git"),
+                "The original Magrathea Git identity is absent");
+    }
+
+    void assertOriginalForgeCompositionWithoutVendorTradeDress() {
+        Map<String, Object> composition = browser.evaluateMap("""
+                (() => ({
+                  appHeader: Boolean(document.querySelector('.app-header.global-bar')),
+                  appMain: Boolean(document.querySelector(
+                    '.app-main[aria-label="Forge workspace"]')),
+                  contextBar: Boolean(document.querySelector('.context-bar')),
+                  repositoryIdentity: Boolean(document.querySelector(
+                    '.repository-identity')),
+                  workspaceLayout: Boolean(document.querySelector('.workspace-layout')),
+                  customClasses: [...document.querySelectorAll('[class]')]
+                    .flatMap((node) => [...node.classList])
+                    .every((name) => !/(?:github|gitlab|octocat|invertocat|tanuki)/iu
+                      .test(name))
+                }))()
+                """);
+        require(composition.values().stream().allMatch(ReqWeb003RepositoryFirstAcceptanceHarness::booleanValue),
+                "The original Magrathea composition is absent or uses vendor class markers");
+    }
+
+    void assertVendorFreeProductChromeAndIcons() {
+        String rendered = String.valueOf(browser.evaluate(
+                "document.documentElement.outerHTML.toLowerCase()"));
+        String packaged = (new String(packagedIndex, StandardCharsets.UTF_8)
+                + new String(packagedStyle, StandardCharsets.UTF_8)
+                + new String(packagedBundle, StandardCharsets.UTF_8))
+                .toLowerCase(Locale.ROOT);
+        for (String vendor : List.of(
+                "github", "gitlab", "octocat", "invertocat", "tanuki")) {
+            require(!rendered.contains(vendor) && !packaged.contains(vendor),
+                    "Magrathea-owned product chrome contains a vendor mark/name: " + vendor);
+        }
+        require(!rendered.contains("jenkins") && !rendered.contains("nexus"),
+                "A planned external provider name is displayed in product chrome");
+        for (Map<String, Object> asset : mapList(iconManifest.get("assets"))) {
+            String svg = new String(liveBytes(
+                    "/app/assets/forge-icons-v3/" + asset.get("localPath")),
+                    StandardCharsets.UTF_8).toLowerCase(Locale.ROOT);
+            for (String vendor : List.of(
+                    "github", "gitlab", "octocat", "invertocat", "tanuki",
+                    "jenkins", "nexus")) {
+                require(!svg.contains(vendor),
+                        "A Magrathea icon contains a vendor mark/name: " + vendor);
+            }
+        }
+        for (String claim : List.of(
+                "affiliated with", "endorsed by", "sponsored by", "official partner")) {
+            require(!rendered.contains(claim),
+                    "The product implies vendor affiliation, endorsement, or sponsorship");
+        }
+    }
+
     String baselineId() {
         return BASELINE_ID;
     }
@@ -631,6 +1859,633 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         if (failure != null) {
             throw failure;
         }
+    }
+
+    private enum Destination {
+        GROUP,
+        CODE,
+        COMMITS,
+        PULL_REQUESTS,
+        FILE,
+        PULL_REQUEST_DETAIL
+    }
+
+    private record ActionPlan(
+            Destination source,
+            Destination destination,
+            String targetExpression,
+            boolean inertSelectedCode) {
+    }
+
+    private record JourneyEvidence(
+            String action,
+            String expectedDescription,
+            String input,
+            int width,
+            int height,
+            String startHash,
+            String endHash,
+            Destination destination,
+            ReqWeb003CdpBrowser.PointerActivation pointer,
+            ReqWeb003CdpBrowser.KeyboardActivation keyboard,
+            boolean inertSelectedCode,
+            ReqWeb003CdpBrowser.ActionObservations observations,
+            Map<String, Object> context,
+            boolean destinationReady) {
+    }
+
+    private record RestorationEvidence(
+            String operation,
+            Destination destination,
+            Map<String, Object> context,
+            ReqWeb003CdpBrowser.ActionObservations observations) {
+    }
+
+    private ActionPlan actionPlan(String action) {
+        return switch (action) {
+            case "follow repository \"road-runner\"" -> new ActionPlan(
+                    Destination.GROUP,
+                    Destination.CODE,
+                    repositoryEntityExpression(),
+                    false);
+            case "inspect the selected Code tab" -> new ActionPlan(
+                    Destination.CODE,
+                    Destination.CODE,
+                    "document.querySelector('[data-widget-id=\"code-navigation\"]')",
+                    true);
+            case "follow Commits" -> new ActionPlan(
+                    Destination.CODE,
+                    Destination.COMMITS,
+                    "document.querySelector('[data-widget-id=\"commits-navigation\"]')",
+                    false);
+            case "follow Pull requests" -> new ActionPlan(
+                    Destination.CODE,
+                    Destination.PULL_REQUESTS,
+                    "document.querySelector('[data-widget-id=\"pull-requests-navigation\"]')",
+                    false);
+            case "open \"README.md\"" -> new ActionPlan(
+                    Destination.CODE,
+                    Destination.FILE,
+                    "document.querySelector('[data-entry-name=\"README.md\"]')?.closest('a')",
+                    false);
+            case "open pull request \"42\"" -> new ActionPlan(
+                    Destination.PULL_REQUESTS,
+                    Destination.PULL_REQUEST_DETAIL,
+                    "document.querySelector('[data-pull-request-id=\"42\"]')",
+                    false);
+            case "follow Code from another repository destination" -> new ActionPlan(
+                    Destination.PULL_REQUEST_DETAIL,
+                    Destination.CODE,
+                    "document.querySelector('[data-widget-id=\"code-navigation\"]')",
+                    false);
+            default -> throw new AssertionError("Unapproved journey action: " + action);
+        };
+    }
+
+    private static boolean expectedDescriptionMatches(
+            Destination destination, String description) {
+        String normalized = description.toLowerCase(Locale.ROOT);
+        return switch (destination) {
+            case CODE -> normalized.contains("code workspace");
+            case COMMITS -> normalized.contains("commit-history");
+            case PULL_REQUESTS -> normalized.contains("pull-request collection");
+            case FILE -> normalized.contains("exact-file");
+            case PULL_REQUEST_DETAIL -> normalized.contains("pull-request detail");
+            case GROUP -> false;
+        };
+    }
+
+    private String groupHash() {
+        return "#/groups/" + platformGroupId.value();
+    }
+
+    private String codeHash() {
+        return "#/repositories/" + repositoryId + "/code";
+    }
+
+    private String commitsHash() {
+        return "#/repositories/" + repositoryId + "/commits";
+    }
+
+    private String pullRequestsHash() {
+        return "#/repositories/" + repositoryId + "/pull-requests";
+    }
+
+    private String fileHash() {
+        return "#/repositories/" + repositoryId + "/blob/"
+                + mainCommitId + "/" + README_PATH;
+    }
+
+    private String pullRequestDetailHash() {
+        return pullRequestsHash() + "/" + PULL_REQUEST_ID;
+    }
+
+    private String hashFor(Destination destination) {
+        return switch (destination) {
+            case GROUP -> groupHash();
+            case CODE -> codeHash();
+            case COMMITS -> commitsHash();
+            case PULL_REQUESTS -> pullRequestsHash();
+            case FILE -> fileHash();
+            case PULL_REQUEST_DETAIL -> pullRequestDetailHash();
+        };
+    }
+
+    private String appUrl(String hash) {
+        return runtimeOrigin + "/app/index.html" + hash;
+    }
+
+    private String repositoryEntityExpression() {
+        return "[...document.querySelectorAll('a.entity-card--repository')]"
+                + ".find((node) => node.textContent.includes("
+                + jsonString(CANONICAL_PATH) + "))";
+    }
+
+    private void navigateFresh(Destination destination, int width, int height) {
+        browser.setViewport(width, height, width <= 390);
+        browser.navigate("about:blank");
+        browser.navigate(appUrl(hashFor(destination)));
+        waitForDestination(destination);
+    }
+
+    private void waitForGroupRepository() {
+        String hash = jsonString(groupHash());
+        browser.waitForExpression(
+                "location.hash === " + hash + " && Boolean("
+                        + repositoryEntityExpression() + ")",
+                "canonical group repository listing");
+    }
+
+    private void waitForDestination(Destination destination) {
+        if (destination == Destination.GROUP) {
+            waitForGroupRepository();
+            return;
+        }
+        String common = "location.hash === " + jsonString(hashFor(destination))
+                + " && document.querySelector('.repository-identity h1')"
+                + "?.textContent.trim() === " + jsonString(CANONICAL_PATH)
+                + " && document.querySelector('[data-widget-id=\"current-ref\"]')"
+                + "?.getAttribute('data-repository-ref') === " + jsonString(MAIN_REF);
+        String specific = switch (destination) {
+            case CODE -> "document.querySelector('[data-widget-id=\"code-navigation\"]')"
+                    + "?.getAttribute('aria-current') === 'page'"
+                    + " && document.querySelectorAll("
+                    + "'[data-widget-id=\"file-workbench\"] tbody tr').length === 3"
+                    + " && document.querySelector('[data-widget-id=\"project-document\"]')"
+                    + "?.getAttribute('data-widget-data-status') === 'live'";
+            case COMMITS -> "document.querySelector('[data-widget-id=\"commits-navigation\"]')"
+                    + "?.getAttribute('aria-current') === 'page'"
+                    + " && document.querySelectorAll('.commit-item').length === 2";
+            case PULL_REQUESTS -> "document.querySelector("
+                    + "'[data-widget-id=\"pull-requests-navigation\"]')"
+                    + "?.getAttribute('aria-current') === 'page'"
+                    + " && document.querySelectorAll('[data-pull-request-id]').length === 1"
+                    + " && Boolean(document.querySelector('[data-pull-request-id=\"42\"]'))";
+            case FILE -> "document.querySelector('[data-widget-id=\"code-navigation\"]')"
+                    + "?.getAttribute('aria-current') === 'page'"
+                    + " && document.querySelector('.file-blob-heading')"
+                    + "?.textContent.trim() === 'README.md'"
+                    + " && document.querySelector('.file-blob')?.textContent.includes("
+                    + jsonString("Road Runner is the repository-first") + ")";
+            case PULL_REQUEST_DETAIL -> "document.querySelector("
+                    + "'[data-widget-id=\"pull-requests-navigation\"]')"
+                    + "?.getAttribute('aria-current') === 'page'"
+                    + " && document.querySelector('.pull-request-detail-heading')"
+                    + "?.textContent.trim() === 'PR 42'"
+                    + " && document.querySelector('.pull-request-status')"
+                    + "?.textContent.includes('OPEN')";
+            case GROUP -> throw new IllegalStateException("GROUP handled above");
+        };
+        browser.waitForExpression(common + " && " + specific,
+                destination + " destination-specific content");
+        browser.waitForExpression(
+                "[...document.querySelectorAll('img[data-icon-id]')]"
+                        + ".every((image) => image.complete && image.naturalWidth > 0)",
+                destination + " local icon resources");
+    }
+
+    private ReqWeb003CdpBrowser.ActionObservations assertCleanActionGate(
+            String action,
+            ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint) {
+        ReqWeb003CdpBrowser.ActionObservations observations =
+                browser.observationsSince(checkpoint);
+        require(observations.responses().stream()
+                        .noneMatch(response -> response.status() >= 400),
+                action + " received a 4xx/5xx response: " + observations.responses());
+        require(observations.networkFailures().isEmpty(),
+                action + " had a failed request: " + observations.networkFailures());
+        require(observations.consoleErrors().isEmpty(),
+                action + " had a console error: " + observations.consoleErrors());
+        return observations;
+    }
+
+    private void assertExpectedForbiddenGate(
+            String action,
+            ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint) {
+        browser.evaluate("new Promise((resolve) => setTimeout(() => resolve(true), 100))");
+        ReqWeb003CdpBrowser.ActionObservations observations =
+                browser.observationsSince(checkpoint);
+        List<ReqWeb003CdpBrowser.BrowserResponse> failures = observations.responses().stream()
+                .filter(response -> response.status() >= 400).toList();
+        require(failures.size() == 1
+                        && failures.get(0).status() == 403
+                        && failures.get(0).pathAndQuery().equals(
+                                "/api/repositories/" + repositoryId + "/pull-requests"),
+                action + " did not produce exactly its real expected 403: failures=" + failures
+                        + ", responses=" + observations.responses()
+                        + ", requests=" + observations.requests());
+        boolean onlyExpectedBrowserLog = observations.consoleErrors().stream()
+                .allMatch(error -> "log".equals(error.kind())
+                        && (error.message().contains("403")
+                                || error.message().toLowerCase(Locale.ROOT)
+                                        .contains("forbidden")));
+        require(observations.networkFailures().isEmpty() && onlyExpectedBrowserLog,
+                action + " produced an unrelated network/console failure: network="
+                        + observations.networkFailures() + ", console="
+                        + observations.consoleErrors());
+    }
+
+    private void performPointerHistoryAction(
+            String label, String targetExpression, Destination destination) {
+        ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint = browser.markObservations();
+        browser.physicalClick(targetExpression, label);
+        waitForDestination(destination);
+        assertCleanActionGate(label, checkpoint);
+    }
+
+    private void performRestoration(
+            String operation, Destination destination, Runnable navigation) {
+        ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint = browser.markObservations();
+        navigation.run();
+        waitForDestination(destination);
+        ReqWeb003CdpBrowser.ActionObservations observations =
+                assertCleanActionGate(operation + " " + destination, checkpoint);
+        restorationEvidence.add(new RestorationEvidence(
+                operation,
+                destination,
+                browser.evaluateMap(destinationContextExpression()),
+                observations));
+    }
+
+    private static boolean destinationMatchesContext(
+            Destination destination, Map<String, Object> context) {
+        String section = String.valueOf(context.get("activeSection"));
+        return switch (destination) {
+            case CODE -> "Code".equals(section)
+                    && number(context, "rootEntryCount") == 3
+                    && String.valueOf(context.get("selectedDetail")).isBlank()
+                    && String.valueOf(context.get("filePath")).isBlank();
+            case COMMITS -> "Commits".equals(section)
+                    && number(context, "commitCount") == 2;
+            case PULL_REQUESTS -> "Pull requests".equals(section)
+                    && number(context, "pullRequestCount") == 1
+                    && String.valueOf(context.get("selectedDetail")).isBlank();
+            case FILE -> "Code".equals(section)
+                    && README_PATH.equals(context.get("filePath"))
+                    && String.valueOf(context.get("fileText")).contains(
+                            "Road Runner is the repository-first");
+            case PULL_REQUEST_DETAIL -> "Pull requests".equals(section)
+                    && PULL_REQUEST_ID.equals(context.get("selectedDetail"))
+                    && String.valueOf(context.get("pullRequestStatus")).contains("OPEN");
+            case GROUP -> false;
+        };
+    }
+
+    private static String widgetId(String label) {
+        return switch (label) {
+            case "Repository identity" -> "repository-identity";
+            case "Current ref" -> "current-ref";
+            case "Latest commit" -> "latest-commit";
+            case "File workbench" -> "file-workbench";
+            case "Project document" -> "project-document";
+            case "About" -> "about-summary";
+            case "Repository collection" -> "repository-collection-action";
+            case "Refresh repository" -> "refresh-repository-action";
+            case "Code navigation" -> "code-navigation";
+            case "Commits navigation" -> "commits-navigation";
+            case "Pull requests navigation" -> "pull-requests-navigation";
+            case "Repository pulse" -> "repository-pulse";
+            case "Clone/access" -> "planned-clone-access";
+            case "Branches/tags" -> "planned-branches-tags";
+            case "Contributors/membership" -> "planned-contributors-membership";
+            case "Releases" -> "planned-releases";
+            case "External checks" -> "planned-external-checks";
+            case "External artifacts" -> "planned-external-artifacts";
+            case "Governance/settings" -> "planned-governance-settings";
+            default -> throw new AssertionError("Unknown approved widget label: " + label);
+        };
+    }
+
+    private static String link(Map<String, Object> representation, String relation) {
+        Map<String, Object> links = map(representation.get("_links"));
+        Object value = links.get(relation);
+        if (value instanceof List<?> candidates) {
+            require(!candidates.isEmpty(), "Advertised relation has no link: " + relation);
+            value = candidates.get(0);
+        }
+        return String.valueOf(map(value).get("href"));
+    }
+
+    private String destinationContextExpression() {
+        return """
+                (() => ({
+                  hash: location.hash,
+                  canonicalPath: document.querySelector('.repository-identity h1')
+                    ?.textContent.trim() ?? '',
+                  selectedRef: document.querySelector('[data-widget-id="current-ref"]')
+                    ?.getAttribute('data-repository-ref') ?? '',
+                  activeSection: document.querySelector('.repository-tab[aria-current="page"]')
+                    ?.querySelector('.repository-tab-label')?.textContent.trim() ?? '',
+                  selectedDetail: (document.querySelector(
+                    '.pull-request-detail-heading')?.textContent ?? '')
+                    .replace(/^PR\s+/u, '').trim(),
+                  pullRequestStatus: document.querySelector('.pull-request-status')
+                    ?.textContent.replace(/\s+/g, ' ').trim() ?? '',
+                  filePath: document.querySelector('.file-blob-heading')
+                    ?.textContent.trim() ?? '',
+                  fileText: document.querySelector('.file-blob')?.textContent ?? '',
+                  rootEntryCount: document.querySelectorAll(
+                    '[data-widget-id="file-workbench"] tbody tr').length,
+                  commitCount: document.querySelectorAll('.commit-item').length,
+                  pullRequestCount: document.querySelectorAll(
+                    '[data-pull-request-id]').length,
+                  visibleContext: document.querySelector('.primary-work')
+                    ?.textContent.replace(/\s+/g, ' ').trim() ?? ''
+                }))()
+                """;
+    }
+
+    private static String v3RepositorySnapshotExpression() {
+        return """
+                (() => {
+                  const widget = (id) => document.querySelector(
+                    `[data-widget-id="${id}"]`);
+                  return {
+                    canonicalPath: document.querySelector('.repository-identity h1')
+                      ?.textContent.trim() ?? '',
+                    activeSection: document.querySelector(
+                      '.repository-tab[aria-current="page"] .repository-tab-label')
+                      ?.textContent.trim() ?? '',
+                    rootEntryCount: document.querySelectorAll(
+                      '[data-widget-id="file-workbench"] tbody tr').length,
+                    overviewPresent: Boolean(document.querySelector(
+                      '.repository-overview,[data-destination="repository-overview"]'))
+                      || [...document.querySelectorAll('h1,h2')]
+                        .some((node) => node.textContent.trim() === 'Repository overview'),
+                    activeCodeTag: widget('code-navigation')?.tagName ?? '',
+                    activeCodeCurrent: widget('code-navigation')
+                      ?.getAttribute('aria-current') ?? '',
+                    currentRef: widget('current-ref')
+                      ?.getAttribute('data-repository-ref') ?? '',
+                    latestCommit: widget('latest-commit')
+                      ?.getAttribute('data-latest-commit') ?? '',
+                    fileNames: [...document.querySelectorAll('[data-entry-name]')]
+                      .map((node) => node.getAttribute('data-entry-name')),
+                    projectDocumentPath: widget('project-document')
+                      ?.getAttribute('data-readme') ?? '',
+                    projectDocumentText: widget('project-document')
+                      ?.querySelector('.project-document__content')?.textContent ?? '',
+                    aboutText: widget('about-summary')
+                      ?.textContent.replace(/\s+/g, ' ').trim() ?? '',
+                    collectionHalHref: widget('repository-collection-action')
+                      ?.getAttribute('data-hal-href') ?? '',
+                    refreshHalHref: widget('refresh-repository-action')
+                      ?.getAttribute('data-hal-href') ?? '',
+                    codeHalHref: widget('code-navigation')
+                      ?.getAttribute('data-hal-href') ?? '',
+                    commitsHalHref: widget('commits-navigation')
+                      ?.getAttribute('data-hal-href') ?? '',
+                    pullRequestsHalHref: widget('pull-requests-navigation')
+                      ?.getAttribute('data-hal-href') ?? ''
+                  };
+                })()
+                """;
+    }
+
+    private static String derivedMetricsExpression() {
+        return """
+                (() => {
+                  const widget = (id) => document.querySelector(
+                    `[data-widget-id="${id}"]`);
+                  const value = (id) => Number(widget(id)?.querySelector(
+                    '.repository-tab-metric-value')?.textContent.trim());
+                  const text = (node) => node?.textContent
+                    .replace(/\s+/g, ' ').trim() ?? '';
+                  const pulse = [...document.querySelectorAll('[data-metric-id]')];
+                  return {
+                    codeValue: value('code-navigation'),
+                    commitsValue: value('commits-navigation'),
+                    pullRequestsValue: value('pull-requests-navigation'),
+                    codeText: text(widget('code-navigation')),
+                    commitsText: text(widget('commits-navigation')),
+                    pullRequestsText: text(widget('pull-requests-navigation')),
+                    pulseValues: Object.fromEntries(pulse.map((metric) => [
+                      metric.getAttribute('data-metric-id'),
+                      Number(metric.querySelector('.pulse-metric__value')
+                        ?.textContent.trim())
+                    ])),
+                    pulseBoundaries: Object.fromEntries(pulse.map((metric) => [
+                      metric.getAttribute('data-metric-id'),
+                      text(metric.querySelector('.pulse-metric__boundary'))
+                    ])),
+                    pulseText: text(widget('repository-pulse'))
+                  };
+                })()
+                """;
+    }
+
+    private static String layoutSnapshotExpression() {
+        return """
+                (() => {
+                  const visible = (node) => {
+                    if (!node) return false;
+                    const style = getComputedStyle(node);
+                    const box = node.getBoundingClientRect();
+                    return style.display !== 'none' && style.visibility !== 'hidden'
+                      && Number(style.opacity) > 0 && box.width > 0 && box.height > 0;
+                  };
+                  const controls = [...document.querySelectorAll(
+                    'a[href],button,summary,[data-widget-id="code-navigation"]')]
+                    .filter(visible);
+                  const boxes = controls.map((node) => {
+                    const box = node.getBoundingClientRect();
+                    return { node, left: box.left, right: box.right,
+                      top: box.top, bottom: box.bottom };
+                  });
+                  let overlaps = 0;
+                  for (let left = 0; left < boxes.length; left += 1) {
+                    for (let right = left + 1; right < boxes.length; right += 1) {
+                      const a = boxes[left]; const b = boxes[right];
+                      if (a.node.contains(b.node) || b.node.contains(a.node)) continue;
+                      const width = Math.max(0,
+                        Math.min(a.right, b.right) - Math.max(a.left, b.left));
+                      const height = Math.max(0,
+                        Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+                      if (width * height > 4) overlaps += 1;
+                    }
+                  }
+                  const header = document.querySelector('.repository-identity');
+                  const navigation = document.querySelector(
+                    'nav[aria-label="Repository sections"]');
+                  const primary = document.querySelector('.primary-work');
+                  const supporting = document.querySelector('.repository-sidebar');
+                  const ordered = (a, b) => Boolean(a && b
+                    && (a.compareDocumentPosition(b)
+                      & Node.DOCUMENT_POSITION_FOLLOWING));
+                  const active = document.querySelector(
+                    '[data-widget-id="code-navigation"]');
+                  return {
+                    viewportWidth: innerWidth,
+                    viewportHeight: innerHeight,
+                    horizontalOverflow: document.documentElement.scrollWidth > innerWidth
+                      || document.body.scrollWidth > innerWidth,
+                    clippedTargets: boxes.filter((box) =>
+                      box.left < -0.5 || box.right > innerWidth + 0.5).length,
+                    overlappingTargets: overlaps,
+                    canonicalPath: header?.querySelector('h1')?.textContent.trim() ?? '',
+                    selectedRef: document.querySelector('[data-widget-id="current-ref"]')
+                      ?.getAttribute('data-repository-ref') ?? '',
+                    activeSection: active?.querySelector('.repository-tab-label')
+                      ?.textContent.trim() ?? '',
+                    fileNames: [...document.querySelectorAll('[data-entry-name]')]
+                      .map((node) => node.getAttribute('data-entry-name')),
+                    hierarchyOrder: ordered(header, navigation)
+                      && ordered(navigation, primary) && ordered(primary, supporting),
+                    labelsVisible: controls.every((node) =>
+                      node.textContent.replace(/\s+/g, ' ').trim() !== ''),
+                    activeTargetVisible: visible(active)
+                      && active.getAttribute('aria-current') === 'page'
+                  };
+                })()
+                """;
+    }
+
+    private static String contrastExpression() {
+        return """
+                (() => {
+                  const parse = (value) => {
+                    const hex = value.trim().match(/^#([0-9a-f]{6})$/iu);
+                    if (hex) return [0, 2, 4].map((offset) =>
+                      Number.parseInt(hex[1].slice(offset, offset + 2), 16));
+                    const rgb = value.match(/rgba?[(]([^)]+)[)]/iu);
+                    if (!rgb) return null;
+                    return rgb[1].split(/[ ,/]+/u).filter(Boolean)
+                      .slice(0, 3).map(Number);
+                  };
+                  const luminance = (rgb) => {
+                    const channels = rgb.map((component) => {
+                      const value = component / 255;
+                      return value <= 0.04045 ? value / 12.92
+                        : ((value + 0.055) / 1.055) ** 2.4;
+                    });
+                    return 0.2126 * channels[0] + 0.7152 * channels[1]
+                      + 0.0722 * channels[2];
+                  };
+                  const ratio = (left, right) => {
+                    const a = luminance(left); const b = luminance(right);
+                    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+                  };
+                  const background = (node) => {
+                    for (let current = node; current; current = current.parentElement) {
+                      const value = getComputedStyle(current).backgroundColor;
+                      if (!value.endsWith(', 0)') && value !== 'rgba(0, 0, 0, 0)') {
+                        const parsed = parse(value);
+                        if (parsed) return parsed;
+                      }
+                    }
+                    return parse(getComputedStyle(document.body).backgroundColor);
+                  };
+                  const walker = document.createTreeWalker(
+                    document.body, NodeFilter.SHOW_TEXT);
+                  const samples = [];
+                  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                    const text = node.textContent.replace(/\s+/g, ' ').trim();
+                    const parent = node.parentElement;
+                    if (!text || !parent || parent.closest('[aria-hidden="true"]')
+                      || parent.closest('.visually-hidden')
+                      || ['SCRIPT', 'STYLE'].includes(parent.tagName)) continue;
+                    const style = getComputedStyle(parent);
+                    const range = document.createRange(); range.selectNodeContents(node);
+                    const box = range.getBoundingClientRect();
+                    if (style.display === 'none' || style.visibility === 'hidden'
+                      || Number(style.opacity) === 0 || box.width === 0 || box.height === 0) continue;
+                    const foreground = parse(style.color);
+                    const surface = background(parent);
+                    if (foreground && surface) samples.push({
+                      ratio: ratio(foreground, surface),
+                      text: text.slice(0, 100),
+                      tag: parent.tagName,
+                      className: parent.className
+                    });
+                  }
+                  samples.sort((a, b) => a.ratio - b.ratio);
+                  const root = getComputedStyle(document.documentElement);
+                  return {
+                    minimumTextContrast: samples[0]?.ratio ?? 21,
+                    minimumTextSample: samples[0] ?? null,
+                    focusIndicatorContrast: ratio(
+                      parse(root.getPropertyValue('--night')),
+                      parse(root.getPropertyValue('--canvas'))),
+                    activeIndicatorContrast: ratio(
+                      parse(root.getPropertyValue('--accent')),
+                      parse(root.getPropertyValue('--surface-accent')))
+                  };
+                })()
+                """;
+    }
+
+    private static String iconLegibilityExpression() {
+        return """
+                (() => {
+                  const icons = [...document.querySelectorAll('img[data-icon-id]')];
+                  const unique = new Set(icons.map((icon) =>
+                    icon.getAttribute('data-icon-id')));
+                  return {
+                    uniqueIcons: unique.size,
+                    unloadedIcons: icons.filter((icon) => !icon.complete
+                      || icon.naturalWidth <= 0 || icon.naturalHeight <= 0).length,
+                    invalidRegisteredSizes: icons.filter((icon) => {
+                      const width = Number(icon.getAttribute('width'));
+                      const height = Number(icon.getAttribute('height'));
+                      const box = icon.getBoundingClientRect();
+                      return !Number.isInteger(width) || !Number.isInteger(height)
+                        || width < 18 || height < 18 || box.width < 18 || box.height < 18;
+                    }).length,
+                    clippedIcons: icons.filter((icon) => {
+                      const box = icon.getBoundingClientRect();
+                      const parent = icon.parentElement?.getBoundingClientRect();
+                      return box.width <= 0 || box.height <= 0 || !parent
+                        || box.left < parent.left - 0.5 || box.right > parent.right + 0.5;
+                    }).length,
+                    zoom: visualViewport?.scale ?? 1
+                  };
+                })()
+                """;
+    }
+
+    private Map<String, Object> servedJson(String path) {
+        return jsonMap(liveBytes(path));
+    }
+
+    private byte[] liveBytes(String path) {
+        try {
+            HttpRequest request = HttpRequest.newBuilder(runtimeOrigin.resolve(path))
+                    .timeout(Duration.ofSeconds(10)).GET().build();
+            HttpResponse<byte[]> response = HttpClient.newHttpClient().send(
+                    request, HttpResponse.BodyHandlers.ofByteArray());
+            require(response.statusCode() == 200,
+                    "Served resource " + path + " returned " + response.statusCode());
+            return response.body();
+        } catch (IOException failure) {
+            throw new IllegalStateException("Served resource probe failed for " + path, failure);
+        } catch (InterruptedException failure) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Served resource probe interrupted for " + path, failure);
+        }
+    }
+
+    private static double cssPixels(String value) {
+        return Double.parseDouble(value.replace("px", "").trim());
     }
 
     private void startIfNecessary() {
@@ -809,34 +2664,51 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 ObjectInserter inserter = repository.newObjectInserter()) {
             ObjectId readmeBlob = inserter.insert(
                     Constants.OBJ_BLOB, README_CONTENT.getBytes(StandardCharsets.UTF_8));
+            ObjectId projectBlob = inserter.insert(
+                    Constants.OBJ_BLOB, PROJECT_FILE_CONTENT.getBytes(StandardCharsets.UTF_8));
             ObjectId sourceBlob = inserter.insert(
                     Constants.OBJ_BLOB,
                     "package road.runner;\n\npublic final class Main { }\n"
                             .getBytes(StandardCharsets.UTF_8));
             TreeFormatter root = new TreeFormatter();
             root.append(README_PATH, FileMode.REGULAR_FILE, readmeBlob);
+            root.append(PROJECT_FILE_PATH, FileMode.REGULAR_FILE, projectBlob);
             root.append("src", FileMode.TREE, insertSourceTree(inserter, sourceBlob));
             ObjectId treeId = inserter.insert(root);
-            PersonIdent identity = new PersonIdent(
+
+            PersonIdent baseIdentity = new PersonIdent(
                     "Magrathea Collaborator",
                     "alice@magrathea.test",
                     Instant.ofEpochSecond(60),
                     ZoneOffset.UTC);
-            CommitBuilder main = new CommitBuilder();
-            main.setTreeId(treeId);
-            main.setAuthor(identity);
-            main.setCommitter(identity);
-            main.setMessage("Seed repository-first project");
-            ObjectId mainId = inserter.insert(main);
+            CommitBuilder base = new CommitBuilder();
+            base.setTreeId(treeId);
+            base.setAuthor(baseIdentity);
+            base.setCommitter(baseIdentity);
+            base.setMessage("Seed repository project");
+            ObjectId baseId = inserter.insert(base);
 
-            CommitBuilder feature = new CommitBuilder();
-            feature.setTreeId(treeId);
-            feature.setParentId(mainId);
-            PersonIdent featureIdentity = new PersonIdent(
+            PersonIdent mainIdentity = new PersonIdent(
                     "Magrathea Collaborator",
                     "alice@magrathea.test",
                     Instant.ofEpochSecond(120),
                     ZoneOffset.UTC);
+            CommitBuilder main = new CommitBuilder();
+            main.setTreeId(treeId);
+            main.setParentId(baseId);
+            main.setAuthor(mainIdentity);
+            main.setCommitter(mainIdentity);
+            main.setMessage("Complete bounded main history");
+            ObjectId mainId = inserter.insert(main);
+
+            PersonIdent featureIdentity = new PersonIdent(
+                    "Magrathea Collaborator",
+                    "alice@magrathea.test",
+                    Instant.ofEpochSecond(180),
+                    ZoneOffset.UTC);
+            CommitBuilder feature = new CommitBuilder();
+            feature.setTreeId(treeId);
+            feature.setParentId(mainId);
             feature.setAuthor(featureIdentity);
             feature.setCommitter(featureIdentity);
             feature.setMessage("Preserve repository context");
@@ -844,6 +2716,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
             inserter.flush();
             updateRef(repository, MAIN_REF, mainId);
             updateRef(repository, FEATURE_REF, featureId);
+            baseCommitId = baseId.name();
             mainCommitId = mainId.name();
             featureCommitId = featureId.name();
         } catch (IOException failure) {
@@ -1384,6 +3257,14 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         } catch (Exception failure) {
             throw new IllegalStateException("JSON response/resource is invalid", failure);
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> map(Object value) {
+        if (!(value instanceof Map<?, ?>)) {
+            throw new AssertionError("Expected a map but observed " + value);
+        }
+        return (Map<String, Object>) value;
     }
 
     @SuppressWarnings("unchecked")
