@@ -1481,6 +1481,10 @@ pre {
   text-transform: uppercase;
 }
 
+.latest-commit-summary .context-fact__copy > span:first-child {
+  color: var(--accent-strong);
+}
+
 .context-fact__copy > code {
   min-width: 0;
   color: var(--ink);

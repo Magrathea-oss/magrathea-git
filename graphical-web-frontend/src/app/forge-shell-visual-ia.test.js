@@ -314,6 +314,22 @@ describe('GitHub-familiar visual/IA chrome (REQ-WEB-003)', () => {
     expect(forcedColors).toMatch(/:focus-visible[^{}]*\{[^}]*outline:\s*3px\s+solid\s+Highlight;/s);
   });
 
+  it('keeps Latest commit microcopy readable on its accent hover surface', async () => {
+    const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
+    const latestCommitMicrocopyRule = css.match(
+      /\.latest-commit-summary\s+\.context-fact__copy\s*>\s*span:first-child\s*\{[^}]*\}/s,
+    )?.[0] ?? '';
+    const linkedFactHoverRule = css.match(/\.context-fact--link:hover\s*\{[^}]*\}/s)?.[0] ?? '';
+    const foreground = cssHexToken(css, 'accent-strong');
+    const background = cssHexToken(css, 'surface-accent');
+
+    expect(latestCommitMicrocopyRule).toMatch(/color:\s*var\(--accent-strong\);/);
+    expect(linkedFactHoverRule).toMatch(/background:\s*var\(--surface-accent\);/);
+    expect(foreground).toBe('#075f59');
+    expect(background).toBe('#e2f1ec');
+    expect(contrastRatio(foreground, background)).toBeGreaterThanOrEqual(6.46);
+  });
+
   it('exposes the local icon provenance manifest as honest document metadata', async () => {
     const html = await readFile(new URL('../../index.html', import.meta.url), 'utf8');
     const provenanceLink = [...html.matchAll(/<link\b[^>]*>/gi)]
