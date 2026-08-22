@@ -1,9 +1,7 @@
 import {
   appendViewChildren,
   clearView,
-  createEntityForm,
   createLoadingStatus,
-  createPlannedCapabilities,
   createSectionHeading,
   createStatusPanel,
   createViewElement,
@@ -14,6 +12,7 @@ import {
   createRepositoryCodeOverview,
   decodeBase64Utf8,
 } from '../repository-code-overview.js';
+import { format } from '../route-codec.js';
 
 const CODE_TREE_REL = 'urn:magrathea-git:rel:code-tree';
 const COMMITS_REL = 'urn:magrathea-git:rel:commits';
@@ -40,20 +39,44 @@ function treeCommitId(tree) {
   return typeof candidate === 'string' && candidate.trim() ? candidate : null;
 }
 
+function canonicalRouteHref(descriptor) {
+  try {
+    return format(descriptor);
+  } catch {
+    return null;
+  }
+}
+
+function repositoryRouteHref(state, kind, extra = {}) {
+  return canonicalRouteHref({
+    kind,
+    repositoryId: state?.representation?.repositoryId,
+    ...extra,
+  });
+}
+
+function groupRouteHref(state, repository) {
+  const groupId = state?.parentGroup?.groupId ?? repository?.parentGroupId;
+  return canonicalRouteHref({ kind: 'group', groupId });
+}
+
 function repositoryNavigationAction(relation, repository, { state, router }) {
   switch (relation) {
     case 'self':
-      return typeof router?.goRepository === 'function'
-        ? () => { void router.goRepository(repository, null, state?.breadcrumbs ?? []); }
-        : null;
+      return typeof router?.refreshCurrent === 'function'
+        ? () => { void router.refreshCurrent(); }
+        : (typeof router?.goRepository === 'function'
+          ? () => { void router.goRepository(repository, null, state?.breadcrumbs ?? []); }
+          : null);
     case REPOSITORIES_NAVIGATION_REL:
       if (typeof router?.goGroup === 'function'
-        && typeof state?.groupHref === 'string'
-        && state.groupHref.trim()) {
+        && (state?.parentGroup != null
+          || (typeof state?.groupHref === 'string' && state.groupHref.trim()))) {
         const trail = Array.isArray(state?.breadcrumbs)
           ? state.breadcrumbs.slice(0, -1)
           : [];
-        return () => { void router.goGroup(state.groupHref, null, trail); };
+        const destination = state.parentGroup ?? state.groupHref;
+        return () => { void router.goGroup(destination, null, trail); };
       }
       return null;
     default:
@@ -65,11 +88,14 @@ function createContextualRepositoryLink({ relation, label, repository, state, ro
   const stateHref = relation === REPOSITORIES_NAVIGATION_REL
     ? state?.repositoriesNavigation?.href
     : null;
-  const href = linkHref(repository?._links?.[relation])
+  const halHref = linkHref(repository?._links?.[relation])
     ?? (typeof stateHref === 'string' && stateHref.trim() ? stateHref : null);
-  if (href == null) return null;
+  if (halHref == null) return null;
+  const href = relation === REPOSITORIES_NAVIGATION_REL
+    ? groupRouteHref(state, repository)
+    : (state?.routeHref ?? repositoryRouteHref(state, 'repository-code'));
   const action = repositoryNavigationAction(relation, repository, { state, router });
-  if (typeof action !== 'function') {
+  if (href == null || typeof action !== 'function') {
     return createViewElement('span', {
       className: 'advertised-link-inert repository-context-action',
       text: label,
@@ -82,7 +108,11 @@ function createContextualRepositoryLink({ relation, label, repository, state, ro
   const link = createViewElement('a', {
     className: 'advertised-link repository-context-action',
     text: label,
-    attributes: { href, 'data-hal-relation': relation },
+    attributes: {
+      href,
+      'data-hal-relation': relation,
+      'data-hal-href': halHref,
+    },
   });
   link.addEventListener('click', (event) => {
     if (!isUnmodifiedPrimaryActivation(event)) return;
@@ -90,50 +120,6 @@ function createContextualRepositoryLink({ relation, label, repository, state, ro
     action();
   });
   return link;
-}
-
-function contextualizeCreateForm(form) {
-  setViewAttribute(form, 'data-contextual-action', 'create');
-  const submit = form?.children?.[form.children.length - 1];
-  if (submit != null) {
-    submit.className = String(submit.className ?? '')
-      .replace(/\bbutton--primary\b/g, 'button--secondary')
-      .replace(/\s+/g, ' ')
-      .trim();
-    setViewAttribute(submit, 'data-action-priority', 'secondary');
-  }
-  return form;
-}
-
-function createRepositoryCreateDisclosure({ state, router }) {
-  const affordance = state?.create?.repository;
-  const groupHref = state?.groupHref;
-  if (typeof affordance !== 'string' || !affordance.trim()
-    || typeof groupHref !== 'string' || !groupHref.trim()
-    || typeof router?.createRepository !== 'function') {
-    return null;
-  }
-
-  const disclosure = createViewElement('details', {
-    className: 'contextual-actions contextual-actions--repository-create',
-    attributes: {
-      'data-contextual-action': 'create-repository',
-      'aria-label': 'Repository creation action',
-    },
-  });
-  appendViewChildren(disclosure, createViewElement('summary', {
-    className: 'contextual-actions-summary',
-    text: 'Create another repository',
-  }));
-  appendViewChildren(disclosure, contextualizeCreateForm(createEntityForm({
-    affordance,
-    headingLabel: 'Create repository',
-    fieldLabel: 'Repository name',
-    fieldName: 'name',
-    placeholder: 'repository-name',
-    onSubmit: (name) => { void router.createRepository(affordance, name); },
-  })));
-  return disclosure;
 }
 
 function overviewFromState(state) {
@@ -195,7 +181,6 @@ function createRepositoryContextToolbar({ state, router, overview }) {
     appendViewChildren(toolbar, navigation);
   }
 
-  appendViewChildren(toolbar, createRepositoryCreateDisclosure({ state, router }));
   return toolbar;
 }
 
@@ -207,22 +192,27 @@ function createLatestCommitSummary({ overview, state, router }) {
     'data-latest-commit': latest.objectId,
     'aria-label': `Latest commit ${latest.objectId}`,
   };
-  if (typeof state?.code?.commits === 'string'
+  const href = repositoryRouteHref(state, 'repository-commit', {
+    objectId: latest.objectId,
+  });
+  if (href != null
+    && typeof state?.code?.commits === 'string'
     && state.code.commits.trim()
-    && typeof router?.goCommits === 'function') {
+    && typeof router?.goCommit === 'function') {
     const link = createViewElement('a', {
       className: 'latest-commit-summary',
       text: label,
       attributes: {
         ...attributes,
-        href: state.code.commits,
+        href,
         'data-hal-relation': COMMITS_REL,
+        'data-hal-href': state.code.commits,
       },
     });
     link.addEventListener('click', (event) => {
       if (!isUnmodifiedPrimaryActivation(event)) return;
       event?.preventDefault?.();
-      void router.goCommits();
+      void router.goCommit(latest.objectId);
     });
     return link;
   }
@@ -250,16 +240,17 @@ function decodeBlob(content) {
   return decodeBase64Utf8(content) ?? content;
 }
 
-function createRepositoryTab({ label, rel, href, active, onActivate }) {
+function createRepositoryTab({ label, rel, href, halHref, active, onActivate }) {
   const item = createViewElement('li', { className: 'repository-tab-item' });
   const className = `repository-tab${active ? ' repository-tab--active' : ''}`;
-  if (href && typeof onActivate === 'function') {
+  if (href && halHref && typeof onActivate === 'function') {
     const link = createViewElement('a', {
       className,
       text: label,
       attributes: {
         href,
         'data-hal-relation': rel,
+        'data-hal-href': halHref,
         ...(active ? { 'aria-current': 'page' } : {}),
       },
     });
@@ -290,19 +281,19 @@ function createTreeEntry({ entry, state, router }) {
   });
 
   if (isDirectory) {
-    const href = treeEntryHref(state?.code?.tree, path);
-    if (href && typeof router?.openDirectory === 'function') {
-      const link = createViewElement('a', {
+    const halHref = treeEntryHref(state?.code?.tree, path);
+    if (halHref && typeof router?.openDirectory === 'function') {
+      const button = createViewElement('button', {
         className: 'file-browser-entry file-browser-entry--directory',
         text: path,
-        attributes: { href, 'data-hal-relation': CODE_TREE_REL },
+        attributes: {
+          type: 'button',
+          'data-hal-relation': CODE_TREE_REL,
+          'data-hal-href': halHref,
+        },
       });
-      link.addEventListener('click', (event) => {
-        if (!isUnmodifiedPrimaryActivation(event)) return;
-        event?.preventDefault?.();
-        void router.openDirectory(path);
-      });
-      appendViewChildren(item, marker, link);
+      button.addEventListener('click', () => void router.openDirectory(path));
+      appendViewChildren(item, marker, button);
     } else {
       appendViewChildren(item, marker, createViewElement('span', {
         className: 'file-browser-entry file-browser-entry--inert',
@@ -314,19 +305,27 @@ function createTreeEntry({ entry, state, router }) {
 
   const repositoryId = state?.representation?.repositoryId;
   const commitId = treeCommitId(state?.tree?.representation);
-  const hasFileIdentity = typeof repositoryId === 'string' && repositoryId.trim()
-    && commitId != null;
-  if (typeof router?.openFile === 'function' && hasFileIdentity) {
-    const button = createViewElement('button', {
+  const href = canonicalRouteHref({
+    kind: 'repository-blob',
+    repositoryId,
+    commitId,
+    pathSegments: typeof path === 'string' ? path.split('/') : [],
+  });
+  if (href != null && typeof router?.openFile === 'function') {
+    const link = createViewElement('a', {
       className: 'file-browser-entry',
       text: path,
       attributes: {
-        type: 'button',
+        href,
         'data-hal-relation': 'urn:magrathea-git:rel:file',
       },
     });
-    button.addEventListener('click', () => void router.openFile(path));
-    appendViewChildren(item, marker, button);
+    link.addEventListener('click', (event) => {
+      if (!isUnmodifiedPrimaryActivation(event)) return;
+      event?.preventDefault?.();
+      void router.openFile(path);
+    });
+    appendViewChildren(item, marker, link);
   } else {
     appendViewChildren(item, marker, createViewElement('span', {
       className: 'file-browser-entry file-browser-entry--inert',
@@ -511,12 +510,33 @@ function createCommitsSection({ state, router, overview }) {
         const item = createViewElement('li', { className: 'commit-item' });
         const objectId = commit?.objectId ?? '';
         const parents = Array.isArray(commit?.parents) ? commit.parents : [];
+        const href = repositoryRouteHref(state, 'repository-commit', { objectId });
+        let identity = createViewElement('code', {
+          className: 'commit-object-id',
+          text: objectId ? objectId.slice(0, 12) : '—',
+        });
+        if (href != null
+          && state?.code?.commits
+          && typeof router?.goCommit === 'function') {
+          const link = createViewElement('a', {
+            className: 'commit-object-link',
+            attributes: {
+              href,
+              'data-hal-relation': COMMITS_REL,
+              'data-hal-href': state.code.commits,
+            },
+          });
+          link.addEventListener('click', (event) => {
+            if (!isUnmodifiedPrimaryActivation(event)) return;
+            event?.preventDefault?.();
+            void router.goCommit(objectId);
+          });
+          appendViewChildren(link, identity);
+          identity = link;
+        }
         appendViewChildren(
           item,
-          createViewElement('code', {
-            className: 'commit-object-id',
-            text: objectId ? objectId.slice(0, 12) : '—',
-          }),
+          identity,
           createViewElement('span', {
             className: 'commit-parents',
             text: parents.length === 0 ? 'root commit' : `${parents.length} parent(s)`,
@@ -539,6 +559,33 @@ function createCommitsSection({ state, router, overview }) {
       title: 'No commit history',
       message: 'The current representation advertises no commits affordance to load.',
     }));
+  }
+
+  const detail = state?.commitDetail;
+  if (detail?.loading === true) {
+    appendViewChildren(section, createLoadingStatus('Commit'));
+  } else if (detail?.offline === true) {
+    appendViewChildren(section, createStatusPanel({
+      tone: 'danger',
+      title: 'Commit unavailable',
+      message: `Commit ${detail.objectId ?? ''} is not available in the bounded live history.`,
+      role: 'alert',
+      live: 'assertive',
+    }));
+  } else if (detail?.representation != null) {
+    const commit = detail.representation;
+    const parents = Array.isArray(commit.parents) ? commit.parents : [];
+    appendViewChildren(
+      section,
+      createViewElement('h3', {
+        className: 'commit-detail-heading',
+        text: `Commit ${commit.objectId}`,
+      }),
+      createViewElement('p', {
+        className: 'commit-detail-context',
+        text: parents.length === 0 ? 'Root commit' : `${parents.length} parent(s)`,
+      }),
+    );
   }
   return section;
 }
@@ -587,14 +634,26 @@ function createPullRequestsSection({ state, router, overview }) {
       for (const id of list) {
         const item = createViewElement('li', { className: 'pull-request-item' });
         const label = `PR ${id}`;
-        if (typeof router?.openPullRequest === 'function') {
-          const button = createViewElement('button', {
+        const href = repositoryRouteHref(state, 'repository-pull-request', {
+          pullRequestId: String(id),
+        });
+        if (href != null && typeof router?.openPullRequest === 'function') {
+          const link = createViewElement('a', {
             className: 'pull-request-entry',
             text: label,
-            attributes: { type: 'button', 'data-pull-request-id': String(id) },
+            attributes: {
+              href,
+              'data-pull-request-id': String(id),
+              'data-hal-relation': PULL_REQUESTS_REL,
+              'data-hal-href': state?.code?.pullRequests,
+            },
           });
-          button.addEventListener('click', () => void router.openPullRequest(String(id)));
-          appendViewChildren(item, button);
+          link.addEventListener('click', (event) => {
+            if (!isUnmodifiedPrimaryActivation(event)) return;
+            event?.preventDefault?.();
+            void router.openPullRequest(String(id));
+          });
+          appendViewChildren(item, link);
         } else {
           appendViewChildren(item, createViewElement('span', {
             className: 'pull-request-entry pull-request-entry--inert',
@@ -681,21 +740,24 @@ function createRepositoryPage({ state, router }) {
     createRepositoryTab({
       label: 'Code',
       rel: CODE_TREE_REL,
-      href: code.tree,
+      href: repositoryRouteHref(state, 'repository-code'),
+      halHref: code.tree,
       active: activeSection === 'code',
       onActivate: typeof router?.goCode === 'function' ? () => void router.goCode() : null,
     }),
     createRepositoryTab({
       label: 'Commits',
       rel: COMMITS_REL,
-      href: code.commits,
+      href: repositoryRouteHref(state, 'repository-commits'),
+      halHref: code.commits,
       active: activeSection === 'commits',
       onActivate: typeof router?.goCommits === 'function' ? () => void router.goCommits() : null,
     }),
     createRepositoryTab({
       label: 'Pull requests',
       rel: PULL_REQUESTS_REL,
-      href: code.pullRequests,
+      href: repositoryRouteHref(state, 'repository-pull-requests'),
+      halHref: code.pullRequests,
       active: activeSection === 'pull-requests',
       onActivate: typeof router?.goPullRequests === 'function'
         ? () => void router.goPullRequests()
@@ -761,13 +823,20 @@ export function renderRepositoriesView({ state, region, router = {} }) {
       role: 'alert',
       live: 'assertive',
     }));
-    appendViewChildren(view, createPlannedCapabilities());
     appendViewChildren(region, view);
     return;
   }
 
   if (state.loading === true) appendViewChildren(view, createLoadingStatus(title));
+  if (state.contextError) {
+    appendViewChildren(view, createStatusPanel({
+      tone: 'danger',
+      title: 'Repository context incomplete',
+      message: state.contextError,
+      role: 'alert',
+      live: 'assertive',
+    }));
+  }
   appendViewChildren(view, createRepositoryPage({ state, router }));
-  appendViewChildren(view, createPlannedCapabilities());
   appendViewChildren(region, view);
 }

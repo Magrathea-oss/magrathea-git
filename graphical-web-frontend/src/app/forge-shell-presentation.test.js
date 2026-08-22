@@ -301,12 +301,14 @@ describe('forge-shell presentation contract (REQ-WEB-020)', () => {
 
   it('renders current HAL values with a semantic heading hierarchy and advertised-link semantics', () => {
     const rootName = 'orion-root-7c91';
-    const rootHref = 'https://git.example.test/api/groups/7c91';
+    const rootId = '11111111-2222-3333-4444-555555555555';
+    const rootHref = `https://git.example.test/api/groups/${rootId}`;
     const root = renderGroups({
       kind: 'groups',
       title: 'Groups',
       representation: {
         groups: [{
+          groupId: rootId,
           slug: rootName,
           route: rootName,
           _links: { self: { href: rootHref } },
@@ -318,7 +320,8 @@ describe('forge-shell presentation contract (REQ-WEB-020)', () => {
     });
 
     const childName = 'orbital-platform-4a62';
-    const childHref = 'https://git.example.test/api/groups/4a62';
+    const childId = '22222222-3333-4444-5555-666666666666';
+    const childHref = `https://git.example.test/api/groups/${childId}`;
     const repositoryName = 'comet-store-9f31';
     const detail = renderGroups({
       kind: 'groups',
@@ -327,6 +330,7 @@ describe('forge-shell presentation contract (REQ-WEB-020)', () => {
         slug: rootName,
         route: rootName,
         children: [{
+          groupId: childId,
           slug: childName,
           route: `${rootName}/${childName}`,
           _links: { self: { href: childHref } },
@@ -344,7 +348,8 @@ describe('forge-shell presentation contract (REQ-WEB-020)', () => {
     const rootLinks = elementsNamed(root, 'a', rootName);
     expect.soft(rootLinks, 'a HAL navigation affordance must render as a link').toHaveLength(1);
     if (rootLinks.length === 1) {
-      expect.soft(attribute(rootLinks[0], 'href')).toBe(rootHref);
+      expect.soft(attribute(rootLinks[0], 'href')).toBe(`#/groups/${rootId}`);
+      expect.soft(attribute(rootLinks[0], 'data-hal-href')).toBe(rootHref);
     }
     expect.soft(elementsNamed(root, 'button', rootName), 'navigation must not be a button')
       .toHaveLength(0);
@@ -366,7 +371,8 @@ describe('forge-shell presentation contract (REQ-WEB-020)', () => {
     const childLinks = elementsNamed(detail, 'a', childName);
     expect.soft(childLinks, 'an advertised child-group relation must render as a link').toHaveLength(1);
     if (childLinks.length === 1) {
-      expect.soft(attribute(childLinks[0], 'href')).toBe(childHref);
+      expect.soft(attribute(childLinks[0], 'href')).toBe(`#/groups/${childId}`);
+      expect.soft(attribute(childLinks[0], 'data-hal-href')).toBe(childHref);
     }
     expect.soft(elementsNamed(detail, 'button', childName), 'child navigation must not be a button')
       .toHaveLength(0);
@@ -711,6 +717,7 @@ describe('repository page presentation (REQ-WEB-001)', () => {
           repositoryId: '11111111-2222-3333-4444-555555555555',
           name: 'road-runner',
           canonicalPath: 'engineering/platform/road-runner',
+          parentGroupId: '22222222-2222-3333-4444-555555555555',
           _links: {
             self: { href: '/api/repositories/11111111-2222-3333-4444-555555555555' },
             'urn:magrathea-git:rel:repositories-navigation': { href: '/api/groups/22222222-2222-3333-4444-555555555555/repositories' },
@@ -720,8 +727,18 @@ describe('repository page presentation (REQ-WEB-001)', () => {
           },
         },
         offline: false,
+        parentGroup: {
+          groupId: '22222222-2222-3333-4444-555555555555',
+          route: 'engineering/platform',
+          _links: { self: { href: '/api/groups/22222222-2222-3333-4444-555555555555' } },
+        },
         groupHref: '/api/groups/22222222-2222-3333-4444-555555555555',
-        breadcrumbs: [{ title: 'engineering', href: '/api/groups/22222222-2222-3333-4444-555555555555' }],
+        routeHref: '#/repositories/11111111-2222-3333-4444-555555555555/code',
+        breadcrumbs: [{
+          title: 'engineering',
+          href: '#/groups/22222222-2222-3333-4444-555555555555',
+          resourceHref: '/api/groups/22222222-2222-3333-4444-555555555555',
+        }],
         section: 'code',
         code: {
           tree: '/api/repositories/11111111-2222-3333-4444-555555555555/tree',
@@ -804,7 +821,9 @@ describe('repository page presentation (REQ-WEB-001)', () => {
     // No captured commit id in the tree representation → the file entry must not
     // render as a clickable-looking control; it stays a truthful inert span.
     const fileButtons = allElements(region).filter((node) => (
-      node.tagName === 'BUTTON' && /file-browser-entry/.test(node.className)
+      node.tagName === 'BUTTON'
+      && /file-browser-entry/.test(node.className)
+      && normalizedText(node) === 'pom.xml'
     ));
     const fileInert = allElements(region).filter((node) => (
       node.tagName === 'SPAN'
@@ -816,11 +835,13 @@ describe('repository page presentation (REQ-WEB-001)', () => {
     expect.soft(fileInert, 'a file entry without blob identity must render as a truthful inert span')
       .toHaveLength(1);
 
-    // The directory still opens through the advertised code-tree link.
-    const dirLinks = allElements(region).filter((node) => (
-      node.tagName === 'A' && /file-browser-entry--directory/.test(node.className)
+    // A directory is application UI state rather than a route-codec destination,
+    // so it remains a real button backed by the advertised code-tree relation.
+    const dirButtons = allElements(region).filter((node) => (
+      node.tagName === 'BUTTON' && /file-browser-entry--directory/.test(node.className)
     ));
-    expect.soft(dirLinks, 'a directory entry must still open through the advertised code-tree link')
+    expect.soft(dirButtons, 'a directory entry must still use the advertised code-tree action')
       .toHaveLength(1);
+    expect.soft(attribute(dirButtons[0], 'data-hal-href')).toContain('/tree?path=src');
   });
 });

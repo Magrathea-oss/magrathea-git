@@ -346,7 +346,19 @@ describe('router repository code-view navigation (REQ-WEB-001)', () => {
     const treeCalls = [];
     const halClient = {
       fetchRoot: async () => null,
-      fetchHref: async (href) => { hrefCalls.push(href); return detail; },
+      fetchHref: async (href) => {
+        hrefCalls.push(href);
+        if (href === '/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d') {
+          return {
+            groupId: 'a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d',
+            slug: 'platform',
+            route: 'engineering/platform',
+            children: [],
+            _links: { self: { href } },
+          };
+        }
+        return detail;
+      },
       fetchRepos: async () => null,
       fetchTree: async (href, path) => {
         treeCalls.push(`${href}:${path}`);
@@ -358,7 +370,10 @@ describe('router repository code-view navigation (REQ-WEB-001)', () => {
 
     await router.goRepository(repository, 'road-runner', []);
 
-    expect(hrefCalls).toEqual(['/api/repositories/11111111-2222-3333-4444-555555555555']);
+    expect(hrefCalls).toEqual([
+      '/api/repositories/11111111-2222-3333-4444-555555555555',
+      '/api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d',
+    ]);
     expect(rendered.kind).toBe('repositories');
     expect(rendered.representation).toBe(detail);
     expect(rendered.code.tree)

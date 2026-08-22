@@ -12,25 +12,23 @@ import {
 // isUnmodifiedPrimaryActivation) or renders as a truthful inert span; no crumb
 // may LOOK like a link yet dead-click to a raw HAL endpoint (AC-LINK-1).
 //
-// Dispatch is by crumb kind:
-//   - group crumb      -> router.goGroup(groupHref, title, trailUpToThis)
-//   - repository crumb -> router.goRepository(representation, title, trailUpToThis)
-//   - current crumb    -> never a link; rendered as an aria-current span.
-// A crumb whose kind/resolution is absent has no activation and stays inert.
+// Dispatch is by crumb kind. Canonical hash hrefs belong to browser history;
+// exact HAL resource hrefs remain separate inputs to router/application fetches.
 function crumbActivation(crumb, index, trail, router) {
-  if (!crumb) {
-    return null;
-  }
-  const href = typeof crumb.href === 'string' && crumb.href.trim()
-    ? crumb.href
-    : null;
+  if (!crumb) return null;
   const destinationTrail = trail.slice(0, index + 1);
 
-  if (crumb.kind === 'group'
-    && href
-    && typeof router?.goGroup === 'function') {
+  if (crumb.kind === 'groups' && typeof router?.goHome === 'function') {
     return () => {
-      void router.goGroup(href, crumb.title, destinationTrail);
+      void router.goHome();
+    };
+  }
+
+  if (crumb.kind === 'group' && typeof router?.goGroup === 'function') {
+    const destination = crumb.representation ?? crumb.resourceHref;
+    if (destination == null) return null;
+    return () => {
+      void router.goGroup(destination, crumb.title, destinationTrail);
     };
   }
 
@@ -51,14 +49,14 @@ export function renderBreadcrumbs(region, trail = [], router = {}) {
 
   const crumbs = Array.isArray(trail) && trail.length > 0
     ? trail
-    : [{ title: 'Namespace catalog' }];
+    : [{ title: 'Groups', kind: 'groups', href: '#/groups', resourceHref: '/api/groups' }];
   const list = createViewElement('ol', { className: 'breadcrumb-list' });
 
   crumbs.forEach((crumb, index) => {
     const item = createViewElement('li', {
       className: `breadcrumb-item${index === 0 ? ' breadcrumb-item--root' : ''}`,
     });
-    const label = crumb?.title ?? 'Namespace catalog';
+    const label = crumb?.title ?? 'Groups';
     const isCurrent = index === crumbs.length - 1;
 
     if (index === 0) {
@@ -91,7 +89,11 @@ export function renderBreadcrumbs(region, trail = [], router = {}) {
       const link = createViewElement('a', {
         className: 'crumb',
         text: label,
-        attributes: { href, title: label },
+        attributes: {
+          href,
+          title: label,
+          'data-hal-href': crumb?.resourceHref,
+        },
       });
       link.addEventListener('click', (event) => {
         if (!isUnmodifiedPrimaryActivation(event)) {

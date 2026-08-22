@@ -122,6 +122,32 @@ function crumbSpans(root) {
 describe('breadcrumbs presentation (AC-LINK-1)', () => {
   beforeEach(() => installTestDocument());
 
+  it('routes the Groups crumb to the root collection instead of synthesizing a group repository URL', () => {
+    const region = new TestElement('nav');
+    const router = { goHome: vi.fn(), goGroup: vi.fn() };
+    renderBreadcrumbs(region, [
+      {
+        title: 'Groups',
+        kind: 'groups',
+        href: '#/groups',
+        resourceHref: '/api/groups',
+      },
+      {
+        title: 'engineering',
+        kind: 'group',
+        href: '#/groups/11111111-2222-3333-4444-555555555555',
+        resourceHref: '/api/groups/11111111-2222-3333-4444-555555555555',
+      },
+    ], router);
+
+    const root = crumbLinks(region)[0];
+    expect(root.getAttribute('href')).toBe('#/groups');
+    expect(root.getAttribute('data-hal-href')).toBe('/api/groups');
+    root.listeners.get('click')[0]({ button: 0, preventDefault() {} });
+    expect(router.goHome).toHaveBeenCalledTimes(1);
+    expect(router.goGroup).not.toHaveBeenCalled();
+  });
+
   it('a group crumb with a resolvable kind reaches the router goGroup action (preventDefault + primary activation)', () => {
     const region = new TestElement('nav');
     const invoked = [];
@@ -130,8 +156,18 @@ describe('breadcrumbs presentation (AC-LINK-1)', () => {
       goRepository(...args) { invoked.push(['goRepository', ...args]); },
     };
     const trail = [
-      { title: 'engineering', href: '/api/groups/11111111-2222-3333-4444-555555555555', kind: 'group' },
-      { title: 'platform', href: '/api/groups/22222222-2222-3333-4444-555555555555', kind: 'group' },
+      {
+        title: 'engineering',
+        href: '#/groups/11111111-2222-3333-4444-555555555555',
+        resourceHref: '/api/groups/11111111-2222-3333-4444-555555555555',
+        kind: 'group',
+      },
+      {
+        title: 'engineering/platform',
+        href: '#/groups/22222222-2222-3333-4444-555555555555',
+        resourceHref: '/api/groups/22222222-2222-3333-4444-555555555555',
+        kind: 'group',
+      },
     ];
 
     renderBreadcrumbs(region, trail, router);
@@ -141,7 +177,9 @@ describe('breadcrumbs presentation (AC-LINK-1)', () => {
     // current page and must never be a link.
     expect(links).toHaveLength(1);
     const link = links[0];
-    expect(link.getAttribute('href')).toBe('/api/groups/11111111-2222-3333-4444-555555555555');
+    expect(link.getAttribute('href')).toBe('#/groups/11111111-2222-3333-4444-555555555555');
+    expect(link.getAttribute('data-hal-href'))
+      .toBe('/api/groups/11111111-2222-3333-4444-555555555555');
     expect(link.listeners.get('click') ?? []).toHaveLength(1);
 
     const handler = link.listeners.get('click')[0];
@@ -170,8 +208,19 @@ describe('breadcrumbs presentation (AC-LINK-1)', () => {
       _links: { self: { href: '/api/repositories/33333333-4444-5555-6666-777777777777' } },
     };
     const trail = [
-      { title: 'engineering', href: '/api/groups/11111111-2222-3333-4444-555555555555', kind: 'group' },
-      { title: 'road-runner', href: '/api/repositories/33333333-4444-5555-6666-777777777777', kind: 'repository', representation: repository },
+      {
+        title: 'engineering',
+        href: '#/groups/11111111-2222-3333-4444-555555555555',
+        resourceHref: '/api/groups/11111111-2222-3333-4444-555555555555',
+        kind: 'group',
+      },
+      {
+        title: 'engineering/road-runner',
+        href: '#/repositories/33333333-4444-5555-6666-777777777777/code',
+        resourceHref: '/api/repositories/33333333-4444-5555-6666-777777777777',
+        kind: 'repository',
+        representation: repository,
+      },
       { title: 'current-page' },
     ];
 
@@ -181,7 +230,7 @@ describe('breadcrumbs presentation (AC-LINK-1)', () => {
     // Non-current crumbs: engineering (group) + road-runner (repository); the
     // last crumb is the current page and must never be a link.
     expect(links).toHaveLength(2);
-    const repoLink = links.find((node) => node.textContent === 'road-runner');
+    const repoLink = links.find((node) => node.textContent === 'engineering/road-runner');
     expect(repoLink).toBeTruthy();
     const handler = repoLink.listeners.get('click')[0];
     handler({ button: 0, preventDefault() {} });
@@ -189,9 +238,10 @@ describe('breadcrumbs presentation (AC-LINK-1)', () => {
     expect(invoked).toHaveLength(1);
     expect(invoked[0][0]).toBe('goRepository');
     expect(invoked[0][1]).toBe(repository);
-    expect(invoked[0][2]).toBe('road-runner');
+    expect(invoked[0][2]).toBe('engineering/road-runner');
     // The clicked repository crumb becomes the new current (trail up to it).
-    expect(invoked[0][3].map((c) => c.title)).toEqual(['engineering', 'road-runner']);
+    expect(invoked[0][3].map((c) => c.title))
+      .toEqual(['engineering', 'engineering/road-runner']);
   });
 
   it('a crumb without activation renders a truthful inert span, never a link-styled dead click', () => {

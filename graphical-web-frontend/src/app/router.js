@@ -1,10 +1,9 @@
 import { selectProjectDescriptionCandidate } from './repository-code-overview.js';
+import { format, parse } from './route-codec.js';
 
-// router.js — race-safe navigation and create management for the Magrathea Git
-// graphical-web preview. Every network destination comes from a live HAL
-// affordance or an already documented repository/group endpoint owned by the HAL
-// client. Repository state is accepted only for the page request and stable
-// repository identity that initiated it.
+// router.js — canonical browser-location orchestration over live HAL resources.
+// Browser-facing hashes contain stable identity only. Network requests continue
+// to use HAL relations and the existing HAL client boundary.
 
 const REPOSITORIES_NAVIGATION_REL = 'urn:magrathea-git:rel:repositories-navigation';
 const CREATE_ROOT_GROUP_REL = 'urn:magrathea-git:rel:create-root-group';
@@ -13,6 +12,8 @@ const CREATE_REPOSITORY_REL = 'urn:magrathea-git:rel:create-repository';
 const CODE_TREE_REL = 'urn:magrathea-git:rel:code-tree';
 const COMMITS_REL = 'urn:magrathea-git:rel:commits';
 const PULL_REQUESTS_REL = 'urn:magrathea-git:rel:pull-requests';
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
+const MAX_GROUP_ANCESTORS = 32;
 
 function nonBlankString(value) {
   if (typeof value !== 'string') return null;
@@ -20,12 +21,18 @@ function nonBlankString(value) {
   return normalized === '' ? null : normalized;
 }
 
+function canonicalUuid(value) {
+  const candidate = nonBlankString(value);
+  return candidate != null && UUID_PATTERN.test(candidate) ? candidate : null;
+}
+
 function emptyRootRepresentation() {
   return { groups: [] };
 }
 
-function emptyGroupRepresentation(groupHref) {
+function emptyGroupRepresentation(groupHref, groupId = null) {
   const representation = { children: [] };
+  if (groupId != null) representation.groupId = groupId;
   if (nonBlankString(groupHref) != null) {
     representation._links = { self: { href: groupHref } };
   }
@@ -43,6 +50,139 @@ function advertisedHref(representation, rel) {
   return link?.href ?? null;
 }
 
+function hrefPath(href) {
+  const candidate = nonBlankString(href);
+  if (candidate == null) return null;
+  try {
+    return new URL(candidate, 'http://forge.invalid').pathname.replace(/\/$/u, '') || '/';
+  } catch {
+    return candidate.split(/[?#]/u)[0]?.replace(/\/$/u, '') ?? null;
+  }
+}
+
+function isGroupsRootHref(href) {
+  return hrefPath(href) === '/api/groups';
+}
+
+function identityFromApiHref(href, resource) {
+  const path = hrefPath(href);
+  if (path == null) return null;
+  const match = path.match(new RegExp(`^/api/${resource}/([0-9a-f-]+)(?:/.*)?$`, 'u'));
+  return canonicalUuid(match?.[1]);
+}
+
+function groupIdOf(group) {
+  return canonicalUuid(group?.groupId)
+    ?? identityFromApiHref(advertisedHref(group, 'self'), 'groups');
+}
+
+function repositoryIdOf(repository) {
+  return canonicalUuid(repository?.repositoryId)
+    ?? identityFromApiHref(advertisedHref(repository, 'self'), 'repositories');
+}
+
+function groupApiHref(groupId) {
+  return `/api/groups/${groupId}`;
+}
+
+function repositoryApiHref(repositoryId) {
+  return `/api/repositories/${repositoryId}`;
+}
+
+function canonicalGroupTitle(group, fallback = null) {
+  return nonBlankString(group?.route)
+    ?? nonBlankString(group?.canonicalRoute)
+    ?? nonBlankString(group?.slug)
+    ?? nonBlankString(fallback)
+    ?? 'Group';
+}
+
+function canonicalRepositoryTitle(repository, fallback = null) {
+  return nonBlankString(repository?.canonicalPath)
+    ?? nonBlankString(repository?.canonicalRoute)
+    ?? nonBlankString(fallback)
+    ?? nonBlankString(repository?.name)
+    ?? 'Repository';
+}
+
+function descriptorHref(descriptor) {
+  if (descriptor == null) return null;
+  try {
+    return format(descriptor);
+  } catch {
+    return null;
+  }
+}
+
+function repositoryRoute(repositoryId, kind = 'repository-code', extra = {}) {
+  if (canonicalUuid(repositoryId) == null) return null;
+  const descriptor = { kind, repositoryId, ...extra };
+  return descriptorHref(descriptor) == null ? null : descriptor;
+}
+
+function groupRoute(groupId) {
+  if (canonicalUuid(groupId) == null) return null;
+  return { kind: 'group', groupId };
+}
+
+function routeSection(descriptor) {
+  switch (descriptor?.kind) {
+    case 'repository-commits':
+    case 'repository-commit':
+      return 'commits';
+    case 'repository-pull-requests':
+    case 'repository-pull-request':
+      return 'pull-requests';
+    default:
+      return 'code';
+  }
+}
+
+function withRoute(state, descriptor) {
+  return {
+    ...state,
+    route: descriptor ?? null,
+    routeHref: descriptorHref(descriptor),
+  };
+}
+
+function rootCrumb() {
+  return {
+    title: 'Groups',
+    kind: 'groups',
+    href: '#/groups',
+    resourceHref: '/api/groups',
+  };
+}
+
+function groupCrumb(group) {
+  const groupId = groupIdOf(group);
+  const descriptor = groupRoute(groupId);
+  return {
+    title: canonicalGroupTitle(group),
+    kind: 'group',
+    groupId,
+    href: descriptorHref(descriptor),
+    resourceHref: advertisedHref(group, 'self') ?? (groupId == null ? null : groupApiHref(groupId)),
+    representation: group,
+  };
+}
+
+function repositoryCrumb(repository, descriptor) {
+  const repositoryId = repositoryIdOf(repository);
+  const resolvedDescriptor = descriptor
+    ?? repositoryRoute(repositoryId, 'repository-code');
+  return {
+    title: canonicalRepositoryTitle(repository),
+    kind: 'repository',
+    repositoryId,
+    href: descriptorHref(resolvedDescriptor),
+    resourceHref: advertisedHref(repository, 'self')
+      ?? (repositoryId == null ? null : repositoryApiHref(repositoryId)),
+    representation: repository,
+  };
+}
+
 function repositoryNavigation(representation) {
   const links = representation?._links;
   if (!Object.prototype.hasOwnProperty.call(links ?? {}, REPOSITORIES_NAVIGATION_REL)) {
@@ -54,14 +194,23 @@ function repositoryNavigation(representation) {
 }
 
 // The repository-listing representation advertises a canonical
-// /groups/{id}/repositories surface. Its parent is the group context used only
-// for returning to that live group after repository creation.
+// /groups/{id}/repositories surface. Its parent group remains a separate API
+// resource and a separate canonical browser destination.
 function groupContextHref(repository) {
   const href = repositoryNavigation(repository)?.href
     ?? advertisedHref(repository, CREATE_REPOSITORY_REL);
   if (nonBlankString(href) == null) return null;
-  const group = href.replace(/\/repositories\/?$/, '');
+  const group = href.replace(/\/repositories\/?(?:\?.*)?$/u, '');
   return group === href ? null : group;
+}
+
+function parentGroupIdOf(repository) {
+  return canonicalUuid(repository?.parentGroupId)
+    ?? identityFromApiHref(
+      repositoryNavigation(repository)?.href
+        ?? advertisedHref(repository, CREATE_REPOSITORY_REL),
+      'groups',
+    );
 }
 
 function repositoryIdentity(repository) {
@@ -104,7 +253,29 @@ function relationWithFallback(primary, fallback, rel) {
   return advertisedHref(primary, rel) ?? advertisedHref(fallback, rel);
 }
 
-export function createRouter({ rootEl, halClient, render }) {
+function groupDestination(destination) {
+  if (typeof destination === 'string') {
+    if (isGroupsRootHref(destination)) return { root: true };
+    const groupId = identityFromApiHref(destination, 'groups');
+    return {
+      root: false,
+      groupId,
+      href: destination,
+      representation: null,
+    };
+  }
+  const representation = destination && typeof destination === 'object' ? destination : null;
+  const groupId = groupIdOf(representation);
+  return {
+    root: false,
+    groupId,
+    href: advertisedHref(representation, 'self')
+      ?? (groupId == null ? null : groupApiHref(groupId)),
+    representation,
+  };
+}
+
+export function createRouter({ rootEl, halClient, render, routeHistory = null }) {
   // rootEl remains part of the application composition contract even though the
   // router delegates all DOM writes to render.
   void rootEl;
@@ -118,6 +289,8 @@ export function createRouter({ rootEl, halClient, render }) {
   let blobSequence = 0;
   let pullRequestsSequence = 0;
   let pullRequestDetailSequence = 0;
+  let stopHistory = () => {};
+  let started = false;
 
   function navigate(nextState) {
     state = nextState;
@@ -151,11 +324,20 @@ export function createRouter({ rootEl, halClient, render }) {
     return true;
   }
 
-  async function fetchGroup(groupHref) {
+  function publishRoute(descriptor, mode) {
+    if (descriptor == null || mode === 'none') return descriptorHref(descriptor);
+    if (mode === 'replace') return routeHistory?.replace?.(descriptor) ?? descriptorHref(descriptor);
+    return routeHistory?.push?.(descriptor) ?? descriptorHref(descriptor);
+  }
+
+  async function fetchGroup(groupHref, groupId = null) {
     try {
       return { representation: await halClient.fetchHref(groupHref), offline: false };
     } catch {
-      return { representation: emptyGroupRepresentation(groupHref), offline: true };
+      return {
+        representation: emptyGroupRepresentation(groupHref, groupId),
+        offline: true,
+      };
     }
   }
 
@@ -168,29 +350,140 @@ export function createRouter({ rootEl, halClient, render }) {
   }
 
   async function fetchReposOrNull(group, groupHref) {
+    if (isGroupsRootHref(groupHref)) return null;
     const advertised = repositoryNavigation(group);
     try {
       if (advertised !== null) {
         return advertised.href == null ? null : await halClient.fetchHref(advertised.href);
       }
-      // The backend group detail intentionally omits repository navigation; the
-      // HAL client owns the documented repository-listing fallback.
+      // The backend group detail can omit repository navigation; the HAL client
+      // owns the documented group repository-listing fallback.
       return await halClient.fetchRepos(groupHref);
     } catch {
       return null;
     }
   }
 
-  function repositoryState({ repository, fallback, title, trail, loading }) {
-    const resolved = repository ?? fallback ?? {};
+  async function resolveGroupContext(target, pageToken) {
+    const chain = [target];
+    const seen = new Set();
+    const targetId = groupIdOf(target);
+    if (targetId != null) seen.add(targetId);
+    let current = target;
+    let contextError = null;
+
+    for (let depth = 0; ; depth += 1) {
+      const parentId = canonicalUuid(current?.parentGroupId);
+      if (nonBlankString(current?.parentGroupId) != null && parentId == null) {
+        contextError = 'Namespace parent identity is invalid.';
+        break;
+      }
+      if (parentId == null) break;
+      if (seen.has(parentId)) {
+        contextError = 'Namespace parent cycle detected.';
+        break;
+      }
+      if (depth >= MAX_GROUP_ANCESTORS) {
+        contextError = `Namespace ancestry exceeds ${MAX_GROUP_ANCESTORS} groups.`;
+        break;
+      }
+      seen.add(parentId);
+
+      let parent;
+      try {
+        parent = await halClient.fetchHref(groupApiHref(parentId));
+      } catch {
+        contextError = 'Namespace parent context could not be loaded.';
+        break;
+      }
+      if (!pageIsCurrent(pageToken)) return { stale: true };
+      if (groupIdOf(parent) !== parentId) {
+        contextError = 'Namespace parent response did not match the requested identity.';
+        break;
+      }
+      chain.unshift(parent);
+      current = parent;
+    }
+
     return {
+      stale: false,
+      chain,
+      breadcrumbs: [rootCrumb(), ...chain.map(groupCrumb)],
+      contextError,
+    };
+  }
+
+  async function resolveRepositoryContext(repository, descriptor, pageToken) {
+    const parentGroupId = parentGroupIdOf(repository);
+    if (parentGroupId == null) {
+      return {
+        stale: false,
+        parentGroup: null,
+        breadcrumbs: [rootCrumb(), repositoryCrumb(repository, descriptor)],
+        contextError: nonBlankString(repository?.parentGroupId) != null
+          ? 'Repository parent identity is invalid.'
+          : 'Repository parent context is unavailable.',
+      };
+    }
+
+    let parentGroup;
+    try {
+      parentGroup = await halClient.fetchHref(groupApiHref(parentGroupId));
+    } catch {
+      return {
+        stale: false,
+        parentGroup: null,
+        breadcrumbs: [rootCrumb(), repositoryCrumb(repository, descriptor)],
+        contextError: 'Repository parent group could not be loaded.',
+      };
+    }
+    if (!pageIsCurrent(pageToken)) return { stale: true };
+    if (groupIdOf(parentGroup) !== parentGroupId) {
+      return {
+        stale: false,
+        parentGroup: null,
+        breadcrumbs: [rootCrumb(), repositoryCrumb(repository, descriptor)],
+        contextError: 'Repository parent response did not match the requested identity.',
+      };
+    }
+
+    const groupContext = await resolveGroupContext(parentGroup, pageToken);
+    if (groupContext.stale) return groupContext;
+    return {
+      stale: false,
+      parentGroup,
+      breadcrumbs: [
+        ...groupContext.breadcrumbs,
+        repositoryCrumb(repository, descriptor),
+      ],
+      contextError: groupContext.contextError,
+    };
+  }
+
+  function repositoryState({
+    repository,
+    fallback,
+    title,
+    trail,
+    loading,
+    descriptor,
+    parentGroup = null,
+    contextError = null,
+  }) {
+    const resolved = repository ?? fallback ?? {};
+    const parentHref = advertisedHref(parentGroup, 'self');
+    return withRoute({
       kind: 'repositories',
-      title: title ?? resolved?.name ?? fallback?.name ?? 'Repository',
+      title: canonicalRepositoryTitle(resolved, title ?? fallback?.name),
       representation: resolved,
       offline: false,
       loading,
       breadcrumbs: Array.isArray(trail) ? trail : [],
-      groupHref: groupContextHref(resolved) ?? groupContextHref(fallback),
+      parentGroup,
+      contextError,
+      groupHref: parentHref
+        ?? groupContextHref(resolved)
+        ?? groupContextHref(fallback),
       repositoriesNavigation: repositoryNavigation(resolved)
         ?? repositoryNavigation(fallback),
       create: {
@@ -201,82 +494,146 @@ export function createRouter({ rootEl, halClient, render }) {
         commits: relationWithFallback(resolved, fallback, COMMITS_REL),
         pullRequests: relationWithFallback(resolved, fallback, PULL_REQUESTS_REL),
       },
-      section: 'code',
-    };
+      section: routeSection(descriptor),
+    }, descriptor);
   }
 
   // Home: render retained context immediately, then accept only the response for
-  // this navigation request.
-  async function goHome() {
+  // this navigation request. /api/groups is always the root collection and never
+  // participates in group repository fallback construction.
+  async function goHomeInternal(mode = 'push', navigationError = null) {
+    const descriptor = { kind: 'groups' };
+    publishRoute(descriptor, mode);
     const pageToken = beginPageNavigation();
     const retainedRoot = state?.kind === 'groups'
-      && state.href == null
+      && state?.route?.kind === 'groups'
       && Array.isArray(state.representation?.groups)
       ? state.representation
       : emptyRootRepresentation();
-    navigate({
+    navigate(withRoute({
       kind: 'groups',
       href: null,
       title: 'Groups',
       representation: retainedRoot,
       offline: false,
       loading: true,
-      breadcrumbs: [],
+      navigationError,
+      breadcrumbs: [rootCrumb()],
       create: { rootGroup: advertisedHref(retainedRoot, CREATE_ROOT_GROUP_REL) },
-    });
+    }, descriptor));
 
     const { representation, offline } = await fetchRoot();
     if (!pageIsCurrent(pageToken)) return;
-    navigate({
+    navigate(withRoute({
       kind: 'groups',
       href: null,
       title: 'Groups',
       representation,
       offline,
       loading: false,
-      breadcrumbs: [],
+      navigationError,
+      breadcrumbs: [rootCrumb()],
       create: { rootGroup: advertisedHref(representation, CREATE_ROOT_GROUP_REL) },
-    });
+    }, descriptor));
   }
 
-  // Group: load immediate child groups and the corresponding repository listing.
-  async function goGroup(groupHref, title, trail = []) {
-    const sameGroup = state?.kind === 'groups' && state.href === groupHref;
+  async function goHome() {
+    return goHomeInternal('push');
+  }
+
+  // Group: load the selected stable identity, then reconstruct its canonical
+  // parent trail from bounded, cycle-protected group representations.
+  async function goGroupInternal(destination, title, trail = [], mode = 'push') {
+    const target = groupDestination(destination);
+    if (target.root) return goHomeInternal(mode);
+
+    const descriptor = groupRoute(target.groupId);
+    publishRoute(descriptor, mode);
+    const sameGroup = state?.kind === 'groups'
+      && target.groupId != null
+      && groupIdOf(state.representation) === target.groupId;
     const retained = sameGroup ? state : null;
     const pageToken = beginPageNavigation();
-    const pageTitle = title ?? retained?.title ?? 'Group';
-    const breadcrumbs = Array.isArray(trail) ? trail : [];
-    const loadingState = {
+    const pageTitle = canonicalGroupTitle(target.representation, retained?.title ?? title);
+    const suppliedBreadcrumbs = Array.isArray(trail) && trail.length > 0
+      ? trail
+      : [rootCrumb()];
+    const loadingRepresentation = retained?.representation
+      ?? target.representation
+      ?? emptyGroupRepresentation(target.href, target.groupId);
+    const loadingState = withRoute({
       kind: 'groups',
-      href: groupHref,
+      href: target.href,
       title: pageTitle,
-      representation: retained?.representation ?? emptyGroupRepresentation(groupHref),
+      representation: loadingRepresentation,
       offline: false,
       loading: true,
-      breadcrumbs,
-    };
+      breadcrumbs: suppliedBreadcrumbs,
+      groupHref: target.href,
+    }, descriptor);
     if (retained?.repositories != null) loadingState.repositories = retained.repositories;
     navigate(loadingState);
 
-    const { representation: group, offline } = await fetchGroup(groupHref);
+    if (nonBlankString(target.href) == null) {
+      if (pageIsCurrent(pageToken)) {
+        navigate({
+          ...loadingState,
+          loading: false,
+          offline: true,
+          contextError: 'Group resource relation is unavailable.',
+        });
+      }
+      return;
+    }
+
+    const { representation: group, offline } = await fetchGroup(target.href, target.groupId);
     if (!pageIsCurrent(pageToken)) return;
-    const repos = await fetchReposOrNull(group, groupHref);
+    if (target.groupId != null
+      && groupIdOf(group) != null
+      && groupIdOf(group) !== target.groupId) {
+      navigate({
+        ...loadingState,
+        loading: false,
+        offline: true,
+        contextError: 'Group response did not match the requested identity.',
+      });
+      return;
+    }
+    if (offline) {
+      navigate({
+        ...loadingState,
+        title: canonicalGroupTitle(group, pageTitle),
+        representation: group,
+        loading: false,
+        offline: true,
+      });
+      return;
+    }
+
+    const context = await resolveGroupContext(group, pageToken);
+    if (context.stale || !pageIsCurrent(pageToken)) return;
+    const repos = await fetchReposOrNull(group, target.href);
     if (!pageIsCurrent(pageToken)) return;
-    navigate({
+    navigate(withRoute({
       kind: 'groups',
-      href: groupHref,
-      title: title ?? group?.slug ?? pageTitle,
+      href: target.href,
+      title: canonicalGroupTitle(group, pageTitle),
       representation: group,
       repositories: repos,
-      offline,
+      offline: false,
       loading: false,
-      breadcrumbs,
+      breadcrumbs: context.breadcrumbs,
+      contextError: context.contextError,
       create: {
         subgroup: advertisedHref(group, CREATE_SUBGROUP_REL),
         repository: advertisedHref(repos, CREATE_REPOSITORY_REL),
       },
-      groupHref,
-    });
+      groupHref: advertisedHref(group, 'self') ?? target.href,
+    }, descriptor));
+  }
+
+  async function goGroup(destination, title, trail = []) {
+    return goGroupInternal(destination, title, trail, 'push');
   }
 
   async function fetchTreeResult(href, path) {
@@ -369,9 +726,8 @@ export function createRouter({ rootEl, halClient, render }) {
     });
   }
 
-  // The default Code surface loads the root tree and bounded commit history in
-  // parallel. Only after both requests settle is a deterministic root README or
-  // project.md candidate fetched through the real file endpoint.
+  // The repository work surface loads the root tree and bounded commit history
+  // in parallel. Destination-specific detail is admitted only afterward.
   async function loadDefaultRepositoryCode(pageToken, identity) {
     if (!repositoryPageIsCurrent(pageToken, identity)) return;
     const treeHref = state?.code?.tree;
@@ -400,6 +756,7 @@ export function createRouter({ rootEl, halClient, render }) {
       },
       projectDescription: null,
       blob: undefined,
+      commitDetail: undefined,
     });
 
     const [treeResult, commitsResult] = await Promise.all([
@@ -433,24 +790,201 @@ export function createRouter({ rootEl, halClient, render }) {
     }
   }
 
+  function selectCommitDetail(pageToken, identity, objectId) {
+    if (!repositoryPageIsCurrent(pageToken, identity)) return;
+    const commits = state?.commits;
+    const representation = Array.isArray(commits?.representation?.commits)
+      ? commits.representation.commits.find((commit) => commit?.objectId === objectId) ?? null
+      : null;
+    navigate({
+      ...state,
+      commitDetail: {
+        objectId,
+        representation,
+        offline: commits?.offline === true || representation == null,
+        loading: false,
+      },
+    });
+  }
+
+  async function loadBlobDestination(pageToken, identity, descriptor) {
+    if (!repositoryPageIsCurrent(pageToken, identity)) return;
+    const repositoryId = descriptor.repositoryId;
+    const commitId = descriptor.commitId;
+    const requestedPath = descriptor.pathSegments.join('/');
+    const requestId = ++blobSequence;
+    const canFetch = typeof halClient?.fetchFile === 'function';
+    navigate({
+      ...state,
+      section: 'code',
+      blob: { representation: null, offline: !canFetch, loading: canFetch },
+    });
+    if (!canFetch) return;
+
+    let representation;
+    let offline = false;
+    try {
+      representation = await halClient.fetchFile(repositoryId, commitId, requestedPath);
+    } catch {
+      representation = null;
+      offline = true;
+    }
+    if (!repositoryPageIsCurrent(pageToken, identity)
+      || requestId !== blobSequence
+      || state?.routeHref !== descriptorHref(descriptor)) return;
+
+    const responsePath = nonBlankString(representation?.path);
+    const responseCommitId = nonBlankString(representation?.commitId);
+    const responseRepositoryId = nonBlankString(representation?.repositoryId);
+    const identityMismatch = representation == null
+      || (responsePath != null && responsePath !== requestedPath)
+      || (responseCommitId != null && responseCommitId !== commitId)
+      || (responseRepositoryId != null && responseRepositoryId !== repositoryId);
+    navigate({
+      ...state,
+      blob: {
+        representation: identityMismatch ? null : representation,
+        offline: offline || identityMismatch,
+        loading: false,
+      },
+    });
+  }
+
+  async function loadPullRequests(pageToken, identity) {
+    if (!repositoryPageIsCurrent(pageToken, identity)) return;
+    const href = state?.code?.pullRequests;
+    const requestId = ++pullRequestsSequence;
+    const canFetch = nonBlankString(href) != null
+      && typeof halClient?.fetchPullRequests === 'function';
+    navigate({
+      ...state,
+      section: 'pull-requests',
+      pullRequests: { representation: null, offline: !canFetch, loading: canFetch },
+    });
+    if (!canFetch) return;
+
+    let representation;
+    let offline = false;
+    try {
+      representation = await halClient.fetchPullRequests(href);
+    } catch {
+      representation = null;
+      offline = true;
+    }
+    if (!repositoryPageIsCurrent(pageToken, identity)
+      || requestId !== pullRequestsSequence
+      || state?.code?.pullRequests !== href) return;
+    navigate({
+      ...state,
+      pullRequests: { representation, offline, loading: false },
+    });
+  }
+
+  async function loadPullRequestDetail(pageToken, identity, pullRequestId) {
+    if (!repositoryPageIsCurrent(pageToken, identity)) return;
+    const href = state?.code?.pullRequests;
+    const requestId = ++pullRequestDetailSequence;
+    const canFetch = nonBlankString(href) != null
+      && nonBlankString(pullRequestId) != null
+      && typeof halClient?.fetchPullRequest === 'function';
+    navigate({
+      ...state,
+      section: 'pull-requests',
+      pullRequestDetail: { representation: null, offline: !canFetch, loading: canFetch },
+    });
+    if (!canFetch) return;
+
+    let representation;
+    let offline = false;
+    try {
+      representation = await halClient.fetchPullRequest(href, pullRequestId);
+    } catch {
+      representation = null;
+      offline = true;
+    }
+    if (!repositoryPageIsCurrent(pageToken, identity)
+      || requestId !== pullRequestDetailSequence
+      || state?.code?.pullRequests !== href) return;
+
+    const responseId = nonBlankString(String(representation?.pullRequestId ?? ''));
+    const responseRepositoryId = nonBlankString(representation?.repositoryId);
+    const identityMismatch = representation == null
+      || (responseId != null && responseId !== pullRequestId)
+      || (responseRepositoryId != null
+        && responseRepositoryId !== state?.representation?.repositoryId);
+    navigate({
+      ...state,
+      pullRequestDetail: {
+        representation: identityMismatch ? null : representation,
+        offline: offline || identityMismatch,
+        loading: false,
+      },
+    });
+  }
+
+  async function loadRepositoryDestination(pageToken, identity, descriptor) {
+    await loadDefaultRepositoryCode(pageToken, identity);
+    if (!repositoryPageIsCurrent(pageToken, identity)) return;
+
+    switch (descriptor?.kind) {
+      case 'repository-commit':
+        selectCommitDetail(pageToken, identity, descriptor.objectId);
+        break;
+      case 'repository-blob':
+        await loadBlobDestination(pageToken, identity, descriptor);
+        break;
+      case 'repository-pull-requests':
+        await loadPullRequests(pageToken, identity);
+        break;
+      case 'repository-pull-request':
+        await loadPullRequests(pageToken, identity);
+        if (repositoryPageIsCurrent(pageToken, identity)) {
+          await loadPullRequestDetail(pageToken, identity, descriptor.pullRequestId);
+        }
+        break;
+      default:
+        break;
+    }
+  }
+
   // Repository: resolve the selected summary through its advertised self link,
-  // reject identity drift, then build the root Code overview.
-  async function goRepository(repository, title, trail = []) {
+  // reconstruct canonical namespace context, then restore the exact route-owned
+  // section/detail without accepting identity drift.
+  async function goRepositoryInternal(
+    selected,
+    title,
+    trail = [],
+    descriptor = null,
+    mode = 'push',
+  ) {
+    const selectedRepositoryId = repositoryIdOf(selected);
+    const resolvedDescriptor = descriptor
+      ?? repositoryRoute(selectedRepositoryId, 'repository-code');
+    publishRoute(resolvedDescriptor, mode);
     const pageToken = beginPageNavigation();
-    const selectedIdentity = repositoryIdentity(repository);
-    const selfHref = advertisedHref(repository, 'self');
+    const selectedIdentity = repositoryIdentity(selected);
+    const selfHref = advertisedHref(selected, 'self')
+      ?? (selectedRepositoryId == null ? null : repositoryApiHref(selectedRepositoryId));
+    const loadingTrail = Array.isArray(trail) && trail.length > 0
+      ? trail
+      : [rootCrumb(), repositoryCrumb(selected, resolvedDescriptor)];
     const summary = repositoryState({
-      repository,
-      fallback: repository,
+      repository: selected,
+      fallback: selected,
       title,
-      trail,
+      trail: loadingTrail,
       loading: selfHref != null,
+      descriptor: resolvedDescriptor,
     });
     navigate(summary);
 
     if (selfHref == null) {
-      navigate({ ...summary, loading: false });
-      await loadDefaultRepositoryCode(pageToken, selectedIdentity);
+      navigate({
+        ...summary,
+        loading: false,
+        offline: true,
+        contextError: 'Repository resource relation is unavailable.',
+      });
       return;
     }
 
@@ -465,29 +999,51 @@ export function createRouter({ rootEl, halClient, render }) {
     }
     if (!pageIsCurrent(pageToken)) return;
 
-    const resolved = detail && typeof detail === 'object' ? detail : repository;
-    if (resolved !== repository && !fetchedDetailMatchesSelection(repository, resolved)) {
+    const resolved = detail && typeof detail === 'object' ? detail : selected;
+    if (resolved !== selected && !fetchedDetailMatchesSelection(selected, resolved)) {
       navigate({ ...summary, loading: false, offline: true });
       return;
     }
 
+    const detailLoading = repositoryState({
+      repository: resolved,
+      fallback: selected,
+      title,
+      trail: loadingTrail,
+      loading: true,
+      descriptor: resolvedDescriptor,
+    });
+    navigate(detailLoading);
+
+    const context = await resolveRepositoryContext(resolved, resolvedDescriptor, pageToken);
+    if (context.stale || !pageIsCurrent(pageToken)) return;
     const resolvedState = repositoryState({
       repository: resolved,
-      fallback: repository,
+      fallback: selected,
       title,
-      trail,
+      trail: context.breadcrumbs,
       loading: false,
+      descriptor: resolvedDescriptor,
+      parentGroup: context.parentGroup,
+      contextError: context.contextError,
     });
     navigate(resolvedState);
     const resolvedIdentity = repositoryIdentity(resolved) ?? selectedIdentity;
-    await loadDefaultRepositoryCode(pageToken, resolvedIdentity);
+    await loadRepositoryDestination(pageToken, resolvedIdentity, resolvedDescriptor);
   }
 
-  // Browse a tree level through the advertised code-tree affordance. Root tree
-  // navigation refreshes the overview source; nested navigation preserves the
-  // captured root tree so returning to Code restores repository context.
+  async function goRepository(repository, title, trail = []) {
+    return goRepositoryInternal(repository, title, trail, null, 'push');
+  }
+
+  // Browse a tree level through the advertised code-tree affordance. Directory
+  // browsing stays within the repository Code destination because the canonical
+  // codec intentionally defines blob identity, not mutable directory UI state.
   async function openDirectory(path) {
     if (state?.kind !== 'repositories') return;
+    const repositoryId = repositoryIdOf(state.representation);
+    const descriptor = repositoryRoute(repositoryId, 'repository-code');
+    publishRoute(descriptor, 'push');
     const pageToken = activePageToken;
     const identity = repositoryIdentity(state.representation);
     const treeHref = state?.code?.tree;
@@ -499,7 +1055,7 @@ export function createRouter({ rootEl, halClient, render }) {
     const canFetch = nonBlankString(treeHref) != null
       && typeof halClient?.fetchTree === 'function';
     const retainedTree = state?.tree?.representation ?? null;
-    navigate({
+    navigate(withRoute({
       ...state,
       section: 'code',
       tree: {
@@ -515,7 +1071,8 @@ export function createRouter({ rootEl, halClient, render }) {
         },
       } : {}),
       blob: undefined,
-    });
+      commitDetail: undefined,
+    }, descriptor));
 
     const result = await fetchTreeResult(treeHref, requestedPath);
     if (!repositoryPageIsCurrent(pageToken, identity)
@@ -531,9 +1088,9 @@ export function createRouter({ rootEl, halClient, render }) {
     }
   }
 
-  // Open a blob with the exact current repository id, captured tree commit id,
-  // and selected path. A response carrying a different explicit identity is not
-  // admitted into the current page.
+  // Open a blob with exact repository, commit, and path identity. A canonical
+  // route is pushed when the identity satisfies the route codec; legacy callers
+  // with incomplete object IDs still receive the existing truthful API result.
   async function openFile(path) {
     if (state?.kind !== 'repositories') return;
     const pageToken = activePageToken;
@@ -541,6 +1098,19 @@ export function createRouter({ rootEl, halClient, render }) {
     const repositoryId = nonBlankString(state?.representation?.repositoryId);
     const commitId = treeCommitId(state?.tree?.representation);
     const requestedPath = nonBlankString(path);
+    const descriptor = repositoryId != null && commitId != null && requestedPath != null
+      ? repositoryRoute(repositoryId, 'repository-blob', {
+        commitId,
+        pathSegments: requestedPath.split('/'),
+      })
+      : null;
+    publishRoute(descriptor, 'push');
+    if (descriptor != null) {
+      navigate(withRoute(state, descriptor));
+      await loadBlobDestination(pageToken, identity, descriptor);
+      return;
+    }
+
     const requestId = ++blobSequence;
     const hasIdentity = repositoryId != null && commitId != null && requestedPath != null;
     navigate({
@@ -587,13 +1157,17 @@ export function createRouter({ rootEl, halClient, render }) {
 
   async function goCode() {
     if (state?.kind !== 'repositories') return;
+    const descriptor = repositoryRoute(repositoryIdOf(state.representation), 'repository-code');
+    publishRoute(descriptor, 'push');
     blobSequence += 1;
     pullRequestDetailSequence += 1;
     const rootTree = state?.rootTree;
-    navigate({
+    navigate(withRoute({
       ...state,
       section: 'code',
       blob: undefined,
+      commitDetail: undefined,
+      pullRequestDetail: undefined,
       ...(rootTree?.representation != null ? {
         tree: {
           representation: rootTree.representation,
@@ -601,21 +1175,14 @@ export function createRouter({ rootEl, halClient, render }) {
           loading: rootTree.loading === true,
         },
       } : {}),
-    });
+    }, descriptor));
     if (rootTree?.representation == null && rootTree?.loading !== true) {
       await openDirectory('');
     }
   }
 
-  async function goCommits() {
-    if (state?.kind !== 'repositories') return;
-    const pageToken = activePageToken;
-    const identity = repositoryIdentity(state.representation);
-    blobSequence += 1;
-    pullRequestDetailSequence += 1;
-    navigate({ ...state, section: 'commits' });
-    if (state?.commits?.representation != null || state?.commits?.loading === true) return;
-
+  async function ensureCommits(pageToken, identity) {
+    if (state?.commits?.representation != null) return;
     const href = state?.code?.commits;
     const requestId = ++commitsSequence;
     const canFetch = nonBlankString(href) != null
@@ -632,111 +1199,187 @@ export function createRouter({ rootEl, halClient, render }) {
     navigate({ ...state, commits: { ...result, loading: false } });
   }
 
-  async function goPullRequests() {
+  async function goCommits() {
     if (state?.kind !== 'repositories') return;
+    const descriptor = repositoryRoute(repositoryIdOf(state.representation), 'repository-commits');
+    publishRoute(descriptor, 'push');
     const pageToken = activePageToken;
     const identity = repositoryIdentity(state.representation);
     blobSequence += 1;
     pullRequestDetailSequence += 1;
-    navigate({ ...state, section: 'pull-requests', pullRequestDetail: undefined });
+    navigate(withRoute({
+      ...state,
+      section: 'commits',
+      blob: undefined,
+      commitDetail: undefined,
+      pullRequestDetail: undefined,
+    }, descriptor));
+    await ensureCommits(pageToken, identity);
+  }
+
+  async function goCommit(objectId) {
+    if (state?.kind !== 'repositories') return;
+    const repositoryId = repositoryIdOf(state.representation);
+    const descriptor = repositoryRoute(repositoryId, 'repository-commit', { objectId });
+    if (descriptor == null) return;
+    publishRoute(descriptor, 'push');
+    const pageToken = activePageToken;
+    const identity = repositoryIdentity(state.representation);
+    blobSequence += 1;
+    pullRequestDetailSequence += 1;
+    navigate(withRoute({
+      ...state,
+      section: 'commits',
+      blob: undefined,
+      pullRequestDetail: undefined,
+      commitDetail: { objectId, representation: null, offline: false, loading: true },
+    }, descriptor));
+    await ensureCommits(pageToken, identity);
+    selectCommitDetail(pageToken, identity, objectId);
+  }
+
+  async function goPullRequests() {
+    if (state?.kind !== 'repositories') return;
+    const descriptor = repositoryRoute(
+      repositoryIdOf(state.representation),
+      'repository-pull-requests',
+    );
+    publishRoute(descriptor, 'push');
+    const pageToken = activePageToken;
+    const identity = repositoryIdentity(state.representation);
+    blobSequence += 1;
+    pullRequestDetailSequence += 1;
+    navigate(withRoute({
+      ...state,
+      section: 'pull-requests',
+      blob: undefined,
+      commitDetail: undefined,
+      pullRequestDetail: undefined,
+    }, descriptor));
     if (state?.pullRequests?.representation != null
       || state?.pullRequests?.loading === true) return;
-
-    const href = state?.code?.pullRequests;
-    const requestId = ++pullRequestsSequence;
-    const canFetch = nonBlankString(href) != null
-      && typeof halClient?.fetchPullRequests === 'function';
-    navigate({
-      ...state,
-      pullRequests: { representation: null, offline: !canFetch, loading: canFetch },
-    });
-    if (!canFetch) return;
-
-    let representation;
-    let offline = false;
-    try {
-      representation = await halClient.fetchPullRequests(href);
-    } catch {
-      representation = null;
-      offline = true;
-    }
-    if (!repositoryPageIsCurrent(pageToken, identity)
-      || requestId !== pullRequestsSequence
-      || state?.code?.pullRequests !== href) return;
-    navigate({
-      ...state,
-      pullRequests: { representation, offline, loading: false },
-    });
+    await loadPullRequests(pageToken, identity);
   }
 
   async function openPullRequest(pullRequestId) {
     if (state?.kind !== 'repositories') return;
+    const requestedId = nonBlankString(String(pullRequestId ?? ''));
+    const descriptor = requestedId == null ? null : repositoryRoute(
+      repositoryIdOf(state.representation),
+      'repository-pull-request',
+      { pullRequestId: requestedId },
+    );
+    if (descriptor == null) return;
+    publishRoute(descriptor, 'push');
     const pageToken = activePageToken;
     const identity = repositoryIdentity(state.representation);
-    const href = state?.code?.pullRequests;
-    const requestedId = nonBlankString(String(pullRequestId ?? ''));
-    const requestId = ++pullRequestDetailSequence;
-    const canFetch = nonBlankString(href) != null
-      && requestedId != null
-      && typeof halClient?.fetchPullRequest === 'function';
-    navigate({
+    blobSequence += 1;
+    navigate(withRoute({
       ...state,
       section: 'pull-requests',
-      pullRequestDetail: { representation: null, offline: !canFetch, loading: canFetch },
-    });
-    if (!canFetch) return;
+      blob: undefined,
+      commitDetail: undefined,
+    }, descriptor));
+    await loadPullRequestDetail(pageToken, identity, requestedId);
+  }
 
-    let representation;
-    let offline = false;
-    try {
-      representation = await halClient.fetchPullRequest(href, requestedId);
-    } catch {
-      representation = null;
-      offline = true;
+  async function restoreRoute(descriptor) {
+    switch (descriptor.kind) {
+      case 'groups':
+        return goHomeInternal('none');
+      case 'group':
+        return goGroupInternal(
+          {
+            groupId: descriptor.groupId,
+            _links: { self: { href: groupApiHref(descriptor.groupId) } },
+          },
+          null,
+          [],
+          'none',
+        );
+      default: {
+        const selected = {
+          repositoryId: descriptor.repositoryId,
+          _links: { self: { href: repositoryApiHref(descriptor.repositoryId) } },
+        };
+        return goRepositoryInternal(selected, null, [], descriptor, 'none');
+      }
     }
-    if (!repositoryPageIsCurrent(pageToken, identity)
-      || requestId !== pullRequestDetailSequence
-      || state?.code?.pullRequests !== href) return;
+  }
 
-    const responseId = nonBlankString(String(representation?.pullRequestId ?? ''));
-    const responseRepositoryId = nonBlankString(representation?.repositoryId);
-    const identityMismatch = representation == null
-      || (responseId != null && responseId !== requestedId)
-      || (responseRepositoryId != null
-        && responseRepositoryId !== state?.representation?.repositoryId);
-    navigate({
-      ...state,
-      pullRequestDetail: {
-        representation: identityMismatch ? null : representation,
-        offline: offline || identityMismatch,
-        loading: false,
-      },
-    });
+  async function restoreHash(hash) {
+    let descriptor;
+    try {
+      descriptor = parse(hash);
+    } catch {
+      routeHistory?.replace?.({ kind: 'groups' });
+      return goHomeInternal(
+        'none',
+        'The requested browser location is invalid. The Groups collection was restored.',
+      );
+    }
+    return restoreRoute(descriptor);
+  }
+
+  async function start() {
+    if (!started) {
+      stopHistory = routeHistory?.subscribe?.((hash) => {
+        void restoreHash(hash);
+      }) ?? (() => {});
+      started = true;
+    }
+    const hash = routeHistory?.currentHash?.() ?? '';
+    if (nonBlankString(hash) == null) {
+      routeHistory?.replace?.({ kind: 'groups' });
+      return goHomeInternal('none');
+    }
+    return restoreHash(hash);
+  }
+
+  function dispose() {
+    stopHistory();
+    stopHistory = () => {};
+    started = false;
+  }
+
+  async function refreshCurrent() {
+    if (state?.route != null) return restoreRoute(state.route);
+    if (state?.kind === 'groups' && state?.href != null) {
+      return goGroupInternal(state.href, state.title, state.breadcrumbs, 'none');
+    }
+    return goHomeInternal('none');
   }
 
   // Create actions post through the advertised mutation affordance, then reload
-  // the exact context captured when the action began.
+  // the exact context captured when the action began without creating a duplicate
+  // browser-history entry.
   async function createRootGroup(slug) {
     await halClient.createRootGroup(slug);
-    await goHome();
+    await goHomeInternal('none');
   }
 
   async function createSubgroup(groupHref, slug) {
     const trail = Array.isArray(state?.breadcrumbs) ? [...state.breadcrumbs] : [];
     await halClient.createSubgroup(groupHref, slug);
-    await goGroup(groupHref, null, trail);
+    await goGroupInternal(groupHref, null, trail, 'none');
   }
 
   async function createRepository(listingHref, name) {
+    const parentGroup = state?.parentGroup;
     const groupHref = state?.groupHref;
     const trail = Array.isArray(state?.breadcrumbs) ? [...state.breadcrumbs] : [];
     await halClient.createRepository(listingHref, name);
-    if (nonBlankString(groupHref) != null) {
-      await goGroup(groupHref, null, trail);
+    if (parentGroup != null) {
+      await goGroupInternal(parentGroup, null, trail.slice(0, -1), 'none');
+    } else if (nonBlankString(groupHref) != null) {
+      await goGroupInternal(groupHref, null, trail, 'none');
     }
   }
 
   return {
+    start,
+    dispose,
+    refreshCurrent,
     goHome,
     goGroup,
     goRepository,
@@ -744,6 +1387,7 @@ export function createRouter({ rootEl, halClient, render }) {
     openFile,
     goCode,
     goCommits,
+    goCommit,
     goPullRequests,
     openPullRequest,
     createRootGroup,

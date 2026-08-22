@@ -13,6 +13,7 @@ import {
   isUnmodifiedPrimaryActivation,
   setViewAttribute,
 } from './shell-components.js';
+import { format } from '../route-codec.js';
 
 function hasOwn(object, key) {
   return Object.prototype.hasOwnProperty.call(object ?? {}, key);
@@ -35,14 +36,38 @@ function isTruncated(page) {
   return page?.truncated === true || page?.complete === false;
 }
 
-// trailWithCurrent — appends the current group page as a group crumb. Breadcrumb
-// crumbs carry a `kind` so the shell can dispatch a click to the right router
-// action (AC-LINK-1); the current page is the last crumb and never a link.
-function trailWithCurrent(state, title, href) {
+function canonicalRouteHref(descriptor) {
+  try {
+    return format(descriptor);
+  } catch {
+    return null;
+  }
+}
+
+function groupRouteHref(group) {
+  return canonicalRouteHref({ kind: 'group', groupId: group?.groupId });
+}
+
+function repositoryRouteHref(repository) {
+  return canonicalRouteHref({
+    kind: 'repository-code',
+    repositoryId: repository?.repositoryId,
+  });
+}
+
+// trailWithCurrent retains canonical browser hrefs while keeping the exact HAL
+// resource href separately for application fetches.
+function trailWithCurrent(state, title, href, resourceHref, representation) {
   const trail = Array.isArray(state.breadcrumbs) ? [...state.breadcrumbs] : [];
   const last = trail.at(-1);
   if (last?.title !== title || last?.href !== href) {
-    trail.push({ title, href: href ?? '', kind: 'group' });
+    trail.push({
+      title,
+      href: href ?? '',
+      resourceHref,
+      kind: 'group',
+      representation,
+    });
   }
   return trail;
 }
@@ -59,6 +84,7 @@ function createEntityCard({
   label,
   metadata,
   href,
+  resourceHref,
   inertMessage,
   onActivate,
 }) {
@@ -70,7 +96,11 @@ function createEntityCard({
   const card = createViewElement(interactive ? 'a' : 'div', {
     className: `entity-card entity-card--${type}${interactive ? ' entity-card--linked' : ' entity-card--inert'}`,
     attributes: interactive
-      ? { href, 'data-hal-relation': 'self' }
+      ? {
+        href,
+        'data-hal-relation': 'self',
+        'data-hal-href': resourceHref,
+      }
       : undefined,
   });
   const body = createViewElement('span', { className: 'entity-card-body' });
@@ -101,14 +131,16 @@ function createEntityCard({
 
 function createGroupItem({ group, kind, router, trail }) {
   const label = groupLabel(group);
-  const href = advertisedHref(group);
+  const resourceHref = advertisedHref(group);
+  const href = groupRouteHref(group);
   return createEntityCard({
     type: 'group',
     label,
     metadata: kind,
     href,
-    inertMessage: 'No link advertised',
-    onActivate: typeof router?.goGroup === 'function'
+    resourceHref,
+    inertMessage: 'No canonical destination advertised',
+    onActivate: resourceHref != null && typeof router?.goGroup === 'function'
       ? (event) => {
         if (!isUnmodifiedPrimaryActivation(event)) {
           return;
@@ -116,8 +148,14 @@ function createGroupItem({ group, kind, router, trail }) {
         event?.preventDefault?.();
         const destinationTrail = trail.at(-1)?.title === label
           ? trail
-          : [...trail, { title: label, href, kind: 'group' }];
-        void router.goGroup(href, label, destinationTrail);
+          : [...trail, {
+            title: label,
+            href,
+            resourceHref,
+            kind: 'group',
+            representation: group,
+          }];
+        void router.goGroup(group, label, destinationTrail);
       }
       : null,
   });
@@ -125,7 +163,8 @@ function createGroupItem({ group, kind, router, trail }) {
 
 function createRepositoryItem({ repository, router, trail }) {
   const label = repositoryLabel(repository);
-  const href = advertisedHref(repository);
+  const resourceHref = advertisedHref(repository);
+  const href = repositoryRouteHref(repository);
   const kind = repository?.kind ?? repository?.repositoryKind;
   const metadata = kind ? `${kind} repository` : 'Repository summary';
 
@@ -134,8 +173,9 @@ function createRepositoryItem({ repository, router, trail }) {
     label,
     metadata,
     href,
+    resourceHref,
     inertMessage: 'Summary only',
-    onActivate: typeof router?.goRepository === 'function'
+    onActivate: resourceHref != null && typeof router?.goRepository === 'function'
       ? (event) => {
         if (!isUnmodifiedPrimaryActivation(event)) {
           return;
@@ -143,7 +183,13 @@ function createRepositoryItem({ repository, router, trail }) {
         event?.preventDefault?.();
         const destinationTrail = trail.at(-1)?.title === label
           ? trail
-          : [...trail, { title: label, href, kind: 'repository', representation: repository }];
+          : [...trail, {
+            title: label,
+            href,
+            resourceHref,
+            kind: 'repository',
+            representation: repository,
+          }];
         void router.goRepository(repository, label, destinationTrail);
       }
       : null,
@@ -320,8 +366,19 @@ export function renderGroupsView({ state, region, router }) {
   const pageTitle = isHome
     ? (state.title ?? 'Groups')
     : (state.title ?? representation.route ?? representation.slug ?? 'Group');
-  const currentHref = advertisedHref(representation);
-  const nextTrail = trailWithCurrent(state, pageTitle, currentHref);
+  const currentResourceHref = advertisedHref(representation);
+  const currentRouteHref = isHome ? '#/groups' : groupRouteHref(representation);
+  const nextTrail = isHome
+    ? (Array.isArray(state.breadcrumbs) && state.breadcrumbs.length > 0
+      ? [...state.breadcrumbs]
+      : [{ title: 'Groups', href: '#/groups', resourceHref: '/api/groups', kind: 'groups' }])
+    : trailWithCurrent(
+      state,
+      pageTitle,
+      currentRouteHref,
+      currentResourceHref,
+      representation,
+    );
   const view = createViewElement('div', {
     className: `view-stack ${isHome ? 'view-stack--root' : 'view-stack--group'}`,
   });
@@ -334,6 +391,16 @@ export function renderGroupsView({ state, region, router }) {
       ? 'Root groups advertised by the current namespace response.'
       : 'Immediate groups and repository summaries, loaded one level at a time.',
   }));
+
+  if (state.navigationError) {
+    appendViewChildren(view, createStatusPanel({
+      tone: 'notice',
+      title: 'Browser location restored',
+      message: state.navigationError,
+      role: 'status',
+      live: 'polite',
+    }));
+  }
 
   if (state.offline === true) {
     const onRetry = retryAction({ isHome, representation, state, router, pageTitle });
@@ -353,6 +420,16 @@ export function renderGroupsView({ state, region, router }) {
 
   if (state.loading === true) {
     appendViewChildren(view, createLoadingStatus(pageTitle));
+  }
+
+  if (state.contextError) {
+    appendViewChildren(view, createStatusPanel({
+      tone: 'danger',
+      title: 'Namespace context incomplete',
+      message: state.contextError,
+      role: 'alert',
+      live: 'assertive',
+    }));
   }
 
   if (isHome) {

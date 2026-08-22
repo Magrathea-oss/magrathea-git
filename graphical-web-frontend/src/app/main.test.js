@@ -8,6 +8,7 @@ function makeEl(tag) {
     tag,
     textContent: '',
     className: '',
+    href: null,
     dataset: {},
     children: [],
     innerHTML: '',
@@ -18,6 +19,9 @@ function makeEl(tag) {
         this.textContent += child;
       }
     },
+    setAttribute(name, value) {
+      this[name] = String(value);
+    },
     addEventListener() {},
   };
 }
@@ -27,6 +31,8 @@ function stubDocument() {
     '#app': makeEl('section'),
     '#breadcrumbs': makeEl('nav'),
     '#view-region': makeEl('section'),
+    '.brand': makeEl('a'),
+    '.global-navigation-link[href]': makeEl('a'),
   };
   vi.stubGlobal('document', {
     querySelector: (selector) => regions[selector] ?? null,
@@ -111,6 +117,8 @@ describe('main.js live boot (REQ-WEB-020)', () => {
       expect(collectText(regions['#view-region'])).toContain('engineering');
     });
 
+    expect(regions['.brand'].href).toBe('#/groups');
+    expect(regions['.global-navigation-link[href]'].href).toBe('#/groups');
     expect(calls.map(({ path, init }) => ({
       path,
       method: init.method ?? 'GET',

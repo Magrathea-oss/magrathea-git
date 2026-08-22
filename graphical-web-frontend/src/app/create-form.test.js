@@ -218,7 +218,7 @@ describe('create forms (REQ-WEB-020)', () => {
     expect(forms(region)).toHaveLength(0);
   });
 
-  it('renders a create-repository form in the repository view only when an advertised affordance and group context are present', () => {
+  it('keeps repository creation in the catalog/group context, not on repository work pages', () => {
     const calls = [];
     const router = {
       createRepository: async (href, name) => calls.push(['repo', href, name]),
@@ -234,17 +234,9 @@ describe('create forms (REQ-WEB-020)', () => {
     };
     const region = new TestElement('section');
     renderRepositoriesView({ state, region, router });
-    const form = formFor(region, '/api/groups/1/repositories');
-    expect(form).toBeTruthy();
-    inputByName(form, 'name').value = 'comet-store';
-    form.dispatch('submit');
-    // The repository view form passes the advertised repository-listing create-*
-    // href (state.create.repository), not the derived group href, to the router.
-    expect(calls).toEqual([['repo', '/api/groups/1/repositories', 'comet-store']]);
 
-    const absentState = { ...state, create: { repository: null } };
-    const absentRegion = new TestElement('section');
-    renderRepositoriesView({ state: absentState, region: absentRegion, router });
-    expect(forms(absentRegion)).toHaveLength(0);
+    expect(forms(region)).toHaveLength(0);
+    expect(region.textContent).not.toContain('Create another repository');
+    expect(calls).toEqual([]);
   });
 });

@@ -97,10 +97,12 @@ function ancestorWithClass(node, className) {
 
 function repositoryState(section = 'code') {
   const repositoryId = '11111111-2222-3333-4444-555555555555';
+  const parentGroupId = '22222222-3333-4444-5555-666666666666';
+  const commitId = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
   const canonicalPath = 'engineering/platform/road-runner';
   const tree = {
     ref: 'refs/heads/main',
-    commitId: 'abc123',
+    commitId,
     treePath: '',
     entries: [
       { path: 'README.md', kind: 'FILE' },
@@ -116,7 +118,7 @@ function repositoryState(section = 'code') {
       canonicalPath,
       _links: {
         [SELF_REL]: { href: `/api/repositories/${repositoryId}` },
-        [REPOSITORIES_REL]: { href: '/api/groups/platform/repositories' },
+        [REPOSITORIES_REL]: { href: `/api/groups/${parentGroupId}/repositories` },
         [CODE_TREE_REL]: { href: `/api/repositories/${repositoryId}/tree` },
         [COMMITS_REL]: { href: `/api/repositories/${repositoryId}/commits` },
         [PULL_REQUESTS_REL]: { href: `/api/repositories/${repositoryId}/pull-requests` },
@@ -125,9 +127,19 @@ function repositoryState(section = 'code') {
     offline: false,
     loading: false,
     section,
-    breadcrumbs: [{ title: canonicalPath, href: `/api/repositories/${repositoryId}` }],
-    groupHref: '/api/groups/platform',
-    create: { repository: '/api/groups/platform/repositories' },
+    routeHref: `#/repositories/${repositoryId}/${section === 'pull-requests' ? 'pull-requests' : section}`,
+    breadcrumbs: [{
+      title: canonicalPath,
+      href: `#/repositories/${repositoryId}/code`,
+      resourceHref: `/api/repositories/${repositoryId}`,
+    }],
+    parentGroup: {
+      groupId: parentGroupId,
+      route: 'engineering/platform',
+      _links: { self: { href: `/api/groups/${parentGroupId}` } },
+    },
+    groupHref: `/api/groups/${parentGroupId}`,
+    create: { repository: `/api/groups/${parentGroupId}/repositories` },
     code: {
       tree: `/api/repositories/${repositoryId}/tree`,
       commits: `/api/repositories/${repositoryId}/commits`,
@@ -138,8 +150,8 @@ function repositoryState(section = 'code') {
     commits: {
       representation: {
         ref: 'refs/heads/main',
-        capturedTip: 'abc123',
-        commits: [{ objectId: 'abc123', parents: [] }],
+        capturedTip: commitId,
+        commits: [{ objectId: commitId, parents: [] }],
       },
       offline: false,
       loading: false,
@@ -147,14 +159,14 @@ function repositoryState(section = 'code') {
     projectDescription: {
       representation: {
         path: 'README.md',
-        commitId: 'abc123',
+        commitId,
         content: 'Um9hZCBSdW5uZXIgcHJvamVjdCBkZXNjcmlwdGlvbg==',
       },
       offline: false,
       loading: false,
       request: {
         repositoryId,
-        commitId: 'abc123',
+        commitId,
         path: 'README.md',
       },
     },
@@ -182,6 +194,7 @@ function render(section = 'code') {
     goGroup: vi.fn(),
     goCode: vi.fn(),
     goCommits: vi.fn(),
+    goCommit: vi.fn(),
     goPullRequests: vi.fn(),
     openDirectory: vi.fn(),
     openFile: vi.fn(),
@@ -227,13 +240,13 @@ describe('repository-first page composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', 
     const ref = byClass(codeSection, 'repository-ref')[0];
     expect(ref.getAttribute('data-repository-ref')).toBe('refs/heads/main');
     expect(ref.textContent).toContain('main');
-    expect(byClass(codeSection, 'latest-commit-summary')[0].textContent).toContain('abc123');
+    expect(byClass(codeSection, 'latest-commit-summary')[0].textContent).toContain('aaaaaaaaaaaa');
     const readme = byClass(codeSection, 'repository-readme')[0];
     expect(readme.getAttribute('data-readme')).toBe('README.md');
     expect(readme.textContent).toContain('Road Runner project description');
   });
 
-  it('removes the generic navigation card while preserving contextual self, collection, and create actions', () => {
+  it('uses canonical contextual routes without generic navigation, planned, or create controls', () => {
     const { region, router } = render('code');
     const elements = allElements(region);
     expect(region.textContent).not.toContain('Advertised navigation');
@@ -242,6 +255,12 @@ describe('repository-first page composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', 
     const contextualLinks = byClass(region, 'advertised-link');
     expect(contextualLinks.map((link) => link.getAttribute('data-hal-relation')).sort())
       .toEqual([REPOSITORIES_REL, SELF_REL].sort());
+    expect(contextualLinks.find((link) => link.getAttribute('data-hal-relation') === REPOSITORIES_REL)
+      ?.getAttribute('href'))
+      .toBe('#/groups/22222222-3333-4444-5555-666666666666');
+    expect(contextualLinks.find((link) => link.getAttribute('data-hal-relation') === REPOSITORIES_REL)
+      ?.getAttribute('data-hal-href'))
+      .toBe('/api/groups/22222222-3333-4444-5555-666666666666/repositories');
     for (const link of contextualLinks) {
       expect(ancestorWithClass(link, 'repository-section--code')).toBeTruthy();
       link.dispatch('click');
@@ -249,15 +268,64 @@ describe('repository-first page composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', 
     expect(router.goRepository).toHaveBeenCalledTimes(1);
     expect(router.goGroup).toHaveBeenCalledTimes(1);
 
-    const form = elements.find((node) => node.tagName === 'FORM');
-    expect(form).toBeTruthy();
-    const details = elements.find((node) => node.tagName === 'DETAILS');
-    expect(details).toBeTruthy();
-    expect(details.hasAttribute('open')).toBe(false);
-    expect(details.getAttribute('data-contextual-action')).not.toBeNull();
-    const submit = allElements(form).find((node) => node.tagName === 'BUTTON');
-    expect(hasClass(submit, 'button--secondary')).toBe(true);
-    expect(hasClass(submit, 'button--primary')).toBe(false);
+    expect(elements.filter((node) => node.tagName === 'FORM')).toHaveLength(0);
+    expect(elements.filter((node) => node.tagName === 'DETAILS')).toHaveLength(0);
+    expect(region.textContent).not.toContain('Create another repository');
+    expect(region.textContent).not.toContain('Planned capabilities');
+  });
+
+  it('exposes canonical route hashes on tabs, commits, blobs, and pull requests while retaining HAL hrefs', () => {
+    const repositoryId = '11111111-2222-3333-4444-555555555555';
+    const commitId = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+    const { region: codeRegion } = render('code');
+    const tabs = byClass(codeRegion, 'repository-tab');
+    expect(tabs.map((tab) => tab.getAttribute('href'))).toEqual([
+      `#/repositories/${repositoryId}/code`,
+      `#/repositories/${repositoryId}/commits`,
+      `#/repositories/${repositoryId}/pull-requests`,
+    ]);
+    expect(tabs.map((tab) => tab.getAttribute('data-hal-href'))).toEqual([
+      `/api/repositories/${repositoryId}/tree`,
+      `/api/repositories/${repositoryId}/commits`,
+      `/api/repositories/${repositoryId}/pull-requests`,
+    ]);
+    expect(byClass(codeRegion, 'latest-commit-summary')[0].getAttribute('href'))
+      .toBe(`#/repositories/${repositoryId}/commits/${commitId}`);
+    const blobLink = byClass(codeRegion, 'file-browser-entry')
+      .find((entry) => entry.tagName === 'A' && entry.textContent === 'README.md');
+    expect(blobLink?.getAttribute('href'))
+      .toBe(`#/repositories/${repositoryId}/blob/${commitId}/README.md`);
+
+    const { region: commitsRegion } = render('commits');
+    expect(byClass(commitsRegion, 'commit-object-link')[0].getAttribute('href'))
+      .toBe(`#/repositories/${repositoryId}/commits/${commitId}`);
+
+    const { region: pullRequestsRegion } = render('pull-requests');
+    expect(byClass(pullRequestsRegion, 'pull-request-entry')[0].getAttribute('href'))
+      .toBe(`#/repositories/${repositoryId}/pull-requests/42`);
+    expect(byClass(pullRequestsRegion, 'pull-request-entry')[0].getAttribute('data-hal-href'))
+      .toBe(`/api/repositories/${repositoryId}/pull-requests`);
+  });
+
+  it('discloses a route-owned repository load failure without showing another work surface', () => {
+    const state = {
+      ...repositoryState('code'),
+      offline: true,
+      loading: false,
+      representation: {
+        repositoryId: '11111111-2222-3333-4444-555555555555',
+        canonicalPath: 'engineering/platform/road-runner',
+        _links: {},
+      },
+    };
+    const region = new TestElement('section');
+    renderRepositoriesView({ state, region, router: {} });
+
+    expect(region.textContent).toContain('Repository unavailable');
+    expect(byClass(region, 'status-panel--danger')).toHaveLength(1);
+    expect(byClass(region, 'repository-page')).toHaveLength(0);
+    expect(region.textContent).not.toContain('Planned capabilities');
+    expect(region.textContent).not.toContain('Create another repository');
   });
 
   it.each([
