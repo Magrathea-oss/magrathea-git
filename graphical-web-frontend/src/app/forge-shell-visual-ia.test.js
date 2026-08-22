@@ -139,6 +139,14 @@ function contrastRatio(foreground, background) {
   return (luminances[0] + 0.05) / (luminances[1] + 0.05);
 }
 
+function cssHexToken(css, tokenName) {
+  return css.match(new RegExp(`--${tokenName}:\\s*(#[0-9a-f]{6});`, 'i'))?.[1].toLowerCase();
+}
+
+function markupAttribute(tag, name) {
+  return tag.match(new RegExp(`\\b${name}="([^"]*)"`, 'i'))?.[1] ?? null;
+}
+
 function renderRepository(state) {
   const region = new TestElement('section');
   const router = {
@@ -270,20 +278,56 @@ describe('GitHub-familiar visual/IA chrome (REQ-WEB-003)', () => {
 
   it('pins accessible V3 tokens, active microcopy contrast, focus and forced-color support', async () => {
     const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
+    const focusOnLight = cssHexToken(css, 'focus-on-light');
+    const focusOnDark = cssHexToken(css, 'focus-on-dark');
+    const lightSurface = cssHexToken(css, 'surface-accent');
+    const darkSurface = cssHexToken(css, 'night');
 
     expect(css).toMatch(/--canvas:\s*#eef3ef;/i);
     expect(css).toMatch(/--accent:\s*#0c776e;/i);
     expect(css).toMatch(/--night:\s*#08282d;/i);
     expect(css).toMatch(/--accent-strong:\s*#075f59;/i);
     expect(css).toMatch(/--surface-accent:\s*#e2f1ec;/i);
+    expect(focusOnLight).toBe('#075f59');
+    expect(focusOnDark).toBe('#ffbd4a');
     expect(contrastRatio('#075f59', '#e2f1ec')).toBeGreaterThanOrEqual(6.46);
     expect(contrastRatio('#10282b', '#eef3ef')).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio('#334e50', '#ffffff')).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio('#5d7272', '#ffffff')).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio('#674915', '#f6f0e6')).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio('#ffbd4a', '#08282d')).toBeGreaterThanOrEqual(3);
-    expect(css).toMatch(/:focus-visible[^{}]*\{[^}]*outline:\s*3px\s+solid/s);
-    expect(css).toContain('@media (forced-colors: active)');
+    expect(
+      contrastRatio(focusOnLight, lightSurface),
+      'dark teal focus against the strongest light tint needs a safety margin above 3:1',
+    ).toBeGreaterThanOrEqual(4.5);
+    expect(
+      contrastRatio(focusOnDark, darkSurface),
+      'light focus against the global bar needs a safety margin above 3:1',
+    ).toBeGreaterThanOrEqual(4.5);
+    expect(css).toMatch(
+      /:where\(a, button, input, select, textarea, summary, \[tabindex\]\):focus-visible\s*\{[^}]*outline:\s*3px\s+solid\s+var\(--focus-on-light\);[^}]*outline-offset:\s*3px;/s,
+    );
+    expect(css).toMatch(
+      /\.global-bar\s+:where\(a, button, input, select, textarea, summary, \[tabindex\]\):focus-visible\s*\{[^}]*outline-color:\s*var\(--focus-on-dark\);/s,
+    );
+    expect(css).not.toMatch(/outline\s*:\s*(?:none|0(?:\s|;|$))/i);
+    const forcedColors = css.slice(css.indexOf('@media (forced-colors: active)'));
+    expect(forcedColors).toMatch(/:focus-visible[^{}]*\{[^}]*outline:\s*3px\s+solid\s+Highlight;/s);
+  });
+
+  it('exposes the local icon provenance manifest as honest document metadata', async () => {
+    const html = await readFile(new URL('../../index.html', import.meta.url), 'utf8');
+    const provenanceLink = [...html.matchAll(/<link\b[^>]*>/gi)]
+      .map((match) => match[0])
+      .find((tag) => /\bdata-icon-provenance\b/i.test(tag));
+
+    expect(provenanceLink, 'the served document must identify its production icon provenance')
+      .toBeTruthy();
+    expect(markupAttribute(provenanceLink, 'href'))
+      .toBe('/assets/forge-icons-v3/icon-provenance.json');
+    expect(markupAttribute(provenanceLink, 'rel')).toBe('describedby');
+    expect(markupAttribute(provenanceLink, 'type')).toBe('application/json');
+    expect(provenanceLink).not.toMatch(/\brel="(?:license|manifest)"/i);
+    expect(markupAttribute(provenanceLink, 'href')).not.toMatch(/^(?:https?:)?\/\//i);
   });
 
   it('provides one-column reflow and 44px repository targets at the V3 mobile breakpoint', async () => {

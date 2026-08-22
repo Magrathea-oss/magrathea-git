@@ -18,7 +18,8 @@
   --night-deep: #041a1f;
   --night-raised: #123a3e;
   --night-ink: #f2faf7;
-  --focus: #ffbd4a;
+  --focus-on-light: #075f59;
+  --focus-on-dark: #ffbd4a;
   --signal: #b66c15;
   --signal-soft: #fff0d3;
   --danger: #8d3432;
@@ -87,14 +88,19 @@ summary {
   touch-action: manipulation;
 }
 
-:where(a, button, input, summary, [tabindex]):focus-visible {
-  outline: 3px solid var(--focus);
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-on-light);
   outline-offset: 3px;
   box-shadow: 0 0 0 1px var(--night);
 }
 
+.global-bar :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--focus-on-dark);
+  box-shadow: 0 0 0 1px var(--night-deep);
+}
+
 .view-region:focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--focus-on-light);
   outline-offset: 5px;
 }
 
@@ -130,7 +136,7 @@ pre {
   display: inline-flex;
   align-items: center;
   color: var(--night);
-  background: var(--focus);
+  background: var(--focus-on-dark);
   border: 1px solid var(--night);
   border-radius: var(--radius-small);
   font-weight: 800;
@@ -654,7 +660,7 @@ pre {
 }
 
 .entity-card--linked:focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--focus-on-light);
   outline-offset: 2px;
 }
 
@@ -2652,8 +2658,12 @@ button.file-browser-entry {
     background: Highlight;
   }
 
-  :where(a, button, input, summary, [tabindex]):focus-visible {
-    outline-color: Highlight;
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+  .view-region:focus-visible,
+  .entity-card--linked:focus-visible,
+  .global-bar :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
     box-shadow: none;
   }
 
