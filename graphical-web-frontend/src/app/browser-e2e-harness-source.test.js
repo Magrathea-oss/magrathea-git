@@ -96,7 +96,7 @@ describe('REQ-WEB-003 browser harness source boundary', () => {
     expect(source).not.toContain("surface.provenanceHref ?? `${LIVE_ORIGIN}/app/icon-provenance.json`");
   });
 
-  it('pins the approved V3 widget, unavailable-state, deployment, and mobile inventory boundaries', async () => {
+  it('pins the approved V3 widget, unavailable-state, deployment, mobile, and evidence boundaries', async () => {
     const source = await harnessSource('browser-e2e-live.mjs');
 
     expect(source).toContain('EXPECTED_WIDGETS');
@@ -122,6 +122,11 @@ describe('REQ-WEB-003 browser harness source boundary', () => {
     expect(source).toContain('iconProvenance.assets.length === 17');
     expect(source).toContain('narrowV3Surface.mobileJourneyInventory.length === 9');
     expect(source).toContain('initialDerivedPresent');
+    expect(source).toContain('finalizeScreenshotArtifacts');
+    expect(source).toContain("outcome === 'GREEN' ? 'live-v3' : 'live-red'");
+    expect(source).toContain('live-pending-repository-code-1440x900.png');
+    expect(source).toContain('live-pending-repository-code-390x844.png');
+    expect(source).toContain('req-web-003-v3-live-browser-validation-v1');
     expect(source).not.toContain('BL-REQWEB-FORGE-UX-MANUAL-FAILURE-v1');
   });
 });

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Truthful live browser RED gate for the single REQ-WEB-003 scenario.
+ * Truthful live browser validation gate for the single REQ-WEB-003 scenario.
  *
  * The harness drives the deployed .161 application and its real backend. User
  * journey activation is performed only with Chrome DevTools Protocol physical
@@ -11,7 +11,7 @@
  */
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -701,7 +701,7 @@ async function openRoot(cdp) {
   return directOpen(cdp, LIVE_ENTRY, 'groups');
 }
 
-async function captureScreenshot(cdp, outputPath) {
+async function captureScreenshot(cdp, outputPath, viewport) {
   const result = await cdp.send('Page.captureScreenshot', {
     format: 'png',
     fromSurface: true,
@@ -713,7 +713,24 @@ async function captureScreenshot(cdp, outputPath) {
     file: outputPath.split('/').at(-1),
     sha256: sha256(bytes),
     bytes: bytes.length,
+    viewport: { width: viewport.width, height: viewport.height },
+    image: { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) },
   };
+}
+
+async function finalizeScreenshotArtifacts(artifacts, outputDir, outcome) {
+  const prefix = outcome === 'GREEN' ? 'live-v3' : 'live-red';
+  const finalized = [];
+  for (const artifact of artifacts) {
+    const finalFile = artifact.file.replace(/^live-pending/u, prefix);
+    if (finalFile === artifact.file) {
+      throw new Error(`Unexpected pending screenshot name: ${artifact.file}`);
+    }
+    await copyFile(resolve(outputDir, artifact.file), resolve(outputDir, finalFile));
+    await rm(resolve(outputDir, artifact.file), { force: true });
+    finalized.push({ ...artifact, file: finalFile });
+  }
+  return finalized;
 }
 
 const SNAPSHOT_EXPRESSION = String.raw`(() => {
@@ -2803,7 +2820,11 @@ async function main() {
     const desktopV3Surface = await inspectV3Surface(cdp, 'desktop');
     const desktopZoom = await inspectZoomedIcons(cdp);
     const iconProvenance = await inspectIconProvenance(desktopV3Surface);
-    artifacts.push(await captureScreenshot(cdp, resolve(outputDir, 'live-red-repository-code-1440x900.png')));
+    artifacts.push(await captureScreenshot(
+      cdp,
+      resolve(outputDir, 'live-pending-repository-code-1440x900.png'),
+      VIEWPORTS.desktop,
+    ));
 
     const desktopRefresh = await pointer(
       'desktop:refresh-repository',
@@ -2913,7 +2934,11 @@ async function main() {
     const narrowLayout = await inspectNarrowLayout(cdp);
     const narrowV3Surface = await inspectV3Surface(cdp, 'narrow');
     const narrowZoom = await inspectZoomedIcons(cdp);
-    artifacts.push(await captureScreenshot(cdp, resolve(outputDir, 'live-red-repository-code-390x844.png')));
+    artifacts.push(await captureScreenshot(
+      cdp,
+      resolve(outputDir, 'live-pending-repository-code-390x844.png'),
+      VIEWPORTS.narrow,
+    ));
 
     const narrowRefresh = await pointer(
       'narrow:refresh-repository',
@@ -3874,10 +3899,12 @@ async function main() {
     const failedHarnessChecks = categoryInventory.harness.failedChecks;
     const failedRetainedChecks = categoryInventory.retained.failedChecks;
     const failedV3Checks = categoryInventory.v3.failedChecks;
+    const outcome = failedChecks.length === 0 ? 'GREEN' : 'RED';
+    const finalizedArtifacts = await finalizeScreenshotArtifacts(artifacts, outputDir, outcome);
     const report = {
-      schema: 'req-web-003-v3-live-browser-red-v1',
+      schema: 'req-web-003-v3-live-browser-validation-v1',
       status: failedChecks.length === 0 ? 'implemented-and-validated' : 'partial',
-      outcome: failedChecks.length === 0 ? 'GREEN' : 'RED',
+      outcome,
       baselineId: BASELINE_ID,
       requirement: REQUIREMENT_ID,
       scenario: 'Work in a truthful and reliably navigable repository workspace',
@@ -3979,8 +4006,10 @@ async function main() {
         method: request.method, url: request.url, status: request.status,
       })),
       uncaughtOrConsoleErrors: recorder.allErrors(),
-      artifacts,
-      evidenceBoundary: 'Real deployed frontend and backend through the .161 auto-auth proxy; cache disabled; trusted CDP physical pointer and keyboard input; destination-specific readiness and fresh loader evidence; no Fetch interception, fixtures, stubs, DOM activation, direct location assignment, or synthetic link submission. The two PNGs are semantic RED context only and are not pixel-identity assertions.',
+      artifacts: finalizedArtifacts,
+      evidenceBoundary: failedChecks.length === 0
+        ? 'Real deployed frontend and backend through the .161 auto-auth proxy; cache disabled; trusted CDP physical pointer and keyboard input; destination-specific readiness and fresh loader evidence; no Fetch interception, fixtures, stubs, DOM activation, direct location assignment, or synthetic link submission. The two PNGs are live implementation evidence and are not pixel-identity assertions.'
+        : 'Real deployed frontend and backend through the .161 auto-auth proxy; cache disabled; trusted CDP physical pointer and keyboard input; destination-specific readiness and fresh loader evidence; no Fetch interception, fixtures, stubs, DOM activation, direct location assignment, or synthetic link submission. The two PNGs are semantic RED context only and are not pixel-identity assertions.',
       datasetRecordingRequested: false,
       datasetWriterStatus: 'NOT_APPLICABLE_FRONTEND',
     };

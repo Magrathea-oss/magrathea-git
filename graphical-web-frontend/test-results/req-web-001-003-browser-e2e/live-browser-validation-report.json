@@ -1,5 +1,5 @@
 {
-  "schema": "req-web-003-v3-live-browser-red-v1",
+  "schema": "req-web-003-v3-live-browser-validation-v1",
   "status": "partial",
   "outcome": "RED",
   "baselineId": "BL-REQWEB-FORGE-UX-V3-APPROVAL-v1",
@@ -8,7 +8,7 @@
   "origin": "http://192.168.5.161:8083",
   "browser": "Chrome/151.0.7922.108",
   "protocolVersion": "1.3",
-  "generatedAt": "2026-08-22T22:50:02.914Z",
+  "generatedAt": "2026-08-22T22:58:04.078Z",
   "checks": {
     "harnessRejectsSyntheticActivation": true,
     "harnessRequiredActionInventoriesComplete": true,
@@ -60,7 +60,7 @@
     "v3PlannedWidgetInventoryVisible": true,
     "v3PlannedWidgetsInertNumberFreeWithReasons": true,
     "v3IconInventoryExactAndLocallyServed": true,
-    "v3IconsProvenanceBound": false,
+    "v3IconsProvenanceBound": true,
     "v3LabelsVisibleAndStateNotIconOnly": true,
     "v3OriginalLocalResourceAndVendorBoundary": true,
     "v3Desktop1440x900Layout": true,
@@ -135,7 +135,7 @@
     "v3MagratheaTokensRetained": "v3",
     "v3DynamicBearerEphemeralAndBundleContentHashed": "v3"
   },
-  "passedChecks": 59,
+  "passedChecks": 60,
   "passedCheckNames": [
     "harnessRejectsSyntheticActivation",
     "harnessRequiredActionInventoriesComplete",
@@ -187,6 +187,7 @@
     "v3PlannedWidgetInventoryVisible",
     "v3PlannedWidgetsInertNumberFreeWithReasons",
     "v3IconInventoryExactAndLocallyServed",
+    "v3IconsProvenanceBound",
     "v3LabelsVisibleAndStateNotIconOnly",
     "v3OriginalLocalResourceAndVendorBoundary",
     "v3Desktop1440x900Layout",
@@ -198,22 +199,15 @@
     "v3DynamicBearerEphemeralAndBundleContentHashed"
   ],
   "failedChecks": [
-    "v3IconsProvenanceBound",
     "v3ContrastAndFocusIndicators"
   ],
   "failedHarnessChecks": [],
   "failedRetainedChecks": [],
   "failedV3Checks": [
-    "v3IconsProvenanceBound",
     "v3ContrastAndFocusIndicators"
   ],
   "remainingHarnessDefectCount": 0,
   "failedAcceptance": {
-    "v3IconsProvenanceBound": {
-      "passed": false,
-      "evidenceKey": "v3IconsProvenanceBound",
-      "category": "v3"
-    },
     "v3ContrastAndFocusIndicators": {
       "passed": false,
       "evidenceKey": "v3ContrastAndFocusIndicators",
@@ -222,8 +216,8 @@
   },
   "checkInventory": {
     "total": 61,
-    "passed": 59,
-    "failed": 2,
+    "passed": 60,
+    "failed": 1,
     "byCategory": {
       "harness": {
         "total": 4,
@@ -283,8 +277,8 @@
       },
       "v3": {
         "total": 21,
-        "passed": 19,
-        "failed": 2,
+        "passed": 20,
+        "failed": 1,
         "passedChecks": [
           "v3WidgetMatrixExact",
           "v3HierarchyMatchesApprovedSemantics",
@@ -296,6 +290,7 @@
           "v3PlannedWidgetInventoryVisible",
           "v3PlannedWidgetsInertNumberFreeWithReasons",
           "v3IconInventoryExactAndLocallyServed",
+          "v3IconsProvenanceBound",
           "v3LabelsVisibleAndStateNotIconOnly",
           "v3OriginalLocalResourceAndVendorBoundary",
           "v3Desktop1440x900Layout",
@@ -307,7 +302,6 @@
           "v3DynamicBearerEphemeralAndBundleContentHashed"
         ],
         "failedChecks": [
-          "v3IconsProvenanceBound",
           "v3ContrastAndFocusIndicators"
         ]
       }
@@ -317,7 +311,6 @@
     "harnessDefects": [],
     "retainedBehaviorFailures": [],
     "exactV3Failures": [
-      "v3IconsProvenanceBound",
       "v3ContrastAndFocusIndicators"
     ]
   },
@@ -2390,10 +2383,10 @@
           "visibleLabel": "Governance / settings No repository governance or settings relation is advertised. Planned"
         }
       ],
-      "provenanceReference": null,
-      "explicitProvenanceReference": false,
-      "provenanceHref": null,
-      "provenanceSameOrigin": false,
+      "provenanceReference": "/app/assets/forge-icons-v3/icon-provenance.json",
+      "explicitProvenanceReference": true,
+      "provenanceHref": "http://192.168.5.161:8083/app/assets/forge-icons-v3/icon-provenance.json",
+      "provenanceSameOrigin": true,
       "mobileJourneyInventory": [
         {
           "key": "code-navigation",
@@ -4205,10 +4198,10 @@
           "visibleLabel": "Governance / settings No repository governance or settings relation is advertised. Planned"
         }
       ],
-      "provenanceReference": null,
-      "explicitProvenanceReference": false,
-      "provenanceHref": null,
-      "provenanceSameOrigin": false,
+      "provenanceReference": "/app/assets/forge-icons-v3/icon-provenance.json",
+      "explicitProvenanceReference": true,
+      "provenanceHref": "http://192.168.5.161:8083/app/assets/forge-icons-v3/icon-provenance.json",
+      "provenanceSameOrigin": true,
       "mobileJourneyInventory": [
         {
           "key": "code-navigation",
@@ -5467,18 +5460,36 @@
       ]
     },
     "iconProvenance": {
-      "provenanceReference": null,
-      "explicitProvenanceReference": false,
-      "provenanceSameOrigin": false,
-      "registryUrl": null,
-      "registryStatus": null,
-      "manifestSha256": null,
+      "provenanceReference": "/app/assets/forge-icons-v3/icon-provenance.json",
+      "explicitProvenanceReference": true,
+      "provenanceSameOrigin": true,
+      "registryUrl": "http://192.168.5.161:8083/app/assets/forge-icons-v3/icon-provenance.json",
+      "registryStatus": 200,
+      "manifestSha256": "a77426caa85b1d8555c3afb12c2b73778817a2ba8af1f7a8cc3d7b0c24780f9d",
       "expectedManifestSha256": "a77426caa85b1d8555c3afb12c2b73778817a2ba8af1f7a8cc3d7b0c24780f9d",
-      "baselineId": null,
-      "authorizationStatus": null,
-      "ids": [],
-      "copiedCount": 0,
-      "customCount": 0,
+      "baselineId": "BL-REQWEB-FORGE-UX-V3-APPROVAL-v1",
+      "authorizationStatus": "authorized",
+      "ids": [
+        "semantic-repository",
+        "semantic-codebase",
+        "semantic-cli",
+        "semantic-users",
+        "semantic-settings",
+        "forge-orbit",
+        "forge-code",
+        "forge-branch-ref",
+        "forge-commit",
+        "forge-pull-request",
+        "forge-file",
+        "forge-directory",
+        "forge-release",
+        "forge-package-artifact",
+        "forge-check-status",
+        "forge-collection",
+        "forge-refresh"
+      ],
+      "copiedCount": 5,
+      "customCount": 12,
       "assets": [
         {
           "id": "semantic-repository",
@@ -5489,7 +5500,12 @@
           "actualSha256": "ba80338476a13f27302bc6d7c999e9de8b13096cd19b06ebe9bc640416d40ca2",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "copied",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "semantic-codebase",
@@ -5500,7 +5516,12 @@
           "actualSha256": "a4087ad78895bd1cf5244a093994774cc71493ff3678d81aba17186991dae8aa",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "copied",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "semantic-cli",
@@ -5511,7 +5532,12 @@
           "actualSha256": "83a22baa0e52bcf77953339bc38630146f6c7bfdfa4b788d281d65a62fe2cd32",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "copied",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "semantic-users",
@@ -5522,7 +5548,12 @@
           "actualSha256": "d9bda765f43987db167e608bff74af92d0ed716ea2d601f1717cd0cb68cada7f",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "copied",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "semantic-settings",
@@ -5533,7 +5564,12 @@
           "actualSha256": "15842b9b8dbe0be4a54cb370789904549af03beb77e26048609f2c459c36d67b",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "copied",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "forge-orbit",
@@ -5544,7 +5580,12 @@
           "actualSha256": "f8e5d708c464361d3fa9b14285c87d6caaa08dc827b1ba0e8885615f1b7709a3",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "custom",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "forge-code",
@@ -5555,7 +5596,12 @@
           "actualSha256": "dac70dfb1d9dfc136fd848b9eb6e77655d652780bb71e39f38b1ebb9140e5189",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "custom",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "forge-branch-ref",
@@ -5566,7 +5612,12 @@
           "actualSha256": "e865c57827bfa4c381f914ab90139ea515da1a741b44f68a37cf72d895aa721d",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "custom",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "forge-commit",
@@ -5577,7 +5628,12 @@
           "actualSha256": "4b7b9d9d245ba8294ba36ef1adf26d1a638d284c95aea62d8c48ac47d5a42663",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "custom",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "forge-pull-request",
@@ -5588,7 +5644,12 @@
           "actualSha256": "be72616b385d4ce8e75d0161b4f86ebc4fac188fba0979e4e58b6d7ccf76bf5f",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "custom",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "forge-file",
@@ -5599,7 +5660,12 @@
           "actualSha256": "03d77952c944e941a8785d0503753cde6c9437597ff14eae73a49f99ab44745f",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "custom",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "forge-directory",
@@ -5610,7 +5676,12 @@
           "actualSha256": "47920b3177d54845790c944dbc0d318bd5085cf71c24986f10548c9391e3573d",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "custom",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "forge-release",
@@ -5621,7 +5692,12 @@
           "actualSha256": "6506358385aa04a9c606da7a0b3d54fb1a998a7bc6e5b515426fc3eb152192ac",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "custom",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "forge-package-artifact",
@@ -5632,7 +5708,12 @@
           "actualSha256": "8bf596ccf0d08b341e7e0ebbc25140d653f9b0b59e92dd8ebb9a3e077e887e56",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "custom",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "forge-check-status",
@@ -5643,7 +5724,12 @@
           "actualSha256": "8145445f6c0f9cb3c4066853a9bf4e77a14e18fa4d184778ec934d85d2355668",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "custom",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "forge-collection",
@@ -5654,7 +5740,12 @@
           "actualSha256": "df6c9fe9948f680028df957fe38285982a1f1a7493d60224f417241cce18a7db",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "custom",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         },
         {
           "id": "forge-refresh",
@@ -5665,11 +5756,16 @@
           "actualSha256": "c16afdaf305690f2c7ccc83b51359e2a5c8d17dd42fdeef0760f253a3897ae01",
           "noExternalSvgReference": true,
           "noVendorIdentifier": true,
-          "error": null
+          "error": null,
+          "assetStatus": "custom",
+          "localHashMatches": true,
+          "sourceHashMatches": true,
+          "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
+          "publicLicenseMetadataNeedsReview": true
         }
       ],
-      "passed": false,
-      "error": "document does not expose an explicit icon provenance metadata link"
+      "passed": true,
+      "error": null
     },
     "unavailableProbe": {
       "url": "http://192.168.5.161:8083/app/index.html#/repositories/00000000-0000-4000-8000-000000000000/code",
@@ -5677,30 +5773,30 @@
         "url": "http://192.168.5.161:8083/app/index.html#/repositories/00000000-0000-4000-8000-000000000000/code",
         "destinationKey": "unavailable-repository",
         "before": {
-          "loaderId": "15A3DE7894DE99A71F3A9A3DB17018ED",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "278ABF7470D9E8AD93F615D68B3B7894",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests/42",
           "readyState": "complete",
-          "timeOrigin": 1787438992078.5,
+          "timeOrigin": 1787439474400.5,
           "navigationStart": 0
         },
         "blank": {
-          "loaderId": "DDBCEDAC6E69177B250C2B61BE29C536",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "B3D8D2331E86072423B68A9D8DD6122A",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "about:blank",
           "readyState": "complete",
-          "timeOrigin": 1787439001686.1,
+          "timeOrigin": 1787439482970.1,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "2603538F4975800BCED9428E2E75E4EA",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "233521A9F85752D0B703A49748D8D32C",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/00000000-0000-4000-8000-000000000000/code",
           "readyState": "complete",
-          "timeOrigin": 1787439001694,
+          "timeOrigin": 1787439482978.2,
           "navigationStart": 0
         },
-        "navigationLoaderId": "2603538F4975800BCED9428E2E75E4EA",
+        "navigationLoaderId": "233521A9F85752D0B703A49748D8D32C",
         "freshDocument": true
       },
       "readyError": null,
@@ -5717,7 +5813,7 @@
       "unexpectedFailedResponses": [],
       "expectedNetworkConsoleErrors": [
         {
-          "eventSequence": 1792,
+          "eventSequence": 1747,
           "kind": "console-error",
           "source": "network",
           "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
@@ -5758,11 +5854,11 @@
         "url": "http://192.168.5.161:8083/app/index.html",
         "status": 200,
         "cacheControl": "no-store, max-age=0",
-        "sha256WithEphemeralBearerRemoved": "6af7b8c3864f37ed473bbfd3267a38d87b2adb3a53e77371a9cac43c339c2a9a",
+        "sha256WithEphemeralBearerRemoved": "6200e15865b170c4a3317f877e340af60805afa9a701063ce6f12693fe97eabb",
         "bearerInjectionCount": 1
       },
       "bundle": {
-        "url": "http://192.168.5.161:8083/app/assets/index-BGv2H6qs.js",
+        "url": "http://192.168.5.161:8083/app/assets/index-BQ5C3LGD.js",
         "status": 200,
         "cacheControl": "public, max-age=31536000, immutable",
         "sha256": "c98f88b7dd83b725b4686c177989024ae2a606378f3c12a42f35611dc61891ac",
@@ -5771,11 +5867,11 @@
         "containsJwtLiteral": false
       },
       "stylesheet": {
-        "url": "http://192.168.5.161:8083/app/assets/index-BCRzsAbJ.css",
+        "url": "http://192.168.5.161:8083/app/assets/index-BEm0mqKb.css",
         "status": 200,
         "cacheControl": "public, max-age=31536000, immutable",
-        "sha256": "58c5d869aa240863146ee0a67b28fdb00b8f70012067e3dfd87131868ef61e79",
-        "bytes": 39485,
+        "sha256": "8834cf588f5e77fc6ee4e371724e6761ba66d21d7578f76a73563924230ab0df",
+        "bytes": 39912,
         "requiredMagratheaTokens": {
           "#eef3ef": true,
           "#0c776e": true,
@@ -5805,7 +5901,7 @@
     }
   },
   "harnessSource": {
-    "sha256": "fce2e9ddac37a06031199e39f7263219a9d3cdcb2e958b6ea8a195e5a75e5644",
+    "sha256": "6abe90e5309346ecc710a0dca69009718cfa669bf6406046b9505f08b4d197d7",
     "policy": {
       "passed": true,
       "forbidden": {
@@ -6129,7 +6225,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438919209-03e1aabf3d6c5",
+        "actionId": "desktop-1787439424095-b7a166bcc1e6d",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -6392,7 +6488,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438920471-a4fbd0efce898",
+        "actionId": "desktop-1787439425109-36119a8b3fe47",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -6648,7 +6744,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438921481-bf541c309c6b8",
+        "actionId": "desktop-1787439426118-b43f366b1f151",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -6911,7 +7007,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438922654-26a07a7a1f76b",
+        "actionId": "desktop-1787439427327-184f0534c3d1d",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -7167,7 +7263,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438923694-099fc520d7df3",
+        "actionId": "desktop-1787439428170-43a4bfdfa9b57",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -7430,7 +7526,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438924819-93a0f5793ebb7",
+        "actionId": "desktop-1787439429209-c04bf13740cc7",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -7686,7 +7782,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438926744-38d84945ce684",
+        "actionId": "desktop-1787439430408-ab094651cc92f",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -7949,7 +8045,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438927998-e2a7ea93be063",
+        "actionId": "desktop-1787439431496-7aeabe2350799",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -8233,7 +8329,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438929199-a13a30f68bfc4",
+        "actionId": "desktop-1787439432670-18971592e90a1",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -8664,7 +8760,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438934018-60bc604643378",
+        "actionId": "desktop-1787439434599-b569a3ae28724",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -9245,7 +9341,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438937583-f09329ddec0b9",
+        "actionId": "desktop-1787439436168-08c6df292ac35",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -9528,7 +9624,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438938201-ec0390c4937af",
+        "actionId": "desktop-1787439436776-03b3a2449e7d3",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -9811,7 +9907,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438938802-ba2ea74d7c204",
+        "actionId": "desktop-1787439437376-22e5265320bd",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -10094,7 +10190,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438939411-eb8f097b442b9",
+        "actionId": "desktop-1787439437982-99bb7d71dbd38",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -10222,15 +10318,7 @@
       },
       "actionGate": {
         "passed": true,
-        "requests": [
-          {
-            "method": "GET",
-            "url": "http://192.168.5.161:8083/app/assets/forge-icons-v3/icons/custom/file.svg",
-            "type": "Image",
-            "status": 200,
-            "loadingFailed": null
-          }
-        ],
+        "requests": [],
         "failedResponses": [],
         "consoleAndRuntimeErrors": []
       }
@@ -10385,7 +10473,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438941075-ddf61518af278",
+        "actionId": "desktop-1787439438588-ebfd34a146641",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -10676,7 +10764,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438941929-d65259c056bd5",
+        "actionId": "desktop-1787439439358-900fffc4931e1",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -10964,7 +11052,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438942617-574d80b9d393",
+        "actionId": "desktop-1787439440046-4dda9a6c50d9a",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -11265,7 +11353,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "desktop-1787438944071-9f74c63cd6bfb",
+        "actionId": "desktop-1787439440845-190b2f89bc49b",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -11568,7 +11656,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "narrow-1787438952122-111383b255421",
+        "actionId": "narrow-1787439443240-03f190ae401e4",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -11831,7 +11919,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "narrow-1787438953507-a881624dccc1e",
+        "actionId": "narrow-1787439444496-88c77d247b9ef",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -12115,7 +12203,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "narrow-1787438954522-739c17941d551",
+        "actionId": "narrow-1787439445668-06974b1b43c65",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -12546,7 +12634,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "narrow-1787438957030-ceef422be4b4c",
+        "actionId": "narrow-1787439447358-4b09718ab2013",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -13171,7 +13259,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "narrow-1787438959545-f1c8bbed5c495",
+        "actionId": "narrow-1787439449131-6228dc0f713b",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -13454,7 +13542,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "narrow-1787438960149-bf66590e4e402",
+        "actionId": "narrow-1787439449733-6cd0c240c2759",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -13745,7 +13833,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "narrow-1787438961102-3a902ce87dd2e",
+        "actionId": "narrow-1787439450635-0b0cec0be9ea4",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -14036,7 +14124,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "narrow-1787438962309-01cb3f087a103",
+        "actionId": "narrow-1787439451740-7d0be635aff72",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -14324,7 +14412,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "narrow-1787438963163-e7719bb8552be",
+        "actionId": "narrow-1787439452605-8f088bf21f75a",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -14625,7 +14713,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "narrow-1787438964701-d34d8c6beeb77",
+        "actionId": "narrow-1787439453578-21a1bda745528",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -14928,7 +15016,7 @@
         }
       },
       "trustedEvent": {
-        "actionId": "narrow-1787438967108-069d0c6542033",
+        "actionId": "narrow-1787439454510-095a874fe7cc8",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -15065,14 +15153,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 14.562959839990931,
-        "focusContrast": 1.5686494796894934
+        "focusContrast": 7.100609634700776
       },
       "tabStopsTraversed": 5,
       "trustedEvent": {
-        "actionId": "keyboard-1787438981888-9e4628972d84e",
+        "actionId": "keyboard-1787439466609-79b614a29a746",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -15204,14 +15292,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 14.562959839990931,
-        "focusContrast": 1.5686494796894934
+        "focusContrast": 7.100609634700776
       },
       "tabStopsTraversed": 1,
       "trustedEvent": {
-        "actionId": "keyboard-1787438982678-b2f9005444d1d",
+        "actionId": "keyboard-1787439467017-69161433f57f6",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -15364,14 +15452,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 14.562959839990931,
-        "focusContrast": 1.5686494796894934
+        "focusContrast": 7.100609634700776
       },
       "tabStopsTraversed": 1,
       "trustedEvent": {
-        "actionId": "keyboard-1787438984776-36f818348e4d",
+        "actionId": "keyboard-1787439468077-9a70b915a1639",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -15815,14 +15903,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 8.761511551314541,
-        "focusContrast": 1.6276913351357865
+        "focusContrast": 7.367867025890263
       },
       "tabStopsTraversed": 11,
       "trustedEvent": {
-        "actionId": "keyboard-1787438989631-236eeb56c4767",
+        "actionId": "keyboard-1787439471897-5178b7716eb73",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -15974,14 +16062,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 8.761511551314541,
-        "focusContrast": 1.6276913351357865
+        "focusContrast": 7.367867025890263
       },
       "tabStopsTraversed": 1,
       "trustedEvent": {
-        "actionId": "keyboard-1787438989925-94b720125a13e",
+        "actionId": "keyboard-1787439472191-28557e1525f22",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -16133,14 +16221,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 7.526418999566889,
-        "focusContrast": 1.6627182530776097
+        "focusContrast": 7.526418999566889
       },
       "tabStopsTraversed": 7,
       "trustedEvent": {
-        "actionId": "keyboard-1787438990398-3a5ba51b046b2",
+        "actionId": "keyboard-1787439472668-36b1469f3966c",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -16300,14 +16388,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 8.761511551314541,
-        "focusContrast": 1.6276913351357865
+        "focusContrast": 7.367867025890263
       },
       "tabStopsTraversed": 2,
       "trustedEvent": {
-        "actionId": "keyboard-1787438990915-c2dbc6d86e295",
+        "actionId": "keyboard-1787439473188-0259a8397b3f9",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -16464,14 +16552,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 7.526418999566889,
-        "focusContrast": 1.6627182530776097
+        "focusContrast": 7.526418999566889
       },
       "tabStopsTraversed": 6,
       "trustedEvent": {
-        "actionId": "keyboard-1787438991354-a95a2aa3b46a2",
+        "actionId": "keyboard-1787439473626-de45d9d55a5a",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -16641,14 +16729,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 14.562959839990931,
-        "focusContrast": 1.5686494796894934
+        "focusContrast": 7.100609634700776
       },
       "tabStopsTraversed": 5,
       "trustedEvent": {
-        "actionId": "keyboard-1787438993124-f9ded924be016",
+        "actionId": "keyboard-1787439475447-79fb634bcef93",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -16780,14 +16868,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 14.562959839990931,
-        "focusContrast": 1.5686494796894934
+        "focusContrast": 7.100609634700776
       },
       "tabStopsTraversed": 1,
       "trustedEvent": {
-        "actionId": "keyboard-1787438994020-8f9f8bbe36a08",
+        "actionId": "keyboard-1787439476229-03d54348d7542",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -16940,14 +17028,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 14.562959839990931,
-        "focusContrast": 1.5686494796894934
+        "focusContrast": 7.100609634700776
       },
       "tabStopsTraversed": 1,
       "trustedEvent": {
-        "actionId": "keyboard-1787438994476-42426e68060fe",
+        "actionId": "keyboard-1787439476687-1c00e6cc5df7b",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -17391,14 +17479,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 8.761511551314541,
-        "focusContrast": 1.6276913351357865
+        "focusContrast": 7.367867025890263
       },
       "tabStopsTraversed": 10,
       "trustedEvent": {
-        "actionId": "keyboard-1787438998936-8a938f43eacf9",
+        "actionId": "keyboard-1787439480418-d4e09486a2893",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -17550,14 +17638,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 8.761511551314541,
-        "focusContrast": 1.6276913351357865
+        "focusContrast": 7.367867025890263
       },
       "tabStopsTraversed": 1,
       "trustedEvent": {
-        "actionId": "keyboard-1787438999225-5a0a17737af5",
+        "actionId": "keyboard-1787439480710-9432cb96c61b4",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -17709,14 +17797,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 7.526418999566889,
-        "focusContrast": 1.6627182530776097
+        "focusContrast": 7.526418999566889
       },
       "tabStopsTraversed": 7,
       "trustedEvent": {
-        "actionId": "keyboard-1787438999687-6a23b575748a3",
+        "actionId": "keyboard-1787439481188-43c67806280eb",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -17876,14 +17964,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 8.761511551314541,
-        "focusContrast": 1.6276913351357865
+        "focusContrast": 7.367867025890263
       },
       "tabStopsTraversed": 2,
       "trustedEvent": {
-        "actionId": "keyboard-1787439000578-a7d6f12ffe964",
+        "actionId": "keyboard-1787439481925-5b5d831952b6c",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -18040,14 +18128,14 @@
         "focusVisible": true,
         "outlineStyle": "solid",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 189, 74)",
+        "outlineColor": "rgb(7, 95, 89)",
         "boxShadow": "rgb(8, 40, 45) 0px 0px 0px 1px",
         "textContrast": 7.526418999566889,
-        "focusContrast": 1.6627182530776097
+        "focusContrast": 7.526418999566889
       },
       "tabStopsTraversed": 6,
       "trustedEvent": {
-        "actionId": "keyboard-1787439001012-ba3c90ef9364c",
+        "actionId": "keyboard-1787439482372-1d45ca0bbc7a9",
         "type": "click",
         "isTrusted": true,
         "button": 0,
@@ -19343,48 +19431,48 @@
         "url": "http://192.168.5.161:8083/app/index.html#/groups/edbfe975-85ae-4719-9333-bab8b7618738",
         "destinationKey": "manticore",
         "before": {
-          "loaderId": "B02E846DF49967E01A90F0E866AE480B",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "37369D68C3FDEC3F868237B4C997CA62",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/groups",
           "readyState": "complete",
-          "timeOrigin": 1787438951270.2,
+          "timeOrigin": 1787439442540.7,
           "navigationStart": 0
         },
         "blank": {
-          "loaderId": "4C82C68BC87796937173CCDB77F8E83D",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "8DCE79624C4E9CBAD6603B226FB345F5",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "about:blank",
           "readyState": "complete",
-          "timeOrigin": 1787438968161.5,
+          "timeOrigin": 1787439455366.3,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "143324765427200253BEABE6DA1A7F41",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "AF0E513740B9B54FFAAC34AB12567B83",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/groups/edbfe975-85ae-4719-9333-bab8b7618738",
           "readyState": "complete",
-          "timeOrigin": 1787438968170.1,
+          "timeOrigin": 1787439455376.7,
           "navigationStart": 0
         },
-        "navigationLoaderId": "143324765427200253BEABE6DA1A7F41",
+        "navigationLoaderId": "AF0E513740B9B54FFAAC34AB12567B83",
         "freshDocument": true
       },
       "reloadNavigation": {
         "destinationKey": "manticore",
         "before": {
-          "loaderId": "143324765427200253BEABE6DA1A7F41",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "AF0E513740B9B54FFAAC34AB12567B83",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/groups/edbfe975-85ae-4719-9333-bab8b7618738",
           "readyState": "complete",
-          "timeOrigin": 1787438968170.1,
+          "timeOrigin": 1787439455376.7,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "649CCA6E2C92AF40575A8CB80E5EC6D4",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "C7516D39AF598440E12E28342583918C",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/groups/edbfe975-85ae-4719-9333-bab8b7618738",
           "readyState": "complete",
-          "timeOrigin": 1787438970410.8,
+          "timeOrigin": 1787439456125.7,
           "navigationStart": 0
         },
         "freshDocument": true
@@ -19476,48 +19564,48 @@
         "url": "http://192.168.5.161:8083/app/index.html#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
         "destinationKey": "manticore/magrathea",
         "before": {
-          "loaderId": "649CCA6E2C92AF40575A8CB80E5EC6D4",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "C7516D39AF598440E12E28342583918C",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/groups/edbfe975-85ae-4719-9333-bab8b7618738",
           "readyState": "complete",
-          "timeOrigin": 1787438970410.8,
+          "timeOrigin": 1787439456125.7,
           "navigationStart": 0
         },
         "blank": {
-          "loaderId": "C3036680E8837607B6C34A9FB2CBAD24",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "B6DBC7F4AD62F74E999E884E4C63DB67",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "about:blank",
           "readyState": "complete",
-          "timeOrigin": 1787438970592.5,
+          "timeOrigin": 1787439457026.4,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "C20EB2B6710D252596AF6626D090DC64",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "230588B1B8F1DC75DF6847AE1D39A548",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
           "readyState": "complete",
-          "timeOrigin": 1787438970604.1,
+          "timeOrigin": 1787439457035.4,
           "navigationStart": 0
         },
-        "navigationLoaderId": "C20EB2B6710D252596AF6626D090DC64",
+        "navigationLoaderId": "230588B1B8F1DC75DF6847AE1D39A548",
         "freshDocument": true
       },
       "reloadNavigation": {
         "destinationKey": "manticore/magrathea",
         "before": {
-          "loaderId": "C20EB2B6710D252596AF6626D090DC64",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "230588B1B8F1DC75DF6847AE1D39A548",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
           "readyState": "complete",
-          "timeOrigin": 1787438970604.1,
+          "timeOrigin": 1787439457035.4,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "51550386DABEA896BC0A94E6977F8A85",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "3296F62BB7AA5F4AD58A1C194324A0DE",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
           "readyState": "complete",
-          "timeOrigin": 1787438971529.5,
+          "timeOrigin": 1787439457468.2,
           "navigationStart": 0
         },
         "freshDocument": true
@@ -19623,48 +19711,48 @@
         "url": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/code",
         "destinationKey": "repository-code",
         "before": {
-          "loaderId": "51550386DABEA896BC0A94E6977F8A85",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "3296F62BB7AA5F4AD58A1C194324A0DE",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
           "readyState": "complete",
-          "timeOrigin": 1787438971529.5,
+          "timeOrigin": 1787439457468.2,
           "navigationStart": 0
         },
         "blank": {
-          "loaderId": "4F890C3C3CD9F82BD0EC6FC8F65DE8EA",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "F6E83E10344F46CEFEC6B2BC14D2582D",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "about:blank",
           "readyState": "complete",
-          "timeOrigin": 1787438971958.3,
+          "timeOrigin": 1787439458232.3,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "8D9A3699A6C0FE9EE0722979DA123526",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "4C339C96152BC9C3EA6536BA2AA3DE92",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/code",
           "readyState": "complete",
-          "timeOrigin": 1787438971965.6,
+          "timeOrigin": 1787439458239.6,
           "navigationStart": 0
         },
-        "navigationLoaderId": "8D9A3699A6C0FE9EE0722979DA123526",
+        "navigationLoaderId": "4C339C96152BC9C3EA6536BA2AA3DE92",
         "freshDocument": true
       },
       "reloadNavigation": {
         "destinationKey": "repository-code",
         "before": {
-          "loaderId": "8D9A3699A6C0FE9EE0722979DA123526",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "4C339C96152BC9C3EA6536BA2AA3DE92",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/code",
           "readyState": "complete",
-          "timeOrigin": 1787438971965.6,
+          "timeOrigin": 1787439458239.6,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "A9AA6205530F0AF29C1BB8CFE3401B79",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "64D51373BF0364DDE7FA77D96984F545",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/code",
           "readyState": "complete",
-          "timeOrigin": 1787438972640.2,
+          "timeOrigin": 1787439458449.8,
           "navigationStart": 0
         },
         "freshDocument": true
@@ -19784,48 +19872,48 @@
         "url": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/commits",
         "destinationKey": "repository-commits",
         "before": {
-          "loaderId": "A9AA6205530F0AF29C1BB8CFE3401B79",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "64D51373BF0364DDE7FA77D96984F545",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/code",
           "readyState": "complete",
-          "timeOrigin": 1787438972640.2,
+          "timeOrigin": 1787439458449.8,
           "navigationStart": 0
         },
         "blank": {
-          "loaderId": "C111266788063B1482C5323845DE587B",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "BA4BFE1DD22AA481DEA3B3546486D7C9",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "about:blank",
           "readyState": "complete",
-          "timeOrigin": 1787438973633.6,
+          "timeOrigin": 1787439459272,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "F0D3F6D81D6B7CC9F05EA51798F537EC",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "1D0697E57E28D1152BBD9BB759BBC4C8",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/commits",
           "readyState": "complete",
-          "timeOrigin": 1787438973642,
+          "timeOrigin": 1787439459282,
           "navigationStart": 0
         },
-        "navigationLoaderId": "F0D3F6D81D6B7CC9F05EA51798F537EC",
+        "navigationLoaderId": "1D0697E57E28D1152BBD9BB759BBC4C8",
         "freshDocument": true
       },
       "reloadNavigation": {
         "destinationKey": "repository-commits",
         "before": {
-          "loaderId": "F0D3F6D81D6B7CC9F05EA51798F537EC",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "1D0697E57E28D1152BBD9BB759BBC4C8",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/commits",
           "readyState": "complete",
-          "timeOrigin": 1787438973642,
+          "timeOrigin": 1787439459282,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "1A9C441ACE380BC1509CE53763274C21",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "A056DE4693FE79B9914A67B224265066",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/commits",
           "readyState": "complete",
-          "timeOrigin": 1787438974760.3,
+          "timeOrigin": 1787439460322.7,
           "navigationStart": 0
         },
         "freshDocument": true
@@ -19945,48 +20033,48 @@
         "url": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/blob/91a23c964cfa832e77e648598177706663ded758/project.md",
         "destinationKey": "project.md",
         "before": {
-          "loaderId": "1A9C441ACE380BC1509CE53763274C21",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "A056DE4693FE79B9914A67B224265066",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/commits",
           "readyState": "complete",
-          "timeOrigin": 1787438974760.3,
+          "timeOrigin": 1787439460322.7,
           "navigationStart": 0
         },
         "blank": {
-          "loaderId": "70B1F5F4E7A09BC662E47390EE9E00A4",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "21072BF8EADC38640133F812AC6A9B70",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "about:blank",
           "readyState": "complete",
-          "timeOrigin": 1787438975781.1,
+          "timeOrigin": 1787439460560.7,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "05AD8E74549BF3FF169329AF8846CD55",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "E5BC93A403C5525C77CD2B7ECCC93E8B",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/blob/91a23c964cfa832e77e648598177706663ded758/project.md",
           "readyState": "complete",
-          "timeOrigin": 1787438975790.2,
+          "timeOrigin": 1787439460570.2,
           "navigationStart": 0
         },
-        "navigationLoaderId": "05AD8E74549BF3FF169329AF8846CD55",
+        "navigationLoaderId": "E5BC93A403C5525C77CD2B7ECCC93E8B",
         "freshDocument": true
       },
       "reloadNavigation": {
         "destinationKey": "project.md",
         "before": {
-          "loaderId": "05AD8E74549BF3FF169329AF8846CD55",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "E5BC93A403C5525C77CD2B7ECCC93E8B",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/blob/91a23c964cfa832e77e648598177706663ded758/project.md",
           "readyState": "complete",
-          "timeOrigin": 1787438975790.2,
+          "timeOrigin": 1787439460570.2,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "614AD84EB39EE0FDFCB76C1CB77909D5",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "8CDE464FD6E5567498C0FBFFCAA46FDE",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/blob/91a23c964cfa832e77e648598177706663ded758/project.md",
           "readyState": "complete",
-          "timeOrigin": 1787438976996.8,
+          "timeOrigin": 1787439461539.6,
           "navigationStart": 0
         },
         "freshDocument": true
@@ -20106,48 +20194,48 @@
         "url": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests",
         "destinationKey": "pull-requests",
         "before": {
-          "loaderId": "614AD84EB39EE0FDFCB76C1CB77909D5",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "8CDE464FD6E5567498C0FBFFCAA46FDE",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/blob/91a23c964cfa832e77e648598177706663ded758/project.md",
           "readyState": "complete",
-          "timeOrigin": 1787438976996.8,
+          "timeOrigin": 1787439461539.6,
           "navigationStart": 0
         },
         "blank": {
-          "loaderId": "DBF8D41C201241B992E73D5B0F26E869",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "B3154364972988C2CCB7E72B270B3B83",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "about:blank",
           "readyState": "complete",
-          "timeOrigin": 1787438978107.9,
+          "timeOrigin": 1787439462633.6,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "B03E162518FA4C4A6C0F2BB42D812EE1",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "522CADF336F894A3454947285E9991C6",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests",
           "readyState": "complete",
-          "timeOrigin": 1787438978118.8,
+          "timeOrigin": 1787439462642.3,
           "navigationStart": 0
         },
-        "navigationLoaderId": "B03E162518FA4C4A6C0F2BB42D812EE1",
+        "navigationLoaderId": "522CADF336F894A3454947285E9991C6",
         "freshDocument": true
       },
       "reloadNavigation": {
         "destinationKey": "pull-requests",
         "before": {
-          "loaderId": "B03E162518FA4C4A6C0F2BB42D812EE1",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "522CADF336F894A3454947285E9991C6",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests",
           "readyState": "complete",
-          "timeOrigin": 1787438978118.8,
+          "timeOrigin": 1787439462642.3,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "0A4C10415E26990C2D319AD3C00F5AE4",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "C28E4A9502BACEFEB9196F16D21F49E7",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests",
           "readyState": "complete",
-          "timeOrigin": 1787438978877.7,
+          "timeOrigin": 1787439462871.5,
           "navigationStart": 0
         },
         "freshDocument": true
@@ -20277,48 +20365,48 @@
         "url": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests/42",
         "destinationKey": "pull-request-42",
         "before": {
-          "loaderId": "0A4C10415E26990C2D319AD3C00F5AE4",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "C28E4A9502BACEFEB9196F16D21F49E7",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests",
           "readyState": "complete",
-          "timeOrigin": 1787438978877.7,
+          "timeOrigin": 1787439462871.5,
           "navigationStart": 0
         },
         "blank": {
-          "loaderId": "2342B74B26637772D1CAF6D4560B5E92",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "0B1ADFECD2A274A5ADEFD40A049DF1E2",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "about:blank",
           "readyState": "complete",
-          "timeOrigin": 1787438979355.7,
+          "timeOrigin": 1787439463619.5,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "86AE287F9E9E7C2D195349FA0A554747",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "13E52A26A9B7EBB27DE010F0412A8A8B",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests/42",
           "readyState": "complete",
-          "timeOrigin": 1787438979364.1,
+          "timeOrigin": 1787439463628.4,
           "navigationStart": 0
         },
-        "navigationLoaderId": "86AE287F9E9E7C2D195349FA0A554747",
+        "navigationLoaderId": "13E52A26A9B7EBB27DE010F0412A8A8B",
         "freshDocument": true
       },
       "reloadNavigation": {
         "destinationKey": "pull-request-42",
         "before": {
-          "loaderId": "86AE287F9E9E7C2D195349FA0A554747",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "13E52A26A9B7EBB27DE010F0412A8A8B",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests/42",
           "readyState": "complete",
-          "timeOrigin": 1787438979364.1,
+          "timeOrigin": 1787439463628.4,
           "navigationStart": 0
         },
         "after": {
-          "loaderId": "AC6F37C7E1A366939791A3B69C669E78",
-          "frameId": "75D14C62D641A82FCFFD3BED82CAF1DA",
+          "loaderId": "364FC5CC1ABC71B9E1E5CAB118E8C3BB",
+          "frameId": "72FE8B948CC90C6E6A98BEEB72B2A58D",
           "href": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests/42",
           "readyState": "complete",
-          "timeOrigin": 1787438980085.8,
+          "timeOrigin": 1787439464761.4,
           "navigationStart": 0
         },
         "freshDocument": true
@@ -20887,62 +20975,52 @@
       {
         "method": "GET",
         "url": "http://192.168.5.161:8083/api/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/file?commitId=91a23c964cfa832e77e648598177706663ded758&path=project.md",
-        "status": 200,
-        "loadingFailed": null,
-        "responseBodyCaptured": true,
-        "responseBodySha256": "40a96172a1cb334f8aff0070d591117876b79da6a0709808254b5c24b30f4553",
-        "responseBodyBytes": 1110,
-        "responseBodyError": null
-      },
-      {
-        "method": "GET",
-        "url": "http://192.168.5.161:8083/api/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/file?commitId=91a23c964cfa832e77e648598177706663ded758&path=project.md",
-        "status": 200,
-        "loadingFailed": null,
-        "responseBodyCaptured": true,
-        "responseBodySha256": "40a96172a1cb334f8aff0070d591117876b79da6a0709808254b5c24b30f4553",
-        "responseBodyBytes": 1110,
-        "responseBodyError": null
-      },
-      {
-        "method": "GET",
-        "url": "http://192.168.5.161:8083/api/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/file?commitId=91a23c964cfa832e77e648598177706663ded758&path=project.md",
-        "status": 200,
-        "loadingFailed": null,
-        "responseBodyCaptured": true,
-        "responseBodySha256": "40a96172a1cb334f8aff0070d591117876b79da6a0709808254b5c24b30f4553",
-        "responseBodyBytes": 1110,
-        "responseBodyError": null
-      },
-      {
-        "method": "GET",
-        "url": "http://192.168.5.161:8083/api/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/file?commitId=91a23c964cfa832e77e648598177706663ded758&path=project.md",
-        "status": 200,
-        "loadingFailed": null,
-        "responseBodyCaptured": true,
-        "responseBodySha256": "40a96172a1cb334f8aff0070d591117876b79da6a0709808254b5c24b30f4553",
-        "responseBodyBytes": 1110,
-        "responseBodyError": null
-      },
-      {
-        "method": "GET",
-        "url": "http://192.168.5.161:8083/api/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/file?commitId=91a23c964cfa832e77e648598177706663ded758&path=project.md",
-        "status": 200,
-        "loadingFailed": null,
-        "responseBodyCaptured": true,
-        "responseBodySha256": "40a96172a1cb334f8aff0070d591117876b79da6a0709808254b5c24b30f4553",
-        "responseBodyBytes": 1110,
-        "responseBodyError": null
-      },
-      {
-        "method": "GET",
-        "url": "http://192.168.5.161:8083/api/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/file?commitId=91a23c964cfa832e77e648598177706663ded758&path=project.md",
-        "status": 200,
+        "status": null,
         "loadingFailed": null,
         "responseBodyCaptured": false,
         "responseBodySha256": null,
         "responseBodyBytes": null,
-        "responseBodyError": "Network.getResponseBody failed: -32000 No resource with given identifier found"
+        "responseBodyError": null
+      },
+      {
+        "method": "GET",
+        "url": "http://192.168.5.161:8083/api/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/file?commitId=91a23c964cfa832e77e648598177706663ded758&path=project.md",
+        "status": 200,
+        "loadingFailed": null,
+        "responseBodyCaptured": true,
+        "responseBodySha256": "40a96172a1cb334f8aff0070d591117876b79da6a0709808254b5c24b30f4553",
+        "responseBodyBytes": 1110,
+        "responseBodyError": null
+      },
+      {
+        "method": "GET",
+        "url": "http://192.168.5.161:8083/api/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/file?commitId=91a23c964cfa832e77e648598177706663ded758&path=project.md",
+        "status": 200,
+        "loadingFailed": null,
+        "responseBodyCaptured": true,
+        "responseBodySha256": "40a96172a1cb334f8aff0070d591117876b79da6a0709808254b5c24b30f4553",
+        "responseBodyBytes": 1110,
+        "responseBodyError": null
+      },
+      {
+        "method": "GET",
+        "url": "http://192.168.5.161:8083/api/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/file?commitId=91a23c964cfa832e77e648598177706663ded758&path=project.md",
+        "status": 200,
+        "loadingFailed": null,
+        "responseBodyCaptured": true,
+        "responseBodySha256": "40a96172a1cb334f8aff0070d591117876b79da6a0709808254b5c24b30f4553",
+        "responseBodyBytes": 1110,
+        "responseBodyError": null
+      },
+      {
+        "method": "GET",
+        "url": "http://192.168.5.161:8083/api/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/file?commitId=91a23c964cfa832e77e648598177706663ded758&path=project.md",
+        "status": 200,
+        "loadingFailed": null,
+        "responseBodyCaptured": true,
+        "responseBodySha256": "40a96172a1cb334f8aff0070d591117876b79da6a0709808254b5c24b30f4553",
+        "responseBodyBytes": 1110,
+        "responseBodyError": null
       },
       {
         "method": "GET",
@@ -20952,6 +21030,16 @@
         "responseBodyCaptured": false,
         "responseBodySha256": null,
         "responseBodyBytes": null,
+        "responseBodyError": null
+      },
+      {
+        "method": "GET",
+        "url": "http://192.168.5.161:8083/api/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/file?commitId=91a23c964cfa832e77e648598177706663ded758&path=project.md",
+        "status": 200,
+        "loadingFailed": null,
+        "responseBodyCaptured": true,
+        "responseBodySha256": "40a96172a1cb334f8aff0070d591117876b79da6a0709808254b5c24b30f4553",
+        "responseBodyBytes": 1110,
         "responseBodyError": null
       },
       {
@@ -21261,7 +21349,7 @@
   "forbiddenGroupsRepositoryRequests": [],
   "uncaughtOrConsoleErrors": [
     {
-      "sequence": 1792,
+      "sequence": 1747,
       "kind": "console-error",
       "source": "network",
       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
@@ -21272,12 +21360,28 @@
     {
       "file": "live-red-repository-code-1440x900.png",
       "sha256": "bf66e0965e5f8000937635e6094aa4c183f8a31b275772d624ceca8f1b00b458",
-      "bytes": 161772
+      "bytes": 161772,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "file": "live-red-repository-code-390x844.png",
       "sha256": "826e172d31090c233c9546c0d4da5e1eaa12b450592dd98694a1f9555bb184c1",
-      "bytes": 59047
+      "bytes": 59047,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      }
     }
   ],
   "evidenceBoundary": "Real deployed frontend and backend through the .161 auto-auth proxy; cache disabled; trusted CDP physical pointer and keyboard input; destination-specific readiness and fresh loader evidence; no Fetch interception, fixtures, stubs, DOM activation, direct location assignment, or synthetic link submission. The two PNGs are semantic RED context only and are not pixel-identity assertions.",
