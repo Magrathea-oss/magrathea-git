@@ -8,8 +8,8 @@ Each scenario has one repository-unique stable `@REQ-*` identifier, at least one
 
 - **21 feature files**
 - **125 unique requirements**
-- **111 functional-tagged / 103 non-functional-tagged requirements** (classifications overlap)
-- **198 concrete cases** after expanding Scenario Outlines
+- **112 functional-tagged / 103 non-functional-tagged requirements** (classifications overlap)
+- **199 concrete cases** after expanding Scenario Outlines
 - **98 `@implemented-and-validated`**
 - **5 `@implemented-not-e2e-validated`**
 - **5 `@partial`**
@@ -39,7 +39,7 @@ Each scenario has one repository-unique stable `@REQ-*` identifier, at least one
 | `restricted-ssh-git-services.feature` | 4 | 10 | REQ-SSH-SVC-001, REQ-SSH-SVC-002, REQ-SSH-SVC-003, REQ-SSH-SVC-004 | — | — | — | — |
 | `sqlite-operational-boundaries.feature` | 4 | 4 | REQ-SQLITE-001, REQ-SQLITE-002, REQ-SQLITE-003, REQ-SQLITE-004 | — | — | — | — |
 | `ssh-public-key-identity.feature` | 4 | 6 | REQ-SSH-ID-001, REQ-SSH-ID-002, REQ-SSH-ID-003, REQ-SSH-ID-004 | — | — | — | — |
-| `stateless-local-and-oidc-security.feature` | 8 | 37 | REQ-AUTH-001, REQ-AUTH-002, REQ-AUTH-003, REQ-AUTH-004, REQ-AUTH-005, REQ-AUTH-006, REQ-SEC-001, REQ-REACTIVE-001 | — | — | — | — |
+| `stateless-local-and-oidc-security.feature` | 8 | 38 | REQ-AUTH-001, REQ-AUTH-002, REQ-AUTH-003, REQ-AUTH-004, REQ-AUTH-005, REQ-AUTH-006, REQ-SEC-001, REQ-REACTIVE-001 | — | — | — | — |
 | `vanilla-git-over-ssh.feature` | 3 | 3 | REQ-REPO-004, REQ-SSH-SVC-005, REQ-SSH-SVC-006 | — | — | — | — |
 | `vanilla-graphical-web.feature` | 20 | 20 | REQ-WEB-010, REQ-WEB-011, REQ-WEB-012, REQ-WEB-013, REQ-WEB-014, REQ-WEB-015, REQ-WEB-016, REQ-WEB-017, REQ-WEB-019, REQ-WEB-020, REQ-WEB-021, REQ-WEB-022, REQ-WEB-023, REQ-WEB-024, REQ-WEB-025, REQ-WEB-026, REQ-WEB-027, REQ-WEB-028, REQ-WEB-029 | — | REQ-WEB-018 | — | — |
 

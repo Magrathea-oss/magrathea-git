@@ -23,7 +23,7 @@ Ability: Navigate collaboration features through an original and familiar web ex
     And the repository identifier and its GitHub-familiar breadcrumb or tab context are preserved
     And "alice" can return from pull request "42" to the repository code section
 
-  @REQ-WEB-003 @functional-requirement @non-functional-requirement @partial
+  @REQ-WEB-003 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Work in a truthful and reliably navigable repository workspace
     Given principal "alice" may view group "engineering/platform"
     And repository "road-runner" belongs to "engineering/platform"
