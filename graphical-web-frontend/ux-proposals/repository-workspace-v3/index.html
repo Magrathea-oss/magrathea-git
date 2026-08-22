@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Review-only V3 proposal for the Magrathea repository workspace, truthful live widgets, planned forge surfaces, and provenance-bound icons"
+    />
+    <meta name="theme-color" content="#08282d" />
+    <meta name="color-scheme" content="light" />
+    <title>Repository workspace V3 proposal · Magrathea Git</title>
+    <link rel="icon" href="./icons/custom/forge-orbit.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#repository-content">Skip to repository content</a>
+
+    <header id="catalog" class="global-bar">
+      <div class="global-bar__inner">
+        <a class="brand" href="#catalog" aria-label="Magrathea Git catalog">
+          <img
+            src="./icons/custom/forge-orbit.svg"
+            data-icon-id="forge-orbit"
+            alt=""
+            aria-hidden="true"
+            width="32"
+            height="32"
+          />
+          <span class="brand__name">Magrathea</span>
+          <span class="brand__product">Git forge</span>
+        </a>
+
+        <nav class="global-navigation" aria-label="Global navigation">
+          <a class="global-navigation__link" href="#catalog" aria-current="page">
+            <img
+              src="./icons/custom/collection.svg"
+              data-icon-id="forge-collection"
+              alt=""
+              aria-hidden="true"
+              width="18"
+              height="18"
+            />
+            <span>Catalog</span>
+          </a>
+        </nav>
+
+        <span class="proposal-status">
+          <span>Static review</span>
+          <strong>V3</strong>
+        </span>
+      </div>
+    </header>
+
+    <div class="repository-chrome">
+      <header
+        class="repository-identity"
+        data-widget-id="repository-identity"
+        aria-labelledby="repository-title"
+      >
+        <img
+          class="repository-identity__icon glossy-asset"
+          src="./icons/semantic/repository/glossy.svg"
+          data-icon-id="semantic-repository"
+          alt=""
+          aria-hidden="true"
+          width="52"
+          height="52"
+        />
+        <div class="repository-identity__copy">
+          <div class="identity-eyebrow">
+            <span>Repository</span>
+            <span class="live-label">Live identity</span>
+          </div>
+          <h1 id="repository-title" class="visually-hidden">manticore/magrathea/git</h1>
+          <nav aria-label="Canonical repository path">
+            <ol class="namespace-breadcrumbs">
+              <li><a href="#catalog">manticore</a></li>
+              <li id="namespace-magrathea"><a href="#namespace-magrathea">magrathea</a></li>
+              <li><span aria-current="page">git</span></li>
+            </ol>
+          </nav>
+        </div>
+        <div class="snapshot-identity" aria-label="Exact snapshot main at commit 91a23c964cfa">
+          <span>Exact snapshot</span>
+          <strong><code>main</code> @ <code>91a23c964cfa</code></strong>
+        </div>
+      </header>
+
+      <nav class="section-tabs" aria-label="Repository sections">
+        <div class="section-tabs__inner">
+          <a
+            class="section-tab section-tab--active"
+            href="#repository-root"
+            aria-current="page"
+            data-widget-id="code-navigation"
+          >
+            <img
+              src="./icons/custom/code.svg"
+              data-icon-id="forge-code"
+              alt=""
+              aria-hidden="true"
+              width="20"
+              height="20"
+            />
+            <span class="section-tab__label">Code</span>
+            <span class="section-tab__metric" aria-label="3 complete root entries">
+              <strong>3</strong><small>root</small>
+            </span>
+          </a>
+          <a
+            class="section-tab"
+            href="#repository-pulse"
+            data-widget-id="commits-navigation"
+          >
+            <img
+              src="./icons/custom/commit.svg"
+              data-icon-id="forge-commit"
+              alt=""
+              aria-hidden="true"
+              width="20"
+              height="20"
+            />
+            <span class="section-tab__label">Commits</span>
+            <span class="section-tab__metric" aria-label="2 commits in complete bounded history">
+              <strong>2</strong><small>complete</small>
+            </span>
+          </a>
+          <a
+            class="section-tab"
+            href="#open-pull-request"
+            data-widget-id="pull-requests-navigation"
+          >
+            <img
+              src="./icons/custom/pull-request.svg"
+              data-icon-id="forge-pull-request"
+              alt=""
+              aria-hidden="true"
+              width="20"
+              height="20"
+            />
+            <span class="section-tab__label">Pull requests</span>
+            <span class="section-tab__metric" aria-label="1 pull request in the current open collection">
+              <strong>1</strong><small>open</small>
+            </span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <main id="repository-content" class="repository-content" tabindex="-1">
+      <div class="workspace-layout">
+        <section class="primary-work" aria-label="Repository code workspace">
+          <div class="code-workbench">
+            <header class="workbench-toolbar">
+              <div class="source-context">
+                <div class="context-fact" data-widget-id="current-ref">
+                  <img
+                    src="./icons/custom/branch-ref.svg"
+                    data-icon-id="forge-branch-ref"
+                    alt=""
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                  />
+                  <span class="context-fact__copy">
+                    <span>Current ref</span>
+                    <strong><code>main</code></strong>
+                  </span>
+                </div>
+                <a
+                  class="context-fact context-fact--link"
+                  href="#repository-pulse"
+                  data-widget-id="latest-commit"
+                  aria-label="Latest commit 91a23c964cfa832e77e648598177706663ded758"
+                >
+                  <img
+                    src="./icons/custom/commit.svg"
+                    data-icon-id="forge-commit"
+                    alt=""
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                  />
+                  <span class="context-fact__copy">
+                    <span>Latest commit</span>
+                    <strong><code>91a23c964cfa</code></strong>
+                  </span>
+                </a>
+              </div>
+
+              <nav class="context-actions" aria-label="Repository context actions">
+                <a
+                  class="context-action"
+                  href="#catalog"
+                  data-widget-id="repository-collection-action"
+                  aria-describedby="static-proposal-boundary"
+                >
+                  <img
+                    src="./icons/custom/collection.svg"
+                    data-icon-id="forge-collection"
+                    alt=""
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                  />
+                  <span>Repository collection</span>
+                </a>
+                <button
+                  class="context-action"
+                  type="button"
+                  data-widget-id="refresh-repository-action"
+                  aria-describedby="static-proposal-boundary"
+                >
+                  <img
+                    src="./icons/custom/refresh.svg"
+                    data-icon-id="forge-refresh"
+                    alt=""
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                  />
+                  <span>Refresh repository</span>
+                </button>
+              </nav>
+              <p id="static-proposal-boundary" class="static-proposal-boundary">
+                Review-only placement: this static proposal makes no backend calls.
+              </p>
+            </header>
+
+            <section
+              id="repository-root"
+              class="file-browser"
+              data-widget-id="file-workbench"
+              aria-labelledby="root-heading"
+            >
+              <header class="file-browser__heading">
+                <div class="root-identity">
+                  <img
+                    src="./icons/custom/directory.svg"
+                    data-icon-id="forge-directory"
+                    alt=""
+                    aria-hidden="true"
+                    width="22"
+                    height="22"
+                  />
+                  <span>
+                    <span>Path</span>
+                    <strong id="root-heading">Repository root</strong>
+                  </span>
+                </div>
+                <span class="source-boundary-badge">3 entries · complete level</span>
+              </header>
+
+              <table class="file-table">
+                <caption class="visually-hidden">
+                  Complete root entries for manticore/magrathea/git at ref main, in source order
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Kind</th>
+                    <th class="snapshot-column" scope="col">Snapshot</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr id="file-pom" data-source-position="1">
+                    <td>
+                      <a class="file-entry" href="#file-pom" aria-describedby="static-proposal-boundary">
+                        <img
+                          src="./icons/custom/file.svg"
+                          data-icon-id="forge-file"
+                          alt=""
+                          aria-hidden="true"
+                          width="20"
+                          height="20"
+                        />
+                        <span>pom.xml</span>
+                      </a>
+                    </td>
+                    <td><span class="entry-kind">File</span></td>
+                    <td class="snapshot-column"><span class="snapshot-kind">Exact tip</span></td>
+                  </tr>
+                  <tr id="file-project" data-source-position="2">
+                    <td>
+                      <a
+                        class="file-entry"
+                        href="#project-document"
+                        aria-describedby="static-proposal-boundary"
+                      >
+                        <img
+                          src="./icons/custom/file.svg"
+                          data-icon-id="forge-file"
+                          alt=""
+                          aria-hidden="true"
+                          width="20"
+                          height="20"
+                        />
+                        <span>project.md</span>
+                      </a>
+                    </td>
+                    <td><span class="entry-kind">File</span></td>
+                    <td class="snapshot-column"><span class="snapshot-kind">Exact tip</span></td>
+                  </tr>
+                  <tr id="file-src" data-source-position="3">
+                    <td>
+                      <a class="file-entry" href="#file-src" aria-describedby="static-proposal-boundary">
+                        <img
+                          src="./icons/custom/directory.svg"
+                          data-icon-id="forge-directory"
+                          alt=""
+                          aria-hidden="true"
+                          width="20"
+                          height="20"
+                        />
+                        <span>src</span>
+                      </a>
+                    </td>
+                    <td><span class="entry-kind">Directory</span></td>
+                    <td class="snapshot-column"><span class="snapshot-kind">Exact tip</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <article
+              id="project-document"
+              class="project-document"
+              data-widget-id="project-document"
+              aria-labelledby="project-document-title"
+            >
+              <header class="project-document__header">
+                <span class="project-document__name">
+                  <img
+                    src="./icons/custom/file.svg"
+                    data-icon-id="forge-file"
+                    alt=""
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                  />
+                  <strong>project.md</strong>
+                </span>
+                <span class="project-document__meta">Full file · exact commit</span>
+              </header>
+              <div class="project-document__content">
+                <h2 id="project-document-title">Magrathea Git forge</h2>
+                <p>
+                  Magrathea Git is a local-first Git forge with a GitHub/GitLab-familiar
+                  graphical web experience. Repositories are hosted as bare git repositories;
+                  the Namespace Catalog owns stable group and repository identity; a reactive
+                  WebFlux backend exposes HATEOAS HAL representations for browsing trees,
+                  commits, and pull requests.
+                </p>
+                <p>
+                  This repository (manticore/magrathea/git) is the forge's own project
+                  repository.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <aside class="repository-sidebar" aria-label="Repository summary and forge status">
+          <section
+            class="rail-widget about-widget"
+            data-widget-id="about-summary"
+            aria-labelledby="about-heading"
+          >
+            <header class="rail-widget__header">
+              <img
+                class="glossy-asset"
+                src="./icons/semantic/codebase/glossy.svg"
+                data-icon-id="semantic-codebase"
+                alt=""
+                aria-hidden="true"
+                width="40"
+                height="40"
+              />
+              <span>
+                <span class="widget-kicker">Live file summary</span>
+                <h2 id="about-heading">About</h2>
+              </span>
+            </header>
+            <p>
+              Magrathea Git is a local-first Git forge with a GitHub/GitLab-familiar
+              graphical web experience.
+            </p>
+            <p class="widget-source">Source: <code>project.md</code> at the captured tip.</p>
+          </section>
+
+          <section
+            id="repository-pulse"
+            class="rail-widget pulse-widget"
+            data-widget-id="repository-pulse"
+            aria-labelledby="pulse-heading"
+          >
+            <header class="rail-widget__header rail-widget__header--status">
+              <img
+                src="./icons/custom/check-status.svg"
+                data-icon-id="forge-check-status"
+                alt=""
+                aria-hidden="true"
+                width="32"
+                height="32"
+              />
+              <span>
+                <span class="widget-kicker">Derived live · bounded</span>
+                <h2 id="pulse-heading">Repository pulse</h2>
+              </span>
+            </header>
+
+            <dl class="pulse-metrics">
+              <div>
+                <dt>
+                  <img
+                    src="./icons/custom/commit.svg"
+                    data-icon-id="forge-commit"
+                    alt=""
+                    aria-hidden="true"
+                    width="24"
+                    height="24"
+                  />
+                  Commits
+                </dt>
+                <dd><strong>2</strong><span>history complete</span></dd>
+              </div>
+              <div>
+                <dt>
+                  <img
+                    src="./icons/custom/pull-request.svg"
+                    data-icon-id="forge-pull-request"
+                    alt=""
+                    aria-hidden="true"
+                    width="24"
+                    height="24"
+                  />
+                  Open PR
+                </dt>
+                <dd><strong>1</strong><span>current collection</span></dd>
+              </div>
+              <div>
+                <dt>
+                  <img
+                    src="./icons/custom/directory.svg"
+                    data-icon-id="forge-directory"
+                    alt=""
+                    aria-hidden="true"
+                    width="24"
+                    height="24"
+                  />
+                  Root entries
+                </dt>
+                <dd><strong>3</strong><span>level complete</span></dd>
+              </div>
+            </dl>
+
+            <div id="open-pull-request" class="open-pr-line">
+              <span>Current open review</span>
+              <strong>Pull request <code>#42</code></strong>
+            </div>
+            <div class="captured-tip">
+              <span>Captured tip</span>
+              <code>91a23c964cfa832e77e648598177706663ded758</code>
+            </div>
+            <p class="boundary-note">
+              Tree means one complete root level. History is bounded and complete.
+              Pull requests means the current open collection; no wider activity total is implied.
+            </p>
+          </section>
+
+          <section class="rail-widget planned-shelf" aria-labelledby="planned-heading">
+            <header class="planned-shelf__header">
+              <span>
+                <span class="widget-kicker">Subordinate capability status</span>
+                <h2 id="planned-heading">Forge runway</h2>
+              </span>
+              <span class="planned-legend">All planned</span>
+            </header>
+            <p class="planned-intro">
+              Missing relations stay visible for review, inert, and number-free.
+            </p>
+            <ul class="planned-list">
+              <li class="planned-item" data-widget-id="planned-clone-access" data-interaction="none">
+                <img
+                  class="glossy-asset"
+                  src="./icons/semantic/cli/glossy.svg"
+                  data-icon-id="semantic-cli"
+                  alt=""
+                  aria-hidden="true"
+                  width="36"
+                  height="36"
+                />
+                <span class="planned-item__copy">
+                  <strong>Clone / access</strong>
+                  <span>No clone relation is advertised.</span>
+                </span>
+                <span class="planned-badge">Planned</span>
+              </li>
+              <li class="planned-item" data-widget-id="planned-branches-tags" data-interaction="none">
+                <img
+                  src="./icons/custom/branch-ref.svg"
+                  data-icon-id="forge-branch-ref"
+                  alt=""
+                  aria-hidden="true"
+                  width="32"
+                  height="32"
+                />
+                <span class="planned-item__copy">
+                  <strong>Branches &amp; tags</strong>
+                  <span>Only the selected ref exists here; no management relation is advertised.</span>
+                </span>
+                <span class="planned-badge">Planned</span>
+              </li>
+              <li
+                class="planned-item"
+                data-widget-id="planned-contributors-membership"
+                data-interaction="none"
+              >
+                <img
+                  class="glossy-asset"
+                  src="./icons/semantic/users/glossy.svg"
+                  data-icon-id="semantic-users"
+                  alt=""
+                  aria-hidden="true"
+                  width="36"
+                  height="36"
+                />
+                <span class="planned-item__copy">
+                  <strong>Contributors / membership</strong>
+                  <span>No contributor or membership relation is advertised.</span>
+                </span>
+                <span class="planned-badge">Planned</span>
+              </li>
+              <li class="planned-item" data-widget-id="planned-releases" data-interaction="none">
+                <img
+                  src="./icons/custom/release.svg"
+                  data-icon-id="forge-release"
+                  alt=""
+                  aria-hidden="true"
+                  width="32"
+                  height="32"
+                />
+                <span class="planned-item__copy">
+                  <strong>Releases</strong>
+                  <span>No release collection relation is advertised.</span>
+                </span>
+                <span class="planned-badge">Planned</span>
+              </li>
+              <li class="planned-item" data-widget-id="planned-external-checks" data-interaction="none">
+                <img
+                  src="./icons/custom/check-status.svg"
+                  data-icon-id="forge-check-status"
+                  alt=""
+                  aria-hidden="true"
+                  width="32"
+                  height="32"
+                />
+                <span class="planned-item__copy">
+                  <strong>External checks</strong>
+                  <span>No external check-provider relation is advertised.</span>
+                </span>
+                <span class="planned-badge">Planned</span>
+              </li>
+              <li
+                class="planned-item"
+                data-widget-id="planned-external-artifacts"
+                data-interaction="none"
+              >
+                <img
+                  src="./icons/custom/package-artifact.svg"
+                  data-icon-id="forge-package-artifact"
+                  alt=""
+                  aria-hidden="true"
+                  width="32"
+                  height="32"
+                />
+                <span class="planned-item__copy">
+                  <strong>External artifacts</strong>
+                  <span>No external artifact repository relation is advertised.</span>
+                </span>
+                <span class="planned-badge">Planned</span>
+              </li>
+              <li
+                class="planned-item"
+                data-widget-id="planned-governance-settings"
+                data-interaction="none"
+              >
+                <img
+                  class="glossy-asset"
+                  src="./icons/semantic/settings/glossy.svg"
+                  data-icon-id="semantic-settings"
+                  alt=""
+                  aria-hidden="true"
+                  width="36"
+                  height="36"
+                />
+                <span class="planned-item__copy">
+                  <strong>Governance / settings</strong>
+                  <span>No governance or settings relation is advertised.</span>
+                </span>
+                <span class="planned-badge">Planned</span>
+              </li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="proposal-footer">
+      <div class="proposal-footer__inner">
+        <p>
+          Review-only proposal for <code>BL-REQWEB-FORGE-UX-WIDGETS-ICONS-v1</code>.
+          No production capability is asserted by this static surface.
+        </p>
+        <nav aria-label="Proposal evidence">
+          <a href="./widget-inventory.json">Widget inventory</a>
+          <a href="./icon-provenance.json">Icon provenance</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

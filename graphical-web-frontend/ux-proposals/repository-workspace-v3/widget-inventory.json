@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "proposal": {
+    "baselineId": "BL-REQWEB-FORGE-UX-WIDGETS-ICONS-v1",
+    "baselineSha256": "55bffd427e957a7d69a5273f4e853aa5092e438dffbd66fe32857ea2fa919ecb",
+    "status": "review-only"
+  },
+  "snapshot": {
+    "repository": "manticore/magrathea/git",
+    "ref": "main",
+    "latestCommit": "91a23c964cfa832e77e648598177706663ded758",
+    "rootTree": {
+      "returnedEntries": 3,
+      "entriesInSourceOrder": ["pom.xml", "project.md", "src"],
+      "scope": "one root tree level",
+      "complete": true
+    },
+    "history": {
+      "returnedCommits": 2,
+      "scope": "bounded all-parent history for the selected exact ref",
+      "complete": true
+    },
+    "pullRequests": {
+      "returnedOpenIds": ["42"],
+      "scope": "current open pull-request collection"
+    }
+  },
+  "widgets": [
+    {
+      "widgetId": "repository-identity",
+      "classification": "live",
+      "source": {
+        "endpoint": "GET /api/repositories/{repositoryId}",
+        "representation": "authorization-filtered repository HAL detail",
+        "fields": ["canonicalPath", "name", "repositoryId"]
+      },
+      "interactionState": "identity and canonical breadcrumb links are presented as active proposal navigation; this static review file makes no API request",
+      "iconId": "semantic-repository",
+      "rationale": "The canonical identity manticore/magrathea/git comes directly from the current repository representation."
+    },
+    {
+      "widgetId": "code-navigation",
+      "classification": "derived-live",
+      "source": {
+        "endpoint": "GET /api/repositories/{repositoryId}/tree?path=",
+        "representation": "root TreeSnapshot",
+        "advertisedRelation": "urn:magrathea-git:rel:code-tree",
+        "boundary": "page.complete=true; exactly one root level"
+      },
+      "interactionState": "active proposal link to the code workbench; production navigation must follow the advertised code-tree relation",
+      "iconId": "forge-code",
+      "rationale": "The visible count 3 is the length of the complete returned root-entry array, not a recursive file total."
+    },
+    {
+      "widgetId": "commits-navigation",
+      "classification": "derived-live",
+      "source": {
+        "endpoint": "GET /api/repositories/{repositoryId}/commits?ref=refs/heads/main",
+        "representation": "bounded HistorySnapshot",
+        "advertisedRelation": "urn:magrathea-git:rel:commits",
+        "boundary": "page.complete=true; bounded history returned 2 commits"
+      },
+      "interactionState": "active proposal link to the repository pulse; production navigation must follow the advertised commits relation",
+      "iconId": "forge-commit",
+      "rationale": "The visible count 2 is truthful because the bounded history response declares the returned history complete."
+    },
+    {
+      "widgetId": "pull-requests-navigation",
+      "classification": "derived-live",
+      "source": {
+        "endpoint": "GET /api/repositories/{repositoryId}/pull-requests",
+        "representation": "current open pull-request collection",
+        "advertisedRelation": "urn:magrathea-git:rel:pull-requests",
+        "boundary": "count is limited to the returned open collection; it says nothing about closed or unadvertised review states"
+      },
+      "interactionState": "active proposal link to the open pull-request pulse; production navigation must follow the advertised pull-requests relation",
+      "iconId": "forge-pull-request",
+      "rationale": "The visible count 1 is the length of the current open collection and the only returned ID is 42."
+    },
+    {
+      "widgetId": "current-ref",
+      "classification": "live",
+      "source": {
+        "endpoint": "GET /api/repositories/{repositoryId}/tree?path=",
+        "representation": "root TreeSnapshot",
+        "fields": ["ref", "commitId"]
+      },
+      "interactionState": "read-only current context; no branch picker is implied",
+      "iconId": "forge-branch-ref",
+      "rationale": "The selected ref main is present in the current exact tree snapshot; branch management remains separate and planned."
+    },
+    {
+      "widgetId": "latest-commit",
+      "classification": "live",
+      "source": {
+        "endpoint": "GET /api/repositories/{repositoryId}/commits?ref=refs/heads/main",
+        "representation": "bounded HistorySnapshot matched to the tree ref",
+        "fields": ["capturedTip", "commits[0].objectId"]
+      },
+      "interactionState": "active proposal link to the bounded-history summary; the exact object ID remains visible in the pulse",
+      "iconId": "forge-commit",
+      "rationale": "91a23c964cfa832e77e648598177706663ded758 is the captured tip and latest returned commit for main."
+    },
+    {
+      "widgetId": "repository-collection-action",
+      "classification": "live",
+      "source": {
+        "endpoint": "repository detail HAL link target",
+        "representation": "authorization-filtered repository HAL detail",
+        "advertisedRelation": "urn:magrathea-git:rel:repositories-navigation"
+      },
+      "interactionState": "active proposal action placed beside the repository context; this static review link returns to the catalog landmark",
+      "iconId": "forge-collection",
+      "rationale": "The current repository detail advertises repository-collection navigation for this authorized context."
+    },
+    {
+      "widgetId": "refresh-repository-action",
+      "classification": "live",
+      "source": {
+        "endpoint": "GET /api/repositories/{repositoryId}",
+        "representation": "repository HAL detail",
+        "advertisedRelation": "self"
+      },
+      "interactionState": "active proposal button showing intended placement; the review-only static file deliberately performs no fetch",
+      "iconId": "forge-refresh",
+      "rationale": "A production refresh can safely re-follow the current repository self relation without inventing a new capability."
+    },
+    {
+      "widgetId": "file-workbench",
+      "classification": "live",
+      "source": {
+        "endpoint": "GET /api/repositories/{repositoryId}/tree?path=",
+        "representation": "complete root TreeSnapshot at the captured commit",
+        "advertisedRelation": "urn:magrathea-git:rel:code-tree",
+        "boundary": "one root level; source order preserved; 3 returned entries"
+      },
+      "interactionState": "file and directory names are active proposal destinations; production behavior follows exact-commit file reads or the advertised code-tree relation",
+      "iconId": "forge-directory",
+      "rationale": "The workbench renders only pom.xml, project.md, and src in returned source order and does not fabricate metadata."
+    },
+    {
+      "widgetId": "project-document",
+      "classification": "live",
+      "source": {
+        "endpoint": "GET /api/repositories/{repositoryId}/file?commitId=91a23c964cfa832e77e648598177706663ded758&path=project.md",
+        "representation": "exact-commit FileSnapshot selected from the root tree",
+        "fields": ["path", "commitId", "content"]
+      },
+      "interactionState": "read-only full document rendered immediately after the file list",
+      "iconId": "forge-file",
+      "rationale": "The title and both body paragraphs are the complete project.md content supplied by the V2 live snapshot."
+    },
+    {
+      "widgetId": "about-summary",
+      "classification": "live",
+      "source": {
+        "endpoint": "same exact-commit project.md FileSnapshot used by project-document",
+        "representation": "project summary projection",
+        "fields": ["content"]
+      },
+      "interactionState": "read-only summary",
+      "iconId": "semantic-codebase",
+      "rationale": "The short About copy is drawn from the current project document rather than an inferred language, license, or popularity analysis."
+    },
+    {
+      "widgetId": "repository-pulse",
+      "classification": "derived-live",
+      "source": {
+        "endpoint": "current root tree, bounded history, and open pull-request collection representations",
+        "representation": "deterministic count projection",
+        "boundary": "tree is one complete root level; history is bounded and complete; pull requests are the current open collection"
+      },
+      "interactionState": "read-only status surface with pull request 42 identified; no trend, health score, or fake total is implied",
+      "iconId": "forge-check-status",
+      "rationale": "The pulse shows only 2 commits, 1 open pull request, and 3 root entries, with each source boundary stated beside the count."
+    },
+    {
+      "widgetId": "planned-clone-access",
+      "classification": "planned",
+      "source": {
+        "missingRelation": "clone/access relation on the current repository HAL representation"
+      },
+      "interactionState": "non-interactive; no link, button, URL, protocol, or copy command is rendered",
+      "iconId": "semantic-cli",
+      "rationale": "Planned until the repository advertises an authorized clone relation."
+    },
+    {
+      "widgetId": "planned-branches-tags",
+      "classification": "planned",
+      "source": {
+        "missingRelation": "branch and tag collection or management relation"
+      },
+      "interactionState": "non-interactive; no picker, count, create action, or management control is rendered",
+      "iconId": "forge-branch-ref",
+      "rationale": "Only the selected ref is present; the current repository representation advertises no branches or tags management relation."
+    },
+    {
+      "widgetId": "planned-contributors-membership",
+      "classification": "planned",
+      "source": {
+        "missingRelation": "contributors or repository membership relation"
+      },
+      "interactionState": "non-interactive; no avatars, identities, counts, or membership controls are rendered",
+      "iconId": "semantic-users",
+      "rationale": "The current repository representation advertises no contributor or membership source."
+    },
+    {
+      "widgetId": "planned-releases",
+      "classification": "planned",
+      "source": {
+        "missingRelation": "release collection relation"
+      },
+      "interactionState": "non-interactive; no release count, version, or create action is rendered",
+      "iconId": "forge-release",
+      "rationale": "The current repository representation advertises no release surface."
+    },
+    {
+      "widgetId": "planned-external-checks",
+      "classification": "planned",
+      "source": {
+        "missingRelation": "external check-provider or build-status relation"
+      },
+      "interactionState": "non-interactive; no provider mark, build number, result, or run action is rendered",
+      "iconId": "forge-check-status",
+      "rationale": "External Jenkins-like checks are absent from the current repository HAL and Magrathea does not claim an internal runner."
+    },
+    {
+      "widgetId": "planned-external-artifacts",
+      "classification": "planned",
+      "source": {
+        "missingRelation": "external artifact repository relation"
+      },
+      "interactionState": "non-interactive; no provider mark, package count, coordinate, or publish action is rendered",
+      "iconId": "forge-package-artifact",
+      "rationale": "External Nexus-like artifacts are absent from the current repository HAL and Magrathea does not claim an internal registry."
+    },
+    {
+      "widgetId": "planned-governance-settings",
+      "classification": "planned",
+      "source": {
+        "missingRelation": "repository governance or settings relation on the current repository HAL representation"
+      },
+      "interactionState": "non-interactive; no policy summary, visibility claim, permission count, or settings control is rendered",
+      "iconId": "semantic-settings",
+      "rationale": "The current repository HAL advertises no repository governance or settings surface."
+    }
+  ]
+}
