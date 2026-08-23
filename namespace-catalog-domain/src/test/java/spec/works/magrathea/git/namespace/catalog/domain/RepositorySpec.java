@@ -1,0 +1,24 @@
+package spec.works.magrathea.git.namespace.catalog.domain;
+
+import java.lang.reflect.Modifier;
+import java.util.UUID;
+
+import works.magrathea.git.namespace.catalog.domain.GroupId;
+import works.magrathea.git.namespace.catalog.domain.Repository;
+import works.magrathea.git.namespace.catalog.domain.RepositoryId;
+import works.magrathea.git.namespace.catalog.domain.RepositoryKind;
+import works.magrathea.git.namespace.catalog.domain.RepositoryName;
+
+public class RepositorySpec extends RepositorySpecSupport {
+
+    public void it_admits_a_recovery_required_repository_as_a_final_aggregate() {
+        RepositoryId id = new RepositoryId(UUID.fromString("f414c7c5-5603-42f6-9041-5a0fb0fc8af0"));
+        GroupId parentId = GroupId.of(UUID.fromString("37e6e7e5-ee4c-43ae-952a-b16ebb8797e1"));
+        RepositoryName name = new RepositoryName("platform");
+
+        beConstructedThrough("admitRecoveryRequired", id, parentId, name, RepositoryKind.VANILLA);
+
+        shouldHaveType(Repository.class);
+        shouldEqual(Modifier.isFinal(Repository.class.getModifiers()), true);
+    }
+}

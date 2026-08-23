@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "timestamp": "2026-08-23T22:35:20.721560245Z",
+    "hostname": "925135534cb9",
+    "time": 0,
+    "properties": {
+      "javaspec.report.schemaVersion": "1",
+      "javaspec.report.tool": "javaspec"
+    }
+  },
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "broken": 0,
+    "skipped": 0,
+    "pending": 0,
+    "successful": true
+  },
+  "specs": [
+    {
+      "name": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+      "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+      "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_admits_a_recovery_required_repository_as_a_final_aggregate",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_admits_a_recovery_required_repository_as_a_final_aggregate",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_admits_a_recovery_required_repository_as_a_final_aggregate",
+          "method": "it_admits_a_recovery_required_repository_as_a_final_aggregate",
+          "displayName": "it admits a recovery required repository as a final aggregate",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+            "line": 14
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    }
+  ]
+}

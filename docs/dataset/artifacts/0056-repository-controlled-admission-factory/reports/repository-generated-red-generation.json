@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "outcome": "FAILED",
+  "exitCode": 1,
+  "proceed": true,
+  "actions": [
+    {"kind": "SPEC_SUPPORT", "path": "spec/works/magrathea/git/namespace/catalog/domain/RepositorySpecSupport.java", "status": "APPLIED"},
+    {"kind": "TYPE_SKELETON", "path": "works/magrathea/git/namespace/catalog/domain/Repository.java", "status": "APPLIED"}
+  ],
+  "appliedWrites": 2,
+  "pendingGenerationWork": 0,
+  "pendingStubs": [
+    {"path": "works/magrathea/git/namespace/catalog/domain/Repository.java", "line": 5}
+  ]
+}

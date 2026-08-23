@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "c3190b35-ae3e-466a-bd76-8fa74b2b89d0",
+  "parentTraceId": null,
+  "startedAt": "2026-08-23T22:29:18.649Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Retry the quarantined aggregate from a clean worktree with exactly one generated production member.\n\nImplement one new-subject behavior only: a Namespace Catalog `works.magrathea.git.namespace.catalog.domain.Repository` is a final class with controlled admission through static `admitRecoveryRequired(RepositoryId, GroupId, RepositoryName, RepositoryKind)`, returning a Repository instance. This slice observes only final aggregate type and successful controlled factory admission; it does not observe/store id, parent, name, kind or state yet.\n\nAuthority ADR-0017; baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca; approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e. Exact clean base `12495630f66cc79004d084ac397eca8327693bfa`, tree `dedde06e8a643f44da33925da8867935633ef5fa`; Repository production/spec absent. Prior invalid trace is quarantined and must not be reused.\n\nConfirm capture/fingerprint before baseline, JAR SHA 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635. New subject: javaspec describe first; production absent until run --generate first creation. The specification must create only the named factory behavior plus final-class/type observation—no id()/parentId()/name()/kind()/state() calls. After generation inspect pending stubs: exactly one generated behavior member (the factory) is admissible. If more than one pending behavior member appears, stop as FRAMEWORK_INCOHERENCE with no GREEN.\n\nSmallest GREEN may use private no-arg construction and must not store or validate supplied arguments; those observations are separate later slices. No READY transition, equality, route, persistence/application or unrelated work. Focused/complete javaspec, Maven domain tests, diagnostics/diff. Stop after one behavior and return sealed provenance. `datasetRecordingRequested:true`.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-22T03:50:50.190Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+  "trajectoryPolicy": {
+    "schemaVersion": "multi-agent-trajectory-policy-v1",
+    "sha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b"
+  },
+  "initialGit": {
+    "head": "12495630f66cc79004d084ac397eca8327693bfa",
+    "tree": "dedde06e8a643f44da33925da8867935633ef5fa",
+    "statusPorcelainV2": ""
+  }
+}
