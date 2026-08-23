@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "e04f89ac-fcc2-4c9d-a1d7-9c5ea44d2b60",
+  "parentTraceId": null,
+  "startedAt": "2026-08-23T16:50:52.892Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement exactly one pure-domain Spec BDD behavior: introduce `works.magrathea.git.namespace.catalog.domain.RepositoryName` as an immutable value which admits representative compatible name `road-runner_1.0` and preserves that exact text unchanged.\n\nAuthority: ADR-0017; parent baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca; approved subordinate decisions SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e. Clean isolated worktree HEAD 4516a76dddd05d872454df448ddcdb212f360404, tree d852149af1935bca326f5d129c98a2a9dbc90c68. Production and spec subjects are absent.\n\nBefore baseline/edit confirm raw capture and run fingerprint from namespace-catalog-domain with `JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec`; require version 1.0.0-RC4-dev-195937f and JAR SHA 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635. New-subject rules: start with `javaspec describe`, keep production absent, and require `javaspec run --generate` as first production creator with exact Generated skeleton line. One example only. Prefer a Java 21 record. Do not add null/blank/length/character rejection, normalization, parsing, Repository kind/state/aggregate, application code, or unrelated refactoring.\n\nCapture structural RED, smallest GREEN, focused javaspec, complete domain spec, Maven namespace-catalog-domain tests, RefactorKit diagnostics and diff check. Stop after this one behavior and return full provenance/sealed-trajectory handoff. `datasetRecordingRequested:true`.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-22T03:50:50.190Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+  "trajectoryPolicy": {
+    "schemaVersion": "multi-agent-trajectory-policy-v1",
+    "sha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b"
+  },
+  "initialGit": {
+    "head": "4516a76dddd05d872454df448ddcdb212f360404",
+    "tree": "d852149af1935bca326f5d129c98a2a9dbc90c68",
+    "statusPorcelainV2": ""
+  }
+}

@@ -1,0 +1,26 @@
+diff --git a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryName.java b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryName.java
+new file mode 100644
+index 0000000..199e33a
+--- /dev/null
++++ b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryName.java
+@@ -0,0 +1,3 @@
++package works.magrathea.git.namespace.catalog.domain;
++
++public record RepositoryName(String value) { }
+diff --git a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryNameSpec.java b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryNameSpec.java
+new file mode 100644
+index 0000000..cc407c7
+--- /dev/null
++++ b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryNameSpec.java
+@@ -0,0 +1,11 @@
++package spec.works.magrathea.git.namespace.catalog.domain;
++
++public class RepositoryNameSpec extends RepositoryNameSpecSupport {
++    public void it_admits_and_preserves_a_compatible_repository_name_exactly() {
++        String suppliedName = "road-runner_1.0";
++
++        shouldBeARecord();
++        beConstructedWith(suppliedName);
++        value().shouldReturn(suppliedName);
++    }
++}
