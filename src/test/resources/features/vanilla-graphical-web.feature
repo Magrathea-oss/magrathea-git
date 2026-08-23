@@ -26,36 +26,42 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
   # REQ-WEB-018 is @partial: HATEOAS link wiring exists in NamespaceCatalogRestHandler but has NO dedicated
   # acceptance suite yet (evidence only via the REQ-WEB-010/011 link steps). This is an EXPLICIT user-approved
   # deferral; it must not be claimed validated until a dedicated REQ-WEB-018 acceptance suite exists.
-  # REQ-WEB-020 is re-authored (per gherkin-writer delegation) as a real management capability:
+  # REQ-WEB-020 was re-authored (per gherkin-writer delegation) as a real management capability:
   # the same-origin SPA renders create forms for a root group, a subgroup, and a repository and
   # submits them to the live REST API via the advertised create-root-group/create-subgroup/
   # create-repository HATEOAS affordances, then reloads the live listing to show the new item.
   # Login is excluded only to speed up real local tests via a labelled test-only process-memory
-  # bearer substitution with no login UI. Declared status is @implemented-and-validated: the SPA
-  # create forms, live HATEOAS submission, and post-create live reload carry real observed evidence —
-  # real-backend Cucumber acceptance is GREEN at 1 scenario/27 steps (ReqWeb020ManagementAcceptanceHarness
-  # + ReqWeb020ManagementSteps), deployed-browser E2E passes 22/22 (browser-validation-report.json, image
-  # magrathea-git:0.1.0-reqweb020-final ad0fecf779f6), and the final independent requirements-quality-reviewer
-  # returned PASS at f2b3c4b (baseline BL-REQWEB020-SPA-UI-v1, matrix SATISFIED, no findings). The backend REST endpoints
-  # REQ-WEB-010..029 remain @implemented-and-validated input evidence, distinct from the frontend
-  # management capability itself. The packaged static-serving, security, and Cucumber integration
-  # now exercises the real-backend 27-step management acceptance suite; the earlier TEST-ONLY
-  # layout-only run (1 scenario/19 steps, packaged-runtime commit 4b8ebb4; independent visual gate
-  # commit 05d3da2) is superseded and is NOT production promotion evidence for REQ-WEB-020.
+  # bearer substitution with no login UI. The SPA create forms, live HATEOAS submission, and
+  # post-create live reload retain real observed evidence: real-backend Cucumber acceptance is
+  # GREEN at 1 scenario/27 steps (ReqWeb020ManagementAcceptanceHarness + ReqWeb020ManagementSteps),
+  # and deployed-browser E2E passes 22/22 (browser-validation-report.json, image
+  # magrathea-git:0.1.0-reqweb020-final ad0fecf779f6). The historical independent
+  # requirements-quality-reviewer PASS at f2b3c4b (baseline BL-REQWEB020-SPA-UI-v1, matrix
+  # SATISFIED, no findings) is retained as evidence for that bounded SPA/HAL behavior.
+  # BL-REPOSITORY-AGGREGATE-CONFORMANCE-v1 (SHA-256
+  # feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca) explicitly supersedes
+  # that historical review as the repository-aggregate-conformance and requirement-status authority.
+  # REQ-WEB-020 is therefore @partial: the live UI/HAL behavior is real, while complete hosted
+  # VANILLA Repository aggregate creation, Git provisioning, grants, lifecycle state, and recovery
+  # are absent. The packaged static-serving, security, and Cucumber integration exercises the
+  # real-backend 27-step management acceptance suite; the earlier TEST-ONLY layout-only run
+  # (1 scenario/19 steps, packaged-runtime commit 4b8ebb4; independent visual gate commit 05d3da2)
+  # remains superseded and is NOT production promotion evidence for REQ-WEB-020.
   #
-  # NOTE (reconciliation, gherkin-writer): REQ-WEB-020 scenario re-worded to be executable against the
+  # NOTE (reconciliation, gherkin-writer): REQ-WEB-020 was re-worded to be executable against the
   # real backend HAL (NamespaceCatalogRestHandler/web-experience-adapter, branch javaspec-reqweb005).
   # The group detail representation advertises ONLY self + child-groups-navigation + create-subgroup;
   # create-repository and repositories-navigation live on the repository-listing/detail surface only
   # (REQ-WEB-021/028), so the group-representation Given no longer claims them. The catalog now starts
   # EMPTY and engineering -> engineering/platform -> engineering/platform/road-runner are created
   # sequentially through the advertised create-root-group/create-subgroup/create-repository affordances,
-  # resolving the prior create-vs-seeded 409 conflict. The kind "VANILLA" marker is removed: real backend
-  # repository representations expose no kind field. The governance/policy/pull-request suppression is
-  # re-expressed as an AUTHORIZATION-FILTERED behavior: the SPA renders no such affordance unless the
-  # current HAL representation advertises the relation. Declared status promoted to @implemented-and-validated
-  # at f2b3c4b after the independent requirements-quality-reviewer PASS (baseline BL-REQWEB020-SPA-UI-v1,
-  # matrix SATISFIED, no findings).
+  # resolving the prior create-vs-seeded 409 conflict. The "VANILLA" transport marker was removed
+  # because real backend repository representations expose no kind field; that evidence gap does not
+  # alter the accepted Repository aggregate-root target or its immutable RepositoryKind. The
+  # governance/policy/pull-request suppression is re-expressed as an AUTHORIZATION-FILTERED behavior:
+  # the SPA renders no such affordance unless the current HAL representation advertises the relation.
+  # The historical @implemented-and-validated promotion at f2b3c4b under BL-REQWEB020-SPA-UI-v1 is
+  # superseded for aggregate conformance and current status by BL-REPOSITORY-AGGREGATE-CONFORMANCE-v1.
 
   # Domain facts reused from authoritative contracts:
   # - GroupId is a stable immutable UUID; slug grammar is [A-Za-z0-9][A-Za-z0-9._-]{0,63}.
@@ -78,12 +84,18 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
   # with the repository REST surface REQ-WEB-021..029 — list/create/fetch repositories
   # under the namespace-catalog REST handler, shared-sibling 409, stable-identity fetch
   # before authorization, authorization-filtered repository HATEOAS links, and reactive
-  # WebFlux codec serialization. REQ-WEB-021..029 are now @implemented-and-validated:
-  # story-driven commit 01dd03b wires real acceptance glue/suites that bind WebTestClient
-  # to the real RouterFunction routes (RED -> GREEN: ReqWeb028 1 undefined -> 13/13 passed;
-  # 37 scenarios green across 34 suites; full reactor BUILD SUCCESS). Every repository REST
-  # scenario therefore passes through real routes, real ServerResponse status/media-type/body
-  # via Jackson codecs, with no fixtures.
+  # WebFlux codec serialization. Historical story-driven commit 01dd03b wires real acceptance
+  # glue/suites that bind WebTestClient to the real RouterFunction routes (RED -> GREEN:
+  # ReqWeb028 1 undefined -> 13/13 passed; 37 scenarios green across 34 suites; full reactor
+  # BUILD SUCCESS). That real-route, ServerResponse, status/media-type/body and Jackson-codec
+  # evidence is retained for the bounded external behavior. BL-REPOSITORY-AGGREGATE-CONFORMANCE-v1
+  # supersedes the earlier blanket status conclusion because it is not Repository aggregate evidence.
+  # REQ-WEB-021, REQ-WEB-024..026, and REQ-WEB-028..029 remain @implemented-and-validated for
+  # their bounded external behavior. REQ-WEB-022 is @partial because stable response behavior is
+  # real but aggregate construction and persistence are absent; REQ-WEB-023 is @partial because
+  # nested route behavior is real but the stable parent is not persisted as aggregate state; and
+  # REQ-WEB-027 is @partial because stable lookup is real but authorization currently uses the
+  # owning GroupId rather than the stated RepositoryId-keyed contract.
 
   @REQ-WEB-010 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: List root groups as a bounded one-level page
@@ -192,7 +204,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And production code does not block an event-loop thread and performs no internal subscribe or block
     And blocking persistence or projection work runs behind its dedicated bounded scheduler
 
-  @REQ-WEB-020 @functional-requirement @non-functional-requirement @implemented-and-validated
+  @REQ-WEB-020 @functional-requirement @non-functional-requirement @partial
   Scenario: Manage the namespace catalog and hosted repositories through live create forms and HAL affordances
     Given the same-origin Magrathea Git single-page application and its HAL/RFC 9457 API are served from one browser origin "https://git.example.test"
     And the principal is represented by a labelled test-only process-memory bearer substitution because login is excluded to speed up real local tests
@@ -239,7 +251,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And the listing advertises the "urn:magrathea-git:rel:create-repository" mutation affordance only because the administrator may create repositories
     And a client reaches deeper repositories or groups by following links one level at a time
 
-  @REQ-WEB-022 @functional-requirement @implemented-and-validated
+  @REQ-WEB-022 @functional-requirement @partial
   Scenario: Create a repository under a stable parent group
     Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
     And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
@@ -253,7 +265,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And every repository creation is authorized again against the stable parent GroupId at execution time
     And the response status is 201 Created with media type "application/json"
 
-  @REQ-WEB-023 @functional-requirement @implemented-and-validated
+  @REQ-WEB-023 @functional-requirement @partial
   Scenario: Create a repository below several subgroup levels with a derived canonical path
     Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
     And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
@@ -303,7 +315,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And no repository storage path or canonical route is used as authorization evidence
     And the response contains no stack trace, database or Git path, hash, token, key material, account-existence detail, or internal authorization reasoning
 
-  @REQ-WEB-027 @functional-requirement @non-functional-requirement @implemented-and-validated
+  @REQ-WEB-027 @functional-requirement @non-functional-requirement @partial
   Scenario: Fetch one repository by stable identity after route-to-identity resolution before authorization
     Given repository "engineering/platform/security/key-service" has stable repositoryId "22222222-3333-4444-5555-666666666666"
     And an inbound canonical route or storage path may be present but authorization uses the resolved stable repository identity, not the route
