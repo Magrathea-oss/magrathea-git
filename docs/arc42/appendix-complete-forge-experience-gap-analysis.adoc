@@ -42,15 +42,16 @@ This analysis changes no requirement status.
 
 The 125 declared statuses remain exactly:
 
-* 98 `@implemented-and-validated`;
+* 97 `@implemented-and-validated`;
 * 5 `@implemented-not-e2e-validated`;
-* 5 `@partial`;
+* 6 `@partial`;
 * 1 `@placeholder`; and
 * 16 `@not-implemented`.
 
 These counts measure the current requirement inventory, not percentage completion of a modern forge.
+The seven visible `REQ-WEB-003` `Planned` widgets are gap disclosure with `implementedCapabilityCount: 0`; they do not complete clone/access, branch/tag discovery, contributors/membership, Releases, external checks, external artifacts, or governance/settings.
 No top-level capability family is complete at GitHub/GitLab-comparable breadth.
-Magrathea has a meaningful validated kernel inside a much larger incomplete product surface.
+Magrathea has a meaningful validated kernel inside a much larger incomplete product surface. The recommended next bounded capability is clone/access plus branch/tag discovery, with membership/visibility admission required before broader collaboration claims.
 
 == Gap-disposition Language
 
