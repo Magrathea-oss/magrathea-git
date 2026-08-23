@@ -42,9 +42,9 @@ This analysis changes no requirement status.
 
 The 125 declared statuses remain exactly:
 
-* 97 `@implemented-and-validated`;
+* 93 `@implemented-and-validated`;
 * 5 `@implemented-not-e2e-validated`;
-* 6 `@partial`;
+* 10 `@partial`;
 * 1 `@placeholder`; and
 * 16 `@not-implemented`.
 
@@ -110,11 +110,11 @@ There are no current `config-only` requirements in the reconciled status totals.
 |P0 gate; P1 delivery. Blocks almost every collaborative read/write family.
 
 |Repositories and Git transport
-|`REQ-REPO-001..004`, `REQ-SSH-SVC-001..006`, `REQ-PUSH-001..005`
+|`REQ-REPO-001..004`, `REQ-SSH-SVC-001..006`, `REQ-PUSH-001..005`; partial `REQ-WEB-020/022/023/027`
 |`VK + LR + NR + DD`
 |Partial
-|Validated creation/browsing and a bounded one-ref vanilla SSH journey form the kernel. A complete online usable-repository postcondition, general settings/lifecycle, smart-HTTP decision, LFS, import/templates/mirrors, archives, integrity operations, multi-ref atomicity, crash recovery, quotas, and broad client/load evidence are missing. Candidate: `FORGE-REPO-*`.
-|P0 foundation; P1 delivery. Requires role/visibility semantics and recovery targets.
+|Bounded governed creation/browsing and the stopped-service one-ref vanilla SSH journey form a real kernel. ADR-0017 already settles `Repository` as the Namespace Catalog aggregate root, but production never realized it: REST creation reused legacy `RepositoryRow`/path persistence and lacks `RepositoryId`, stable-parent aggregate state, `RepositoryKind`, `READY`/`RECOVERY_REQUIRED`, and the transition. A complete online usable-repository postcondition, additive legacy migration, process-manager recovery, general settings/lifecycle, smart-HTTP decision, LFS, import/templates/mirrors, archives, integrity operations, multi-ref atomicity, crash recovery, quotas, and broad client/load evidence are missing. Candidate: `FORGE-REPO-*`.
+|P0 foundation; P1 delivery. The aggregate choice is not open; exact kind set, domain name grammar, authorization contract, legacy-row treatment, role/visibility semantics, and recovery targets remain gates.
 
 |Code browsing, history, blame, and compare
 |`REQ-REPO-002/003`, `REQ-WEB-001`
@@ -372,6 +372,11 @@ P1 forms the smallest complete collaborative spine after P0 decisions.
 [cols="2,2,4,2",options="header"]
 |===
 |Decision gate |Typed stop while unresolved |Decision required |Unlocks
+
+|Catalog Repository aggregate realization
+|`DOMAIN_MODEL_INCONSISTENCY`
+|Do not select another aggregate or create another ADR: ADR-0017 remains Accepted with no superseding decision. Realize the accepted `Repository` aggregate through javaspec-generated one-behavior slices, then Story-BDD additive migration/process-manager/recovery while preserving bounded REST behavior. Decide only the subordinate closed kind set, admitted-name grammar, exact repository-versus-parent authorization contract, and safe treatment of legacy rows with missing authoritative kind/storage/grant facts. Event sourcing remains rejected.
+|Online VANILLA creation, truthful lifecycle/recovery, profile/settings admission, and safe migration.
 
 |Membership and grant ownership
 |`DOMAIN_MODEL_INCONSISTENCY`
