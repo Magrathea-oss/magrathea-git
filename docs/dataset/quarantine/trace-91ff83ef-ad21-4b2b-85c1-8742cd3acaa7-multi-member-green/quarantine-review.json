@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "dataset-quarantine-receipt-v1",
+  "quarantineId": "trace-91ff83ef-ad21-4b2b-85c1-8742cd3acaa7-multi-member-green",
+  "traceId": "91ff83ef-ad21-4b2b-85c1-8742cd3acaa7",
+  "reviewedAt": "2026-08-23T22:25:33.033953Z",
+  "captureMode": "RAW_EVENT_STREAM",
+  "datasetWriterStatus": "INVALID_TRAINING_TARGET",
+  "admissionDecision": "QUARANTINED",
+  "quarantineStatus": "QUARANTINED_MULTI_MEMBER_GREEN",
+  "curationStatus": "QUALITY_REJECTED",
+  "terminationType": "QUALITY_GATE_FAILURE",
+  "suspectedOwner": "SPEC_DRIVEN",
+  "reason": "JavaSpec generation reported six pending production stubs and spec-driven implemented all six generated members in one GREEN. The active workflow forbids multi-member GREEN batches regardless of cohesion or example count.",
+  "sealValidation": {
+    "status": "PASS",
+    "eventsSha256": "c6f8c19e19e07c97c883fd4f7480bc39cd453e70009efd856c6a7412ee371d46",
+    "metadataSha256": "621566ddcc605a987d4233caf5e1ba7c5427203d32c711ce845e4f38c2f0f91c",
+    "sealSha256": "3d9ef6e96eca915d666587456bbd798c9fb199eae4ae813a901e15f9998f2478",
+    "sealedWorktreePatchSha256": "1f97785dadbf9e0e5d76fa14c1d455c38d310212c73bfd7657411eab60618b1c",
+    "eventCount": 461,
+    "finalEventHash": "03567eccd2bbf59c3c4cb74deaa44b5ecc2c71962d3f52eae0806ff6153171c8",
+    "traceValidation": {
+      "path": "docs/dataset/quarantine/trace-91ff83ef-ad21-4b2b-85c1-8742cd3acaa7-multi-member-green/trace-validation.json",
+      "sha256": "cce079eb8d2d22da6e0212f5f6fbd8628337a25527acf2c559f36a87191d40f4",
+      "byteSize": 12898,
+      "type": "QUARANTINE_TRACE_VALIDATION",
+      "mediaType": "application/json"
+    }
+  },
+  "rawEvidence": [
+    {
+      "path": "docs/dataset/quarantine/trace-91ff83ef-ad21-4b2b-85c1-8742cd3acaa7-multi-member-green/events.jsonl",
+      "sha256": "c6f8c19e19e07c97c883fd4f7480bc39cd453e70009efd856c6a7412ee371d46",
+      "byteSize": 1443180,
+      "type": "QUARANTINED_SEALED_EVENT_STREAM",
+      "mediaType": "application/x-ndjson"
+    },
+    {
+      "path": "docs/dataset/quarantine/trace-91ff83ef-ad21-4b2b-85c1-8742cd3acaa7-multi-member-green/metadata.json",
+      "sha256": "621566ddcc605a987d4233caf5e1ba7c5427203d32c711ce845e4f38c2f0f91c",
+      "byteSize": 3093,
+      "type": "QUARANTINED_TRAJECTORY_METADATA",
+      "mediaType": "application/json"
+    },
+    {
+      "path": "docs/dataset/quarantine/trace-91ff83ef-ad21-4b2b-85c1-8742cd3acaa7-multi-member-green/seal.json",
+      "sha256": "3d9ef6e96eca915d666587456bbd798c9fb199eae4ae813a901e15f9998f2478",
+      "byteSize": 1506,
+      "type": "QUARANTINED_TRAJECTORY_SEAL",
+      "mediaType": "application/json"
+    },
+    {
+      "path": "docs/dataset/quarantine/trace-91ff83ef-ad21-4b2b-85c1-8742cd3acaa7-multi-member-green/sealed-worktree.patch",
+      "sha256": "1f97785dadbf9e0e5d76fa14c1d455c38d310212c73bfd7657411eab60618b1c",
+      "byteSize": 3503,
+      "type": "QUARANTINED_SEALED_WORKTREE_PATCH",
+      "mediaType": "text/x-patch"
+    }
+  ],
+  "trainingEligibility": {
+    "javaspec": "NOT_ELIGIBLE",
+    "sft": "NOT_ELIGIBLE",
+    "rl": "NOT_ELIGIBLE",
+    "preference": "NOT_ELIGIBLE",
+    "evaluation": "NOT_ELIGIBLE",
+    "reason": "Discipline-invalid multi-member GREEN; no fictional split, reconstruction, or post-hoc repair is permitted."
+  },
+  "implementationArtifactValidity": {
+    "status": "INVALID_REQUIRES_CLEANUP",
+    "paths": [
+      "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java",
+      "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java"
+    ],
+    "reason": "The active workflow makes both dataset material and generated production/specification artifacts invalid when multiple generated members are implemented in one GREEN."
+  },
+  "cleanupInstructions": {
+    "requiredOwnerRoute": "bdd-java-planner -> spec-driven",
+    "datasetWriterMayPerformCleanup": false,
+    "steps": [
+      "Preserve this quarantine directory and the append-only manifest entry unchanged.",
+      "Remove the invalid untracked Repository.java and RepositorySpec.java paths listed in implementationArtifactValidity; do not alter production behavior through dataset-writer.",
+      "Verify both product/specification paths are absent and that no other implementation path changed relative to base commit c4e68713984790dbf91a1322fbed42869c2695a5 / tree 88b44aa964a0254507315ff5417aba3d76ea1cdf.",
+      "Discard ignored/generated target outputs or, preferably, create a fresh clean isolated worktree before retrying.",
+      "Start a fresh spec-driven RAW_EVENT_STREAM, capture the exact launcher fingerprint before baseline, and rerun new-subject authoring from javaspec describe.",
+      "Permit only one generated production member in each GREEN. If JavaSpec again requires multiple pending members for the first slice, stop as FRAMEWORK_INCOHERENCE instead of implementing them together.",
+      "Seal the replacement trace and submit it independently; never reuse, rewrite, split, promote, or delete this quarantined trace to manufacture eligibility."
+    ]
+  },
+  "partitionFamily": {
+    "status": "QUARANTINED_WITH_FAMILY",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "partitionConstraint": "EXCLUDED_FROM_ALL_TRAIN_AND_EVALUATION_VIEWS"
+  },
+  "priorManifest": {
+    "path": "docs/dataset/manifest.jsonl",
+    "lineCount": 122,
+    "byteSize": 1052132,
+    "sha256": "30845278e122dea62ab8dfb67783605a601c398f176877cdd045b14856ba0b63",
+    "hashIncludesFinalLineTerminator": true,
+    "retainedUnmodified": true
+  },
+  "manifestAction": "APPEND_ONLY"
+}

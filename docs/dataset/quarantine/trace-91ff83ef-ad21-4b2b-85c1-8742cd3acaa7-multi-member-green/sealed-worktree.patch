@@ -1,0 +1,94 @@
+diff --git a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+new file mode 100644
+index 0000000..12bca51
+--- /dev/null
++++ b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+@@ -0,0 +1,51 @@
++package works.magrathea.git.namespace.catalog.domain;
++
++public final class Repository {
++
++    private final RepositoryId id;
++    private final GroupId parentId;
++    private final RepositoryName name;
++    private final RepositoryKind kind;
++    private final RepositoryState state;
++
++    private Repository(
++            RepositoryId id,
++            GroupId parentId,
++            RepositoryName name,
++            RepositoryKind kind,
++            RepositoryState state) {
++        this.id = id;
++        this.parentId = parentId;
++        this.name = name;
++        this.kind = kind;
++        this.state = state;
++    }
++
++    public static Repository admitRecoveryRequired(
++            RepositoryId id,
++            GroupId parentId,
++            RepositoryName name,
++            RepositoryKind kind) {
++        return new Repository(id, parentId, name, kind, RepositoryState.RECOVERY_REQUIRED);
++    }
++
++    public RepositoryId id() {
++        return id;
++    }
++
++    public GroupId parentId() {
++        return parentId;
++    }
++
++    public RepositoryName name() {
++        return name;
++    }
++
++    public RepositoryKind kind() {
++        return kind;
++    }
++
++    public RepositoryState state() {
++        return state;
++    }
++}
+diff --git a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java
+new file mode 100644
+index 0000000..ef76bda
+--- /dev/null
++++ b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java
+@@ -0,0 +1,31 @@
++package spec.works.magrathea.git.namespace.catalog.domain;
++
++import java.lang.reflect.Modifier;
++import java.util.UUID;
++
++import works.magrathea.git.namespace.catalog.domain.GroupId;
++import works.magrathea.git.namespace.catalog.domain.Repository;
++import works.magrathea.git.namespace.catalog.domain.RepositoryId;
++import works.magrathea.git.namespace.catalog.domain.RepositoryKind;
++import works.magrathea.git.namespace.catalog.domain.RepositoryName;
++import works.magrathea.git.namespace.catalog.domain.RepositoryState;
++
++public class RepositorySpec extends RepositorySpecSupport {
++
++    public void it_admits_a_recovery_required_repository_with_its_stable_catalog_identity() {
++        RepositoryId id = new RepositoryId(UUID.fromString("11111111-2222-3333-4444-555555555555"));
++        GroupId parentId = GroupId.of(UUID.fromString("a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"));
++        RepositoryName name = new RepositoryName("road-runner");
++        RepositoryKind kind = RepositoryKind.VANILLA;
++
++        beConstructedThrough("admitRecoveryRequired", id, parentId, name, kind);
++
++        shouldHaveType(Repository.class);
++        shouldEqual(Modifier.isFinal(Repository.class.getModifiers()), true);
++        id().shouldEqual(id);
++        parentId().shouldEqual(parentId);
++        name().shouldEqual(name);
++        kind().shouldEqual(kind);
++        state().shouldEqual(RepositoryState.RECOVERY_REQUIRED);
++    }
++}

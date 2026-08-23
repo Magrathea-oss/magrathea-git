@@ -1,0 +1,287 @@
+{
+  "schemaVersion": "source-trace-quarantine-validation-v1",
+  "traceId": "91ff83ef-ad21-4b2b-85c1-8742cd3acaa7",
+  "status": "PASS_SEAL_FAIL_TRAINING_ADMISSION",
+  "sealValidationStatus": "PASS",
+  "trainingAdmissionStatus": "FAIL",
+  "datasetWriterStatus": "INVALID_TRAINING_TARGET",
+  "quarantineStatus": "QUARANTINED_MULTI_MEMBER_GREEN",
+  "captureMode": "RAW_EVENT_STREAM",
+  "sourceArtifacts": {
+    "events.jsonl": {
+      "path": "/home/paperboy/.pi/agent/trajectories/019ff332-ec23-7a4f-a1d8-26684fa79348/91ff83ef-ad21-4b2b-85c1-8742cd3acaa7/events.jsonl",
+      "sha256": "c6f8c19e19e07c97c883fd4f7480bc39cd453e70009efd856c6a7412ee371d46",
+      "byteSize": 1443180
+    },
+    "metadata.json": {
+      "path": "/home/paperboy/.pi/agent/trajectories/019ff332-ec23-7a4f-a1d8-26684fa79348/91ff83ef-ad21-4b2b-85c1-8742cd3acaa7/metadata.json",
+      "sha256": "621566ddcc605a987d4233caf5e1ba7c5427203d32c711ce845e4f38c2f0f91c",
+      "byteSize": 3093
+    },
+    "seal.json": {
+      "path": "/home/paperboy/.pi/agent/trajectories/019ff332-ec23-7a4f-a1d8-26684fa79348/91ff83ef-ad21-4b2b-85c1-8742cd3acaa7/seal.json",
+      "sha256": "3d9ef6e96eca915d666587456bbd798c9fb199eae4ae813a901e15f9998f2478",
+      "byteSize": 1506
+    },
+    "worktree.patch": {
+      "path": "/home/paperboy/.pi/agent/trajectories/019ff332-ec23-7a4f-a1d8-26684fa79348/91ff83ef-ad21-4b2b-85c1-8742cd3acaa7/worktree.patch",
+      "sha256": "1f97785dadbf9e0e5d76fa14c1d455c38d310212c73bfd7657411eab60618b1c",
+      "byteSize": 3503
+    }
+  },
+  "retainedRawArtifacts": [
+    {
+      "path": "docs/dataset/quarantine/trace-91ff83ef-ad21-4b2b-85c1-8742cd3acaa7-multi-member-green/events.jsonl",
+      "sha256": "c6f8c19e19e07c97c883fd4f7480bc39cd453e70009efd856c6a7412ee371d46",
+      "byteSize": 1443180,
+      "type": "QUARANTINED_SEALED_EVENT_STREAM",
+      "mediaType": "application/x-ndjson"
+    },
+    {
+      "path": "docs/dataset/quarantine/trace-91ff83ef-ad21-4b2b-85c1-8742cd3acaa7-multi-member-green/metadata.json",
+      "sha256": "621566ddcc605a987d4233caf5e1ba7c5427203d32c711ce845e4f38c2f0f91c",
+      "byteSize": 3093,
+      "type": "QUARANTINED_TRAJECTORY_METADATA",
+      "mediaType": "application/json"
+    },
+    {
+      "path": "docs/dataset/quarantine/trace-91ff83ef-ad21-4b2b-85c1-8742cd3acaa7-multi-member-green/seal.json",
+      "sha256": "3d9ef6e96eca915d666587456bbd798c9fb199eae4ae813a901e15f9998f2478",
+      "byteSize": 1506,
+      "type": "QUARANTINED_TRAJECTORY_SEAL",
+      "mediaType": "application/json"
+    },
+    {
+      "path": "docs/dataset/quarantine/trace-91ff83ef-ad21-4b2b-85c1-8742cd3acaa7-multi-member-green/sealed-worktree.patch",
+      "sha256": "1f97785dadbf9e0e5d76fa14c1d455c38d310212c73bfd7657411eab60618b1c",
+      "byteSize": 3503,
+      "type": "QUARANTINED_SEALED_WORKTREE_PATCH",
+      "mediaType": "text/x-patch"
+    }
+  ],
+  "seal": {
+    "schemaVersion": "multi-agent-trajectory-seal-v1",
+    "traceId": "91ff83ef-ad21-4b2b-85c1-8742cd3acaa7",
+    "startedAt": "2026-08-23T22:02:32.076Z",
+    "sealedAt": "2026-08-23T22:15:29.283Z",
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 461,
+    "finalEventHash": "03567eccd2bbf59c3c4cb74deaa44b5ecc2c71962d3f52eae0806ff6153171c8",
+    "eventsSha256": "c6f8c19e19e07c97c883fd4f7480bc39cd453e70009efd856c6a7412ee371d46",
+    "metadataSha256": "621566ddcc605a987d4233caf5e1ba7c5427203d32c711ce845e4f38c2f0f91c",
+    "patchSha256": "1f97785dadbf9e0e5d76fa14c1d455c38d310212c73bfd7657411eab60618b1c",
+    "patchCaptureError": null,
+    "changedFiles": [
+      {
+        "path": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java",
+        "status": "added"
+      },
+      {
+        "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+        "status": "added"
+      }
+    ],
+    "initialGit": {
+      "head": "c4e68713984790dbf91a1322fbed42869c2695a5",
+      "tree": "88b44aa964a0254507315ff5417aba3d76ea1cdf",
+      "statusPorcelainV2": ""
+    },
+    "finalGit": {
+      "head": "c4e68713984790dbf91a1322fbed42869c2695a5",
+      "tree": "88b44aa964a0254507315ff5417aba3d76ea1cdf",
+      "statusPorcelainV2": "? namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java\n? namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java"
+    }
+  },
+  "metadata": {
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "promptVersion": "bdd-java-spec-driven-v11",
+    "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+    "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+    "trajectoryPolicySha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b",
+    "initialGit": {
+      "head": "c4e68713984790dbf91a1322fbed42869c2695a5",
+      "tree": "88b44aa964a0254507315ff5417aba3d76ea1cdf",
+      "statusPorcelainV2": ""
+    },
+    "effectiveModel": "openai-codex/gpt-5.6-sol"
+  },
+  "eventValidation": {
+    "eventCount": 461,
+    "finalEventHash": "03567eccd2bbf59c3c4cb74deaa44b5ecc2c71962d3f52eae0806ff6153171c8",
+    "canonicalHashAlgorithm": "SHA-256 of compact UTF-8 JSON for the event envelope excluding hash, recursively sorted by key",
+    "assistantToolCallCount": 84,
+    "toolExecutionStartCount": 84,
+    "toolExecutionEndCount": 84,
+    "standaloneToolResultCount": 84,
+    "toolCallResultPairingStatus": "PASS"
+  },
+  "javaspecProvenance": {
+    "fingerprintSequence": 42,
+    "launcherVersion": "1.0.0-RC4-dev-195937f",
+    "selectedJar": "/home/paperboy/.m2/repository/io/github/jvmspec/javaspec/1.0.0-RC4-dev-195937f/javaspec-1.0.0-RC4-dev-195937f.jar",
+    "jarSha256": "72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635",
+    "fingerprintCapturedBeforeBaseline": true
+  },
+  "newSubjectBoundary": {
+    "specificationCreationMode": "JAVASPEC_DESCRIBE",
+    "describeAssistantSequence": 181,
+    "describeResultSequence": 183,
+    "specificationEditAssistantSequence": 205,
+    "productionAbsentAfterDescribeSequence": 195,
+    "productionAbsentAfterStructuralRedSequence": 240,
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "generationAssistantSequence": 244,
+    "generationToolCallId": "call_EU5GVkCSGank7mV7x8Ltv1rC|fc_0f6b3eb54b797264016a8b6f24548487d2b93781f6ca5845f6",
+    "generationResultSequence": 246,
+    "generatedOutputLine": "Generated class skeleton: src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java",
+    "generatedProductionPath": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java",
+    "status": "PASS"
+  },
+  "disciplineViolation": {
+    "code": "QUARANTINED_MULTI_MEMBER_GREEN",
+    "generatedRedSequence": 246,
+    "pendingGeneratedStubCount": 6,
+    "generatedMembers": [
+      "admitRecoveryRequired(RepositoryId, GroupId, RepositoryName, RepositoryKind)",
+      "id()",
+      "parentId()",
+      "name()",
+      "kind()",
+      "state()"
+    ],
+    "productionGreenAssistantSequence": 280,
+    "productionGreenResultSequence": 282,
+    "productionEditToolCallId": "call_fHAhNm0sB6upvODNaEI8VdHq|fc_0f6b3eb54b797264016a8b6f593b0087d288cd04f985b8fdca",
+    "implementedGeneratedMemberCount": 6,
+    "editResult": "Successfully replaced 7 block(s) in Repository.java.",
+    "producerRationale": "All six stubs belong to the same admission behavior.",
+    "policyFinding": "Invalid. The active spec-driven contract prohibits implementing multiple generated members in one GREEN even when they are cohesive mechanics of one example.",
+    "status": "FAIL"
+  },
+  "postimages": [
+    {
+      "path": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java",
+      "sha256": "5865742c530927f66560615dbc4e30a59ec9e68b8dc0ce555be196badad5fbc6",
+      "byteSize": 1200,
+      "initialState": "ABSENT",
+      "cleanupRequired": true
+    },
+    {
+      "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+      "sha256": "64429b44c2a8ab3738137d3fb6433481caf989c418a89768996c41a4f56501ff",
+      "byteSize": 1402,
+      "initialState": "ABSENT",
+      "cleanupRequired": true
+    }
+  ],
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": 272000,
+    "peakContextTokens": 110449,
+    "totalInputTokens": 142346,
+    "cachedInputTokens": 3869696,
+    "outputTokens": 25975,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 67
+  },
+  "checks": [
+    {
+      "name": "sourceSealCompleteness",
+      "status": "PASS",
+      "evidence": "complete=true, exitCode=0, patchCaptureError=null, 461 events."
+    },
+    {
+      "name": "sourceHashes",
+      "status": "PASS",
+      "evidence": "Events, metadata, seal, and worktree patch byte hashes match the source seal and independent intake hashes."
+    },
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "461 sorted-key canonical SHA-256 envelopes recomputed; every previousHash link and final hash 03567eccd2bbf59c3c4cb74deaa44b5ecc2c71962d3f52eae0806ff6153171c8 matches."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "84 structured assistant tool calls have exactly one matching start, end, and standalone result in chronological order."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "RAW_EVENT_STREAM; bdd-java/spec-driven; bdd-java-spec-driven-v11; non-null tool-registry fingerprint."
+    },
+    {
+      "name": "initialGitBoundary",
+      "status": "PASS",
+      "evidence": "Clean c4e68713984790dbf91a1322fbed42869c2695a5 / 88b44aa964a0254507315ff5417aba3d76ea1cdf."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Sequence 42, before baseline, records launcher 1.0.0-RC4-dev-195937f, exact selected JAR path, and SHA-256 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635."
+    },
+    {
+      "name": "pureDomainTarget",
+      "status": "PASS",
+      "evidence": "Only the Namespace Catalog pure-domain Repository aggregate and its JavaSpec changed."
+    },
+    {
+      "name": "describeBoundary",
+      "status": "PASS",
+      "evidence": "Sequence 181 invoked javaspec describe; sequence 183 generated the initial specification and explicitly generated no production class."
+    },
+    {
+      "name": "generationBoundary",
+      "status": "PASS",
+      "evidence": "Production remained absent through specification edit and structural RED; sequence 246 is the first creator and reports the exact Generated class skeleton path."
+    },
+    {
+      "name": "chronologicalRedGreen",
+      "status": "PASS",
+      "evidence": "Structural no-write RED and generated pending-stub RED precede production editing and selected 1/1 GREEN."
+    },
+    {
+      "name": "sealedPatchAndPostimages",
+      "status": "PASS",
+      "evidence": "The complete two-file sealed patch matches both current postimage SHA-256 values and the seal changed-file list."
+    },
+    {
+      "name": "multiMemberGreenAtomicity",
+      "status": "FAIL",
+      "evidence": "Sequence 246 reports six pending generated production stubs (factory plus id, parentId, name, kind, and state observations); the single edit at sequences 280-282 implements/removes all six in one GREEN and reports seven replaced blocks. Cohesion and one example do not waive the active one-generated-member-per-GREEN rule."
+    },
+    {
+      "name": "trainingAdmission",
+      "status": "FAIL",
+      "evidence": "The multi-member GREEN invalidates both the trajectory as a javaspec training target and the generated production/specification artifacts."
+    },
+    {
+      "name": "derivedViewEmission",
+      "status": "PASS",
+      "evidence": "No SFT, RL, preference, reward, or evaluation candidate was derived."
+    }
+  ],
+  "errors": [
+    "MULTI_MEMBER_GREEN: six pending generated members were implemented in one GREEN."
+  ],
+  "warnings": [
+    "Final JavaSpec and Maven verification passed, but test success cannot cure a workflow-discipline violation.",
+    "Raw evidence intentionally retains private machine paths and is not a derived training view.",
+    "The producer handoff called the six members cohesive; that assertion is preserved as evidence and rejected by the active rule."
+  ],
+  "nonEmission": {
+    "numberedBehaviorEpisodeEmitted": false,
+    "rawV2EpisodeEmitted": false,
+    "sftCandidateEmitted": false,
+    "rlSidecarEmitted": false,
+    "preferenceArtifactEmitted": false,
+    "evaluationArtifactEmitted": false,
+    "rewardEmitted": false,
+    "curatorReviewRequested": false
+  }
+}

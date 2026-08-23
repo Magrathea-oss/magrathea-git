@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "91ff83ef-ad21-4b2b-85c1-8742cd3acaa7",
+  "parentTraceId": null,
+  "startedAt": "2026-08-23T22:02:32.076Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement exactly one new-subject aggregate behavior: `works.magrathea.git.namespace.catalog.domain.Repository.admitRecoveryRequired(id, parentId, name, kind)` admits a final identity-bearing Repository whose observed id, immutable parent GroupId, RepositoryName and RepositoryKind equal the supplied values and whose initial RepositoryState is RECOVERY_REQUIRED.\n\nDDD: Namespace Catalog aggregate root; final class, private construction, identity semantics; consistency boundary is one catalog repository's id/parent/name/kind/state. Canonical route, grants and Git objects are outside. Authority ADR-0017; baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca; approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e. Verify clean isolated current HEAD/tree. Repository production/spec absent; prerequisites RepositoryId/Name/Kind/State and GroupId exist.\n\nConfirm raw capture and fingerprint before baseline with JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec, exact JAR SHA 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635. New subject rules: javaspec describe first; production absent until run --generate is first creator; capture exact Generated class skeleton. One example only for this one admission behavior. Generation/final class may contain the cohesive factory, immutable fields and observations required by that one behavior; if JavaSpec reports unrelated/multiple behavior stubs or cannot coherently generate the subject, stop as framework incoherence rather than hand-batching.\n\nDo not add null rejection, READY transition, versioning, canonical route, equality override, parsing, persistence/application/adapters, grants, Git behavior or unrelated refactoring. Establish structural RED, smallest GREEN, focused/complete javaspec, Maven domain tests, module diagnostics, diff check. Stop after one behavior and return full provenance. `datasetRecordingRequested:true`.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-22T03:50:50.190Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+  "trajectoryPolicy": {
+    "schemaVersion": "multi-agent-trajectory-policy-v1",
+    "sha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b"
+  },
+  "initialGit": {
+    "head": "c4e68713984790dbf91a1322fbed42869c2695a5",
+    "tree": "88b44aa964a0254507315ff5417aba3d76ea1cdf",
+    "statusPorcelainV2": ""
+  }
+}
