@@ -213,7 +213,7 @@ describe('repository-first page composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', 
     globalThis.document = { createElement: (tagName) => new TestElement(tagName) };
   });
 
-  it('orders compact canonical context, primary nav, real Code context, files, and fetched project description', () => {
+  it('orders local identity with separate canonical context, primary nav, real Code context, files, and fetched project description', () => {
     const { region } = render('code');
     const view = region.children[0];
     const header = view.children[0];
@@ -223,7 +223,10 @@ describe('repository-first page composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', 
 
     expect(hasClass(header, 'repository-header')).toBe(true);
     expect(byClass(header, 'page-heading-artwork')).toHaveLength(0);
-    expect(allElements(header).find((node) => node.tagName === 'H1')?.textContent)
+    const heading = allElements(header).find((node) => node.tagName === 'H1');
+    expect(heading?.textContent).toBe('road-runner');
+    expect(heading?.getAttribute('aria-label')).toMatch(/road-runner.*engineering.*platform/i);
+    expect(header.getAttribute('data-repository-path'))
       .toBe('engineering/platform/road-runner');
     expect(tabNav.tagName).toBe('NAV');
     expect(tabNav.getAttribute('aria-label')).toBe('Repository sections');
@@ -338,12 +341,14 @@ describe('repository-first page composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', 
   it.each([
     ['commits', 'repository-section--commits'],
     ['pull-requests', 'repository-section--pull-requests'],
-  ])('keeps the same canonical header and primary nav on the %s surface', (section, sectionClass) => {
+  ])('keeps the same local header, canonical identity data, and primary nav on the %s surface', (section, sectionClass) => {
     const { region } = render(section);
     const view = region.children[0];
     const repositoryPage = view.children[1];
     const activeSection = byClass(repositoryPage, sectionClass)[0];
     expect(allElements(view).find((node) => node.tagName === 'H1')?.textContent)
+      .toBe('road-runner');
+    expect(view.children[0].getAttribute('data-repository-path'))
       .toBe('engineering/platform/road-runner');
     expect(repositoryPage.children[0].tagName).toBe('NAV');
     expect(activeSection).toBeTruthy();

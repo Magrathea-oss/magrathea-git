@@ -92,6 +92,7 @@ describe('repository-first group composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)',
       title: 'engineering/platform',
       representation: {
         slug: 'platform',
+        route: 'engineering/platform',
         children: [{
           slug: 'runtime',
           route: 'engineering/platform/runtime',
@@ -125,6 +126,16 @@ describe('repository-first group composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)',
     renderGroupsView({ state, region, router });
 
     const view = region.children[0];
+    const heading = allElements(view).find((node) => node.tagName === 'H1');
+    expect(heading.textContent).toBe('platform');
+    expect(heading.getAttribute('aria-label')).toMatch(/platform.*engineering/i);
+    expect(byClass(view, 'entity-title').map((node) => node.textContent))
+      .toEqual(['runtime', 'road-runner']);
+    expect(byClass(view, 'entity-card--group')[0].getAttribute('data-group-route'))
+      .toBe('engineering/platform/runtime');
+    expect(byClass(view, 'entity-card--repository')[0].getAttribute('data-repository-path'))
+      .toBe('engineering/platform/road-runner');
+
     const listingGrid = byClass(view, 'live-content-grid')[0];
     const actions = byClass(view, 'catalog-section--create')[0];
     expect(view.children.indexOf(listingGrid)).toBeLessThan(view.children.indexOf(actions));

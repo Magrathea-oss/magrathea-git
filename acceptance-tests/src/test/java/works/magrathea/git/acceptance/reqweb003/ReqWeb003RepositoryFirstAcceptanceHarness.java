@@ -160,13 +160,19 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
     private byte[] packagedStyle;
     private String scriptPath;
     private String stylePath;
+    private GroupId engineeringGroupId;
     private GroupId platformGroupId;
     private UUID repositoryId;
     private String baseCommitId;
     private String mainCommitId;
     private String featureCommitId;
+    private Map<String, Object> rootGroupSnapshot;
+    private Map<String, Object> engineeringGroupSnapshot;
     private Map<String, Object> groupSnapshot;
     private Map<String, Object> desktopRepositorySnapshot;
+    private Map<String, Object> rootGroupsTruth;
+    private Map<String, Object> engineeringGroupTruth;
+    private Map<String, Object> platformGroupTruth;
     private Map<String, Object> treeTruth;
     private Map<String, Object> commitsTruth;
     private Map<String, Object> readmeTruth;
@@ -180,6 +186,8 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
     private int finalHistoryLength;
     private String repositoryCardHash;
     private ReqWeb003CdpBrowser.PointerActivation initialRepositoryPointer;
+    private final List<ReqWeb003CdpBrowser.PointerActivation> localLabelPointerEvidence =
+            new ArrayList<>();
     private final List<JourneyEvidence> journeyEvidence = new ArrayList<>();
     private final List<RestorationEvidence> restorationEvidence = new ArrayList<>();
     private final Map<String, Map<String, Object>> layoutEvidence = new LinkedHashMap<>();
@@ -754,21 +762,54 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         requireEquals(GROUP_PATH, canonicalNamespace, "canonical namespace");
         require(width == 1440 && height == 900,
                 "The initial approved viewport must be exactly 1440x900");
+        require(engineeringGroupId != null && platformGroupId != null,
+                "The canonical group identities were not seeded");
+
+        rootGroupsTruth = apiJson("/api/groups");
+        engineeringGroupTruth = apiJson(
+                "/api/groups/" + engineeringGroupId.value());
+        platformGroupTruth = apiJson(
+                "/api/groups/" + platformGroupId.value());
+
         browser = ReqWeb003CdpBrowser.launch();
         browser.setViewport(width, height, false);
-        browser.navigate(appUrl(groupHash()));
-        waitForGroupRepository();
+        browser.navigate(appUrl(rootGroupsHash()));
+        waitForRootGroup();
         require(Boolean.TRUE.equals(browser.evaluate(
                         "globalThis.fetch.toString().includes('[native code]')"
                                 + " && navigator.serviceWorker?.controller == null")),
                 "The packaged browser boundary replaced Fetch or installed a service worker");
+        rootGroupSnapshot = browser.evaluateMap(localLabelSnapshotExpression());
+        localLabelPointerEvidence.clear();
+
+        ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint = browser.markObservations();
+        localLabelPointerEvidence.add(browser.physicalClick(
+                groupEntityExpression(
+                        engineeringGroupId, "engineering", "engineering"),
+                "follow group engineering"));
+        waitForCanonicalGroup(
+                engineeringGroupId,
+                "engineering",
+                "engineering",
+                groupEntityExpression(platformGroupId, GROUP_PATH, "platform"));
+        assertCleanActionGate("engineering group destination", checkpoint);
+        engineeringGroupSnapshot = browser.evaluateMap(localLabelSnapshotExpression());
+
+        checkpoint = browser.markObservations();
+        localLabelPointerEvidence.add(browser.physicalClick(
+                groupEntityExpression(platformGroupId, GROUP_PATH, "platform"),
+                "follow group platform"));
+        waitForGroupRepository();
+        assertCleanActionGate("platform group destination", checkpoint);
+        groupSnapshot = browser.evaluateMap(localLabelSnapshotExpression());
+
         repositoryCardHash = String.valueOf(browser.evaluate(
                 "(" + repositoryEntityExpression() + ")?.getAttribute('href') ?? ''"));
         requireEquals(codeHash(), repositoryCardHash,
                 "canonical repository-card destination");
         initialHistoryLength = ((Number) browser.evaluate("history.length")).intValue();
         String initialHash = String.valueOf(browser.evaluate("location.hash"));
-        ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint = browser.markObservations();
+        checkpoint = browser.markObservations();
         initialRepositoryPointer = browser.physicalClick(
                 repositoryEntityExpression(), "follow repository road-runner");
         waitForDestination(Destination.CODE);
@@ -785,6 +826,10 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 "default Code canonical hash");
         requireEquals(CANONICAL_PATH, desktopRepositorySnapshot.get("canonicalPath"),
                 "default Code repository identity");
+        requireEquals(repositoryId.toString(), desktopRepositorySnapshot.get("repositoryId"),
+                "default Code RepositoryId identity");
+        requireEquals(REPOSITORY_NAME, desktopRepositorySnapshot.get("localRepositoryName"),
+                "default Code local repository heading");
         requireEquals("Code", desktopRepositorySnapshot.get("activeSection"),
                 "default selected repository section");
         require(number(desktopRepositorySnapshot, "rootEntryCount") == 3,
@@ -807,6 +852,217 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         require(initialHashTrace.stream().noneMatch(hash ->
                         hash.contains("overview") || hash.matches(".*/repositories/[^/]+$")),
                 "The repository journey entered a separate overview destination");
+    }
+
+    void assertCanonicalUuidHashesAndHalLinksRemainAuthoritative() {
+        require(rootGroupsTruth != null && engineeringGroupTruth != null
+                        && platformGroupTruth != null && repositoryTruth != null,
+                "Canonical HAL identity evidence is incomplete");
+        Map<String, Object> engineeringTruth = itemBy(
+                mapList(rootGroupsTruth.get("groups")),
+                "groupId",
+                engineeringGroupId.value().toString(),
+                "root engineering HAL representation");
+        Map<String, Object> platformTruth = itemBy(
+                mapList(engineeringGroupTruth.get("children")),
+                "groupId",
+                platformGroupId.value().toString(),
+                "engineering/platform HAL representation");
+        Map<String, Object> engineeringCard = visibleCard(
+                rootGroupSnapshot, "group", "engineering");
+        Map<String, Object> platformCard = visibleCard(
+                engineeringGroupSnapshot, "group", "platform");
+        Map<String, Object> repositoryCard = visibleCard(
+                groupSnapshot, "repository", REPOSITORY_NAME);
+
+        requireEquals(rootGroupsHash(), rootGroupSnapshot.get("hash"),
+                "root group canonical hash");
+        requireEquals(engineeringGroupHash(), engineeringGroupSnapshot.get("hash"),
+                "engineering GroupId hash");
+        requireEquals(groupHash(), groupSnapshot.get("hash"),
+                "platform GroupId hash");
+        requireEquals(codeHash(), desktopRepositorySnapshot.get("hash"),
+                "repository RepositoryId hash");
+
+        requireEquals(engineeringGroupId.value().toString(),
+                engineeringCard.get("groupId"), "engineering card GroupId");
+        requireEquals("engineering", engineeringCard.get("groupRoute"),
+                "engineering card canonical route");
+        requireEquals(engineeringGroupHash(), engineeringCard.get("href"),
+                "engineering card UUID hash");
+        requireEquals(link(engineeringTruth, "self"), engineeringCard.get("halHref"),
+                "engineering card HAL self link");
+
+        requireEquals(platformGroupId.value().toString(),
+                platformCard.get("groupId"), "platform card GroupId");
+        requireEquals(GROUP_PATH, platformCard.get("groupRoute"),
+                "platform card canonical route");
+        requireEquals(groupHash(), platformCard.get("href"),
+                "platform card UUID hash");
+        requireEquals(link(platformTruth, "self"), platformCard.get("halHref"),
+                "platform card HAL self link");
+
+        requireEquals(repositoryId.toString(), repositoryCard.get("repositoryId"),
+                "repository card RepositoryId");
+        requireEquals(CANONICAL_PATH, repositoryCard.get("repositoryPath"),
+                "repository card canonical route");
+        requireEquals(codeHash(), repositoryCard.get("href"),
+                "repository card UUID hash");
+        requireEquals(link(repositoryTruth, "self"), repositoryCard.get("halHref"),
+                "repository card HAL self link");
+        requireEquals(repositoryId.toString(), desktopRepositorySnapshot.get("repositoryId"),
+                "repository identity diagnostic RepositoryId");
+        requireEquals(CANONICAL_PATH, desktopRepositorySnapshot.get("canonicalPath"),
+                "repository identity diagnostic canonical path");
+        requireEquals("engineering", engineeringTruth.get("route"),
+                "engineering HAL canonical route");
+        requireEquals(GROUP_PATH, platformGroupTruth.get("route"),
+                "platform HAL canonical route");
+        requireEquals(CANONICAL_PATH, repositoryTruth.get("canonicalPath"),
+                "repository HAL canonical route");
+
+        List<ReqWeb003CdpBrowser.BrowserRequest> identityRequests = browser.requests().stream()
+                .filter(request -> request.pathAndQuery().startsWith("/api/groups")
+                        || request.pathAndQuery().startsWith("/api/repositories"))
+                .toList();
+        require(!identityRequests.isEmpty()
+                        && identityRequests.stream().allMatch(
+                                ReqWeb003CdpBrowser.BrowserRequest::authorizationPresent),
+                "A canonical GroupId or RepositoryId browser request bypassed authorization");
+        require(localLabelPointerEvidence.size() == 2
+                        && localLabelPointerEvidence.stream().allMatch(pointer ->
+                                pointer.trusted() && pointer.hitTarget()
+                                        && !pointer.visibleText().isBlank()),
+                "The local group identity path was not exercised by trusted physical input");
+    }
+
+    void assertVisibleBreadcrumbUsesLocalLabels(
+            String expectedBreadcrumb, String forbiddenBreadcrumb) {
+        List<String> expected = List.of(expectedBreadcrumb.split(" / ", -1));
+        List<String> observed = mapList(desktopRepositorySnapshot.get("breadcrumbs")).stream()
+                .map(crumb -> String.valueOf(crumb.get("visibleLabel")))
+                .toList();
+        assertLocalLabelSequence(observed, expected, "repository breadcrumb");
+        require(!String.join(" / ", observed).equals(forbiddenBreadcrumb),
+                "The visible breadcrumb repeated ancestor-prefixed canonical labels");
+    }
+
+    void assertGroupCardsAndHeadingsUseLocalSlugs(List<Map<String, String>> rows) {
+        Map<String, String> expected = new LinkedHashMap<>();
+        for (Map<String, String> row : rows) {
+            String canonical = row.get("canonical group");
+            String visible = row.get("visible local slug");
+            require(canonical != null && visible != null,
+                    "A local group-label row is incomplete");
+            require(expected.put(canonical, visible) == null,
+                    "A canonical group appears more than once: " + canonical);
+        }
+        requireEquals(Map.of(
+                        "engineering", "engineering",
+                        GROUP_PATH, "platform"),
+                expected,
+                "approved canonical-to-local group labels");
+
+        Map<String, Object> engineeringCard = visibleCard(
+                rootGroupSnapshot, "group", expected.get("engineering"));
+        Map<String, Object> engineeringHeading = heading(engineeringGroupSnapshot);
+        Map<String, Object> platformCard = visibleCard(
+                engineeringGroupSnapshot, "group", expected.get(GROUP_PATH));
+        Map<String, Object> platformHeading = heading(groupSnapshot);
+        requireEquals("engineering", engineeringCard.get("groupRoute"),
+                "engineering card canonical context");
+        requireEquals("engineering", engineeringHeading.get("canonicalPath"),
+                "engineering heading canonical context");
+        requireEquals(GROUP_PATH, platformCard.get("groupRoute"),
+                "platform card canonical context");
+        requireEquals(GROUP_PATH, platformHeading.get("canonicalPath"),
+                "platform heading canonical context");
+        for (Map<String, Object> label : List.of(
+                engineeringCard, engineeringHeading, platformCard, platformHeading)) {
+            String visible = String.valueOf(label.get("visibleLabel"));
+            require(!visible.contains("/")
+                            && !visible.equals(GROUP_PATH),
+                    "A visible group card/heading repeats an ancestor prefix: " + visible);
+        }
+    }
+
+    void assertRepositoryCardsAndHeadingsUseLocalName(
+            String repositoryName, String owningNamespace) {
+        requireEquals(REPOSITORY_NAME, repositoryName, "local repository name");
+        requireEquals(GROUP_PATH, owningNamespace, "owning namespace");
+        Map<String, Object> repositoryCard = visibleCard(
+                groupSnapshot, "repository", repositoryName);
+        requireEquals(CANONICAL_PATH, repositoryCard.get("repositoryPath"),
+                "repository-card canonical context");
+        requireEquals(repositoryName, desktopRepositorySnapshot.get("localRepositoryName"),
+                "repository local heading");
+        requireEquals(CANONICAL_PATH, desktopRepositorySnapshot.get("canonicalPath"),
+                "repository-heading canonical context");
+
+        List<Map<String, Object>> breadcrumbs =
+                mapList(desktopRepositorySnapshot.get("breadcrumbs"));
+        List<String> labels = breadcrumbs.stream()
+                .map(crumb -> String.valueOf(crumb.get("visibleLabel")))
+                .toList();
+        assertLocalLabelSequence(
+                labels,
+                List.of("Groups", "engineering", "platform", repositoryName),
+                "repository owning-namespace context");
+        requireEquals("A", breadcrumbs.get(1).get("tag"),
+                "engineering namespace breadcrumb role");
+        requireEquals(engineeringGroupHash(), breadcrumbs.get(1).get("href"),
+                "engineering namespace breadcrumb UUID hash");
+        requireEquals(link(itemBy(
+                        mapList(rootGroupsTruth.get("groups")),
+                        "groupId",
+                        engineeringGroupId.value().toString(),
+                        "engineering namespace breadcrumb truth"), "self"),
+                breadcrumbs.get(1).get("halHref"),
+                "engineering namespace breadcrumb HAL identity");
+        requireEquals("A", breadcrumbs.get(2).get("tag"),
+                "platform namespace breadcrumb role");
+        requireEquals(groupHash(), breadcrumbs.get(2).get("href"),
+                "platform namespace breadcrumb UUID hash");
+        requireEquals(link(platformGroupTruth, "self"), breadcrumbs.get(2).get("halHref"),
+                "platform namespace breadcrumb HAL identity");
+        requireEquals("SPAN", breadcrumbs.get(3).get("tag"),
+                "current repository breadcrumb semantics");
+    }
+
+    void assertAccessibleNamesDisambiguateLocalLabels() {
+        requireAccessibleName(
+                visibleCard(rootGroupSnapshot, "group", "engineering"),
+                "engineering",
+                List.of("Group"),
+                "engineering card");
+        requireAccessibleName(
+                heading(engineeringGroupSnapshot),
+                "engineering",
+                List.of("Group"),
+                "engineering heading");
+        requireAccessibleName(
+                visibleCard(engineeringGroupSnapshot, "group", "platform"),
+                "platform",
+                List.of("Group", "engineering"),
+                "platform card");
+        requireAccessibleName(
+                heading(groupSnapshot),
+                "platform",
+                List.of("Group", "engineering"),
+                "platform heading");
+        requireAccessibleName(
+                visibleCard(groupSnapshot, "repository", REPOSITORY_NAME),
+                REPOSITORY_NAME,
+                List.of("Repository", "engineering", "platform"),
+                "repository card");
+        requireAccessibleName(
+                Map.of(
+                        "visibleLabel", desktopRepositorySnapshot.get("localRepositoryName"),
+                        "accessibleName", desktopRepositorySnapshot.get(
+                                "repositoryAccessibleName")),
+                REPOSITORY_NAME,
+                List.of("Repository", "engineering", "platform"),
+                "repository heading");
     }
 
     void assertV3Hierarchy(List<Map<String, String>> hierarchy) {
@@ -1121,6 +1377,79 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         }
     }
 
+    void assertPlannedWidgetsRemainGapDisclosure(String plannedLabel) {
+        requireEquals("Planned", plannedLabel, "planned gap-disclosure label");
+        Map<String, Object> evidence = browser.evaluateMap("""
+                (() => {
+                  const statuses = ['live', 'derived-live', 'planned'];
+                  return {
+                    counts: Object.fromEntries(statuses.map((status) => [
+                      status,
+                      document.querySelectorAll(
+                        `[data-widget-id][data-widget-status="${status}"]`).length
+                    ])),
+                    planned: [...document.querySelectorAll(
+                      '[data-widget-status="planned"].repository-planned-widget')]
+                      .map((node) => ({
+                        id: node.getAttribute('data-widget-id'),
+                        status: node.getAttribute('data-widget-status'),
+                        dataStatus: node.getAttribute('data-widget-data-status'),
+                        badge: node.querySelector('.planned-badge')
+                          ?.textContent.trim() ?? '',
+                        reason: node.querySelector('.planned-item__reason')
+                          ?.textContent.replace(/\s+/g, ' ').trim() ?? '',
+                        interactive: node.querySelectorAll(
+                          'a[href],button,input,select,textarea,[role="button"],'
+                          + '[tabindex]:not([tabindex="-1"])').length,
+                        hasHalHref: Boolean(node.querySelector('[data-hal-href]'))
+                          || node.hasAttribute('data-hal-href'),
+                        hasNumber: /[0-9]/u.test(node.textContent)
+                      }))
+                  };
+                })()
+                """);
+        Map<String, Object> counts = map(evidence.get("counts"));
+        require(number(counts, "live") == 8
+                        && number(counts, "derived-live") == 4
+                        && number(counts, "planned") == 7,
+                "Gap disclosure changed the approved 8/4/7 widget classification");
+        List<Map<String, Object>> planned = mapList(evidence.get("planned"));
+        requireEquals(Set.of(
+                        "planned-clone-access",
+                        "planned-branches-tags",
+                        "planned-contributors-membership",
+                        "planned-releases",
+                        "planned-external-checks",
+                        "planned-external-artifacts",
+                        "planned-governance-settings"),
+                planned.stream().map(widget -> String.valueOf(widget.get("id")))
+                        .collect(java.util.stream.Collectors.toSet()),
+                "seven planned gap-disclosure widgets");
+        for (Map<String, Object> widget : planned) {
+            requireEquals("planned", widget.get("status"),
+                    "planned widget classification " + widget.get("id"));
+            requireEquals("planned", widget.get("dataStatus"),
+                    "planned widget data state " + widget.get("id"));
+            requireEquals(plannedLabel, widget.get("badge"),
+                    "planned widget visible disclosure " + widget.get("id"));
+            String reason = String.valueOf(widget.get("reason")).toLowerCase(Locale.ROOT);
+            require(reason.startsWith("no ") && reason.contains("relation")
+                            && number(widget, "interactive") == 0
+                            && !booleanValue(widget.get("hasHalHref"))
+                            && !booleanValue(widget.get("hasNumber")),
+                    "A planned gap disclosure fabricates capability evidence: " + widget);
+        }
+        Map<String, Object> repositoryLinks = map(repositoryTruth.get("_links"));
+        for (String plannedRelationTerm : List.of(
+                "clone", "branch", "tag", "contributor", "membership", "release",
+                "check", "artifact", "governance", "settings")) {
+            require(repositoryLinks.keySet().stream().noneMatch(relation ->
+                            relation.toLowerCase(Locale.ROOT).contains(plannedRelationTerm)),
+                    "A planned capability unexpectedly has an advertised backend relation: "
+                            + plannedRelationTerm);
+        }
+    }
+
     void completeJourneyWithPhysicalPointerAndKeyboard(
             int desktopWidth,
             int desktopHeight,
@@ -1345,84 +1674,105 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
     void exerciseBackForwardReloadAndDirectOpen(String principal) {
         requireEquals(PRINCIPAL, principal, "history principal");
         restorationEvidence.clear();
-        navigateFresh(Destination.CODE, 1440, 900);
-        performPointerHistoryAction(
-                "history commits",
-                "document.querySelector('[data-widget-id=\"commits-navigation\"]')",
-                Destination.COMMITS);
-        performPointerHistoryAction(
-                "history pull requests",
-                "document.querySelector('[data-widget-id=\"pull-requests-navigation\"]')",
-                Destination.PULL_REQUESTS);
-        performPointerHistoryAction(
-                "history pull request 42",
-                "document.querySelector('[data-pull-request-id=\"42\"]')",
-                Destination.PULL_REQUEST_DETAIL);
+        for (int[] viewport : List.of(
+                new int[] {1440, 900}, new int[] {390, 844})) {
+            int width = viewport[0];
+            int height = viewport[1];
+            navigateFresh(Destination.CODE, width, height);
+            performPointerHistoryAction(
+                    "history commits at " + width,
+                    "document.querySelector('[data-widget-id=\"commits-navigation\"]')",
+                    Destination.COMMITS);
+            performPointerHistoryAction(
+                    "history pull requests at " + width,
+                    "document.querySelector('[data-widget-id=\"pull-requests-navigation\"]')",
+                    Destination.PULL_REQUESTS);
+            performPointerHistoryAction(
+                    "history pull request 42 at " + width,
+                    "document.querySelector('[data-pull-request-id=\"42\"]')",
+                    Destination.PULL_REQUEST_DETAIL);
 
-        for (Destination destination : List.of(
-                Destination.PULL_REQUESTS, Destination.COMMITS, Destination.CODE)) {
-            performRestoration("Back", destination, browser::back);
-        }
-        for (Destination destination : List.of(
-                Destination.COMMITS,
-                Destination.PULL_REQUESTS,
-                Destination.PULL_REQUEST_DETAIL)) {
-            performRestoration("Forward", destination, browser::forward);
-        }
+            for (Destination destination : List.of(
+                    Destination.PULL_REQUESTS, Destination.COMMITS, Destination.CODE)) {
+                performRestoration("Back", width, height, destination, browser::back);
+            }
+            for (Destination destination : List.of(
+                    Destination.COMMITS,
+                    Destination.PULL_REQUESTS,
+                    Destination.PULL_REQUEST_DETAIL)) {
+                performRestoration("Forward", width, height, destination, browser::forward);
+            }
 
-        for (Destination destination : List.of(
-                Destination.CODE,
-                Destination.COMMITS,
-                Destination.PULL_REQUESTS,
-                Destination.FILE,
-                Destination.PULL_REQUEST_DETAIL)) {
-            ReqWeb003CdpBrowser.ObservationCheckpoint direct = browser.markObservations();
-            navigateFresh(destination, 1440, 900);
-            ReqWeb003CdpBrowser.ActionObservations directObservations =
-                    assertCleanActionGate("direct open " + destination, direct);
-            restorationEvidence.add(new RestorationEvidence(
-                    "Direct open", destination, browser.evaluateMap(
-                            destinationContextExpression()), directObservations));
+            for (Destination destination : List.of(
+                    Destination.CODE,
+                    Destination.COMMITS,
+                    Destination.PULL_REQUESTS,
+                    Destination.FILE,
+                    Destination.PULL_REQUEST_DETAIL)) {
+                ReqWeb003CdpBrowser.ObservationCheckpoint direct =
+                        browser.markObservations();
+                navigateFresh(destination, width, height);
+                ReqWeb003CdpBrowser.ActionObservations directObservations =
+                        assertCleanActionGate(
+                                "direct open " + destination + " at " + width, direct);
+                restorationEvidence.add(new RestorationEvidence(
+                        "Direct open",
+                        width,
+                        height,
+                        destination,
+                        browser.evaluateMap(destinationContextExpression()),
+                        directObservations));
 
-            ReqWeb003CdpBrowser.ObservationCheckpoint reload = browser.markObservations();
-            browser.reload();
-            waitForDestination(destination);
-            ReqWeb003CdpBrowser.ActionObservations reloadObservations =
-                    assertCleanActionGate("reload " + destination, reload);
-            restorationEvidence.add(new RestorationEvidence(
-                    "Reload", destination, browser.evaluateMap(
-                            destinationContextExpression()), reloadObservations));
+                ReqWeb003CdpBrowser.ObservationCheckpoint reload =
+                        browser.markObservations();
+                browser.reload();
+                waitForDestination(destination);
+                ReqWeb003CdpBrowser.ActionObservations reloadObservations =
+                        assertCleanActionGate(
+                                "reload " + destination + " at " + width, reload);
+                restorationEvidence.add(new RestorationEvidence(
+                        "Reload",
+                        width,
+                        height,
+                        destination,
+                        browser.evaluateMap(destinationContextExpression()),
+                        reloadObservations));
+            }
         }
     }
 
     void assertRestoredDestinationContent() {
-        require(restorationEvidence.size() == 16,
-                "Back/Forward/reload/direct-open restoration evidence is incomplete");
-        for (Destination destination : List.of(
-                Destination.CODE,
-                Destination.COMMITS,
-                Destination.PULL_REQUESTS,
-                Destination.FILE,
-                Destination.PULL_REQUEST_DETAIL)) {
-            require(restorationEvidence.stream().anyMatch(evidence ->
-                            "Direct open".equals(evidence.operation())
-                                    && evidence.destination() == destination
-                                    && destinationMatchesContext(
-                                            destination, evidence.context())),
-                    "Direct open did not restore " + destination);
-            require(restorationEvidence.stream().anyMatch(evidence ->
-                            "Reload".equals(evidence.operation())
-                                    && evidence.destination() == destination
-                                    && destinationMatchesContext(
-                                            destination, evidence.context())),
-                    "Reload did not restore " + destination);
+        require(restorationEvidence.size() == 32,
+                "Two-viewport Back/Forward/reload/direct-open evidence is incomplete");
+        for (int width : List.of(1440, 390)) {
+            for (Destination destination : List.of(
+                    Destination.CODE,
+                    Destination.COMMITS,
+                    Destination.PULL_REQUESTS,
+                    Destination.FILE,
+                    Destination.PULL_REQUEST_DETAIL)) {
+                require(restorationEvidence.stream().anyMatch(evidence ->
+                                evidence.width() == width
+                                        && "Direct open".equals(evidence.operation())
+                                        && evidence.destination() == destination
+                                        && destinationMatchesContext(
+                                                destination, evidence.context())),
+                        "Direct open did not restore " + destination + " at " + width);
+                require(restorationEvidence.stream().anyMatch(evidence ->
+                                evidence.width() == width
+                                        && "Reload".equals(evidence.operation())
+                                        && evidence.destination() == destination
+                                        && destinationMatchesContext(
+                                                destination, evidence.context())),
+                        "Reload did not restore " + destination + " at " + width);
+            }
         }
         require(restorationEvidence.stream().filter(evidence ->
-                        "Back".equals(evidence.operation())).count() == 3,
-                "Browser Back evidence is incomplete");
+                        "Back".equals(evidence.operation())).count() == 6,
+                "Two-viewport browser Back evidence is incomplete");
         require(restorationEvidence.stream().filter(evidence ->
-                        "Forward".equals(evidence.operation())).count() == 3,
-                "Browser Forward evidence is incomplete");
+                        "Forward".equals(evidence.operation())).count() == 6,
+                "Two-viewport browser Forward evidence is incomplete");
     }
 
     void assertRestoredRepositoryContext() {
@@ -1441,6 +1791,46 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                             && evidence.observations().networkFailures().isEmpty()
                             && evidence.observations().consoleErrors().isEmpty(),
                     evidence.operation() + " produced a network or console failure");
+        }
+    }
+
+    void assertRestorationKeepsCanonicalIdentityAndLocalLabels() {
+        requireEquals(Set.of("1440x900", "390x844"),
+                restorationEvidence.stream()
+                        .map(evidence -> evidence.width() + "x" + evidence.height())
+                        .collect(java.util.stream.Collectors.toSet()),
+                "local-label restoration viewports");
+        Map<String, Object> engineeringTruth = itemBy(
+                mapList(rootGroupsTruth.get("groups")),
+                "groupId",
+                engineeringGroupId.value().toString(),
+                "restored engineering HAL identity");
+        for (RestorationEvidence evidence : restorationEvidence) {
+            Map<String, Object> context = evidence.context();
+            assertLocalLabelSequence(
+                    stringList(context.get("breadcrumbLabels")),
+                    List.of("Groups", "engineering", "platform", REPOSITORY_NAME),
+                    evidence.operation() + " breadcrumb at " + evidence.width());
+            requireEquals(REPOSITORY_NAME, context.get("localRepositoryName"),
+                    evidence.operation() + " local repository heading");
+            requireEquals(repositoryId.toString(), context.get("repositoryId"),
+                    evidence.operation() + " RepositoryId diagnostic identity");
+            requireEquals(CANONICAL_PATH, context.get("canonicalPath"),
+                    evidence.operation() + " canonical repository context");
+            requireEquals(link(repositoryTruth, "self"),
+                    context.get("repositorySelfHalHref"),
+                    evidence.operation() + " repository HAL self identity");
+            requireEquals(List.of(
+                            rootGroupsHash(), engineeringGroupHash(), groupHash(), ""),
+                    stringList(context.get("breadcrumbHrefs")),
+                    evidence.operation() + " breadcrumb UUID hashes");
+            requireEquals(List.of(
+                            "/api/groups",
+                            link(engineeringTruth, "self"),
+                            link(platformGroupTruth, "self"),
+                            ""),
+                    stringList(context.get("breadcrumbHalHrefs")),
+                    evidence.operation() + " breadcrumb HAL identities");
         }
     }
 
@@ -1587,6 +1977,14 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                             + ": " + layout);
             requireEquals(CANONICAL_PATH, layout.get("canonicalPath"),
                     evidence.getKey() + " canonical path");
+            requireEquals(repositoryId.toString(), layout.get("repositoryId"),
+                    evidence.getKey() + " RepositoryId context");
+            requireEquals(REPOSITORY_NAME, layout.get("localRepositoryName"),
+                    evidence.getKey() + " local repository heading");
+            assertLocalLabelSequence(
+                    stringList(layout.get("breadcrumbLabels")),
+                    List.of("Groups", "engineering", "platform", REPOSITORY_NAME),
+                    evidence.getKey() + " visible canonical context");
             requireEquals(MAIN_REF, layout.get("selectedRef"),
                     evidence.getKey() + " selected ref");
             requireEquals("Code", layout.get("activeSection"),
@@ -1597,6 +1995,31 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                             && booleanValue(layout.get("labelsVisible"))
                             && booleanValue(layout.get("activeTargetVisible")),
                     "Hierarchy/source order or visible context is lost at " + evidence.getKey());
+        }
+    }
+
+    void assertViewportsKeepLocalLabels() {
+        requireEquals(Set.of("1440x900", "390x844"), layoutEvidence.keySet(),
+                "local-label layout evidence viewports");
+        for (Map.Entry<String, Map<String, Object>> entry : layoutEvidence.entrySet()) {
+            Map<String, Object> layout = entry.getValue();
+            assertLocalLabelSequence(
+                    stringList(layout.get("breadcrumbLabels")),
+                    List.of("Groups", "engineering", "platform", REPOSITORY_NAME),
+                    entry.getKey() + " visible breadcrumb");
+            requireEquals(REPOSITORY_NAME, layout.get("localRepositoryName"),
+                    entry.getKey() + " local repository heading");
+            requireEquals(CANONICAL_PATH, layout.get("canonicalPath"),
+                    entry.getKey() + " separate canonical identity context");
+        }
+        for (JourneyEvidence evidence : journeyEvidence) {
+            assertLocalLabelSequence(
+                    stringList(evidence.context().get("breadcrumbLabels")),
+                    List.of("Groups", "engineering", "platform", REPOSITORY_NAME),
+                    evidence.width() + "px " + evidence.action());
+            requireEquals(REPOSITORY_NAME,
+                    evidence.context().get("localRepositoryName"),
+                    evidence.width() + "px local repository heading");
         }
     }
 
@@ -1896,6 +2319,8 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
 
     private record RestorationEvidence(
             String operation,
+            int width,
+            int height,
             Destination destination,
             Map<String, Object> context,
             ReqWeb003CdpBrowser.ActionObservations observations) {
@@ -1955,6 +2380,14 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         };
     }
 
+    private String rootGroupsHash() {
+        return "#/groups";
+    }
+
+    private String engineeringGroupHash() {
+        return "#/groups/" + engineeringGroupId.value();
+    }
+
     private String groupHash() {
         return "#/groups/" + platformGroupId.value();
     }
@@ -1995,10 +2428,25 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         return runtimeOrigin + "/app/index.html" + hash;
     }
 
+    private String groupEntityExpression(
+            GroupId groupId, String canonicalPath, String localLabel) {
+        return "[...document.querySelectorAll('a.entity-card--group')]"
+                + ".find((node) => node.getAttribute('data-group-id') === "
+                + jsonString(groupId.value().toString())
+                + " && node.getAttribute('data-group-route') === "
+                + jsonString(canonicalPath)
+                + " && node.querySelector('.entity-title')?.textContent.trim() === "
+                + jsonString(localLabel) + ")";
+    }
+
     private String repositoryEntityExpression() {
         return "[...document.querySelectorAll('a.entity-card--repository')]"
-                + ".find((node) => node.textContent.includes("
-                + jsonString(CANONICAL_PATH) + "))";
+                + ".find((node) => node.getAttribute('data-repository-id') === "
+                + jsonString(repositoryId.toString())
+                + " && node.getAttribute('data-repository-path') === "
+                + jsonString(CANONICAL_PATH)
+                + " && node.querySelector('.entity-title')?.textContent.trim() === "
+                + jsonString(REPOSITORY_NAME) + ")";
     }
 
     private void navigateFresh(Destination destination, int width, int height) {
@@ -2008,12 +2456,42 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         waitForDestination(destination);
     }
 
-    private void waitForGroupRepository() {
-        String hash = jsonString(groupHash());
+    private void waitForRootGroup() {
         browser.waitForExpression(
-                "location.hash === " + hash + " && Boolean("
-                        + repositoryEntityExpression() + ")",
-                "canonical group repository listing");
+                "location.hash === " + jsonString(rootGroupsHash())
+                        + " && document.querySelector('.view-stack--root h1')"
+                        + "?.textContent.trim() === 'Groups' && Boolean("
+                        + groupEntityExpression(
+                                engineeringGroupId, "engineering", "engineering") + ")",
+                "root group local-label listing");
+    }
+
+    private void waitForCanonicalGroup(
+            GroupId groupId,
+            String canonicalPath,
+            String localLabel,
+            String requiredEntityExpression) {
+        browser.waitForExpression(
+                "location.hash === "
+                        + jsonString("#/groups/" + groupId.value())
+                        + " && document.querySelector('.view-stack--group .page-heading')"
+                        + "?.getAttribute('data-group-id') === "
+                        + jsonString(groupId.value().toString())
+                        + " && document.querySelector('.view-stack--group .page-heading')"
+                        + "?.getAttribute('data-group-route') === "
+                        + jsonString(canonicalPath)
+                        + " && document.querySelector('.view-stack--group h1')"
+                        + "?.textContent.trim() === " + jsonString(localLabel)
+                        + " && Boolean(" + requiredEntityExpression + ")",
+                canonicalPath + " local-label group listing");
+    }
+
+    private void waitForGroupRepository() {
+        waitForCanonicalGroup(
+                platformGroupId,
+                GROUP_PATH,
+                "platform",
+                repositoryEntityExpression());
     }
 
     private void waitForDestination(Destination destination) {
@@ -2022,8 +2500,14 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
             return;
         }
         String common = "location.hash === " + jsonString(hashFor(destination))
+                + " && document.querySelector('.repository-identity')"
+                + "?.getAttribute('data-repository-id') === "
+                + jsonString(repositoryId.toString())
+                + " && document.querySelector('.repository-identity')"
+                + "?.getAttribute('data-repository-path') === "
+                + jsonString(CANONICAL_PATH)
                 + " && document.querySelector('.repository-identity h1')"
-                + "?.textContent.trim() === " + jsonString(CANONICAL_PATH)
+                + "?.textContent.trim() === " + jsonString(REPOSITORY_NAME)
                 + " && document.querySelector('[data-widget-id=\"current-ref\"]')"
                 + "?.getAttribute('data-repository-ref') === " + jsonString(MAIN_REF);
         String specific = switch (destination) {
@@ -2114,14 +2598,21 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
     }
 
     private void performRestoration(
-            String operation, Destination destination, Runnable navigation) {
+            String operation,
+            int width,
+            int height,
+            Destination destination,
+            Runnable navigation) {
         ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint = browser.markObservations();
         navigation.run();
         waitForDestination(destination);
         ReqWeb003CdpBrowser.ActionObservations observations =
-                assertCleanActionGate(operation + " " + destination, checkpoint);
+                assertCleanActionGate(
+                        operation + " " + destination + " at " + width, checkpoint);
         restorationEvidence.add(new RestorationEvidence(
                 operation,
+                width,
+                height,
                 destination,
                 browser.evaluateMap(destinationContextExpression()),
                 observations));
@@ -2186,32 +2677,161 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         return String.valueOf(map(value).get("href"));
     }
 
+    private static Map<String, Object> itemBy(
+            List<Map<String, Object>> items,
+            String key,
+            Object expected,
+            String description) {
+        return items.stream()
+                .filter(item -> Objects.equals(expected, item.get(key)))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError(
+                        "Missing " + description + "; expected " + key + "=" + expected));
+    }
+
+    private static Map<String, Object> visibleCard(
+            Map<String, Object> snapshot, String kind, String visibleLabel) {
+        if (snapshot == null) {
+            throw new AssertionError(
+                    "Missing browser snapshot for " + kind + " card " + visibleLabel);
+        }
+        return mapList(snapshot.get("cards")).stream()
+                .filter(card -> kind.equals(card.get("kind"))
+                        && visibleLabel.equals(card.get("visibleLabel")))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError(
+                        "Missing visible local " + kind + " card " + visibleLabel
+                                + "; cards=" + snapshot.get("cards")));
+    }
+
+    private static Map<String, Object> heading(Map<String, Object> snapshot) {
+        if (snapshot == null) {
+            throw new AssertionError("Missing browser snapshot for group heading");
+        }
+        return map(snapshot.get("heading"));
+    }
+
+    private static void assertLocalLabelSequence(
+            List<String> observed, List<String> expected, String description) {
+        requireEquals(expected, observed, description + " local-label sequence");
+        for (int index = 0; index < observed.size(); index++) {
+            String label = observed.get(index);
+            require(!label.contains("/"),
+                    description + " contains a concatenated canonical label: " + label);
+            if (index > 1) {
+                String ancestorPrefix = String.join("/", observed.subList(1, index + 1));
+                require(!label.equals(ancestorPrefix)
+                                && !label.startsWith(observed.get(index - 1) + "/"),
+                        description + " repeats an ancestor prefix: " + label);
+            }
+        }
+    }
+
+    private static void requireAccessibleName(
+            Map<String, Object> identity,
+            String expectedVisibleLabel,
+            List<String> accessibleContext,
+            String description) {
+        requireEquals(expectedVisibleLabel, identity.get("visibleLabel"),
+                description + " visible local label");
+        String accessibleName = String.valueOf(identity.get("accessibleName"));
+        require(!accessibleName.isBlank(), description + " accessible name is blank");
+        String normalized = accessibleName.toLowerCase(Locale.ROOT);
+        require(normalized.contains(expectedVisibleLabel.toLowerCase(Locale.ROOT))
+                        && accessibleContext.stream().allMatch(context ->
+                                normalized.contains(context.toLowerCase(Locale.ROOT))),
+                description + " accessible name lacks local label/context: "
+                        + accessibleName);
+    }
+
+    private static String localLabelSnapshotExpression() {
+        return """
+                (() => {
+                  const heading = document.querySelector(
+                    '.view-stack--group .page-heading');
+                  const crumbs = [...document.querySelectorAll('.breadcrumb-list .crumb')];
+                  const cards = [...document.querySelectorAll(
+                    '.entity-card--group,.entity-card--repository')];
+                  return {
+                    hash: location.hash,
+                    heading: {
+                      visibleLabel: heading?.querySelector('h1')
+                        ?.textContent.trim() ?? '',
+                      accessibleName: heading?.querySelector('h1')
+                        ?.getAttribute('aria-label') ?? '',
+                      identityId: heading?.getAttribute('data-group-id') ?? '',
+                      canonicalPath: heading?.getAttribute('data-group-route') ?? ''
+                    },
+                    breadcrumbs: crumbs.map((node) => ({
+                      visibleLabel: node.textContent.trim(),
+                      tag: node.tagName,
+                      href: node.getAttribute('href') ?? '',
+                      halHref: node.getAttribute('data-hal-href') ?? '',
+                      current: node.getAttribute('aria-current') ?? ''
+                    })),
+                    cards: cards.map((node) => ({
+                      kind: node.classList.contains('entity-card--group')
+                        ? 'group' : 'repository',
+                      tag: node.tagName,
+                      visibleLabel: node.querySelector('.entity-title')
+                        ?.textContent.trim() ?? '',
+                      accessibleName: node.getAttribute('aria-label') ?? '',
+                      href: node.getAttribute('href') ?? '',
+                      halHref: node.getAttribute('data-hal-href') ?? '',
+                      groupId: node.getAttribute('data-group-id') ?? '',
+                      groupRoute: node.getAttribute('data-group-route') ?? '',
+                      repositoryId: node.getAttribute('data-repository-id') ?? '',
+                      repositoryPath: node.getAttribute('data-repository-path') ?? ''
+                    }))
+                  };
+                })()
+                """;
+    }
+
     private String destinationContextExpression() {
         return """
-                (() => ({
-                  hash: location.hash,
-                  canonicalPath: document.querySelector('.repository-identity h1')
-                    ?.textContent.trim() ?? '',
-                  selectedRef: document.querySelector('[data-widget-id="current-ref"]')
-                    ?.getAttribute('data-repository-ref') ?? '',
-                  activeSection: document.querySelector('.repository-tab[aria-current="page"]')
-                    ?.querySelector('.repository-tab-label')?.textContent.trim() ?? '',
-                  selectedDetail: (document.querySelector(
-                    '.pull-request-detail-heading')?.textContent ?? '')
-                    .replace(/^PR\s+/u, '').trim(),
-                  pullRequestStatus: document.querySelector('.pull-request-status')
-                    ?.textContent.replace(/\s+/g, ' ').trim() ?? '',
-                  filePath: document.querySelector('.file-blob-heading')
-                    ?.textContent.trim() ?? '',
-                  fileText: document.querySelector('.file-blob')?.textContent ?? '',
-                  rootEntryCount: document.querySelectorAll(
-                    '[data-widget-id="file-workbench"] tbody tr').length,
-                  commitCount: document.querySelectorAll('.commit-item').length,
-                  pullRequestCount: document.querySelectorAll(
-                    '[data-pull-request-id]').length,
-                  visibleContext: document.querySelector('.primary-work')
-                    ?.textContent.replace(/\s+/g, ' ').trim() ?? ''
-                }))()
+                (() => {
+                  const identity = document.querySelector('.repository-identity');
+                  const crumbs = [...document.querySelectorAll('.breadcrumb-list .crumb')];
+                  return {
+                    viewportWidth: innerWidth,
+                    viewportHeight: innerHeight,
+                    hash: location.hash,
+                    repositoryId: identity?.getAttribute('data-repository-id') ?? '',
+                    canonicalPath: identity?.getAttribute('data-repository-path') ?? '',
+                    localRepositoryName: identity?.querySelector('h1')
+                      ?.textContent.trim() ?? '',
+                    repositoryAccessibleName: identity?.querySelector('h1')
+                      ?.getAttribute('aria-label') ?? '',
+                    breadcrumbLabels: crumbs.map((node) => node.textContent.trim()),
+                    breadcrumbHrefs: crumbs.map((node) =>
+                      node.getAttribute('href') ?? ''),
+                    breadcrumbHalHrefs: crumbs.map((node) =>
+                      node.getAttribute('data-hal-href') ?? ''),
+                    repositorySelfHalHref: document.querySelector(
+                      '[data-widget-id="refresh-repository-action"]')
+                      ?.getAttribute('data-hal-href') ?? '',
+                    selectedRef: document.querySelector('[data-widget-id="current-ref"]')
+                      ?.getAttribute('data-repository-ref') ?? '',
+                    activeSection: document.querySelector('.repository-tab[aria-current="page"]')
+                      ?.querySelector('.repository-tab-label')?.textContent.trim() ?? '',
+                    selectedDetail: (document.querySelector(
+                      '.pull-request-detail-heading')?.textContent ?? '')
+                      .replace(/^PR\s+/u, '').trim(),
+                    pullRequestStatus: document.querySelector('.pull-request-status')
+                      ?.textContent.replace(/\s+/g, ' ').trim() ?? '',
+                    filePath: document.querySelector('.file-blob-heading')
+                      ?.textContent.trim() ?? '',
+                    fileText: document.querySelector('.file-blob')?.textContent ?? '',
+                    rootEntryCount: document.querySelectorAll(
+                      '[data-widget-id="file-workbench"] tbody tr').length,
+                    commitCount: document.querySelectorAll('.commit-item').length,
+                    pullRequestCount: document.querySelectorAll(
+                      '[data-pull-request-id]').length,
+                    visibleContext: document.querySelector('.primary-work')
+                      ?.textContent.replace(/\s+/g, ' ').trim() ?? ''
+                  };
+                })()
                 """;
     }
 
@@ -2220,9 +2840,23 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 (() => {
                   const widget = (id) => document.querySelector(
                     `[data-widget-id="${id}"]`);
+                  const identity = document.querySelector('.repository-identity');
+                  const crumbs = [...document.querySelectorAll('.breadcrumb-list .crumb')];
                   return {
-                    canonicalPath: document.querySelector('.repository-identity h1')
+                    hash: location.hash,
+                    repositoryId: identity?.getAttribute('data-repository-id') ?? '',
+                    canonicalPath: identity?.getAttribute('data-repository-path') ?? '',
+                    localRepositoryName: identity?.querySelector('h1')
                       ?.textContent.trim() ?? '',
+                    repositoryAccessibleName: identity?.querySelector('h1')
+                      ?.getAttribute('aria-label') ?? '',
+                    breadcrumbs: crumbs.map((node) => ({
+                      visibleLabel: node.textContent.trim(),
+                      tag: node.tagName,
+                      href: node.getAttribute('href') ?? '',
+                      halHref: node.getAttribute('data-hal-href') ?? '',
+                      current: node.getAttribute('aria-current') ?? ''
+                    })),
                     activeSection: document.querySelector(
                       '.repository-tab[aria-current="page"] .repository-tab-label')
                       ?.textContent.trim() ?? '',
@@ -2342,7 +2976,12 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                     clippedTargets: boxes.filter((box) =>
                       box.left < -0.5 || box.right > innerWidth + 0.5).length,
                     overlappingTargets: overlaps,
-                    canonicalPath: header?.querySelector('h1')?.textContent.trim() ?? '',
+                    repositoryId: header?.getAttribute('data-repository-id') ?? '',
+                    canonicalPath: header?.getAttribute('data-repository-path') ?? '',
+                    localRepositoryName: header?.querySelector('h1')
+                      ?.textContent.trim() ?? '',
+                    breadcrumbLabels: [...document.querySelectorAll(
+                      '.breadcrumb-list .crumb')].map((node) => node.textContent.trim()),
                     selectedRef: document.querySelector('[data-widget-id="current-ref"]')
                       ?.getAttribute('data-repository-ref') ?? '',
                     activeSection: active?.querySelector('.repository-tab-label')
@@ -2621,6 +3260,9 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 parentGroupId = id;
             } else {
                 parentGroupId = existing.id();
+            }
+            if (index == 0) {
+                engineeringGroupId = parentGroupId;
             }
         }
         platformGroupId = parentGroupId;

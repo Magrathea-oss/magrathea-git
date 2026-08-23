@@ -78,6 +78,43 @@ public final class ReqWeb003RepositoryFirstSteps {
         harness.assertSingleSemanticCodeDestination();
     }
 
+    @Then(
+            "the canonical group and repository identities remain authoritative for authorization,"
+                    + " diagnostics, and deep-link restoration through unchanged GroupId and"
+                    + " RepositoryId UUID hash routes and advertised HAL links")
+    public void canonicalUuidHashesAndHalLinksRemainAuthoritative() {
+        harness.assertCanonicalUuidHashesAndHalLinksRemainAuthoritative();
+    }
+
+    @Then("the visible breadcrumb reads {string} and never {string}")
+    public void visibleBreadcrumbUsesLocalLabels(
+            String expectedBreadcrumb, String forbiddenBreadcrumb) {
+        harness.assertVisibleBreadcrumbUsesLocalLabels(
+                expectedBreadcrumb, forbiddenBreadcrumb);
+    }
+
+    @Then("group cards and headings use only these local slugs without an ancestor prefix:")
+    public void groupCardsAndHeadingsUseLocalSlugs(DataTable table) {
+        harness.assertGroupCardsAndHeadingsUseLocalSlugs(
+                table.asMaps(String.class, String.class));
+    }
+
+    @Then(
+            "repository cards and headings show the local name {string}, with owning namespace"
+                    + " {string} presented separately as navigable context")
+    public void repositoryCardsAndHeadingsUseLocalName(
+            String repositoryName, String owningNamespace) {
+        harness.assertRepositoryCardsAndHeadingsUseLocalName(
+                repositoryName, owningNamespace);
+    }
+
+    @Then(
+            "an accessible name may include parent or owning-namespace context for disambiguation,"
+                    + " while its visible label remains local")
+    public void accessibleNamesDisambiguateLocalLabels() {
+        harness.assertAccessibleNamesDisambiguateLocalLabels();
+    }
+
     @Then("the workspace presents this V3 hierarchy:")
     public void workspacePresentsV3Hierarchy(DataTable table) {
         harness.assertV3Hierarchy(table.asMaps(String.class, String.class));
@@ -129,6 +166,13 @@ public final class ReqWeb003RepositoryFirstSteps {
                     + " value, URL, command, result, or identity")
     public void plannedWidgetsAreInert(String label) {
         harness.assertPlannedWidgetsAreInertAndReasoned(label);
+    }
+
+    @Then(
+            "visibility of the seven {string} widgets is gap disclosure only and does not implement"
+                    + " those capabilities or count them as complete forge functionality")
+    public void plannedWidgetsRemainGapDisclosure(String label) {
+        harness.assertPlannedWidgetsRemainGapDisclosure(label);
     }
 
     @When(
@@ -216,6 +260,13 @@ public final class ReqWeb003RepositoryFirstSteps {
         harness.assertRestoredRepositoryContext();
     }
 
+    @Then(
+            "Back, Forward, reload, and direct-open keep the same UUID hash and HAL identities while"
+                    + " restoring the same local breadcrumb, group, and repository labels")
+    public void restorationKeepsCanonicalIdentityAndLocalLabels() {
+        harness.assertRestorationKeepsCanonicalIdentityAndLocalLabels();
+    }
+
     @Then("every action has a visible text label and a discernible accessible name, role, and state")
     public void actionsAreAccessiblyNamed() {
         harness.assertEveryActionIsVisiblyAndAccessiblyNamed();
@@ -252,6 +303,11 @@ public final class ReqWeb003RepositoryFirstSteps {
                     + " visible text labels, or active target")
     public void hierarchyAdaptsAtBothViewports() {
         harness.assertResponsiveHierarchyAndSourceOrder();
+    }
+
+    @Then("neither viewport replaces a local group or repository label with its concatenated canonical path")
+    public void viewportsKeepLocalLabels() {
+        harness.assertViewportsKeepLocalLabels();
     }
 
     @Then("icons remain legible at their registered intended sizes and when the browser is zoomed")

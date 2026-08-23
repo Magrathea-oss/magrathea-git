@@ -1,4 +1,9 @@
 import { selectProjectDescriptionCandidate } from './repository-code-overview.js';
+import {
+  projectBreadcrumbLabels,
+  projectGroupLocalLabel,
+  projectRepositoryLocalName,
+} from './local-label-projection.js';
 import { format, parse } from './route-codec.js';
 
 // router.js — canonical browser-location orchestration over live HAL resources.
@@ -89,20 +94,85 @@ function repositoryApiHref(repositoryId) {
   return `/api/repositories/${repositoryId}`;
 }
 
-function canonicalGroupTitle(group, fallback = null) {
-  return nonBlankString(group?.route)
-    ?? nonBlankString(group?.canonicalRoute)
-    ?? nonBlankString(group?.slug)
-    ?? nonBlankString(fallback)
-    ?? 'Group';
+function selectedGroupCanonicalPath(group) {
+  return nonBlankString(group?.route) ?? nonBlankString(group?.canonicalRoute);
 }
 
-function canonicalRepositoryTitle(repository, fallback = null) {
-  return nonBlankString(repository?.canonicalPath)
-    ?? nonBlankString(repository?.canonicalRoute)
-    ?? nonBlankString(fallback)
-    ?? nonBlankString(repository?.name)
-    ?? 'Repository';
+function groupLabelIssue(group, projection = projectGroupLocalLabel(group)) {
+  if (projection.status !== 'available') {
+    return `Group display label is unavailable (${projection.reason}).`;
+  }
+  const canonicalPath = selectedGroupCanonicalPath(group);
+  if (canonicalPath == null) return null;
+  const breadcrumbs = projectBreadcrumbLabels(canonicalPath);
+  if (breadcrumbs.status !== 'available'
+    || breadcrumbs.labels.at(-1) !== projection.localLabel) {
+    return 'Group display label does not match its canonical path.';
+  }
+  return null;
+}
+
+function repositoryLabelIssue(repository, projection = projectRepositoryLocalName(repository)) {
+  return projection.status === 'available'
+    ? null
+    : `Repository display name is unavailable (${projection.reason}).`;
+}
+
+function localGroupTitle(group) {
+  const projection = projectGroupLocalLabel(group);
+  return groupLabelIssue(group, projection) == null
+    ? projection.localLabel
+    : 'Group label unavailable';
+}
+
+function localRepositoryTitle(repository) {
+  const projection = projectRepositoryLocalName(repository);
+  return projection.status === 'available'
+    ? projection.localName
+    : 'Repository name unavailable';
+}
+
+function combineContextErrors(...messages) {
+  const unique = [...new Set(messages.filter((message) => nonBlankString(message) != null))];
+  return unique.length === 0 ? null : unique.join(' ');
+}
+
+function groupPathLabels(group) {
+  const canonicalPath = selectedGroupCanonicalPath(group);
+  if (canonicalPath == null) return null;
+  const projection = projectBreadcrumbLabels(canonicalPath);
+  return projection.status === 'available' ? projection.labels : null;
+}
+
+function groupChainIssue(chain) {
+  for (let index = 0; index < chain.length; index += 1) {
+    const group = chain[index];
+    const labelIssue = groupLabelIssue(group);
+    if (labelIssue != null) return labelIssue;
+    if (index === 0) continue;
+    const parentLabels = groupPathLabels(chain[index - 1]);
+    const childLabels = groupPathLabels(group);
+    if (parentLabels != null && childLabels != null
+      && (childLabels.length !== parentLabels.length + 1
+        || !parentLabels.every((label, position) => childLabels[position] === label))) {
+      return 'Group canonical path does not match its resolved parent context.';
+    }
+  }
+  return null;
+}
+
+function repositoryNamespaceIssue(repository, parentGroup) {
+  const repositoryProjection = projectRepositoryLocalName(repository);
+  if (repositoryProjection.status !== 'available' || parentGroup == null) return null;
+  const namespace = repositoryProjection.canonicalContext.owningNamespace;
+  if (namespace == null) return null;
+  const namespaceProjection = projectBreadcrumbLabels(namespace);
+  const parentLabels = groupPathLabels(parentGroup);
+  if (namespaceProjection.status !== 'available' || parentLabels == null) return null;
+  return namespaceProjection.labels.length === parentLabels.length
+    && parentLabels.every((label, index) => namespaceProjection.labels[index] === label)
+    ? null
+    : 'Repository canonical namespace does not match its resolved parent context.';
 }
 
 function descriptorHref(descriptor) {
@@ -159,7 +229,7 @@ function groupCrumb(group) {
   const groupId = groupIdOf(group);
   const descriptor = groupRoute(groupId);
   return {
-    title: canonicalGroupTitle(group),
+    title: localGroupTitle(group),
     kind: 'group',
     groupId,
     href: descriptorHref(descriptor),
@@ -173,7 +243,7 @@ function repositoryCrumb(repository, descriptor) {
   const resolvedDescriptor = descriptor
     ?? repositoryRoute(repositoryId, 'repository-code');
   return {
-    title: canonicalRepositoryTitle(repository),
+    title: localRepositoryTitle(repository),
     kind: 'repository',
     repositoryId,
     href: descriptorHref(resolvedDescriptor),
@@ -413,7 +483,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
       stale: false,
       chain,
       breadcrumbs: [rootCrumb(), ...chain.map(groupCrumb)],
-      contextError,
+      contextError: combineContextErrors(contextError, groupChainIssue(chain)),
     };
   }
 
@@ -424,9 +494,12 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
         stale: false,
         parentGroup: null,
         breadcrumbs: [rootCrumb(), repositoryCrumb(repository, descriptor)],
-        contextError: nonBlankString(repository?.parentGroupId) != null
-          ? 'Repository parent identity is invalid.'
-          : 'Repository parent context is unavailable.',
+        contextError: combineContextErrors(
+          nonBlankString(repository?.parentGroupId) != null
+            ? 'Repository parent identity is invalid.'
+            : 'Repository parent context is unavailable.',
+          repositoryLabelIssue(repository),
+        ),
       };
     }
 
@@ -438,7 +511,10 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
         stale: false,
         parentGroup: null,
         breadcrumbs: [rootCrumb(), repositoryCrumb(repository, descriptor)],
-        contextError: 'Repository parent group could not be loaded.',
+        contextError: combineContextErrors(
+          'Repository parent group could not be loaded.',
+          repositoryLabelIssue(repository),
+        ),
       };
     }
     if (!pageIsCurrent(pageToken)) return { stale: true };
@@ -447,7 +523,10 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
         stale: false,
         parentGroup: null,
         breadcrumbs: [rootCrumb(), repositoryCrumb(repository, descriptor)],
-        contextError: 'Repository parent response did not match the requested identity.',
+        contextError: combineContextErrors(
+          'Repository parent response did not match the requested identity.',
+          repositoryLabelIssue(repository),
+        ),
       };
     }
 
@@ -460,7 +539,11 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
         ...groupContext.breadcrumbs,
         repositoryCrumb(repository, descriptor),
       ],
-      contextError: groupContext.contextError,
+      contextError: combineContextErrors(
+        groupContext.contextError,
+        repositoryLabelIssue(repository),
+        repositoryNamespaceIssue(repository, parentGroup),
+      ),
     };
   }
 
@@ -478,7 +561,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
     const parentHref = advertisedHref(parentGroup, 'self');
     return withRoute({
       kind: 'repositories',
-      title: canonicalRepositoryTitle(resolved, title ?? fallback?.name),
+      title: localRepositoryTitle(resolved),
       representation: resolved,
       offline: false,
       loading,
@@ -563,7 +646,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
       && groupIdOf(state.representation) === target.groupId;
     const retained = sameGroup ? state : null;
     const pageToken = beginPageNavigation();
-    const pageTitle = canonicalGroupTitle(target.representation, retained?.title ?? title);
+    const pageTitle = localGroupTitle(target.representation ?? retained?.representation);
     const suppliedBreadcrumbs = Array.isArray(trail) && trail.length > 0
       ? trail
       : [rootCrumb()];
@@ -611,7 +694,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
     if (offline) {
       navigate({
         ...loadingState,
-        title: canonicalGroupTitle(group, pageTitle),
+        title: localGroupTitle(group),
         representation: group,
         loading: false,
         offline: true,
@@ -626,7 +709,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
     navigate(withRoute({
       kind: 'groups',
       href: target.href,
-      title: canonicalGroupTitle(group, pageTitle),
+      title: localGroupTitle(group),
       representation: group,
       repositories: repos,
       offline: false,

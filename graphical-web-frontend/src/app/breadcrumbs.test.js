@@ -163,7 +163,7 @@ describe('breadcrumbs presentation (AC-LINK-1)', () => {
         kind: 'group',
       },
       {
-        title: 'engineering/platform',
+        title: 'platform',
         href: '#/groups/22222222-2222-3333-4444-555555555555',
         resourceHref: '/api/groups/22222222-2222-3333-4444-555555555555',
         kind: 'group',
@@ -215,7 +215,7 @@ describe('breadcrumbs presentation (AC-LINK-1)', () => {
         kind: 'group',
       },
       {
-        title: 'engineering/road-runner',
+        title: 'road-runner',
         href: '#/repositories/33333333-4444-5555-6666-777777777777/code',
         resourceHref: '/api/repositories/33333333-4444-5555-6666-777777777777',
         kind: 'repository',
@@ -230,7 +230,7 @@ describe('breadcrumbs presentation (AC-LINK-1)', () => {
     // Non-current crumbs: engineering (group) + road-runner (repository); the
     // last crumb is the current page and must never be a link.
     expect(links).toHaveLength(2);
-    const repoLink = links.find((node) => node.textContent === 'engineering/road-runner');
+    const repoLink = links.find((node) => node.textContent === 'road-runner');
     expect(repoLink).toBeTruthy();
     const handler = repoLink.listeners.get('click')[0];
     handler({ button: 0, preventDefault() {} });
@@ -238,10 +238,10 @@ describe('breadcrumbs presentation (AC-LINK-1)', () => {
     expect(invoked).toHaveLength(1);
     expect(invoked[0][0]).toBe('goRepository');
     expect(invoked[0][1]).toBe(repository);
-    expect(invoked[0][2]).toBe('engineering/road-runner');
+    expect(invoked[0][2]).toBe('road-runner');
     // The clicked repository crumb becomes the new current (trail up to it).
     expect(invoked[0][3].map((c) => c.title))
-      .toEqual(['engineering', 'engineering/road-runner']);
+      .toEqual(['engineering', 'road-runner']);
   });
 
   it('a crumb without activation renders a truthful inert span, never a link-styled dead click', () => {

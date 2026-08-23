@@ -9,6 +9,10 @@ import {
   setViewAttribute,
 } from './shell-components.js';
 import { decodeBase64Utf8 } from '../repository-code-overview.js';
+import {
+  projectBreadcrumbLabels,
+  projectRepositoryLocalName,
+} from '../local-label-projection.js';
 import { createRepositoryWidgetProjection } from '../repository-widget-projection.js';
 import { format } from '../route-codec.js';
 import { createIconImage } from '../../ui/icon-registry.js';
@@ -37,12 +41,39 @@ const PULSE_METRIC_PRESENTATION = Object.freeze({
   'root-entries': Object.freeze({ label: 'Root entries', iconId: 'forge-directory' }),
 });
 
-function repositoryTitle(state, repository) {
-  return repository.canonicalPath
-    ?? repository.canonicalRoute
-    ?? state?.title
-    ?? repository.name
-    ?? 'Repository';
+function repositoryDisplay(repository) {
+  const projection = projectRepositoryLocalName(repository);
+  const canonicalPath = projection.canonicalContext.canonicalPath
+    ?? projection.canonicalContext.canonicalRoute;
+  if (projection.status !== 'available') {
+    return {
+      available: false,
+      title: 'Repository name unavailable',
+      canonicalPath,
+      accessibleLabel: `Repository name unavailable (${readableReason(projection.reason)})`,
+      reason: projection.reason,
+    };
+  }
+  const namespace = projection.canonicalContext.owningNamespace;
+  const namespaceProjection = namespace == null
+    ? null
+    : projectBreadcrumbLabels(namespace);
+  const parentLabels = namespaceProjection?.status === 'available'
+    ? namespaceProjection.labels
+    : [];
+  return {
+    available: true,
+    title: projection.localName,
+    canonicalPath,
+    accessibleLabel: `Repository ${projection.localName}${parentLabels.length > 0
+      ? ` in ${parentLabels.join(' / ')}`
+      : ''}`,
+    reason: null,
+  };
+}
+
+function repositoryTitle(_state, repository) {
+  return repositoryDisplay(repository).title;
 }
 
 function treeCommitId(tree) {
@@ -215,13 +246,15 @@ function createRepositoryIdentity({ state, widgets }) {
   const currentRef = widgets['current-ref'];
   const latestCommit = widgets['latest-commit'];
   const repository = state?.representation ?? {};
-  const title = identity.data.status === 'live'
-    ? identity.data.value.canonicalPath
-    : repositoryTitle(state, repository);
+  const display = repositoryDisplay(repository);
+  const canonicalPath = display.canonicalPath
+    ?? (identity.data.status === 'live' ? identity.data.value.canonicalPath : null);
+  const title = display.title;
   const header = createViewElement('header', {
     className: 'page-heading repository-header repository-identity',
     attributes: widgetAttributes(identity, {
-      'data-repository-path': title,
+      'data-repository-id': repository.repositoryId,
+      'data-repository-path': canonicalPath,
       'aria-labelledby': 'repository-page-title',
     }),
   });
@@ -247,12 +280,17 @@ function createRepositoryIdentity({ state, widgets }) {
   eyebrow.append('Repository');
   appendViewChildren(copy, eyebrow, createViewElement('h1', {
     text: title,
-    attributes: { id: 'repository-page-title' },
+    attributes: {
+      id: 'repository-page-title',
+      'aria-label': display.accessibleLabel,
+    },
   }));
-  if (identity.data.status !== 'live') {
+  if (!display.available || identity.data.status !== 'live') {
     appendViewChildren(copy, createAvailabilityDisclosure(
-      identity.data,
-      'Repository identity',
+      display.available
+        ? identity.data
+        : { status: 'unavailable', reason: display.reason },
+      display.available ? 'Repository identity' : 'Repository display name',
       'identity-availability',
     ));
   }

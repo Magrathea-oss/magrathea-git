@@ -13,18 +13,107 @@ import {
   isUnmodifiedPrimaryActivation,
   setViewAttribute,
 } from './shell-components.js';
+import {
+  projectBreadcrumbLabels,
+  projectGroupLocalLabel,
+  projectRepositoryLocalName,
+} from '../local-label-projection.js';
 import { format } from '../route-codec.js';
+
+const GROUP_LABEL_UNAVAILABLE = 'Group label unavailable';
+const REPOSITORY_NAME_UNAVAILABLE = 'Repository name unavailable';
 
 function hasOwn(object, key) {
   return Object.prototype.hasOwnProperty.call(object ?? {}, key);
 }
 
-function groupLabel(group) {
-  return group?.route ?? group?.canonicalRoute ?? group?.slug ?? 'Unnamed group';
+function readableReason(reason) {
+  return typeof reason === 'string' && reason.trim()
+    ? reason.replaceAll('-', ' ')
+    : 'context unavailable';
 }
 
-function repositoryLabel(repository) {
-  return repository?.canonicalPath ?? repository?.canonicalRoute ?? repository?.name ?? 'Unnamed repository';
+function canonicalGroupPath(group) {
+  return typeof group?.route === 'string' && group.route.trim()
+    ? group.route
+    : (typeof group?.canonicalRoute === 'string' && group.canonicalRoute.trim()
+      ? group.canonicalRoute
+      : null);
+}
+
+function breadcrumbLabels(canonicalPath) {
+  if (canonicalPath == null) return [];
+  const projection = projectBreadcrumbLabels(canonicalPath);
+  return projection.status === 'available' ? [...projection.labels] : [];
+}
+
+function contextualAccessibleLabel(kind, localLabel, parentLabels) {
+  return `${kind} ${localLabel}${parentLabels.length > 0
+    ? ` in ${parentLabels.join(' / ')}`
+    : ''}`;
+}
+
+function firstDescendantByTag(node, tagName) {
+  if (node?.tagName === tagName) return node;
+  for (const child of Array.from(node?.children ?? [])) {
+    const match = firstDescendantByTag(child, tagName);
+    if (match != null) return match;
+  }
+  return null;
+}
+
+function groupDisplay(group) {
+  const projection = projectGroupLocalLabel(group);
+  const canonicalPath = canonicalGroupPath(group);
+  const canonicalLabels = breadcrumbLabels(canonicalPath);
+  const mismatched = projection.status === 'available'
+    && canonicalLabels.length > 0
+    && canonicalLabels.at(-1) !== projection.localLabel;
+  if (projection.status !== 'available' || mismatched) {
+    const reason = mismatched ? 'local-label-mismatch' : projection.reason;
+    return {
+      available: false,
+      label: GROUP_LABEL_UNAVAILABLE,
+      canonicalPath,
+      accessibleLabel: `${GROUP_LABEL_UNAVAILABLE} (${readableReason(reason)})`,
+      error: `Group display label is unavailable (${readableReason(reason)}).`,
+    };
+  }
+  const parentLabels = canonicalLabels.slice(0, -1);
+  return {
+    available: true,
+    label: projection.localLabel,
+    canonicalPath,
+    accessibleLabel: contextualAccessibleLabel('Group', projection.localLabel, parentLabels),
+    error: null,
+  };
+}
+
+function repositoryDisplay(repository) {
+  const projection = projectRepositoryLocalName(repository);
+  if (projection.status !== 'available') {
+    return {
+      available: false,
+      label: REPOSITORY_NAME_UNAVAILABLE,
+      canonicalPath: projection.canonicalContext.canonicalPath
+        ?? projection.canonicalContext.canonicalRoute,
+      accessibleLabel: `${REPOSITORY_NAME_UNAVAILABLE} (${readableReason(projection.reason)})`,
+      error: `Repository display name is unavailable (${readableReason(projection.reason)}).`,
+    };
+  }
+  const parentLabels = breadcrumbLabels(projection.canonicalContext.owningNamespace);
+  return {
+    available: true,
+    label: projection.localName,
+    canonicalPath: projection.canonicalContext.canonicalPath
+      ?? projection.canonicalContext.canonicalRoute,
+    accessibleLabel: contextualAccessibleLabel(
+      'Repository',
+      projection.localName,
+      parentLabels,
+    ),
+    error: null,
+  };
 }
 
 function isRootListing(state, representation) {
@@ -82,6 +171,8 @@ function createDisclosure() {
 function createEntityCard({
   type,
   label,
+  accessibleLabel,
+  identityAttributes,
   metadata,
   href,
   resourceHref,
@@ -95,13 +186,17 @@ function createEntityCard({
   const interactive = Boolean(href) && typeof onActivate === 'function';
   const card = createViewElement(interactive ? 'a' : 'div', {
     className: `entity-card entity-card--${type}${interactive ? ' entity-card--linked' : ' entity-card--inert'}`,
-    attributes: interactive
-      ? {
-        href,
-        'data-hal-relation': 'self',
-        'data-hal-href': resourceHref,
-      }
-      : undefined,
+    attributes: {
+      'aria-label': accessibleLabel,
+      ...identityAttributes,
+      ...(interactive
+        ? {
+          href,
+          'data-hal-relation': 'self',
+          'data-hal-href': resourceHref,
+        }
+        : { 'aria-disabled': 'true' }),
+    },
   });
   const body = createViewElement('span', { className: 'entity-card-body' });
 
@@ -130,39 +225,46 @@ function createEntityCard({
 }
 
 function createGroupItem({ group, kind, router, trail }) {
-  const label = groupLabel(group);
+  const display = groupDisplay(group);
   const resourceHref = advertisedHref(group);
   const href = groupRouteHref(group);
   return createEntityCard({
     type: 'group',
-    label,
+    label: display.label,
+    accessibleLabel: display.accessibleLabel,
+    identityAttributes: {
+      'data-group-id': group?.groupId,
+      'data-group-route': display.canonicalPath,
+    },
     metadata: kind,
     href,
     resourceHref,
-    inertMessage: 'No canonical destination advertised',
-    onActivate: resourceHref != null && typeof router?.goGroup === 'function'
+    inertMessage: display.error ?? 'No canonical destination advertised',
+    onActivate: display.available
+      && resourceHref != null
+      && typeof router?.goGroup === 'function'
       ? (event) => {
         if (!isUnmodifiedPrimaryActivation(event)) {
           return;
         }
         event?.preventDefault?.();
-        const destinationTrail = trail.at(-1)?.title === label
+        const destinationTrail = trail.at(-1)?.title === display.label
           ? trail
           : [...trail, {
-            title: label,
+            title: display.label,
             href,
             resourceHref,
             kind: 'group',
             representation: group,
           }];
-        void router.goGroup(group, label, destinationTrail);
+        void router.goGroup(group, display.label, destinationTrail);
       }
       : null,
   });
 }
 
 function createRepositoryItem({ repository, router, trail }) {
-  const label = repositoryLabel(repository);
+  const display = repositoryDisplay(repository);
   const resourceHref = advertisedHref(repository);
   const href = repositoryRouteHref(repository);
   const kind = repository?.kind ?? repository?.repositoryKind;
@@ -170,27 +272,34 @@ function createRepositoryItem({ repository, router, trail }) {
 
   return createEntityCard({
     type: 'repository',
-    label,
+    label: display.label,
+    accessibleLabel: display.accessibleLabel,
+    identityAttributes: {
+      'data-repository-id': repository?.repositoryId,
+      'data-repository-path': display.canonicalPath,
+    },
     metadata,
     href,
     resourceHref,
-    inertMessage: 'Summary only',
-    onActivate: resourceHref != null && typeof router?.goRepository === 'function'
+    inertMessage: display.error ?? 'Summary only',
+    onActivate: display.available
+      && resourceHref != null
+      && typeof router?.goRepository === 'function'
       ? (event) => {
         if (!isUnmodifiedPrimaryActivation(event)) {
           return;
         }
         event?.preventDefault?.();
-        const destinationTrail = trail.at(-1)?.title === label
+        const destinationTrail = trail.at(-1)?.title === display.label
           ? trail
           : [...trail, {
-            title: label,
+            title: display.label,
             href,
             resourceHref,
             kind: 'repository',
             representation: repository,
           }];
-        void router.goRepository(repository, label, destinationTrail);
+        void router.goRepository(repository, display.label, destinationTrail);
       }
       : null,
   });
@@ -363,9 +472,8 @@ export function renderGroupsView({ state, region, router }) {
 
   const representation = state.representation ?? {};
   const isHome = isRootListing(state, representation);
-  const pageTitle = isHome
-    ? (state.title ?? 'Groups')
-    : (state.title ?? representation.route ?? representation.slug ?? 'Group');
+  const currentDisplay = isHome ? null : groupDisplay(representation);
+  const pageTitle = isHome ? (state.title ?? 'Groups') : currentDisplay.label;
   const currentResourceHref = advertisedHref(representation);
   const currentRouteHref = isHome ? '#/groups' : groupRouteHref(representation);
   const nextTrail = isHome
@@ -384,13 +492,24 @@ export function renderGroupsView({ state, region, router }) {
   });
 
   setViewAttribute(region, 'aria-busy', state.loading === true ? 'true' : 'false');
-  appendViewChildren(view, createPageHeader({
+  const pageHeader = createPageHeader({
     eyebrow: isHome ? 'Live namespace directory' : 'Current group',
     title: pageTitle,
     description: isHome
       ? 'Root groups advertised by the current namespace response.'
       : 'Immediate groups and repository summaries, loaded one level at a time.',
-  }));
+  });
+  if (!isHome) {
+    setViewAttribute(pageHeader, 'aria-label', currentDisplay.accessibleLabel);
+    setViewAttribute(
+      firstDescendantByTag(pageHeader, 'H1'),
+      'aria-label',
+      currentDisplay.accessibleLabel,
+    );
+    setViewAttribute(pageHeader, 'data-group-id', representation.groupId);
+    setViewAttribute(pageHeader, 'data-group-route', currentDisplay.canonicalPath);
+  }
+  appendViewChildren(view, pageHeader);
 
   if (state.navigationError) {
     appendViewChildren(view, createStatusPanel({
@@ -422,11 +541,15 @@ export function renderGroupsView({ state, region, router }) {
     appendViewChildren(view, createLoadingStatus(pageTitle));
   }
 
-  if (state.contextError) {
+  const contextErrors = [...new Set([
+    state.contextError,
+    currentDisplay?.error,
+  ].filter(Boolean))];
+  if (contextErrors.length > 0) {
     appendViewChildren(view, createStatusPanel({
       tone: 'danger',
       title: 'Namespace context incomplete',
-      message: state.contextError,
+      message: contextErrors.join(' '),
       role: 'alert',
       live: 'assertive',
     }));

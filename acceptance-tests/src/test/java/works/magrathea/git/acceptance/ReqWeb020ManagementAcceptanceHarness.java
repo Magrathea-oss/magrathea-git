@@ -251,21 +251,34 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         // affordance; the SPA reloads the live group page showing platform.
         browser.fillAndSubmitForm("Create subgroup", "platform");
         browser.waitForText("platform");
-        require(string(browser.snapshot(), "bodyText").contains("engineering/platform"),
-                "The reloaded group page does not show subgroup engineering/platform");
+        Map<String, Object> afterSubgroupCreate = browser.snapshot();
+        require(stringList(afterSubgroupCreate, "visibleEntityLabels").contains("platform")
+                        && stringList(afterSubgroupCreate, "groupCanonicalRoutes")
+                                .contains("engineering/platform"),
+                "The reloaded group page does not show local subgroup platform with its"
+                        + " canonical engineering/platform identity");
+        require(!string(afterSubgroupCreate, "bodyText").contains("engineering/platform"),
+                "The subgroup card exposes its concatenated canonical route as visible text");
         evidence.put("createdSubgroup", true);
 
-        // Navigate to engineering/platform one level; its repository-listing
-        // advertises create-repository, so the page renders the repository form.
-        browser.clickEntity("engineering/platform");
-        browser.openCreateDisclosure("engineering/platform");
+        // Navigate to engineering/platform one level through the local platform
+        // label; its repository-listing advertises create-repository, so the page
+        // renders the repository form while canonical identity remains separate.
+        browser.clickEntity("platform");
+        browser.openCreateDisclosure("platform");
         browser.waitForText("Repository name");
         browser.fillAndSubmitForm("Create repository", "road-runner");
         browser.waitForText("road-runner");
-        browser.openCreateDisclosure("engineering/platform");
+        browser.openCreateDisclosure("platform");
         Map<String, Object> platform = browser.snapshot();
-        require(string(platform, "bodyText").contains("engineering/platform/road-runner"),
-                "The reloaded repository listing does not show road-runner");
+        require(stringList(platform, "visibleEntityLabels").contains("road-runner")
+                        && stringList(platform, "repositoryCanonicalPaths")
+                                .contains("engineering/platform/road-runner"),
+                "The reloaded repository listing does not show local road-runner with its"
+                        + " canonical repository identity");
+        require(!string(platform, "bodyText")
+                        .contains("engineering/platform/road-runner"),
+                "The repository card exposes its concatenated canonical path as visible text");
         require(string(platform, "bodyText").contains("No repository summaries")
                         || string(platform, "bodyText").contains("road-runner"),
                 "The repository collection lost its truthful state after the create");
@@ -566,8 +579,15 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                 "Keyboard focus has no visible treatment");
         browser.pressEnter();
         browser.waitForText("road-runner");
-        require(string(browser.snapshot(), "bodyText").contains("engineering/platform"),
-                "Keyboard navigation did not reach the subgroup content");
+        Map<String, Object> keyboardDestination = browser.snapshot();
+        requireEquals("platform", keyboardDestination.get("h1"),
+                "keyboard destination local group heading");
+        requireEquals("engineering/platform",
+                keyboardDestination.get("headingCanonicalGroupRoute"),
+                "keyboard destination canonical group identity");
+        requireEquals(List.of("Groups", "engineering", "platform"),
+                stringList(keyboardDestination, "breadcrumbLabels"),
+                "keyboard destination local breadcrumbs");
         evidence.put("accessibility", true);
     }
 
@@ -575,21 +595,30 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         browser.setViewport(1440, 900, false);
         desktopSnapshot = browser.snapshot();
         assertUnobscuredLayout(desktopSnapshot, "desktop");
-        require(string(desktopSnapshot, "bodyText").contains("road-runner"),
-                "Desktop layout lost current repository content");
+        require(string(desktopSnapshot, "bodyText").contains("road-runner")
+                        && "platform".equals(desktopSnapshot.get("h1"))
+                        && "engineering/platform".equals(
+                                desktopSnapshot.get("headingCanonicalGroupRoute")),
+                "Desktop layout lost local labels, canonical identity, or repository content");
 
         browser.setViewport(390, 844, true);
         browser.navigate(runtimeOrigin + "/", "engineering");
         browser.clickEntity("engineering");
-        browser.waitForText("engineering/platform");
-        browser.clickEntity("engineering/platform");
+        browser.waitForText("platform");
+        browser.clickEntity("platform");
         browser.waitForText("road-runner");
         mobileSnapshot = browser.snapshot();
         assertUnobscuredLayout(mobileSnapshot, "mobile");
         String mobileText = string(mobileSnapshot, "bodyText");
         require(mobileText.contains("engineering") && mobileText.contains("road-runner")
-                        && mobileText.contains("Planned capabilities"),
-                "Mobile layout lost context, useful live content, or truthful capability state");
+                        && mobileText.contains("Planned capabilities")
+                        && "platform".equals(mobileSnapshot.get("h1"))
+                        && "engineering/platform".equals(
+                                mobileSnapshot.get("headingCanonicalGroupRoute"))
+                        && stringList(mobileSnapshot, "breadcrumbLabels")
+                                .equals(List.of("Groups", "engineering", "platform")),
+                "Mobile layout lost local context, canonical identity, useful live content,"
+                        + " or truthful capability state");
         evidence.put("responsiveLayouts", true);
     }
 
@@ -1179,6 +1208,20 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                     mains: document.querySelectorAll('main').length,
                     navLabels: [...document.querySelectorAll('nav')].map((node) => node.getAttribute('aria-label')),
                     breadcrumbsText: document.querySelector('.breadcrumbs')?.innerText.replace(/\\s+/g, ' ').trim() ?? '',
+                    breadcrumbLabels: [...document.querySelectorAll(
+                      '.breadcrumb-list .crumb')].map((node) => node.textContent.trim()),
+                    headingCanonicalGroupRoute: document.querySelector('.page-heading')
+                      ?.getAttribute('data-group-route') ?? '',
+                    headingGroupId: document.querySelector('.page-heading')
+                      ?.getAttribute('data-group-id') ?? '',
+                    visibleEntityLabels: [...document.querySelectorAll('.entity-title')]
+                      .map((node) => node.textContent.trim()),
+                    groupCanonicalRoutes: [...document.querySelectorAll(
+                      '.entity-card--group')].map((node) =>
+                        node.getAttribute('data-group-route') ?? ''),
+                    repositoryCanonicalPaths: [...document.querySelectorAll(
+                      '.entity-card--repository')].map((node) =>
+                        node.getAttribute('data-repository-path') ?? ''),
                     progressIndicators: document.querySelectorAll('.loading-status[role="status"]').length,
                     retryButtons: [...document.querySelectorAll('button')].filter((node) => /retry/i.test(node.innerText)).length,
                     plannedCount: planned.length,

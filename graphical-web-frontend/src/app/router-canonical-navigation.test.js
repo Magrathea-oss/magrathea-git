@@ -215,17 +215,46 @@ function createHarness(initialHash, overrides = {}) {
 }
 
 function expectCanonicalRepositoryContext(state) {
+  expect(state.representation).toBe(repository);
   expect(state.representation).toMatchObject({
     repositoryId: REPOSITORY_ID,
+    parentGroupId: CHILD_GROUP_ID,
+    name: 'git',
     canonicalPath: 'manticore/magrathea/git',
+    _links: {
+      self: { href: `/api/repositories/${REPOSITORY_ID}` },
+      [REPOSITORIES_REL]: { href: `/api/groups/${CHILD_GROUP_ID}/repositories` },
+    },
   });
-  expect(state.title).toBe('manticore/magrathea/git');
+  expect(state.title).toBe('git');
   expect(state.breadcrumbs.map((crumb) => crumb.title)).toEqual([
     'Groups',
     'manticore',
-    'manticore/magrathea',
-    'manticore/magrathea/git',
+    'magrathea',
+    'git',
   ]);
+  expect(state.breadcrumbs.slice(1).map((crumb) => ({
+    title: crumb.title,
+    href: crumb.href,
+    resourceHref: crumb.resourceHref,
+  }))).toEqual([
+    {
+      title: 'manticore',
+      href: `#/groups/${ROOT_GROUP_ID}`,
+      resourceHref: `/api/groups/${ROOT_GROUP_ID}`,
+    },
+    {
+      title: 'magrathea',
+      href: `#/groups/${CHILD_GROUP_ID}`,
+      resourceHref: `/api/groups/${CHILD_GROUP_ID}`,
+    },
+    {
+      title: 'git',
+      href: state.routeHref,
+      resourceHref: `/api/repositories/${REPOSITORY_ID}`,
+    },
+  ]);
+  expect(state.parentGroup).toBe(childGroup);
   expect(state.parentGroup).toMatchObject({
     groupId: CHILD_GROUP_ID,
     route: 'manticore/magrathea',
@@ -259,15 +288,22 @@ describe('canonical direct-open and reload restoration', () => {
 
     expect(harness.current()).toMatchObject({
       kind: 'groups',
-      title: 'manticore/magrathea',
+      title: 'magrathea',
       routeHref: `#/groups/${CHILD_GROUP_ID}`,
       offline: false,
     });
     expect(harness.current().breadcrumbs.map((crumb) => crumb.title)).toEqual([
       'Groups',
       'manticore',
-      'manticore/magrathea',
+      'magrathea',
     ]);
+    expect(harness.current().representation).toBe(childGroup);
+    expect(harness.current().breadcrumbs[2]).toMatchObject({
+      groupId: CHILD_GROUP_ID,
+      href: `#/groups/${CHILD_GROUP_ID}`,
+      resourceHref: `/api/groups/${CHILD_GROUP_ID}`,
+      representation: childGroup,
+    });
     expect(harness.halClient.calls).toContainEqual(['href', `/api/groups/${ROOT_GROUP_ID}`]);
   });
 
@@ -338,6 +374,93 @@ describe('canonical direct-open and reload restoration', () => {
     expect(reloadedStates.at(-1).routeHref).toBe(hash);
     assertion(reloadedStates.at(-1));
     reloaded.dispose();
+  });
+
+  it('restores malformed group label context as unavailable without changing its UUID route or HAL identity', async () => {
+    const malformedGroup = { ...childGroup, route: 'manticore//magrathea' };
+    const hash = format({ kind: 'group', groupId: CHILD_GROUP_ID });
+    const harness = createHarness(hash, {
+      fetchHref: async (href) => {
+        if (href === `/api/groups/${CHILD_GROUP_ID}`) return malformedGroup;
+        if (href === `/api/groups/${ROOT_GROUP_ID}`) return rootGroup;
+        throw new Error(`unexpected href ${href}`);
+      },
+    });
+
+    await harness.router.start();
+
+    expect(harness.current()).toMatchObject({
+      kind: 'groups',
+      title: 'Group label unavailable',
+      routeHref: hash,
+      representation: malformedGroup,
+    });
+    expect(harness.current().contextError).toMatch(/display label.*malformed-canonical-path/i);
+    expect(harness.current().breadcrumbs.at(-1)).toMatchObject({
+      title: 'Group label unavailable',
+      groupId: CHILD_GROUP_ID,
+      href: hash,
+      resourceHref: `/api/groups/${CHILD_GROUP_ID}`,
+      representation: malformedGroup,
+    });
+  });
+
+  it('restores a repository name/path mismatch as unavailable without guessing its name or changing canonical identity', async () => {
+    const mismatched = {
+      ...repository,
+      canonicalPath: 'manticore/magrathea/not-git',
+    };
+    const hash = format({ kind: 'repository-code', repositoryId: REPOSITORY_ID });
+    const harness = createHarness(hash, {
+      fetchHref: async (href) => {
+        if (href === `/api/repositories/${REPOSITORY_ID}`) return mismatched;
+        if (href === `/api/groups/${CHILD_GROUP_ID}`) return childGroup;
+        if (href === `/api/groups/${ROOT_GROUP_ID}`) return rootGroup;
+        throw new Error(`unexpected href ${href}`);
+      },
+    });
+
+    await harness.router.start();
+
+    expect(harness.current()).toMatchObject({
+      kind: 'repositories',
+      title: 'Repository name unavailable',
+      routeHref: hash,
+      representation: mismatched,
+    });
+    expect(harness.current().contextError).toMatch(/display name.*local-name-mismatch/i);
+    expect(harness.current().breadcrumbs.at(-1)).toMatchObject({
+      title: 'Repository name unavailable',
+      repositoryId: REPOSITORY_ID,
+      href: hash,
+      resourceHref: `/api/repositories/${REPOSITORY_ID}`,
+      representation: mismatched,
+    });
+    expect(harness.current().representation.canonicalPath)
+      .toBe('manticore/magrathea/not-git');
+  });
+
+  it('discloses a repository canonical-namespace mismatch against resolved parent context', async () => {
+    const mismatchedNamespace = {
+      ...repository,
+      canonicalPath: 'other/magrathea/git',
+    };
+    const hash = format({ kind: 'repository-code', repositoryId: REPOSITORY_ID });
+    const harness = createHarness(hash, {
+      fetchHref: async (href) => {
+        if (href === `/api/repositories/${REPOSITORY_ID}`) return mismatchedNamespace;
+        if (href === `/api/groups/${CHILD_GROUP_ID}`) return childGroup;
+        if (href === `/api/groups/${ROOT_GROUP_ID}`) return rootGroup;
+        throw new Error(`unexpected href ${href}`);
+      },
+    });
+
+    await harness.router.start();
+
+    expect(harness.current().title).toBe('git');
+    expect(harness.current().routeHref).toBe(hash);
+    expect(harness.current().contextError).toMatch(/canonical namespace.*parent context/i);
+    expect(harness.current().representation).toBe(mismatchedNamespace);
   });
 });
 
@@ -433,6 +556,6 @@ describe('canonical browser history and race safety', () => {
 
     expect(harness.current().contextError).toMatch(/cycle/i);
     expect(fetchCount).toBeLessThanOrEqual(2);
-    expect(harness.current().title).toBe('manticore/magrathea');
+    expect(harness.current().title).toBe('magrathea');
   });
 });

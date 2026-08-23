@@ -550,7 +550,7 @@ describe('repository page presentation (REQ-WEB-001)', () => {
     return region;
   }
 
-  it('identifies the full repository path and presents Code/Commits/Pull requests as advertised navigation affordances', () => {
+  it('presents the local repository name, retains canonical identity data, and exposes advertised Code/Commits/Pull requests navigation', () => {
     const region = renderRepository({
       kind: 'repositories',
       title: 'road-runner',
@@ -589,8 +589,14 @@ describe('repository page presentation (REQ-WEB-001)', () => {
     });
 
     const normalized = normalizedText(region);
-    expect.soft(normalized, 'the repository page must identify the full path')
-      .toContain('engineering/platform/road-runner');
+    const identity = allElements(region).find((node) => (
+      node.getAttribute('data-widget-id') === 'repository-identity'
+    ));
+    const heading = allElements(identity).find((node) => node.tagName === 'H1');
+    expect.soft(heading?.textContent, 'the repository heading must remain local')
+      .toBe('road-runner');
+    expect.soft(identity?.getAttribute('data-repository-path'))
+      .toBe('engineering/platform/road-runner');
     const tabs = allElements(region).filter((node) => (
       /repository-tab/.test(node.className)
       && ['A', 'SPAN'].includes(node.tagName)

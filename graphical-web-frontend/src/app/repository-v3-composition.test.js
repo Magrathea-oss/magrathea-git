@@ -275,7 +275,9 @@ describe('V3 repository semantic composition', () => {
     expect(widgets).toHaveLength(19);
 
     const identity = widget(region, 'repository-identity');
-    expect(identity.textContent).toContain('manticore/magrathea/git');
+    expect(identity.textContent).toContain('git');
+    expect(identity.textContent).not.toContain('manticore/magrathea/git');
+    expect(identity.getAttribute('data-repository-path')).toBe('manticore/magrathea/git');
     expect(identity.textContent).toContain('Exact snapshot');
     expect(identity.textContent).toContain('main');
     expect(identity.textContent).toContain(COMMIT_ID);
