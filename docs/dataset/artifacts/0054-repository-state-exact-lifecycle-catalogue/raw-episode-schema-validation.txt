@@ -1,0 +1,5 @@
+validate-bdd-java-episode-v2: PASS
+schema: urn:pi-java-multiagent:bdd-java:episode-v2
+schema_path: /home/paperboy/.pi/agent/skills/multi-agent/schemas/bdd-java-episode-v2.schema.json
+episode: /home/paperboy/workspace/projects/magrathea/git-repository-aggregate-remediation/docs/dataset/raw/v2/0054-repository-state-exact-lifecycle-catalogue.json
+episode_id: 0054-repository-state-exact-lifecycle-catalogue
