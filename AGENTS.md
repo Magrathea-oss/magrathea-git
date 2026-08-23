@@ -35,11 +35,15 @@ Typical module ownership is:
 
 Adapters follow `extract -> delegate -> response`. They must not contain domain rules, application orchestration, persistence logic, authorization policy, Git ref policy, or production in-memory state.
 
+Classify each domain type before implementation as an aggregate root, entity, value object, domain event, domain service, application service, immutable protocol document, projection, repository port, or infrastructure adapter. State its identity, invariants, consistency boundary, and lifecycle. Aggregate roots normally use final classes with private construction, identity semantics, and invariant-preserving behavior. Records are the default for values, IDs, commands, events, snapshots, and projections; a record aggregate requires an explicitly approved exception.
+
+Classify durable mechanisms precisely as a current-state repository, aggregate event store, write-ahead log (WAL)/idempotency/exact-result store, audit-evidence store, transactional outbox, immutable document store, or projection. These patterns are not interchangeable. Event sourcing requires a separately approved decision and a real aggregate stream with expected-version append, deterministic fold/replay, typed concurrency failure, and rebuildable projections.
+
 For Java inspection and safe structural refactoring, use RefactorKit where available. Preview each refactoring, apply one transaction at a time, and verify afterward.
 
 ## Project-specific boundaries
 
-- Spring WebFlux provides reactive orchestration. JGit, filesystem, pack processing, and other blocking work must run behind explicit bounded schedulers; never block event-loop threads.
+- Spring WebFlux provides reactive orchestration. Preserve natural cardinality: `Mono<T>` represents zero or one value and `Flux<T>` represents zero to many values. Both are Reactive Streams publishers. Production application chains must not call `block`, `blockLast`, internal `subscribe`, `Future.get`, or collect an unbounded stream. JGit, filesystem, pack processing, and other blocking work must run behind explicit bounded schedulers; never block event-loop threads.
 - SSH uses the fixed transport username `git`. The accepted public key identifies the principal.
 - Only strictly parsed `git-upload-pack` and `git-receive-pack` commands are allowed. Never invoke a shell or authorize a raw filesystem path.
 - Resolve a stable repository identity before authorization. Reauthorize mutations at execution time and use expected ref object IDs for race detection.
@@ -57,6 +61,8 @@ Do not claim a capability is complete based on a route, DTO, enum, configuration
 - `placeholder`
 - `absent`
 - `not-implemented`
+
+Do not delete, bypass, or semantically weaken behavior-backed code until its replacement passes the same semantic, concurrency, crash, capacity, corruption, restart, recovery, security, and end-to-end matrix. Compile-only success is not replacement evidence.
 
 Run the narrowest relevant verification after each change, then the affected reactor verification before handoff. Report exact commands, outcomes, changed paths, and unresolved risks.
 
