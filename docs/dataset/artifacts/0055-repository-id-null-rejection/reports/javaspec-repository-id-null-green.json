@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "timestamp": "2026-08-23T21:16:18.213489568Z",
+    "hostname": "521c68bf041e",
+    "time": 0,
+    "properties": {
+      "javaspec.report.schemaVersion": "1",
+      "javaspec.report.tool": "javaspec"
+    }
+  },
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "broken": 0,
+    "skipped": 0,
+    "pending": 0,
+    "successful": true
+  },
+  "specs": [
+    {
+      "name": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec",
+      "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec",
+      "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryIdSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec#it_rejects_a_null_uuid",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec#it_rejects_a_null_uuid",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec#it_rejects_a_null_uuid",
+          "method": "it_rejects_a_null_uuid",
+          "displayName": "it rejects a null uuid",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryIdSpec.java",
+            "line": 16
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    }
+  ]
+}

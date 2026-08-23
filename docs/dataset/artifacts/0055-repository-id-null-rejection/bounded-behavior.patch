@@ -1,0 +1,39 @@
+diff --git a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryId.java b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryId.java
+index 12d540d..7fff5ef 100644
+--- a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryId.java
++++ b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryId.java
+@@ -2,4 +2,10 @@ package works.magrathea.git.namespace.catalog.domain;
+ 
+ import java.util.UUID;
+ 
+-public record RepositoryId(UUID value) { }
++public record RepositoryId(UUID value) {
++    public RepositoryId {
++        if (value == null) {
++            throw new IllegalArgumentException("Repository UUID must not be null");
++        }
++    }
++}
+diff --git a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryIdSpec.java b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryIdSpec.java
+index f17b43b..5a96c6a 100644
+--- a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryIdSpec.java
++++ b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryIdSpec.java
+@@ -2,6 +2,8 @@ package spec.works.magrathea.git.namespace.catalog.domain;
+ 
+ import java.util.UUID;
+ 
++import works.magrathea.git.namespace.catalog.domain.RepositoryId;
++
+ public class RepositoryIdSpec extends RepositoryIdSpecSupport {
+     public void it_retains_the_uuid_supplied_by_the_caller() {
+         UUID suppliedUuid = UUID.fromString("4a61c13f-8be8-4f32-8615-cae92700f84d");
+@@ -10,4 +12,9 @@ public class RepositoryIdSpec extends RepositoryIdSpecSupport {
+         beConstructedWith(suppliedUuid);
+         value().shouldReturn(suppliedUuid);
+     }
++
++    public void it_rejects_a_null_uuid() {
++        shouldThrow(IllegalArgumentException.class)
++                .during(() -> new RepositoryId(null));
++    }
+ }

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "226890a8-049f-4756-b0fc-78325dc55e95",
+  "parentTraceId": null,
+  "startedAt": "2026-08-23T21:12:11.281Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one continuation pure-domain behavior: existing RepositoryId rejects a null UUID with IllegalArgumentException, while preserving the existing supplied-UUID retention behavior.\n\nAuthority ADR-0017, baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca, approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e. Verify clean isolated current HEAD/tree. Existing subject/spec: no describe or new-subject generation.\n\nConfirm raw capture and fingerprint before baseline using JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec, JAR SHA 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635. Add one new example and establish meaningful failing execution on unchanged production, then smallest compact-constructor GREEN. Do not add parsing/random generation/custom error/aggregate/application behavior or unrelated changes.\n\nFocused selected RED/GREEN, full RepositoryId and complete domain javaspec, Maven domain tests, module diagnostics, diff check. Stop after one behavior, return provenance. `datasetRecordingRequested:true`.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-22T03:50:50.190Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+  "trajectoryPolicy": {
+    "schemaVersion": "multi-agent-trajectory-policy-v1",
+    "sha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b"
+  },
+  "initialGit": {
+    "head": "39248ec1d8264c4264c668c73c789d27d15c022b",
+    "tree": "ae57ac713c981aa67b5209170439a0f0f4f9b6ed",
+    "statusPorcelainV2": ""
+  }
+}
