@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "177a6dbf-960a-411f-b291-18b68d5d4707",
+  "parentTraceId": null,
+  "startedAt": "2026-08-23T15:41:18.995Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one and only one pure-domain Spec BDD behavior for the approved Repository aggregate remediation.\n\nCanonical task: Introduce `works.magrathea.git.namespace.catalog.domain.RepositoryId` as an immutable UUID-backed value whose admitted identity retains exactly the UUID supplied by the caller.\n\nAuthority: ADR-0017; BL-REPOSITORY-AGGREGATE-CONFORMANCE-v1 SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca; subordinate approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e. The worktree is isolated and clean at 4804bc421f29df3741e05dfc703977f8f987ec35. `RepositoryId.java` and `src/test/java/spec/.../RepositoryIdSpec.java` are absent.\n\nBefore any baseline or edit, confirm raw capture is available and run exactly from `namespace-catalog-domain`:\n`JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec ../bin/javaspec --launcher-fingerprint`\nExpected launcher version 1.0.0-RC4-dev-195937f, JAR SHA-256 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635. Stop before edits if capture/fingerprint/worktree preconditions fail.\n\nNew-subject sealed trajectory rules are mandatory: begin specification authoring with `javaspec describe`; keep the production path absent; `javaspec run --generate` must be the first creator and its exact `Generated ... skeleton:` output must be captured. One behavior/example only: a caller supplies a representative UUID, obtains the RepositoryId, and observes the identical UUID value. Do not add null rejection, parsing, random generation, kind/state/name/aggregate behavior, application code, or unrelated refactoring. Prefer a Java 21 record because this is a value. Do not hand-create either initial spec or production shell.\n\nEstablish meaningful RED, make the smallest GREEN change, then run focused javaspec and `./mvnw -q -pl namespace-catalog-domain test -Dstyle.color=never`. Stop after this slice. Return complete provenance, commands/outcomes, pre/post hashes and implementation handoff for sealed trajectory and dataset-writer. `datasetRecordingRequested:true`.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-22T03:50:50.190Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+  "trajectoryPolicy": {
+    "schemaVersion": "multi-agent-trajectory-policy-v1",
+    "sha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b"
+  },
+  "initialGit": {
+    "head": "4804bc421f29df3741e05dfc703977f8f987ec35",
+    "tree": "04f7801321337bf29df5ab9a877fab3780a215bb",
+    "statusPorcelainV2": ""
+  }
+}

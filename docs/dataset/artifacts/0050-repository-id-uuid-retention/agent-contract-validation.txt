@@ -1,0 +1,5 @@
+validate-agent-contracts: FAIL
+- project AGENTS.md natural reactive cardinality policy missing
+- project AGENTS.md persistence-pattern distinction missing
+- project AGENTS.md aggregate-root Java-shape policy missing
+- project AGENTS.md behavior-preserving replacement gate missing

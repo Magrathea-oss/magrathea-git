@@ -1,0 +1,30 @@
+diff --git a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryId.java b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryId.java
+new file mode 100644
+index 0000000..12d540d
+--- /dev/null
++++ b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryId.java
+@@ -0,0 +1,5 @@
++package works.magrathea.git.namespace.catalog.domain;
++
++import java.util.UUID;
++
++public record RepositoryId(UUID value) { }
+diff --git a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryIdSpec.java b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryIdSpec.java
+new file mode 100644
+index 0000000..f17b43b
+--- /dev/null
++++ b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryIdSpec.java
+@@ -0,0 +1,13 @@
++package spec.works.magrathea.git.namespace.catalog.domain;
++
++import java.util.UUID;
++
++public class RepositoryIdSpec extends RepositoryIdSpecSupport {
++    public void it_retains_the_uuid_supplied_by_the_caller() {
++        UUID suppliedUuid = UUID.fromString("4a61c13f-8be8-4f32-8615-cae92700f84d");
++
++        shouldBeARecord();
++        beConstructedWith(suppliedUuid);
++        value().shouldReturn(suppliedUuid);
++    }
++}

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "trace-validation-v1",
+  "traceId": "177a6dbf-960a-411f-b291-18b68d5d4707",
+  "captureMode": "RAW_EVENT_STREAM",
+  "status": "PASS_WITH_BLOCKING_SFT_GATE",
+  "seal": {
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 360,
+    "eventsSha256": "6b4a7f2eee2423b7bc24fbf7aa959bb772a57b0d03ce40a74a781dca86745395",
+    "finalEventHash": "c2cfbade2d78818ba51c8fece8f010c85b470d2880c3edbb4eeada3aa051d48b",
+    "metadataSha256": "cb0a5807d0f9f5c11dd67cfb793f33d27032e273f3e3c0c798cdfec61e7e29db",
+    "sealSha256": "b058f9b2ea04cc058dd44d286312d4aeee4b6da5053aac116ba3cd4a50615781",
+    "sealedWorktreePatchStatus": "PRESENT_COMPLETE_TWO_ADDED_PATHS",
+    "sealedWorktreePatchSha256": "a9e245e179e9661be487388f3207c5fb501b159121e0da9d673e523d1f746fbd",
+    "boundedBehaviorPatchSha256": "a9e245e179e9661be487388f3207c5fb501b159121e0da9d673e523d1f746fbd",
+    "initialHeadTree": "04f7801321337bf29df5ab9a877fab3780a215bb",
+    "finalHeadTreeRecordedBySeal": "04f7801321337bf29df5ab9a877fab3780a215bb",
+    "reconstructedFinalWorktreeTree": "06385593d1e5d712f4112a63a4c98c2965d21812"
+  },
+  "generationProvenance": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "describeToolCallId": "call_bZR6WmmOKq6dtb9WBx2b6Pnk|fc_0e9112b534c4a26f016a8b1526b99c87d296a8eba579e11074",
+    "redToolCallId": "call_nTk8E93RNpIr55MMwnFuE5tC|fc_0e9112b534c4a26f016a8b15835b6887d2a23e9d7d354f7a7e",
+    "generationToolCallId": "call_un0oYUjjXFjrKaTPBQgVyXwA|fc_0e9112b534c4a26f016a8b159c11ec87d2b83f2ff341a245dd",
+    "generationCommand": "cd namespace-catalog-domain && JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec ../bin/javaspec run --generate --compile --profile java21 --release 21 --formatter pretty --class works.magrathea.git.namespace.catalog.domain.RepositoryId --example it_retains_the_uuid_supplied_by_the_caller --report target/repository-id-green-report.json --generation-report target/repository-id-green-generation-report.json",
+    "generationOutputLine": "Generated record skeleton: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryId.java",
+    "productionPath": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryId.java",
+    "manualProductionShellBeforeGeneration": false,
+    "status": "PASS",
+    "reason": "The clean base contained neither subject nor specification. JavaSpec describe created the initial specification and explicitly no production class. The first specification edit affected only that generated file; the Java 21 dry-run wrote nothing; sequence 200 reconfirmed absence; sequence 206 run --generate was the first creator and reported the exact matching skeleton line."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": 272000,
+    "peakContextTokens": 70997,
+    "totalInputTokens": 96984,
+    "cachedInputTokens": 2027008,
+    "outputTokens": 20810,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 50
+  },
+  "checks": [
+    {
+      "name": "sourceHashesAndSeal",
+      "status": "PASS",
+      "evidence": "Events (926,705 bytes), metadata (3,215), seal (1,514), and patch (1,387) were independently SHA-256 hashed. All values match the complete runtime seal; exit code is 0 and patchCaptureError is null."
+    },
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "All 360 events have contiguous sequence numbers, a zero root, matching previousHash links, sorted-canonical UTF-8 JSON SHA-256 event hashes, and the sealed terminal hash c2cfbade...."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "All 67 tool starts match unique structured assistant calls, execution ends, standalone complete tool-result messages, names, and real arguments. Turn-end duplicates account for 67 expected assistant-call copies."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "Metadata binds RAW_EVENT_STREAM, bdd-java, spec-driven, bdd-java-spec-driven-v11, agent definition SHA-256 80f59e2f..., openai-codex/gpt-5.6-sol, and tool registry 05cc5aa7.... The handoff records implementation prompt v9 without overriding runtime prompt v11."
+    },
+    {
+      "name": "canonicalTaskSource",
+      "status": "PASS",
+      "evidence": "The authoritative delegated English task is metadata.canonicalTask; sourceUserMessageIncluded is false. Dataset material does not substitute the current dataset-writer request for that task."
+    },
+    {
+      "name": "initialGitBoundary",
+      "status": "PASS",
+      "evidence": "Metadata, seal, sequence 20, and current base inspection agree on clean commit 4804bc42... and tree 04f78013.... Both new paths are absent from the base tree."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline sequence 26 records launcher 1.0.0-RC4-dev-195937f, exact selected Maven JAR path, and SHA-256 72f8d04d...."
+    },
+    {
+      "name": "pureDomainTarget",
+      "status": "PASS",
+      "evidence": "RepositoryId is a UUID-backed immutable Namespace Catalog value object under namespace-catalog-domain. No application, repository port, adapter, infrastructure, Cucumber, or documentation path changed."
+    },
+    {
+      "name": "newSubjectBoundary",
+      "status": "PASS",
+      "evidence": "Sequence 110 proves both paths absent. Describe at 140 creates the initial specification and no production class; sequence 155 binds its generated SHA-256 and production absence; sequence 167 is the first specification edit; sequence 200 proves production still absent immediately before generation."
+    },
+    {
+      "name": "structuralRed",
+      "status": "PASS",
+      "evidence": "After a disclosed Java 8 default-profile stop, sequence 185 runs the supported Java 21 dry-run, reports the missing record and exact target, exits 1, and writes no files. The report is PLANNED with appliedWrites 0 and two pending generation actions."
+    },
+    {
+      "name": "generationApplication",
+      "status": "PASS",
+      "evidence": "Sequence 206 run --generate reports the exact Generated record skeleton line and passes 1/1. Its report records both support and type writes APPLIED, zero pending generation work, and zero pending stubs."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one JavaSpec example constructs RepositoryId with one representative UUID and asserts the identical value. Production is exactly one Java 21 record component. Null rejection, parsing, random generation, aggregate state/name/kind, and application behavior are absent."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "The seal, current status, complete patch, and handoff contain exactly two authorized added paths. Production is 122 bytes SHA-256 8802f89c...; specification is 417 bytes SHA-256 7f157a28...."
+    },
+    {
+      "name": "boundedPatchReplay",
+      "status": "PASS",
+      "evidence": "The authentic seal patch is complete and byte-identical to the bounded behavior patch. Each added hunk reconstructs the current postimage and Git blob IDs 12d540d... / f17b43b.... In-memory Git object reconstruction yields worktree tree 06385593...."
+    },
+    {
+      "name": "sealFinalTreeSemantics",
+      "status": "WARN",
+      "evidence": "seal.finalGit.tree is the unchanged HEAD tree because the two files remain uncommitted. The complete patch plus base tree deterministically yields exact dirty-worktree tree 06385593d1e5d712f4112a63a4c98c2965d21812."
+    },
+    {
+      "name": "defaultProfileIncident",
+      "status": "WARN",
+      "evidence": "Sequence 179 omitted --profile java21 and stopped on Java 8 record compatibility with exit 64 and no writes. It is retained as a non-evidence invocation; the corrected Java 21 structural RED follows before production creation."
+    },
+    {
+      "name": "domainVerification",
+      "status": "PASS",
+      "evidence": "Focused JavaSpec passes 1/1 with no generation changes; complete namespace-catalog JavaSpec passes 4/4; requested Maven module test exits 0 and its RepositoryId report records 1 test with zero failures/errors/skips; RefactorKit diagnostics and git diff checks pass."
+    },
+    {
+      "name": "reportHashes",
+      "status": "PASS",
+      "evidence": "The sealed hash observation and preserved report copies agree: RED 90bf1047..., generation 6b2ca0ca..., generated GREEN c4f1d3e3..., focused 6ad0fa88..., complete ed66ed0c..., and Maven 5983352d...."
+    },
+    {
+      "name": "rawPrivacyBoundary",
+      "status": "WARN",
+      "evidence": "Raw evidence intentionally retains private machine paths (143 recursive occurrences across 84 event sequences). No harness full-output trailer was detected. Raw evidence is immutable and not presented as a sanitized training view."
+    },
+    {
+      "name": "duplicateAbsence",
+      "status": "PASS",
+      "evidence": "No existing manifest, raw V2 episode, or SFT candidate contains this trace ID, slice ID, or episode slug."
+    },
+    {
+      "name": "authoritativeRawEpisodeSchema",
+      "status": "PASS",
+      "evidence": "The raw episode is prepared for direct validation against the installed workflow-owned bdd-java episode V2 schema; no project-local schema is used."
+    },
+    {
+      "name": "agentContracts",
+      "status": "FAIL",
+      "evidence": "Installed validate-agent-contracts.py fails four project AGENTS.md checks: natural reactive cardinality, persistence-pattern distinction, aggregate-root Java shape, and behavior-preserving replacement. Exact output is preserved in agent-contract-validation.txt."
+    },
+    {
+      "name": "sftCandidatePrivacyValidator",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No *.messages.json candidate is emitted while the installed agent-contract gate fails. A fresh derivation after parent-owned policy correction must run validate-sft-candidate.py."
+    },
+    {
+      "name": "rlContract",
+      "status": "NOT_APPLICABLE",
+      "evidence": "No reward, RL state, preference, or evaluation artifact is emitted."
+    }
+  ]
+}

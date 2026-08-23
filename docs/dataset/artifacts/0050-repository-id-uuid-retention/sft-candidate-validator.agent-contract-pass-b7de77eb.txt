@@ -1,0 +1,5 @@
+validate-sft-candidate: PASS
+candidate: /home/paperboy/workspace/projects/magrathea/git-repository-aggregate-remediation/docs/dataset/curated/sft-candidates/0050-repository-id-uuid-retention.agent-contract-pass-b7de77eb.messages.json
+messages: 56
+
+validatorExitCode=0

@@ -1,0 +1,3 @@
+validate-agent-contracts: FAIL
+- project AGENTS.md persistence-pattern distinction missing
+- project AGENTS.md behavior-preserving replacement gate missing

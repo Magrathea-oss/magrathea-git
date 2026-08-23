@@ -1,0 +1,12 @@
+validate-agent-contracts: PASS
+contract_root: /home/paperboy/.pi/agent/skills/multi-agent
+bdd-java-planner: /home/paperboy/.pi/agent/skills/multi-agent/agents/bdd-java-planner.md
+bdd-java-domain-expert: /home/paperboy/.pi/agent/skills/multi-agent/agents/bdd-java-domain-expert.md
+gherkin-writer: /home/paperboy/.pi/agent/skills/multi-agent/agents/gherkin-writer.md
+story-driven: /home/paperboy/.pi/agent/skills/multi-agent/agents/story-driven.md
+spec-driven: /home/paperboy/.pi/agent/skills/multi-agent/agents/spec-driven.md
+adr-writer: /home/paperboy/.pi/agent/skills/multi-agent/agents/adr-writer.md
+dataset-writer: /home/paperboy/.pi/agent/skills/multi-agent/agents/dataset-writer.md
+dataset-curator: /home/paperboy/.pi/agent/skills/multi-agent/agents/dataset-curator.md
+
+validatorExitCode=0
