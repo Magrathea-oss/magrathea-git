@@ -23,8 +23,10 @@ Ability: Navigate collaboration features through an original and familiar web ex
     And the repository identifier and its GitHub-familiar breadcrumb or tab context are preserved
     And "alice" can return from pull request "42" to the repository code section
 
-  @REQ-WEB-003 @functional-requirement @non-functional-requirement @implemented-and-validated
-  Scenario: Work in a truthful and reliably navigable repository workspace
+  @REQ-WEB-003 @functional-requirement @non-functional-requirement @partial
+  Scenario: Work in a truthful, locally labelled, and reliably navigable repository workspace
+    Automated evidence for this scenario does not replace the external human acceptance
+    required for the corrected local-label experience.
     Given principal "alice" may view group "engineering/platform"
     And repository "road-runner" belongs to "engineering/platform"
     And the deployed service exposes authorization-filtered repository HAL responses backed by real JGit objects and refs and real SQLite catalog and pull-request records
@@ -33,6 +35,14 @@ Ability: Navigate collaboration features through an original and familiar web ex
     When "alice" follows repository "road-runner" from the canonical namespace "engineering/platform" at a 1440 by 900 pixel browser viewport
     Then the repository link opens the default Code workspace for "engineering/platform/road-runner" without an intermediate repository overview
     And the repository destination and selected Code surface are one semantic browser destination with one canonical URL hash and deep link
+    And the canonical group and repository identities remain authoritative for authorization, diagnostics, and deep-link restoration through unchanged GroupId and RepositoryId UUID hash routes and advertised HAL links
+    And the visible breadcrumb reads "Groups / engineering / platform / road-runner" and never "Groups / engineering / engineering/platform / engineering/platform/road-runner"
+    And group cards and headings use only these local slugs without an ancestor prefix:
+      | canonical group      | visible local slug |
+      | engineering          | engineering        |
+      | engineering/platform | platform           |
+    And repository cards and headings show the local name "road-runner", with owning namespace "engineering/platform" presented separately as navigable context
+    And an accessible name may include parent or owning-namespace context for disambiguation, while its visible label remains local
     And the workspace presents this V3 hierarchy:
       | level                  | content                                                                                                           |
       | product context        | Magrathea Git identity and repository collection context                                                          |
@@ -51,6 +61,7 @@ Ability: Navigate collaboration features through an original and familiar web ex
     And a missing, incomplete, forbidden, stale, or unavailable response replaces its affected live or derived-live value with a disclosed state and never retains a stale number
     And the planned External checks and External artifacts represent Jenkins-like check providers and Nexus-like artifact repositories without displaying either vendor's marks
     And every planned widget is inert, visibly labelled "Planned", number-free, neither a link nor a button, and explains which backend relation is missing without showing a fake value, URL, command, result, or identity
+    And visibility of the seven "Planned" widgets is gap disclosure only and does not implement those capabilities or count them as complete forge functionality
     When at both 1440 by 900 and 390 by 844 pixel browser viewports "alice" completes each journey action once with a trusted physical pointer at the rendered target and once using only the keyboard:
       | journey action                                      | expected destination                                            |
       | follow repository "road-runner"                     | default Code workspace for "engineering/platform/road-runner"  |
@@ -70,11 +81,13 @@ Ability: Navigate collaboration features through an original and familiar web ex
     When "alice" uses browser Back and Forward across the journey, reloads every destination, and directly opens every canonical hash deep link
     Then the matching repository Code, commit history, pull-request collection, exact file, or pull-request detail is restored from that location
     And the canonical repository identity, selected ref, current section, and selected detail are restored without falling back to another view
+    And Back, Forward, reload, and direct-open keep the same UUID hash and HAL identities while restoring the same local breadcrumb, group, and repository labels
     Then every action has a visible text label and a discernible accessible name, role, and state
     And selection, live state, derived-live state, planned state, and failure state are never communicated by an icon or color alone
     And every keyboard action has a visible focus indicator, text contrast is at least 4.5 to 1, and focus and other non-text indicators contrast by at least 3 to 1
     And narrow-layout action targets are at least 44 by 44 CSS pixels wherever the complete target can be enlarged
     And at both viewport sizes the hierarchy adapts without overlap, clipping, or horizontal page overflow and without hiding the canonical path, selected ref, current section, visible text labels, or active target
+    And neither viewport replaces a local group or repository label with its concatenated canonical path
     And icons remain legible at their registered intended sizes and when the browser is zoomed
     And the experience uses exactly five byte-identical generic original Semantic Icons assets and twelve original Magrathea custom forge icons for their registered roles
     And the asset provenance registry records each source, author, source and local hash, modification, intended role, and declared license status

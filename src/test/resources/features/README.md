@@ -10,9 +10,9 @@ Each scenario has one repository-unique stable `@REQ-*` identifier, at least one
 - **125 unique requirements**
 - **112 functional-tagged / 103 non-functional-tagged requirements** (classifications overlap)
 - **199 concrete cases** after expanding Scenario Outlines
-- **98 `@implemented-and-validated`**
+- **97 `@implemented-and-validated`**
 - **5 `@implemented-not-e2e-validated`**
-- **5 `@partial`**
+- **6 `@partial`**
 - **1 `@placeholder`**
 - **16 `@not-implemented`**
 - **0 `@needs-review`**
@@ -25,7 +25,7 @@ Each scenario has one repository-unique stable `@REQ-*` identifier, at least one
 | `declarative-policy-yaml-safety.feature` | 3 | 15 | REQ-GOV-025, REQ-GOV-026, REQ-GOV-027 | — | — | — | — |
 | `full-git-flow-and-bounded-workflow-variants.feature` | 26 | 34 | REQ-GOV-028, REQ-GOV-029, REQ-GOV-031, REQ-GOV-032.1, REQ-GOV-032.2, REQ-GOV-033.1, REQ-GOV-033.2, REQ-GOV-033.3, REQ-GOV-033.4, REQ-GOV-033.5, REQ-GOV-033.6, REQ-GOV-041 | — | REQ-GOV-035 | — | REQ-GOV-030, REQ-GOV-034.1, REQ-GOV-034.2, REQ-GOV-034.3, REQ-GOV-034.4, REQ-GOV-034.5, REQ-GOV-034.6, REQ-GOV-034.7, REQ-GOV-034.8, REQ-GOV-037, REQ-GOV-038, REQ-GOV-039, REQ-GOV-040 |
 | `git-flow-profile-lifecycle.feature` | 4 | 4 | REQ-GOV-014, REQ-GOV-015, REQ-GOV-016, REQ-GOV-017 | — | — | — | — |
-| `github-familiar-original-web-navigation.feature` | 3 | 3 | REQ-WEB-001, REQ-WEB-002, REQ-WEB-003 | — | — | — | — |
+| `github-familiar-original-web-navigation.feature` | 3 | 3 | REQ-WEB-001, REQ-WEB-002 | — | REQ-WEB-003 | — | — |
 | `governance-git-operational-boundaries.feature` | 3 | 11 | REQ-GOV-018 | — | REQ-GOV-020 | — | REQ-GOV-019 |
 | `nested-groups-and-inherited-permissions.feature` | 3 | 3 | REQ-NS-001, REQ-NS-002, REQ-NS-003 | — | — | — | — |
 | `pragmatic-cqrs-metadata-behavior.feature` | 3 | 3 | REQ-CQRS-001, REQ-CQRS-002, REQ-CQRS-003 | — | — | — | — |
