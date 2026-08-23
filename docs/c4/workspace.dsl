@@ -191,16 +191,25 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
 
       integrationHub = container "Integration Hub" "Owns configuration, secret references, ACL translation, signed delivery, exact result correlation, recovery, degraded-state disclosure, audit and lifecycle." "Provider-neutral bounded context" "Bounded Context,Planned,Trust Boundary"
 
-      browserFrontend = container "Browser Frontend" "Provides same-origin LOCAL login, bounded namespace navigation, repository-listing and create-* management, a GitHub-familiar repository code-view (file tree, blob, commits, pull-requests), and governed workflows through injectable ports." "React 19.2.7; TypeScript 6.0.2; Vite 8.1.4 Policy scaffold; vanilla ES modules graphical SPA; production assets served by Web Experience API" {
+      browserFrontend = container "Browser Frontend" "Provides a same-origin graphical SPA for namespace management, canonical repository deep links, bounded repository workspaces, and policy workflows." "React/TypeScript policy scaffold; vanilla ES modules; Vite; static assets served by Web Experience API" {
         frontendShell = component "Application Shell and Routes" "Preserves group and repository context across original application routes." "React 19.2.7; React Router 7.18.1; TypeScript 6.0.2"
         localFirstUi = component "Local-First Namespace and Repository UI" "Keeps the LOCAL bearer in memory and renders breadcrumbs, immediate children, exact-commit tree and history, and escaped README text." "React 19.2.7; accessible TypeScript components" "Component,Planned"
         localFirstBrowserPorts = component "Local-First Browser Ports" "Defines HAL discovery, LOCAL login, group and VANILLA creation, bounded navigation, and exact-commit repository-page boundaries." "TypeScript interfaces" "Component,Planned"
         repositoryPolicyUi = component "Repository Policy UI" "Renders profile identity, policy previews, and explicit loading, empty, and error states." "React 19.2.7; accessible TypeScript components"
         repositoryPolicyState = component "Repository Policy State and Contracts" "Defines immutable policy identity, selection, preview, and staleness contracts." "TypeScript 6.0.2 immutable contracts and pure functions"
         repositoryPolicyPorts = component "Repository Policy Browser Ports" "Defines injectable catalog, preview, command, and history boundaries for browser adapters." "TypeScript interfaces"
-        halClient = component "Vanilla HAL Client" "Makes same-origin HAL requests authenticated by caller-owned in-memory bearer; follows advertised create-* affordances and fetches repository code-view tree, commit, and file representations." "Vanilla ES modules; browser fetch"
-        router = component "Vanilla Navigation and Create Router" "Navigates home, group, and repository surfaces through advertised HAL links (goRepository, openDirectory, openFile, goCode, goCommits, goPullRequests) and drives create-* actions with live reload." "Vanilla ES modules"
-        vanillaViews = component "Vanilla Group and Repository Views" "Renders live group and repository pages, create forms, and the repository code-view with Code/Commits/Pull-requests tabs, a one-level file browser, decoded blob, bounded commit list, and truthful planned PR state; GitHub-familiar IA with original Magrathea branding." "Vanilla ES modules; accessible DOM"
+        vanillaShell = component "Vanilla SPA Shell and Bootstrap" "Bootstraps the same-origin static shell, binds canonical catalog navigation, composes routes and views, and invokes the isolated preview seam." "HTML; vanilla ES modules"
+        inMemoryBearerState = component "Process-Memory Bearer State" "Holds a caller-supplied bearer only in module memory; reload or close clears it, while server-side admission remains authoritative." "Vanilla ES module; process-memory credential state"
+        // This bundled test seam is not a production authentication mechanism.
+        ephemeralTestBearerBootstrap = component "Ephemeral Test-Bearer Bootstrap" "Consumes one explicitly injected test bearer before startup and scrubs the global; this seam does not authenticate users or configure LOCAL/OIDC." "Vanilla ES module; test harness boundary" "Component,Test Boundary"
+        halClient = component "Vanilla HAL Client" "Adds the caller-owned memory bearer to same-origin HAL requests, follows advertised mutations, and reads repository, Git, and pull-request representations." "Vanilla ES modules; browser fetch"
+        routeState = component "Canonical Route Codec and Browser History" "Validates and formats identity-only hash routes, de-duplicates history events, and restores direct, reload, back, and forward destinations." "Vanilla ES modules; History API"
+        router = component "Canonical Navigation Router" "Coordinates canonical group and repository navigation, reconstructs bounded context, and delegates workspace loading without accepting identity drift." "Vanilla ES modules"
+        repositoryLoadCoordinator = component "Repository Workspace Load Coordinator" "Clears superseded values, starts independent tree, history, and pull-request reads, follows tree-dependent project files, and rejects stale results." "Vanilla ES modules; Promise-based orchestration"
+        repositoryWidgetProjection = component "Repository Widget Projection" "Builds deeply immutable current, derived, and roadmap widgets from explicit async envelopes; rejects mismatched facts and derives only complete bounded values." "Vanilla ES module; pure functions"
+        vanillaViews = component "Vanilla Group and Repository Workspace Views" "Composes group pages and the repository workspace; future-capability widgets are labelled, number-free, and inert while unavailable current data is disclosed." "Vanilla ES modules; accessible DOM"
+        iconRegistry = component "Accessible Icon Registry" "Maps closed semantic IDs to local asset URLs and creates images whose accessible names come from visible labels or explicit standalone text." "Vanilla ES module"
+        iconAssetCatalog = component "Local Icon Asset and Provenance Catalog" "Contains deployment-local SVGs and a provenance manifest describing source, authorship, modifications, intended roles, and declared license state." "Vite public SVG and JSON assets"
       }
 
       webExperience = container "Web Experience API" "Exposes the stateless reactive HAL API for repository, collaboration, governance, and administration workflows." "Java 21; Spring Boot 4 WebFlux; OAuth 2 resource server" "Bounded Context" {
@@ -244,6 +253,7 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       tags "Planned"
     }
     administrator -> magrathea.browserFrontend.frontendShell "Navigates the administration experience" "Browser interaction"
+    administrator -> magrathea.browserFrontend.vanillaShell "Opens the same-origin graphical SPA" "Browser interaction"
     administrator -> magrathea.browserFrontend.router "Navigates and manages the vanilla graphical SPA" "Browser interaction"
     administrator -> magrathea.webExperience.localCredentialExchangeHttpAdapter "Discovers and submits local credentials" "HTTPS; HAL+JSON"
     administrator -> magrathea.webExperience.localBearerAdmissionBoundary "Presents a local bearer credential for API admission" "HTTPS; Authorization: Bearer"
@@ -273,9 +283,26 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
     magrathea.browserFrontend.repositoryPolicyPorts -> magrathea.webExperience "Discovers and follows authorized API links through the browser adapter" "HTTPS; HAL+JSON; OAuth 2 bearer token" {
       tags "Planned"
     }
-    magrathea.browserFrontend.router -> magrathea.browserFrontend.halClient "Delegates same-origin HAL fetches and create-* submissions" "In-process module call"
-    magrathea.browserFrontend.router -> magrathea.browserFrontend.vanillaViews "Dispatches repository code-view sections (Code, Commits, Pull-requests) and group state to views" "In-process module call"
-    magrathea.browserFrontend.halClient -> magrathea.browserFrontend.vanillaViews "Feeds live group, repository, and code-view tree/blob/commit representations to views" "In-process module call"
+    magrathea.browserFrontend.vanillaShell -> magrathea.browserFrontend.routeState "Creates browser history before router startup" "In-process module call"
+    magrathea.browserFrontend.vanillaShell -> magrathea.browserFrontend.router "Starts canonical routing and supplies the composed render boundary" "In-process module call"
+    magrathea.browserFrontend.vanillaShell -> magrathea.browserFrontend.ephemeralTestBearerBootstrap "Invokes the optional test seam before router and HAL startup" "In-process module call" {
+      tags "Test Boundary"
+    }
+    magrathea.browserFrontend.ephemeralTestBearerBootstrap -> magrathea.browserFrontend.inMemoryBearerState "Moves one injected test bearer into memory and scrubs the global" "In-process module call" {
+      tags "Test Boundary"
+    }
+    magrathea.browserFrontend.halClient -> magrathea.browserFrontend.inMemoryBearerState "Reads the caller-owned bearer immediately before each request" "In-process module call"
+    magrathea.browserFrontend.router -> magrathea.browserFrontend.routeState "Parses, publishes, and restores canonical identity-only browser locations" "In-process module call"
+    magrathea.browserFrontend.routeState -> magrathea.browserFrontend.router "Notifies one de-duplicated back, forward, or hash destination" "History events"
+    magrathea.browserFrontend.router -> magrathea.browserFrontend.repositoryLoadCoordinator "Uses repository-load sequencing and stale-result gates" "In-process module call"
+    magrathea.browserFrontend.repositoryLoadCoordinator -> magrathea.browserFrontend.halClient "Starts independent tree, history, and PR reads; then loads the project file" "In-process module call"
+    magrathea.browserFrontend.repositoryLoadCoordinator -> magrathea.browserFrontend.vanillaViews "Clears old values and publishes only current envelopes as each request settles" "In-process render call"
+    magrathea.browserFrontend.vanillaViews -> magrathea.browserFrontend.repositoryWidgetProjection "Builds immutable widgets from current explicit result envelopes" "In-process pure function call"
+    magrathea.browserFrontend.vanillaViews -> magrathea.browserFrontend.iconRegistry "Creates accessible imagery for labelled controls and status widgets" "In-process DOM composition"
+    magrathea.browserFrontend.iconRegistry -> magrathea.browserFrontend.iconAssetCatalog "Resolves closed semantic IDs to deployment-local assets" "Local asset URL"
+    magrathea.browserFrontend.vanillaShell -> magrathea.browserFrontend.iconAssetCatalog "References local brand imagery and provenance metadata" "Static asset URL"
+    magrathea.browserFrontend.router -> magrathea.browserFrontend.halClient "Fetches group state and submits advertised create-* actions" "In-process module call"
+    magrathea.browserFrontend.router -> magrathea.browserFrontend.vanillaViews "Dispatches canonical group, section, detail, and loading state" "In-process module call"
     magrathea.browserFrontend.halClient -> magrathea.webExperience.sameOriginApplicationHttpAdapter "Requests same-origin HAL listings and submits create-* affordances" "HTTPS; HAL+JSON; Authorization: Bearer"
     magrathea.browserFrontend.halClient -> magrathea.webExperience.repositoryBrowsingRestHandler "Requests repository code-view tree, commits, and file representations" "HTTPS; HAL+JSON; Authorization: Bearer"
     magrathea.browserFrontend.halClient -> magrathea.webExperience.namespaceCatalogRestHandler "Requests group and repository listing and detail representations" "HTTPS; HAL+JSON; Authorization: Bearer"
@@ -1156,23 +1183,48 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
     }
 
     component magrathea.browserFrontend "BrowserFrontendComponents" {
-      title "C3 Browser Frontend: Local-First, Vanilla Graphical SPA, and Repository Policy Experiences"
-      description "Shows same-origin LOCAL login, memory-only bearer use, bounded namespace and repository-listing pages, vanilla SPA create-* management, the GitHub-familiar repository code-view (tree/blob/commits/pull-requests), plus the separate repository Policy experience."
+      title "C3 Browser Frontend: Graphical SPA and Repository Policy Experiences"
+      description "Shows the vanilla namespace and repository SPA, memory-held API credentials, canonical routes, local assets, and the separate React repository Policy boundary."
       include collaborator
       include administrator
       include magrathea.browserFrontend.frontendShell
       include magrathea.browserFrontend.localFirstUi
       include magrathea.browserFrontend.localFirstBrowserPorts
-      include magrathea.browserFrontend.halClient
-      include magrathea.browserFrontend.router
-      include magrathea.browserFrontend.vanillaViews
       include magrathea.browserFrontend.repositoryPolicyUi
       include magrathea.browserFrontend.repositoryPolicyState
       include magrathea.browserFrontend.repositoryPolicyPorts
+      include magrathea.browserFrontend.vanillaShell
+      include magrathea.browserFrontend.inMemoryBearerState
+      include magrathea.browserFrontend.halClient
+      include magrathea.browserFrontend.routeState
+      include magrathea.browserFrontend.router
+      include magrathea.browserFrontend.vanillaViews
+      include magrathea.browserFrontend.iconAssetCatalog
       include magrathea.webExperience.restApiRootHandler
       include magrathea.webExperience.localCredentialExchangeHttpAdapter
       include magrathea.webExperience.localBearerAdmissionBoundary
       include magrathea.webExperience.sameOriginApplicationHttpAdapter
+      autoLayout lr
+    }
+
+    component magrathea.browserFrontend "BrowserRepositoryWorkspaceComponents" {
+      title "C3 Browser Frontend: Canonical Repository Workspace"
+      description "Shows canonical history restoration, independently settled repository reads, stale-result rejection, immutable widget projection, local assets, and the isolated test-bearer seam."
+      include administrator
+      include magrathea.browserFrontend.vanillaShell
+      include magrathea.browserFrontend.ephemeralTestBearerBootstrap
+      include magrathea.browserFrontend.inMemoryBearerState
+      include magrathea.browserFrontend.routeState
+      include magrathea.browserFrontend.router
+      include magrathea.browserFrontend.repositoryLoadCoordinator
+      include magrathea.browserFrontend.halClient
+      include magrathea.browserFrontend.repositoryWidgetProjection
+      include magrathea.browserFrontend.vanillaViews
+      include magrathea.browserFrontend.iconRegistry
+      include magrathea.browserFrontend.iconAssetCatalog
+      include magrathea.webExperience.localBearerAdmissionBoundary
+      include magrathea.webExperience.repositoryBrowsingRestHandler
+      include magrathea.webExperience.namespaceCatalogRestHandler
       autoLayout lr
     }
 
@@ -1582,7 +1634,7 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       description "Two short SQLite transitions surround UUID-only bare provisioning. VANILLA bypasses Repository Governance; open durable work is retried forward."
       administrator -> magrathea.browserFrontend.router "1. Open the same-origin vanilla SPA"
       magrathea.browserFrontend.router -> magrathea.browserFrontend.halClient "2. Choose group and VANILLA creation through the advertised create-repository affordance"
-      magrathea.browserFrontend.halClient -> magrathea.browserFrontend.vanillaViews "3. Render the live repository-listing surface"
+      magrathea.browserFrontend.router -> magrathea.browserFrontend.vanillaViews "3. Render the current repository-listing surface"
       magrathea.browserFrontend.halClient -> magrathea.webExperience.localBearerAdmissionBoundary "4. Present the memory-held bearer on a protected same-origin request"
       magrathea.webExperience.localBearerAdmissionBoundary -> magrathea.webExperience.sameOriginApplicationHttpAdapter "5. Revalidate the current administrator UUID"
       magrathea.webExperience.sameOriginApplicationHttpAdapter -> magrathea.gitRepository.vanillaRepositoryCreationUseCase "6. Delegate stable-parent and UUID idempotency facts"
@@ -1609,6 +1661,37 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       magrathea.webExperience.sameOriginApplicationHttpAdapter -> magrathea.namespaceCatalog.namespaceCatalogService "8. Delegate group creation and repository-listing delegation" "Reactor Mono"
       magrathea.browserFrontend.router -> magrathea.browserFrontend.halClient "9. Reload the live listing so the new item appears"
       magrathea.browserFrontend.router -> magrathea.browserFrontend.vanillaViews "10. Re-render the live group or repository-listing page"
+      autoLayout lr
+    }
+
+    dynamic magrathea.browserFrontend "BrowserRepositoryWorkspaceRestoration" {
+      title "Runtime: Canonical Repository Workspace Restoration and Load"
+      description "Direct open, reload, and browser traversal restore stable repository section and detail destinations. Superseded values are cleared, independent reads settle separately, and only current facts are projected."
+      administrator -> magrathea.browserFrontend.vanillaShell "1. Opens, reloads, or traverses a canonical repository location"
+      magrathea.browserFrontend.vanillaShell -> magrathea.browserFrontend.router "2. Starts routing against the current browser location"
+      magrathea.browserFrontend.router -> magrathea.browserFrontend.routeState "3. Parses the identity-only hash and suppresses duplicate history signals"
+      magrathea.browserFrontend.router -> magrathea.browserFrontend.repositoryLoadCoordinator "4. Delegates current repository destination loading"
+      magrathea.browserFrontend.repositoryLoadCoordinator -> magrathea.browserFrontend.vanillaViews "5. Clears prior repository result envelopes for the new page token"
+      magrathea.browserFrontend.repositoryLoadCoordinator -> magrathea.browserFrontend.halClient "6. Resolves repository detail and bounded namespace context by stable identity"
+      magrathea.browserFrontend.repositoryLoadCoordinator -> magrathea.browserFrontend.vanillaViews "7. Publishes independent loading envelopes for advertised reads"
+      magrathea.browserFrontend.repositoryLoadCoordinator -> magrathea.browserFrontend.halClient "8. Starts tree, history, and pull-request reads independently"
+      magrathea.browserFrontend.repositoryLoadCoordinator -> magrathea.browserFrontend.vanillaViews "9. Publishes each current identity-matched result as it settles"
+      magrathea.browserFrontend.repositoryLoadCoordinator -> magrathea.browserFrontend.halClient "10. After the root tree settles, requests its matching project document"
+      magrathea.browserFrontend.repositoryLoadCoordinator -> magrathea.browserFrontend.vanillaViews "11. Publishes matching project content or explicit unavailability"
+      magrathea.browserFrontend.vanillaViews -> magrathea.browserFrontend.repositoryWidgetProjection "12. Builds immutable widgets only from current complete facts"
+      magrathea.browserFrontend.vanillaViews -> magrathea.browserFrontend.iconRegistry "13. Creates accessible imagery from deployment-local semantic assets"
+      magrathea.browserFrontend.iconRegistry -> magrathea.browserFrontend.iconAssetCatalog "14. Resolves semantic IDs to local SVGs and provenance metadata"
+      magrathea.browserFrontend.routeState -> magrathea.browserFrontend.router "15. Notifies one changed destination on later browser traversal"
+      autoLayout lr
+    }
+
+    dynamic magrathea.browserFrontend "EphemeralTestBearerHandoff" {
+      title "Test Runtime: Ephemeral Test-Bearer Handoff"
+      description "Optional test seam only. It moves one injected bearer into module memory and scrubs the global before routing; server admission remains the authentication authority."
+      magrathea.browserFrontend.vanillaShell -> magrathea.browserFrontend.ephemeralTestBearerBootstrap "1. Invokes the optional test seam before router and HAL startup"
+      magrathea.browserFrontend.ephemeralTestBearerBootstrap -> magrathea.browserFrontend.inMemoryBearerState "2. Moves one injected test bearer into memory and scrubs the global"
+      magrathea.browserFrontend.halClient -> magrathea.browserFrontend.inMemoryBearerState "3. Reads the caller-owned bearer when a same-origin request starts"
+      magrathea.browserFrontend.halClient -> magrathea.webExperience.localBearerAdmissionBoundary "4. Presents the bearer; server-side admission remains authoritative"
       autoLayout lr
     }
 
@@ -2180,6 +2263,12 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
         color #5f4b00
         stroke #b38f00
       }
+      element "Test Boundary" {
+        background #e8f1ff
+        color #17365d
+        stroke #3b82f6
+        strokeWidth 3
+      }
       element "Trust Boundary" {
         stroke #7c3aed
         strokeWidth 4
@@ -2187,6 +2276,10 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       element "Owner-Only Trust Boundary" {
         stroke #7c3aed
         strokeWidth 4
+      }
+      relationship "Test Boundary" {
+        color #3b82f6
+        dashed true
       }
       relationship "Trusted HTTPS" {
         color #7c3aed
