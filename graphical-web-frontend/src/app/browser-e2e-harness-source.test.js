@@ -3,6 +3,80 @@ import { describe, expect, it } from 'vitest';
 
 const harnessRoot = new URL('../../test-results/req-web-001-003-browser-e2e/', import.meta.url);
 
+const RETAINED_CHECK_NAMES = Object.freeze([
+  'harnessRejectsSyntheticActivation',
+  'harnessRequiredActionInventoriesComplete',
+  'desktopPhysicalPointerAdmission',
+  'narrowPhysicalPointerAdmission',
+  'allPointerEventsTrusted',
+  'brandReturnsHomeFromNonRoot',
+  'catalogReturnsHomeFromNonRoot',
+  'rootGroupsBreadcrumbCorrect',
+  'groupsNeverRequestsSyntheticRepositoryCollection',
+  'canonicalNamespaceJourneyDesktop',
+  'canonicalNamespaceJourneyNarrow',
+  'repositoryCodeShowsMainLatestCommitAndProjectFile',
+  'commitsDestinationUsable',
+  'latestCommitControlUsable',
+  'projectFileDestinationUsable',
+  'pullRequestsCollectionUsable',
+  'pullRequest42Usable',
+  'canonicalRepositoryBreadcrumbPreserved',
+  'fullRepositoryTitlePreserved',
+  'repositoryCollectionPreservesFullNamespace',
+  'canonicalDeepLinkRoutes',
+  'distinctBrowserLocations',
+  'currentCodeInspectionKeepsSingleSemanticDestination',
+  'activationChangesVisibleContextAndUrl',
+  'perActionConsoleAndNetworkGate',
+  'browserBackRestoresPreviousDestination',
+  'browserForwardRestoresNextDestination',
+  'directOpenRestoresEveryDestination',
+  'reloadRestoresEveryDestination',
+  'harnessFreshDocumentEvidenceComplete',
+  'repositoryWorkSurfaceHasNoGenericCapabilityGrid',
+  'repositoryWorkSurfaceHasNoUnrelatedCreateAnotherControl',
+  'narrowCanonicalContextVisible',
+  'narrowControlsUnobscured',
+  'keyboardJourneyOperable',
+  'visibleKeyboardFocus',
+  'accessibleActionNamesRolesAndStates',
+  'realBackendRepositoryResourcesAvailable',
+  'harnessBackendResponseBodiesCaptured',
+  'originalMagratheaIdentityWithoutVendorMarks',
+  'v3WidgetMatrixExact',
+  'v3HierarchyMatchesApprovedSemantics',
+  'v3LiveRepositoryIdentityRefCommitAndFilesTruthful',
+  'v3LiveProjectDocumentAndAboutTruthful',
+  'v3LiveRepositoryCollectionAndRefreshTruthful',
+  'v3DerivedLiveCountsAndBoundariesTruthful',
+  'v3UnavailableResponseClearsStaleValues',
+  'v3PlannedWidgetInventoryVisible',
+  'v3PlannedWidgetsInertNumberFreeWithReasons',
+  'v3IconInventoryExactAndLocallyServed',
+  'v3IconsProvenanceBound',
+  'v3LabelsVisibleAndStateNotIconOnly',
+  'v3OriginalLocalResourceAndVendorBoundary',
+  'v3Desktop1440x900Layout',
+  'v3Narrow390x844Layout',
+  'v3MobileJourneyTargetsAtLeast44Px',
+  'v3ContrastAndFocusIndicators',
+  'v3IconsLegibleAtRegisteredSizesAndZoom',
+  'v3PrimaryBeforeSecondarySourceOrder',
+  'v3MagratheaTokensRetained',
+  'v3DynamicBearerEphemeralAndBundleContentHashed',
+]);
+
+const LOCAL_LABEL_CAPABILITY_DEPTH_CHECK_NAMES = Object.freeze([
+  'retained61ChecksAndSeparatedLocalLabelEvidence',
+  'localGroupCardsAndHeadingsUseLocalSlugsAtBothViewports',
+  'localRepositoryCardHeadingAndOwningNamespaceAtBothViewports',
+  'localBreadcrumbsAreExactSegmentsWithoutAncestorPrefixesAtBothViewports',
+  'localLabelsRestoreAcrossHistoryReloadAndDirectOpen',
+  'accessibleNamesContainRatherThanReplaceVisibleLocalLabels',
+  'plannedWidgetsDiscloseGapsWithoutImplementingCapabilities',
+]);
+
 async function harnessSource(name) {
   return readFile(new URL(name, harnessRoot), 'utf8');
 }
@@ -126,7 +200,41 @@ describe('REQ-WEB-003 browser harness source boundary', () => {
     expect(source).toContain("outcome === 'GREEN' ? 'live-v3' : 'live-red'");
     expect(source).toContain('live-pending-repository-code-1440x900.png');
     expect(source).toContain('live-pending-repository-code-390x844.png');
-    expect(source).toContain('req-web-003-v3-live-browser-validation-v1');
+    expect(source).toContain('req-web-003-local-labels-capability-depth-live-browser-validation-v1');
     expect(source).not.toContain('BL-REQWEB-FORGE-UX-MANUAL-FAILURE-v1');
+  });
+
+  it('retains 61 prior checks and pins the local-label and capability-depth evidence contract', async () => {
+    const source = await harnessSource('browser-e2e-live.mjs');
+    const recordedCheckNames = [...source.matchAll(/recordCheck\(\s*'([^']+)'/g)]
+      .map((match) => match[1]);
+
+    expect(recordedCheckNames.slice(0, RETAINED_CHECK_NAMES.length)).toEqual(RETAINED_CHECK_NAMES);
+    expect(recordedCheckNames.slice(RETAINED_CHECK_NAMES.length))
+      .toEqual(LOCAL_LABEL_CAPABILITY_DEPTH_CHECK_NAMES);
+    expect(recordedCheckNames).toHaveLength(68);
+    expect(new Set(recordedCheckNames).size).toBe(68);
+
+    expect(source).toContain('BL-REQWEB-LOCAL-LABELS-CAPABILITY-DEPTH-v1');
+    expect(source).toContain("const RETAINED_CHECK_COUNT = 61");
+    expect(source).toContain("const LOCAL_LABEL_CATEGORY = 'local-labels-capability-depth'");
+    expect(source).toContain('createLocalLabelJourneyEvidence');
+    expect(source).toContain('desktop-1440x900');
+    expect(source).toContain('narrow-390x844');
+    expect(source).toContain('visibleLabel');
+    expect(source).toContain('accessibleName');
+    expect(source).toContain('canonicalHref');
+    expect(source).toContain('resourceHref');
+    expect(source).toContain('dataIdentity');
+    expect(source).toContain('repositoryCanonicalPath');
+    expect(source).toContain('owningNamespaceContext');
+    expect(source).toContain("['Groups', 'manticore', 'magrathea', 'git']");
+    expect(source).toContain("label.includes('/')");
+    expect(source).toContain('localLabelsRestored');
+    expect(source).toContain('localLabelEvidence');
+    expect(source).toContain('capabilityDepthEvidence');
+    expect(source).toContain('Seven visible Planned widgets are gap disclosure only; they are not implemented capabilities.');
+    expect(source).toContain('datasetRecordingRequested: false');
+    expect(source).toContain("datasetWriterStatus: 'NOT_APPLICABLE_FRONTEND'");
   });
 });

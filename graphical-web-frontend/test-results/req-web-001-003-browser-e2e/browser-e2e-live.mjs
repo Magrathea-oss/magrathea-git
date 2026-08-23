@@ -20,7 +20,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = resolve(__filename, '..');
 const LIVE_ORIGIN = process.env.LIVE_ORIGIN || 'http://192.168.5.161:8083';
 const LIVE_ENTRY = `${LIVE_ORIGIN}/app/index.html`;
-const BASELINE_ID = 'BL-REQWEB-FORGE-UX-V3-APPROVAL-v1';
+const BASELINE_ID = 'BL-REQWEB-LOCAL-LABELS-CAPABILITY-DEPTH-v1';
+const RETAINED_BASELINE_ID = 'BL-REQWEB-FORGE-UX-V3-APPROVAL-v1';
+const RETAINED_CHECK_COUNT = 61;
+const LOCAL_LABEL_CATEGORY = 'local-labels-capability-depth';
 const REQUIREMENT_ID = 'REQ-WEB-003';
 const TRUSTED_EVENT_BINDING = '__reqWebPhysicalActivation';
 const REPOSITORY_PATH = 'manticore/magrathea/git';
@@ -561,7 +564,7 @@ function canonicalDestinationHashExpression(key, expectedUrl = null) {
 }
 
 function destinationReadyExpression(key, expectedUrl = null) {
-  const repositoryTitle = `document.querySelector('.view-stack--repository h1, [data-widget-id="repository-identity"] h1')?.textContent.trim() === ${JSON.stringify(REPOSITORY_PATH)}`;
+  const repositoryCanonicalIdentity = `document.querySelector('[data-widget-id="repository-identity"]')?.getAttribute('data-repository-path') === ${JSON.stringify(REPOSITORY_PATH)}`;
   const tabSemanticLabel = (widgetId) => `(() => {
     const tab = document.querySelector('[data-widget-id="${widgetId}"]');
     const normalize = (value) => String(value ?? '').replace(/\\s+/g, ' ').trim();
@@ -588,31 +591,31 @@ function destinationReadyExpression(key, expectedUrl = null) {
         && document.querySelector('#view-region h1')?.textContent.trim() === 'Groups'`;
     case 'manticore':
       return `${settled} && ${canonicalHash} && Boolean(document.querySelector('.view-stack--group'))
-        && document.querySelector('#view-region h1')?.textContent.trim() === 'manticore'`;
+        && String(document.querySelector('#view-region h1')?.textContent ?? '').trim().length > 0`;
     case 'manticore/magrathea':
     case 'repository-collection':
       return `${settled} && ${canonicalHash} && Boolean(document.querySelector('.view-stack--group'))
-        && document.querySelector('#view-region h1')?.textContent.trim() === ${JSON.stringify(PARENT_NAMESPACE)}
-        && document.body.innerText.includes(${JSON.stringify(REPOSITORY_PATH)})`;
+        && String(document.querySelector('#view-region h1')?.textContent ?? '').trim().length > 0
+        && Boolean(document.querySelector('.entity-card--repository[data-hal-href]'))`;
     case 'repository-code':
-      return `${settled} && ${canonicalHash} && ${repositoryTitle} && ${codeSelected}
+      return `${settled} && ${canonicalHash} && ${repositoryCanonicalIdentity} && ${codeSelected}
         && (document.querySelectorAll('.file-browser-entry').length > 0
           || document.querySelectorAll('[data-widget-id="file-workbench"] tbody tr').length > 0)`;
     case 'repository-commits':
-      return `${settled} && ${canonicalHash} && ${repositoryTitle} && ${commitsSelected}
+      return `${settled} && ${canonicalHash} && ${repositoryCanonicalIdentity} && ${commitsSelected}
         && document.querySelectorAll('.commit-item').length > 0`;
     case 'project.md':
-      return `${settled} && ${canonicalHash} && ${repositoryTitle} && ${codeSelected}
+      return `${settled} && ${canonicalHash} && ${repositoryCanonicalIdentity} && ${codeSelected}
         && document.querySelector('.file-blob-heading')?.textContent.trim() === 'project.md'
         && String(document.querySelector('.file-blob')?.textContent ?? '').trim().length > 0
         && !document.body.innerText.includes('File unavailable')`;
     case 'pull-requests':
-      return `${settled} && ${canonicalHash} && ${repositoryTitle} && ${pullRequestsSelected}
+      return `${settled} && ${canonicalHash} && ${repositoryCanonicalIdentity} && ${pullRequestsSelected}
         && [...document.querySelectorAll('.pull-request-entry')]
           .some((node) => node.getAttribute('data-pull-request-id') === '42'
             || /(?:PR|Pull request)\\s*#?42\\b/i.test(node.textContent))`;
     case 'pull-request-42':
-      return `${settled} && ${canonicalHash} && ${repositoryTitle} && ${pullRequestsSelected}
+      return `${settled} && ${canonicalHash} && ${repositoryCanonicalIdentity} && ${pullRequestsSelected}
         && Boolean(document.querySelector('.pull-request-detail-heading'))
         && /42/.test(document.querySelector('.pull-request-detail-heading')?.textContent ?? '')
         && Boolean(document.querySelector('.pull-request-status'))`;
@@ -742,17 +745,76 @@ const SNAPSHOT_EXPRESSION = String.raw`(() => {
     return style.display !== 'none' && style.visibility !== 'hidden'
       && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
   };
+  const dataIdentity = (node) => Object.fromEntries((node?.getAttributeNames?.() ?? [])
+    .filter((name) => name.startsWith('data-'))
+    .map((name) => [name, node.getAttribute(name)]));
+  const accessibleName = (node) => {
+    const ariaLabel = String(node?.getAttribute?.('aria-label') ?? '').trim();
+    if (ariaLabel) return ariaLabel;
+    const labelledBy = String(node?.getAttribute?.('aria-labelledby') ?? '').trim();
+    if (labelledBy) {
+      const labelledText = labelledBy.split(/\s+/u)
+        .map((id) => text(document.getElementById(id)))
+        .filter(Boolean)
+        .join(' ');
+      if (labelledText) return labelledText;
+    }
+    return text(node);
+  };
   const breadcrumbs = [...document.querySelectorAll('.breadcrumb-item, .namespace-breadcrumbs li')].map((item) => {
     const crumb = item.querySelector('.crumb, a, [aria-current="page"]');
+    const visibleLabel = text(crumb);
+    const canonicalHref = crumb?.getAttribute('href') ?? null;
+    const resourceHref = crumb?.getAttribute('data-hal-href') ?? null;
     return {
-      text: text(crumb),
+      text: visibleLabel,
+      visibleLabel,
+      accessibleName: accessibleName(crumb),
       tag: crumb?.tagName ?? null,
-      href: crumb?.getAttribute('href') ?? null,
+      href: canonicalHref,
+      canonicalHref,
+      resourceHref,
+      dataIdentity: dataIdentity(crumb),
       current: crumb?.getAttribute('aria-current') === 'page',
       inert: crumb?.getAttribute('aria-disabled') === 'true'
         || crumb?.classList.contains('crumb--inert') === true,
     };
   });
+  const headingNode = document.querySelector('#view-region h1');
+  const headingContext = headingNode?.closest('[data-widget-id], .page-heading') ?? headingNode;
+  const heading = {
+    visibleLabel: text(headingNode),
+    accessibleName: accessibleName(headingNode),
+    dataIdentity: dataIdentity(headingContext),
+  };
+  const entityCards = [...document.querySelectorAll('.entity-card')].map((card) => {
+    const titleNode = card.querySelector('.entity-title');
+    const visibleLabel = text(titleNode);
+    const canonicalHref = card.getAttribute('href');
+    const resourceHref = card.getAttribute('data-hal-href');
+    return {
+      type: card.classList.contains('entity-card--repository') ? 'repository'
+        : card.classList.contains('entity-card--group') ? 'group' : 'unknown',
+      visibleLabel,
+      accessibleName: accessibleName(card),
+      canonicalHref,
+      resourceHref,
+      dataIdentity: dataIdentity(card),
+      visible: visible(card) && visible(titleNode),
+      tag: card.tagName,
+    };
+  });
+  const repositoryIdentityNode = document.querySelector('[data-widget-id="repository-identity"]');
+  const repositoryCanonicalPath = repositoryIdentityNode?.getAttribute('data-repository-path') ?? null;
+  const owningNamespaceCrumbs = breadcrumbs.slice(1, -1);
+  const owningNamespaceContext = {
+    visibleLabel: owningNamespaceCrumbs.map((crumb) => crumb.visibleLabel).join(' / '),
+    navigable: owningNamespaceCrumbs.length > 0
+      && owningNamespaceCrumbs.every((crumb) => crumb.tag === 'A'
+        && typeof crumb.canonicalHref === 'string' && crumb.canonicalHref.length > 0
+        && typeof crumb.resourceHref === 'string' && crumb.resourceHref.length > 0),
+    crumbs: owningNamespaceCrumbs,
+  };
   const repositoryTitle = text(document.querySelector('.view-stack--repository h1, [data-widget-id="repository-identity"] h1'));
   const activeTabNode = document.querySelector('.repository-tab--active, [data-widget-id="code-navigation"][aria-current="page"], [data-widget-id="commits-navigation"][aria-current="page"], [data-widget-id="pull-requests-navigation"][aria-current="page"]');
   const tabSemanticLabel = (node) => {
@@ -778,10 +840,14 @@ const SNAPSHOT_EXPRESSION = String.raw`(() => {
   return {
     url: location.href,
     documentTitle: document.title,
-    h1: text(document.querySelector('#view-region h1')),
+    h1: heading.visibleLabel,
+    heading,
     bodyText: bodyText.slice(0, 1200),
     breadcrumbs,
+    entityCards,
+    owningNamespaceContext,
     repositoryTitle,
+    repositoryCanonicalPath,
     activeTab,
     activeTabText,
     activeTabMetric,
@@ -842,8 +908,11 @@ function summarizeSnapshot(value) {
   return {
     url: value.url,
     h1: value.h1,
+    heading: value.heading,
     breadcrumbs: value.breadcrumbs,
+    owningNamespaceContext: value.owningNamespaceContext,
     repositoryTitle: value.repositoryTitle,
+    repositoryCanonicalPath: value.repositoryCanonicalPath,
     activeTab: value.activeTab,
     activeTabText: value.activeTabText,
     activeTabMetric: value.activeTabMetric,
@@ -872,8 +941,11 @@ function compactLocation(value) {
   return {
     url: value.url,
     h1: value.h1,
+    heading: value.heading,
     breadcrumbs: value.breadcrumbs,
+    owningNamespaceContext: value.owningNamespaceContext,
     repositoryTitle: value.repositoryTitle,
+    repositoryCanonicalPath: value.repositoryCanonicalPath,
     activeTab: value.activeTab,
     activeTabText: value.activeTabText,
     activeTabMetric: value.activeTabMetric,
@@ -1778,16 +1850,72 @@ function rootBreadcrumbCorrect(value) {
     && crumbs[0]?.current === true;
 }
 
+function routeFromRelativeHref(href) {
+  if (typeof href !== 'string' || href.length === 0) return { valid: false };
+  try {
+    return parseCanonicalHash(new URL(href, LIVE_ENTRY).href);
+  } catch {
+    return { valid: false };
+  }
+}
+
 function repositoryBreadcrumbCorrect(value) {
-  const legacy = ['Groups', 'manticore', PARENT_NAMESPACE, REPOSITORY_PATH];
-  const segmented = ['manticore', 'magrathea', 'git'];
   const crumbs = value?.breadcrumbs ?? [];
-  const labels = crumbs.map((crumb) => crumb.text);
-  return value?.repositoryTitle === REPOSITORY_PATH
-    && crumbs.at(-1)?.current === true
-    && ((labels.length === legacy.length && legacy.every((label, index) => labels[index] === label))
-      || (labels.length === segmented.length
-        && segmented.every((label, index) => labels[index] === label)));
+  const rootRoute = routeFromRelativeHref(crumbs[0]?.canonicalHref ?? crumbs[0]?.href);
+  const rootGroupRoute = routeFromRelativeHref(crumbs[1]?.canonicalHref ?? crumbs[1]?.href);
+  const owningGroupRoute = routeFromRelativeHref(crumbs[2]?.canonicalHref ?? crumbs[2]?.href);
+  return value?.repositoryCanonicalPath === REPOSITORY_PATH
+    && crumbs.length === 4
+    && rootRoute.valid && rootRoute.kind === 'groups'
+    && rootGroupRoute.valid && rootGroupRoute.kind === 'group'
+    && owningGroupRoute.valid && owningGroupRoute.kind === 'group'
+    && rootGroupRoute.groupId !== owningGroupRoute.groupId
+    && crumbs[1]?.resourceHref?.endsWith(rootGroupRoute.groupId) === true
+    && crumbs[2]?.resourceHref?.endsWith(owningGroupRoute.groupId) === true
+    && crumbs.at(-1)?.current === true;
+}
+
+function expectedLocalBreadcrumbs(key) {
+  if (key === 'groups') return ['Groups'];
+  if (key === 'manticore') return ['Groups', 'manticore'];
+  if (key === 'manticore/magrathea' || key === 'repository-collection') {
+    return ['Groups', 'manticore', 'magrathea'];
+  }
+  return ['Groups', 'manticore', 'magrathea', 'git'];
+}
+
+function labelsExactly(actual, expected) {
+  return actual.length === expected.length
+    && expected.every((label, index) => actual[index] === label);
+}
+
+function labelsHaveNoAncestorPrefix(labels) {
+  return labels.every((label, index) => {
+    if (index === 0) return label === 'Groups';
+    if (label.includes('/')) return false;
+    return !labels.slice(1, index).some((ancestor) => (
+      label.startsWith(`${ancestor}/`) || label.startsWith(`${ancestor} /`)
+    ));
+  });
+}
+
+function accessibleNameContainsLocalLabel(accessibleName, localLabel) {
+  return normalizedText(accessibleName).toLocaleLowerCase('en-US')
+    .includes(normalizedText(localLabel).toLocaleLowerCase('en-US'));
+}
+
+function localDestinationPresentationCorrect(key, value) {
+  const labels = breadcrumbTexts(value);
+  const expectedBreadcrumbs = expectedLocalBreadcrumbs(key);
+  const expectedHeading = key === 'groups' ? 'Groups'
+    : key === 'manticore' ? 'manticore'
+      : key === 'manticore/magrathea' || key === 'repository-collection'
+        ? 'magrathea' : 'git';
+  const repositoryDestination = expectedBreadcrumbs.length === 4;
+  return value?.heading?.visibleLabel === expectedHeading
+    && labelsExactly(labels, expectedBreadcrumbs)
+    && labelsHaveNoAncestorPrefix(labels)
+    && (!repositoryDestination || value?.repositoryCanonicalPath === REPOSITORY_PATH);
 }
 
 function parseCanonicalHash(url) {
@@ -1870,35 +1998,47 @@ function canonicalRouteMatches(destinationKey, url) {
 }
 
 function destinationMatches(key, value) {
+  const routeMatches = canonicalRouteMatches(key, value?.url);
+  const hasRepositoryCardIdentity = value?.entityCards?.some((card) => (
+    card.type === 'repository'
+      && typeof card.canonicalHref === 'string'
+      && typeof card.resourceHref === 'string'
+  ));
   switch (key) {
     case 'manticore':
-      return value?.groupView === true && value?.h1 === 'manticore';
+      return routeMatches && value?.groupView === true && (value?.breadcrumbs?.length ?? 0) === 2;
     case 'manticore/magrathea':
-      return value?.groupView === true && value?.h1 === PARENT_NAMESPACE;
+      return routeMatches && value?.groupView === true
+        && (value?.breadcrumbs?.length ?? 0) === 3 && hasRepositoryCardIdentity;
     case 'repository-code':
-      return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
+      return routeMatches && value?.repositoryView === true
+        && value?.repositoryCanonicalPath === REPOSITORY_PATH
         && value?.activeTab === 'Code' && /\bmain\b/i.test(value?.currentRef ?? '');
     case 'repository-commits':
-      return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
+      return routeMatches && value?.repositoryView === true
+        && value?.repositoryCanonicalPath === REPOSITORY_PATH
         && value?.activeTab === 'Commits' && (value?.commitItems?.length ?? 0) > 0;
     case 'project.md':
-      return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
+      return routeMatches && value?.repositoryView === true
+        && value?.repositoryCanonicalPath === REPOSITORY_PATH
         && value?.activeTab === 'Code' && value?.blobHeading === 'project.md'
         && normalizedText(value?.blobText).length > 0;
     case 'pull-requests':
-      return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
+      return routeMatches && value?.repositoryView === true
+        && value?.repositoryCanonicalPath === REPOSITORY_PATH
         && value?.activeTab === 'Pull requests'
         && value?.pullRequestEntries?.some((entry) => entry.id === '42');
     case 'pull-request-42':
-      return value?.repositoryView === true && value?.repositoryTitle === REPOSITORY_PATH
+      return routeMatches && value?.repositoryView === true
+        && value?.repositoryCanonicalPath === REPOSITORY_PATH
         && value?.activeTab === 'Pull requests'
         && /42/.test(value?.pullRequestDetail ?? '')
         && normalizedText(value?.pullRequestStatus).length > 0;
     case 'repository-collection':
-      return value?.groupView === true && value?.h1 === PARENT_NAMESPACE
-        && value?.bodyText?.includes(REPOSITORY_PATH);
+      return routeMatches && value?.groupView === true
+        && (value?.breadcrumbs?.length ?? 0) === 3 && hasRepositoryCardIdentity;
     case 'groups':
-      return rootBreadcrumbCorrect(value);
+      return routeMatches && rootBreadcrumbCorrect(value);
     default:
       return false;
   }
@@ -1947,6 +2087,9 @@ async function inspectV3Surface(cdp, viewportName) {
         tag: node?.tagName ?? null,
         text: text(node),
         accessibleText: accessibleText(node),
+        dataIdentity: Object.fromEntries((node?.getAttributeNames?.() ?? [])
+          .filter((name) => name.startsWith('data-'))
+          .map((name) => [name, node.getAttribute(name)])),
         rect: rect(node),
       }];
     }));
@@ -2310,6 +2453,233 @@ function deriveBackendTruth(requests, repositoryId) {
   };
 }
 
+function deriveNavigationIdentities(requests, {
+  manticoreGroupId,
+  parentGroupId,
+  repositoryId,
+}) {
+  const rootRequest = latestJsonRequest(requests, (url) => url.pathname === '/api/groups');
+  const manticoreRequest = latestJsonRequest(requests, (url) => (
+    url.pathname === `/api/groups/${manticoreGroupId}`
+  ));
+  const parentRequest = latestJsonRequest(requests, (url) => (
+    url.pathname === `/api/groups/${parentGroupId}`
+  ));
+  const repositoryRequest = latestJsonRequest(requests, (url) => (
+    url.pathname === `/api/repositories/${repositoryId}`
+  ));
+  const rootGroup = rootRequest?.responseJson?.groups?.find((group) => (
+    group.groupId === manticoreGroupId
+  ));
+  const childGroup = manticoreRequest?.responseJson?.children?.find((group) => (
+    group.groupId === parentGroupId
+  ));
+  const repositorySummary = parentRequest?.responseJson?.repositories?.find((repository) => (
+    repository.repositoryId === repositoryId
+  ));
+  const groupIdentity = (value, request) => value == null ? null : ({
+    kind: 'group',
+    groupId: value.groupId,
+    slug: value.slug,
+    canonicalRoute: value.route,
+    canonicalHref: `#/groups/${value.groupId}`,
+    resourceHref: value._links?.self?.href ?? `/api/groups/${value.groupId}`,
+    bodySha256: request?.responseBodySha256 ?? null,
+  });
+  const repositoryValue = repositoryRequest?.responseJson ?? repositorySummary;
+  return {
+    rootCollection: rootRequest == null ? null : {
+      kind: 'group-collection',
+      canonicalHref: '#/groups',
+      resourceHref: '/api/groups',
+      bodySha256: rootRequest.responseBodySha256,
+    },
+    manticore: groupIdentity(manticoreRequest?.responseJson ?? rootGroup, manticoreRequest ?? rootRequest),
+    magrathea: groupIdentity(parentRequest?.responseJson ?? childGroup, parentRequest ?? manticoreRequest),
+    repository: repositoryValue == null ? null : {
+      kind: 'repository',
+      repositoryId: repositoryValue.repositoryId,
+      name: repositoryValue.name,
+      canonicalPath: repositoryValue.canonicalPath,
+      canonicalHref: `#/repositories/${repositoryValue.repositoryId}/code`,
+      resourceHref: repositoryValue._links?.self?.href
+        ?? `/api/repositories/${repositoryValue.repositoryId}`,
+      parentGroupId: repositoryValue.parentGroupId ?? parentGroupId,
+      bodySha256: repositoryRequest?.responseBodySha256 ?? parentRequest?.responseBodySha256 ?? null,
+    },
+  };
+}
+
+function cardForIdentity(snapshotValue, type, identity) {
+  const stableId = identity?.groupId ?? identity?.repositoryId;
+  if (stableId == null) return null;
+  return snapshotValue?.entityCards?.find((card) => (
+    card.type === type
+      && [card.canonicalHref, card.resourceHref, ...Object.values(card.dataIdentity ?? {})]
+        .some((value) => String(value ?? '').includes(stableId))
+  )) ?? null;
+}
+
+function createLocalLabelJourneyEvidence({
+  viewportName,
+  root,
+  group,
+  subgroup,
+  repository,
+  identities,
+}) {
+  const rootGroupCard = cardForIdentity(root, 'group', identities.manticore);
+  const childGroupCard = cardForIdentity(group, 'group', identities.magrathea);
+  const repositoryCard = cardForIdentity(subgroup, 'repository', identities.repository);
+  const step = ({
+    key,
+    snapshotValue,
+    card,
+    expectedHeading,
+    expectedCardLabel,
+    currentIdentity,
+    cardIdentity,
+  }) => ({
+    key,
+    expected: {
+      heading: expectedHeading,
+      cardLabel: expectedCardLabel,
+      breadcrumbs: expectedLocalBreadcrumbs(key),
+    },
+    visiblePresentation: {
+      card,
+      heading: snapshotValue?.heading ?? null,
+      breadcrumbLabels: breadcrumbTexts(snapshotValue),
+      breadcrumbs: snapshotValue?.breadcrumbs ?? [],
+      owningNamespaceContext: snapshotValue?.owningNamespaceContext ?? null,
+    },
+    canonicalIdentity: {
+      browserLocation: snapshotValue?.url ?? null,
+      repositoryCanonicalPath: snapshotValue?.repositoryCanonicalPath ?? null,
+      currentResource: currentIdentity,
+      cardResource: cardIdentity,
+    },
+  });
+  return {
+    viewportName,
+    steps: [
+      step({
+        key: 'groups',
+        snapshotValue: root,
+        card: rootGroupCard,
+        expectedHeading: 'Groups',
+        expectedCardLabel: 'manticore',
+        currentIdentity: identities.rootCollection,
+        cardIdentity: identities.manticore,
+      }),
+      step({
+        key: 'manticore',
+        snapshotValue: group,
+        card: childGroupCard,
+        expectedHeading: 'manticore',
+        expectedCardLabel: 'magrathea',
+        currentIdentity: identities.manticore,
+        cardIdentity: identities.magrathea,
+      }),
+      step({
+        key: 'manticore/magrathea',
+        snapshotValue: subgroup,
+        card: repositoryCard,
+        expectedHeading: 'magrathea',
+        expectedCardLabel: 'git',
+        currentIdentity: identities.magrathea,
+        cardIdentity: identities.repository,
+      }),
+      step({
+        key: 'repository-code',
+        snapshotValue: repository,
+        card: repositoryCard,
+        expectedHeading: 'git',
+        expectedCardLabel: 'git',
+        currentIdentity: identities.repository,
+        cardIdentity: identities.repository,
+      }),
+    ],
+  };
+}
+
+function localLabelCaptureComplete(journey) {
+  return journey?.steps?.length === 4 && journey.steps.every((step) => {
+    const card = step.visiblePresentation.card;
+    const heading = step.visiblePresentation.heading;
+    const breadcrumbs = step.visiblePresentation.breadcrumbs;
+    return card?.visible === true
+      && typeof card.visibleLabel === 'string'
+      && typeof card.accessibleName === 'string'
+      && typeof card.canonicalHref === 'string'
+      && typeof card.resourceHref === 'string'
+      && Object.prototype.hasOwnProperty.call(card, 'dataIdentity')
+      && typeof heading?.visibleLabel === 'string'
+      && typeof heading?.accessibleName === 'string'
+      && breadcrumbs.length === step.expected.breadcrumbs.length
+      && breadcrumbs.every((crumb) => Object.prototype.hasOwnProperty.call(crumb, 'visibleLabel')
+        && Object.prototype.hasOwnProperty.call(crumb, 'accessibleName')
+        && Object.prototype.hasOwnProperty.call(crumb, 'canonicalHref')
+        && Object.prototype.hasOwnProperty.call(crumb, 'resourceHref')
+        && Object.prototype.hasOwnProperty.call(crumb, 'dataIdentity'))
+      && step.canonicalIdentity.currentResource != null
+      && step.canonicalIdentity.cardResource != null
+      && canonicalRouteMatches(step.key, step.canonicalIdentity.browserLocation);
+  });
+}
+
+function localGroupPresentationCorrect(journey) {
+  const [root, group, subgroup] = journey.steps;
+  return root.visiblePresentation.heading?.visibleLabel === 'Groups'
+    && root.visiblePresentation.card?.visibleLabel === 'manticore'
+    && group.visiblePresentation.heading?.visibleLabel === 'manticore'
+    && group.visiblePresentation.card?.visibleLabel === 'magrathea'
+    && subgroup.visiblePresentation.heading?.visibleLabel === 'magrathea'
+    && group.canonicalIdentity.cardResource?.canonicalRoute === PARENT_NAMESPACE
+    && subgroup.canonicalIdentity.currentResource?.canonicalRoute === PARENT_NAMESPACE;
+}
+
+function localRepositoryPresentationCorrect(journey) {
+  const subgroup = journey.steps[2];
+  const repository = journey.steps[3];
+  const owningNamespace = repository.visiblePresentation.owningNamespaceContext;
+  return subgroup.visiblePresentation.card?.visibleLabel === 'git'
+    && repository.visiblePresentation.card?.visibleLabel === 'git'
+    && repository.visiblePresentation.heading?.visibleLabel === 'git'
+    && owningNamespace?.visibleLabel === 'manticore / magrathea'
+    && owningNamespace?.navigable === true
+    && repository.canonicalIdentity.repositoryCanonicalPath === REPOSITORY_PATH
+    && repository.canonicalIdentity.currentResource?.canonicalPath === REPOSITORY_PATH
+    && repository.canonicalIdentity.currentResource?.name === 'git';
+}
+
+function localBreadcrumbPresentationCorrect(journey) {
+  return journey.steps.every((step) => {
+    const labels = step.visiblePresentation.breadcrumbLabels;
+    return labelsExactly(labels, step.expected.breadcrumbs)
+      && labelsHaveNoAncestorPrefix(labels);
+  });
+}
+
+function localAccessiblePresentationCorrect(journey) {
+  return journey.steps.every((step) => {
+    const card = step.visiblePresentation.card;
+    const heading = step.visiblePresentation.heading;
+    const breadcrumbs = step.visiblePresentation.breadcrumbs;
+    return card?.visibleLabel === step.expected.cardLabel
+      && accessibleNameContainsLocalLabel(card?.accessibleName, step.expected.cardLabel)
+      && heading?.visibleLabel === step.expected.heading
+      && accessibleNameContainsLocalLabel(heading?.accessibleName, step.expected.heading)
+      && breadcrumbs.every((crumb, index) => (
+        crumb.visibleLabel === step.expected.breadcrumbs[index]
+          && accessibleNameContainsLocalLabel(
+            crumb.accessibleName,
+            step.expected.breadcrumbs[index],
+          )
+      ));
+  });
+}
+
 async function inspectDisplayedIconAssets(surface, expectedIds) {
   const liveOrigin = new URL(LIVE_ORIGIN).origin;
   const displayedById = new Map(surface.icons.map((icon) => [icon.id, icon]));
@@ -2428,7 +2798,7 @@ async function inspectIconProvenance(surface) {
     evidence.passed = evidence.explicitProvenanceReference
       && evidence.provenanceSameOrigin
       && evidence.manifestSha256 === EXPECTED_ICON_PROVENANCE_SHA256
-      && evidence.baselineId === BASELINE_ID
+      && evidence.baselineId === RETAINED_BASELINE_ID
       && evidence.authorizationStatus === 'authorized'
       && sameStringSet(evidence.ids, expectedIds)
       && evidence.copiedCount === 5
@@ -2488,7 +2858,9 @@ async function exerciseUnavailableResponse(cdp, recorder, initialSurface) {
     return {
       bodyExcerpt: body.slice(0, 800),
       disclosedUnavailable: /unavailable|not found|forbidden|could not be loaded/i.test(body),
-      staleRepositoryIdentity: body.includes(${JSON.stringify(REPOSITORY_PATH)}),
+      staleRepositoryIdentity: body.includes(${JSON.stringify(REPOSITORY_PATH)})
+        || document.querySelector('[data-widget-id="repository-identity"]')
+          ?.getAttribute('data-repository-path') === ${JSON.stringify(REPOSITORY_PATH)},
       derived,
       staleDerivedValues,
     };
@@ -2577,6 +2949,7 @@ async function inspectNarrowLayout(cdp) {
     return {
       viewport: { width: innerWidth, height: innerHeight },
       title: text(title),
+      repositoryCanonicalPath: repositoryIdentity?.getAttribute('data-repository-path') ?? null,
       currentBreadcrumb: text(current),
       activeTab: text(activeTab),
       selectedRef: text(ref),
@@ -2754,9 +3127,8 @@ async function main() {
   async function openMagrathea(prefix, viewportName, journey) {
     return pointer(
       `${prefix}:manticore-magrathea`,
-      locator('.entity-title--link', PARENT_NAMESPACE),
-      `document.querySelector('.view-stack--group h1')?.textContent.trim() === ${JSON.stringify(PARENT_NAMESPACE)}
-        && document.querySelector('#view-region')?.getAttribute('aria-busy') !== 'true'`,
+      locator('.entity-card--group .entity-title--link'),
+      destinationReadyExpression('manticore/magrathea'),
       viewportName,
       journey,
     );
@@ -2765,7 +3137,7 @@ async function main() {
   async function openGit(prefix, viewportName, journey) {
     return pointer(
       `${prefix}:manticore-magrathea-git`,
-      locator('.entity-title--link', REPOSITORY_PATH),
+      locator('.entity-card--repository .entity-title--link'),
       destinationReadyExpression('repository-code'),
       viewportName,
       journey,
@@ -2924,6 +3296,7 @@ async function main() {
     // Narrow physical-pointer journey repeats every active destination.
     await setViewport(cdp, VIEWPORTS.narrow);
     await openRoot(cdp);
+    const narrowRoot = await snapshot(cdp);
     const narrowManticore = await openManticore('narrow', 'narrow', 'narrow-required');
     destinations.narrow.push({ key: 'manticore', snapshot: await snapshot(cdp), action: narrowManticore.name });
     const narrowMagrathea = await openMagrathea('narrow', 'narrow', 'narrow-required');
@@ -3033,12 +3406,12 @@ async function main() {
         },
         {
           name: `${prefix}:manticore-magrathea`,
-          target: locator('.entity-title--link', PARENT_NAMESPACE),
+          target: locator('.entity-card--group .entity-title--link'),
           ready: destinationReadyExpression('manticore/magrathea'),
         },
         {
           name: `${prefix}:manticore-magrathea-git`,
-          target: locator('.entity-title--link', REPOSITORY_PATH),
+          target: locator('.entity-card--repository .entity-title--link'),
           ready: destinationReadyExpression('repository-code'),
         },
         {
@@ -3156,6 +3529,55 @@ async function main() {
     const repositoryId = repositoryIds[0] ?? null;
     const backendTruth = repositoryId == null ? deriveBackendTruth([], '')
       : deriveBackendTruth(allRequests, repositoryId);
+    const navigationIdentities = deriveNavigationIdentities(allRequests, {
+      manticoreGroupId,
+      parentGroupId,
+      repositoryId,
+    });
+    const destinationSnapshot = (viewportName, key) => destinations[viewportName]
+      .find((destination) => destination.key === key)?.snapshot ?? null;
+    const localLabelJourneys = {
+      desktop: createLocalLabelJourneyEvidence({
+        viewportName: 'desktop-1440x900',
+        root: desktopRoot,
+        group: destinationSnapshot('desktop', 'manticore'),
+        subgroup: destinationSnapshot('desktop', 'manticore/magrathea'),
+        repository: desktopRepositoryInitial,
+        identities: navigationIdentities,
+      }),
+      narrow: createLocalLabelJourneyEvidence({
+        viewportName: 'narrow-390x844',
+        root: narrowRoot,
+        group: destinationSnapshot('narrow', 'manticore'),
+        subgroup: destinationSnapshot('narrow', 'manticore/magrathea'),
+        repository: narrowRepositoryInitial,
+        identities: navigationIdentities,
+      }),
+    };
+    const localLabelRestorationEvidence = {
+      history: {
+        backKey: historyExercise.expectedBackKey,
+        back: historyExercise.back,
+        forwardKey: historyExercise.expectedForwardKey,
+        forward: historyExercise.forward,
+      },
+      destinations: restoration.map((result) => ({
+        key: result.key,
+        url: result.url,
+        direct: result.direct,
+        reload: result.reload,
+        directLocalLabels: localDestinationPresentationCorrect(result.key, result.direct),
+        reloadLocalLabels: localDestinationPresentationCorrect(result.key, result.reload),
+      })),
+    };
+    const localLabelsRestored = historyExercise.backReady
+      && historyExercise.forwardReady
+      && localDestinationPresentationCorrect(historyExercise.expectedBackKey, historyExercise.back)
+      && localDestinationPresentationCorrect(historyExercise.expectedForwardKey, historyExercise.forward)
+      && localLabelRestorationEvidence.destinations.length === SEMANTIC_DESTINATION_KEYS.length
+      && localLabelRestorationEvidence.destinations.every((result) => (
+        result.directLocalLabels && result.reloadLocalLabels
+      ));
     const changingRequiredActions = [...desktopRequired, ...narrowRequired]
       .filter((action) => !SAME_DESTINATION_ACTION_NAMES.has(action.name));
     const currentCodeInspections = [desktopCode, narrowCode];
@@ -3261,7 +3683,7 @@ async function main() {
     );
     recordCheck(
       'repositoryCodeShowsMainLatestCommitAndProjectFile',
-      desktopRepositoryInitial.repositoryTitle === REPOSITORY_PATH
+      desktopRepositoryInitial.repositoryCanonicalPath === REPOSITORY_PATH
         && /\bmain\b/i.test(desktopRepositoryInitial.currentRef)
         && normalizedText(desktopRepositoryInitial.latestCommit).length > 0
         && desktopRepositoryInitial.fileEntries.includes('project.md'),
@@ -3310,12 +3732,22 @@ async function main() {
     recordCheck(
       'canonicalRepositoryBreadcrumbPreserved',
       repositorySnapshots.every(repositoryBreadcrumbCorrect),
-      repositorySnapshots.map((value) => breadcrumbTexts(value)),
+      repositorySnapshots.map((value) => ({
+        labels: breadcrumbTexts(value),
+        breadcrumbs: value?.breadcrumbs,
+        repositoryCanonicalPath: value?.repositoryCanonicalPath,
+      })),
     );
     recordCheck(
       'fullRepositoryTitlePreserved',
-      repositorySnapshots.every((value) => value?.repositoryTitle === REPOSITORY_PATH),
-      repositorySnapshots.map((value) => ({ title: value?.repositoryTitle, section: value?.activeTab, file: value?.blobHeading, pr: value?.pullRequestDetail })),
+      repositorySnapshots.every((value) => value?.repositoryCanonicalPath === REPOSITORY_PATH),
+      repositorySnapshots.map((value) => ({
+        visibleTitle: value?.repositoryTitle,
+        canonicalPath: value?.repositoryCanonicalPath,
+        section: value?.activeTab,
+        file: value?.blobHeading,
+        pr: value?.pullRequestDetail,
+      })),
     );
     recordCheck(
       'repositoryCollectionPreservesFullNamespace',
@@ -3402,7 +3834,7 @@ async function main() {
       historyExercise.expectedForwardKey === 'repository-collection'
         && historyExercise.forwardReady
         && canonicalRouteMatches('repository-collection', historyExercise.forward?.url)
-        && historyExercise.forward?.h1 === PARENT_NAMESPACE,
+        && historyExercise.forward?.groupView === true,
       historyExercise,
     );
     recordCheck(
@@ -3449,7 +3881,8 @@ async function main() {
     );
     recordCheck(
       'narrowCanonicalContextVisible',
-      narrowLayout.title === REPOSITORY_PATH
+      narrowLayout.repositoryCanonicalPath === REPOSITORY_PATH
+        && normalizedText(narrowLayout.title).length > 0
         && /^Code\b/i.test(narrowLayout.activeTab)
         && /\bmain\b/i.test(narrowLayout.selectedRef)
         && narrowLayout.repositoryIdentityVisible && narrowLayout.breadcrumbVisible
@@ -3626,11 +4059,19 @@ async function main() {
         && backendTruth.commits?.capturedTip === backendTruth.tree?.commitId
         && treePaths.join('|') === 'pom.xml|project.md|src'
         && desktopV3Surface.rootRows.join('|') === treePaths.join('|')
-        && widgetText('repository-identity').includes(REPOSITORY_PATH)
+        && desktopV3Surface.widgetDetails['repository-identity']
+          ?.dataIdentity?.['data-repository-path'] === REPOSITORY_PATH
         && /\bmain\b/i.test(widgetText('current-ref'))
         && widgetText('latest-commit').includes(backendTruth.tree?.commitId ?? '__missing__')
         && desktopV3Surface.widgetDetails['file-workbench']?.visible,
-      { backendTruth, repositoryIdentity: widgetText('repository-identity'), currentRef: widgetText('current-ref'), latestCommit: widgetText('latest-commit'), rootRows: desktopV3Surface.rootRows },
+      {
+        backendTruth,
+        repositoryIdentity: widgetText('repository-identity'),
+        repositoryIdentityData: desktopV3Surface.widgetDetails['repository-identity']?.dataIdentity,
+        currentRef: widgetText('current-ref'),
+        latestCommit: widgetText('latest-commit'),
+        rootRows: desktopV3Surface.rootRows,
+      },
       'v3',
     );
     recordCheck(
@@ -3882,9 +4323,94 @@ async function main() {
       'v3',
     );
 
+    const retainedCheckNamesBeforeExtension = Object.keys(checks);
+    const plannedCapabilityDepthEvidence = {
+      baselineId: BASELINE_ID,
+      classification: 'gap-disclosure-only',
+      note: 'Seven visible Planned widgets are gap disclosure only; they are not implemented capabilities.',
+      disclosedGapCount: plannedEvidence.length,
+      implementedCapabilityCount: 0,
+      plannedWidgetIds: plannedEvidence.map((item) => item.id),
+      missingRelationDisclosures: plannedEvidence.map((item) => ({
+        id: item.id,
+        missingRelationReason: item.missingRelationReason,
+        plannedActionableCount: item.plannedActionableCount,
+        hrefCount: item.hrefCount,
+      })),
+      advertisedRepositoryRelations: backendTruth.repository?.relations ?? [],
+    };
+    recordCheck(
+      'retained61ChecksAndSeparatedLocalLabelEvidence',
+      retainedCheckNamesBeforeExtension.length === RETAINED_CHECK_COUNT
+        && new Set(retainedCheckNamesBeforeExtension).size === RETAINED_CHECK_COUNT
+        && localLabelCaptureComplete(localLabelJourneys.desktop)
+        && localLabelCaptureComplete(localLabelJourneys.narrow),
+      {
+        retainedBaselineId: RETAINED_BASELINE_ID,
+        expectedRetainedCheckCount: RETAINED_CHECK_COUNT,
+        retainedCheckNames: retainedCheckNamesBeforeExtension,
+        navigationIdentities,
+        journeys: localLabelJourneys,
+      },
+      LOCAL_LABEL_CATEGORY,
+    );
+    recordCheck(
+      'localGroupCardsAndHeadingsUseLocalSlugsAtBothViewports',
+      localGroupPresentationCorrect(localLabelJourneys.desktop)
+        && localGroupPresentationCorrect(localLabelJourneys.narrow),
+      localLabelJourneys,
+      LOCAL_LABEL_CATEGORY,
+    );
+    recordCheck(
+      'localRepositoryCardHeadingAndOwningNamespaceAtBothViewports',
+      localRepositoryPresentationCorrect(localLabelJourneys.desktop)
+        && localRepositoryPresentationCorrect(localLabelJourneys.narrow),
+      localLabelJourneys,
+      LOCAL_LABEL_CATEGORY,
+    );
+    recordCheck(
+      'localBreadcrumbsAreExactSegmentsWithoutAncestorPrefixesAtBothViewports',
+      localBreadcrumbPresentationCorrect(localLabelJourneys.desktop)
+        && localBreadcrumbPresentationCorrect(localLabelJourneys.narrow),
+      localLabelJourneys,
+      LOCAL_LABEL_CATEGORY,
+    );
+    recordCheck(
+      'localLabelsRestoreAcrossHistoryReloadAndDirectOpen',
+      localLabelsRestored,
+      localLabelRestorationEvidence,
+      LOCAL_LABEL_CATEGORY,
+    );
+    recordCheck(
+      'accessibleNamesContainRatherThanReplaceVisibleLocalLabels',
+      localAccessiblePresentationCorrect(localLabelJourneys.desktop)
+        && localAccessiblePresentationCorrect(localLabelJourneys.narrow),
+      localLabelJourneys,
+      LOCAL_LABEL_CATEGORY,
+    );
+    recordCheck(
+      'plannedWidgetsDiscloseGapsWithoutImplementingCapabilities',
+      plannedCapabilityDepthEvidence.disclosedGapCount === 7
+        && plannedCapabilityDepthEvidence.implementedCapabilityCount === 0
+        && plannedEvidence.every((item) => item.present
+          && item.visible
+          && item.plannedLabelVisible
+          && item.missingRelationReason
+          && item.plannedActionableCount === 0
+          && item.hrefCount === 0
+          && item.handlerAttributes.length === 0),
+      plannedCapabilityDepthEvidence,
+      LOCAL_LABEL_CATEGORY,
+    );
+
     const failedChecks = Object.entries(checks).filter(([, passed]) => !passed).map(([name]) => name);
     const passedChecks = Object.entries(checks).filter(([, passed]) => passed).map(([name]) => name);
-    const categoryInventory = Object.fromEntries(['harness', 'retained', 'v3'].map((category) => {
+    const categoryInventory = Object.fromEntries([
+      'harness',
+      'retained',
+      'v3',
+      LOCAL_LABEL_CATEGORY,
+    ].map((category) => {
       const names = Object.keys(checks).filter((name) => checkCategories[name] === category);
       const passed = names.filter((name) => checks[name]);
       const failed = names.filter((name) => !checks[name]);
@@ -3899,15 +4425,33 @@ async function main() {
     const failedHarnessChecks = categoryInventory.harness.failedChecks;
     const failedRetainedChecks = categoryInventory.retained.failedChecks;
     const failedV3Checks = categoryInventory.v3.failedChecks;
+    const failedLocalLabelCapabilityDepthChecks = categoryInventory[LOCAL_LABEL_CATEGORY].failedChecks;
+    const retainedCheckCount = categoryInventory.harness.total
+      + categoryInventory.retained.total
+      + categoryInventory.v3.total;
+    const retainedCheckBoundary = {
+      baselineId: RETAINED_BASELINE_ID,
+      expected: RETAINED_CHECK_COUNT,
+      actual: retainedCheckCount,
+      categoryCounts: {
+        harness: categoryInventory.harness.total,
+        retained: categoryInventory.retained.total,
+        v3: categoryInventory.v3.total,
+      },
+      passed: retainedCheckCount === RETAINED_CHECK_COUNT
+        && retainedCheckNamesBeforeExtension.length === RETAINED_CHECK_COUNT,
+    };
     const outcome = failedChecks.length === 0 ? 'GREEN' : 'RED';
     const finalizedArtifacts = await finalizeScreenshotArtifacts(artifacts, outputDir, outcome);
     const report = {
-      schema: 'req-web-003-v3-live-browser-validation-v1',
+      schema: 'req-web-003-local-labels-capability-depth-live-browser-validation-v1',
       status: failedChecks.length === 0 ? 'implemented-and-validated' : 'partial',
       outcome,
       baselineId: BASELINE_ID,
+      retainedBaselineId: RETAINED_BASELINE_ID,
+      retainedCheckBoundary,
       requirement: REQUIREMENT_ID,
-      scenario: 'Work in a truthful and reliably navigable repository workspace',
+      scenario: 'Work in a truthful, locally labelled, and reliably navigable repository workspace',
       origin: LIVE_ORIGIN,
       browser: chrome.version.Browser,
       protocolVersion: chrome.version['Protocol-Version'],
@@ -3920,6 +4464,7 @@ async function main() {
       failedHarnessChecks,
       failedRetainedChecks,
       failedV3Checks,
+      failedLocalLabelCapabilityDepthChecks,
       remainingHarnessDefectCount: failedHarnessChecks.length,
       failedAcceptance,
       checkInventory: {
@@ -3932,6 +4477,7 @@ async function main() {
         harnessDefects: failedHarnessChecks,
         retainedBehaviorFailures: failedRetainedChecks,
         exactV3Failures: failedV3Checks,
+        localLabelCapabilityDepthFailures: failedLocalLabelCapabilityDepthChecks,
       },
       acceptanceEvidence: {
         rootBreadcrumbs: checkEvidence.rootGroupsBreadcrumbCorrect,
@@ -3942,6 +4488,12 @@ async function main() {
         repositoryCollection: checkEvidence.repositoryCollectionPreservesFullNamespace,
         narrowLayout,
       },
+      localLabelEvidence: {
+        navigationIdentities,
+        journeys: localLabelJourneys,
+        restoration: localLabelRestorationEvidence,
+      },
+      capabilityDepthEvidence: plannedCapabilityDepthEvidence,
       v3Evidence: {
         backendTruth,
         desktopSurface: desktopV3Surface,
@@ -4008,8 +4560,8 @@ async function main() {
       uncaughtOrConsoleErrors: recorder.allErrors(),
       artifacts: finalizedArtifacts,
       evidenceBoundary: failedChecks.length === 0
-        ? 'Real deployed frontend and backend through the .161 auto-auth proxy; cache disabled; trusted CDP physical pointer and keyboard input; destination-specific readiness and fresh loader evidence; no Fetch interception, fixtures, stubs, DOM activation, direct location assignment, or synthetic link submission. The two PNGs are live implementation evidence and are not pixel-identity assertions.'
-        : 'Real deployed frontend and backend through the .161 auto-auth proxy; cache disabled; trusted CDP physical pointer and keyboard input; destination-specific readiness and fresh loader evidence; no Fetch interception, fixtures, stubs, DOM activation, direct location assignment, or synthetic link submission. The two PNGs are semantic RED context only and are not pixel-identity assertions.',
+        ? 'Real deployed frontend and backend through the .161 auto-auth proxy; cache disabled; trusted CDP physical pointer and keyboard input; destination-specific readiness and fresh loader evidence; no Fetch interception, fixtures, stubs, DOM activation, direct location assignment, or synthetic link submission. All prior 61 checks are retained. Seven visible Planned widgets are gap disclosure only, not implemented capabilities. The two PNGs are live implementation evidence and are not pixel-identity assertions.'
+        : 'Real deployed frontend and backend through the .161 auto-auth proxy; cache disabled; trusted CDP physical pointer and keyboard input; destination-specific readiness and fresh loader evidence; no Fetch interception, fixtures, stubs, DOM activation, direct location assignment, or synthetic link submission. All prior 61 checks are retained. Seven visible Planned widgets are gap disclosure only, not implemented capabilities. The two PNGs are semantic RED context only and are not pixel-identity assertions.',
       datasetRecordingRequested: false,
       datasetWriterStatus: 'NOT_APPLICABLE_FRONTEND',
     };
@@ -4018,7 +4570,7 @@ async function main() {
 
     if (failedChecks.length > 0) {
       throw new Error(
-        `${BASELINE_ID} RED; passed=${passedChecks.length}/${Object.keys(checks).length}; harness=${failedHarnessChecks.join(',') || 'none'}; retained=${failedRetainedChecks.join(',') || 'none'}; V3=${failedV3Checks.join(',') || 'none'}`,
+        `${BASELINE_ID} RED; passed=${passedChecks.length}/${Object.keys(checks).length}; harness=${failedHarnessChecks.join(',') || 'none'}; retained=${failedRetainedChecks.join(',') || 'none'}; V3=${failedV3Checks.join(',') || 'none'}; local-labels-capability-depth=${failedLocalLabelCapabilityDepthChecks.join(',') || 'none'}`,
       );
     }
     console.log(`LIVE_BROWSER_E2E_PASS ${BASELINE_ID} checks=${passedChecks.length}`);
