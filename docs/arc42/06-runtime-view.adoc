@@ -1,5 +1,6 @@
 = 6. Runtime View
 :toc:
+:repositoryId: \{repositoryId\}
 
 Status: *Gherkin-informed / implementation-informed and incomplete*. The current generated inventory is 97 implemented-and-validated, 5 implemented-not-e2e-validated, 6 partial, 1 placeholder, and 16 not implemented across 125 repository-unique requirements and 199 concrete cases. Runtime evidence remains bounded to each named requirement. The ungoverned vanilla Git-over-SSH path is validated through stopped-service provisioning, a production host socket, and graceful process replacement; Docker bridge E2E is not. Universal governed-push fencing/reconciliation, server-atomic multi-command behavior, generic v3 maintenance completion, signing, cross-repository safety, semantic parity, conformance/legal-action queries, canonical explanation delivery, and family migration remain partial or not implemented as recorded in the requirements appendix.
 
@@ -42,6 +43,10 @@ The earlier test-only PR-42 labelled-target identity race remains retained and r
 The recommended next bounded capability is clone/access plus branch/tag discovery. It remains absent until approved Gherkin, architecture/security admission, advertised backend relations, production behavior, and end-to-end evidence exist; membership/visibility admission is a dependency before broader collaboration claims.
 
 The explicit ephemeral test-bearer handoff and the `.161` auto-auth proxy are *test boundaries*, not production authentication. The static production shell defines no test-bearer global; an explicit harness may inject one into the no-store index, after which bootstrap moves it to process-memory state and scrubs the global before routing. The content-hashed bundle contains no injected bearer. Server-side LOCAL/OIDC admission remains authoritative, and this flow establishes neither a production login UI, proxy trust contract, nor deployment TLS.
+
+== Opened-repository Candidate Runtime Sequence
+
+Status: *research-only / non-normative / needs-review*. The current runtime remains the `REQ-WEB-003` flow above. The xref:appendix-gitlab-open-repository-view-gap-analysis.adoc[opened-repository-view gap appendix] recommends an admission-first sequence followed by relation-backed `ORV-ACCESS-*`, exact-ref `ORV-REFS-*`, bounded commit/diff `ORV-HISTORY-*`, then separately admitted profile, collaboration, external-integration, and lifecycle slices. These labels are not scenarios or runtime evidence. No dynamic view is admitted until approved Gherkin establishes a non-speculative flow; this research therefore causes no C4 runtime change and no status promotion.
 
 == Nested Repository Creation and Listing (`REQ-NS-001`)
 

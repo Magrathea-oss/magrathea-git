@@ -106,6 +106,7 @@ For a native Java 21 run, build `./mvnw -pl bootstrap-application -am -DskipTest
 
 - [ARC42 architecture hub](docs/arc42/index.adoc)
 - [Executable requirements appendix](docs/arc42/appendix-requirements.adoc)
+- [GitLab open-repository-view gap analysis (non-normative)](docs/arc42/appendix-gitlab-open-repository-view-gap-analysis.adoc)
 - [Gherkin backlog](src/test/resources/features/README.md)
 - [C4 model and default-view workflow](docs/arc42/index.adoc#c4-viewing-workflow)
 - [Authoritative Structurizr workspace](docs/c4/workspace.dsl)

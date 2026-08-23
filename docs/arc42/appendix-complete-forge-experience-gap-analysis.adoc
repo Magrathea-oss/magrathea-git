@@ -53,6 +53,8 @@ The seven visible `REQ-WEB-003` `Planned` widgets are gap disclosure with `imple
 No top-level capability family is complete at GitHub/GitLab-comparable breadth.
 Magrathea has a meaningful validated kernel inside a much larger incomplete product surface. The recommended next bounded capability is clone/access plus branch/tag discovery, with membership/visibility admission required before broader collaboration claims.
 
+The xref:appendix-gitlab-open-repository-view-gap-analysis.adoc[GitLab open-repository-view gap appendix] is the narrower 69-row atomic lens for the primary repository work surface and immediately adjacent destinations. This appendix continues to own cross-journey family breadth and the generic external-integration boundaries. Overlapping `ORV-*` and `FORGE-*` candidates describe one unresolved product problem at different levels; they are not additive counts and must yield one deduplicated normative Gherkin contract if admitted. Neither analysis changes current requirement status.
+
 == Gap-disposition Language
 
 [cols="1,2,5",options="header"]

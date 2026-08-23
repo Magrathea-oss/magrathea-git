@@ -58,6 +58,10 @@ Status: *draft / implementation-informed / human review required*. Current Gherk
 |R-67 |A crash during vanilla receive-pack promotion/ref update is treated as safely recovered because graceful restart passed. |Unreachable/promoted objects, ambiguous refs, or missing terminal evidence may survive a crash. |Implement a durable fence and startup reconciliation with crash-point scenarios; do not equate graceful shutdown with crash recovery. |Critical actionable; graceful two-JVM restart is validated, crash-during-promotion recovery is absent
 |===
 
+== Opened-repository View Gap Risks
+
+Status: *analysis-informed / human review required*. The 69-row xref:appendix-gitlab-open-repository-view-gap-analysis.adoc[opened-repository-view gap analysis] refines, but does not add to, the broader complete-forge risk inventory. The immediate risks are that inert runway disclosure is reported as capability, hard-coded `main` becomes a false default-branch authority, bounded counts become repository totals, profile/settings/lifecycle rules are attached to DTOs without an admitted aggregate, visibility or external links leak protected information, and rich content or mirror/integration endpoints cross unapproved security boundaries. Existing risks R-05, R-10, R-13, R-26, R-48, and R-49 cover parts of that exposure; the appendix supplies the atomic placement and dependency ledger. `DOMAIN_MODEL_INCONSISTENCY`, `SPECIFICATION_AMBIGUITY`, `SECURITY_DECISION_REQUIRED`, and `HUMAN_DECISION_REQUIRED` remain typed implementation stops. Candidate `ORV-*` and `FORGE-*` overlap must be deduplicated into one approved Gherkin contract. No current requirement status, ADR, C4 view, or deployment claim changes.
+
 == Complete-forge Gap Risks
 
 Status: *analysis-informed / human review required*. These risks persist the non-normative xref:appendix-complete-forge-experience-gap-analysis.adoc[complete-forge gap analysis] without promoting any requirement.

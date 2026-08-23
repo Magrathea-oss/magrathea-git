@@ -1,5 +1,6 @@
 = Magrathea Git Architecture Documentation
 :toc:
+:repositoryId: \{repositoryId\}
 
 This index is the architecture hub for Magrathea Git. The ARC42 chapters integrate confirmed decisions, executable requirements, and implementation evidence into the maintained architecture narrative. Specialist sources remain authoritative only within the boundaries stated below; they do not independently override ARC42's integrated architecture status.
 
@@ -102,6 +103,10 @@ The structural C3 view `CodeReviewComponents` and runtime views `PullRequestOpen
 
 Status: *analysis-informed / non-normative / needs-review*. The source-backed xref:appendix-complete-forge-experience-gap-analysis.adoc[complete-forge experience gap appendix] reconciles the validated kernel against the full collaborator, administrator, operator, integrator, migration, and quality journey. No top-level capability family is complete. Its `FORGE-*` families are candidate backlog only and become normative only after explicit approval into Gherkin. The baseline excludes an internal CI execution engine and internal package/artifact/container registry while requiring planned generic Jenkins-like and Nexus-like integration boundaries. No current `@REQ-*` status is promoted by that analysis.
 
+== GitLab Open Repository View Gap Analysis
+
+Status: *non-normative research / needs-review*. The xref:appendix-gitlab-open-repository-view-gap-analysis.adoc[GitLab open-repository-view gap appendix] narrows the broader forge inventory to 69 atomic contracts around the primary opened-repository work surface and adjacent destinations: 7 validated, 12 partial, 9 planned-inert, 30 absent, 4 deliberate differences, 5 blocked, and 2 external integrations; priorities are 19 P0, 25 P1, 19 P2, and 6 P3. These are analysis dispositions, not requirement statuses or a completion percentage. Overlap with `FORGE-*` candidates is deduplicated at normative Gherkin admission. The research recommends authorization-filtered SSH clone disclosure plus actual default-branch/ref discovery as the next coherent candidate, subject to its typed decisions; it admits no C4 or ADR change and changes no `@REQ-*` status.
+
 == Architecture Chapters
 
 * xref:01-introduction-and-goals.adoc[1. Introduction and Goals]
@@ -118,6 +123,7 @@ Status: *analysis-informed / non-normative / needs-review*. The source-backed xr
 * xref:12-glossary.adoc[12. Glossary]
 * xref:appendix-requirements.adoc[Appendix: Executable Requirements]
 * xref:appendix-complete-forge-experience-gap-analysis.adoc[Appendix: Complete Forge Experience Gap Analysis]
+* xref:appendix-gitlab-open-repository-view-gap-analysis.adoc[Appendix: GitLab Open Repository View Gap Analysis]
 
 [[c4-viewing-workflow]]
 == C4 Model and Default-view Workflow

@@ -1,0 +1,1261 @@
+= Appendix: GitLab Open Repository View Gap Analysis
+:toc:
+:sectanchors:
+
+[[gitlab-open-repository-view-gap-analysis]]
+Status: *non-normative research / needs-review*.
+
+This appendix persists the completed research for baseline xref:../baseline-gitlab-open-repository-view-gap-research-receipt.md[`BL-GITLAB-OPEN-REPOSITORY-GAP-v1`] at SHA-256 `c9e9a7299e6dbf4230adba56000563fd58926ebbee932da4d1213e66cfd40847`.
+It is a dated requirements and interaction-gap lens, not an executable requirement, ADR, implementation claim, release declaration, product-parity promise, or authorization to change production behavior.
+
+[IMPORTANT]
+====
+The `.feature` files and xref:appendix-requirements.adoc[executable-requirements appendix] remain authoritative for executable behavior, classification, and declared implementation status.
+Every `ORV-*` key and Story family in this appendix is a non-normative candidate only.
+This research changes no `@REQ-*` ID, classification, scenario, validation mode, or status.
+Any candidate selected for delivery requires explicit approval, applicable product/architecture/security decisions, and admission through the BDD workflow.
+====
+
+== Authority, Overlap, and Deduplication
+
+The xref:appendix-complete-forge-experience-gap-analysis.adoc[complete-forge experience gap appendix] remains the broader non-normative capability-family inventory across collaborator, administrator, operator, integrator, migration, and quality journeys.
+This appendix owns the narrower, atomic 69-row placement and contract analysis for the opened-repository view and its immediately adjacent destinations.
+Where an `ORV-*` row overlaps a `FORGE-*` candidate, both labels describe the same unresolved product problem at different levels; they are not additive backlog items or requirement counts.
+Admission must produce one coherent normative Gherkin contract, linked from both analyses rather than duplicated.
+The broad appendix remains authoritative for cross-journey family breadth and generic Jenkins-like/Nexus-like boundaries; this appendix is authoritative only as the detailed dated research lens for the primary repository work surface.
+Neither appendix overrides Gherkin or the current ARC42 implementation-status narrative.
+
+The research admits no new software system, bounded-context container, component, relationship, runtime flow, deployment node, store authority, or architecture decision.
+Consequently, no C4 or ADR update is required.
+
+[cols="2,5",options="header"]
+|===
+|Artifact |Pinned research boundary
+
+|Baseline receipt
+|xref:../baseline-gitlab-open-repository-view-gap-research-receipt.md[`BL-GITLAB-OPEN-REPOSITORY-GAP-v1`], SHA-256 `c9e9a7299e6dbf4230adba56000563fd58926ebbee932da4d1213e66cfd40847`; approved research scope, non-normative until explicit Gherkin admission.
+
+|Canonical synthesis
+|LLM Wiki `analyses/gitlab-open-repository-view-requirements-for-magrathea-git.md`, reviewed 2026-08-23, SHA-256 `f764ad071e43fb3df93b3125fecd90ca3a41a8f3a6c0129b252a3cfd0cabe25c`; inspected repository revision `ef021fe22f9fc9646d54c9accf778233d0c772d7`.
+
+|Opened-repository concept
+|LLM Wiki `concepts/opened-repository-view.md`, SHA-256 `a747f4f9bef1b9461282d840fb7bbdcb4f266d29db1fcdb03776cb0f2425bbfa`; a downstream snapshot-aware read projection, not an aggregate or authority.
+
+|Candidate Story families
+|LLM Wiki `requirements/open-repository-view-candidate-story-families.md`, SHA-256 `82ecca664506561d77a1a9143938bfd5a62af102b5c082303ec81aa3739d5a22`; candidate-only and not approved Gherkin.
+|===
+
+== Research Decision and Evidence Boundary
+
+This is the canonical research synthesis for receipt `BL-GITLAB-OPEN-REPOSITORY-GAP-v1`. The approved receipt at `docs/baseline-gitlab-open-repository-view-gap-research-receipt.md` has SHA-256 `c9e9a7299e6dbf4230adba56000563fd58926ebbee932da4d1213e66cfd40847`; the inspected revision is `ef021fe22f9fc9646d54c9accf778233d0c772d7`. `sources/SRC-2026-08-23-021`
+
+GitLab is a requirements and interaction reference, not Magrathea's domain model, branding, visual target, tier promise, or parity contract. No marketing summary was used to infer a UI contract. The comparison uses official documentation plus the active Magrathea requirements, imported SPA view/projections, HAL handlers/client, and the current live `.161` report and screenshot. `entities/gitlab` `entities/magrathea-git` `concepts/opened-repository-view`
+
+The current browser evidence is real and material: the 2026-08-23 report is GREEN at 68/68 against `http://192.168.5.161:8083`, with repository UUID/path, complete root tree, exact `main` tip, two OID/parent-only commits, exact `project.md`, and open pull request `42` sourced from real HAL/JGit/SQLite responses. Its JSON SHA-256 is `73da50fd1e158106009c2f171f7e5747dea9689e1a6ecc2474372475c99a5a54`; the 1440×900 screenshot SHA-256 is `54a75296844d0f27b29c6391196cdbfccee6343937ca6e10c509d503f4d49a4a`. `sources/SRC-2026-08-23-028` `sources/SRC-2026-08-23-029`
+
+[cols="2,5",options="header"]
+|===
+|Current repository evidence |Pinned boundary
+
+|Strict live report
+|xref:../../graphical-web-frontend/test-results/req-web-001-003-browser-e2e/live-browser-validation-report.json[`live-browser-validation-report.json`], 68/68 = 4 harness + 36 retained + 21 V3 + 7 local-label/capability-depth checks, SHA-256 `73da50fd1e158106009c2f171f7e5747dea9689e1a6ecc2474372475c99a5a54`.
+
+|Desktop capture
+|xref:../../graphical-web-frontend/test-results/req-web-001-003-browser-e2e/live-v3-repository-code-1440x900.png[`live-v3-repository-code-1440x900.png`], 1440×900, SHA-256 `54a75296844d0f27b29c6391196cdbfccee6343937ca6e10c509d503f4d49a4a`.
+
+|Narrow capture
+|xref:../../graphical-web-frontend/test-results/req-web-001-003-browser-e2e/live-v3-repository-code-390x844.png[`live-v3-repository-code-390x844.png`], 390×844, SHA-256 `d22ce01060e66998147b7a9d9f6bd8b8764360e4b25d7179d21ef6316b574941`.
+
+|Evidence interpretation
+|Observed against real HAL/JGit/SQLite facts at the named test endpoint. The `.161` proxy and ephemeral bearer remain test-only; the evidence establishes neither production authentication/proxy trust nor deployment TLS.
+|===
+
+That evidence does *not* turn the seven `Planned` runway rows into capabilities. The report itself classifies them as `gap-disclosure-only`, `implementedCapabilityCount: 0`, with no href or actionable element. `REQ-WEB-003` remains declared `@partial` even though its bounded technical gate is green. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-024`
+
+=== Status vocabulary
+
+* *validated* — current executable/live evidence validates this exact bounded behavior.
+* *partial* — real narrower behavior exists, but the listed user contract does not.
+* *planned-inert* — a visible `Planned` disclosure exists; it counts as absent functionality.
+* *absent* — no matching current relation, handler/view behavior, or admitted requirement was found.
+* *deliberate-difference* — an accepted Magrathea decision intentionally differs from GitLab.
+* *blocked* — implementation must stop for a named domain/product/security/lifecycle decision.
+* *external-integration* — Magrathea should project/link an external authority, not own its execution or bytes.
+
+== Official source ledger and currentness
+
+All focused sources were retrieved on *2026-08-23*. Most GitLab pages state Free/Premium/Ultimate and GitLab.com/Self-Managed/Dedicated. The exceptions below are material. Twelve 2026-08-22 packets were reused only after current HTTP bodies were verified byte-for-byte on 2026-08-23; the changed Manage projects page was freshly recaptured instead. `sources/SRC-2026-08-23-031`
+
+[cols="2,5,4",options="header"]
+|===
+|Packet
+|Official URL and scope
+|Edition/tier/currentness caveat
+
+|`023-001`
+|https://docs.gitlab.com/user/project/working_with_projects/ — overview, stars, activity, archive/delete/transfer
+|All tiers/offerings; fresh because prior packet changed.
+
+|`023-002`
+|https://docs.gitlab.com/user/project/repository/files/ — rendering, README, history/blame/permalinks/file finder
+|All tiers/offerings; feature-rollout notes retained.
+
+|`023-003`
+|https://docs.gitlab.com/user/project/repository/files/file_tree_browser/
+|All tiers/offerings; generally available only from GitLab 19.2.
+
+|`023-004`
+|https://docs.gitlab.com/user/project/repository/files/git_history/
+|All tiers/offerings.
+
+|`023-005`
+|https://docs.gitlab.com/user/project/repository/files/git_blame/
+|All tiers/offerings; text files only; inline rollout is version-sensitive.
+
+|`023-006`
+|https://docs.gitlab.com/user/project/repository/compare_revisions/
+|All tiers/offerings; environment preview is configuration-dependent.
+
+|`023-007`
+|https://docs.gitlab.com/user/project/repository/commits/
+|All tiers/offerings; pipeline fields are conditional.
+
+|`023-008`
+|https://docs.gitlab.com/user/project/repository/branches/default/
+|Core all tiers/offerings; some instance/group enforcement is paid or Self-Managed/Dedicated.
+
+|`023-009`
+|https://docs.gitlab.com/user/project/repository/branches/protected/
+|Base all tiers; group/named-principal/Code Owner controls include Premium/Ultimate caveats.
+
+|`023-010`
+|https://docs.gitlab.com/user/project/repository/mirror/
+|Push mirror in all-tier page; pull/regex selection Premium/Ultimate.
+
+|`023-011`
+|https://docs.gitlab.com/user/project/repository/web_editor/
+|All tiers/offerings.
+
+|`023-012`
+|https://docs.gitlab.com/user/project/web_ide/
+|Core all tiers/offerings; extension-host/OAuth/CORS details vary by offering.
+
+|`023-013`
+|https://docs.gitlab.com/user/project/settings/
+|Core all tiers/offerings; linked controls can be paid.
+
+|`023-014`
+|https://docs.gitlab.com/user/project/project_topics/
+|All tiers/offerings; status Beta and topic names have disclosure implications.
+
+|`023-015`
+|https://docs.gitlab.com/user/project/badges/
+|All tiers/offerings; custom-badge history/status varies by version.
+
+|`023-016`
+|https://docs.gitlab.com/user/public_access/
+|Private/public all offerings; internal visibility is Self-Managed/Dedicated.
+
+|`023-017`
+|https://docs.gitlab.com/user/analytics/contributor_analytics/
+|All tiers/offerings.
+
+|`023-018`
+|https://docs.gitlab.com/user/analytics/repository_analytics/
+|Community Edition/all tiers; CI-derived coverage is conditional.
+
+|`023-019`
+|https://docs.gitlab.com/topics/git/clone/
+|No top-level tier line; linked token/IDE behavior can vary.
+
+|`023-020`
+|https://docs.gitlab.com/user/project/repository/repository_size/
+|All tiers/offerings; limits/operator controls vary.
+
+|`022-025`
+|https://docs.gitlab.com/user/project/ — create/empty project
+|Verified current; SHA-256 equality recorded in `023-031`.
+
+|`022-026`
+|https://docs.gitlab.com/user/project/repository/ — clone/archive/revision/languages/graph
+|Verified current.
+
+|`022-027`
+|https://docs.gitlab.com/user/project/repository/branches/
+|Verified current.
+
+|`022-028`
+|https://docs.gitlab.com/user/project/repository/tags/
+|Verified current.
+
+|`022-029`
+|https://docs.gitlab.com/user/project/releases/
+|Verified current; core release all tiers, group metrics paid.
+
+|`022-030`
+|https://docs.gitlab.com/user/project/issues/
+|Verified current; all tiers/offerings.
+
+|`022-033`
+|https://docs.gitlab.com/user/project/merge_requests/
+|Verified current; individual review controls can be tier-specific.
+
+|`022-041`
+|https://docs.gitlab.com/user/profile/notifications/
+|Verified current; all tiers/offerings.
+
+|`022-047`
+|https://docs.gitlab.com/user/project/settings/import_export/
+|Verified current; export is not backup and has mapping/version limits.
+
+|`022-055`
+|https://docs.gitlab.com/user/project/repository/forking_workflow/
+|Verified current; automated pull mirroring is paid.
+
+|`022-057`
+|https://docs.gitlab.com/user/project/members/
+|Verified current; membership source/role behavior is security-sensitive.
+
+|`022-061`
+|https://docs.gitlab.com/integration/jenkins/
+|Verified current; used only for the external-check boundary.
+
+|===
+
+External artifact authority was freshly checked at https://help.sonatype.com/en/sonatype-nexus-repository.html; formats, bytes, protocols, retention and artifact authorization remain Nexus-like responsibilities, not Magrathea's. `sources/SRC-2026-08-23-038`
+
+== Current Magrathea open-view anatomy and HAL inventory
+
+The live view currently has a strong but narrow spine:
+
+. *Product context:* original Magrathea identity and Catalog link.
+. *Repository context:* local title `git`, navigable namespace breadcrumb, stable UUID-backed route state, and exact `main @ <OID>` snapshot.
+. *Primary navigation:* Code, Commits, Pull requests.
+. *Primary Code work:* current ref, latest OID, repository-collection and refresh actions, complete root table, exact plain-text project document.
+. *Supporting rail:* About excerpt, bounded repository pulse, and seven inert runway disclosures.
+. *Truthful states:* live/derived-live/loading/unavailable/incomplete envelopes clear stale values and disclose boundaries.
+
+Current repository-detail relations observed in the live report and handler are exactly:
+
+[cols="2,5",options="header"]
+|===
+|Relation
+|Current use
+
+|`self`
+|Refresh current repository detail.
+
+|`urn:magrathea-git:rel:repositories-navigation`
+|Return to owning repository collection.
+
+|`urn:magrathea-git:rel:create-repository`
+|Create another repository at the catalog boundary; intentionally not shown in the repository work surface.
+
+|`urn:magrathea-git:rel:code-tree`
+|Browse the tree.
+
+|`urn:magrathea-git:rel:commits`
+|Browse bounded history.
+
+|`urn:magrathea-git:rel:pull-requests`
+|Browse current open pull requests.
+
+|===
+
+Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; PR list/detail resources advertise the applicable `self`, `pull-requests`, and `code-tree`. Exact-file and per-PR detail calls are current documented well-known routes constructed from stable identity/list href because no per-entry link exists. There is no clone, ref catalog, tag, compare, raw, archive, topic, visibility, release, check, artifact, contributor, notification, lifecycle, import/export, mirror, or settings relation. `sources/SRC-2026-08-23-026` `sources/SRC-2026-08-23-027` `sources/SRC-2026-08-23-032` `sources/SRC-2026-08-23-033`
+
+== Atomic capability inventory
+
+=== A. Identity, profile and immediate overview
+
+[cols="1,3,2,2,3,3,1,2",options="header"]
+|===
+|Key
+|GitLab evidence
+|User value
+|Open-view placement
+|Magrathea evidence / status
+|Exact contract gap
+|Pri
+|Dependency / gate
+
+|`ORV-001`
+|Project overview identifies project contents and context. `sources/SRC-2026-08-23-001`
+|Know which repository is open.
+|Breadcrumb + header.
+|*validated* — local name, namespace crumbs, canonical UUID hash and repository UUID/path are live. `sources/SRC-2026-08-23-028`
+|Preserve identity agreement through every new destination; no new capability gap.
+|P0
+|Stable `RepositoryId`, route→ID resolution, current authorization.
+
+|`ORV-002`
+|GitLab exposes path and project ID as distinct addresses. `sources/SRC-2026-08-23-001`
+|Disambiguate same local name safely.
+|Header and accessible name.
+|*deliberate-difference* — visible local `git`, separate `manticore / magrathea`, UUID authority, immutable v0.1 route. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-034`
+|Do not replace local label with a concatenated path or use path as authorization/storage identity.
+|P0
+|Preserve ADR 0017 and original branding.
+
+|`ORV-003`
+|GitLab overview has editable project description. `sources/SRC-2026-08-23-001`
+|Understand purpose before reading files.
+|About rail/header metadata.
+|*partial* — About is first prose from exact `project.md`; no catalog profile field or edit lifecycle. `sources/SRC-2026-08-23-025`
+|Decide repository profile ownership; distinguish maintained description from captured document excerpt and disclose provenance.
+|P1
+|`DOMAIN_MODEL_INCONSISTENCY`; profile/current-state decision.
+
+|`ORV-004`
+|Topics appear below project description and enable discovery. `sources/SRC-2026-08-23-014`
+|Classify and find related projects.
+|Header/About chips; edit in settings.
+|*absent* — no topic field, relation, handler or view.
+|Define topic identity/catalog, assignment, ACL, disclosure and search semantics.
+|P2
+|Visibility/disclosure; topic names are instance-visible in GitLab.
+
+|`ORV-005`
+|GitLab uses private/internal/public visibility with parent restrictions. `sources/SRC-2026-08-23-016`
+|Know who can see/clone and avoid leakage.
+|Header badge; settings adjacency.
+|*blocked* — concealment exists, but no admitted visibility values/defaults/transitions. `sources/SRC-2026-08-23-030`
+|Select Magrathea visibility lattice, clone/content consequences, parent rule and private-child existence policy.
+|P0
+|`SPECIFICATION_AMBIGUITY` + `SECURITY_DECISION_REQUIRED`.
+
+|`ORV-006`
+|Project/group badges appear below description and may link externally. `sources/SRC-2026-08-23-015`
+|See concise trusted status/link signals.
+|About rail, below description.
+|*absent* — no badge declaration, expansion or safe-link policy.
+|Define badge source, placeholder disclosure, origin allowlist, failure state and authorization.
+|P3
+|External-content/SSRF/privacy decision; do not proxy arbitrary images blindly.
+
+|`ORV-007`
+|GitLab overview shows stars, forks, commits, branches, tags, releases and environments, with commit count scoped to default branch. `sources/SRC-2026-08-23-001`
+|Gauge activity and navigate common collections.
+|Header counters/summary rail.
+|*partial* — only complete returned root entries, complete bounded history, and current open-PR collection are shown with honest boundaries. `sources/SRC-2026-08-23-024`
+|Add authoritative totals only with explicit scope/freshness; never relabel bounded page counts as repository totals.
+|P1
+|Projection contracts, authorization, pagination and freshness.
+
+|`ORV-008`
+|GitLab detects default-branch languages and exposes repository analytics. `sources/SRC-2026-08-22-026` `sources/SRC-2026-08-23-018`
+|Understand technology stack.
+|About rail; full analytics adjacent.
+|*absent* — no language analyzer/projection/relation.
+|Define supported detection, `.gitattributes`, async freshness, CPU bounds and failure disclosure.
+|P2
+|Rebuildable projection; bounded CPU scheduler.
+
+|`ORV-009`
+|GitLab overview includes project storage and creation date. `sources/SRC-2026-08-23-001`
+|Judge maturity/storage pressure.
+|About/details; quotas adjacent.
+|*absent* — repository detail has UUID/name/path/parent/links only. `sources/SRC-2026-08-23-027`
+|Add authorized created-at and separately scoped repository/project storage with refresh lag.
+|P2
+|Metadata authority and storage-accounting definition.
+
+|`ORV-010`
+|GitLab clearly badges archived/pending-deletion states and changes available actions. `sources/SRC-2026-08-23-001`
+|Avoid attempts against read-only/inactive work.
+|Header status banner and action policy.
+|*blocked* — no archived lifecycle; ADR 0017 only defines target READY/RECOVERY_REQUIRED and immutable v0.1 identity. `sources/SRC-2026-08-23-034`
+|Decide active/read-only/archive/recovery states and their effect on Git, PRs, integrations and navigation.
+|P0
+|`HUMAN_DECISION_REQUIRED`; lifecycle aggregate admission.
+
+|===
+
+=== B. Clone, refs, branches, tags and compare
+
+[cols="1,3,2,2,3,3,1,2",options="header"]
+|===
+|Key
+|GitLab evidence
+|User value
+|Open-view placement
+|Magrathea evidence / status
+|Exact contract gap
+|Pri
+|Dependency / gate
+
+|`ORV-011`
+|GitLab Code menu exposes clone URLs; repository docs cover SSH/HTTPS. `sources/SRC-2026-08-22-026` `sources/SRC-2026-08-23-019`
+|Clone immediately.
+|Primary Code action.
+|*planned-inert* — real SSH clone/push/pull is validated, but the open view advertises no clone relation. `sources/SRC-2026-08-23-037`
+|Advertise an authorization-filtered clone document containing configured public SSH origin, fixed `git`, stable repo binding and availability; copy from that relation.
+|P1
+|Current read permission, advertised address, host-key guidance, no path authority.
+
+|`ORV-012`
+|GitLab also supports HTTPS clone and tokens. `sources/SRC-2026-08-23-019`
+|Use environments where SSH is unsuitable.
+|Clone menu secondary option.
+|*deliberate-difference* — v0.1 selects restricted SSH and fixed transport username; smart HTTP is not promised. `sources/SRC-2026-08-23-034`
+|Keep HTTPS absent unless product/security explicitly admit smart HTTP and credential/token semantics.
+|P2
+|`HUMAN_DECISION_REQUIRED` + security ADR.
+
+|`ORV-013`
+|GitLab supplies credential steps and IDE launch options. `sources/SRC-2026-08-23-019`
+|Complete clone without guessing credentials.
+|Clone drawer/help link.
+|*planned-inert* — runway says no authorized clone relation; no copy/help/IDE action. `sources/SRC-2026-08-23-024`
+|Add copy confirmation, fixed-`git`/key/known-host guidance and safe optional IDE links without exposing secrets.
+|P1
+|`ORV-011`; browser protocol allowlist.
+
+|`ORV-014`
+|GitLab downloads branch source or a directory as zip/tar variants. `sources/SRC-2026-08-22-026`
+|Obtain code without Git client.
+|Code menu and directory action.
+|*absent* — no archive relation/handler/resource contract.
+|Define exact revision/directory, format, filename, authorization, streaming, quotas, cancellation and checksum caveat.
+|P1
+|Blocking archive work behind bounded scheduler; transport streaming.
+
+|`ORV-015`
+|GitLab can browse branch/tag/SHA revisions. `sources/SRC-2026-08-22-026`
+|Know the exact code being read.
+|Snapshot header/ref selector.
+|*validated* — exact `refs/heads/main` plus captured OID; tree/document/history identity checks. `sources/SRC-2026-08-23-028`
+|Preserve exact OID and ref agreement across future selectors; no gap for current single ref.
+|P0
+|Git Repository Service remains object/ref authority.
+
+|`ORV-016`
+|GitLab revision selector searches branch, tag or commit. `sources/SRC-2026-08-22-026`
+|Switch code/history safely.
+|Snapshot header.
+|*partial* — API accepts an exact history `ref`, but UI shows only `main` and tree handler defaults/hard-codes it. `sources/SRC-2026-08-23-026`
+|Advertise typed ref catalog and selected OID; restore selector state by canonical deep link; reject ambiguity/races.
+|P1
+|`ORV-019`; bounded refs projection.
+
+|`ORV-017`
+|Branch page lists active/stale branches, MR links, rules and status. `sources/SRC-2026-08-22-027`
+|Discover parallel work and branch health.
+|Adjacent Branches destination; compact selector in header.
+|*planned-inert* — Branches & tags runway has no relation.
+|Add authorized bounded branch page with exact name/OID, default/protected flags, ahead/behind basis and freshness; external status optional.
+|P1
+|Default branch, Git graph bounds, external check ACL.
+
+|`ORV-018`
+|GitLab creates branches from ref/tag/SHA and deletes merged branches. `sources/SRC-2026-08-22-027`
+|Start/clean work.
+|Branches page, not root tree rows.
+|*absent* — governance ref effects are not a general branch-management API/UI.
+|Define commands, expected OID/CAS, permissions, protected/default constraints, audit and recovery.
+|P2
+|Story BDD; Git authority; governance ACL; no hand-built shell command.
+
+|`ORV-019`
+|GitLab default branch is special, discoverable and changeable. `sources/SRC-2026-08-23-008`
+|Trust initial code/MR target.
+|Header selector + Settings.
+|*partial* — `main` is shown, but browsing handler uses constant `refs/heads/main` rather than advertised symbolic HEAD/default metadata. `sources/SRC-2026-08-23-026`
+|Resolve symbolic HEAD from Git/catalog authority, expose actual default, and separately decide mutable default migration.
+|P0
+|Git vs catalog ownership; `SPECIFICATION_AMBIGUITY`.
+
+|`ORV-020`
+|Protected branch rules disclose push/merge/force-delete restrictions. `sources/SRC-2026-08-23-009`
+|Know why an action is unavailable.
+|Branch badge; rule details in Settings.
+|*planned-inert* — strong profile-specific protected-main mechanics exist, but no general rule relation/view; governance/settings runway is inert.
+|Compile an authorization-filtered protected-state projection without equating governance profiles to GitLab branch rules.
+|P0
+|Repository Governance ACL; role/permission decision; tier parity not assumed.
+
+|`ORV-021`
+|GitLab tag list shows tag/OID/message/date/protection/release/download links. `sources/SRC-2026-08-22-028`
+|Find versions and releases.
+|Adjacent Tags destination; selector.
+|*planned-inert* — exact governance tag effects/signing types are not a forge tag catalog.
+|Add bounded tag projection for lightweight/annotated tags, peeled target, signature/protection and release link.
+|P1
+|Git object parsing, signing trust decision, release ACL.
+
+|`ORV-022`
+|GitLab creates/deletes tags and protects them. `sources/SRC-2026-08-22-028` `sources/SRC-2026-08-23-011`
+|Mark milestones safely.
+|Tags page/Web Editor.
+|*absent* — no forge tag mutation route/UI.
+|Define expected-absent create/delete CAS, annotated metadata, authorization, protected-tag policy and audit.
+|P2
+|Git authority + Repository Governance; signature provider if selected.
+
+|`ORV-023`
+|GitLab compares branch/tag/commit pairs with two-dot or three-dot semantics. `sources/SRC-2026-08-23-006`
+|Understand divergence before merge/release.
+|Adjacent Compare destination.
+|*absent* — no compare relation, commits/files diff or method contract.
+|Pin source/target repository+OID, compare method, merge base, bounds, ahead/behind, changed commits/files and downloadable diff.
+|P1
+|Git graph/diff limits; fork ACL for cross-repository compare.
+
+|===
+
+=== C. Tree, files, project document and editing
+
+[cols="1,3,2,2,3,3,1,2",options="header"]
+|===
+|Key
+|GitLab evidence
+|User value
+|Open-view placement
+|Magrathea evidence / status
+|Exact contract gap
+|Pri
+|Dependency / gate
+
+|`ORV-024`
+|GitLab overview/repository exposes files at selected revision. `sources/SRC-2026-08-23-001` `sources/SRC-2026-08-22-026`
+|Browse code immediately.
+|Primary Code workbench.
+|*validated* — complete bounded root tree at captured OID with exact source order and kinds. `sources/SRC-2026-08-23-023` `sources/SRC-2026-08-23-028`
+|Preserve snapshot/completeness and current authorization; no new root-tree gap.
+|P0
+|Git authority, bounded JGit scheduler.
+
+|`ORV-025`
+|GitLab navigates nested directories while preserving context. `sources/SRC-2026-08-23-003`
+|Reach non-root files.
+|Code workbench.
+|*partial* — directory buttons and `path` tree query exist, but current requirement/live journey validates the root rather than a complete nested-tree contract. `sources/SRC-2026-08-23-025`
+|Specify canonical directory state, parent/back, empty/truncated levels, stale-result rejection and browser restoration.
+|P1
+|Same exact OID across levels; bounded page tokens.
+
+|`ORV-026`
+|GitLab provides collapsible tree, filename search and ARIA treeview keys. `sources/SRC-2026-08-23-003`
+|Navigate large trees efficiently and accessibly.
+|Optional tree drawer/file finder.
+|*absent* — current view is a flat root table; global search is not file search.
+|Define bounded filename index/search, hierarchy loading, no-result state and WAI-ARIA keyboard behavior.
+|P1
+|Search projection/ACL; performance target.
+
+|`ORV-027`
+|GitLab file view is revision-aware and links history/blame. `sources/SRC-2026-08-23-002`
+|Read the exact file selected.
+|File detail within Code.
+|*validated* — exact commit/path blob fetch, UUID hash deep link and plain content restore are live. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-028`
+|Per-entry file relation is still missing, but exact current blob behavior is real.
+|P0
+|Consider advertised file template; retain identity/commit validation.
+
+|`ORV-028`
+|GitLab safely renders supported markup/README/index files. `sources/SRC-2026-08-23-002`
+|Read documentation naturally.
+|Below tree/file view.
+|*deliberate-difference* — ADR 0017 mandates escaped plain text; live `project.md` is preformatted and source-bound. `sources/SRC-2026-08-23-034`
+|Preserve plain text for v0.1; rich Markdown/AsciiDoc requires a separate sanitization/CSP/remote-asset decision and adversarial evidence.
+|P0
+|`SECURITY_DECISION_REQUIRED`; no `innerHTML`.
+
+|`ORV-029`
+|GitLab exposes raw/download actions and source archives. `sources/SRC-2026-08-23-002` `sources/SRC-2026-08-22-026`
+|Reuse exact file bytes.
+|File action bar.
+|*absent* — blob content is base64 JSON rendered as text; no raw/attachment relation.
+|Define content type/disposition, exact OID, binary/size bounds, range/streaming, filename and authorization.
+|P1
+|Transport/resource boundary; do not put `byte[]` in domain.
+
+|`ORV-030`
+|GitLab supports line selections, heading anchors and immutable permalinks. `sources/SRC-2026-08-23-002`
+|Share durable code references.
+|File gutter/action menu.
+|*absent* — no line model, selection hash or copy permalink.
+|Define OID-pinned line ranges, canonical encoding, accessible focus/selection and invalid-range behavior.
+|P1
+|Text decoding/newline rules; binary exclusion.
+
+|`ORV-031`
+|GitLab per-file history lists commit/date/author/signature and historical browse. `sources/SRC-2026-08-23-004`
+|Explain how a file evolved.
+|File-adjacent History destination.
+|*absent* — repository history is not path-filtered and carries only OIDs/parents.
+|Add exact path/ref/OID query, rename semantics, metadata, date bounds, pagination and authorization.
+|P2
+|Git history limits and timeout policy.
+
+|`ORV-032`
+|GitLab blame attributes text lines and navigates prior changes/ignored revisions. `sources/SRC-2026-08-23-005`
+|Find origin/owner of code.
+|File-adjacent Blame mode.
+|*absent* — no blame port/handler/view.
+|Define text-only blame, exact OID/path, author metadata, ignored-revision config, bounds and responsive accessibility.
+|P1
+|Blocking JGit scheduler; PII/privacy; large-file limits.
+
+|`ORV-033`
+|GitLab file view links open MRs touching the branch/file. `sources/SRC-2026-08-23-002`
+|Avoid duplicate/conflicting work.
+|File header badge.
+|*absent* — current PR collection has no changed-file projection.
+|Correlate current branch+path with complete/recent MR change index and disclose scope/time window.
+|P2
+|Code Review diff projection; no fabricated count.
+
+|`ORV-034`
+|GitLab Web Editor creates/edits/uploads/deletes/replaces files with branch/MR choices. `sources/SRC-2026-08-23-011`
+|Make small fixes without local Git.
+|File/directory action menu.
+|*absent* — no mutation relations or editor.
+|Define expected base OID, current authorization, protected rules, commit identity/message, direct-vs-new-branch choice, conflict and audit.
+|P2
+|Story BDD; Git mutation port; security/content bounds.
+
+|`ORV-035`
+|GitLab Web IDE supports multi-file SCM and MR handoff. `sources/SRC-2026-08-23-012`
+|Perform larger browser edits.
+|Launcher only on primary page.
+|*absent* — no IDE workspace or safe launcher.
+|Decide build-vs-external integration, separate-origin isolation, token lifetime, CORS, persistence of uncommitted work and force-push policy.
+|P3
+|Major security/architecture decision; not prerequisite for core browsing.
+
+|`ORV-036`
+|GitLab documents size limits, partial clone, text-only blame and failure/maintenance states. `sources/SRC-2026-08-23-020` `sources/SRC-2026-08-23-019`
+|Understand why content is incomplete/unavailable.
+|In-place state replacing affected value.
+|*partial* — tree completeness/truncation and typed 413/storage/concurrent errors exist; binary/raw presentation and precise remediation do not. `sources/SRC-2026-08-23-026`
+|Carry typed large/binary/truncated/concurrent/storage state through HAL to specific accessible retry/help without stale values.
+|P0
+|Error taxonomy, resource quotas, no internal path leakage.
+
+|===
+
+=== D. Commits, history, graph and analytics
+
+[cols="1,3,2,2,3,3,1,2",options="header"]
+|===
+|Key
+|GitLab evidence
+|User value
+|Open-view placement
+|Magrathea evidence / status
+|Exact contract gap
+|Pri
+|Dependency / gate
+
+|`ORV-037`
+|GitLab commit history is a first-class adjacent view. `sources/SRC-2026-08-23-007`
+|Trace reachable change history.
+|Commits tab.
+|*validated* — bounded all-parent traversal includes merge side history exactly once and excludes unreachable commits. `sources/SRC-2026-08-23-023`
+|Preserve bounded captured tip and no ref mutation; current semantic core is valid.
+|P0
+|Git authority; page contract before larger histories.
+
+|`ORV-038`
+|GitLab list shows message, author, timestamp, tags, signature and optional status. `sources/SRC-2026-08-23-007`
+|Scan what changed and by whom.
+|Commits list + latest summary.
+|*partial* — list/pulse expose OIDs and parent IDs only; latest header is a 12-char OID. `sources/SRC-2026-08-23-026` `sources/SRC-2026-08-23-029`
+|Extend immutable commit projection with author/committer, title/body, timestamps, tags and typed verification; external check status stays separate.
+|P1
+|PII/display policy; signature trust; Jenkins ACL.
+
+|`ORV-039`
+|GitLab commit detail shows metadata, parents, refs, related MRs and file changes. `sources/SRC-2026-08-23-007`
+|Inspect one exact change.
+|Commit detail destination.
+|*partial* — canonical commit hash/detail destination exists but can show only OID/parents from loaded history. `sources/SRC-2026-08-23-025`
+|Add direct exact-OID load, missing/unreachable policy, full metadata, refs, MR links and diff summary.
+|P1
+|Exact repository+OID identity; bounded diff service.
+
+|`ORV-040`
+|GitLab detail provides changed-file diff, line stats and plain-diff download. `sources/SRC-2026-08-23-007`
+|Review actual patch.
+|Commit detail primary work.
+|*absent* — no diff port/representation/view.
+|Define parent selection for merges, rename/binary/generated/large diff handling, truncation, unified/split presentation and raw diff download.
+|P1
+|Serialization library/transport bounds; no hand-built patch bytes.
+
+|`ORV-041`
+|GitLab filters commits by author/message/date/ref, cursor-pages them and offers RSS. `sources/SRC-2026-08-23-007`
+|Find change without scanning all history.
+|Commits toolbar/actions.
+|*absent* — one configured bounded result, no filters/page token/feed.
+|Define stable cursor anchored to tip/query, max page, filter grammar, ACL, shareable URL and stale-tip behavior.
+|P2
+|Query/performance/SLO decision.
+
+|`ORV-042`
+|GitLab repository graph visualizes branches and merges. `sources/SRC-2026-08-22-026`
+|Understand topology.
+|Adjacent Graph destination.
+|*absent* — no graph projection/view.
+|Define bounded graph window, ref selection, merge lanes, large-history degradation and accessibility alternative.
+|P3
+|Rebuildable projection; performance and non-visual equivalent.
+
+|`ORV-043`
+|GitLab contributor analytics charts member commits by branch/time. `sources/SRC-2026-08-23-017`
+|Discover contributors/activity.
+|About link; full Analyze page.
+|*planned-inert* — Contributors/membership runway has no relation or count.
+|Separate Git author attribution from project membership; add bounded/fresh analytics and member-source transparency.
+|P2
+|Identity ACL, email privacy, membership domain decision.
+
+|`ORV-044`
+|GitLab repository analytics includes languages and recent commit distributions with async freshness. `sources/SRC-2026-08-23-018`
+|Understand codebase shape and cadence.
+|Analyze destination; tiny summary optional.
+|*absent* — no analytics projection/job/links.
+|Define source branch, refresh lag, bounds, authorization, recompute/failure and truthful “not initialized” state.
+|P3
+|Projection/read model; background scheduling.
+
+|`ORV-045`
+|GitLab project activity separates pushes, merges, issues, comments, designs and membership events. `sources/SRC-2026-08-23-001`
+|See recent project change.
+|Adjacent Activity destination.
+|*absent* — repository pulse is three bounded counts, not an activity feed.
+|Define admitted event sources, retention, authorization/redaction, pagination and distinction from audit evidence.
+|P2
+|Outbox only if delivery guarantee selected; projection not event sourcing.
+
+|===
+
+=== E. Collaboration, releases, integrations and social affordances
+
+[cols="1,3,2,2,3,3,1,2",options="header"]
+|===
+|Key
+|GitLab evidence
+|User value
+|Open-view placement
+|Magrathea evidence / status
+|Exact contract gap
+|Pri
+|Dependency / gate
+
+|`ORV-046`
+|GitLab MRs are adjacent to code and centralize review context. `sources/SRC-2026-08-22-033`
+|Move from code to current review work.
+|Primary Pull requests tab + pulse.
+|*validated* — current open IDs, list/detail, source/target refs/tips/title/status and return-to-Code are live. `sources/SRC-2026-08-23-028` `sources/SRC-2026-08-23-033`
+|Preserve current exact repository context; no gap for bounded read navigation.
+|P1
+|Existing Code Review read authorization.
+
+|`ORV-047`
+|GitLab MR workspace includes commits/diffs, comments/threads, reviewers, approvals, mergeability and checks. `sources/SRC-2026-08-22-033`
+|Complete code review.
+|MR destination, not overview rail.
+|*partial* — domain/application lifecycle exists and web read detail exists; no production web write, diff/review/approval/check depth.
+|Resolve current PullRequest aggregate-shape issue, then add write API/UI, exact diff/review threads and approval/check projections.
+|P1
+|`DOMAIN_MODEL_INCONSISTENCY`; Story BDD + Code Review DDD.
+
+|`ORV-048`
+|GitLab Issues plan/track/discuss project work and can link/close through code flow. `sources/SRC-2026-08-22-030`
+|Reach work motivating changes.
+|Adjacent Issues tab/count, not file table.
+|*absent* — no Issue domain, handler, relation or live widget.
+|Admit Issue identity/lifecycle/permissions, then expose real current counts/list links; no inert count.
+|P2
+|New Work Planning context; visibility/membership first.
+
+|`ORV-049`
+|GitLab release list/latest links are project-adjacent. `sources/SRC-2026-08-22-029`
+|Find consumable versions.
+|About summary + Releases destination.
+|*planned-inert* — release runway has no relation.
+|Advertise authorized release collection and latest release only from admitted forge Release metadata.
+|P1
+|`ORV-021`; Release Management context.
+
+|`ORV-050`
+|GitLab Release binds tag, notes, archives, assets and evidence. `sources/SRC-2026-08-22-029`
+|Publish/consume a versioned milestone.
+|Releases destination.
+|*absent* — governance `ReleaseFinish*` records are workflow completion, not forge Release publication.
+|Define stable ReleaseId, draft/published lifecycle, exact tag/OID, notes, evidence and external asset links.
+|P2
+|Terminology separation; external artifact ACL; no event sourcing.
+
+|`ORV-051`
+|GitLab documents Jenkins integration surfacing external build status. `sources/SRC-2026-08-22-061`
+|Know whether exact commit passed required checks.
+|Commit/header/MR summary + external deep link.
+|*external-integration* — planned External checks is inert; no provider/check relation. `sources/SRC-2026-08-23-024`
+|Integration Hub must project provider/context/attempt/exact OID/status/time/safe link, staleness and outage; Jenkins-like system owns execution/logs.
+|P1
+|Signed/idempotent delivery, secret custody, outage/override policy, outbox+WAL.
+
+|`ORV-052`
+|Nexus-like repository authority owns formats, bytes, protocols, browse/search and access. `sources/SRC-2026-08-23-038`
+|Reach exact produced artifact without inventing availability.
+|Release/check summary + external deep link.
+|*external-integration* — planned External artifacts is inert; no artifact relation.
+|Project provider ID, typed coordinate and immutable digest bound to release/build/commit; disclose unavailable/unauthorized; Nexus owns bytes.
+|P1
+|ACL, origin allowlist, secret/SSO decision, current-state association + read projection.
+
+|`ORV-053`
+|GitLab forks copy repository history/settings and track upstream sync/divergence. `sources/SRC-2026-08-22-055`
+|Contribute without write access.
+|Header action/count; Forks adjacent.
+|*absent* — cross-repository governance transfer is not a fork.
+|Define fork identity/network, namespace/visibility policy, copy/sync/detach/delete, upstream OIDs and permissions.
+|P2
+|Git storage/object-pool strategy; private-data disclosure; lifecycle.
+
+|`ORV-054`
+|GitLab Star makes frequently used projects discoverable. `sources/SRC-2026-08-23-001`
+|Bookmark a repository.
+|Header action/count.
+|*absent* — no star relation/state; previous planned labels are not capability.
+|Define principal+repository uniqueness, star/unstar, count/list privacy and deletion behavior.
+|P3
+|Multi-user identity and visibility.
+
+|`ORV-055`
+|GitLab notifications use hierarchical project/group preferences and item subscriptions. `sources/SRC-2026-08-22-041`
+|Follow relevant change without polling.
+|Watch control; preferences elsewhere.
+|*absent* — no watch/subscription/inbox/delivery model.
+|Define events, participating/watch/custom/ignore, preferences, dedupe, delivery reliability and unsubscribe.
+|P2
+|Identity/email, transactional outbox, WAL delivery, retention/privacy.
+
+|`ORV-056`
+|GitLab member view distinguishes direct/inherited/shared sources and roles. `sources/SRC-2026-08-22-057`
+|Know who can collaborate and why.
+|Contributors/members link; administration elsewhere.
+|*planned-inert* — Contributors/membership runway has no source.
+|Resolve grant ownership/visibility; project only effective access plus provenance without exposing private principals.
+|P0
+|`DOMAIN_MODEL_INCONSISTENCY` from existing grant ownership; security decision.
+
+|`ORV-057`
+|GitLab overview supplies project ID/canonical links and discovery surfaces. `sources/SRC-2026-08-23-001`
+|Share/bookmark the exact repository or snapshot.
+|Header action menu.
+|*absent* — browser deep links work, but no explicit copy/share action or visibility-aware public contract.
+|Define copy repository URL vs immutable snapshot permalink, access disclosure and safe external sharing behavior.
+|P2
+|`ORV-005`, `ORV-030`; public-origin correctness.
+
+|===
+
+=== F. Settings, lifecycle, mobility, capacity and failure states
+
+[cols="1,3,2,2,3,3,1,2",options="header"]
+|===
+|Key
+|GitLab evidence
+|User value
+|Open-view placement
+|Magrathea evidence / status
+|Exact contract gap
+|Pri
+|Dependency / gate
+
+|`ORV-058`
+|GitLab links project/repository settings from project context. `sources/SRC-2026-08-23-013`
+|Reach authorized configuration.
+|Header action/nav link only.
+|*planned-inert* — governance/settings runway has no relation.
+|Define separate links for repository profile, access, refs, integrations and lifecycle; advertise only authorized destinations.
+|P1
+|Repository profile/admin context; no rule logic in adapter.
+
+|`ORV-059`
+|GitLab settings control features, permissions and visibility dependencies. `sources/SRC-2026-08-23-013` `sources/SRC-2026-08-23-016`
+|Understand/modify available features safely.
+|Settings destination.
+|*blocked* — current capability strings are narrow; no role/visibility/feature model.
+|Select permission catalog, visibility, inheritance/locking and dependency semantics before mutable settings.
+|P0
+|`SPECIFICATION_AMBIGUITY` + `SECURITY_DECISION_REQUIRED`.
+
+|`ORV-060`
+|GitLab archive makes project read-only, visibly Archived, and reversible with documented side effects. `sources/SRC-2026-08-23-001`
+|Preserve inactive code without accidental writes.
+|Header banner; action under Settings.
+|*blocked* — no archive aggregate transition or cross-context effect contract.
+|Define archive/unarchive expected-version command and effects on SSH push, refs, PRs, mirrors, checks, artifacts and permissions.
+|P0
+|`HUMAN_DECISION_REQUIRED`; process manager + audit.
+
+|`ORV-061`
+|GitLab supports rename/transfer/delete/restore with redirects and consequences. `sources/SRC-2026-08-23-001`
+|Correct organization and retire projects.
+|Settings/Actions, not primary work.
+|*deliberate-difference* — ADR 0017 keeps repository parent/slug/path immutable in v0.1 and does not admit these operations. `sources/SRC-2026-08-23-034`
+|Do not add controls now; a later lifecycle ADR must define redirects, stable identity, recovery and ownership continuity.
+|P3
+|`HUMAN_DECISION_REQUIRED`.
+
+|`ORV-062`
+|GitLab export/import moves many project resources but is not backup and has omissions/version/mapping constraints. `sources/SRC-2026-08-22-047`
+|Move/port a project predictably.
+|Settings > Import/export; progress page.
+|*absent* — no product import/export job or portable artifact.
+|Define manifest/version, exact included/excluded data, integrity, identity mapping, progress, retry/cancel, authorization and audit.
+|P2
+|WAL/idempotency + immutable artifact store; human mapping decisions.
+
+|`ORV-063`
+|GitLab mirroring syncs refs with auth, host-key, direction, divergence and update status. `sources/SRC-2026-08-23-010`
+|Keep external repository synchronized.
+|Settings; small status/link optional.
+|*absent* — governance Git and clone tooling are internal authorities, not product mirrors.
+|Define mirror config, secret handle, exact remote identity, schedule, divergence/failure, manual retry and lifecycle.
+|P2
+|SSRF/host-key/credential security; WAL runs + current config.
+
+|`ORV-064`
+|GitLab distinguishes repository/project storage, limits and destructive maintenance. `sources/SRC-2026-08-23-020`
+|Avoid failed pushes and recover storage.
+|Quota summary; maintenance in Settings.
+|*absent* — no open-view quota/size/health relation.
+|Define authoritative measurements, lag, thresholds, operation restrictions, maintenance jobs, backup prerequisite, progress/failure and audit.
+|P1
+|Operations/SLO/backup decisions; never run maintenance from adapter.
+
+|`ORV-065`
+|GitLab empty projects guide users to create README/default branch or push existing content. `sources/SRC-2026-08-22-025` `sources/SRC-2026-08-22-027`
+|Turn an empty repository into usable code.
+|Replace empty Code workbench with authorized choices.
+|*partial* — real empty SSH clone/push works and empty collections are truthfully representable; open view has no initialization/clone guidance. `sources/SRC-2026-08-23-037`
+|Detect unborn HEAD separately from unavailable; show relation-backed clone/push instructions and optional create-file only when admitted.
+|P1
+|`ORV-011`, actual symbolic HEAD, editor decision.
+
+|`ORV-066`
+|GitLab docs expose state-specific troubleshooting, while Magrathea baseline explicitly requires loading/unavailable/degraded truth. `sources/SRC-2026-08-23-020` `sources/SRC-2026-08-23-021`
+|Retry without stale/fake values.
+|In-place replacement + page alert.
+|*partial* — projection clears stale data and live gate checks unavailable behavior; requirement remains partial and remediation is generic. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-028`
+|Preserve last safe context but no value; map typed backend reason to accessible retry/correlation/help without leaking internals.
+|P0
+|Error taxonomy and manual acceptance.
+
+|`ORV-067`
+|GitLab archive/maintenance/troubleshooting distinguish inactive and operational failures. `sources/SRC-2026-08-23-001` `sources/SRC-2026-08-23-020`
+|Know when repository needs operator recovery.
+|Header critical banner; operator link.
+|*blocked* — handler has storage-unavailable/concurrent/too-large, ADR names RECOVERY_REQUIRED target, but no live health/recovery projection.
+|Define corrupt, missing storage, recovery-required, read-only and degraded semantics plus who may see diagnostics and which operations remain safe.
+|P0
+|`SECURITY_DECISION_REQUIRED` + operations/RPO/RTO decision.
+
+|`ORV-068`
+|GitLab code visibility depends on permission. `sources/SRC-2026-08-23-001` `sources/SRC-2026-08-23-016`
+|Avoid existence leakage.
+|Route-level safe state, not a revealing badge.
+|*validated* — absent/unreadable repository is concealed behind the same safe 404; handlers reauthorize stable UUID reads. `sources/SRC-2026-08-23-026` `sources/SRC-2026-08-23-030`
+|Preserve indistinguishability; never show a “private repository exists” open view to an unauthorized principal without a new policy.
+|P0
+|Security invariant.
+
+|`ORV-069`
+|GitLab file tree/editor docs include keyboard patterns; baseline requires responsive accessible primary tasks. `sources/SRC-2026-08-23-003` `sources/SRC-2026-08-23-011`
+|Complete repository tasks without pointer/large screen.
+|Every active/open state.
+|*partial* — desktop/mobile, keyboard, focus, contrast and 44px checks are green, but `REQ-WEB-003` awaits human acceptance and broader tasks do not exist. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-028`
+|Repeat semantic/manual AT validation for clone/ref/tree/history/diff/settings additions; select WCAG/browser matrix.
+|P0
+|`HUMAN_DECISION_REQUIRED` for WCAG/manual acceptance target.
+
+|===
+
+=== Inventory totals
+
+[cols="2,5",options="header"]
+|===
+|Status
+|Rows
+
+|validated
+|7
+
+|partial
+|12
+
+|planned-inert
+|9
+
+|absent
+|30
+
+|deliberate-difference
+|4
+
+|blocked
+|5
+
+|external-integration
+|2
+
+|*Total*
+|*69*
+
+|===
+
+Priority distribution is *19 P0, 25 P1, 19 P2, 6 P3*. These counts measure atomic contracts, not implementation percentage or effort.
+
+== Effective page anatomy
+
+A coherent Magrathea open-repository page should preserve the current strong spine and add capabilities in this order:
+
+. *Product and collection context* — original Magrathea identity; owning group/repository collection link.
+. *Repository identity header* — local name, navigable namespace, stable identity available to assistive technology/diagnostics, admitted visibility/lifecycle badge, concise description/topics, star/fork only if selected.
+. *Primary action cluster* — relation-backed Clone/Code menu first; copy URL; optional fork/star/watch; no disabled fake commands.
+. *Snapshot and ref context* — actual symbolic default branch, branch/tag/SHA selector, exact OID, protected/read-only status and stale/concurrent disclosure.
+. *Primary navigation* — Code, Commits and Pull requests now; Issues/Releases only after real authority; counts carry scope/freshness.
+. *Code workbench* — nested bounded tree, file finder, exact blob, raw/download/permalink/history/blame actions; plain project document remains the safe v0.1 default.
+. *Change context* — latest commit title/author/time/OID and exact commit detail/diff, not only a hash.
+. *Supporting rail* — description/About, languages, honest totals, latest release/check/artifact summaries, contributors; each links to an adjacent full view.
+. *State replacement* — loading, empty/unborn, unauthorized concealment, archived/read-only, too-large/truncated, concurrent, storage-unavailable and recovery-required states replace affected data without retaining stale values.
+. *Authorized settings adjacency* — one link to settings; destructive/lifecycle/mirror/import/maintenance operations stay off the primary work surface.
+
+== Top 15 immediately visible current gaps
+
+These are capability gaps visible in or inferable directly from the current 1440×900 live screen, not cosmetic requests:
+
+. No authorized clone relation, URL, copy action or key/known-host guidance despite working SSH transport.
+. `main` is displayed from a hard-coded default rather than an advertised actual symbolic default-branch contract.
+. No branch/tag selector, catalog or discoverable alternate revision.
+. No maintained description/topics/visibility/lifecycle metadata; About is only a captured document excerpt.
+. Latest commit is only a short OID—no message, author or time.
+. File rows have no last-change context, raw/download or immutable permalink actions.
+. Root table is not a searchable/collapsible accessible nested tree.
+. Project document is intentionally plain text; there is no admitted rich-document path.
+. Commit destination has no full metadata, changed files or diff.
+. Compare, file history and blame are absent.
+. Releases is an inert runway row with no collection/latest release.
+. Contributors/membership is an inert row; languages and activity analytics are absent.
+. Fork, star and watch/notification affordances are absent.
+. Governance/settings is inert; protected state, quota, archive/read-only and recovery status are not exposed.
+. Issues plus exact external check/artifact summaries are absent; Jenkins/Nexus execution/bytes must remain external.
+
+== Smallest coherent delivery sequence
+
+. *Admission first (no code):* reconcile the ADR's catalog `Repository` aggregate target with the current DTO/row-only source; decide actual default-branch authority and visibility/clone disclosure. Keep `REQ-WEB-003` partial until human acceptance.
+. `ORV-ACCESS-*` read slice: advertise one current-authorized SSH clone document from configured public SSH address, fixed username `git`, stable repository identity and availability; render copy/help from that relation. Do not add HTTPS or key administration.
+. `ORV-REFS-*` read slice: expose symbolic HEAD/default branch plus bounded branch/tag/OID catalog; select an exact OID and preserve it across Code/Commits/file deep links. No branch/tag mutations yet.
+. `ORV-HISTORY-*` read slice: add commit metadata and exact commit detail/diff, then compare, file history and blame with explicit bounds. Keep Jenkins statuses a separate typed projection.
+. `ORV-PROFILE-*` slice: after aggregate/profile ownership is admitted, add description, visibility/status and topics; derive languages/statistics asynchronously with freshness labels.
+. `ORV-COLLAB-*` slice: deepen existing PR read behavior, then separately admit Issues and Forge Releases. Add summaries only when complete/current sources exist.
+. `ORV-INTEGRATION-*` slice: project exact-commit Jenkins-like checks and digest-bound Nexus-like artifact links via Integration Hub; no internal CI executor, logs proxy, registry bytes or package protocols.
+. `ORV-LIFECYCLE-*` later: archive/read-only, mirror, import/export, quotas and maintenance only after lifecycle, security, backup/recovery and operator decisions.
+
+Each behavior with living-documentation value belongs to Story BDD/Cucumber, starts RED, and uses backend-advertised behavior. Pure value/policy invariants, if admitted, belong to javaspec through `spec-driven`; no hand-created domain skeleton is authorized by this analysis.
+
+== Items not appropriate on the primary open view
+
+The primary view may contain a concise status/link, but not the full operation for:
+
+* branch/protected-rule administration, merge strategy and governance profile editing;
+* member/grant administration or invitation workflows;
+* import/export, mirroring credentials/schedules and migration remediation;
+* archive/delete/transfer/restore, history rewrite, GC, blob removal and quota administration;
+* full contributor/repository analytics and activity feeds;
+* notification preference administration;
+* full Issue, PR review/diff, Release or deployment workspaces;
+* Web IDE itself (only a safe launcher belongs near Code);
+* Jenkins queue/job execution or unbounded logs—only exact check projection and external link;
+* Nexus package/container upload/download protocols or bytes—only authorized digest-bound metadata/link;
+* internal CI execution and internal package/artifact/container registries, which remain deliberately excluded;
+* arbitrary vendor badges/remote images without an approved external-origin and disclosure policy.
+
+== Typed stops and required human decisions
+
+* *`DOMAIN_MODEL_INCONSISTENCY`* — ADR 0017 defines a catalog `Repository` aggregate root with stable ID, immutable parent/slug/kind and READY/RECOVERY_REQUIRED lifecycle. At `ef021fe`, RefactorKit found no pure-domain `Repository` in `namespace-catalog-domain`; current `RepositoryCatalogDetail` and `RepositoryRow` are application/persistence records. Do not attach profile/settings/lifecycle invariants to those DTOs or create a source shell. `sources/SRC-2026-08-23-034` `sources/SRC-2026-08-23-035` `sources/SRC-2026-08-23-036`
+* *`DOMAIN_MODEL_INCONSISTENCY`* — broad PR review/diff expansion remains gated by the previously identified aggregate-record/ambient-time issue; current read adjacency can remain as-is, but new review lifecycle behavior must resolve it.
+* *`SPECIFICATION_AMBIGUITY`* — decide whether Magrathea's ubiquitous term is Repository, Project, or a separate Repository Profile for description/topics/visibility/settings; decide actual default-branch ownership, total-vs-bounded counters, and selected collaboration breadth.
+* *`SECURITY_DECISION_REQUIRED`* — approve visibility/existence disclosure, clone URL/credential guidance, rich markup and remote assets, web editing, badge/external-link allowlists, mirror credentials/SSRF/host-key policy, Jenkins/Nexus secrets/callbacks, and notification privacy.
+* *`HUMAN_DECISION_REQUIRED`* — decide whether a later milestone changes ADR 0017's immutable v0.1 lifecycle, whether smart HTTP/public social features are desired, which GitLab paid/enterprise behaviors are deliberately unnecessary, and the WCAG/browser/manual-AT target.
+
+These stops block implementation, not this completed research inventory.
+
+== Candidate Story-BDD families only
+
+The non-normative candidate index is LLM Wiki `requirements/open-repository-view-candidate-story-families.md` at the pinned SHA-256 above:
+
+* `ORV-ACCESS-*` — authorization-filtered SSH clone relation, copy action, fixed-`git` guidance, and unavailable/revoked disclosure; HTTPS remains a separate decision.
+* `ORV-REFS-*` — actual symbolic default branch, branch/tag catalog, revision selection, protected-state disclosure, and exact snapshot restoration.
+* `ORV-CODE-*` — nested tree, file finder, exact blob, raw/download/permalink, bounded large/binary states, and deliberately safe project-document rendering.
+* `ORV-HISTORY-*` — commit metadata/detail/diff, filtering/pagination, compare, file history, and blame.
+* `ORV-PROFILE-*` — repository description, topics, visibility/status, languages, bounded statistics, and discoverability without path-as-identity.
+* `ORV-COLLAB-*` — repository-adjacent issues, pull-request depth, release summaries, contributors/membership, stars/forks/subscriptions, each backed by real authority.
+* `ORV-INTEGRATION-*` — exact-commit Jenkins-like check projection and Nexus-like digest-linked artifact/release links; no internal execution or registry bytes.
+* `ORV-LIFECYCLE-*` — empty, archived/read-only, unavailable, corrupt/recovery-required, import/export/mirror, and safe settings navigation after lifecycle admission.
+* `ORV-A11Y-*` — keyboard, focus, responsive, zoom, screen-reader/manual-acceptance, and non-color state semantics across the new tasks.
+
+No Gherkin is written or approved here. The broader backlog remains xref:appendix-complete-forge-experience-gap-analysis.adoc[the complete-forge candidate inventory], and overlapping candidates must be deduplicated at normative admission.
+
+== DDD admission and boundary classification
+
+=== Existing concepts versus newly implied subjects
+
+[cols="2,3,3,4,3",options="header"]
+|===
+|Term / owner
+|Current code reality
+|Classification and natural Java shape
+|Identity, lifecycle, invariants and consistency boundary
+|Upstream/downstream and ACL
+
+|*OpenedRepositoryView — Web Experience*
+|Current immutable JS projection/view exists.
+|Projection/read model; immutable record-like view data, never aggregate.
+|No independent identity/lifecycle; keyed by repository UUID + exact OID + current principal; must reject stale/mismatched sources.
+|Consumes Namespace Catalog, Git Repository, Code Review and Integration Hub published views; cannot authorize or mutate them.
+
+|*Catalog Repository — Namespace Catalog*
+|Stable raw UUID and DTO/row exist; target aggregate is in ADR, pure-domain subject absent.
+|Aggregate root should be a final class after javaspec generation; `RepositoryId`, name/kind/state values as records/enums.
+|Stable ID; immutable parent/name/kind in v0.1; READY/RECOVERY_REQUIRED; owns catalog invariants, not Git objects/grants.
+|Identity and Access grants and Git storage are separate authorities through ACL/application process manager.
+
+|*Repository Profile — ownership unresolved*
+|No description/topic/visibility/settings subject.
+|Either entity/current-state document keyed by RepositoryId or behavior within admitted Repository aggregate; do not choose before decision.
+|Maintained metadata, visibility and settings version; consistency only for profile invariants, not Git refs.
+|Web Experience projection downstream; Identity/Access authorizes edits; Search consumes projection.
+
+|*GitRevisionSnapshot — Git Repository Service*
+|Tree/file/history snapshot records already exist at application boundary.
+|Immutable value/document record, not entity or aggregate.
+|RepositoryId + exact OID/ref proof; no lifecycle; all content agrees on captured commit and bounds.
+|Git service owns objects/refs; web/client receives translated values, never JGit objects/path.
+
+|*BranchRef / TagRef catalog — Git Repository Service*
+|Only current ref string and governance-specific tag effects exist.
+|Immutable value records and bounded projections; refs themselves remain Git authority.
+|Exact full ref name, object ID, peeled tag target/type; no embedded branch aggregate.
+|Repository Governance supplies protected/signature policy through ACL; Code Review consumes exact refs.
+
+|*BranchProtectionRule — Repository Governance/Administration decision*
+|Profile-specific policies exist, but no general forge rule document/view.
+|Versioned current-state policy document; sealed rule/value types if finite.
+|Stable rule ID/version, pattern, permissions/gates; deterministic matching; rule set is consistency boundary.
+|Identity/Access principals translated through ACL; Git service executes only typed allowed effect with expected OIDs.
+
+|*Forge Release — Release Management candidate*
+|Absent; `ReleaseFinish*` means governance workflow completion.
+|Aggregate root final class; `ReleaseId`, command/event-like records for requests/outcomes.
+|Stable ID; draft/published/archived; exact RepositoryId + tag/OID; notes/assets association invariants.
+|Git supplies immutable tag/OID; Nexus link through Integration Hub ACL; no registry bytes.
+
+|*ExternalCheckRun — Integration Hub*
+|Absent; fixed scenario check facts are not provider runs.
+|Identity-bearing external-result entity plus immutable status/attempt records; current check view is projection.
+|Provider config + external ID/attempt + exact commit/context; monotonic/provider-authoritative status and staleness.
+|Jenkins-like system owns execution/logs; Code Review consumes exact-OID projection but authorizes merge itself.
+
+|*ArtifactLink — Integration Hub / Release Management*
+|Absent.
+|Immutable value record.
+|Provider config, repository/format coordinate, version/classifier, immutable digest, exact build/commit/release correlation.
+|Nexus-like authority owns bytes/protocol/access; Web Experience exposes allowlisted deep link only.
+
+|*Star / RepositorySubscription — Engagement/Notifications*
+|Absent.
+|Current-state relation keyed by PrincipalId+RepositoryId; preference values as records.
+|Unique active relation, privacy, unsubscribe/retention; notifications have separate delivery lifecycle.
+|Consumes stable IDs and admitted outbox events through ACL; never source of repository truth.
+
+|*ForkRelationship / ForkNetwork — Repository Collaboration*
+|Absent; governance transfer is not equivalent.
+|Fork registration aggregate/entity plus projections; Git storage remains separate.
+|Stable fork repository ID, upstream ID, creation snapshot, attached/detached lifecycle and visibility invariants.
+|Namespace/Identity authorize; Git service provisions/synchronizes objects/refs by stable IDs.
+
+|*MirrorConfiguration / MirrorRun — Integration Hub*
+|Absent.
+|Configuration aggregate final class; run command/result records.
+|Stable config ID/version, direction/remote/secret handle/branch policy; runs are scheduled/retrying and divergence-aware.
+|ACL translates external remote; secrets remain in secret store; Git service applies typed ref updates.
+
+|*ImportExportJob — Migration*
+|Absent.
+|Process manager/application job; manifest/result records, not aggregate event store.
+|Stable job/idempotency ID, source/target, versioned manifest, item progress, retry/cancel/final result.
+|Every context translates/imports its own data; immutable export artifact is not backup unless separately guaranteed.
+
+|*RepositoryAvailability — Operations projection*
+|Typed handler failures exist; no health/lifecycle projection.
+|Rebuildable read model/status value, not domain aggregate.
+|available/read-only/recovery-required/degraded/unavailable with timestamp/source and safe visibility; no authority to change state.
+|Consumes catalog lifecycle, Git storage health and integration states through ACL; operator details redacted from users.
+
+|*Contributor/LanguageAnalytics — Analytics*
+|Absent.
+|Rebuildable projection records.
+|RepositoryId + source ref/OID + computed-at + algorithm version; stale/rebuildable, never write authority.
+|Consumes Git facts and Identity mapping through privacy-preserving ACL.
+
+|*FileEditWorkflow — application orchestration*
+|Absent.
+|Application service with immutable commands/outcomes; values as records, no “editor aggregate.”
+|Exact base OID, path/content bounds, target ref, commit metadata and expected-version result.
+|Identity/Access + governance authorize; Git Repository Service alone creates objects/updates refs.
+
+|===
+
+=== Persistence-pattern classification
+
+Each proposed durable mechanism has exactly one primary pattern:
+
+[cols="2,5",options="header"]
+|===
+|Mechanism
+|Primary pattern
+
+|Catalog Repository, Repository Profile, topics, visibility/settings, branch-protection policy, Forge Release metadata, stars/subscriptions, fork registration, mirror configuration
+|*current-state repository*
+
+|OpenedRepositoryView, ref/tag lists, release/check/artifact summaries, contributor/language analytics, activity, effective access and availability
+|*projection/read model*
+
+|Web edit/import/mirror execution, webhook/check delivery attempts, exact retry/results
+|*WAL/idempotency/exact-result store*
+
+|Atomic publication of repository/release/ref changes to notifications, Jenkins-like triggers, search/activity
+|*transactional outbox* only when an approved delivery guarantee requires it
+
+|Security-sensitive settings/lifecycle/override/maintenance evidence
+|*audit-evidence store*
+
+|Export bundles, versioned manifests and retained release evidence
+|*immutable document/artifact store*
+
+|Git objects and refs
+|*Git Repository Service authority*, not application metadata or an event store
+
+|Package/artifact/container bytes
+|*external Nexus-like authority*, not Magrathea persistence
+
+|CI jobs, workspaces and logs
+|*external Jenkins-like authority*, not Magrathea persistence
+
+|Aggregate event store
+|*rejected* — no newly implied aggregate justifies event history as source of truth; Git history, activity, audit and delivery attempts are not event sourcing.
+
+|===
+
+== Compact priority recommendation
+
+Preserve the validated exact-snapshot/UUID/HAL core. The highest-value next user-visible slice is *authorized SSH clone disclosure plus actual default-branch/ref discovery*, not more inert widgets or styling. Before adding profile/settings/lifecycle, resolve the missing catalog Repository aggregate implementation boundary and visibility semantics. Then deepen commit/file understanding. Add Issues/Releases/social features only as separate admitted contexts, and keep Jenkins execution and Nexus bytes outside Magrathea.
+
+Next owner: `bdd-java-planner`. Smallest admissible behavior: one Story-BDD family proving that a currently authorized user opens a repository, follows a server-advertised SSH clone document using fixed username `git`, copies the configured URI, receives explicit unavailable/revoked disclosure, and sees no HTTPS/key-management claim; pair it with actual symbolic-default-branch discovery before a general ref selector.

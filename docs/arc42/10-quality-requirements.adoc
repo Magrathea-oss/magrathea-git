@@ -70,6 +70,10 @@ Acceptance-only commit `1ee2dd1` repairs that exact boundary without weakening p
 
 The later local-label correction has its own RED-to-GREEN boundary. Revision `dc50230` proves local visible labels without changing canonical identities and proves seven planned widgets remain non-capabilities. Focused and combined Cucumber each pass 3/3, frontend passes 231/231/build/icons, and the strict browser gate passes 68/68. Manual user acceptance is still pending, so `REQ-WEB-003` remains `@partial`. The next recommended bounded capability is clone/access plus branch/tag discovery, with membership/visibility admission required before broader collaboration claims.
 
+== Non-normative Opened-repository Quality Gap Lens
+
+Status: *research-only / needs-review*. The xref:appendix-gitlab-open-repository-view-gap-analysis.adoc[opened-repository-view gap appendix] records 69 atomic analysis rows: 7 validated, 12 partial, 9 planned-inert, 30 absent, 4 deliberate differences, 5 blocked, and 2 external integrations, prioritized 19 P0 / 25 P1 / 19 P2 / 6 P3. These numbers are neither requirement statuses nor a quality/completion percentage. They refine future quality concerns around exact identity/snapshot consistency, relation truth, scope/freshness, authorization concealment, bounded Git work, accessible state replacement, safe external content, and manual WCAG/browser targets. Measurable quality scenarios arise only after the applicable product, security, DDD, lifecycle, and human decisions and normative Gherkin admission; `REQ-WEB-003` remains `@partial`.
+
 == Draft Quality Scenarios
 
 [cols="1,2,2,3,1",options="header"]
