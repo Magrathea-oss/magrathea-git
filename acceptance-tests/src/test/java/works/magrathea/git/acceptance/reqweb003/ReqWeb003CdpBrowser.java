@@ -39,6 +39,9 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
 
     private static final ObjectMapper JSON = JsonMapper.builder().build();
     private static final Duration COMMAND_TIMEOUT = Duration.ofSeconds(20);
+    private static final Duration POINTER_LAYOUT_TIMEOUT = Duration.ofSeconds(3);
+    private static final Duration POINTER_LAYOUT_SAMPLE = Duration.ofMillis(50);
+    private static final int POINTER_LAYOUT_STABLE_SAMPLES = 4;
 
     private final Process process;
     private final Path profile;
@@ -265,46 +268,166 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
         scrollTargetIntoViewport(targetExpression, actionLabel);
         String probe = "__reqWeb003Pointer" + interactionIds.incrementAndGet();
         Map<String, Object> target = evaluateMap("""
-                (() => {
-                  const node = (%s);
+                (async () => {
+                  const actionableSelector = [
+                    'a[href]', 'button', 'input', 'select', 'textarea',
+                    '[role="button"]', '[role="link"]',
+                    '[tabindex]:not([tabindex="-1"])'
+                  ].join(',');
+                  const normalize = (value) => String(value ?? '')
+                    .replace(/\\s+/g, ' ').trim();
+                  const resolveTarget = () => {
+                    const node = (%s);
+                    if (!(node instanceof Element)) return null;
+                    const control = node.matches(actionableSelector)
+                      ? node
+                      : (node.closest(actionableSelector) ?? node);
+                    const box = control.getBoundingClientRect();
+                    const nodeStyle = getComputedStyle(node);
+                    const controlStyle = getComputedStyle(control);
+                    const text = normalize(control.textContent);
+                    return {
+                      node,
+                      control,
+                      box,
+                      visible: node.isConnected && control.isConnected
+                        && box.width > 0 && box.height > 0
+                        && nodeStyle.visibility !== 'hidden'
+                        && nodeStyle.display !== 'none'
+                        && controlStyle.visibility !== 'hidden'
+                        && controlStyle.display !== 'none',
+                      withinViewport: box.left >= 0 && box.right <= innerWidth
+                        && box.top >= 4 && box.bottom <= innerHeight - 4,
+                      description: {
+                        tag: node.tagName,
+                        controlTag: control.tagName,
+                        text,
+                        role: control.getAttribute('role')
+                          ?? (control.tagName === 'A' ? 'link'
+                            : (control.tagName === 'BUTTON' ? 'button' : 'generic')),
+                        accessibleName: normalize(
+                          control.getAttribute('aria-label') ?? text),
+                        href: control.getAttribute('href') ?? '',
+                        widgetId: control.getAttribute('data-widget-id')
+                          ?? node.getAttribute('data-widget-id') ?? '',
+                        entryName: control.getAttribute('data-entry-name')
+                          ?? node.getAttribute('data-entry-name') ?? '',
+                        pullRequestId: control.getAttribute('data-pull-request-id')
+                          ?? node.getAttribute('data-pull-request-id') ?? '',
+                        repositoryId: control.getAttribute('data-repository-id')
+                          ?? node.getAttribute('data-repository-id') ?? '',
+                        ariaCurrent: control.getAttribute('aria-current') ?? '',
+                        ariaDisabled: control.getAttribute('aria-disabled') ?? '',
+                        actionable: control.matches(actionableSelector)
+                      }
+                    };
+                  };
+                  const identityFields = [
+                    'tag', 'controlTag', 'text', 'role', 'accessibleName', 'href',
+                    'widgetId', 'entryName', 'pullRequestId', 'repositoryId',
+                    'ariaCurrent', 'ariaDisabled', 'actionable'
+                  ];
+                  const sameIdentity = (left, right) => identityFields
+                    .every((field) => left[field] === right[field]);
+                  const sameGeometry = (left, right) =>
+                    Math.abs(left.box.x - right.box.x) <= 0.25
+                    && Math.abs(left.box.y - right.box.y) <= 0.25
+                    && Math.abs(left.box.width - right.box.width) <= 0.25
+                    && Math.abs(left.box.height - right.box.height) <= 0.25;
+                  const admittedSample = (sample) => sample != null
+                    && sample.visible
+                    && sample.withinViewport
+                    && sample.description.accessibleName.length > 0
+                    && (document.fonts == null
+                      || document.fonts.status === 'loaded');
+                  const deadline = performance.now() + %d;
+                  let previous = null;
+                  let admitted = null;
+                  let stableSamples = 0;
+                  while (performance.now() <= deadline && admitted == null) {
+                    await new Promise((resolve) => setTimeout(resolve, %d));
+                    const current = resolveTarget();
+                    if (admittedSample(current) && previous != null
+                        && sameIdentity(previous.description, current.description)
+                        && sameGeometry(previous, current)) {
+                      stableSamples += 1;
+                    } else {
+                      stableSamples = admittedSample(current) ? 1 : 0;
+                    }
+                    previous = admittedSample(current) ? current : null;
+                    if (stableSamples >= %d) {
+                      const recomputed = resolveTarget();
+                      if (admittedSample(recomputed)
+                          && sameIdentity(
+                            current.description,
+                            recomputed.description)
+                          && sameGeometry(current, recomputed)) {
+                        admitted = recomputed;
+                      } else {
+                        previous = admittedSample(recomputed) ? recomputed : null;
+                        stableSamples = previous == null ? 0 : 1;
+                      }
+                    }
+                  }
+                  if (admitted == null) {
+                    return {
+                      found: previous != null,
+                      layoutStable: false,
+                      stableSamples,
+                      ...(previous?.description ?? {})
+                    };
+                  }
+
                   const probe = %s;
-                  if (!(node instanceof Element)) return { found: false };
-                  const box = node.getBoundingClientRect();
+                  const box = admitted.box;
                   const x = box.left + box.width / 2;
                   const y = box.top + box.height / 2;
                   const hit = document.elementFromPoint(x, y);
-                  const text = node.textContent.replace(/\\s+/g, ' ').trim();
-                  const role = node.getAttribute('role')
-                    ?? (node.tagName === 'A' ? 'link'
-                      : (node.tagName === 'BUTTON' ? 'button' : 'generic'));
-                  const accessibleName = node.getAttribute('aria-label') ?? text;
                   window[probe] = null;
                   document.addEventListener('click', (event) => {
+                    const current = resolveTarget();
                     const path = event.composedPath();
+                    const sameLabelledTarget = current != null
+                      && sameIdentity(admitted.description, current.description);
+                    const currentPathMatched = current != null
+                      && (path.includes(current.node) || path.includes(current.control));
                     window[probe] = {
                       trusted: event.isTrusted,
-                      targetMatched: path.includes(node),
+                      targetMatched: sameLabelledTarget && currentPathMatched,
+                      sameLabelledTarget,
+                      currentPathMatched,
+                      targetReplaced: current != null && current.node !== admitted.node,
+                      controlReplaced: current != null
+                        && current.control !== admitted.control,
                       eventTarget: event.target?.tagName ?? '',
                       detail: event.detail
                     };
                   }, { capture: true, once: true });
                   return {
                     found: true,
-                    visible: box.width > 0 && box.height > 0
-                      && getComputedStyle(node).visibility !== 'hidden'
-                      && getComputedStyle(node).display !== 'none',
-                    hitWithinTarget: hit === node || node.contains(hit),
+                    layoutStable: true,
+                    stableSamples,
+                    visible: admitted.visible,
+                    hitWithinTarget: hit === admitted.node
+                      || admitted.node.contains(hit)
+                      || hit === admitted.control
+                      || admitted.control.contains(hit),
                     hitTag: hit?.tagName ?? '',
                     x, y, width: box.width, height: box.height,
-                    tag: node.tagName,
-                    text, role, accessibleName,
-                    ariaCurrent: node.getAttribute('aria-current') ?? '',
-                    ariaDisabled: node.getAttribute('aria-disabled') ?? ''
+                    ...admitted.description
                   };
                 })()
-                """.formatted(targetExpression, quote(probe)));
+                """.formatted(
+                        targetExpression,
+                        POINTER_LAYOUT_TIMEOUT.toMillis(),
+                        POINTER_LAYOUT_SAMPLE.toMillis(),
+                        POINTER_LAYOUT_STABLE_SAMPLES,
+                        quote(probe)));
         require(Boolean.TRUE.equals(target.get("found")),
                 "Chrome could not find pointer target " + actionLabel);
+        require(Boolean.TRUE.equals(target.get("layoutStable")),
+                "Pointer target layout did not become stable for "
+                        + actionLabel + ": " + target);
         require(Boolean.TRUE.equals(target.get("visible")),
                 "Pointer target is not visible: " + actionLabel);
         require(Boolean.TRUE.equals(target.get("hitWithinTarget")),
@@ -313,8 +436,6 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
 
         double x = number(target.get("x"));
         double y = number(target.get("y"));
-        command("Input.dispatchMouseEvent", Map.of(
-                "type", "mouseMoved", "x", x, "y", y));
         command("Input.dispatchMouseEvent", Map.of(
                 "type", "mousePressed", "x", x, "y", y,
                 "button", "left", "buttons", 1, "clickCount", 1));
@@ -330,8 +451,11 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
                 "window[" + quote(probe) + "]");
         require(Boolean.TRUE.equals(event.get("trusted")),
                 "Pointer click was not trusted for " + actionLabel);
-        require(Boolean.TRUE.equals(event.get("targetMatched")),
-                "Pointer click did not resolve through its labelled target for " + actionLabel);
+        require(Boolean.TRUE.equals(event.get("sameLabelledTarget"))
+                        && Boolean.TRUE.equals(event.get("currentPathMatched"))
+                        && Boolean.TRUE.equals(event.get("targetMatched")),
+                "Pointer click did not resolve through its labelled target for "
+                        + actionLabel + ": " + event);
         return new PointerActivation(
                 actionLabel,
                 String.valueOf(target.get("tag")),
@@ -647,9 +771,17 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
         for (int attempt = 0; attempt < 12; attempt++) {
             Map<String, Object> geometry = evaluateMap("""
                     (() => {
+                      const actionableSelector = [
+                        'a[href]', 'button', 'input', 'select', 'textarea',
+                        '[role="button"]', '[role="link"]',
+                        '[tabindex]:not([tabindex="-1"])'
+                      ].join(',');
                       const node = (%s);
                       if (!(node instanceof Element)) return { found: false };
-                      const box = node.getBoundingClientRect();
+                      const control = node.matches(actionableSelector)
+                        ? node
+                        : (node.closest(actionableSelector) ?? node);
+                      const box = control.getBoundingClientRect();
                       return { found: true, top: box.top, bottom: box.bottom,
                         left: box.left, right: box.right, width: box.width,
                         height: box.height, viewportWidth: innerWidth,
