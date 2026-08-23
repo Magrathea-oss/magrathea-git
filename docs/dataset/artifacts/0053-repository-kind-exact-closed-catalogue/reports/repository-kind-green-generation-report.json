@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "outcome": "APPLIED",
+  "exitCode": 0,
+  "proceed": true,
+  "actions": [
+    {"kind": "TYPE_SKELETON", "path": "works/magrathea/git/namespace/catalog/domain/RepositoryKind.java", "status": "APPLIED"}
+  ],
+  "appliedWrites": 1,
+  "pendingGenerationWork": 0,
+  "pendingStubs": []
+}

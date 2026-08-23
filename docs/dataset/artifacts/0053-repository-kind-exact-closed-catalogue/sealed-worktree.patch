@@ -1,0 +1,34 @@
+diff --git a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryKind.java b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryKind.java
+new file mode 100644
+index 0000000..f5439bf
+--- /dev/null
++++ b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryKind.java
+@@ -0,0 +1,6 @@
++package works.magrathea.git.namespace.catalog.domain;
++
++public enum RepositoryKind {
++    VANILLA,
++    GOVERNED;
++}
+diff --git a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryKindSpec.java b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryKindSpec.java
+new file mode 100644
+index 0000000..3fd4e5c
+--- /dev/null
++++ b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryKindSpec.java
+@@ -0,0 +1,16 @@
++package spec.works.magrathea.git.namespace.catalog.domain;
++
++import java.util.List;
++
++import works.magrathea.git.namespace.catalog.domain.RepositoryKind;
++
++public class RepositoryKindSpec extends RepositoryKindSpecSupport {
++    public void it_exposes_exactly_the_closed_v0_1_catalogue_in_declaration_order() {
++        shouldBeAnEnum();
++        shouldHaveConstant("VANILLA");
++        shouldHaveConstant("GOVERNED");
++        shouldEqual(
++                List.of(RepositoryKind.values()),
++                List.of(RepositoryKind.VANILLA, RepositoryKind.GOVERNED));
++    }
++}

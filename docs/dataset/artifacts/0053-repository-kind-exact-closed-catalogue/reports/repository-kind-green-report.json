@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "timestamp": "2026-08-23T19:31:29.669989643Z",
+    "hostname": "aea4b9dc7085",
+    "time": 0,
+    "properties": {
+      "javaspec.report.schemaVersion": "1",
+      "javaspec.report.tool": "javaspec"
+    }
+  },
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "broken": 0,
+    "skipped": 0,
+    "pending": 0,
+    "successful": true
+  },
+  "specs": [
+    {
+      "name": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec",
+      "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec",
+      "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryKindSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec#it_exposes_exactly_the_closed_v0_1_catalogue_in_declaration_order",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec#it_exposes_exactly_the_closed_v0_1_catalogue_in_declaration_order",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec#it_exposes_exactly_the_closed_v0_1_catalogue_in_declaration_order",
+          "method": "it_exposes_exactly_the_closed_v0_1_catalogue_in_declaration_order",
+          "displayName": "it exposes exactly the closed v0 1 catalogue in declaration order",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryKindSpec.java",
+            "line": 8
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    }
+  ]
+}

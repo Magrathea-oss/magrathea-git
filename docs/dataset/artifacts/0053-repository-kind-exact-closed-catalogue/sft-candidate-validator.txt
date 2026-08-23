@@ -1,0 +1,3 @@
+validate-sft-candidate: PASS
+candidate: /home/paperboy/workspace/projects/magrathea/git-repository-aggregate-remediation/docs/dataset/curated/sft-candidates/0053-repository-kind-exact-closed-catalogue.messages.json
+messages: 64

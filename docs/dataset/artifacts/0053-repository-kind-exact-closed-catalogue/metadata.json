@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "7c03abc7-d33f-459d-820a-6e7b6f1dab16",
+  "parentTraceId": null,
+  "startedAt": "2026-08-23T19:27:18.425Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Fresh implementation delegation after a clean pre-authoring base-hash stop. Implement one pure-domain new-subject behavior: `works.magrathea.git.namespace.catalog.domain.RepositoryKind` exposes exactly the closed v0.1 catalogue `VANILLA`, `GOVERNED` in declaration order, with no other value/fallback.\n\nAuthority ADR-0017; baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca; approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e. Exact clean isolated base commit `452ddfcbbe0c0e6ac6ed4e662dcc0c043d3218fe`, tree `7ccd0daa0d2c340b980d1a10d9b65306a4786726`; RepositoryKind production/spec absent.\n\nConfirm capture and fingerprint before baseline with JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec; JAR SHA 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635. Follow new-subject rules: `javaspec describe` first; production absent until `javaspec run --generate` first creates it; capture exact Generated enum skeleton. One example only asserting exact enum constants/order. Do not add parsing/fallback/bindings/state/aggregate/application behavior.\n\nCapture structural RED, smallest GREEN, focused and complete javaspec, Maven domain tests, affected-module RefactorKit diagnostics, diff check. Stop after one behavior and return complete provenance. `datasetRecordingRequested:true`.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-22T03:50:50.190Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+  "trajectoryPolicy": {
+    "schemaVersion": "multi-agent-trajectory-policy-v1",
+    "sha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b"
+  },
+  "initialGit": {
+    "head": "452ddfcbbe0c0e6ac6ed4e662dcc0c043d3218fe",
+    "tree": "7ccd0daa0d2c340b980d1a10d9b65306a4786726",
+    "statusPorcelainV2": ""
+  }
+}
