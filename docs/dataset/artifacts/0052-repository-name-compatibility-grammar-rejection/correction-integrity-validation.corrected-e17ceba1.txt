@@ -1,0 +1,15 @@
+correction-integrity-validation: PASS
+correctedCandidateSha256=404931482a20dcadc24b1627e8f3dfe1a828bf9553381128455865fbd1051b8d
+correctedCandidateByteSize=47216
+changedScalarCount=1
+changedJsonPath=$.patchProvenance.finalWorktreeTree
+otherCandidateChanges=0
+messageArrayCanonicalSha256=e3f197c4ea9628c9190b62f1fab916d171dc2b06ea4006ef4bc5d4ab8128b924
+messageCount=44
+toolCallResultPairCount=21
+roleCounts={'system': 1, 'user': 1, 'assistant': 21, 'tool': 21}
+recursiveStringCount=323
+privatePathFindings=0
+harnessTrailerFindings=0
+canonicalFinalWorktreeTree=04f2f0a42397e55c7f6de800f696bb9ab031eb52
+reviewedCandidateValidationRawSealHashesPreserved=true

@@ -1,0 +1,48 @@
+diff --git a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryName.java b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryName.java
+index 199e33a..de4829f 100644
+--- a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryName.java
++++ b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryName.java
+@@ -1,3 +1,9 @@
+ package works.magrathea.git.namespace.catalog.domain;
+ 
+-public record RepositoryName(String value) { }
++public record RepositoryName(String value) {
++    public RepositoryName {
++        if (value == null || !value.matches("[A-Za-z0-9][A-Za-z0-9._-]{0,99}")) {
++            throw new IllegalArgumentException("Repository name does not match the compatibility grammar");
++        }
++    }
++}
+diff --git a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryNameSpec.java b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryNameSpec.java
+index cc407c7..ab3090e 100644
+--- a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryNameSpec.java
++++ b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryNameSpec.java
+@@ -1,5 +1,7 @@
+ package spec.works.magrathea.git.namespace.catalog.domain;
+ 
++import works.magrathea.git.namespace.catalog.domain.RepositoryName;
++
+ public class RepositoryNameSpec extends RepositoryNameSpecSupport {
+     public void it_admits_and_preserves_a_compatible_repository_name_exactly() {
+         String suppliedName = "road-runner_1.0";
+@@ -8,4 +10,20 @@ public class RepositoryNameSpec extends RepositoryNameSpecSupport {
+         beConstructedWith(suppliedName);
+         value().shouldReturn(suppliedName);
+     }
++
++    public void it_rejects_names_outside_the_compatibility_grammar() {
++        String[] rejectedNames = {
++                null,
++                "",
++                ".hidden",
++                "owner/repository",
++                "road runner",
++                "a".repeat(101)
++        };
++
++        for (String rejectedName : rejectedNames) {
++            shouldThrow(IllegalArgumentException.class)
++                    .during(() -> new RepositoryName(rejectedName));
++        }
++    }
+ }

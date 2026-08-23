@@ -1,0 +1,6 @@
+PASS authoritative workflow-owned bdd-java episode V2 schema
+schema=/home/paperboy/.pi/agent/skills/multi-agent/schemas/bdd-java-episode-v2.schema.json
+schemaSha256=af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7
+episode=docs/dataset/raw/v2/0052-repository-name-compatibility-grammar-rejection.json
+episodeSha256=78fa486645349ba9e4bab221763277a112908aedc5590b9a6de87b18974ab8ea
+jsonschemaVersion=4.26.0

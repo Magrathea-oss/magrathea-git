@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "142eb939-074b-40a4-a04d-916dfba322e7",
+  "parentTraceId": null,
+  "startedAt": "2026-08-23T17:50:27.544Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement exactly one continuation behavior for existing RepositoryName: reject every input outside the approved compatibility grammar `[A-Za-z0-9][A-Za-z0-9._-]{0,99}` with `IllegalArgumentException`.\n\nUse one new javaspec example containing a fixed representative rejection matrix covering null, empty, leading punctuation, unsupported slash/space, and 101 characters. This is one grammar-invariant behavior, not separate features. Preserve the existing exact-text example. Do not add normalization, parsing, factories, custom error types, Repository kind/state/aggregate/application behavior, or unrelated changes.\n\nAuthority baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca and approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e. Clean isolated HEAD 1733a5257b4e133fea04f24a0fec78b18a6c9678, tree 269589db5430838e675929902336f89fa95661fd. Continuation subject/spec exist: do not run describe or generation for a new subject.\n\nBefore baseline/edit confirm raw capture and fingerprint with JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec, exact JAR SHA 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635. Add one RED example, run meaningful focused RED against unchanged production, make smallest GREEN compact-constructor change, then focused and complete javaspec, Maven domain test, RefactorKit diagnostics, diff check. One behavior only; stop and return sealed-trajectory provenance. `datasetRecordingRequested:true`.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-22T03:50:50.190Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+  "trajectoryPolicy": {
+    "schemaVersion": "multi-agent-trajectory-policy-v1",
+    "sha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b"
+  },
+  "initialGit": {
+    "head": "1733a5257b4e133fea04f24a0fec78b18a6c9678",
+    "tree": "269589db5430838e675929902336f89fa95661fd",
+    "statusPorcelainV2": ""
+  }
+}

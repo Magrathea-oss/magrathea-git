@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "validationId": "0052-corrected-e17ceba1",
+  "episodeId": "0052-repository-name-compatibility-grammar-rejection",
+  "status": "PASS",
+  "candidate": {
+    "artifactId": "0052-corrected-sft-candidate-e17ceba1",
+    "path": "docs/dataset/curated/sft-candidates/0052-repository-name-compatibility-grammar-rejection.corrected-e17ceba1.messages.json",
+    "sha256": "404931482a20dcadc24b1627e8f3dfe1a828bf9553381128455865fbd1051b8d",
+    "byteSize": 47216,
+    "messageCount": 44,
+    "roleCounts": {
+      "system": 1,
+      "user": 1,
+      "assistant": 21,
+      "tool": 21
+    },
+    "toolCallResultPairCount": 21,
+    "isErrorObservationCount": 1
+  },
+  "independentCuratorRejection": {
+    "curatorReviewRunId": "e17ceba1-a92b-48c3-9768-a76472783f16",
+    "decisionStatus": "QUALITY_REJECTED",
+    "decisionReceiptSha256": "8046f87f4147cd45b4684ed3da1c974de6db1733d937692afaee45faa334a4e5",
+    "blockingFindingCodes": [
+      "SFT-FINAL-WORKTREE-TREE-BINDING-001"
+    ],
+    "rejectionOverlayPath": "docs/dataset/artifacts/final-curation/0052-rejection-overlay-e17ceba1.json",
+    "rejectionOverlaySha256": "550fcf1e751c9694c84521b813cf73bc8e6774b154f1e0847c73eb47f04ae9ac",
+    "rejectionOverlayByteSize": 11530,
+    "reviewedCandidateRetainedUnmodified": true,
+    "reviewedValidationRetainedUnmodified": true
+  },
+  "provenanceCorrection": {
+    "path": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/provenance-correction-e17ceba1.json",
+    "sha256": "7fb912bc77f746518e4a49b08ec7bd726f39d8cea97e6a0db3737619bd029f41",
+    "byteSize": 8250,
+    "scope": "FINAL_WORKTREE_TREE_ONLY",
+    "field": "finalWorktreeTree",
+    "recordedValue": "3f97882145b7fcada2a3d38d7cac51d588f93706",
+    "effectiveCorrectedValue": "04f2f0a42397e55c7f6de800f696bb9ab031eb52",
+    "canonicalComputationStatus": "PASS"
+  },
+  "supersededDerivedView": {
+    "candidateArtifactId": "0052-sft-candidate",
+    "candidatePath": "docs/dataset/curated/sft-candidates/0052-repository-name-compatibility-grammar-rejection.messages.json",
+    "candidateSha256": "1ff602773690d65bfd53b743d07ad7f7cac95b201b762a039c5698df89316549",
+    "candidateByteSize": 47216,
+    "validationArtifactId": "0052-sft-validation",
+    "validationPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/sft-view-validation.json",
+    "validationSha256": "c3b44bb5d4dc20d015c4d0032a14cedbaa5e03d3a47b780b98f4d3e2a9df018a",
+    "validationByteSize": 3892,
+    "effectiveDerivationStatus": "QUALITY_REJECTED",
+    "retainedUnmodified": true,
+    "reason": "Independent curator rejected only the reviewed candidate/validation binding because finalWorktreeTree was not the canonical Git tree reconstructed from the initial tree and exact sealed patch."
+  },
+  "immutableSources": {
+    "rawArtifactId": "0052-raw-v2",
+    "rawEpisodePath": "docs/dataset/raw/v2/0052-repository-name-compatibility-grammar-rejection.json",
+    "rawEpisodeSha256": "78fa486645349ba9e4bab221763277a112908aedc5590b9a6de87b18974ab8ea",
+    "rawEpisodeByteSize": 35968,
+    "traceId": "142eb939-074b-40a4-a04d-916dfba322e7",
+    "eventsPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/events.jsonl",
+    "eventsSha256": "e48da1c82dd5fa078d963bf8de3bb40000c3fdee784e32753083117ddf15de5d",
+    "eventsByteSize": 905833,
+    "eventCount": 360,
+    "finalEventHash": "e24eb2b153ce2180854b2e28cf0820ed712c85e2eaff2bb76aa7fca9a1acb4f7",
+    "metadataPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/metadata.json",
+    "metadataSha256": "8e76cea2f8cc3d18d5200d3d6d149e69dedb6110ac24f3421375943540755376",
+    "metadataByteSize": 2638,
+    "sealPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/seal.json",
+    "sealSha256": "54dd0ad4b45212386549cb9322e6de32dc2210957b151a7f104444d0972d2777",
+    "sealByteSize": 1750,
+    "sealedWorktreePatchPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/sealed-worktree.patch",
+    "sealedWorktreePatchSha256": "9d42db7ae93783a592f0e2417625b478b4c8b2f62dd42f5acef31b652e7f2a4d",
+    "sealedWorktreePatchByteSize": 2420,
+    "traceValidationPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/trace-validation.json",
+    "traceValidationSha256": "ca77c140e0d45c666d116c8313fc5f5e5ab65a56cacd01dd737121082038154b",
+    "traceValidationByteSize": 13431,
+    "allRetainedUnmodified": true
+  },
+  "correctionBoundary": {
+    "changedScalarCount": 1,
+    "changedJsonPaths": [
+      "$.patchProvenance.finalWorktreeTree"
+    ],
+    "oldValue": "3f97882145b7fcada2a3d38d7cac51d588f93706",
+    "newValue": "04f2f0a42397e55c7f6de800f696bb9ab031eb52",
+    "otherCandidateChanges": 0,
+    "messageArrayUnchanged": true,
+    "messageArrayCanonicalSha256": "e3f197c4ea9628c9190b62f1fab916d171dc2b06ea4006ef4bc5d4ab8128b924",
+    "sourceChronologyUnchanged": true,
+    "toolCallsUnchanged": true,
+    "toolResultsUnchanged": true,
+    "toolCallResultPairingUnchanged": true,
+    "behaviorEvidenceUnchanged": true,
+    "rawEpisodeUnchanged": true,
+    "sealUnchanged": true,
+    "reviewedCandidateUnchanged": true,
+    "reviewedValidationUnchanged": true,
+    "specDrivenRerunPerformed": false
+  },
+  "validators": {
+    "workflowOwnedSftCandidateValidator": {
+      "status": "PASS",
+      "validator": "<multi-agent-skill>/enforcement/packs/pi-java-multiagent/validators/validate-sft-candidate.py",
+      "outputPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/sft-candidate-validator.corrected-e17ceba1.txt",
+      "outputSha256": "4346ebd838df3baf9b80434cc72c43eefd62f2316c6aab79f630e7939d372a8d",
+      "outputByteSize": 256,
+      "exitCode": 0,
+      "validatedCandidateSha256": "404931482a20dcadc24b1627e8f3dfe1a828bf9553381128455865fbd1051b8d",
+      "validatedMessageCount": 44
+    },
+    "workflowOwnedAgentContractValidator": {
+      "status": "PASS",
+      "validator": "<multi-agent-skill>/enforcement/packs/pi-java-multiagent/validators/validate-agent-contracts.py",
+      "outputPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/agent-contract-validation.corrected-e17ceba1.txt",
+      "outputSha256": "2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19",
+      "outputByteSize": 774,
+      "exitCode": 0
+    },
+    "authoritativeRawEpisodeSchema": {
+      "status": "PASS",
+      "schema": "urn:pi-java-multiagent:bdd-java:episode-v2",
+      "schemaSha256": "af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7",
+      "outputPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/raw-episode-schema-validation.corrected-e17ceba1.txt",
+      "outputSha256": "a401aedec6b425a277e75d84b9e1f3332e9f932ed23e3a34b8b79c72b523070e",
+      "outputByteSize": 420,
+      "exitCode": 0
+    },
+    "correctionIntegrityValidator": {
+      "status": "PASS",
+      "outputPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/correction-integrity-validation.corrected-e17ceba1.txt",
+      "outputSha256": "2ed9785995c62f4c44af7a57b0f3f3d4dcbe6e102fabdeae4ed7f2af71b3e1a2",
+      "outputByteSize": 654,
+      "exitCode": 0,
+      "recursiveWholeCandidatePrivacy": "PASS",
+      "canonicalTreeReconstruction": "PASS",
+      "singleScalarCorrection": "PASS",
+      "immutableHashBindings": "PASS"
+    }
+  },
+  "privacy": {
+    "workflowOwnedMessageValidator": "PASS",
+    "recursiveWholeCandidateScan": "PASS",
+    "privatePathFindings": 0,
+    "harnessTrailerFindings": 0
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 52,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY"
+  },
+  "checks": [
+    {
+      "name": "curatorDecisionBinding",
+      "status": "PASS",
+      "evidence": "The rejection overlay binds run e17ceba1-a92b-48c3-9768-a76472783f16, decision receipt 8046f87f...a4e5, exact reviewed candidate/validation/raw/seal hashes, partition family, and blocker."
+    },
+    {
+      "name": "canonicalFinalWorktreeTree",
+      "status": "PASS",
+      "evidence": "An isolated temporary Git index reconstructed tree 04f2f0a42397e55c7f6de800f696bb9ab031eb52 from initial tree 269589db5430838e675929902336f89fa95661fd and exact sealed patch 9d42db7a...2a4d."
+    },
+    {
+      "name": "appendOnlyProvenanceCorrection",
+      "status": "PASS",
+      "evidence": "The correction overlay supersedes only logical field finalWorktreeTree; historical raw, trace validation, candidate, validation, seal, and manifest bytes remain immutable."
+    },
+    {
+      "name": "candidateCorrectionBoundary",
+      "status": "PASS",
+      "evidence": "Exactly one scalar differs at $.patchProvenance.finalWorktreeTree; all 44 messages and every other candidate value are unchanged."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "Exactly 21 structured calls retain 21 later matching tool observations with identical call IDs and tool names."
+    },
+    {
+      "name": "privacyAndHarnessTrailers",
+      "status": "PASS",
+      "evidence": "Installed message validation and recursive whole-candidate scanning report zero private paths and zero harness trailers."
+    },
+    {
+      "name": "rawSchemaAndAgentContracts",
+      "status": "PASS",
+      "evidence": "The authoritative workflow-owned V2 schema and installed agent-contract validator pass."
+    },
+    {
+      "name": "noSelfApproval",
+      "status": "PASS",
+      "evidence": "The corrected artifact remains CURATED_SFT_CANDIDATE pending a fresh independent read-only curator review; no promotion, reward, RL, preference, or evaluation artifact is emitted."
+    }
+  ],
+  "readyForFreshIndependentCuratorReview": true,
+  "requiresFreshIndependentReview": true,
+  "requiresSpecDrivenRerun": false,
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "sftEligibility": "CANDIDATE_AWAITING_FRESH_INDEPENDENT_REVIEW",
+  "javaspecEligibility": "ELIGIBLE",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "preferenceArtifactEmitted": false,
+  "evaluationArtifactEmitted": false,
+  "note": "This validation approves only mechanical derivation of a separately named provenance-corrected candidate. It does not approve CURATED_SFT. A fresh independent dataset-curator review must bind the exact corrected candidate and this validation after their final hashes are known."
+}

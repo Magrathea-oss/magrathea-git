@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "independent-curator-decision-v1",
+  "entryType": "finalCurationRejection",
+  "overlayId": "0052-sft-rejection-e17ceba1",
+  "appendOnly": true,
+  "episodeId": "0052-repository-name-compatibility-grammar-rejection",
+  "captureMode": "RAW_EVENT_STREAM",
+  "datasetWriterStatus": "ACCEPTED_RAW",
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "decisionScope": "EXACT_SFT_CANDIDATE_AND_VALIDATION_HASHES",
+  "curatorReviewRunId": "e17ceba1-a92b-48c3-9768-a76472783f16",
+  "curatorStatus": "QUALITY_REJECTED",
+  "decisionStatus": "QUALITY_REJECTED",
+  "requestedAction": "PERSIST_REJECTION_CORRECT_FINAL_WORKTREE_TREE_AND_DERIVE_FRESH_CANDIDATE",
+  "decisionReceiptSha256": "8046f87f4147cd45b4684ed3da1c974de6db1733d937692afaee45faa334a4e5",
+  "effectiveCurationStatus": "QUALITY_REJECTED",
+  "supersedesEffectiveCurationStatus": "CURATED_SFT_CANDIDATE",
+  "trainingEligibility": "NOT_ELIGIBLE",
+  "sftEligibility": "NOT_CURATED",
+  "javaspecEligibility": "ELIGIBLE",
+  "preferenceEligibility": "NOT_ELIGIBLE",
+  "evaluationEligibility": "NOT_ELIGIBLE",
+  "rlEligibility": "NOT_ELIGIBLE",
+  "blockingFindings": [
+    {
+      "code": "SFT-FINAL-WORKTREE-TREE-BINDING-001",
+      "field": "finalWorktreeTree",
+      "recordedValue": "3f97882145b7fcada2a3d38d7cac51d588f93706",
+      "canonicalCorrectedValue": "04f2f0a42397e55c7f6de800f696bb9ab031eb52",
+      "binding": "The reviewed candidate records finalWorktreeTree as 3f97882145b7fcada2a3d38d7cac51d588f93706, but canonical reconstruction from initial tree 269589db5430838e675929902336f89fa95661fd plus the exact sealed patch yields 04f2f0a42397e55c7f6de800f696bb9ab031eb52."
+    }
+  ],
+  "decisionReceipt": {
+    "curatorReviewRunId": "e17ceba1-a92b-48c3-9768-a76472783f16",
+    "decisionStatus": "QUALITY_REJECTED",
+    "requestedAction": "PERSIST_REJECTION_CORRECT_FINAL_WORKTREE_TREE_AND_DERIVE_FRESH_CANDIDATE",
+    "decisionReceiptSha256": "8046f87f4147cd45b4684ed3da1c974de6db1733d937692afaee45faa334a4e5",
+    "candidateArtifactId": "0052-sft-candidate",
+    "candidateSha256": "1ff602773690d65bfd53b743d07ad7f7cac95b201b762a039c5698df89316549",
+    "validationArtifactId": "0052-sft-validation",
+    "validationSha256": "c3b44bb5d4dc20d015c4d0032a14cedbaa5e03d3a47b780b98f4d3e2a9df018a",
+    "rawArtifactId": "0052-raw-v2",
+    "rawEpisodeSha256": "78fa486645349ba9e4bab221763277a112908aedc5590b9a6de87b18974ab8ea",
+    "sealSha256": "54dd0ad4b45212386549cb9322e6de32dc2210957b151a7f104444d0972d2777",
+    "partitionFamily": "magrathea-git:repository-commit-ancestry-family",
+    "blockingFindings": [
+      {
+        "code": "SFT-FINAL-WORKTREE-TREE-BINDING-001",
+        "recordedFinalWorktreeTree": "3f97882145b7fcada2a3d38d7cac51d588f93706",
+        "canonicalCorrectedTree": "04f2f0a42397e55c7f6de800f696bb9ab031eb52"
+      }
+    ]
+  },
+  "reviewedArtifacts": [
+    {
+      "artifactId": "0052-sft-candidate",
+      "type": "REJECTED_SFT_MESSAGES_VIEW",
+      "path": "docs/dataset/curated/sft-candidates/0052-repository-name-compatibility-grammar-rejection.messages.json",
+      "sha256": "1ff602773690d65bfd53b743d07ad7f7cac95b201b762a039c5698df89316549",
+      "byteSize": 47216,
+      "messageCount": 44,
+      "roleCounts": {
+        "system": 1,
+        "user": 1,
+        "assistant": 21,
+        "tool": 21
+      },
+      "toolCallResultPairCount": 21,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0052-sft-validation",
+      "type": "REJECTED_DERIVED_VIEW_VALIDATION",
+      "path": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/sft-view-validation.json",
+      "sha256": "c3b44bb5d4dc20d015c4d0032a14cedbaa5e03d3a47b780b98f4d3e2a9df018a",
+      "byteSize": 3892,
+      "status": "PASS",
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0052-raw-v2",
+      "type": "RAW_V2_EPISODE",
+      "path": "docs/dataset/raw/v2/0052-repository-name-compatibility-grammar-rejection.json",
+      "sha256": "78fa486645349ba9e4bab221763277a112908aedc5590b9a6de87b18974ab8ea",
+      "byteSize": 35968,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0052-source-seal",
+      "type": "TRAJECTORY_SEAL",
+      "path": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/seal.json",
+      "sha256": "54dd0ad4b45212386549cb9322e6de32dc2210957b151a7f104444d0972d2777",
+      "byteSize": 1750,
+      "retainedUnmodified": true
+    }
+  ],
+  "independentReview": {
+    "agent": "dataset-curator",
+    "readOnly": true,
+    "separateReviewRun": true,
+    "curatorReviewRunId": "e17ceba1-a92b-48c3-9768-a76472783f16",
+    "decisionStatus": "QUALITY_REJECTED",
+    "decisionScope": "EXACT_SFT_CANDIDATE_AND_VALIDATION_HASHES",
+    "decisionReceiptSha256": "8046f87f4147cd45b4684ed3da1c974de6db1733d937692afaee45faa334a4e5",
+    "reviewedArtifactIds": [
+      "0052-sft-candidate",
+      "0052-sft-validation",
+      "0052-raw-v2",
+      "0052-source-seal"
+    ],
+    "reviewedCandidateSha256": "1ff602773690d65bfd53b743d07ad7f7cac95b201b762a039c5698df89316549",
+    "reviewedSftValidationSha256": "c3b44bb5d4dc20d015c4d0032a14cedbaa5e03d3a47b780b98f4d3e2a9df018a",
+    "reviewedRawEpisodeSha256": "78fa486645349ba9e4bab221763277a112908aedc5590b9a6de87b18974ab8ea",
+    "reviewedSealSha256": "54dd0ad4b45212386549cb9322e6de32dc2210957b151a7f104444d0972d2777",
+    "partitionFamilyKey": "magrathea-git:repository-commit-ancestry-family",
+    "blockingFindings": [
+      "SFT-FINAL-WORKTREE-TREE-BINDING-001"
+    ]
+  },
+  "decisionPersistence": {
+    "source": "bdd-java-planner",
+    "decisionReceiptArtifactCopiedIntoDataset": false,
+    "curatorJsonlCreated": false,
+    "reviewedArtifactHashesVerifiedAgainstWorkspace": true,
+    "decisionReceiptSha256AcceptedFromPlannerHandoff": true,
+    "decisionReceiptBytesRehashedByDatasetWriter": false
+  },
+  "source": {
+    "rawEpisode": {
+      "path": "docs/dataset/raw/v2/0052-repository-name-compatibility-grammar-rejection.json",
+      "sha256": "78fa486645349ba9e4bab221763277a112908aedc5590b9a6de87b18974ab8ea",
+      "byteSize": 35968,
+      "retainedUnmodified": true
+    },
+    "trace": {
+      "traceId": "142eb939-074b-40a4-a04d-916dfba322e7",
+      "eventsPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/events.jsonl",
+      "eventsSha256": "e48da1c82dd5fa078d963bf8de3bb40000c3fdee784e32753083117ddf15de5d",
+      "eventsByteSize": 905833,
+      "metadataPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/metadata.json",
+      "metadataSha256": "8e76cea2f8cc3d18d5200d3d6d149e69dedb6110ac24f3421375943540755376",
+      "metadataByteSize": 2638,
+      "sealPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/seal.json",
+      "sealSha256": "54dd0ad4b45212386549cb9322e6de32dc2210957b151a7f104444d0972d2777",
+      "sealByteSize": 1750,
+      "sealedWorktreePatchPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/sealed-worktree.patch",
+      "sealedWorktreePatchSha256": "9d42db7ae93783a592f0e2417625b478b4c8b2f62dd42f5acef31b652e7f2a4d",
+      "sealedWorktreePatchByteSize": 2420,
+      "retainedUnmodified": true
+    },
+    "sourceManifest": {
+      "path": "docs/dataset/manifest.jsonl",
+      "rawLineNumber": 108,
+      "rawLineSha256": "0077a30d1640565e99f86a64aa2f5c9db8b9ff7c7795d16cab6a04ce394d4932",
+      "candidateLineNumber": 109,
+      "candidateLineSha256": "43960d0a6d5f9f5ea34831b14ab2ff29d1886cca0fc3c29f58250cc5a6c7d1a4",
+      "hashIncludesLineTerminator": true,
+      "retainedUnmodified": true
+    }
+  },
+  "supersedes": {
+    "entryType": "derivedSftCandidate",
+    "path": "docs/dataset/manifest.jsonl",
+    "lineNumber": 109,
+    "lineSha256": "43960d0a6d5f9f5ea34831b14ab2ff29d1886cca0fc3c29f58250cc5a6c7d1a4",
+    "hashIncludesLineTerminator": true,
+    "priorEffectiveCurationStatus": "CURATED_SFT_CANDIDATE",
+    "candidateSha256": "1ff602773690d65bfd53b743d07ad7f7cac95b201b762a039c5698df89316549",
+    "validationSha256": "c3b44bb5d4dc20d015c4d0032a14cedbaa5e03d3a47b780b98f4d3e2a9df018a",
+    "rawEpisodeSha256": "78fa486645349ba9e4bab221763277a112908aedc5590b9a6de87b18974ab8ea",
+    "sealSha256": "54dd0ad4b45212386549cb9322e6de32dc2210957b151a7f104444d0972d2777",
+    "scope": "QUALITY_REJECTED applies only to the exact reviewed candidate and validation. Raw JavaSpec behavior remains ACCEPTED_RAW and BEHAVIOR_VERIFIED; prior candidate, validation, raw, seal, patch, product, specification, and manifest bytes remain immutable."
+  },
+  "correctionRequest": {
+    "owner": "dataset-writer",
+    "scope": "FINAL_WORKTREE_TREE_PROVENANCE_AND_DERIVED_SFT_VIEW_ONLY",
+    "requiredAction": "Preserve reviewed candidate, validation, raw episode, trace, metadata, seal, and patch bytes. Append a provenance correction that supersedes only finalWorktreeTree from 3f97882145b7fcada2a3d38d7cac51d588f93706 to 04f2f0a42397e55c7f6de800f696bb9ab031eb52; derive a separately named corrected candidate, run fresh validation, publish fresh hashes, and request a fresh independent curator review.",
+    "correctedCandidatePath": "docs/dataset/curated/sft-candidates/0052-repository-name-compatibility-grammar-rejection.corrected-e17ceba1.messages.json",
+    "correctedValidationPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/sft-view-validation.corrected-e17ceba1.json",
+    "reviewedCandidateMustRemainImmutable": true,
+    "reviewedValidationMustRemainImmutable": true,
+    "rawEpisodeMustRemainImmutable": true,
+    "traceMetadataSealAndPatchMustRemainImmutable": true,
+    "freshIndependentReviewRequired": true
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 52,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY"
+  },
+  "priorManifestBytes": {
+    "status": "PRESERVED",
+    "path": "docs/dataset/manifest.jsonl",
+    "lineCount": 109,
+    "byteSize": 924897,
+    "sha256": "2f58b2aef756fc87a7de1ce31c616c30e6b4de32237d0e5c169623bd3938a3eb",
+    "hashIncludesFinalLineTerminator": true
+  },
+  "statusOnlyPersistence": {
+    "rawEpisodeModified": false,
+    "reviewedCandidateModified": false,
+    "reviewedValidationModified": false,
+    "eventStreamModified": false,
+    "metadataModified": false,
+    "sealModified": false,
+    "sealedWorktreePatchModified": false,
+    "productFilesModified": false,
+    "specificationFilesModified": false,
+    "partitionFamilyModified": false,
+    "promotionEmitted": false,
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false,
+    "preferenceArtifactEmitted": false,
+    "evaluationArtifactEmitted": false,
+    "curatorJsonlCreated": false,
+    "manifestAction": "APPEND_ONLY"
+  },
+  "reason": "Independent curator review run e17ceba1-a92b-48c3-9768-a76472783f16 rejects exact candidate SHA-256 1ff602773690d65bfd53b743d07ad7f7cac95b201b762a039c5698df89316549 and validation SHA-256 c3b44bb5d4dc20d015c4d0032a14cedbaa5e03d3a47b780b98f4d3e2a9df018a as QUALITY_REJECTED, bound by decision receipt SHA-256 8046f87f4147cd45b4684ed3da1c974de6db1733d937692afaee45faa334a4e5 to raw SHA-256 78fa486645349ba9e4bab221763277a112908aedc5590b9a6de87b18974ab8ea, seal SHA-256 54dd0ad4b45212386549cb9322e6de32dc2210957b151a7f104444d0972d2777, the preserved partition family, and blocker SFT-FINAL-WORKTREE-TREE-BINDING-001. No promotion is emitted."
+}

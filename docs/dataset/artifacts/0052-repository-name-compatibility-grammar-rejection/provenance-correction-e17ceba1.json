@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "dataset-provenance-correction-v1",
+  "entryType": "provenanceCorrection",
+  "correctionId": "0052-final-worktree-tree-e17ceba1",
+  "appendOnly": true,
+  "episodeId": "0052-repository-name-compatibility-grammar-rejection",
+  "traceId": "142eb939-074b-40a4-a04d-916dfba322e7",
+  "captureMode": "RAW_EVENT_STREAM",
+  "datasetWriterStatus": "ACCEPTED_RAW",
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "correctionScope": "FINAL_WORKTREE_TREE_ONLY",
+  "trigger": {
+    "curatorReviewRunId": "e17ceba1-a92b-48c3-9768-a76472783f16",
+    "decisionStatus": "QUALITY_REJECTED",
+    "decisionReceiptSha256": "8046f87f4147cd45b4684ed3da1c974de6db1733d937692afaee45faa334a4e5",
+    "blockingFindingCode": "SFT-FINAL-WORKTREE-TREE-BINDING-001",
+    "rejectionOverlayPath": "docs/dataset/artifacts/final-curation/0052-rejection-overlay-e17ceba1.json",
+    "rejectionOverlaySha256": "550fcf1e751c9694c84521b813cf73bc8e6774b154f1e0847c73eb47f04ae9ac",
+    "rejectionOverlayByteSize": 11530
+  },
+  "supersedesOnly": {
+    "logicalField": "finalWorktreeTree",
+    "recordedValue": "3f97882145b7fcada2a3d38d7cac51d588f93706",
+    "effectiveCorrectedValue": "04f2f0a42397e55c7f6de800f696bb9ab031eb52",
+    "otherProvenanceFieldsSuperseded": false
+  },
+  "canonicalComputation": {
+    "status": "PASS",
+    "initialTree": "269589db5430838e675929902336f89fa95661fd",
+    "sealedWorktreePatchPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/sealed-worktree.patch",
+    "sealedWorktreePatchSha256": "9d42db7ae93783a592f0e2417625b478b4c8b2f62dd42f5acef31b652e7f2a4d",
+    "sealedWorktreePatchByteSize": 2420,
+    "method": "Load the exact initial tree into an isolated temporary Git index, apply the exact sealed patch to that index with git apply --cached, and obtain the canonical tree with git write-tree.",
+    "boundedCommand": "GIT_INDEX_FILE=<temp-index> git read-tree 269589db5430838e675929902336f89fa95661fd && GIT_INDEX_FILE=<temp-index> git apply --cached --whitespace=nowarn docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/sealed-worktree.patch && GIT_INDEX_FILE=<temp-index> git write-tree",
+    "exitCode": 0,
+    "observedTree": "04f2f0a42397e55c7f6de800f696bb9ab031eb52",
+    "matchesCuratorCanonicalTree": true,
+    "worktreeModified": false,
+    "repositoryIndexModified": false
+  },
+  "affectedHistoricalBindings": [
+    {
+      "artifactType": "TRACE_VALIDATION",
+      "path": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/trace-validation.json",
+      "sha256": "ca77c140e0d45c666d116c8313fc5f5e5ab65a56cacd01dd737121082038154b",
+      "jsonPath": "$.postimages.finalWorktreeTree",
+      "retainedUnmodified": true
+    },
+    {
+      "artifactType": "REJECTED_SFT_MESSAGES_VIEW",
+      "path": "docs/dataset/curated/sft-candidates/0052-repository-name-compatibility-grammar-rejection.messages.json",
+      "sha256": "1ff602773690d65bfd53b743d07ad7f7cac95b201b762a039c5698df89316549",
+      "jsonPath": "$.patchProvenance.finalWorktreeTree",
+      "retainedUnmodified": true
+    },
+    {
+      "artifactType": "RAW_MANIFEST_ENTRY",
+      "path": "docs/dataset/manifest.jsonl",
+      "lineNumber": 108,
+      "lineSha256": "0077a30d1640565e99f86a64aa2f5c9db8b9ff7c7795d16cab6a04ce394d4932",
+      "jsonPaths": [
+        "$.patchProvenance.finalWorktreeTree",
+        "$.productAndSpecificationBoundary.finalWorktreeTree"
+      ],
+      "hashIncludesLineTerminator": true,
+      "retainedUnmodified": true
+    }
+  ],
+  "immutableEvidence": {
+    "rawEpisode": {
+      "path": "docs/dataset/raw/v2/0052-repository-name-compatibility-grammar-rejection.json",
+      "sha256": "78fa486645349ba9e4bab221763277a112908aedc5590b9a6de87b18974ab8ea",
+      "byteSize": 35968,
+      "retainedUnmodified": true
+    },
+    "events": {
+      "path": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/events.jsonl",
+      "sha256": "e48da1c82dd5fa078d963bf8de3bb40000c3fdee784e32753083117ddf15de5d",
+      "byteSize": 905833,
+      "retainedUnmodified": true
+    },
+    "metadata": {
+      "path": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/metadata.json",
+      "sha256": "8e76cea2f8cc3d18d5200d3d6d149e69dedb6110ac24f3421375943540755376",
+      "byteSize": 2638,
+      "retainedUnmodified": true
+    },
+    "seal": {
+      "path": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/seal.json",
+      "sha256": "54dd0ad4b45212386549cb9322e6de32dc2210957b151a7f104444d0972d2777",
+      "byteSize": 1750,
+      "retainedUnmodified": true
+    },
+    "sealedWorktreePatch": {
+      "path": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/sealed-worktree.patch",
+      "sha256": "9d42db7ae93783a592f0e2417625b478b4c8b2f62dd42f5acef31b652e7f2a4d",
+      "byteSize": 2420,
+      "retainedUnmodified": true
+    },
+    "reviewedCandidate": {
+      "path": "docs/dataset/curated/sft-candidates/0052-repository-name-compatibility-grammar-rejection.messages.json",
+      "sha256": "1ff602773690d65bfd53b743d07ad7f7cac95b201b762a039c5698df89316549",
+      "byteSize": 47216,
+      "retainedUnmodified": true
+    },
+    "reviewedValidation": {
+      "path": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/sft-view-validation.json",
+      "sha256": "c3b44bb5d4dc20d015c4d0032a14cedbaa5e03d3a47b780b98f4d3e2a9df018a",
+      "byteSize": 3892,
+      "retainedUnmodified": true
+    }
+  },
+  "unchangedProvenance": {
+    "initialCommit": "1733a5257b4e133fea04f24a0fec78b18a6c9678",
+    "initialTree": "269589db5430838e675929902336f89fa95661fd",
+    "finalCommit": "1733a5257b4e133fea04f24a0fec78b18a6c9678",
+    "sealedWorktreePatchSha256": "9d42db7ae93783a592f0e2417625b478b4c8b2f62dd42f5acef31b652e7f2a4d",
+    "productionPostSha256": "60906c4bfdd85939348cd0b9518695b4672190f7dfeede425e49a34409ba6f16",
+    "specificationPostSha256": "55871acd2ed1d8b0ee0580f28f79ca16be7ee4f9d31600b12c9cf02210ad98bf",
+    "traceId": "142eb939-074b-40a4-a04d-916dfba322e7",
+    "eventCount": 360,
+    "finalEventHash": "e24eb2b153ce2180854b2e28cf0820ed712c85e2eaff2bb76aa7fca9a1acb4f7"
+  },
+  "correctionBoundary": {
+    "correctedLogicalFieldCount": 1,
+    "correctedLogicalFields": [
+      "finalWorktreeTree"
+    ],
+    "rawBytesRewritten": false,
+    "sealBytesRewritten": false,
+    "traceValidationBytesRewritten": false,
+    "reviewedCandidateBytesRewritten": false,
+    "reviewedValidationBytesRewritten": false,
+    "patchBytesRewritten": false,
+    "behaviorEvidenceChanged": false,
+    "messageChronologyChanged": false,
+    "toolCallResultPairingChanged": false,
+    "productFilesModified": false,
+    "specificationFilesModified": false
+  },
+  "effectiveProvenance": {
+    "finalWorktreeTree": "04f2f0a42397e55c7f6de800f696bb9ab031eb52",
+    "source": "APPEND_ONLY_PROVENANCE_CORRECTION",
+    "requiresConsumersToApplyOverlay": true
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 52,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY"
+  },
+  "priorManifestBytes": {
+    "status": "PRESERVED",
+    "path": "docs/dataset/manifest.jsonl",
+    "lineCount": 109,
+    "byteSize": 924897,
+    "sha256": "2f58b2aef756fc87a7de1ce31c616c30e6b4de32237d0e5c169623bd3938a3eb",
+    "hashIncludesFinalLineTerminator": true
+  },
+  "status": "APPLIED_APPEND_ONLY",
+  "requiresFreshCorrectedCandidate": true,
+  "requiresFreshIndependentReview": true,
+  "effectiveCurationStatus": "BEHAVIOR_VERIFIED",
+  "sftEligibility": "AWAITING_CORRECTED_CANDIDATE",
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "preferenceArtifactEmitted": false,
+  "evaluationArtifactEmitted": false,
+  "manifestAction": "APPEND_ONLY",
+  "reason": "This append-only correction preserves every reviewed and raw byte and supersedes only the erroneous logical finalWorktreeTree value. Canonical Git index reconstruction from the exact initial tree and sealed patch independently reproduces curator-supplied tree 04f2f0a42397e55c7f6de800f696bb9ab031eb52."
+}

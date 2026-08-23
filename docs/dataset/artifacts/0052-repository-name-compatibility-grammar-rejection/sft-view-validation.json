@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "derived-sft-validation-v1",
+  "episodeId": "0052-repository-name-compatibility-grammar-rejection",
+  "status": "PASS",
+  "candidate": {
+    "path": "docs/dataset/curated/sft-candidates/0052-repository-name-compatibility-grammar-rejection.messages.json",
+    "sha256": "1ff602773690d65bfd53b743d07ad7f7cac95b201b762a039c5698df89316549",
+    "byteSize": 47216,
+    "messageCount": 44,
+    "roleCounts": {
+      "system": 1,
+      "user": 1,
+      "assistant": 21,
+      "tool": 21
+    },
+    "toolCallResultPairCount": 21,
+    "isErrorObservationCount": 1
+  },
+  "source": {
+    "traceId": "142eb939-074b-40a4-a04d-916dfba322e7",
+    "eventsSha256": "e48da1c82dd5fa078d963bf8de3bb40000c3fdee784e32753083117ddf15de5d",
+    "metadataSha256": "8e76cea2f8cc3d18d5200d3d6d149e69dedb6110ac24f3421375943540755376",
+    "sealSha256": "54dd0ad4b45212386549cb9322e6de32dc2210957b151a7f104444d0972d2777",
+    "patchSha256": "9d42db7ae93783a592f0e2417625b478b4c8b2f62dd42f5acef31b652e7f2a4d",
+    "rawEpisodeSha256": "78fa486645349ba9e4bab221763277a112908aedc5590b9a6de87b18974ab8ea",
+    "traceValidationSha256": "ca77c140e0d45c666d116c8313fc5f5e5ab65a56cacd01dd737121082038154b"
+  },
+  "validator": {
+    "path": "/home/paperboy/.pi/agent/skills/multi-agent/enforcement/packs/pi-java-multiagent/validators/validate-sft-candidate.py",
+    "outputPath": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/sft-candidate-validator.txt",
+    "outputSha256": "2aa7ddac286ce6b65ff1ace9aa675872ab5a8ad34d66190ba32506cff473415b",
+    "exitCode": 0
+  },
+  "rawSchemaValidation": {
+    "path": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/raw-episode-schema-validation.txt",
+    "sha256": "c315eb38511786bdb3ddfa7453755eb7fb9d95622dbdf92af6e70487a1407f14",
+    "exitCode": 0
+  },
+  "agentContractValidation": {
+    "path": "docs/dataset/artifacts/0052-repository-name-compatibility-grammar-rejection/agent-contract-validation.txt",
+    "sha256": "2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19",
+    "exitCode": 0
+  },
+  "sanitization": {
+    "replacementCounts": {
+      "javaspecRepositoryRoot": 8,
+      "tempPaths": 0,
+      "trajectoryRoot": 2,
+      "mavenRepositoryRoot": 1,
+      "mavenHomeRoot": 2
+    },
+    "assistantMessagesSanitized": 0,
+    "toolArgumentObjectsSanitized": 7,
+    "toolResultsSanitized": 4,
+    "harnessTrailersRemoved": 0,
+    "privatePathFindings": 0,
+    "harnessTrailerFindings": 0
+  },
+  "checks": [
+    {
+      "name": "workflowOwnedValidator",
+      "status": "PASS",
+      "evidence": "Installed candidate validator exited 0."
+    },
+    {
+      "name": "structureAndPairing",
+      "status": "PASS",
+      "evidence": "44 messages; 21/21 structured call-result pairs."
+    },
+    {
+      "name": "chronologyAndFidelity",
+      "status": "PASS",
+      "evidence": "All selected groups are ascending and exact except explicit neutralization."
+    },
+    {
+      "name": "privacyAndTrailers",
+      "status": "PASS",
+      "evidence": "Recursive messages and whole-candidate scans found zero findings."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "Existing subject/spec; no describe/generate; spec edit -> RED -> production edit."
+    },
+    {
+      "name": "oneBehaviorAndRedGreen",
+      "status": "PASS",
+      "evidence": "One matrix behavior; RED 0/1; GREEN 1/1, 2/2, 6/6, Maven PASS."
+    },
+    {
+      "name": "rawSchemaAndContracts",
+      "status": "PASS",
+      "evidence": "Authoritative V2 schema and installed agent contracts passed."
+    },
+    {
+      "name": "partitionAndApprovalBoundary",
+      "status": "PASS",
+      "evidence": "52-member indivisible family; candidate remains unapproved."
+    }
+  ],
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "approvalStatus": "UNAPPROVED_AWAITING_INDEPENDENT_CURATOR"
+}
