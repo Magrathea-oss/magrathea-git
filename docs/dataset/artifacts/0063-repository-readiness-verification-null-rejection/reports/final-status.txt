@@ -1,0 +1,2 @@
+1 .M N... 100644 100644 100644 5e80ddde3012028ee1d4f68e88c1c64d7a676615 5e80ddde3012028ee1d4f68e88c1c64d7a676615 namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java
+1 .M N... 100644 100644 100644 a28660207b2293602760293fe7ec8017f1acc2e1 a28660207b2293602760293fe7ec8017f1acc2e1 namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java

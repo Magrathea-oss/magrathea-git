@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "timestamp": "2026-08-24T06:05:23.155595834Z",
+    "hostname": "c2c896021841",
+    "time": 0,
+    "properties": {
+      "javaspec.report.schemaVersion": "1",
+      "javaspec.report.tool": "javaspec"
+    }
+  },
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "broken": 0,
+    "skipped": 0,
+    "pending": 0,
+    "successful": true
+  },
+  "specs": [
+    {
+      "name": "spec.works.magrathea.git.namespace.catalog.domain.GroupSpec",
+      "id": "spec.works.magrathea.git.namespace.catalog.domain.GroupSpec",
+      "stableId": "spec.works.magrathea.git.namespace.catalog.domain.GroupSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/GroupSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.GroupSpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.GroupSpec#it_admits_a_root_group_with_stable_identity_scope_and_canonical_route",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.GroupSpec#it_admits_a_root_group_with_stable_identity_scope_and_canonical_route",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.GroupSpec#it_admits_a_root_group_with_stable_identity_scope_and_canonical_route",
+          "method": "it_admits_a_root_group_with_stable_identity_scope_and_canonical_route",
+          "displayName": "it admits a root group with stable identity scope and canonical route",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/GroupSpec.java",
+            "line": 15
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.GroupSpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.GroupSpec#it_admits_a_subgroup_with_parent_scope_and_derived_ancestor_route",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.GroupSpec#it_admits_a_subgroup_with_parent_scope_and_derived_ancestor_route",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.GroupSpec#it_admits_a_subgroup_with_parent_scope_and_derived_ancestor_route",
+          "method": "it_admits_a_subgroup_with_parent_scope_and_derived_ancestor_route",
+          "displayName": "it admits a subgroup with parent scope and derived ancestor route",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/GroupSpec.java",
+            "line": 28
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec",
+      "id": "spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec",
+      "stableId": "spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/NamespacePathSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec#it_exposes_the_canonical_path_for_ordered_slug_segments",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec#it_exposes_the_canonical_path_for_ordered_slug_segments",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec#it_exposes_the_canonical_path_for_ordered_slug_segments",
+          "method": "it_exposes_the_canonical_path_for_ordered_slug_segments",
+          "displayName": "it exposes the canonical path for ordered slug segments",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/NamespacePathSpec.java",
+            "line": 6
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec",
+      "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec",
+      "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryIdSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec#it_retains_the_uuid_supplied_by_the_caller",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec#it_retains_the_uuid_supplied_by_the_caller",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec#it_retains_the_uuid_supplied_by_the_caller",
+          "method": "it_retains_the_uuid_supplied_by_the_caller",
+          "displayName": "it retains the uuid supplied by the caller",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryIdSpec.java",
+            "line": 8
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec#it_rejects_a_null_uuid",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec#it_rejects_a_null_uuid",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec#it_rejects_a_null_uuid",
+          "method": "it_rejects_a_null_uuid",
+          "displayName": "it rejects a null uuid",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryIdSpec.java",
+            "line": 16
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec",
+      "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec",
+      "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryKindSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec#it_exposes_exactly_the_closed_v0_1_catalogue_in_declaration_order",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec#it_exposes_exactly_the_closed_v0_1_catalogue_in_declaration_order",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec#it_exposes_exactly_the_closed_v0_1_catalogue_in_declaration_order",
+          "method": "it_exposes_exactly_the_closed_v0_1_catalogue_in_declaration_order",
+          "displayName": "it exposes exactly the closed v0 1 catalogue in declaration order",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryKindSpec.java",
+            "line": 8
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec",
+      "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec",
+      "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryNameSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec#it_admits_and_preserves_a_compatible_repository_name_exactly",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec#it_admits_and_preserves_a_compatible_repository_name_exactly",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec#it_admits_and_preserves_a_compatible_repository_name_exactly",
+          "method": "it_admits_and_preserves_a_compatible_repository_name_exactly",
+          "displayName": "it admits and preserves a compatible repository name exactly",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryNameSpec.java",
+            "line": 6
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec#it_rejects_names_outside_the_compatibility_grammar",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec#it_rejects_names_outside_the_compatibility_grammar",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec#it_rejects_names_outside_the_compatibility_grammar",
+          "method": "it_rejects_names_outside_the_compatibility_grammar",
+          "displayName": "it rejects names outside the compatibility grammar",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryNameSpec.java",
+            "line": 14
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec",
+      "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec",
+      "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec#it_preserves_the_complete_supplied_readiness_decision",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec#it_preserves_the_complete_supplied_readiness_decision",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec#it_preserves_the_complete_supplied_readiness_decision",
+          "method": "it_preserves_the_complete_supplied_readiness_decision",
+          "displayName": "it preserves the complete supplied readiness decision",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java",
+            "line": 11
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+      "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+      "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_admits_a_recovery_required_repository_as_a_final_aggregate",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_admits_a_recovery_required_repository_as_a_final_aggregate",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_admits_a_recovery_required_repository_as_a_final_aggregate",
+          "method": "it_admits_a_recovery_required_repository_as_a_final_aggregate",
+          "displayName": "it admits a recovery required repository as a final aggregate",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+            "line": 15
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_identity",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_identity",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_identity",
+          "method": "it_retains_the_supplied_repository_identity",
+          "displayName": "it retains the supplied repository identity",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+            "line": 26
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_parent_group_identity",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_parent_group_identity",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_parent_group_identity",
+          "method": "it_retains_the_supplied_parent_group_identity",
+          "displayName": "it retains the supplied parent group identity",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+            "line": 36
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_name_unchanged",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_name_unchanged",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_name_unchanged",
+          "method": "it_retains_the_supplied_repository_name_unchanged",
+          "displayName": "it retains the supplied repository name unchanged",
+          "sourceOrderIndex": 3,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+            "line": 46
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_kind_unchanged",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_kind_unchanged",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_kind_unchanged",
+          "method": "it_retains_the_supplied_repository_kind_unchanged",
+          "displayName": "it retains the supplied repository kind unchanged",
+          "sourceOrderIndex": 4,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+            "line": 56
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_starts_an_admitted_repository_in_recovery_required_state",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_starts_an_admitted_repository_in_recovery_required_state",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_starts_an_admitted_repository_in_recovery_required_state",
+          "method": "it_starts_an_admitted_repository_in_recovery_required_state",
+          "displayName": "it starts an admitted repository in recovery required state",
+          "sourceOrderIndex": 5,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+            "line": 67
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec",
+      "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec",
+      "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryStateSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec#it_exposes_exactly_the_catalog_lifecycle_in_order",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec#it_exposes_exactly_the_catalog_lifecycle_in_order",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec#it_exposes_exactly_the_catalog_lifecycle_in_order",
+          "method": "it_exposes_exactly_the_catalog_lifecycle_in_order",
+          "displayName": "it exposes exactly the catalog lifecycle in order",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryStateSpec.java",
+            "line": 8
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    }
+  ]
+}

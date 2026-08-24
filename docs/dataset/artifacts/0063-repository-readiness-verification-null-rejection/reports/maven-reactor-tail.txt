@@ -1,0 +1,36 @@
+947e130085bab82548f945a37bc9073a44d3a5e05d6430df46b3f8b10e6a2d03  namespace-catalog-domain/target/repository-readiness-null-reactor-test.log
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Magrathea Git 0.1.0-SNAPSHOT:
+[INFO] 
+[INFO] Magrathea Git ...................................... SUCCESS [  0.001 s]
+[INFO] Magrathea Git :: identity-access-domain ............ SUCCESS [  0.832 s]
+[INFO] Magrathea Git :: identity-access-reactive-repository-application SUCCESS [  0.015 s]
+[INFO] Magrathea Git :: identity-access-reactive-application SUCCESS [  0.010 s]
+[INFO] Magrathea Git :: identity-access-reactive-infrastructure SUCCESS [  0.032 s]
+[INFO] Magrathea Git :: namespace-catalog-domain .......... SUCCESS [  0.561 s]
+[INFO] Magrathea Git :: namespace-catalog-reactive-repository-application SUCCESS [  0.012 s]
+[INFO] Magrathea Git :: namespace-catalog-reactive-application SUCCESS [  0.009 s]
+[INFO] Magrathea Git :: namespace-catalog-reactive-infrastructure SUCCESS [  0.008 s]
+[INFO] Magrathea Git :: git-repository-domain ............. SUCCESS [  0.006 s]
+[INFO] Magrathea Git :: git-repository-reactive-repository-application SUCCESS [  0.007 s]
+[INFO] Magrathea Git :: git-repository-reactive-application SUCCESS [  0.007 s]
+[INFO] Magrathea Git :: git-repository-reactive-infrastructure SUCCESS [  0.019 s]
+[INFO] Magrathea Git :: repository-governance-domain ...... SUCCESS [  1.889 s]
+[INFO] repository-governance-reactive-repository-application SUCCESS [  0.012 s]
+[INFO] repository-governance-reactive-application ......... SUCCESS [  0.406 s]
+[INFO] repository-governance-reactive-infrastructure ...... SUCCESS [  0.475 s]
+[INFO] Magrathea Git :: code-review-domain ................ SUCCESS [  0.426 s]
+[INFO] Magrathea Git :: code-review-reactive-repository-application SUCCESS [  0.010 s]
+[INFO] Magrathea Git :: code-review-reactive-application .. SUCCESS [  0.007 s]
+[INFO] Magrathea Git :: code-review-reactive-infrastructure SUCCESS [  0.010 s]
+[INFO] Magrathea Git :: ssh-transport-reactive-application  SUCCESS [  0.006 s]
+[INFO] Magrathea Git :: ssh-transport-reactive-infrastructure SUCCESS [  0.013 s]
+[INFO] Magrathea Git :: web-experience-adapter ............ SUCCESS [  1.005 s]
+[INFO] Magrathea Git :: bootstrap-application ............. SUCCESS [  0.032 s]
+[INFO] Magrathea Git :: acceptance-tests .................. SUCCESS [ 47.760 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  53.733 s
+[INFO] Finished at: 2026-08-24T08:10:07+02:00
+[INFO] ------------------------------------------------------------------------

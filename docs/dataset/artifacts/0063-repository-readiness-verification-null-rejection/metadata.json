@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "c55875a6-39f9-4601-8368-8e01732e576f",
+  "parentTraceId": null,
+  "startedAt": "2026-08-24T06:00:53.249Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one continuation value-object behavior: RepositoryReadinessVerification rejects construction when any one of repositoryId, parentId, name, or kind is null, using IllegalArgumentException.\n\nOne new javaspec example with fixed four-case null matrix; existing complete-tuple behavior preserved. One invariant behavior; no generated new member should be needed. Authority ADR-0017, baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca, approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e, concept SHA 051916534daea8645dbcf8601fc66e504a4b6f71ac15143fb1acea4e6d8c3cdb.\n\nVerify clean HEAD/tree; capture/fingerprint before baseline. Meaningful execution RED on unchanged record, smallest compact-constructor GREEN. No Repository transition/mismatch/replay/custom error/persistence/application. Focused/complete domain/Maven, diagnostics/diff. One behavior, provenance. `datasetRecordingRequested:true`.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-22T03:50:50.190Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+  "trajectoryPolicy": {
+    "schemaVersion": "multi-agent-trajectory-policy-v1",
+    "sha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b"
+  },
+  "initialGit": {
+    "head": "0737f70031c32350e68a4c886ec96fe6fe4ab9a9",
+    "tree": "3b2b21b6c132353aa4d6aa72f718d3f7ba9c4b4f",
+    "statusPorcelainV2": ""
+  }
+}

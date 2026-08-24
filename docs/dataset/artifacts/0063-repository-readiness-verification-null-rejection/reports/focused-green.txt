@@ -1,0 +1,7 @@
+Found 1 specification(s) in src/test/java.
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec describes record works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification; type exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java
+Compiled 23 source file(s) to target/javaspec-classes.
+Example results:
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec#it_rejects_construction_when_any_required_fact_is_null (it rejects construction when any required fact is null)
+Examples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.

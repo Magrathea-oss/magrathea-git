@@ -1,0 +1,22 @@
+eventsSha256: PASS got=33759951c915b7814446b3717c5d944d4624cc0314e4b0068a71c60e74c20b8f expected=33759951c915b7814446b3717c5d944d4624cc0314e4b0068a71c60e74c20b8f
+metadataSha256: PASS got=8a06cf985001cb5a337ae712fed4c8a089a99fdb05babc91450b42dafdf200ef expected=8a06cf985001cb5a337ae712fed4c8a089a99fdb05babc91450b42dafdf200ef
+sealSha256: PASS got=f08ee51fc25e85095b7b8e87db7585938696b1eeaa64f467ffb847d3e237c6ef expected=f08ee51fc25e85095b7b8e87db7585938696b1eeaa64f467ffb847d3e237c6ef
+patchSha256: PASS got=065934a083939bbadc81ce66323d09fc14213df73e9771a7f127eaf126380740 expected=065934a083939bbadc81ce66323d09fc14213df73e9771a7f127eaf126380740
+eventCount: PASS got=474 expected=474
+finalEventHash: PASS got=930e7aced3c93a052f25d0be96d6c5a015118259e7a351eaa547056baa53e254 expected=930e7aced3c93a052f25d0be96d6c5a015118259e7a351eaa547056baa53e254
+hashChain: PASS got=PASS expected=PASS
+head: PASS got=0737f70031c32350e68a4c886ec96fe6fe4ab9a9 expected=0737f70031c32350e68a4c886ec96fe6fe4ab9a9
+headTree: PASS got=3b2b21b6c132353aa4d6aa72f718d3f7ba9c4b4f expected=3b2b21b6c132353aa4d6aa72f718d3f7ba9c4b4f
+preProductionSha256: PASS got=fbb80040f9b405871cb8b3cb87ce5446d04ba04d81f39493c8cd486138c3f53d expected=fbb80040f9b405871cb8b3cb87ce5446d04ba04d81f39493c8cd486138c3f53d
+postProductionSha256: PASS got=629f53e8c1d5cc6e17e6105be7dc31f3a858257902ab8b24fe7db7d57ea7264f expected=629f53e8c1d5cc6e17e6105be7dc31f3a858257902ab8b24fe7db7d57ea7264f
+preSpecificationSha256: PASS got=c0e36f9c5320a650a5a4f182a4f4246ec01111a8c8d57a42b5e017517bc6470c expected=c0e36f9c5320a650a5a4f182a4f4246ec01111a8c8d57a42b5e017517bc6470c
+postSpecificationSha256: PASS got=fddacfa2fb651dbfe436ef3e9268815a130f30de48264f9abb1be9a4d3214030 expected=fddacfa2fb651dbfe436ef3e9268815a130f30de48264f9abb1be9a4d3214030
+currentPatchSha256: PASS got=065934a083939bbadc81ce66323d09fc14213df73e9771a7f127eaf126380740 expected=065934a083939bbadc81ce66323d09fc14213df73e9771a7f127eaf126380740
+finalWorktreeTree: PASS got=078c6bfd297cf3350ef795ad597c5f6d5d17d62f expected=078c6bfd297cf3350ef795ad597c5f6d5d17d62f
+nonDatasetChangedPathCount: PASS got=2 expected=2
+nonDatasetChangedPaths: PASS got=PASS expected=PASS
+redSummary: PASS got={"broken": 0, "failed": 1, "passed": 0, "pending": 0, "skipped": 0, "successful": false, "total": 1} expected={"broken": 0, "failed": 1, "passed": 0, "pending": 0, "skipped": 0, "successful": false, "total": 1}
+focusedGreenSummary: PASS got={"broken": 0, "failed": 0, "passed": 1, "pending": 0, "skipped": 0, "successful": true, "total": 1} expected={"broken": 0, "failed": 0, "passed": 1, "pending": 0, "skipped": 0, "successful": true, "total": 1}
+subjectGreenTotal: PASS got=2/2 expected=2/2
+domainGreenTotal: PASS got=17/17 expected=17/17
+overall: PASS

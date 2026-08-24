@@ -1,0 +1,12 @@
+Found 1 specification(s) in src/test/java.
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec describes record works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification; type exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java
+Compiled 23 source file(s) to target/javaspec-classes.
+Example results:
+  FAILED spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec#it_rejects_construction_when_any_required_fact_is_null (it rejects construction when any required fact is null): Assertion failed - java.lang.AssertionError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown
+Examples: 1 total, 0 passed, 1 failed, 0 broken, 0 skipped, 0 pending.
+Failed examples:
+  FAILED spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec#it_rejects_construction_when_any_required_fact_is_null (it rejects construction when any required fact is null): Assertion failed - java.lang.AssertionError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown
+
+
+Command exited with code 1
