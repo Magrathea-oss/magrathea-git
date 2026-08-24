@@ -1,0 +1,17 @@
+maven-surefire-validation: PASS
+module: namespace-catalog-domain
+reportCount: 9
+tests: 22
+failures: 0
+errors: 0
+skipped: 0
+reports:
+- TEST-spec.works.magrathea.git.namespace.catalog.domain.GroupSpec.xml: tests=2 failures=0 errors=0 skipped=0
+- TEST-spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec.xml: tests=1 failures=0 errors=0 skipped=0
+- TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec.xml: tests=2 failures=0 errors=0 skipped=0
+- TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec.xml: tests=1 failures=0 errors=0 skipped=0
+- TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec.xml: tests=2 failures=0 errors=0 skipped=0
+- TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatchSpec.xml: tests=1 failures=0 errors=0 skipped=0
+- TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec.xml: tests=2 failures=0 errors=0 skipped=0
+- TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec.xml: tests=10 failures=0 errors=0 skipped=0
+- TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec.xml: tests=1 failures=0 errors=0 skipped=0

@@ -155,4 +155,21 @@ public class RepositorySpec extends RepositorySpecSupport {
             kind().shouldReturn(kind);
         }
     }
+
+    public void it_rejects_an_absent_readiness_verification_without_changing_admitted_facts() {
+        RepositoryId id = new RepositoryId(UUID.fromString("86c83c49-a0ac-4f1f-8452-f633ef4ceca0"));
+        GroupId parentId = GroupId.of(UUID.fromString("bfc28ca2-dd06-4978-8273-a287c9a14748"));
+        RepositoryName name = new RepositoryName("absent-readiness-verification");
+        RepositoryKind kind = RepositoryKind.VANILLA;
+
+        beConstructedThrough("admitRecoveryRequired", id, parentId, name, kind);
+
+        shouldThrow(RepositoryReadinessMismatch.class)
+                .during(() -> subject().transitionToReady(null));
+        state().shouldReturn(RepositoryState.RECOVERY_REQUIRED);
+        id().shouldReturn(id);
+        parentId().shouldReturn(parentId);
+        name().shouldReturn(name);
+        kind().shouldReturn(kind);
+    }
 }

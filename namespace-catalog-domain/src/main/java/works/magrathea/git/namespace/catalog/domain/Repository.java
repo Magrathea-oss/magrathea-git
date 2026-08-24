@@ -53,7 +53,8 @@ public final class Repository {
     }
 
     public Repository transitionToReady(RepositoryReadinessVerification verification) {
-        if (!id.equals(verification.repositoryId())
+        if (verification == null
+                || !id.equals(verification.repositoryId())
                 || !parentId.equals(verification.parentId())
                 || !name.equals(verification.name())
                 || kind != verification.kind()) {

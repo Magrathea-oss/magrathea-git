@@ -1,0 +1,6 @@
+raw-episode-schema-validation: PASS
+schemaId: urn:pi-java-multiagent:bdd-java:episode-v2
+schemaSha256: af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7
+episode: docs/dataset/raw/v2/0068-repository-absent-readiness-verification.json
+validator: python-jsonschema Draft202012Validator with format checking
+errors: 0

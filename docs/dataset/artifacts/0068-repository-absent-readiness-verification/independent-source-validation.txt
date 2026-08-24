@@ -1,0 +1,35 @@
+independent-source-validation: PASS
+traceId: 442a34b0-6b04-4b17-8d5c-9573428edc31
+captureMode: RAW_EVENT_STREAM
+workflowAgent: bdd-java/spec-driven
+promptVersion: bdd-java-spec-driven-v11
+toolRegistryFingerprint: 05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8
+eventsSha256: ff04a44ed77c4fdfe462b3c436e99c7e48f7838cb2b260566ca9fc1c11cecc7b
+metadataSha256: 62452fe0023ec5a349ba5e924e93c75f8178c14433cbd4a746c5a1ebef43b4ca
+sealSha256: 01c4e2d068a35514d6fd4b060be0df47e943c4fde4d08f7c6e41385804fad0ab
+patchSha256: 7ce3bb67cacaf0ac309718024f7fb02c26a62eccd48c03c2d73a082d2fba49f6
+eventCount: 377
+finalEventHash: 2a623d61cefb8be1e02d210cb30dfeeb9c200979bff07c90f373548450240ed4
+hashChain: PASS (contiguous sorted-key canonical JSON)
+toolPairing: PASS (61 assistant/start/end/result groups)
+toolErrorsPreserved: 3 (Java-profile invocation, expected RED, unrelated root diagnostics)
+initialCommit: 3fd6e05dc99a5bcc8225bf36d7faa1a08d41c82e
+initialTree: 17787d48765a5be5c03a5b547a6b107de87d0f72
+finalTree: 02c5aa956426bb6fc55bfbb137e5b1812c295053
+changedFiles: namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java, namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java
+preProductionSha256: bffca9d2d678d3b7672e50c2ccd7a95e91376438f301386ac122d7ccd6a19b4b
+postProductionSha256: 45253ec5c844a17c0499cdec4d25a31684473dab382ad6192faa30a0404d6590
+preSpecificationSha256: 3f5e6194af4673e3cc3aa0ae6c256d7747f28b376dda4df61012b5523ff278de
+postSpecificationSha256: 4cdb49c42db13ca51a99f36f7a5d0cd378cd2cbd68d108164b733c627e6d40d9
+launcherVersion: 1.0.0-RC4-dev-195937f
+launcherJarSha256: 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635
+existingSubject: PASS (describe=0, runGenerate=0, generatedMembers=0)
+meaningfulRed: PASS (expected RepositoryReadinessMismatch; observed NullPointerException; production unchanged)
+focusedGreen: PASS (1/1)
+repositoryGreen: PASS (10/10)
+domainGreen: PASS (22/22)
+mavenSurefire: PASS (22 tests, zero failures/errors/skips)
+reactor: PASS (sealed command exit 0; spillSha256=5188aff409caeeb1c1a6d53dc0728efc9d5446c736bb3bbf262b6c1312e3fb37)
+moduleDiagnostics: PASS (No diagnostics.)
+generation: NO_CHANGES (writes=0, pendingWork=0, pendingStubs=0)
+readyReplayExcluded: true
