@@ -53,3 +53,18 @@ Feature: Operate SQLite safely behind reactive application boundaries
     Then it raises the typed migration-collision error and releases the JDBC connection it opened
     When the same request is repeated several times against the persistent collision
     Then every repeated attempt raises the typed migration-collision error and no leaked connection accumulates
+
+  @REQ-SQLITE-005 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Keep an unclassified legacy repository readable but blocked from aggregate mutation
+    Given a real file-backed legacy SQLite catalog contains exactly one legacy repository with stable RepositoryId "6f73a6dd-9f4e-4b47-8615-e38b68d01a4c" and exact admitted-compatible name "road-runner"
+    And its legacy parent route "engineering/platform" resolves to exactly one stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"
+    And its canonical route is exactly "engineering/platform/road-runner"
+    And its sibling reservation under that parent GroupId coherently reserves exact name "road-runner" for RepositoryId "6f73a6dd-9f4e-4b47-8615-e38b68d01a4c"
+    And neither valid VANILLA provisioning evidence nor valid GOVERNED evidence exists for that RepositoryId
+    When the production additive repository-catalog migration is applied
+    And the existing compatibility query is executed
+    Then it returns exactly one unchanged legacy route projection with RepositoryId "6f73a6dd-9f4e-4b47-8615-e38b68d01a4c", exact name "road-runner", and canonical route "engineering/platform/road-runner"
+    When command-side aggregate mutation resolution is requested by stable RepositoryId "6f73a6dd-9f4e-4b47-8615-e38b68d01a4c"
+    Then it returns typed LegacyRepositoryMutationBlocked for that RepositoryId with reason "KIND_EVIDENCE_MISSING"
+    And no complete authoritative namespace_repository_catalog row is created for that RepositoryId
+    And no legacy repository, reservation, provisioning, governance, grant, or Git state is changed
