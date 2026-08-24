@@ -68,3 +68,44 @@ Feature: Operate SQLite safely behind reactive application boundaries
     Then it returns typed LegacyRepositoryMutationBlocked for that RepositoryId with reason "KIND_EVIDENCE_MISSING"
     And no complete authoritative namespace_repository_catalog row is created for that RepositoryId
     And no legacy repository, reservation, provisioning, governance, grant, or Git state is changed
+
+  @REQ-SQLITE-006 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Enforce complete immutable forward-only Repository aggregate rows
+    Given a real file-backed SQLite catalog has applied the production additive repository-catalog migration and contains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"
+    And another Group has stable GroupId "b2c3d4e5-6f70-4a8b-9c0d-2e3f4a5b6c7d"
+    When these complete authoritative Repository aggregate rows are inserted under that stable parent
+      | RepositoryId                         | exact RepositoryName | RepositoryKind | RepositoryState   |
+      | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | road-runner          | VANILLA        | RECOVERY_REQUIRED |
+      | 8b0f1464-c642-4d4f-b110-68d6ec729c0a | policy-engine        | GOVERNED       | READY             |
+    Then namespace_repository_catalog contains exactly those rows under that parent GroupId with every value preserved
+    When each insert below is attempted independently with fresh valid, complete, parent-bound, and non-colliding values for every catalog column except the one shown
+      | catalog column   | attempted value                              |
+      | repository_id    | SQL NULL                                     |
+      | repository_id    | not-a-uuid                                   |
+      | repository_id    | 6F73A6DD-9F4E-4B47-8615-E38B68D01A4D         |
+      | parent_group_id  | SQL NULL                                     |
+      | parent_group_id  | ffffffff-ffff-4fff-8fff-ffffffffffff         |
+      | repository_name  | SQL NULL                                     |
+      | repository_name  | road/runner                                  |
+      | repository_kind  | SQL NULL                                     |
+      | repository_kind  | MIRRORED                                     |
+      | repository_state | SQL NULL                                     |
+      | repository_state | ARCHIVED                                     |
+    Then each invalid or incomplete insert is rejected
+    And after each rejection the complete authoritative row set is identical to its immediately preceding snapshot
+    When RepositoryState updates for RepositoryId "6f73a6dd-9f4e-4b47-8615-e38b68d01a4c" are attempted in order
+      | current RepositoryState | requested RepositoryState | expected result             |
+      | RECOVERY_REQUIRED       | RECOVERY_REQUIRED          | accepted same-state replay  |
+      | RECOVERY_REQUIRED       | READY                      | accepted forward transition |
+      | READY                   | READY                      | accepted same-state replay  |
+    Then that Repository aggregate row is READY with its RepositoryId, parent GroupId, exact RepositoryName, and RepositoryKind unchanged
+    When each forbidden operation below is attempted independently against that READY Repository aggregate row
+      | forbidden operation          | attempted value                      |
+      | change RepositoryId          | 9c1a2575-d753-4e50-a221-79e7fd83ad1b |
+      | change parent GroupId        | b2c3d4e5-6f70-4a8b-9c0d-2e3f4a5b6c7d |
+      | change RepositoryName        | road-runner-renamed                  |
+      | change RepositoryKind        | GOVERNED                             |
+      | change RepositoryState       | RECOVERY_REQUIRED                    |
+      | delete the authoritative row | not applicable                       |
+    Then each forbidden operation is rejected
+    And after each rejection the complete authoritative row set is identical to the immediately preceding READY snapshot
