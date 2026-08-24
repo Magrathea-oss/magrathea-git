@@ -1,0 +1,5 @@
+validate-bdd-java-episode-v2: PASS
+schema: /home/paperboy/.pi/agent/skills/multi-agent/schemas/bdd-java-episode-v2.schema.json
+schemaSha256: af4c24245ad3446a045fda1ac567fab01636ec48146b8d0983406d6bf4d1e5e7
+episode: docs/dataset/raw/v2/0066-repository-readiness-one-fact-mismatch-matrix.json
+episodeSha256: a002ca5b1fa60edab65d58a034eba9265cc47562864a847f344c9e7efa53f5ae

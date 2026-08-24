@@ -50,6 +50,12 @@ public final class Repository {
     }
 
     public Repository transitionToReady(RepositoryReadinessVerification verification) {
+        if (!id.equals(verification.repositoryId())
+                || !parentId.equals(verification.parentId())
+                || !name.equals(verification.name())
+                || kind != verification.kind()) {
+            throw new RepositoryReadinessMismatch();
+        }
         return new Repository(id, parentId, name, kind, RepositoryState.READY);
     }
 }

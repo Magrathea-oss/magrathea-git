@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "outcome": "FAILED",
+  "exitCode": 1,
+  "proceed": true,
+  "actions": [],
+  "appliedWrites": 0,
+  "pendingGenerationWork": 0,
+  "pendingStubs": []
+}

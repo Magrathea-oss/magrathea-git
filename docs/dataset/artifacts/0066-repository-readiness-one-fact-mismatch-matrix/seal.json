@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "multi-agent-trajectory-seal-v1",
+  "traceId": "024b5443-394b-4d4f-a610-449f31b759a1",
+  "startedAt": "2026-08-24T11:47:10.259Z",
+  "sealedAt": "2026-08-24T11:58:50.174Z",
+  "complete": true,
+  "exitCode": 0,
+  "eventCount": 437,
+  "finalEventHash": "422f5aff3e143be7dc8ba126fb6329f3491ec5b59b6fa8f93bcd4efef6c8acc8",
+  "eventsSha256": "d5cd995763e5b5dae52a604b1a72b291e61e7dba5ddd139ef3e973023633ffb6",
+  "metadataSha256": "f4eb599894d0ebd58a1c0db7409438d4e2d3dbb9a131c6e0798393357490902b",
+  "patchSha256": "07c12f9575d7d8fd802e9c7713371ebb1ced9f3a267a0b587fb92107c67d6502",
+  "patchCaptureError": null,
+  "changedFiles": [
+    {
+      "path": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java",
+      "status": "modified"
+    },
+    {
+      "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+      "status": "modified"
+    }
+  ],
+  "initialGit": {
+    "head": "e5a06ba80f6cce28dcb8ce7d3cd02e153b0fe545",
+    "tree": "7e42c5f63b9235799bc796eb7b8c4a8f2136eedd",
+    "statusPorcelainV2": ""
+  },
+  "finalGit": {
+    "head": "e5a06ba80f6cce28dcb8ce7d3cd02e153b0fe545",
+    "tree": "7e42c5f63b9235799bc796eb7b8c4a8f2136eedd",
+    "statusPorcelainV2": "1 .M N... 100644 100644 100644 afdbe8cfcf66c7bad1d505e4cc666074fa365fb7 afdbe8cfcf66c7bad1d505e4cc666074fa365fb7 namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java\n1 .M N... 100644 100644 100644 a7be3454a2eb5a4675622bbffd6b62dc341e92e4 a7be3454a2eb5a4675622bbffd6b62dc341e92e4 namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java"
+  }
+}

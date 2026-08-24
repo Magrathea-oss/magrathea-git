@@ -1,6 +1,7 @@
 package spec.works.magrathea.git.namespace.catalog.domain;
 
 import java.lang.reflect.Modifier;
+import java.util.List;
 import java.util.UUID;
 
 import works.magrathea.git.namespace.catalog.domain.GroupId;
@@ -8,6 +9,7 @@ import works.magrathea.git.namespace.catalog.domain.Repository;
 import works.magrathea.git.namespace.catalog.domain.RepositoryId;
 import works.magrathea.git.namespace.catalog.domain.RepositoryKind;
 import works.magrathea.git.namespace.catalog.domain.RepositoryName;
+import works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatch;
 import works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification;
 import works.magrathea.git.namespace.catalog.domain.RepositoryState;
 
@@ -94,5 +96,46 @@ public class RepositorySpec extends RepositorySpecSupport {
         match(ready.name()).shouldReturn(name);
         match(ready.kind()).shouldReturn(kind);
         state().shouldReturn(RepositoryState.RECOVERY_REQUIRED);
+    }
+
+    public void it_rejects_readiness_when_exactly_one_admitted_fact_differs() {
+        RepositoryId id = new RepositoryId(UUID.fromString("b226d709-fbba-496f-b736-d37fe88668ba"));
+        GroupId parentId = GroupId.of(UUID.fromString("998c18c9-1d94-45a9-a4ea-20ef650a6249"));
+        RepositoryName name = new RepositoryName("readiness-gate");
+        RepositoryKind kind = RepositoryKind.VANILLA;
+
+        List<RepositoryReadinessVerification> mismatches = List.of(
+                new RepositoryReadinessVerification(
+                        new RepositoryId(UUID.fromString("45942605-cf89-40b9-adeb-de037799cd16")),
+                        parentId,
+                        name,
+                        kind),
+                new RepositoryReadinessVerification(
+                        id,
+                        GroupId.of(UUID.fromString("7e546ce4-57be-458b-8885-71faabe4be22")),
+                        name,
+                        kind),
+                new RepositoryReadinessVerification(
+                        id,
+                        parentId,
+                        new RepositoryName("readiness-gate-copy"),
+                        kind),
+                new RepositoryReadinessVerification(
+                        id,
+                        parentId,
+                        name,
+                        RepositoryKind.GOVERNED));
+
+        beConstructedThrough("admitRecoveryRequired", id, parentId, name, kind);
+
+        for (RepositoryReadinessVerification mismatch : mismatches) {
+            shouldThrow(RepositoryReadinessMismatch.class)
+                    .during(() -> subject().transitionToReady(mismatch));
+            state().shouldReturn(RepositoryState.RECOVERY_REQUIRED);
+            id().shouldReturn(id);
+            parentId().shouldReturn(parentId);
+            name().shouldReturn(name);
+            kind().shouldReturn(kind);
+        }
     }
 }
