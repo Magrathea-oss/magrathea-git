@@ -1,0 +1,1144 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0065-repository-readiness-mismatch-typed-error",
+  "parentEpisodeId": "0064-repository-matching-readiness-transition",
+  "continuationId": "repository-readiness-mismatch-typed-error",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v11",
+    "toolRegistryVersion": "sha256:05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+    "initialCommit": "0356273e3f3eba126acf278ca47897d72def2332",
+    "initialTree": "378acbe7bf2b581ea7a978bb9f200622b38f41b0",
+    "finalCommit": "0356273e3f3eba126acf278ca47897d72def2332",
+    "finalTree": "d18b8fcc58dab71030322e059e7a728a9afda3b2",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-195937f",
+      "commit": "195937f",
+      "fingerprint": "launcher=1.0.0-RC4-dev-195937f; selectedJar=/home/paperboy/.m2/repository/io/github/jvmspec/javaspec/1.0.0-RC4-dev-195937f/javaspec-1.0.0-RC4-dev-195937f.jar; jarSha256=72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 JavaSpec profile; Maven release 21",
+    "buildTool": "Maven Wrapper",
+    "repositoryStatus": "Clean initial worktree; unchanged HEAD; exactly two authorized new untracked source/spec files; sealed patch independently reconstructs tree d18b8fcc58dab71030322e059e7a728a9afda3b2.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement one pure-domain new-subject behavior: `works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatch` is the typed RuntimeException failure for a readiness verification that does not match admitted Repository facts, and exposes stable English message `Repository readiness verification does not match admitted repository facts`.\n\nAuthority ADR-0017; baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca; approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e; concept SHA 051916534daea8645dbcf8601fc66e504a4b6f71ac15143fb1acea4e6d8c3cdb. Classification: typed domain error, no independent identity/persistence.\n\nVerify clean HEAD/tree. Confirm raw capture and fingerprint explicitly with JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec and required JAR SHA before baseline. New subject describe first; production absent until run --generate first creator. One example only for exact type/message. If generation creates more than one behavior stub, stop.\n\nDo not edit Repository transition, add mismatch matrix/replay, fields, parsing, serialization, application/persistence. Structural RED, smallest GREEN, focused/complete domain/Maven, diagnostics/diff. One behavior, provenance. `datasetRecordingRequested:true`.",
+    "requirements": [
+      "RepositoryReadinessMismatch is a typed RuntimeException for readiness verification facts that do not match admitted Repository facts.",
+      "No-argument construction exposes the exact stable English message `Repository readiness verification does not match admitted repository facts`.",
+      "The absent subject begins through javaspec describe; production remains absent through the first specification edit.",
+      "javaspec run --generate is the first production creator and emits the exact matching generated class skeleton path.",
+      "Exactly one JavaSpec example and one generated production type establish one typed-error behavior.",
+      "Meaningful write-free structural RED and generated message-expectation RED precede the smallest GREEN.",
+      "Final selected/subject 1/1, Java 21 domain/Maven 19/19, complete reactor, diagnostics, scope, hashes, patch, and tree pass.",
+      "Repository transition behavior, mismatch matrix/replay, fields, parsing, serialization, application, and persistence are excluded."
+    ],
+    "requirementIds": [
+      "ADR-0017",
+      "BL-REPOSITORY-AGGREGATE-CONFORMANCE-v1",
+      "BL-REPOSITORY-AGGREGATE-SUBORDINATE-DECISIONS-v1"
+    ],
+    "scenarioIds": [
+      "ADR-0017-REPOSITORY-READINESS-MISMATCH"
+    ],
+    "allowedFiles": [
+      "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java",
+      "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java",
+      "namespace-catalog-domain/target/** (verification evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "Complete immutable spec-driven pure-domain JavaSpec RAW_EVENT_STREAM proves exact pre-baseline executable provenance, strict new-subject describe/run --generate chronology, one typed RuntimeException/message behavior, meaningful write-free structural and generated RED, smallest GREEN, selected/subject 1/1, Java 21 domain/Maven 19/19, complete reactor, exact postimages/patch/tree, and passing contracts. Raw behavior is BEHAVIOR_VERIFIED; the separately derived SFT remains unapproved.",
+    "checks": [
+      {
+        "name": "sourceSealCompleteness",
+        "status": "PASS",
+        "evidence": "complete=true, exitCode=0, patchCaptureError=null, 521 events."
+      },
+      {
+        "name": "sourceHashes",
+        "status": "PASS",
+        "evidence": "events=31e68f4a047ef8acb5db8106a4aace31f88561cf27c434cbb784ceefaf389f49; metadata=7afb5af6999b2eedc7cb8521977c2ac39c1282a1e79eeadd94bf33c580054c94; seal=a4b08483b8782402c3977d62c9b3d9eca800b46f9de64e931c3aa39a10c643b7; patch=07e63a2d63881ae7619831ff6944c4d162e16543e07880a8108c7731c4bee69f."
+      },
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "521 contiguous sorted-key canonical JSON links; final=6e98e920f267d5d6d310db79c7cc90f9169546983b4f5cdefef0fd347e2824f3."
+      },
+      {
+        "name": "toolCallResultPairing",
+        "status": "PASS",
+        "evidence": "85 unique assistant calls, execution starts/ends, and standalone observations pair by exact ID/name/arguments; no multi-call groups."
+      },
+      {
+        "name": "agentPromptWorkflow",
+        "status": "PASS",
+        "evidence": "RAW_EVENT_STREAM, bdd-java/spec-driven, authoritative prompt bdd-java-spec-driven-v11, known agent-definition/tool-registry fingerprints."
+      },
+      {
+        "name": "initialGitBoundary",
+        "status": "PASS",
+        "evidence": "Clean 0356273e3f3eba126acf278ca47897d72def2332 / 378acbe7bf2b581ea7a978bb9f200622b38f41b0; both new subject paths absent."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Successful sequence 33 precedes every baseline/authoring action and binds launcher 1.0.0-RC4-dev-195937f, exact selected Maven JAR path, and SHA-256 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635."
+      },
+      {
+        "name": "pureDomainTarget",
+        "status": "PASS",
+        "evidence": "RepositoryReadinessMismatch is a Namespace Catalog typed domain error; only one domain class and its javaspec specification changed."
+      },
+      {
+        "name": "newSubjectDescribeBoundary",
+        "status": "PASS",
+        "evidence": "Describe call call_b4TADIEskDdU8rWUHtJrKN2l|fc_01e4fab32dad7fda016a8c033b406487d2959d576d49dde22f created the initial specification/support, explicitly created no production class, and preceded the first specification edit call_U4NJ9LBry1ufHFN6jn30pd3C|fc_01e4fab32dad7fda016a8c036e787887d28787710610182965."
+      },
+      {
+        "name": "productionGenerationBoundary",
+        "status": "PASS",
+        "evidence": "Production remained absent through describe and the first spec edit; call call_Kgqznt3sxx9KvSXkPI09EowT|fc_01e4fab32dad7fda016a8c03fc788887d28a119e51c8b0d158 was its first creator and emitted exact `Generated class skeleton: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java`."
+      },
+      {
+        "name": "baseline",
+        "status": "PASS",
+        "evidence": "Affected test-compile, Repository JavaSpec 7/7, and Maven module 18/18 passed before describe."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "Final delta contains exactly one javaspec example for one typed RuntimeException/message contract and one generated production class skeleton completed by one constructor-body edit."
+      },
+      {
+        "name": "structuralRed",
+        "status": "PASS",
+        "evidence": "Corrected dry-run planned exactly one TYPE_SKELETON, wrote zero files, exited 1, report SHA-256 82f5be4c94e85d4b593e26e76eb2bb9bf3d39e70334b5dd25e1b4af840924e5f."
+      },
+      {
+        "name": "generatedRed",
+        "status": "PASS",
+        "evidence": "run --generate created the exact class path and selected 1/1 failed because expected stable message was null; report SHA-256 ce4e837d244bfce635e5dc439a3b919fc2b1bf0cbccce395571855a45bf81002."
+      },
+      {
+        "name": "smallestGreen",
+        "status": "PASS",
+        "evidence": "One exact production edit added only the stable superclass message to the generated no-argument constructor."
+      },
+      {
+        "name": "greenVerification",
+        "status": "PASS",
+        "evidence": "Selected/subject 1/1, complete Java 21 domain 19/19, Maven 19/19, final NO_CHANGES generation, zero pending work/stubs."
+      },
+      {
+        "name": "affectedReactorVerification",
+        "status": "PASS",
+        "evidence": "Final ./mvnw test exited 0 and all reactor modules, including acceptance-tests, reported SUCCESS."
+      },
+      {
+        "name": "diagnostics",
+        "status": "PASS",
+        "evidence": "RefactorKit reports No diagnostics; diff/no-index checks pass."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly two authorized added paths; production=263c75a7c5f8947105252d40a13d18db00d157f2ef30d956febe2a807216bd05; specification=4d3cbce9ac1e20bc266b2b520479aeb9716d9f8f77dee692215353ac2b746b1e; patch=07e63a2d63881ae7619831ff6944c4d162e16543e07880a8108c7731c4bee69f."
+      },
+      {
+        "name": "worktreeTreeBinding",
+        "status": "PASS",
+        "evidence": "Independent temporary-index application of the complete seal patch to the base yields d18b8fcc58dab71030322e059e7a728a9afda3b2."
+      },
+      {
+        "name": "reportEvidence",
+        "status": "PASS",
+        "evidence": "Structural RED, generated RED, focused GREEN, domain GREEN, Maven logs, Surefire reports, source images, hashes, patch, and tree receipts agree."
+      },
+      {
+        "name": "agentContracts",
+        "status": "PASS",
+        "evidence": "Exact installed validator exited 0; output SHA-256 2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19."
+      },
+      {
+        "name": "duplicateAbsence",
+        "status": "PASS",
+        "evidence": "Before staging, no raw episode, candidate, artifact directory, trace ID, episode ID, or manifest entry existed for episode 0065."
+      },
+      {
+        "name": "independentApprovalBoundary",
+        "status": "PASS",
+        "evidence": "Raw behavior may be BEHAVIOR_VERIFIED and a candidate may be derived; no final curation, reward, RL, preference, or evaluation approval is emitted."
+      },
+      {
+        "name": "unqualifiedJdkTypeDiscovery",
+        "status": "WARN",
+        "evidence": "The first write-free dry-run parsed unqualified RuntimeException.class as a related domain type and exited 70 with zero writes; fully qualified java.lang.RuntimeException.class corrected the same example before meaningful RED."
+      },
+      {
+        "name": "defaultProfileProbe",
+        "status": "WARN",
+        "evidence": "A post-GREEN all-spec invocation without --profile selected Java 8 and exited 64; the required Java 21 rerun passed 19/19 without source changes."
+      },
+      {
+        "name": "dryRunRunnerReport",
+        "status": "WARN",
+        "evidence": "The write-free dry-run did not create an execution report; its generation report is present and hash-bound, while generated RED and GREEN execution reports are complete."
+      },
+      {
+        "name": "promptVersionNote",
+        "status": "WARN",
+        "evidence": "Producer handoff labels implementationPromptVersion v9; authoritative metadata/runtime provenance bind v11."
+      },
+      {
+        "name": "sealTreeSemantics",
+        "status": "WARN",
+        "evidence": "seal.finalGit.tree records unchanged HEAD tree 378acbe7bf2b581ea7a978bb9f200622b38f41b0; exact patch/postimages independently reconstruct d18b8fcc58dab71030322e059e7a728a9afda3b2."
+      },
+      {
+        "name": "rawPrivacyBoundary",
+        "status": "WARN",
+        "evidence": "Immutable raw stream contains 261 private-home occurrences; derived messages require neutralization. Harness trailers and heuristic secrets are absent."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 0,
+      "timestamp": "2026-08-24T08:34:31.674Z",
+      "eventType": "runtime_provenance",
+      "actor": "trajectory-harness",
+      "toolName": null,
+      "arguments": null,
+      "result": "openai-codex/gpt-5.6-sol; max; contextWindow=272000",
+      "exitCode": 0,
+      "summary": "Runtime model, context, trace, prompt, registry, and working-directory fingerprints were bound."
+    },
+    {
+      "sequence": 21,
+      "timestamp": "2026-08-24T08:35:04.347Z",
+      "eventType": "capture_environment",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "RAW_EVENT_STREAM dc2293be-a773-4ea4-b177-23e589428463",
+      "exitCode": 0,
+      "summary": "Raw capture availability and exact source locations were confirmed before every baseline and authoring action."
+    },
+    {
+      "sequence": 27,
+      "timestamp": "2026-08-24T08:35:12.521Z",
+      "eventType": "initial_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "0356273e3f3eba126acf278ca47897d72def2332 / 378acbe7bf2b581ea7a978bb9f200622b38f41b0; clean",
+      "exitCode": 0,
+      "summary": "The isolated initial worktree was clean and the approved base commit/tree matched."
+    },
+    {
+      "sequence": 33,
+      "timestamp": "2026-08-24T08:35:20.006Z",
+      "eventType": "launcher_fingerprint",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "1.0.0-RC4-dev-195937f; selected Maven JAR; SHA-256 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635",
+      "exitCode": 0,
+      "summary": "The exact selected JavaSpec executable was fingerprinted before baseline."
+    },
+    {
+      "sequence": 39,
+      "timestamp": "2026-08-24T08:35:30.224Z",
+      "eventType": "launcher_hash_confirmation",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635",
+      "exitCode": 0,
+      "summary": "A direct SHA-256 check independently matched the launcher fingerprint."
+    },
+    {
+      "sequence": 219,
+      "timestamp": "2026-08-24T08:38:45.395Z",
+      "eventType": "absent_subject_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": [
+        "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java",
+        "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java"
+      ],
+      "exitCode": 0,
+      "summary": "Both production and specification paths were absent before baseline and describe."
+    },
+    {
+      "sequence": 225,
+      "timestamp": "2026-08-24T08:39:02.873Z",
+      "eventType": "maven_test_compile_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "exit 0; log SHA-256 a591668122f4a9c9314c37a57c213e28b05f9a393edf27efd3ebf93bf17ea058",
+      "exitCode": 0,
+      "summary": "Affected Maven test compilation passed before describe."
+    },
+    {
+      "sequence": 231,
+      "timestamp": "2026-08-24T08:39:10.639Z",
+      "eventType": "repository_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "7/7",
+      "exitCode": 0,
+      "summary": "The existing Repository JavaSpec passed before describe."
+    },
+    {
+      "sequence": 237,
+      "timestamp": "2026-08-24T08:39:18.210Z",
+      "eventType": "maven_domain_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "18/18; exit 0",
+      "exitCode": 0,
+      "summary": "The Maven Namespace Catalog module baseline passed before describe."
+    },
+    {
+      "sequence": 243,
+      "timestamp": "2026-08-24T08:39:25.036Z",
+      "eventType": "javaspec_describe",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "toolCallId": "call_b4TADIEskDdU8rWUHtJrKN2l|fc_01e4fab32dad7fda016a8c033b406487d2959d576d49dde22f"
+      },
+      "result": "Generated specification: src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java; No production class was generated.",
+      "exitCode": 0,
+      "summary": "JavaSpec describe created the initial specification/support and explicitly created no production class."
+    },
+    {
+      "sequence": 249,
+      "timestamp": "2026-08-24T08:39:31.476Z",
+      "eventType": "generated_specification_inspection",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java"
+      },
+      "result": "SHA-256 1f5d4ce64d4be5b5a96190af056e3d393cd8150a8b6e69024e80edbf9b6e1b6d",
+      "exitCode": 0,
+      "summary": "The exact initial describe-generated specification contained only the initializable example."
+    },
+    {
+      "sequence": 279,
+      "timestamp": "2026-08-24T08:40:10.507Z",
+      "eventType": "pre_specification_edit_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "spec=1f5d4ce64d4be5b5a96190af056e3d393cd8150a8b6e69024e80edbf9b6e1b6d; production=ABSENT",
+      "exitCode": 0,
+      "summary": "The generated specification was hash-bound and the production path remained absent immediately before the first spec edit."
+    },
+    {
+      "sequence": 285,
+      "timestamp": "2026-08-24T08:40:17.197Z",
+      "eventType": "specification_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java"
+      },
+      "result": "one exact replacement",
+      "exitCode": 0,
+      "summary": "One exact JavaSpec example specified the typed RuntimeException, no-argument construction, exact subject type, and stable message."
+    },
+    {
+      "sequence": 291,
+      "timestamp": "2026-08-24T08:40:23.769Z",
+      "eventType": "post_specification_edit_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "PRODUCTION_PATH=ABSENT",
+      "exitCode": 0,
+      "summary": "Production remained absent after the first specification edit."
+    },
+    {
+      "sequence": 303,
+      "timestamp": "2026-08-24T08:40:42.890Z",
+      "eventType": "write_free_discovery_error",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "RELATED_SPEC/RELATED_SPEC_SUPPORT/TYPE_SKELETON proposed; zero writes",
+      "exitCode": 70,
+      "summary": "The first dry-run interpreted unqualified RuntimeException as a related domain type, exited 70, and wrote zero files."
+    },
+    {
+      "sequence": 309,
+      "timestamp": "2026-08-24T08:41:49.026Z",
+      "eventType": "write_free_discovery_report",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "PLANNED; exitCode=70; appliedWrites=0",
+      "exitCode": 0,
+      "summary": "The malformed discovery report confirmed three proposed actions and zero writes."
+    },
+    {
+      "sequence": 327,
+      "timestamp": "2026-08-24T08:42:03.839Z",
+      "eventType": "jdk_type_qualification_correction",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java"
+      },
+      "result": "one exact replacement",
+      "exitCode": 0,
+      "summary": "The same example was corrected to fully qualify java.lang.RuntimeException; production remained absent."
+    },
+    {
+      "sequence": 339,
+      "timestamp": "2026-08-24T08:42:29.107Z",
+      "eventType": "structural_red",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "toolCallId": "call_Xbv29ArpLFyKLitKzV2eCLGW|fc_01e4fab32dad7fda016a8c03f2c94c87d2a306f98526a41a0d"
+      },
+      "result": "Would generate class skeleton; no files written",
+      "exitCode": 1,
+      "summary": "The corrected write-free JavaSpec dry-run planned exactly one class skeleton and wrote zero files."
+    },
+    {
+      "sequence": 345,
+      "timestamp": "2026-08-24T08:42:32.700Z",
+      "eventType": "structural_red_report",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "SHA-256 82f5be4c94e85d4b593e26e76eb2bb9bf3d39e70334b5dd25e1b4af840924e5f",
+      "exitCode": 0,
+      "summary": "The structural RED report recorded one TYPE_SKELETON action, zero writes, and no pending stubs."
+    },
+    {
+      "sequence": 351,
+      "timestamp": "2026-08-24T08:42:39.604Z",
+      "eventType": "javaspec_generated_red",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "toolCallId": "call_Kgqznt3sxx9KvSXkPI09EowT|fc_01e4fab32dad7fda016a8c03fc788887d28a119e51c8b0d158"
+      },
+      "result": "Generated class skeleton: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java; 0/1; expected exact message but got null",
+      "exitCode": 1,
+      "summary": "The required run --generate call first created the production class, emitted the exact generated-skeleton line, and selected 1/1 failed because the stable message was null."
+    },
+    {
+      "sequence": 357,
+      "timestamp": "2026-08-24T08:42:49.418Z",
+      "eventType": "generated_production_inspection",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": {
+        "path": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java"
+      },
+      "result": "SHA-256 d4c0b9bd56f073920787a882f831244baeb114d49dd57343361fbd81e2a784fe",
+      "exitCode": 0,
+      "summary": "The exact generated class extended java.lang.RuntimeException and had an empty no-argument constructor."
+    },
+    {
+      "sequence": 363,
+      "timestamp": "2026-08-24T08:42:53.911Z",
+      "eventType": "generated_red_report",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "FAILED; appliedWrites=1; pendingGenerationWork=0; pendingStubs=[]",
+      "exitCode": 0,
+      "summary": "The applied generation report recorded exactly one TYPE_SKELETON write and no extra actions or stubs."
+    },
+    {
+      "sequence": 381,
+      "timestamp": "2026-08-24T08:43:19.159Z",
+      "eventType": "pre_green_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "production=d4c0b9bd56f073920787a882f831244baeb114d49dd57343361fbd81e2a784fe; specification=4d3cbce9ac1e20bc266b2b520479aeb9716d9f8f77dee692215353ac2b746b1e",
+      "exitCode": 0,
+      "summary": "Generated production and final specification pre-GREEN hashes were bound."
+    },
+    {
+      "sequence": 387,
+      "timestamp": "2026-08-24T08:43:25.028Z",
+      "eventType": "production_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java"
+      },
+      "result": "one exact constructor-body replacement",
+      "exitCode": 0,
+      "summary": "The smallest GREEN edit added only the exact stable message to the generated no-argument constructor."
+    },
+    {
+      "sequence": 399,
+      "timestamp": "2026-08-24T08:43:39.290Z",
+      "eventType": "focused_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "1/1; zero failures/broken/skipped/pending",
+      "exitCode": 0,
+      "summary": "The selected typed-error behavior passed after the smallest production edit."
+    },
+    {
+      "sequence": 405,
+      "timestamp": "2026-08-24T08:43:42.567Z",
+      "eventType": "focused_generation_green",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "NO_CHANGES",
+      "exitCode": 0,
+      "summary": "Final focused generation reported NO_CHANGES with zero pending work/stubs."
+    },
+    {
+      "sequence": 411,
+      "timestamp": "2026-08-24T08:43:47.822Z",
+      "eventType": "subject_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "1/1",
+      "exitCode": 0,
+      "summary": "The complete one-example RepositoryReadinessMismatch specification passed."
+    },
+    {
+      "sequence": 417,
+      "timestamp": "2026-08-24T08:43:52.649Z",
+      "eventType": "default_profile_stop",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "profile java8; exit 64",
+      "exitCode": 64,
+      "summary": "An all-spec command without the required profile defaulted to Java 8 and stopped on record compatibility; no source changed."
+    },
+    {
+      "sequence": 423,
+      "timestamp": "2026-08-24T08:44:02.741Z",
+      "eventType": "domain_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "19/19",
+      "exitCode": 0,
+      "summary": "The corrected Java 21 complete domain run passed every example."
+    },
+    {
+      "sequence": 429,
+      "timestamp": "2026-08-24T08:44:28.956Z",
+      "eventType": "maven_module_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "tests=19 failures=0 errors=0 skipped=0; exit 0",
+      "exitCode": 0,
+      "summary": "The final Maven Namespace Catalog module passed 19 tests."
+    },
+    {
+      "sequence": 435,
+      "timestamp": "2026-08-24T08:45:31.026Z",
+      "eventType": "reactor_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "BUILD SUCCESS; exit 0",
+      "exitCode": 0,
+      "summary": "The complete affected reactor, including acceptance-tests, passed."
+    },
+    {
+      "sequence": 441,
+      "timestamp": "2026-08-24T08:45:38.404Z",
+      "eventType": "diagnostics",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "No diagnostics.",
+      "exitCode": 0,
+      "summary": "RefactorKit reported no diagnostics."
+    },
+    {
+      "sequence": 453,
+      "timestamp": "2026-08-24T08:46:01.704Z",
+      "eventType": "postimage_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "263c75a7c5f8947105252d40a13d18db00d157f2ef30d956febe2a807216bd05 / 4d3cbce9ac1e20bc266b2b520479aeb9716d9f8f77dee692215353ac2b746b1e",
+      "exitCode": 0,
+      "summary": "Production and specification final hashes matched the delegated tuple."
+    },
+    {
+      "sequence": 465,
+      "timestamp": "2026-08-24T08:46:24.955Z",
+      "eventType": "final_scope",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "two untracked authorized paths",
+      "exitCode": 0,
+      "summary": "Final source scope was exactly the two authorized new paths and the complete no-index diffs matched their postimages."
+    },
+    {
+      "sequence": 471,
+      "timestamp": "2026-08-24T08:46:37.191Z",
+      "eventType": "final_worktree_tree",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "d18b8fcc58dab71030322e059e7a728a9afda3b2",
+      "exitCode": 0,
+      "summary": "A non-mutating temporary-index snapshot computed the exact dirty-worktree tree."
+    },
+    {
+      "sequence": 477,
+      "timestamp": "2026-08-24T08:46:43.930Z",
+      "eventType": "dry_run_report_absence",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "ENOENT structural runner report",
+      "exitCode": 1,
+      "summary": "The agent confirmed that the write-free dry-run had no runner execution report; its generation report remained available."
+    },
+    {
+      "sequence": 495,
+      "timestamp": "2026-08-24T08:47:03.481Z",
+      "eventType": "report_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "11 exact report/log hashes",
+      "exitCode": 0,
+      "summary": "Structural RED, generated RED, GREEN, domain, and Maven log hashes were bound."
+    },
+    {
+      "sequence": 517,
+      "timestamp": "2026-08-24T08:49:45.684Z",
+      "eventType": "implementation_handoff",
+      "actor": "spec-driven",
+      "toolName": null,
+      "arguments": null,
+      "result": "implemented-and-validated",
+      "exitCode": 0,
+      "summary": "Spec-driven returned one-behavior implemented-and-validated provenance and requested post-exit sealing."
+    },
+    {
+      "sequence": 520,
+      "timestamp": "2026-08-24T08:49:48.772Z",
+      "eventType": "process_exit",
+      "actor": "trajectory-harness",
+      "toolName": null,
+      "arguments": null,
+      "result": "exitCode=0",
+      "exitCode": 0,
+      "summary": "The implementation process exited successfully before the runtime seal finalized."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/sealed-worktree.patch",
+      "sha256": "07e63a2d63881ae7619831ff6944c4d162e16543e07880a8108c7731c4bee69f",
+      "byteSize": 1848,
+      "description": "Complete immutable runtime-sealed two-new-file worktree patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/bounded-behavior.patch",
+      "sha256": "07e63a2d63881ae7619831ff6944c4d162e16543e07880a8108c7731c4bee69f",
+      "byteSize": 1848,
+      "description": "Exact reversible pure-domain behavior delta; byte-identical to the complete seal patch."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "cd namespace-catalog-domain && JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec ../bin/javaspec --launcher-fingerprint",
+        "exitCode": 0,
+        "summary": "Exact selected executable provenance passed before baseline."
+      },
+      {
+        "command": "./mvnw -pl namespace-catalog-domain test-compile -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "Affected compilation baseline passed."
+      },
+      {
+        "command": "complete Repository JavaSpec baseline",
+        "exitCode": 0,
+        "summary": "Repository baseline passed 7/7."
+      },
+      {
+        "command": "./mvnw -pl namespace-catalog-domain test -Dstyle.color=never (baseline)",
+        "exitCode": 0,
+        "summary": "Maven module baseline passed 18/18."
+      },
+      {
+        "command": "javaspec describe works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatch",
+        "exitCode": 0,
+        "summary": "Created initial specification/support only; production remained absent."
+      },
+      {
+        "command": "focused dry-run with unqualified RuntimeException marker",
+        "exitCode": 70,
+        "summary": "Write-free related-type misclassification; zero writes; not counted as meaningful RED."
+      },
+      {
+        "command": "focused JavaSpec dry-run after java.lang.RuntimeException correction",
+        "exitCode": 1,
+        "summary": "Meaningful structural RED: exactly one TYPE_SKELETON planned, zero writes."
+      },
+      {
+        "command": "focused JavaSpec run --generate",
+        "exitCode": 1,
+        "summary": "First production creation; exact generated class path; selected behavior failed because message was null."
+      },
+      {
+        "command": "focused RepositoryReadinessMismatch JavaSpec final",
+        "exitCode": 0,
+        "summary": "Selected/subject behavior passed 1/1; NO_CHANGES generation."
+      },
+      {
+        "command": "complete Namespace Catalog JavaSpec without profile",
+        "exitCode": 64,
+        "summary": "Expected profile correction observation; Java 8 cannot model existing records; no source change."
+      },
+      {
+        "command": "complete Namespace Catalog JavaSpec --profile java21",
+        "exitCode": 0,
+        "summary": "Complete domain passed 19/19."
+      },
+      {
+        "command": "./mvnw -pl namespace-catalog-domain test -Dstyle.color=never (final)",
+        "exitCode": 0,
+        "summary": "Maven module passed 19 tests."
+      },
+      {
+        "command": "./mvnw test -Dstyle.color=never",
+        "exitCode": 0,
+        "summary": "Complete affected reactor, including acceptance-tests, passed."
+      },
+      {
+        "command": "refactorkit diagnostics namespace-catalog-domain",
+        "exitCode": 0,
+        "summary": "No diagnostics."
+      },
+      {
+        "command": "independent source/postimage/patch/tree/schema/contract validation",
+        "exitCode": 0,
+        "summary": "Exact two-file patch/tree and all dataset-writer admission gates passed."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-red-repository-readiness-mismatch-generation-v2.json",
+        "sha256": "82f5be4c94e85d4b593e26e76eb2bb9bf3d39e70334b5dd25e1b4af840924e5f",
+        "mediaType": "application/json",
+        "byteSize": 321,
+        "description": "Write-free one-type structural RED report."
+      },
+      {
+        "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-generated-red-repository-readiness-mismatch.json",
+        "sha256": "ce4e837d244bfce635e5dc439a3b919fc2b1bf0cbccce395571855a45bf81002",
+        "mediaType": "application/json",
+        "byteSize": 3941,
+        "description": "Generated-skeleton selected RED report."
+      },
+      {
+        "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-green-repository-readiness-mismatch.json",
+        "sha256": "3e99681f814b76c1be236ff3c76ab8fc187e473dd4020291e0c3adaa6389d72a",
+        "mediaType": "application/json",
+        "byteSize": 2273,
+        "description": "Focused selected GREEN report."
+      },
+      {
+        "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-complete-domain-java21.json",
+        "sha256": "bd0e7f0dfb6748e2b3783b0cac64d03a15efca143ace02f31886d794616a16f9",
+        "mediaType": "application/json",
+        "byteSize": 25895,
+        "description": "Complete Java 21 domain 19/19 report."
+      },
+      {
+        "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/maven-surefire-validation.txt",
+        "sha256": "f0fe095f080586af0afd6e3c19cfbac3818f34d08e215b96d3048bdf057e6c6a",
+        "mediaType": "text/plain",
+        "byteSize": 1892,
+        "description": "Independent Maven 19/19 validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/trace-validation.json",
+        "sha256": "7fbe85cc04c00da68e37fa7a1105d6873f73305e1de6cf0c6c271f415596dc39",
+        "mediaType": "application/json",
+        "byteSize": 24240,
+        "description": "Independent trace validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/independent-source-validation.txt",
+        "sha256": "3131e7c3ddd05b120de6a0e422dc2ae62942e855070cb502339f0aaf58b9e15d",
+        "mediaType": "text/plain",
+        "byteSize": 2497,
+        "description": "Independent source validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/agent-contract-validation.txt",
+        "sha256": "2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19",
+        "mediaType": "text/plain",
+        "byteSize": 774,
+        "description": "Installed agent-contract validator PASS."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "RepositoryReadinessMismatch is implemented and behavior-verified as one typed RuntimeException/message behavior: selected/subject 1/1, Java 21 domain/Maven 19/19, complete reactor, zero pending work/stubs, diagnostics, exact scope, hashes, patch, tree, and seal evidence pass. Repository mismatch transition/replay behavior is not established."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": 272000,
+    "peakContextTokens": 92535,
+    "totalInputTokens": 136529,
+    "cachedInputTokens": 4179456,
+    "outputTokens": 24021,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 86
+  },
+  "curation": {
+    "status": "BEHAVIOR_VERIFIED",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "No independent dataset-curator review has occurred; dataset-writer did not self-approve.",
+      "seal.finalGit.tree records the base tree; independent patch application reconstructs d18b8fcc58dab71030322e059e7a728a9afda3b2.",
+      "The first dry-run treated unqualified RuntimeException as a related domain type and exited 70 with zero writes; fully qualified java.lang.RuntimeException corrected the same example before meaningful RED.",
+      "A post-GREEN all-spec command without --profile selected Java 8 and exited 64; the Java 21 rerun passed 19/19 without source changes.",
+      "The structural dry-run produced no runner execution report; its generation report and the generated RED/GREEN reports are complete.",
+      "Producer handoff labels implementationPromptVersion v9 while authoritative metadata/runtime provenance bind v11.",
+      "Immutable raw evidence retains private machine paths; any SFT view must be separately neutralized and mechanically validated.",
+      "This episode defines the typed error only; Repository mismatch rejection and replay behavior are not implemented or claimed.",
+      "No reward, RL sidecar, preference artifact, evaluation case, or final curation approval was emitted."
+    ],
+    "sftEligibility": {
+      "status": "DERIVATION_ELIGIBLE",
+      "reason": "Raw JavaSpec behavior, executable provenance, strict new-subject generation discipline, one behavior/type, meaningful RED/GREEN, reports, exact scope, patch/tree, contracts, privacy derivation, and partition gates pass."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No evaluation artifact or independent approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/events.jsonl",
+      "sha256": "31e68f4a047ef8acb5db8106a4aace31f88561cf27c434cbb784ceefaf389f49",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 1088221,
+      "description": "Immutable sealed observable event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/metadata.json",
+      "sha256": "7afb5af6999b2eedc7cb8521977c2ac39c1282a1e79eeadd94bf33c580054c94",
+      "mediaType": "application/json",
+      "byteSize": 2429,
+      "description": "Immutable trajectory metadata and canonical delegated task."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/seal.json",
+      "sha256": "a4b08483b8782402c3977d62c9b3d9eca800b46f9de64e931c3aa39a10c643b7",
+      "mediaType": "application/json",
+      "byteSize": 1574,
+      "description": "Immutable complete runtime trajectory seal."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/sealed-worktree.patch",
+      "sha256": "07e63a2d63881ae7619831ff6944c4d162e16543e07880a8108c7731c4bee69f",
+      "mediaType": "text/x-patch",
+      "byteSize": 1848,
+      "description": "Complete immutable two-new-file worktree patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/bounded-behavior.patch",
+      "sha256": "07e63a2d63881ae7619831ff6944c4d162e16543e07880a8108c7731c4bee69f",
+      "mediaType": "text/x-patch",
+      "byteSize": 1848,
+      "description": "Exact bounded one-behavior patch; byte-identical to the seal patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/trace-validation.json",
+      "sha256": "7fbe85cc04c00da68e37fa7a1105d6873f73305e1de6cf0c6c271f415596dc39",
+      "mediaType": "application/json",
+      "byteSize": 24240,
+      "description": "Independent source, chain, pairing, new-subject boundary, RED/GREEN, report, scope, patch/tree, and privacy validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/independent-source-validation.txt",
+      "sha256": "3131e7c3ddd05b120de6a0e422dc2ae62942e855070cb502339f0aaf58b9e15d",
+      "mediaType": "text/plain",
+      "byteSize": 2497,
+      "description": "Independent source/hash-chain/report/patch/tree validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/agent-contract-validation.txt",
+      "sha256": "2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19",
+      "mediaType": "text/plain",
+      "byteSize": 774,
+      "description": "Installed workflow-pack agent-contract validator PASS output."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/maven-surefire-validation.txt",
+      "sha256": "f0fe095f080586af0afd6e3c19cfbac3818f34d08e215b96d3048bdf057e6c6a",
+      "mediaType": "text/plain",
+      "byteSize": 1892,
+      "description": "Independent final Maven Surefire 19/19 validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/evidence-summary.md",
+      "sha256": "6f15f75f82e55afbe5dc3a0cf504b2efe0e96e2b3e5bed2a81b1a70dc67dc678",
+      "mediaType": "text/markdown",
+      "byteSize": 2229,
+      "description": "Human-readable bounded evidence summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/resume-capsule.md",
+      "sha256": "537d5705f99753bb999ae2380897e0b4c5dc7c717c4ffc163ef4b55183d4590e",
+      "mediaType": "text/markdown",
+      "byteSize": 2054,
+      "description": "Compact safe-resume and curator handoff capsule."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/generated-specification-skeleton.java",
+      "sha256": "1f5d4ce64d4be5b5a96190af056e3d393cd8150a8b6e69024e80edbf9b6e1b6d",
+      "mediaType": "text/x-java-source",
+      "byteSize": 343,
+      "description": "Exact initial specification created by javaspec describe."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/generated-production-skeleton.java",
+      "sha256": "d4c0b9bd56f073920787a882f831244baeb114d49dd57343361fbd81e2a784fe",
+      "mediaType": "text/x-java-source",
+      "byteSize": 184,
+      "description": "Exact initial production skeleton created by javaspec run --generate."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/post-production.java",
+      "sha256": "263c75a7c5f8947105252d40a13d18db00d157f2ef30d956febe2a807216bd05",
+      "mediaType": "text/x-java-source",
+      "byteSize": 277,
+      "description": "Exact final production postimage."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/post-specification.java",
+      "sha256": "4d3cbce9ac1e20bc266b2b520479aeb9716d9f8f77dee692215353ac2b746b1e",
+      "mediaType": "text/x-java-source",
+      "byteSize": 630,
+      "description": "Exact final specification postimage."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-red-repository-readiness-mismatch-generation-v2.json",
+      "sha256": "82f5be4c94e85d4b593e26e76eb2bb9bf3d39e70334b5dd25e1b4af840924e5f",
+      "mediaType": "application/json",
+      "byteSize": 321,
+      "description": "Write-free structural RED generation report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-generated-red-repository-readiness-mismatch.json",
+      "sha256": "ce4e837d244bfce635e5dc439a3b919fc2b1bf0cbccce395571855a45bf81002",
+      "mediaType": "application/json",
+      "byteSize": 3941,
+      "description": "Generated-skeleton message expectation RED report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-generated-red-repository-readiness-mismatch-generation.json",
+      "sha256": "97a5392d21258169f0bd03493ccdc1b68316917352496cf2a334ce360a7a17b7",
+      "mediaType": "application/json",
+      "byteSize": 318,
+      "description": "Applied one-type generation report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-green-repository-readiness-mismatch.json",
+      "sha256": "3e99681f814b76c1be236ff3c76ab8fc187e473dd4020291e0c3adaa6389d72a",
+      "mediaType": "application/json",
+      "byteSize": 2273,
+      "description": "Focused final GREEN report (1/1)."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-green-repository-readiness-mismatch-generation.json",
+      "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "mediaType": "application/json",
+      "byteSize": 179,
+      "description": "Focused final NO_CHANGES generation report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-complete-domain-java21.json",
+      "sha256": "bd0e7f0dfb6748e2b3783b0cac64d03a15efca143ace02f31886d794616a16f9",
+      "mediaType": "application/json",
+      "byteSize": 25895,
+      "description": "Complete Java 21 domain GREEN report (19/19)."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-complete-domain-java21-generation.json",
+      "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "mediaType": "application/json",
+      "byteSize": 179,
+      "description": "Complete domain NO_CHANGES generation report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-baseline-test-compile.log",
+      "sha256": "a591668122f4a9c9314c37a57c213e28b05f9a393edf27efd3ebf93bf17ea058",
+      "mediaType": "text/plain",
+      "byteSize": 2275,
+      "description": "Affected test-compile baseline log."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-baseline-module-test.log",
+      "sha256": "c4f1a49406bbf0145c7dc2454a88af17e00e3ef57e5eeec7abdc38702b649177",
+      "mediaType": "text/plain",
+      "byteSize": 4615,
+      "description": "Maven module baseline log (18/18)."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-green-module-test.log",
+      "sha256": "4fbb117c4f1c41f914a8321fca85563a572c437ef262d89a83eecf2886078493",
+      "mediaType": "text/plain",
+      "byteSize": 5075,
+      "description": "Final Maven module log (19/19)."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-green-reactor-test.log",
+      "sha256": "c714e04a670f3e2ab8684c145d3d4ff002bbba584f78275eea6c40274479cc32",
+      "mediaType": "text/plain",
+      "byteSize": 542846,
+      "description": "Final complete reactor PASS log."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.GroupSpec.xml",
+      "sha256": "62ccf178e12d7f91ab89f4d10b1c76cc2ba6c13eef010a0e555016e0289561ad",
+      "mediaType": "application/xml",
+      "byteSize": 6851,
+      "description": "Copied final Maven Surefire test report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec.xml",
+      "sha256": "4f9ce6c713a520f8cd2541e25ed92396466a8f6a229c9f3449aff872c0b9df5b",
+      "mediaType": "application/xml",
+      "byteSize": 6681,
+      "description": "Copied final Maven Surefire test report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec.xml",
+      "sha256": "e2b06e295ac7ca549cb138102b341676beda695d67fbd28fb6358f1e91cb1b65",
+      "mediaType": "application/xml",
+      "byteSize": 6798,
+      "description": "Copied final Maven Surefire test report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec.xml",
+      "sha256": "3cb320624ab3d500820a6a72ab5eb833d2908389be5bedcb45f6ec92b80a3ca0",
+      "mediaType": "application/xml",
+      "byteSize": 6691,
+      "description": "Copied final Maven Surefire test report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec.xml",
+      "sha256": "a2f9d4813298bfd766eabfc602818404b45c098a108768496a1276e56e2c7a69",
+      "mediaType": "application/xml",
+      "byteSize": 6852,
+      "description": "Copied final Maven Surefire test report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatchSpec.xml",
+      "sha256": "9a685037fd39ce772b2c64d9520771a0e00047500d4a348f4367bbc1582281a6",
+      "mediaType": "application/xml",
+      "byteSize": 6717,
+      "description": "Copied final Maven Surefire test report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec.xml",
+      "sha256": "5b1367faa3ac74731def48c99e7af00ddd07194b86496625ec72839c70211fa4",
+      "mediaType": "application/xml",
+      "byteSize": 6900,
+      "description": "Copied final Maven Surefire test report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec.xml",
+      "sha256": "4421d792d2539f7e843428a06d9490a96794c4b29fc622bf2168ff5b6106666a",
+      "mediaType": "application/xml",
+      "byteSize": 7653,
+      "description": "Copied final Maven Surefire test report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec.xml",
+      "sha256": "b4bac93c5f25053aefa7cdbe3a7a156cce531a28aacfbdeede72f123b2c8e007",
+      "mediaType": "application/xml",
+      "byteSize": 6675,
+      "description": "Copied final Maven Surefire test report."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "0356273e3f3eba126acf278ca47897d72def2332",
+    "currentTree": "d18b8fcc58dab71030322e059e7a728a9afda3b2",
+    "requirementIds": [
+      "ADR-0017",
+      "BL-REPOSITORY-AGGREGATE-CONFORMANCE-v1",
+      "BL-REPOSITORY-AGGREGATE-SUBORDINATE-DECISIONS-v1"
+    ],
+    "scenarioIds": [
+      "ADR-0017-REPOSITORY-READINESS-MISMATCH"
+    ],
+    "currentBehavior": "RepositoryReadinessMismatch is a typed RuntimeException whose no-argument construction exposes exact stable message `Repository readiness verification does not match admitted repository facts`.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java",
+        "sha256": "263c75a7c5f8947105252d40a13d18db00d157f2ef30d956febe2a807216bd05",
+        "byteSize": 277
+      },
+      {
+        "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java",
+        "sha256": "4d3cbce9ac1e20bc266b2b520479aeb9716d9f8f77dee692215353ac2b746b1e",
+        "byteSize": 630
+      }
+    ],
+    "lastVerifiedResult": "Selected/subject 1/1, Java 21 domain and Maven 19/19, complete reactor PASS, zero pending work/stubs, no diagnostics, exact patch/tree.",
+    "lastFailureOrStop": "Expected generated RED: stable message expected but null; earlier unqualified-JDK-marker and default-profile observations were corrected without behavior weakening.",
+    "unresolvedWork": [
+      "Independent dataset-curator review and later append-only decision persistence.",
+      "Repository mismatch transition/replay behavior, persistence, application, adapters, and acceptance remain outside this slice."
+    ],
+    "allowedFiles": [
+      "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java",
+      "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java",
+      "docs/dataset/** (dataset-writer only)"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-195937f; selectedJar=/home/paperboy/.m2/repository/io/github/jvmspec/javaspec/1.0.0-RC4-dev-195937f/javaspec-1.0.0-RC4-dev-195937f.jar; jarSha256=72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635",
+    "nextPermittedAction": "Planner delegates exact candidate, validation, raw, events, metadata, seal, patch, trace-validation, manifest-line, postimage, and partition hashes to an independent read-only dataset-curator; do not rewrite immutable evidence or claim Repository mismatch transition/replay completion."
+  }
+}

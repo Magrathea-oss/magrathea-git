@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "dc2293be-a773-4ea4-b177-23e589428463",
+  "parentTraceId": null,
+  "startedAt": "2026-08-24T08:34:31.066Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one pure-domain new-subject behavior: `works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatch` is the typed RuntimeException failure for a readiness verification that does not match admitted Repository facts, and exposes stable English message `Repository readiness verification does not match admitted repository facts`.\n\nAuthority ADR-0017; baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca; approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e; concept SHA 051916534daea8645dbcf8601fc66e504a4b6f71ac15143fb1acea4e6d8c3cdb. Classification: typed domain error, no independent identity/persistence.\n\nVerify clean HEAD/tree. Confirm raw capture and fingerprint explicitly with JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec and required JAR SHA before baseline. New subject describe first; production absent until run --generate first creator. One example only for exact type/message. If generation creates more than one behavior stub, stop.\n\nDo not edit Repository transition, add mismatch matrix/replay, fields, parsing, serialization, application/persistence. Structural RED, smallest GREEN, focused/complete domain/Maven, diagnostics/diff. One behavior, provenance. `datasetRecordingRequested:true`.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-22T03:50:50.190Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+  "trajectoryPolicy": {
+    "schemaVersion": "multi-agent-trajectory-policy-v1",
+    "sha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b"
+  },
+  "initialGit": {
+    "head": "0356273e3f3eba126acf278ca47897d72def2332",
+    "tree": "378acbe7bf2b581ea7a978bb9f200622b38f41b0",
+    "statusPorcelainV2": ""
+  }
+}

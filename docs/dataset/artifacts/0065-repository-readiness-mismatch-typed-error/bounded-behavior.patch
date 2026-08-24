@@ -1,0 +1,33 @@
+diff --git a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java
+new file mode 100644
+index 0000000..7c37733
+--- /dev/null
++++ b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java
+@@ -0,0 +1,7 @@
++package works.magrathea.git.namespace.catalog.domain;
++
++public class RepositoryReadinessMismatch extends java.lang.RuntimeException {
++    public RepositoryReadinessMismatch() {
++        super("Repository readiness verification does not match admitted repository facts");
++    }
++}
+diff --git a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java
+new file mode 100644
+index 0000000..31a505c
+--- /dev/null
++++ b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java
+@@ -0,0 +1,14 @@
++package spec.works.magrathea.git.namespace.catalog.domain;
++
++import works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatch;
++
++public class RepositoryReadinessMismatchSpec extends RepositoryReadinessMismatchSpecSupport {
++    public void it_is_the_typed_failure_for_a_repository_readiness_facts_mismatch() {
++        shouldExtend(java.lang.RuntimeException.class);
++        beConstructedWith();
++        shouldHaveType(RepositoryReadinessMismatch.class);
++        shouldEqual(
++                subject().getMessage(),
++                "Repository readiness verification does not match admitted repository facts");
++    }
++}

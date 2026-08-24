@@ -1,0 +1,461 @@
+{
+  "schemaVersion": "source-trace-validation-v1",
+  "traceId": "dc2293be-a773-4ea4-b177-23e589428463",
+  "status": "PASS",
+  "sourceArtifacts": {
+    "events": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/events.jsonl",
+      "sha256": "31e68f4a047ef8acb5db8106a4aace31f88561cf27c434cbb784ceefaf389f49",
+      "byteSize": 1088221,
+      "mediaType": "application/x-ndjson",
+      "description": "Immutable sealed observable events."
+    },
+    "metadata": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/metadata.json",
+      "sha256": "7afb5af6999b2eedc7cb8521977c2ac39c1282a1e79eeadd94bf33c580054c94",
+      "byteSize": 2429,
+      "mediaType": "application/json",
+      "description": "Immutable trajectory metadata."
+    },
+    "seal": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/seal.json",
+      "sha256": "a4b08483b8782402c3977d62c9b3d9eca800b46f9de64e931c3aa39a10c643b7",
+      "byteSize": 1574,
+      "mediaType": "application/json",
+      "description": "Immutable complete runtime seal."
+    },
+    "patch": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/sealed-worktree.patch",
+      "sha256": "07e63a2d63881ae7619831ff6944c4d162e16543e07880a8108c7731c4bee69f",
+      "byteSize": 1848,
+      "mediaType": "text/x-patch",
+      "description": "Complete immutable two-new-file worktree patch."
+    }
+  },
+  "seal": {
+    "schemaVersion": "multi-agent-trajectory-seal-v1",
+    "traceId": "dc2293be-a773-4ea4-b177-23e589428463",
+    "startedAt": "2026-08-24T08:34:31.066Z",
+    "sealedAt": "2026-08-24T08:49:49.204Z",
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 521,
+    "finalEventHash": "6e98e920f267d5d6d310db79c7cc90f9169546983b4f5cdefef0fd347e2824f3",
+    "eventsSha256": "31e68f4a047ef8acb5db8106a4aace31f88561cf27c434cbb784ceefaf389f49",
+    "metadataSha256": "7afb5af6999b2eedc7cb8521977c2ac39c1282a1e79eeadd94bf33c580054c94",
+    "patchSha256": "07e63a2d63881ae7619831ff6944c4d162e16543e07880a8108c7731c4bee69f",
+    "patchCaptureError": null,
+    "changedFiles": [
+      {
+        "path": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java",
+        "status": "added"
+      },
+      {
+        "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java",
+        "status": "added"
+      }
+    ],
+    "initialGit": {
+      "head": "0356273e3f3eba126acf278ca47897d72def2332",
+      "tree": "378acbe7bf2b581ea7a978bb9f200622b38f41b0",
+      "statusPorcelainV2": ""
+    },
+    "finalGit": {
+      "head": "0356273e3f3eba126acf278ca47897d72def2332",
+      "tree": "378acbe7bf2b581ea7a978bb9f200622b38f41b0",
+      "statusPorcelainV2": "? namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java\n? namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java"
+    }
+  },
+  "metadata": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "promptVersion": "bdd-java-spec-driven-v11",
+    "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+    "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+    "trajectoryPolicySha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b",
+    "effectiveModel": "openai-codex/gpt-5.6-sol"
+  },
+  "eventValidation": {
+    "eventCount": 521,
+    "finalEventHash": "6e98e920f267d5d6d310db79c7cc90f9169546983b4f5cdefef0fd347e2824f3",
+    "assistantMessageCount": 86,
+    "assistantToolCallCount": 85,
+    "toolCallResultPairCount": 85,
+    "toolErrorObservationCount": 6,
+    "multiCallAssistantGroups": []
+  },
+  "newSubject": {
+    "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+    "describeToolCallId": "call_b4TADIEskDdU8rWUHtJrKN2l|fc_01e4fab32dad7fda016a8c033b406487d2959d576d49dde22f",
+    "describeAssistantSequence": 241,
+    "describeResultSequence": 243,
+    "initialSpecEditToolCallId": "call_U4NJ9LBry1ufHFN6jn30pd3C|fc_01e4fab32dad7fda016a8c036e787887d28787710610182965",
+    "initialSpecEditAssistantSequence": 283,
+    "malformedDiscoveryToolCallId": "call_yQWMP0vzGMKCSZUiQ78GkIGN|fc_01e4fab32dad7fda016a8c0388d75087d290f81ee99eb3d055",
+    "discoveryCorrectionEditToolCallId": "call_k4nQpgxSpZNemC6eCuwHgKVv|fc_01e4fab32dad7fda016a8c03daf07887d2bc68adf6c9280f10",
+    "structuralRedToolCallId": "call_Xbv29ArpLFyKLitKzV2eCLGW|fc_01e4fab32dad7fda016a8c03f2c94c87d2a306f98526a41a0d",
+    "generationToolCallId": "call_Kgqznt3sxx9KvSXkPI09EowT|fc_01e4fab32dad7fda016a8c03fc788887d28a119e51c8b0d158",
+    "generationAssistantSequence": 349,
+    "generationResultSequence": 351,
+    "generatedSkeletonOutputLine": "Generated class skeleton: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java",
+    "productionPath": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java",
+    "manualProductionShellBeforeGeneration": false,
+    "productionEditToolCallId": "call_C66cDQz984ypnOuxxfeIWDZm|fc_01e4fab32dad7fda016a8c042bb85c87d29c49e9c4633e8795",
+    "focusedGreenToolCallId": "call_MP8aZTeHq8i2SqmFGT9MzY5K|fc_01e4fab32dad7fda016a8c04388e6887d2b3972344c1e89cb4",
+    "exampleCountAdded": 1,
+    "generatedProductionTypeCount": 1,
+    "status": "PASS"
+  },
+  "postimages": {
+    "production": {
+      "path": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java",
+      "preState": "ABSENT",
+      "preSha256": null,
+      "generatedSkeletonSha256": "d4c0b9bd56f073920787a882f831244baeb114d49dd57343361fbd81e2a784fe",
+      "postSha256": "263c75a7c5f8947105252d40a13d18db00d157f2ef30d956febe2a807216bd05",
+      "byteSize": 277
+    },
+    "specification": {
+      "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java",
+      "preState": "ABSENT",
+      "preSha256": null,
+      "describedSkeletonSha256": "1f5d4ce64d4be5b5a96190af056e3d393cd8150a8b6e69024e80edbf9b6e1b6d",
+      "postSha256": "4d3cbce9ac1e20bc266b2b520479aeb9716d9f8f77dee692215353ac2b746b1e",
+      "byteSize": 630
+    },
+    "baseCommit": "0356273e3f3eba126acf278ca47897d72def2332",
+    "baseTree": "378acbe7bf2b581ea7a978bb9f200622b38f41b0",
+    "finalWorktreeTree": "d18b8fcc58dab71030322e059e7a728a9afda3b2"
+  },
+  "redEvidence": {
+    "structuralGenerationReportSha256": "82f5be4c94e85d4b593e26e76eb2bb9bf3d39e70334b5dd25e1b4af840924e5f",
+    "generatedRunnerReportSha256": "ce4e837d244bfce635e5dc439a3b919fc2b1bf0cbccce395571855a45bf81002",
+    "generatedGenerationReportSha256": "97a5392d21258169f0bd03493ccdc1b68316917352496cf2a334ce360a7a17b7",
+    "summary": "The write-free structural RED planned one class skeleton; run --generate first created it and selected 1/1 failed because the stable message was null.",
+    "productionPreState": "ABSENT",
+    "proposedProductionTypes": 1,
+    "appliedProductionTypes": 1,
+    "pendingStubs": 0
+  },
+  "greenEvidence": {
+    "focused": "1/1",
+    "subject": "1/1",
+    "domain": "19/19",
+    "mavenModule": "19 tests",
+    "affectedReactor": "exit 0",
+    "generationOutcome": "NO_CHANGES",
+    "pendingStubs": 0
+  },
+  "reports": {
+    "spec-driven-red-repository-readiness-mismatch-generation-v2.json": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-red-repository-readiness-mismatch-generation-v2.json",
+      "sha256": "82f5be4c94e85d4b593e26e76eb2bb9bf3d39e70334b5dd25e1b4af840924e5f",
+      "byteSize": 321,
+      "mediaType": "application/json",
+      "description": "Write-free structural RED generation report."
+    },
+    "spec-driven-generated-red-repository-readiness-mismatch.json": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-generated-red-repository-readiness-mismatch.json",
+      "sha256": "ce4e837d244bfce635e5dc439a3b919fc2b1bf0cbccce395571855a45bf81002",
+      "byteSize": 3941,
+      "mediaType": "application/json",
+      "description": "Generated-skeleton message expectation RED report."
+    },
+    "spec-driven-generated-red-repository-readiness-mismatch-generation.json": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-generated-red-repository-readiness-mismatch-generation.json",
+      "sha256": "97a5392d21258169f0bd03493ccdc1b68316917352496cf2a334ce360a7a17b7",
+      "byteSize": 318,
+      "mediaType": "application/json",
+      "description": "Applied one-type generation report."
+    },
+    "spec-driven-green-repository-readiness-mismatch.json": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-green-repository-readiness-mismatch.json",
+      "sha256": "3e99681f814b76c1be236ff3c76ab8fc187e473dd4020291e0c3adaa6389d72a",
+      "byteSize": 2273,
+      "mediaType": "application/json",
+      "description": "Focused final GREEN report (1/1)."
+    },
+    "spec-driven-green-repository-readiness-mismatch-generation.json": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-green-repository-readiness-mismatch-generation.json",
+      "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "byteSize": 179,
+      "mediaType": "application/json",
+      "description": "Focused final NO_CHANGES generation report."
+    },
+    "spec-driven-complete-domain-java21.json": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-complete-domain-java21.json",
+      "sha256": "bd0e7f0dfb6748e2b3783b0cac64d03a15efca143ace02f31886d794616a16f9",
+      "byteSize": 25895,
+      "mediaType": "application/json",
+      "description": "Complete Java 21 domain GREEN report (19/19)."
+    },
+    "spec-driven-complete-domain-java21-generation.json": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-complete-domain-java21-generation.json",
+      "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "byteSize": 179,
+      "mediaType": "application/json",
+      "description": "Complete domain NO_CHANGES generation report."
+    },
+    "spec-driven-baseline-test-compile.log": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-baseline-test-compile.log",
+      "sha256": "a591668122f4a9c9314c37a57c213e28b05f9a393edf27efd3ebf93bf17ea058",
+      "byteSize": 2275,
+      "mediaType": "text/plain",
+      "description": "Affected test-compile baseline log."
+    },
+    "spec-driven-baseline-module-test.log": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-baseline-module-test.log",
+      "sha256": "c4f1a49406bbf0145c7dc2454a88af17e00e3ef57e5eeec7abdc38702b649177",
+      "byteSize": 4615,
+      "mediaType": "text/plain",
+      "description": "Maven module baseline log (18/18)."
+    },
+    "spec-driven-green-module-test.log": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-green-module-test.log",
+      "sha256": "4fbb117c4f1c41f914a8321fca85563a572c437ef262d89a83eecf2886078493",
+      "byteSize": 5075,
+      "mediaType": "text/plain",
+      "description": "Final Maven module log (19/19)."
+    },
+    "spec-driven-green-reactor-test.log": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/spec-driven-green-reactor-test.log",
+      "sha256": "c714e04a670f3e2ab8684c145d3d4ff002bbba584f78275eea6c40274479cc32",
+      "byteSize": 542846,
+      "mediaType": "text/plain",
+      "description": "Final complete reactor PASS log."
+    },
+    "generated-specification-skeleton.java": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/generated-specification-skeleton.java",
+      "sha256": "1f5d4ce64d4be5b5a96190af056e3d393cd8150a8b6e69024e80edbf9b6e1b6d",
+      "byteSize": 343,
+      "mediaType": "text/x-java-source",
+      "description": "Exact initial specification created by javaspec describe."
+    },
+    "generated-production-skeleton.java": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/generated-production-skeleton.java",
+      "sha256": "d4c0b9bd56f073920787a882f831244baeb114d49dd57343361fbd81e2a784fe",
+      "byteSize": 184,
+      "mediaType": "text/x-java-source",
+      "description": "Exact initial production skeleton created by javaspec run --generate."
+    },
+    "post-production.java": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/post-production.java",
+      "sha256": "263c75a7c5f8947105252d40a13d18db00d157f2ef30d956febe2a807216bd05",
+      "byteSize": 277,
+      "mediaType": "text/x-java-source",
+      "description": "Exact final production postimage."
+    },
+    "post-specification.java": {
+      "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/reports/post-specification.java",
+      "sha256": "4d3cbce9ac1e20bc266b2b520479aeb9716d9f8f77dee692215353ac2b746b1e",
+      "byteSize": 630,
+      "mediaType": "text/x-java-source",
+      "description": "Exact final specification postimage."
+    }
+  },
+  "mavenSurefireValidation": {
+    "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/maven-surefire-validation.txt",
+    "sha256": "f0fe095f080586af0afd6e3c19cfbac3818f34d08e215b96d3048bdf057e6c6a",
+    "byteSize": 1892,
+    "mediaType": "text/plain",
+    "description": "Independent copied Maven Surefire 19/19 validation."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": 272000,
+    "peakContextTokens": 92535,
+    "totalInputTokens": 136529,
+    "cachedInputTokens": 4179456,
+    "outputTokens": 24021,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 86
+  },
+  "privacy": {
+    "rawHomePathTextOccurrences": 261,
+    "rawTempPathTextOccurrences": 0,
+    "rawHarnessTrailerTextOccurrences": 0,
+    "heuristicSecretFindings": 0,
+    "secretCollectionStatus": "HEURISTIC_ONLY"
+  },
+  "independentValidation": {
+    "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/independent-source-validation.txt",
+    "sha256": "3131e7c3ddd05b120de6a0e422dc2ae62942e855070cb502339f0aaf58b9e15d",
+    "byteSize": 2497,
+    "mediaType": "text/plain",
+    "description": "Independent source/hash-chain/report/patch/tree validation.",
+    "status": "PASS"
+  },
+  "agentContractValidation": {
+    "path": "docs/dataset/artifacts/0065-repository-readiness-mismatch-typed-error/agent-contract-validation.txt",
+    "sha256": "2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19",
+    "byteSize": 774,
+    "mediaType": "text/plain",
+    "description": "Installed workflow-pack agent-contract validation.",
+    "status": "PASS"
+  },
+  "checks": [
+    {
+      "name": "sourceSealCompleteness",
+      "status": "PASS",
+      "evidence": "complete=true, exitCode=0, patchCaptureError=null, 521 events."
+    },
+    {
+      "name": "sourceHashes",
+      "status": "PASS",
+      "evidence": "events=31e68f4a047ef8acb5db8106a4aace31f88561cf27c434cbb784ceefaf389f49; metadata=7afb5af6999b2eedc7cb8521977c2ac39c1282a1e79eeadd94bf33c580054c94; seal=a4b08483b8782402c3977d62c9b3d9eca800b46f9de64e931c3aa39a10c643b7; patch=07e63a2d63881ae7619831ff6944c4d162e16543e07880a8108c7731c4bee69f."
+    },
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "521 contiguous sorted-key canonical JSON links; final=6e98e920f267d5d6d310db79c7cc90f9169546983b4f5cdefef0fd347e2824f3."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "85 unique assistant calls, execution starts/ends, and standalone observations pair by exact ID/name/arguments; no multi-call groups."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "RAW_EVENT_STREAM, bdd-java/spec-driven, authoritative prompt bdd-java-spec-driven-v11, known agent-definition/tool-registry fingerprints."
+    },
+    {
+      "name": "initialGitBoundary",
+      "status": "PASS",
+      "evidence": "Clean 0356273e3f3eba126acf278ca47897d72def2332 / 378acbe7bf2b581ea7a978bb9f200622b38f41b0; both new subject paths absent."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Successful sequence 33 precedes every baseline/authoring action and binds launcher 1.0.0-RC4-dev-195937f, exact selected Maven JAR path, and SHA-256 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635."
+    },
+    {
+      "name": "pureDomainTarget",
+      "status": "PASS",
+      "evidence": "RepositoryReadinessMismatch is a Namespace Catalog typed domain error; only one domain class and its javaspec specification changed."
+    },
+    {
+      "name": "newSubjectDescribeBoundary",
+      "status": "PASS",
+      "evidence": "Describe call call_b4TADIEskDdU8rWUHtJrKN2l|fc_01e4fab32dad7fda016a8c033b406487d2959d576d49dde22f created the initial specification/support, explicitly created no production class, and preceded the first specification edit call_U4NJ9LBry1ufHFN6jn30pd3C|fc_01e4fab32dad7fda016a8c036e787887d28787710610182965."
+    },
+    {
+      "name": "productionGenerationBoundary",
+      "status": "PASS",
+      "evidence": "Production remained absent through describe and the first spec edit; call call_Kgqznt3sxx9KvSXkPI09EowT|fc_01e4fab32dad7fda016a8c03fc788887d28a119e51c8b0d158 was its first creator and emitted exact `Generated class skeleton: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java`."
+    },
+    {
+      "name": "baseline",
+      "status": "PASS",
+      "evidence": "Affected test-compile, Repository JavaSpec 7/7, and Maven module 18/18 passed before describe."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Final delta contains exactly one javaspec example for one typed RuntimeException/message contract and one generated production class skeleton completed by one constructor-body edit."
+    },
+    {
+      "name": "structuralRed",
+      "status": "PASS",
+      "evidence": "Corrected dry-run planned exactly one TYPE_SKELETON, wrote zero files, exited 1, report SHA-256 82f5be4c94e85d4b593e26e76eb2bb9bf3d39e70334b5dd25e1b4af840924e5f."
+    },
+    {
+      "name": "generatedRed",
+      "status": "PASS",
+      "evidence": "run --generate created the exact class path and selected 1/1 failed because expected stable message was null; report SHA-256 ce4e837d244bfce635e5dc439a3b919fc2b1bf0cbccce395571855a45bf81002."
+    },
+    {
+      "name": "smallestGreen",
+      "status": "PASS",
+      "evidence": "One exact production edit added only the stable superclass message to the generated no-argument constructor."
+    },
+    {
+      "name": "greenVerification",
+      "status": "PASS",
+      "evidence": "Selected/subject 1/1, complete Java 21 domain 19/19, Maven 19/19, final NO_CHANGES generation, zero pending work/stubs."
+    },
+    {
+      "name": "affectedReactorVerification",
+      "status": "PASS",
+      "evidence": "Final ./mvnw test exited 0 and all reactor modules, including acceptance-tests, reported SUCCESS."
+    },
+    {
+      "name": "diagnostics",
+      "status": "PASS",
+      "evidence": "RefactorKit reports No diagnostics; diff/no-index checks pass."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two authorized added paths; production=263c75a7c5f8947105252d40a13d18db00d157f2ef30d956febe2a807216bd05; specification=4d3cbce9ac1e20bc266b2b520479aeb9716d9f8f77dee692215353ac2b746b1e; patch=07e63a2d63881ae7619831ff6944c4d162e16543e07880a8108c7731c4bee69f."
+    },
+    {
+      "name": "worktreeTreeBinding",
+      "status": "PASS",
+      "evidence": "Independent temporary-index application of the complete seal patch to the base yields d18b8fcc58dab71030322e059e7a728a9afda3b2."
+    },
+    {
+      "name": "reportEvidence",
+      "status": "PASS",
+      "evidence": "Structural RED, generated RED, focused GREEN, domain GREEN, Maven logs, Surefire reports, source images, hashes, patch, and tree receipts agree."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Exact installed validator exited 0; output SHA-256 2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19."
+    },
+    {
+      "name": "duplicateAbsence",
+      "status": "PASS",
+      "evidence": "Before staging, no raw episode, candidate, artifact directory, trace ID, episode ID, or manifest entry existed for episode 0065."
+    },
+    {
+      "name": "independentApprovalBoundary",
+      "status": "PASS",
+      "evidence": "Raw behavior may be BEHAVIOR_VERIFIED and a candidate may be derived; no final curation, reward, RL, preference, or evaluation approval is emitted."
+    },
+    {
+      "name": "unqualifiedJdkTypeDiscovery",
+      "status": "WARN",
+      "evidence": "The first write-free dry-run parsed unqualified RuntimeException.class as a related domain type and exited 70 with zero writes; fully qualified java.lang.RuntimeException.class corrected the same example before meaningful RED."
+    },
+    {
+      "name": "defaultProfileProbe",
+      "status": "WARN",
+      "evidence": "A post-GREEN all-spec invocation without --profile selected Java 8 and exited 64; the required Java 21 rerun passed 19/19 without source changes."
+    },
+    {
+      "name": "dryRunRunnerReport",
+      "status": "WARN",
+      "evidence": "The write-free dry-run did not create an execution report; its generation report is present and hash-bound, while generated RED and GREEN execution reports are complete."
+    },
+    {
+      "name": "promptVersionNote",
+      "status": "WARN",
+      "evidence": "Producer handoff labels implementationPromptVersion v9; authoritative metadata/runtime provenance bind v11."
+    },
+    {
+      "name": "sealTreeSemantics",
+      "status": "WARN",
+      "evidence": "seal.finalGit.tree records unchanged HEAD tree 378acbe7bf2b581ea7a978bb9f200622b38f41b0; exact patch/postimages independently reconstruct d18b8fcc58dab71030322e059e7a728a9afda3b2."
+    },
+    {
+      "name": "rawPrivacyBoundary",
+      "status": "WARN",
+      "evidence": "Immutable raw stream contains 261 private-home occurrences; derived messages require neutralization. Harness trailers and heuristic secrets are absent."
+    }
+  ],
+  "warnings": [
+    "unqualifiedJdkTypeDiscovery: The first write-free dry-run parsed unqualified RuntimeException.class as a related domain type and exited 70 with zero writes; fully qualified java.lang.RuntimeException.class corrected the same example before meaningful RED.",
+    "defaultProfileProbe: A post-GREEN all-spec invocation without --profile selected Java 8 and exited 64; the required Java 21 rerun passed 19/19 without source changes.",
+    "dryRunRunnerReport: The write-free dry-run did not create an execution report; its generation report is present and hash-bound, while generated RED and GREEN execution reports are complete.",
+    "promptVersionNote: Producer handoff labels implementationPromptVersion v9; authoritative metadata/runtime provenance bind v11.",
+    "sealTreeSemantics: seal.finalGit.tree records unchanged HEAD tree 378acbe7bf2b581ea7a978bb9f200622b38f41b0; exact patch/postimages independently reconstruct d18b8fcc58dab71030322e059e7a728a9afda3b2.",
+    "rawPrivacyBoundary: Immutable raw stream contains 261 private-home occurrences; derived messages require neutralization. Harness trailers and heuristic secrets are absent."
+  ],
+  "errors": []
+}

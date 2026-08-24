@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "timestamp": "2026-08-24T08:43:39.119742714Z",
+    "hostname": "954ab2886f2d",
+    "time": 0,
+    "properties": {
+      "javaspec.report.schemaVersion": "1",
+      "javaspec.report.tool": "javaspec"
+    }
+  },
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "broken": 0,
+    "skipped": 0,
+    "pending": 0,
+    "successful": true
+  },
+  "specs": [
+    {
+      "name": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatchSpec",
+      "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatchSpec",
+      "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatchSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatchSpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatchSpec#it_is_the_typed_failure_for_a_repository_readiness_facts_mismatch",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatchSpec#it_is_the_typed_failure_for_a_repository_readiness_facts_mismatch",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatchSpec#it_is_the_typed_failure_for_a_repository_readiness_facts_mismatch",
+          "method": "it_is_the_typed_failure_for_a_repository_readiness_facts_mismatch",
+          "displayName": "it is the typed failure for a repository readiness facts mismatch",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java",
+            "line": 6
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    }
+  ]
+}

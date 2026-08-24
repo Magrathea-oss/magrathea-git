@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "outcome": "FAILED",
+  "exitCode": 1,
+  "proceed": true,
+  "actions": [
+    {"kind": "TYPE_SKELETON", "path": "works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java", "status": "APPLIED"}
+  ],
+  "appliedWrites": 1,
+  "pendingGenerationWork": 0,
+  "pendingStubs": []
+}
