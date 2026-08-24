@@ -4,7 +4,7 @@
 
 Status: *analysis-informed / non-normative / needs-review*.
 
-LATE implementation overlay (2026-08-24, repository commit `c20683689ff2a783081f39be603e67db660d3421`): the original research boundary remains dated and non-normative. The pure Namespace Catalog `Repository` aggregate is now implementation-informed with 23/23 JavaSpec GREEN, and `REQ-SQLITE-005` implements-and-validates the additive unclassified-legacy mutation block. Overall remediation remains partial; this overlay changes no `FORGE-*` candidate or requirement status.
+LATE implementation overlay (2026-08-24, repository commit `fa59907545f307e08c1dd3e10cf9dec2d471acea`, tree `071702633bbcb086b8069e17370ac601ac8646a8`): the original research boundary remains dated and non-normative. The pure Namespace Catalog `Repository` aggregate is implementation-informed with 23/23 JavaSpec GREEN; `REQ-SQLITE-005` implements-and-validates the additive unclassified-legacy mutation block, and `REQ-SQLITE-006` implements-and-validates direct complete/immutable/forward-only authoritative-row DDL constraints. Application aggregate write/read/precedence and online readiness orchestration remain absent. Overall remediation remains partial; this overlay changes no `FORGE-*` candidate or WEB requirement status.
 
 This appendix persists the capability-gap analysis for baseline xref:../baseline-complete-forge-experience-gap-receipt.md[`BL-COMPLETE-FORGE-GAP-v1`] at SHA-256 `779ae81b96dc2b3dc342160562364752be48b11f6c4eee80549892f78eb78e1d`.
 It is a planning and decision artifact, not an executable requirement, ADR, implementation claim, release declaration, or vendor-parity commitment.
@@ -39,12 +39,12 @@ This analysis changes no requirement status.
 |Official Jenkins API, credentials, authentication, integration, fingerprint, status, and checks material plus official Sonatype Nexus Repository API, webhook, privilege, token, search, and lifecycle material captured 2026-08-22 in immutable source packets `SRC-2026-08-22-058` through `SRC-2026-08-22-071`. Product-specific APIs inform a generic Jenkins-like/Nexus-like boundary; no provider is selected here.
 
 |Executable inventory
-|xref:appendix-requirements.adoc[The executable-requirements appendix] owns the derived catalogue. The reconciled source set contains 21 feature files, 126 repository-unique requirement IDs, and 200 concrete pickles: 106 plain scenarios plus 94 Scenario Outline rows.
+|xref:appendix-requirements.adoc[The executable-requirements appendix] owns the derived catalogue. The reconciled source set contains 21 feature files, 127 repository-unique requirement IDs, and 201 concrete pickles: 107 plain scenarios plus 94 Scenario Outline rows.
 |===
 
-The 126 declared statuses remain exactly:
+The 127 declared statuses remain exactly:
 
-* 94 `@implemented-and-validated`;
+* 95 `@implemented-and-validated`;
 * 5 `@implemented-not-e2e-validated`;
 * 10 `@partial`;
 * 1 `@placeholder`; and
@@ -115,7 +115,7 @@ There are no current `config-only` requirements in the reconciled status totals.
 |`REQ-REPO-001..004`, `REQ-SSH-SVC-001..006`, `REQ-PUSH-001..005`; partial `REQ-WEB-020/022/023/027`
 |`VK + LR + NR + DD`
 |Partial
-|Bounded governed creation/browsing and the stopped-service one-ref vanilla SSH journey form a real kernel. ADR-0017's pure Namespace Catalog aggregate is now implemented at its bounded domain boundary: stable ID/parent/name/kind, `RECOVERY_REQUIRED`/`READY`, exact readiness transition, typed mismatch rejection, and replay are JavaSpec-validated. `REQ-SQLITE-005` keeps one coherent unclassified legacy projection readable while blocking mutation with `KIND_EVIDENCE_MISSING`, without an authoritative row or state change. REST creation still uses legacy `RepositoryRow`/path persistence. Authoritative aggregate-row write/read/precedence, complete versioned migration and valid admission, online usable-repository postcondition/process-manager recovery, RepositoryId authorization cutover, replacement REST/HAL/browser evidence, general settings/lifecycle, smart-HTTP decision, LFS, import/templates/mirrors, archives, integrity operations, multi-ref atomicity, crash recovery, quotas, and broad client/load evidence are missing. Candidate: `FORGE-REPO-*`.
+|Bounded governed creation/browsing and the stopped-service one-ref vanilla SSH journey form a real kernel. ADR-0017's pure Namespace Catalog aggregate is implemented at its bounded domain boundary: stable ID/parent/name/kind, `RECOVERY_REQUIRED`/`READY`, exact readiness transition, typed mismatch rejection, and replay are JavaSpec-validated. `REQ-SQLITE-005` keeps one coherent unclassified legacy projection readable while blocking mutation with `KIND_EVIDENCE_MISSING`, without an authoritative row or state change. `REQ-SQLITE-006` directly validates complete non-null/closed/parent-bound rows, immutable identity/parent/name/kind, same-state replay, only `RECOVERY_REQUIRED` -> `READY`, downgrade/delete rejection, and unchanged rejection snapshots. REST creation still uses legacy `RepositoryRow`/path persistence. Application aggregate write/read/precedence, complete versioned migration and valid admission, online usable-repository postcondition/process-manager readiness recovery, RepositoryId authorization cutover, replacement REST/HAL/browser evidence, general settings/lifecycle, smart-HTTP decision, LFS, import/templates/mirrors, archives, integrity operations, multi-ref atomicity, crash recovery, quotas, and broad client/load evidence are missing. Candidate: `FORGE-REPO-*`.
 |P0 foundation; P1 delivery. The aggregate choice and subordinate kind/name/legacy/authorization contracts are settled. Persistence/cutover, role/visibility semantics, and recovery targets remain gates.
 
 |Code browsing, history, blame, and compare
@@ -377,7 +377,7 @@ P1 forms the smallest complete collaborative spine after P0 decisions.
 
 |Catalog Repository persistence and cutover
 |`IMPLEMENTATION_INCOMPLETE` (not an aggregate-choice stop)
-|Do not select another aggregate or create another ADR: ADR-0017 and the approved subordinate contracts remain authoritative. Retain the implemented pure aggregate and `REQ-SQLITE-005` fail-closed legacy block; use Story BDD for authoritative aggregate-row write/read/precedence, complete versioned migration and valid legacy admission, RepositoryId-keyed authorization, online process manager/WAL/grants/UUID Git provisioning/READY persistence/reconciliation, and replacement REST/HAL/browser evidence. Event sourcing remains rejected.
+|Do not select another aggregate or create another ADR: ADR-0017 and the approved subordinate contracts remain authoritative. Retain the implemented pure aggregate, `REQ-SQLITE-005` fail-closed legacy block, and `REQ-SQLITE-006` DDL constraints; use Story BDD for application aggregate write/read/precedence, complete versioned migration and valid legacy admission, RepositoryId-keyed authorization, online process manager/WAL/grants/UUID Git provisioning/readiness orchestration/reconciliation, and replacement REST/HAL/browser evidence. Event sourcing remains rejected.
 |Online VANILLA creation, truthful lifecycle/recovery, profile/settings admission, safe migration, and aggregate-backed APIs.
 
 |Membership and grant ownership
