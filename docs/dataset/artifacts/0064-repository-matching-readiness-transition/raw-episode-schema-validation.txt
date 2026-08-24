@@ -1,0 +1,4 @@
+bdd-java-episode-v2 schema validation: PASS
+schema: /home/paperboy/.pi/agent/skills/multi-agent/schemas/bdd-java-episode-v2.schema.json
+episode: docs/dataset/raw/v2/0064-repository-matching-readiness-transition.json
+episodeSha256: b480380d98d6738398f00ca71b258131114de6062378fdd45a42148a1724a1eb

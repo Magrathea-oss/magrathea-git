@@ -48,4 +48,8 @@ public final class Repository {
     public RepositoryState state() {
         return state;
     }
+
+    public Repository transitionToReady(RepositoryReadinessVerification verification) {
+        return new Repository(id, parentId, name, kind, RepositoryState.READY);
+    }
 }

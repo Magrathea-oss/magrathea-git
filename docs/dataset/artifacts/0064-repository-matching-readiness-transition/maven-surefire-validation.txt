@@ -1,0 +1,10 @@
+Maven Surefire final-report validation: PASS
+tests=18 failures=0 errors=0 skipped=0
+16fb037b92a20dbee193a3ad6accfda7c0d761256d28831675c04289bbc208bd  6800  reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.GroupSpec.xml
+416e196f7b5725bde157679215aebf23dbf1e6054e961d342c25ce0821fc0f62  6632  reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec.xml
+6ca979a22de4e47872f861b113679cdbc810d8585b470e7d78e56be9242c4ec6  6751  reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec.xml
+ecb236ae96545b55980dfdbb9d23139926238e056ef15a428ae7c4b6cd81425f  6644  reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec.xml
+0f886ac337276ad2abecd2d46687bcbfd070909a642a791c5cbb5820b366f055  6801  reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec.xml
+abe218c342c84239885782f27f34a69a7672f2ca10ba1dafc5896f3bc0ad1b4d  6849  reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec.xml
+b514c0df1006f0c1e8f1548d625c6c3e04e291e000352fd342fb37ba62500b07  7600  reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec.xml
+e79f8f9468c98c63569648065f48b8ee48e13154113fb1359329afa944f1d438  6626  reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec.xml

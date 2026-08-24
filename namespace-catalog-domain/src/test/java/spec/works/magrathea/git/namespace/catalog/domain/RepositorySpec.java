@@ -8,6 +8,7 @@ import works.magrathea.git.namespace.catalog.domain.Repository;
 import works.magrathea.git.namespace.catalog.domain.RepositoryId;
 import works.magrathea.git.namespace.catalog.domain.RepositoryKind;
 import works.magrathea.git.namespace.catalog.domain.RepositoryName;
+import works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification;
 import works.magrathea.git.namespace.catalog.domain.RepositoryState;
 
 public class RepositorySpec extends RepositorySpecSupport {
@@ -72,5 +73,26 @@ public class RepositorySpec extends RepositorySpecSupport {
         beConstructedThrough("admitRecoveryRequired", id, parentId, name, RepositoryKind.VANILLA);
 
         state().shouldEqual(RepositoryState.RECOVERY_REQUIRED);
+    }
+
+    public void it_transitions_a_matching_recovery_required_repository_to_ready() {
+        RepositoryId id = new RepositoryId(UUID.fromString("47b778bc-b416-4d74-8994-08e5b49bf920"));
+        GroupId parentId = GroupId.of(UUID.fromString("21fe9286-aa48-4cac-9173-b51656323a99"));
+        RepositoryName name = new RepositoryName("artifact-registry");
+        RepositoryKind kind = RepositoryKind.GOVERNED;
+        RepositoryReadinessVerification verification =
+                new RepositoryReadinessVerification(id, parentId, name, kind);
+
+        beConstructedThrough("admitRecoveryRequired", id, parentId, name, kind);
+
+        transitionToReady(verification).shouldReturnAnInstanceOf(Repository.class);
+        Repository ready = subject().transitionToReady(verification);
+
+        match(ready.state()).shouldReturn(RepositoryState.READY);
+        match(ready.id()).shouldReturn(id);
+        match(ready.parentId()).shouldReturn(parentId);
+        match(ready.name()).shouldReturn(name);
+        match(ready.kind()).shouldReturn(kind);
+        state().shouldReturn(RepositoryState.RECOVERY_REQUIRED);
     }
 }

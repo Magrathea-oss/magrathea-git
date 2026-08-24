@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "raw-manifest-correction-overlay-v1",
+  "episodeId": "0064-repository-matching-readiness-transition",
+  "traceId": "e8e45c8c-b3d3-4bbd-a4b5-024feeb51821",
+  "status": "EFFECTIVE_APPEND_ONLY_CORRECTION",
+  "findingId": "MANIFEST-PROVENANCE-ID-001",
+  "reason": "The initial rawV2 manifest line mistyped the initial specification edit tool-call ID. The immutable raw episode and trace validation already contain or derive the correct source event. This overlay corrects only the effective manifest metadata without rewriting prior bytes.",
+  "sourceManifestEntry": {
+    "path": "docs/dataset/manifest.jsonl",
+    "lineNumber": 150,
+    "lineSha256": "975ceb2bb49fb672988654a0904bb7e66cec92ccb2a2792e8e24cb624ba7320f",
+    "lineByteSize": 12466,
+    "hashIncludesFinalLineTerminator": true,
+    "retainedUnmodified": true
+  },
+  "correction": {
+    "field": "generationProvenance.initialSpecEditToolCallId",
+    "recordedValue": "call_DB07oD1GPBY3IRPzU6F2EAas|fc_0dcdcb623a255cea016a8bf03043f087d283177aeae1d2bf32",
+    "effectiveValue": "call_VYdNPnWIBLq9tLA27oc9pjkg|fc_0dcdcb623a255cea016a8bf03998a087d289a2471840178b11"
+  },
+  "evidence": {
+    "eventsPath": "docs/dataset/artifacts/0064-repository-matching-readiness-transition/events.jsonl",
+    "eventsSha256": "19b89182612be5183b6ccbb14de557d8b8971d44dd599fa57bc010df19822e63",
+    "assistantSequence": 288,
+    "toolExecutionStartSequence": 289,
+    "toolExecutionEndSequence": 290,
+    "toolResultMessageSequence": 291,
+    "toolName": "edit",
+    "editedPath": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java"
+  },
+  "scope": "Effective manifest provenance metadata only. Raw episode, event stream, metadata, seal, patches, trace validation, reports, product source, specification, partition family, and prior manifest bytes remain unchanged.",
+  "requiresFreshIndependentReview": true,
+  "manifestAction": "APPEND_ONLY"
+}

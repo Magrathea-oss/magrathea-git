@@ -1,0 +1,23 @@
+Independent source validation: PASS
+Trace ID: e8e45c8c-b3d3-4bbd-a4b5-024feeb51821
+Capture mode: RAW_EVENT_STREAM
+Agent/workflow/prompt: spec-driven / bdd-java / bdd-java-spec-driven-v11
+Events: sha256=19b89182612be5183b6ccbb14de557d8b8971d44dd599fa57bc010df19822e63 bytes=1833616 count=766 finalEventHash=dd1bc7b0d40315e4caca4929366d1f80a91b41c0fda6d40a45c96c6f652a1653 hashChain=PASS
+Metadata: sha256=bf6994fe2b8318119f0bd76ce3641b1157f77cc0eac40bbd349a148f6eea8cc6 bytes=2248
+Seal: sha256=24e04064d1b196efad2214080028fce2504a83c5320d9e811c277107d74f7a46 bytes=1734 complete=true exitCode=0 patchCaptureError=null
+Patch: sha256=5e0e5bb75904a63b66f059fb3a4f598a1cf25ecf02df3b7c6ccb822f92b93ba9 bytes=3044 copiedPatchMatch=PASS currentDiffMatch=PASS
+Initial Git: commit=98ea337ae1e2f78b4f631f5dbe8fe8687dfa098c tree=ff9df3cae70a7ca3b71c6fdb7480d22feea4782c clean=true
+Final worktree tree: 09c60f5858f8136d8768027791431f31085d29c2 independentPureGitTreeHash=PASS
+Launcher: version=1.0.0-RC4-dev-195937f selectedJar=/home/paperboy/.m2/repository/io/github/jvmspec/javaspec/1.0.0-RC4-dev-195937f/javaspec-1.0.0-RC4-dev-195937f.jar jarSha256=72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635 preBaseline=PASS
+Production: pre=5865742c530927f66560615dbc4e30a59ec9e68b8dc0ce555be196badad5fbc6 post=06f543766ab2beb7cad2a18ebfa6d99c9bf046f334271bc4ff2fdb209ecd62cf bytes=1375
+Specification: pre=0cecc345021615909fec869fcb939b8ba7f43bfba8a5e44ee32f515b0f7182fa post=e76b8083ba31b0873f9f50d94d25ee2c1276d73ca9b9be28a6985acb0640e8fa bytes=4794
+Atomicity: newJavaspecExamples=1 newTransitionMembers=1 changedPaths=2 status=PASS
+Continuation: existingSubject=true describeCalls=0 disposableGenerateCalls=1 worktreeGenerateCalls=1 productionCreationMode=NOT_APPLICABLE_EXISTING_SUBJECT status=PASS
+Structural RED: report=d1f3d76de49d493407cc3daebaa0647034dba70af3a207d6f32621af99b79cc4 appliedWrites=0 oneMethodSynchronization=PASS
+Applied RED: generation=57c07b55d9fb83d39ac2c07cd4c4773c66854f411e355e35d9d90228f7243dcb runner=5e1ec612fecb0ca6b41703aae2ecf5e5d22988198e87678b953f48a150282808 expectedNullResultFailure=true pendingStubs=1 status=PASS
+GREEN: generation=5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea selected=f0ed8dcadb373325a0ac8567ed952f87b73fe84332c0c6a5f250f0b88ae603fc repository=ed4ffed3e56f1d0f4e433f82eb5ac3e1aa65433a0077ee2d4c4fe44e8b094f7f domain=2895b3400747ea1ca505e4d0c63f790a2123b0f8dff8255b96e9bd4d78d4f623 selected=1/1 repository=7/7 domain=18/18 pendingStubs=0 status=PASS
+Maven: moduleAndAffectedReactorExit=0 surefireValidation=6532c1bf1db5349aa0a7e58f68789cf82827de0ef31a6f2adf0ccab11d311512 tests=18 failures=0 errors=0 skipped=0 status=PASS
+Diagnostics: refactorKit=PASS diffCheck=PASS finalScope=PASS
+Agent contracts: sha256=2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19 bytes=774 status=PASS
+Behavior boundary: affirmative exact-matching RECOVERY_REQUIRED-to-READY transition only; mismatch rejection, null handling, READY replay, custom errors, persistence, application, adapters, and acceptance remain excluded.
+Curation boundary: BEHAVIOR_VERIFIED only; no independent dataset-curator decision and no self-approval.
