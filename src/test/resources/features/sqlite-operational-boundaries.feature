@@ -131,3 +131,23 @@ Feature: Operate SQLite safely behind reactive application boundaries
     And the bounded route projection is queried again for the same parent GroupId
     Then it returns one item identical to the first projection and never a duplicate
     And the matching legacy catalog_repository row remains unchanged
+
+  @REQ-SQLITE-008 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Fail closed when authoritative and legacy Repository facts disagree
+    Given a real migrated file-backed SQLite catalog contains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" at current canonical route "engineering/platform"
+    And it contains this one complete authoritative Repository row and its coherent stable sibling reservation
+      | RepositoryId                         | parent GroupId                       | exact RepositoryName | RepositoryKind | RepositoryState   |
+      | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | VANILLA        | RECOVERY_REQUIRED |
+    And each overlap mismatch below is evaluated independently by adding exactly the shown legacy catalog_repository test fixture to a fresh catalog with that same parent, authoritative row, and reservation
+      | overlap mismatch                                           | repository_id                        | group_path           | name        | canonical_path                   |
+      | same RepositoryId but different parent/group_path          | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | engineering/runtime  | road-runner | engineering/platform/road-runner |
+      | same RepositoryId but different name                       | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | engineering/platform | coyote      | engineering/platform/road-runner |
+      | same RepositoryId but different canonical_path             | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | engineering/platform | road-runner | engineering/platform/coyote      |
+      | different RepositoryId claiming the same parent route/name | 8b0f1464-c642-4d4f-b110-68d6ec729c0a | engineering/platform | road-runner | engineering/platform/coyote      |
+      | different RepositoryId claiming the same canonical_path    | 8b0f1464-c642-4d4f-b110-68d6ec729c0a | engineering/runtime  | coyote      | engineering/platform/road-runner |
+    When the bounded route projection for parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" is subscribed for each overlap mismatch
+    Then each subscription terminates with typed RepositoryCatalogIntegrityException reason "LEGACY_OVERLAP_MISMATCH"
+    And each subscription emits zero projection items before termination
+    And no subscription performs legacy fallback
+    And after each termination the complete authoritative row, stable sibling reservation, and legacy fixture remain unchanged
+    And each error exposes only stable RepositoryId "6f73a6dd-9f4e-4b47-8615-e38b68d01a4c" and reason "LEGACY_OVERLAP_MISMATCH", with no route, SQL text, or database path
