@@ -1,0 +1,7 @@
+d1f3d76de49d493407cc3daebaa0647034dba70af3a207d6f32621af99b79cc4  namespace-catalog-domain/target/javaspec-repository-kind-red-dry-run-generation.json
+1e18019551b4aabaa6eaafd29b3e598c44efc03fef76fb22105685e5178436cc  namespace-catalog-domain/target/javaspec-repository-kind-red.json
+77c92be7ac0c729726721ee8a38d43beec58a2f49e908f3040492655e16dff16  namespace-catalog-domain/target/javaspec-repository-kind-red-generation.json
+80c862410610ffa2662163c84f5139ce1b64e286073d00119e0dabac24b10cb0  namespace-catalog-domain/target/javaspec-repository-kind-green.json
+5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea  namespace-catalog-domain/target/javaspec-repository-kind-green-generation.json
+ece5d67915860c365adad3922055534d9be1a17ffd98263b1f5c8420ecad2c9a  namespace-catalog-domain/target/javaspec-repository-kind-complete-green.json
+2a3ca699ad3a73346070d4c0073f9b97a4e9a3e5457794498e85b77018cd0b6c  namespace-catalog-domain/target/javaspec-domain-kind-complete-green.json

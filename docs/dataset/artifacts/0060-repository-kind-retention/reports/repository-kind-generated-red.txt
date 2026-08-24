@@ -1,0 +1,19 @@
+Found 1 specification(s) in src/test/java.
+Updated specification support: target/generated-sources/javaspec/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpecSupport.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec describes works.magrathea.git.namespace.catalog.domain.Repository; class exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+Updated methods in src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+Pending stubs: 1 (implement and remove the // javaspec:stub marker)
+  src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java:36
+Compiled 21 source file(s) to target/javaspec-classes.
+Example results:
+  FAILED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_kind_unchanged (it retains the supplied repository kind unchanged): Assertion failed - java.lang.AssertionError: Expected equality(GOVERNED) but got null
+  BROKEN javaspec.generation.PendingStubs#generated_stubs_pending_implementation (generated stubs pending implementation): Generated production stubs pending implementation: 1 - java.lang.AssertionError: Generated production stubs pending implementation: 1; first stub at src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java:36
+Examples: 2 total, 0 passed, 1 failed, 1 broken, 0 skipped, 0 pending.
+Failed examples:
+  FAILED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_kind_unchanged (it retains the supplied repository kind unchanged): Assertion failed - java.lang.AssertionError: Expected equality(GOVERNED) but got null
+Broken examples:
+  BROKEN javaspec.generation.PendingStubs#generated_stubs_pending_implementation (generated stubs pending implementation): Generated production stubs pending implementation: 1 - java.lang.AssertionError: Generated production stubs pending implementation: 1; first stub at src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java:36
+
+
+Command exited with code 1

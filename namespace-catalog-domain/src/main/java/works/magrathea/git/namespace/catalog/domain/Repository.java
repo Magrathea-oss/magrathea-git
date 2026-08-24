@@ -5,11 +5,13 @@ public final class Repository {
     private final RepositoryId id;
     private final GroupId parentId;
     private final RepositoryName name;
+    private final RepositoryKind kind;
 
-    private Repository(RepositoryId id, GroupId parentId, RepositoryName name) {
+    private Repository(RepositoryId id, GroupId parentId, RepositoryName name, RepositoryKind kind) {
         this.id = id;
         this.parentId = parentId;
         this.name = name;
+        this.kind = kind;
     }
 
     public static Repository admitRecoveryRequired(
@@ -17,7 +19,7 @@ public final class Repository {
             GroupId parentId,
             RepositoryName name,
             RepositoryKind kind) {
-        return new Repository(id, parentId, name);
+        return new Repository(id, parentId, name, kind);
     }
 
     public RepositoryId id() {
@@ -30,5 +32,9 @@ public final class Repository {
 
     public RepositoryName name() {
         return name;
+    }
+
+    public RepositoryKind kind() {
+        return kind;
     }
 }

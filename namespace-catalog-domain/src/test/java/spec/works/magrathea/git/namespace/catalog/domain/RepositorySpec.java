@@ -51,4 +51,15 @@ public class RepositorySpec extends RepositorySpecSupport {
 
         name().shouldEqual(name);
     }
+
+    public void it_retains_the_supplied_repository_kind_unchanged() {
+        RepositoryId id = new RepositoryId(UUID.fromString("ab2aee48-b008-4fce-a38e-512286964177"));
+        GroupId parentId = GroupId.of(UUID.fromString("43ac117a-c10b-4810-9d51-b439a5a77b8f"));
+        RepositoryName name = new RepositoryName("governed-service");
+        RepositoryKind kind = RepositoryKind.GOVERNED;
+
+        beConstructedThrough("admitRecoveryRequired", id, parentId, name, kind);
+
+        kind().shouldEqual(kind);
+    }
 }

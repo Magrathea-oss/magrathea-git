@@ -1,0 +1,57 @@
+diff --git a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+index 4964c65..c4f9aa3 100644
+--- a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
++++ b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+@@ -5,11 +5,13 @@ public final class Repository {
+     private final RepositoryId id;
+     private final GroupId parentId;
+     private final RepositoryName name;
++    private final RepositoryKind kind;
+ 
+-    private Repository(RepositoryId id, GroupId parentId, RepositoryName name) {
++    private Repository(RepositoryId id, GroupId parentId, RepositoryName name, RepositoryKind kind) {
+         this.id = id;
+         this.parentId = parentId;
+         this.name = name;
++        this.kind = kind;
+     }
+ 
+     public static Repository admitRecoveryRequired(
+@@ -17,7 +19,7 @@ public final class Repository {
+             GroupId parentId,
+             RepositoryName name,
+             RepositoryKind kind) {
+-        return new Repository(id, parentId, name);
++        return new Repository(id, parentId, name, kind);
+     }
+ 
+     public RepositoryId id() {
+@@ -31,4 +33,8 @@ public final class Repository {
+     public RepositoryName name() {
+         return name;
+     }
++
++    public RepositoryKind kind() {
++        return kind;
++    }
+ }
+diff --git a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java
+index 6e370dc..e20ef8b 100644
+--- a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java
++++ b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java
+@@ -51,4 +51,15 @@ public class RepositorySpec extends RepositorySpecSupport {
+ 
+         name().shouldEqual(name);
+     }
++
++    public void it_retains_the_supplied_repository_kind_unchanged() {
++        RepositoryId id = new RepositoryId(UUID.fromString("ab2aee48-b008-4fce-a38e-512286964177"));
++        GroupId parentId = GroupId.of(UUID.fromString("43ac117a-c10b-4810-9d51-b439a5a77b8f"));
++        RepositoryName name = new RepositoryName("governed-service");
++        RepositoryKind kind = RepositoryKind.GOVERNED;
++
++        beConstructedThrough("admitRecoveryRequired", id, parentId, name, kind);
++
++        kind().shouldEqual(kind);
++    }
+ }

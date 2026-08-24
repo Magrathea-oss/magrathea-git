@@ -1,0 +1,8 @@
+Compiled from "Repository.java"
+public final class works.magrathea.git.namespace.catalog.domain.Repository {
+  public static works.magrathea.git.namespace.catalog.domain.Repository admitRecoveryRequired(works.magrathea.git.namespace.catalog.domain.RepositoryId, works.magrathea.git.namespace.catalog.domain.GroupId, works.magrathea.git.namespace.catalog.domain.RepositoryName, works.magrathea.git.namespace.catalog.domain.RepositoryKind);
+  public works.magrathea.git.namespace.catalog.domain.RepositoryId id();
+  public works.magrathea.git.namespace.catalog.domain.GroupId parentId();
+  public works.magrathea.git.namespace.catalog.domain.RepositoryName name();
+  public works.magrathea.git.namespace.catalog.domain.RepositoryKind kind();
+}

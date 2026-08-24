@@ -1,0 +1,3 @@
+added_examples=1
+added_public_members=1
+added_kind_members=1

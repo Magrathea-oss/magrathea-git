@@ -1,0 +1,3 @@
+5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea  namespace-catalog-domain/target/javaspec-repository-kind-complete-green-generation.json
+5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea  namespace-catalog-domain/target/javaspec-domain-kind-complete-green-generation.json
+5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea  namespace-catalog-domain/target/javaspec-repository-kind-final-dry-run-generation.json

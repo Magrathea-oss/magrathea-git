@@ -1,0 +1,10 @@
+Found 1 specification(s) in src/test/java.
+spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec describes works.magrathea.git.namespace.catalog.domain.Repository; class exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+Compilation up to date (21 source file(s), target/javaspec-classes).
+Example results:
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_admits_a_recovery_required_repository_as_a_final_aggregate (it admits a recovery required repository as a final aggregate)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_identity (it retains the supplied repository identity)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_parent_group_identity (it retains the supplied parent group identity)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_name_unchanged (it retains the supplied repository name unchanged)
+Examples: 4 total, 4 passed, 0 failed, 0 broken, 0 skipped, 0 pending.
