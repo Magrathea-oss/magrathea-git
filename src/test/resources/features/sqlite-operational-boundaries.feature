@@ -132,7 +132,7 @@ Feature: Operate SQLite safely behind reactive application boundaries
     Then it returns one item identical to the first projection and never a duplicate
     And the matching legacy catalog_repository row remains unchanged
 
-  @REQ-SQLITE-008 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-SQLITE-008 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Fail closed when authoritative and legacy Repository facts disagree
     Given a real migrated file-backed SQLite catalog contains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" at current canonical route "engineering/platform"
     And it contains this one complete authoritative Repository row and its coherent stable sibling reservation
