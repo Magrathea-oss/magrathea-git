@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "1875b650-dcb3-4fe2-bfd0-6dc0434853d0",
+  "parentTraceId": null,
+  "startedAt": "2026-08-24T01:26:49.774Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one continuation aggregate behavior: admitted Repository retains the supplied RepositoryName and exposes it unchanged through `name()`.\n\nExactly one new javaspec example and one generated behavior member name(). Smallest GREEN may add name field, extend private constructor, update existing factory. Preserve factory, id(), parentId(). Authority ADR-0017; baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca; approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e. Verify clean HEAD/tree and fingerprint/capture before baseline; stop if >1 generated member.\n\nDo not add kind(), state(), null rejection, READY, route/equality/persistence/application. Focused RED/GREEN, complete javaspec, Maven domain, diagnostics/diff. One behavior only, provenance. `datasetRecordingRequested:true`.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-22T03:50:50.190Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+  "trajectoryPolicy": {
+    "schemaVersion": "multi-agent-trajectory-policy-v1",
+    "sha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b"
+  },
+  "initialGit": {
+    "head": "43b4b3cd37340fc502ff5d4df54076b20c1beb98",
+    "tree": "25e218d93feb138dc8de03af09f64abae276c671",
+    "statusPorcelainV2": ""
+  }
+}

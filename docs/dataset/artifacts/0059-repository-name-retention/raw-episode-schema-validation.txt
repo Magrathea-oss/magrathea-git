@@ -1,0 +1,4 @@
+validate-bdd-java-episode-v2: PASS
+schema: urn:pi-java-multiagent:bdd-java:episode-v2
+episode: docs/dataset/raw/v2/0059-repository-name-retention.json
+episodeId: 0059-repository-name-retention
