@@ -181,3 +181,31 @@ Feature: Operate SQLite safely behind reactive application boundaries
     Then exactly one result with outcome "REPLAYED" is emitted with aggregate facts identical to the "ADMITTED" result
     And the second invocation performs zero inserts, updates, or deletes and leaves exactly one authoritative row and one stable-ID sibling reservation
     And every source-evidence row remains identical to the snapshot validated by the first invocation
+
+  @REQ-SQLITE-010 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Migrate direct Repository grants from legacy-row foreign keys to stable RepositoryId authority
+    Given a real file-backed pre-migration SQLite catalog contains exactly this legacy catalog_repository path-projection row
+      | repository_id                        | group_path           | name        | canonical_path                   |
+      | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | engineering/platform | road-runner | engineering/platform/road-runner |
+    And current_repository_permission_grant has a repository_id foreign key to catalog_repository and contains exactly these direct grants
+      | principal_id | repository_id                        | permission      |
+      | alice        | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | REPOSITORY_READ |
+      | alice        | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | REPOSITORY_PUSH |
+    When the production additive current-state Identity-and-Access grant migration is applied
+    Then current_repository_permission_grant contains each pre-migration principal_id, repository_id, and permission tuple unchanged exactly once and no other grant
+    And current_repository_permission_grant has no foreign key to the legacy cross-context catalog_repository path projection
+    And its principal_id, repository_id, and permission columns remain NOT NULL
+    And its permission check remains closed to exactly "REPOSITORY_READ" and "REPOSITORY_PUSH"
+    And its primary key remains exactly (principal_id, repository_id, permission)
+    When catalog setup in the migrated database creates stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" at current canonical route "engineering/platform"
+    And creates exactly this complete authoritative Repository row in namespace_repository_catalog without a catalog_repository row for its RepositoryId
+      | RepositoryId                         | parent GroupId                       | exact RepositoryName | RepositoryKind | RepositoryState   |
+      | 8b0f1464-c642-4d4f-b110-68d6ec729c0a | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | coyote               | VANILLA        | RECOVERY_REQUIRED |
+    And the production current Repository-permission command saves for creator principal "alice" first "REPOSITORY_READ" and then "REPOSITORY_PUSH" by stable RepositoryId "8b0f1464-c642-4d4f-b110-68d6ec729c0a"
+    And the production current Repository-permission query reads both permissions for that creator by the same stable RepositoryId
+    Then it returns exactly these two direct grants
+      | principal_id | RepositoryId                         | permission      |
+      | alice        | 8b0f1464-c642-4d4f-b110-68d6ec729c0a | REPOSITORY_READ |
+      | alice        | 8b0f1464-c642-4d4f-b110-68d6ec729c0a | REPOSITORY_PUSH |
+    And current_repository_permission_grant contains the two unchanged migrated grants plus those two authoritative-only grants, each exactly once
+    And catalog_repository still contains exactly the unchanged pre-migration path-projection row and no row for RepositoryId "8b0f1464-c642-4d4f-b110-68d6ec729c0a"
