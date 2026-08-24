@@ -151,3 +151,33 @@ Feature: Operate SQLite safely behind reactive application boundaries
     And no subscription performs legacy fallback
     And after each termination the complete authoritative row, stable sibling reservation, and legacy fixture remain unchanged
     And each error exposes only stable RepositoryId "6f73a6dd-9f4e-4b47-8615-e38b68d01a4c" and reason "LEGACY_OVERLAP_MISMATCH", with no route, SQL text, or database path
+
+  @REQ-SQLITE-009 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Admit an exactly evidenced legacy VANILLA Repository idempotently in recovery state
+    Given a real migrated file-backed SQLite catalog contains exactly this canonical legacy catalog_repository row whose canonical_path is exactly group_path/name
+      | repository_id                        | group_path           | name        | canonical_path                   |
+      | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | engineering/platform | road-runner | engineering/platform/road-runner |
+    And that parent route maps to exactly one stable GroupId and has exactly one coherent route-keyed sibling reservation
+      | parent canonical route | stable parent GroupId                 | reservation parent_scope | reservation sibling_slug |
+      | engineering/platform   | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | engineering/platform     | road-runner              |
+    And no child Group or other Repository claims that parent route and exact name
+    And exactly this one vanilla_repository_provisioning row agrees with the legacy RepositoryId and canonical path, with an exact nonblank principal_id and a 64-character lowercase-hex key_fingerprint
+      | repository_id                        | canonical_path                   | principal_id                         | key_fingerprint                                                  |
+      | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | engineering/platform/road-runner | 86bbc59a-fdb8-47f7-9254-ece0389a637d | 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef |
+    And no repository_governance_metadata, namespace_repository_catalog, or namespace_stable_sibling_reservation row exists for that RepositoryId and parent/name
+    When legacy Repository admission is requested by stable RepositoryId "6f73a6dd-9f4e-4b47-8615-e38b68d01a4c"
+    Then all admission evidence is validated from exactly one SQLite snapshot
+    And one Repository is constructed through the approved domain admission path with exactly these aggregate facts
+      | RepositoryId                         | parent GroupId                       | exact RepositoryName | RepositoryKind | RepositoryState   |
+      | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | VANILLA        | RECOVERY_REQUIRED |
+    And one SQLite transaction atomically commits that authoritative namespace_repository_catalog row plus exactly this stable-ID sibling reservation
+      | parent_group_id                      | admitted_name | owner_type | owner_id                             |
+      | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner   | REPOSITORY | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c |
+    And exactly one result with outcome "ADMITTED" and those aggregate facts is emitted only after that transaction commits
+    And the namespace_group, namespace_group_catalog, catalog_repository, namespace_sibling_reservation, vanilla_repository_provisioning, and repository_governance_metadata rows remain unchanged from the validated source snapshot
+    And admission inspects no permission-grant, SSH-key, or Git state
+    And no readiness verification is requested and READY is neither inferred nor persisted
+    When the exact same admission is requested again by that stable RepositoryId
+    Then exactly one result with outcome "REPLAYED" is emitted with aggregate facts identical to the "ADMITTED" result
+    And the second invocation performs zero inserts, updates, or deletes and leaves exactly one authoritative row and one stable-ID sibling reservation
+    And every source-evidence row remains identical to the snapshot validated by the first invocation
