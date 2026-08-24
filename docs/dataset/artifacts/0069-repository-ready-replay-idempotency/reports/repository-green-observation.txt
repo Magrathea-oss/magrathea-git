@@ -1,0 +1,17 @@
+Found 1 specification(s) in src/test/java.
+spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec describes works.magrathea.git.namespace.catalog.domain.Repository; class exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+Compilation up to date (25 source file(s), target/javaspec-classes).
+Example results:
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_admits_a_recovery_required_repository_as_a_final_aggregate (it admits a recovery required repository as a final aggregate)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_rejects_admission_when_exactly_one_required_fact_is_null (it rejects admission when exactly one required fact is null)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_identity (it retains the supplied repository identity)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_parent_group_identity (it retains the supplied parent group identity)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_name_unchanged (it retains the supplied repository name unchanged)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_kind_unchanged (it retains the supplied repository kind unchanged)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_starts_an_admitted_repository_in_recovery_required_state (it starts an admitted repository in recovery required state)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_transitions_a_matching_recovery_required_repository_to_ready (it transitions a matching recovery required repository to ready)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_rejects_readiness_when_exactly_one_admitted_fact_differs (it rejects readiness when exactly one admitted fact differs)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_rejects_an_absent_readiness_verification_without_changing_admitted_facts (it rejects an absent readiness verification without changing admitted facts)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_replays_a_matching_ready_transition_as_the_same_unchanged_repository (it replays a matching ready transition as the same unchanged repository)
+Examples: 11 total, 11 passed, 0 failed, 0 broken, 0 skipped, 0 pending.

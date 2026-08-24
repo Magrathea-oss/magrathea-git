@@ -1,0 +1,20 @@
+SFT source-fidelity validation: PASS
+episodeId: 0069-repository-ready-replay-idempotency
+candidateSha256: 35fc690c08d5670b3727fe56d667d475cde93912e4bde41e56bd77aeff0d2492
+candidateByteSize: 227673
+sourceEventsSha256: a7d923cc8ee33300e84754feda79fa79953cea1db1db601b605a662ac6569df2
+sourceAssistantMessages: 72
+sourceToolObservations: 71
+candidateMessages: 145
+toolCallResultPairs: 71
+sourceErrorToolResultMessageSequences: 208, 268, 274
+candidateErrorFlagsPreserved: 3
+allSourceAssistantTextRetained: PASS
+allSourceToolArgumentsRetainedAfterPrivateRootNeutralization: PASS
+allSourceToolResultsRetainedAfterPrivateRootNeutralization: PASS
+privatePathFindings: 0
+harnessTrailerFindings: 0
+fabricatedToolCalls: 0
+genericProseSubstitutions: 0
+independentCuratorRequired: true
+finalApproval: false

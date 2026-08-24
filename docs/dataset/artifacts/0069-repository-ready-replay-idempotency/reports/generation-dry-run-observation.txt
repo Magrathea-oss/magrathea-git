@@ -1,0 +1,10 @@
+Found 1 specification(s) in src/test/java.
+spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec describes works.magrathea.git.namespace.catalog.domain.Repository; class exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+Dry-run found no pending generation/update work.
+Example results:
+  SKIPPED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_replays_a_matching_ready_transition_as_the_same_unchanged_repository (it replays a matching ready transition as the same unchanged repository): Specification class not found: spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec. The specification source was discovered, but the compiled specification class is not available to the runner classloader. Compile the spec/test sources and add the compiled output and required dependencies to the javaspec classpath.
+Examples: 1 total, 0 passed, 0 failed, 0 broken, 1 skipped, 0 pending.
+Execution diagnostics:
+  - Specification spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec is not executable (source: src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java): Specification class not found: spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec. The specification source was discovered, but the compiled specification class is not available to the runner classloader. Compile the spec/test sources and add the compiled output and required dependencies to the javaspec classpath.
+  - No explicit classpath entries were provided; javaspec used the current process classloader. Use --classpath or --classpath-file with compiled test/spec output and dependencies (for Maven, include target/test-classes and target/classes).

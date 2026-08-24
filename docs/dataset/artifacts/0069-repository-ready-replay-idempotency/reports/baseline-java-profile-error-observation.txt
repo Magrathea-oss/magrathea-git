@@ -1,0 +1,12 @@
+Found 9 specification(s) in src/test/java.
+Profile compatibility error: record requires Java 17 but target profile is Java 8
+Selected profile: java8 (Java 8)
+Spec/type: spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec -> record works.magrathea.git.namespace.catalog.domain.NamespacePath
+Violations:
+  - spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec -> record works.magrathea.git.namespace.catalog.domain.NamespacePath: type kind: record requires Java 17 but target profile is Java 8
+  - spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec -> record works.magrathea.git.namespace.catalog.domain.RepositoryId: type kind: record requires Java 17 but target profile is Java 8
+  - spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec -> record works.magrathea.git.namespace.catalog.domain.RepositoryName: type kind: record requires Java 17 but target profile is Java 8
+  - spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec -> record works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification: type kind: record requires Java 17 but target profile is Java 8
+
+
+Command exited with code 64

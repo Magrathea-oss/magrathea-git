@@ -60,6 +60,9 @@ public final class Repository {
                 || kind != verification.kind()) {
             throw new RepositoryReadinessMismatch();
         }
+        if (state == RepositoryState.READY) {
+            return this;
+        }
         return new Repository(id, parentId, name, kind, RepositoryState.READY);
     }
 }

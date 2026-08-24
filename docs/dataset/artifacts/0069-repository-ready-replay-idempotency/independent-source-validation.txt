@@ -1,0 +1,30 @@
+Independent sealed-source validation: PASS
+traceId: a0274d1f-f4ef-460b-a490-067d1fae0e98
+captureMode: RAW_EVENT_STREAM
+agent: spec-driven
+workflow: bdd-java
+promptVersion: bdd-java-spec-driven-v11
+eventsSha256: a7d923cc8ee33300e84754feda79fa79953cea1db1db601b605a662ac6569df2
+metadataSha256: 7d4bf529ff773de4a641e665e528d233b7fdb4542ef249fedb3e1db909062dd1
+sealSha256: 2e018e97f286b554a0f3e2c6677d8f40f1c60d7aac1f28e9ca4a5f33d22b7a5e
+patchSha256: 0bc487944ad467b537601958217b4b417e070b82cfe4cde21f8f1712138c0ae1
+eventCount: 438
+finalEventHash: 3dce1255b41602b336791357988876c2d895b245cfaa3fdd01101d3069aabcaf
+hashChain: PASS
+toolCallResultPairing: PASS (71/71)
+sourceErrorFlags: PASS (208, 268, 274)
+launcherFingerprintBeforeBaseline: PASS
+existingSubjectContinuation: PASS (describe=0, runGenerate=0)
+meaningfulRed: PASS (distinct instance; 0/1; expected true but got false)
+smallestGreen: PASS (READY returns this after complete match)
+focusedGreen: PASS (1/1)
+repositoryGreen: PASS (11/11)
+domainGreen: PASS (23/23)
+moduleGreen: PASS
+reactorGreen: PASS
+focusedDiagnostics: PASS
+sourceImages: PASS
+patchReconstructionTree: 3c6842b4c105310bf5043b32525732facbafc2c8
+rawPrivatePathOccurrences: 33
+rawHarnessTrailerOccurrences: 0
+finalCuration: NOT_APPROVED

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "derived-sft-validation-v2",
+  "episodeId": "0069-repository-ready-replay-idempotency",
+  "status": "PASS",
+  "candidatePath": "docs/dataset/curated/sft-candidates/0069-repository-ready-replay-idempotency.messages.json",
+  "candidateSha256": "35fc690c08d5670b3727fe56d667d475cde93912e4bde41e56bd77aeff0d2492",
+  "candidateByteSize": 227673,
+  "messageCount": 145,
+  "roleCounts": {
+    "system": 1,
+    "user": 1,
+    "assistant": 72,
+    "tool": 71
+  },
+  "assistantMessageCount": 72,
+  "toolCallResultPairCount": 71,
+  "toolErrorObservationCount": 3,
+  "commandFailureObservationCount": 3,
+  "sourceErrorToolResultMessageSequences": [
+    208,
+    268,
+    274
+  ],
+  "sourceFidelity": "PASS",
+  "fullSourceAssistantRetention": "PASS",
+  "structuredToolPairing": "PASS",
+  "errorFlagFidelity": "PASS",
+  "chronology": "PASS",
+  "oneBehavior": "PASS",
+  "immutableSourceBindings": "PASS",
+  "rawSchemaGate": "PASS",
+  "agentContractGate": "PASS",
+  "partitionGrouping": "PASS",
+  "approvalBoundary": "PASS",
+  "privacy": {
+    "status": "PASS",
+    "privatePathFindings": 0,
+    "harnessTrailerFindings": 0,
+    "neutralizationCount": 68,
+    "harnessTrailersRemoved": 0,
+    "recursiveWholeMessagesScan": true
+  },
+  "workflowOwnedValidator": {
+    "status": "PASS",
+    "path": "docs/dataset/artifacts/0069-repository-ready-replay-idempotency/sft-candidate-validator.txt",
+    "sha256": "f434075a7d0cc9b44988347a469b2aa09ff23c39fd3128610ea64770bbb62606",
+    "byteSize": 232
+  },
+  "source": {
+    "rawEpisodeSha256": "f1a8709cb7580a31cfbdaa32c19479fdd9b71a84d117a5a7ca65a02d080f11f6",
+    "eventsSha256": "a7d923cc8ee33300e84754feda79fa79953cea1db1db601b605a662ac6569df2",
+    "metadataSha256": "7d4bf529ff773de4a641e665e528d233b7fdb4542ef249fedb3e1db909062dd1",
+    "sealSha256": "2e018e97f286b554a0f3e2c6677d8f40f1c60d7aac1f28e9ca4a5f33d22b7a5e",
+    "patchSha256": "0bc487944ad467b537601958217b4b417e070b82cfe4cde21f8f1712138c0ae1",
+    "traceValidationSha256": "974c69c428392d857161f1bcb3b7f9fe360402396c62555795e7bdf98207fd17",
+    "eventCount": 438,
+    "finalEventHash": "3dce1255b41602b336791357988876c2d895b245cfaa3fdd01101d3069aabcaf"
+  },
+  "curation": {
+    "candidateOnly": true,
+    "independentCuratorRequired": true,
+    "finalApproval": false,
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false,
+    "preferenceArtifactEmitted": false,
+    "evaluationArtifactEmitted": false
+  },
+  "checks": [
+    {
+      "name": "messagesStructure",
+      "status": "PASS",
+      "evidence": "145 messages: system 1, user 1, assistant 72, tool 71."
+    },
+    {
+      "name": "allSourceAssistantRetention",
+      "status": "PASS",
+      "evidence": "All 72 source assistant messages and all 71 source tool observations are retained in chronological order."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "71 unique structured function calls precede 71 exact-name tool observations."
+    },
+    {
+      "name": "causalErrorFidelity",
+      "status": "PASS",
+      "evidence": "is_error=true retained for source tool-result message sequences 208, 268, and 274 only."
+    },
+    {
+      "name": "sourcePayloadFidelity",
+      "status": "PASS",
+      "evidence": "Derived messages equal a fresh extraction of source assistant text, structured tool arguments, tool observations, and flags after explicit private-root neutralization."
+    },
+    {
+      "name": "privacy",
+      "status": "PASS",
+      "evidence": "Recursive whole-message scan found zero private path and zero harness trailer findings."
+    },
+    {
+      "name": "workflowCandidateValidator",
+      "status": "PASS",
+      "evidence": "Installed validate-sft-candidate.py reports PASS for 145 messages."
+    },
+    {
+      "name": "immutableBindings",
+      "status": "PASS",
+      "evidence": "Raw episode, events, metadata, seal, patch, and trace-validation hashes match workspace artifacts."
+    },
+    {
+      "name": "approvalBoundary",
+      "status": "PASS",
+      "evidence": "Candidate remains unapproved and emits no reward, RL, preference, evaluation, or final curation state."
+    }
+  ]
+}

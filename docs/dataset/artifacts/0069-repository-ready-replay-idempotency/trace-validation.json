@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "dataset-trace-validation-v2",
+  "episodeId": "0069-repository-ready-replay-idempotency",
+  "traceId": "a0274d1f-f4ef-460b-a490-067d1fae0e98",
+  "status": "PASS",
+  "datasetWriterStatus": "ACCEPTED_RAW",
+  "captureMode": "RAW_EVENT_STREAM",
+  "curationStatus": "BEHAVIOR_VERIFIED",
+  "source": {
+    "trajectoryDirectory": "/home/paperboy/.pi/agent/trajectories/019ff332-ec23-7a4f-a1d8-26684fa79348/a0274d1f-f4ef-460b-a490-067d1fae0e98",
+    "events": {
+      "sha256": "a7d923cc8ee33300e84754feda79fa79953cea1db1db601b605a662ac6569df2",
+      "byteSize": 1020434,
+      "eventCount": 438,
+      "finalEventHash": "3dce1255b41602b336791357988876c2d895b245cfaa3fdd01101d3069aabcaf"
+    },
+    "metadata": {
+      "sha256": "7d4bf529ff773de4a641e665e528d233b7fdb4542ef249fedb3e1db909062dd1",
+      "byteSize": 2531
+    },
+    "seal": {
+      "sha256": "2e018e97f286b554a0f3e2c6677d8f40f1c60d7aac1f28e9ca4a5f33d22b7a5e",
+      "byteSize": 1734,
+      "complete": true,
+      "exitCode": 0
+    },
+    "patch": {
+      "sha256": "0bc487944ad467b537601958217b4b417e070b82cfe4cde21f8f1712138c0ae1",
+      "byteSize": 2578
+    }
+  },
+  "checks": [
+    {
+      "name": "sourceSealCompleteness",
+      "status": "PASS",
+      "evidence": "complete=true, exitCode=0, patchCaptureError=null, eventCount=438."
+    },
+    {
+      "name": "sourceHashBindings",
+      "status": "PASS",
+      "evidence": "Events, metadata, patch, event count, and final event hash match the seal exactly."
+    },
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "438 contiguous canonical sorted-key SHA-256 links; final 3dce1255b41602b336791357988876c2d895b245cfaa3fdd01101d3069aabcaf."
+    },
+    {
+      "name": "toolPairing",
+      "status": "PASS",
+      "evidence": "71 assistant calls, execution starts, execution ends, and tool observations pair by exact IDs, names, and arguments."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "RAW_EVENT_STREAM; bdd-java/spec-driven; authoritative prompt bdd-java-spec-driven-v11; known tool registry fingerprint."
+    },
+    {
+      "name": "initialGitBoundary",
+      "status": "PASS",
+      "evidence": "Clean initial commit 1564d7d42cd7d26ded6a6775048f63dab5b1c59d and tree 864ecd3e64d8aca78d9f6d88688b21ad385dcfe4."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Successful pre-baseline launcher fingerprints at tool-start sequences 32 and 122 bind selected JAR SHA-256 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635 and version 1.0.0-RC4-dev-195937f."
+    },
+    {
+      "name": "pureDomainTarget",
+      "status": "PASS",
+      "evidence": "Only Repository aggregate production and its JavaSpec changed in namespace-catalog-domain."
+    },
+    {
+      "name": "existingSubjectContinuation",
+      "status": "PASS",
+      "evidence": "Repository and RepositorySpec existed initially; describe count=0, run --generate count=0, generated production member count=0."
+    },
+    {
+      "name": "baseline",
+      "status": "PASS",
+      "evidence": "test-compile exit 0; Repository 10/10; corrected Java 21 domain 22/22; Maven module test exit 0 before authoring."
+    },
+    {
+      "name": "baselineProfileRecovery",
+      "status": "WARN",
+      "evidence": "One unprofiled discovery run exited 64 on the Java 8 default; the explicit Java 21 baseline passed before the first edit and its source error flag is retained."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "Exactly one replay example and one three-line READY identity branch; no generated or new production member."
+    },
+    {
+      "name": "meaningfulExecutionRed",
+      "status": "PASS",
+      "evidence": "Selected 0/1 assertion failure Expected equality(true) but got false; production remained SHA-256 45253ec5c844a17c0499cdec4d25a31684473dab382ad6192faa30a0404d6590 through RED."
+    },
+    {
+      "name": "redReportAbsence",
+      "status": "WARN",
+      "evidence": "The attempted /tmp RED report read returned ENOENT and is preserved with is_error=true; the complete causal RED output remains in sealed tool observation sequence 268."
+    },
+    {
+      "name": "generationBoundary",
+      "status": "PASS",
+      "evidence": "No describe or run --generate call; dry-run explicitly found no pending generation/update work. Its execution skip diagnostics are retained as non-GREEN evidence."
+    },
+    {
+      "name": "smallestGreen",
+      "status": "PASS",
+      "evidence": "After the existing fail-closed match guard, READY returns this; mismatch behavior is not relaxed."
+    },
+    {
+      "name": "greenVerification",
+      "status": "PASS",
+      "evidence": "Selected 1/1, Repository 11/11, complete domain 23/23, Maven module exit 0, and pending=0."
+    },
+    {
+      "name": "affectedReactorVerification",
+      "status": "PASS",
+      "evidence": "Affected reactor test receipt reports exit=0 and log SHA-256 19b32bc09e7dc47b32de5aed81f79ecab0ff862c6820dc2b7f85dfd5d4a1ad66."
+    },
+    {
+      "name": "diagnostics",
+      "status": "PASS",
+      "evidence": "RefactorKit focused module diagnostics: No diagnostics."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Exactly two authorized modified paths; expected pre/post source hashes and patch hash agree."
+    },
+    {
+      "name": "worktreeTreeBinding",
+      "status": "PASS",
+      "evidence": "Independent temporary-index patch application reconstructs 3c6842b4c105310bf5043b32525732facbafc2c8."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed workflow-pack agent-contract validator exited 0."
+    },
+    {
+      "name": "duplicateAbsence",
+      "status": "PASS",
+      "evidence": "No existing trace or 0069 episode manifest entry existed before this write."
+    },
+    {
+      "name": "rawPrivacyBoundary",
+      "status": "WARN",
+      "evidence": "Immutable raw source contains 33 private-path occurrences and zero harness trailers in user/assistant/tool message text; any derived candidate must neutralize the paths without rewriting raw evidence."
+    },
+    {
+      "name": "causalErrorFlags",
+      "status": "PASS",
+      "evidence": "Exactly three source tool errors at message sequences 208, 268, and 274 are retained: profile invocation, meaningful RED, and missing optional RED report read."
+    },
+    {
+      "name": "independentApprovalBoundary",
+      "status": "PASS",
+      "evidence": "Raw behavior may be BEHAVIOR_VERIFIED and a candidate may be derived; no final curation, reward, RL, preference, or evaluation approval is emitted."
+    }
+  ],
+  "chronology": {
+    "captureToolResultSequence": 10,
+    "initialGitStatusToolResultSequence": 16,
+    "initialGitIdentityToolResultSequence": 22,
+    "preBaselineLauncherFingerprintToolResultSequences": [
+      34,
+      124
+    ],
+    "firstSpecificationEditAssistantSequence": 235,
+    "firstSpecificationEditToolStartSequence": 236,
+    "meaningfulRedAssistantSequence": 265,
+    "meaningfulRedToolResultSequence": 268,
+    "productionEditAssistantSequence": 295,
+    "productionEditToolStartSequence": 296,
+    "focusedGreenToolResultSequence": 322,
+    "repositoryGreenToolResultSequence": 328,
+    "domainGreenToolResultSequence": 334,
+    "moduleGreenToolResultSequence": 340,
+    "diagnosticsToolResultSequence": 352,
+    "reactorGreenToolResultSequence": 358,
+    "finalHashesToolResultSequence": 364,
+    "finalTreeToolResultSequence": 394,
+    "finalSelectedReportToolResultSequence": 412,
+    "implementationHandoffSequence": 433,
+    "processExitSequence": 437
+  },
+  "continuationProvenance": {
+    "productionCreationMode": "NOT_APPLICABLE_EXISTING_SUBJECT",
+    "describeCallCount": 0,
+    "runGenerateCallCount": 0,
+    "generatedProductionMemberCount": 0,
+    "exampleCountAdded": 1,
+    "pendingGeneratedStubsFinal": 0,
+    "specificationEditToolCallId": "call_0XPItF4rCK1nfuQoTc4q5fNA|fc_0039b8c96991c625016a8c65a2d22487d2b5f96facf3ba3f30",
+    "redToolCallId": "call_XEND6LQjMsoXIjFisRkvNHrb|fc_0039b8c96991c625016a8c65c11d4c87d2881c6cfb17983a1d",
+    "productionEditToolCallId": "call_NtQ9vTI78OkWnrlr023jnhxi|fc_0039b8c96991c625016a8c65e4342887d2a43f5bad7a9838eb",
+    "focusedGreenToolCallId": "call_aByZPeh9PzePGCpIf2OgJeOW|fc_0039b8c96991c625016a8c65f7903487d2a14ec1e143bd0a28"
+  },
+  "scope": {
+    "changedPaths": [
+      "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java",
+      "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java"
+    ],
+    "preHashes": {
+      "Repository.java": "45253ec5c844a17c0499cdec4d25a31684473dab382ad6192faa30a0404d6590",
+      "RepositorySpec.java": "4cdb49c42db13ca51a99f36f7a5d0cd378cd2cbd68d108164b733c627e6d40d9"
+    },
+    "postHashes": {
+      "Repository.java": "7bff73cfe20c5af37f56a75af652d8ab23aece3920bdb914c9cae9818292b8bf",
+      "RepositorySpec.java": "1bb1ae031fc47b72b700d1dfecba3559ea431f10c8eec623995532a13b6d0213"
+    },
+    "patchSha256": "0bc487944ad467b537601958217b4b417e070b82cfe4cde21f8f1712138c0ae1",
+    "finalWorktreeTree": "3c6842b4c105310bf5043b32525732facbafc2c8"
+  },
+  "sourceErrorToolResultMessageSequences": [
+    208,
+    268,
+    274
+  ],
+  "rawPrivacy": {
+    "privatePathOccurrences": 33,
+    "harnessTrailerOccurrences": 0,
+    "immutableUnsanitized": true
+  },
+  "contextMetrics": {
+    "maximumContextTokens": 272000,
+    "peakContextTokens": 67095,
+    "totalInputTokens": 169159,
+    "cachedInputTokens": 2950144,
+    "outputTokens": 17478,
+    "iterationCount": 72
+  },
+  "approval": {
+    "finalCurationApproved": false,
+    "requiresIndependentDatasetCurator": true
+  }
+}

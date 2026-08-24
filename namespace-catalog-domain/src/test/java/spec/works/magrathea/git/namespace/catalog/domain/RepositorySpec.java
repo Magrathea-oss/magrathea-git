@@ -172,4 +172,25 @@ public class RepositorySpec extends RepositorySpecSupport {
         name().shouldReturn(name);
         kind().shouldReturn(kind);
     }
+
+    public void it_replays_a_matching_ready_transition_as_the_same_unchanged_repository() {
+        RepositoryId id = new RepositoryId(UUID.fromString("1c4e7662-ef25-4cc5-8959-c788d4f6bfa8"));
+        GroupId parentId = GroupId.of(UUID.fromString("0f2d4938-3498-453a-8bc9-b64517ee9d48"));
+        RepositoryName name = new RepositoryName("replay-safe");
+        RepositoryKind kind = RepositoryKind.GOVERNED;
+        RepositoryReadinessVerification verification =
+                new RepositoryReadinessVerification(id, parentId, name, kind);
+
+        beConstructedThrough("admitRecoveryRequired", id, parentId, name, kind);
+        Repository ready = subject().transitionToReady(verification);
+
+        Repository replayed = ready.transitionToReady(verification);
+
+        match(replayed == ready).shouldReturn(true);
+        match(replayed.state()).shouldReturn(RepositoryState.READY);
+        match(replayed.id()).shouldReturn(id);
+        match(replayed.parentId()).shouldReturn(parentId);
+        match(replayed.name()).shouldReturn(name);
+        match(replayed.kind()).shouldReturn(kind);
+    }
 }

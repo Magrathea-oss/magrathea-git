@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "a0274d1f-f4ef-460b-a490-067d1fae0e98",
+  "parentTraceId": null,
+  "startedAt": "2026-08-24T15:35:01.990Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement exactly one continuation aggregate behavior: after a RECOVERY_REQUIRED Repository has transitioned to READY with an exactly matching RepositoryReadinessVerification, replaying `transitionToReady` on that READY Repository with the same matching verification is deterministic and idempotent: it returns the same Repository instance (`this`), still READY with all admitted facts unchanged.\n\nExactly one new javaspec example. Smallest GREEN: after existing fail-closed verification matching, return `this` when already READY; preserve initial transition and all failure behavior. No new production member should be generated.\n\nAuthority ADR-0017; baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca; approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e; concept SHA 051916534daea8645dbcf8601fc66e504a4b6f71ac15143fb1acea4e6d8c3cdb. Classification: Repository aggregate lifecycle replay/idempotency.\n\nVerify clean HEAD/tree and capture/fingerprint first with JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec. Meaningful RED should prove current matching READY replay returns a distinct instance, production unchanged. Do not implement persistence/application/WAL/serialization/versioning or mismatch relaxation. Focused, Repository/domain/Maven/reactor, diagnostics/diff. Return sealed provenance. `datasetRecordingRequested:true`.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-22T03:50:50.190Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+  "trajectoryPolicy": {
+    "schemaVersion": "multi-agent-trajectory-policy-v1",
+    "sha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b"
+  },
+  "initialGit": {
+    "head": "1564d7d42cd7d26ded6a6775048f63dab5b1c59d",
+    "tree": "864ecd3e64d8aca78d9f6d88688b21ad385dcfe4",
+    "statusPorcelainV2": ""
+  }
+}

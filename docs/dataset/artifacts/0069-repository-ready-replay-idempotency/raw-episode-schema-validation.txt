@@ -1,0 +1,6 @@
+raw episode schema validation: PASS
+schema: /home/paperboy/.pi/agent/skills/multi-agent/schemas/bdd-java-episode-v2.schema.json
+episode: docs/dataset/raw/v2/0069-repository-ready-replay-idempotency.json
+schemaVersion: 2.0
+validator: jsonschema Draft 2020-12 with format checking
+errors: 0

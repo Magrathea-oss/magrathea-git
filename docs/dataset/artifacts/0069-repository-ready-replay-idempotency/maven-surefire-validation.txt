@@ -1,0 +1,16 @@
+Independent final Maven Surefire validation: PASS
+files: 9
+tests: 23
+failures: 0
+errors: 0
+skipped: 0
+
+TEST-spec.works.magrathea.git.namespace.catalog.domain.GroupSpec.xml sha256=7ef5d4b20c1ad4ddf7c32b96ee8340a7d117ebfceb126bc237b4afd06d3b22f2 bytes=6800 tests=2 failures=0 errors=0 skipped=0
+TEST-spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec.xml sha256=bc99a67ef1546da1fa297a03e5c2a7528b7ca7286f5e94ebd1fa9059a5385414 bytes=6628 tests=1 failures=0 errors=0 skipped=0
+TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec.xml sha256=e61aac6ca125146d535afb7998319e5c49e3b97d783e85189b1e7e55b6bc3fb2 bytes=6749 tests=2 failures=0 errors=0 skipped=0
+TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec.xml sha256=5a17fa885fccd314016c9f06846d97cf465210ff0dbe547c11b10bf8166bd1e2 bytes=6640 tests=1 failures=0 errors=0 skipped=0
+TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec.xml sha256=33aff1336ab36e002f62cb36cb9860528a30c8759c63f0186de7c951fe12af61 bytes=6801 tests=2 failures=0 errors=0 skipped=0
+TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatchSpec.xml sha256=9336cf36284a256fefe48b29d1862add6ac495173fd922dfd0aa4276a1f6b37d bytes=6670 tests=1 failures=0 errors=0 skipped=0
+TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec.xml sha256=c939d6da0d6c3ca578145a9ffa5ac50e8546d50798a3429536feb23844cbdfed bytes=6851 tests=2 failures=0 errors=0 skipped=0
+TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec.xml sha256=9ce816db97649517d8cd32a3ab3e36082ad5a56ad4cf729b49a57c7036848d86 bytes=8311 tests=11 failures=0 errors=0 skipped=0
+TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec.xml sha256=325cf49554e03da94e25d4eba6b55bce9644c59fb317accb3cb6881d87ee2212 bytes=6630 tests=1 failures=0 errors=0 skipped=0

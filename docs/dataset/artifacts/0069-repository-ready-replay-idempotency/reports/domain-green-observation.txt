@@ -1,0 +1,21 @@
+Found 9 specification(s) in src/test/java.
+spec.works.magrathea.git.namespace.catalog.domain.GroupSpec describes works.magrathea.git.namespace.catalog.domain.Group; class exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/Group.java
+spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec describes record works.magrathea.git.namespace.catalog.domain.NamespacePath; type exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/NamespacePath.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec describes record works.magrathea.git.namespace.catalog.domain.RepositoryId; type exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryId.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec describes enum works.magrathea.git.namespace.catalog.domain.RepositoryKind; type exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryKind.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec describes record works.magrathea.git.namespace.catalog.domain.RepositoryName; type exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryName.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatchSpec describes works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatch; class exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatch.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec describes record works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification; type exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec describes works.magrathea.git.namespace.catalog.domain.Repository; class exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec describes enum works.magrathea.git.namespace.catalog.domain.RepositoryState; type exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryState.java
+Compilation up to date (25 source file(s), target/javaspec-classes).
+Examples: 23 total, 23 passed, 0 failed, 0 broken, 0 skipped, 0 pending.
