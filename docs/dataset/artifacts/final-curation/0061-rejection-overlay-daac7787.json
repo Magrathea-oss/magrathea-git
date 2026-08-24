@@ -1,0 +1,307 @@
+{
+  "schemaVersion": "independent-curator-decision-v1",
+  "entryType": "finalCurationRejection",
+  "overlayId": "0061-sft-rejection-daac7787",
+  "appendOnly": true,
+  "episodeId": "0061-repository-recovery-required-state-admission",
+  "captureMode": "RAW_EVENT_STREAM",
+  "datasetWriterStatus": "ACCEPTED_RAW",
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "decisionScope": "EXACT_SFT_CANDIDATE_AND_VALIDATION_HASHES",
+  "curatorReviewRunId": "daac7787-ffb0-45a1-988f-dc90cba96001",
+  "curatorStatus": "QUALITY_REJECTED",
+  "decisionStatus": "QUALITY_REJECTED",
+  "requestedAction": "PERSIST_REJECTION_AND_DERIVE_FRESH_LEAN_CANDIDATE",
+  "decisionReceiptSha256": "057593e043988d25eea8714bb9d4a81ab490f47f57ac5f1c14ff831f56596c4c",
+  "effectiveCurationStatus": "QUALITY_REJECTED",
+  "supersedesEffectiveCurationStatus": "CURATED_SFT_CANDIDATE",
+  "trainingEligibility": "NOT_ELIGIBLE",
+  "sftEligibility": "NOT_CURATED",
+  "javaspecEligibility": "ELIGIBLE",
+  "preferenceEligibility": "NOT_ELIGIBLE",
+  "evaluationEligibility": "NOT_ELIGIBLE",
+  "rlEligibility": "NOT_ELIGIBLE",
+  "blockingFindings": [
+    {
+      "code": "SFT-SUCCESS-OUTPUT-MINIMIZATION-001",
+      "binding": "The reviewed candidate over-retains complete successful full-reactor output and its copied-log digest/summary groups after focused JavaSpec, complete-domain JavaSpec, and Maven-domain success already establish the behavior. Derive a separately named lean view by omitting only complete source groups 391/392/393, 397/398/399, 403/404/405, and 409/410/411.",
+      "requiredOmittedCompleteSourceGroups": [
+        {
+          "assistantSequence": 391,
+          "toolStartSequence": 392,
+          "resultSequence": 393,
+          "reason": "Complete successful full-reactor execution/output group omitted for output minimization."
+        },
+        {
+          "assistantSequence": 397,
+          "toolStartSequence": 398,
+          "resultSequence": 399,
+          "reason": "Complete successful reactor-log copy group omitted with the reactor evidence unit."
+        },
+        {
+          "assistantSequence": 403,
+          "toolStartSequence": 404,
+          "resultSequence": 405,
+          "reason": "Complete successful reactor-log digest group omitted with the reactor evidence unit."
+        },
+        {
+          "assistantSequence": 409,
+          "toolStartSequence": 410,
+          "resultSequence": 411,
+          "reason": "Complete successful reactor-log summary group omitted with the reactor evidence unit."
+        }
+      ]
+    }
+  ],
+  "decisionReceiptReference": {
+    "curatorReviewRunId": "daac7787-ffb0-45a1-988f-dc90cba96001",
+    "decisionStatus": "QUALITY_REJECTED",
+    "decisionReceiptSha256": "057593e043988d25eea8714bb9d4a81ab490f47f57ac5f1c14ff831f56596c4c",
+    "receiptBytesPersistedInProject": false,
+    "receiptBytesRehashedByDatasetWriter": false,
+    "source": "bdd-java-planner handoff",
+    "candidateArtifactId": "0061-sft-candidate",
+    "candidateSha256": "c6c7b80819ad0dcb8b629160f520a1a840aacd42747e8cd232b7b5ec264e28ed",
+    "validationArtifactId": "0061-sft-validation",
+    "validationSha256": "6d43fc51a18910b277a744e8a6dab0747f446e3724a041a6469102fba3380305",
+    "rawArtifactId": "0061-raw-v2",
+    "rawEpisodeSha256": "90799216eb91b7c8f17d2ae8efc37af41ce644a462181faec6fceb48ecbce42c",
+    "eventsSha256": "245ae8790675070241fb393fe6078c6d0a768cb83ef3d71c0d011e9874ad16ef",
+    "metadataSha256": "0abc0edec9cd7a5edc863663eae0d0423af6b386bf84dd60ab9b66d69634a8dc",
+    "sealSha256": "dc29ed584e4d2470716a4e0183cfd7ef31c19904ead099c4c5fb93a584640829",
+    "boundedPatchSha256": "7e62f935216ec6898844ad194f8f2c2d65e7baa71c4b798d3358bb2c6f643639",
+    "partitionFamily": "magrathea-git:repository-commit-ancestry-family",
+    "blockingFindings": [
+      "SFT-SUCCESS-OUTPUT-MINIMIZATION-001"
+    ]
+  },
+  "reviewedArtifacts": [
+    {
+      "artifactId": "0061-sft-candidate",
+      "type": "REJECTED_SFT_MESSAGES_VIEW",
+      "path": "docs/dataset/curated/sft-candidates/0061-repository-recovery-required-state-admission.messages.json",
+      "sha256": "c6c7b80819ad0dcb8b629160f520a1a840aacd42747e8cd232b7b5ec264e28ed",
+      "byteSize": 163260,
+      "retainedUnmodified": true,
+      "messageCount": 106,
+      "roleCounts": {
+        "system": 1,
+        "user": 1,
+        "assistant": 52,
+        "tool": 52
+      },
+      "toolCallResultPairCount": 52
+    },
+    {
+      "artifactId": "0061-sft-validation",
+      "type": "REJECTED_DERIVED_VIEW_VALIDATION",
+      "path": "docs/dataset/artifacts/0061-repository-recovery-required-state-admission/sft-view-validation.json",
+      "sha256": "6d43fc51a18910b277a744e8a6dab0747f446e3724a041a6469102fba3380305",
+      "byteSize": 13558,
+      "retainedUnmodified": true,
+      "status": "PASS"
+    },
+    {
+      "artifactId": "0061-raw-v2",
+      "type": "RAW_V2_EPISODE",
+      "path": "docs/dataset/raw/v2/0061-repository-recovery-required-state-admission.json",
+      "sha256": "90799216eb91b7c8f17d2ae8efc37af41ce644a462181faec6fceb48ecbce42c",
+      "byteSize": 62729,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0061-events",
+      "type": "IMMUTABLE_RAW_EVENT_STREAM",
+      "path": "docs/dataset/artifacts/0061-repository-recovery-required-state-admission/events.jsonl",
+      "sha256": "245ae8790675070241fb393fe6078c6d0a768cb83ef3d71c0d011e9874ad16ef",
+      "byteSize": 1164802,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0061-trace-metadata",
+      "type": "TRAJECTORY_METADATA",
+      "path": "docs/dataset/artifacts/0061-repository-recovery-required-state-admission/metadata.json",
+      "sha256": "0abc0edec9cd7a5edc863663eae0d0423af6b386bf84dd60ab9b66d69634a8dc",
+      "byteSize": 2022,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0061-source-seal",
+      "type": "TRAJECTORY_SEAL",
+      "path": "docs/dataset/artifacts/0061-repository-recovery-required-state-admission/seal.json",
+      "sha256": "dc29ed584e4d2470716a4e0183cfd7ef31c19904ead099c4c5fb93a584640829",
+      "byteSize": 1734,
+      "retainedUnmodified": true
+    },
+    {
+      "artifactId": "0061-bounded-patch",
+      "type": "BOUNDED_BEHAVIOR_PATCH",
+      "path": "docs/dataset/artifacts/0061-repository-recovery-required-state-admission/bounded-behavior.patch",
+      "sha256": "7e62f935216ec6898844ad194f8f2c2d65e7baa71c4b798d3358bb2c6f643639",
+      "byteSize": 3264,
+      "retainedUnmodified": true
+    }
+  ],
+  "independentReview": {
+    "agent": "dataset-curator",
+    "readOnly": true,
+    "separateReviewRun": true,
+    "curatorReviewRunId": "daac7787-ffb0-45a1-988f-dc90cba96001",
+    "decisionStatus": "QUALITY_REJECTED",
+    "decisionScope": "EXACT_SFT_CANDIDATE_AND_VALIDATION_HASHES",
+    "decisionReceiptSha256": "057593e043988d25eea8714bb9d4a81ab490f47f57ac5f1c14ff831f56596c4c",
+    "reviewedArtifactIds": [
+      "0061-sft-candidate",
+      "0061-sft-validation",
+      "0061-raw-v2",
+      "0061-events",
+      "0061-trace-metadata",
+      "0061-source-seal",
+      "0061-bounded-patch"
+    ],
+    "reviewedCandidateSha256": "c6c7b80819ad0dcb8b629160f520a1a840aacd42747e8cd232b7b5ec264e28ed",
+    "reviewedSftValidationSha256": "6d43fc51a18910b277a744e8a6dab0747f446e3724a041a6469102fba3380305",
+    "reviewedRawEpisodeSha256": "90799216eb91b7c8f17d2ae8efc37af41ce644a462181faec6fceb48ecbce42c",
+    "reviewedEventsSha256": "245ae8790675070241fb393fe6078c6d0a768cb83ef3d71c0d011e9874ad16ef",
+    "reviewedMetadataSha256": "0abc0edec9cd7a5edc863663eae0d0423af6b386bf84dd60ab9b66d69634a8dc",
+    "reviewedSealSha256": "dc29ed584e4d2470716a4e0183cfd7ef31c19904ead099c4c5fb93a584640829",
+    "reviewedBoundedPatchSha256": "7e62f935216ec6898844ad194f8f2c2d65e7baa71c4b798d3358bb2c6f643639",
+    "partitionFamilyKey": "magrathea-git:repository-commit-ancestry-family",
+    "blockingFindings": [
+      "SFT-SUCCESS-OUTPUT-MINIMIZATION-001"
+    ]
+  },
+  "decisionPersistence": {
+    "source": "bdd-java-planner",
+    "decisionReceiptArtifactCopiedIntoDataset": false,
+    "curatorJsonlCreated": false,
+    "reviewedArtifactHashesVerifiedAgainstWorkspace": true,
+    "decisionReceiptSha256AcceptedFromPlannerHandoff": true,
+    "decisionReceiptBytesRehashedByDatasetWriter": false
+  },
+  "source": {
+    "rawEpisode": {
+      "path": "docs/dataset/raw/v2/0061-repository-recovery-required-state-admission.json",
+      "sha256": "90799216eb91b7c8f17d2ae8efc37af41ce644a462181faec6fceb48ecbce42c",
+      "byteSize": 62729,
+      "retainedUnmodified": true
+    },
+    "trace": {
+      "traceId": "933ef1b2-80b4-446c-b507-7bc96c1937d9",
+      "eventsPath": "docs/dataset/artifacts/0061-repository-recovery-required-state-admission/events.jsonl",
+      "eventsSha256": "245ae8790675070241fb393fe6078c6d0a768cb83ef3d71c0d011e9874ad16ef",
+      "eventsByteSize": 1164802,
+      "metadataPath": "docs/dataset/artifacts/0061-repository-recovery-required-state-admission/metadata.json",
+      "metadataSha256": "0abc0edec9cd7a5edc863663eae0d0423af6b386bf84dd60ab9b66d69634a8dc",
+      "metadataByteSize": 2022,
+      "sealPath": "docs/dataset/artifacts/0061-repository-recovery-required-state-admission/seal.json",
+      "sealSha256": "dc29ed584e4d2470716a4e0183cfd7ef31c19904ead099c4c5fb93a584640829",
+      "sealByteSize": 1734,
+      "boundedBehaviorPatchPath": "docs/dataset/artifacts/0061-repository-recovery-required-state-admission/bounded-behavior.patch",
+      "boundedBehaviorPatchSha256": "7e62f935216ec6898844ad194f8f2c2d65e7baa71c4b798d3358bb2c6f643639",
+      "boundedBehaviorPatchByteSize": 3264,
+      "retainedUnmodified": true
+    },
+    "sourceManifest": {
+      "path": "docs/dataset/manifest.jsonl",
+      "rawLineNumber": 139,
+      "rawLineSha256": "2aef3653a75b1e6d9b040b6e9ac57f97f2d6eb0b8cb68978dfb14a6a1ff80ed0",
+      "candidateLineNumber": 140,
+      "candidateLineSha256": "29690161a2bbdb6133097ba5f53edd4c79455e5b98b56664d1b6bababb9c932e",
+      "hashIncludesLineTerminator": true,
+      "retainedUnmodified": true
+    }
+  },
+  "supersedes": {
+    "entryType": "derivedSftCandidate",
+    "path": "docs/dataset/manifest.jsonl",
+    "lineNumber": 140,
+    "lineSha256": "29690161a2bbdb6133097ba5f53edd4c79455e5b98b56664d1b6bababb9c932e",
+    "hashIncludesLineTerminator": true,
+    "priorEffectiveCurationStatus": "CURATED_SFT_CANDIDATE",
+    "candidateArtifactId": "0061-sft-candidate",
+    "candidateSha256": "c6c7b80819ad0dcb8b629160f520a1a840aacd42747e8cd232b7b5ec264e28ed",
+    "validationArtifactId": "0061-sft-validation",
+    "validationSha256": "6d43fc51a18910b277a744e8a6dab0747f446e3724a041a6469102fba3380305",
+    "rawEpisodeSha256": "90799216eb91b7c8f17d2ae8efc37af41ce644a462181faec6fceb48ecbce42c",
+    "eventsSha256": "245ae8790675070241fb393fe6078c6d0a768cb83ef3d71c0d011e9874ad16ef",
+    "metadataSha256": "0abc0edec9cd7a5edc863663eae0d0423af6b386bf84dd60ab9b66d69634a8dc",
+    "sealSha256": "dc29ed584e4d2470716a4e0183cfd7ef31c19904ead099c4c5fb93a584640829",
+    "boundedPatchSha256": "7e62f935216ec6898844ad194f8f2c2d65e7baa71c4b798d3358bb2c6f643639",
+    "scope": "QUALITY_REJECTED applies only to the exact reviewed candidate and validation. Raw JavaSpec behavior remains ACCEPTED_RAW and BEHAVIOR_VERIFIED; reviewed artifacts and prior manifest bytes remain immutable."
+  },
+  "correctionRequest": {
+    "owner": "dataset-writer",
+    "scope": "DERIVED_SFT_CANDIDATE_AND_VALIDATION_ONLY",
+    "requiredAction": "Preserve every reviewed artifact. Omit the four specified complete causally closed successful-reactor source groups, retain focused RED/GREEN plus Repository/domain/Maven-domain evidence, derive a separately named lean candidate, run fresh validation, publish fresh hashes, append manifest records, and request fresh independent curator review.",
+    "selectedCorrectionMode": "OMIT_COMPLETE_CAUSALLY_CLOSED_SUCCESSFUL_REACTOR_GROUPS",
+    "leanCandidatePath": "docs/dataset/curated/sft-candidates/0061-repository-recovery-required-state-admission.lean-daac7787.messages.json",
+    "leanValidationPath": "docs/dataset/artifacts/0061-repository-recovery-required-state-admission/sft-view-validation.lean-daac7787.json",
+    "requiredOmittedCompleteSourceGroups": [
+      {
+        "assistantSequence": 391,
+        "toolStartSequence": 392,
+        "resultSequence": 393,
+        "reason": "Complete successful full-reactor execution/output group omitted for output minimization."
+      },
+      {
+        "assistantSequence": 397,
+        "toolStartSequence": 398,
+        "resultSequence": 399,
+        "reason": "Complete successful reactor-log copy group omitted with the reactor evidence unit."
+      },
+      {
+        "assistantSequence": 403,
+        "toolStartSequence": 404,
+        "resultSequence": 405,
+        "reason": "Complete successful reactor-log digest group omitted with the reactor evidence unit."
+      },
+      {
+        "assistantSequence": 409,
+        "toolStartSequence": 410,
+        "resultSequence": 411,
+        "reason": "Complete successful reactor-log summary group omitted with the reactor evidence unit."
+      }
+    ],
+    "reviewedCandidateMustRemainImmutable": true,
+    "reviewedValidationMustRemainImmutable": true,
+    "rawEventsMetadataSealAndPatchMustRemainImmutable": true,
+    "freshIndependentReviewRequired": true
+  },
+  "partitionFamily": {
+    "status": "PRESERVED",
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "repository": "magrathea-git",
+    "commitAncestryRoot": "567edac0782b9d6b3c6286ec3e3cd2c4899ab6f8",
+    "memberCount": 61,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY"
+  },
+  "priorManifestBytes": {
+    "status": "PRESERVED",
+    "path": "docs/dataset/manifest.jsonl",
+    "lineCount": 140,
+    "byteSize": 1217425,
+    "sha256": "d6c7e6e4f4adaabb9c8bc7b44c26fe301c9ed6580f47e60751babb5338df177b",
+    "hashIncludesFinalLineTerminator": true
+  },
+  "statusOnlyPersistence": {
+    "rawEpisodeModified": false,
+    "reviewedCandidateModified": false,
+    "reviewedValidationModified": false,
+    "eventStreamModified": false,
+    "metadataModified": false,
+    "sealModified": false,
+    "boundedPatchModified": false,
+    "productFilesModified": false,
+    "specificationFilesModified": false,
+    "partitionFamilyModified": false,
+    "promotionEmitted": false,
+    "rewardEmitted": false,
+    "rlSidecarEmitted": false,
+    "preferenceArtifactEmitted": false,
+    "evaluationArtifactEmitted": false,
+    "curatorJsonlCreated": false,
+    "manifestAction": "APPEND_ONLY"
+  },
+  "reason": "Independent curator review run daac7787-ffb0-45a1-988f-dc90cba96001 rejects exact candidate SHA-256 c6c7b80819ad0dcb8b629160f520a1a840aacd42747e8cd232b7b5ec264e28ed and validation SHA-256 6d43fc51a18910b277a744e8a6dab0747f446e3724a041a6469102fba3380305 as QUALITY_REJECTED, bound by decision receipt SHA-256 057593e043988d25eea8714bb9d4a81ab490f47f57ac5f1c14ff831f56596c4c to the exact raw/events/metadata/seal/patch hashes, preserved partition family, and blocker SFT-SUCCESS-OUTPUT-MINIMIZATION-001. No promotion is emitted."
+}

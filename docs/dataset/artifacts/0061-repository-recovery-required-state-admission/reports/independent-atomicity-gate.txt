@@ -1,0 +1,4 @@
+added_examples=1
+added_public_observers=1
+added_state_observers=1
+generated_behavior_member=RepositoryState state()

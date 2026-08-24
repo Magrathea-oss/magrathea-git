@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "933ef1b2-80b4-446c-b507-7bc96c1937d9",
+  "parentTraceId": null,
+  "startedAt": "2026-08-24T03:21:11.850Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one continuation aggregate behavior: every Repository admitted through admitRecoveryRequired(...) starts in RepositoryState.RECOVERY_REQUIRED and exposes it through `state()`.\n\nExactly one new javaspec example and one generated behavior member state(). Smallest GREEN may add final state field, extend private constructor, initialize existing factory to RECOVERY_REQUIRED. Preserve factory/id/parent/name/kind. Authority ADR-0017, baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca, approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e. Verify clean HEAD/tree, capture/fingerprint before baseline; stop if >1 generated member.\n\nNo transition method, null rejection, versioning, route/equality/persistence/application. Focused RED/GREEN, complete domain/Maven, diagnostics/diff. One behavior, full provenance. `datasetRecordingRequested:true`.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-22T03:50:50.190Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+  "trajectoryPolicy": {
+    "schemaVersion": "multi-agent-trajectory-policy-v1",
+    "sha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b"
+  },
+  "initialGit": {
+    "head": "16e60d586b02e79cb55674a5368c264fe0998824",
+    "tree": "e80a0d077e77ca607c112ec5e1f1b0653d9fabf7",
+    "statusPorcelainV2": ""
+  }
+}

@@ -8,6 +8,7 @@ import works.magrathea.git.namespace.catalog.domain.Repository;
 import works.magrathea.git.namespace.catalog.domain.RepositoryId;
 import works.magrathea.git.namespace.catalog.domain.RepositoryKind;
 import works.magrathea.git.namespace.catalog.domain.RepositoryName;
+import works.magrathea.git.namespace.catalog.domain.RepositoryState;
 
 public class RepositorySpec extends RepositorySpecSupport {
 
@@ -61,5 +62,15 @@ public class RepositorySpec extends RepositorySpecSupport {
         beConstructedThrough("admitRecoveryRequired", id, parentId, name, kind);
 
         kind().shouldEqual(kind);
+    }
+
+    public void it_starts_an_admitted_repository_in_recovery_required_state() {
+        RepositoryId id = new RepositoryId(UUID.fromString("6390a6f1-e291-4769-a6b4-bc2cb541fced"));
+        GroupId parentId = GroupId.of(UUID.fromString("3c71a918-e698-4f6e-8456-c90a6e9391bc"));
+        RepositoryName name = new RepositoryName("recovery-worker");
+
+        beConstructedThrough("admitRecoveryRequired", id, parentId, name, RepositoryKind.VANILLA);
+
+        state().shouldEqual(RepositoryState.RECOVERY_REQUIRED);
     }
 }

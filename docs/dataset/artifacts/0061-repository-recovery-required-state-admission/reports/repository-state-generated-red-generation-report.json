@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "outcome": "FAILED",
+  "exitCode": 1,
+  "proceed": true,
+  "actions": [
+    {"kind": "SOURCE_SYNCHRONIZATION", "path": "works/magrathea/git/namespace/catalog/domain/Repository.java", "status": "APPLIED"}
+  ],
+  "appliedWrites": 1,
+  "pendingGenerationWork": 0,
+  "pendingStubs": [
+    {"path": "works/magrathea/git/namespace/catalog/domain/Repository.java", "line": 42}
+  ]
+}

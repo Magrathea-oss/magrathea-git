@@ -1,0 +1,2 @@
+1 .M N... 100644 100644 100644 c4f9aa3cfdac37e550af35edfc343f3cab304508 c4f9aa3cfdac37e550af35edfc343f3cab304508 namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+1 .M N... 100644 100644 100644 e20ef8b392dbaf9b8dc223b123925a35b9d71090 e20ef8b392dbaf9b8dc223b123925a35b9d71090 namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java

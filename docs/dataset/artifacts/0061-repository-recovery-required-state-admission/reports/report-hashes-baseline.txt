@@ -1,0 +1,2 @@
+9fcff013ebc89c220117d1af41f8f582c9016728667417a5908df2357a4f0e9e  namespace-catalog-domain/target/repository-baseline-report.json
+f0b7ae28e10b6cbe53a47125cb4f9fefc70cfa241da628a36b89b490f698818e  namespace-catalog-domain/target/domain-baseline-java21-report.json

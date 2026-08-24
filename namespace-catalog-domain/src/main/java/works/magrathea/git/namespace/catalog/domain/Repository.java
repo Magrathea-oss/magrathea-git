@@ -6,12 +6,19 @@ public final class Repository {
     private final GroupId parentId;
     private final RepositoryName name;
     private final RepositoryKind kind;
+    private final RepositoryState state;
 
-    private Repository(RepositoryId id, GroupId parentId, RepositoryName name, RepositoryKind kind) {
+    private Repository(
+            RepositoryId id,
+            GroupId parentId,
+            RepositoryName name,
+            RepositoryKind kind,
+            RepositoryState state) {
         this.id = id;
         this.parentId = parentId;
         this.name = name;
         this.kind = kind;
+        this.state = state;
     }
 
     public static Repository admitRecoveryRequired(
@@ -19,7 +26,7 @@ public final class Repository {
             GroupId parentId,
             RepositoryName name,
             RepositoryKind kind) {
-        return new Repository(id, parentId, name, kind);
+        return new Repository(id, parentId, name, kind, RepositoryState.RECOVERY_REQUIRED);
     }
 
     public RepositoryId id() {
@@ -36,5 +43,9 @@ public final class Repository {
 
     public RepositoryKind kind() {
         return kind;
+    }
+
+    public RepositoryState state() {
+        return state;
     }
 }

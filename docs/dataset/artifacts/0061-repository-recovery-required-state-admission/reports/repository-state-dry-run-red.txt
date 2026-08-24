@@ -1,0 +1,9 @@
+Found 1 specification(s) in src/test/java.
+Would update specification support: target/generated-sources/javaspec/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpecSupport.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec describes works.magrathea.git.namespace.catalog.domain.Repository; class exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+Would update methods in src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+Dry-run found pending generation/update work; no files were written.
+
+
+Command exited with code 1

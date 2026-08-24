@@ -1,0 +1,265 @@
+  ✔ And each subgroup carries its own stable GroupId and immutable parent GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6" # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.eachSubgroupCarriesStableIdAndImmutableParent(java.lang.String)
+  ✔ And the listing is bounded and states whether it is complete or truncated                                            # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.listingIsBoundedAndStatesCompleteOrTruncated()
+  ✔ And it never embeds a recursive descendant tree                                                                      # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.neverEmbedsRecursiveDescendantTree()
+
+1 scenarios (1 passed)
+9 steps (9 passed)
+0m 0.35s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-014 @functional-requirement @implemented-and-validated
+Scenario: Create a subgroup under a stable parent with immutable v0.1 parent and slug                                                                      # classpath:features/vanilla-graphical-web.feature:143
+  ✔ Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"                                                               # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.rootGroupHasStableGroupId(java.lang.String,java.lang.String)
+  ✔ And the authenticated local administrator currently holds subgroup-creation authorization for that stable parent GroupId                               # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.administratorHoldsSubgroupCreationAuthorization()
+  ✔ When the administrator creates subgroup "platform" under "engineering"                                                                                 # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.administratorCreatesSubgroup(java.lang.String,java.lang.String)
+  ✔ Then subgroup "platform" receives its own stable GroupId and immutable parent GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"                           # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.subgroupReceivesStableIdAndImmutableParent(java.lang.String,java.lang.String)
+  ✔ And the shared sibling namespace under parent GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6" reserves the admitted slug "platform" for the child group # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.sharedSiblingNamespaceUnderParentReservesSlug(java.lang.String,java.lang.String)
+  ✔ And the admitted slug "platform" satisfies the grammar "[A-Za-z0-9][A-Za-z0-9._-]{0,63}"                                                               # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.admittedSlugSatisfiesGrammar(java.lang.String,java.lang.String)
+  ✔ And the subgroup's canonical route is derived from the immutable ancestor slugs and its own slug                                                       # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.subgroupCanonicalRouteDerivedFromAncestorSlugs()
+  ✔ And every nested creation is authorized again against the stable parent GroupId at execution time                                                      # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.everyNestedCreationAuthorizedAgain()
+  ✔ And the model has no business-defined fixed depth and permits arbitrary nesting through one-level navigation                                           # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.modelHasNoFixedDepth()
+
+1 scenarios (1 passed)
+11 steps (11 passed)
+0m 0.38s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-015 @functional-requirement @implemented-and-validated
+Scenario: Reject a duplicate slug within the shared sibling namespace                                                          # classpath:features/vanilla-graphical-web.feature:155
+  ✔ Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"                                   # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.rootGroupHasStableGroupId(java.lang.String,java.lang.String)
+  ✔ And one child group and one repository share one sibling slug namespace under that stable parent scope                     # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.childGroupAndRepositoryShareSiblingNamespace()
+  ✔ And subgroup "engineering/platform" already reserves the admitted slug "platform"                                          # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.subgroupAlreadyReservesSlug(java.lang.String,java.lang.String)
+  ✔ When the administrator attempts to create another child reserving the admitted slug "platform" under the same parent scope # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.administratorAttemptsDuplicateSlug(java.lang.String)
+  ✔ Then the attempt is rejected with a 409 sibling-conflict problem                                                           # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.attemptRejectedWith409SiblingConflict()
+  ✔ And no duplicate group identity, reservation, or canonical route is created                                                # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.noDuplicateGroupIdentityOrReservationCreated()
+  ✔ And no silent normalization, renaming, or type-based fallback resolves the conflict                                        # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.noSilentNormalizationOrFallback()
+
+1 scenarios (1 passed)
+9 steps (9 passed)
+0m 0.42s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-016 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: Deny group creation to a principal without current authorization                                                                  # classpath:features/vanilla-graphical-web.feature:165
+  ✔ Given the installation runs in "LOCAL" mode with exactly one immutable local-administrator UUID                                         # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.installationRunsInLocalMode(java.lang.String)
+  ✔ And the installation-root scope is the namespace scope for root groups                                                                  # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.installationRootScopeIsNamespaceScopeHyphenated()
+  ✔ And root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"                                                  # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.rootGroupHasStableGroupId(java.lang.String,java.lang.String)
+  ✔ When an anonymous or non-administrator principal attempts to create a root group or a subgroup                                          # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.anonymousPrincipalAttemptsCreation()
+  ✔ Then the attempt is denied without creating a group, a reservation, or any route data                                                   # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.attemptDeniedWithoutCreating()
+  ✔ And no browser-held principal name, namespace path, prior page, or previously emitted capability link is used as authorization evidence # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.noBrowserHeldEvidenceUsed()
+
+1 scenarios (1 passed)
+8 steps (8 passed)
+0m 0.34s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-017 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: Conceal absent and unreadable groups behind one generic safe 404 problem                                                                           # classpath:features/vanilla-graphical-web.feature:174
+  ✔ Given authenticated principal "alice" submits a request for an absent group or an unreadable private group                                               # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.principalSubmitsGroupResourceNotFound(java.lang.String)
+  ✔ When the API rejects the request                                                                                                                         # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.apiRejectsRequest()
+  ✔ Then the response status is 404                                                                                                                          # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.responseStatusIs(int)
+  ✔ And its media type is "application/problem+json"                                                                                                         # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.mediaTypeIs(java.lang.String)
+  ✔ And its type is "urn:magrathea-git:problem:resource-not-found"                                                                                           # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.typeIs(java.lang.String)
+  ✔ And its title and safe extension shape are stable for that problem type                                                                                  # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.titleAndExtensionShapeAreStable()
+  ✔ And its instance is only an opaque "urn:uuid:<correlation-id>"                                                                                           # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.instanceIsOpaque(java.lang.String)
+  ✔ And the response is indistinguishable for an absent group and an unreadable group                                                                        # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.responseIndistinguishableForAbsentAndUnreadable()
+  ✔ And the response contains no stack trace, database or Git path, hash, token, key material, account-existence detail, or internal authorization reasoning # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.responseContainsNoForbiddenMaterialForGroups()
+
+1 scenarios (1 passed)
+12 steps (12 passed)
+0m 0.30s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-019 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: Serialize group representations through reactive WebFlux codecs                                                                           # classpath:features/vanilla-graphical-web.feature:199
+  ✔ Given the namespace-catalog REST endpoints are served by a Spring WebFlux reactive application                                                  # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.endpointsServedByReactiveApplication()
+  ✔ When the administrator requests a group representation or listing                                                                               # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.administratorRequestsGroupRepresentationOrListing()
+  ✔ Then the response is produced by reactive codecs with media type "application/hal+json" for discovery and "application/json" for group payloads # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.producedByReactiveCodecs(java.lang.String,java.lang.String)
+  ✔ And one group fetch emits one result and one group-navigation request emits one bounded page                                                    # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.oneFetchEmitsOneResultAndOneNavigationEmitsBoundedPage()
+  ✔ And production code does not block an event-loop thread and performs no internal subscribe or block                                             # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.productionCodeDoesNotBlock()
+  ✔ And blocking persistence or projection work runs behind its dedicated bounded scheduler                                                         # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.blockingPersistenceRunsBehindDedicatedScheduler()
+
+1 scenarios (1 passed)
+8 steps (8 passed)
+0m 0.30s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-020 @functional-requirement @non-functional-requirement @partial
+Scenario: Manage the namespace catalog and hosted repositories through live create forms and HAL affordances                                                                                                                                                                                                                                                                                                  # classpath:features/vanilla-graphical-web.feature:208
+  ✔ Given the same-origin Magrathea Git single-page application and its HAL/RFC 9457 API are served from one browser origin "https://git.example.test"                                                                                                                                                                                                                                                        # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.sameOriginSpaAndApiServed(java.lang.String,java.lang.String)
+  ✔ And the principal is represented by a labelled test-only process-memory bearer substitution because login is excluded to speed up real local tests                                                                                                                                                                                                                                                        # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.labelledTestOnlyBearer()
+  ✔ And the catalog starts empty with no root group, subgroup, or repository seeded                                                                                                                                                                                                                                                                                                                           # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.catalogStartsEmpty()
+  ✔ And the current root-groups HAL representation advertises the "urn:magrathea-git:rel:create-root-group" affordance because the principal may create root groups                                                                                                                                                                                                                                           # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.rootGroupsAdvertiseCreateRootGroup(java.lang.String)
+  ✔ And a group detail representation advertises only "urn:magrathea-git:rel:child-groups-navigation" and "urn:magrathea-git:rel:create-subgroup" because the principal may navigate and create subgroups, and never advertises "urn:magrathea-git:rel:create-repository" or "urn:magrathea-git:rel:repositories-navigation" on a group detail                                                                # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.groupDetailAdvertisesOnly(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  ✔ And a group repository-listing surface advertises "urn:magrathea-git:rel:repositories-navigation" and "urn:magrathea-git:rel:create-repository" because the principal may list and create repositories, per REQ-WEB-021 and REQ-WEB-028                                                                                                                                                                   # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.repositoryListingAdvertises(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  ✔ When the collaborator opens the namespace catalog and manages the group/subgroup hierarchy and hosted repositories through the web REST API                                                                                                                                                                                                                                                               # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.collaboratorOpensAndManages()
+  ✔ Then the single-page application follows the advertised child-groups-navigation and repositories-navigation links one level at a time and never constructs a route where a link is advertised                                                                                                                                                                                                             # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.followsLinksOneLevel()
+  ✔ And it renders a create form for a root group, a create form for a subgroup, and a create form for a repository, each backed only by an advertised create-* HAL affordance and implemented frontend behavior                                                                                                                                                                                              # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.rendersCreateForms()
+  ✔ And submitting the root-group form posts to the advertised create-root-group affordance and creates root group "engineering"                                                                                                                                                                                                                                                                              # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.submittingRootGroupForm(java.lang.String)
+  ✔ And submitting the subgroup form posts to the advertised create-subgroup affordance and creates subgroup "engineering/platform"                                                                                                                                                                                                                                                                           # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.submittingSubgroupForm(java.lang.String)
+  ✔ And submitting the repository form posts to the advertised create-repository affordance and creates repository "engineering/platform/road-runner"                                                                                                                                                                                                                                                         # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.submittingRepositoryForm(java.lang.String)
+  ✔ And each form submission follows the advertised HAL link and never constructs a route where a link is advertised                                                                                                                                                                                                                                                                                          # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.eachSubmissionFollowsAdvertisedLink()
+  ✔ And after each create the single-page application reloads the live listing and shows the newly created group or repository among the live items                                                                                                                                                                                                                                                           # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.afterEachCreateReloadsLiveListing()
+  ✔ And the live listings come from the current HAL representations without production hardcoded data or a silent sample-data fallback                                                                                                                                                                                                                                                                        # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.liveListingsFromCurrentHal()
+  ✔ And the shell presents each data state truthfully and usefully:                                                                                                                                                                                                                                                                                                                                           # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.shellPresentsDataStatesTruthfully(io.cucumber.datatable.DataTable)
+      | state               | presentation                                                              |
+      | loading             | retained page context and an explicit progress indication                 |
+      | empty               | an explanation that the live collection contains no items                 |
+      | unavailable/offline | a safe retryable message rather than sample data or a blank shell         |
+      | truncated           | an explicit indication that more live items exist beyond the bounded page |
+  ✔ And any forge capability not backed by an advertised current HAL relation and implemented frontend behavior, including issues, merge requests, CI/CD, activity, stars, notifications, administration, and settings, is visibly disabled or text-labelled "Planned" with no working link, handler, or fabricated count                                                                                     # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.forgeCapabilitiesDisabledOrPlanned(java.lang.String)
+  ✔ And semantic landmarks, visible keyboard focus, readable contrast, correct link and button semantics, and non-pointer-only interaction make the shell accessible                                                                                                                                                                                                                                          # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.shellAccessible()
+  ✔ And desktop and mobile layouts preserve the current context, useful content, and truthful capability state without overlap or obscured controls                                                                                                                                                                                                                                                           # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.desktopAndMobileLayouts()
+  ✔ And any icon is an original or generic local asset with reviewable provenance, never copied GitHub or GitLab branding, a vendor mark, or trade dress                                                                                                                                                                                                                                                      # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.iconHasReviewableProvenance()
+  ✔ And the browser retains the labelled test-only bearer substitution only in JavaScript process memory and sends it only in the Authorization header as a bearer credential                                                                                                                                                                                                                                 # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.browserRetainsBearerInMemory()
+  ✔ And no bearer is persisted in browser storage, cookies, URLs, service-worker caches, refresh state, or a server-side session                                                                                                                                                                                                                                                                              # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.noBearerPersisted()
+  ✔ And a page reload or close loses the memory-only test substitution and requires a fresh test-only substitution before any protected request                                                                                                                                                                                                                                                               # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.reloadOrCloseLosesBearer()
+  ✔ And the shell provides no login interface or alternative authentication mechanism because login is excluded to speed up real local tests                                                                                                                                                                                                                                                                  # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.noLoginInterface()
+  ✔ And it renders no governance, policy, or pull-request affordance for a repository unless the current HAL representation advertises the corresponding relation, because authorization filters links and capabilities not backed by an advertised current HAL relation and implemented frontend behavior are visibly disabled or text-labelled "Planned" with no working link, handler, or fabricated count # works.magrathea.git.acceptance.ReqWeb020ManagementSteps.noGovernancePolicyPullRequestAffordance(java.lang.String)
+
+1 scenarios (1 passed)
+27 steps (27 passed)
+0m 4.14s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-021 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: List repositories of a group as a bounded one-level HAL page                                                                                  # classpath:features/vanilla-graphical-web.feature:241
+  ✔ Given the authenticated local-administrator UUID "86bbc59a-fdb8-47f7-9254-ece0389a637d" is the sole administrator                                   # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.soleAdministrator(java.lang.String)
+  ✔ And root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"                                                              # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.rootGroupHasStableGroupId(java.lang.String,java.lang.String)
+  ✔ And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"                                                       # works.magrathea.git.acceptance.RepositoryRestSteps.subgroupHasStableGroupId(java.lang.String,java.lang.String)
+  ✔ And repository "engineering/platform/road-runner" exists in that subgroup with stable repositoryId "11111111-2222-3333-4444-555555555555"           # works.magrathea.git.acceptance.RepositoryRestSteps.repositoryExistsInSubgroup(java.lang.String,java.lang.String)
+  ✔ When the administrator requests the repository listing of the subgroup "engineering/platform"                                                       # works.magrathea.git.acceptance.RepositoryRestSteps.administratorRequestsRepositoryListing(java.lang.String)
+  ✔ Then the response lists only immediate repositories of that subgroup with their stable repositoryIds, names, and canonical routes                   # works.magrathea.git.acceptance.RepositoryRestSteps.listsOnlyImmediateRepositories()
+  ✔ And the listing is bounded and states whether it is complete or truncated through a "page" object                                                   # works.magrathea.git.acceptance.RepositoryRestSteps.listingBoundedStatesCompleteOrTruncated(java.lang.String)
+  ✔ And it contains only immediate repositories and never a recursive descendant tree                                                                   # works.magrathea.git.acceptance.RepositoryRestSteps.containsOnlyImmediateRepositoriesNoTree()
+  ✔ And each repository summary carries a "self" link to its stable repository identity                                                                 # works.magrathea.git.acceptance.RepositoryRestSteps.eachRepositorySummaryCarriesSelfLink(java.lang.String)
+  ✔ And the listing advertises the "urn:magrathea-git:rel:create-repository" mutation affordance only because the administrator may create repositories # works.magrathea.git.acceptance.RepositoryRestSteps.listingAdvertisesCreateRepositoryAffordance(java.lang.String)
+  ✔ And a client reaches deeper repositories or groups by following links one level at a time                                                           # works.magrathea.git.acceptance.RepositoryRestSteps.clientReachesDeeperRepositoriesOrGroups()
+
+1 scenarios (1 passed)
+13 steps (13 passed)
+0m 0.29s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-022 @functional-requirement @partial
+Scenario: Create a repository under a stable parent group                                                                                    # classpath:features/vanilla-graphical-web.feature:255
+  ✔ Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"                                                 # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.rootGroupHasStableGroupId(java.lang.String,java.lang.String)
+  ✔ And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"                                            # works.magrathea.git.acceptance.RepositoryRestSteps.subgroupHasStableGroupId(java.lang.String,java.lang.String)
+  ✔ And the authenticated local administrator currently holds repository-creation authorization for that stable parent GroupId               # works.magrathea.git.acceptance.RepositoryRestSteps.adminHoldsRepositoryCreationAuthorization()
+  ✔ When the administrator creates repository "road-runner" under "engineering/platform"                                                     # works.magrathea.git.acceptance.RepositoryRestSteps.administratorCreatesRepository(java.lang.String,java.lang.String)
+  ✔ Then the response returns one stable immutable UUID "repositoryId" that is the repository aggregate identity                             # works.magrathea.git.acceptance.RepositoryRestSteps.returnsOneStableImmutableRepositoryUuid(java.lang.String)
+  ✔ And the repository's immutable parent GroupId is "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"                                                  # works.magrathea.git.acceptance.RepositoryRestSteps.repositoryImmutableParentGroupId(java.lang.String)
+  ✔ And the admitted repository name "road-runner" satisfies the bounded transport grammar "[A-Za-z0-9][A-Za-z0-9._-]{0,99}"                 # works.magrathea.git.acceptance.RepositoryRestSteps.admittedRepositoryNameSatisfiesGrammar(java.lang.String,java.lang.String)
+  ✔ And its canonical path is derived from the immutable ancestor slugs plus the admitted name and equals "engineering/platform/road-runner" # works.magrathea.git.acceptance.RepositoryRestSteps.canonicalPathDerivedFromAncestorSlugsAndEquals(java.lang.String)
+  ✔ And the shared sibling namespace under parent GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d" reserves the admitted name "road-runner"    # works.magrathea.git.acceptance.RepositoryRestSteps.sharedSiblingNamespaceUnderParentReservesName(java.lang.String,java.lang.String)
+  ✔ And every repository creation is authorized again against the stable parent GroupId at execution time                                    # works.magrathea.git.acceptance.RepositoryRestSteps.everyRepositoryCreationAuthorizedAgain()
+  ✔ And the response status is 201 Created with media type "application/json"                                                                # works.magrathea.git.acceptance.RepositoryRestSteps.responseStatus201CreatedWithMediaType(java.lang.String)
+
+1 scenarios (1 passed)
+13 steps (13 passed)
+0m 0.40s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-023 @functional-requirement @partial
+Scenario: Create a repository below several subgroup levels with a derived canonical path                                                # classpath:features/vanilla-graphical-web.feature:269
+  ✔ Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"                                             # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.rootGroupHasStableGroupId(java.lang.String,java.lang.String)
+  ✔ And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"                                        # works.magrathea.git.acceptance.RepositoryRestSteps.subgroupHasStableGroupId(java.lang.String,java.lang.String)
+  ✔ And subgroup "engineering/platform/security" has stable GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a"                               # works.magrathea.git.acceptance.RepositoryRestSteps.subgroupHasStableGroupId(java.lang.String,java.lang.String)
+  ✔ When the administrator creates repository "key-service" under "engineering/platform/security"                                        # works.magrathea.git.acceptance.RepositoryRestSteps.administratorCreatesRepository(java.lang.String,java.lang.String)
+  ✔ Then the repository has the canonical path "engineering/platform/security/key-service"                                               # works.magrathea.git.acceptance.NamespaceCatalogSteps.repositoryHasCanonicalPath(java.lang.String)
+  ✔ And it is listed in the "engineering/platform/security" group                                                                        # works.magrathea.git.acceptance.NamespaceCatalogSteps.repositoryIsListedInGroup(java.lang.String)
+  ✔ And its immutable parent GroupId is "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a"                                                           # works.magrathea.git.acceptance.RepositoryRestSteps.itsImmutableParentGroupId(java.lang.String)
+  ✔ And the canonical path is derived from the immutable ancestor slugs "engineering", "platform", and "security" plus the admitted name # works.magrathea.git.acceptance.RepositoryRestSteps.canonicalPathDerivedFromAncestorSlugs(java.lang.String,java.lang.String,java.lang.String)
+
+1 scenarios (1 passed)
+10 steps (10 passed)
+0m 0.31s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-024 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: Reject a duplicate repository name within the shared sibling namespace                                                       # classpath:features/vanilla-graphical-web.feature:280
+  ✔ Given subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"                                    # works.magrathea.git.acceptance.RepositoryRestSteps.subgroupHasStableGroupId(java.lang.String,java.lang.String)
+  ✔ And one child group and one repository share one sibling slug namespace under that stable parent scope                             # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.childGroupAndRepositoryShareSiblingNamespace()
+  ✔ And repository "engineering/platform/road-runner" already reserves the admitted name "road-runner"                                 # works.magrathea.git.acceptance.RepositoryRestSteps.repositoryAlreadyReservesName(java.lang.String,java.lang.String)
+  ✔ When the administrator attempts to create another repository reserving the admitted name "road-runner" under the same parent scope # works.magrathea.git.acceptance.RepositoryRestSteps.adminAttemptsDuplicateRepositoryName(java.lang.String)
+  ✔ Then the attempt is rejected with a 409 sibling-conflict problem                                                                   # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.attemptRejectedWith409SiblingConflict()
+  ✔ And its media type is "application/problem+json"                                                                                   # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.mediaTypeIs(java.lang.String)
+  ✔ And its type is "urn:magrathea-git:problem:sibling-conflict"                                                                       # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.typeIs(java.lang.String)
+  ✔ And its title and safe extension shape are stable for that problem type                                                            # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.titleAndExtensionShapeAreStable()
+  ✔ And no duplicate repository identity, reservation, or canonical path is created                                                    # works.magrathea.git.acceptance.RepositoryRestSteps.noDuplicateRepositoryIdentityCreated()
+  ✔ And no silent normalization, renaming, or type-based fallback resolves the conflict                                                # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.noSilentNormalizationOrFallback()
+  ✔ And a child-group slug and a repository name cannot both reserve the same sibling under one parent scope                           # works.magrathea.git.acceptance.RepositoryRestSteps.childGroupSlugAndRepositoryNameCannotBothReserve()
+
+1 scenarios (1 passed)
+14 steps (14 passed)
+0m 0.40s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-025 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: Deny repository creation to a principal without current authorization                                                             # classpath:features/vanilla-graphical-web.feature:294
+  ✔ Given the installation runs in "LOCAL" mode with exactly one immutable local-administrator UUID                                         # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.installationRunsInLocalMode(java.lang.String)
+  ✔ And an authenticated non-administrator principal is granted only LIST_REPOSITORIES and never CREATE_REPOSITORY or READ_REPOSITORY       # works.magrathea.git.acceptance.RepositoryRestSteps.nonAdminGrantedOnlyListRepositories()
+  ✔ And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"                                           # works.magrathea.git.acceptance.RepositoryRestSteps.subgroupHasStableGroupId(java.lang.String,java.lang.String)
+  ✔ When the non-administrator attempts to create a repository under that stable parent group                                               # works.magrathea.git.acceptance.RepositoryRestSteps.nonAdminAttemptsRepositoryCreation()
+  ✔ Then the attempt is denied without creating a repository, a reservation, or any canonical route data                                    # works.magrathea.git.acceptance.RepositoryRestSteps.attemptDeniedWithoutCreatingRepository()
+  ✔ And the response status is 403 with media type "application/problem+json"                                                               # works.magrathea.git.acceptance.RepositoryRestSteps.responseStatus403WithMediaType(java.lang.String)
+  ✔ And its type is "urn:magrathea-git:problem:forbidden"                                                                                   # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.typeIs(java.lang.String)
+  ✔ And no browser-held principal name, namespace path, prior page, or previously emitted capability link is used as authorization evidence # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.noBrowserHeldEvidenceUsed()
+
+1 scenarios (1 passed)
+10 steps (10 passed)
+0m 0.38s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-026 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: Conceal absent and unreadable repositories behind one generic safe 404 problem                                                                     # classpath:features/vanilla-graphical-web.feature:305
+  ✔ Given authenticated principal "alice" submits a request for an absent repository or an unreadable private repository                                     # works.magrathea.git.acceptance.RepositoryRestSteps.principalSubmitsRequestForAbsentOrUnreadableRepository(java.lang.String)
+  ✔ And "alice" has no READ_REPOSITORY capability for that repository                                                                                        # works.magrathea.git.acceptance.RepositoryRestSteps.principalHasNoReadCapability(java.lang.String)
+  ✔ When the API rejects the request                                                                                                                         # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.apiRejectsRequest()
+  ✔ Then the response status is 404                                                                                                                          # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.responseStatusIs(int)
+  ✔ And its media type is "application/problem+json"                                                                                                         # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.mediaTypeIs(java.lang.String)
+  ✔ And its type is "urn:magrathea-git:problem:resource-not-found"                                                                                           # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.typeIs(java.lang.String)
+  ✔ And its title and safe extension shape are stable for that problem type                                                                                  # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.titleAndExtensionShapeAreStable()
+  ✔ And its instance is only an opaque "urn:uuid:<correlation-id>"                                                                                           # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.instanceIsOpaque(java.lang.String)
+  ✔ And the response is indistinguishable for an absent repository and an unreadable repository                                                              # works.magrathea.git.acceptance.RepositoryRestSteps.responseIndistinguishableForAbsentAndUnreadable()
+  ✔ And no repository storage path or canonical route is used as authorization evidence                                                                      # works.magrathea.git.acceptance.RepositoryRestSteps.noRepositoryStoragePathOrCanonicalRouteUsed()
+  ✔ And the response contains no stack trace, database or Git path, hash, token, key material, account-existence detail, or internal authorization reasoning # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.responseContainsNoForbiddenMaterialForGroups()
+
+1 scenarios (1 passed)
+13 steps (13 passed)
+0m 0.33s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-027 @functional-requirement @non-functional-requirement @partial
+Scenario: Fetch one repository by stable identity after route-to-identity resolution before authorization                                                                                               # classpath:features/vanilla-graphical-web.feature:319
+  ✔ Given repository "engineering/platform/security/key-service" has stable repositoryId "22222222-3333-4444-5555-666666666666"                                                                         # works.magrathea.git.acceptance.RepositoryRestSteps.repositoryHasStableRepositoryId(java.lang.String,java.lang.String)
+  ✔ And an inbound canonical route or storage path may be present but authorization uses the resolved stable repository identity, not the route                                                         # works.magrathea.git.acceptance.RepositoryRestSteps.routeOrStoragePathMayBePresentButAuthUsesStableIdentity()
+  ✔ When the administrator requests the repository by its stable repositoryId                                                                                                                           # works.magrathea.git.acceptance.RepositoryRestSteps.administratorRequestsRepositoryByStableRepositoryId()
+  ✔ Then the stable repository identity is resolved before any authorization decision                                                                                                                   # works.magrathea.git.acceptance.RepositoryRestSteps.stableRepositoryIdentityResolvedBeforeAuth()
+  ✔ And the representation is authorized against the stable repository identity at execution time before any projection is built                                                                        # works.magrathea.git.acceptance.RepositoryRestSteps.representationAuthorizedAgainstStableRepositoryIdentity()
+  ✔ And it presents the stable repositoryId, the admitted name, the immutable parent GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a", and the canonical path "engineering/platform/security/key-service" # works.magrathea.git.acceptance.RepositoryRestSteps.presentsStableRepositoryIdNameParentAndCanonicalPath(java.lang.String,java.lang.String)
+  ✔ And it contains no recursive descendant tree                                                                                                                                                        # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.containsNoRecursiveDescendantTree()
+
+1 scenarios (1 passed)
+9 steps (9 passed)
+0m 0.29s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-028 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: Advertise repository HATEOAS links that are authorization-filtered affordances                                                                                             # classpath:features/vanilla-graphical-web.feature:329
+  ✔ Given the configured public origin is "https://git.example.test"                                                                                                                 # works.magrathea.git.acceptance.RestHalApiAndSafeProblemsSteps.configuredPublicOriginIs(java.lang.String)
+  ✔ And the authenticated local administrator may read and create repositories                                                                                                       # works.magrathea.git.acceptance.RepositoryRestSteps.adminMayReadAndCreateRepositories()
+  ✔ And authenticated principal "alice" may list repositories but may not create or read repository details                                                                          # works.magrathea.git.acceptance.RepositoryRestSteps.principalMayListButNotCreateOrRead(java.lang.String)
+  ✔ When the administrator requests a repository detail and "alice" requests the same repository listing                                                                             # works.magrathea.git.acceptance.RepositoryRestSteps.administratorRequestsDetailAndAliceRequestsListing(java.lang.String)
+  ✔ Then the detail representation's "_links" object contains a "self" link using the configured public origin                                                                       # works.magrathea.git.acceptance.RepositoryRestSteps.detailLinksContainsSelfLinkUsingPublicOrigin(java.lang.String,java.lang.String)
+  ✔ And it advertises "urn:magrathea-git:rel:repositories-navigation" and "urn:magrathea-git:rel:create-repository" only because the administrator may read/list/create repositories # works.magrathea.git.acceptance.RepositoryRestSteps.advertisesNavigationAndCreateRels(java.lang.String,java.lang.String)
+  ✔ And the listing requested by "alice" omits the "urn:magrathea-git:rel:create-repository" affordance because she may not create repositories                                      # works.magrathea.git.acceptance.RepositoryRestSteps.aliceListingOmitsCreateAffordance(java.lang.String,java.lang.String)
+  ✔ And every advertised link uses either a registered relation or a "urn:magrathea-git:rel:<kebab-case-name>" relation                                                              # works.magrathea.git.acceptance.RepositoryRestSteps.everyAdvertisedLinkUsesRegisteredOrUrnRelation(java.lang.String)
+  ✔ And each mutation link is only an authorized affordance, not an authorization grant                                                                                              # works.magrathea.git.acceptance.RepositoryRestSteps.eachMutationLinkIsOnlyAuthorizedAffordance()
+  ✔ And following a link repeats authentication, resolution, and execution-time authorization against current state                                                                  # works.magrathea.git.acceptance.RepositoryRestSteps.followingLinkRepeatsAuthorization()
+  ✔ And omitting a link never acts as the enforcement boundary                                                                                                                       # works.magrathea.git.acceptance.RepositoryRestSteps.omittingLinkNeverActsAsEnforcementBoundary()
+
+1 scenarios (1 passed)
+13 steps (13 passed)
+0m 0.31s
+
+@UC-VANILLA-GRAPHICAL-WEB @REQ-WEB-029 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: Serialize repository representations through reactive WebFlux codecs                                                                                        # classpath:features/vanilla-graphical-web.feature:343
+  ✔ Given the namespace-catalog REST endpoints are served by a Spring WebFlux reactive application                                                                    # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.endpointsServedByReactiveApplication()
+  ✔ When the administrator requests a repository representation or listing                                                                                            # works.magrathea.git.acceptance.RepositoryRestSteps.administratorRequestsRepositoryRepresentationOrListing()
+  ✔ Then the response is produced by reactive codecs with media type "application/hal+json" for the repository listing and "application/json" for repository payloads # works.magrathea.git.acceptance.RepositoryRestSteps.producedByReactiveCodecs(java.lang.String,java.lang.String)
+  ✔ And one repository fetch emits one result and one repository-listing request emits one bounded page                                                               # works.magrathea.git.acceptance.RepositoryRestSteps.oneFetchEmitsOneResultAndOneListingEmitsBoundedPage()
+  ✔ And production code does not block an event-loop thread and performs no internal subscribe or block                                                               # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.productionCodeDoesNotBlock()
+  ✔ And blocking persistence or projection work runs behind its dedicated bounded scheduler                                                                           # works.magrathea.git.acceptance.VanillaGraphicalWebSteps.blockingPersistenceRunsBehindDedicatedScheduler()
+
+1 scenarios (1 passed)
+8 steps (8 passed)
+0m 0.33s
+
+[Showing lines 2193-2455 of 2455 (50.0KB limit). Full output: /tmp/pi-bash-77cc35724cd9350c.log]
