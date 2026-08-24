@@ -1,0 +1,10 @@
+Found 1 specification(s) in src/test/java.
+Updated specification support: target/generated-sources/javaspec/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpecSupport.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec describes missing record works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification.
+Spec file: src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java
+Target path: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java
+Generated record skeleton: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java
+Compiled 23 source file(s) to target/javaspec-classes.
+Example results:
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec#it_preserves_the_complete_supplied_readiness_decision (it preserves the complete supplied readiness decision)
+Examples: 1 total, 1 passed, 0 failed, 0 broken, 0 skipped, 0 pending.

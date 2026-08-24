@@ -1,0 +1,29 @@
+command=./mvnw test
+exitCode=0
+log=target/repository-readiness-reactor-test.log
+2c607f7a1e7685fb96ff3b5e61675a60b0bcf756a2daa40abfa4ca76a421d829  target/repository-readiness-reactor-test.log
+[INFO] Magrathea Git :: namespace-catalog-reactive-application SUCCESS [  0.010 s]
+[INFO] Magrathea Git :: namespace-catalog-reactive-infrastructure SUCCESS [  0.008 s]
+[INFO] Magrathea Git :: git-repository-domain ............. SUCCESS [  0.007 s]
+[INFO] Magrathea Git :: git-repository-reactive-repository-application SUCCESS [  0.006 s]
+[INFO] Magrathea Git :: git-repository-reactive-application SUCCESS [  0.009 s]
+[INFO] Magrathea Git :: git-repository-reactive-infrastructure SUCCESS [  0.019 s]
+[INFO] Magrathea Git :: repository-governance-domain ...... SUCCESS [  1.954 s]
+[INFO] repository-governance-reactive-repository-application SUCCESS [  0.011 s]
+[INFO] repository-governance-reactive-application ......... SUCCESS [  0.410 s]
+[INFO] repository-governance-reactive-infrastructure ...... SUCCESS [  0.476 s]
+[INFO] Magrathea Git :: code-review-domain ................ SUCCESS [  0.435 s]
+[INFO] Magrathea Git :: code-review-reactive-repository-application SUCCESS [  0.013 s]
+[INFO] Magrathea Git :: code-review-reactive-application .. SUCCESS [  0.011 s]
+[INFO] Magrathea Git :: code-review-reactive-infrastructure SUCCESS [  0.013 s]
+[INFO] Magrathea Git :: ssh-transport-reactive-application  SUCCESS [  0.007 s]
+[INFO] Magrathea Git :: ssh-transport-reactive-infrastructure SUCCESS [  0.016 s]
+[INFO] Magrathea Git :: web-experience-adapter ............ SUCCESS [  1.007 s]
+[INFO] Magrathea Git :: bootstrap-application ............. SUCCESS [  0.031 s]
+[INFO] Magrathea Git :: acceptance-tests .................. SUCCESS [ 49.062 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  55.137 s
+[INFO] Finished at: 2026-08-24T07:05:23+02:00
+[INFO] ------------------------------------------------------------------------

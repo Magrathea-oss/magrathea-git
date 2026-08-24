@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "cfc14f79-694b-4fc2-955b-15591c3ba552",
+  "parentTraceId": null,
+  "startedAt": "2026-08-24T04:58:01.348Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Fresh retry after clean pre-baseline fingerprint stop. Implement one new-subject behavior: immutable record `works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification` preserves supplied RepositoryId, GroupId parentId, RepositoryName and RepositoryKind as one affirmative complete readiness decision.\n\nAuthority ADR-0017; baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca; approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e; wiki concept SHA 051916534daea8645dbcf8601fc66e504a4b6f71ac15143fb1acea4e6d8c3cdb. Exact clean base commit 46aa54147422b10c4abfd46b0038458616dfb394, tree 38cd7ccc72d637c650241ea45346ffa3d462d732; subject/spec absent.\n\nBefore baseline/edit, from namespace-catalog-domain run fingerprint with `JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec ../bin/javaspec --launcher-fingerprint`; require version 1.0.0-RC4-dev-195937f and JAR SHA 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635. Confirm raw capture.\n\nNew subject: describe first; production absent until run --generate creates the record. One example observes complete exact fact tuple. Record component/implicit accessor generation is one coherent structural value behavior; if manual behavior stubs arise, stop. Do not add null rejection, transition, mismatch/replay, persistence/application. Structural RED then generation GREEN, focused/complete domain/Maven, diagnostics/diff. Stop one behavior, provenance. `datasetRecordingRequested:true`.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-22T03:50:50.190Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+  "trajectoryPolicy": {
+    "schemaVersion": "multi-agent-trajectory-policy-v1",
+    "sha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b"
+  },
+  "initialGit": {
+    "head": "46aa54147422b10c4abfd46b0038458616dfb394",
+    "tree": "38cd7ccc72d637c650241ea45346ffa3d462d732",
+    "statusPorcelainV2": ""
+  }
+}

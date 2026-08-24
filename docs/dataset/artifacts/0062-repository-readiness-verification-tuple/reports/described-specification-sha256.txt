@@ -1,0 +1,1 @@
+8894e56072c89f2cfa62db8da543904ac05f62d83367cef2b6ba1e2b06cd8f08  namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java

@@ -1,0 +1,4 @@
+ .../git/namespace/catalog/domain/RepositoryReadinessVerification.java  | 3 +++
+ 1 file changed, 3 insertions(+)
+ .../RepositoryReadinessVerificationSpec.java       | 26 ++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)

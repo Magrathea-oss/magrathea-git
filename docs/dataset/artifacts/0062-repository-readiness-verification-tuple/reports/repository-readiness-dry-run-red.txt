@@ -1,0 +1,10 @@
+Found 1 specification(s) in src/test/java.
+Would update specification support: target/generated-sources/javaspec/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpecSupport.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec describes missing record works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification.
+Spec file: src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java
+Target path: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java
+Would generate record skeleton: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java
+Dry-run found pending generation/update work; no files were written.
+
+
+Command exited with code 1

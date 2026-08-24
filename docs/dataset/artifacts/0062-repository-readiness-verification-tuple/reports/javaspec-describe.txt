@@ -1,0 +1,5 @@
+Generated specification support: target/generated-sources/javaspec/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpecSupport.java
+Generated specification: src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java
+Specification class: spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec
+Described class: works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification
+No production class was generated. Run `javaspec run` to continue the PHPSpec-style workflow.

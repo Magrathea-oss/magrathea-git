@@ -1,0 +1,4 @@
+validate-bdd-java-episode-v2: PASS
+schema: urn:pi-java-multiagent:bdd-java:episode-v2
+episode: docs/dataset/raw/v2/0062-repository-readiness-verification-tuple.json
+episodeId: 0062-repository-readiness-verification-tuple

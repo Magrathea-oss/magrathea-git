@@ -1,0 +1,1 @@
+ABSENT namespace-catalog-domain/target/repository-readiness-red.json

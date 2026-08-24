@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "javaspec-structural-generation-validation-v1",
+  "traceId": "cfc14f79-694b-4fc2-955b-15591c3ba552",
+  "episodeId": "0062-repository-readiness-verification-tuple",
+  "status": "PASS",
+  "classification": "ONE_COHERENT_STRUCTURAL_VALUE_BEHAVIOR",
+  "subjectClassification": {
+    "boundedContext": "Namespace Catalog",
+    "type": "value object",
+    "identity": "none; structural record value semantics",
+    "invariantsInThisSlice": [
+      "The supplied RepositoryId, parent GroupId, RepositoryName, and RepositoryKind are retained as one exact affirmative decision tuple."
+    ],
+    "consistencyBoundary": "the immutable value itself",
+    "lifecycle": "constructed after complete readiness verification and consumed by the Repository aggregate"
+  },
+  "behavior": "RepositoryReadinessVerification preserves one indivisible supplied four-fact readiness-decision tuple.",
+  "exampleCount": 1,
+  "recordComponents": [
+    {
+      "type": "RepositoryId",
+      "name": "repositoryId"
+    },
+    {
+      "type": "GroupId",
+      "name": "parentId"
+    },
+    {
+      "type": "RepositoryName",
+      "name": "name"
+    },
+    {
+      "type": "RepositoryKind",
+      "name": "kind"
+    }
+  ],
+  "generationActions": [
+    "SPEC_SUPPORT",
+    "TYPE_SKELETON"
+  ],
+  "productionCreationMode": "JAVASPEC_RUN_GENERATE",
+  "describeToolCallId": "call_AN5KlFgiQOILIhrcu3SDyB4U|fc_07a0f1503a00c95e016a8bd00d2c6487d295a1c0499a1b5465",
+  "describeAssistantSequence": 216,
+  "describeResultSequence": 219,
+  "specEditToolCallId": "call_tDTThbIWTVnb10XuJlS24Q7G|fc_07a0f1503a00c95e016a8bd03c5b9887d29a4c98f995dcf14b",
+  "specEditAssistantSequence": 264,
+  "redToolCallId": "call_YPLkTfj6cUJly9eVxb8SNwJi|fc_07a0f1503a00c95e016a8bd059a3e487d2a6e667a52816be00",
+  "redAssistantSequence": 294,
+  "redResultSequence": 297,
+  "generationToolCallId": "call_q1qFEcct6ruCckehcNHEUme5|fc_07a0f1503a00c95e016a8bd06cce9487d2b2b699922fad37dd",
+  "generationAssistantSequence": 312,
+  "generationResultSequence": 315,
+  "generationCommand": "cd namespace-catalog-domain && JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification --example it_preserves_the_complete_supplied_readiness_decision --report target/repository-readiness-green.json --generation-report target/repository-readiness-green-generation.json",
+  "generationOutputLine": "Generated record skeleton: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java",
+  "productionPath": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java",
+  "productionSha256": "fbb80040f9b405871cb8b3cb87ce5446d04ba04d81f39493c8cd486138c3f53d",
+  "specificationPath": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java",
+  "specificationSha256": "c0e36f9c5320a650a5a4f182a4f4246ec01111a8c8d57a42b5e017517bc6470c",
+  "manualProductionShellBeforeGeneration": false,
+  "manualProductionEditAfterGeneration": false,
+  "manualBehaviorStubCount": 0,
+  "pendingStubCount": 0,
+  "pendingGenerationWorkAfterGeneration": 0,
+  "reason": "The four components are constructor facts of one domain-named affirmative tuple. JavaSpec treated them as one record TYPE_SKELETON action, generated all implicit accessors, passed the sole example 1/1 immediately, and left no pending/manual stub. Splitting the tuple would destroy the approved value semantics; no separately implemented behavior was batched."
+}

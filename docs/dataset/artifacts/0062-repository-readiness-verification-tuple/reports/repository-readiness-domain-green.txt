@@ -1,0 +1,36 @@
+Found 8 specification(s) in src/test/java.
+spec.works.magrathea.git.namespace.catalog.domain.GroupSpec describes works.magrathea.git.namespace.catalog.domain.Group; class exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/Group.java
+spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec describes record works.magrathea.git.namespace.catalog.domain.NamespacePath; type exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/NamespacePath.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec describes record works.magrathea.git.namespace.catalog.domain.RepositoryId; type exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryId.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec describes enum works.magrathea.git.namespace.catalog.domain.RepositoryKind; type exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryKind.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec describes record works.magrathea.git.namespace.catalog.domain.RepositoryName; type exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryName.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec describes record works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification; type exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec describes works.magrathea.git.namespace.catalog.domain.Repository; class exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec describes enum works.magrathea.git.namespace.catalog.domain.RepositoryState; type exists.
+Source file: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryState.java
+Compilation up to date (23 source file(s), target/javaspec-classes).
+Example results:
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.GroupSpec#it_admits_a_root_group_with_stable_identity_scope_and_canonical_route (it admits a root group with stable identity scope and canonical route)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.GroupSpec#it_admits_a_subgroup_with_parent_scope_and_derived_ancestor_route (it admits a subgroup with parent scope and derived ancestor route)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec#it_exposes_the_canonical_path_for_ordered_slug_segments (it exposes the canonical path for ordered slug segments)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec#it_retains_the_uuid_supplied_by_the_caller (it retains the uuid supplied by the caller)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec#it_rejects_a_null_uuid (it rejects a null uuid)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec#it_exposes_exactly_the_closed_v0_1_catalogue_in_declaration_order (it exposes exactly the closed v0 1 catalogue in declaration order)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec#it_admits_and_preserves_a_compatible_repository_name_exactly (it admits and preserves a compatible repository name exactly)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec#it_rejects_names_outside_the_compatibility_grammar (it rejects names outside the compatibility grammar)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec#it_preserves_the_complete_supplied_readiness_decision (it preserves the complete supplied readiness decision)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_admits_a_recovery_required_repository_as_a_final_aggregate (it admits a recovery required repository as a final aggregate)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_identity (it retains the supplied repository identity)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_parent_group_identity (it retains the supplied parent group identity)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_name_unchanged (it retains the supplied repository name unchanged)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_retains_the_supplied_repository_kind_unchanged (it retains the supplied repository kind unchanged)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_starts_an_admitted_repository_in_recovery_required_state (it starts an admitted repository in recovery required state)
+  PASSED spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec#it_exposes_exactly_the_catalog_lifecycle_in_order (it exposes exactly the catalog lifecycle in order)
+Examples: 16 total, 16 passed, 0 failed, 0 broken, 0 skipped, 0 pending.

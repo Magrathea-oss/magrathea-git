@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "outcome": "APPLIED",
+  "exitCode": 0,
+  "proceed": true,
+  "actions": [
+    {"kind": "SPEC_SUPPORT", "path": "spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpecSupport.java", "status": "APPLIED"},
+    {"kind": "TYPE_SKELETON", "path": "works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java", "status": "APPLIED"}
+  ],
+  "appliedWrites": 2,
+  "pendingGenerationWork": 0,
+  "pendingStubs": []
+}

@@ -1,0 +1,1529 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0062-repository-readiness-verification-tuple",
+  "parentEpisodeId": null,
+  "continuationId": null,
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v11",
+    "toolRegistryVersion": "sha256:05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+    "initialCommit": "46aa54147422b10c4abfd46b0038458616dfb394",
+    "initialTree": "38cd7ccc72d637c650241ea45346ffa3d462d732",
+    "finalCommit": "46aa54147422b10c4abfd46b0038458616dfb394",
+    "finalTree": "aa7b5acfb5f699917b689a9b1626baade8e2f928",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-195937f",
+      "commit": "195937f0d439d0f154f9e9b5d74219f642f5cb08",
+      "fingerprint": "launcher=1.0.0-RC4-dev-195937f; selectedJar=/home/paperboy/.m2/repository/io/github/jvmspec/javaspec/1.0.0-RC4-dev-195937f/javaspec-1.0.0-RC4-dev-195937f.jar; jarSha256=72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 JavaSpec profile; Maven release 21",
+    "buildTool": "Maven Wrapper",
+    "repositoryStatus": "Clean initial worktree; unchanged HEAD; exactly two authorized additions; sealed patch independently reconstructs tree aa7b5acfb5f699917b689a9b1626baade8e2f928.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Fresh retry after clean pre-baseline fingerprint stop. Implement one new-subject behavior: immutable record `works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification` preserves supplied RepositoryId, GroupId parentId, RepositoryName and RepositoryKind as one affirmative complete readiness decision.\n\nAuthority ADR-0017; baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca; approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e; wiki concept SHA 051916534daea8645dbcf8601fc66e504a4b6f71ac15143fb1acea4e6d8c3cdb. Exact clean base commit 46aa54147422b10c4abfd46b0038458616dfb394, tree 38cd7ccc72d637c650241ea45346ffa3d462d732; subject/spec absent.\n\nBefore baseline/edit, from namespace-catalog-domain run fingerprint with `JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec ../bin/javaspec --launcher-fingerprint`; require version 1.0.0-RC4-dev-195937f and JAR SHA 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635. Confirm raw capture.\n\nNew subject: describe first; production absent until run --generate creates the record. One example observes complete exact fact tuple. Record component/implicit accessor generation is one coherent structural value behavior; if manual behavior stubs arise, stop. Do not add null rejection, transition, mismatch/replay, persistence/application. Structural RED then generation GREEN, focused/complete domain/Maven, diagnostics/diff. Stop one behavior, provenance. `datasetRecordingRequested:true`.",
+    "requirements": [
+      "RepositoryReadinessVerification is an immutable Namespace Catalog value record.",
+      "One instance retains one exact supplied RepositoryId, parent GroupId, RepositoryName, and RepositoryKind as one indivisible affirmative readiness-decision tuple.",
+      "Exactly one JavaSpec example observes record construction and all four tuple facts; null rejection, Repository transition, mismatch/replay, persistence, and application behavior are excluded.",
+      "Because subject and specification are initially absent, JavaSpec describe creates the initial specification and JavaSpec run --generate is the first production creator with the exact generated-skeleton line.",
+      "A meaningful write-free structural RED precedes generation GREEN; generated/selected 1/1, domain/Maven 16/16, reactor, diagnostics, hashes, scope, patch, and tree pass."
+    ],
+    "requirementIds": [
+      "ADR-0017",
+      "BL-REPOSITORY-AGGREGATE-CONFORMANCE-v1",
+      "BL-REPOSITORY-AGGREGATE-SUBORDINATE-DECISIONS-v1"
+    ],
+    "scenarioIds": [],
+    "allowedFiles": [
+      "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java",
+      "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java",
+      "namespace-catalog-domain/target/** (evidence)",
+      "target/repository-readiness-reactor-test.log (evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "Complete immutable spec-driven pure-domain JavaSpec raw events prove exact executable provenance, clean new-subject describe/generate boundaries, one indivisible tuple behavior, meaningful no-write RED, generated record GREEN without manual stubs, broad verification, exact postimages/patch/tree, and passing schema/contracts. Raw behavior is BEHAVIOR_VERIFIED; any SFT view remains unapproved.",
+    "checks": [
+      {
+        "name": "sourceSealCompleteness",
+        "status": "PASS",
+        "evidence": "complete=true, exitCode=0, patchCaptureError=null, 538 events."
+      },
+      {
+        "name": "sourceHashes",
+        "status": "PASS",
+        "evidence": "events=ca3810e7e9c6aa20acf2adad8659f7cc78df62f8fc59659b37e1293b2d48b45e; metadata=97216d4e6cd097831eb93ce279581c0c44ac77dcc446f7681208e8975b5f6f81; seal=ccdf719be5f0860b5a95975380f16cf116ed688b16a045f0bcb034fe7585db6d; patch=5609d4b5b604cb59dbe0dcd85c27cafa9367c17cb8f681f93c50ae3822da5a50."
+      },
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "538 contiguous sorted-key canonical JSON links; final=bc18c1bb2cbcfb2922aecb5f176440cb3c0caae4d33961dcf7bdbd7dff6792ca."
+      },
+      {
+        "name": "toolCallResultPairing",
+        "status": "PASS",
+        "evidence": "88 assistant calls, execution starts/ends, and complete tool observations pair uniquely with exact names and arguments."
+      },
+      {
+        "name": "agentPromptWorkflow",
+        "status": "PASS",
+        "evidence": "RAW_EVENT_STREAM, bdd-java/spec-driven, authoritative prompt v11, known agent definition and tool-registry fingerprints."
+      },
+      {
+        "name": "initialGitBoundary",
+        "status": "PASS",
+        "evidence": "Clean 46aa54147422b10c4abfd46b0038458616dfb394/38cd7ccc72d637c650241ea45346ffa3d462d732; production subject and specification absent from the base tree."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Pre-baseline sequence 33 binds launcher 1.0.0-RC4-dev-195937f, exact selected JAR path, and SHA-256 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635. Source commit 195937f0d439d0f154f9e9b5d74219f642f5cb08 corroborates the embedded short commit but does not substitute for binary provenance."
+      },
+      {
+        "name": "pureDomainTarget",
+        "status": "PASS",
+        "evidence": "Namespace Catalog immutable value record under namespace-catalog-domain; no application, port, adapter, infrastructure, Cucumber, or documentation production path changed."
+      },
+      {
+        "name": "newSubjectDescribeBoundary",
+        "status": "PASS",
+        "evidence": "Both paths were absent; describe at 216/219 created the initial specification and explicitly no production class; generated specification SHA-256 8894e560... was captured."
+      },
+      {
+        "name": "preGenerationAbsence",
+        "status": "PASS",
+        "evidence": "Production remained absent after describe, through the sole specification edit at 264, and after the write-free RED at 297/303."
+      },
+      {
+        "name": "structuralRed",
+        "status": "PASS",
+        "evidence": "Selected Java 21 dry-run exited 1, reported the exact missing record target, proposed one SPEC_SUPPORT and one TYPE_SKELETON action, applied zero writes, and has report SHA-256 f36bf104...."
+      },
+      {
+        "name": "generationFirstProductionCreator",
+        "status": "PASS",
+        "evidence": "run --generate call call_q1qFEcct6ruCckehcNHEUme5|fc_07a0f1503a00c95e016a8bd06cce9487d2b2b699922fad37dd at 312/315 was the first creator and emitted exact line `Generated record skeleton: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java`."
+      },
+      {
+        "name": "coherentRecordTupleException",
+        "status": "PASS",
+        "evidence": "Exactly one JavaSpec example observes construction and retention of one indivisible four-fact affirmative tuple. JavaSpec emitted one TYPE_SKELETON action; the four record components and implicit accessors are the coherent generated value shape, not four manual behavior stubs."
+      },
+      {
+        "name": "manualStubExclusion",
+        "status": "PASS",
+        "evidence": "No write/edit ever targeted production; the sole edit replaced the describe-generated spec placeholder. Generated production has an empty record body, no TODO/null/exception stub, and generation reports pendingStubs=[]."
+      },
+      {
+        "name": "greenVerification",
+        "status": "PASS",
+        "evidence": "Generation GREEN 1/1; independent selected 1/1 with NO_CHANGES; complete Java 21 domain and Maven module 16/16; zero pending work/stubs."
+      },
+      {
+        "name": "reactorVerification",
+        "status": "PASS",
+        "evidence": "Full Maven reactor exit 0 and BUILD SUCCESS; complete log SHA-256 2c607f7a1e7685fb96ff3b5e61675a60b0bcf756a2daa40abfa4ca76a421d829."
+      },
+      {
+        "name": "diagnostics",
+        "status": "PASS",
+        "evidence": "RefactorKit reports No diagnostics; tracked/no-index diff checks pass."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly two authorized added paths; production=fbb80040f9b405871cb8b3cb87ce5446d04ba04d81f39493c8cd486138c3f53d, specification=c0e36f9c5320a650a5a4f182a4f4246ec01111a8c8d57a42b5e017517bc6470c, patch=5609d4b5b604cb59dbe0dcd85c27cafa9367c17cb8f681f93c50ae3822da5a50."
+      },
+      {
+        "name": "worktreeTreeBinding",
+        "status": "PASS",
+        "evidence": "In-memory Git reconstruction from base tree plus exact postimages yields aa7b5acfb5f699917b689a9b1626baade8e2f928."
+      },
+      {
+        "name": "reports",
+        "status": "PASS",
+        "evidence": "All ten hash-bound baseline/RED/GREEN/domain/reactor reports exist with exact sealed observation hashes."
+      },
+      {
+        "name": "agentContracts",
+        "status": "PASS",
+        "evidence": "Exact installed validator source executed via a temporary runner because the shell path guard blocks direct installed-path commands; output SHA-256 2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19."
+      },
+      {
+        "name": "independentApprovalBoundary",
+        "status": "PASS",
+        "evidence": "Raw behavior may be BEHAVIOR_VERIFIED; any derived SFT remains unapproved pending a separate dataset-curator run."
+      },
+      {
+        "name": "promptVersionNote",
+        "status": "WARN",
+        "evidence": "Handoff implementationPromptVersion says v9; authoritative runtime metadata binds prompt v11."
+      },
+      {
+        "name": "baselineProfileRecovery",
+        "status": "WARN",
+        "evidence": "One unprofiled whole-domain attempt selected Java 8 and exited 64 without executing examples; explicit Java 21 baseline passed before describe or edits."
+      },
+      {
+        "name": "sealTreeSemantics",
+        "status": "WARN",
+        "evidence": "seal.finalGit.tree records unchanged HEAD tree 38cd7ccc72d637c650241ea45346ffa3d462d732; exact patch/postimages independently reconstruct dirty-worktree tree aa7b5acfb5f699917b689a9b1626baade8e2f928."
+      },
+      {
+        "name": "dryRunRunnerReport",
+        "status": "WARN",
+        "evidence": "The dry-run intentionally emitted no runner report because it did not execute examples; its complete command output and f36bf104... generation report establish structural RED."
+      },
+      {
+        "name": "rawPrivacyBoundary",
+        "status": "WARN",
+        "evidence": "Immutable raw stream retains 192 private-home and 0 temporary-path textual occurrences; derived messages require separate neutralization. Harness trailer findings=0."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 0,
+      "timestamp": "2026-08-24T04:58:01.928Z",
+      "eventType": "runtime_metadata",
+      "actor": "trajectory-harness",
+      "toolName": null,
+      "arguments": null,
+      "result": "openai-codex/gpt-5.6-sol; max; contextWindow=272000",
+      "exitCode": 0,
+      "summary": "Provider/model, max thinking, context window, system prompt, tool registry, and working-directory hashes were bound."
+    },
+    {
+      "sequence": 15,
+      "timestamp": "2026-08-24T04:58:24.921Z",
+      "eventType": "capture_environment",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "RAW_EVENT_STREAM cfc14f79-694b-4fc2-955b-15591c3ba552",
+      "exitCode": 0,
+      "summary": "Raw capture availability and exact source paths were confirmed before baseline."
+    },
+    {
+      "sequence": 21,
+      "timestamp": "2026-08-24T04:58:27.802Z",
+      "eventType": "initial_git_status",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "clean",
+      "exitCode": 0,
+      "summary": "The isolated initial worktree was clean."
+    },
+    {
+      "sequence": 27,
+      "timestamp": "2026-08-24T04:58:31.139Z",
+      "eventType": "initial_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "46aa54147422b10c4abfd46b0038458616dfb394/38cd7ccc72d637c650241ea45346ffa3d462d732",
+      "exitCode": 0,
+      "summary": "The exact approved base commit/tree matched."
+    },
+    {
+      "sequence": 33,
+      "timestamp": "2026-08-24T04:58:36.709Z",
+      "eventType": "launcher_fingerprint",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "1.0.0-RC4-dev-195937f; selected JAR SHA-256 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635",
+      "exitCode": 0,
+      "summary": "The exact selected JavaSpec executable was fingerprinted before baseline."
+    },
+    {
+      "sequence": 87,
+      "timestamp": "2026-08-24T04:59:18.581Z",
+      "eventType": "authority_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "feb69eba... / 43b50f6b... / 05191653...",
+      "exitCode": 0,
+      "summary": "Baseline, approval, and wiki concept hashes matched the delegated task."
+    },
+    {
+      "sequence": 123,
+      "timestamp": "2026-08-24T04:59:41.658Z",
+      "eventType": "new_subject_absence",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "both absent",
+      "exitCode": 0,
+      "summary": "Production subject and specification were both absent before authoring."
+    },
+    {
+      "sequence": 189,
+      "timestamp": "2026-08-24T05:00:25.073Z",
+      "eventType": "repository_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "6/6",
+      "exitCode": 0,
+      "summary": "Existing Repository behavior passed 6/6."
+    },
+    {
+      "sequence": 195,
+      "timestamp": "2026-08-24T05:00:28.857Z",
+      "eventType": "baseline_profile_mismatch",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "Java 8 incompatible with records",
+      "exitCode": 64,
+      "summary": "An unprofiled whole-domain attempt selected Java 8 and stopped in compatibility preflight without executing examples."
+    },
+    {
+      "sequence": 201,
+      "timestamp": "2026-08-24T05:00:39.258Z",
+      "eventType": "domain_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "15/15",
+      "exitCode": 0,
+      "summary": "The corrected explicit Java 21 complete-domain baseline passed 15/15."
+    },
+    {
+      "sequence": 207,
+      "timestamp": "2026-08-24T05:00:47.469Z",
+      "eventType": "maven_test_compile_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "BUILD SUCCESS",
+      "exitCode": 0,
+      "summary": "Maven module test compilation passed before authoring."
+    },
+    {
+      "sequence": 213,
+      "timestamp": "2026-08-24T05:00:54.567Z",
+      "eventType": "maven_domain_baseline",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "15 tests; BUILD SUCCESS",
+      "exitCode": 0,
+      "summary": "Maven module baseline passed 15/15 before authoring."
+    },
+    {
+      "sequence": 219,
+      "timestamp": "2026-08-24T05:01:02.297Z",
+      "eventType": "javaspec_describe",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "javaspec describe works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification",
+        "toolCallId": "call_AN5KlFgiQOILIhrcu3SDyB4U|fc_07a0f1503a00c95e016a8bd00d2c6487d295a1c0499a1b5465"
+      },
+      "result": "Generated specification; no production class generated",
+      "exitCode": 0,
+      "summary": "JavaSpec describe was the first authoring action and created only the initial specification/support."
+    },
+    {
+      "sequence": 225,
+      "timestamp": "2026-08-24T05:01:05.980Z",
+      "eventType": "described_specification",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "it_is_initializable placeholder",
+      "exitCode": 0,
+      "summary": "The generated one-placeholder initial specification was observed directly."
+    },
+    {
+      "sequence": 231,
+      "timestamp": "2026-08-24T05:01:10.307Z",
+      "eventType": "post_describe_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "production-absent",
+      "exitCode": 0,
+      "summary": "Production remained absent after describe."
+    },
+    {
+      "sequence": 261,
+      "timestamp": "2026-08-24T05:01:35.083Z",
+      "eventType": "described_specification_hash",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "8894e56072c89f2cfa62db8da543904ac05f62d83367cef2b6ba1e2b06cd8f08",
+      "exitCode": 0,
+      "summary": "The describe-generated specification preimage was hash-bound."
+    },
+    {
+      "sequence": 267,
+      "timestamp": "2026-08-24T05:01:53.427Z",
+      "eventType": "specification_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java",
+        "toolCallId": "call_tDTThbIWTVnb10XuJlS24Q7G|fc_07a0f1503a00c95e016a8bd03c5b9887d29a4c98f995dcf14b"
+      },
+      "result": "one block replaced",
+      "exitCode": 0,
+      "summary": "One bounded edit replaced the generated placeholder with exactly one tuple-retention example."
+    },
+    {
+      "sequence": 291,
+      "timestamp": "2026-08-24T05:02:09.918Z",
+      "eventType": "authored_specification_patch",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "26-line one-example specification addition",
+      "exitCode": 0,
+      "summary": "The complete untracked specification showed one example and no production file."
+    },
+    {
+      "sequence": 297,
+      "timestamp": "2026-08-24T05:02:19.536Z",
+      "eventType": "structural_red",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "toolCallId": "call_YPLkTfj6cUJly9eVxb8SNwJi|fc_07a0f1503a00c95e016a8bd059a3e487d2a6e667a52816be00",
+        "mode": "--dry-run --compile --profile java21"
+      },
+      "result": "RED; TYPE_SKELETON planned; no writes",
+      "exitCode": 1,
+      "summary": "Selected Java 21 dry-run reported the exact missing record and wrote no files."
+    },
+    {
+      "sequence": 303,
+      "timestamp": "2026-08-24T05:02:23.336Z",
+      "eventType": "post_red_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "production-still-absent-after-red",
+      "exitCode": 0,
+      "summary": "Production remained absent after structural RED."
+    },
+    {
+      "sequence": 309,
+      "timestamp": "2026-08-24T05:02:29.124Z",
+      "eventType": "red_generation_report",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": {
+        "outcome": "PLANNED",
+        "exitCode": 1,
+        "appliedWrites": 0,
+        "pendingGenerationWork": 2,
+        "pendingStubs": [],
+        "sha256": "f36bf104d79c7dc4366c4f87a92b1c3641377ad2e48612a399c2da886bc56814"
+      },
+      "exitCode": 0,
+      "summary": "The RED report contained only proposed support/type actions, zero writes, and zero stubs."
+    },
+    {
+      "sequence": 315,
+      "timestamp": "2026-08-24T05:02:39.269Z",
+      "eventType": "javaspec_generation_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "toolCallId": "call_q1qFEcct6ruCckehcNHEUme5|fc_07a0f1503a00c95e016a8bd06cce9487d2b2b699922fad37dd",
+        "command": "cd namespace-catalog-domain && JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification --example it_preserves_the_complete_supplied_readiness_decision --report target/repository-readiness-green.json --generation-report target/repository-readiness-green-generation.json"
+      },
+      "result": "Generated record skeleton: src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java; 1/1 passed",
+      "exitCode": 0,
+      "summary": "JavaSpec run --generate was the first production creator, emitted the exact record-skeleton line, and passed the sole example 1/1."
+    },
+    {
+      "sequence": 321,
+      "timestamp": "2026-08-24T05:02:42.549Z",
+      "eventType": "generation_report",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": {
+        "outcome": "APPLIED",
+        "appliedWrites": 2,
+        "pendingGenerationWork": 0,
+        "pendingStubs": []
+      },
+      "exitCode": 0,
+      "summary": "Applied generation reported one support action, one type skeleton, zero pending work, and zero stubs."
+    },
+    {
+      "sequence": 327,
+      "timestamp": "2026-08-24T05:02:46.226Z",
+      "eventType": "generated_production",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "record RepositoryReadinessVerification(RepositoryId repositoryId, GroupId parentId, RepositoryName name, RepositoryKind kind) { }",
+      "exitCode": 0,
+      "summary": "The production postimage was exactly an empty-body four-component Java record."
+    },
+    {
+      "sequence": 363,
+      "timestamp": "2026-08-24T05:03:25.907Z",
+      "eventType": "post_generation_scope",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "two untracked authorized paths",
+      "exitCode": 0,
+      "summary": "Exactly the two authorized new paths were present."
+    },
+    {
+      "sequence": 369,
+      "timestamp": "2026-08-24T05:03:39.871Z",
+      "eventType": "focused_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "1/1",
+      "exitCode": 0,
+      "summary": "Independent selected verification passed 1/1."
+    },
+    {
+      "sequence": 375,
+      "timestamp": "2026-08-24T05:03:42.787Z",
+      "eventType": "focused_no_generation",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "NO_CHANGES; pendingStubs=[]",
+      "exitCode": 0,
+      "summary": "Selected generation report was NO_CHANGES with zero pending work/stubs."
+    },
+    {
+      "sequence": 381,
+      "timestamp": "2026-08-24T05:03:49.123Z",
+      "eventType": "domain_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "16/16",
+      "exitCode": 0,
+      "summary": "Complete Java 21 domain verification passed 16/16."
+    },
+    {
+      "sequence": 387,
+      "timestamp": "2026-08-24T05:03:52.095Z",
+      "eventType": "domain_no_generation",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "NO_CHANGES; pendingStubs=[]",
+      "exitCode": 0,
+      "summary": "Complete-domain generation report was NO_CHANGES with zero pending work/stubs."
+    },
+    {
+      "sequence": 393,
+      "timestamp": "2026-08-24T05:04:03.153Z",
+      "eventType": "maven_domain_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "16 tests; BUILD SUCCESS",
+      "exitCode": 0,
+      "summary": "Maven module verification passed 16/16."
+    },
+    {
+      "sequence": 405,
+      "timestamp": "2026-08-24T05:04:12.660Z",
+      "eventType": "diagnostics",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "No diagnostics.",
+      "exitCode": 0,
+      "summary": "RefactorKit reported no diagnostics."
+    },
+    {
+      "sequence": 411,
+      "timestamp": "2026-08-24T05:05:23.467Z",
+      "eventType": "maven_reactor_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "exitCode=0; BUILD SUCCESS; log SHA-256 2c607f7a1e7685fb96ff3b5e61675a60b0bcf756a2daa40abfa4ca76a421d829",
+      "exitCode": 0,
+      "summary": "The complete Maven reactor passed and its full log was hash-bound."
+    },
+    {
+      "sequence": 423,
+      "timestamp": "2026-08-24T05:05:51.744Z",
+      "eventType": "generated_support_inspection",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "repositoryId(), parentId(), name(), kind(); no pending stub",
+      "exitCode": 0,
+      "summary": "Generated support exposed the four implicit record accessors and no behavior stub."
+    },
+    {
+      "sequence": 429,
+      "timestamp": "2026-08-24T05:05:56.410Z",
+      "eventType": "postimage_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "fbb80040f9b405871cb8b3cb87ce5446d04ba04d81f39493c8cd486138c3f53d/c0e36f9c5320a650a5a4f182a4f4246ec01111a8c8d57a42b5e017517bc6470c",
+      "exitCode": 0,
+      "summary": "Production and specification postimage hashes matched the delegated tuple."
+    },
+    {
+      "sequence": 435,
+      "timestamp": "2026-08-24T05:06:03.170Z",
+      "eventType": "report_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "ten exact report hashes",
+      "exitCode": 0,
+      "summary": "Baseline, RED, GREEN, focused, domain, and reactor evidence hashes were captured together."
+    },
+    {
+      "sequence": 441,
+      "timestamp": "2026-08-24T05:06:07.688Z",
+      "eventType": "dry_run_report_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "repository-readiness-red.json absent",
+      "exitCode": 0,
+      "summary": "No runner report existed for the non-executing dry-run; its generation report is authoritative structural RED."
+    },
+    {
+      "sequence": 477,
+      "timestamp": "2026-08-24T05:06:35.939Z",
+      "eventType": "bounded_diff_stat",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "two added files; 29 insertions",
+      "exitCode": 0,
+      "summary": "The exact delta was 3 production lines and 26 specification lines."
+    },
+    {
+      "sequence": 483,
+      "timestamp": "2026-08-24T05:06:39.505Z",
+      "eventType": "final_scope",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "two untracked authorized paths",
+      "exitCode": 0,
+      "summary": "Final scope remained exactly the two authorized new paths."
+    },
+    {
+      "sequence": 489,
+      "timestamp": "2026-08-24T05:06:56.154Z",
+      "eventType": "final_tree",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "aa7b5acfb5f699917b689a9b1626baade8e2f928",
+      "exitCode": 0,
+      "summary": "A temporary alternate index computed the expected dirty-worktree tree."
+    },
+    {
+      "sequence": 501,
+      "timestamp": "2026-08-24T05:07:14.096Z",
+      "eventType": "structural_symbols",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "record + one example + generated accessors",
+      "exitCode": 0,
+      "summary": "RefactorKit identified one production record and one specification example; generated support contained the four accessors."
+    },
+    {
+      "sequence": 507,
+      "timestamp": "2026-08-24T05:07:24.932Z",
+      "eventType": "capture_final_presence",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "capture-present",
+      "exitCode": 0,
+      "summary": "Raw event and metadata files remained present before handoff."
+    },
+    {
+      "sequence": 525,
+      "timestamp": "2026-08-24T05:08:01.607Z",
+      "eventType": "final_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "46aa54147422b10c4abfd46b0038458616dfb394",
+      "exitCode": 0,
+      "summary": "HEAD remained unchanged and only the two source/spec paths were untracked."
+    },
+    {
+      "sequence": 534,
+      "timestamp": "2026-08-24T05:10:17.376Z",
+      "eventType": "implementation_handoff",
+      "actor": "spec-driven",
+      "toolName": null,
+      "arguments": null,
+      "result": "ONE_EXTERNALLY_MEANINGFUL_BEHAVIOR_COMPLETE",
+      "exitCode": 0,
+      "summary": "Spec-driven returned implemented-and-validated with one behavior, exact provenance, exclusions, hashes, and verification evidence."
+    },
+    {
+      "sequence": 537,
+      "timestamp": "2026-08-24T05:10:20.502Z",
+      "eventType": "process_exit",
+      "actor": "trajectory-harness",
+      "toolName": null,
+      "arguments": null,
+      "result": "exitCode=0",
+      "exitCode": 0,
+      "summary": "Spec-driven exited successfully; the harness then completed the immutable seal."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/sealed-worktree.patch",
+      "sha256": "5609d4b5b604cb59dbe0dcd85c27cafa9367c17cb8f681f93c50ae3822da5a50",
+      "byteSize": 2319,
+      "description": "Complete immutable harness-sealed two-added-path worktree patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/bounded-behavior.patch",
+      "sha256": "5609d4b5b604cb59dbe0dcd85c27cafa9367c17cb8f681f93c50ae3822da5a50",
+      "byteSize": 2319,
+      "description": "Byte-identical bounded one-behavior patch."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "cd namespace-catalog-domain && JAVASPEC_REPO=<captured-javaspec-repository> ../bin/javaspec --launcher-fingerprint",
+        "exitCode": 0,
+        "summary": "Exact launcher version, selected JAR path, and required SHA-256 matched before baseline."
+      },
+      {
+        "command": "selected Repository JavaSpec baseline",
+        "exitCode": 0,
+        "summary": "6/6 passed."
+      },
+      {
+        "command": "complete domain JavaSpec baseline --profile java21",
+        "exitCode": 0,
+        "summary": "15/15 passed."
+      },
+      {
+        "command": "./mvnw -pl namespace-catalog-domain test-compile",
+        "exitCode": 0,
+        "summary": "BUILD SUCCESS before authoring."
+      },
+      {
+        "command": "./mvnw -pl namespace-catalog-domain test (baseline)",
+        "exitCode": 0,
+        "summary": "15/15 passed before authoring."
+      },
+      {
+        "command": "javaspec describe works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification",
+        "exitCode": 0,
+        "summary": "Generated initial specification; production remained absent."
+      },
+      {
+        "command": "selected javaspec run --dry-run --compile --profile java21",
+        "exitCode": 1,
+        "summary": "Meaningful structural RED; zero writes; one TYPE_SKELETON plus support proposed."
+      },
+      {
+        "command": "cd namespace-catalog-domain && JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec ../bin/javaspec run --generate --compile --profile java21 --formatter pretty --stop-on-failure --class works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification --example it_preserves_the_complete_supplied_readiness_decision --report target/repository-readiness-green.json --generation-report target/repository-readiness-green-generation.json",
+        "exitCode": 0,
+        "summary": "First production creation; exact generated record line; 1/1 passed; zero pending stubs."
+      },
+      {
+        "command": "selected post-generation JavaSpec without generation",
+        "exitCode": 0,
+        "summary": "1/1 passed; NO_CHANGES; zero pending work/stubs."
+      },
+      {
+        "command": "complete domain JavaSpec --profile java21",
+        "exitCode": 0,
+        "summary": "16/16 passed; zero pending work/stubs."
+      },
+      {
+        "command": "./mvnw -pl namespace-catalog-domain test (GREEN)",
+        "exitCode": 0,
+        "summary": "16/16 passed; BUILD SUCCESS."
+      },
+      {
+        "command": "refactorkit diagnostics namespace-catalog-domain",
+        "exitCode": 0,
+        "summary": "No diagnostics."
+      },
+      {
+        "command": "./mvnw test",
+        "exitCode": 0,
+        "summary": "Complete reactor BUILD SUCCESS; full log hash bound."
+      },
+      {
+        "command": "independent source/postimage/patch/tree validation",
+        "exitCode": 0,
+        "summary": "Exact two-file patch and reconstructed tree aa7b5acfb5f699917b689a9b1626baade8e2f928 passed."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/trace-validation.json",
+        "sha256": "766e56b346fc8927473e7e856b714d2a9b5c4b37a2a76a52f1aa04bb911c7c83",
+        "mediaType": "application/json",
+        "byteSize": 18648,
+        "description": "Independent complete trace validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/structural-generation-validation.json",
+        "sha256": "09238f65370f946fed4a99370a3a571f61371fc1a7aee512fbfc127d6b38f324",
+        "mediaType": "application/json",
+        "byteSize": 3715,
+        "description": "Independent coherent structural value-behavior validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/agent-contract-validation.txt",
+        "sha256": "2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19",
+        "mediaType": "text/plain",
+        "byteSize": 774,
+        "description": "Installed agent-contract validator PASS."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/authority-hashes.txt",
+        "sha256": "063dff86c48a105582198b98137d9e696ff6132c3b9368e509886d3fa9ea27c4",
+        "mediaType": "text/plain",
+        "byteSize": 400,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/default-profile-stop.txt",
+        "sha256": "b2337002724d9be4d68b4664a5ecba36260e175ae725c1d57a1c9c948f911454",
+        "mediaType": "text/plain",
+        "byteSize": 965,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/described-specification-sha256.txt",
+        "sha256": "3314e17c25771fe1677c472801db62b1ed8e10521016aa3be325bf6606e35827",
+        "mediaType": "text/plain",
+        "byteSize": 196,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/described-specification.java",
+        "sha256": "8894e56072c89f2cfa62db8da543904ac05f62d83367cef2b6ba1e2b06cd8f08",
+        "mediaType": "text/x-java-source",
+        "byteSize": 359,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/domain-baseline-java21.txt",
+        "sha256": "556016a396c79ef355dfcd960ee968738386b4b3f4acecf1462704dbc5cd8a26",
+        "mediaType": "text/plain",
+        "byteSize": 4655,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/final-diff-stat.txt",
+        "sha256": "76acbc8ef1b26d1ca1d402de2d16ffec597f98e213e8fdf412d936a1d08fff0b",
+        "mediaType": "text/plain",
+        "byteSize": 227,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/final-scope.txt",
+        "sha256": "c576900dfae90f11d52164a78328997eb3444714a91f82a6c92b4f1501e61c9a",
+        "mediaType": "text/plain",
+        "byteSize": 255,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/final-symbols.txt",
+        "sha256": "b01274ae1e73eae0836f222f00f7a32d8633f21fdbc81387c60e8223d9e0b086",
+        "mediaType": "text/plain",
+        "byteSize": 4650,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/final-tree.txt",
+        "sha256": "3e1c008bc4f3eb777c80c52facf4701d9909c9f1a6ab92df1f6d393cdad7f764",
+        "mediaType": "text/plain",
+        "byteSize": 156,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/full-maven-reactor-test.log",
+        "sha256": "2c607f7a1e7685fb96ff3b5e61675a60b0bcf756a2daa40abfa4ca76a421d829",
+        "mediaType": "text/plain",
+        "byteSize": 542583,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/generated-production.java",
+        "sha256": "fbb80040f9b405871cb8b3cb87ce5446d04ba04d81f39493c8cd486138c3f53d",
+        "mediaType": "text/x-java-source",
+        "byteSize": 192,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/generated-support.java",
+        "sha256": "6fed72ac1ea65b45c755719a9a60df05bad7e856c58f4c2ac149f689af0d4be1",
+        "mediaType": "text/x-java-source",
+        "byteSize": 3897,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/initial-subject-absence.txt",
+        "sha256": "cefc575e1d923feca8544768a0b3c985ce5a3d6f4b3334eb0e26f9d00228dec5",
+        "mediaType": "text/plain",
+        "byteSize": 265,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/javaspec-describe.txt",
+        "sha256": "db66b3acc3c4f8561d632ee8d83037617e6b95c38d17d4baf334a5de4898c023",
+        "mediaType": "text/plain",
+        "byteSize": 590,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/javaspec-domain-baseline-java21.json",
+        "sha256": "918787ab3893de2fe0459b66e008863bae38a25bfc70b41d8e859d863330e9bd",
+        "mediaType": "application/json",
+        "byteSize": 20034,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/javaspec-repository-baseline.json",
+        "sha256": "4eb5ec6fe72352e98ff2e8ea086b89958ddc854cfdcdda8fb19542bf23debeee",
+        "mediaType": "application/json",
+        "byteSize": 7036,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/launcher-fingerprint.txt",
+        "sha256": "7179c872df33b0794cd4f118ae7818a4992b974f2fedba3aa1e396ea81294135",
+        "mediaType": "text/plain",
+        "byteSize": 274,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/maven-domain-baseline.txt",
+        "sha256": "e5e86e91f89d0ba71e9d08cb24437f56b370bcd18346e2565e9e6278c8243330",
+        "mediaType": "text/plain",
+        "byteSize": 4339,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/maven-domain-green.txt",
+        "sha256": "4ebb713274d0b953ec180cf15fd650b4f825fa7ce9435715f29652409dda38f3",
+        "mediaType": "text/plain",
+        "byteSize": 4811,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/maven-reactor-tail.txt",
+        "sha256": "30c95106d90b0b78d0eaf3abad3e60afc8336a511a1658e93939d8cf7ee293ca",
+        "mediaType": "text/plain",
+        "byteSize": 2081,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/maven-test-compile-baseline.txt",
+        "sha256": "6f0a25f7d43ec4eb9d179f4624686fb171ffed6fb348d638a442b8c4c241776d",
+        "mediaType": "text/plain",
+        "byteSize": 2275,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/post-describe-production-absence.txt",
+        "sha256": "8cead674702aa219f34eb5c5c4d21697ba6abcb9640992d105a1e74ca094097b",
+        "mediaType": "text/plain",
+        "byteSize": 18,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/post-edit-hashes.txt",
+        "sha256": "0ee904c944b49c72c85d9186e7243b5c3a282ed84f394b59e837e9729e04f899",
+        "mediaType": "text/plain",
+        "byteSize": 383,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/post-generation-scope.txt",
+        "sha256": "c576900dfae90f11d52164a78328997eb3444714a91f82a6c92b4f1501e61c9a",
+        "mediaType": "text/plain",
+        "byteSize": 255,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/post-red-production-absence.txt",
+        "sha256": "1d27b6f99e5a3133d5bba3d7fbc35607af1eae711e142146e56c070c7176b2bf",
+        "mediaType": "text/plain",
+        "byteSize": 34,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/red-runner-report-absence.txt",
+        "sha256": "892a3cc11522214f586d68c61ced1d89a071c4ac6e495d29e44e9d2751f5c96b",
+        "mediaType": "text/plain",
+        "byteSize": 69,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/refactorkit-diagnostics.txt",
+        "sha256": "c0d8fe2f7f3f4844e6d3dc6452b67260adad6b10265fb84c0182a81009272bbb",
+        "mediaType": "text/plain",
+        "byteSize": 16,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/report-hashes.txt",
+        "sha256": "ca9f6c901c0e1b62706422badb8f2a25a573bad4330012a968fe708c7fb569e9",
+        "mediaType": "text/plain",
+        "byteSize": 1388,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-baseline.txt",
+        "sha256": "57a333e44c9347e50fd4d6deefa7687be9de90cc66fccdd27078fb0835d703cb",
+        "mediaType": "text/plain",
+        "byteSize": 1514,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-domain-green.txt",
+        "sha256": "f2a00e159c5035b86e8eec3af32e332f9cf806394a2fd7b26cfb8803aa8f2202",
+        "mediaType": "text/plain",
+        "byteSize": 5163,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-domain-verification-generation.json",
+        "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+        "mediaType": "application/json",
+        "byteSize": 179,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-domain-verification.json",
+        "sha256": "71a428b97810d01d0711f980232fde03796c8fb5a115fe7f978097ac61a8b91b",
+        "mediaType": "application/json",
+        "byteSize": 21866,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-dry-run-red.txt",
+        "sha256": "c6dd7ae59ad58e8d26e212eb7609020757de8cb803a6e6bfda579155b831b5e4",
+        "mediaType": "text/plain",
+        "byteSize": 850,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-focused-green.txt",
+        "sha256": "5b5e906790a54ef2ccd2a357c0db4d7a89c89a2ab7ab40f9926205e2d35d8beb",
+        "mediaType": "text/plain",
+        "byteSize": 708,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-focused-verification-generation.json",
+        "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+        "mediaType": "application/json",
+        "byteSize": 179,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-focused-verification.json",
+        "sha256": "81720ed499bba1f7ca3114115ba49a660e56db2b5a7530bfd14b9ea3ea633608",
+        "mediaType": "application/json",
+        "byteSize": 2250,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-generation-green.txt",
+        "sha256": "567015612e0001af1a6ae23c9bba0864ad5d479fd6ef35dae527229cc96aefab",
+        "mediaType": "text/plain",
+        "byteSize": 1091,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-green-generation.json",
+        "sha256": "43ecfcafcd8bd509066a3090dce242823fcb917d8322dd8267295c670f25ee0f",
+        "mediaType": "application/json",
+        "byteSize": 483,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-green.json",
+        "sha256": "06d93a9e71aeaab7ef8092e80996b057d61a1731c2b8589a6b120cb2510ee888",
+        "mediaType": "application/json",
+        "byteSize": 2250,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      },
+      {
+        "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-red-generation.json",
+        "sha256": "f36bf104d79c7dc4366c4f87a92b1c3641377ad2e48612a399c2da886bc56814",
+        "mediaType": "application/json",
+        "byteSize": 486,
+        "description": "Hash-bound report or exact sealed tool observation for this behavior."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "RepositoryReadinessVerification tuple retention is verified as one coherent generated record behavior with strict describe/generate provenance, meaningful structural RED, broad GREEN, no manual stubs, exact scope, and sealed-patch tree reconstruction."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": 272000,
+    "peakContextTokens": 80415,
+    "totalInputTokens": 128011,
+    "cachedInputTokens": 4425728,
+    "outputTokens": 20401,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 89
+  },
+  "curation": {
+    "status": "BEHAVIOR_VERIFIED",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "Independent dataset-curator review is pending; dataset-writer did not self-approve.",
+      "seal.finalGit.tree records the base tree; independent reconstruction yields aa7b5acfb5f699917b689a9b1626baade8e2f928.",
+      "One unprofiled whole-domain baseline attempt selected Java 8 and exited 64 without executing examples; the explicit Java 21 baseline passed before authoring.",
+      "The structural dry-run intentionally emitted no runner report; complete command output and the f36bf104... generation report are authoritative RED evidence.",
+      "The four generated record components are accepted only as one indivisible tuple behavior because JavaSpec emitted one TYPE_SKELETON action and zero pending/manual stubs.",
+      "Handoff implementation prompt v9 differs from authoritative runtime prompt v11.",
+      "Raw private paths are retained immutably; the candidate is separately neutralized.",
+      "Null-fact rejection and Repository transition behavior remain excluded continuation work.",
+      "No RL, preference, evaluation, reward, or promotion artifact was emitted."
+    ],
+    "sftEligibility": {
+      "status": "DERIVATION_ELIGIBLE",
+      "reason": "RAW_EVENT_STREAM provenance, exact new-subject describe/generate boundary, coherent one-tuple structural RED/GREEN, reports, scope, patch/tree, schema/contracts, and sanitizable privacy gates pass."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No evaluation artifact or independent approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/events.jsonl",
+      "sha256": "ca3810e7e9c6aa20acf2adad8659f7cc78df62f8fc59659b37e1293b2d48b45e",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 980294,
+      "description": "Immutable sealed raw event stream."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/metadata.json",
+      "sha256": "97216d4e6cd097831eb93ce279581c0c44ac77dcc446f7681208e8975b5f6f81",
+      "mediaType": "application/json",
+      "byteSize": 2658,
+      "description": "Immutable trajectory metadata."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/seal.json",
+      "sha256": "ccdf719be5f0860b5a95975380f16cf116ed688b16a045f0bcb034fe7585db6d",
+      "mediaType": "application/json",
+      "byteSize": 1590,
+      "description": "Immutable complete trajectory seal."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/sealed-worktree.patch",
+      "sha256": "5609d4b5b604cb59dbe0dcd85c27cafa9367c17cb8f681f93c50ae3822da5a50",
+      "mediaType": "text/x-patch",
+      "byteSize": 2319,
+      "description": "Complete harness-sealed tracked/untracked worktree patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/bounded-behavior.patch",
+      "sha256": "5609d4b5b604cb59dbe0dcd85c27cafa9367c17cb8f681f93c50ae3822da5a50",
+      "mediaType": "text/x-patch",
+      "byteSize": 2319,
+      "description": "Byte-identical bounded two-path behavior patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/trace-validation.json",
+      "sha256": "766e56b346fc8927473e7e856b714d2a9b5c4b37a2a76a52f1aa04bb911c7c83",
+      "mediaType": "application/json",
+      "byteSize": 18648,
+      "description": "Independent source hash-chain, chronology, scope, report, patch, privacy, and tree validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/structural-generation-validation.json",
+      "sha256": "09238f65370f946fed4a99370a3a571f61371fc1a7aee512fbfc127d6b38f324",
+      "mediaType": "application/json",
+      "byteSize": 3715,
+      "description": "Independent one-coherent-record-tuple structural-generation exception validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/agent-contract-validation.txt",
+      "sha256": "2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19",
+      "mediaType": "text/plain",
+      "byteSize": 774,
+      "description": "Exact installed workflow-pack agent-contract validator output."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/evidence-summary.md",
+      "sha256": "a919d04a32795016649bc16c538c9f045e0f9f990f53a29243fa2bfd1cdc806c",
+      "mediaType": "text/markdown",
+      "byteSize": 2305,
+      "description": "Human-readable bounded evidence summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/resume-capsule.md",
+      "sha256": "bc18a78462d394327289977f8f23d828cc3b4391c594194aa6be318d316c4572",
+      "mediaType": "text/markdown",
+      "byteSize": 1841,
+      "description": "Safe continuation and curator handoff capsule."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/authority-hashes.txt",
+      "sha256": "063dff86c48a105582198b98137d9e696ff6132c3b9368e509886d3fa9ea27c4",
+      "mediaType": "text/plain",
+      "byteSize": 400,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/default-profile-stop.txt",
+      "sha256": "b2337002724d9be4d68b4664a5ecba36260e175ae725c1d57a1c9c948f911454",
+      "mediaType": "text/plain",
+      "byteSize": 965,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/described-specification-sha256.txt",
+      "sha256": "3314e17c25771fe1677c472801db62b1ed8e10521016aa3be325bf6606e35827",
+      "mediaType": "text/plain",
+      "byteSize": 196,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/described-specification.java",
+      "sha256": "8894e56072c89f2cfa62db8da543904ac05f62d83367cef2b6ba1e2b06cd8f08",
+      "mediaType": "text/x-java-source",
+      "byteSize": 359,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/domain-baseline-java21.txt",
+      "sha256": "556016a396c79ef355dfcd960ee968738386b4b3f4acecf1462704dbc5cd8a26",
+      "mediaType": "text/plain",
+      "byteSize": 4655,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/final-diff-stat.txt",
+      "sha256": "76acbc8ef1b26d1ca1d402de2d16ffec597f98e213e8fdf412d936a1d08fff0b",
+      "mediaType": "text/plain",
+      "byteSize": 227,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/final-scope.txt",
+      "sha256": "c576900dfae90f11d52164a78328997eb3444714a91f82a6c92b4f1501e61c9a",
+      "mediaType": "text/plain",
+      "byteSize": 255,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/final-symbols.txt",
+      "sha256": "b01274ae1e73eae0836f222f00f7a32d8633f21fdbc81387c60e8223d9e0b086",
+      "mediaType": "text/plain",
+      "byteSize": 4650,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/final-tree.txt",
+      "sha256": "3e1c008bc4f3eb777c80c52facf4701d9909c9f1a6ab92df1f6d393cdad7f764",
+      "mediaType": "text/plain",
+      "byteSize": 156,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/full-maven-reactor-test.log",
+      "sha256": "2c607f7a1e7685fb96ff3b5e61675a60b0bcf756a2daa40abfa4ca76a421d829",
+      "mediaType": "text/plain",
+      "byteSize": 542583,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/generated-production.java",
+      "sha256": "fbb80040f9b405871cb8b3cb87ce5446d04ba04d81f39493c8cd486138c3f53d",
+      "mediaType": "text/x-java-source",
+      "byteSize": 192,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/generated-support.java",
+      "sha256": "6fed72ac1ea65b45c755719a9a60df05bad7e856c58f4c2ac149f689af0d4be1",
+      "mediaType": "text/x-java-source",
+      "byteSize": 3897,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/initial-subject-absence.txt",
+      "sha256": "cefc575e1d923feca8544768a0b3c985ce5a3d6f4b3334eb0e26f9d00228dec5",
+      "mediaType": "text/plain",
+      "byteSize": 265,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/javaspec-describe.txt",
+      "sha256": "db66b3acc3c4f8561d632ee8d83037617e6b95c38d17d4baf334a5de4898c023",
+      "mediaType": "text/plain",
+      "byteSize": 590,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/javaspec-domain-baseline-java21.json",
+      "sha256": "918787ab3893de2fe0459b66e008863bae38a25bfc70b41d8e859d863330e9bd",
+      "mediaType": "application/json",
+      "byteSize": 20034,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/javaspec-repository-baseline.json",
+      "sha256": "4eb5ec6fe72352e98ff2e8ea086b89958ddc854cfdcdda8fb19542bf23debeee",
+      "mediaType": "application/json",
+      "byteSize": 7036,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/launcher-fingerprint.txt",
+      "sha256": "7179c872df33b0794cd4f118ae7818a4992b974f2fedba3aa1e396ea81294135",
+      "mediaType": "text/plain",
+      "byteSize": 274,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/maven-domain-baseline.txt",
+      "sha256": "e5e86e91f89d0ba71e9d08cb24437f56b370bcd18346e2565e9e6278c8243330",
+      "mediaType": "text/plain",
+      "byteSize": 4339,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/maven-domain-green.txt",
+      "sha256": "4ebb713274d0b953ec180cf15fd650b4f825fa7ce9435715f29652409dda38f3",
+      "mediaType": "text/plain",
+      "byteSize": 4811,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/maven-reactor-tail.txt",
+      "sha256": "30c95106d90b0b78d0eaf3abad3e60afc8336a511a1658e93939d8cf7ee293ca",
+      "mediaType": "text/plain",
+      "byteSize": 2081,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/maven-test-compile-baseline.txt",
+      "sha256": "6f0a25f7d43ec4eb9d179f4624686fb171ffed6fb348d638a442b8c4c241776d",
+      "mediaType": "text/plain",
+      "byteSize": 2275,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/post-describe-production-absence.txt",
+      "sha256": "8cead674702aa219f34eb5c5c4d21697ba6abcb9640992d105a1e74ca094097b",
+      "mediaType": "text/plain",
+      "byteSize": 18,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/post-edit-hashes.txt",
+      "sha256": "0ee904c944b49c72c85d9186e7243b5c3a282ed84f394b59e837e9729e04f899",
+      "mediaType": "text/plain",
+      "byteSize": 383,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/post-generation-scope.txt",
+      "sha256": "c576900dfae90f11d52164a78328997eb3444714a91f82a6c92b4f1501e61c9a",
+      "mediaType": "text/plain",
+      "byteSize": 255,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/post-red-production-absence.txt",
+      "sha256": "1d27b6f99e5a3133d5bba3d7fbc35607af1eae711e142146e56c070c7176b2bf",
+      "mediaType": "text/plain",
+      "byteSize": 34,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/red-runner-report-absence.txt",
+      "sha256": "892a3cc11522214f586d68c61ced1d89a071c4ac6e495d29e44e9d2751f5c96b",
+      "mediaType": "text/plain",
+      "byteSize": 69,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/refactorkit-diagnostics.txt",
+      "sha256": "c0d8fe2f7f3f4844e6d3dc6452b67260adad6b10265fb84c0182a81009272bbb",
+      "mediaType": "text/plain",
+      "byteSize": 16,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/report-hashes.txt",
+      "sha256": "ca9f6c901c0e1b62706422badb8f2a25a573bad4330012a968fe708c7fb569e9",
+      "mediaType": "text/plain",
+      "byteSize": 1388,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-baseline.txt",
+      "sha256": "57a333e44c9347e50fd4d6deefa7687be9de90cc66fccdd27078fb0835d703cb",
+      "mediaType": "text/plain",
+      "byteSize": 1514,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-domain-green.txt",
+      "sha256": "f2a00e159c5035b86e8eec3af32e332f9cf806394a2fd7b26cfb8803aa8f2202",
+      "mediaType": "text/plain",
+      "byteSize": 5163,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-domain-verification-generation.json",
+      "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "mediaType": "application/json",
+      "byteSize": 179,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-domain-verification.json",
+      "sha256": "71a428b97810d01d0711f980232fde03796c8fb5a115fe7f978097ac61a8b91b",
+      "mediaType": "application/json",
+      "byteSize": 21866,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-dry-run-red.txt",
+      "sha256": "c6dd7ae59ad58e8d26e212eb7609020757de8cb803a6e6bfda579155b831b5e4",
+      "mediaType": "text/plain",
+      "byteSize": 850,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-focused-green.txt",
+      "sha256": "5b5e906790a54ef2ccd2a357c0db4d7a89c89a2ab7ab40f9926205e2d35d8beb",
+      "mediaType": "text/plain",
+      "byteSize": 708,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-focused-verification-generation.json",
+      "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "mediaType": "application/json",
+      "byteSize": 179,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-focused-verification.json",
+      "sha256": "81720ed499bba1f7ca3114115ba49a660e56db2b5a7530bfd14b9ea3ea633608",
+      "mediaType": "application/json",
+      "byteSize": 2250,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-generation-green.txt",
+      "sha256": "567015612e0001af1a6ae23c9bba0864ad5d479fd6ef35dae527229cc96aefab",
+      "mediaType": "text/plain",
+      "byteSize": 1091,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-green-generation.json",
+      "sha256": "43ecfcafcd8bd509066a3090dce242823fcb917d8322dd8267295c670f25ee0f",
+      "mediaType": "application/json",
+      "byteSize": 483,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-green.json",
+      "sha256": "06d93a9e71aeaab7ef8092e80996b057d61a1731c2b8589a6b120cb2510ee888",
+      "mediaType": "application/json",
+      "byteSize": 2250,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    },
+    {
+      "path": "docs/dataset/artifacts/0062-repository-readiness-verification-tuple/reports/repository-readiness-red-generation.json",
+      "sha256": "f36bf104d79c7dc4366c4f87a92b1c3641377ad2e48612a399c2da886bc56814",
+      "mediaType": "application/json",
+      "byteSize": 486,
+      "description": "Hash-bound report or exact sealed tool observation for this behavior."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "46aa54147422b10c4abfd46b0038458616dfb394",
+    "currentTree": "aa7b5acfb5f699917b689a9b1626baade8e2f928",
+    "requirementIds": [
+      "ADR-0017",
+      "BL-REPOSITORY-AGGREGATE-CONFORMANCE-v1",
+      "BL-REPOSITORY-AGGREGATE-SUBORDINATE-DECISIONS-v1"
+    ],
+    "scenarioIds": [],
+    "currentBehavior": "RepositoryReadinessVerification preserves one exact supplied RepositoryId, parent GroupId, RepositoryName, and RepositoryKind as one affirmative decision tuple.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java",
+        "sha256": "fbb80040f9b405871cb8b3cb87ce5446d04ba04d81f39493c8cd486138c3f53d",
+        "byteSize": 192
+      },
+      {
+        "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java",
+        "sha256": "c0e36f9c5320a650a5a4f182a4f4246ec01111a8c8d57a42b5e017517bc6470c",
+        "byteSize": 1154
+      }
+    ],
+    "lastVerifiedResult": "Generated/selected 1/1; Java 21 domain and Maven module 16/16; complete reactor PASS; zero pending work/stubs; no diagnostics; exact patch/tree.",
+    "lastFailureOrStop": "Expected structural dry-run RED; one corrected pre-authoring Java 8 profile preflight stop.",
+    "unresolvedWork": [
+      "Independent SFT curation.",
+      "Separate null-fact invariant behavior.",
+      "Separate Repository transition behavior."
+    ],
+    "allowedFiles": [
+      "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java",
+      "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java",
+      "docs/dataset/** (dataset-writer only)"
+    ],
+    "javaspecFingerprint": "1.0.0-RC4-dev-195937f; selected JAR SHA-256 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635",
+    "nextPermittedAction": "Planner delegates exact candidate/raw/validation/seal hashes to the read-only dataset-curator; immutable evidence remains unchanged."
+  }
+}

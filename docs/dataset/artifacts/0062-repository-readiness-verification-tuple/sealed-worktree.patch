@@ -1,0 +1,41 @@
+diff --git a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java
+new file mode 100644
+index 0000000..5e80ddd
+--- /dev/null
++++ b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerification.java
+@@ -0,0 +1,3 @@
++package works.magrathea.git.namespace.catalog.domain;
++
++public record RepositoryReadinessVerification(RepositoryId repositoryId, GroupId parentId, RepositoryName name, RepositoryKind kind) { }
+diff --git a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java
+new file mode 100644
+index 0000000..a286602
+--- /dev/null
++++ b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java
+@@ -0,0 +1,26 @@
++package spec.works.magrathea.git.namespace.catalog.domain;
++
++import java.util.UUID;
++
++import works.magrathea.git.namespace.catalog.domain.GroupId;
++import works.magrathea.git.namespace.catalog.domain.RepositoryId;
++import works.magrathea.git.namespace.catalog.domain.RepositoryKind;
++import works.magrathea.git.namespace.catalog.domain.RepositoryName;
++
++public class RepositoryReadinessVerificationSpec extends RepositoryReadinessVerificationSpecSupport {
++    public void it_preserves_the_complete_supplied_readiness_decision() {
++        RepositoryId repositoryId = new RepositoryId(
++                UUID.fromString("f6e8f831-a1ec-4b0c-b9df-3eedf10c56b5"));
++        GroupId parentId = GroupId.of(
++                UUID.fromString("870fa859-3315-4a21-8ca2-1fe5778aaaf6"));
++        RepositoryName name = new RepositoryName("release-readiness");
++        RepositoryKind kind = RepositoryKind.GOVERNED;
++
++        shouldBeARecord();
++        beConstructedWith(repositoryId, parentId, name, kind);
++        repositoryId().shouldReturn(repositoryId);
++        parentId().shouldReturn(parentId);
++        name().shouldReturn(name);
++        kind().shouldReturn(kind);
++    }
++}
