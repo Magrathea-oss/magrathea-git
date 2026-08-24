@@ -2,7 +2,10 @@ package works.magrathea.git.namespace.catalog.domain;
 
 public final class Repository {
 
-    private Repository() {
+    private final RepositoryId id;
+
+    private Repository(RepositoryId id) {
+        this.id = id;
     }
 
     public static Repository admitRecoveryRequired(
@@ -10,6 +13,10 @@ public final class Repository {
             GroupId parentId,
             RepositoryName name,
             RepositoryKind kind) {
-        return new Repository();
+        return new Repository(id);
+    }
+
+    public RepositoryId id() {
+        return id;
     }
 }

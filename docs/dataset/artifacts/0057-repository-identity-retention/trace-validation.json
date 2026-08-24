@@ -1,0 +1,315 @@
+{
+  "schemaVersion": "source-trace-validation-v1",
+  "traceId": "c0392868-1c56-45d6-aec5-636dae359249",
+  "status": "PASS",
+  "sourceArtifacts": {
+    "events": {
+      "path": "/home/paperboy/.pi/agent/trajectories/019ff332-ec23-7a4f-a1d8-26684fa79348/c0392868-1c56-45d6-aec5-636dae359249/events.jsonl",
+      "sha256": "15821be6111ee84691c186dcbaf2657616e1e990e4fa94f652ac0f7e56a01610",
+      "byteSize": 863821
+    },
+    "metadata": {
+      "path": "/home/paperboy/.pi/agent/trajectories/019ff332-ec23-7a4f-a1d8-26684fa79348/c0392868-1c56-45d6-aec5-636dae359249/metadata.json",
+      "sha256": "6f380ec15328de0c5528c508cfbe0e1a38e8c7276420c71701db31373c73c74f",
+      "byteSize": 2322
+    },
+    "seal": {
+      "path": "/home/paperboy/.pi/agent/trajectories/019ff332-ec23-7a4f-a1d8-26684fa79348/c0392868-1c56-45d6-aec5-636dae359249/seal.json",
+      "sha256": "ae5baf970ba1a2406005a10fa30a6444983c4c96e4de3b8e008751e27de554ce",
+      "byteSize": 1734
+    },
+    "patch": {
+      "path": "/home/paperboy/.pi/agent/trajectories/019ff332-ec23-7a4f-a1d8-26684fa79348/c0392868-1c56-45d6-aec5-636dae359249/worktree.patch",
+      "sha256": "1eae9d6173be7d0e1a793ba973f7faa18d17f66024900a22f9ce7c935c8699cd",
+      "byteSize": 2227
+    }
+  },
+  "seal": {
+    "schemaVersion": "multi-agent-trajectory-seal-v1",
+    "traceId": "c0392868-1c56-45d6-aec5-636dae359249",
+    "startedAt": "2026-08-23T23:26:38.900Z",
+    "sealedAt": "2026-08-23T23:38:11.021Z",
+    "complete": true,
+    "exitCode": 0,
+    "eventCount": 539,
+    "finalEventHash": "3845c8f1d265ec3f13e33e4b3601bbff618d16de4cbe61cfaffb85d6e4dd4dcf",
+    "eventsSha256": "15821be6111ee84691c186dcbaf2657616e1e990e4fa94f652ac0f7e56a01610",
+    "metadataSha256": "6f380ec15328de0c5528c508cfbe0e1a38e8c7276420c71701db31373c73c74f",
+    "patchSha256": "1eae9d6173be7d0e1a793ba973f7faa18d17f66024900a22f9ce7c935c8699cd",
+    "patchCaptureError": null,
+    "changedFiles": [
+      {
+        "path": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java",
+        "status": "modified"
+      },
+      {
+        "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+        "status": "modified"
+      }
+    ],
+    "initialGit": {
+      "head": "c6e8998ca52c5672ce7b986da33c3703f08c327c",
+      "tree": "e0b06829397f8870a0f19064a4736b471aa0482f",
+      "statusPorcelainV2": ""
+    },
+    "finalGit": {
+      "head": "c6e8998ca52c5672ce7b986da33c3703f08c327c",
+      "tree": "e0b06829397f8870a0f19064a4736b471aa0482f",
+      "statusPorcelainV2": "1 .M N... 100644 100644 100644 b122bd19379de7dc1cc1ee7b2cdda65d9e94162b b122bd19379de7dc1cc1ee7b2cdda65d9e94162b namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java\n1 .M N... 100644 100644 100644 52026ab2e4f1514a02f845bc7e59dd5205e9deaf 52026ab2e4f1514a02f845bc7e59dd5205e9deaf namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java"
+    }
+  },
+  "metadata": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "promptVersion": "bdd-java-spec-driven-v11",
+    "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+    "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+    "trajectoryPolicySha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b",
+    "effectiveModel": "openai-codex/gpt-5.6-sol"
+  },
+  "eventValidation": {
+    "eventCount": 539,
+    "finalEventHash": "3845c8f1d265ec3f13e33e4b3601bbff618d16de4cbe61cfaffb85d6e4dd4dcf",
+    "assistantToolCallCount": 88,
+    "toolCallResultPairCount": 88
+  },
+  "continuation": {
+    "parentEpisodeId": "0056-repository-controlled-admission-factory",
+    "parentRawEpisodeSha256": "cea5935f60c0a9cc71b1e1ffcb25514d95fa6ed525b5976a1acd8097d434bfc2",
+    "productionCreationMode": "NOT_APPLICABLE_CONTINUATION",
+    "describeCallCount": 0,
+    "specEditSequence": 211,
+    "dryRunSequence": 235,
+    "previewGenerationSequence": 277,
+    "appliedGenerationSequence": 295,
+    "appliedGenerationToolCallId": "call_jgoTk4UzmLPadADI7JxQ51sp|fc_0c15416652c931e3016a8b82f35bfc87d280511bf8e9f3ecb8",
+    "generatedMember": "RepositoryId id()",
+    "pendingGeneratedBehaviorMembers": 1,
+    "productionEditSequence": 325,
+    "focusedGreenSequence": 349,
+    "status": "PASS"
+  },
+  "postimages": {
+    "production": {
+      "preSha256": "99a2f7c85be5f04e770728272bdac30292731fe9fa907196215f88c22323ec04",
+      "postSha256": "fa0a6c86b9bda8752875c4bb9398886a3e009b7e2ad853719c2e1460cda4e05d",
+      "byteSize": 474
+    },
+    "specification": {
+      "preSha256": "a348916fdfe11b13c8869e75ac739d299d93c392decbdd079b2a7ac0a2308bde",
+      "postSha256": "d5adba1c511eb497619e209fb01dda2dcafdf781aa6d4f72baee5f3ee93bf9bc",
+      "byteSize": 1539
+    },
+    "finalWorktreeTree": "90a09459dbcc92fad8d50e61903fdb0766a68a33"
+  },
+  "reports": {
+    "baseline-repository.json": {
+      "sha256": "25cf9396c0c0339d0f3e18921221f7cc5c8cb01c6336392cc1ba5c7817d8b18b",
+      "byteSize": 2101
+    },
+    "baseline-complete-java21.json": {
+      "sha256": "7ea9db4e880a8384df59c27c874a262c3f4134061d9145b9f2ed7322dfc5ba03",
+      "byteSize": 15099
+    },
+    "red-identity-dry-run-generation.json": {
+      "sha256": "d1f3d76de49d493407cc3daebaa0647034dba70af3a207d6f32621af99b79cc4",
+      "byteSize": 453
+    },
+    "red-identity-applied-generation.json": {
+      "sha256": "9ef56665d29f12def89b77c8c0edb5e42269141d190745253aab8e230fc904f6",
+      "byteSize": 541
+    },
+    "red-identity-applied.json": {
+      "sha256": "c8bc0cf35f88237c984df63d2365f6996804fb901e39d4c0508b4157e39fb6ff",
+      "byteSize": 5430
+    },
+    "green-identity-generation.json": {
+      "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "byteSize": 179
+    },
+    "green-identity.json": {
+      "sha256": "f03a56b9c1f96f01fbbe1db7c80b4895a2d63e30708095e0a62e6453cf96c5d7",
+      "byteSize": 2011
+    },
+    "green-repository-complete-generation.json": {
+      "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "byteSize": 179
+    },
+    "green-repository-complete.json": {
+      "sha256": "5006fbba5fa30db8616ae1bdc911dff165f98759b430f615fde9c3fba2247c50",
+      "byteSize": 3058
+    },
+    "green-domain-complete-generation.json": {
+      "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "byteSize": 179
+    },
+    "green-domain-complete.json": {
+      "sha256": "0284e63a726a85c4fd7f79f41d620a8114200110b198138c9ecc5d6e2254aee9",
+      "byteSize": 16056
+    },
+    "maven-repository-spec.txt": {
+      "sha256": "df24016c54f7151ad5763e657937e3247a9fd104c8f75febecfb24a3c9409f77",
+      "byteSize": 378
+    }
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": 272000,
+    "peakContextTokens": 75411,
+    "totalInputTokens": 119363,
+    "cachedInputTokens": 3997696,
+    "outputTokens": 22684,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 89
+  },
+  "privacy": {
+    "rawHomePathOccurrences": 328,
+    "rawTempPathOccurrences": 0,
+    "rawHarnessTrailerFindings": 0
+  },
+  "checks": [
+    {
+      "name": "sourceSealCompleteness",
+      "status": "PASS",
+      "evidence": "complete=true, exitCode=0, patchCaptureError=null, 539 events."
+    },
+    {
+      "name": "sourceHashes",
+      "status": "PASS",
+      "evidence": "events=15821be6111ee84691c186dcbaf2657616e1e990e4fa94f652ac0f7e56a01610; metadata=6f380ec15328de0c5528c508cfbe0e1a38e8c7276420c71701db31373c73c74f; seal=ae5baf970ba1a2406005a10fa30a6444983c4c96e4de3b8e008751e27de554ce; patch=1eae9d6173be7d0e1a793ba973f7faa18d17f66024900a22f9ce7c935c8699cd."
+    },
+    {
+      "name": "hashChain",
+      "status": "PASS",
+      "evidence": "539 canonical links; final=3845c8f1d265ec3f13e33e4b3601bbff618d16de4cbe61cfaffb85d6e4dd4dcf."
+    },
+    {
+      "name": "toolCallResultPairing",
+      "status": "PASS",
+      "evidence": "88 assistant calls/starts/ends/observations match."
+    },
+    {
+      "name": "agentPromptWorkflow",
+      "status": "PASS",
+      "evidence": "RAW_EVENT_STREAM bdd-java/spec-driven prompt v11 and known tool registry."
+    },
+    {
+      "name": "initialGitBoundary",
+      "status": "PASS",
+      "evidence": "Clean c6e8998ca52c5672ce7b986da33c3703f08c327c/e0b06829397f8870a0f19064a4736b471aa0482f; parent postimages match continuation preimages."
+    },
+    {
+      "name": "launcherProvenance",
+      "status": "PASS",
+      "evidence": "Pre-baseline 1.0.0-RC4-dev-195937f, exact JAR path, SHA 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635."
+    },
+    {
+      "name": "continuationBoundary",
+      "status": "PASS",
+      "evidence": "Existing subject/spec linked to 0056-repository-controlled-admission-factory; no describe or production shell."
+    },
+    {
+      "name": "baseline",
+      "status": "PASS",
+      "evidence": "Selected 1/1, Java 21 domain 10/10, Maven pass before authoring."
+    },
+    {
+      "name": "structuralRed",
+      "status": "PASS",
+      "evidence": "Dry-run PLANNED, exit 1, zero writes, one production synchronization action."
+    },
+    {
+      "name": "singleMemberProposalGate",
+      "status": "PASS",
+      "evidence": "Ignored preview diff/report prove exactly one RepositoryId id() stub."
+    },
+    {
+      "name": "appliedGeneratedRed",
+      "status": "PASS",
+      "evidence": "Authoritative generation produced one id() stub and meaningful expected-identity/got-null RED."
+    },
+    {
+      "name": "semanticAtomicity",
+      "status": "PASS",
+      "evidence": "One example, one generated member, one coherent GREEN edit."
+    },
+    {
+      "name": "greenVerification",
+      "status": "PASS",
+      "evidence": "Selected 1/1, Repository 2/2, domain 11/11, zero pending, Maven module/reactor and Surefire 2/2."
+    },
+    {
+      "name": "diagnostics",
+      "status": "PASS",
+      "evidence": "Preview pollution removed; final RefactorKit No diagnostics."
+    },
+    {
+      "name": "scopeAndHashes",
+      "status": "PASS",
+      "evidence": "Two paths; 99a2f7c85be5f04e770728272bdac30292731fe9fa907196215f88c22323ec04->fa0a6c86b9bda8752875c4bb9398886a3e009b7e2ad853719c2e1460cda4e05d; a348916fdfe11b13c8869e75ac739d299d93c392decbdd079b2a7ac0a2308bde->d5adba1c511eb497619e209fb01dda2dcafdf781aa6d4f72baee5f3ee93bf9bc; patch 1eae9d6173be7d0e1a793ba973f7faa18d17f66024900a22f9ce7c935c8699cd."
+    },
+    {
+      "name": "worktreeTreeBinding",
+      "status": "PASS",
+      "evidence": "Pure in-memory reconstruction yields 90a09459dbcc92fad8d50e61903fdb0766a68a33."
+    },
+    {
+      "name": "reports",
+      "status": "PASS",
+      "evidence": "Eleven JavaSpec reports and Surefire evidence match captured hashes."
+    },
+    {
+      "name": "agentContracts",
+      "status": "PASS",
+      "evidence": "Installed validator PASS 2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19."
+    },
+    {
+      "name": "promptVersionNote",
+      "status": "WARN",
+      "evidence": "Handoff says implementation prompt v9; metadata/runtime bind v11."
+    },
+    {
+      "name": "setupRecoveries",
+      "status": "WARN",
+      "evidence": "Initial launcher path and unprofiled Java 8 mismatches were corrected before authoring."
+    },
+    {
+      "name": "previewRecovery",
+      "status": "WARN",
+      "evidence": "Ignored preview lacked compiled classpath and polluted initial diagnostics; it proved one stub, was removed, final diagnostics passed."
+    },
+    {
+      "name": "javaspecSourceCommit",
+      "status": "WARN",
+      "evidence": "No full source commit captured; executable bound by version/path/JAR hash."
+    },
+    {
+      "name": "sealTreeSemantics",
+      "status": "WARN",
+      "evidence": "seal.finalGit.tree remains e0b06829397f8870a0f19064a4736b471aa0482f; patch binding yields 90a09459dbcc92fad8d50e61903fdb0766a68a33."
+    },
+    {
+      "name": "rawPrivacyBoundary",
+      "status": "WARN",
+      "evidence": "Raw retains 328 private-home occurrences by design; derived view sanitized."
+    },
+    {
+      "name": "independentApprovalBoundary",
+      "status": "PASS",
+      "evidence": "Raw BEHAVIOR_VERIFIED; candidate unapproved."
+    }
+  ],
+  "warnings": [
+    "promptVersionNote: Handoff says implementation prompt v9; metadata/runtime bind v11.",
+    "setupRecoveries: Initial launcher path and unprofiled Java 8 mismatches were corrected before authoring.",
+    "previewRecovery: Ignored preview lacked compiled classpath and polluted initial diagnostics; it proved one stub, was removed, final diagnostics passed.",
+    "javaspecSourceCommit: No full source commit captured; executable bound by version/path/JAR hash.",
+    "sealTreeSemantics: seal.finalGit.tree remains e0b06829397f8870a0f19064a4736b471aa0482f; patch binding yields 90a09459dbcc92fad8d50e61903fdb0766a68a33.",
+    "rawPrivacyBoundary: Raw retains 328 private-home occurrences by design; derived view sanitized."
+  ],
+  "errors": []
+}

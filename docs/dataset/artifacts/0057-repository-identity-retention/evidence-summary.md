@@ -1,0 +1,5 @@
+# Evidence summary — 0057-repository-identity-retention
+
+`ACCEPTED_RAW`, `RAW_EVENT_STREAM`, raw `BEHAVIOR_VERIFIED`. Trace `c0392868-1c56-45d6-aec5-636dae359249` events `15821be6111ee84691c186dcbaf2657616e1e990e4fa94f652ac0f7e56a01610`, seal `ae5baf970ba1a2406005a10fa30a6444983c4c96e4de3b8e008751e27de554ce`, final chain `3845c8f1d265ec3f13e33e4b3601bbff618d16de4cbe61cfaffb85d6e4dd4dcf`. Base `c6e8998ca52c5672ce7b986da33c3703f08c327c`/`e0b06829397f8870a0f19064a4736b471aa0482f`, patch-bound tree `90a09459dbcc92fad8d50e61903fdb0766a68a33`. Parent postimages match preimages. JavaSpec `1.0.0-RC4-dev-195937f` JAR `72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635`.
+
+One example, zero-write structural RED, exact one-`id()` preview, authoritative one-stub meaningful RED, and one coherent identity-retention GREEN. Selected 1/1, Repository 2/2, domain 11/11, Maven module/reactor, Surefire 2/2, final no diagnostics, postimages and patch `1eae9d6173be7d0e1a793ba973f7faa18d17f66024900a22f9ce7c935c8699cd` pass. Candidate remains unapproved.

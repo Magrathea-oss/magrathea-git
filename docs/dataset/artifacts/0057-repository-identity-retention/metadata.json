@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "multi-agent-trajectory-v1",
+  "captureMode": "RAW_EVENT_STREAM",
+  "traceId": "c0392868-1c56-45d6-aec5-636dae359249",
+  "parentTraceId": null,
+  "startedAt": "2026-08-23T23:26:38.900Z",
+  "workflow": "bdd-java",
+  "parentAgent": "bdd-java-planner",
+  "agent": "spec-driven",
+  "promptVersion": "bdd-java-spec-driven-v11",
+  "agentDefinitionSha256": "80f59e2f3eff59e326477be1214f741aaca9bcba4689dbbe21010d6c29773db4",
+  "canonicalTask": "Implement one continuation aggregate behavior: a Repository admitted through existing admitRecoveryRequired(...) retains the supplied RepositoryId and exposes it through `id()`.\n\nExisting Repository subject/spec and controlled factory are valid. Add exactly one new javaspec example and exactly one generated behavior member `id()`. Use dry-run structural RED; if JavaSpec proposes more than that one member, stop. Generation may create the one accessor stub; smallest GREEN may add the identity field, private-constructor parameter, and update the existing factory only as required for this one identity-retention behavior.\n\nAuthority ADR-0017; baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca; approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e. Verify clean current HEAD/tree. Confirm capture and exact JAR fingerprint before baseline.\n\nDo not add/observe parentId(), name(), kind(), state(), null validation, READY transition, equality, route, persistence/application or unrelated behavior. Focused RED/GREEN, complete javaspec, Maven domain tests, diagnostics/diff. Stop after one behavior, full provenance. `datasetRecordingRequested:true`.",
+  "canonicalTaskLanguage": "en",
+  "sourceUserMessageIncluded": false,
+  "modelLock": {
+    "provider": "openai-codex",
+    "model": "gpt-5.6-sol",
+    "lockedAt": "2026-08-22T03:50:50.190Z",
+    "thinkingLevel": "max"
+  },
+  "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+  "trajectoryPolicy": {
+    "schemaVersion": "multi-agent-trajectory-policy-v1",
+    "sha256": "8d1f4bf598f2386ce6f6b353c45ba0a0fd145a38a9a01a489b76926151857f2b"
+  },
+  "initialGit": {
+    "head": "c6e8998ca52c5672ce7b986da33c3703f08c327c",
+    "tree": "e0b06829397f8870a0f19064a4736b471aa0482f",
+    "statusPorcelainV2": ""
+  }
+}

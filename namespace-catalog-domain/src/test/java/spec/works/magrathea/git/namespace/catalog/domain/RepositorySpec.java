@@ -21,4 +21,14 @@ public class RepositorySpec extends RepositorySpecSupport {
         shouldHaveType(Repository.class);
         shouldEqual(Modifier.isFinal(Repository.class.getModifiers()), true);
     }
+
+    public void it_retains_the_supplied_repository_identity() {
+        RepositoryId id = new RepositoryId(UUID.fromString("51f322c0-c6fb-44db-a823-c6daac069f2b"));
+        GroupId parentId = GroupId.of(UUID.fromString("b1370185-9f73-41d2-adf4-365b18f22e5b"));
+        RepositoryName name = new RepositoryName("compiler");
+
+        beConstructedThrough("admitRecoveryRequired", id, parentId, name, RepositoryKind.VANILLA);
+
+        id().shouldEqual(id);
+    }
 }

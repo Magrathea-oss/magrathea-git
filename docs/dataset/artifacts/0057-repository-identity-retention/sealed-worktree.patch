@@ -1,0 +1,47 @@
+diff --git a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+index b122bd1..ece5508 100644
+--- a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
++++ b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+@@ -2,7 +2,10 @@ package works.magrathea.git.namespace.catalog.domain;
+ 
+ public final class Repository {
+ 
+-    private Repository() {
++    private final RepositoryId id;
++
++    private Repository(RepositoryId id) {
++        this.id = id;
+     }
+ 
+     public static Repository admitRecoveryRequired(
+@@ -10,6 +13,10 @@ public final class Repository {
+             GroupId parentId,
+             RepositoryName name,
+             RepositoryKind kind) {
+-        return new Repository();
++        return new Repository(id);
++    }
++
++    public RepositoryId id() {
++        return id;
+     }
+ }
+diff --git a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java
+index 52026ab..91860a3 100644
+--- a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java
++++ b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java
+@@ -21,4 +21,14 @@ public class RepositorySpec extends RepositorySpecSupport {
+         shouldHaveType(Repository.class);
+         shouldEqual(Modifier.isFinal(Repository.class.getModifiers()), true);
+     }
++
++    public void it_retains_the_supplied_repository_identity() {
++        RepositoryId id = new RepositoryId(UUID.fromString("51f322c0-c6fb-44db-a823-c6daac069f2b"));
++        GroupId parentId = GroupId.of(UUID.fromString("b1370185-9f73-41d2-adf4-365b18f22e5b"));
++        RepositoryName name = new RepositoryName("compiler");
++
++        beConstructedThrough("admitRecoveryRequired", id, parentId, name, RepositoryKind.VANILLA);
++
++        id().shouldEqual(id);
++    }
+ }
