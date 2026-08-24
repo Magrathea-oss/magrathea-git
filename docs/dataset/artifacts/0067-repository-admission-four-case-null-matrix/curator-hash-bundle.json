@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "dataset-curator-review-input-v1",
+  "reviewType": "INDEPENDENT_READ_ONLY_SFT_CANDIDATE_REVIEW",
+  "decisionScope": "EXACT_CANDIDATE_VALIDATION_RAW_EVENTS_METADATA_SEAL_PATCH_AND_SOURCE_FIDELITY_HASHES",
+  "episodeId": "0067-repository-admission-four-case-null-matrix",
+  "parentEpisodeId": "0066-repository-readiness-one-fact-mismatch-matrix",
+  "traceId": "8cfa8cbe-3ffc-4226-ae95-fce18c594169",
+  "captureMode": "RAW_EVENT_STREAM",
+  "datasetWriterStatus": "ACCEPTED_RAW",
+  "behaviorVerification": "BEHAVIOR_VERIFIED",
+  "curationStatus": "CURATED_SFT_CANDIDATE",
+  "approvalStatus": "UNAPPROVED_AWAITING_INDEPENDENT_CURATOR",
+  "reviewedArtifacts": [
+    {
+      "artifactId": "0067-sft-candidate",
+      "path": "docs/dataset/curated/sft-candidates/0067-repository-admission-four-case-null-matrix.messages.json",
+      "sha256": "494289e3f9d773ff91ead9ebb2dbd969926ade0d6011fe5810b3b7a9946e128e",
+      "byteSize": 162031
+    },
+    {
+      "artifactId": "0067-sft-validation",
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/sft-view-validation.json",
+      "sha256": "30f3b16f0a77ad07fe110d1d3df0f761769ae618c675490fd1a1d78220c57304",
+      "byteSize": 21036
+    },
+    {
+      "artifactId": "0067-source-fidelity-validation",
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/source-fidelity-validation.txt",
+      "sha256": "67477289fc315c8a509f0f748d9d5fb53a2fa1e6a06de859793823eba2f11be1",
+      "byteSize": 954
+    },
+    {
+      "artifactId": "0067-sft-candidate-validator-output",
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/sft-candidate-validator.txt",
+      "sha256": "e36e2c23ce62409da8d15e8229e316fc63a980ae7cb02fab92b1b5731d6d20f4",
+      "byteSize": 238
+    },
+    {
+      "artifactId": "0067-raw-v2",
+      "path": "docs/dataset/raw/v2/0067-repository-admission-four-case-null-matrix.json",
+      "sha256": "ec4ba67f08c7be4aeec865c4d96adf961d69cb292b186ebcd092c5f641f794eb",
+      "byteSize": 56284
+    },
+    {
+      "artifactId": "0067-events",
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/events.jsonl",
+      "sha256": "d203da0b73b1ad51be63c2567add59a8f56c88f19bf1d4d03cb426ef939ccbce",
+      "byteSize": 1544664
+    },
+    {
+      "artifactId": "0067-trace-metadata",
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/metadata.json",
+      "sha256": "c896742d40df67dd9989fefe95460853e4bfd26c77a4a2436713783f3abadf41",
+      "byteSize": 2438
+    },
+    {
+      "artifactId": "0067-source-seal",
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/seal.json",
+      "sha256": "4fc8d376fa3fd746aa44798a2544b67a04562aa79e4bc2e9debb2a9f86ad1865",
+      "byteSize": 1734
+    },
+    {
+      "artifactId": "0067-sealed-worktree-patch",
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/sealed-worktree.patch",
+      "sha256": "e1cdee0a46e6a9409d32398ea556798caec61c0a9d7cac106b035066e84bc33d",
+      "byteSize": 2795
+    },
+    {
+      "artifactId": "0067-bounded-patch",
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/bounded-behavior.patch",
+      "sha256": "e1cdee0a46e6a9409d32398ea556798caec61c0a9d7cac106b035066e84bc33d",
+      "byteSize": 2795
+    },
+    {
+      "artifactId": "0067-trace-validation",
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/trace-validation.json",
+      "sha256": "1d072e2451d09d69609ec1c0790ade1475086cabf54d0136ddddee67a6b2d311",
+      "byteSize": 23400
+    },
+    {
+      "artifactId": "0067-independent-source-validation",
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/independent-source-validation.txt",
+      "sha256": "f3c7c05c2286fb907100d1926f47d9c7305990a02515d971dd0dc875a2f10e06",
+      "byteSize": 2496
+    },
+    {
+      "artifactId": "0067-raw-schema-validation",
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/raw-episode-schema-validation.txt",
+      "sha256": "6a57cadb703ba20069ef238e91cc4c88221623bef61d503963212f12f6c2037c",
+      "byteSize": 351
+    },
+    {
+      "artifactId": "0067-agent-contract-validation",
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/agent-contract-validation.txt",
+      "sha256": "2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19",
+      "byteSize": 774
+    }
+  ],
+  "sourceBoundary": {
+    "baseCommit": "12627a6da9b41c8a2dcf0ac6801fe7f3db2ce833",
+    "baseTree": "0d8f917d2a800edc029a68ade4302977860b367c",
+    "finalWorktreeTree": "5fe19dce006607f3b447e620a016b79ee33532db",
+    "productionPreSha256": "5bef591f5c90dee96bc9903a68a5f46f1cc1f37fcbe5792e8d1758de5ef744fc",
+    "productionPostSha256": "bffca9d2d678d3b7672e50c2ccd7a95e91376438f301386ac122d7ccd6a19b4b",
+    "specificationPreSha256": "3e41a5445c26de720fef706544a13e9d9a27399a79b1062ae4ec28e1f92385b3",
+    "specificationPostSha256": "3f5e6194af4673e3cc3aa0ae6c256d7747f28b376dda4df61012b5523ff278de",
+    "redReportSha256": "7bd9c411c27097be1d6e76de0eb111ba68a8a8f7dab2c3cc77665f9388e326eb",
+    "focusedGreenReportSha256": "5cb6c1bdc1c56ceb87ab2d6d699c77deb6b4307c5037b3db6118c795c45be6b8",
+    "reactorLogSha256": "17e611ae6d2e76fb246530352fbbfa3b2a7ee7e9e7756f45454ffaf7ab6f1141"
+  },
+  "traceBoundary": {
+    "eventCount": 521,
+    "finalEventHash": "1260428e875898a0baf302a8551e8b65a5617eda324ff29aa1ec96e22d84cc5a",
+    "launcherVersion": "1.0.0-RC4-dev-195937f",
+    "launcherJarSha256": "72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635",
+    "promptVersion": "bdd-java-spec-driven-v11",
+    "toolRegistryFingerprint": "05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8"
+  },
+  "manifestBoundary": {
+    "path": "docs/dataset/manifest.jsonl",
+    "rawEntryLineNumber": 163,
+    "rawEntryLineSha256": "484333c8eb2740f2e74a3aeb5d98a7ed8117fbf8f8778707f073d70458ae8299",
+    "candidateEntryLineNumber": 164,
+    "candidateEntryLineSha256": "484e92c641b0215e0f47d4e4fb34c1f4c9f340837445f4f15f70b938f34dc51c",
+    "manifestSha256ThroughCandidate": "6f2443072985fce5afced80c91c844936cd918f2edc58598fbdda7a5b6916791",
+    "hashIncludesLineTerminator": true
+  },
+  "partitionFamily": {
+    "key": "magrathea-git:repository-commit-ancestry-family",
+    "memberCount": 67,
+    "partitionConstraint": "INDIVISIBLE_TRAIN_EVALUATION_FAMILY"
+  },
+  "blockingFindings": [],
+  "knownExclusions": [
+    "Null transition input",
+    "READY replay",
+    "Persistence and application behavior",
+    "Serialization",
+    "Versioning",
+    "Preference, RL, reward, and evaluation artifacts"
+  ],
+  "requiredReturnFields": [
+    "curatorReviewRunId",
+    "decisionStatus",
+    "reviewedArtifactIdsAndHashes",
+    "rawEventsMetadataSealAndPatchHashes",
+    "partitionFamily",
+    "blockingFindings",
+    "decisionReceiptSha256"
+  ],
+  "finalApprovalEmitted": false,
+  "rewardEmitted": false,
+  "rlSidecarEmitted": false,
+  "preferenceArtifactEmitted": false,
+  "evaluationArtifactEmitted": false
+}

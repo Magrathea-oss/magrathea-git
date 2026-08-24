@@ -26,6 +26,9 @@ public final class Repository {
             GroupId parentId,
             RepositoryName name,
             RepositoryKind kind) {
+        if (id == null || parentId == null || name == null || kind == null) {
+            throw new IllegalArgumentException("Repository admission facts must not be null");
+        }
         return new Repository(id, parentId, name, kind, RepositoryState.RECOVERY_REQUIRED);
     }
 

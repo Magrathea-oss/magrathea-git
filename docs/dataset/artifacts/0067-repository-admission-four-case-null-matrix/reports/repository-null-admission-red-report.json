@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "timestamp": "2026-08-24T13:33:10.613398594Z",
+    "hostname": "5d974075d9c6",
+    "time": 0,
+    "properties": {
+      "javaspec.report.schemaVersion": "1",
+      "javaspec.report.tool": "javaspec"
+    }
+  },
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "broken": 0,
+    "skipped": 0,
+    "pending": 0,
+    "successful": false
+  },
+  "specs": [
+    {
+      "name": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+      "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+      "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": false
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec",
+          "id": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_rejects_admission_when_exactly_one_required_fact_is_null",
+          "stableId": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_rejects_admission_when_exactly_one_required_fact_is_null",
+          "fullName": "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec#it_rejects_admission_when_exactly_one_required_fact_is_null",
+          "method": "it_rejects_admission_when_exactly_one_required_fact_is_null",
+          "displayName": "it rejects admission when exactly one required fact is null",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+            "line": 29
+          },
+          "status": "FAILED",
+          "detail": "Assertion failed",
+          "failure": {
+            "throwableClassName": "java.lang.AssertionError",
+            "message": "Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown",
+            "stackTrace": [
+              "io.github.jvmspec.api.SubjectLifecycle$ThrowExpectation.during(SubjectLifecycle.java:497)",
+              "io.github.jvmspec.api.ObjectBehavior$ThrowExpectation.during(ObjectBehavior.java:756)",
+              "spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec.it_rejects_admission_when_exactly_one_required_fact_is_null(RepositorySpec.java:42)",
+              "java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)",
+              "java.base/java.lang.reflect.Method.invoke(Method.java:580)",
+              "io.github.jvmspec.runner.SpecRunner.invoke(SpecRunner.java:385)",
+              "io.github.jvmspec.runner.SpecRunner.runExample(SpecRunner.java:193)",
+              "io.github.jvmspec.runner.SpecRunner.runSpec(SpecRunner.java:106)",
+              "io.github.jvmspec.runner.SpecRunner.run(SpecRunner.java:63)",
+              "io.github.jvmspec.cli.RunCommandHandler.executePipeline(RunCommandHandler.java:244)",
+              "io.github.jvmspec.cli.RunCommandHandler.execute(RunCommandHandler.java:50)",
+              "io.github.jvmspec.cli.Main.run(Main.java:67)",
+              "io.github.jvmspec.cli.Main.main(Main.java:25)"
+            ]
+          },
+          "exampleDataRows": []
+        }
+      ]
+    }
+  ]
+}

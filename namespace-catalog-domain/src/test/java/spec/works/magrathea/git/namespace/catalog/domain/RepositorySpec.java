@@ -26,6 +26,23 @@ public class RepositorySpec extends RepositorySpecSupport {
         shouldEqual(Modifier.isFinal(Repository.class.getModifiers()), true);
     }
 
+    public void it_rejects_admission_when_exactly_one_required_fact_is_null() {
+        RepositoryId id = new RepositoryId(UUID.fromString("7a3a9382-3f46-4f95-a6af-d94efc4ac31a"));
+        GroupId parentId = GroupId.of(UUID.fromString("98f6cbed-86af-4a3b-8842-58ff158da83a"));
+        RepositoryName name = new RepositoryName("admission-gate");
+        RepositoryKind kind = RepositoryKind.VANILLA;
+
+        List<Runnable> incompleteAdmissions = List.of(
+                () -> Repository.admitRecoveryRequired(null, parentId, name, kind),
+                () -> Repository.admitRecoveryRequired(id, null, name, kind),
+                () -> Repository.admitRecoveryRequired(id, parentId, null, kind),
+                () -> Repository.admitRecoveryRequired(id, parentId, name, null));
+
+        for (Runnable incompleteAdmission : incompleteAdmissions) {
+            shouldThrow(IllegalArgumentException.class).during(incompleteAdmission::run);
+        }
+    }
+
     public void it_retains_the_supplied_repository_identity() {
         RepositoryId id = new RepositoryId(UUID.fromString("51f322c0-c6fb-44db-a823-c6daac069f2b"));
         GroupId parentId = GroupId.of(UUID.fromString("b1370185-9f73-41d2-adf4-365b18f22e5b"));

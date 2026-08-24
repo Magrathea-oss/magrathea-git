@@ -1,0 +1,7 @@
+raw-episode-schema-validation: PASS
+schema=urn:pi-java-multiagent:bdd-java:episode-v2
+schemaSource=<multi-agent-skill>/schemas/bdd-java-episode-v2.schema.json
+episode=docs/dataset/raw/v2/0067-repository-admission-four-case-null-matrix.json
+episodeSha256=ec4ba67f08c7be4aeec865c4d96adf961d69cb292b186ebcd092c5f641f794eb
+episodeBytes=56284
+errorCount=0

@@ -1,0 +1,37 @@
+independent-source-validation: PASS
+episode=0067-repository-admission-four-case-null-matrix
+traceId=8cfa8cbe-3ffc-4226-ae95-fce18c594169
+events=521
+finalEventHash=1260428e875898a0baf302a8551e8b65a5617eda324ff29aa1ec96e22d84cc5a
+source-event-hash=PASS: d203da0b73b1ad51be63c2567add59a8f56c88f19bf1d4d03cb426ef939ccbce
+source-metadata-hash=PASS: c896742d40df67dd9989fefe95460853e4bfd26c77a4a2436713783f3abadf41
+seal-file-hash=PASS: 4fc8d376fa3fd746aa44798a2544b67a04562aa79e4bc2e9debb2a9f86ad1865
+patch-hash=PASS: e1cdee0a46e6a9409d32398ea556798caec61c0a9d7cac106b035066e84bc33d
+bounded-patch-hash=PASS: e1cdee0a46e6a9409d32398ea556798caec61c0a9d7cac106b035066e84bc33d
+seal-complete=PASS: complete=true exitCode=0 events=521 patchCaptureError=null
+metadata-target=PASS: RAW_EVENT_STREAM bdd-java/spec-driven v11
+tool-registry=PASS: 05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8
+hash-chain=PASS: 1260428e875898a0baf302a8551e8b65a5617eda324ff29aa1ec96e22d84cc5a
+tool-pairing=PASS: 85 exact call/start/end/result groups; only expected RED is_error=true
+existing-subject-discipline=PASS: describe=0 run--generate=0; spec edit 271; production edit 325
+atomic-edits=PASS: one spec insertion and one admission-guard edit
+initial-git=PASS: clean 12627a6d / 0d8f917d
+pre-post-production=PASS: 5bef591f -> bffca9d2
+pre-post-specification=PASS: 3e41a544 -> 3f5e6194
+four-case-matrix=PASS: one example, exactly four admission calls, one null fact per row
+smallest-green=PASS: one four-fact admission guard
+javaspec-reports=PASS: baseline 8/8 + 20/20; RED 0/1; focused 1/1; Repository 9/9; domain 21/21
+generation-reports=PASS: RED zero actions/writes/pending/stubs; all GREEN NO_CHANGES
+launcher-fingerprint=PASS: sequence 33 exact JAR/version/SHA before baseline
+reactor-log=PASS: SHA 17e611ae; 10886 tests; 10-project SUCCESS
+maven-surefire=PASS: 9 reports; 21 tests; zero failures/errors/skips
+diagnostics=PASS: No diagnostics.
+patch-tree=PASS: reconstructed 5fe19dce006607f3b447e620a016b79ee33532db
+raw-privacy-boundary=PASS: home=379 temp=18; two unique trailer observation groups
+context-metrics=PASS: 86 turns; peak=102108; input=166715; cached=5236736; output=19636
+duplicate-absence=PASS: trace and episode absent from 162-line manifest
+secret-heuristic=PASS: no private-key block, AWS access key, or GitHub token pattern
+specDrivenRerunPerformed=false
+productOrSpecificationWritePerformedByDatasetWriter=false
+curationStatus=BEHAVIOR_VERIFIED
+independentCuratorReviewRequired=true

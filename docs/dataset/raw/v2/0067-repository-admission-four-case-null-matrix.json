@@ -1,0 +1,1153 @@
+{
+  "schemaVersion": "2.0",
+  "episodeId": "0067-repository-admission-four-case-null-matrix",
+  "parentEpisodeId": "0066-repository-readiness-one-fact-mismatch-matrix",
+  "continuationId": "repository-admission-four-case-null-matrix",
+  "provenance": {
+    "captureMode": "RAW_EVENT_STREAM",
+    "promptVersion": "bdd-java-spec-driven-v11",
+    "toolRegistryVersion": "sha256:05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+    "initialCommit": "12627a6da9b41c8a2dcf0ac6801fe7f3db2ce833",
+    "initialTree": "0d8f917d2a800edc029a68ade4302977860b367c",
+    "finalCommit": "12627a6da9b41c8a2dcf0ac6801fe7f3db2ce833",
+    "finalTree": "5fe19dce006607f3b447e620a016b79ee33532db",
+    "workflow": "bdd-java",
+    "agent": "spec-driven",
+    "effectiveModel": "openai-codex/gpt-5.6-sol",
+    "javaspec": {
+      "version": "1.0.0-RC4-dev-195937f",
+      "commit": "195937f0d439d0f154f9e9b5d74219f642f5cb08",
+      "fingerprint": "launcher=1.0.0-RC4-dev-195937f; selectedJar=/home/paperboy/.m2/repository/io/github/jvmspec/javaspec/1.0.0-RC4-dev-195937f/javaspec-1.0.0-RC4-dev-195937f.jar; jarSha256=72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "javaVersion": "Java 21 JavaSpec profile; Maven release 21",
+    "buildTool": "Maven",
+    "repositoryStatus": "Clean initial worktree; unchanged HEAD; exactly two authorized implementation modifications; sealed patch independently reconstructs tree 5fe19dce006607f3b447e620a016b79ee33532db.",
+    "variables": {}
+  },
+  "task": {
+    "userRequest": "Implement exactly one continuation aggregate invariant: `Repository.admit(...)` rejects admission with IllegalArgumentException when exactly one of RepositoryId, parent GroupId, RepositoryName, or RepositoryKind is null. Use one fixed four-case javaspec matrix. No Repository instance may be admitted from an incomplete tuple.\n\nSmallest GREEN: validate all four required aggregate facts at the controlled admission boundary. Preserve all existing admission, accessors, transition, and mismatch behaviors. No new production member should be generated.\n\nAuthority ADR-0017; baseline SHA feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca; approval SHA 43b50f6bf66d7aee809e478a4166c49bc9d35278659a82cb8065686326fdf47e; concept SHA 051916534daea8645dbcf8601fc66e504a4b6f71ac15143fb1acea4e6d8c3cdb. Classification: Repository aggregate admission invariant.\n\nVerify clean HEAD/tree and raw capture/fingerprint first with JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec. Meaningful execution RED with unchanged production; exactly one new example, no generation. Do not implement null transition input, READY replay, persistence/application/serialization/versioning. Focused, Repository/domain/Maven/reactor, diagnostics/diff. Return sealed provenance. `datasetRecordingRequested:true`.",
+    "requirements": [
+      "Controlled Repository admission rejects an incomplete aggregate tuple with IllegalArgumentException when exactly one of RepositoryId, parent GroupId, RepositoryName, or RepositoryKind is null.",
+      "One fixed four-case JavaSpec matrix supplies exactly one null required fact in each case, and no Repository instance escapes admission.",
+      "Exactly one JavaSpec example is added to the existing Repository subject; no describe, run --generate, or new production member occurs.",
+      "A meaningful execution RED occurs while Repository.java remains byte-identical and generation reports zero writes and zero pending stubs.",
+      "The smallest GREEN validates all four required facts at the existing controlled admission boundary.",
+      "All prior admission, accessor, readiness transition, and typed mismatch behavior remains green.",
+      "Selected 1/1, Repository 9/9, complete domain/Maven 21/21, affected reactor 10886, diagnostics, exact scope, hashes, patch, and tree pass.",
+      "Null transition input, READY replay, persistence, application, serialization, versioning, and wider remediation remain excluded."
+    ],
+    "requirementIds": [
+      "ADR-0017",
+      "BL-REPOSITORY-AGGREGATE-CONFORMANCE-v1",
+      "BL-REPOSITORY-AGGREGATE-SUBORDINATE-DECISIONS-v1"
+    ],
+    "scenarioIds": [
+      "REPOSITORY-ADMISSION-COMPLETE-TUPLE-001"
+    ],
+    "allowedFiles": [
+      "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java",
+      "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+      "namespace-catalog-domain/target/** (verification evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ]
+  },
+  "admission": {
+    "decision": "ACCEPTED",
+    "reason": "Complete immutable spec-driven pure-domain JavaSpec RAW_EVENT_STREAM proves exact pre-baseline executable provenance, an existing-subject continuation, one fixed four-case one-null admission invariant, meaningful execution RED with unchanged production, smallest guard-only GREEN at the controlled admission boundary, selected/Repository/domain/Maven/reactor verification, exact postimages/patch/tree, and passing contracts. Raw behavior is BEHAVIOR_VERIFIED; any separately derived SFT remains unapproved.",
+    "checks": [
+      {
+        "name": "sourceSealCompleteness",
+        "status": "PASS",
+        "evidence": "complete=true, exitCode=0, patchCaptureError=null, 521 events."
+      },
+      {
+        "name": "sourceHashes",
+        "status": "PASS",
+        "evidence": "events=d203da0b73b1ad51be63c2567add59a8f56c88f19bf1d4d03cb426ef939ccbce; metadata=c896742d40df67dd9989fefe95460853e4bfd26c77a4a2436713783f3abadf41; seal=4fc8d376fa3fd746aa44798a2544b67a04562aa79e4bc2e9debb2a9f86ad1865; patch=e1cdee0a46e6a9409d32398ea556798caec61c0a9d7cac106b035066e84bc33d."
+      },
+      {
+        "name": "hashChain",
+        "status": "PASS",
+        "evidence": "521 contiguous sorted-key canonical JSON links; final=1260428e875898a0baf302a8551e8b65a5617eda324ff29aa1ec96e22d84cc5a."
+      },
+      {
+        "name": "toolCallResultPairing",
+        "status": "PASS",
+        "evidence": "85 unique assistant calls, starts, ends, and standalone observations pair by exact ID/name/arguments; one expected RED carries isError=true."
+      },
+      {
+        "name": "agentPromptWorkflow",
+        "status": "PASS",
+        "evidence": "RAW_EVENT_STREAM, bdd-java/spec-driven, authoritative prompt bdd-java-spec-driven-v11, known agent/tool/policy fingerprints."
+      },
+      {
+        "name": "initialGitBoundary",
+        "status": "PASS",
+        "evidence": "Clean 12627a6da9b41c8a2dcf0ac6801fe7f3db2ce833 / 0d8f917d2a800edc029a68ade4302977860b367c."
+      },
+      {
+        "name": "launcherProvenance",
+        "status": "PASS",
+        "evidence": "Successful sequence 33 precedes baseline/edit and binds launcher 1.0.0-RC4-dev-195937f, exact selected JAR path, SHA-256 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635."
+      },
+      {
+        "name": "pureDomainTarget",
+        "status": "PASS",
+        "evidence": "Repository is the Namespace Catalog aggregate root; only its pure-domain class and JavaSpec changed."
+      },
+      {
+        "name": "existingSubjectContinuation",
+        "status": "PASS",
+        "evidence": "Repository and RepositorySpec existed initially; describe count=0, run --generate count=0, generated member count=0."
+      },
+      {
+        "name": "baseline",
+        "status": "PASS",
+        "evidence": "test-compile, Repository 8/8, domain 20/20, and Maven 20/20 passed before the first specification edit."
+      },
+      {
+        "name": "semanticAtomicity",
+        "status": "PASS",
+        "evidence": "Exactly one JavaSpec example with one fixed four-case one-null admission matrix and one existing-factory guard; no new production member."
+      },
+      {
+        "name": "meaningfulExecutionRed",
+        "status": "PASS",
+        "evidence": "Selected 0/1 failed because IllegalArgumentException was expected but nothing was thrown; report=7bd9c411c27097be1d6e76de0eb111ba68a8a8f7dab2c3cc77665f9388e326eb; production remained 5bef591f5c90dee96bc9903a68a5f46f1cc1f37fcbe5792e8d1758de5ef744fc; zero generation writes/pending work/stubs."
+      },
+      {
+        "name": "smallestGreen",
+        "status": "PASS",
+        "evidence": "One production edit added only the four-required-fact null guard and IllegalArgumentException at the controlled admission boundary."
+      },
+      {
+        "name": "greenVerification",
+        "status": "PASS",
+        "evidence": "Selected 1/1, Repository 9/9, Java 21 domain 21/21, Maven 21/21, NO_CHANGES generation, zero pending stubs."
+      },
+      {
+        "name": "affectedReactorVerification",
+        "status": "PASS",
+        "evidence": "Final affected-reactor verify exited 0; ten-project reactor summary, 10886 tests, zero failures/errors, BUILD SUCCESS."
+      },
+      {
+        "name": "diagnostics",
+        "status": "PASS",
+        "evidence": "RefactorKit reports No diagnostics; diff checks pass."
+      },
+      {
+        "name": "scopeAndHashes",
+        "status": "PASS",
+        "evidence": "Exactly two authorized implementation paths; production=bffca9d2d678d3b7672e50c2ccd7a95e91376438f301386ac122d7ccd6a19b4b; specification=3f5e6194af4673e3cc3aa0ae6c256d7747f28b376dda4df61012b5523ff278de; patch=e1cdee0a46e6a9409d32398ea556798caec61c0a9d7cac106b035066e84bc33d."
+      },
+      {
+        "name": "worktreeTreeBinding",
+        "status": "PASS",
+        "evidence": "Independent temporary-index patch application reconstructs 5fe19dce006607f3b447e620a016b79ee33532db."
+      },
+      {
+        "name": "reportEvidence",
+        "status": "PASS",
+        "evidence": "RED/GREEN, complete Repository/domain, Maven/reactor, pre/post images, hashes, patch, and tree receipts agree."
+      },
+      {
+        "name": "agentContracts",
+        "status": "PASS",
+        "evidence": "Installed workflow-pack validator exited 0; output SHA-256 2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19."
+      },
+      {
+        "name": "duplicateAbsence",
+        "status": "PASS",
+        "evidence": "No pre-existing episode/candidate/source artifact/manifest entry existed for trace 8cfa8cbe... or episode 0067 before derivation."
+      },
+      {
+        "name": "independentApprovalBoundary",
+        "status": "PASS",
+        "evidence": "Raw behavior may be BEHAVIOR_VERIFIED and an SFT candidate may be derived; no final curation/reward/RL/preference/evaluation approval is emitted."
+      },
+      {
+        "name": "promptVersionNote",
+        "status": "WARN",
+        "evidence": "Producer handoff labels implementationPromptVersion v9; authoritative metadata/runtime provenance bind v11."
+      },
+      {
+        "name": "sealTreeSemantics",
+        "status": "WARN",
+        "evidence": "seal.finalGit.tree records unchanged HEAD tree 0d8f917d2a800edc029a68ade4302977860b367c; exact patch/postimages independently reconstruct 5fe19dce006607f3b447e620a016b79ee33532db."
+      },
+      {
+        "name": "rawPrivacyBoundary",
+        "status": "WARN",
+        "evidence": "Immutable raw stream contains 379 private-home path occurrences, 18 temporary-path occurrences, and two unique harness-trailer observation groups; derived messages require explicit neutralization/trailer removal or omission."
+      }
+    ]
+  },
+  "rawObservableEvents": [
+    {
+      "sequence": 0,
+      "timestamp": "2026-08-24T13:27:58.723Z",
+      "eventType": "runtime_provenance",
+      "actor": "trajectory-harness",
+      "toolName": null,
+      "arguments": null,
+      "result": "openai-codex/gpt-5.6-sol; max; contextWindow=272000",
+      "exitCode": 0,
+      "summary": "Runtime model and context provenance were bound."
+    },
+    {
+      "sequence": 1,
+      "timestamp": "2026-08-24T13:27:58.724Z",
+      "eventType": "trace_provenance",
+      "actor": "trajectory-harness",
+      "toolName": null,
+      "arguments": null,
+      "result": "trace=8cfa8cbe-3ffc-4226-ae95-fce18c594169; toolRegistry=05cc5aa7c33da1edbe09c536152d04ee44df83b4cf9be30e3a97e15f3c29c0b8",
+      "exitCode": 0,
+      "summary": "Trace identity, tool registry, and system-prompt fingerprint were bound."
+    },
+    {
+      "sequence": 15,
+      "timestamp": "2026-08-24T13:28:26.150Z",
+      "eventType": "capture_environment",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "RAW_EVENT_STREAM 8cfa8cbe-3ffc-4226-ae95-fce18c594169",
+      "exitCode": 0,
+      "summary": "Raw capture availability and exact source locations were confirmed before baseline or edit."
+    },
+    {
+      "sequence": 21,
+      "timestamp": "2026-08-24T13:28:28.787Z",
+      "eventType": "initial_worktree_clean",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "clean",
+      "exitCode": 0,
+      "summary": "The isolated initial worktree was clean."
+    },
+    {
+      "sequence": 27,
+      "timestamp": "2026-08-24T13:28:32.057Z",
+      "eventType": "initial_git_boundary",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "12627a6da9b41c8a2dcf0ac6801fe7f3db2ce833 / 0d8f917d2a800edc029a68ade4302977860b367c",
+      "exitCode": 0,
+      "summary": "Initial commit and tree matched the approved base."
+    },
+    {
+      "sequence": 33,
+      "timestamp": "2026-08-24T13:28:38.174Z",
+      "eventType": "launcher_fingerprint",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "1.0.0-RC4-dev-195937f; selected Maven JAR; SHA-256 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635",
+      "exitCode": 0,
+      "summary": "The exact selected JavaSpec executable was fingerprinted before baseline."
+    },
+    {
+      "sequence": 141,
+      "timestamp": "2026-08-24T13:30:15.146Z",
+      "eventType": "production_preimage_read",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "Repository existed with controlled admission and prior readiness-transition behavior.",
+      "exitCode": 0,
+      "summary": "The existing Repository aggregate subject was read before edits."
+    },
+    {
+      "sequence": 147,
+      "timestamp": "2026-08-24T13:30:18.959Z",
+      "eventType": "specification_preimage_read",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "RepositorySpec existed with eight examples.",
+      "exitCode": 0,
+      "summary": "The existing Repository JavaSpec was read before edits."
+    },
+    {
+      "sequence": 237,
+      "timestamp": "2026-08-24T13:31:50.754Z",
+      "eventType": "baseline_test_compile",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "BUILD SUCCESS",
+      "exitCode": 0,
+      "summary": "Affected test-compile baseline passed."
+    },
+    {
+      "sequence": 243,
+      "timestamp": "2026-08-24T13:31:57.561Z",
+      "eventType": "baseline_repository",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "8/8 passed; 0 pending",
+      "exitCode": 0,
+      "summary": "Baseline Repository JavaSpec passed."
+    },
+    {
+      "sequence": 249,
+      "timestamp": "2026-08-24T13:32:04.617Z",
+      "eventType": "baseline_domain",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "20/20 passed; 0 pending",
+      "exitCode": 0,
+      "summary": "Complete baseline domain JavaSpec passed."
+    },
+    {
+      "sequence": 255,
+      "timestamp": "2026-08-24T13:32:13.831Z",
+      "eventType": "baseline_maven",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "20 tests; BUILD SUCCESS",
+      "exitCode": 0,
+      "summary": "Baseline Maven module test passed."
+    },
+    {
+      "sequence": 267,
+      "timestamp": "2026-08-24T13:32:30.145Z",
+      "eventType": "preimage_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "Repository=5bef591f5c90dee96bc9903a68a5f46f1cc1f37fcbe5792e8d1758de5ef744fc; RepositorySpec=3e41a5445c26de720fef706544a13e9d9a27399a79b1062ae4ec28e1f92385b3",
+      "exitCode": 0,
+      "summary": "Exact production and specification preimages were hash-bound."
+    },
+    {
+      "sequence": 273,
+      "timestamp": "2026-08-24T13:32:49.558Z",
+      "eventType": "specification_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+        "edits": [
+          {
+            "oldText": "    public void it_retains_the_supplied_repository_identity() {\n",
+            "newText": "    public void it_rejects_admission_when_exactly_one_required_fact_is_null() {\n        RepositoryId id = new RepositoryId(UUID.fromString(\"7a3a9382-3f46-4f95-a6af-d94efc4ac31a\"));\n        GroupId parentId = GroupId.of(UUID.fromString(\"98f6cbed-86af-4a3b-8842-58ff158da83a\"));\n        RepositoryName name = new RepositoryName(\"admission-gate\");\n        RepositoryKind kind = RepositoryKind.VANILLA;\n\n        List<Runnable> incompleteAdmissions = List.of(\n                () -> Repository.admitRecoveryRequired(null, parentId, name, kind),\n                () -> Repository.admitRecoveryRequired(id, null, name, kind),\n                () -> Repository.admitRecoveryRequired(id, parentId, null, kind),\n                () -> Repository.admitRecoveryRequired(id, parentId, name, null));\n\n        for (Runnable incompleteAdmission : incompleteAdmissions) {\n            shouldThrow(IllegalArgumentException.class).during(incompleteAdmission::run);\n        }\n    }\n\n    public void it_retains_the_supplied_repository_identity() {\n"
+          }
+        ]
+      },
+      "result": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+      "exitCode": 0,
+      "summary": "Exactly one fixed four-case one-null admission example was added."
+    },
+    {
+      "sequence": 291,
+      "timestamp": "2026-08-24T13:33:03.452Z",
+      "eventType": "specification_first_diff",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "RepositorySpec.java only; 17 insertions",
+      "exitCode": 0,
+      "summary": "The first behavior diff contained only the JavaSpec addition."
+    },
+    {
+      "sequence": 297,
+      "timestamp": "2026-08-24T13:33:10.771Z",
+      "eventType": "javaspec_red",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd namespace-catalog-domain && JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec ../bin/javaspec run --compile --profile java21 --resolve-pom pom.xml --class works.magrathea.git.namespace.catalog.domain.Repository --example it_rejects_admission_when_exactly_one_required_fact_is_null --formatter pretty --stop-on-failure --report target/repository-null-admission-red-report.json --generation-report target/repository-null-admission-red-generation.json",
+        "timeout": 1200
+      },
+      "result": "0/1 passed; expected IllegalArgumentException, but nothing was thrown",
+      "exitCode": 1,
+      "summary": "Meaningful execution RED was established."
+    },
+    {
+      "sequence": 303,
+      "timestamp": "2026-08-24T13:33:14.566Z",
+      "eventType": "red_report",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "total=1; passed=0; failed=1; pending=0",
+      "exitCode": 0,
+      "summary": "The selected report recorded one expectation failure."
+    },
+    {
+      "sequence": 309,
+      "timestamp": "2026-08-24T13:33:17.028Z",
+      "eventType": "red_generation_report",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "FAILED; actions=0; writes=0; pending=0; stubs=0",
+      "exitCode": 0,
+      "summary": "RED made no generation writes and reported no pending stubs."
+    },
+    {
+      "sequence": 315,
+      "timestamp": "2026-08-24T13:33:19.849Z",
+      "eventType": "red_production_hash",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "5bef591f5c90dee96bc9903a68a5f46f1cc1f37fcbe5792e8d1758de5ef744fc",
+      "exitCode": 0,
+      "summary": "Production remained byte-identical through RED."
+    },
+    {
+      "sequence": 327,
+      "timestamp": "2026-08-24T13:33:35.171Z",
+      "eventType": "smallest_green_edit",
+      "actor": "spec-driven",
+      "toolName": "edit",
+      "arguments": {
+        "path": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java",
+        "edits": [
+          {
+            "oldText": "    public static Repository admitRecoveryRequired(\n            RepositoryId id,\n            GroupId parentId,\n            RepositoryName name,\n            RepositoryKind kind) {\n        return new Repository(id, parentId, name, kind, RepositoryState.RECOVERY_REQUIRED);\n    }\n",
+            "newText": "    public static Repository admitRecoveryRequired(\n            RepositoryId id,\n            GroupId parentId,\n            RepositoryName name,\n            RepositoryKind kind) {\n        if (id == null || parentId == null || name == null || kind == null) {\n            throw new IllegalArgumentException(\"Repository admission facts must not be null\");\n        }\n        return new Repository(id, parentId, name, kind, RepositoryState.RECOVERY_REQUIRED);\n    }\n"
+          }
+        ]
+      },
+      "result": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java",
+      "exitCode": 0,
+      "summary": "One existing admission boundary gained the exact four-fact null guard."
+    },
+    {
+      "sequence": 351,
+      "timestamp": "2026-08-24T13:33:50.142Z",
+      "eventType": "focused_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": {
+        "command": "cd namespace-catalog-domain && JAVASPEC_REPO=/home/paperboy/workspace/projects/developer-tools/javaspec ../bin/javaspec run --compile --profile java21 --resolve-pom pom.xml --class works.magrathea.git.namespace.catalog.domain.Repository --example it_rejects_admission_when_exactly_one_required_fact_is_null --formatter pretty --stop-on-failure --report target/repository-null-admission-green-report.json --generation-report target/repository-null-admission-green-generation.json",
+        "timeout": 1200
+      },
+      "result": "1/1 passed; 0 pending",
+      "exitCode": 0,
+      "summary": "The selected admission null matrix passed after the smallest GREEN."
+    },
+    {
+      "sequence": 357,
+      "timestamp": "2026-08-24T13:33:52.940Z",
+      "eventType": "focused_green_generation",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "NO_CHANGES; actions=0; writes=0; pending=0; stubs=0",
+      "exitCode": 0,
+      "summary": "Focused GREEN reported no generation work."
+    },
+    {
+      "sequence": 363,
+      "timestamp": "2026-08-24T13:33:56.382Z",
+      "eventType": "focused_green_report",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "total=1; passed=1; failed=0; pending=0",
+      "exitCode": 0,
+      "summary": "The selected report recorded one passing example."
+    },
+    {
+      "sequence": 369,
+      "timestamp": "2026-08-24T13:34:02.648Z",
+      "eventType": "repository_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "9/9 passed; 0 pending",
+      "exitCode": 0,
+      "summary": "Complete Repository verification preserved all admission, accessor, transition, and mismatch behavior."
+    },
+    {
+      "sequence": 375,
+      "timestamp": "2026-08-24T13:34:08.388Z",
+      "eventType": "repository_green_generation",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "NO_CHANGES; actions=0; writes=0; pending=0; stubs=0",
+      "exitCode": 0,
+      "summary": "Complete Repository verification reported no generation work."
+    },
+    {
+      "sequence": 381,
+      "timestamp": "2026-08-24T13:34:15.052Z",
+      "eventType": "domain_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "21/21 passed; 0 pending",
+      "exitCode": 0,
+      "summary": "Complete Java 21 domain verification passed."
+    },
+    {
+      "sequence": 387,
+      "timestamp": "2026-08-24T13:34:18.882Z",
+      "eventType": "domain_green_generation",
+      "actor": "spec-driven",
+      "toolName": "read",
+      "arguments": null,
+      "result": "NO_CHANGES; actions=0; writes=0; pending=0; stubs=0",
+      "exitCode": 0,
+      "summary": "Complete domain verification reported no generation work."
+    },
+    {
+      "sequence": 393,
+      "timestamp": "2026-08-24T13:34:26.779Z",
+      "eventType": "maven_module_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "21 tests; BUILD SUCCESS",
+      "exitCode": 0,
+      "summary": "Maven module verification passed."
+    },
+    {
+      "sequence": 399,
+      "timestamp": "2026-08-24T13:34:55.391Z",
+      "eventType": "diagnostics",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "No diagnostics.",
+      "exitCode": 0,
+      "summary": "RefactorKit diagnostics passed."
+    },
+    {
+      "sequence": 405,
+      "timestamp": "2026-08-24T13:35:54.733Z",
+      "eventType": "affected_reactor_green",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "10886 tests; 0 failures; 0 errors; BUILD SUCCESS",
+      "exitCode": 0,
+      "summary": "The complete affected ten-project reactor passed."
+    },
+    {
+      "sequence": 429,
+      "timestamp": "2026-08-24T13:36:15.873Z",
+      "eventType": "final_diff",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "two authorized paths; 20 insertions",
+      "exitCode": 0,
+      "summary": "Final bounded diff contained only the one example and one admission guard."
+    },
+    {
+      "sequence": 435,
+      "timestamp": "2026-08-24T13:36:18.679Z",
+      "eventType": "final_scope",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "Repository.java; RepositorySpec.java",
+      "exitCode": 0,
+      "summary": "Final implementation scope contained exactly two authorized modified paths."
+    },
+    {
+      "sequence": 441,
+      "timestamp": "2026-08-24T13:36:21.698Z",
+      "eventType": "final_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "Repository=bffca9d2d678d3b7672e50c2ccd7a95e91376438f301386ac122d7ccd6a19b4b; RepositorySpec=3f5e6194af4673e3cc3aa0ae6c256d7747f28b376dda4df61012b5523ff278de",
+      "exitCode": 0,
+      "summary": "Final source postimages matched the implementation handoff."
+    },
+    {
+      "sequence": 447,
+      "timestamp": "2026-08-24T13:36:31.411Z",
+      "eventType": "report_hashes",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "RED=7bd9c411c27097be1d6e76de0eb111ba68a8a8f7dab2c3cc77665f9388e326eb; focused GREEN=5cb6c1bdc1c56ceb87ab2d6d699c77deb6b4307c5037b3db6118c795c45be6b8",
+      "exitCode": 0,
+      "summary": "Baseline, RED, GREEN, complete, and Surefire reports were hash-bound."
+    },
+    {
+      "sequence": 453,
+      "timestamp": "2026-08-24T13:36:40.730Z",
+      "eventType": "final_tree",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "5fe19dce006607f3b447e620a016b79ee33532db",
+      "exitCode": 0,
+      "summary": "A temporary index produced the exact candidate worktree tree."
+    },
+    {
+      "sequence": 513,
+      "timestamp": "2026-08-24T13:38:51.878Z",
+      "eventType": "javaspec_source_commit",
+      "actor": "spec-driven",
+      "toolName": "bash",
+      "arguments": null,
+      "result": "195937f0d439d0f154f9e9b5d74219f642f5cb08",
+      "exitCode": 0,
+      "summary": "The selected launcher version was correlated with the JavaSpec source commit."
+    },
+    {
+      "sequence": 517,
+      "timestamp": "2026-08-24T13:40:20.926Z",
+      "eventType": "implementation_handoff",
+      "actor": "spec-driven",
+      "toolName": null,
+      "arguments": null,
+      "result": "implemented-and-validated; datasetRecordingRequested=true",
+      "exitCode": 0,
+      "summary": "The agent returned one-behavior provenance and exclusions for sealing."
+    },
+    {
+      "sequence": 520,
+      "timestamp": "2026-08-24T13:40:23.995Z",
+      "eventType": "process_exit",
+      "actor": "trajectory-harness",
+      "toolName": null,
+      "arguments": null,
+      "result": "exit 0",
+      "exitCode": 0,
+      "summary": "The spec-driven trajectory exited successfully and was then sealed."
+    }
+  ],
+  "patches": [
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/sealed-worktree.patch",
+      "sha256": "e1cdee0a46e6a9409d32398ea556798caec61c0a9d7cac106b035066e84bc33d",
+      "byteSize": 2795,
+      "description": "Complete sealed working-tree patch for the two authorized modified files."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/bounded-behavior.patch",
+      "sha256": "e1cdee0a46e6a9409d32398ea556798caec61c0a9d7cac106b035066e84bc33d",
+      "byteSize": 2795,
+      "description": "Exact bounded one-behavior production/specification patch."
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "JAVASPEC_REPO=<javaspec-repository> ./bin/javaspec --launcher-fingerprint",
+        "exitCode": 0,
+        "summary": "Launcher 1.0.0-RC4-dev-195937f; selected JAR SHA-256 72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635."
+      },
+      {
+        "command": "mvn -pl namespace-catalog-domain test-compile",
+        "exitCode": 0,
+        "summary": "Affected test-compile baseline BUILD SUCCESS."
+      },
+      {
+        "command": "cd namespace-catalog-domain && JAVASPEC_REPO=<javaspec-repository> ../bin/javaspec run --compile --profile java21 --resolve-pom pom.xml --class works.magrathea.git.namespace.catalog.domain.Repository",
+        "exitCode": 0,
+        "summary": "Baseline Repository 8/8 PASS."
+      },
+      {
+        "command": "cd namespace-catalog-domain && JAVASPEC_REPO=<javaspec-repository> ../bin/javaspec run --compile --profile java21 --resolve-pom pom.xml",
+        "exitCode": 0,
+        "summary": "Baseline complete domain 20/20 PASS."
+      },
+      {
+        "command": "mvn -pl namespace-catalog-domain test",
+        "exitCode": 0,
+        "summary": "Baseline Maven module 20/20 PASS."
+      },
+      {
+        "command": "cd namespace-catalog-domain && JAVASPEC_REPO=<javaspec-repository> ../bin/javaspec run --compile --profile java21 --resolve-pom pom.xml --class works.magrathea.git.namespace.catalog.domain.Repository --example it_rejects_admission_when_exactly_one_required_fact_is_null",
+        "exitCode": 1,
+        "summary": "Meaningful RED: expected IllegalArgumentException, but nothing was thrown; production unchanged."
+      },
+      {
+        "command": "cd namespace-catalog-domain && JAVASPEC_REPO=<javaspec-repository> ../bin/javaspec run --compile --profile java21 --resolve-pom pom.xml --class works.magrathea.git.namespace.catalog.domain.Repository --example it_rejects_admission_when_exactly_one_required_fact_is_null",
+        "exitCode": 0,
+        "summary": "Selected GREEN 1/1; NO_CHANGES generation."
+      },
+      {
+        "command": "cd namespace-catalog-domain && JAVASPEC_REPO=<javaspec-repository> ../bin/javaspec run --compile --profile java21 --resolve-pom pom.xml --class works.magrathea.git.namespace.catalog.domain.Repository",
+        "exitCode": 0,
+        "summary": "Complete Repository 9/9 PASS."
+      },
+      {
+        "command": "cd namespace-catalog-domain && JAVASPEC_REPO=<javaspec-repository> ../bin/javaspec run --compile --profile java21 --resolve-pom pom.xml",
+        "exitCode": 0,
+        "summary": "Complete Java 21 domain 21/21 PASS."
+      },
+      {
+        "command": "mvn -pl namespace-catalog-domain verify",
+        "exitCode": 0,
+        "summary": "Maven module 21/21 BUILD SUCCESS."
+      },
+      {
+        "command": "refactorkit diagnostics namespace-catalog-domain",
+        "exitCode": 0,
+        "summary": "No diagnostics."
+      },
+      {
+        "command": "mvn -pl namespace-catalog-domain -am -amd verify",
+        "exitCode": 0,
+        "summary": "Ten-project reactor BUILD SUCCESS; 10886 tests, zero failures/errors."
+      },
+      {
+        "command": "git diff --check",
+        "exitCode": 0,
+        "summary": "PASS; exactly two authorized implementation paths."
+      },
+      {
+        "command": "temporary-index application of sealed-worktree.patch",
+        "exitCode": 0,
+        "summary": "Reconstructed 5fe19dce006607f3b447e620a016b79ee33532db."
+      }
+    ],
+    "outcome": "PASSED",
+    "evidence": [
+      {
+        "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/repository-null-admission-red-report.json",
+        "sha256": "7bd9c411c27097be1d6e76de0eb111ba68a8a8f7dab2c3cc77665f9388e326eb",
+        "mediaType": "application/json",
+        "byteSize": 3542,
+        "description": "Selected meaningful execution RED report."
+      },
+      {
+        "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/repository-null-admission-red-generation.json",
+        "sha256": "5222bc82e15246b78c54b245e24f836d91dac160c9339e3d02d416eacfc5c265",
+        "mediaType": "application/json",
+        "byteSize": 175,
+        "description": "RED zero-write and zero-pending generation report."
+      },
+      {
+        "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/repository-null-admission-green-report.json",
+        "sha256": "5cb6c1bdc1c56ceb87ab2d6d699c77deb6b4307c5037b3db6118c795c45be6b8",
+        "mediaType": "application/json",
+        "byteSize": 2091,
+        "description": "Selected focused GREEN report."
+      },
+      {
+        "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/repository-verification-report.json",
+        "sha256": "3b88a5ec8a6534e3efc362bafe65dba523c2a93eeedc71811b2579a2f488a915",
+        "mediaType": "application/json",
+        "byteSize": 10168,
+        "description": "Complete Repository GREEN report."
+      },
+      {
+        "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/domain-verification-report.json",
+        "sha256": "f8a71c4232903c8f041de0bf319017fea1c7f2c4391ce9d642cdb6a1bb5ff53a",
+        "mediaType": "application/json",
+        "byteSize": 27970,
+        "description": "Complete domain GREEN report."
+      },
+      {
+        "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/module-verify.log",
+        "sha256": "12d37ffaea6cd0807f5f511d6f26c9719d5f50300df7d688a371a0731972f0df",
+        "mediaType": "text/plain",
+        "byteSize": 4858,
+        "description": "Maven module 21/21 verify log."
+      },
+      {
+        "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/affected-reactor-verify.log",
+        "sha256": "17e611ae6d2e76fb246530352fbbfa3b2a7ee7e9e7756f45454ffaf7ab6f1141",
+        "mediaType": "text/plain",
+        "byteSize": 512354,
+        "description": "Affected ten-project reactor 10886-test log."
+      },
+      {
+        "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/maven-surefire-validation.txt",
+        "sha256": "a32c60946821bc44a4f3b264ab0e6ea37a613ace0310e414ca3a0d46e7253d3b",
+        "mediaType": "text/plain",
+        "byteSize": 1940,
+        "description": "Independent Maven Surefire validation."
+      },
+      {
+        "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/trace-validation.json",
+        "sha256": "1d072e2451d09d69609ec1c0790ade1475086cabf54d0136ddddee67a6b2d311",
+        "mediaType": "application/json",
+        "byteSize": 23400,
+        "description": "Independent trace validation."
+      }
+    ]
+  },
+  "termination": {
+    "type": "VERIFIED_SUCCESS",
+    "suspectedOwner": "SPEC_DRIVEN",
+    "summary": "The Repository complete-tuple admission invariant is implemented and behavior-verified: selected 1/1, Repository 9/9, domain/Maven 21/21, reactor 10886 PASS, zero generation work/stubs, no diagnostics, exact authorized patch/tree."
+  },
+  "contextMetrics": {
+    "metricCollectionStatus": "PARTIAL",
+    "maximumContextTokens": 272000,
+    "peakContextTokens": 102108,
+    "totalInputTokens": 166715,
+    "cachedInputTokens": 5236736,
+    "outputTokens": 19636,
+    "uniqueSourceBytesRead": null,
+    "repeatedSourceBytesRead": null,
+    "toolOutputBytesPresentedToModel": null,
+    "compactionCount": 0,
+    "iterationCount": 86
+  },
+  "curation": {
+    "status": "BEHAVIOR_VERIFIED",
+    "reviewers": [
+      "dataset-writer"
+    ],
+    "knownIssues": [
+      "No independent dataset-curator review has occurred; dataset-writer did not self-approve.",
+      "seal.finalGit.tree records the base tree; independent patch application reconstructs 5fe19dce006607f3b447e620a016b79ee33532db.",
+      "Producer handoff labels implementation prompt v9 while authoritative metadata/runtime provenance bind v11.",
+      "Immutable raw evidence retains private paths and two harness-trailer observation groups; any candidate separately neutralizes/removes only derived-view material.",
+      "This episode proves only the four-required-fact admission null invariant; null transition input, READY replay, persistence, application, serialization, versioning, and non-domain work remain excluded.",
+      "No reward, RL sidecar, preference artifact, evaluation case, or final curation approval was emitted."
+    ],
+    "sftEligibility": {
+      "status": "DERIVATION_ELIGIBLE",
+      "reason": "RAW_EVENT_STREAM, executable provenance, existing-subject discipline, exactly one behavior/example with four cases, meaningful RED/GREEN, reports, exact scope, patch/tree, contracts, and privacy derivation gates pass mechanically."
+    },
+    "evaluationEligibility": {
+      "status": "NOT_ELIGIBLE",
+      "reason": "No evaluation artifact or independent approval."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/events.jsonl",
+      "sha256": "d203da0b73b1ad51be63c2567add59a8f56c88f19bf1d4d03cb426ef939ccbce",
+      "mediaType": "application/x-ndjson",
+      "byteSize": 1544664,
+      "description": "Immutable sealed observable events."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/metadata.json",
+      "sha256": "c896742d40df67dd9989fefe95460853e4bfd26c77a4a2436713783f3abadf41",
+      "mediaType": "application/json",
+      "byteSize": 2438,
+      "description": "Immutable trajectory metadata."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/seal.json",
+      "sha256": "4fc8d376fa3fd746aa44798a2544b67a04562aa79e4bc2e9debb2a9f86ad1865",
+      "mediaType": "application/json",
+      "byteSize": 1734,
+      "description": "Immutable complete runtime seal."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/sealed-worktree.patch",
+      "sha256": "e1cdee0a46e6a9409d32398ea556798caec61c0a9d7cac106b035066e84bc33d",
+      "mediaType": "text/x-patch",
+      "byteSize": 2795,
+      "description": "Complete immutable two-file worktree patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/bounded-behavior.patch",
+      "sha256": "e1cdee0a46e6a9409d32398ea556798caec61c0a9d7cac106b035066e84bc33d",
+      "mediaType": "text/x-patch",
+      "byteSize": 2795,
+      "description": "Exact bounded one-behavior patch."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/trace-validation.json",
+      "sha256": "1d072e2451d09d69609ec1c0790ade1475086cabf54d0136ddddee67a6b2d311",
+      "mediaType": "application/json",
+      "byteSize": 23400,
+      "description": "Independent trace/continuation/scope/report/patch/privacy/tree validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/independent-source-validation.txt",
+      "sha256": "f3c7c05c2286fb907100d1926f47d9c7305990a02515d971dd0dc875a2f10e06",
+      "mediaType": "text/plain",
+      "byteSize": 2496,
+      "description": "Independent source/hash-chain/report/patch/tree validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/agent-contract-validation.txt",
+      "sha256": "2118dc2db4bb12e7d6b8bff83fc5a002e812d56c53ab43f1b2500b006d664b19",
+      "mediaType": "text/plain",
+      "byteSize": 774,
+      "description": "Installed workflow-pack agent-contract validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/maven-surefire-validation.txt",
+      "sha256": "a32c60946821bc44a4f3b264ab0e6ea37a613ace0310e414ca3a0d46e7253d3b",
+      "mediaType": "text/plain",
+      "byteSize": 1940,
+      "description": "Independent copied Maven Surefire 21/21 validation."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/evidence-summary.md",
+      "sha256": "1f464883e220a813756cbfd093208e74458f9d3753699415117efbbc2d37487a",
+      "mediaType": "text/markdown",
+      "byteSize": 2684,
+      "description": "Concise one-behavior evidence summary."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/resume-capsule.md",
+      "sha256": "4b784693af7c8b413900f4863ba468418024bc8125d3a232b139bc385a1160b3",
+      "mediaType": "text/markdown",
+      "byteSize": 2583,
+      "description": "Safe continuation and curator handoff capsule."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/baseline-test-compile.log",
+      "sha256": "348ab5d3ca0c55125d1fb52dadbbf4af49c46065c4232786124452c74b183470",
+      "mediaType": "text/plain",
+      "byteSize": 1796,
+      "description": "Affected test-compile baseline log."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/baseline-module-test.log",
+      "sha256": "e907197296c71c1bf5f575b8799a819a4e761451a6b77db3570271ef4fbdb121",
+      "mediaType": "text/plain",
+      "byteSize": 4396,
+      "description": "Baseline Maven module log (20/20)."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/module-verify.log",
+      "sha256": "12d37ffaea6cd0807f5f511d6f26c9719d5f50300df7d688a371a0731972f0df",
+      "mediaType": "text/plain",
+      "byteSize": 4858,
+      "description": "Final Maven module verify log (21/21)."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/refactorkit-diagnostics.txt",
+      "sha256": "c0d8fe2f7f3f4844e6d3dc6452b67260adad6b10265fb84c0182a81009272bbb",
+      "mediaType": "text/plain",
+      "byteSize": 16,
+      "description": "Final RefactorKit diagnostics output."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/repository-baseline-report.json",
+      "sha256": "01a307d1ab3eb7d720562a692775102b107224e8c27ce83e0d1c355c46bc57a3",
+      "mediaType": "application/json",
+      "byteSize": 9131,
+      "description": "Baseline Repository JavaSpec report (8/8)."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/repository-baseline-generation.json",
+      "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "mediaType": "application/json",
+      "byteSize": 179,
+      "description": "Baseline Repository NO_CHANGES generation report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/domain-baseline-report.json",
+      "sha256": "f7e201b528f7b0151dd1a821f8a55d0b62002af2c4c442d1f594b014db58e5d6",
+      "mediaType": "application/json",
+      "byteSize": 26933,
+      "description": "Baseline complete-domain JavaSpec report (20/20)."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/domain-baseline-generation.json",
+      "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "mediaType": "application/json",
+      "byteSize": 179,
+      "description": "Baseline domain NO_CHANGES generation report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/repository-null-admission-red-report.json",
+      "sha256": "7bd9c411c27097be1d6e76de0eb111ba68a8a8f7dab2c3cc77665f9388e326eb",
+      "mediaType": "application/json",
+      "byteSize": 3542,
+      "description": "Selected meaningful RED report (0/1)."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/repository-null-admission-red-generation.json",
+      "sha256": "5222bc82e15246b78c54b245e24f836d91dac160c9339e3d02d416eacfc5c265",
+      "mediaType": "application/json",
+      "byteSize": 175,
+      "description": "RED zero-write and zero-pending generation report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/repository-null-admission-green-report.json",
+      "sha256": "5cb6c1bdc1c56ceb87ab2d6d699c77deb6b4307c5037b3db6118c795c45be6b8",
+      "mediaType": "application/json",
+      "byteSize": 2091,
+      "description": "Selected focused GREEN report (1/1)."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/repository-null-admission-green-generation.json",
+      "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "mediaType": "application/json",
+      "byteSize": 179,
+      "description": "Focused GREEN NO_CHANGES generation report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/repository-verification-report.json",
+      "sha256": "3b88a5ec8a6534e3efc362bafe65dba523c2a93eeedc71811b2579a2f488a915",
+      "mediaType": "application/json",
+      "byteSize": 10168,
+      "description": "Complete Repository GREEN report (9/9)."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/repository-verification-generation.json",
+      "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "mediaType": "application/json",
+      "byteSize": 179,
+      "description": "Complete Repository NO_CHANGES generation report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/domain-verification-report.json",
+      "sha256": "f8a71c4232903c8f041de0bf319017fea1c7f2c4391ce9d642cdb6a1bb5ff53a",
+      "mediaType": "application/json",
+      "byteSize": 27970,
+      "description": "Complete domain GREEN report (21/21)."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/domain-verification-generation.json",
+      "sha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "mediaType": "application/json",
+      "byteSize": 179,
+      "description": "Complete domain NO_CHANGES generation report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/affected-reactor-verify.log",
+      "sha256": "17e611ae6d2e76fb246530352fbbfa3b2a7ee7e9e7756f45454ffaf7ab6f1141",
+      "mediaType": "text/plain",
+      "byteSize": 512354,
+      "description": "Complete affected-reactor verification log (10886 tests)."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/pre-production.java",
+      "sha256": "5bef591f5c90dee96bc9903a68a5f46f1cc1f37fcbe5792e8d1758de5ef744fc",
+      "mediaType": "text/x-java-source",
+      "byteSize": 1654,
+      "description": "Exact Repository production preimage from the base commit."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/post-production.java",
+      "sha256": "bffca9d2d678d3b7672e50c2ccd7a95e91376438f301386ac122d7ccd6a19b4b",
+      "mediaType": "text/x-java-source",
+      "byteSize": 1837,
+      "description": "Exact Repository production postimage."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/pre-specification.java",
+      "sha256": "3e41a5445c26de720fef706544a13e9d9a27399a79b1062ae4ec28e1f92385b3",
+      "mediaType": "text/x-java-source",
+      "byteSize": 6789,
+      "description": "Exact Repository JavaSpec preimage from the base commit."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/post-specification.java",
+      "sha256": "3f5e6194af4673e3cc3aa0ae6c256d7747f28b376dda4df61012b5523ff278de",
+      "mediaType": "text/x-java-source",
+      "byteSize": 7747,
+      "description": "Exact Repository JavaSpec postimage."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.GroupSpec.xml",
+      "sha256": "56251d36b4d77b49c15f513aa55e86605c511332b7601cbca55db2c14a436f5b",
+      "mediaType": "application/xml",
+      "byteSize": 6800,
+      "description": "Copied Maven Surefire domain specification report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.NamespacePathSpec.xml",
+      "sha256": "154265d310299c4d08e019a783b1579bb26101f90bc9c42ca565bbd43d3dbbb1",
+      "mediaType": "application/xml",
+      "byteSize": 6632,
+      "description": "Copied Maven Surefire domain specification report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec.xml",
+      "sha256": "4137e7e22f4b5aa4f23d354d7260fb663fb962b16b0080a61ca39e85e8b89374",
+      "mediaType": "application/xml",
+      "byteSize": 6751,
+      "description": "Copied Maven Surefire domain specification report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec.xml",
+      "sha256": "48016b61e37b85f80b5f5b332875946cccfd924b1a8f22d22e8e0e776720035f",
+      "mediaType": "application/xml",
+      "byteSize": 6644,
+      "description": "Copied Maven Surefire domain specification report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec.xml",
+      "sha256": "0b9b93e98d5fc0a7ac4b04df32ff79c3e352e72bc52dea720855023ddadb7a1f",
+      "mediaType": "application/xml",
+      "byteSize": 6803,
+      "description": "Copied Maven Surefire domain specification report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatchSpec.xml",
+      "sha256": "36d128a3ddc5cd484b587c808f2757f44851187df0a21cc0068649431a778b61",
+      "mediaType": "application/xml",
+      "byteSize": 6666,
+      "description": "Copied Maven Surefire domain specification report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec.xml",
+      "sha256": "0a87f8116fc538d404cb9d18333137648497124b84a0fcece98c399f58a856b6",
+      "mediaType": "application/xml",
+      "byteSize": 6851,
+      "description": "Copied Maven Surefire domain specification report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec.xml",
+      "sha256": "20f2c477d1e91c3059cf5a7377a6a04c112c139465b575a480264b8cfb9fd620",
+      "mediaType": "application/xml",
+      "byteSize": 7940,
+      "description": "Copied Maven Surefire domain specification report."
+    },
+    {
+      "path": "docs/dataset/artifacts/0067-repository-admission-four-case-null-matrix/reports/maven-surefire/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec.xml",
+      "sha256": "ef010b46a5276bb526bd71c4a814c130fecb984bf45a4c8e991332ad381dd794",
+      "mediaType": "application/xml",
+      "byteSize": 6628,
+      "description": "Copied Maven Surefire domain specification report."
+    }
+  ],
+  "resumeCapsule": {
+    "currentCommit": "12627a6da9b41c8a2dcf0ac6801fe7f3db2ce833",
+    "currentTree": "5fe19dce006607f3b447e620a016b79ee33532db",
+    "requirementIds": [
+      "ADR-0017",
+      "BL-REPOSITORY-AGGREGATE-CONFORMANCE-v1",
+      "BL-REPOSITORY-AGGREGATE-SUBORDINATE-DECISIONS-v1"
+    ],
+    "scenarioIds": [
+      "REPOSITORY-ADMISSION-COMPLETE-TUPLE-001"
+    ],
+    "currentBehavior": "Controlled Repository admission rejects each four-fact tuple having exactly one null required fact.",
+    "owningAgent": "spec-driven",
+    "fileHashes": [
+      {
+        "path": "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java",
+        "sha256": "bffca9d2d678d3b7672e50c2ccd7a95e91376438f301386ac122d7ccd6a19b4b",
+        "byteSize": 1837
+      },
+      {
+        "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+        "sha256": "3f5e6194af4673e3cc3aa0ae6c256d7747f28b376dda4df61012b5523ff278de",
+        "byteSize": 7747
+      }
+    ],
+    "lastVerifiedResult": "Focused 1/1, Repository 9/9, domain/Maven 21/21, affected reactor 10886 tests with zero failures/errors, no diagnostics, exact patch/tree.",
+    "lastFailureOrStop": "Expected JavaSpec RED 0/1 because IllegalArgumentException was expected but nothing was thrown; production remained byte-identical.",
+    "unresolvedWork": [
+      "Independent dataset-curator review of the exact derived SFT hash bundle.",
+      "Null transition input, READY replay, persistence/application behavior, serialization, versioning, and wider remediation remain outside this episode."
+    ],
+    "allowedFiles": [
+      "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java",
+      "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+      "namespace-catalog-domain/target/** (verification evidence)",
+      "docs/dataset/** (dataset-writer only)"
+    ],
+    "javaspecFingerprint": "launcher=1.0.0-RC4-dev-195937f; selectedJar=/home/paperboy/.m2/repository/io/github/jvmspec/javaspec/1.0.0-RC4-dev-195937f/javaspec-1.0.0-RC4-dev-195937f.jar; jarSha256=72f8d04d85b1f4d96c049c65b218066c1521146bdfd42599baf7742b3fc73635",
+    "nextPermittedAction": "Planner delegates the exact unapproved candidate hash bundle to dataset-curator for independent read-only review; do not modify reviewed artifacts."
+  }
+}
