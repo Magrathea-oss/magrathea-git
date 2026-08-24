@@ -226,7 +226,7 @@ public final class SqliteNamespaceCatalogAdapter
             // schema application: presence of this complete row is admission.
             statement.executeUpdate("""
                         CREATE TABLE IF NOT EXISTS namespace_repository_catalog (
-                            repository_id TEXT PRIMARY KEY
+                            repository_id TEXT NOT NULL PRIMARY KEY
                                 CHECK (
                                     length(repository_id) = 36
                                     AND repository_id = lower(repository_id)
@@ -270,6 +270,23 @@ public final class SqliteNamespaceCatalogAdapter
                         BEGIN
                             SELECT RAISE(ABORT,
                                 'Repository identity, parent, name, and kind are immutable');
+                        END
+                        """);
+            statement.executeUpdate("""
+                        CREATE TRIGGER IF NOT EXISTS
+                            forward_only_namespace_repository_catalog_state
+                        BEFORE UPDATE OF repository_state
+                        ON namespace_repository_catalog
+                        WHEN NOT (
+                            NEW.repository_state = OLD.repository_state
+                            OR (
+                                OLD.repository_state = 'RECOVERY_REQUIRED'
+                                AND NEW.repository_state = 'READY'
+                            )
+                        )
+                        BEGIN
+                            SELECT RAISE(ABORT,
+                                'Repository state may only replay or advance to READY');
                         END
                         """);
             statement.executeUpdate("""

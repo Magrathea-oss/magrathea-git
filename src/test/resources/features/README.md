@@ -7,10 +7,10 @@ Each scenario has one repository-unique stable `@REQ-*` identifier, at least one
 ## Current inventory
 
 - **21 feature files**
-- **126 unique requirements**
-- **113 functional-tagged / 104 non-functional-tagged requirements** (classifications overlap)
-- **200 concrete cases** after expanding Scenario Outlines
-- **94 `@implemented-and-validated`**
+- **127 unique requirements**
+- **114 functional-tagged / 105 non-functional-tagged requirements** (classifications overlap)
+- **201 concrete cases** after expanding Scenario Outlines
+- **95 `@implemented-and-validated`**
 - **5 `@implemented-not-e2e-validated`**
 - **10 `@partial`**
 - **1 `@placeholder`**
@@ -37,7 +37,7 @@ Each scenario has one repository-unique stable `@REQ-*` identifier, at least one
 | `repository-policy-panel.feature` | 4 | 4 | REQ-GOV-021, REQ-GOV-023, REQ-GOV-024 | — | — | — | REQ-GOV-022 |
 | `rest-hal-api-and-safe-problems.feature` | 3 | 6 | REQ-API-001, REQ-API-003 | — | — | — | REQ-API-002 |
 | `restricted-ssh-git-services.feature` | 4 | 10 | REQ-SSH-SVC-001, REQ-SSH-SVC-002, REQ-SSH-SVC-003, REQ-SSH-SVC-004 | — | — | — | — |
-| `sqlite-operational-boundaries.feature` | 5 | 5 | REQ-SQLITE-001, REQ-SQLITE-002, REQ-SQLITE-003, REQ-SQLITE-004, REQ-SQLITE-005 | — | — | — | — |
+| `sqlite-operational-boundaries.feature` | 6 | 6 | REQ-SQLITE-001, REQ-SQLITE-002, REQ-SQLITE-003, REQ-SQLITE-004, REQ-SQLITE-005, REQ-SQLITE-006 | — | — | — | — |
 | `ssh-public-key-identity.feature` | 4 | 6 | REQ-SSH-ID-001, REQ-SSH-ID-002, REQ-SSH-ID-003, REQ-SSH-ID-004 | — | — | — | — |
 | `stateless-local-and-oidc-security.feature` | 8 | 38 | REQ-AUTH-001, REQ-AUTH-002, REQ-AUTH-003, REQ-AUTH-004, REQ-AUTH-005, REQ-AUTH-006, REQ-SEC-001, REQ-REACTIVE-001 | — | — | — | — |
 | `vanilla-git-over-ssh.feature` | 3 | 3 | REQ-REPO-004, REQ-SSH-SVC-005, REQ-SSH-SVC-006 | — | — | — | — |

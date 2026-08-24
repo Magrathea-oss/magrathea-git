@@ -69,7 +69,7 @@ Feature: Operate SQLite safely behind reactive application boundaries
     And no complete authoritative namespace_repository_catalog row is created for that RepositoryId
     And no legacy repository, reservation, provisioning, governance, grant, or Git state is changed
 
-  @REQ-SQLITE-006 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-SQLITE-006 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Enforce complete immutable forward-only Repository aggregate rows
     Given a real file-backed SQLite catalog has applied the production additive repository-catalog migration and contains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"
     And another Group has stable GroupId "b2c3d4e5-6f70-4a8b-9c0d-2e3f4a5b6c7d"
