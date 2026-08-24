@@ -1,0 +1,3 @@
+validate-sft-candidate: PASS
+candidate: /home/paperboy/workspace/projects/magrathea/git-repository-aggregate-remediation-retry/docs/dataset/curated/sft-candidates/0058-repository-parent-group-id-retention.messages.json
+messages: 88

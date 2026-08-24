@@ -1,0 +1,52 @@
+diff --git a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+index ece5508..babaeab 100644
+--- a/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
++++ b/namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/Repository.java
+@@ -3,9 +3,11 @@ package works.magrathea.git.namespace.catalog.domain;
+ public final class Repository {
+ 
+     private final RepositoryId id;
++    private final GroupId parentId;
+ 
+-    private Repository(RepositoryId id) {
++    private Repository(RepositoryId id, GroupId parentId) {
+         this.id = id;
++        this.parentId = parentId;
+     }
+ 
+     public static Repository admitRecoveryRequired(
+@@ -13,10 +15,14 @@ public final class Repository {
+             GroupId parentId,
+             RepositoryName name,
+             RepositoryKind kind) {
+-        return new Repository(id);
++        return new Repository(id, parentId);
+     }
+ 
+     public RepositoryId id() {
+         return id;
+     }
++
++    public GroupId parentId() {
++        return parentId;
++    }
+ }
+diff --git a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java
+index 91860a3..6093ded 100644
+--- a/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java
++++ b/namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java
+@@ -31,4 +31,14 @@ public class RepositorySpec extends RepositorySpecSupport {
+ 
+         id().shouldEqual(id);
+     }
++
++    public void it_retains_the_supplied_parent_group_identity() {
++        RepositoryId id = new RepositoryId(UUID.fromString("170a4a37-758f-4e02-8eec-a1268acd79a8"));
++        GroupId parentId = GroupId.of(UUID.fromString("2eeb2888-9ba4-42fb-a6af-79cecdf5f57f"));
++        RepositoryName name = new RepositoryName("runtime");
++
++        beConstructedThrough("admitRecoveryRequired", id, parentId, name, RepositoryKind.VANILLA);
++
++        parentId().shouldEqual(parentId);
++    }
+ }

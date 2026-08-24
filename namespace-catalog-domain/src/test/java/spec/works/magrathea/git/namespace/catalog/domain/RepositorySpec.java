@@ -31,4 +31,14 @@ public class RepositorySpec extends RepositorySpecSupport {
 
         id().shouldEqual(id);
     }
+
+    public void it_retains_the_supplied_parent_group_identity() {
+        RepositoryId id = new RepositoryId(UUID.fromString("170a4a37-758f-4e02-8eec-a1268acd79a8"));
+        GroupId parentId = GroupId.of(UUID.fromString("2eeb2888-9ba4-42fb-a6af-79cecdf5f57f"));
+        RepositoryName name = new RepositoryName("runtime");
+
+        beConstructedThrough("admitRecoveryRequired", id, parentId, name, RepositoryKind.VANILLA);
+
+        parentId().shouldEqual(parentId);
+    }
 }
