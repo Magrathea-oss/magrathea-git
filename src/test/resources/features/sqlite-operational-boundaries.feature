@@ -109,3 +109,25 @@ Feature: Operate SQLite safely behind reactive application boundaries
       | delete the authoritative row | not applicable                       |
     Then each forbidden operation is rejected
     And after each rejection the complete authoritative row set is identical to the immediately preceding READY snapshot
+
+  @REQ-SQLITE-007 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Round-trip an authoritative recovery-required Repository without duplicating a matching legacy projection
+    Given a real migrated file-backed SQLite catalog contains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" at current canonical route "engineering/platform"
+    And no legacy catalog_repository row exists for RepositoryId "6f73a6dd-9f4e-4b47-8615-e38b68d01a4c"
+    And the domain has admitted one complete Repository with these exact facts
+      | RepositoryId                         | parent GroupId                       | exact RepositoryName | RepositoryKind | RepositoryState   |
+      | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | VANILLA        | RECOVERY_REQUIRED |
+    When the application current-state command persists that Repository
+    Then exactly one authoritative row and exactly one shared sibling reservation under that parent are committed atomically
+    And the command emits exactly one committed result only after both rows have committed
+    When the application current-state query reloads RepositoryId "6f73a6dd-9f4e-4b47-8615-e38b68d01a4c"
+    Then it emits exactly one Repository through approved domain reconstruction with every exact fact unchanged
+    When the bounded route projection is queried for parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"
+    Then it derives canonical route "engineering/platform/road-runner" from current parent route "engineering/platform" and exact RepositoryName "road-runner"
+    And it returns that RepositoryId exactly once while no legacy catalog_repository row exists for it
+    When an exactly matching legacy catalog_repository row is added only as a migration test fixture
+      | repository_id                        | group_path           | name        | canonical_path                   |
+      | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | engineering/platform | road-runner | engineering/platform/road-runner |
+    And the bounded route projection is queried again for the same parent GroupId
+    Then it returns one item identical to the first projection and never a duplicate
+    And the matching legacy catalog_repository row remains unchanged
