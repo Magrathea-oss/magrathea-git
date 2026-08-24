@@ -19,7 +19,13 @@ import works.magrathea.git.namespace.catalog.application.NamespaceCatalogOperati
 import works.magrathea.git.namespace.catalog.application.VanillaRepositoryProvisioningCatalogConflictException;
 import works.magrathea.git.namespace.catalog.application.VanillaRepositoryProvisioningCatalogEntry;
 import works.magrathea.git.namespace.catalog.application.VanillaRepositoryProvisioningCatalogPort;
+import works.magrathea.git.namespace.catalog.domain.GroupId;
+import works.magrathea.git.namespace.catalog.domain.GroupRoute;
+import works.magrathea.git.namespace.catalog.domain.GroupSlug;
+import works.magrathea.git.namespace.catalog.domain.InstallationRootScope;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
+import works.magrathea.git.namespace.catalog.domain.RepositoryId;
+import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPermissionCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPermissionGrantRow;
@@ -29,6 +35,9 @@ import works.magrathea.git.namespace.catalog.repository.application.CurrentRepos
 import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
+import works.magrathea.git.namespace.catalog.repository.application.LegacyRepositoryMutationBlocked;
+import works.magrathea.git.namespace.catalog.repository.application.LegacyRepositoryMutationBlockReason;
+import works.magrathea.git.namespace.catalog.repository.application.LegacyRepositoryMutationResolutionRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogCommandRepository;
@@ -37,11 +46,6 @@ import works.magrathea.git.namespace.catalog.repository.application.NamespaceGro
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
-import works.magrathea.git.namespace.catalog.domain.GroupId;
-import works.magrathea.git.namespace.catalog.domain.GroupRoute;
-import works.magrathea.git.namespace.catalog.domain.GroupSlug;
-import works.magrathea.git.namespace.catalog.domain.InstallationRootScope;
-import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 
 /** SQLite command/query adapter whose blocking JDBC work is isolated from event-loop threads. */
 public final class SqliteNamespaceCatalogAdapter
@@ -54,6 +58,7 @@ public final class SqliteNamespaceCatalogAdapter
                 CurrentRepositoryPermissionQueryRepository,
                 CurrentRepositoryPushAuthorityQueryRepository,
                 VanillaRepositoryProvisioningCatalogPort,
+                LegacyRepositoryMutationResolutionRepository,
                 AutoCloseable {
 
     public static final int DEFAULT_BUSY_TIMEOUT_MILLISECONDS = 5_000;
@@ -215,6 +220,66 @@ public final class SqliteNamespaceCatalogAdapter
             statement.executeUpdate("""
                         CREATE INDEX IF NOT EXISTS namespace_group_catalog_parent_lookup
                         ON namespace_group_catalog(parent_group_id, slug)
+                        """);
+            // Complete-only Repository aggregate current state. Kind and state
+            // deliberately have no defaults, and no legacy row is backfilled by
+            // schema application: presence of this complete row is admission.
+            statement.executeUpdate("""
+                        CREATE TABLE IF NOT EXISTS namespace_repository_catalog (
+                            repository_id TEXT PRIMARY KEY
+                                CHECK (
+                                    length(repository_id) = 36
+                                    AND repository_id = lower(repository_id)
+                                    AND substr(repository_id, 9, 1) = '-'
+                                    AND substr(repository_id, 14, 1) = '-'
+                                    AND substr(repository_id, 19, 1) = '-'
+                                    AND substr(repository_id, 24, 1) = '-'
+                                    AND length(replace(repository_id, '-', '')) = 32
+                                    AND replace(repository_id, '-', '')
+                                        NOT GLOB '*[^0-9a-f]*'
+                                ),
+                            parent_group_id TEXT NOT NULL
+                                REFERENCES namespace_group_catalog(group_id)
+                                ON UPDATE RESTRICT ON DELETE RESTRICT,
+                            repository_name TEXT COLLATE BINARY NOT NULL
+                                CHECK (
+                                    length(repository_name) BETWEEN 1 AND 100
+                                    AND substr(repository_name, 1, 1)
+                                        GLOB '[A-Za-z0-9]'
+                                    AND repository_name
+                                        NOT GLOB '*[^A-Za-z0-9._-]*'
+                                ),
+                            repository_kind TEXT NOT NULL
+                                CHECK (repository_kind IN ('VANILLA', 'GOVERNED')),
+                            repository_state TEXT NOT NULL
+                                CHECK (repository_state IN (
+                                    'RECOVERY_REQUIRED',
+                                    'READY')),
+                            UNIQUE (parent_group_id, repository_name)
+                        )
+                        """);
+            statement.executeUpdate("""
+                        CREATE TRIGGER IF NOT EXISTS
+                            immutable_namespace_repository_catalog_facts
+                        BEFORE UPDATE OF
+                            repository_id,
+                            parent_group_id,
+                            repository_name,
+                            repository_kind
+                        ON namespace_repository_catalog
+                        BEGIN
+                            SELECT RAISE(ABORT,
+                                'Repository identity, parent, name, and kind are immutable');
+                        END
+                        """);
+            statement.executeUpdate("""
+                        CREATE TRIGGER IF NOT EXISTS
+                            no_delete_namespace_repository_catalog
+                        BEFORE DELETE ON namespace_repository_catalog
+                        BEGIN
+                            SELECT RAISE(ABORT,
+                                'Repository aggregate deletion is absent in v0.1');
+                        END
                         """);
             // Shared sibling slug namespace: one reservation per parent scope
             // so a child-group slug and a repository name cannot both exist
@@ -839,6 +904,62 @@ public final class SqliteNamespaceCatalogAdapter
                             parsePath(result.getString("group_path")),
                             result.getString("name"),
                             parsePath(result.getString("canonical_path")));
+                }
+            }
+        });
+    }
+
+    @Override
+    public Mono<LegacyRepositoryMutationBlocked> resolveLegacyMutation(
+            RepositoryId repositoryId) {
+        Objects.requireNonNull(repositoryId, "repositoryId");
+        return blocking(() -> {
+            try (Connection connection = open();
+                    PreparedStatement statement = connection.prepareStatement("""
+                            SELECT legacy.repository_id
+                            FROM catalog_repository legacy
+                            WHERE legacy.repository_id = ?
+                              AND length(legacy.name) BETWEEN 1 AND 100
+                              AND substr(legacy.name, 1, 1) GLOB '[A-Za-z0-9]'
+                              AND legacy.name NOT GLOB '*[^A-Za-z0-9._-]*'
+                              AND legacy.canonical_path =
+                                  legacy.group_path || '/' || legacy.name
+                              AND (
+                                  SELECT COUNT(*)
+                                  FROM namespace_group_catalog parent_group
+                                  WHERE parent_group.canonical_route = legacy.group_path
+                                    AND parent_group.group_id IS NOT NULL
+                              ) = 1
+                              AND (
+                                  SELECT COUNT(*)
+                                  FROM namespace_sibling_reservation reservation
+                                  WHERE reservation.parent_scope = legacy.group_path
+                                    AND reservation.sibling_slug = legacy.name
+                              ) = 1
+                              AND NOT EXISTS (
+                                  SELECT 1
+                                  FROM namespace_repository_catalog authoritative
+                                  WHERE authoritative.repository_id = legacy.repository_id
+                              )
+                              AND NOT EXISTS (
+                                  SELECT 1
+                                  FROM vanilla_repository_provisioning vanilla_evidence
+                                  WHERE vanilla_evidence.repository_id = legacy.repository_id
+                              )
+                              AND NOT EXISTS (
+                                  SELECT 1
+                                  FROM repository_governance_metadata governed_evidence
+                                  WHERE governed_evidence.repository_id = legacy.repository_id
+                              )
+                            """)) {
+                statement.setString(1, repositoryId.value().toString());
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()) {
+                        return null;
+                    }
+                    return new LegacyRepositoryMutationBlocked(
+                            repositoryId,
+                            LegacyRepositoryMutationBlockReason.KIND_EVIDENCE_MISSING);
                 }
             }
         });
