@@ -152,7 +152,7 @@ Feature: Operate SQLite safely behind reactive application boundaries
     And after each termination the complete authoritative row, stable sibling reservation, and legacy fixture remain unchanged
     And each error exposes only stable RepositoryId "6f73a6dd-9f4e-4b47-8615-e38b68d01a4c" and reason "LEGACY_OVERLAP_MISMATCH", with no route, SQL text, or database path
 
-  @REQ-SQLITE-009 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-SQLITE-009 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Admit an exactly evidenced legacy VANILLA Repository idempotently in recovery state
     Given a real migrated file-backed SQLite catalog contains exactly this canonical legacy catalog_repository row whose canonical_path is exactly group_path/name
       | repository_id                        | group_path           | name        | canonical_path                   |

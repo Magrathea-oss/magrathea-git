@@ -40,9 +40,11 @@ import works.magrathea.git.namespace.catalog.repository.application.CurrentRepos
 import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
+import works.magrathea.git.namespace.catalog.repository.application.LegacyRepositoryAdmissionRepository;
 import works.magrathea.git.namespace.catalog.repository.application.LegacyRepositoryMutationBlocked;
 import works.magrathea.git.namespace.catalog.repository.application.LegacyRepositoryMutationBlockReason;
 import works.magrathea.git.namespace.catalog.repository.application.LegacyRepositoryMutationResolutionRepository;
+import works.magrathea.git.namespace.catalog.repository.application.LegacyVanillaAdmissionResult;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogCommandRepository;
@@ -69,6 +71,7 @@ public final class SqliteNamespaceCatalogAdapter
                 CurrentRepositoryPushAuthorityQueryRepository,
                 VanillaRepositoryProvisioningCatalogPort,
                 LegacyRepositoryMutationResolutionRepository,
+                LegacyRepositoryAdmissionRepository,
                 RepositoryCurrentStateCommandRepository,
                 RepositoryCurrentStateQueryRepository,
                 RepositoryRouteProjectionQueryRepository,
@@ -699,6 +702,17 @@ public final class SqliteNamespaceCatalogAdapter
                     rollbackPreservingOriginalFailure(connection, failure);
                     throw failure;
                 }
+            }
+        });
+    }
+
+    @Override
+    public Mono<LegacyVanillaAdmissionResult> admitVanilla(RepositoryId repositoryId) {
+        Objects.requireNonNull(repositoryId, "repositoryId");
+        return blocking(() -> {
+            try (Connection connection = open()) {
+                return SqliteLegacyVanillaAdmissionTransaction.execute(
+                        connection, repositoryId);
             }
         });
     }
