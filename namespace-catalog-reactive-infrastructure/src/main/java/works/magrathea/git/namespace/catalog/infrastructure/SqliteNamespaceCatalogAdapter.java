@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -24,7 +25,11 @@ import works.magrathea.git.namespace.catalog.domain.GroupRoute;
 import works.magrathea.git.namespace.catalog.domain.GroupSlug;
 import works.magrathea.git.namespace.catalog.domain.InstallationRootScope;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
+import works.magrathea.git.namespace.catalog.domain.Repository;
 import works.magrathea.git.namespace.catalog.domain.RepositoryId;
+import works.magrathea.git.namespace.catalog.domain.RepositoryKind;
+import works.magrathea.git.namespace.catalog.domain.RepositoryName;
+import works.magrathea.git.namespace.catalog.domain.RepositoryState;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPermissionCommandRepository;
@@ -44,7 +49,12 @@ import works.magrathea.git.namespace.catalog.repository.application.NamespaceGro
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogPage;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryCatalogIntegrityException;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryCurrentStateCommandRepository;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryCurrentStateQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryRouteProjection;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryRouteProjectionQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
 
 /** SQLite command/query adapter whose blocking JDBC work is isolated from event-loop threads. */
@@ -59,6 +69,9 @@ public final class SqliteNamespaceCatalogAdapter
                 CurrentRepositoryPushAuthorityQueryRepository,
                 VanillaRepositoryProvisioningCatalogPort,
                 LegacyRepositoryMutationResolutionRepository,
+                RepositoryCurrentStateCommandRepository,
+                RepositoryCurrentStateQueryRepository,
+                RepositoryRouteProjectionQueryRepository,
                 AutoCloseable {
 
     public static final int DEFAULT_BUSY_TIMEOUT_MILLISECONDS = 5_000;
@@ -297,6 +310,40 @@ public final class SqliteNamespaceCatalogAdapter
                             SELECT RAISE(ABORT,
                                 'Repository aggregate deletion is absent in v0.1');
                         END
+                        """);
+            // Stable-ID sibling reservation authority for new aggregate writes.
+            // It is deliberately separate from the retained route-keyed
+            // namespace_sibling_reservation compatibility table below.
+            statement.executeUpdate("""
+                        CREATE TABLE IF NOT EXISTS namespace_stable_sibling_reservation (
+                            parent_group_id TEXT NOT NULL
+                                REFERENCES namespace_group_catalog(group_id)
+                                ON UPDATE RESTRICT ON DELETE RESTRICT,
+                            admitted_name TEXT COLLATE BINARY NOT NULL
+                                CHECK (
+                                    length(admitted_name) BETWEEN 1 AND 100
+                                    AND substr(admitted_name, 1, 1)
+                                        GLOB '[A-Za-z0-9]'
+                                    AND admitted_name
+                                        NOT GLOB '*[^A-Za-z0-9._-]*'
+                                ),
+                            owner_type TEXT NOT NULL
+                                CHECK (owner_type IN ('GROUP', 'REPOSITORY')),
+                            owner_id TEXT NOT NULL
+                                CHECK (
+                                    length(owner_id) = 36
+                                    AND owner_id = lower(owner_id)
+                                    AND substr(owner_id, 9, 1) = '-'
+                                    AND substr(owner_id, 14, 1) = '-'
+                                    AND substr(owner_id, 19, 1) = '-'
+                                    AND substr(owner_id, 24, 1) = '-'
+                                    AND length(replace(owner_id, '-', '')) = 32
+                                    AND replace(owner_id, '-', '')
+                                        NOT GLOB '*[^0-9a-f]*'
+                                ),
+                            PRIMARY KEY (parent_group_id, admitted_name),
+                            UNIQUE (owner_type, owner_id)
+                        )
                         """);
             // Shared sibling slug namespace: one reservation per parent scope
             // so a child-group slug and a repository name cannot both exist
@@ -657,6 +704,130 @@ public final class SqliteNamespaceCatalogAdapter
     }
 
     @Override
+    public Mono<Repository> admit(Repository repository) {
+        Objects.requireNonNull(repository, "repository");
+        if (repository.state() != RepositoryState.RECOVERY_REQUIRED) {
+            throw new IllegalArgumentException(
+                    "Current-state admission requires RECOVERY_REQUIRED Repository state");
+        }
+        return blocking(() -> {
+            try (Connection connection = open()) {
+                connection.setAutoCommit(false);
+                try {
+                    String parentRoute = findParentRoute(connection, repository.parentId());
+                    if (parentRoute == null) {
+                        throw new RepositoryCatalogIntegrityException(
+                                repository.id(),
+                                RepositoryCatalogIntegrityException.Reason.PARENT_GROUP_MISSING);
+                    }
+                    requireNoLegacyRouteReservation(
+                            connection, parentRoute, repository.name().value());
+                    requireNoLegacyAdmissionOverlap(connection, repository, parentRoute);
+                    insertAuthoritativeRepository(connection, repository);
+                    insertStableRepositoryReservation(connection, repository);
+                    connection.commit();
+                    return repository;
+                } catch (SQLException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
+                } catch (RuntimeException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
+                }
+            }
+        });
+    }
+
+    @Override
+    public Mono<Repository> reloadRecoveryRequired(RepositoryId repositoryId) {
+        Objects.requireNonNull(repositoryId, "repositoryId");
+        return blocking(() -> {
+            try (Connection connection = open();
+                    PreparedStatement statement = connection.prepareStatement("""
+                            SELECT repository_id, parent_group_id, repository_name,
+                                   repository_kind, repository_state
+                            FROM namespace_repository_catalog
+                            WHERE repository_id = ?
+                            """)) {
+                statement.setString(1, repositoryId.value().toString());
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()) {
+                        return null;
+                    }
+                    String state = result.getString("repository_state");
+                    if (RepositoryState.READY.name().equals(state)) {
+                        throw new RepositoryCatalogIntegrityException(
+                                repositoryId,
+                                RepositoryCatalogIntegrityException.Reason
+                                        .READY_RECONSTRUCTION_REQUIRES_VERIFICATION);
+                    }
+                    try {
+                        if (!RepositoryState.RECOVERY_REQUIRED.name().equals(state)) {
+                            throw new IllegalArgumentException("Unsupported RepositoryState");
+                        }
+                        return Repository.admitRecoveryRequired(
+                                new RepositoryId(UUID.fromString(
+                                        result.getString("repository_id"))),
+                                GroupId.of(UUID.fromString(
+                                        result.getString("parent_group_id"))),
+                                new RepositoryName(result.getString("repository_name")),
+                                RepositoryKind.valueOf(result.getString("repository_kind")));
+                    } catch (IllegalArgumentException failure) {
+                        throw new RepositoryCatalogIntegrityException(
+                                repositoryId,
+                                RepositoryCatalogIntegrityException.Reason
+                                        .INVALID_AUTHORITATIVE_ROW,
+                                failure);
+                    }
+                }
+            }
+        });
+    }
+
+    @Override
+    public Flux<RepositoryRouteProjection> findByParent(GroupId parentGroupId, int limit) {
+        Objects.requireNonNull(parentGroupId, "parentGroupId");
+        if (limit <= 0) {
+            throw new IllegalArgumentException("projection limit must be positive");
+        }
+        return blocking(() -> {
+            try (Connection connection = open()) {
+                connection.setAutoCommit(false);
+                try {
+                    String parentRoute = findParentRoute(connection, parentGroupId);
+                    if (parentRoute == null) {
+                        connection.commit();
+                        return List.<RepositoryRouteProjection>of();
+                    }
+                    requireNoMismatchingLegacyOverlap(
+                            connection, parentGroupId, parentRoute);
+                    List<RepositoryRouteProjection> projections = new ArrayList<>();
+                    projections.addAll(readAuthoritativeProjections(
+                            connection, parentGroupId, parentRoute, limit));
+                    projections.addAll(readLegacyOnlyProjections(
+                            connection, parentGroupId, parentRoute, limit));
+                    projections.sort(Comparator
+                            .comparing((RepositoryRouteProjection projection) ->
+                                    projection.repositoryName().value())
+                            .thenComparing(projection ->
+                                    projection.repositoryId().value().toString()));
+                    List<RepositoryRouteProjection> bounded = projections.size() > limit
+                            ? List.copyOf(projections.subList(0, limit))
+                            : List.copyOf(projections);
+                    connection.commit();
+                    return bounded;
+                } catch (SQLException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
+                } catch (RuntimeException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
+                }
+            }
+        }).flatMapMany(Flux::fromIterable);
+    }
+
+    @Override
     public Mono<Void> saveCurrentGroupPermissionGrant(GroupPermissionGrantRow grant) {
         return blocking(() -> {
             try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
@@ -980,6 +1151,231 @@ public final class SqliteNamespaceCatalogAdapter
                 }
             }
         });
+    }
+
+    private static String findParentRoute(Connection connection, GroupId parentGroupId)
+            throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                SELECT canonical_route
+                FROM namespace_group_catalog
+                WHERE group_id = ?
+                """)) {
+            statement.setString(1, parentGroupId.value().toString());
+            try (ResultSet result = statement.executeQuery()) {
+                return result.next() ? result.getString("canonical_route") : null;
+            }
+        }
+    }
+
+    private static void requireNoLegacyRouteReservation(
+            Connection connection, String parentRoute, String repositoryName)
+            throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                SELECT 1
+                FROM namespace_sibling_reservation
+                WHERE parent_scope = ? AND sibling_slug = ?
+                LIMIT 1
+                """)) {
+            statement.setString(1, parentRoute);
+            statement.setString(2, repositoryName);
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    throw new works.magrathea.git.namespace.catalog.application
+                            .GroupCatalogSiblingConflictException(
+                            "A legacy sibling reservation already owns that exact parent/name key");
+                }
+            }
+        }
+    }
+
+    private static void requireNoLegacyAdmissionOverlap(
+            Connection connection, Repository repository, String parentRoute)
+            throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                SELECT 1
+                FROM catalog_repository
+                WHERE lower(repository_id) = ?
+                   OR (group_path = ? AND name = ?)
+                   OR canonical_path = ?
+                LIMIT 1
+                """)) {
+            String name = repository.name().value();
+            statement.setString(1, repository.id().value().toString());
+            statement.setString(2, parentRoute);
+            statement.setString(3, name);
+            statement.setString(4, parentRoute + "/" + name);
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    throw new RepositoryCatalogIntegrityException(
+                            repository.id(),
+                            RepositoryCatalogIntegrityException.Reason
+                                    .LEGACY_ADMISSION_REQUIRED);
+                }
+            }
+        }
+    }
+
+    private static void insertAuthoritativeRepository(
+            Connection connection, Repository repository) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                INSERT INTO namespace_repository_catalog(
+                    repository_id, parent_group_id, repository_name,
+                    repository_kind, repository_state)
+                VALUES (?, ?, ?, ?, ?)
+                """)) {
+            statement.setString(1, repository.id().value().toString());
+            statement.setString(2, repository.parentId().value().toString());
+            statement.setString(3, repository.name().value());
+            statement.setString(4, repository.kind().name());
+            statement.setString(5, repository.state().name());
+            statement.executeUpdate();
+        }
+    }
+
+    private static void insertStableRepositoryReservation(
+            Connection connection, Repository repository) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                INSERT INTO namespace_stable_sibling_reservation(
+                    parent_group_id, admitted_name, owner_type, owner_id)
+                VALUES (?, ?, 'REPOSITORY', ?)
+                """)) {
+            statement.setString(1, repository.parentId().value().toString());
+            statement.setString(2, repository.name().value());
+            statement.setString(3, repository.id().value().toString());
+            try {
+                statement.executeUpdate();
+            } catch (SQLException failure) {
+                if (isUniqueConstraintViolation(failure)) {
+                    throw new works.magrathea.git.namespace.catalog.application
+                            .GroupCatalogSiblingConflictException(
+                            "A stable sibling reservation already owns that exact parent/name key");
+                }
+                throw failure;
+            }
+        }
+    }
+
+    private static void requireNoMismatchingLegacyOverlap(
+            Connection connection, GroupId parentGroupId, String parentRoute)
+            throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                WITH authoritative AS (
+                    SELECT repository.repository_id,
+                           repository.parent_group_id,
+                           repository.repository_name,
+                           parent.canonical_route AS parent_route,
+                           parent.canonical_route || '/' || repository.repository_name
+                               AS canonical_route
+                    FROM namespace_repository_catalog repository
+                    JOIN namespace_group_catalog parent
+                      ON parent.group_id = repository.parent_group_id
+                )
+                SELECT authoritative.repository_id
+                FROM authoritative
+                JOIN catalog_repository legacy
+                  ON lower(legacy.repository_id) = authoritative.repository_id
+                  OR (legacy.group_path = authoritative.parent_route
+                      AND legacy.name = authoritative.repository_name)
+                  OR legacy.canonical_path = authoritative.canonical_route
+                WHERE (authoritative.parent_group_id = ? OR legacy.group_path = ?)
+                  AND NOT (
+                      legacy.repository_id = authoritative.repository_id
+                      AND legacy.group_path = authoritative.parent_route
+                      AND legacy.name = authoritative.repository_name
+                      AND legacy.canonical_path = authoritative.canonical_route
+                  )
+                LIMIT 1
+                """)) {
+            statement.setString(1, parentGroupId.value().toString());
+            statement.setString(2, parentRoute);
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    throw new RepositoryCatalogIntegrityException(
+                            new RepositoryId(UUID.fromString(
+                                    result.getString("repository_id"))),
+                            RepositoryCatalogIntegrityException.Reason
+                                    .LEGACY_OVERLAP_MISMATCH);
+                }
+            }
+        }
+    }
+
+    private static List<RepositoryRouteProjection> readAuthoritativeProjections(
+            Connection connection,
+            GroupId parentGroupId,
+            String parentRoute,
+            int limit) throws SQLException {
+        List<RepositoryRouteProjection> projections = new ArrayList<>();
+        try (PreparedStatement statement = connection.prepareStatement("""
+                SELECT repository_id, repository_name
+                FROM namespace_repository_catalog
+                WHERE parent_group_id = ?
+                ORDER BY repository_name, repository_id
+                LIMIT ?
+                """)) {
+            statement.setString(1, parentGroupId.value().toString());
+            statement.setInt(2, limit);
+            try (ResultSet results = statement.executeQuery()) {
+                while (results.next()) {
+                    RepositoryId repositoryId = new RepositoryId(UUID.fromString(
+                            results.getString("repository_id")));
+                    RepositoryName repositoryName = new RepositoryName(
+                            results.getString("repository_name"));
+                    projections.add(new RepositoryRouteProjection(
+                            repositoryId,
+                            parentGroupId,
+                            repositoryName,
+                            parentRoute,
+                            parentRoute + "/" + repositoryName.value()));
+                }
+            }
+        }
+        return List.copyOf(projections);
+    }
+
+    private static List<RepositoryRouteProjection> readLegacyOnlyProjections(
+            Connection connection,
+            GroupId parentGroupId,
+            String parentRoute,
+            int limit) throws SQLException {
+        List<RepositoryRouteProjection> projections = new ArrayList<>();
+        try (PreparedStatement statement = connection.prepareStatement("""
+                SELECT legacy.repository_id, legacy.name, legacy.canonical_path
+                FROM catalog_repository legacy
+                WHERE legacy.group_path = ?
+                  AND NOT EXISTS (
+                      SELECT 1
+                      FROM namespace_repository_catalog authoritative
+                      WHERE authoritative.repository_id = lower(legacy.repository_id)
+                  )
+                ORDER BY legacy.name, legacy.repository_id
+                LIMIT ?
+                """)) {
+            statement.setString(1, parentRoute);
+            statement.setInt(2, limit);
+            try (ResultSet results = statement.executeQuery()) {
+                while (results.next()) {
+                    RepositoryId repositoryId = new RepositoryId(UUID.fromString(
+                            results.getString("repository_id")));
+                    RepositoryName repositoryName = new RepositoryName(
+                            results.getString("name"));
+                    String canonicalRoute = parentRoute + "/" + repositoryName.value();
+                    if (!canonicalRoute.equals(results.getString("canonical_path"))) {
+                        throw new RepositoryCatalogIntegrityException(
+                                repositoryId,
+                                RepositoryCatalogIntegrityException.Reason
+                                        .LEGACY_PROJECTION_INVALID);
+                    }
+                    projections.add(new RepositoryRouteProjection(
+                            repositoryId,
+                            parentGroupId,
+                            repositoryName,
+                            parentRoute,
+                            canonicalRoute));
+                }
+            }
+        }
+        return List.copyOf(projections);
     }
 
     @Override

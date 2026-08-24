@@ -110,7 +110,7 @@ Feature: Operate SQLite safely behind reactive application boundaries
     Then each forbidden operation is rejected
     And after each rejection the complete authoritative row set is identical to the immediately preceding READY snapshot
 
-  @REQ-SQLITE-007 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-SQLITE-007 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Round-trip an authoritative recovery-required Repository without duplicating a matching legacy projection
     Given a real migrated file-backed SQLite catalog contains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" at current canonical route "engineering/platform"
     And no legacy catalog_repository row exists for RepositoryId "6f73a6dd-9f4e-4b47-8615-e38b68d01a4c"
