@@ -39,16 +39,18 @@ This analysis changes no requirement status.
 |Official Jenkins API, credentials, authentication, integration, fingerprint, status, and checks material plus official Sonatype Nexus Repository API, webhook, privilege, token, search, and lifecycle material captured 2026-08-22 in immutable source packets `SRC-2026-08-22-058` through `SRC-2026-08-22-071`. Product-specific APIs inform a generic Jenkins-like/Nexus-like boundary; no provider is selected here.
 
 |Executable inventory
-|xref:appendix-requirements.adoc[The executable-requirements appendix] owns the derived catalogue. The reconciled source set contains 21 feature files, 137 repository-unique requirement IDs, and 211 concrete pickles: 117 plain scenarios plus 94 Scenario Outline rows.
+|xref:appendix-requirements.adoc[The executable-requirements appendix] owns the derived catalogue. At revision `9143a7241e55c04b3e9f66cdf30aca408b4f60db`, the reconciled source set contains 21 feature files, 138 repository-unique requirement IDs, and 212 concrete pickles: 118 plain scenarios plus 94 Scenario Outline rows.
 |===
 
-The 137 declared statuses remain exactly:
+The 138 declared statuses are exactly:
 
-* 105 `@implemented-and-validated`;
+* 106 `@implemented-and-validated`;
 * 5 `@implemented-not-e2e-validated`;
-* 10 `@partial`;
+* 9 `@partial`;
 * 1 `@placeholder`; and
-* 16 `@not-implemented`.
+* 17 `@not-implemented`.
+
+This derived change promotes only `REQ-WEB-027` from partial after its current principal-plus-`RepositoryId` detail-authorization validation and adds `REQ-WEB-030` as not implemented. It does not change any `FORGE-*` research conclusion or imply aggregate/product completion.
 
 These counts measure the current requirement inventory, not percentage completion of a modern forge.
 The seven visible `REQ-WEB-003` `Planned` widgets are gap disclosure with `implementedCapabilityCount: 0`; they do not complete clone/access, external branch/tag presentation, contributors/membership, Releases, external checks, external artifacts, or governance/settings. The separate `REQ-REPO-006` read core has no REST/HAL/UI relation.
