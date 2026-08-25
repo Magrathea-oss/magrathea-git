@@ -76,6 +76,63 @@ Ability: Create and browse hosted repositories
     And no governance metadata, SSH-key mapping, catalog_repository row, route-keyed namespace_sibling_reservation, or vanilla_repository_provisioning row is created or changed
     And fixed transport username assignment, clone URI publication, REST exposure, and full SSH-listener end-to-end validation remain later requirements and are not inferred from this completion
 
+  @REQ-REPO-006 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Discover the actual default branch and bounded branch and tag windows from Git authority
+    Given the catalogue currently resolves route "engineering/platform/road-runner" to stable RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"
+    And current "REPOSITORY_READ" permission allows principal "alice" for that RepositoryId
+    And that RepositoryId addresses one real server-managed reftable repository admitted under configured profile "hosted-ref-limits-v1"
+    And that profile has these exact inclusive ceilings
+      | governed quantity                   | configured ceiling |
+      | total refs                          | 1024               |
+      | recursive annotated-tag peel depth | 8                  |
+      | each traversed tag-object size      | 16384 bytes        |
+      | requested branch window             | 64                 |
+      | requested tag window                | 64                 |
+    And distinct labels "D", "F", "M", "L", "T", and "P" identify the fixtures' full exact Git object IDs
+    And the Git-authoritative reference state is exactly
+      | ref form        | exact ref name                | symbolic target    | direct or resolved OID | direct type | recursively peeled OID | final type |
+      | symbolic HEAD   | HEAD                          | refs/heads/develop | D                      | commit      | D                      | commit     |
+      | branch          | refs/heads/develop            | none               | D                      | commit      | D                      | commit     |
+      | branch          | refs/heads/feature/navigation | none               | F                      | commit      | F                      | commit     |
+      | branch          | refs/heads/main               | none               | M                      | commit      | M                      | commit     |
+      | lightweight tag | refs/tags/v1.0.0              | none               | L                      | commit      | L                      | commit     |
+      | annotated tag   | refs/tags/v2.0.0              | none               | T                      | tag         | P                      | commit     |
+    When "alice" requests one repository-reference snapshot for route "engineering/platform/road-runner" with these windows
+      | requested window | limit |
+      | branches         | 2     |
+      | tags             | 2     |
+    Then current "REPOSITORY_READ" authorization resolves that route to RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" before Git is accessed
+    And only that RepositoryId crosses the UUID-only Git port
+    And no route, principal, permission, or catalogue fact enters hosted storage
+    And exactly one Mono emits one combined immutable snapshot whose nested default-branch, branch, and tag values are also immutable
+    And the default branch is "refs/heads/develop", discovered from symbolic "HEAD" rather than hardcoded "refs/heads/main"
+    And the branch window is exactly this full-ref-ascending sequence
+      | exact full ref name                | full commit OID | default |
+      | refs/heads/develop                 | D               | true    |
+      | refs/heads/feature/navigation      | F               | false   |
+    And the branch window hasMore value is true even though the default branch is marked within that bounded window
+    And the tag window is exactly this ascending sequence
+      | exact full ref name | form            | full direct OID | full recursively peeled OID | final type |
+      | refs/tags/v1.0.0    | lightweight     | L               | L                           | commit     |
+      | refs/tags/v2.0.0    | annotated       | T               | P                           | commit     |
+    And the tag window hasMore value is false
+    And every returned object ID is its fixture label's full exact OID without abbreviation
+    And the snapshot exposes no total branch, tag, or ref counts
+    And before materialization and immediately before emission the Git adapter captures and recaptures every response-determining HEAD and ref name, symbolic target, full direct and peeled OID, and reftable update index
+    And those captures match exactly
+    And only after all Git resources close does the unchanged capture permit exactly one snapshot emission
+    And every repository ref, ref target, update index, and Git object remains unchanged by discovery
+    And configured limits reject each condition below without emitting a snapshot or either partial window
+      | rejected condition                                     | first rejected value or mismatch                                                         |
+      | requested branch window exceeds its ceiling            | 65                                                                                       |
+      | requested tag window exceeds its ceiling               | 65                                                                                       |
+      | total refs exceed the admitted repository ceiling      | 1025                                                                                     |
+      | recursive annotated-tag peel depth exceeds its ceiling | 9                                                                                        |
+      | a traversed tag object exceeds its byte ceiling        | 16385 bytes                                                                              |
+      | response-determining state changes before recapture    | any HEAD or ref name, symbolic target, full direct or peeled OID, or update index differs |
+    And exhaustive boundary and competing-mutation matrices and the owner-level tamper hard-allocation guarantee remain later requirements
+    And REST, HAL, UI, ref mutation, ahead-behind calculation, branch protection, releases, and signature verification are outside this requirement
+
   @REQ-REPO-002 @functional-requirement @implemented-and-validated
   Scenario: Browse a tree and README from one authorized commit snapshot
     Given the catalogue resolves "engineering/platform/road-runner" to its stable repository identity
