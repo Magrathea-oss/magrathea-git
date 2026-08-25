@@ -209,3 +209,48 @@ Feature: Operate SQLite safely behind reactive application boundaries
       | alice        | 8b0f1464-c642-4d4f-b110-68d6ec729c0a | REPOSITORY_PUSH |
     And current_repository_permission_grant contains the two unchanged migrated grants plus those two authoritative-only grants, each exactly once
     And catalog_repository still contains exactly the unchanged pre-migration path-projection row and no row for RepositoryId "8b0f1464-c642-4d4f-b110-68d6ec729c0a"
+
+  @REQ-SQLITE-011 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Begin one authorized online VANILLA Repository creation and replay its exact recovery result
+    Given a real migrated file-backed SQLite catalog contains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" at current canonical route "engineering/platform"
+    And canonical local-administrator principal UUID "86bbc59a-fdb8-47f7-9254-ece0389a637d" is currently authorized for "CREATE_REPOSITORY" against that non-null stable parent GroupId
+    And the online VANILLA Repository creation command has exactly these canonical facts
+      | canonical UUID idempotency key       | exact principal ID                   | stable parent GroupId                 | exact RepositoryName |
+      | 2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4 | 86bbc59a-fdb8-47f7-9254-ece0389a637d | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          |
+    And no target row exists initially in any durable state below
+      | authoritative creation state                                                                                                            | legacy or subordinate state                                                                                                    |
+      | namespace_repository_catalog; namespace_stable_sibling_reservation; current_repository_permission_grant; vanilla_repository_creation_wal | catalog_repository; route-keyed namespace_sibling_reservation; vanilla_repository_provisioning; repository_governance_metadata |
+    When that command begins online VANILLA Repository creation
+    Then the exact principal is reauthorized for "CREATE_REPOSITORY" against the current non-null stable parent GroupId before the writer transaction
+    And the server's versioned request-fingerprint port deterministically computes one value with lowercase prefix "sha256:" followed by exactly 64 lowercase hexadecimal digits from only these canonical contract facts
+      | operation                 | contract version | principal ID                         | parent GroupId                       | exact RepositoryName | RepositoryKind |
+      | CREATE_VANILLA_REPOSITORY | 1                | 86bbc59a-fdb8-47f7-9254-ece0389a637d | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | VANILLA        |
+    And the fingerprint input excludes every value below
+      | excluded value                                                                                                                                |
+      | idempotency key, generated RepositoryId, route, authorization evidence, timestamps, and server or adapter configuration                       |
+    And one SQLite writer transaction allocates exactly one canonical RepositoryId and atomically commits this exact current state
+      | durable record                  | exact committed facts                                                                                                                                                                                          |
+      | Repository aggregate            | allocated RepositoryId; parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"; RepositoryName "road-runner"; RepositoryKind "VANILLA"; RepositoryState "RECOVERY_REQUIRED"                            |
+      | stable sibling reservation      | parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"; exact name "road-runner"; owner type "REPOSITORY"; allocated RepositoryId                                                                          |
+      | creator direct Repository grant | principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d"; allocated RepositoryId; "REPOSITORY_READ"                                                                                                             |
+      | creator direct Repository grant | principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d"; allocated RepositoryId; "REPOSITORY_PUSH"                                                                                                             |
+    And that same transaction commits exactly one vanilla_repository_creation_wal row
+      | WAL fact group       | exact persisted values                                                                                                                                                                                                                                                                                                 |
+      | request contract     | idempotency_key "2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4"; contract_version 1; computed request_fingerprint; principal_id "86bbc59a-fdb8-47f7-9254-ece0389a637d"; parent_group_id "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"; repository_name "road-runner"; repository_kind "VANILLA" |
+      | exact recovery result | allocated repository_id; canonical_route "engineering/platform/road-runner"; status "INTENT"; result_repository_state "RECOVERY_REQUIRED"; exact initial monotonic revision                                                                                                                                   |
+    And only after that transaction commits exactly one recovery result is emitted
+      | outcome | RepositoryId               | parent GroupId                       | exact RepositoryName | RepositoryKind | RepositoryState   | canonical route                   |
+      | STARTED | the allocated RepositoryId | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | VANILLA        | RECOVERY_REQUIRED | engineering/platform/road-runner |
+    When the exact same command is invoked a second time with the same canonical idempotency key and every request fact unchanged
+    Then the exact principal is reauthorized again for "CREATE_REPOSITORY" against the current non-null stable parent GroupId
+    And the versioned request-fingerprint port recomputes the identical contract-version-1 fingerprint
+    And one SQLite snapshot validates the exact aggregate, stable reservation, two creator grants, and WAL contract version, fingerprint, request facts, route, result state, and revision
+    And exactly one result with outcome "REPLAYED" is emitted whose recovery-result fields are identical to the "STARTED" result
+    And the second invocation performs zero inserts, updates, or deletes and leaves exactly these record counts without duplicates
+      | durable record                         | exact count |
+      | Repository aggregate                   | 1           |
+      | stable sibling reservation             | 1           |
+      | creator direct Repository grants       | 2           |
+      | VANILLA Repository creation WAL INTENT | 1           |
+    And across both invocations no catalog_repository, route-keyed namespace_sibling_reservation, vanilla_repository_provisioning, or repository_governance_metadata row is written
+    And across both invocations no SSH-key, hosted-Git, or readiness boundary is invoked, and READY is neither inferred nor persisted
