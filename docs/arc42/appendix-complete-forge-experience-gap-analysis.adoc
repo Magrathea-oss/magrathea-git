@@ -4,7 +4,7 @@
 
 Status: *analysis-informed / non-normative / needs-review*.
 
-LATE implementation overlay (2026-08-25, repository implementation commit `405c3c07903620f46823ad2898101b61d747e326`, tree `80765f78fb5e371fd4dad0d2801aeeb9b0c9294b`): the original research boundary remains dated and non-normative. The pure aggregate and `REQ-SQLITE-005..012` retain their bounded evidence. `REQ-REPO-005` now validates one success-only online VANILLA completion: exact INTENT load; current stable-parent authorization before Git and again before SQLite; RepositoryId-only Git ACL; sole Base64url-unpadded UUID-text `.git` address with raw UUID rejected; real empty non-symlink bare format-1 reftable JGit plus symbolic main; exact domain readiness transition; atomic aggregate `READY` and WAL `COMPLETED`/`READY`/revision 2; post-commit READY; and existing same-ID read/upload-pack compatibility. Focused 1/24 SHA-256 is `eb3d5fc773650e380cd91ce239fed2397fb7a950ac012636f3663b13d4150c62`; relevant 17/200, SQLite-focused 2/48, and full verification PASS. Completed replay, failure/reconciliation, clone/fixed-user/full-listener publication, REST cutover, and external replacement remain absent or unvalidated. Overall remediation remains partial; this overlay changes no `FORGE-*` candidate or WEB requirement status.
+LATE implementation overlay (2026-08-25, repository implementation commit `9a8995127ba32a5e8d684a361a8afb5399fef36e`, tree `bb768685ba653500b9ecd0461905246e10dc1507`): the original research boundary remains dated and non-normative. The pure aggregate, `REQ-SQLITE-005..012`, and success-only `REQ-REPO-005` retain their bounded evidence. `REQ-SSH-SVC-007` now validates one bounded authoritative online READY route admission: one query-only dual-read snapshot derives route from current parent plus exact name; exact `VANILLA`/`READY` current state requires identity-matching contract-v1 `COMPLETED`/`READY` revision-2 WAL corroboration with null blocked reason; stable-ID resolution precedes one fresh direct READ query. The positive path performs no legacy fallback, governance query, DML, storage call, or listener invocation; exact positive stopped-service legacy provisioning remains supported. Focused 1/21 has supplied SHA-256 prefix `5fc51f…`; SSH001..007 is 13/138; full Maven test is 13,086/0. Recovery, WAL mismatch, overlap-negative, governed, revocation, completed replay, failure/reconciliation, authoritative full-listener and REST cutover, and external replacement remain absent or separate. Overall remediation remains partial; this overlay changes no `FORGE-*` candidate or WEB requirement status, C4 artifact, ADR, or research conclusion.
 
 This appendix persists the capability-gap analysis for baseline xref:../baseline-complete-forge-experience-gap-receipt.md[`BL-COMPLETE-FORGE-GAP-v1`] at SHA-256 `779ae81b96dc2b3dc342160562364752be48b11f6c4eee80549892f78eb78e1d`.
 It is a planning and decision artifact, not an executable requirement, ADR, implementation claim, release declaration, or vendor-parity commitment.
@@ -39,12 +39,12 @@ This analysis changes no requirement status.
 |Official Jenkins API, credentials, authentication, integration, fingerprint, status, and checks material plus official Sonatype Nexus Repository API, webhook, privilege, token, search, and lifecycle material captured 2026-08-22 in immutable source packets `SRC-2026-08-22-058` through `SRC-2026-08-22-071`. Product-specific APIs inform a generic Jenkins-like/Nexus-like boundary; no provider is selected here.
 
 |Executable inventory
-|xref:appendix-requirements.adoc[The executable-requirements appendix] owns the derived catalogue. The reconciled source set contains 21 feature files, 134 repository-unique requirement IDs, and 208 concrete pickles: 114 plain scenarios plus 94 Scenario Outline rows.
+|xref:appendix-requirements.adoc[The executable-requirements appendix] owns the derived catalogue. The reconciled source set contains 21 feature files, 135 repository-unique requirement IDs, and 209 concrete pickles: 115 plain scenarios plus 94 Scenario Outline rows.
 |===
 
-The 134 declared statuses remain exactly:
+The 135 declared statuses remain exactly:
 
-* 102 `@implemented-and-validated`;
+* 103 `@implemented-and-validated`;
 * 5 `@implemented-not-e2e-validated`;
 * 10 `@partial`;
 * 1 `@placeholder`; and
