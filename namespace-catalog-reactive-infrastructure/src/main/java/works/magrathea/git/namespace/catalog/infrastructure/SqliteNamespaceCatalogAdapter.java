@@ -175,22 +175,7 @@ public final class SqliteNamespaceCatalogAdapter
                         ON current_group_permission_grant(
                             permission_scope, permission, principal_id)
                         """);
-            statement.executeUpdate("""
-                        CREATE TABLE IF NOT EXISTS current_repository_permission_grant (
-                            principal_id TEXT NOT NULL,
-                            repository_id TEXT NOT NULL REFERENCES catalog_repository(repository_id),
-                            permission TEXT NOT NULL
-                                CHECK (permission IN (
-                                    'REPOSITORY_READ',
-                                    'REPOSITORY_PUSH')),
-                            PRIMARY KEY (principal_id, repository_id, permission)
-                        )
-                        """);
-            statement.executeUpdate("""
-                        CREATE INDEX IF NOT EXISTS current_repository_permission_lookup
-                        ON current_repository_permission_grant(
-                            repository_id, permission, principal_id)
-                        """);
+            SqliteCurrentRepositoryPermissionGrantSchema.ensure(connection);
             statement.executeUpdate("""
                         CREATE TABLE IF NOT EXISTS vanilla_repository_provisioning (
                             repository_id TEXT PRIMARY KEY

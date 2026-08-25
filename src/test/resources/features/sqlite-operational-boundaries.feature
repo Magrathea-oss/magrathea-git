@@ -182,7 +182,7 @@ Feature: Operate SQLite safely behind reactive application boundaries
     And the second invocation performs zero inserts, updates, or deletes and leaves exactly one authoritative row and one stable-ID sibling reservation
     And every source-evidence row remains identical to the snapshot validated by the first invocation
 
-  @REQ-SQLITE-010 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-SQLITE-010 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Migrate direct Repository grants from legacy-row foreign keys to stable RepositoryId authority
     Given a real file-backed pre-migration SQLite catalog contains exactly this legacy catalog_repository path-projection row
       | repository_id                        | group_path           | name        | canonical_path                   |
