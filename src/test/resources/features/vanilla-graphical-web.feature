@@ -347,3 +347,41 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And one repository fetch emits one result and one repository-listing request emits one bounded page
     And production code does not block an event-loop thread and performs no internal subscribe or block
     And blocking persistence or projection work runs behind its dedicated bounded scheduler
+
+  @REQ-WEB-030 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Discover the actual default branch and bounded branches and tags through HAL
+    Given the configured public origin is "https://git.example.test"
+    And repository "engineering/platform/road-runner" has stable repositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" and canonicalPath "engineering/platform/road-runner"
+    And authenticated principal "alice" currently holds "REPOSITORY_READ" permission for that stable repositoryId
+    And the read-authorized repository detail advertises "urn:magrathea-git:rel:repository-refs" at the stable RepositoryId route "https://git.example.test/api/repositories/c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9/refs{?branchLimit,tagLimit}"
+    And any repository representation available without current "REPOSITORY_READ" permission omits the "urn:magrathea-git:rel:repository-refs" relation
+    And distinct labels "D", "F", "L", "T", and "P" identify the fixtures' full exact Git object IDs
+    And the real server-managed Git repository has symbolic "HEAD" targeting born branch "refs/heads/develop" at "D", another branch "refs/heads/feature/navigation" at "F", and at least one further branch
+    And it has lightweight tag "refs/tags/v1" directly and recursively peeled to commit "L"
+    And it has annotated tag "refs/tags/v2" directly targeting tag object "T" and recursively peeled to commit "P"
+    When "alice" follows the advertised repository-refs GET URI template with branchLimit 2 and tagLimit 2 instead of constructing a route
+    Then the production Spring WebFlux RouterFunction handles that GET and delegates to the REQ-REPO-006 application behavior and real JGit-backed hosted repository
+    And the endpoint reauthenticates "alice" and reauthorizes current "REPOSITORY_READ" permission against the stable repositoryId before Git is accessed
+    And the response status is 200 with media type "application/hal+json"
+    And the HAL document identifies repositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" and canonicalPath "engineering/platform/road-runner"
+    And its born default branch is exactly
+      | full ref name        | short name | full commit OID |
+      | refs/heads/develop   | develop    | D               |
+    And that default is discovered from the repository's actual symbolic "HEAD" rather than a hardcoded "refs/heads/main" constant
+    And its "branches" bounded page has limit 2, hasMore true, and exactly this full-ref-ascending sequence
+      | full ref name                  | short name         | full commit OID | default |
+      | refs/heads/develop             | develop            | D               | true    |
+      | refs/heads/feature/navigation  | feature/navigation | F               | false   |
+    And its "tags" bounded page has limit 2, hasMore false, and exactly this full-ref-ascending sequence
+      | full ref name | short name | form        | full direct OID | full peeled OID | peeled type |
+      | refs/tags/v1   | v1         | lightweight | L               | L               | commit       |
+      | refs/tags/v2   | v2         | annotated   | T               | P               | commit       |
+    And every returned object ID is its fixture label's full exact OID without abbreviation
+    And neither bounded page nor the HAL document exposes a total branch, tag, or ref count
+    And the HAL "_links" use the configured public origin and contain "self", "urn:magrathea-git:rel:code-tree", "urn:magrathea-git:rel:commits", and "urn:magrathea-git:rel:repository-detail" relations for that stable repositoryId
+    And every advertised relation is an authorization-filtered affordance rather than an authorization grant, and following it repeats current authorization
+    And exactly one Mono emits one combined response without an internal subscribe, block, or unbounded collection
+    And discovery changes no repository ref, ref target, Git object, catalogue fact, or authorization fact
+    And authentication, authorization, validation, bounded-limit, concurrent-change, and hosted-storage failures produce stable safe "application/problem+json" responses without a partial page, implementation detail, storage path, or raw JGit exception
+    And successful and problem representations expose no raw JGit type or resource
+    And branch or tag selector UI and every ref creation, update, or deletion remain outside this requirement
