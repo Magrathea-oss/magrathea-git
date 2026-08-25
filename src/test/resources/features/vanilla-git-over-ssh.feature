@@ -38,7 +38,7 @@ Feature: Use a provisioned vanilla Git repository over restricted SSH
     And there remains exactly one catalog mapping, one writer principal, one active key, two direct grants, and one bare repository for that repository UUID
     And the complete catalog, principal, key, grant, governance, repository-ref, and repository-object state is unchanged after every replay
 
-  @REQ-SSH-SVC-007 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-SSH-SVC-007 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Resolve an online READY VANILLA Repository for SSH without a legacy catalog row
     Given REQ-REPO-005 has committed its exact READY result to a real migrated file-backed SQLite catalog
     And that catalog contains exactly one complete authoritative Repository row

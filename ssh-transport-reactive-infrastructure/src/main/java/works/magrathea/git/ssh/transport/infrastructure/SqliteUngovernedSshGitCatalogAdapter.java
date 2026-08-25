@@ -20,21 +20,19 @@ import works.magrathea.git.ssh.transport.application.SshRepositoryResolverPort;
 /**
  * Downstream SSH ACL over the provisioned Namespace Catalog current-state SQLite store.
  *
- * <p>The adapter has only canonical path lookup and exact current direct read/push queries. It
- * deliberately has no query for governance profiles, bindings, metadata, or governance state.
- * Reactive service-admission calls execute when subscribed on the bounded request scheduler;
- * synchronous pre-receive checks execute on the separately bounded receive-pack scheduler.
+ * <p>Canonical route lookup is a bounded dual-read ACL: one query-only snapshot collects complete
+ * authoritative current-state, creation-WAL corroboration, and retained positive legacy claims
+ * before resolving zero or one stable repository identity. The WAL never supplies route authority.
+ * Separate fresh queries perform exact current direct read/push checks. The adapter deliberately
+ * has no query for governance profiles, bindings, metadata, or governance state. Reactive
+ * service-admission calls execute when subscribed on the bounded request scheduler; synchronous
+ * pre-receive checks execute on the separately bounded receive-pack scheduler.
  */
 public final class SqliteUngovernedSshGitCatalogAdapter
         implements SshRepositoryResolverPort,
                 SshGitServicesAuthorizationPort,
                 SshReceivePackPolicyPort {
 
-    private static final String PATH_LOOKUP = """
-            SELECT repository_id
-            FROM catalog_repository
-            WHERE canonical_path = ?
-            """;
     private static final String DIRECT_PERMISSION_LOOKUP = """
             SELECT 1
             FROM current_repository_permission_grant
@@ -46,6 +44,7 @@ public final class SqliteUngovernedSshGitCatalogAdapter
     private static final int MAX_RETAINED_OBSERVATIONS = 1_024;
 
     private final String jdbcUrl;
+    private final SqliteSshRepositoryRouteResolver routeResolver;
     private final ArrayDeque<QueryObservation> observations = new ArrayDeque<>();
     private final LongAdder pathResolutionQueries = new LongAdder();
     private final LongAdder readPermissionQueries = new LongAdder();
@@ -55,6 +54,7 @@ public final class SqliteUngovernedSshGitCatalogAdapter
 
     public SqliteUngovernedSshGitCatalogAdapter(String jdbcUrl) {
         this.jdbcUrl = Objects.requireNonNull(jdbcUrl, "jdbcUrl");
+        this.routeResolver = new SqliteSshRepositoryRouteResolver(this.jdbcUrl);
     }
 
     /** Fails startup when the provisioned current-state tables cannot be queried. */
@@ -75,7 +75,10 @@ public final class SqliteUngovernedSshGitCatalogAdapter
     @Override
     public Mono<String> resolve(SshRepositoryPath repositoryPath) {
         Objects.requireNonNull(repositoryPath, "repositoryPath");
-        return Mono.fromCallable(() -> resolveCurrentPath(repositoryPath.value()));
+        return Mono.defer(() -> {
+            RouteResolution resolution = resolveCurrentPath(repositoryPath.value());
+            return Mono.justOrEmpty(resolution.repositoryId());
+        });
     }
 
     @Override
@@ -134,27 +137,20 @@ public final class SqliteUngovernedSshGitCatalogAdapter
                 List.copyOf(observations));
     }
 
-    private String resolveCurrentPath(String canonicalPath) {
-        String repositoryId = null;
-        try (Connection connection = open();
-                PreparedStatement statement = connection.prepareStatement(PATH_LOOKUP)) {
-            statement.setString(1, canonicalPath);
-            try (ResultSet result = statement.executeQuery()) {
-                if (result.next()) {
-                    repositoryId = UUID.fromString(result.getString("repository_id")).toString();
-                }
-            }
-            return repositoryId;
-        } catch (SQLException | IllegalArgumentException failure) {
-            throw unavailable(failure);
+    private RouteResolution resolveCurrentPath(String canonicalPath) {
+        RouteResolution resolution = RouteResolution.empty();
+        try {
+            resolution = RouteResolution.from(routeResolver.resolve(canonicalPath));
+            return resolution;
         } finally {
             record(new QueryObservation(
                     QueryKind.PATH_RESOLUTION,
                     null,
-                    repositoryId,
+                    resolution.repositoryId(),
                     canonicalPath,
                     null,
-                    touchesGovernance(PATH_LOOKUP)));
+                    false,
+                    resolution.evidence()));
         }
     }
 
@@ -254,7 +250,90 @@ public final class SqliteUngovernedSshGitCatalogAdapter
             String repositoryId,
             String canonicalPath,
             String permission,
-            boolean touchesGovernance) {
+            boolean touchesGovernance,
+            RouteSnapshotEvidence routeSnapshotEvidence) {
+
+        public QueryObservation(
+                QueryKind kind,
+                String principalId,
+                String repositoryId,
+                String canonicalPath,
+                String permission,
+                boolean touchesGovernance) {
+            this(
+                    kind,
+                    principalId,
+                    repositoryId,
+                    canonicalPath,
+                    permission,
+                    touchesGovernance,
+                    null);
+        }
+    }
+
+    public enum ResolutionSource {
+        AUTHORITATIVE,
+        LEGACY,
+        NONE
+    }
+
+    public record RouteSnapshotEvidence(
+            boolean authoritativeSchemaPresent,
+            boolean creationWalSchemaPresent,
+            long authoritativeClaims,
+            long creationWalClaims,
+            long legacyClaims,
+            long legacyProvisioningClaims,
+            ResolutionSource selectedSource) {
+
+        public RouteSnapshotEvidence {
+            Objects.requireNonNull(selectedSource, "selectedSource");
+            if (authoritativeClaims < 0L
+                    || creationWalClaims < 0L
+                    || legacyClaims < 0L
+                    || legacyProvisioningClaims < 0L) {
+                throw new IllegalArgumentException("Route claim counts must not be negative");
+            }
+        }
+
+        private static RouteSnapshotEvidence unavailable() {
+            return new RouteSnapshotEvidence(
+                    false, false, 0L, 0L, 0L, 0L, ResolutionSource.NONE);
+        }
+    }
+
+    private record RouteResolution(
+            String repositoryId,
+            RouteSnapshotEvidence evidence) {
+
+        private RouteResolution {
+            Objects.requireNonNull(evidence, "evidence");
+        }
+
+        private static RouteResolution from(
+                SqliteSshRepositoryRouteResolver.Resolution resolution) {
+            Objects.requireNonNull(resolution, "resolution");
+            SqliteSshRepositoryRouteResolver.Snapshot snapshot = resolution.snapshot();
+            ResolutionSource selectedSource = switch (snapshot.selectedSource()) {
+                case AUTHORITATIVE -> ResolutionSource.AUTHORITATIVE;
+                case LEGACY -> ResolutionSource.LEGACY;
+                case NONE -> ResolutionSource.NONE;
+            };
+            return new RouteResolution(
+                    resolution.repositoryId(),
+                    new RouteSnapshotEvidence(
+                            snapshot.authoritativeSchemaPresent(),
+                            snapshot.creationWalSchemaPresent(),
+                            snapshot.authoritativeClaims(),
+                            snapshot.creationWalClaims(),
+                            snapshot.legacyClaims(),
+                            snapshot.legacyProvisioningClaims(),
+                            selectedSource));
+        }
+
+        private static RouteResolution empty() {
+            return new RouteResolution(null, RouteSnapshotEvidence.unavailable());
+        }
     }
 
     public record QueryEvidence(
