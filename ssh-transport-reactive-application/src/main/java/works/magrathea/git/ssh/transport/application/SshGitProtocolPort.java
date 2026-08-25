@@ -2,6 +2,7 @@ package works.magrathea.git.ssh.transport.application;
 
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.List;
 import java.util.Objects;
 import reactor.core.publisher.Mono;
 
@@ -18,7 +19,8 @@ public interface SshGitProtocolPort {
             String repositoryId,
             InputStream input,
             OutputStream output,
-            OutputStream error) {
+            OutputStream error,
+            List<String> protocolParameters) {
 
         public Request {
             Objects.requireNonNull(command, "command");
@@ -27,6 +29,19 @@ public interface SshGitProtocolPort {
             Objects.requireNonNull(input, "input");
             Objects.requireNonNull(output, "output");
             Objects.requireNonNull(error, "error");
+            protocolParameters = List.copyOf(
+                    Objects.requireNonNull(protocolParameters, "protocolParameters"));
+        }
+
+        /** Backward-compatible invocation without side-channel protocol parameters. */
+        public Request(
+                SshGitCommand command,
+                String principalId,
+                String repositoryId,
+                InputStream input,
+                OutputStream output,
+                OutputStream error) {
+            this(command, principalId, repositoryId, input, output, error, List.of());
         }
     }
 }

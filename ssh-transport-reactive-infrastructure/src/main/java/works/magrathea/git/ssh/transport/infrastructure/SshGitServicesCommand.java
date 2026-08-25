@@ -4,12 +4,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.apache.sshd.server.Environment;
 import org.apache.sshd.server.ExitCallback;
 import org.apache.sshd.server.channel.ChannelSession;
 import org.apache.sshd.server.command.Command;
+import org.eclipse.jgit.transport.GitProtocolConstants;
 import reactor.core.Disposable;
 import reactor.core.scheduler.Scheduler;
 import works.magrathea.git.ssh.transport.application.AuthorizeSshGitServiceUseCase;
@@ -73,6 +75,13 @@ public final class SshGitServicesCommand implements Command {
         if (stdin == null || stdout == null || stderr == null || exitCallback == null) {
             throw new IOException("SSH channel streams are unavailable");
         }
+        List<String> protocolParameters;
+        try {
+            protocolParameters = protocolParameters(environment);
+        } catch (RuntimeException unsupportedProtocol) {
+            reject(unsupportedProtocol);
+            return;
+        }
         execution = authorizationUseCase.authorize(principalId, request)
                 .map(repositoryId -> new SshGitProtocolPort.Request(
                         request.command(),
@@ -80,7 +89,8 @@ public final class SshGitServicesCommand implements Command {
                         repositoryId,
                         stdin,
                         stdout,
-                        stderr))
+                        stderr,
+                        protocolParameters))
                 .flatMap(protocolPort::execute)
                 .subscribeOn(requestScheduler)
                 .subscribe(ignored -> { }, this::reject, this::succeed);
@@ -92,6 +102,19 @@ public final class SshGitServicesCommand implements Command {
         if (running != null && !completed.get()) {
             running.dispose();
         }
+    }
+
+    private static List<String> protocolParameters(Environment environment) {
+        Objects.requireNonNull(environment, "environment");
+        String requested = Objects.requireNonNull(environment.getEnv(), "environment variables")
+                .get(GitProtocolConstants.PROTOCOL_ENVIRONMENT_VARIABLE);
+        if (requested == null) {
+            return List.of();
+        }
+        if (!GitProtocolConstants.VERSION_2_REQUEST.equals(requested)) {
+            throw new IllegalArgumentException("Unsupported Git protocol parameters");
+        }
+        return List.of(requested);
     }
 
     private void succeed() {

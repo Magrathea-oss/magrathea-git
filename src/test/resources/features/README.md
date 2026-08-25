@@ -7,10 +7,10 @@ Each scenario has one repository-unique stable `@REQ-*` identifier, at least one
 ## Current inventory
 
 - **21 feature files**
-- **135 unique requirements**
-- **122 functional-tagged / 113 non-functional-tagged requirements** (classifications overlap)
-- **209 concrete cases** after expanding Scenario Outlines
-- **103 `@implemented-and-validated`**
+- **136 unique requirements**
+- **123 functional-tagged / 114 non-functional-tagged requirements** (classifications overlap)
+- **210 concrete cases** after expanding Scenario Outlines
+- **104 `@implemented-and-validated`**
 - **5 `@implemented-not-e2e-validated`**
 - **10 `@partial`**
 - **1 `@placeholder`**
@@ -40,7 +40,7 @@ Each scenario has one repository-unique stable `@REQ-*` identifier, at least one
 | `sqlite-operational-boundaries.feature` | 12 | 12 | REQ-SQLITE-001, REQ-SQLITE-002, REQ-SQLITE-003, REQ-SQLITE-004, REQ-SQLITE-005, REQ-SQLITE-006, REQ-SQLITE-007, REQ-SQLITE-008, REQ-SQLITE-009, REQ-SQLITE-010, REQ-SQLITE-011, REQ-SQLITE-012 | — | — | — | — |
 | `ssh-public-key-identity.feature` | 4 | 6 | REQ-SSH-ID-001, REQ-SSH-ID-002, REQ-SSH-ID-003, REQ-SSH-ID-004 | — | — | — | — |
 | `stateless-local-and-oidc-security.feature` | 8 | 38 | REQ-AUTH-001, REQ-AUTH-002, REQ-AUTH-003, REQ-AUTH-004, REQ-AUTH-005, REQ-AUTH-006, REQ-SEC-001, REQ-REACTIVE-001 | — | — | — | — |
-| `vanilla-git-over-ssh.feature` | 4 | 4 | REQ-REPO-004, REQ-SSH-SVC-007, REQ-SSH-SVC-005, REQ-SSH-SVC-006 | — | — | — | — |
+| `vanilla-git-over-ssh.feature` | 5 | 5 | REQ-REPO-004, REQ-SSH-SVC-007, REQ-SSH-SVC-008, REQ-SSH-SVC-005, REQ-SSH-SVC-006 | — | — | — | — |
 | `vanilla-graphical-web.feature` | 20 | 20 | REQ-WEB-010, REQ-WEB-011, REQ-WEB-012, REQ-WEB-013, REQ-WEB-014, REQ-WEB-015, REQ-WEB-016, REQ-WEB-017, REQ-WEB-019, REQ-WEB-021, REQ-WEB-024, REQ-WEB-025, REQ-WEB-026, REQ-WEB-028, REQ-WEB-029 | — | REQ-WEB-018, REQ-WEB-020, REQ-WEB-022, REQ-WEB-023, REQ-WEB-027 | — | — |
 
 Detailed mapping, observed evidence boundaries, and links to every scenario are in [`docs/arc42/appendix-requirements.adoc`](../../../../docs/arc42/appendix-requirements.adoc).

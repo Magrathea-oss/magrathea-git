@@ -127,11 +127,22 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
     private void executeBlocking(Request request) throws IOException {
         try (Repository repository = openExisting(request.repositoryId())) {
             switch (request.command()) {
-                case UPLOAD_PACK -> new UploadPack(repository).upload(
-                        request.input(), request.output(), request.error());
+                case UPLOAD_PACK -> upload(repository, request);
                 case RECEIVE_PACK -> receive(repository, request);
             }
         }
+    }
+
+    private void upload(Repository repository, Request request) throws IOException {
+        if (EmptyRepositoryUnbornHeadV2Responder.supports(
+                repository, request.protocolParameters())) {
+            EmptyRepositoryUnbornHeadV2Responder.respond(
+                    request.input(), request.output());
+            return;
+        }
+        UploadPack uploadPack = new UploadPack(repository);
+        uploadPack.setExtraParameters(request.protocolParameters());
+        uploadPack.upload(request.input(), request.output(), request.error());
     }
 
     private void receive(Repository target, Request request) throws IOException {
