@@ -317,13 +317,44 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
 
   @REQ-WEB-027 @functional-requirement @non-functional-requirement @partial
   Scenario: Fetch one repository by stable identity after route-to-identity resolution before authorization
-    Given repository "engineering/platform/security/key-service" has stable repositoryId "22222222-3333-4444-5555-666666666666"
-    And an inbound canonical route or storage path may be present but authorization uses the resolved stable repository identity, not the route
-    When the administrator requests the repository by its stable repositoryId
-    Then the stable repository identity is resolved before any authorization decision
-    And the representation is authorized against the stable repository identity at execution time before any projection is built
-    And it presents the stable repositoryId, the admitted name, the immutable parent GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a", and the canonical path "engineering/platform/security/key-service"
-    And it contains no recursive descendant tree
+    Given an inbound canonical route, stable-identity route, or prior link resolves to one stable RepositoryId before read authorization and no route or storage path is authorization identity
+    And parent route "engineering/platform/security" currently resolves to stable GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a" below ancestor GroupIds "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d" and "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
+    And the current SQLite catalog contains these fixed repository candidates:
+      | catalog shape      | RepositoryId                         | authoritative facts                                                                                                                      | legacy projection                                                                                                                                                | allowed canonical route                                  |
+      | authoritative-only | 22222222-3333-4444-5555-666666666666 | parent GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a"; exact name "key-service"; kind "VANILLA"; state "READY" | absent                                                                                                                                                           | engineering/platform/security/key-service                |
+      | legacy-only        | 33333333-4444-4555-8666-777777777777 | absent                                                                                                                                   | exact parent route "engineering/platform/security"; exact name "archive-service"; exact canonical route "engineering/platform/security/archive-service" | engineering/platform/security/archive-service            |
+      | exact overlap      | 44444444-5555-4666-8777-888888888888 | parent GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a"; exact name "mirror-service"; kind "VANILLA"; state "READY" | the same RepositoryId, parent route, exact name, and canonical route                                                                                              | engineering/platform/security/mirror-service             |
+    And one separately authorized overlap-mismatch fixture is selected from the existing REQ-SQLITE-008 matrix without repeating that matrix here
+    And for every fixed repository candidate the Repository-read ACL accepts only the authenticated principal and RepositoryId and evaluates this direct-first matrix from one coherent current SQLite snapshot per GET:
+      | principal             | current direct "REPOSITORY_READ" | current inherited group "REPOSITORY_READ"                                                         | expected decision | internal allowed provenance                                                   |
+      | direct-reader         | present for the RepositoryId       | absent                                                                                            | Allowed           | direct Repository grant                                                       |
+      | inherited-reader      | absent                             | ancestor GroupIds "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d" and "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6" | Allowed           | nearest inherited GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"            |
+      | both-reader           | present for the RepositoryId       | parent GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a"                                           | Allowed           | direct Repository grant                                                       |
+      | local-admin-revoked   | absent after committed revocation  | absent after committed revocation                                                                | Denied            | none                                                                          |
+      | no-grant-reader       | absent                             | absent                                                                                            | Denied            | none                                                                          |
+    And "local-admin-revoked" retains a previously advertised repository link, the LOCAL-administrator designation, and a legacy group-level "READ_REPOSITORY" capability after revocation, but none is a current Repository read grant
+    And "direct-reader" has a current direct Repository read grant for the overlap-mismatch fixture so denial cannot mask its integrity failure
+    When each fixed principal performs a fresh repository-detail GET for every fixed RepositoryId, with "local-admin-revoked" following the previously advertised link
+    And "no-grant-reader" performs the same GET for absent RepositoryId "55555555-6666-4777-8888-999999999999"
+    And "direct-reader" performs the same GET for the overlap-mismatch fixture
+    Then every existing request resolves exactly one stable RepositoryId before authorization and the absent request resolves no repository identity
+    And every existing candidate invokes the current Repository-read ACL exactly once with only authenticated principal plus RepositoryId
+    And each ACL snapshot checks current direct "REPOSITORY_READ" first, otherwise the nearest current inherited group "REPOSITORY_READ" by stable parent and ancestor GroupId provenance, otherwise returns Denied
+    And every decision and its internal allowed provenance match the fixed principal matrix, including direct precedence when both grants exist
+    And inherited GroupId provenance remains internal to the ACL snapshot and neither it nor any allowed provenance becomes a second authorization key
+    And no canonical route, storage path, parent GroupId, LOCAL-administrator designation, legacy group capability, or previously advertised link is an authorization key or fallback grant
+    And only an Allowed decision permits the web flow to resolve the parent GroupId and canonical route for detail and navigation projection
+    And the authoritative-only projection preserves its exact parent, name, kind, and state and derives its canonical route from the current parent route
+    And the legacy-only projection remains readable without fabricating authoritative kind or state, while an exact authoritative/legacy overlap emits one detail and never a duplicate as specified by REQ-SQLITE-005 and REQ-SQLITE-007
+    And each allowed detail presents its exact "repositoryId", "name", "parentGroupId", and derived "canonicalPath"
+    And each allowed detail advertises "urn:magrathea-git:rel:code-tree", "urn:magrathea-git:rel:commits", and "urn:magrathea-git:rel:pull-requests" only as current authorization-filtered affordances
+    And no grant provenance, inherited GroupId, authorization basis, or internal decision reason appears in an allowed response or problem response
+    And under one fixed problem-instance fixture every Denied and absent result is a byte-for-byte and shape-identical concealed safe 404 governed by REQ-WEB-026
+    And every Denied or absent request performs zero parent resolution, canonical-route derivation, detail or navigation projection, and Git work after the identity lookup and ACL decision, when present
+    And the overlap mismatch fails closed as specified by REQ-SQLITE-008 with no detail emission, legacy fallback, or Git work
+    And every detail or advertised-affordance GET reauthenticates the principal and reevaluates current authorization, so a link never grants access
+    And the future "urn:magrathea-git:rel:repository-refs" affordance remains specified separately by REQ-WEB-030
+    And each allowed detail contains no recursive descendant tree
 
   @REQ-WEB-028 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Advertise repository HATEOAS links that are authorization-filtered affordances
