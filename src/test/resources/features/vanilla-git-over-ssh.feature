@@ -38,6 +38,34 @@ Feature: Use a provisioned vanilla Git repository over restricted SSH
     And there remains exactly one catalog mapping, one writer principal, one active key, two direct grants, and one bare repository for that repository UUID
     And the complete catalog, principal, key, grant, governance, repository-ref, and repository-object state is unchanged after every replay
 
+  @REQ-SSH-SVC-007 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Resolve an online READY VANILLA Repository for SSH without a legacy catalog row
+    Given REQ-REPO-005 has committed its exact READY result to a real migrated file-backed SQLite catalog
+    And that catalog contains exactly one complete authoritative Repository row
+      | RepositoryId                         | parent GroupId                       | exact RepositoryName | RepositoryKind | RepositoryState |
+      | c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9 | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | VANILLA        | READY           |
+    And current parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" has exact canonical route "engineering/platform"
+    And canonical Repository route "engineering/platform/road-runner" is derived only from that exact parent route and exact RepositoryName "road-runner"
+    And vanilla_repository_creation_wal contains exactly this corroborating completion record
+      | operation                 | canonical idempotency key                | contract version | request fingerprint                                                              | principal ID                         | allocated RepositoryId                  | stable parent GroupId                 | exact RepositoryName | RepositoryKind | canonical route snapshot             | status    | result RepositoryState | revision | blocked reason |
+      | CREATE_VANILLA_REPOSITORY | 2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4 | 1                | sha256:487d0154df656cf2fc440e9c51e57cb116f2db3482b57a56d9ed6c621557ed63 | 86bbc59a-fdb8-47f7-9254-ece0389a637d | c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9 | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | VANILLA        | engineering/platform/road-runner     | COMPLETED | READY                  | 2        | SQL NULL       |
+    And accepted-key identity has identified principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d" for restricted SSH request admission
+    And current_repository_permission_grant contains exactly one row matching these direct READ facts
+      | principal ID                         | RepositoryId                         | permission      |
+      | 86bbc59a-fdb8-47f7-9254-ece0389a637d | c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9 | REPOSITORY_READ |
+    And catalog_repository contains neither a row for RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" nor a row for canonical route "engineering/platform/road-runner"
+    When restricted SSH command validation accepts "git-upload-pack 'engineering/platform/road-runner.git'" for that principal
+    Then one short query-only SQLite snapshot resolves the validated canonical route from the current parent route and exact RepositoryName
+    And that snapshot uses the complete authoritative Repository row as current-state evidence and the exact WAL row only as corroboration of completed readiness
+    And it returns exactly one canonical RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"
+    And only after that unique resolution a fresh query-only current-permission lookup authorizes principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d" for direct "REPOSITORY_READ" by that exact RepositoryId
+    And the restricted SSH admission result carries that canonical RepositoryId for upload-pack
+    And neither query reads or falls back to catalog_repository, reads any governance profile, binding, metadata, or state, or performs any SQLite write
+    And neither authorization nor hosted-storage access uses the route or any filesystem path
+    And no hosted-Git storage adapter or real SSH listener is invoked, and the complete durable SQLite state remains unchanged
+    And the legacy catalog_repository-backed data provisioned while the service is stopped remains regression-covered by existing REQ-SSH-SVC-005 and REQ-SSH-SVC-006
+    And RECOVERY_REQUIRED repositories, creation-WAL mismatch, authoritative-and-legacy overlap, GOVERNED repositories, direct-grant revocation, and full SSH-listener end-to-end behavior remain separate requirement scenarios
+
   @REQ-SSH-SVC-005 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Standard Git clients exchange commits through the real restricted SSH endpoint
     Given owner-only installation data contains the empty ungoverned repository "engineering/platform/road-runner" provisioned for writer principal "alice"
