@@ -70,6 +70,45 @@ Feature: Use a provisioned vanilla Git repository over restricted SSH
     And the legacy catalog_repository-backed data provisioned while the service is stopped remains regression-covered by existing REQ-SSH-SVC-005 and REQ-SSH-SVC-006
     And RECOVERY_REQUIRED repositories, creation-WAL mismatch, authoritative-and-legacy overlap, GOVERNED repositories, direct-grant revocation, and full SSH-listener end-to-end behavior remain separate requirement scenarios
 
+  @REQ-SSH-SVC-008 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Clone an online-created READY VANILLA Repository through the real restricted SSH listener
+    Given a fresh installation data directory is readable, writable, and searchable only by its operating-system owner
+    And the production online creation path specified by REQ-SQLITE-011 followed by the production completion path specified by REQ-REPO-005 has created exactly one Repository with these facts
+      | principal ID                         | RepositoryId                         | stable parent GroupId                 | exact RepositoryName | canonical route                   | RepositoryKind | RepositoryState |
+      | 86bbc59a-fdb8-47f7-9254-ece0389a637d | c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9 | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | engineering/platform/road-runner | VANILLA        | READY           |
+    And namespace_repository_catalog contains exactly that complete authoritative Repository row
+    And vanilla_repository_creation_wal contains its exact frozen request and result with status "COMPLETED", result RepositoryState "READY", contract version 1, revision 2, and SQL NULL blocked reason
+    And current_repository_permission_grant contains exactly these current direct grants for that RepositoryId
+      | principal ID                         | permission      |
+      | 86bbc59a-fdb8-47f7-9254-ece0389a637d | REPOSITORY_READ |
+      | 86bbc59a-fdb8-47f7-9254-ece0389a637d | REPOSITORY_PUSH |
+    And UUID-addressed hosted storage already contains only derived directory "YzBhODAxMmUtN2Y0Yi00ZDNhLTllNjItMWI1YzhmMDdhNGQ5.git" under the configured hosted-storage root, exactly URL-safe Base64 without padding of the RepositoryId UUID text plus ".git"
+    And that existing directory is a non-symlink bare format-version-1 reftable repository with symbolic "HEAD" targeting "refs/heads/main" and zero tenant refs and objects
+    And catalog_repository and vanilla_repository_provisioning contain zero rows, and no governance profile, binding, metadata, or state exists
+    And accepted-key identity immutably maps the exact active public key from "alice-ed25519.pub" to principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d"
+    And the installation data contains a persistent SSH host key
+    And the restricted SSH listener is configured to bind and advertise the same captured available loopback endpoint
+    And one clean client workspace outside the installation data uses a standard external Git CLI with OpenSSH and the private key corresponding to "alice-ed25519.pub"
+    And that client uses fixed transport username "git" and pins the persistent host-key fingerprint for the captured endpoint with strict known-host verification
+    And no server data path, object alternate, or other direct access to the installation data or hosted-storage root is supplied to that client
+    When the application starts against that installation data
+    Then the real restricted SSH listener binds and advertises the captured loopback endpoint
+    And the exact advertised clone URI uses scheme "ssh", fixed username "git", that endpoint, and URI path "/~/engineering/platform/road-runner.git"
+    When the external client runs "git clone" from that exact advertised URI
+    Then the clone crosses the advertised TCP socket and SSH transport and succeeds as an empty clone
+    And public-key authentication identifies immutable principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d" from the accepted active key
+    And restricted command parsing accepts only the complete request "git-upload-pack '~/engineering/platform/road-runner.git'" for this clone
+    And one query-only authoritative route snapshot derives canonical route "engineering/platform/road-runner" from the current parent route and exact RepositoryName, matches the complete "VANILLA" and "READY" Repository row with its exact "COMPLETED" and "READY" WAL corroboration, and returns RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"
+    And only after that unique resolution a separate fresh query-only current-permission lookup authorizes the principal's direct "REPOSITORY_READ" grant by that exact RepositoryId
+    And upload-pack opens only the already-established hosted repository for that RepositoryId without provisioning, repairing, or resolving any storage path supplied by the client
+    And runtime query evidence reports resolution source "AUTHORITATIVE", zero legacy route or identity claims, zero legacy selection or fallback, and zero governance queries
+    And the local clone's symbolic "HEAD" branch is "main"
+    And the local clone's "origin" points to the exact advertised clone URI
+    And the server repository remains unborn with symbolic "HEAD" targeting "refs/heads/main" and zero tenant refs and objects
+    And the complete authoritative catalog, creation WAL, direct grants, accepted-key mapping, persistent host key, and hosted repository state remain unchanged
+    And no SQLite write, hosted-storage mutation, receive-pack, shell, or server filesystem path disclosure occurs
+    And push, process restart, REST behavior, and branch-listing or tag-listing API behavior remain outside this requirement
+
   @REQ-SSH-SVC-005 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Standard Git clients exchange commits through the real restricted SSH endpoint
     Given owner-only installation data contains the empty ungoverned repository "engineering/platform/road-runner" provisioned for writer principal "alice"
