@@ -14,6 +14,7 @@ import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.GroupSlug;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
+import works.magrathea.git.namespace.catalog.domain.RepositoryId;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
@@ -641,28 +642,24 @@ public final class RepositoryRestSteps {
                     "Absent and unreadable repository 404 bodies are not "
                             + "indistinguishable: absent=" + absent + " existing=" + body);
         }
-        // REQ-WEB-026 evidence: the existing-unreadable branch must exercise the
-        // ACL denial path against a RESOLVED owning GroupId (so the concealed 404
-        // is produced by denying READ_REPOSITORY), never an unresolved-owner 404.
-        // The harness records the owning GroupId the ACL was actually called with
-        // when its returned capabilities lacked READ_REPOSITORY.
-        GroupId deniedGroup = harness().deniedRepositoryReadGroupId();
-        if (deniedGroup == null) {
+        // REQ-WEB-026 evidence: the existing-unreadable branch must resolve a stable
+        // RepositoryId and exercise the purpose-specific current Repository ACL. Parent
+        // resolution and group capabilities happen only after Allowed and therefore must
+        // not be used to prove (or rescue) this denial.
+        RepositoryId deniedRepositoryId =
+                harness().deniedRepositoryReadRepositoryId();
+        if (deniedRepositoryId == null) {
             throw new AssertionError(
-                    "REQ-WEB-026 denial path not exercised: the ACL was never "
-                            + "called with a resolved owning GroupId whose "
-                            + "capabilities lacked READ_REPOSITORY; the "
-                            + "existing-unreadable 404 came from an "
-                            + "unresolved-owner path instead");
+                    "REQ-WEB-026 denial path not exercised: the current Repository "
+                            + "ACL never denied the resolved existing RepositoryId");
         }
-        GroupId seededGroup = harness().lastSeededRepositoryGroupId();
-        if (seededGroup == null || !seededGroup.equals(deniedGroup)) {
+        RepositoryId seededRepositoryId = harness().lastSeededRepositoryId();
+        if (seededRepositoryId == null
+                || !seededRepositoryId.equals(deniedRepositoryId)) {
             throw new AssertionError(
-                    "REQ-WEB-026 denial path was not scoped to the existing "
-                            + "repository's resolved owning GroupId: denied="
-                            + (seededGroup == null ? "null" : deniedGroup.value())
-                            + " seeded="
-                            + (seededGroup == null ? "null" : seededGroup.value()));
+                    "REQ-WEB-026 denial was not scoped to the existing stable "
+                            + "RepositoryId: denied=" + deniedRepositoryId
+                            + " seeded=" + seededRepositoryId);
         }
     }
 
@@ -702,6 +699,9 @@ public final class RepositoryRestSteps {
     @When("the administrator requests the repository by its stable repositoryId")
     public void administratorRequestsRepositoryByStableRepositoryId() {
         adminRepoCapabilities();
+        harness().grantRepositoryRead(
+                ADMIN_ID,
+                UUID.fromString("22222222-3333-4444-5555-666666666666"));
         NamespaceCatalogRestAcceptanceHarness.ExchangeResult exchange =
                 harness().fetchRepository("22222222-3333-4444-5555-666666666666");
         exchange.requireStatus(200);
@@ -793,6 +793,7 @@ public final class RepositoryRestSteps {
         GroupId parentId = seededGroupIds.get("engineering/platform");
         RepositoryRow repo = harness().seedRepository("engineering/platform", "road-runner");
         adminRepoCapabilities();
+        harness().grantRepositoryRead(ADMIN_ID, repo.repositoryId());
         NamespaceCatalogRestAcceptanceHarness.ExchangeResult detail =
                 harness().fetchRepository(repo.repositoryId().toString());
         detail.requireStatus(200);
@@ -962,6 +963,7 @@ public final class RepositoryRestSteps {
         seedSubgroup("engineering/platform", null);
         GroupId parentId = seededGroupIds.get("engineering/platform");
         RepositoryRow repo = harness().seedRepository("engineering/platform", "road-runner");
+        harness().grantRepositoryRead(ADMIN_ID, repo.repositoryId());
         NamespaceCatalogRestAcceptanceHarness.ExchangeResult detail =
                 harness().fetchRepository(repo.repositoryId().toString());
         detail.requireStatus(200);

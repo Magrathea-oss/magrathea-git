@@ -1,6 +1,7 @@
 package works.magrathea.git.namespace.catalog.application;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -56,6 +57,9 @@ public final class GroupCatalogService
     private final GroupCatalogAuthorizationPort authorizationPort;
     private final NamespaceCatalogCommandRepository repositoryCommands;
     private final NamespaceCatalogQueryRepository repositoryQueries;
+    private final RepositoryIdentityResolutionPort repositoryIdentityResolution;
+    private final CurrentRepositoryReadAuthorizationPort repositoryReadAuthorization;
+    private final RepositoryDetailProjectionPort repositoryDetailProjection;
     private final int pageLimit;
 
     public GroupCatalogService(
@@ -65,7 +69,10 @@ public final class GroupCatalogService
             NamespaceCatalogCommandRepository repositoryCommands,
             NamespaceCatalogQueryRepository repositoryQueries) {
         this(commands, queries, authorizationPort, DEFAULT_PAGE_LIMIT,
-                repositoryCommands, repositoryQueries);
+                repositoryCommands, repositoryQueries,
+                requirePort(repositoryQueries, RepositoryIdentityResolutionPort.class),
+                requirePort(repositoryQueries, CurrentRepositoryReadAuthorizationPort.class),
+                requirePort(repositoryQueries, RepositoryDetailProjectionPort.class));
     }
 
     public GroupCatalogService(
@@ -75,6 +82,38 @@ public final class GroupCatalogService
             int pageLimit,
             NamespaceCatalogCommandRepository repositoryCommands,
             NamespaceCatalogQueryRepository repositoryQueries) {
+        this(commands, queries, authorizationPort, pageLimit,
+                repositoryCommands, repositoryQueries,
+                requirePort(repositoryQueries, RepositoryIdentityResolutionPort.class),
+                requirePort(repositoryQueries, CurrentRepositoryReadAuthorizationPort.class),
+                requirePort(repositoryQueries, RepositoryDetailProjectionPort.class));
+    }
+
+    public GroupCatalogService(
+            NamespaceGroupCatalogCommandRepository commands,
+            NamespaceGroupCatalogQueryRepository queries,
+            GroupCatalogAuthorizationPort authorizationPort,
+            NamespaceCatalogCommandRepository repositoryCommands,
+            NamespaceCatalogQueryRepository repositoryQueries,
+            RepositoryIdentityResolutionPort repositoryIdentityResolution,
+            CurrentRepositoryReadAuthorizationPort repositoryReadAuthorization,
+            RepositoryDetailProjectionPort repositoryDetailProjection) {
+        this(commands, queries, authorizationPort, DEFAULT_PAGE_LIMIT,
+                repositoryCommands, repositoryQueries,
+                repositoryIdentityResolution, repositoryReadAuthorization,
+                repositoryDetailProjection);
+    }
+
+    public GroupCatalogService(
+            NamespaceGroupCatalogCommandRepository commands,
+            NamespaceGroupCatalogQueryRepository queries,
+            GroupCatalogAuthorizationPort authorizationPort,
+            int pageLimit,
+            NamespaceCatalogCommandRepository repositoryCommands,
+            NamespaceCatalogQueryRepository repositoryQueries,
+            RepositoryIdentityResolutionPort repositoryIdentityResolution,
+            CurrentRepositoryReadAuthorizationPort repositoryReadAuthorization,
+            RepositoryDetailProjectionPort repositoryDetailProjection) {
         this.commands = Objects.requireNonNull(commands, "commands");
         this.queries = Objects.requireNonNull(queries, "queries");
         this.authorizationPort = Objects.requireNonNull(
@@ -83,6 +122,12 @@ public final class GroupCatalogService
                 repositoryCommands, "repositoryCommands");
         this.repositoryQueries = Objects.requireNonNull(
                 repositoryQueries, "repositoryQueries");
+        this.repositoryIdentityResolution = Objects.requireNonNull(
+                repositoryIdentityResolution, "repositoryIdentityResolution");
+        this.repositoryReadAuthorization = Objects.requireNonNull(
+                repositoryReadAuthorization, "repositoryReadAuthorization");
+        this.repositoryDetailProjection = Objects.requireNonNull(
+                repositoryDetailProjection, "repositoryDetailProjection");
         if (pageLimit <= 0) {
             throw new IllegalArgumentException("pageLimit must be positive");
         }
@@ -386,50 +431,61 @@ public final class GroupCatalogService
     /**
      * Authorized repository fetch by stable identity.
      *
-     * <p>The stable repository identity is resolved ({@code findRepositoryById})
-     * BEFORE any authorization decision, so a canonical namespace route or
-     * storage path can never be used as authorization evidence (REQ-NS-003).
-     * The owning group's stable {@link GroupId} is then resolved from the
-     * repository row's canonical group path so {@code READ_REPOSITORY} is
-     * authorized against that resolved owning {@link GroupId} at execution time,
-     * never {@code null} (REQ-WEB-027). Absent and unreadable repositories, and
-     * repositories whose owning group has no catalog row, all collapse to the
-     * same concealed {@link GroupCatalogResourceNotFoundException} so the safe
-     * RFC 9457 404 is indistinguishable. The parent {@link GroupId} carries no
-     * authorization evidence; only the capability set against that stable
-     * owning group is used.</p>
+     * <p>The flow is deliberately ordered as identity resolution, current RepositoryId ACL,
+     * then post-allow detail and parent-navigation projection. The ACL receives only principal
+     * plus stable RepositoryId. Denied and absent outcomes collapse to the same concealed 404
+     * before parent resolution, route derivation, detail projection, navigation projection, or
+     * Git work. Grant provenance remains inside the ACL result and is never inspected or exposed
+     * by this orchestrator.</p>
      */
     public Mono<RepositoryCatalogDetail> findRepositoryDetail(
             String principalId, UUID repositoryId) {
         Objects.requireNonNull(principalId, "principalId");
         Objects.requireNonNull(repositoryId, "repositoryId");
-        return repositoryQueries.findRepositoryById(repositoryId)
-                .switchIfEmpty(Mono.error(
-                        new GroupCatalogResourceNotFoundException(
-                                "repository is absent or not readable")))
-                .flatMap(repo -> queries.findGroupByCanonicalPath(repo.groupPath())
-                        // Resolve the owning group's stable GroupId BEFORE any
-                        // authorization decision so READ_REPOSITORY is evaluated
-                        // against the resolved repository's owning group
-                        // (REQ-WEB-027), never null. An unresolvable owning group
-                        // collapses to the concealed 404.
-                        .switchIfEmpty(Mono.error(
-                                new GroupCatalogResourceNotFoundException(
-                                        "repository is absent or not readable")))
-                        .flatMap(parentRow -> authorizationPort
-                                .resolveCurrentPrincipalCapabilities(
-                                        principalId, parentRow.id())
-                                .flatMap(caps -> {
-                                    if (!caps.contains(CAPABILITY_READ_REPOSITORY)) {
-                                        return Mono.error(
-                                                new GroupCatalogResourceNotFoundException(
-                                                        "repository is absent or not readable"));
-                                    }
-                                    return Mono.just(new RepositoryCatalogDetail(
-                                            repo.repositoryId(), repo.name(),
-                                            repo.canonicalPath().canonicalPath(),
-                                            parentRow.id(), caps));
-                                })));
+        return repositoryIdentityResolution.resolveRepositoryId(repositoryId)
+                .switchIfEmpty(repositoryNotFound())
+                .flatMap(resolvedId -> repositoryReadAuthorization
+                        .authorizeRepositoryRead(principalId, resolvedId)
+                        .flatMap(decision -> {
+                            if (decision instanceof RepositoryReadDecision.Denied) {
+                                return repositoryNotFound();
+                            }
+                            return repositoryDetailProjection
+                                    .projectRepositoryDetail(resolvedId)
+                                    .switchIfEmpty(repositoryNotFound())
+                                    .flatMap(projection -> authorizationPort
+                                            .resolveCurrentPrincipalCapabilities(
+                                                    principalId,
+                                                    projection.parentGroupId())
+                                            .map(parentCapabilities -> {
+                                                Set<String> projectedCapabilities =
+                                                        new LinkedHashSet<>(parentCapabilities);
+                                                // This affordance fact is projected only after the
+                                                // RepositoryId ACL allowed the request. It is never
+                                                // fed back into authorization.
+                                                projectedCapabilities.add(
+                                                        CAPABILITY_READ_REPOSITORY);
+                                                return new RepositoryCatalogDetail(
+                                                        projection.repositoryId().value(),
+                                                        projection.repositoryName().value(),
+                                                        projection.canonicalPath(),
+                                                        projection.parentGroupId(),
+                                                        Set.copyOf(projectedCapabilities));
+                                            }));
+                        }));
+    }
+
+    private static <T> Mono<T> repositoryNotFound() {
+        return Mono.error(new GroupCatalogResourceNotFoundException(
+                "repository is absent or not readable"));
+    }
+
+    private static <T> T requirePort(Object candidate, Class<T> portType) {
+        if (!portType.isInstance(candidate)) {
+            throw new IllegalArgumentException(
+                    "Repository query adapter must also implement " + portType.getSimpleName());
+        }
+        return portType.cast(candidate);
     }
 
     /**

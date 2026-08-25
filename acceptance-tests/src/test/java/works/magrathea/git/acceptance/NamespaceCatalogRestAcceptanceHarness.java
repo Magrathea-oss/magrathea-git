@@ -10,26 +10,31 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import reactor.core.publisher.Mono;
-import works.magrathea.git.namespace.catalog.domain.NamespacePath;
-import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
-import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
-import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.json.JsonMapper;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.reactive.server.EntityExchangeResult;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import org.springframework.web.reactive.function.server.RouterFunctions;
 import org.springframework.web.server.WebHandler;
+import reactor.core.publisher.Mono;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+import works.magrathea.git.namespace.catalog.application.CurrentRepositoryReadAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
+import works.magrathea.git.namespace.catalog.application.RepositoryReadDecision;
 import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.GroupSlug;
+import works.magrathea.git.namespace.catalog.domain.NamespacePath;
+import works.magrathea.git.namespace.catalog.domain.RepositoryId;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPermissionGrantRow;
+import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
 import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
 
 /**
@@ -70,11 +75,11 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
     /** The stable GroupId the ACL was actually resolved against on the last call. */
     private volatile GroupId lastAuthorizationGroupId;
 
-    /** The owning GroupId the ACL was called with when READ_REPOSITORY was denied. */
-    private volatile GroupId deniedRepositoryReadGroupId;
+    /** Stable RepositoryId observed when the current Repository ACL returned Denied. */
+    private volatile RepositoryId deniedRepositoryReadRepositoryId;
 
-    /** The owning GroupId resolved for the repository most recently seeded. */
-    private volatile GroupId lastSeededRepositoryGroupId;
+    /** Stable RepositoryId of the repository most recently seeded. */
+    private volatile RepositoryId lastSeededRepositoryId;
 
     void start(String principal, Set<String> caps) throws IOException {
         database = Files.createTempFile("req-web-", ".sqlite");
@@ -83,18 +88,30 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
         principalId = principal;
         capabilities = caps;
         lastAuthorizationGroupId = null;
-        deniedRepositoryReadGroupId = null;
-        lastSeededRepositoryGroupId = null;
+        deniedRepositoryReadRepositoryId = null;
+        lastSeededRepositoryId = null;
         GroupCatalogAuthorizationPort port =
                 (principalIdValue, groupId) -> {
                     lastAuthorizationGroupId = groupId;
-                    if (!capabilities.contains(READ_REPOSITORY)) {
-                        deniedRepositoryReadGroupId = groupId;
-                    }
                     return Mono.just(capabilities);
                 };
+        CurrentRepositoryReadAuthorizationPort repositoryAcl =
+                (principalIdValue, repositoryId) -> adapter
+                        .authorizeRepositoryRead(principalIdValue, repositoryId)
+                        .doOnNext(decision -> {
+                            if (decision instanceof RepositoryReadDecision.Denied) {
+                                deniedRepositoryReadRepositoryId = repositoryId;
+                            }
+                        });
         catalog = new GroupCatalogService(
-                adapter, adapter, port, adapter, adapter);
+                adapter,
+                adapter,
+                port,
+                adapter,
+                adapter,
+                adapter,
+                repositoryAcl,
+                adapter);
         handler = new NamespaceCatalogRestHandler(
                 java.net.URI.create("https://git.example.test"), catalog);
         WebHandler routes = RouterFunctions.toWebHandler(handler.routes());
@@ -119,19 +136,16 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
     }
 
     /**
-     * The owning {@link GroupId} the ACL was called with when its returned
-     * capabilities lacked READ_REPOSITORY. Non-null proves findRepositoryDetail
-     * reached the ACL against a resolved owning group and the denial path (not an
-     * unresolved-owner 404) produced the concealed resource-not-found response
-     * (REQ-WEB-026).
+     * Stable RepositoryId passed to the purpose-specific ACL when it returned Denied.
+     * Non-null proves the existing-unreadable path reached current Repository authorization.
      */
-    GroupId deniedRepositoryReadGroupId() {
-        return deniedRepositoryReadGroupId;
+    RepositoryId deniedRepositoryReadRepositoryId() {
+        return deniedRepositoryReadRepositoryId;
     }
 
-    /** The owning {@link GroupId} resolved for the repository most recently seeded. */
-    GroupId lastSeededRepositoryGroupId() {
-        return lastSeededRepositoryGroupId;
+    /** Stable RepositoryId of the repository most recently seeded. */
+    RepositoryId lastSeededRepositoryId() {
+        return lastSeededRepositoryId;
     }
 
     void setCapabilities(Set<String> caps) {
@@ -305,14 +319,24 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
                 parentGroupId = existing.id();
             }
         }
-        lastSeededRepositoryGroupId = parentGroupId;
         List<String> repoSegments = new ArrayList<>(groupPath.segments());
         repoSegments.add(repoName);
         NamespacePath canonicalPath = new NamespacePath(List.copyOf(repoSegments));
         RepositoryRow created = adapter.createRepository(new RepositoryRow(
                 UUID.fromString(repositoryId), groupPath, repoName, canonicalPath))
                 .block();
+        lastSeededRepositoryId = new RepositoryId(created.repositoryId());
         return created;
+    }
+
+    /** Materializes an explicit current direct read grant for a declared fixture principal. */
+    void grantRepositoryRead(String principal, UUID repositoryId) {
+        adapter.saveCurrentRepositoryPermissionGrant(
+                new CurrentRepositoryPermissionGrantRow(
+                        principal,
+                        repositoryId,
+                        RepositoryPermission.REPOSITORY_READ))
+                .block();
     }
 
     private ExchangeResult exchange(WebTestClient.RequestHeadersSpec<?> request) {

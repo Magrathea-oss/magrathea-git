@@ -12,7 +12,9 @@ import org.junit.platform.suite.api.Suite;
 @Suite
 @IncludeEngines("cucumber")
 @SelectPackages("features")
-@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "works.magrathea.git.acceptance")
+@ConfigurationParameter(
+        key = GLUE_PROPERTY_NAME,
+        value = "works.magrathea.git.acceptance.reqweb027")
 @ConfigurationParameter(key = FILTER_TAGS_PROPERTY_NAME, value = "@REQ-WEB-027")
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty,summary")
 @ConfigurationParameter(

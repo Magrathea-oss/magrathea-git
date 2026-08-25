@@ -16,7 +16,12 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
+import works.magrathea.git.namespace.catalog.application.CurrentRepositoryReadAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.NamespaceCatalogOperationalException;
+import works.magrathea.git.namespace.catalog.application.RepositoryDetailProjection;
+import works.magrathea.git.namespace.catalog.application.RepositoryDetailProjectionPort;
+import works.magrathea.git.namespace.catalog.application.RepositoryIdentityResolutionPort;
+import works.magrathea.git.namespace.catalog.application.RepositoryReadDecision;
 import works.magrathea.git.namespace.catalog.application.VanillaRepositoryProvisioningCatalogConflictException;
 import works.magrathea.git.namespace.catalog.application.VanillaRepositoryProvisioningCatalogEntry;
 import works.magrathea.git.namespace.catalog.application.VanillaRepositoryProvisioningCatalogPort;
@@ -41,8 +46,8 @@ import works.magrathea.git.namespace.catalog.repository.application.GovernedRepo
 import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.LegacyRepositoryAdmissionRepository;
-import works.magrathea.git.namespace.catalog.repository.application.LegacyRepositoryMutationBlocked;
 import works.magrathea.git.namespace.catalog.repository.application.LegacyRepositoryMutationBlockReason;
+import works.magrathea.git.namespace.catalog.repository.application.LegacyRepositoryMutationBlocked;
 import works.magrathea.git.namespace.catalog.repository.application.LegacyRepositoryMutationResolutionRepository;
 import works.magrathea.git.namespace.catalog.repository.application.LegacyVanillaAdmissionResult;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogCommandRepository;
@@ -75,6 +80,9 @@ public final class SqliteNamespaceCatalogAdapter
                 RepositoryCurrentStateCommandRepository,
                 RepositoryCurrentStateQueryRepository,
                 RepositoryRouteProjectionQueryRepository,
+                RepositoryIdentityResolutionPort,
+                CurrentRepositoryReadAuthorizationPort,
+                RepositoryDetailProjectionPort,
                 AutoCloseable {
 
     public static final int DEFAULT_BUSY_TIMEOUT_MILLISECONDS = 5_000;
@@ -85,6 +93,8 @@ public final class SqliteNamespaceCatalogAdapter
     private final String jdbcUrl;
     private final int busyTimeoutMilliseconds;
     private final Scheduler blockingScheduler;
+    private final SqliteRepositoryDetailAccess repositoryDetailAccess =
+            new SqliteRepositoryDetailAccess();
 
     public SqliteNamespaceCatalogAdapter(String jdbcUrl, int threadCap, int queueCap) {
         this(jdbcUrl, threadCap, queueCap, DEFAULT_BUSY_TIMEOUT_MILLISECONDS);
@@ -1097,6 +1107,66 @@ public final class SqliteNamespaceCatalogAdapter
     }
 
     @Override
+    public Mono<RepositoryId> resolveRepositoryId(UUID repositoryId) {
+        Objects.requireNonNull(repositoryId, "repositoryId");
+        return blocking(() -> {
+            try (Connection connection = open()) {
+                return repositoryDetailAccess.resolveRepositoryId(
+                        connection, repositoryId);
+            }
+        });
+    }
+
+    @Override
+    public Mono<RepositoryReadDecision> authorizeRepositoryRead(
+            String principalId, RepositoryId repositoryId) {
+        Objects.requireNonNull(principalId, "principalId");
+        Objects.requireNonNull(repositoryId, "repositoryId");
+        return blocking(() -> {
+            try (Connection connection = open()) {
+                connection.setAutoCommit(false);
+                try {
+                    RepositoryReadDecision decision =
+                            repositoryDetailAccess.authorizeRepositoryRead(
+                                    connection, principalId, repositoryId);
+                    connection.commit();
+                    return decision;
+                } catch (SQLException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
+                } catch (RuntimeException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
+                }
+            }
+        });
+    }
+
+    @Override
+    public Mono<RepositoryDetailProjection> projectRepositoryDetail(
+            RepositoryId repositoryId) {
+        Objects.requireNonNull(repositoryId, "repositoryId");
+        return blocking(() -> {
+            try (Connection connection = open()) {
+                connection.setAutoCommit(false);
+                try {
+                    RepositoryDetailProjection projection =
+                            repositoryDetailAccess.projectRepositoryDetail(
+                                    connection, repositoryId);
+                    connection.commit();
+                    return projection;
+                } catch (SQLException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
+                } catch (RuntimeException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
+                }
+            }
+        });
+    }
+
+    @Override
     public Mono<LegacyRepositoryMutationBlocked> resolveLegacyMutation(
             RepositoryId repositoryId) {
         Objects.requireNonNull(repositoryId, "repositoryId");
@@ -1269,7 +1339,8 @@ public final class SqliteNamespaceCatalogAdapter
                     JOIN namespace_group_catalog parent
                       ON parent.group_id = repository.parent_group_id
                 )
-                SELECT authoritative.repository_id
+                SELECT authoritative.repository_id,
+                       legacy.repository_id AS legacy_repository_id
                 FROM authoritative
                 JOIN catalog_repository legacy
                   ON lower(legacy.repository_id) = authoritative.repository_id
@@ -1289,9 +1360,16 @@ public final class SqliteNamespaceCatalogAdapter
             statement.setString(2, parentRoute);
             try (ResultSet result = statement.executeQuery()) {
                 if (result.next()) {
+                    RepositoryId authoritativeId = new RepositoryId(UUID.fromString(
+                            result.getString("repository_id")));
+                    String legacyId = result.getString("legacy_repository_id");
+                    if (authoritativeId.value().toString().equals(
+                            legacyId.toLowerCase(java.util.Locale.ROOT))) {
+                        SqliteRepositoryDetailAccess.requireExactCanonicalLegacyId(
+                                authoritativeId, legacyId);
+                    }
                     throw new RepositoryCatalogIntegrityException(
-                            new RepositoryId(UUID.fromString(
-                                    result.getString("repository_id"))),
+                            authoritativeId,
                             RepositoryCatalogIntegrityException.Reason
                                     .LEGACY_OVERLAP_MISMATCH);
                 }
@@ -1354,8 +1432,11 @@ public final class SqliteNamespaceCatalogAdapter
             statement.setInt(2, limit);
             try (ResultSet results = statement.executeQuery()) {
                 while (results.next()) {
+                    String legacyId = results.getString("repository_id");
                     RepositoryId repositoryId = new RepositoryId(UUID.fromString(
-                            results.getString("repository_id")));
+                            legacyId));
+                    SqliteRepositoryDetailAccess.requireExactCanonicalLegacyId(
+                            repositoryId, legacyId);
                     RepositoryName repositoryName = new RepositoryName(
                             results.getString("name"));
                     String canonicalRoute = parentRoute + "/" + repositoryName.value();

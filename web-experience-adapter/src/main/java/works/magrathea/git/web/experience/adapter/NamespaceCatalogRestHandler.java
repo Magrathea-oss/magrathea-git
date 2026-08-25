@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Supplier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.reactive.function.server.RouterFunction;
@@ -122,19 +123,36 @@ public final class NamespaceCatalogRestHandler {
     private final URI publicOrigin;
     private final GroupCatalogService service;
     private final int pageLimit;
+    private final Supplier<UUID> problemInstanceIds;
 
     public NamespaceCatalogRestHandler(
             URI publicOrigin,
             GroupCatalogService service) {
-        this(publicOrigin, service, DEFAULT_PAGE_LIMIT);
+        this(publicOrigin, service, DEFAULT_PAGE_LIMIT, UUID::randomUUID);
     }
 
     public NamespaceCatalogRestHandler(
             URI publicOrigin,
             GroupCatalogService service,
             int pageLimit) {
+        this(publicOrigin, service, pageLimit, UUID::randomUUID);
+    }
+
+    /**
+     * Creates the handler with an injectable RFC 9457 instance source.
+     *
+     * <p>This constructor is a deterministic response-fixture seam. Production constructors keep
+     * fresh opaque random UUIDs and never expose predictable correlation identifiers.</p>
+     */
+    public NamespaceCatalogRestHandler(
+            URI publicOrigin,
+            GroupCatalogService service,
+            int pageLimit,
+            Supplier<UUID> problemInstanceIds) {
         this.publicOrigin = Objects.requireNonNull(publicOrigin, "publicOrigin");
         this.service = Objects.requireNonNull(service, "service");
+        this.problemInstanceIds = Objects.requireNonNull(
+                problemInstanceIds, "problemInstanceIds");
         if (!publicOrigin.isAbsolute() || publicOrigin.getHost() == null) {
             throw new IllegalArgumentException(
                     "An absolute public origin URI is required");
@@ -167,7 +185,7 @@ public final class NamespaceCatalogRestHandler {
                 .flatMap(body -> ServerResponse.ok()
                         .contentType(HAL_JSON)
                         .bodyValue(body))
-                .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
+                .onErrorResume(this::problemResponse);
     }
 
     private Mono<ServerResponse> fetchGroup(ServerRequest request) {
@@ -181,7 +199,7 @@ public final class NamespaceCatalogRestHandler {
                 .flatMap(body -> ServerResponse.ok()
                         .contentType(APPLICATION_JSON)
                         .bodyValue(body))
-                .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
+                .onErrorResume(this::problemResponse);
     }
 
     private Mono<ServerResponse> listSubgroups(ServerRequest request) {
@@ -198,7 +216,7 @@ public final class NamespaceCatalogRestHandler {
                 .flatMap(body -> ServerResponse.ok()
                         .contentType(HAL_JSON)
                         .bodyValue(body))
-                .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
+                .onErrorResume(this::problemResponse);
     }
 
     private Mono<ServerResponse> createRootGroup(ServerRequest request) {
@@ -212,7 +230,7 @@ public final class NamespaceCatalogRestHandler {
                 .flatMap(body -> ServerResponse.status(HttpStatus.CREATED)
                         .contentType(APPLICATION_JSON)
                         .bodyValue(body))
-                .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
+                .onErrorResume(this::problemResponse);
     }
 
     private Mono<ServerResponse> createSubgroup(ServerRequest request) {
@@ -227,7 +245,7 @@ public final class NamespaceCatalogRestHandler {
                 .flatMap(body -> ServerResponse.status(HttpStatus.CREATED)
                         .contentType(APPLICATION_JSON)
                         .bodyValue(body))
-                .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
+                .onErrorResume(this::problemResponse);
     }
 
     private Mono<ServerResponse> listRepositories(ServerRequest request) {
@@ -241,7 +259,7 @@ public final class NamespaceCatalogRestHandler {
                 .flatMap(body -> ServerResponse.ok()
                         .contentType(HAL_JSON)
                         .bodyValue(body))
-                .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
+                .onErrorResume(this::problemResponse);
     }
 
     private Mono<ServerResponse> createRepository(ServerRequest request) {
@@ -259,7 +277,7 @@ public final class NamespaceCatalogRestHandler {
                 .flatMap(body -> ServerResponse.status(HttpStatus.CREATED)
                         .contentType(APPLICATION_JSON)
                         .bodyValue(body))
-                .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
+                .onErrorResume(this::problemResponse);
     }
 
     private Mono<ServerResponse> fetchRepository(ServerRequest request) {
@@ -270,7 +288,7 @@ public final class NamespaceCatalogRestHandler {
                 .flatMap(body -> ServerResponse.ok()
                         .contentType(APPLICATION_JSON)
                         .bodyValue(body))
-                .onErrorResume(NamespaceCatalogRestHandler::problemResponse);
+                .onErrorResume(this::problemResponse);
     }
 
     /**
@@ -580,7 +598,7 @@ public final class NamespaceCatalogRestHandler {
         return name;
     }
 
-    private static Mono<ServerResponse> problemResponse(Throwable error) {
+    private Mono<ServerResponse> problemResponse(Throwable error) {
         if (error instanceof ResourceNotFoundException
                 || error instanceof GroupCatalogResourceNotFoundException) {
             return problem(HttpStatus.NOT_FOUND,
@@ -612,12 +630,12 @@ public final class NamespaceCatalogRestHandler {
                 "The request could not be completed.");
     }
 
-    private static Mono<ServerResponse> problem(
+    private Mono<ServerResponse> problem(
             HttpStatus status,
             String type,
             String title,
             String detail) {
-        Map<String, Object> body = new ProblemBuilder()
+        Map<String, Object> body = new ProblemBuilder(problemInstanceIds)
                 .type(type)
                 .title(title)
                 .status(status.value())
