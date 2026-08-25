@@ -94,8 +94,9 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
   # their bounded external behavior. REQ-WEB-022 is @partial because stable response behavior is
   # real but aggregate construction and persistence are absent; REQ-WEB-023 is @partial because
   # nested route behavior is real but the stable parent is not persisted as aggregate state; and
-  # REQ-WEB-027 is @partial because stable lookup is real but authorization currently uses the
-  # owning GroupId rather than the stated RepositoryId-keyed contract.
+  # REQ-WEB-027 is @implemented-and-validated: stable identity precedes the current
+  # principal+RepositoryId ACL; evaluation is direct-first, then nearest inherited, and
+  # parent and route projection occurs only post-Allow.
 
   @REQ-WEB-010 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: List root groups as a bounded one-level page
@@ -315,7 +316,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And no repository storage path or canonical route is used as authorization evidence
     And the response contains no stack trace, database or Git path, hash, token, key material, account-existence detail, or internal authorization reasoning
 
-  @REQ-WEB-027 @functional-requirement @non-functional-requirement @partial
+  @REQ-WEB-027 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Fetch one repository by stable identity after route-to-identity resolution before authorization
     Given an inbound canonical route, stable-identity route, or prior link resolves to one stable RepositoryId before read authorization and no route or storage path is authorization identity
     And parent route "engineering/platform/security" currently resolves to stable GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a" below ancestor GroupIds "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d" and "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
