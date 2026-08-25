@@ -14,6 +14,10 @@ public final class RepositoryBrowsingException extends RuntimeException {
         NOT_A_TREE,
         NOT_A_BLOB,
         BLOB_TOO_LARGE,
+        REQUEST_LIMIT_EXCEEDED,
+        REF_LIMIT_EXCEEDED,
+        TAG_PEEL_DEPTH_EXCEEDED,
+        TAG_OBJECT_TOO_LARGE,
         REF_STATE_CHANGED,
         STORAGE_UNAVAILABLE
     }

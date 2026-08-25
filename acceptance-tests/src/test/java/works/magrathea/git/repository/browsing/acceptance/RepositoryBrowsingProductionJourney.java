@@ -22,6 +22,7 @@ import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileSnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.HistorySnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RefReadProof;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RepositoryRefSnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.TreeSnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingUseCases;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingUseCases.BrowseHistoryQuery;
@@ -494,6 +495,16 @@ final class RepositoryBrowsingProductionJourney
                 recordStorage("HISTORY", selectedRepositoryId);
                 return observeThread(delegate.browseHistory(
                         selectedRepositoryId, exactRef, commitLimit));
+            }
+
+            @Override
+            public Mono<RepositoryRefSnapshot> discoverRefs(
+                    UUID selectedRepositoryId,
+                    int branchLimit,
+                    int tagLimit) {
+                recordStorage("REFS", selectedRepositoryId);
+                return observeThread(delegate.discoverRefs(
+                        selectedRepositoryId, branchLimit, tagLimit));
             }
         };
     }

@@ -128,4 +128,126 @@ public final class RepositoryBrowsingResults {
             Objects.requireNonNull(refProof, "refProof");
         }
     }
+
+    /** Final non-tag object kind reached by a lightweight or recursively peeled tag. */
+    public enum GitObjectKind {
+        COMMIT,
+        TREE,
+        BLOB
+    }
+
+    /** Git-authoritative symbolic HEAD state, including a valid unborn local branch. */
+    public sealed interface SymbolicDefaultRef permits BornDefaultRef, UnbornDefaultRef {
+        String exactRef();
+    }
+
+    public record BornDefaultRef(String exactRef, String targetObjectId)
+            implements SymbolicDefaultRef {
+        public BornDefaultRef {
+            exactRef = requireText(exactRef, "exactRef");
+            targetObjectId = requireText(targetObjectId, "targetObjectId");
+        }
+    }
+
+    public record UnbornDefaultRef(String exactRef) implements SymbolicDefaultRef {
+        public UnbornDefaultRef {
+            exactRef = requireText(exactRef, "exactRef");
+        }
+    }
+
+    public record LocalBranchRef(
+            String exactRef,
+            String shortName,
+            String targetObjectId) {
+        public LocalBranchRef {
+            exactRef = requireText(exactRef, "exactRef");
+            shortName = requireText(shortName, "shortName");
+            targetObjectId = requireText(targetObjectId, "targetObjectId");
+        }
+    }
+
+    public sealed interface TagTarget permits LightweightTarget, AnnotatedTarget {
+        String directObjectId();
+
+        String peeledTargetObjectId();
+
+        GitObjectKind peeledTargetKind();
+    }
+
+    public record LightweightTarget(String targetObjectId, GitObjectKind targetKind)
+            implements TagTarget {
+        public LightweightTarget {
+            targetObjectId = requireText(targetObjectId, "targetObjectId");
+            Objects.requireNonNull(targetKind, "targetKind");
+        }
+
+        @Override
+        public String directObjectId() {
+            return targetObjectId;
+        }
+
+        @Override
+        public String peeledTargetObjectId() {
+            return targetObjectId;
+        }
+
+        @Override
+        public GitObjectKind peeledTargetKind() {
+            return targetKind;
+        }
+    }
+
+    public record AnnotatedTarget(
+            String tagObjectId,
+            String peeledTargetObjectId,
+            GitObjectKind peeledTargetKind) implements TagTarget {
+        public AnnotatedTarget {
+            tagObjectId = requireText(tagObjectId, "tagObjectId");
+            peeledTargetObjectId = requireText(peeledTargetObjectId, "peeledTargetObjectId");
+            Objects.requireNonNull(peeledTargetKind, "peeledTargetKind");
+        }
+
+        @Override
+        public String directObjectId() {
+            return tagObjectId;
+        }
+    }
+
+    public record TagRef(String exactRef, String shortName, TagTarget target) {
+        public TagRef {
+            exactRef = requireText(exactRef, "exactRef");
+            shortName = requireText(shortName, "shortName");
+            Objects.requireNonNull(target, "target");
+        }
+    }
+
+    public record BoundedRefPage<T>(List<T> items, int configuredLimit, boolean hasMore) {
+        public BoundedRefPage {
+            items = List.copyOf(items);
+            if (configuredLimit < 1 || items.size() > configuredLimit) {
+                throw new IllegalArgumentException("Reference page exceeds its configured limit");
+            }
+        }
+    }
+
+    public record RepositoryRefSnapshot(
+            UUID repositoryId,
+            SymbolicDefaultRef symbolicDefaultRef,
+            BoundedRefPage<LocalBranchRef> branches,
+            BoundedRefPage<TagRef> tags) {
+        public RepositoryRefSnapshot {
+            Objects.requireNonNull(repositoryId, "repositoryId");
+            Objects.requireNonNull(symbolicDefaultRef, "symbolicDefaultRef");
+            Objects.requireNonNull(branches, "branches");
+            Objects.requireNonNull(tags, "tags");
+        }
+    }
+
+    private static String requireText(String value, String name) {
+        Objects.requireNonNull(value, name);
+        if (value.isBlank()) {
+            throw new IllegalArgumentException(name + " must not be blank");
+        }
+        return value;
+    }
 }

@@ -7,17 +7,19 @@ import reactor.core.publisher.Mono;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingException.Reason;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileSnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.HistorySnapshot;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RepositoryRefSnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.TreeSnapshot;
 import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Allowed;
 import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Decision;
 import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Denied;
 
 /**
- * Application orchestration for {@code REQ-REPO-002} and {@code REQ-REPO-003}.
+ * Application orchestration for {@code REQ-REPO-002}, {@code REQ-REPO-003}, and
+ * {@code REQ-REPO-006}.
  *
- * <p>Every independent tree, file, or history request resolves and authorizes the canonical route
- * before invoking UUID-only hosted Git. File reads retain the exact commit captured by a preceding
- * tree result and never re-resolve a branch.</p>
+ * <p>Every independent tree, file, history, or reference-discovery request resolves and authorizes
+ * the canonical route before invoking UUID-only hosted Git. File reads retain the exact commit
+ * captured by a preceding tree result and never re-resolve a branch.</p>
  */
 public final class RepositoryBrowsingUseCases {
 
@@ -59,6 +61,15 @@ public final class RepositoryBrowsingUseCases {
                         repositoryId,
                         query.exactRef(),
                         limits.historyCommits()));
+    }
+
+    public Mono<RepositoryRefSnapshot> discoverRefs(DiscoverRefsQuery query) {
+        Objects.requireNonNull(query, "query");
+        return authorized(query.principalId(), query.canonicalRoute(), repositoryId ->
+                hostedRepository.discoverRefs(
+                        repositoryId,
+                        query.branchLimit(),
+                        query.tagLimit()));
     }
 
     private <T> Mono<T> authorized(
@@ -122,6 +133,20 @@ public final class RepositoryBrowsingUseCases {
             principalId = requireText(principalId, "principalId");
             canonicalRoute = requireText(canonicalRoute, "canonicalRoute");
             exactRef = requireText(exactRef, "exactRef");
+        }
+    }
+
+    public record DiscoverRefsQuery(
+            String principalId,
+            String canonicalRoute,
+            int branchLimit,
+            int tagLimit) {
+        public DiscoverRefsQuery {
+            principalId = requireText(principalId, "principalId");
+            canonicalRoute = requireText(canonicalRoute, "canonicalRoute");
+            if (branchLimit < 1 || tagLimit < 1) {
+                throw new IllegalArgumentException("Reference window limits must be positive");
+            }
         }
     }
 

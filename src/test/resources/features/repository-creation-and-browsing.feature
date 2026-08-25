@@ -76,7 +76,7 @@ Ability: Create and browse hosted repositories
     And no governance metadata, SSH-key mapping, catalog_repository row, route-keyed namespace_sibling_reservation, or vanilla_repository_provisioning row is created or changed
     And fixed transport username assignment, clone URI publication, REST exposure, and full SSH-listener end-to-end validation remain later requirements and are not inferred from this completion
 
-  @REQ-REPO-006 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-REPO-006 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Discover the actual default branch and bounded branch and tag windows from Git authority
     Given the catalogue currently resolves route "engineering/platform/road-runner" to stable RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"
     And current "REPOSITORY_READ" permission allows principal "alice" for that RepositoryId

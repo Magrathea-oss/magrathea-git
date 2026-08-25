@@ -4,6 +4,7 @@ import java.util.UUID;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileSnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.HistorySnapshot;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RepositoryRefSnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.TreeSnapshot;
 
 /**
@@ -26,4 +27,9 @@ public interface HostedRepositoryReadPort {
             UUID repositoryId,
             String exactRef,
             int commitLimit);
+
+    Mono<RepositoryRefSnapshot> discoverRefs(
+            UUID repositoryId,
+            int branchLimit,
+            int tagLimit);
 }
