@@ -13,6 +13,64 @@ Ability: Create and browse hosted repositories
     And its SSH clone location uses the fixed transport username "git"
     And the repository remains non-writable until its selected profile bootstrap is verified
 
+  @REQ-REPO-005 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Complete online VANILLA creation only after UUID-addressed Git and current grants are verified
+    Given REQ-SQLITE-011 has committed one exact online VANILLA Repository creation INTENT with these frozen request and result facts
+      | WAL fact                 | exact value                                                                 |
+      | operation                | CREATE_VANILLA_REPOSITORY                                                   |
+      | canonical idempotency key | 2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4                                      |
+      | contract version         | 1                                                                           |
+      | request fingerprint      | sha256:487d0154df656cf2fc440e9c51e57cb116f2db3482b57a56d9ed6c621557ed63     |
+      | principal ID             | 86bbc59a-fdb8-47f7-9254-ece0389a637d                                        |
+      | stable parent GroupId    | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d                                      |
+      | allocated RepositoryId   | c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9                                      |
+      | exact RepositoryName     | road-runner                                                                 |
+      | RepositoryKind           | VANILLA                                                                     |
+      | canonical route snapshot | engineering/platform/road-runner                                            |
+      | WAL status and revision  | INTENT at revision 1                                                        |
+      | result RepositoryState   | RECOVERY_REQUIRED                                                           |
+    And that begin commit contains exactly this creation-specific current state
+      | durable record                  | exact current facts                                                                                                                                                                                               |
+      | Repository aggregate            | RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"; parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"; RepositoryName "road-runner"; RepositoryKind "VANILLA"; RepositoryState "RECOVERY_REQUIRED" |
+      | stable sibling reservation      | parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"; exact name "road-runner"; owner type "REPOSITORY"; the same RepositoryId                                                               |
+      | creator direct Repository grant | principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d"; the same RepositoryId; "REPOSITORY_READ"                                                                                                           |
+      | creator direct Repository grant | principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d"; the same RepositoryId; "REPOSITORY_PUSH"                                                                                                           |
+      | creation WAL                    | the exact frozen request fingerprint and recovery result above                                                                                                                                                     |
+    And no hosted Git path or directory exists for RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"
+    When the online VANILLA completion process loads that exact INTENT and frozen result by its canonical idempotency key
+    Then principal "86bbc59a-fdb8-47f7-9254-ece0389a637d" is reauthorized for "CREATE_REPOSITORY" against current stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" immediately before any hosted-Git mutation
+    And the Namespace-owned Git anti-corruption layer passes only RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" to the real JGit adapter bounded to its configured hosted-storage root
+    And no route, principal, grant, or governance-profile fact crosses that boundary or enters hosted storage
+    And that adapter idempotently provisions and verifies exactly this compatible hosted repository
+      | verified property | exact value                                                                                     |
+      | storage address   | the UUID directory "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" under the configured storage root |
+      | path safety       | the UUID directory is not a symbolic link                                                     |
+      | repository shape  | bare repository; repository format version 1; reftable ref storage                            |
+      | symbolic HEAD     | refs/heads/main                                                                                 |
+      | tenant refs       | empty                                                                                           |
+      | tenant objects    | empty                                                                                           |
+    And the trusted storage verification returned by that adapter carries exactly RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"
+    And after storage verification, principal "86bbc59a-fdb8-47f7-9254-ece0389a637d" is reauthorized again for "CREATE_REPOSITORY" against the same current stable parent GroupId immediately before catalog completion
+    And one short SQLite writer transaction reloads and matches exactly this completion evidence
+      | completion evidence         | required match                                                                                                                                                           |
+      | creation INTENT             | the same idempotency key, contract version, fingerprint, immutable request facts, frozen result, status "INTENT", and revision 1                                      |
+      | Repository aggregate        | the same RepositoryId, parent GroupId, exact RepositoryName, RepositoryKind "VANILLA", and RepositoryState "RECOVERY_REQUIRED"                                      |
+      | stable sibling reservation  | the same parent GroupId and exact name reserved for owner type "REPOSITORY" and the same RepositoryId                                                                 |
+      | current Repository grants   | exactly the creator's current "REPOSITORY_READ" and "REPOSITORY_PUSH" grants for the same RepositoryId                                                              |
+      | trusted storage verification | the same RepositoryId and the verified non-symlink, bare format-version-1 reftable repository with symbolic HEAD "refs/heads/main" and empty tenant refs and objects |
+    And only after every match that transaction constructs this complete RepositoryReadinessVerification
+      | RepositoryId                         | parent GroupId                       | exact RepositoryName | RepositoryKind |
+      | c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9 | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | VANILLA        |
+    And the transaction executes the Repository aggregate's RECOVERY_REQUIRED-to-READY domain transition with that verification
+    And only while the WAL still has status "INTENT", the exact frozen fingerprint, and revision 1, that transaction atomically commits this exact state
+      | durable record       | exact committed change                                                                                                                |
+      | Repository aggregate | RepositoryState becomes "READY" and every identity and immutable fact remains unchanged                                               |
+      | creation WAL         | status becomes "COMPLETED"; result RepositoryState becomes "READY"; revision becomes 2; every other frozen request and result fact remains unchanged |
+    And no creation result is emitted before that transaction commits
+    And only after the commit exactly one result with outcome "READY" is emitted with the same RepositoryId, parent GroupId, exact RepositoryName, RepositoryKind, and canonical route
+    And no governance metadata, SSH-key mapping, catalog_repository row, route-keyed namespace_sibling_reservation, or vanilla_repository_provisioning row is created or changed
+    And fixed transport username assignment, clone URI publication, and REST exposure remain later requirements and are not inferred from this completion
+
   @REQ-REPO-002 @functional-requirement @implemented-and-validated
   Scenario: Browse a tree and README from one authorized commit snapshot
     Given the catalogue resolves "engineering/platform/road-runner" to its stable repository identity
