@@ -225,6 +225,13 @@ Feature: Operate SQLite safely behind reactive application boundaries
     And the server's versioned request-fingerprint port deterministically computes one value with lowercase prefix "sha256:" followed by exactly 64 lowercase hexadecimal digits from only these canonical contract facts
       | operation                 | contract version | principal ID                         | parent GroupId                       | exact RepositoryName | RepositoryKind |
       | CREATE_VANILLA_REPOSITORY | 1                | 86bbc59a-fdb8-47f7-9254-ece0389a637d | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | VANILLA        |
+    And contract version 1 canonical bytes are exactly this 227-byte compact UTF-8 JSON in the fixed member order shown, with no byte-order mark, whitespace, newline, or type metadata
+      """json
+      {"operation":"CREATE_VANILLA_REPOSITORY","contractVersion":1,"principalId":"86bbc59a-fdb8-47f7-9254-ece0389a637d","parentGroupId":"a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d","repositoryName":"road-runner","repositoryKind":"VANILLA"}
+      """
+    And SHA-256 over exactly those 227 bytes is "sha256:487d0154df656cf2fc440e9c51e57cb116f2db3482b57a56d9ed6c621557ed63"
+    And the production process manager obtains the fingerprint only through the specialized request-fingerprint port whose adapter emits those bytes with a maintained Jackson Core JsonGenerator
+    And that adapter uses neither ObjectOutputStream nor Serializable, emits no type metadata, and uses no manual byte framing, raw JSON literals, or structured-string concatenation
     And the fingerprint input excludes every value below
       | excluded value                                                                                                                                |
       | idempotency key, generated RepositoryId, route, authorization evidence, timestamps, and server or adapter configuration                       |
@@ -241,9 +248,11 @@ Feature: Operate SQLite safely behind reactive application boundaries
     And only after that transaction commits exactly one recovery result is emitted
       | outcome | RepositoryId               | parent GroupId                       | exact RepositoryName | RepositoryKind | RepositoryState   | canonical route                   |
       | STARTED | the allocated RepositoryId | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | VANILLA        | RECOVERY_REQUIRED | engineering/platform/road-runner |
+    Given the first process-manager and request-fingerprint adapter instances are discarded
+    And fresh process-manager and request-fingerprint adapter instances are reconstructed against the same SQLite file
     When the exact same command is invoked a second time with the same canonical idempotency key and every request fact unchanged
     Then the exact principal is reauthorized again for "CREATE_REPOSITORY" against the current non-null stable parent GroupId
-    And the versioned request-fingerprint port recomputes the identical contract-version-1 fingerprint
+    And the fresh versioned request-fingerprint port recomputes exactly the same 227-byte canonical UTF-8 vector and exact digest "sha256:487d0154df656cf2fc440e9c51e57cb116f2db3482b57a56d9ed6c621557ed63"
     And one SQLite snapshot validates the exact aggregate, stable reservation, two creator grants, and WAL contract version, fingerprint, request facts, route, result state, and revision
     And exactly one result with outcome "REPLAYED" is emitted whose recovery-result fields are identical to the "STARTED" result
     And the second invocation performs zero inserts, updates, or deletes and leaves exactly these record counts without duplicates
