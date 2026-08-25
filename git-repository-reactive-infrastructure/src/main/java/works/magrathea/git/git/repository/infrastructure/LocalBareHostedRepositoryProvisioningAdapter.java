@@ -2,7 +2,9 @@ package works.magrathea.git.git.repository.infrastructure;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.Base64;
@@ -17,17 +19,20 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.git.repository.application.HostedRepositoryProvisioningPort;
+import works.magrathea.git.git.repository.application.HostedRepositoryReadinessPort;
 import works.magrathea.git.git.repository.application.ProvisionedHostedRepository;
 
 /**
  * Provisions existing-compatible bare JGit storage by stable repository UUID.
  *
  * <p>All filesystem and JGit work is scheduled on an explicitly bounded scheduler. Namespace paths
- * never enter this adapter; the URL-safe Base64-without-padding directory name derives only from
- * the stable UUID.</p>
+ * never enter this adapter. Provisioning and readiness share the established URL-safe
+ * Base64-without-padding UUID-text mapping with a {@code .git} suffix.</p>
  */
 public final class LocalBareHostedRepositoryProvisioningAdapter
-        implements HostedRepositoryProvisioningPort, AutoCloseable {
+        implements HostedRepositoryProvisioningPort,
+                HostedRepositoryReadinessPort,
+                AutoCloseable {
 
     private static final String REFTABLE_CONFIG = """
             [core]
@@ -61,6 +66,18 @@ public final class LocalBareHostedRepositoryProvisioningAdapter
                 .subscribeOn(scheduler);
     }
 
+    /**
+     * Provisions and verifies the empty-storage contract used by online VANILLA completion through
+     * the same established address resolver as {@link #provision(UUID)}.
+     */
+    @Override
+    public Mono<HostedRepositoryReadinessPort.Verification> provisionAndVerifyEmpty(
+            UUID repositoryId) {
+        Objects.requireNonNull(repositoryId, "repositoryId");
+        return Mono.fromCallable(() -> provisionAndVerifyEmptySynchronously(repositoryId))
+                .subscribeOn(scheduler);
+    }
+
     /** Filesystem location derived by the same stable-ID mapping used by hosted SSH adapters. */
     public Path repositoryDirectory(UUID repositoryId) {
         Objects.requireNonNull(repositoryId, "repositoryId");
@@ -83,6 +100,40 @@ public final class LocalBareHostedRepositoryProvisioningAdapter
             }
         }
         return new ProvisionedHostedRepository(repositoryId);
+    }
+
+    private HostedRepositoryReadinessPort.Verification
+            provisionAndVerifyEmptySynchronously(UUID repositoryId) throws IOException {
+        Path gitDirectory = repositoryDirectory(repositoryId);
+        synchronized (provisioningLock) {
+            Files.createDirectories(root);
+            if (!gitDirectory.getParent().equals(root)
+                    || Files.isSymbolicLink(gitDirectory)) {
+                throw new IOException(
+                        "Online hosted repository must use its non-symbolic derived .git directory");
+            }
+            ensureConfigured(gitDirectory);
+            if (Files.isSymbolicLink(gitDirectory)) {
+                throw new IOException(
+                        "Online hosted repository derived .git directory became a symbolic link");
+            }
+            try (Repository repository = build(gitDirectory)) {
+                ensureStorageDatabases(repository, gitDirectory);
+                ensureSymbolicMainHead(repository);
+                requireCompatible(repository);
+                requireEmptyTenantRefs(repository);
+                requireEmptyTenantObjects(gitDirectory);
+            }
+        }
+        return new HostedRepositoryReadinessPort.Verification(
+                repositoryId,
+                HostedRepositoryReadinessPort.StorageAddress
+                        .URL_SAFE_BASE64_UNPADDED_UUID_TEXT_DOT_GIT_DIRECTORY,
+                HostedRepositoryReadinessPort.PathSafety.NON_SYMBOLIC_LINK,
+                HostedRepositoryReadinessPort.RepositoryShape.BARE_FORMAT_1_REFTABLE,
+                Constants.R_HEADS + "main",
+                HostedRepositoryReadinessPort.TenantContent.EMPTY,
+                HostedRepositoryReadinessPort.TenantContent.EMPTY);
     }
 
     private static void ensureConfigured(Path gitDirectory) throws IOException {
@@ -145,6 +196,41 @@ public final class LocalBareHostedRepositoryProvisioningAdapter
                 && (Constants.R_HEADS + "main").equals(
                         repository.exactRef(Constants.HEAD).getTarget().getName()))) {
             throw new IOException("Hosted repository HEAD must target refs/heads/main");
+        }
+    }
+
+    private static void requireEmptyTenantRefs(Repository repository) throws IOException {
+        if (!repository.getRefDatabase().getRefsByPrefix(Constants.R_REFS).isEmpty()) {
+            throw new IOException("Online hosted repository must not contain tenant refs");
+        }
+    }
+
+    private static void requireEmptyTenantObjects(Path gitDirectory) throws IOException {
+        Path objects = gitDirectory.resolve(Constants.OBJECTS);
+        if (Files.isSymbolicLink(objects)
+                || !Files.isDirectory(objects, LinkOption.NOFOLLOW_LINKS)) {
+            throw new IOException("Hosted object database must be a local directory");
+        }
+        try (DirectoryStream<Path> entries = Files.newDirectoryStream(objects)) {
+            for (Path entry : entries) {
+                String name = entry.getFileName().toString();
+                if (!("info".equals(name) || "pack".equals(name))
+                        || Files.isSymbolicLink(entry)
+                        || !Files.isDirectory(entry, LinkOption.NOFOLLOW_LINKS)) {
+                    throw new IOException(
+                            "Online hosted repository must not contain tenant objects");
+                }
+                requireEmptyDirectory(entry);
+            }
+        }
+    }
+
+    private static void requireEmptyDirectory(Path directory) throws IOException {
+        try (DirectoryStream<Path> entries = Files.newDirectoryStream(directory)) {
+            if (entries.iterator().hasNext()) {
+                throw new IOException(
+                        "Online hosted repository must not contain tenant objects");
+            }
         }
     }
 

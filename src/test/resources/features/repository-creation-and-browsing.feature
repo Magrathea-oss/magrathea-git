@@ -13,7 +13,7 @@ Ability: Create and browse hosted repositories
     And its SSH clone location uses the fixed transport username "git"
     And the repository remains non-writable until its selected profile bootstrap is verified
 
-  @REQ-REPO-005 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-REPO-005 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Complete online VANILLA creation only after UUID-addressed Git and current grants are verified
     Given REQ-SQLITE-011 has committed one exact online VANILLA Repository creation INTENT with these frozen request and result facts
       | WAL fact                 | exact value                                                                 |
@@ -36,19 +36,21 @@ Ability: Create and browse hosted repositories
       | creator direct Repository grant | principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d"; the same RepositoryId; "REPOSITORY_READ"                                                                                                           |
       | creator direct Repository grant | principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d"; the same RepositoryId; "REPOSITORY_PUSH"                                                                                                           |
       | creation WAL                    | the exact frozen request fingerprint and recovery result above                                                                                                                                                     |
-    And no hosted Git path or directory exists for RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"
+    And UUID-addressed hosted storage for RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" is exactly the established directory "YzBhODAxMmUtN2Y0Yi00ZDNhLTllNjItMWI1YzhmMDdhNGQ5.git" under the configured hosted-storage root, derived as URL-safe Base64 without padding of the RepositoryId UUID text plus ".git"
+    And that established derived hosted Git directory is initially absent
     When the online VANILLA completion process loads that exact INTENT and frozen result by its canonical idempotency key
     Then principal "86bbc59a-fdb8-47f7-9254-ece0389a637d" is reauthorized for "CREATE_REPOSITORY" against current stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" immediately before any hosted-Git mutation
     And the Namespace-owned Git anti-corruption layer passes only RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" to the real JGit adapter bounded to its configured hosted-storage root
     And no route, principal, grant, or governance-profile fact crosses that boundary or enters hosted storage
     And that adapter idempotently provisions and verifies exactly this compatible hosted repository
       | verified property | exact value                                                                                     |
-      | storage address   | the UUID directory "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" under the configured storage root |
-      | path safety       | the UUID directory is not a symbolic link                                                     |
-      | repository shape  | bare repository; repository format version 1; reftable ref storage                            |
-      | symbolic HEAD     | refs/heads/main                                                                                 |
-      | tenant refs       | empty                                                                                           |
-      | tenant objects    | empty                                                                                           |
+      | storage address   | directory "YzBhODAxMmUtN2Y0Yi00ZDNhLTllNjItMWI1YzhmMDdhNGQ5.git" under the configured hosted-storage root; exactly URL-safe Base64 without padding of the RepositoryId UUID text plus ".git" |
+      | path safety       | the derived ".git" directory is not a symbolic link                                                                                                                     |
+      | repository shape  | bare repository; repository format version 1; reftable ref storage                                                                                                        |
+      | symbolic HEAD     | refs/heads/main                                                                                                                                                             |
+      | tenant refs       | empty                                                                                                                                                                       |
+      | tenant objects    | empty                                                                                                                                                                       |
+    And the configured hosted-storage root contains only derived directory "YzBhODAxMmUtN2Y0Yi00ZDNhLTllNjItMWI1YzhmMDdhNGQ5.git" for that RepositoryId, with neither raw UUID directory "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" nor any second directory
     And the trusted storage verification returned by that adapter carries exactly RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"
     And after storage verification, principal "86bbc59a-fdb8-47f7-9254-ece0389a637d" is reauthorized again for "CREATE_REPOSITORY" against the same current stable parent GroupId immediately before catalog completion
     And one short SQLite writer transaction reloads and matches exactly this completion evidence
@@ -68,8 +70,11 @@ Ability: Create and browse hosted repositories
       | creation WAL         | status becomes "COMPLETED"; result RepositoryState becomes "READY"; revision becomes 2; every other frozen request and result fact remains unchanged |
     And no creation result is emitted before that transaction commits
     And only after the commit exactly one result with outcome "READY" is emitted with the same RepositoryId, parent GroupId, exact RepositoryName, RepositoryKind, and canonical route
+    And after that READY result the existing LocalBareHostedRepositoryReadAdapter resolves RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" to that same derived ".git" repository, where a bounded history read of unborn "refs/heads/main" fails with typed reason "INVALID_REF" rather than "STORAGE_UNAVAILABLE"
+    And the existing LocalBareSshGitProtocolAdapter opens upload-pack for that same RepositoryId and completes successfully when client input is only the Git flush packet "0000"
+    And neither compatibility check provisions storage, and afterward the configured hosted-storage root still contains only derived directory "YzBhODAxMmUtN2Y0Yi00ZDNhLTllNjItMWI1YzhmMDdhNGQ5.git"
     And no governance metadata, SSH-key mapping, catalog_repository row, route-keyed namespace_sibling_reservation, or vanilla_repository_provisioning row is created or changed
-    And fixed transport username assignment, clone URI publication, and REST exposure remain later requirements and are not inferred from this completion
+    And fixed transport username assignment, clone URI publication, REST exposure, and full SSH-listener end-to-end validation remain later requirements and are not inferred from this completion
 
   @REQ-REPO-002 @functional-requirement @implemented-and-validated
   Scenario: Browse a tree and README from one authorized commit snapshot
