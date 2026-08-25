@@ -38,7 +38,7 @@ Feature: Use a provisioned vanilla Git repository over restricted SSH
     And there remains exactly one catalog mapping, one writer principal, one active key, two direct grants, and one bare repository for that repository UUID
     And the complete catalog, principal, key, grant, governance, repository-ref, and repository-object state is unchanged after every replay
 
-  @REQ-SSH-SVC-007 @functional-requirement @non-functional-requirement @implemented-and-validated
+  @REQ-SSH-SVC-007 @functional-requirement @non-functional-requirement @partial
   Scenario: Resolve an online READY VANILLA Repository for SSH without a legacy catalog row
     Given REQ-REPO-005 has committed its exact READY result to a real migrated file-backed SQLite catalog
     And that catalog contains exactly one complete authoritative Repository row
@@ -55,12 +55,16 @@ Feature: Use a provisioned vanilla Git repository over restricted SSH
       | 86bbc59a-fdb8-47f7-9254-ece0389a637d | c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9 | REPOSITORY_READ |
     And catalog_repository contains neither a row for RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" nor a row for canonical route "engineering/platform/road-runner"
     When restricted SSH command validation accepts "git-upload-pack 'engineering/platform/road-runner.git'" for that principal
-    Then one short query-only SQLite snapshot resolves the validated canonical route from the current parent route and exact RepositoryName
-    And that snapshot uses the complete authoritative Repository row as current-state evidence and the exact WAL row only as corroboration of completed readiness
+    Then one short query-only SQLite route snapshot resolves the validated canonical route from the current parent route and exact RepositoryName
+    And that route snapshot uses the complete authoritative Repository row as current-state evidence and the exact WAL row only as corroboration of completed readiness
+    And the same route snapshot discovers and reads the retained catalog_repository and vanilla_repository_provisioning only as bounded overlap evidence for the requested RepositoryId and canonical route
+    And it finds zero route or identity claims in those retained tables for this authoritative no-legacy case
+    And it selects source "AUTHORITATIVE" and never selects or falls back to source "LEGACY"
     And it returns exactly one canonical RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"
     And only after that unique resolution a fresh query-only current-permission lookup authorizes principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d" for direct "REPOSITORY_READ" by that exact RepositoryId
+    And that separate permission query reads only current_repository_permission_grant
     And the restricted SSH admission result carries that canonical RepositoryId for upload-pack
-    And neither query reads or falls back to catalog_repository, reads any governance profile, binding, metadata, or state, or performs any SQLite write
+    And neither query reads any governance profile, binding, metadata, or state or performs any SQLite write
     And neither authorization nor hosted-storage access uses the route or any filesystem path
     And no hosted-Git storage adapter or real SSH listener is invoked, and the complete durable SQLite state remains unchanged
     And the legacy catalog_repository-backed data provisioned while the service is stopped remains regression-covered by existing REQ-SSH-SVC-005 and REQ-SSH-SVC-006
