@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Stream;
 import works.magrathea.git.bootstrap.LocalHostedRepositoryReadinessAcl;
@@ -335,6 +336,64 @@ final class AuthoritativeSshRouteResolutionAcceptanceHarness implements AutoClos
                 "Resolution had legacy current-state evidence available");
     }
 
+    void requireRetainedOverlapSourcesObserved() {
+        QueryObservation resolution = uniqueNewObservation(QueryKind.PATH_RESOLUTION);
+        SqliteUngovernedSshGitCatalogAdapter.RouteSnapshotEvidence snapshot =
+                resolution.routeSnapshotEvidence();
+        require(snapshot != null, "The route query emitted no snapshot evidence");
+        require(resolution.queriedTables()
+                        .equals(Set.of(
+                                "sqlite_schema",
+                                "namespace_repository_catalog",
+                                "namespace_group_catalog",
+                                "vanilla_repository_creation_wal",
+                                "catalog_repository",
+                                "vanilla_repository_provisioning")),
+                "The route snapshot did not read exactly its bounded evidence tables");
+        require(snapshot.legacySchemaPresent()
+                        && snapshot.legacyProvisioningSchemaPresent(),
+                "The route snapshot did not observe both retained overlap schemas");
+        require(snapshot.legacyRouteProbePerformed()
+                        && snapshot.legacyProvisioningRouteProbePerformed()
+                        && snapshot.legacyIdentityProbeCount() == 1L
+                        && snapshot.legacyProvisioningIdentityProbeCount() == 1L,
+                "The route snapshot did not probe both retained tables by route and identity");
+        require(snapshot.overlapProbeClaimBound() == 16
+                        && snapshot.legacyIdentityProbeCount()
+                                <= snapshot.overlapProbeClaimBound()
+                        && snapshot.legacyProvisioningIdentityProbeCount()
+                                <= snapshot.overlapProbeClaimBound(),
+                "The retained-table overlap probes did not preserve their explicit bound");
+    }
+
+    void requireNoLegacyOverlapClaims() {
+        SqliteUngovernedSshGitCatalogAdapter.RouteSnapshotEvidence snapshot =
+                routeSnapshotEvidence();
+        require(snapshot.legacyClaims() == 0L
+                        && snapshot.legacyProvisioningClaims() == 0L,
+                "The authoritative no-legacy fixture emitted a retained-table claim");
+    }
+
+    void requireSelectedSourceWithoutLegacyFallback(
+            String selectedSource, String forbiddenSource) {
+        SqliteUngovernedSshGitCatalogAdapter.ResolutionSource selected =
+                SqliteUngovernedSshGitCatalogAdapter.ResolutionSource.valueOf(selectedSource);
+        SqliteUngovernedSshGitCatalogAdapter.ResolutionSource forbidden =
+                SqliteUngovernedSshGitCatalogAdapter.ResolutionSource.valueOf(forbiddenSource);
+        SqliteUngovernedSshGitCatalogAdapter.RouteSnapshotEvidence snapshot =
+                routeSnapshotEvidence();
+        require(selected
+                                == SqliteUngovernedSshGitCatalogAdapter.ResolutionSource
+                                        .AUTHORITATIVE
+                        && forbidden
+                                == SqliteUngovernedSshGitCatalogAdapter.ResolutionSource.LEGACY
+                        && snapshot.selectedSource() == selected
+                        && snapshot.selectedSource() != forbidden
+                        && snapshot.legacyClaims() == 0L
+                        && snapshot.legacyProvisioningClaims() == 0L,
+                "Route resolution selected or could fall back to legacy evidence");
+    }
+
     void requireCanonicalRepositoryId(String repositoryId) {
         require(REPOSITORY_ID.equals(canonicalUuid(repositoryId, "RepositoryId")),
                 "The scenario expected another RepositoryId");
@@ -363,6 +422,13 @@ final class AuthoritativeSshRouteResolutionAcceptanceHarness implements AutoClos
                 "The fresh direct grant query did not use principal and stable RepositoryId");
     }
 
+    void requirePermissionQueryReadsOnlyCurrentGrant() {
+        QueryObservation authorization = uniqueNewObservation(QueryKind.DIRECT_READ);
+        require(authorization.queriedTables()
+                        .equals(Set.of("current_repository_permission_grant")),
+                "The fresh direct permission query touched a table outside its current grant");
+    }
+
     void requireUploadPackAdmissionRepositoryId() {
         require(validatedRequest != null
                         && validatedRequest.command() == SshGitCommand.UPLOAD_PACK
@@ -370,9 +436,7 @@ final class AuthoritativeSshRouteResolutionAcceptanceHarness implements AutoClos
                 "The upload-pack admission result does not carry the canonical RepositoryId");
     }
 
-    void requireQueryOnlyNoLegacyOrGovernance() throws Exception {
-        require(legacyCatalogClaimCount(REPOSITORY_ID.toString(), CANONICAL_ROUTE) == 0,
-                "A legacy route was available for resolver fallback");
+    void requireQueryOnlyNoGovernanceOrWrite() throws Exception {
         require(postAdmissionQueries.governanceQueries()
                                 - preAdmissionQueries.governanceQueries()
                         == 0L,
@@ -565,6 +629,15 @@ final class AuthoritativeSshRouteResolutionAcceptanceHarness implements AutoClos
                 return result.next() && result.getInt(1) == 1;
             }
         }
+    }
+
+    private SqliteUngovernedSshGitCatalogAdapter.RouteSnapshotEvidence
+            routeSnapshotEvidence() {
+        QueryObservation resolution = uniqueNewObservation(QueryKind.PATH_RESOLUTION);
+        SqliteUngovernedSshGitCatalogAdapter.RouteSnapshotEvidence snapshot =
+                resolution.routeSnapshotEvidence();
+        require(snapshot != null, "The route query emitted no snapshot evidence");
+        return snapshot;
     }
 
     private QueryObservation uniqueNewObservation(QueryKind kind) {

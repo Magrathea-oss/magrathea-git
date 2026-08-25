@@ -42,6 +42,13 @@ final class SqliteSshRepositoryRouteResolver {
                 Snapshot snapshot = new Snapshot(
                         schema.authoritative(),
                         schema.creationWal(),
+                        schema.legacy(),
+                        schema.legacyProvisioning(),
+                        claims.overlapProbe().legacyRouteProbePerformed(),
+                        claims.overlapProbe().legacyIdentityProbeCount(),
+                        claims.overlapProbe().legacyProvisioningRouteProbePerformed(),
+                        claims.overlapProbe().legacyProvisioningIdentityProbeCount(),
+                        MAX_ROUTE_CLAIMS,
                         claims.authoritative().size(),
                         claims.creationWal().size(),
                         claims.legacy().size(),
@@ -105,11 +112,14 @@ final class SqliteSshRepositoryRouteResolver {
         Set<CreationWalClaim> creationWal = new LinkedHashSet<>();
         Set<LegacyProvisioningClaim> legacyProvisioning = new LinkedHashSet<>();
 
+        boolean legacyRouteProbePerformed = false;
+        boolean legacyProvisioningRouteProbePerformed = false;
         if (schema.authoritative()) {
             loadAuthoritativeByRoute(connection, canonicalPath, authoritative);
         }
         if (schema.legacy()) {
             loadLegacyByRoute(connection, canonicalPath, legacy);
+            legacyRouteProbePerformed = true;
         }
         if (schema.creationWal()) {
             loadCreationWalByRoute(connection, canonicalPath, creationWal);
@@ -117,6 +127,7 @@ final class SqliteSshRepositoryRouteResolver {
         if (schema.legacyProvisioning()) {
             loadLegacyProvisioningByRoute(
                     connection, canonicalPath, legacyProvisioning);
+            legacyProvisioningRouteProbePerformed = true;
         }
 
         Set<String> claimedRepositoryIds = new LinkedHashSet<>();
@@ -129,12 +140,15 @@ final class SqliteSshRepositoryRouteResolver {
                 claimedRepositoryIds, claim.repositoryId()));
         requireClaimBound(claimedRepositoryIds.size());
 
+        long legacyIdentityProbeCount = 0L;
+        long legacyProvisioningIdentityProbeCount = 0L;
         for (String repositoryId : claimedRepositoryIds) {
             if (schema.authoritative()) {
                 loadAuthoritativeById(connection, repositoryId, authoritative);
             }
             if (schema.legacy()) {
                 loadLegacyById(connection, repositoryId, legacy);
+                legacyIdentityProbeCount++;
             }
             if (schema.creationWal()) {
                 loadCreationWalById(connection, repositoryId, creationWal);
@@ -142,6 +156,7 @@ final class SqliteSshRepositoryRouteResolver {
             if (schema.legacyProvisioning()) {
                 loadLegacyProvisioningById(
                         connection, repositoryId, legacyProvisioning);
+                legacyProvisioningIdentityProbeCount++;
             }
         }
         requireClaimBound(authoritative.size());
@@ -149,7 +164,15 @@ final class SqliteSshRepositoryRouteResolver {
         requireClaimBound(creationWal.size());
         requireClaimBound(legacyProvisioning.size());
         return new RouteClaims(
-                authoritative, legacy, creationWal, legacyProvisioning);
+                authoritative,
+                legacy,
+                creationWal,
+                legacyProvisioning,
+                new OverlapProbeEvidence(
+                        legacyRouteProbePerformed,
+                        legacyIdentityProbeCount,
+                        legacyProvisioningRouteProbePerformed,
+                        legacyProvisioningIdentityProbeCount));
     }
 
     private static void loadAuthoritativeByRoute(
@@ -684,6 +707,13 @@ final class SqliteSshRepositoryRouteResolver {
     record Snapshot(
             boolean authoritativeSchemaPresent,
             boolean creationWalSchemaPresent,
+            boolean legacySchemaPresent,
+            boolean legacyProvisioningSchemaPresent,
+            boolean legacyRouteProbePerformed,
+            long legacyIdentityProbeCount,
+            boolean legacyProvisioningRouteProbePerformed,
+            long legacyProvisioningIdentityProbeCount,
+            int overlapProbeClaimBound,
             long authoritativeClaims,
             long creationWalClaims,
             long legacyClaims,
@@ -692,11 +722,32 @@ final class SqliteSshRepositoryRouteResolver {
 
         Snapshot {
             Objects.requireNonNull(selectedSource, "selectedSource");
-            if (authoritativeClaims < 0L
+            if (overlapProbeClaimBound <= 0
+                    || authoritativeClaims < 0L
                     || creationWalClaims < 0L
                     || legacyClaims < 0L
-                    || legacyProvisioningClaims < 0L) {
-                throw new IllegalArgumentException("Route claim counts must not be negative");
+                    || legacyProvisioningClaims < 0L
+                    || legacyIdentityProbeCount < 0L
+                    || legacyProvisioningIdentityProbeCount < 0L
+                    || authoritativeClaims > overlapProbeClaimBound
+                    || creationWalClaims > overlapProbeClaimBound
+                    || legacyClaims > overlapProbeClaimBound
+                    || legacyProvisioningClaims > overlapProbeClaimBound
+                    || legacyIdentityProbeCount > overlapProbeClaimBound
+                    || legacyProvisioningIdentityProbeCount > overlapProbeClaimBound) {
+                throw new IllegalArgumentException(
+                        "Route claims and overlap probes must preserve their bound");
+            }
+            if (legacySchemaPresent != legacyRouteProbePerformed
+                    || legacyProvisioningSchemaPresent
+                            != legacyProvisioningRouteProbePerformed
+                    || (!legacySchemaPresent
+                            && (legacyIdentityProbeCount != 0L || legacyClaims != 0L))
+                    || (!legacyProvisioningSchemaPresent
+                            && (legacyProvisioningIdentityProbeCount != 0L
+                                    || legacyProvisioningClaims != 0L))) {
+                throw new IllegalArgumentException(
+                        "Retained-table observations must match available schemas");
             }
         }
 
@@ -704,6 +755,13 @@ final class SqliteSshRepositoryRouteResolver {
             return new Snapshot(
                     authoritativeSchemaPresent,
                     creationWalSchemaPresent,
+                    legacySchemaPresent,
+                    legacyProvisioningSchemaPresent,
+                    legacyRouteProbePerformed,
+                    legacyIdentityProbeCount,
+                    legacyProvisioningRouteProbePerformed,
+                    legacyProvisioningIdentityProbeCount,
+                    overlapProbeClaimBound,
                     authoritativeClaims,
                     creationWalClaims,
                     legacyClaims,
@@ -729,7 +787,15 @@ final class SqliteSshRepositoryRouteResolver {
             Set<AuthoritativeClaim> authoritative,
             Set<LegacyClaim> legacy,
             Set<CreationWalClaim> creationWal,
-            Set<LegacyProvisioningClaim> legacyProvisioning) {
+            Set<LegacyProvisioningClaim> legacyProvisioning,
+            OverlapProbeEvidence overlapProbe) {
+    }
+
+    private record OverlapProbeEvidence(
+            boolean legacyRouteProbePerformed,
+            long legacyIdentityProbeCount,
+            boolean legacyProvisioningRouteProbePerformed,
+            long legacyProvisioningIdentityProbeCount) {
     }
 
     private record AuthoritativeClaim(

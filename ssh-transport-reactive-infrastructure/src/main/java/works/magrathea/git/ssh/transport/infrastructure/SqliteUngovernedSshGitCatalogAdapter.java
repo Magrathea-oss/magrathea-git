@@ -7,8 +7,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayDeque;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.LongAdder;
 import reactor.core.publisher.Mono;
@@ -33,13 +35,23 @@ public final class SqliteUngovernedSshGitCatalogAdapter
                 SshGitServicesAuthorizationPort,
                 SshReceivePackPolicyPort {
 
+    private static final String SQLITE_SCHEMA_TABLE = "sqlite_schema";
+    private static final String LEGACY_TABLE = "catalog_repository";
+    private static final String LEGACY_PROVISIONING_TABLE =
+            "vanilla_repository_provisioning";
+    private static final String AUTHORITATIVE_TABLE = "namespace_repository_catalog";
+    private static final String PARENT_TABLE = "namespace_group_catalog";
+    private static final String CREATION_WAL_TABLE = "vanilla_repository_creation_wal";
+    private static final String CURRENT_PERMISSION_GRANT_TABLE =
+            "current_repository_permission_grant";
+
     private static final String DIRECT_PERMISSION_LOOKUP = """
             SELECT 1
-            FROM current_repository_permission_grant
+            FROM %s
             WHERE principal_id = ?
               AND repository_id = ?
               AND permission = ?
-            """;
+            """.formatted(CURRENT_PERMISSION_GRANT_TABLE);
 
     private static final int MAX_RETAINED_OBSERVATIONS = 1_024;
 
@@ -150,6 +162,7 @@ public final class SqliteUngovernedSshGitCatalogAdapter
                     canonicalPath,
                     null,
                     false,
+                    routeSnapshotQueriedTables(resolution.evidence()),
                     resolution.evidence()));
         }
     }
@@ -179,7 +192,9 @@ public final class SqliteUngovernedSshGitCatalogAdapter
                     stableRepositoryId.toString(),
                     null,
                     permission,
-                    touchesGovernance(DIRECT_PERMISSION_LOOKUP)));
+                    touchesGovernance(DIRECT_PERMISSION_LOOKUP),
+                    Set.of(CURRENT_PERMISSION_GRANT_TABLE),
+                    null));
         }
     }
 
@@ -218,6 +233,29 @@ public final class SqliteUngovernedSshGitCatalogAdapter
         observations.addLast(observation);
     }
 
+    private static Set<String> routeSnapshotQueriedTables(
+            RouteSnapshotEvidence evidence) {
+        if (evidence.overlapProbeClaimBound() == 0) {
+            return Set.of();
+        }
+        Set<String> tables = new LinkedHashSet<>();
+        tables.add(SQLITE_SCHEMA_TABLE);
+        if (evidence.authoritativeSchemaPresent()) {
+            tables.add(AUTHORITATIVE_TABLE);
+            tables.add(PARENT_TABLE);
+        }
+        if (evidence.creationWalSchemaPresent()) {
+            tables.add(CREATION_WAL_TABLE);
+        }
+        if (evidence.legacyRouteProbePerformed()) {
+            tables.add(LEGACY_TABLE);
+        }
+        if (evidence.legacyProvisioningRouteProbePerformed()) {
+            tables.add(LEGACY_PROVISIONING_TABLE);
+        }
+        return Set.copyOf(tables);
+    }
+
     private static boolean touchesGovernance(String sql) {
         String normalized = sql.toLowerCase(java.util.Locale.ROOT);
         return normalized.contains("governance")
@@ -251,7 +289,13 @@ public final class SqliteUngovernedSshGitCatalogAdapter
             String canonicalPath,
             String permission,
             boolean touchesGovernance,
+            Set<String> queriedTables,
             RouteSnapshotEvidence routeSnapshotEvidence) {
+
+        public QueryObservation {
+            Objects.requireNonNull(kind, "kind");
+            queriedTables = Set.copyOf(queriedTables);
+        }
 
         public QueryObservation(
                 QueryKind kind,
@@ -267,7 +311,27 @@ public final class SqliteUngovernedSshGitCatalogAdapter
                     canonicalPath,
                     permission,
                     touchesGovernance,
+                    Set.of(),
                     null);
+        }
+
+        public QueryObservation(
+                QueryKind kind,
+                String principalId,
+                String repositoryId,
+                String canonicalPath,
+                String permission,
+                boolean touchesGovernance,
+                RouteSnapshotEvidence routeSnapshotEvidence) {
+            this(
+                    kind,
+                    principalId,
+                    repositoryId,
+                    canonicalPath,
+                    permission,
+                    touchesGovernance,
+                    Set.of(),
+                    routeSnapshotEvidence);
         }
     }
 
@@ -280,6 +344,13 @@ public final class SqliteUngovernedSshGitCatalogAdapter
     public record RouteSnapshotEvidence(
             boolean authoritativeSchemaPresent,
             boolean creationWalSchemaPresent,
+            boolean legacySchemaPresent,
+            boolean legacyProvisioningSchemaPresent,
+            boolean legacyRouteProbePerformed,
+            long legacyIdentityProbeCount,
+            boolean legacyProvisioningRouteProbePerformed,
+            long legacyProvisioningIdentityProbeCount,
+            int overlapProbeClaimBound,
             long authoritativeClaims,
             long creationWalClaims,
             long legacyClaims,
@@ -288,17 +359,62 @@ public final class SqliteUngovernedSshGitCatalogAdapter
 
         public RouteSnapshotEvidence {
             Objects.requireNonNull(selectedSource, "selectedSource");
-            if (authoritativeClaims < 0L
+            if (overlapProbeClaimBound < 0
+                    || authoritativeClaims < 0L
                     || creationWalClaims < 0L
                     || legacyClaims < 0L
-                    || legacyProvisioningClaims < 0L) {
-                throw new IllegalArgumentException("Route claim counts must not be negative");
+                    || legacyProvisioningClaims < 0L
+                    || legacyIdentityProbeCount < 0L
+                    || legacyProvisioningIdentityProbeCount < 0L
+                    || (overlapProbeClaimBound == 0
+                            && (legacyRouteProbePerformed
+                                    || legacyProvisioningRouteProbePerformed
+                                    || authoritativeClaims != 0L
+                                    || creationWalClaims != 0L
+                                    || legacyClaims != 0L
+                                    || legacyProvisioningClaims != 0L
+                                    || legacyIdentityProbeCount != 0L
+                                    || legacyProvisioningIdentityProbeCount != 0L))
+                    || (overlapProbeClaimBound > 0
+                            && (authoritativeClaims > overlapProbeClaimBound
+                                    || creationWalClaims > overlapProbeClaimBound
+                                    || legacyClaims > overlapProbeClaimBound
+                                    || legacyProvisioningClaims > overlapProbeClaimBound
+                                    || legacyIdentityProbeCount > overlapProbeClaimBound
+                                    || legacyProvisioningIdentityProbeCount
+                                            > overlapProbeClaimBound))) {
+                throw new IllegalArgumentException(
+                        "Route claims and overlap probes must preserve their bound");
+            }
+            if (legacySchemaPresent != legacyRouteProbePerformed
+                    || legacyProvisioningSchemaPresent
+                            != legacyProvisioningRouteProbePerformed
+                    || (!legacySchemaPresent
+                            && (legacyIdentityProbeCount != 0L || legacyClaims != 0L))
+                    || (!legacyProvisioningSchemaPresent
+                            && (legacyProvisioningIdentityProbeCount != 0L
+                                    || legacyProvisioningClaims != 0L))) {
+                throw new IllegalArgumentException(
+                        "Retained-table observations must match available schemas");
             }
         }
 
         private static RouteSnapshotEvidence unavailable() {
             return new RouteSnapshotEvidence(
-                    false, false, 0L, 0L, 0L, 0L, ResolutionSource.NONE);
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    0L,
+                    false,
+                    0L,
+                    0,
+                    0L,
+                    0L,
+                    0L,
+                    0L,
+                    ResolutionSource.NONE);
         }
     }
 
@@ -324,6 +440,13 @@ public final class SqliteUngovernedSshGitCatalogAdapter
                     new RouteSnapshotEvidence(
                             snapshot.authoritativeSchemaPresent(),
                             snapshot.creationWalSchemaPresent(),
+                            snapshot.legacySchemaPresent(),
+                            snapshot.legacyProvisioningSchemaPresent(),
+                            snapshot.legacyRouteProbePerformed(),
+                            snapshot.legacyIdentityProbeCount(),
+                            snapshot.legacyProvisioningRouteProbePerformed(),
+                            snapshot.legacyProvisioningIdentityProbeCount(),
+                            snapshot.overlapProbeClaimBound(),
                             snapshot.authoritativeClaims(),
                             snapshot.creationWalClaims(),
                             snapshot.legacyClaims(),

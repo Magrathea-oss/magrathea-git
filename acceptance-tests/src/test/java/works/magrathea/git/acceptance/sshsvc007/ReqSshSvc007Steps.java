@@ -71,14 +71,30 @@ public final class ReqSshSvc007Steps {
         harness.authorizeRestrictedCommand(command);
     }
 
-    @Then("one short query-only SQLite snapshot resolves the validated canonical route from the current parent route and exact RepositoryName")
+    @Then("one short query-only SQLite route snapshot resolves the validated canonical route from the current parent route and exact RepositoryName")
     public void requireOneQueryOnlyResolutionSnapshot() {
         harness.requireOneQueryOnlyResolutionSnapshot();
     }
 
-    @Then("that snapshot uses the complete authoritative Repository row as current-state evidence and the exact WAL row only as corroboration of completed readiness")
+    @Then("that route snapshot uses the complete authoritative Repository row as current-state evidence and the exact WAL row only as corroboration of completed readiness")
     public void requireAuthoritativeCurrentStateAndCorroboratingWal() throws Exception {
         harness.requireAuthoritativeCurrentStateAndCorroboratingWal();
+    }
+
+    @Then("the same route snapshot discovers and reads the retained catalog_repository and vanilla_repository_provisioning only as bounded overlap evidence for the requested RepositoryId and canonical route")
+    public void requireRetainedOverlapSourcesObserved() {
+        harness.requireRetainedOverlapSourcesObserved();
+    }
+
+    @Then("it finds zero route or identity claims in those retained tables for this authoritative no-legacy case")
+    public void requireNoLegacyOverlapClaims() {
+        harness.requireNoLegacyOverlapClaims();
+    }
+
+    @Then("it selects source {string} and never selects or falls back to source {string}")
+    public void requireSelectedSourceWithoutLegacyFallback(
+            String selectedSource, String forbiddenSource) {
+        harness.requireSelectedSourceWithoutLegacyFallback(selectedSource, forbiddenSource);
     }
 
     @Then("it returns exactly one canonical RepositoryId {string}")
@@ -91,14 +107,19 @@ public final class ReqSshSvc007Steps {
         harness.requireFreshDirectReadAuthorization(principalId, permission);
     }
 
+    @Then("that separate permission query reads only current_repository_permission_grant")
+    public void requirePermissionQueryReadsOnlyCurrentGrant() {
+        harness.requirePermissionQueryReadsOnlyCurrentGrant();
+    }
+
     @Then("the restricted SSH admission result carries that canonical RepositoryId for upload-pack")
     public void requireUploadPackAdmissionRepositoryId() {
         harness.requireUploadPackAdmissionRepositoryId();
     }
 
-    @Then("neither query reads or falls back to catalog_repository, reads any governance profile, binding, metadata, or state, or performs any SQLite write")
-    public void requireQueryOnlyNoLegacyOrGovernance() throws Exception {
-        harness.requireQueryOnlyNoLegacyOrGovernance();
+    @Then("neither query reads any governance profile, binding, metadata, or state or performs any SQLite write")
+    public void requireQueryOnlyNoGovernanceOrWrite() throws Exception {
+        harness.requireQueryOnlyNoGovernanceOrWrite();
     }
 
     @Then("neither authorization nor hosted-storage access uses the route or any filesystem path")
