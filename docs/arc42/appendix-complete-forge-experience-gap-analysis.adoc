@@ -39,21 +39,21 @@ This analysis changes no requirement status.
 |Official Jenkins API, credentials, authentication, integration, fingerprint, status, and checks material plus official Sonatype Nexus Repository API, webhook, privilege, token, search, and lifecycle material captured 2026-08-22 in immutable source packets `SRC-2026-08-22-058` through `SRC-2026-08-22-071`. Product-specific APIs inform a generic Jenkins-like/Nexus-like boundary; no provider is selected here.
 
 |Executable inventory
-|xref:appendix-requirements.adoc[The executable-requirements appendix] owns the derived catalogue. The reconciled source set contains 21 feature files, 136 repository-unique requirement IDs, and 210 concrete pickles: 116 plain scenarios plus 94 Scenario Outline rows.
+|xref:appendix-requirements.adoc[The executable-requirements appendix] owns the derived catalogue. The reconciled source set contains 21 feature files, 137 repository-unique requirement IDs, and 211 concrete pickles: 117 plain scenarios plus 94 Scenario Outline rows.
 |===
 
-The 136 declared statuses remain exactly:
+The 137 declared statuses remain exactly:
 
-* 104 `@implemented-and-validated`;
+* 105 `@implemented-and-validated`;
 * 5 `@implemented-not-e2e-validated`;
 * 10 `@partial`;
 * 1 `@placeholder`; and
 * 16 `@not-implemented`.
 
 These counts measure the current requirement inventory, not percentage completion of a modern forge.
-The seven visible `REQ-WEB-003` `Planned` widgets are gap disclosure with `implementedCapabilityCount: 0`; they do not complete clone/access, branch/tag discovery, contributors/membership, Releases, external checks, external artifacts, or governance/settings.
+The seven visible `REQ-WEB-003` `Planned` widgets are gap disclosure with `implementedCapabilityCount: 0`; they do not complete clone/access, external branch/tag presentation, contributors/membership, Releases, external checks, external artifacts, or governance/settings. The separate `REQ-REPO-006` read core has no REST/HAL/UI relation.
 No top-level capability family is complete at GitHub/GitLab-comparable breadth.
-Magrathea has a meaningful validated kernel inside a much larger incomplete product surface. The recommended next bounded capability is clone/access plus branch/tag discovery, with membership/visibility admission required before broader collaboration claims.
+Magrathea has a meaningful validated kernel inside a much larger incomplete product surface. `REQ-REPO-006` now supplies the read-only branch/tag core, but no REST/HAL/UI relation exposes it and Clone/access remains absent. The recommended next external bounded capability is authorization-filtered clone/access plus relation-backed ref presentation, with membership/visibility admission required before broader collaboration claims.
 
 The xref:appendix-gitlab-open-repository-view-gap-analysis.adoc[GitLab open-repository-view gap appendix] is the narrower 69-row atomic lens for the primary repository work surface and immediately adjacent destinations. This appendix continues to own cross-journey family breadth and the generic external-integration boundaries. Overlapping `ORV-*` and `FORGE-*` candidates describe one unresolved product problem at different levels; they are not additive counts and must yield one deduplicated normative Gherkin contract if admitted. Neither analysis changes current requirement status.
 
