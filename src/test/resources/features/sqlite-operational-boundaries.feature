@@ -210,7 +210,7 @@ Feature: Operate SQLite safely behind reactive application boundaries
     And current_repository_permission_grant contains the two unchanged migrated grants plus those two authoritative-only grants, each exactly once
     And catalog_repository still contains exactly the unchanged pre-migration path-projection row and no row for RepositoryId "8b0f1464-c642-4d4f-b110-68d6ec729c0a"
 
-  @REQ-SQLITE-011 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-SQLITE-011 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Begin one authorized online VANILLA Repository creation and replay its exact recovery result
     Given a real migrated file-backed SQLite catalog contains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" at current canonical route "engineering/platform"
     And canonical local-administrator principal UUID "86bbc59a-fdb8-47f7-9254-ece0389a637d" is currently authorized for "CREATE_REPOSITORY" against that non-null stable parent GroupId
@@ -264,7 +264,7 @@ Feature: Operate SQLite safely behind reactive application boundaries
     And across both invocations no catalog_repository, route-keyed namespace_sibling_reservation, vanilla_repository_provisioning, or repository_governance_metadata row is written
     And across both invocations no SSH-key, hosted-Git, or readiness boundary is invoked, and READY is neither inferred nor persisted
 
-  @REQ-SQLITE-012 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-SQLITE-012 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Reject same-key online VANILLA creation when canonical request facts change
     Given a real migrated file-backed SQLite catalog contains these current stable parents
       | parent role | stable parent GroupId                 | current canonical route |
@@ -272,14 +272,14 @@ Feature: Operate SQLite safely behind reactive application boundaries
       | alternate   | b2c3d4e5-6f70-4a8b-9c0d-2e3f4a5b6c7d | engineering/runtime     |
     And REQ-SQLITE-011 has fully committed one online VANILLA creation INTENT and its recovery result for exactly these retained command facts
       | operation                 | contract version | canonical UUID idempotency key       | exact principal ID                   | stable parent GroupId                 | exact RepositoryName | RepositoryKind | retained request fingerprint                                                    |
-      | CREATE_VANILLA_REPOSITORY | 1                | 2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4 | 86bbc59a-fdb8-47f7-9254-ece0389a637d | a1b2c3d4e5-6f70-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | VANILLA        | sha256:487d0154df656cf2fc440e9c51e57cb116f2db3482b57a56d9ed6c621557ed63 |
+      | CREATE_VANILLA_REPOSITORY | 1                | 2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4 | 86bbc59a-fdb8-47f7-9254-ece0389a637d | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | VANILLA        | sha256:487d0154df656cf2fc440e9c51e57cb116f2db3482b57a56d9ed6c621557ed63 |
     And that committed baseline has one allocated Repository aggregate in RECOVERY_REQUIRED, its stable sibling reservation, exactly its two creator READ and PUSH grants, and one INTENT WAL exact-result row
     And its committed recovery result retains that allocated RepositoryId and canonical route "engineering/platform/road-runner"
     And each same-key command below is evaluated independently against a fresh copy of that fully committed baseline using fresh process-manager and request-fingerprint adapter instances
       | changed canonical fact | canonical UUID idempotency key       | exact principal ID                   | stable parent GroupId                 | exact RepositoryName |
       | principal ID           | 2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4 | d3a4414b-62bc-4682-81c0-760020315215 | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          |
       | parent GroupId         | 2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4 | 86bbc59a-fdb8-47f7-9254-ece0389a637d | b2c3d4e5-6f70-4a8b-9c0d-2e3f4a5b6c7d | road-runner          |
-      | exact RepositoryName   | 2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4 | 86bbc59a-fdb8-47f7-9254-ece0389a637d | a1b2c3d4e5-6f70-4a8b-9c0d-1e2f3a4b5c6d | coyote               |
+      | exact RepositoryName   | 2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4 | 86bbc59a-fdb8-47f7-9254-ece0389a637d | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | coyote               |
     And each command changes exactly its named canonical fact while retaining every other command fact
     And current authorization explicitly allows "CREATE_REPOSITORY" for each supplied principal against its supplied non-null stable parent GroupId
     And each fresh copy's database-file bytes and logical aggregate, reservation, two-grant, and WAL state are captured before invocation
