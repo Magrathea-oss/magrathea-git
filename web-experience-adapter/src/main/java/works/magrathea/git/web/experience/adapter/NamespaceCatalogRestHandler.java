@@ -735,6 +735,13 @@ public final class NamespaceCatalogRestHandler {
                     "Resource Not Found",
                     "The requested resource does not exist or is not readable.");
         }
+        if (error instanceof OnlineVanillaRepositoryCreationIntegrityException integrity
+                && integrity.reason() == Reason.REQUEST_FINGERPRINT_CONFLICT) {
+            return problem(HttpStatus.CONFLICT,
+                    "urn:magrathea-git:problem:idempotency-conflict",
+                    "Idempotency Conflict",
+                    "The idempotency key was already used for a different request.");
+        }
         if (error instanceof GroupCatalogSiblingConflictException
                 || error instanceof OnlineVanillaRepositoryCreationIntegrityException integrity
                         && integrity.reason() == Reason.SIBLING_CONFLICT) {
