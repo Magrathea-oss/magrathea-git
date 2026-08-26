@@ -512,7 +512,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And the original completed logical state, SQLite file bytes, and UUID-addressed hosted repository bytes remain unchanged after that replay, proving the conflict did not poison exact replay
     And changed-principal and changed-parent public variants, missing, duplicate, or malformed "Idempotency-Key", sibling, parent, and infrastructure problem mappings, restart, failure recovery, reconciliation, browser or UI behavior, and packaged or live-socket validation remain separate requirements and are neither exercised nor inferred here
 
-  @REQ-WEB-032 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-032 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Reject invalid repository-creation Idempotency-Key header shapes before application work
     Given subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d" and current canonical route "engineering/platform"
     And the REQ-WEB-022 production Spring WebFlux RouterFunction is exercised in process with production LOCAL security, a real file-backed SQLite catalog, and real UUID-addressed JGit hosted storage
