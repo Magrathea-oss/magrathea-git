@@ -18,23 +18,28 @@ import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.domain.Repository;
 import works.magrathea.git.namespace.catalog.domain.RepositoryId;
+import works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification;
 import works.magrathea.git.namespace.catalog.domain.RepositoryState;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCreationBeginPort;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCreationIntegrityException;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCreationIntegrityException.Reason;
 
 /**
- * One purpose-specific SQLite writer transaction for REQ-SQLITE-011 begin/exact replay.
+ * One purpose-specific SQLite transaction for REQ-SQLITE-011 begin/INTENT replay and
+ * REQ-REPO-007 completed-result replay.
  *
  * <p>This adapter persists current aggregate, reservation, and grant state together with a
- * WAL/idempotency/exact-result INTENT. It is not an event store, outbox, audit store, provisioning
- * store, or governance store. Blocking JDBC work is lazy and isolated on a bounded scheduler.</p>
+ * WAL/idempotency/exact-result INTENT. Completed replay validates the retained READY aggregate and
+ * stable reservation read-only; mutable current grants remain outside that historical result. It
+ * is not an event store, outbox, audit store, provisioning store, or governance store. Blocking
+ * JDBC work is lazy and isolated on a bounded scheduler.</p>
  */
 public final class SqliteOnlineVanillaRepositoryCreationBeginTransaction
         implements OnlineVanillaRepositoryCreationBeginPort, AutoCloseable {
 
     private static final int BUSY_TIMEOUT_MILLISECONDS = 5_000;
     private static final long INITIAL_REVISION = 1L;
+    private static final long COMPLETED_REVISION = 2L;
 
     private final String jdbcUrl;
     private final Scheduler blockingScheduler;
@@ -132,28 +137,73 @@ public final class SqliteOnlineVanillaRepositoryCreationBeginTransaction
             throws SQLException {
         requireExactRequest(request, wal);
         RepositoryId repositoryId = parseRepositoryId(request, wal.repositoryId());
-        if (!"INTENT".equals(wal.status())
-                || !RepositoryState.RECOVERY_REQUIRED.name().equals(
+        if ("INTENT".equals(wal.status())) {
+            return replayRecoveryResult(connection, request, wal, repositoryId);
+        }
+        if ("COMPLETED".equals(wal.status())) {
+            return replayCompletedResult(connection, request, wal, repositoryId);
+        }
+        throw integrity(request, Reason.INVALID_PERSISTED_RESULT);
+    }
+
+    private Result replayRecoveryResult(
+            Connection connection, Request request, WalRow wal, RepositoryId repositoryId)
+            throws SQLException {
+        if (!RepositoryState.RECOVERY_REQUIRED.name().equals(
                         wal.resultRepositoryState())
                 || wal.revision() != INITIAL_REVISION
                 || wal.blockedReason() != null) {
             throw integrity(request, Reason.INVALID_PERSISTED_RESULT);
         }
-
-        Repository repository = Repository.admitRecoveryRequired(
+        Repository recoveryRepository = Repository.admitRecoveryRequired(
                 repositoryId,
                 request.parentGroupId(),
                 request.repositoryName(),
                 request.repositoryKind());
+        String canonicalRoute = requireExactCanonicalRoute(connection, request, wal);
+        requireExactAggregate(connection, request, recoveryRepository);
+        requireExactReservation(connection, request, recoveryRepository);
+        requireExactCreatorGrants(connection, request, repositoryId);
+        return new Result(
+                recoveryRepository, canonicalRoute, wal.revision(), Effect.REPLAYED);
+    }
+
+    private Result replayCompletedResult(
+            Connection connection, Request request, WalRow wal, RepositoryId repositoryId)
+            throws SQLException {
+        if (!RepositoryState.READY.name().equals(wal.resultRepositoryState())
+                || wal.revision() != COMPLETED_REVISION
+                || wal.blockedReason() != null) {
+            throw integrity(request, Reason.INVALID_PERSISTED_RESULT);
+        }
+        Repository recoveryRepository = Repository.admitRecoveryRequired(
+                repositoryId,
+                request.parentGroupId(),
+                request.repositoryName(),
+                request.repositoryKind());
+        RepositoryReadinessVerification readinessVerification =
+                new RepositoryReadinessVerification(
+                        recoveryRepository.id(),
+                        recoveryRepository.parentId(),
+                        recoveryRepository.name(),
+                        recoveryRepository.kind());
+        Repository readyRepository =
+                recoveryRepository.transitionToReady(readinessVerification);
+        String canonicalRoute = requireExactCanonicalRoute(connection, request, wal);
+        requireExactAggregate(connection, request, readyRepository);
+        requireExactReservation(connection, request, readyRepository);
+        return new Result(
+                readyRepository, canonicalRoute, wal.revision(), Effect.REPLAYED);
+    }
+
+    private static String requireExactCanonicalRoute(
+            Connection connection, Request request, WalRow wal) throws SQLException {
         String parentRoute = readCurrentParentRoute(connection, request);
         String canonicalRoute = deriveCanonicalRoute(parentRoute, request);
         if (!canonicalRoute.equals(wal.canonicalRoute())) {
             throw integrity(request, Reason.PARTIAL_OR_MISMATCHING_STATE);
         }
-        requireExactAggregate(connection, request, repository);
-        requireExactReservation(connection, request, repository);
-        requireExactCreatorGrants(connection, request, repositoryId);
-        return new Result(repository, canonicalRoute, wal.revision(), Effect.REPLAYED);
+        return canonicalRoute;
     }
 
     private static WalRow readWal(Connection connection, UUID idempotencyKey)

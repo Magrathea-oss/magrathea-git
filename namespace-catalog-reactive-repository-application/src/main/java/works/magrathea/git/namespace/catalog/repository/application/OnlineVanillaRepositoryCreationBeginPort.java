@@ -12,11 +12,13 @@ import works.magrathea.git.namespace.catalog.domain.RepositoryName;
 public interface OnlineVanillaRepositoryCreationBeginPort {
 
     /**
-     * Begins one creation or validates and returns its exact durable recovery result.
+     * Begins one creation or validates and returns its exact durable recovery or completed result.
      *
      * <p>The fresh branch emits only after aggregate state, stable reservation, creator grants,
-     * and the WAL INTENT commit together. The exact replay branch uses one snapshot and performs
-     * no insert, update, delete, or identity allocation.</p>
+     * and the WAL INTENT commit together. INTENT replay validates those same current records.
+     * COMPLETED replay validates the READY aggregate and stable reservation but deliberately does
+     * not compare mutable current Repository grants. Both replay branches use one snapshot and
+     * perform no insert, update, delete, or identity allocation.</p>
      */
     Mono<Result> begin(Request request);
 
@@ -52,7 +54,7 @@ public interface OnlineVanillaRepositoryCreationBeginPort {
         }
     }
 
-    /** Singular post-commit recovery result. */
+    /** Singular post-commit exact result, either recovery-required or READY. */
     record Result(
             Repository repository,
             String canonicalRoute,

@@ -13,13 +13,15 @@ import works.magrathea.git.namespace.catalog.repository.application.OnlineVanill
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCreationBeginPort.Request;
 
 /**
- * Online VANILLA creation process manager for {@code REQ-SQLITE-011}.
+ * Online VANILLA creation process manager for {@code REQ-SQLITE-011} and completed replay in
+ * {@code REQ-REPO-007}.
  *
  * <p>Every invocation, including exact replay, resolves current
  * {@code CREATE_REPOSITORY} authorization against the non-null stable parent. It then delegates
- * the six-fact versioned fingerprint and one atomic SQLite begin/replay operation. This use case
- * does not call stopped-service provisioning, hosted Git, SSH keys, readiness, governance, or
- * {@link GroupCatalogService}.</p>
+ * the six-fact versioned fingerprint and one atomic SQLite begin/replay operation. Exact replay
+ * may return the retained recovery-required INTENT result or the retained READY completed result.
+ * This use case does not call stopped-service provisioning, hosted Git, SSH keys, readiness,
+ * governance, or {@link GroupCatalogService}.</p>
  */
 public final class OnlineVanillaRepositoryCreationUseCase {
 
@@ -39,7 +41,7 @@ public final class OnlineVanillaRepositoryCreationUseCase {
         this.beginPort = Objects.requireNonNull(beginPort, "beginPort");
     }
 
-    /** Returns one recovery result only after current authorization and durable commit/replay. */
+    /** Returns one exact durable result only after current authorization and commit/replay. */
     public Mono<Result> execute(OnlineVanillaRepositoryCreationCommand command) {
         Objects.requireNonNull(command, "command");
         return authorize(command)
@@ -83,7 +85,7 @@ public final class OnlineVanillaRepositoryCreationUseCase {
                 RepositoryKind.VANILLA);
     }
 
-    /** Exact recovery fields returned for the first begin and every exact replay. */
+    /** Exact result fields returned for the first begin and every exact replay. */
     public record Result(
             Outcome outcome,
             RepositoryId repositoryId,
