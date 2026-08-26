@@ -463,7 +463,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And successful and problem representations expose no raw JGit type or resource
     And branch or tag selector UI and every ref creation, update, or deletion remain outside this requirement
 
-  @REQ-WEB-031 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-031 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Reject a completed repository-creation key when only the exact repository name changes
     Given subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d" and current canonical route "engineering/platform"
     And the REQ-WEB-022 production Spring WebFlux RouterFunction is exercised in process with production LOCAL security, a real file-backed SQLite catalog, and real UUID-addressed JGit hosted storage
