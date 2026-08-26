@@ -511,3 +511,50 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And the subsequent exact replay performs zero additional effects of every kind prohibited for the changed-name request
     And the original completed logical state, SQLite file bytes, and UUID-addressed hosted repository bytes remain unchanged after that replay, proving the conflict did not poison exact replay
     And changed-principal and changed-parent public variants, missing, duplicate, or malformed "Idempotency-Key", sibling, parent, and infrastructure problem mappings, restart, failure recovery, reconciliation, browser or UI behavior, and packaged or live-socket validation remain separate requirements and are neither exercised nor inferred here
+
+  @REQ-WEB-032 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Reject invalid repository-creation Idempotency-Key header shapes before application work
+    Given subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d" and current canonical route "engineering/platform"
+    And the REQ-WEB-022 production Spring WebFlux RouterFunction is exercised in process with production LOCAL security, a real file-backed SQLite catalog, and real UUID-addressed JGit hosted storage
+    And this acceptance boundary uses neither a packaged application nor a live network socket
+    And production LOCAL security authenticates principal UUID "86bbc59a-fdb8-47f7-9254-ece0389a637d" as the sole source of the request principal
+    And the real catalog and UUID-addressed hosted-storage bytes and all logical counts are captured before the requests
+    And each repository-creation request below carries the exact valid name-only JSON body
+      """json
+      {"name":"road-runner"}
+      """
+    When the administrator independently sends each table row once through the stable-parent route "POST /api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories", where "[absent]" means that no header field value is sent
+      | Idempotency-Key header form                         | first value                          | second value                         |
+      | absent                                              | [absent]                             | [absent]                             |
+      | duplicate identical canonical values                | 2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4 | 2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4 |
+      | one malformed non-UUID value                        | not-a-uuid                           | [absent]                             |
+      | one syntactically valid noncanonical uppercase UUID | 2D6F1C8A-23E4-4A5B-8C6D-7E8F9012A3B4 | [absent]                             |
+    Then production LOCAL security authenticates every request and the router syntactically parses the stable parent GroupId route
+    And each request enters the production handler exactly once
+    And Idempotency-Key header-shape validation rejects each request before any body-to-command mapping or application coordination
+    And for each request the adapter performs only extraction, validation, and problem mapping, without blocking or internally subscribing
+    And each request returns status 400 with media type "application/problem+json" using the REQ-API-003 invalid-request-shape vocabulary
+    And each problem document contains exactly these five RFC 9457 members
+      | member   | exact value                                                            |
+      | type     | urn:magrathea-git:problem:invalid-request-shape                         |
+      | title    | Invalid Request Shape                                                   |
+      | status   | 400                                                                     |
+      | detail   | The request does not match the expected repository-creation schema.     |
+      | instance | one opaque urn:uuid:<correlation-id>                                    |
+    And no problem document contains an "errors" extension or any sixth member
+    And apart from the opaque "instance", all safe members are identical across the four header forms
+    And except for the opaque correlation UUID carried by the problem "instance", no response body or header reveals which header form was supplied, its presence, value count or value, any request or domain UUID (including a principal UUID, parent GroupId, Idempotency-Key value, or RepositoryId), a parser diagnostic, a cause, any request or body fragment, the principal or parent, a key or fingerprint, a SQL or Git path, an exception, a stack trace, or internal validation, authorization, or coordination reasoning
+    And no response carries an "Idempotency-Key", "Location", or "Retry-After" header
+    And all four requests together perform zero instances of every prohibited downstream work or outcome
+      | prohibited downstream work or outcome                                                     |
+      | ready-creation coordinator delegation                                                      |
+      | authorization-port call                                                                    |
+      | request-fingerprint computation                                                            |
+      | RepositoryId allocation                                                                    |
+      | Namespace Catalog SQLite read, insert, update, delete, grant, WAL, or sibling-reservation operation |
+      | JGit access, hosted-repository provisioning or mutation, or readiness verification         |
+      | Repository Governance or legacy call or write                                              |
+      | Idempotency-Key default, generation, substitution, or persistence                           |
+      | onNext signal, Repository READY transition, 201 response, Location, or success-body emission |
+    And the real catalog and UUID-addressed hosted-storage bytes and every logical count remain unchanged after all four requests
+    And anonymous-authentication behavior, a malformed body or name, a malformed stable-parent route, changed-principal or changed-parent completed-key variants, sibling, parent, or infrastructure problem mappings, restart, recovery, or reconciliation, UI or browser behavior, and packaged-application or live-socket validation remain separate requirements and are neither exercised nor inferred here
