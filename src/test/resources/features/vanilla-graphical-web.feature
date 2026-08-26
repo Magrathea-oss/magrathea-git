@@ -462,3 +462,52 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And authentication, authorization, validation, bounded-limit, concurrent-change, and hosted-storage failures produce stable safe "application/problem+json" responses without a partial page, implementation detail, storage path, or raw JGit exception
     And successful and problem representations expose no raw JGit type or resource
     And branch or tag selector UI and every ref creation, update, or deletion remain outside this requirement
+
+  @REQ-WEB-031 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Reject a completed repository-creation key when only the exact repository name changes
+    Given subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d" and current canonical route "engineering/platform"
+    And the REQ-WEB-022 production Spring WebFlux RouterFunction is exercised in process with production LOCAL security, a real file-backed SQLite catalog, and real UUID-addressed JGit hosted storage
+    And this acceptance boundary uses neither a packaged application nor a live network socket
+    And production LOCAL security authenticates principal UUID "86bbc59a-fdb8-47f7-9254-ece0389a637d" as the sole source of the request principal
+    And current authorization permits that principal to "CREATE_REPOSITORY" against stable parent GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
+    And REQ-WEB-022 has completed exactly one first "POST /api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories" request with exactly one canonical "Idempotency-Key" header "2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4" and exact body {"name":"road-runner"}
+    And its original exact response is retained byte-for-byte with status 201 Created, media type "application/json", Location "/api/repositories/c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9", and the deterministic JSON body specified by REQ-WEB-022
+    And the original completed state contains exactly one READY Repository aggregate, one stable sibling reservation, the direct "REPOSITORY_READ" and "REPOSITORY_PUSH" creator grants, one COMPLETED revision-2 creation WAL, and one UUID-addressed hosted JGit repository for RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"
+    And the real SQLite file and the UUID-addressed hosted repository bytes are captured after that completed state
+    And valid exact RepositoryName "coyote" satisfies grammar "[A-Za-z0-9][A-Za-z0-9._-]{0,99}" and differs from "road-runner" without changing any other canonical request fact
+    When the same authenticated principal sends exactly one changed-name request through that production route
+    And it retains the exact method, route, and sole canonical "Idempotency-Key" header of the completed request
+    And its exact JSON body is
+      """json
+      {"name":"coyote"}
+      """
+    Then the thin handler is entered exactly once and performs only extraction, exactly one ready-creation coordinator delegation, and response mapping, with no handler or coordinator retry
+    And that sole coordination reauthorizes the principal for current "CREATE_REPOSITORY" against stable parent GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d" before any request-fingerprint or retained-key comparison
+    And the existing REQ-SQLITE-012 behavior recomputes a valid different contract-version-1 fingerprint and terminates with exact OnlineVanillaRepositoryCreationIntegrityException reason "REQUEST_FINGERPRINT_CONFLICT"
+    And no READY creation result, onNext signal, 201 response, Location header, or repository success body is emitted for the changed-name request
+    And the web adapter deterministically maps that typed conflict to one 409 response with media type "application/problem+json"
+    And the RFC 9457 problem document contains exactly these stable safe members
+      | member   | required value                                                     |
+      | type     | urn:magrathea-git:problem:idempotency-conflict                     |
+      | title    | Idempotency Conflict                                               |
+      | status   | 409                                                                |
+      | detail   | The idempotency key was already used for a different request.      |
+      | instance | one opaque urn:uuid:<correlation-id>                               |
+    And neither the problem document nor any response header exposes an idempotency-key value, principal ID, parent GroupId, requested or retained RepositoryName, request fingerprint, method or route, RepositoryId, SQL text or schema, SQLite or Git path, stack trace, raw exception type or reason, or internal authorization or comparison reasoning
+    And the changed-name request performs zero of every prohibited effect below
+      | prohibited effect                                                                                         |
+      | RepositoryId allocation                                                                                   |
+      | SQLite insert, update, or delete, including any direct Repository grant write                            |
+      | JGit or hosted-repository provisioning, mutation, or readiness verification                              |
+      | Repository Governance call or write                                                                       |
+      | legacy catalog_repository, route-keyed namespace_sibling_reservation, or vanilla_repository_provisioning write |
+      | fallback or generation, substitution, retry, or persistence of a replacement idempotency key             |
+      | duplicate aggregate, reservation, grant, WAL, hosted repository, governance, or legacy effect            |
+    And the original READY aggregate, stable sibling reservation, two creator grants, COMPLETED revision-2 WAL, and hosted repository retain exactly their pre-conflict values and counts
+    And the SQLite file and UUID-addressed hosted repository bytes remain byte-for-byte identical to their captured completed-state snapshots
+    When the same authenticated principal subsequently repeats the exact original method, route, sole idempotency-key header, and byte-for-byte body {"name":"road-runner"}
+    Then the coordinator reauthorizes current "CREATE_REPOSITORY" against the stable parent GroupId and uses REQ-REPO-007 completed-result replay
+    And the subsequent response has the identical 201 status, "application/json" media type, Location header, and byte-for-byte JSON body captured from the original response
+    And the subsequent exact replay performs zero additional effects of every kind prohibited for the changed-name request
+    And the original completed logical state, SQLite file bytes, and UUID-addressed hosted repository bytes remain unchanged after that replay, proving the conflict did not poison exact replay
+    And changed-principal and changed-parent public variants, missing, duplicate, or malformed "Idempotency-Key", sibling, parent, and infrastructure problem mappings, restart, failure recovery, reconciliation, browser or UI behavior, and packaged or live-socket validation remain separate requirements and are neither exercised nor inferred here
