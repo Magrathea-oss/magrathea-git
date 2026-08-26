@@ -76,6 +76,62 @@ Ability: Create and browse hosted repositories
     And no governance metadata, SSH-key mapping, catalog_repository row, route-keyed namespace_sibling_reservation, or vanilla_repository_provisioning row is created or changed
     And fixed transport username assignment, clone URI publication, REST exposure, and full SSH-listener end-to-end validation remain later requirements and are not inferred from this completion
 
+  @REQ-REPO-007 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Replay the exact completed online VANILLA creation result without another effect
+    Given a real file-backed SQLite catalog retains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" at canonical route "engineering/platform"
+    And REQ-REPO-005 has committed exactly one contract-version-1 online VANILLA creation WAL row at COMPLETED and READY revision 2 with these retained request and result facts
+      | WAL fact                   | exact retained value                                                       |
+      | operation                  | CREATE_VANILLA_REPOSITORY                                                   |
+      | canonical idempotency key  | 2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4                                      |
+      | contract version           | 1                                                                           |
+      | request fingerprint        | sha256:487d0154df656cf2fc440e9c51e57cb116f2db3482b57a56d9ed6c621557ed63     |
+      | principal ID               | 86bbc59a-fdb8-47f7-9254-ece0389a637d                                        |
+      | stable parent GroupId      | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d                                      |
+      | exact RepositoryName       | road-runner                                                                 |
+      | RepositoryKind             | VANILLA                                                                     |
+      | result RepositoryId        | c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9                                      |
+      | result canonical route     | engineering/platform/road-runner                                            |
+      | WAL status                 | COMPLETED                                                                   |
+      | result RepositoryState     | READY                                                                       |
+      | monotonic revision         | 2                                                                           |
+    And the same catalog contains exactly this matching completed creation state
+      | durable record                     | exact current facts                                                                                                                                                                                               |
+      | READY Repository aggregate          | RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"; parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"; RepositoryName "road-runner"; RepositoryKind "VANILLA"; RepositoryState "READY" |
+      | immutable stable sibling reservation | parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"; exact name "road-runner"; owner type "REPOSITORY"; the same RepositoryId                                                                      |
+    And current Identity and Access state authorizes principal "86bbc59a-fdb8-47f7-9254-ece0389a637d" for "CREATE_REPOSITORY" against that stable parent GroupId
+    And after REQ-REPO-005 completed, current direct Repository grants for principal "86bbc59a-fdb8-47f7-9254-ece0389a637d" and RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" independently changed from the completion-time pair "REPOSITORY_READ" and "REPOSITORY_PUSH" to exactly one retained "REPOSITORY_READ" grant, with "REPOSITORY_PUSH" revoked
+    And the real UUID-addressed hosted repository verified by REQ-REPO-005 remains at derived directory "YzBhODAxMmUtN2Y0Yi00ZDNhLTllNjItMWI1YzhmMDdhNGQ5.git" under the configured hosted-storage root
+    And the original production creation-process and application objects and their request-fingerprint and SQLite adapter instances are discarded
+    And fresh production creation-process, request-fingerprint, and SQLite adapter instances are reconstructed against the same SQLite database file
+    When online VANILLA creation is invoked again with exactly these unchanged canonical command facts
+      | canonical UUID idempotency key       | exact principal ID                   | stable parent GroupId                 | exact RepositoryName | RepositoryKind |
+      | 2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4 | 86bbc59a-fdb8-47f7-9254-ece0389a637d | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | VANILLA        |
+    Then the current principal is reauthorized for "CREATE_REPOSITORY" against current stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" before the replay decision
+    And the fresh versioned request-fingerprint adapter recomputes the exact contract-version-1 fingerprint "sha256:487d0154df656cf2fc440e9c51e57cb116f2db3482b57a56d9ed6c621557ed63" from those unchanged canonical facts
+    And one coherent read-only SQLite snapshot validates all of this completed state together
+      | durable evidence                     | exact required match                                                                                                                                                                          |
+      | retained WAL request                 | the same idempotency key, operation, contract version, fingerprint, principal ID, stable parent GroupId, exact RepositoryName, and RepositoryKind "VANILLA"                                  |
+      | retained WAL completed result        | the same RepositoryId and canonical route; status "COMPLETED"; result RepositoryState "READY"; monotonic revision 2                                                                        |
+      | READY Repository aggregate           | the same RepositoryId, stable parent GroupId, exact RepositoryName, RepositoryKind "VANILLA", and RepositoryState "READY"                                                                  |
+      | immutable stable sibling reservation | the same stable parent GroupId and exact name reserved for owner type "REPOSITORY" and the same RepositoryId                                                                                 |
+    And the replay neither reads nor compares current direct Repository grants in that snapshot as creation-WAL facts or other immutable completed evidence
+    And only after every match exactly one result is emitted with these values, identical to the retained completed result except for its replay outcome
+      | outcome  | RepositoryId                         | parent GroupId                       | exact RepositoryName | RepositoryKind | RepositoryState | canonical route                   |
+      | REPLAYED | c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9 | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | VANILLA        | READY           | engineering/platform/road-runner |
+    And after that result the current direct Repository grants remain unchanged: principal "86bbc59a-fdb8-47f7-9254-ece0389a637d" still has exactly one grant for RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9", "REPOSITORY_READ", and no "REPOSITORY_PUSH" grant
+    And the replay performs or invokes zero of every repeated effect below
+      | repeated effect                                                                                                                |
+      | RepositoryId allocation                                                                                                        |
+      | SQLite insert, update, or delete                                                                                                |
+      | Identity-and-Access grant write                                                                                                 |
+      | JGit or hosted-repository provisioning call                                                                                     |
+      | hosted-repository readiness call                                                                                                |
+      | Repository Governance call or write                                                                                             |
+      | legacy catalog_repository, route-keyed namespace_sibling_reservation, or vanilla_repository_provisioning write                  |
+      | duplicate aggregate, reservation, WAL, grant, hosted-repository, governance, or legacy effect                                  |
+    And all durable logical state retains exactly its pre-invocation values and counts after the result is emitted
+    And endpoint cutover, restart validation, and reconciliation remain later requirements and are not exercised or inferred by this replay
+
   @REQ-REPO-006 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Discover the actual default branch and bounded branch and tag windows from Git authority
     Given the catalogue currently resolves route "engineering/platform/road-runner" to stable RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"
