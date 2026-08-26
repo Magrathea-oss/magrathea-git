@@ -682,20 +682,19 @@ public final class NamespaceCatalogRestHandler {
         java.util.List<String> values =
                 request.headers().header("Idempotency-Key");
         if (values.size() != 1) {
-            throw new IllegalArgumentException(
-                    "exactly one Idempotency-Key header is required");
+            throw new InvalidIdempotencyKeyShapeException();
         }
         String value = values.getFirst();
+        UUID parsed;
         try {
-            UUID parsed = UUID.fromString(value);
-            if (!parsed.toString().equals(value)) {
-                throw new IllegalArgumentException("Non-canonical Idempotency-Key");
-            }
-            return parsed;
+            parsed = UUID.fromString(value);
         } catch (IllegalArgumentException failure) {
-            throw new IllegalArgumentException(
-                    "Idempotency-Key must be a canonical lowercase UUID", failure);
+            throw new InvalidIdempotencyKeyShapeException();
         }
+        if (!parsed.toString().equals(value)) {
+            throw new InvalidIdempotencyKeyShapeException();
+        }
+        return parsed;
     }
 
     /**
@@ -727,6 +726,21 @@ public final class NamespaceCatalogRestHandler {
         return name;
     }
 
+    /**
+     * Safe adapter-only marker for an invalid Idempotency-Key transport shape.
+     * It intentionally retains no supplied value, diagnostic message, cause, or
+     * stack trace because those facts are not part of the public problem contract.
+     */
+    private static final class InvalidIdempotencyKeyShapeException
+            extends RuntimeException {
+
+        private static final long serialVersionUID = 1L;
+
+        private InvalidIdempotencyKeyShapeException() {
+            super(null, null, false, false);
+        }
+    }
+
     private Mono<ServerResponse> problemResponse(Throwable error) {
         if (error instanceof ResourceNotFoundException
                 || error instanceof GroupCatalogResourceNotFoundException) {
@@ -755,6 +769,12 @@ public final class NamespaceCatalogRestHandler {
                     "urn:magrathea-git:problem:forbidden",
                     "Forbidden",
                     "The principal may not perform that namespace-catalog action.");
+        }
+        if (error instanceof InvalidIdempotencyKeyShapeException) {
+            return problem(HttpStatus.BAD_REQUEST,
+                    "urn:magrathea-git:problem:invalid-request-shape",
+                    "Invalid Request Shape",
+                    "The request does not match the expected repository-creation schema.");
         }
         if (error instanceof IllegalArgumentException) {
             return problem(HttpStatus.BAD_REQUEST,

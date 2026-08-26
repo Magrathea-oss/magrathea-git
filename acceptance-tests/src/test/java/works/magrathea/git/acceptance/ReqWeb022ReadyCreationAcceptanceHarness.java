@@ -28,13 +28,20 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.http.server.reactive.ServerHttpRequestDecorator;
 import org.springframework.security.web.server.WebFilterChainProxy;
 import org.springframework.test.web.reactive.server.EntityExchangeResult;
 import org.springframework.test.web.reactive.server.WebTestClient;
+import org.springframework.web.reactive.function.server.RouterFunction;
 import org.springframework.web.reactive.function.server.RouterFunctions;
+import org.springframework.web.reactive.function.server.ServerResponse;
 import org.springframework.web.server.WebHandler;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
@@ -74,12 +81,14 @@ import works.magrathea.git.namespace.catalog.repository.application.OnlineVanill
 import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
 
 /**
- * Focused in-process production-boundary harness for REQ-WEB-022 and REQ-WEB-031.
+ * Focused in-process production-boundary harness for REQ-WEB-022, REQ-WEB-031,
+ * and REQ-WEB-032.
  *
  * <p>The real RouterFunction is wrapped by the production LOCAL bearer chain,
  * while the Namespace Catalog, creation WAL, and current grants share one real
  * file SQLite database. The real UUID-only JGit adapter owns hosted storage.
- * Test-only decorators observe calls and a JDBC proxy records effects; every
+ * Test-only decorators observe authentication, routing, body subscription, and
+ * collaborator calls; a JDBC proxy records real catalog operations. Every
  * decorator delegates to the authoritative production collaborator.</p>
  */
 final class ReqWeb022ReadyCreationAcceptanceHarness implements AutoCloseable {
@@ -110,6 +119,35 @@ final class ReqWeb022ReadyCreationAcceptanceHarness implements AutoCloseable {
     private static final String CONFLICT_TITLE = "Idempotency Conflict";
     private static final String CONFLICT_DETAIL =
             "The idempotency key was already used for a different request.";
+    private static final String INVALID_REQUEST_TYPE =
+            "urn:magrathea-git:problem:invalid-request-shape";
+    private static final String INVALID_REQUEST_TITLE = "Invalid Request Shape";
+    private static final String INVALID_REQUEST_DETAIL =
+            "The request does not match the expected repository-creation schema.";
+    private static final List<InvalidHeaderCase> EXPECTED_INVALID_HEADER_CASES = List.of(
+            new InvalidHeaderCase("absent", List.of()),
+            new InvalidHeaderCase(
+                    "duplicate identical canonical values",
+                    List.of(EXPECTED_KEY, EXPECTED_KEY)),
+            new InvalidHeaderCase(
+                    "one malformed non-UUID value",
+                    List.of("not-a-uuid")),
+            new InvalidHeaderCase(
+                    "one syntactically valid noncanonical uppercase UUID",
+                    List.of("2D6F1C8A-23E4-4A5B-8C6D-7E8F9012A3B4")));
+    private static final Set<String> EXPECTED_INVALID_DOWNSTREAM_WORK = Set.of(
+            "ready-creation coordinator delegation",
+            "authorization-port call",
+            "request-fingerprint computation",
+            "RepositoryId allocation",
+            "Namespace Catalog SQLite read, insert, update, delete, grant, WAL, or sibling-reservation operation",
+            "JGit access, hosted-repository provisioning or mutation, or readiness verification",
+            "Repository Governance or legacy call or write",
+            "Idempotency-Key default, generation, substitution, or persistence",
+            "onNext signal, Repository READY transition, 201 response, Location, or success-body emission");
+    private static final Pattern UUID_TEXT = Pattern.compile(
+            "(?i)(?<![0-9a-f])[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-"
+                    + "[0-9a-f]{4}-[0-9a-f]{12}(?![0-9a-f])");
     private static final Set<String> EXPECTED_PROHIBITED_EFFECTS = Set.of(
             "RepositoryId allocation",
             "SQLite insert, update, or delete, including any direct Repository grant write",
@@ -147,6 +185,10 @@ final class ReqWeb022ReadyCreationAcceptanceHarness implements AutoCloseable {
     private final AtomicInteger beginComparisonCalls = new AtomicInteger();
     private final AtomicInteger hostedReadinessCalls = new AtomicInteger();
     private final AtomicInteger readyCoordinatorDelegations = new AtomicInteger();
+    private final AtomicInteger authenticatedRequests = new AtomicInteger();
+    private final AtomicInteger handlerEntries = new AtomicInteger();
+    private final AtomicInteger handlerPublisherSubscriptions = new AtomicInteger();
+    private final AtomicInteger requestBodySubscriptions = new AtomicInteger();
     private final List<AuthorizationCall> authorizationCalls =
             new CopyOnWriteArrayList<>();
     private final List<Facts> fingerprintFacts = new CopyOnWriteArrayList<>();
@@ -159,6 +201,12 @@ final class ReqWeb022ReadyCreationAcceptanceHarness implements AutoCloseable {
             new CopyOnWriteArrayList<>();
     private final List<Result> readyResults = new CopyOnWriteArrayList<>();
     private final List<Throwable> coordinatorFailures = new CopyOnWriteArrayList<>();
+    private final List<String> authenticatedPrincipalIds =
+            new CopyOnWriteArrayList<>();
+    private final List<String> parsedStableParentIds =
+            new CopyOnWriteArrayList<>();
+    private final List<String> transportBoundaryEvents =
+            new CopyOnWriteArrayList<>();
 
     private String requestPath;
     private String idempotencyHeader;
@@ -213,6 +261,38 @@ final class ReqWeb022ReadyCreationAcceptanceHarness implements AutoCloseable {
     private String replayDatabaseHash;
     private String replayHostedHash;
     private int requestCount;
+    private String invalidRequestBody;
+    private List<InvalidHeaderExchange> invalidHeaderExchanges = List.of();
+    private List<UUID> invalidProblemInstances = List.of();
+    private RecordingSqliteDriver.JdbcRecording invalidHeaderJdbcRecording;
+    private CreationSnapshot invalidCreationBefore;
+    private CreationSnapshot invalidCreationAfter;
+    private ExcludedSnapshot invalidExcludedBefore;
+    private ExcludedSnapshot invalidExcludedAfter;
+    private Map<String, Long> invalidLogicalCountsBefore;
+    private Map<String, Long> invalidLogicalCountsAfter;
+    private String invalidDatabaseHashBefore;
+    private String invalidDatabaseHashAfter;
+    private String invalidHostedHashBefore;
+    private String invalidHostedHashAfter;
+    private long invalidHostedCountBefore;
+    private long invalidHostedCountAfter;
+    private int invalidRequestCountBefore;
+    private int invalidAuthenticationCountBefore;
+    private int invalidRouteCountBefore;
+    private int invalidHandlerEntriesBefore;
+    private int invalidHandlerSubscriptionsBefore;
+    private int invalidBodySubscriptionsBefore;
+    private int invalidTransportEventStart;
+    private int invalidAuthorizationCallsBefore;
+    private int invalidFingerprintCallsBefore;
+    private int invalidBeginComparisonsBefore;
+    private int invalidAllocationsBefore;
+    private int invalidHostedCallsBefore;
+    private int invalidCoordinatorDelegationsBefore;
+    private int invalidCommandsBefore;
+    private int invalidReadyResultsBefore;
+    private int invalidCoordinatorFailuresBefore;
 
     void start() throws IOException {
         try {
@@ -226,7 +306,8 @@ final class ReqWeb022ReadyCreationAcceptanceHarness implements AutoCloseable {
             directJdbcUrl = "jdbc:sqlite:" + database;
             recordingDriver = RecordingSqliteDriver.register(directJdbcUrl);
 
-            catalogAdapter = new SqliteNamespaceCatalogAdapter(directJdbcUrl, 1, 32);
+            catalogAdapter = new SqliteNamespaceCatalogAdapter(
+                    recordingDriver.recordingUrl(), 1, 32);
             catalogAdapter.initialize().block(Duration.ofSeconds(10));
 
             GroupCatalogAuthorizationPort observedAuthorization =
@@ -315,12 +396,53 @@ final class ReqWeb022ReadyCreationAcceptanceHarness implements AutoCloseable {
 
             NamespaceCatalogRestHandler handler = new NamespaceCatalogRestHandler(
                     PUBLIC_ORIGIN, catalog, observedCoordinator);
-            WebHandler routed = RouterFunctions.toWebHandler(handler.routes());
+            RouterFunction<ServerResponse> observedRoutes = handler.routes()
+                    .filter((request, next) -> {
+                        String parsedParent = String.valueOf(
+                                request.pathVariables().get("groupId"));
+                        parsedStableParentIds.add(parsedParent);
+                        transportBoundaryEvents.add("ROUTE_PARSED");
+                        handlerEntries.incrementAndGet();
+                        transportBoundaryEvents.add("HANDLER_ENTERED");
+                        return next.handle(request)
+                                .doOnSubscribe(ignored -> {
+                                    handlerPublisherSubscriptions.incrementAndGet();
+                                    transportBoundaryEvents.add(
+                                            "HANDLER_PUBLISHER_SUBSCRIBED");
+                                });
+                    });
+            WebHandler routed = RouterFunctions.toWebHandler(observedRoutes);
             WebFilterChainProxy securityFilter =
                     new WebFilterChainProxy(security.security());
+            WebHandler authenticatedRoutes = exchange -> exchange.getPrincipal()
+                    .switchIfEmpty(Mono.error(new AssertionError(
+                            "Production LOCAL security supplied no principal")))
+                    .flatMap(principal -> {
+                        authenticatedRequests.incrementAndGet();
+                        authenticatedPrincipalIds.add(principal.getName());
+                        transportBoundaryEvents.add("AUTHENTICATED");
+                        return routed.handle(exchange);
+                    });
             WebHandler secured = exchange ->
-                    securityFilter.filter(exchange, routed::handle);
-            client = WebTestClient.bindToWebHandler(secured)
+                    securityFilter.filter(exchange, authenticatedRoutes::handle);
+            WebHandler observedBodies = exchange -> {
+                ServerHttpRequestDecorator observedRequest =
+                        new ServerHttpRequestDecorator(exchange.getRequest()) {
+                            @Override
+                            public Flux<DataBuffer> getBody() {
+                                return super.getBody()
+                                        .doOnSubscribe(ignored -> {
+                                            requestBodySubscriptions.incrementAndGet();
+                                            transportBoundaryEvents.add(
+                                                    "BODY_SUBSCRIBED");
+                                        });
+                            }
+                        };
+                return secured.handle(exchange.mutate()
+                        .request(observedRequest)
+                        .build());
+            };
+            client = WebTestClient.bindToWebHandler(observedBodies)
                     .configureClient()
                     .responseTimeout(Duration.ofSeconds(15))
                     .build();
@@ -398,6 +520,387 @@ final class ReqWeb022ReadyCreationAcceptanceHarness implements AutoCloseable {
     void requireSecurityPrincipal(String principalId) {
         requireEqual(ADMINISTRATOR_ID, canonicalUuid(principalId),
                 "The production LOCAL principal changed");
+    }
+
+    void captureInvalidHeaderBaseline() {
+        requireProductionBoundary();
+        require(stableParentId != null,
+                "The stable parent must be seeded before capturing state");
+        requireEqual(0, requestCount,
+                "The invalid-header baseline followed an undeclared request");
+
+        invalidCreationBefore = creationSnapshot();
+        invalidExcludedBefore = excludedSnapshot();
+        invalidLogicalCountsBefore = logicalCounts();
+        invalidDatabaseHashBefore = sha256(database);
+        invalidHostedHashBefore = sha256Tree(hostedRoot);
+        invalidHostedCountBefore = immediateChildCount(hostedRoot);
+        invalidRequestCountBefore = requestCount;
+        invalidAuthenticationCountBefore = authenticatedRequests.get();
+        invalidRouteCountBefore = parsedStableParentIds.size();
+        invalidHandlerEntriesBefore = handlerEntries.get();
+        invalidHandlerSubscriptionsBefore = handlerPublisherSubscriptions.get();
+        invalidBodySubscriptionsBefore = requestBodySubscriptions.get();
+        invalidTransportEventStart = transportBoundaryEvents.size();
+        invalidAuthorizationCallsBefore = authorizationCalls.size();
+        invalidFingerprintCallsBefore = fingerprintCalls.get();
+        invalidBeginComparisonsBefore = beginComparisonCalls.get();
+        invalidAllocationsBefore = repositoryIdAllocations.get();
+        invalidHostedCallsBefore = hostedReadinessCalls.get();
+        invalidCoordinatorDelegationsBefore = readyCoordinatorDelegations.get();
+        invalidCommandsBefore = delegatedCommands.size();
+        invalidReadyResultsBefore = readyResults.size();
+        invalidCoordinatorFailuresBefore = coordinatorFailures.size();
+        recordingDriver.reset();
+    }
+
+    void stageInvalidHeaderRequestBody(String body) {
+        requireEqual(EXPECTED_REQUEST_BODY, body,
+                "The invalid-header request body is not the exact valid name-only JSON");
+        invalidRequestBody = body;
+    }
+
+    void sendInvalidHeaderCases(
+            String methodAndPath, List<Map<String, String>> rows) {
+        require(invalidCreationBefore != null && invalidLogicalCountsBefore != null,
+                "The real store baseline was not captured");
+        requireEqual(EXPECTED_REQUEST_BODY, invalidRequestBody,
+                "The exact valid request body was not staged");
+        stageFirstRequest(methodAndPath);
+
+        List<InvalidHeaderCase> declaredCases = new ArrayList<>();
+        for (Map<String, String> row : rows) {
+            List<String> values = new ArrayList<>(2);
+            String first = row.get("first value");
+            String second = row.get("second value");
+            if (!"[absent]".equals(first)) {
+                values.add(first);
+            }
+            if (!"[absent]".equals(second)) {
+                values.add(second);
+            }
+            declaredCases.add(new InvalidHeaderCase(
+                    row.get("Idempotency-Key header form"), values));
+        }
+        requireEqual(EXPECTED_INVALID_HEADER_CASES, declaredCases,
+                "The invalid Idempotency-Key header-form table changed");
+
+        List<InvalidHeaderExchange> exchanges = new ArrayList<>();
+        for (InvalidHeaderCase invalidCase : declaredCases) {
+            ExchangeResult response = exchange(
+                    requestPath,
+                    "Idempotency-Key",
+                    invalidCase.values(),
+                    invalidRequestBody);
+            exchanges.add(new InvalidHeaderExchange(invalidCase, response));
+        }
+        invalidHeaderExchanges = List.copyOf(exchanges);
+        invalidHeaderJdbcRecording = recordingDriver.snapshot();
+        invalidCreationAfter = creationSnapshot();
+        invalidExcludedAfter = excludedSnapshot();
+        invalidLogicalCountsAfter = logicalCounts();
+        invalidDatabaseHashAfter = sha256(database);
+        invalidHostedHashAfter = sha256Tree(hostedRoot);
+        invalidHostedCountAfter = immediateChildCount(hostedRoot);
+    }
+
+    void requireEveryInvalidRequestAuthenticatedAndRouteParsed() {
+        requireEqual(4,
+                authenticatedRequests.get() - invalidAuthenticationCountBefore,
+                "Production LOCAL security did not authenticate every request once");
+        requireEqual(
+                List.of(
+                        ADMINISTRATOR_ID.toString(),
+                        ADMINISTRATOR_ID.toString(),
+                        ADMINISTRATOR_ID.toString(),
+                        ADMINISTRATOR_ID.toString()),
+                List.copyOf(authenticatedPrincipalIds.subList(
+                        invalidAuthenticationCountBefore,
+                        authenticatedPrincipalIds.size())),
+                "A request principal did not come from production LOCAL security");
+        requireEqual(4, parsedStableParentIds.size() - invalidRouteCountBefore,
+                "The production router did not parse every stable-parent route once");
+        requireEqual(
+                List.of(
+                        EXPECTED_PARENT_ID,
+                        EXPECTED_PARENT_ID,
+                        EXPECTED_PARENT_ID,
+                        EXPECTED_PARENT_ID),
+                List.copyOf(parsedStableParentIds.subList(
+                        invalidRouteCountBefore,
+                        parsedStableParentIds.size())),
+                "A parsed stable-parent route changed");
+        for (InvalidHeaderExchange exchange : invalidHeaderExchanges) {
+            requireEqual(400, exchange.response().status(),
+                    "A valid stable-parent route did not reach header validation");
+        }
+    }
+
+    void requireEveryInvalidRequestEnteredHandlerOnce() {
+        requireEqual(4, requestCount - invalidRequestCountBefore,
+                "The table did not produce exactly four independent requests");
+        requireEqual(4, handlerEntries.get() - invalidHandlerEntriesBefore,
+                "A request entered the production handler more or less than once");
+        requireEqual(EXPECTED_INVALID_HEADER_CASES,
+                invalidHeaderExchanges.stream()
+                        .map(InvalidHeaderExchange::request)
+                        .toList(),
+                "The production handler observed an undeclared header variant");
+    }
+
+    void requireInvalidHeaderValidationBeforeBodyOrCoordination() {
+        requireEqual(invalidBodySubscriptionsBefore, requestBodySubscriptions.get(),
+                "The request body was subscribed before header-shape rejection");
+        requireEqual(invalidCommandsBefore, delegatedCommands.size(),
+                "An invalid header was mapped to an application command");
+        requireEqual(invalidCoordinatorDelegationsBefore,
+                readyCoordinatorDelegations.get(),
+                "An invalid header reached ready-creation coordination");
+    }
+
+    void requireReactiveInvalidHeaderBoundary() {
+        requireEqual(4,
+                handlerPublisherSubscriptions.get()
+                        - invalidHandlerSubscriptionsBefore,
+                "The WebFlux runtime did not subscribe once per handler result");
+        requireEqual(invalidBodySubscriptionsBefore, requestBodySubscriptions.get(),
+                "The adapter internally subscribed to a request body");
+        requireEqual(invalidCoordinatorDelegationsBefore,
+                readyCoordinatorDelegations.get(),
+                "The adapter internally subscribed to coordination");
+        List<String> expectedEvents = new ArrayList<>();
+        for (int request = 0; request < 4; request++) {
+            expectedEvents.add("AUTHENTICATED");
+            expectedEvents.add("ROUTE_PARSED");
+            expectedEvents.add("HANDLER_ENTERED");
+            expectedEvents.add("HANDLER_PUBLISHER_SUBSCRIBED");
+        }
+        requireEqual(expectedEvents,
+                List.copyOf(transportBoundaryEvents.subList(
+                        invalidTransportEventStart,
+                        transportBoundaryEvents.size())),
+                "Authentication, routing, and reactive handler order changed");
+    }
+
+    void requireInvalidHeaderProblemResponses(int status, String mediaType) {
+        requireEqual(400, status,
+                "The invalid-header transport status changed");
+        requireEqual("application/problem+json", mediaType,
+                "The invalid-header media type changed");
+        requireEqual(4, invalidHeaderExchanges.size(),
+                "The invalid-header response batch is incomplete");
+        for (InvalidHeaderExchange exchange : invalidHeaderExchanges) {
+            exchange.response().requireStatus(status);
+            exchange.response().requireMediaType(mediaType);
+        }
+    }
+
+    void requireExactInvalidHeaderProblems(
+            List<Map<String, String>> expectedMembers) {
+        Map<String, String> declared = new LinkedHashMap<>();
+        for (Map<String, String> row : expectedMembers) {
+            declared.put(row.get("member"), row.get("exact value"));
+        }
+        requireEqual(
+                Set.of("type", "title", "status", "detail", "instance"),
+                declared.keySet(),
+                "The declared invalid-request-shape member set changed");
+        requireEqual(INVALID_REQUEST_TYPE, declared.get("type"),
+                "The declared invalid-request-shape type changed");
+        requireEqual(INVALID_REQUEST_TITLE, declared.get("title"),
+                "The declared invalid-request-shape title changed");
+        requireEqual("400", declared.get("status"),
+                "The declared invalid-request-shape status changed");
+        requireEqual(INVALID_REQUEST_DETAIL, declared.get("detail"),
+                "The declared invalid-request-shape detail changed");
+        requireEqual("one opaque urn:uuid:<correlation-id>",
+                declared.get("instance"),
+                "The declared invalid-request-shape instance changed");
+
+        List<UUID> instances = new ArrayList<>();
+        for (InvalidHeaderExchange exchange : invalidHeaderExchanges) {
+            Map<String, Object> actual = exchange.response().checkedJson();
+            requireEqual(5, actual.size(),
+                    "An invalid-header problem does not have exactly five members");
+            requireEqual(declared.keySet(), actual.keySet(),
+                    "An invalid-header problem member set changed");
+            requireEqual(INVALID_REQUEST_TYPE, String.valueOf(actual.get("type")),
+                    "An invalid-header problem type changed");
+            requireEqual(INVALID_REQUEST_TITLE, String.valueOf(actual.get("title")),
+                    "An invalid-header problem title changed");
+            requireEqual("400", String.valueOf(actual.get("status")),
+                    "An invalid-header problem status member changed");
+            requireEqual(INVALID_REQUEST_DETAIL,
+                    String.valueOf(actual.get("detail")),
+                    "An invalid-header problem used a body-specific detail");
+            instances.add(problemInstance(actual));
+        }
+        invalidProblemInstances = List.copyOf(instances);
+    }
+
+    void requireNoInvalidHeaderProblemExtensions() {
+        for (InvalidHeaderExchange exchange : invalidHeaderExchanges) {
+            Map<String, Object> problem = exchange.response().checkedJson();
+            requireEqual(5, problem.size(),
+                    "An invalid-header problem contains a sixth member");
+            require(!problem.containsKey("errors"),
+                    "An invalid-header problem contains an errors extension");
+        }
+    }
+
+    void requireCommonInvalidHeaderSafeMembers() {
+        Map<String, Object> expected = null;
+        for (InvalidHeaderExchange exchange : invalidHeaderExchanges) {
+            Map<String, Object> safe = exchange.response().checkedJson();
+            safe.remove("instance");
+            if (expected == null) {
+                expected = safe;
+            } else {
+                requireEqual(expected, safe,
+                        "Safe problem members vary by invalid header form");
+            }
+        }
+        requireEqual(4, Set.copyOf(invalidProblemInstances).size(),
+                "Opaque problem instances were reused across requests");
+    }
+
+    void requireSanitizedInvalidHeaderResponses() {
+        requireEqual(4, invalidProblemInstances.size(),
+                "Opaque problem instances were not validated first");
+        for (int index = 0; index < invalidHeaderExchanges.size(); index++) {
+            InvalidHeaderExchange exchange = invalidHeaderExchanges.get(index);
+            UUID allowedCorrelationId = invalidProblemInstances.get(index);
+            String exposed = exchange.response().body()
+                    + "\n" + exchange.response().headers();
+            List<String> forbidden = new ArrayList<>(List.of(
+                    exchange.request().form(),
+                    EXPECTED_KEY,
+                    "2D6F1C8A-23E4-4A5B-8C6D-7E8F9012A3B4",
+                    "not-a-uuid",
+                    ADMINISTRATOR_ID.toString(),
+                    EXPECTED_PARENT_ID,
+                    EXPECTED_REPOSITORY_ID.toString(),
+                    EXPECTED_REQUEST_BODY,
+                    EXPECTED_NAME,
+                    requestPath,
+                    database.toString(),
+                    hostedRoot.toString(),
+                    "IllegalArgumentException",
+                    "InvalidIdempotencyKeyShapeException"));
+            forbidden.addAll(exchange.request().values());
+            for (String value : forbidden) {
+                require(!exposed.contains(value),
+                        "An invalid-header response exposed request or internal data");
+            }
+
+            List<UUID> exposedUuids = new ArrayList<>();
+            Matcher matcher = UUID_TEXT.matcher(exposed);
+            while (matcher.find()) {
+                exposedUuids.add(UUID.fromString(matcher.group()));
+            }
+            requireEqual(List.of(allowedCorrelationId), exposedUuids,
+                    "A response exposed a request or domain UUID");
+
+            String lowercase = exposed.toLowerCase(java.util.Locale.ROOT);
+            for (String internal : List.of(
+                    "non-canonical", "noncanonical", "header is required",
+                    "exactly one idempotency", "parser", "cause",
+                    "exception", "stack trace", "\tat ",
+                    "authorization", "fingerprint", "select ", "insert ",
+                    "update ", "delete ", "sqlite", "jgit")) {
+                require(!lowercase.contains(internal),
+                        "An invalid-header response exposed diagnostics or reasoning");
+            }
+        }
+    }
+
+    void requireNoInvalidHeaderResponseHeaders() {
+        for (InvalidHeaderExchange exchange : invalidHeaderExchanges) {
+            Set<String> names = exchange.response().headers().keySet();
+            for (String prohibited : List.of(
+                    "Idempotency-Key", "Location", "Retry-After")) {
+                require(names.stream().noneMatch(
+                                name -> name.equalsIgnoreCase(prohibited)),
+                        "An invalid-header response carried " + prohibited);
+            }
+        }
+    }
+
+    void requireZeroInvalidHeaderDownstreamWork(
+            List<Map<String, String>> prohibitedWork) {
+        List<String> descriptions = prohibitedWork.stream()
+                .map(row -> row.get("prohibited downstream work or outcome"))
+                .toList();
+        requireEqual(EXPECTED_INVALID_DOWNSTREAM_WORK, Set.copyOf(descriptions),
+                "The invalid-header prohibited-work matrix changed");
+        requireEqual(EXPECTED_INVALID_DOWNSTREAM_WORK.size(), descriptions.size(),
+                "The invalid-header prohibited-work matrix contains duplicates");
+        requireEqual(invalidCoordinatorDelegationsBefore,
+                readyCoordinatorDelegations.get(),
+                "An invalid header reached the ready-creation coordinator");
+        requireEqual(invalidAuthorizationCallsBefore, authorizationCalls.size(),
+                "An invalid header reached Namespace Catalog authorization");
+        requireEqual(invalidFingerprintCallsBefore, fingerprintCalls.get(),
+                "An invalid header reached request fingerprinting");
+        requireEqual(invalidAllocationsBefore, repositoryIdAllocations.get(),
+                "An invalid header allocated a RepositoryId");
+        requireEqual(invalidBeginComparisonsBefore, beginComparisonCalls.get(),
+                "An invalid header reached WAL or retained-key comparison");
+        require(invalidHeaderJdbcRecording.operations().isEmpty(),
+                "An invalid header performed Namespace Catalog JDBC work: "
+                        + invalidHeaderJdbcRecording.operations());
+        requireEqual(invalidHostedCallsBefore, hostedReadinessCalls.get(),
+                "An invalid header reached JGit or readiness verification");
+        requireEqual(invalidExcludedBefore, invalidExcludedAfter,
+                "An invalid header changed Governance or legacy state");
+        requireEqual(invalidCommandsBefore, delegatedCommands.size(),
+                "An invalid header emitted an application command");
+        requireEqual(invalidReadyResultsBefore, readyResults.size(),
+                "An invalid header emitted an onNext READY result");
+        requireEqual(invalidCoordinatorFailuresBefore, coordinatorFailures.size(),
+                "An invalid header reached a coordinator failure path");
+        for (InvalidHeaderExchange exchange : invalidHeaderExchanges) {
+            require(exchange.response().status() != 201,
+                    "An invalid header emitted a 201 response");
+            require(exchange.response().location() == null,
+                    "An invalid header emitted a Location header");
+            Map<String, Object> problem = exchange.response().checkedJson();
+            for (String successMember : List.of(
+                    "repositoryId", "parentGroupId", "name", "repositoryKind",
+                    "repositoryState", "canonicalPath", "_links")) {
+                require(!problem.containsKey(successMember),
+                        "An invalid header emitted success member " + successMember);
+            }
+            require(!exchange.response().body().contains("READY"),
+                    "An invalid header emitted a READY representation");
+        }
+    }
+
+    void requireInvalidHeaderStateAndBytesUnchanged() {
+        requireEqual(invalidCreationBefore, invalidCreationAfter,
+                "Invalid headers changed aggregate, reservation, grant, or WAL state");
+        requireEqual(invalidLogicalCountsBefore, invalidLogicalCountsAfter,
+                "Invalid headers changed a real catalog logical count");
+        requireEqual(invalidDatabaseHashBefore, invalidDatabaseHashAfter,
+                "Invalid headers changed the real SQLite file bytes");
+        requireEqual(invalidHostedCountBefore, invalidHostedCountAfter,
+                "Invalid headers changed hosted-repository count");
+        requireEqual(invalidHostedHashBefore, invalidHostedHashAfter,
+                "Invalid headers changed real hosted-storage bytes");
+    }
+
+    void requireInvalidHeaderScenarioExclusions() {
+        requireEqual(4, invalidHeaderExchanges.size(),
+                "The focused scenario exercised a non-table request");
+        requireEqual(EXPECTED_INVALID_HEADER_CASES,
+                invalidHeaderExchanges.stream()
+                        .map(InvalidHeaderExchange::request)
+                        .toList(),
+                "The focused scenario exercised a different header variant");
+        requireEqual(invalidRequestCountBefore + 4, requestCount,
+                "The focused scenario exercised another request behavior");
+        require(workDirectory != null && client != null,
+                "The focused boundary did not remain in-process");
     }
 
     void requireAuthorizationFixture(String capability, String parentGroupId) {
@@ -1249,11 +1752,19 @@ final class ReqWeb022ReadyCreationAcceptanceHarness implements AutoCloseable {
 
     private ExchangeResult exchange(
             String path, String header, String key, String body) {
-        EntityExchangeResult<byte[]> result = client.post()
+        return exchange(path, header, List.of(key), body);
+    }
+
+    private ExchangeResult exchange(
+            String path, String header, List<String> headerValues, String body) {
+        WebTestClient.RequestBodySpec request = client.post()
                 .uri(path)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + security.bearerToken())
-                .header(header, key)
-                .contentType(MediaType.APPLICATION_JSON)
+                .contentType(MediaType.APPLICATION_JSON);
+        for (String value : headerValues) {
+            request.header(header, value);
+        }
+        EntityExchangeResult<byte[]> result = request
                 .bodyValue(body)
                 .exchange()
                 .expectBody()
@@ -1322,6 +1833,45 @@ final class ReqWeb022ReadyCreationAcceptanceHarness implements AutoCloseable {
         } catch (Exception failure) {
             throw new AssertionError("Cannot read excluded legacy/Governance state", failure);
         }
+    }
+
+    private Map<String, Long> logicalCounts() {
+        try (Connection connection = DriverManager.getConnection(directJdbcUrl);
+                Statement statement = connection.createStatement();
+                ResultSet result = statement.executeQuery("""
+                        SELECT name
+                        FROM sqlite_schema
+                        WHERE type = 'table'
+                          AND name NOT LIKE 'sqlite_%'
+                        ORDER BY name
+                        """)) {
+            List<String> tables = new ArrayList<>();
+            while (result.next()) {
+                tables.add(result.getString(1));
+            }
+            Map<String, Long> counts = new LinkedHashMap<>();
+            for (String table : tables) {
+                counts.put(table, count(connection, table));
+            }
+            return Map.copyOf(counts);
+        } catch (Exception failure) {
+            throw new AssertionError("Cannot capture real catalog logical counts", failure);
+        }
+    }
+
+    private static UUID problemInstance(Map<String, Object> problem) {
+        String instance = String.valueOf(problem.get("instance"));
+        require(instance.startsWith("urn:uuid:"),
+                "The problem instance is not an opaque UUID URN");
+        UUID parsed = canonicalUuid(instance.substring("urn:uuid:".length()));
+        require(!Set.of(
+                        ADMINISTRATOR_ID,
+                        UUID.fromString(EXPECTED_PARENT_ID),
+                        UUID.fromString(EXPECTED_KEY),
+                        EXPECTED_REPOSITORY_ID)
+                        .contains(parsed),
+                "The problem instance reused a request or domain identity");
+        return parsed;
     }
 
     private void requireExactCreationSnapshot(CreationSnapshot snapshot) {
@@ -1554,6 +2104,18 @@ final class ReqWeb022ReadyCreationAcceptanceHarness implements AutoCloseable {
             long legacyReservations,
             long legacyProvisioning,
             long governanceRows) {
+    }
+
+    private record InvalidHeaderCase(String form, List<String> values) {
+
+        private InvalidHeaderCase {
+            Objects.requireNonNull(form, "form");
+            values = List.copyOf(values);
+        }
+    }
+
+    private record InvalidHeaderExchange(
+            InvalidHeaderCase request, ExchangeResult response) {
     }
 
     /** Observable real RouterFunction exchange. */

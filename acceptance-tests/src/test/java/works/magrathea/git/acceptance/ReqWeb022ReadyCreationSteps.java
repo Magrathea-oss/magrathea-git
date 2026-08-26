@@ -8,19 +8,19 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import java.io.IOException;
 
-/** Shared Cucumber glue for the REQ-WEB-022 and REQ-WEB-031 READY-creation slices. */
+/** Shared Cucumber glue for the REQ-WEB-022, REQ-WEB-031, and REQ-WEB-032 slices. */
 public final class ReqWeb022ReadyCreationSteps {
 
     private ReqWeb022ReadyCreationAcceptanceHarness harness;
 
-    @Before("@REQ-WEB-022 or @REQ-WEB-031")
+    @Before("@REQ-WEB-022 or @REQ-WEB-031 or @REQ-WEB-032")
     public void startReadyCreationBoundary() throws IOException {
         harness = new ReqWeb022ReadyCreationAcceptanceHarness();
         harness.start();
         SharedScenarioContext.reqWeb022ReadyCreationHarness = harness;
     }
 
-    @After("@REQ-WEB-022 or @REQ-WEB-031")
+    @After("@REQ-WEB-022 or @REQ-WEB-031 or @REQ-WEB-032")
     public void stopReadyCreationBoundary() throws IOException {
         SharedScenarioContext.reqWeb022ReadyCreationHarness = null;
         if (harness != null) {
