@@ -380,7 +380,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And production code does not block an event-loop thread and performs no internal subscribe or block
     And blocking persistence or projection work runs behind its dedicated bounded scheduler
 
-  @REQ-WEB-030 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-WEB-030 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Discover the actual default branch and bounded branches and tags through HAL
     Given the configured public origin is "https://git.example.test"
     And repository "engineering/platform/road-runner" has stable repositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" and canonicalPath "engineering/platform/road-runner"
