@@ -9,7 +9,14 @@ export const CREATE_ROOT_GROUP_REL = 'urn:magrathea-git:rel:create-root-group';
 export const CREATE_SUBGROUP_REL = 'urn:magrathea-git:rel:create-subgroup';
 export const CREATE_REPOSITORY_REL = 'urn:magrathea-git:rel:create-repository';
 
+const CANONICAL_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
 export function createHalClient({ getToken }) {
+  // Pending repository-create intents live only in this client instance. The
+  // outer map preserves the exact advertised href; the inner map preserves the
+  // exact serialized request body used on the wire.
+  const pendingRepositoryCreateKeys = new Map();
+
   async function request(path, init = {}) {
     const token = getToken();
     if (typeof token !== 'string' || token.trim().length === 0) {
@@ -111,14 +118,71 @@ export function createHalClient({ getToken }) {
     return postAffordance(group, CREATE_SUBGROUP_REL, { slug });
   }
 
+  function pendingRepositoryCreateKey(href, serializedBody) {
+    let keysByBody = pendingRepositoryCreateKeys.get(href);
+    if (keysByBody?.has(serializedBody)) {
+      return keysByBody.get(serializedBody);
+    }
+
+    const browserCrypto = globalThis.crypto;
+    if (typeof browserCrypto?.randomUUID !== 'function') {
+      throw new Error('browser crypto.randomUUID() is required for repository creation');
+    }
+
+    const key = browserCrypto.randomUUID();
+    if (typeof key !== 'string' || key.length !== 36 || !CANONICAL_UUID.test(key)) {
+      throw new Error('crypto.randomUUID() returned a non-canonical UUID');
+    }
+
+    if (keysByBody == null) {
+      keysByBody = new Map();
+      pendingRepositoryCreateKeys.set(href, keysByBody);
+    }
+    keysByBody.set(serializedBody, key);
+    return key;
+  }
+
+  function clearPendingRepositoryCreate(href, serializedBody, key) {
+    const keysByBody = pendingRepositoryCreateKeys.get(href);
+    if (keysByBody?.get(serializedBody) !== key) {
+      return;
+    }
+
+    keysByBody.delete(serializedBody);
+    if (keysByBody.size === 0) {
+      pendingRepositoryCreateKeys.delete(href);
+    }
+  }
+
   // createRepository — fetch the live repository-listing surface (which the real
-  // backend advertises create-repository on), then POST the admitted name to its
-  // advertised create-repository affordance. The repository-listing href is the
-  // surface that advertises create-repository; the client never derives a route
-  // from a group detail (which the real backend never advertises create-repository on).
+  // backend advertises create-repository on), then POST unchanged name-only JSON
+  // to its advertised create-repository affordance. A failed POST keeps its UUID
+  // pending in this client instance so an exact href/body retry can reuse it.
   async function createRepository(listingHref, name) {
     const listing = await fetchHref(listingHref);
-    return postAffordance(listing, CREATE_REPOSITORY_REL, { name });
+    const href = advertisedHref(listing, CREATE_REPOSITORY_REL);
+    if (href == null) {
+      throw new Error(`no advertised ${CREATE_REPOSITORY_REL} affordance`);
+    }
+
+    const path = toRelative(href);
+    const serializedBody = JSON.stringify({ name });
+    const idempotencyKey = pendingRepositoryCreateKey(href, serializedBody);
+    const response = await request(path, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Idempotency-Key': idempotencyKey,
+      },
+      body: serializedBody,
+    });
+
+    if (!response.ok) {
+      return readJson(response);
+    }
+
+    clearPendingRepositoryCreate(href, serializedBody, idempotencyKey);
+    return response.json();
   }
 
   // withQuery — append documented query parameters to a same-origin path. The

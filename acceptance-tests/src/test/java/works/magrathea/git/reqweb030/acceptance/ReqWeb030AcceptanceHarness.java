@@ -63,6 +63,7 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 import works.magrathea.git.bootstrap.CurrentRepositoryRefDiscoveryAuthorizationAcl;
 import works.magrathea.git.bootstrap.GroupCatalogRepositoryRefDiscoveryContextAcl;
+import works.magrathea.git.bootstrap.LocalHostedRepositoryReadinessAcl;
 import works.magrathea.git.bootstrap.ReqWeb020SecurityBridge;
 import works.magrathea.git.bootstrap.ReqWeb020SecurityBridge.RuntimeSurface;
 import works.magrathea.git.git.repository.application.HostedRepositoryReadPort;
@@ -79,6 +80,9 @@ import works.magrathea.git.git.repository.infrastructure.LocalBareHostedReposito
 import works.magrathea.git.namespace.catalog.application.CurrentRepositoryReadAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCompletionUseCase;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCreationUseCase;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryReadyCreationCoordinator;
 import works.magrathea.git.namespace.catalog.application.RepositoryReadDecision;
 import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
@@ -86,7 +90,10 @@ import works.magrathea.git.namespace.catalog.domain.GroupSlug;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.domain.RepositoryId;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
+import works.magrathea.git.namespace.catalog.infrastructure.JacksonCoreSha256OnlineVanillaRepositoryCreationFingerprint;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
+import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCompletionTransaction;
+import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCreationBeginTransaction;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
@@ -107,6 +114,8 @@ final class ReqWeb030AcceptanceHarness implements AutoCloseable {
     private static final int QUEUE_CAP = 64;
     private static final UUID FIXED_PROBLEM_INSTANCE =
             UUID.fromString("00000000-0000-4000-8000-000000000030");
+    private static final UUID CATALOG_CREATOR_ID =
+            UUID.fromString("00000000-0000-4000-8000-000000000032");
 
     private final AtomicReference<String> currentPrincipal = new AtomicReference<>("alice");
     private final AtomicLong eventSequence = new AtomicLong();
@@ -123,7 +132,10 @@ final class ReqWeb030AcceptanceHarness implements AutoCloseable {
     private Path hostedRoot;
     private Path catalogDatabase;
     private SqliteNamespaceCatalogAdapter catalogStore;
+    private SqliteOnlineVanillaRepositoryCreationBeginTransaction beginTransaction;
+    private SqliteOnlineVanillaRepositoryCompletionTransaction completionTransaction;
     private GroupCatalogService catalog;
+    private OnlineVanillaRepositoryReadyCreationCoordinator readyCreation;
     private LocalBareHostedRepositoryProvisioningAdapter provisioning;
     private LocalBareHostedRepositoryReadAdapter hostedReads;
     private HostedRepositoryReadPort observedHostedReads;
@@ -162,15 +174,16 @@ final class ReqWeb030AcceptanceHarness implements AutoCloseable {
         Files.createDirectories(scenarioRoot);
         hostedRoot = scenarioRoot.resolve("hosted");
         catalogDatabase = scenarioRoot.resolve("catalog.sqlite");
+        String jdbcUrl = "jdbc:sqlite:" + catalogDatabase;
         catalogStore = new SqliteNamespaceCatalogAdapter(
-                "jdbc:sqlite:" + catalogDatabase, THREAD_CAP, QUEUE_CAP);
+                jdbcUrl, THREAD_CAP, QUEUE_CAP);
         catalogStore.initialize().block();
 
         GroupCatalogAuthorizationPort capabilities = (principalId, groupId) -> {
             Set<String> current = new LinkedHashSet<>();
             current.add(LIST_REPOSITORIES);
             current.add(READ_REPOSITORY);
-            if ("catalog-creator".equals(principalId)) {
+            if (CATALOG_CREATOR_ID.toString().equals(principalId)) {
                 current.add(CREATE_REPOSITORY);
             }
             return Mono.just(Set.copyOf(current));
@@ -188,6 +201,25 @@ final class ReqWeb030AcceptanceHarness implements AutoCloseable {
 
         provisioning = new LocalBareHostedRepositoryProvisioningAdapter(
                 hostedRoot, THREAD_CAP, QUEUE_CAP);
+        beginTransaction =
+                new SqliteOnlineVanillaRepositoryCreationBeginTransaction(
+                        jdbcUrl, THREAD_CAP, QUEUE_CAP);
+        completionTransaction =
+                new SqliteOnlineVanillaRepositoryCompletionTransaction(
+                        jdbcUrl, THREAD_CAP, QUEUE_CAP);
+        OnlineVanillaRepositoryCreationUseCase creation =
+                new OnlineVanillaRepositoryCreationUseCase(
+                        capabilities,
+                        new JacksonCoreSha256OnlineVanillaRepositoryCreationFingerprint(),
+                        beginTransaction);
+        OnlineVanillaRepositoryCompletionUseCase completion =
+                new OnlineVanillaRepositoryCompletionUseCase(
+                        capabilities,
+                        completionTransaction,
+                        new LocalHostedRepositoryReadinessAcl(provisioning),
+                        completionTransaction);
+        readyCreation = new OnlineVanillaRepositoryReadyCreationCoordinator(
+                creation, completion);
         hostedReads = new LocalBareHostedRepositoryReadAdapter(
                 hostedRoot, THREAD_CAP, QUEUE_CAP);
         observedHostedReads = new ObservedHostedReadPort(hostedReads);
@@ -201,7 +233,8 @@ final class ReqWeb030AcceptanceHarness implements AutoCloseable {
         publicOrigin = URI.create(origin);
         require(publicOrigin.isAbsolute() && publicOrigin.getHost() != null,
                 "REQ-WEB-030 requires an absolute configured public origin");
-        catalogHandler = new NamespaceCatalogRestHandler(publicOrigin, catalog);
+        catalogHandler = new NamespaceCatalogRestHandler(
+                publicOrigin, catalog, readyCreation);
         refHandler = new RepositoryRefRestHandler(
                 publicOrigin,
                 discovery,
@@ -268,18 +301,19 @@ final class ReqWeb030AcceptanceHarness implements AutoCloseable {
         require(!listing.body().contains(relation),
                 "A legacy listing advertised repository refs without current stable-ID read");
 
-        currentPrincipal.set("catalog-creator");
+        currentPrincipal.set(CATALOG_CREATOR_ID.toString());
         Exchange creation = exchange(client.post()
                 .uri("/api/groups/{groupId}/repositories", parentGroupId.value())
+                .header("Idempotency-Key", UUID.randomUUID().toString())
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(Map.of("name", "catalog-only")));
         creation.requireStatus(201);
         require(!creation.body().contains(relation),
-                "A legacy create response advertised repository refs from group capabilities");
+                "An authoritative create response advertised repository refs without current read");
         Map<String, Object> creationLinks = map(
                 creation.json().get("_links"), "create response _links");
-        require(creationLinks.containsKey("urn:magrathea-git:rel:code-tree"),
-                "Create fixture did not prove READ_REPOSITORY group capability was present");
+        require(creationLinks.keySet().equals(Set.of("self")),
+                "READY creation must expose only its stable self link");
 
         currentPrincipal.set(allowedPrincipal);
     }
@@ -1145,7 +1179,12 @@ final class ReqWeb030AcceptanceHarness implements AutoCloseable {
     @Override
     public void close() throws IOException {
         RuntimeException failure = null;
-        for (AutoCloseable closeable : List.of(hostedReads, provisioning, catalogStore)) {
+        for (AutoCloseable closeable : List.of(
+                completionTransaction,
+                beginTransaction,
+                hostedReads,
+                provisioning,
+                catalogStore)) {
             if (closeable == null) {
                 continue;
             }

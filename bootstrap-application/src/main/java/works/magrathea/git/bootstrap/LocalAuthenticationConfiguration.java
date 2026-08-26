@@ -52,11 +52,17 @@ import works.magrathea.git.web.experience.adapter.RepositoryRefRestHandler;
 import works.magrathea.git.namespace.catalog.application.CurrentRepositoryReadAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCompletionUseCase;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCreationUseCase;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryReadyCreationCoordinator;
 import works.magrathea.git.namespace.catalog.application.RepositoryAuthorizationOutcome;
 import works.magrathea.git.namespace.catalog.application.RepositorySummaryAvailable;
 import works.magrathea.git.namespace.catalog.application.RequestRepositorySummaryUseCase;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
+import works.magrathea.git.namespace.catalog.infrastructure.JacksonCoreSha256OnlineVanillaRepositoryCreationFingerprint;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
+import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCompletionTransaction;
+import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCreationBeginTransaction;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingUseCases;
 import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort;
 import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Allowed;
@@ -65,6 +71,7 @@ import works.magrathea.git.git.repository.application.RepositoryReadAuthorizatio
 import works.magrathea.git.git.repository.application.StableRepositoryRefDiscoveryAuthorizationPort;
 import works.magrathea.git.git.repository.application.StableRepositoryRefDiscoveryContextPort;
 import works.magrathea.git.git.repository.application.StableRepositoryRefDiscoveryUseCase;
+import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryProvisioningAdapter;
 import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryReadAdapter;
 
 /** Production runtime assembly for REQ-AUTH-002 exchange and REQ-AUTH-003 admission. */
@@ -286,12 +293,93 @@ public class LocalAuthenticationConfiguration {
     }
 
     @Bean
+    JacksonCoreSha256OnlineVanillaRepositoryCreationFingerprint
+            onlineVanillaRepositoryCreationFingerprint() {
+        // Fingerprinting is lazy: canonical JSON and SHA-256 are produced only
+        // when the returned Mono is subscribed by the inbound runtime boundary.
+        return new JacksonCoreSha256OnlineVanillaRepositoryCreationFingerprint();
+    }
+
+    @Bean(destroyMethod = "close")
+    SqliteOnlineVanillaRepositoryCreationBeginTransaction
+            onlineVanillaRepositoryCreationBeginTransaction(
+                    LocalAuthenticationProperties properties) {
+        LocalAuthenticationProperties.Capacity capacity = properties.sqlite();
+        return new SqliteOnlineVanillaRepositoryCreationBeginTransaction(
+                "jdbc:sqlite:"
+                        + properties.dataDirectory().resolve("namespace-catalog.sqlite"),
+                capacity.threadCap(),
+                capacity.queueCap());
+    }
+
+    @Bean(destroyMethod = "close")
+    SqliteOnlineVanillaRepositoryCompletionTransaction
+            onlineVanillaRepositoryCompletionTransaction(
+                    LocalAuthenticationProperties properties) {
+        LocalAuthenticationProperties.Capacity capacity = properties.sqlite();
+        return new SqliteOnlineVanillaRepositoryCompletionTransaction(
+                "jdbc:sqlite:"
+                        + properties.dataDirectory().resolve("namespace-catalog.sqlite"),
+                capacity.threadCap(),
+                capacity.queueCap());
+    }
+
+    @Bean(destroyMethod = "close")
+    LocalBareHostedRepositoryProvisioningAdapter
+            localBareHostedRepositoryProvisioningAdapter(
+                    LocalAuthenticationProperties properties) {
+        LocalAuthenticationProperties.Capacity capacity = properties.sqlite();
+        return new LocalBareHostedRepositoryProvisioningAdapter(
+                properties.dataDirectory().resolve("hosted-repositories"),
+                capacity.threadCap(),
+                capacity.queueCap());
+    }
+
+    @Bean
+    LocalHostedRepositoryReadinessAcl localHostedRepositoryReadinessAcl(
+            LocalBareHostedRepositoryProvisioningAdapter hostedRepositories) {
+        return new LocalHostedRepositoryReadinessAcl(hostedRepositories);
+    }
+
+    @Bean
+    OnlineVanillaRepositoryCreationUseCase onlineVanillaRepositoryCreationUseCase(
+            GroupCatalogAuthorizationPort authorization,
+            JacksonCoreSha256OnlineVanillaRepositoryCreationFingerprint fingerprint,
+            SqliteOnlineVanillaRepositoryCreationBeginTransaction beginTransaction) {
+        return new OnlineVanillaRepositoryCreationUseCase(
+                authorization, fingerprint, beginTransaction);
+    }
+
+    @Bean
+    OnlineVanillaRepositoryCompletionUseCase onlineVanillaRepositoryCompletionUseCase(
+            GroupCatalogAuthorizationPort authorization,
+            SqliteOnlineVanillaRepositoryCompletionTransaction completionTransaction,
+            LocalHostedRepositoryReadinessAcl hostedReadiness) {
+        return new OnlineVanillaRepositoryCompletionUseCase(
+                authorization,
+                completionTransaction,
+                hostedReadiness,
+                completionTransaction);
+    }
+
+    @Bean
+    OnlineVanillaRepositoryReadyCreationCoordinator
+            onlineVanillaRepositoryReadyCreationCoordinator(
+                    OnlineVanillaRepositoryCreationUseCase creation,
+                    OnlineVanillaRepositoryCompletionUseCase completion) {
+        return new OnlineVanillaRepositoryReadyCreationCoordinator(
+                creation, completion);
+    }
+
+    @Bean
     NamespaceCatalogRestHandler namespaceCatalogRestHandler(
             LocalAuthenticationProperties properties,
-            GroupCatalogService groupCatalogService) {
+            GroupCatalogService groupCatalogService,
+            OnlineVanillaRepositoryReadyCreationCoordinator readyCreation) {
         return new NamespaceCatalogRestHandler(
                 properties.publicOrigin(),
-                groupCatalogService);
+                groupCatalogService,
+                readyCreation);
     }
 
     @Bean

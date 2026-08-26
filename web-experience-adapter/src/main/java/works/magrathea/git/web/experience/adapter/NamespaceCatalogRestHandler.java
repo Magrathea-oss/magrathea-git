@@ -20,22 +20,29 @@ import works.magrathea.git.namespace.catalog.application.GroupCatalogResourceNot
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogSiblingConflictException;
 import works.magrathea.git.namespace.catalog.application.GroupPage;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCreationCommand;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryReadyCreationPort;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryReadyCreationPort.Result;
 import works.magrathea.git.namespace.catalog.application.RepositoryCatalogDetail;
 import works.magrathea.git.namespace.catalog.application.RepositoryPage;
 import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.GroupSlug;
 import works.magrathea.git.namespace.catalog.domain.InstallationRootScope;
+import works.magrathea.git.namespace.catalog.domain.RepositoryName;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
+import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCreationIntegrityException;
+import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCreationIntegrityException.Reason;
 
 /**
  * Thin WebFlux RouterFunction adapter for the namespace-catalog group REST API.
  *
  * <p>Adapters follow {@code extract -> delegate -> response}: each handler
- * extracts the principal identity and request value, delegates to the
- * {@link GroupCatalogService} application orchestrator, then maps the outcome to
- * a reactive {@link ServerResponse} through configured codecs. ACL resolution,
- * authorization enforcement, and multi-query orchestration ({@code Mono.zip})
+ * extracts the principal identity and request value, delegates group/read
+ * behavior to {@link GroupCatalogService} and READY Repository creation to
+ * {@link OnlineVanillaRepositoryReadyCreationPort}, then maps the outcome to a
+ * reactive {@link ServerResponse} through configured codecs. ACL resolution,
+ * authorization enforcement, process coordination, and multi-query orchestration
  * live in the application layer; the adapter performs no authorization policy,
  * orchestration, persistence, or domain rules.</p>
  *
@@ -123,35 +130,71 @@ public final class NamespaceCatalogRestHandler {
 
     private final URI publicOrigin;
     private final GroupCatalogService service;
+    private final OnlineVanillaRepositoryReadyCreationPort readyCreation;
     private final int pageLimit;
     private final Supplier<UUID> problemInstanceIds;
 
+    /** Read-only compatibility constructor; Repository creation fails closed. */
     public NamespaceCatalogRestHandler(
             URI publicOrigin,
             GroupCatalogService service) {
-        this(publicOrigin, service, DEFAULT_PAGE_LIMIT, UUID::randomUUID);
+        this(publicOrigin, service, unavailableReadyCreation(),
+                DEFAULT_PAGE_LIMIT, UUID::randomUUID);
+    }
+
+    /** Production constructor with the authoritative READY-creation application boundary. */
+    public NamespaceCatalogRestHandler(
+            URI publicOrigin,
+            GroupCatalogService service,
+            OnlineVanillaRepositoryReadyCreationPort readyCreation) {
+        this(publicOrigin, service, readyCreation,
+                DEFAULT_PAGE_LIMIT, UUID::randomUUID);
     }
 
     public NamespaceCatalogRestHandler(
             URI publicOrigin,
             GroupCatalogService service,
             int pageLimit) {
-        this(publicOrigin, service, pageLimit, UUID::randomUUID);
+        this(publicOrigin, service, unavailableReadyCreation(),
+                pageLimit, UUID::randomUUID);
+    }
+
+    public NamespaceCatalogRestHandler(
+            URI publicOrigin,
+            GroupCatalogService service,
+            OnlineVanillaRepositoryReadyCreationPort readyCreation,
+            int pageLimit) {
+        this(publicOrigin, service, readyCreation, pageLimit, UUID::randomUUID);
     }
 
     /**
-     * Creates the handler with an injectable RFC 9457 instance source.
+     * Creates a read-only handler with an injectable RFC 9457 instance source.
      *
-     * <p>This constructor is a deterministic response-fixture seam. Production constructors keep
-     * fresh opaque random UUIDs and never expose predictable correlation identifiers.</p>
+     * <p>The explicit READY-creation overload must be used by every create-capable
+     * runtime. This compatibility overload fails closed for Repository POSTs.</p>
      */
     public NamespaceCatalogRestHandler(
             URI publicOrigin,
             GroupCatalogService service,
             int pageLimit,
             Supplier<UUID> problemInstanceIds) {
+        this(publicOrigin, service, unavailableReadyCreation(),
+                pageLimit, problemInstanceIds);
+    }
+
+    /**
+     * Creates the handler with authoritative creation and an injectable RFC 9457
+     * instance source. Production uses fresh opaque random problem identifiers.
+     */
+    public NamespaceCatalogRestHandler(
+            URI publicOrigin,
+            GroupCatalogService service,
+            OnlineVanillaRepositoryReadyCreationPort readyCreation,
+            int pageLimit,
+            Supplier<UUID> problemInstanceIds) {
         this.publicOrigin = Objects.requireNonNull(publicOrigin, "publicOrigin");
         this.service = Objects.requireNonNull(service, "service");
+        this.readyCreation = Objects.requireNonNull(readyCreation, "readyCreation");
         this.problemInstanceIds = Objects.requireNonNull(
                 problemInstanceIds, "problemInstanceIds");
         if (!publicOrigin.isAbsolute() || publicOrigin.getHost() == null) {
@@ -162,6 +205,11 @@ public final class NamespaceCatalogRestHandler {
             throw new IllegalArgumentException("pageLimit must be positive");
         }
         this.pageLimit = pageLimit;
+    }
+
+    private static OnlineVanillaRepositoryReadyCreationPort unavailableReadyCreation() {
+        return command -> Mono.error(new IllegalStateException(
+                "READY Repository creation is not configured for this read-only handler"));
     }
 
     public RouterFunction<ServerResponse> routes() {
@@ -264,20 +312,27 @@ public final class NamespaceCatalogRestHandler {
     }
 
     private Mono<ServerResponse> createRepository(ServerRequest request) {
-        return principalId(request)
-                .flatMap(principalId -> request.bodyToMono(CreateRepositoryRequest.class)
-                        .flatMap(payload -> {
-                            String name = validateRepositoryName(payload.name());
-                            GroupId parentId = groupId(request);
-                            return service.createRepository(
-                                    principalId, parentId, name)
-                                    .map(RepositoryCatalogDetail ->
-                                            repositoryDetailRepresentation(
-                                                    RepositoryCatalogDetail));
-                        }))
-                .flatMap(body -> ServerResponse.status(HttpStatus.CREATED)
-                        .contentType(APPLICATION_JSON)
-                        .bodyValue(body))
+        return principalUuid(request)
+                .flatMap(principalId -> {
+                    GroupId parentId = stableGroupId(request);
+                    UUID idempotencyKey = idempotencyKey(request);
+                    return request.bodyToMono(CreateRepositoryRequest.class)
+                            .map(payload -> new OnlineVanillaRepositoryCreationCommand(
+                                    idempotencyKey,
+                                    principalId,
+                                    parentId,
+                                    new RepositoryName(
+                                            validateRepositoryName(payload.name()))));
+                })
+                .flatMap(readyCreation::createReady)
+                .flatMap(result -> {
+                    String location = String.format(
+                            REPOSITORY_FETCH_TEMPLATE,
+                            result.repositoryId().value().toString());
+                    return ServerResponse.created(URI.create(location))
+                            .contentType(APPLICATION_JSON)
+                            .bodyValue(readyRepositoryRepresentation(result, location));
+                })
                 .onErrorResume(this::problemResponse);
     }
 
@@ -290,6 +345,19 @@ public final class NamespaceCatalogRestHandler {
                         .contentType(APPLICATION_JSON)
                         .bodyValue(body))
                 .onErrorResume(this::problemResponse);
+    }
+
+    private ReadyRepositoryResponse readyRepositoryRepresentation(
+            Result result, String relativeLocation) {
+        String self = publicOrigin.resolve(relativeLocation).toASCIIString();
+        return new ReadyRepositoryResponse(
+                result.repositoryId().value().toString(),
+                result.parentGroupId().value().toString(),
+                result.repositoryName().value(),
+                result.repositoryKind().name(),
+                result.repositoryState().name(),
+                result.canonicalRoute(),
+                new ReadyLinks(new ReadySelfLink(self, false)));
     }
 
     /**
@@ -573,12 +641,60 @@ public final class NamespaceCatalogRestHandler {
                         "authentication is required")));
     }
 
+    private static Mono<UUID> principalUuid(ServerRequest request) {
+        return principalId(request).map(name -> {
+            try {
+                UUID principalId = UUID.fromString(name);
+                if (!principalId.toString().equals(name)) {
+                    throw new IllegalArgumentException("Non-canonical principal UUID");
+                }
+                return principalId;
+            } catch (IllegalArgumentException failure) {
+                throw new GroupCatalogAuthorizationDeniedException(
+                        "authenticated principal is not a canonical UUID");
+            }
+        });
+    }
+
     private static GroupId groupId(ServerRequest request) {
         String value = request.pathVariable("groupId");
         try {
             return GroupId.of(java.util.UUID.fromString(value));
         } catch (IllegalArgumentException failure) {
             throw new ResourceNotFoundException("group is absent or not readable");
+        }
+    }
+
+    private static GroupId stableGroupId(ServerRequest request) {
+        String value = request.pathVariable("groupId");
+        try {
+            UUID parsed = UUID.fromString(value);
+            if (!parsed.toString().equals(value)) {
+                throw new IllegalArgumentException("Non-canonical GroupId");
+            }
+            return GroupId.of(parsed);
+        } catch (IllegalArgumentException failure) {
+            throw new ResourceNotFoundException("group is absent or not readable");
+        }
+    }
+
+    private static UUID idempotencyKey(ServerRequest request) {
+        java.util.List<String> values =
+                request.headers().header("Idempotency-Key");
+        if (values.size() != 1) {
+            throw new IllegalArgumentException(
+                    "exactly one Idempotency-Key header is required");
+        }
+        String value = values.getFirst();
+        try {
+            UUID parsed = UUID.fromString(value);
+            if (!parsed.toString().equals(value)) {
+                throw new IllegalArgumentException("Non-canonical Idempotency-Key");
+            }
+            return parsed;
+        } catch (IllegalArgumentException failure) {
+            throw new IllegalArgumentException(
+                    "Idempotency-Key must be a canonical lowercase UUID", failure);
         }
     }
 
@@ -619,7 +735,9 @@ public final class NamespaceCatalogRestHandler {
                     "Resource Not Found",
                     "The requested resource does not exist or is not readable.");
         }
-        if (error instanceof GroupCatalogSiblingConflictException) {
+        if (error instanceof GroupCatalogSiblingConflictException
+                || error instanceof OnlineVanillaRepositoryCreationIntegrityException integrity
+                        && integrity.reason() == Reason.SIBLING_CONFLICT) {
             return problem(HttpStatus.CONFLICT,
                     "urn:magrathea-git:problem:sibling-conflict",
                     "Sibling Conflict",
@@ -657,6 +775,39 @@ public final class NamespaceCatalogRestHandler {
         return ServerResponse.status(status)
                 .contentType(APPLICATION_PROBLEM_JSON)
                 .bodyValue(body);
+    }
+
+    /** Exact ordered successful READY-creation response protocol. */
+    private record ReadyRepositoryResponse(
+            String repositoryId,
+            String parentGroupId,
+            String name,
+            String repositoryKind,
+            String repositoryState,
+            String canonicalPath,
+            ReadyLinks _links) {
+
+        private ReadyRepositoryResponse {
+            Objects.requireNonNull(repositoryId, "repositoryId");
+            Objects.requireNonNull(parentGroupId, "parentGroupId");
+            Objects.requireNonNull(name, "name");
+            Objects.requireNonNull(repositoryKind, "repositoryKind");
+            Objects.requireNonNull(repositoryState, "repositoryState");
+            Objects.requireNonNull(canonicalPath, "canonicalPath");
+            Objects.requireNonNull(_links, "_links");
+        }
+    }
+
+    private record ReadyLinks(ReadySelfLink self) {
+        private ReadyLinks {
+            Objects.requireNonNull(self, "self");
+        }
+    }
+
+    private record ReadySelfLink(String href, boolean templated) {
+        private ReadySelfLink {
+            Objects.requireNonNull(href, "href");
+        }
     }
 
     /** Inbound transport shape for {@code POST /api/groups}; never used for policy. */

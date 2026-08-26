@@ -20,6 +20,7 @@ import works.magrathea.git.namespace.catalog.repository.application.NamespaceCat
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryRouteProjectionQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
 
 /**
@@ -56,7 +57,7 @@ public final class GroupCatalogService
     private final NamespaceGroupCatalogQueryRepository queries;
     private final GroupCatalogAuthorizationPort authorizationPort;
     private final NamespaceCatalogCommandRepository repositoryCommands;
-    private final NamespaceCatalogQueryRepository repositoryQueries;
+    private final QueryRepositoryRouteProjectionsUseCase repositoryRouteProjections;
     private final RepositoryIdentityResolutionPort repositoryIdentityResolution;
     private final CurrentRepositoryReadAuthorizationPort repositoryReadAuthorization;
     private final RepositoryDetailProjectionPort repositoryDetailProjection;
@@ -120,8 +121,11 @@ public final class GroupCatalogService
                 authorizationPort, "authorizationPort");
         this.repositoryCommands = Objects.requireNonNull(
                 repositoryCommands, "repositoryCommands");
-        this.repositoryQueries = Objects.requireNonNull(
-                repositoryQueries, "repositoryQueries");
+        Objects.requireNonNull(repositoryQueries, "repositoryQueries");
+        this.repositoryRouteProjections = new QueryRepositoryRouteProjectionsUseCase(
+                requirePort(
+                        repositoryQueries,
+                        RepositoryRouteProjectionQueryRepository.class));
         this.repositoryIdentityResolution = Objects.requireNonNull(
                 repositoryIdentityResolution, "repositoryIdentityResolution");
         this.repositoryReadAuthorization = Objects.requireNonNull(
@@ -202,27 +206,21 @@ public final class GroupCatalogService
             throw new IllegalArgumentException("page limit must be positive");
         }
         return queries.findGroupById(groupId)
-                .flatMap(group -> {
-                    NamespacePath groupPath =
-                            new NamespacePath(group.route().segments());
-                    // The storage adapter applies LIMIT limit+1 at the SQL query
-                    // level (findRepositoriesIn(groupPath, limit)), so collecting
-                    // the Flux never materializes more than limit+1 rows.
-                    return queries.findRepositoriesIn(groupPath, limit)
-                            .map(row -> new RepositoryListItem(
-                                    row.repositoryId(),
-                                    row.name(),
-                                    row.canonicalPath().canonicalPath()))
-                            .collectList()
-                            .map(items -> {
-                                boolean hasMore = items.size() > limit;
-                                List<RepositoryListItem> bounded = hasMore
-                                        ? List.copyOf(items.subList(0, limit))
-                                        : items;
-                                return new RepositoryPage(
-                                        bounded, limit, hasMore);
-                            });
-                });
+                .flatMap(ignored -> repositoryRouteProjections
+                        .execute(groupId, Math.addExact(limit, 1))
+                        .map(projection -> new RepositoryListItem(
+                                projection.repositoryId().value(),
+                                projection.repositoryName().value(),
+                                projection.canonicalRoute()))
+                        .collectList()
+                        .map(items -> {
+                            boolean hasMore = items.size() > limit;
+                            List<RepositoryListItem> bounded = hasMore
+                                    ? List.copyOf(items.subList(0, limit))
+                                    : items;
+                            return new RepositoryPage(
+                                    bounded, limit, hasMore);
+                        }));
     }
 
     // ---------------------------------------------------------------------
@@ -386,7 +384,12 @@ public final class GroupCatalogService
      * in the shared sibling namespace fails with a typed sibling-conflict that
      * the REST surface maps to HTTP 409. An absent parent collapses to the
      * concealed {@link GroupCatalogResourceNotFoundException}.</p>
+     *
+     * @deprecated Residual legacy compatibility debt. The production Repository
+     *     POST route delegates to {@link OnlineVanillaRepositoryReadyCreationPort}
+     *     and never invokes this route-keyed {@code RepositoryRow} path.
      */
+    @Deprecated(forRemoval = false)
     public Mono<RepositoryCatalogDetail> createRepository(
             String principalId, GroupId parentGroupId, String repositoryName) {
         Objects.requireNonNull(principalId, "principalId");

@@ -55,7 +55,7 @@ public final class VanillaGraphicalWebSteps {
     private String lastGroupId;
     private final Map<String, GroupId> seededGroupIds = new HashMap<>();
 
-    @Before("@REQ-WEB-010 or @REQ-WEB-011 or @REQ-WEB-012 or @REQ-WEB-013 or @REQ-WEB-014 or @REQ-WEB-015 or @REQ-WEB-016 or @REQ-WEB-017 or @REQ-WEB-019 or @REQ-WEB-021 or @REQ-WEB-022 or @REQ-WEB-023 or @REQ-WEB-024 or @REQ-WEB-025 or @REQ-WEB-026 or @REQ-WEB-027 or @REQ-WEB-028 or @REQ-WEB-029")
+    @Before("@REQ-WEB-010 or @REQ-WEB-011 or @REQ-WEB-012 or @REQ-WEB-013 or @REQ-WEB-014 or @REQ-WEB-015 or @REQ-WEB-016 or @REQ-WEB-017 or @REQ-WEB-019 or @REQ-WEB-021 or @REQ-WEB-023 or @REQ-WEB-024 or @REQ-WEB-025 or @REQ-WEB-026 or @REQ-WEB-027 or @REQ-WEB-028 or @REQ-WEB-029")
     public void startGroupCatalog() throws IOException {
         harness = new NamespaceCatalogRestAcceptanceHarness();
         harness.start("86bbc59a-fdb8-47f7-9254-ece0389a637d",
@@ -63,7 +63,7 @@ public final class VanillaGraphicalWebSteps {
         SharedScenarioContext.namespaceCatalogRestHarness = harness;
     }
 
-    @After("@REQ-WEB-010 or @REQ-WEB-011 or @REQ-WEB-012 or @REQ-WEB-013 or @REQ-WEB-014 or @REQ-WEB-015 or @REQ-WEB-016 or @REQ-WEB-017 or @REQ-WEB-019 or @REQ-WEB-021 or @REQ-WEB-022 or @REQ-WEB-023 or @REQ-WEB-024 or @REQ-WEB-025 or @REQ-WEB-026 or @REQ-WEB-027 or @REQ-WEB-028 or @REQ-WEB-029")
+    @After("@REQ-WEB-010 or @REQ-WEB-011 or @REQ-WEB-012 or @REQ-WEB-013 or @REQ-WEB-014 or @REQ-WEB-015 or @REQ-WEB-016 or @REQ-WEB-017 or @REQ-WEB-019 or @REQ-WEB-021 or @REQ-WEB-023 or @REQ-WEB-024 or @REQ-WEB-025 or @REQ-WEB-026 or @REQ-WEB-027 or @REQ-WEB-028 or @REQ-WEB-029")
     public void stopGroupCatalog() throws IOException {
         SharedScenarioContext.namespaceCatalogRestHarness = null;
         SharedScenarioContext.repositoryResponse = null;
@@ -265,6 +265,11 @@ public final class VanillaGraphicalWebSteps {
 
     @Given("root group {string} has stable GroupId {string}")
     public void rootGroupHasStableGroupId(String slug, String groupId) {
+        if (SharedScenarioContext.reqWeb022ReadyCreationHarness != null) {
+            SharedScenarioContext.reqWeb022ReadyCreationHarness
+                    .seedRootGroup(slug, groupId);
+            return;
+        }
         seedRootGroup(slug, groupId);
     }
 

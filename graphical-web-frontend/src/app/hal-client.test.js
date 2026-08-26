@@ -2,6 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createHalClient } from './hal-client.js';
 
 const LEGACY_EXCHANGE_PATH = '/_internal/local-credential-exchange';
+const FIRST_IDEMPOTENCY_KEY = '123e4567-e89b-42d3-a456-426614174000';
+const SECOND_IDEMPOTENCY_KEY = '987f6543-e21b-42d3-a456-426614174999';
+const CANONICAL_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 function response(body = { _links: {} }, status = 200) {
   return {
@@ -172,39 +175,109 @@ describe('hal-client create affordances (REQ-WEB-020)', () => {
     expect(JSON.parse(createCall.init.body)).toEqual({ slug: 'platform' });
   });
 
-  it('createRepository posts the admitted name to the advertised create-repository href on the repository-listing surface', async () => {
-    // The real backend (NamespaceCatalogRestHandler) advertises create-repository
-    // only on the repository-listing surface (GET /api/groups/{parentGroupId}/repositories),
-    // never on a group detail. createRepository therefore fetches the repository-listing
-    // href, reads its advertised create-repository link, and POSTs the admitted name
-    // to that exact advertised href (REPOSITORY_LISTING_ROUTE).
+  it('createRepository posts unchanged name-only JSON with one canonical idempotency key to the advertised href (REQ-WEB-022)', async () => {
+    // The real backend advertises create-repository only on the repository-listing
+    // surface. The client must follow that exact affordance while preserving the
+    // REQ-WEB-020 bearer and JSON transport contract.
+    const listingHref = '/api/groups/1/repositories';
+    const createHref = '/api/groups/1/repositories/create';
     const calls = [];
+    const randomUUID = vi.fn(() => FIRST_IDEMPOTENCY_KEY);
     const fetchMock = vi.fn(async (path, init = {}) => {
       calls.push({ path, init });
-      if (path === '/api/groups/1/repositories') {
-        if (init.method === 'POST') {
-          return response({ name: 'road-runner', _links: {} });
-        }
+      if (path === listingHref) {
         return response({
           repositories: [],
-          _links: { 'urn:magrathea-git:rel:create-repository': { href: '/api/groups/1/repositories' } },
+          _links: { 'urn:magrathea-git:rel:create-repository': { href: createHref } },
         });
       }
       return response({ name: 'road-runner', _links: {} });
     });
+    vi.stubGlobal('crypto', { randomUUID });
     vi.stubGlobal('fetch', fetchMock);
     const client = createHalClient({ getToken: () => 'test-only-memory-token' });
 
-    const created = await client.createRepository('/api/groups/1/repositories', 'road-runner');
+    const created = await client.createRepository(listingHref, 'road-runner');
 
     expect(created.name).toBe('road-runner');
     const [listingCall, createCall] = calls;
-    expect(listingCall.path).toBe('/api/groups/1/repositories');
-    expect(listingCall.init.method).toBeUndefined();
-    expect(createCall.path).toBe('/api/groups/1/repositories');
-    expect(createCall.init.method).toBe('POST');
-    expect(new Headers(createCall.init.headers).get('content-type')).toContain('application/json');
-    expect(JSON.parse(createCall.init.body)).toEqual({ name: 'road-runner' });
+    const createHeaders = new Headers(createCall.init.headers);
+    expect({
+      listingPath: listingCall.path,
+      listingMethod: listingCall.init.method,
+      createPath: createCall.path,
+      createMethod: createCall.init.method,
+      headerCount: [...createHeaders.entries()].length,
+      authorization: createHeaders.get('authorization'),
+      contentType: createHeaders.get('content-type'),
+      idempotencyKey: createHeaders.get('idempotency-key'),
+      idempotencyKeyIsCanonical: CANONICAL_UUID.test(createHeaders.get('idempotency-key') ?? ''),
+      body: createCall.init.body,
+      generatedKeyCount: randomUUID.mock.calls.length,
+    }).toEqual({
+      listingPath: listingHref,
+      listingMethod: undefined,
+      createPath: createHref,
+      createMethod: 'POST',
+      headerCount: 3,
+      authorization: 'Bearer test-only-memory-token',
+      contentType: 'application/json',
+      idempotencyKey: FIRST_IDEMPOTENCY_KEY,
+      idempotencyKeyIsCanonical: true,
+      body: '{"name":"road-runner"}',
+      generatedKeyCount: 1,
+    });
+  });
+
+  it('reuses the pending idempotency key and byte-identical body after a lost repository POST response (REQ-WEB-022)', async () => {
+    const listingHref = '/api/groups/1/repositories';
+    const createHref = '/api/groups/1/repositories/create';
+    const calls = [];
+    const randomUUID = vi
+      .fn()
+      .mockReturnValueOnce(FIRST_IDEMPOTENCY_KEY)
+      .mockReturnValueOnce(SECOND_IDEMPOTENCY_KEY);
+    let postAttempt = 0;
+    const fetchMock = vi.fn(async (path, init = {}) => {
+      calls.push({ path, init });
+      if (path === listingHref && init.method !== 'POST') {
+        return response({
+          repositories: [],
+          _links: { 'urn:magrathea-git:rel:create-repository': { href: createHref } },
+        });
+      }
+      if (path === createHref && init.method === 'POST') {
+        postAttempt += 1;
+        if (postAttempt === 1) {
+          throw new TypeError('connection lost after repository POST dispatch');
+        }
+        return response({ name: 'road-runner', _links: {} });
+      }
+      throw new Error(`unexpected request: ${init.method ?? 'GET'} ${path}`);
+    });
+    vi.stubGlobal('crypto', { randomUUID });
+    vi.stubGlobal('fetch', fetchMock);
+    const client = createHalClient({ getToken: () => 'test-only-memory-token' });
+
+    await expect(client.createRepository(listingHref, 'road-runner')).rejects.toThrow(
+      'connection lost after repository POST dispatch',
+    );
+    await expect(client.createRepository(listingHref, 'road-runner')).resolves.toMatchObject({
+      name: 'road-runner',
+    });
+
+    const postCalls = calls.filter(({ path, init }) => path === createHref && init.method === 'POST');
+    expect({
+      postPaths: postCalls.map(({ path }) => path),
+      bodies: postCalls.map(({ init }) => init.body),
+      idempotencyKeys: postCalls.map(({ init }) => new Headers(init.headers).get('idempotency-key')),
+      generatedKeyCount: randomUUID.mock.calls.length,
+    }).toEqual({
+      postPaths: [createHref, createHref],
+      bodies: ['{"name":"road-runner"}', '{"name":"road-runner"}'],
+      idempotencyKeys: [FIRST_IDEMPOTENCY_KEY, FIRST_IDEMPOTENCY_KEY],
+      generatedKeyCount: 1,
+    });
   });
 
   it('refuses to create a repository when the repository-listing advertises no create-repository affordance', async () => {

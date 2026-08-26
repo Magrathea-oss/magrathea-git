@@ -106,4 +106,10 @@ public final class SharedScenarioContext {
      * REQ-WEB-023.
      */
     public static java.util.Map<String, works.magrathea.git.namespace.catalog.domain.GroupId> repositorySeededGroupIds;
+
+    /**
+     * Focused in-process production-security harness for the REQ-WEB-022 READY
+     * creation and exact-replay slice.
+     */
+    public static ReqWeb022ReadyCreationAcceptanceHarness reqWeb022ReadyCreationHarness;
 }

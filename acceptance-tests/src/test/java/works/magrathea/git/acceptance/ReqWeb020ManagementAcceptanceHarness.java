@@ -13,6 +13,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.Principal;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -59,15 +63,23 @@ import reactor.netty.DisposableServer;
 import reactor.netty.http.server.HttpServer;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
+import works.magrathea.git.bootstrap.LocalHostedRepositoryReadinessAcl;
 import works.magrathea.git.bootstrap.ReqWeb020SecurityBridge;
 import works.magrathea.git.bootstrap.ReqWeb020SecurityBridge.RuntimeSurface;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCompletionUseCase;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCreationUseCase;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryReadyCreationCoordinator;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
+import works.magrathea.git.namespace.catalog.infrastructure.JacksonCoreSha256OnlineVanillaRepositoryCreationFingerprint;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
+import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCompletionTransaction;
+import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCreationBeginTransaction;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
+import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryProvisioningAdapter;
 import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
 import works.magrathea.git.web.experience.adapter.OidcApiHttpAdapter;
 
@@ -98,6 +110,8 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
     private static final ObjectMapper JSON = JsonMapper.builder().build();
     private static final String EXPECTED_ORIGIN = "https://git.example.test";
     private static final String TEST_BEARER = "TEST_ONLY_REQ_WEB_020_MEMORY_BEARER";
+    private static final String TEST_PRINCIPAL_ID =
+            "86bbc59a-fdb8-47f7-9254-ece0389a637d";
     private static final String AUTHORIZATION = "Bearer " + TEST_BEARER;
     private static final String HAL = "application/hal+json";
 
@@ -118,8 +132,13 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
             "href=\"(/app/assets/[^\"]+\\.css)\"");
 
     private Path database;
+    private Path hostedRoot;
     private SqliteNamespaceCatalogAdapter adapter;
+    private SqliteOnlineVanillaRepositoryCreationBeginTransaction beginTransaction;
+    private SqliteOnlineVanillaRepositoryCompletionTransaction completionTransaction;
+    private LocalBareHostedRepositoryProvisioningAdapter hostedRepositories;
     private GroupCatalogService catalog;
+    private OnlineVanillaRepositoryReadyCreationCoordinator readyCreation;
     private NamespaceCatalogRestHandler handler;
     private RouterFunction<ServerResponse> routes;
     private DisposableServer server;
@@ -140,6 +159,9 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
     private Map<String, Object> engineeringSnapshot;
     private Map<String, Object> desktopSnapshot;
     private Map<String, Object> mobileSnapshot;
+    private String repositoryCreationExchangeSnapshot = "unavailable";
+    private Map<String, Object> repositoryCreationDurableSnapshot = Map.of();
+    private Map<String, Object> repositoryCreationProjectionSnapshot = Map.of();
 
     void start(String declaredOrigin) throws IOException {
         requireEquals(EXPECTED_ORIGIN, declaredOrigin,
@@ -157,7 +179,7 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                         "Labelled test-only bearer did not match the labelled credential"));
             }
             return Mono.just(UsernamePasswordAuthenticationToken.authenticated(
-                    "test-only-collaborator",
+                    TEST_PRINCIPAL_ID,
                     null,
                     List.of(new SimpleGrantedAuthority(
                             ReqWeb020SecurityBridge.oidcBoundPrincipalAuthority()))));
@@ -167,7 +189,9 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                 "The shared packaged-web adapter is not wired");
 
         database = Files.createTempFile("req-web-020-", ".sqlite");
-        adapter = new SqliteNamespaceCatalogAdapter("jdbc:sqlite:" + database, 1, 16);
+        hostedRoot = Files.createTempDirectory("req-web-020-hosted-");
+        String jdbcUrl = "jdbc:sqlite:" + database;
+        adapter = new SqliteNamespaceCatalogAdapter(jdbcUrl, 1, 16);
         adapter.initialize().block();
         GroupCatalogAuthorizationPort port = (principalIdValue, groupId) ->
                 Mono.just(Set.of(
@@ -177,9 +201,31 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                         "READ_REPOSITORY"));
         catalog = new GroupCatalogService(
                 adapter, adapter, port, adapter, adapter);
+        beginTransaction =
+                new SqliteOnlineVanillaRepositoryCreationBeginTransaction(
+                        jdbcUrl, 1, 16);
+        completionTransaction =
+                new SqliteOnlineVanillaRepositoryCompletionTransaction(
+                        jdbcUrl, 1, 16);
+        hostedRepositories = new LocalBareHostedRepositoryProvisioningAdapter(
+                hostedRoot, 1, 16);
+        OnlineVanillaRepositoryCreationUseCase creation =
+                new OnlineVanillaRepositoryCreationUseCase(
+                        port,
+                        new JacksonCoreSha256OnlineVanillaRepositoryCreationFingerprint(),
+                        beginTransaction);
+        OnlineVanillaRepositoryCompletionUseCase completion =
+                new OnlineVanillaRepositoryCompletionUseCase(
+                        port,
+                        completionTransaction,
+                        new LocalHostedRepositoryReadinessAcl(hostedRepositories),
+                        completionTransaction);
+        readyCreation = new OnlineVanillaRepositoryReadyCreationCoordinator(
+                creation, completion);
 
         startLiveSocket(surface);
-        handler = new NamespaceCatalogRestHandler(runtimeOrigin, catalog);
+        handler = new NamespaceCatalogRestHandler(
+                runtimeOrigin, catalog, readyCreation);
         routes = surface.routes().and(handler.routes());
         WebHandler secured = securedHandler(routes, surface);
         liveHandler.set(slowableHandler(secured));
@@ -268,7 +314,12 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         browser.openCreateDisclosure("platform");
         browser.waitForText("Repository name");
         browser.fillAndSubmitForm("Create repository", "road-runner");
-        browser.waitForText("road-runner");
+        try {
+            browser.waitForText("road-runner");
+        } catch (AssertionError timeout) {
+            throw repositoryCreationFailure(timeout);
+        }
+        captureRepositoryCreationEvidence();
         browser.openCreateDisclosure("platform");
         Map<String, Object> platform = browser.snapshot();
         require(stringList(platform, "visibleEntityLabels").contains("road-runner")
@@ -761,6 +812,12 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                     packagedBundle == null ? "unavailable" : sha256(packagedBundle));
             report.put("browser", browser == null ? "unavailable" : browser.product());
             report.put("securityProbeCount", securityProbeCount);
+            report.put("repositoryCreationExchange",
+                    repositoryCreationExchangeSnapshot);
+            report.put("repositoryCreationDurableState",
+                    repositoryCreationDurableSnapshot);
+            report.put("repositoryCreationProjection",
+                    repositoryCreationProjectionSnapshot);
             report.put("apiRequestCount", browser == null ? 0
                     : apiRequestTotal + apiRequestCount());
             report.put("reloadLostBearer", reloadLostBearer);
@@ -775,6 +832,84 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                     StandardCharsets.UTF_8);
         } catch (IOException failure) {
             throw new IllegalStateException("Management acceptance evidence could not be written", failure);
+        }
+    }
+
+    private void captureRepositoryCreationEvidence() {
+        repositoryCreationExchangeSnapshot =
+                browser.repositoryCreationDiagnostics();
+        repositoryCreationDurableSnapshot = Map.copyOf(durableCreationState());
+        Map<String, Object> projection = new LinkedHashMap<>();
+        Map<String, Object> listing = liveApi(
+                "/api/groups/" + lastCreatedSubgroupId() + "/repositories",
+                "GET", null);
+        Map<String, Object> detail = liveApi(
+                "/api/groups/" + lastCreatedSubgroupId(), "GET", null);
+        projection.put("repositoryListing", listing.get("repositories"));
+        projection.put("groupDetailRepositories", detail.get("repositories"));
+        repositoryCreationProjectionSnapshot = Map.copyOf(projection);
+    }
+
+    private AssertionError repositoryCreationFailure(AssertionError timeout) {
+        Map<String, Object> projection = new LinkedHashMap<>();
+        Map<String, Object> listing = liveApi(
+                "/api/groups/" + lastCreatedSubgroupId() + "/repositories",
+                "GET", null);
+        Map<String, Object> detail = liveApi(
+                "/api/groups/" + lastCreatedSubgroupId(), "GET", null);
+        projection.put("repositoryListing", listing.get("repositories"));
+        projection.put("groupDetailRepositories", detail.get("repositories"));
+        return new AssertionError(
+                "Repository create did not become visible; browserExchange="
+                        + browser.repositoryCreationDiagnostics()
+                        + "; durableState=" + durableCreationState()
+                        + "; subsequentProjection=" + projection,
+                timeout);
+    }
+
+    private Map<String, Object> durableCreationState() {
+        Map<String, Object> state = new LinkedHashMap<>();
+        try (Connection connection = DriverManager.getConnection(
+                "jdbc:sqlite:" + database)) {
+            for (String table : List.of(
+                    "namespace_repository_catalog",
+                    "namespace_stable_sibling_reservation",
+                    "current_repository_permission_grant",
+                    "vanilla_repository_creation_wal",
+                    "catalog_repository",
+                    "namespace_sibling_reservation",
+                    "vanilla_repository_provisioning")) {
+                state.put(table, tableCount(connection, table));
+            }
+        } catch (SQLException failure) {
+            state.put("sqliteDiagnosticFailure", failure.getMessage());
+        }
+        try (var paths = Files.list(hostedRoot)) {
+            state.put("hostedJgitEntries", paths.count());
+        } catch (IOException failure) {
+            state.put("hostedJgitDiagnosticFailure", failure.getMessage());
+        }
+        return state;
+    }
+
+    private static Object tableCount(Connection connection, String table)
+            throws SQLException {
+        try (var tableQuery = connection.prepareStatement("""
+                SELECT COUNT(*)
+                FROM sqlite_master
+                WHERE type = 'table' AND name = ?
+                """)) {
+            tableQuery.setString(1, table);
+            try (ResultSet result = tableQuery.executeQuery()) {
+                if (!result.next() || result.getLong(1) == 0L) {
+                    return "absent";
+                }
+            }
+        }
+        try (var countQuery = connection.createStatement();
+                ResultSet result = countQuery.executeQuery(
+                        "SELECT COUNT(*) FROM " + table)) {
+            return result.next() ? result.getLong(1) : 0L;
         }
     }
 
@@ -1067,10 +1202,40 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
     }
 
     private record BrowserRequest(
+            String requestId,
             String url,
             String path,
             String method,
-            boolean authorizationPresent) {
+            Map<String, String> headers,
+            String body) {
+
+        private boolean authorizationPresent() {
+            return headers.keySet().stream().anyMatch(
+                    name -> name.equalsIgnoreCase(HttpHeaders.AUTHORIZATION));
+        }
+    }
+
+    private static final class BrowserResponse {
+        private final int status;
+        private final String mediaType;
+        private final Map<String, String> headers;
+        private volatile String body = "<pending>";
+
+        private BrowserResponse(
+                int status, String mediaType, Map<String, String> headers) {
+            this.status = status;
+            this.mediaType = mediaType;
+            this.headers = headers;
+        }
+
+        private Map<String, Object> diagnostic() {
+            Map<String, Object> value = new LinkedHashMap<>();
+            value.put("status", status);
+            value.put("mediaType", mediaType);
+            value.put("headers", headers);
+            value.put("body", body);
+            return value;
+        }
     }
 
     @Override
@@ -1091,6 +1256,34 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         try {
             if (server != null) {
                 server.disposeNow(Duration.ofSeconds(5));
+            }
+        } catch (Exception closeFailure) {
+            failure = preserve(failure, closeFailure);
+        }
+        for (AutoCloseable closeable : new AutoCloseable[] {
+                completionTransaction,
+                beginTransaction,
+                hostedRepositories,
+                adapter}) {
+            if (closeable == null) {
+                continue;
+            }
+            try {
+                closeable.close();
+            } catch (Exception closeFailure) {
+                failure = preserve(failure, closeFailure);
+            }
+        }
+        try {
+            if (database != null) {
+                Files.deleteIfExists(database);
+            }
+            if (hostedRoot != null && Files.exists(hostedRoot)) {
+                try (var paths = Files.walk(hostedRoot)) {
+                    for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) {
+                        Files.deleteIfExists(path);
+                    }
+                }
             }
         } catch (Exception closeFailure) {
             failure = preserve(failure, closeFailure);
@@ -1263,6 +1456,8 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                 new ConcurrentHashMap<>();
         private final List<String> failures = new CopyOnWriteArrayList<>();
         private final List<BrowserRequest> requests = new CopyOnWriteArrayList<>();
+        private final Map<String, BrowserResponse> responses =
+                new ConcurrentHashMap<>();
         private final List<String> resourceUrls = new CopyOnWriteArrayList<>();
         private final ExecutorService events = Executors.newVirtualThreadPerTaskExecutor();
         private final StringBuilder fragmentedText = new StringBuilder();
@@ -1696,6 +1891,8 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                             () -> handlePausedResponse(params));
                     case "Network.requestWillBeSent" -> recordRequest(params);
                     case "Network.responseReceived" -> recordResponse(params);
+                    case "Network.loadingFinished" -> events.submit(
+                            () -> recordResponseBody(params));
                     case "Runtime.exceptionThrown" -> failures.add(
                             "Chrome runtime exception");
                     default -> {
@@ -1783,15 +1980,15 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
             } catch (IllegalArgumentException ignored) {
                 return;
             }
-            Map<String, Object> headers = request.get("headers") instanceof Map<?, ?>
-                    ? map(request.get("headers")) : Map.of();
-            boolean authorization = headers.keySet().stream()
-                    .anyMatch(name -> name.equalsIgnoreCase(HttpHeaders.AUTHORIZATION));
+            Map<String, String> headers = stringHeaders(request.get("headers"));
             requests.add(new BrowserRequest(
+                    String.valueOf(params.get("requestId")),
                     url,
                     uri.getPath() == null ? "" : uri.getPath(),
                     String.valueOf(request.get("method")),
-                    authorization));
+                    headers,
+                    request.get("postData") == null
+                            ? "" : String.valueOf(request.get("postData"))));
             if ("http".equals(uri.getScheme()) || "https".equals(uri.getScheme())) {
                 resourceUrls.add(url);
             }
@@ -1799,12 +1996,78 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
 
         private void recordResponse(Map<String, Object> params) {
             Map<String, Object> response = map(params.get("response"));
-            Map<String, Object> headers = response.get("headers") instanceof Map<?, ?>
-                    ? map(response.get("headers")) : Map.of();
+            Map<String, String> headers = stringHeaders(response.get("headers"));
             if (headers.keySet().stream().anyMatch(
                     name -> name.equalsIgnoreCase(HttpHeaders.SET_COOKIE))) {
                 setCookieObserved = true;
             }
+            Number status = response.get("status") instanceof Number number
+                    ? number : Integer.valueOf(0);
+            responses.put(String.valueOf(params.get("requestId")),
+                    new BrowserResponse(
+                            status.intValue(),
+                            String.valueOf(response.getOrDefault("mimeType", "")),
+                            headers));
+        }
+
+        private void recordResponseBody(Map<String, Object> params) {
+            String requestId = String.valueOf(params.get("requestId"));
+            BrowserResponse response = responses.get(requestId);
+            BrowserRequest request = requests.stream()
+                    .filter(candidate -> candidate.requestId().equals(requestId))
+                    .findFirst().orElse(null);
+            if (response == null || request == null
+                    || !request.path().startsWith("/api/")) {
+                return;
+            }
+            try {
+                Map<String, Object> bodyResult = command(
+                        "Network.getResponseBody", Map.of("requestId", requestId));
+                String body = String.valueOf(bodyResult.getOrDefault("body", ""));
+                response.body = Boolean.TRUE.equals(bodyResult.get("base64Encoded"))
+                        ? new String(Base64.getDecoder().decode(body), StandardCharsets.UTF_8)
+                        : body;
+            } catch (Exception failure) {
+                response.body = "<unavailable: " + failure.getMessage() + ">";
+            }
+        }
+
+        private String repositoryCreationDiagnostics() {
+            List<BrowserRequest> repositoryPosts = requests.stream()
+                    .filter(request -> "POST".equals(request.method()))
+                    .filter(request -> request.path().matches(
+                            "/api/groups/[0-9a-fA-F-]+/repositories"))
+                    .toList();
+            repositoryPosts.forEach(request -> {
+                BrowserResponse response = responses.get(request.requestId());
+                if (response != null && "<pending>".equals(response.body)) {
+                    recordResponseBody(Map.of("requestId", request.requestId()));
+                }
+            });
+            List<Map<String, Object>> diagnostics = repositoryPosts.stream()
+                    .map(request -> {
+                        Map<String, Object> value = new LinkedHashMap<>();
+                        value.put("method", request.method());
+                        value.put("url", request.url());
+                        value.put("headers", request.headers());
+                        value.put("body", request.body());
+                        BrowserResponse response = responses.get(request.requestId());
+                        value.put("response", response == null
+                                ? "absent" : response.diagnostic());
+                        return value;
+                    })
+                    .toList();
+            return diagnostics.isEmpty() ? "absent" : diagnostics.toString();
+        }
+
+        private static Map<String, String> stringHeaders(Object rawHeaders) {
+            if (!(rawHeaders instanceof Map<?, ?>)) {
+                return Map.of();
+            }
+            Map<String, String> result = new LinkedHashMap<>();
+            map(rawHeaders).forEach(
+                    (name, value) -> result.put(name, String.valueOf(value)));
+            return Map.copyOf(result);
         }
 
         private void assertHealthy() {

@@ -22,6 +22,9 @@ import tools.jackson.databind.json.JsonMapper;
 import works.magrathea.git.namespace.catalog.application.CurrentRepositoryReadAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCompletionUseCase;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCreationUseCase;
+import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryReadyCreationCoordinator;
 import works.magrathea.git.namespace.catalog.application.RepositoryReadDecision;
 import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
@@ -29,12 +32,17 @@ import works.magrathea.git.namespace.catalog.domain.GroupSlug;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.domain.RepositoryId;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
+import works.magrathea.git.namespace.catalog.infrastructure.JacksonCoreSha256OnlineVanillaRepositoryCreationFingerprint;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
+import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCompletionTransaction;
+import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCreationBeginTransaction;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
+import works.magrathea.git.bootstrap.LocalHostedRepositoryReadinessAcl;
+import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryProvisioningAdapter;
 import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
 
 /**
@@ -65,7 +73,11 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
     private static final ObjectMapper JSON = JsonMapper.builder().build();
 
     private Path database;
+    private Path hostedRoot;
     private SqliteNamespaceCatalogAdapter adapter;
+    private SqliteOnlineVanillaRepositoryCreationBeginTransaction beginTransaction;
+    private SqliteOnlineVanillaRepositoryCompletionTransaction completionTransaction;
+    private LocalBareHostedRepositoryProvisioningAdapter hostedRepositories;
     private GroupCatalogService catalog;
     private NamespaceCatalogRestHandler handler;
     private WebTestClient client;
@@ -83,7 +95,9 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
 
     void start(String principal, Set<String> caps) throws IOException {
         database = Files.createTempFile("req-web-", ".sqlite");
-        adapter = new SqliteNamespaceCatalogAdapter("jdbc:sqlite:" + database, 1, 16);
+        hostedRoot = Files.createTempDirectory("req-web-hosted-");
+        String jdbcUrl = "jdbc:sqlite:" + database;
+        adapter = new SqliteNamespaceCatalogAdapter(jdbcUrl, 1, 16);
         adapter.initialize().block();
         principalId = principal;
         capabilities = caps;
@@ -112,8 +126,33 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
                 adapter,
                 repositoryAcl,
                 adapter);
+
+        beginTransaction =
+                new SqliteOnlineVanillaRepositoryCreationBeginTransaction(
+                        jdbcUrl, 1, 16);
+        completionTransaction =
+                new SqliteOnlineVanillaRepositoryCompletionTransaction(
+                        jdbcUrl, 1, 16);
+        hostedRepositories = new LocalBareHostedRepositoryProvisioningAdapter(
+                hostedRoot, 1, 16);
+        OnlineVanillaRepositoryCreationUseCase creation =
+                new OnlineVanillaRepositoryCreationUseCase(
+                        port,
+                        new JacksonCoreSha256OnlineVanillaRepositoryCreationFingerprint(),
+                        beginTransaction);
+        OnlineVanillaRepositoryCompletionUseCase completion =
+                new OnlineVanillaRepositoryCompletionUseCase(
+                        port,
+                        completionTransaction,
+                        new LocalHostedRepositoryReadinessAcl(hostedRepositories),
+                        completionTransaction);
+        OnlineVanillaRepositoryReadyCreationCoordinator readyCreation =
+                new OnlineVanillaRepositoryReadyCreationCoordinator(
+                        creation, completion);
         handler = new NamespaceCatalogRestHandler(
-                java.net.URI.create("https://git.example.test"), catalog);
+                java.net.URI.create("https://git.example.test"),
+                catalog,
+                readyCreation);
         WebHandler routes = RouterFunctions.toWebHandler(handler.routes());
         WebHandler auth = exchange -> routes.handle(exchange.mutate()
                 .principal(Mono.just((Principal) () -> principalId))
@@ -246,6 +285,7 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
 
     ExchangeResult createRepository(String groupId, String name) {
         return exchange(client.post().uri("/api/groups/{groupId}/repositories", groupId)
+                .header("Idempotency-Key", UUID.randomUUID().toString())
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(Map.of("name", name)));
     }
@@ -368,11 +408,27 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
 
     @Override
     public void close() throws IOException {
+        if (completionTransaction != null) {
+            completionTransaction.close();
+        }
+        if (beginTransaction != null) {
+            beginTransaction.close();
+        }
+        if (hostedRepositories != null) {
+            hostedRepositories.close();
+        }
         if (adapter != null) {
             adapter.close();
         }
         if (database != null) {
             Files.deleteIfExists(database);
+        }
+        if (hostedRoot != null && Files.exists(hostedRoot)) {
+            try (var paths = Files.walk(hostedRoot)) {
+                for (Path path : paths.sorted((left, right) -> right.compareTo(left)).toList()) {
+                    Files.deleteIfExists(path);
+                }
+            }
         }
     }
 
