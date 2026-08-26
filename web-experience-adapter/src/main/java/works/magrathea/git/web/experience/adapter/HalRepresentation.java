@@ -2,8 +2,11 @@ package works.magrathea.git.web.experience.adapter;
 
 import java.net.URI;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Builds immutable HAL {@code application/hal+json} representations.
@@ -19,6 +22,9 @@ import java.util.Objects;
  * relations.</p>
  */
 public final class HalRepresentation {
+
+    private static final Pattern SAFE_TEMPLATE_VARIABLE =
+            Pattern.compile("[A-Za-z][A-Za-z0-9_]*");
 
     private final URI publicOrigin;
     private final Map<String, Object> links = new LinkedHashMap<>();
@@ -57,12 +63,7 @@ public final class HalRepresentation {
         checkNotBuilt();
         Objects.requireNonNull(rel, "rel");
         Objects.requireNonNull(uri, "uri");
-        String normalized = normalize(uri).toASCIIString();
-        Map<String, Object> linkEntry = new LinkedHashMap<>();
-        linkEntry.put("href", normalized);
-        linkEntry.put("templated", false);
-        links.put(rel, linkEntry);
-        return this;
+        return putLink(rel, normalize(uri).toASCIIString(), false);
     }
 
     /**
@@ -77,12 +78,49 @@ public final class HalRepresentation {
         Objects.requireNonNull(name, "name");
         Objects.requireNonNull(uri, "uri");
         String rel = "urn:magrathea-git:rel:" + name;
-        String normalized = normalize(uri).toASCIIString();
-        Map<String, Object> linkEntry = new LinkedHashMap<>();
-        linkEntry.put("href", normalized);
-        linkEntry.put("templated", false);
-        links.put(rel, linkEntry);
-        return this;
+        return putLink(rel, normalize(uri).toASCIIString(), false);
+    }
+
+    /**
+     * Adds a safe RFC 6570 query-expansion link under a custom URN relation.
+     *
+     * <p>The base URI is normalized against the configured public origin before the template is
+     * created. Callers supply variable names rather than a structured template string; only a
+     * conservative RFC 6570 variable-name subset is accepted, duplicates are rejected, and a base
+     * URI that already has a query or fragment is not eligible. The resulting HAL link is marked
+     * {@code templated: true}.</p>
+     *
+     * @param name custom relation suffix
+     * @param baseUri non-templated URI resolved against the public origin
+     * @param queryVariables one or more safe query-expansion variable names
+     * @return this builder
+     */
+    public HalRepresentation urnTemplateLink(
+            String name, URI baseUri, String... queryVariables) {
+        checkNotBuilt();
+        Objects.requireNonNull(name, "name");
+        Objects.requireNonNull(baseUri, "baseUri");
+        Objects.requireNonNull(queryVariables, "queryVariables");
+        if (queryVariables.length == 0) {
+            throw new IllegalArgumentException("At least one URI-template variable is required");
+        }
+        URI normalized = normalize(baseUri);
+        if (normalized.getRawQuery() != null || normalized.getRawFragment() != null) {
+            throw new IllegalArgumentException(
+                    "A templated HAL link base must not contain a query or fragment");
+        }
+        Set<String> variables = new LinkedHashSet<>();
+        for (String variable : queryVariables) {
+            Objects.requireNonNull(variable, "query variable");
+            if (!SAFE_TEMPLATE_VARIABLE.matcher(variable).matches()
+                    || !variables.add(variable)) {
+                throw new IllegalArgumentException(
+                        "URI-template variables must be safe and unique");
+            }
+        }
+        String href = normalized.toASCIIString()
+                + "{?" + String.join(",", variables) + "}";
+        return putLink("urn:magrathea-git:rel:" + name, href, true);
     }
 
     /** Builds the immutable HAL representation. */
@@ -98,6 +136,14 @@ public final class HalRepresentation {
         }
         result.put("_links", Map.copyOf(linksCopy));
         return Map.copyOf(result);
+    }
+
+    private HalRepresentation putLink(String rel, String href, boolean templated) {
+        Map<String, Object> linkEntry = new LinkedHashMap<>();
+        linkEntry.put("href", href);
+        linkEntry.put("templated", templated);
+        links.put(rel, linkEntry);
+        return this;
     }
 
     private URI normalize(URI uri) {

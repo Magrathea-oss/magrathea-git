@@ -555,10 +555,21 @@ final class ReqWeb027AcceptanceHarness implements AutoCloseable {
 
     void requireFutureRefsExcluded(String relation, int requirementNumber) {
         require(requirementNumber == 30, "Unexpected future requirement");
+        require("urn:magrathea-git:rel:repository-refs".equals(relation),
+                "REQ-WEB-030 relation identity changed");
         for (Candidate candidate : candidates) {
-            require(!links(exchange("direct-reader", candidate.repositoryId()))
-                            .containsKey(relation),
-                    "REQ-WEB-030 repository-refs relation was implemented prematurely");
+            Object value = links(exchange("direct-reader", candidate.repositoryId()))
+                    .get(relation);
+            require(value instanceof Map<?, ?>,
+                    "Implemented REQ-WEB-030 relation is absent from an allowed detail");
+            Map<?, ?> link = (Map<?, ?>) value;
+            require(Boolean.TRUE.equals(link.get("templated")),
+                    "REQ-WEB-030 relation is not independently templated");
+            require(("https://git.example.test/api/repositories/"
+                            + candidate.repositoryId()
+                            + "/refs{?branchLimit,tagLimit}")
+                            .equals(link.get("href")),
+                    "REQ-WEB-030 relation is not the separate stable-ID affordance");
         }
     }
 

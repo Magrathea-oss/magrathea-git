@@ -71,6 +71,7 @@ public final class NamespaceCatalogRestHandler {
     static final String REPOSITORY_COMMITS_TEMPLATE = "/api/repositories/%s/commits";
     static final String REPOSITORY_PULL_REQUESTS_TEMPLATE =
             "/api/repositories/%s/pull-requests";
+    static final String REPOSITORY_REFS_TEMPLATE = "/api/repositories/%s/refs";
 
     // RouterFunction path templates registered in routes(): these carry a real
     // {groupId} path variable so inbound requests with a stable UUID reach the
@@ -284,7 +285,7 @@ public final class NamespaceCatalogRestHandler {
         return principalId(request)
                 .flatMap(principalId -> service.findRepositoryDetail(
                         principalId, repositoryId(request))
-                        .map(detail -> repositoryDetailRepresentation(detail)))
+                        .map(detail -> repositoryDetailRepresentation(detail, true)))
                 .flatMap(body -> ServerResponse.ok()
                         .contentType(APPLICATION_JSON)
                         .bodyValue(body))
@@ -333,6 +334,11 @@ public final class NamespaceCatalogRestHandler {
      */
     private Map<String, Object> repositoryDetailRepresentation(
             RepositoryCatalogDetail detail) {
+        return repositoryDetailRepresentation(detail, false);
+    }
+
+    private Map<String, Object> repositoryDetailRepresentation(
+            RepositoryCatalogDetail detail, boolean fetchedAfterCurrentRepositoryAcl) {
         Set<String> capabilities = detail.capabilities();
         HalRepresentation hal = HalRepresentation.atOrigin(publicOrigin)
                 .self(URI.create(String.format(REPOSITORY_FETCH_TEMPLATE,
@@ -363,6 +369,13 @@ public final class NamespaceCatalogRestHandler {
                             URI.create(String.format(REPOSITORY_COMMITS_TEMPLATE, repositoryId)))
                     .urnLink("pull-requests",
                             URI.create(String.format(REPOSITORY_PULL_REQUESTS_TEMPLATE, repositoryId)));
+            if (fetchedAfterCurrentRepositoryAcl) {
+                hal = hal.urnTemplateLink(
+                        "repository-refs",
+                        URI.create(String.format(REPOSITORY_REFS_TEMPLATE, repositoryId)),
+                        "branchLimit",
+                        "tagLimit");
+            }
         }
         Map<String, Object> built = hal.build();
         @SuppressWarnings("unchecked")

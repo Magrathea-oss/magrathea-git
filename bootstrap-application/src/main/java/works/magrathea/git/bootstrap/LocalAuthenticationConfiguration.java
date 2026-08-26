@@ -48,6 +48,8 @@ import works.magrathea.git.web.experience.adapter.RestApiRootHandler;
 import works.magrathea.git.web.experience.adapter.NamespaceCatalogRestHandler;
 import works.magrathea.git.web.experience.adapter.PullRequestRestHandler;
 import works.magrathea.git.web.experience.adapter.RepositoryBrowsingRestHandler;
+import works.magrathea.git.web.experience.adapter.RepositoryRefRestHandler;
+import works.magrathea.git.namespace.catalog.application.CurrentRepositoryReadAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
 import works.magrathea.git.namespace.catalog.application.RepositoryAuthorizationOutcome;
@@ -60,6 +62,9 @@ import works.magrathea.git.git.repository.application.RepositoryReadAuthorizatio
 import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Allowed;
 import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Decision;
 import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Denied;
+import works.magrathea.git.git.repository.application.StableRepositoryRefDiscoveryAuthorizationPort;
+import works.magrathea.git.git.repository.application.StableRepositoryRefDiscoveryContextPort;
+import works.magrathea.git.git.repository.application.StableRepositoryRefDiscoveryUseCase;
 import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryReadAdapter;
 
 /** Production runtime assembly for REQ-AUTH-002 exchange and REQ-AUTH-003 admission. */
@@ -365,6 +370,50 @@ public class LocalAuthenticationConfiguration {
     }
 
     /**
+     * Authorized catalog context ACL for REQ-WEB-030. Only stable identity and canonical path are
+     * translated at bootstrap; catalog routes, parent identity, capabilities, grants, and decision
+     * provenance never enter the Git application protocol.
+     */
+    @Bean
+    StableRepositoryRefDiscoveryContextPort repositoryRefDiscoveryContextPort(
+            GroupCatalogService groupCatalogService) {
+        return new GroupCatalogRepositoryRefDiscoveryContextAcl(groupCatalogService);
+    }
+
+    /**
+     * Separate fresh stable-ID ACL for REQ-WEB-030, evaluated immediately before hosted Git.
+     */
+    @Bean
+    StableRepositoryRefDiscoveryAuthorizationPort repositoryRefDiscoveryAuthorizationPort(
+            CurrentRepositoryReadAuthorizationPort currentRepositoryReadAuthorization) {
+        return new CurrentRepositoryRefDiscoveryAuthorizationAcl(
+                currentRepositoryReadAuthorization);
+    }
+
+    @Bean
+    StableRepositoryRefDiscoveryUseCase stableRepositoryRefDiscoveryUseCase(
+            StableRepositoryRefDiscoveryContextPort context,
+            StableRepositoryRefDiscoveryAuthorizationPort authorization,
+            LocalBareHostedRepositoryReadAdapter hostedRepositoryReadAdapter) {
+        return new StableRepositoryRefDiscoveryUseCase(
+                context, authorization, hostedRepositoryReadAdapter);
+    }
+
+    @Bean
+    RepositoryRefRestHandler repositoryRefRestHandler(
+            LocalAuthenticationProperties properties,
+            StableRepositoryRefDiscoveryUseCase discovery) {
+        return new RepositoryRefRestHandler(
+                properties.publicOrigin(), discovery);
+    }
+
+    @Bean
+    RouterFunction<ServerResponse> repositoryRefRestRoutes(
+            RepositoryRefRestHandler handler) {
+        return handler.routes();
+    }
+
+    /**
      * Durable SQLite adapter for the pull-request lifecycle and read/view
      * authorization ports (REQ-WEB-002 / REQ-PR). Blocking JDBC work is isolated
      * on its own dedicated bounded scheduler, never on the event-loop threads.
@@ -435,7 +484,7 @@ public class LocalAuthenticationConfiguration {
      *       (GET/POST on the root listing path and its descendants);</li>
      *   <li>authenticated() for the repository-detail route
      *       ({@code GET /api/repositories/{repositoryId}}) and the repository code-view
-     *       routes (tree/file/commits and pull-requests listing/detail) so an authenticated
+     *       routes (tree/file/commits/refs and pull-requests listing/detail) so an authenticated
      *       principal may fetch a repository page and its code-view surfaces; everything
      *       else falls to denyAll;</li>
      *   <li>denyAll for everything else;</li>
@@ -490,6 +539,7 @@ public class LocalAuthenticationConfiguration {
                                 RepositoryBrowsingRestHandler.TREE_ROUTE,
                                 RepositoryBrowsingRestHandler.FILE_ROUTE,
                                 RepositoryBrowsingRestHandler.COMMITS_ROUTE,
+                                RepositoryRefRestHandler.REFS_ROUTE,
                                 PullRequestRestHandler.PULL_REQUESTS_ROUTE,
                                 PullRequestRestHandler.PULL_REQUEST_ROUTE)
                         .authenticated()
