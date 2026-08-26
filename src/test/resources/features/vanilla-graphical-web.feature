@@ -253,18 +253,63 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And a client reaches deeper repositories or groups by following links one level at a time
 
   @REQ-WEB-022 @functional-requirement @partial
-  Scenario: Create a repository under a stable parent group
+  Scenario: Create one READY VANILLA Repository or replay its exact result through the stable-parent REST route
     Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
-    And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
-    And the authenticated local administrator currently holds repository-creation authorization for that stable parent GroupId
-    When the administrator creates repository "road-runner" under "engineering/platform"
-    Then the response returns one stable immutable UUID "repositoryId" that is the repository aggregate identity
-    And the repository's immutable parent GroupId is "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
-    And the admitted repository name "road-runner" satisfies the bounded transport grammar "[A-Za-z0-9][A-Za-z0-9._-]{0,99}"
-    And its canonical path is derived from the immutable ancestor slugs plus the admitted name and equals "engineering/platform/road-runner"
-    And the shared sibling namespace under parent GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d" reserves the admitted name "road-runner"
-    And every repository creation is authorized again against the stable parent GroupId at execution time
-    And the response status is 201 Created with media type "application/json"
+    And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d" and current canonical route "engineering/platform"
+    And admitted repository name "road-runner" satisfies the bounded transport grammar "[A-Za-z0-9][A-Za-z0-9._-]{0,99}"
+    And the production Spring WebFlux RouterFunction is exercised in process with production LOCAL security, a real file-backed SQLite catalog, and real UUID-addressed JGit hosted storage
+    And this acceptance boundary uses neither a packaged application nor a live network socket
+    And production LOCAL security authenticates principal UUID "86bbc59a-fdb8-47f7-9254-ece0389a637d" as the sole source of the request principal
+    And current authorization permits that principal to "CREATE_REPOSITORY" against stable parent GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
+    When the administrator sends the first "POST /api/groups/a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d/repositories" request
+    And the request carries exactly one "Idempotency-Key" header with canonical lowercase hyphenated UUID "2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4"
+    And its exact JSON body is
+      """json
+      {"name":"road-runner"}
+      """
+    Then the thin handler extracts the principal UUID only from security, the stable parent GroupId only from the route, the idempotency key only from that header, and the exact repository name only from the body
+    And the server fixes operation "CREATE_VANILLA_REPOSITORY", contract version 1, and RepositoryKind "VANILLA" without accepting a client or Repository Governance fallback for those facts
+    And the handler performs only extraction, exactly one ready-creation coordinator delegation, and response mapping
+    And the first coordination uses current "CREATE_REPOSITORY" authorization against the stable parent GroupId at every required execution boundary
+    And one SQLite writer transaction atomically begins exactly one RECOVERY_REQUIRED Repository aggregate with that immutable parent GroupId and name, one stable reservation in the shared sibling namespace, direct "REPOSITORY_READ" and "REPOSITORY_PUSH" creator grants, and one creation WAL intent
+    And the WAL result fixes canonical path "engineering/platform/road-runner" derived from the immutable ancestor slugs plus the admitted name
+    And the real JGit adapter receives only the allocated stable RepositoryId, provisions exactly one UUID-addressed hosted repository, and verifies its readiness
+    And only after that verification one SQLite writer transaction atomically changes the Repository aggregate to READY and its WAL result to COMPLETED at revision 2
+    And the fresh creation performs no Repository Governance or legacy call or write
+    And no 201 response is emitted before the READY aggregate and COMPLETED revision-2 WAL commit
+    And the first response status is 201 Created with media type "application/json"
+    And its "Location" header is exactly "/api/repositories/c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"
+    And its one deterministic JSON body contains exactly these members and only the stable "self" link
+      | JSON member      | exact value                                               |
+      | repositoryId     | c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9                    |
+      | parentGroupId    | a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d                    |
+      | name             | road-runner                                               |
+      | repositoryKind   | VANILLA                                                   |
+      | repositoryState  | READY                                                     |
+      | canonicalPath    | engineering/platform/road-runner                          |
+      | _links.self.href | https://git.example.test/api/repositories/c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9 |
+      | _links.self.templated | false |
+    When that completed first response is lost before the client observes it
+    And the same authenticated principal repeats the exact method, route, sole idempotency-key header, and byte-for-byte request body
+    Then the coordinator reauthorizes the principal for current "CREATE_REPOSITORY" against the stable parent GroupId and uses REQ-REPO-007 completed-result replay
+    And the repeated response has the identical 201 status, "application/json" media type, "Location" header, and byte-for-byte JSON body
+    And the replay performs zero additional effect of every kind below
+      | additional effect                                                            |
+      | RepositoryId allocation                                                       |
+      | SQLite insert, update, or delete                                               |
+      | direct Repository grant write                                                 |
+      | JGit or hosted-repository provisioning                                        |
+      | hosted-repository readiness verification                                      |
+      | Repository Governance or legacy call or write                                 |
+      | duplicate aggregate, reservation, grant, WAL, or hosted-repository creation   |
+    And after both requests the real stores contain exactly this single creation result
+      | durable or hosted result                              | exact count |
+      | READY Repository aggregate                            | 1           |
+      | stable sibling reservation                            | 1           |
+      | direct REPOSITORY_READ and REPOSITORY_PUSH grant pair | 1           |
+      | COMPLETED revision-2 creation WAL                     | 1           |
+      | UUID-addressed hosted JGit repository                 | 1           |
+    And same-key changed-facts, missing or malformed "Idempotency-Key", sibling, parent, and infrastructure problem mappings, actual restart, failure recovery, scheduled reconciliation, UI or browser behavior, and packaged or live-socket validation remain separate later requirements and are neither exercised nor inferred here
 
   @REQ-WEB-023 @functional-requirement @partial
   Scenario: Create a repository below several subgroup levels with a derived canonical path
