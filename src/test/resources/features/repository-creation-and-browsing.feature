@@ -76,7 +76,7 @@ Ability: Create and browse hosted repositories
     And no governance metadata, SSH-key mapping, catalog_repository row, route-keyed namespace_sibling_reservation, or vanilla_repository_provisioning row is created or changed
     And fixed transport username assignment, clone URI publication, REST exposure, and full SSH-listener end-to-end validation remain later requirements and are not inferred from this completion
 
-  @REQ-REPO-007 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-REPO-007 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Replay the exact completed online VANILLA creation result without another effect
     Given a real file-backed SQLite catalog retains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" at canonical route "engineering/platform"
     And REQ-REPO-005 has committed exactly one contract-version-1 online VANILLA creation WAL row at COMPLETED and READY revision 2 with these retained request and result facts
