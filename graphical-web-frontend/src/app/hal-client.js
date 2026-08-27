@@ -1,5 +1,6 @@
-// hal-client.js — same-origin HAL requests authenticated by caller-owned
-// process-memory bearer state (REQ-WEB-020).
+// hal-client.js — shared same-origin HAL handling over an explicit request
+// transport or the strict caller-owned bearer transport used by production
+// (REQ-WEB-020).
 
 // HATEOAS mutation rels advertised by the namespace-catalog REST API. Each
 // create-* affordance is an authorization-filtered link the current principal
@@ -11,13 +12,13 @@ export const CREATE_REPOSITORY_REL = 'urn:magrathea-git:rel:create-repository';
 
 const CANONICAL_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-export function createHalClient({ getToken }) {
+export function createHalClient({ getToken, request: explicitRequest }) {
   // Pending repository-create intents live only in this client instance. The
   // outer map preserves the exact advertised href; the inner map preserves the
   // exact serialized request body used on the wire.
   const pendingRepositoryCreateKeys = new Map();
 
-  async function request(path, init = {}) {
+  async function authenticatedRequest(path, init = {}) {
     const token = getToken();
     if (typeof token !== 'string' || token.trim().length === 0) {
       throw new Error('a non-blank bearer token is required');
@@ -27,6 +28,10 @@ export function createHalClient({ getToken }) {
     headers.set('Authorization', `Bearer ${token}`);
     return fetch(path, { ...init, headers });
   }
+
+  // Only an explicitly supplied path/init transport replaces the production
+  // bearer request. The HAL, origin, mutation, and idempotency rules stay here.
+  const request = explicitRequest ?? authenticatedRequest;
 
   async function readJson(response) {
     if (!response.ok) {
@@ -202,9 +207,9 @@ export function createHalClient({ getToken }) {
     return parts.length === 0 ? base : `${base}?${parts.join('&')}`;
   }
 
-  // Repository code-view REST surfaces (REQ-WEB-001). Each fetch stays same-origin
-  // with the caller-owned memory bearer and follows an advertised code-tree/commits
-  // href when one exists.
+  // Repository code-view REST surfaces (REQ-WEB-001). Each HAL-derived fetch
+  // stays same-origin, uses the selected request transport, and follows an
+  // advertised code-tree/commits href when one exists.
   //
   // fetchTree — browse the file tree one level at a time. The advertised code-tree
   // href (e.g. /api/repositories/{id}/tree) is followed with the documented path
@@ -222,9 +227,9 @@ export function createHalClient({ getToken }) {
     return readJson(response);
   }
 
-  // Pull-request REST surfaces (REQ-WEB-002). Each fetch stays same-origin with
-  // the caller-owned memory bearer and follows an advertised pull-requests href
-  // when one exists.
+  // Pull-request REST surfaces (REQ-WEB-002). Each HAL-derived fetch stays
+  // same-origin, uses the selected request transport, and follows an advertised
+  // pull-requests href when one exists.
   //
   // fetchPullRequests — follow the advertised pull-requests href to the open-PR
   // listing (GET /api/repositories/{repositoryId}/pull-requests). The repository

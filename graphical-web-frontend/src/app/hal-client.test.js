@@ -58,6 +58,27 @@ describe('hal-client browser security boundary (REQ-WEB-020)', () => {
     }
   });
 
+  it('uses an explicitly injected credential-free request transport without reading or adding a bearer', async () => {
+    const getToken = vi.fn(() => null);
+    const request = vi.fn(async () => response({ groups: [], _links: {} }));
+    const client = createHalClient({ getToken, request });
+
+    await expect(client.fetchRoot()).resolves.toEqual({ groups: [], _links: {} });
+
+    expect(getToken).not.toHaveBeenCalled();
+    expect(request).toHaveBeenCalledTimes(1);
+    const [path, init] = request.mock.calls[0];
+    expect({
+      path,
+      authorization: authorization(init),
+      credentials: init?.credentials,
+    }).toEqual({
+      path: '/api/groups',
+      authorization: null,
+      credentials: undefined,
+    });
+  });
+
   it('refuses a protected request before network activity when the caller has no token', async () => {
     const fetchMock = vi.fn(async () => response());
     vi.stubGlobal('fetch', fetchMock);
