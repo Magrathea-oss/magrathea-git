@@ -23,9 +23,10 @@ EXPECTED_BASELINE_ID = "BL-REQWEB-V4-ICON-CONTROL-LAYOUT-v1"
 EXPECTED_BASELINE_SHA256 = "30bb96a97f8cfacd13bd0a25af140596107c1a34400d12bfbfd1761ffe65b90c"
 EXPECTED_HEAD = "8894c36dab6032d982c61aba7dac29dd0624fd8a"
 EXPECTED_TREE = "ab80c486cee5852be7dd871fce65e0975cccbbec"
+EXPECTED_CANONICAL_REF = "refs/heads/main"
 EXPECTED_FACTS = {
     "repository-route": "manticore/magrathea/git",
-    "ref": "main",
+    "ref": EXPECTED_CANONICAL_REF,
     "commit": "91a23c964cfa832e77e648598177706663ded758",
     "commit-count": "2",
     "pull-request-number": "42",
@@ -389,6 +390,15 @@ def validate_facts(pages: dict[str, StrictHtmlParser], control_inventory: dict) 
         require(observed[key] and set(observed[key]) == {expected}, f"wrong captured fact for {key}: {observed[key]}")
     require(observed["root-entry"] == EXPECTED_ROOT_ENTRIES, "root-entry facts changed or left source order")
 
+    visible_refs = [
+        text_content(node, visible_only=True)
+        for parser in pages.values()
+        for node in nodes_with_attr(parser, "data-fact-key")
+        if node.attrs["data-fact-key"] == "ref"
+    ]
+    require(visible_refs and set(visible_refs) == {EXPECTED_CANONICAL_REF},
+            f"canonical ref must remain fully visible: {visible_refs}")
+
     snapshot = control_inventory.get("snapshot", {})
     require(snapshot == {
         "repositoryRoute": EXPECTED_FACTS["repository-route"],
@@ -666,6 +676,11 @@ def validate_docs() -> None:
             "icon grammar must state original provenance and third-party exclusion")
     require("Meaningful RED" in evidence and "datasetRecordingRequested:false" in evidence,
             "validation evidence must preserve RED and dataset boundary")
+    require(
+        "`main` is only its local label" in readme
+        and "does not substitute that local label for the canonical ref" in readme,
+        "README must distinguish the canonical ref from its local label",
+    )
     required_files = {
         "README.md", "ICON-GRAMMAR.md", "VALIDATION.md", "index.html", "collection.html", "styles.css",
         "icons.svg", "icon-inventory.json", "control-inventory.json", "probe-layout.mjs",

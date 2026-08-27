@@ -65,11 +65,13 @@ At `390x844`, active controls wrap and retain visible labels with at least `44px
 The proposal renders only the approved captured facts:
 
 - `manticore/magrathea/git`;
-- ref `main`;
+- canonical Git ref `refs/heads/main`;
 - commit `91a23c964cfa832e77e648598177706663ded758`;
 - root entries `pom.xml`, `project.md`, and `src`;
 - two commits;
 - pull request `#42`, `Document forge navigation`, `OPEN`.
+
+The full value `refs/heads/main` is the authoritative captured Git ref. `main` is only its local label; the proposal does not substitute that local label for the canonical ref in visible state, inventories, or validation oracles.
 
 It supplies no actor, additional repository, branch or tag total, check result, release, artifact, permission, or capability assertion. Planned slots contain no values.
 
@@ -92,7 +94,9 @@ python3 -m json.tool graphical-web-frontend/ux-proposals/repository-workspace-v4
 
 The static validator rejects malformed markup/SVG, forbidden visual effects, unknown icon sizes, missing visible labels, active planned controls, numeric planned content, inventory drift, wrong captured facts, wrong palette tokens, missing captures, bad capture dimensions/hashes, absolute paths, and suspicious secrets.
 
-The Chrome probe rejects page overflow, unintended overlap, blocked controls, clipped visible labels, missing focus treatment, sub-`44px` mobile active targets, planned interaction, absent planned reasons/status, and missing labelled mobile roadmap overflow. It regenerates the four review captures and their deterministic inventory.
+The Chrome probe rejects page overflow, unintended overlap, blocked controls, clipped visible labels, missing focus treatment, sub-`44px` mobile active targets, planned interaction, absent planned reasons/status, missing labelled mobile roadmap overflow, and a canonical ref that is changed, shortened, hidden, or rendered outside its fact container. It regenerates the four review captures and their deterministic inventory.
+
+At reviewed HEAD `f628b52a5ea3f3d548bcfd24f8095c99fca93ddc`, the full static validator is expected to report the separately owned committed-boundary finding `V4-VAL-001` after its preceding proposal checks. This V4 fact correction does not alter that Git-boundary logic; current evidence is recorded in [`VALIDATION.md`](./VALIDATION.md).
 
 ## Production exclusions
 

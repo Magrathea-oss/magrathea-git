@@ -20,6 +20,7 @@ const CAPTURE_DIR = join(HERE, 'captures');
 const BASELINE_ID = 'BL-REQWEB-V4-ICON-CONTROL-LAYOUT-v1';
 const BASELINE_SHA256 = '30bb96a97f8cfacd13bd0a25af140596107c1a34400d12bfbfd1761ffe65b90c';
 const COMMIT = '91a23c964cfa832e77e648598177706663ded758';
+const CANONICAL_REF = 'refs/heads/main';
 const ROOT_ENTRIES = ['pom.xml', 'project.md', 'src'];
 const RUNS = [
   {
@@ -369,9 +370,18 @@ function browserInspection(config) {
 
   const controlMarkers = [...document.querySelectorAll('[data-control-id]')].map((node) => node.dataset.controlId);
   const factValues = {};
+  const facts = [];
   for (const node of document.querySelectorAll('[data-fact-key]')) {
     factValues[node.dataset.factKey] ??= [];
     factValues[node.dataset.factKey].push(node.dataset.factValue);
+    facts.push({
+      key: node.dataset.factKey,
+      value: node.dataset.factValue,
+      text: clean(node.innerText),
+      rendered: rendered(node),
+      bounds: rectangle(node),
+      containerBounds: rectangle(node.parentElement),
+    });
   }
   const rootEntries = [...document.querySelectorAll('[data-root-entry]')].map((node) => node.dataset.rootEntry);
   const fullVisibleText = clean(document.body.innerText);
@@ -414,6 +424,7 @@ function browserInspection(config) {
     icons,
     controlMarkers,
     factValues,
+    facts,
     rootEntries,
     objectIds,
     fullVisibleText,
@@ -497,7 +508,22 @@ function validateInspection(result, run) {
   if (run.page === 'index.html') {
     requireProbe(JSON.stringify(result.rootEntries) === JSON.stringify(ROOT_ENTRIES),
       `${prefix}: wrong root entries or source order ${JSON.stringify(result.rootEntries)}`);
-    requireProbe((result.factValues.ref ?? []).every((value) => value === 'main'), `${prefix}: wrong ref`);
+    const canonicalRefs = result.facts.filter((fact) => fact.key === 'ref');
+    requireProbe(canonicalRefs.length === 2, `${prefix}: canonical ref fact count changed`);
+    for (const ref of canonicalRefs) {
+      requireProbe(ref.value === CANONICAL_REF && ref.text === CANONICAL_REF,
+        `${prefix}: canonical ref was changed or shortened ${JSON.stringify(ref)}`);
+      requireProbe(ref.rendered && ref.bounds.width > 0 && ref.bounds.height > 0,
+        `${prefix}: canonical ref is not visibly rendered`);
+      requireProbe(ref.containerBounds
+        && ref.bounds.left >= ref.containerBounds.left - 1
+        && ref.bounds.right <= ref.containerBounds.right + 1
+        && ref.bounds.top >= ref.containerBounds.top - 1
+        && ref.bounds.bottom <= ref.containerBounds.bottom + 1
+        && ref.bounds.left >= -1
+        && ref.bounds.right <= run.width + 1,
+      `${prefix}: canonical ref is not legible within its fact container`);
+    }
     requireProbe((result.factValues.commit ?? []).every((value) => value === COMMIT), `${prefix}: wrong commit`);
     requireProbe(JSON.stringify(result.factValues['commit-count']) === JSON.stringify(['2']), `${prefix}: wrong history fact`);
     requireProbe(JSON.stringify(result.factValues['pull-request-number']) === JSON.stringify(['42']), `${prefix}: wrong pull-request number`);

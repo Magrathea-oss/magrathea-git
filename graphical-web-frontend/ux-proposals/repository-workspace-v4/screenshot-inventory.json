@@ -14,8 +14,8 @@
         "height": 900
       },
       "path": "captures/repository-code-desktop-1440x900.png",
-      "sha256": "4f5856612fc728ba906054505a5633c06dc417629b5e3a94917ea3609f5f3c29",
-      "bytes": 129196
+      "sha256": "5fb6c100794a1865f43f25964ad2eb4ed453dab3f73bc8e4571b74e682debf61",
+      "bytes": 132328
     },
     {
       "page": "index.html",
@@ -25,8 +25,8 @@
         "height": 844
       },
       "path": "captures/repository-code-mobile-390x844.png",
-      "sha256": "f427170db706fdcb436f4be0bc17ca6a2a2b6b6145965b7266d5492bdb26da1f",
-      "bytes": 71023
+      "sha256": "215b756b1c119e4ef31a78f31f58c8db62c6d730da905c3cf00468a87c1a1bf9",
+      "bytes": 72140
     },
     {
       "page": "collection.html",

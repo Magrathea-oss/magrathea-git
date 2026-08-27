@@ -16,7 +16,7 @@
   },
   "snapshot": {
     "repositoryRoute": "manticore/magrathea/git",
-    "ref": "main",
+    "ref": "refs/heads/main",
     "commit": "91a23c964cfa832e77e648598177706663ded758",
     "rootEntries": ["pom.xml", "project.md", "src"],
     "commitCount": 2,
@@ -141,11 +141,11 @@
       "controlId": "current-ref-state",
       "page": "index.html",
       "classification": "state",
-      "visibleLabel": "Current ref main",
+      "visibleLabel": "Canonical ref refs/heads/main",
       "iconId": "branch",
       "location": "repository action band · current state",
       "interaction": "none",
-      "rationale": "Shows only the captured current ref and does not imply a branch selector."
+      "rationale": "Shows the exact captured canonical ref; the local label main does not replace it or imply a branch selector."
     },
     {
       "controlId": "captured-commit-state",
