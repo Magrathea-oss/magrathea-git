@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 4,
+  "proposal": {
+    "baselineId": "BL-REQWEB-V8-CODE-BUTTON-FIDELITY-v1",
+    "baselineSha256": "977dc02bfd8c723f253069493123d730f592f07373621f0c30595955e87fbffe",
+    "referenceSourceId": "SRC-2026-08-27-015",
+    "referenceSha256": "96cd42be10649d10ff486ed197930fe41d0d50a61aa19029ed2ed3d18d8e6d6a",
+    "positionalParentCommit": "514be5b36f95187af71d2029fb08bee8f27e25db",
+    "positionalParentTree": "136827d5e73ca055868e25c37f43c1e676c52721",
+    "positionalParentProposalTree": "5a55c151684e76a7e4ec66357a30d628868bb672",
+    "approvedBaseCommit": "b84a22febf50d57ee452c8f3ddc0b5d972577ab5",
+    "status": "review-only"
+  },
+  "desktopTargets": {
+    "viewports": [
+      "reference",
+      "desktop"
+    ],
+    "visibleControlHeightPx": {
+      "target": 31,
+      "minimum": 30,
+      "maximum": 32
+    },
+    "layoutBorderWidthPx": {
+      "target": 1,
+      "minimum": 0.75,
+      "maximum": 1.25
+    },
+    "controlRadiusPx": {
+      "target": 6,
+      "minimum": 4,
+      "maximum": 8
+    },
+    "horizontalPaddingPx": {
+      "minimum": 6,
+      "maximum": 10
+    },
+    "fontSizePx": {
+      "minimum": 12,
+      "maximum": 14
+    },
+    "adjacentGapPx": {
+      "target": 8,
+      "minimum": 6,
+      "maximum": 10
+    },
+    "commitRowHeightPx": {
+      "target": 47,
+      "minimum": 44,
+      "maximum": 48
+    },
+    "fileRowHeightPx": {
+      "target": 37,
+      "minimum": 36,
+      "maximum": 40
+    },
+    "fileFrameTopRadiusPx": {
+      "target": 6,
+      "minimum": 4,
+      "maximum": 8
+    },
+    "mainSidebarGapPx": {
+      "target": 28,
+      "minimum": 20,
+      "maximum": 32
+    }
+  },
+  "codeButton": {
+    "controlId": "planned-code",
+    "widthPx": 97,
+    "heightPx": 31,
+    "borderPx": 1,
+    "radiusPx": 6,
+    "horizontalPaddingPx": 8,
+    "backgroundHex": "#0c776e",
+    "foregroundHex": "#ffffff",
+    "iconId": "code",
+    "label": "Code",
+    "chevronIconId": "chevron",
+    "chevronAlignment": "right",
+    "splitBoundary": false,
+    "precedingControlId": "planned-add-file",
+    "precedingGapPx": 8,
+    "rightEdgeMaximumDriftPx": 1,
+    "parentGoToFileWidthPx": 160,
+    "goToFileWidthPx": 199,
+    "reclaimedWidthPx": 39,
+    "trailingSpacerMaximumPx": 1,
+    "status": "Planned",
+    "reason": "No link",
+    "interaction": "none"
+  },
+  "widgetCategories": [
+    {
+      "category": "navigation-link",
+      "controlIds": [
+        "skip-to-files-navigation",
+        "brand-workspace-navigation",
+        "repository-collection-navigation"
+      ],
+      "geometryRole": "available-navigation"
+    },
+    {
+      "category": "factual-summary",
+      "controlIds": [
+        "repository-identity-summary"
+      ],
+      "geometryRole": "compact-factual-context"
+    },
+    {
+      "category": "tab-link",
+      "controlIds": [
+        "code-navigation",
+        "commits-navigation",
+        "pull-requests-navigation"
+      ],
+      "geometryRole": "available-workspace-navigation"
+    },
+    {
+      "category": "branch-selector",
+      "controlIds": [
+        "planned-branch-selector"
+      ],
+      "geometryRole": "toolbar-control",
+      "surfaceContract": {
+        "borderPresentation": "neutral",
+        "radiusPx": 6,
+        "horizontalPaddingPx": 8,
+        "splitBoundary": false
+      }
+    },
+    {
+      "category": "lightweight-destination",
+      "controlIds": [
+        "planned-branches-destination",
+        "planned-tags-destination"
+      ],
+      "geometryRole": "toolbar-control",
+      "surfaceContract": {
+        "borderPresentation": "transparent-reserved",
+        "radiusPx": 6,
+        "horizontalPaddingPx": 6,
+        "splitBoundary": false
+      }
+    },
+    {
+      "category": "input-like",
+      "controlIds": [
+        "planned-go-to-file"
+      ],
+      "geometryRole": "toolbar-control",
+      "surfaceContract": {
+        "borderPresentation": "neutral",
+        "radiusPx": 6,
+        "horizontalPaddingPx": 8,
+        "splitBoundary": false
+      }
+    },
+    {
+      "category": "dropdown-button",
+      "controlIds": [
+        "planned-add-file"
+      ],
+      "geometryRole": "toolbar-control",
+      "surfaceContract": {
+        "borderPresentation": "neutral",
+        "radiusPx": 6,
+        "horizontalPaddingPx": 8,
+        "splitBoundary": true
+      }
+    },
+    {
+      "category": "primary-dropdown-button",
+      "controlIds": [
+        "planned-code"
+      ],
+      "geometryRole": "toolbar-control",
+      "surfaceContract": {
+        "borderPresentation": "solid-primary",
+        "radiusPx": 6,
+        "horizontalPaddingPx": 8,
+        "splitBoundary": false
+      }
+    },
+    {
+      "category": "commit-header",
+      "controlIds": [
+        "captured-commit-summary"
+      ],
+      "geometryRole": "integrated-file-frame-header"
+    },
+    {
+      "category": "file-row",
+      "controlIds": [
+        "file-pom-navigation",
+        "file-project-navigation",
+        "directory-src-navigation"
+      ],
+      "geometryRole": "compact-file-entry"
+    },
+    {
+      "category": "activity-link",
+      "controlIds": [
+        "two-commits-navigation",
+        "pull-request-forty-two-navigation"
+      ],
+      "geometryRole": "available-bounded-activity"
+    },
+    {
+      "category": "unboxed-summary",
+      "controlIds": [
+        "about-repository-summary",
+        "planned-releases",
+        "planned-packages-artifacts",
+        "planned-contributors",
+        "planned-languages"
+      ],
+      "geometryRole": "visually-separate-sidebar-section"
+    }
+  ],
+  "geometryGroups": [
+    {
+      "groupId": "branch-tag-destinations",
+      "memberControlIds": [
+        "planned-branches-destination",
+        "planned-tags-destination"
+      ],
+      "desktopGapPx": 8
+    },
+    {
+      "groupId": "file-actions",
+      "memberControlIds": [
+        "planned-go-to-file",
+        "planned-add-file",
+        "planned-code"
+      ],
+      "desktopGapPx": 8
+    }
+  ],
+  "fileFrame": {
+    "frameSelector": ".code-browser",
+    "commitSelector": ".commit-row",
+    "rowsSelector": ".file-row",
+    "borderPx": 1,
+    "topRadiusPx": 6,
+    "commitRowTargetPx": 47,
+    "fileRowTargetPx": 37,
+    "historyColumnSelector": ".file-row__history",
+    "historyColumnCount": 0,
+    "maximumCommitToRowsGapPx": 1
+  },
+  "sidebar": {
+    "selector": ".repository-sidebar",
+    "attachedFrameAllowed": false,
+    "enclosingBackgroundAllowed": false,
+    "enclosingRadiusAllowed": false,
+    "sectionSelector": ".sidebar-section",
+    "sectionSeparatorPx": 1,
+    "desktopGapTargetPx": 28
+  },
+  "surfaceTreatment": {
+    "gradients": false,
+    "shadows": false,
+    "filters": false,
+    "dashedBorders": false,
+    "uppercaseTransformation": false,
+    "positiveLetterTracking": false,
+    "thickOutlines": false
+  },
+  "mobile": {
+    "viewport": "mobile",
+    "minimumActiveTargetPx": 44,
+    "visibleToolbarControlHeightRemainsPx": 31,
+    "onlyHorizontalOverflowRegion": "planned-toolbar-scroll",
+    "onlyOverflowLabel": "Planned controls \u00b7 swipe horizontally",
+    "sidebarFollowsPrimaryContent": true
+  },
+  "desktopAlignment": {
+    "viewportNames": [
+      "reference",
+      "desktop"
+    ],
+    "maximumEdgeDeltaPx": 1,
+    "maximumSilhouetteSpreadPx": 1,
+    "maximumReasonBaselineSpreadPx": 1,
+    "maximumToolbarSidebarIntrusionPx": 0,
+    "mainSidebarGapPx": {
+      "target": 28,
+      "minimum": 20,
+      "maximum": 32
+    },
+    "gridSelector": ".workspace-grid",
+    "primarySelector": ".repository-primary",
+    "toolbarSelector": ".repository-toolbar",
+    "fileFrameSelector": ".code-browser",
+    "secondarySelector": ".repository-sidebar",
+    "toolbarControlOrder": [
+      "planned-branch-selector",
+      "planned-branches-destination",
+      "planned-tags-destination",
+      "planned-go-to-file",
+      "planned-add-file",
+      "planned-code"
+    ],
+    "toolbarLastControlId": "planned-code",
+    "emptyToolbarSlotsAllowed": false
+  }
+}
