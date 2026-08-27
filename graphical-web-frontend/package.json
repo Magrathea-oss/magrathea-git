@@ -7,9 +7,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && npm run verify:icon-build",
+    "build:visual-preview": "vite build --config vite.visual-preview.config.js && npm run verify:visual-preview-build",
     "test": "vitest run",
     "test:watch": "vitest",
     "verify:icon-build": "node scripts/verify-icon-build.mjs",
+    "verify:visual-preview-build": "node scripts/verify-visual-preview-build.mjs",
     "package:static": "node scripts/copy-dist.mjs"
   },
   "devDependencies": {
