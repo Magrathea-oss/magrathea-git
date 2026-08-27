@@ -21,8 +21,9 @@ REPOSITORY_ROOT = BASE.parents[2]
 BASELINE_PATH = REPOSITORY_ROOT / "docs" / "baseline-reqweb-v4-icon-control-layout-receipt.md"
 EXPECTED_BASELINE_ID = "BL-REQWEB-V4-ICON-CONTROL-LAYOUT-v1"
 EXPECTED_BASELINE_SHA256 = "30bb96a97f8cfacd13bd0a25af140596107c1a34400d12bfbfd1761ffe65b90c"
-EXPECTED_HEAD = "8894c36dab6032d982c61aba7dac29dd0624fd8a"
-EXPECTED_TREE = "ab80c486cee5852be7dd871fce65e0975cccbbec"
+APPROVED_BASE_COMMIT = "8894c36dab6032d982c61aba7dac29dd0624fd8a"
+APPROVED_BASE_TREE = "ab80c486cee5852be7dd871fce65e0975cccbbec"
+PROPOSAL_PREFIX = "graphical-web-frontend/ux-proposals/repository-workspace-v4/"
 EXPECTED_CANONICAL_REF = "refs/heads/main"
 EXPECTED_FACTS = {
     "repository-route": "manticore/magrathea/git",
@@ -99,6 +100,15 @@ def sha256(path: Path) -> str:
 
 def normalized(value: str) -> str:
     return re.sub(r"\s+", " ", unescape(value)).strip()
+
+
+@dataclass(frozen=True)
+class RepositoryBoundary:
+    head: str
+    head_tree: str
+    committed_paths: tuple[str, ...]
+    worktree_paths: tuple[str, ...]
+    worktree_state: str
 
 
 @dataclass
@@ -667,7 +677,13 @@ def validate_docs() -> None:
     readme = (BASE / "README.md").read_text(encoding="utf-8")
     grammar = (BASE / "ICON-GRAMMAR.md").read_text(encoding="utf-8")
     evidence = (BASE / "VALIDATION.md").read_text(encoding="utf-8")
-    for value in (EXPECTED_BASELINE_ID, EXPECTED_BASELINE_SHA256, EXPECTED_HEAD, EXPECTED_TREE, "REQ-WEB-003"):
+    for value in (
+        EXPECTED_BASELINE_ID,
+        EXPECTED_BASELINE_SHA256,
+        APPROVED_BASE_COMMIT,
+        APPROVED_BASE_TREE,
+        "REQ-WEB-003",
+    ):
         require(value in readme, f"README authorization boundary missing {value}")
     for exclusion in ("production frontend", "Gherkin", "ARC42", "backend", "deployment", "Human visual approval"):
         require(exclusion in readme, f"README production exclusion missing {exclusion}")
@@ -684,19 +700,18 @@ def validate_docs() -> None:
     required_files = {
         "README.md", "ICON-GRAMMAR.md", "VALIDATION.md", "index.html", "collection.html", "styles.css",
         "icons.svg", "icon-inventory.json", "control-inventory.json", "probe-layout.mjs",
-        "validate-proposal.py", "screenshot-inventory.json",
+        "validate-proposal.py", "test_validate_proposal.py", "screenshot-inventory.json",
     }
     missing = sorted(name for name in required_files if not (BASE / name).is_file())
     require(not missing, f"required proposal artifacts are missing: {missing}")
 
 
 def validate_path_and_secret_hygiene() -> None:
-    payload_paths = [
-        BASE / "README.md", BASE / "ICON-GRAMMAR.md", BASE / "VALIDATION.md",
-        BASE / "index.html", BASE / "collection.html", BASE / "styles.css", BASE / "icons.svg",
-        BASE / "icon-inventory.json", BASE / "control-inventory.json",
-        BASE / "screenshot-inventory.json", BASE / "probe-layout.mjs",
-    ]
+    text_suffixes = {".md", ".html", ".css", ".svg", ".json", ".mjs", ".py"}
+    payload_paths = sorted(
+        path for path in BASE.rglob("*")
+        if path.is_file() and path.suffix in text_suffixes
+    )
     private_markers = ("/" + "home" + "/", "/" + "Users" + "/", "C:" + "\\")
     credential_pattern = re.compile(
         r"(?i)(?:api[_-]?key|access[_-]?token|client[_-]?secret|password)\s*[:=]\s*['\"][^'\"]{6,}"
@@ -707,33 +722,107 @@ def validate_path_and_secret_hygiene() -> None:
         require(not credential_pattern.search(source), f"credential-like value in {path.name}")
 
 
-def git_output(*arguments: str) -> str:
-    result = subprocess.run(
-        ["git", *arguments], cwd=REPOSITORY_ROOT, text=True,
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+def git_result(repository_root: Path, *arguments: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        ["git", *arguments], cwd=repository_root, text=True, encoding="utf-8",
+        errors="surrogateescape", stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
     )
+
+
+def git_output(repository_root: Path, *arguments: str) -> str:
+    result = git_result(repository_root, *arguments)
     require(result.returncode == 0, f"git {' '.join(arguments)} failed: {result.stderr.strip()}")
     return result.stdout.strip()
 
 
-def validate_repository_scope() -> None:
-    require(git_output("rev-parse", "HEAD") == EXPECTED_HEAD, "proposal is not based on the approved clean commit")
-    require(git_output("rev-parse", "HEAD^{tree}") == EXPECTED_TREE, "approved clean base tree changed")
-    status = git_output("status", "--porcelain=v1", "--untracked-files=all")
-    for line in status.splitlines():
-        if not line:
-            continue
-        changed_path = line[3:]
-        if " -> " in changed_path:
-            changed_path = changed_path.split(" -> ", 1)[1]
-        require(changed_path.startswith("graphical-web-frontend/ux-proposals/repository-workspace-v4/"),
-                f"out-of-scope changed path: {changed_path}")
-    diff_check = subprocess.run(
-        ["git", "diff", "--check"], cwd=REPOSITORY_ROOT, text=True,
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+def git_paths(repository_root: Path, *arguments: str) -> tuple[str, ...]:
+    result = git_result(repository_root, *arguments)
+    require(result.returncode == 0, f"git {' '.join(arguments)} failed: {result.stderr.strip()}")
+    require(not result.stdout or result.stdout.endswith("\0"),
+            f"git {' '.join(arguments)} returned a malformed path stream")
+    return tuple(path for path in result.stdout.split("\0") if path)
+
+
+def require_proposal_scope(paths: Iterable[str], proposal_prefix: str, boundary: str) -> None:
+    normalized_prefix = proposal_prefix.rstrip("/") + "/"
+    for path in paths:
+        require(path.startswith(normalized_prefix), f"out-of-scope {boundary} path: {path}")
+
+
+def require_diff_check(repository_root: Path, label: str, *arguments: str) -> None:
+    result = git_result(repository_root, "diff", "--check", *arguments)
+    require(result.returncode == 0 and not result.stdout and not result.stderr,
+            f"{label} diff check failed: {(result.stdout + result.stderr).strip()}")
+
+
+def validate_untracked_whitespace(repository_root: Path, paths: Iterable[str]) -> None:
+    for path in paths:
+        result = git_result(repository_root, "diff", "--no-index", "--check", "--", "/dev/null", path)
+        require(result.returncode in {0, 1} and not result.stdout and not result.stderr,
+                f"untracked diff check failed for {path}: {(result.stdout + result.stderr).strip()}")
+
+
+def validate_git_boundary(
+    repository_root: Path,
+    approved_base_commit: str,
+    approved_base_tree: str,
+    proposal_prefix: str,
+) -> RepositoryBoundary:
+    require(re.fullmatch(r"[0-9a-f]{40}", approved_base_commit) is not None,
+            "approved base commit oracle must be an exact lowercase object ID")
+    require(re.fullmatch(r"[0-9a-f]{40}", approved_base_tree) is not None,
+            "approved base tree oracle must be an exact lowercase object ID")
+
+    resolved_base = git_output(repository_root, "rev-parse", "--verify", f"{approved_base_commit}^{{commit}}")
+    require(resolved_base == approved_base_commit, "approved base commit did not resolve exactly")
+    actual_base_tree = git_output(repository_root, "rev-parse", "--verify", f"{approved_base_commit}^{{tree}}")
+    require(actual_base_tree == approved_base_tree,
+            f"approved base tree mismatch: expected {approved_base_tree}, observed {actual_base_tree}")
+
+    head = git_output(repository_root, "rev-parse", "--verify", "HEAD^{commit}")
+    head_tree = git_output(repository_root, "rev-parse", "--verify", "HEAD^{tree}")
+    ancestry = git_result(repository_root, "merge-base", "--is-ancestor", approved_base_commit, head)
+    if ancestry.returncode == 1:
+        raise ValidationFailure(f"approved base {approved_base_commit} is not an ancestor of current HEAD {head}")
+    require(ancestry.returncode == 0,
+            f"git merge-base --is-ancestor failed: {ancestry.stderr.strip()}")
+
+    committed_paths = git_paths(
+        repository_root,
+        "diff", "--name-only", "--no-renames", "-z", f"{approved_base_commit}..{head}", "--",
     )
-    require(diff_check.returncode == 0 and not diff_check.stdout and not diff_check.stderr,
-            f"tracked diff check failed: {(diff_check.stdout + diff_check.stderr).strip()}")
+    staged_paths = git_paths(
+        repository_root,
+        "diff", "--cached", "--name-only", "--no-renames", "-z", "--",
+    )
+    unstaged_paths = git_paths(
+        repository_root,
+        "diff", "--name-only", "--no-renames", "-z", "--",
+    )
+    untracked_paths = git_paths(
+        repository_root,
+        "ls-files", "--others", "--exclude-standard", "-z", "--",
+    )
+    worktree_paths = tuple(dict.fromkeys((*staged_paths, *unstaged_paths, *untracked_paths)))
+
+    require_proposal_scope(committed_paths, proposal_prefix, "committed base..HEAD")
+    require_proposal_scope(worktree_paths, proposal_prefix, "worktree")
+    require_diff_check(repository_root, "committed base..HEAD", f"{approved_base_commit}..{head}", "--")
+    require_diff_check(repository_root, "staged worktree", "--cached", "--")
+    require_diff_check(repository_root, "unstaged worktree", "--")
+    validate_untracked_whitespace(repository_root, untracked_paths)
+
+    state = "clean-committed-delivery" if not worktree_paths else "in-progress-v4-only-worktree"
+    return RepositoryBoundary(head, head_tree, committed_paths, worktree_paths, state)
+
+
+def validate_repository_scope() -> RepositoryBoundary:
+    return validate_git_boundary(
+        REPOSITORY_ROOT,
+        APPROVED_BASE_COMMIT,
+        APPROVED_BASE_TREE,
+        PROPOSAL_PREFIX,
+    )
 
 
 def load_json(name: str) -> dict:
@@ -759,12 +848,12 @@ def main() -> int:
         capture_hashes = validate_captures()
         validate_docs()
         validate_path_and_secret_hygiene()
-        validate_repository_scope()
+        repository_boundary = validate_repository_scope()
     except (ValidationFailure, ET.ParseError, json.JSONDecodeError, OSError, ValueError) as failure:
         print(f"FAIL: {failure}", file=sys.stderr)
         return 1
 
-    print("PASS baseline receipt, clean commit, and clean tree boundary")
+    print("PASS exact baseline receipt hash and approved base commit/tree identity")
     print("PASS HTML markup: two static pages, visible action labels, exact control inventory")
     print(f"PASS flat SVG grammar and provenance: {len(EXPECTED_SYMBOLS)} original symbols at 16/20/24px")
     print(f"PASS planned capacity: {len(EXPECTED_PLANNED)} visibly Planned, reasoned, number-free, inert slots")
@@ -772,7 +861,22 @@ def main() -> int:
     print("PASS capture inventory:")
     for path, digest in capture_hashes:
         print(f"  {digest}  {path}")
-    print("PASS repository scope and tracked diff check")
+    print(
+        f"PASS approved base is an ancestor of current HEAD {repository_boundary.head} "
+        f"(tree {repository_boundary.head_tree})"
+    )
+    if repository_boundary.worktree_state == "clean-committed-delivery":
+        print("PASS repository boundary state: clean committed delivery")
+    else:
+        print(
+            "PASS repository boundary state: in-progress V4-only worktree; "
+            f"{len(repository_boundary.worktree_paths)} changed path(s); not reported as clean"
+        )
+    print(
+        "PASS repository scope and whitespace checks: "
+        f"{len(repository_boundary.committed_paths)} committed path(s), "
+        f"{len(repository_boundary.worktree_paths)} worktree path(s)"
+    )
     return 0
 
 

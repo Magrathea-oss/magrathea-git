@@ -86,6 +86,7 @@ From this directory's repository root:
 ```bash
 node graphical-web-frontend/ux-proposals/repository-workspace-v4/probe-layout.mjs
 python3 graphical-web-frontend/ux-proposals/repository-workspace-v4/validate-proposal.py
+python3 graphical-web-frontend/ux-proposals/repository-workspace-v4/test_validate_proposal.py
 xmllint --noout graphical-web-frontend/ux-proposals/repository-workspace-v4/icons.svg
 python3 -m json.tool graphical-web-frontend/ux-proposals/repository-workspace-v4/icon-inventory.json >/dev/null
 python3 -m json.tool graphical-web-frontend/ux-proposals/repository-workspace-v4/control-inventory.json >/dev/null
@@ -96,7 +97,9 @@ The static validator rejects malformed markup/SVG, forbidden visual effects, unk
 
 The Chrome probe rejects page overflow, unintended overlap, blocked controls, clipped visible labels, missing focus treatment, sub-`44px` mobile active targets, planned interaction, absent planned reasons/status, missing labelled mobile roadmap overflow, and a canonical ref that is changed, shortened, hidden, or rendered outside its fact container. It regenerates the four review captures and their deterministic inventory.
 
-At reviewed HEAD `f628b52a5ea3f3d548bcfd24f8095c99fca93ddc`, the full static validator is expected to report the separately owned committed-boundary finding `V4-VAL-001` after its preceding proposal checks. This V4 fact correction does not alter that Git-boundary logic; current evidence is recorded in [`VALIDATION.md`](./VALIDATION.md).
+The Git boundary treats `8894c36dab6032d982c61aba7dac29dd0624fd8a` and its exact tree as the approved pre-proposal base, not as the only valid delivery HEAD. The validator requires that base to be an ancestor of current `HEAD`, rejects any path outside this V4 directory in `base..HEAD` or the current staged, unstaged, and untracked worktree, and checks the actual proposal bytes currently on disk. The separate receipt is hash-verified directly and is not included in `base..HEAD` because it predates the approved base.
+
+A clean V4-only committed revision reports `clean committed delivery`. A V4-only in-progress worktree may pass for pre-commit testing but reports `in-progress V4-only worktree` and is never described as clean. Future committed V4-only refinements remain valid without hardcoding a proposal delivery commit. Negative boundary and content checks are exercised by [`test_validate_proposal.py`](./test_validate_proposal.py); current evidence is recorded in [`VALIDATION.md`](./VALIDATION.md).
 
 ## Production exclusions
 
