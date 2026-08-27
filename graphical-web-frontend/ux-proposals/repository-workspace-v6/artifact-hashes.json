@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "proposal": {
+    "baselineId": "BL-REQWEB-V6-WIDGET-MORPHOLOGY-v1",
+    "baselineSha256": "fd2fc1314540223a3013300f8b22116cff9a0baab7f3535b3915c2b7f9709e40",
+    "status": "review-only"
+  },
+  "algorithm": "SHA-256",
+  "excludedFromSelfHash": [
+    "artifact-hashes.json"
+  ],
+  "artifacts": [
+    {
+      "path": "MORPHOLOGY-MAPPING.md",
+      "sha256": "2707db052f78fc18e2464859599cdb285a424d920e05fb0e186f0e017deba78c"
+    },
+    {
+      "path": "README.md",
+      "sha256": "021b7426d422ec179a8196b4a11eda59a8b3706ba49db19eed66fa0af7b84e93"
+    },
+    {
+      "path": "VALIDATION.md",
+      "sha256": "b9fe606489bf750019676acc1d4d28ae50f0c09a1649a189b76ee1bc174a3a6a"
+    },
+    {
+      "path": "captures/repository-code-desktop-1440x900.png",
+      "sha256": "8748de65d5b0b96bcc9a2af235f633fe3555b9800b8337a1894d3dfa1f7075eb"
+    },
+    {
+      "path": "captures/repository-code-mobile-390x844.png",
+      "sha256": "6e397a242f2d9fc0106831ab1755ab76d5dad0dc056e2f066a8ef2074658a011"
+    },
+    {
+      "path": "captures/repository-code-reference-1311x790.png",
+      "sha256": "d4f8520d10bd775682c7c88828e96916d928c175689d88fed7e4331bf8fa0949"
+    },
+    {
+      "path": "contract.json",
+      "sha256": "4353377451e57a12e16c3f69e34e43616341e446ea9c5a3a194df12015c640bd"
+    },
+    {
+      "path": "control-inventory.json",
+      "sha256": "b41c0d177508f438b7e5714ba61c1386cbe76f4bd4e5004946d5c4bf1a3c4bfd"
+    },
+    {
+      "path": "icon-inventory.json",
+      "sha256": "d76f2d2e99bc8ff283226423e6f71c9bf55e7509a860db53e0c6331ebd33b0a8"
+    },
+    {
+      "path": "icons.svg",
+      "sha256": "7e89a64f4e3aaa07514897293cef6f0475b227bfc90d24f0ed10587e2bae57b9"
+    },
+    {
+      "path": "index.html",
+      "sha256": "9a1d9df7382c81e2ad2244bc78e3758521640c59ffeea429d1691a9cb7efe209"
+    },
+    {
+      "path": "probe-layout.mjs",
+      "sha256": "a49ad734f2089a1e463c288dc3a859db5947f60221d37470df4c60e2c95aa617"
+    },
+    {
+      "path": "screenshot-inventory.json",
+      "sha256": "4ffdb33b5bc6f9d4c60693710ff8e4e9de8f4bb03800094a7ece414636821986"
+    },
+    {
+      "path": "styles.css",
+      "sha256": "22e3a33744bdc1de389a3ac451acbef4e07035f9953485532fa7ee6a2ade0bfd"
+    },
+    {
+      "path": "test_validate_proposal.py",
+      "sha256": "7eab8dc6ef5cfbb67982c73566079e11c622018c46ce5bfac2127cb16aa5c86f"
+    },
+    {
+      "path": "validate-proposal.py",
+      "sha256": "cc21a0dce1a349cab2254fce29f299ece942e8a30fc75c808540945dba6f4c0f"
+    },
+    {
+      "path": "widget-geometry-inventory.json",
+      "sha256": "015da3bdb51a730c361da3e25a29ca31b715ab3574af51b91483ef9aeecc0fc4"
+    }
+  ]
+}

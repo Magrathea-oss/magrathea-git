@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 2,
+  "proposal": {
+    "baselineId": "BL-REQWEB-V6-WIDGET-MORPHOLOGY-v1",
+    "baselineSha256": "fd2fc1314540223a3013300f8b22116cff9a0baab7f3535b3915c2b7f9709e40",
+    "referenceSourceId": "SRC-2026-08-27-015",
+    "referenceSha256": "96cd42be10649d10ff486ed197930fe41d0d50a61aa19029ed2ed3d18d8e6d6a",
+    "positionalParentCommit": "427e5cb6511f8c5cc05b6d90cf91e80956ee8ff2",
+    "status": "review-only"
+  },
+  "desktopTargets": {
+    "viewports": [
+      "reference",
+      "desktop"
+    ],
+    "visibleControlHeightPx": {
+      "target": 31,
+      "minimum": 30,
+      "maximum": 32
+    },
+    "layoutBorderWidthPx": {
+      "target": 1,
+      "minimum": 0.75,
+      "maximum": 1.25
+    },
+    "controlRadiusPx": {
+      "target": 6,
+      "minimum": 4,
+      "maximum": 8
+    },
+    "horizontalPaddingPx": {
+      "minimum": 6,
+      "maximum": 10
+    },
+    "fontSizePx": {
+      "minimum": 12,
+      "maximum": 14
+    },
+    "adjacentGapPx": {
+      "target": 8,
+      "minimum": 6,
+      "maximum": 10
+    },
+    "commitRowHeightPx": {
+      "target": 47,
+      "minimum": 44,
+      "maximum": 48
+    },
+    "fileRowHeightPx": {
+      "target": 37,
+      "minimum": 36,
+      "maximum": 40
+    },
+    "fileFrameTopRadiusPx": {
+      "target": 6,
+      "minimum": 4,
+      "maximum": 8
+    },
+    "mainSidebarGapPx": {
+      "target": 28,
+      "minimum": 20,
+      "maximum": 32
+    }
+  },
+  "widgetCategories": [
+    {
+      "category": "navigation-link",
+      "controlIds": [
+        "skip-to-files-navigation",
+        "brand-workspace-navigation",
+        "repository-collection-navigation"
+      ],
+      "geometryRole": "available-navigation"
+    },
+    {
+      "category": "factual-summary",
+      "controlIds": [
+        "repository-identity-summary"
+      ],
+      "geometryRole": "compact-factual-context"
+    },
+    {
+      "category": "tab-link",
+      "controlIds": [
+        "code-navigation",
+        "commits-navigation",
+        "pull-requests-navigation"
+      ],
+      "geometryRole": "available-workspace-navigation"
+    },
+    {
+      "category": "branch-selector",
+      "controlIds": [
+        "planned-branch-selector"
+      ],
+      "geometryRole": "toolbar-control",
+      "surfaceContract": {
+        "borderPresentation": "neutral",
+        "radiusPx": 6,
+        "horizontalPaddingPx": 8,
+        "splitBoundary": false
+      }
+    },
+    {
+      "category": "lightweight-destination",
+      "controlIds": [
+        "planned-branches-destination",
+        "planned-tags-destination"
+      ],
+      "geometryRole": "toolbar-control",
+      "surfaceContract": {
+        "borderPresentation": "transparent-reserved",
+        "radiusPx": 6,
+        "horizontalPaddingPx": 6,
+        "splitBoundary": false
+      }
+    },
+    {
+      "category": "input-like",
+      "controlIds": [
+        "planned-go-to-file"
+      ],
+      "geometryRole": "toolbar-control",
+      "surfaceContract": {
+        "borderPresentation": "neutral",
+        "radiusPx": 6,
+        "horizontalPaddingPx": 8,
+        "splitBoundary": false
+      }
+    },
+    {
+      "category": "dropdown-button",
+      "controlIds": [
+        "planned-add-file"
+      ],
+      "geometryRole": "toolbar-control",
+      "surfaceContract": {
+        "borderPresentation": "neutral",
+        "radiusPx": 6,
+        "horizontalPaddingPx": 8,
+        "splitBoundary": true
+      }
+    },
+    {
+      "category": "primary-dropdown-button",
+      "controlIds": [
+        "planned-clone-code"
+      ],
+      "geometryRole": "toolbar-control",
+      "surfaceContract": {
+        "borderPresentation": "muted-primary",
+        "radiusPx": 6,
+        "horizontalPaddingPx": 8,
+        "splitBoundary": true
+      }
+    },
+    {
+      "category": "compact-button",
+      "controlIds": [
+        "refresh-repository-action"
+      ],
+      "geometryRole": "toolbar-control",
+      "surfaceContract": {
+        "borderPresentation": "active-primary",
+        "radiusPx": 6,
+        "horizontalPaddingPx": 8,
+        "splitBoundary": false
+      }
+    },
+    {
+      "category": "commit-header",
+      "controlIds": [
+        "captured-commit-summary"
+      ],
+      "geometryRole": "integrated-file-frame-header"
+    },
+    {
+      "category": "file-row",
+      "controlIds": [
+        "file-pom-navigation",
+        "file-project-navigation",
+        "directory-src-navigation"
+      ],
+      "geometryRole": "compact-file-entry"
+    },
+    {
+      "category": "activity-link",
+      "controlIds": [
+        "two-commits-navigation",
+        "pull-request-forty-two-navigation"
+      ],
+      "geometryRole": "available-bounded-activity"
+    },
+    {
+      "category": "unboxed-summary",
+      "controlIds": [
+        "about-repository-summary",
+        "planned-releases",
+        "planned-packages-artifacts",
+        "planned-contributors",
+        "planned-languages"
+      ],
+      "geometryRole": "visually-separate-sidebar-section"
+    }
+  ],
+  "geometryGroups": [
+    {
+      "groupId": "branch-tag-destinations",
+      "memberControlIds": [
+        "planned-branches-destination",
+        "planned-tags-destination"
+      ],
+      "desktopGapPx": 8
+    },
+    {
+      "groupId": "file-actions",
+      "memberControlIds": [
+        "planned-go-to-file",
+        "planned-add-file",
+        "planned-clone-code"
+      ],
+      "desktopGapPx": 8
+    }
+  ],
+  "fileFrame": {
+    "frameSelector": ".code-browser",
+    "commitSelector": ".commit-row",
+    "rowsSelector": ".file-row",
+    "borderPx": 1,
+    "topRadiusPx": 6,
+    "commitRowTargetPx": 47,
+    "fileRowTargetPx": 37,
+    "historyColumnSelector": ".file-row__history",
+    "historyColumnCount": 0,
+    "maximumCommitToRowsGapPx": 1
+  },
+  "sidebar": {
+    "selector": ".repository-sidebar",
+    "attachedFrameAllowed": false,
+    "enclosingBackgroundAllowed": false,
+    "enclosingRadiusAllowed": false,
+    "sectionSelector": ".sidebar-section",
+    "sectionSeparatorPx": 1,
+    "desktopGapTargetPx": 28
+  },
+  "surfaceTreatment": {
+    "gradients": false,
+    "shadows": false,
+    "filters": false,
+    "dashedBorders": false,
+    "uppercaseTransformation": false,
+    "positiveLetterTracking": false,
+    "thickOutlines": false
+  },
+  "mobile": {
+    "viewport": "mobile",
+    "minimumActiveTargetPx": 44,
+    "visibleToolbarControlHeightRemainsPx": 31,
+    "onlyHorizontalOverflowRegion": "planned-toolbar-scroll",
+    "onlyOverflowLabel": "Planned controls · swipe horizontally",
+    "sidebarFollowsPrimaryContent": true
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "proposal": {
+    "baselineId": "BL-REQWEB-V6-WIDGET-MORPHOLOGY-v1",
+    "baselineSha256": "fd2fc1314540223a3013300f8b22116cff9a0baab7f3535b3915c2b7f9709e40",
+    "referenceSourceId": "SRC-2026-08-27-015",
+    "referenceSha256": "96cd42be10649d10ff486ed197930fe41d0d50a61aa19029ed2ed3d18d8e6d6a",
+    "status": "review-only"
+  },
+  "asset": {
+    "path": "icons.svg",
+    "sha256": "7e89a64f4e3aaa07514897293cef6f0475b227bfc90d24f0ed10587e2bae57b9",
+    "origin": "Original Magrathea geometric line work retained from V5 and extended locally",
+    "derivedFrom": [
+      "Repository Workspace V5 original Magrathea sprite"
+    ],
+    "thirdPartyAssetsUsed": false,
+    "vendorMarksUsed": false
+  },
+  "grammar": {
+    "coordinateGrid": "0 0 24 24",
+    "registeredRenderSizesPx": [
+      16,
+      20
+    ],
+    "strokeWidth": 1.75,
+    "strokeLineCap": "round",
+    "strokeLineJoin": "round",
+    "colorModel": "currentColor",
+    "filledPlates": false,
+    "gradients": false,
+    "filters": false,
+    "shadows": false
+  },
+  "icons": [
+    {
+      "semanticId": "waypoint",
+      "symbolId": "icon-waypoint",
+      "purpose": "Original Magrathea workspace signifier",
+      "sizesUsedPx": [20],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "collection",
+      "symbolId": "icon-collection",
+      "purpose": "Repository collection navigation",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "repository",
+      "symbolId": "icon-repository",
+      "purpose": "Repository identity and About context",
+      "sizesUsedPx": [16, 20],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "code",
+      "symbolId": "icon-code",
+      "purpose": "Code workspace navigation",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "commit",
+      "symbolId": "icon-commit",
+      "purpose": "Commit navigation and captured commit context",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "pull-request",
+      "symbolId": "icon-pull-request",
+      "purpose": "Pull request navigation and summary",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "branch",
+      "symbolId": "icon-branch",
+      "purpose": "Current branch silhouette and branch destination",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "tag",
+      "symbolId": "icon-tag",
+      "purpose": "Tag destination",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea-v6"
+    },
+    {
+      "semanticId": "chevron",
+      "symbolId": "icon-chevron",
+      "purpose": "Compact dropdown grammar",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea-v6"
+    },
+    {
+      "semanticId": "search",
+      "symbolId": "icon-search",
+      "purpose": "Go-to-file input-like silhouette",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "add-file",
+      "symbolId": "icon-add-file",
+      "purpose": "Add-file dropdown silhouette",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "clone",
+      "symbolId": "icon-clone",
+      "purpose": "Clone or code-access primary silhouette",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "refresh",
+      "symbolId": "icon-refresh",
+      "purpose": "Available Refresh action",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "file",
+      "symbolId": "icon-file",
+      "purpose": "Captured file entry",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "folder",
+      "symbolId": "icon-folder",
+      "purpose": "Captured directory entry",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "release",
+      "symbolId": "icon-release",
+      "purpose": "Reserved release summary",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "artifact",
+      "symbolId": "icon-artifact",
+      "purpose": "Reserved package or artifact summary",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "contributors",
+      "symbolId": "icon-contributors",
+      "purpose": "Reserved contributor summary",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    },
+    {
+      "semanticId": "languages",
+      "symbolId": "icon-languages",
+      "purpose": "Reserved language summary",
+      "sizesUsedPx": [16],
+      "origin": "original-magrathea"
+    }
+  ]
+}

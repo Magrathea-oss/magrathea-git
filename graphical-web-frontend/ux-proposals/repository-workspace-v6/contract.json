@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "proposal": {
+    "name": "Repository Workspace V6",
+    "status": "review-only",
+    "requirement": {
+      "id": "REQ-WEB-003",
+      "status": "partial"
+    }
+  },
+  "authority": {
+    "baseline": {
+      "path": "docs/baseline-reqweb-v6-widget-morphology-receipt.md",
+      "id": "BL-REQWEB-V6-WIDGET-MORPHOLOGY-v1",
+      "sha256": "fd2fc1314540223a3013300f8b22116cff9a0baab7f3535b3915c2b7f9709e40"
+    },
+    "reference": {
+      "sourceId": "SRC-2026-08-27-015",
+      "sha256": "96cd42be10649d10ff486ed197930fe41d0d50a61aa19029ed2ed3d18d8e6d6a",
+      "width": 1311,
+      "height": 790
+    },
+    "positionalParent": {
+      "commit": "427e5cb6511f8c5cc05b6d90cf91e80956ee8ff2",
+      "tree": "1b955174b3fe8daed01bef86f6951eef13fd8e9b",
+      "proposalPath": "graphical-web-frontend/ux-proposals/repository-workspace-v5",
+      "proposalTree": "4b542e54d646f17cf7c04687b3054baad0c9913a"
+    },
+    "approvedBase": {
+      "commit": "7ac5ff27353f70dbfb512b53f465e04d8fde5661",
+      "tree": "eec4a98e3b952d5399218d9d4e5d8d1db76c07cf"
+    }
+  },
+  "scope": {
+    "prefix": "graphical-web-frontend/ux-proposals/repository-workspace-v6/",
+    "productionImplementation": false,
+    "humanApprovalRequired": true
+  },
+  "facts": {
+    "repositoryRoute": "manticore/magrathea/git",
+    "canonicalRef": "refs/heads/main",
+    "localRef": "main",
+    "commit": "91a23c964cfa832e77e648598177706663ded758",
+    "rootEntries": [
+      "pom.xml",
+      "project.md",
+      "src"
+    ],
+    "commitCount": 2,
+    "pullRequest": {
+      "number": 42,
+      "title": "Document forge navigation",
+      "status": "OPEN"
+    }
+  },
+  "captures": [
+    {
+      "page": "index.html",
+      "name": "reference",
+      "width": 1311,
+      "height": 790,
+      "path": "captures/repository-code-reference-1311x790.png"
+    },
+    {
+      "page": "index.html",
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "path": "captures/repository-code-desktop-1440x900.png"
+    },
+    {
+      "page": "index.html",
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "path": "captures/repository-code-mobile-390x844.png"
+    }
+  ],
+  "morphologyContract": {
+    "desktop": {
+      "viewportNames": [
+        "reference",
+        "desktop"
+      ],
+      "visibleControlHeightPx": {
+        "target": 31,
+        "minimum": 30,
+        "maximum": 32
+      },
+      "borderedControlBorderPx": {
+        "target": 1,
+        "minimum": 0.75,
+        "maximum": 1.25
+      },
+      "controlRadiusPx": {
+        "target": 6,
+        "minimum": 4,
+        "maximum": 8
+      },
+      "controlHorizontalPaddingPx": {
+        "minimum": 6,
+        "maximum": 10
+      },
+      "controlFontSizePx": {
+        "minimum": 12,
+        "maximum": 14
+      },
+      "adjacentControlGapPx": {
+        "target": 8,
+        "minimum": 6,
+        "maximum": 10
+      },
+      "commitRowHeightPx": {
+        "target": 47,
+        "minimum": 44,
+        "maximum": 48
+      },
+      "fileRowHeightPx": {
+        "target": 37,
+        "minimum": 36,
+        "maximum": 40
+      },
+      "fileFrameBorderPx": {
+        "target": 1,
+        "minimum": 0.75,
+        "maximum": 1.25
+      },
+      "fileFrameTopRadiusPx": {
+        "target": 6,
+        "minimum": 4,
+        "maximum": 8
+      },
+      "minimumMainSidebarGapPx": 20,
+      "maximumMainSidebarGapPx": 32,
+      "minimumPrimaryWidthRatio": 0.72,
+      "maximumPrimaryWidthRatio": 0.78,
+      "minimumSidebarWidthRatio": 0.22,
+      "maximumSidebarWidthRatio": 0.28
+    },
+    "adjacency": {
+      "maximumToolbarToContentGapPx": 1,
+      "maximumCommitToRowsGapPx": 1
+    },
+    "mobile": {
+      "minimumActiveTargetPx": 44,
+      "onlyHorizontalOverflowRegion": "planned-toolbar-scroll",
+      "overflowLabel": "Planned controls · swipe horizontally",
+      "sidebarFollowsPrimaryContent": true
+    },
+    "planned": {
+      "toolbarControlIds": [
+        "planned-branch-selector",
+        "planned-branches-destination",
+        "planned-tags-destination",
+        "planned-go-to-file",
+        "planned-add-file",
+        "planned-clone-code"
+      ],
+      "sidebarControlIds": [
+        "planned-releases",
+        "planned-packages-artifacts",
+        "planned-contributors",
+        "planned-languages"
+      ],
+      "numbersAllowed": false,
+      "interaction": "none"
+    }
+  }
+}
