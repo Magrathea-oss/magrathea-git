@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 3,
+  "proposal": {
+    "baselineId": "BL-REQWEB-V7-COLUMN-ALIGNMENT-NO-REFRESH-v1",
+    "baselineSha256": "00da5ec3edf3cfcc9fe796e8cba4c036693aed5fd95aacf71657f4624c34acda",
+    "referenceSourceId": "SRC-2026-08-27-015",
+    "referenceSha256": "96cd42be10649d10ff486ed197930fe41d0d50a61aa19029ed2ed3d18d8e6d6a",
+    "positionalParentCommit": "81e5b8a19c2a79bac0a973a27e4748b3c4a7a8d6",
+    "status": "review-only",
+    "requirementStatus": "partial"
+  },
+  "classificationDefinitions": {
+    "navigation": "An available labelled local-prototype destination.",
+    "factual-summary": "Read-only captured evidence with no interaction.",
+    "planned-inert": "An eventual silhouette or summary that is visibly planned, reasoned, number-free, and noninteractive."
+  },
+  "snapshot": {
+    "repositoryRoute": "manticore/magrathea/git",
+    "canonicalRef": "refs/heads/main",
+    "localRef": "main",
+    "commit": "91a23c964cfa832e77e648598177706663ded758",
+    "rootEntries": [
+      "pom.xml",
+      "project.md",
+      "src"
+    ],
+    "commitCount": 2,
+    "pullRequest": {
+      "number": 42,
+      "title": "Document forge navigation",
+      "status": "OPEN"
+    }
+  },
+  "controls": [
+    {
+      "controlId": "skip-to-files-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "availability": "available",
+      "widgetCategory": "navigation-link",
+      "primaryLabel": "Skip to repository files",
+      "iconIds": [],
+      "location": "Accessibility entry before the global header",
+      "interaction": "local fragment navigation",
+      "visibleReason": null
+    },
+    {
+      "controlId": "brand-workspace-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "availability": "available",
+      "widgetCategory": "navigation-link",
+      "primaryLabel": "Magrathea",
+      "iconIds": [
+        "waypoint"
+      ],
+      "location": "Compact global header",
+      "interaction": "local fragment navigation",
+      "visibleReason": null
+    },
+    {
+      "controlId": "repository-collection-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "availability": "available",
+      "widgetCategory": "navigation-link",
+      "primaryLabel": "Repositories",
+      "iconIds": [
+        "collection"
+      ],
+      "location": "Compact global header",
+      "interaction": "local prototype navigation",
+      "visibleReason": null
+    },
+    {
+      "controlId": "repository-identity-summary",
+      "page": "index.html",
+      "classification": "factual-summary",
+      "availability": "factual",
+      "widgetCategory": "factual-summary",
+      "primaryLabel": "manticore/magrathea/git",
+      "iconIds": [
+        "repository"
+      ],
+      "location": "Compact repository identity line",
+      "interaction": "none",
+      "visibleReason": null
+    },
+    {
+      "controlId": "code-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "availability": "available",
+      "widgetCategory": "tab-link",
+      "primaryLabel": "Code",
+      "iconIds": [
+        "code"
+      ],
+      "location": "Repository workspace navigation",
+      "interaction": "local fragment navigation",
+      "visibleReason": null
+    },
+    {
+      "controlId": "commits-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "availability": "available",
+      "widgetCategory": "tab-link",
+      "primaryLabel": "Commits",
+      "iconIds": [
+        "commit"
+      ],
+      "location": "Repository workspace navigation",
+      "interaction": "local fragment navigation",
+      "visibleReason": null
+    },
+    {
+      "controlId": "pull-requests-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "availability": "available",
+      "widgetCategory": "tab-link",
+      "primaryLabel": "Pull requests",
+      "iconIds": [
+        "pull-request"
+      ],
+      "location": "Repository workspace navigation",
+      "interaction": "local fragment navigation",
+      "visibleReason": null
+    },
+    {
+      "controlId": "planned-branch-selector",
+      "page": "index.html",
+      "classification": "planned-inert",
+      "availability": "planned",
+      "widgetCategory": "branch-selector",
+      "primaryLabel": "main",
+      "iconIds": [
+        "branch",
+        "chevron"
+      ],
+      "location": "Left edge of the aligned primary-column toolbar",
+      "interaction": "none",
+      "visibleReason": "No selection"
+    },
+    {
+      "controlId": "planned-branches-destination",
+      "page": "index.html",
+      "classification": "planned-inert",
+      "availability": "planned",
+      "widgetCategory": "lightweight-destination",
+      "primaryLabel": "Branches",
+      "iconIds": [
+        "branch"
+      ],
+      "location": "Adjacent to the branch selector",
+      "interaction": "none",
+      "visibleReason": "Absent"
+    },
+    {
+      "controlId": "planned-tags-destination",
+      "page": "index.html",
+      "classification": "planned-inert",
+      "availability": "planned",
+      "widgetCategory": "lightweight-destination",
+      "primaryLabel": "Tags",
+      "iconIds": [
+        "tag"
+      ],
+      "location": "Adjacent to the branch destination",
+      "interaction": "none",
+      "visibleReason": "Absent"
+    },
+    {
+      "controlId": "planned-go-to-file",
+      "page": "index.html",
+      "classification": "planned-inert",
+      "availability": "planned",
+      "widgetCategory": "input-like",
+      "primaryLabel": "Go to file",
+      "iconIds": [
+        "search"
+      ],
+      "location": "Right-side group inside the aligned primary-column toolbar",
+      "interaction": "none",
+      "visibleReason": "No browser"
+    },
+    {
+      "controlId": "planned-add-file",
+      "page": "index.html",
+      "classification": "planned-inert",
+      "availability": "planned",
+      "widgetCategory": "dropdown-button",
+      "primaryLabel": "Add file",
+      "iconIds": [
+        "add-file",
+        "chevron"
+      ],
+      "location": "Right-side group inside the aligned primary-column toolbar",
+      "interaction": "none",
+      "visibleReason": "No write"
+    },
+    {
+      "controlId": "planned-clone-code",
+      "page": "index.html",
+      "classification": "planned-inert",
+      "availability": "planned",
+      "widgetCategory": "primary-dropdown-button",
+      "primaryLabel": "Clone / Code",
+      "iconIds": [
+        "clone",
+        "chevron"
+      ],
+      "location": "Right-side group inside the aligned primary-column toolbar",
+      "interaction": "none",
+      "visibleReason": "No clone"
+    },
+    {
+      "controlId": "captured-commit-summary",
+      "page": "index.html",
+      "classification": "factual-summary",
+      "availability": "factual",
+      "widgetCategory": "commit-header",
+      "primaryLabel": "Captured commit",
+      "iconIds": [
+        "commit"
+      ],
+      "location": "Integrated first row of the file frame",
+      "interaction": "none",
+      "visibleReason": null
+    },
+    {
+      "controlId": "file-pom-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "availability": "available",
+      "widgetCategory": "file-row",
+      "primaryLabel": "pom.xml",
+      "iconIds": [
+        "file"
+      ],
+      "location": "Repository root file frame",
+      "interaction": "local prototype navigation",
+      "visibleReason": null
+    },
+    {
+      "controlId": "file-project-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "availability": "available",
+      "widgetCategory": "file-row",
+      "primaryLabel": "project.md",
+      "iconIds": [
+        "file"
+      ],
+      "location": "Repository root file frame",
+      "interaction": "local prototype navigation",
+      "visibleReason": null
+    },
+    {
+      "controlId": "directory-src-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "availability": "available",
+      "widgetCategory": "file-row",
+      "primaryLabel": "src",
+      "iconIds": [
+        "folder"
+      ],
+      "location": "Repository root file frame",
+      "interaction": "local prototype navigation",
+      "visibleReason": null
+    },
+    {
+      "controlId": "two-commits-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "availability": "available",
+      "widgetCategory": "activity-link",
+      "primaryLabel": "Two commits",
+      "iconIds": [
+        "commit"
+      ],
+      "location": "Activity strip below root entries",
+      "interaction": "local prototype navigation",
+      "visibleReason": null
+    },
+    {
+      "controlId": "pull-request-forty-two-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "availability": "available",
+      "widgetCategory": "activity-link",
+      "primaryLabel": "#42 Document forge navigation",
+      "iconIds": [
+        "pull-request"
+      ],
+      "location": "Activity strip below root entries",
+      "interaction": "local prototype navigation",
+      "visibleReason": null
+    },
+    {
+      "controlId": "about-repository-summary",
+      "page": "index.html",
+      "classification": "factual-summary",
+      "availability": "factual",
+      "widgetCategory": "unboxed-summary",
+      "primaryLabel": "About",
+      "iconIds": [
+        "repository"
+      ],
+      "location": "Secondary column beside the repository toolbar",
+      "interaction": "none",
+      "visibleReason": null
+    },
+    {
+      "controlId": "planned-releases",
+      "page": "index.html",
+      "classification": "planned-inert",
+      "availability": "planned",
+      "widgetCategory": "unboxed-summary",
+      "primaryLabel": "Releases",
+      "iconIds": [
+        "release"
+      ],
+      "location": "Unboxed sidebar section",
+      "interaction": "none",
+      "visibleReason": "Release relation unavailable"
+    },
+    {
+      "controlId": "planned-packages-artifacts",
+      "page": "index.html",
+      "classification": "planned-inert",
+      "availability": "planned",
+      "widgetCategory": "unboxed-summary",
+      "primaryLabel": "Packages / Artifacts",
+      "iconIds": [
+        "artifact"
+      ],
+      "location": "Unboxed sidebar section",
+      "interaction": "none",
+      "visibleReason": "Package relation unavailable"
+    },
+    {
+      "controlId": "planned-contributors",
+      "page": "index.html",
+      "classification": "planned-inert",
+      "availability": "planned",
+      "widgetCategory": "unboxed-summary",
+      "primaryLabel": "Contributors",
+      "iconIds": [
+        "contributors"
+      ],
+      "location": "Unboxed sidebar section",
+      "interaction": "none",
+      "visibleReason": "Contributor relation unavailable"
+    },
+    {
+      "controlId": "planned-languages",
+      "page": "index.html",
+      "classification": "planned-inert",
+      "availability": "planned",
+      "widgetCategory": "unboxed-summary",
+      "primaryLabel": "Languages",
+      "iconIds": [
+        "languages"
+      ],
+      "location": "Unboxed sidebar section",
+      "interaction": "none",
+      "visibleReason": "Language data unavailable"
+    }
+  ]
+}

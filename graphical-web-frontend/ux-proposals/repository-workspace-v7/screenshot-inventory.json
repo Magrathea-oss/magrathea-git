@@ -1,0 +1,1943 @@
+{
+  "schemaVersion": 3,
+  "proposal": {
+    "baselineId": "BL-REQWEB-V7-COLUMN-ALIGNMENT-NO-REFRESH-v1",
+    "baselineSha256": "00da5ec3edf3cfcc9fe796e8cba4c036693aed5fd95aacf71657f4624c34acda",
+    "referenceSourceId": "SRC-2026-08-27-015",
+    "referenceSha256": "96cd42be10649d10ff486ed197930fe41d0d50a61aa19029ed2ed3d18d8e6d6a",
+    "positionalParentCommit": "81e5b8a19c2a79bac0a973a27e4748b3c4a7a8d6",
+    "status": "review-only"
+  },
+  "browser": {
+    "engine": "Chrome",
+    "version": "151.0.7922.108",
+    "deviceScaleFactor": 1
+  },
+  "captures": [
+    {
+      "page": "index.html",
+      "name": "reference",
+      "width": 1311,
+      "height": 790,
+      "path": "captures/repository-code-reference-1311x790.png",
+      "sha256": "bb69b85766bf6940f446adc819f11b85137e4e6f74dcab31d07e0a3250c74dfe",
+      "metrics": {
+        "documentWidthPx": 1311,
+        "bodyWidthPx": 1311,
+        "contentTopPx": 200,
+        "fileRowsTopPx": 248,
+        "toolbarToContentGapPx": 0,
+        "commitToRowsGapPx": 0,
+        "mainSidebarGapPx": 28,
+        "fileWidthRatio": 0.7681,
+        "sidebarWidthRatio": 0.2319,
+        "minimumActiveTargetWidthPx": 74.45,
+        "minimumActiveTargetHeightPx": 37,
+        "sidebarFollowsPrimaryContent": false,
+        "horizontalOverflowRegions": [],
+        "renderedOverflowLabelCount": 0,
+        "overflowLabel": "",
+        "overlapCounts": {
+          "actions": 0,
+          "siblings": 0,
+          "toolbarWidgets": 0,
+          "blockedCenters": 0,
+          "clippedActionLabels": 0,
+          "clippedWidgetLabels": 0,
+          "viewportEscapes": 0
+        },
+        "alignment": {
+          "workspaceGridBounds": {
+            "top": 144,
+            "right": 1195.5,
+            "bottom": 545.31,
+            "left": 115.5,
+            "width": 1080,
+            "height": 401.31
+          },
+          "primaryBounds": {
+            "top": 144,
+            "right": 923.5,
+            "bottom": 438,
+            "left": 115.5,
+            "width": 808,
+            "height": 294
+          },
+          "toolbarBounds": {
+            "top": 144,
+            "right": 923.5,
+            "bottom": 200,
+            "left": 115.5,
+            "width": 808,
+            "height": 56
+          },
+          "fileFrameBounds": {
+            "top": 200,
+            "right": 923.5,
+            "bottom": 438,
+            "left": 115.5,
+            "width": 808,
+            "height": 238
+          },
+          "sidebarBounds": {
+            "top": 144,
+            "right": 1195.5,
+            "bottom": 545.31,
+            "left": 951.5,
+            "width": 244,
+            "height": 401.31
+          },
+          "toolbarFileLeftEdgeDeltaPx": 0,
+          "toolbarFileRightEdgeDeltaPx": 0,
+          "cloneFileRightEdgeDeltaPx": 0,
+          "sidebarToolbarTopDeltaPx": 0,
+          "toolbarSidebarIntrusionPx": 0,
+          "silhouetteTopSpreadPx": 0,
+          "silhouetteBottomSpreadPx": 0,
+          "reasonBaselineSpreadPx": 0,
+          "reasonsOutsidePrimaryCount": 0
+        },
+        "toolbarWidgets": [
+          {
+            "controlId": "planned-branch-selector",
+            "widgetCategory": "branch-selector",
+            "visibleBounds": {
+              "top": 144,
+              "right": 267.5,
+              "bottom": 175,
+              "left": 115.5,
+              "width": 152,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 144,
+              "right": 267.5,
+              "bottom": 192,
+              "left": 115.5,
+              "width": 152,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgb(174, 191, 186)",
+              "right": "rgb(174, 191, 186)",
+              "bottom": "rgb(174, 191, 186)",
+              "left": "rgb(174, 191, 186)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 8,
+              "right": 8
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 0,
+            "cursor": "default",
+            "backgroundColor": "rgb(242, 245, 243)"
+          },
+          {
+            "controlId": "planned-branches-destination",
+            "widgetCategory": "lightweight-destination",
+            "visibleBounds": {
+              "top": 144,
+              "right": 379.5,
+              "bottom": 175,
+              "left": 275.5,
+              "width": 104,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 144,
+              "right": 379.5,
+              "bottom": 192,
+              "left": 275.5,
+              "width": 104,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgba(0, 0, 0, 0)",
+              "right": "rgba(0, 0, 0, 0)",
+              "bottom": "rgba(0, 0, 0, 0)",
+              "left": "rgba(0, 0, 0, 0)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 6,
+              "right": 6
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 0,
+            "cursor": "default",
+            "backgroundColor": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "controlId": "planned-tags-destination",
+            "widgetCategory": "lightweight-destination",
+            "visibleBounds": {
+              "top": 144,
+              "right": 491.5,
+              "bottom": 175,
+              "left": 387.5,
+              "width": 104,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 144,
+              "right": 491.5,
+              "bottom": 192,
+              "left": 387.5,
+              "width": 104,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgba(0, 0, 0, 0)",
+              "right": "rgba(0, 0, 0, 0)",
+              "bottom": "rgba(0, 0, 0, 0)",
+              "left": "rgba(0, 0, 0, 0)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 6,
+              "right": 6
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 0,
+            "cursor": "default",
+            "backgroundColor": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "controlId": "planned-go-to-file",
+            "widgetCategory": "input-like",
+            "visibleBounds": {
+              "top": 144,
+              "right": 659.5,
+              "bottom": 175,
+              "left": 499.5,
+              "width": 160,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 144,
+              "right": 659.5,
+              "bottom": 192,
+              "left": 499.5,
+              "width": 160,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgb(174, 191, 186)",
+              "right": "rgb(174, 191, 186)",
+              "bottom": "rgb(174, 191, 186)",
+              "left": "rgb(174, 191, 186)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 8,
+              "right": 8
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 0,
+            "cursor": "default",
+            "backgroundColor": "rgb(242, 245, 243)"
+          },
+          {
+            "controlId": "planned-add-file",
+            "widgetCategory": "dropdown-button",
+            "visibleBounds": {
+              "top": 144,
+              "right": 779.5,
+              "bottom": 175,
+              "left": 667.5,
+              "width": 112,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 144,
+              "right": 779.5,
+              "bottom": 192,
+              "left": 667.5,
+              "width": 112,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgb(174, 191, 186)",
+              "right": "rgb(174, 191, 186)",
+              "bottom": "rgb(174, 191, 186)",
+              "left": "rgb(174, 191, 186)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 8,
+              "right": 8
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 1,
+            "cursor": "default",
+            "backgroundColor": "rgb(242, 245, 243)"
+          },
+          {
+            "controlId": "planned-clone-code",
+            "widgetCategory": "primary-dropdown-button",
+            "visibleBounds": {
+              "top": 144,
+              "right": 923.5,
+              "bottom": 175,
+              "left": 787.5,
+              "width": 136,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 144,
+              "right": 923.5,
+              "bottom": 192,
+              "left": 787.5,
+              "width": 136,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgb(180, 198, 193)",
+              "right": "rgb(180, 198, 193)",
+              "bottom": "rgb(180, 198, 193)",
+              "left": "rgb(180, 198, 193)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 8,
+              "right": 8
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 1,
+            "cursor": "default",
+            "backgroundColor": "rgb(223, 236, 232)"
+          }
+        ],
+        "geometryGroups": [
+          {
+            "groupId": "branch-tag-destinations",
+            "memberIds": [
+              "planned-branches-destination",
+              "planned-tags-destination"
+            ],
+            "gapsPx": [
+              8
+            ]
+          },
+          {
+            "groupId": "file-actions",
+            "memberIds": [
+              "planned-go-to-file",
+              "planned-add-file",
+              "planned-clone-code"
+            ],
+            "gapsPx": [
+              8,
+              8
+            ]
+          }
+        ],
+        "fileFrame": {
+          "borderWidthsPx": {
+            "top": 1,
+            "right": 1,
+            "bottom": 1,
+            "left": 1
+          },
+          "radiiPx": {
+            "topLeft": 6,
+            "topRight": 6,
+            "bottomRight": 6,
+            "bottomLeft": 6
+          },
+          "backgroundColor": "rgb(255, 255, 255)",
+          "boxShadow": "none",
+          "commitRowHeightPx": 47,
+          "fileRowHeightsPx": [
+            37,
+            37,
+            37
+          ],
+          "historyColumnCount": 0
+        },
+        "sidebarFrame": {
+          "borderWidthsPx": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "radiiPx": {
+            "topLeft": 0,
+            "topRight": 0,
+            "bottomRight": 0,
+            "bottomLeft": 0
+          },
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "sections": [
+            {
+              "id": "about-repository-summary",
+              "separatorBottomPx": 1
+            },
+            {
+              "id": "planned-releases",
+              "separatorBottomPx": 1
+            },
+            {
+              "id": "planned-packages-artifacts",
+              "separatorBottomPx": 1
+            },
+            {
+              "id": "planned-contributors",
+              "separatorBottomPx": 1
+            },
+            {
+              "id": "planned-languages",
+              "separatorBottomPx": 1
+            }
+          ]
+        },
+        "plannedItems": [
+          {
+            "controlId": "planned-branch-selector",
+            "location": "toolbar",
+            "widgetCategory": "branch-selector",
+            "primaryLabel": "main",
+            "status": "Planned",
+            "reason": "No selection",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-branches-destination",
+            "location": "toolbar",
+            "widgetCategory": "lightweight-destination",
+            "primaryLabel": "Branches",
+            "status": "Planned",
+            "reason": "Absent",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-tags-destination",
+            "location": "toolbar",
+            "widgetCategory": "lightweight-destination",
+            "primaryLabel": "Tags",
+            "status": "Planned",
+            "reason": "Absent",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-go-to-file",
+            "location": "toolbar",
+            "widgetCategory": "input-like",
+            "primaryLabel": "Go to file",
+            "status": "Planned",
+            "reason": "No browser",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-add-file",
+            "location": "toolbar",
+            "widgetCategory": "dropdown-button",
+            "primaryLabel": "Add file",
+            "status": "Planned",
+            "reason": "No write",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-clone-code",
+            "location": "toolbar",
+            "widgetCategory": "primary-dropdown-button",
+            "primaryLabel": "Clone / Code",
+            "status": "Planned",
+            "reason": "No clone",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-releases",
+            "location": "sidebar",
+            "widgetCategory": "unboxed-summary",
+            "primaryLabel": "Releases",
+            "status": "Planned",
+            "reason": "Release relation unavailable",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "auto"
+          },
+          {
+            "controlId": "planned-packages-artifacts",
+            "location": "sidebar",
+            "widgetCategory": "unboxed-summary",
+            "primaryLabel": "Packages / Artifacts",
+            "status": "Planned",
+            "reason": "Package relation unavailable",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "auto"
+          },
+          {
+            "controlId": "planned-contributors",
+            "location": "sidebar",
+            "widgetCategory": "unboxed-summary",
+            "primaryLabel": "Contributors",
+            "status": "Planned",
+            "reason": "Contributor relation unavailable",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "auto"
+          },
+          {
+            "controlId": "planned-languages",
+            "location": "sidebar",
+            "widgetCategory": "unboxed-summary",
+            "primaryLabel": "Languages",
+            "status": "Planned",
+            "reason": "Language data unavailable",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "auto"
+          }
+        ],
+        "exactFactValues": {
+          "repository-route": [
+            "manticore/magrathea/git",
+            "manticore/magrathea/git"
+          ],
+          "ref": [
+            "refs/heads/main",
+            "refs/heads/main"
+          ],
+          "local-ref": [
+            "main"
+          ],
+          "commit": [
+            "91a23c964cfa832e77e648598177706663ded758"
+          ],
+          "root-entry": [
+            "pom.xml",
+            "project.md",
+            "src"
+          ],
+          "commit-count": [
+            "2"
+          ],
+          "pull-request-number": [
+            "42"
+          ],
+          "pull-request-title": [
+            "Document forge navigation"
+          ],
+          "pull-request-status": [
+            "OPEN"
+          ]
+        }
+      }
+    },
+    {
+      "page": "index.html",
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "path": "captures/repository-code-desktop-1440x900.png",
+      "sha256": "4d29f4b2518ba186cc892e7c8540d729ee182d9d33df9484d157bf44b6d8b8f8",
+      "metrics": {
+        "documentWidthPx": 1440,
+        "bodyWidthPx": 1440,
+        "contentTopPx": 200,
+        "fileRowsTopPx": 248,
+        "toolbarToContentGapPx": 0,
+        "commitToRowsGapPx": 0,
+        "mainSidebarGapPx": 28,
+        "fileWidthRatio": 0.7681,
+        "sidebarWidthRatio": 0.2319,
+        "minimumActiveTargetWidthPx": 74.45,
+        "minimumActiveTargetHeightPx": 37,
+        "sidebarFollowsPrimaryContent": false,
+        "horizontalOverflowRegions": [],
+        "renderedOverflowLabelCount": 0,
+        "overflowLabel": "",
+        "overlapCounts": {
+          "actions": 0,
+          "siblings": 0,
+          "toolbarWidgets": 0,
+          "blockedCenters": 0,
+          "clippedActionLabels": 0,
+          "clippedWidgetLabels": 0,
+          "viewportEscapes": 0
+        },
+        "alignment": {
+          "workspaceGridBounds": {
+            "top": 144,
+            "right": 1260,
+            "bottom": 545.31,
+            "left": 180,
+            "width": 1080,
+            "height": 401.31
+          },
+          "primaryBounds": {
+            "top": 144,
+            "right": 988,
+            "bottom": 438,
+            "left": 180,
+            "width": 808,
+            "height": 294
+          },
+          "toolbarBounds": {
+            "top": 144,
+            "right": 988,
+            "bottom": 200,
+            "left": 180,
+            "width": 808,
+            "height": 56
+          },
+          "fileFrameBounds": {
+            "top": 200,
+            "right": 988,
+            "bottom": 438,
+            "left": 180,
+            "width": 808,
+            "height": 238
+          },
+          "sidebarBounds": {
+            "top": 144,
+            "right": 1260,
+            "bottom": 545.31,
+            "left": 1016,
+            "width": 244,
+            "height": 401.31
+          },
+          "toolbarFileLeftEdgeDeltaPx": 0,
+          "toolbarFileRightEdgeDeltaPx": 0,
+          "cloneFileRightEdgeDeltaPx": 0,
+          "sidebarToolbarTopDeltaPx": 0,
+          "toolbarSidebarIntrusionPx": 0,
+          "silhouetteTopSpreadPx": 0,
+          "silhouetteBottomSpreadPx": 0,
+          "reasonBaselineSpreadPx": 0,
+          "reasonsOutsidePrimaryCount": 0
+        },
+        "toolbarWidgets": [
+          {
+            "controlId": "planned-branch-selector",
+            "widgetCategory": "branch-selector",
+            "visibleBounds": {
+              "top": 144,
+              "right": 332,
+              "bottom": 175,
+              "left": 180,
+              "width": 152,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 144,
+              "right": 332,
+              "bottom": 192,
+              "left": 180,
+              "width": 152,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgb(174, 191, 186)",
+              "right": "rgb(174, 191, 186)",
+              "bottom": "rgb(174, 191, 186)",
+              "left": "rgb(174, 191, 186)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 8,
+              "right": 8
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 0,
+            "cursor": "default",
+            "backgroundColor": "rgb(242, 245, 243)"
+          },
+          {
+            "controlId": "planned-branches-destination",
+            "widgetCategory": "lightweight-destination",
+            "visibleBounds": {
+              "top": 144,
+              "right": 444,
+              "bottom": 175,
+              "left": 340,
+              "width": 104,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 144,
+              "right": 444,
+              "bottom": 192,
+              "left": 340,
+              "width": 104,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgba(0, 0, 0, 0)",
+              "right": "rgba(0, 0, 0, 0)",
+              "bottom": "rgba(0, 0, 0, 0)",
+              "left": "rgba(0, 0, 0, 0)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 6,
+              "right": 6
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 0,
+            "cursor": "default",
+            "backgroundColor": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "controlId": "planned-tags-destination",
+            "widgetCategory": "lightweight-destination",
+            "visibleBounds": {
+              "top": 144,
+              "right": 556,
+              "bottom": 175,
+              "left": 452,
+              "width": 104,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 144,
+              "right": 556,
+              "bottom": 192,
+              "left": 452,
+              "width": 104,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgba(0, 0, 0, 0)",
+              "right": "rgba(0, 0, 0, 0)",
+              "bottom": "rgba(0, 0, 0, 0)",
+              "left": "rgba(0, 0, 0, 0)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 6,
+              "right": 6
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 0,
+            "cursor": "default",
+            "backgroundColor": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "controlId": "planned-go-to-file",
+            "widgetCategory": "input-like",
+            "visibleBounds": {
+              "top": 144,
+              "right": 724,
+              "bottom": 175,
+              "left": 564,
+              "width": 160,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 144,
+              "right": 724,
+              "bottom": 192,
+              "left": 564,
+              "width": 160,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgb(174, 191, 186)",
+              "right": "rgb(174, 191, 186)",
+              "bottom": "rgb(174, 191, 186)",
+              "left": "rgb(174, 191, 186)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 8,
+              "right": 8
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 0,
+            "cursor": "default",
+            "backgroundColor": "rgb(242, 245, 243)"
+          },
+          {
+            "controlId": "planned-add-file",
+            "widgetCategory": "dropdown-button",
+            "visibleBounds": {
+              "top": 144,
+              "right": 844,
+              "bottom": 175,
+              "left": 732,
+              "width": 112,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 144,
+              "right": 844,
+              "bottom": 192,
+              "left": 732,
+              "width": 112,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgb(174, 191, 186)",
+              "right": "rgb(174, 191, 186)",
+              "bottom": "rgb(174, 191, 186)",
+              "left": "rgb(174, 191, 186)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 8,
+              "right": 8
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 1,
+            "cursor": "default",
+            "backgroundColor": "rgb(242, 245, 243)"
+          },
+          {
+            "controlId": "planned-clone-code",
+            "widgetCategory": "primary-dropdown-button",
+            "visibleBounds": {
+              "top": 144,
+              "right": 988,
+              "bottom": 175,
+              "left": 852,
+              "width": 136,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 144,
+              "right": 988,
+              "bottom": 192,
+              "left": 852,
+              "width": 136,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgb(180, 198, 193)",
+              "right": "rgb(180, 198, 193)",
+              "bottom": "rgb(180, 198, 193)",
+              "left": "rgb(180, 198, 193)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 8,
+              "right": 8
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 1,
+            "cursor": "default",
+            "backgroundColor": "rgb(223, 236, 232)"
+          }
+        ],
+        "geometryGroups": [
+          {
+            "groupId": "branch-tag-destinations",
+            "memberIds": [
+              "planned-branches-destination",
+              "planned-tags-destination"
+            ],
+            "gapsPx": [
+              8
+            ]
+          },
+          {
+            "groupId": "file-actions",
+            "memberIds": [
+              "planned-go-to-file",
+              "planned-add-file",
+              "planned-clone-code"
+            ],
+            "gapsPx": [
+              8,
+              8
+            ]
+          }
+        ],
+        "fileFrame": {
+          "borderWidthsPx": {
+            "top": 1,
+            "right": 1,
+            "bottom": 1,
+            "left": 1
+          },
+          "radiiPx": {
+            "topLeft": 6,
+            "topRight": 6,
+            "bottomRight": 6,
+            "bottomLeft": 6
+          },
+          "backgroundColor": "rgb(255, 255, 255)",
+          "boxShadow": "none",
+          "commitRowHeightPx": 47,
+          "fileRowHeightsPx": [
+            37,
+            37,
+            37
+          ],
+          "historyColumnCount": 0
+        },
+        "sidebarFrame": {
+          "borderWidthsPx": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "radiiPx": {
+            "topLeft": 0,
+            "topRight": 0,
+            "bottomRight": 0,
+            "bottomLeft": 0
+          },
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "sections": [
+            {
+              "id": "about-repository-summary",
+              "separatorBottomPx": 1
+            },
+            {
+              "id": "planned-releases",
+              "separatorBottomPx": 1
+            },
+            {
+              "id": "planned-packages-artifacts",
+              "separatorBottomPx": 1
+            },
+            {
+              "id": "planned-contributors",
+              "separatorBottomPx": 1
+            },
+            {
+              "id": "planned-languages",
+              "separatorBottomPx": 1
+            }
+          ]
+        },
+        "plannedItems": [
+          {
+            "controlId": "planned-branch-selector",
+            "location": "toolbar",
+            "widgetCategory": "branch-selector",
+            "primaryLabel": "main",
+            "status": "Planned",
+            "reason": "No selection",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-branches-destination",
+            "location": "toolbar",
+            "widgetCategory": "lightweight-destination",
+            "primaryLabel": "Branches",
+            "status": "Planned",
+            "reason": "Absent",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-tags-destination",
+            "location": "toolbar",
+            "widgetCategory": "lightweight-destination",
+            "primaryLabel": "Tags",
+            "status": "Planned",
+            "reason": "Absent",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-go-to-file",
+            "location": "toolbar",
+            "widgetCategory": "input-like",
+            "primaryLabel": "Go to file",
+            "status": "Planned",
+            "reason": "No browser",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-add-file",
+            "location": "toolbar",
+            "widgetCategory": "dropdown-button",
+            "primaryLabel": "Add file",
+            "status": "Planned",
+            "reason": "No write",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-clone-code",
+            "location": "toolbar",
+            "widgetCategory": "primary-dropdown-button",
+            "primaryLabel": "Clone / Code",
+            "status": "Planned",
+            "reason": "No clone",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-releases",
+            "location": "sidebar",
+            "widgetCategory": "unboxed-summary",
+            "primaryLabel": "Releases",
+            "status": "Planned",
+            "reason": "Release relation unavailable",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "auto"
+          },
+          {
+            "controlId": "planned-packages-artifacts",
+            "location": "sidebar",
+            "widgetCategory": "unboxed-summary",
+            "primaryLabel": "Packages / Artifacts",
+            "status": "Planned",
+            "reason": "Package relation unavailable",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "auto"
+          },
+          {
+            "controlId": "planned-contributors",
+            "location": "sidebar",
+            "widgetCategory": "unboxed-summary",
+            "primaryLabel": "Contributors",
+            "status": "Planned",
+            "reason": "Contributor relation unavailable",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "auto"
+          },
+          {
+            "controlId": "planned-languages",
+            "location": "sidebar",
+            "widgetCategory": "unboxed-summary",
+            "primaryLabel": "Languages",
+            "status": "Planned",
+            "reason": "Language data unavailable",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "auto"
+          }
+        ],
+        "exactFactValues": {
+          "repository-route": [
+            "manticore/magrathea/git",
+            "manticore/magrathea/git"
+          ],
+          "ref": [
+            "refs/heads/main",
+            "refs/heads/main"
+          ],
+          "local-ref": [
+            "main"
+          ],
+          "commit": [
+            "91a23c964cfa832e77e648598177706663ded758"
+          ],
+          "root-entry": [
+            "pom.xml",
+            "project.md",
+            "src"
+          ],
+          "commit-count": [
+            "2"
+          ],
+          "pull-request-number": [
+            "42"
+          ],
+          "pull-request-title": [
+            "Document forge navigation"
+          ],
+          "pull-request-status": [
+            "OPEN"
+          ]
+        }
+      }
+    },
+    {
+      "page": "index.html",
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "path": "captures/repository-code-mobile-390x844.png",
+      "sha256": "1ab9a8a5e8afcd1992b3d9fe307a662548af4eb5d80b1d86905856cb820b37f2",
+      "metrics": {
+        "documentWidthPx": 390,
+        "bodyWidthPx": 390,
+        "contentTopPx": 291.58,
+        "fileRowsTopPx": 355.58,
+        "toolbarToContentGapPx": 0,
+        "commitToRowsGapPx": 0,
+        "mainSidebarGapPx": null,
+        "fileWidthRatio": null,
+        "sidebarWidthRatio": null,
+        "minimumActiveTargetWidthPx": 106.28,
+        "minimumActiveTargetHeightPx": 44,
+        "sidebarFollowsPrimaryContent": true,
+        "horizontalOverflowRegions": [
+          "planned-toolbar-scroll"
+        ],
+        "renderedOverflowLabelCount": 1,
+        "overflowLabel": "Planned controls · swipe horizontally",
+        "overlapCounts": {
+          "actions": 0,
+          "siblings": 0,
+          "toolbarWidgets": 0,
+          "blockedCenters": 0,
+          "clippedActionLabels": 0,
+          "clippedWidgetLabels": 0,
+          "viewportEscapes": 0
+        },
+        "alignment": {
+          "workspaceGridBounds": {
+            "top": 160.58,
+            "right": 390,
+            "bottom": 1066.48,
+            "left": 0,
+            "width": 390,
+            "height": 905.91
+          },
+          "primaryBounds": {
+            "top": 160.58,
+            "right": 390,
+            "bottom": 626.17,
+            "left": 0,
+            "width": 390,
+            "height": 465.59
+          },
+          "toolbarBounds": {
+            "top": 160.58,
+            "right": 390,
+            "bottom": 291.58,
+            "left": 0,
+            "width": 390,
+            "height": 131
+          },
+          "fileFrameBounds": {
+            "top": 291.58,
+            "right": 390,
+            "bottom": 626.17,
+            "left": 0,
+            "width": 390,
+            "height": 334.59
+          },
+          "sidebarBounds": {
+            "top": 650.17,
+            "right": 390,
+            "bottom": 1066.48,
+            "left": 0,
+            "width": 390,
+            "height": 416.31
+          },
+          "toolbarFileLeftEdgeDeltaPx": 0,
+          "toolbarFileRightEdgeDeltaPx": 0,
+          "cloneFileRightEdgeDeltaPx": null,
+          "sidebarToolbarTopDeltaPx": null,
+          "toolbarSidebarIntrusionPx": null,
+          "silhouetteTopSpreadPx": null,
+          "silhouetteBottomSpreadPx": null,
+          "reasonBaselineSpreadPx": null,
+          "reasonsOutsidePrimaryCount": null
+        },
+        "toolbarWidgets": [
+          {
+            "controlId": "planned-branch-selector",
+            "widgetCategory": "branch-selector",
+            "visibleBounds": {
+              "top": 160.58,
+              "right": 382,
+              "bottom": 191.58,
+              "left": 8,
+              "width": 374,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 160.58,
+              "right": 382,
+              "bottom": 208.58,
+              "left": 8,
+              "width": 374,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgb(174, 191, 186)",
+              "right": "rgb(174, 191, 186)",
+              "bottom": "rgb(174, 191, 186)",
+              "left": "rgb(174, 191, 186)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 8,
+              "right": 8
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 0,
+            "cursor": "default",
+            "backgroundColor": "rgb(242, 245, 243)"
+          },
+          {
+            "controlId": "planned-branches-destination",
+            "widgetCategory": "lightweight-destination",
+            "visibleBounds": {
+              "top": 235.58,
+              "right": 112,
+              "bottom": 266.58,
+              "left": 8,
+              "width": 104,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 235.58,
+              "right": 112,
+              "bottom": 283.58,
+              "left": 8,
+              "width": 104,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgba(0, 0, 0, 0)",
+              "right": "rgba(0, 0, 0, 0)",
+              "bottom": "rgba(0, 0, 0, 0)",
+              "left": "rgba(0, 0, 0, 0)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 6,
+              "right": 6
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 0,
+            "cursor": "default",
+            "backgroundColor": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "controlId": "planned-tags-destination",
+            "widgetCategory": "lightweight-destination",
+            "visibleBounds": {
+              "top": 235.58,
+              "right": 224,
+              "bottom": 266.58,
+              "left": 120,
+              "width": 104,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 235.58,
+              "right": 224,
+              "bottom": 283.58,
+              "left": 120,
+              "width": 104,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgba(0, 0, 0, 0)",
+              "right": "rgba(0, 0, 0, 0)",
+              "bottom": "rgba(0, 0, 0, 0)",
+              "left": "rgba(0, 0, 0, 0)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 6,
+              "right": 6
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 0,
+            "cursor": "default",
+            "backgroundColor": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "controlId": "planned-go-to-file",
+            "widgetCategory": "input-like",
+            "visibleBounds": {
+              "top": 235.58,
+              "right": 386,
+              "bottom": 266.58,
+              "left": 232,
+              "width": 154,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 235.58,
+              "right": 386,
+              "bottom": 283.58,
+              "left": 232,
+              "width": 154,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgb(174, 191, 186)",
+              "right": "rgb(174, 191, 186)",
+              "bottom": "rgb(174, 191, 186)",
+              "left": "rgb(174, 191, 186)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 8,
+              "right": 8
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 0,
+            "cursor": "default",
+            "backgroundColor": "rgb(242, 245, 243)"
+          },
+          {
+            "controlId": "planned-add-file",
+            "widgetCategory": "dropdown-button",
+            "visibleBounds": {
+              "top": 235.58,
+              "right": 506,
+              "bottom": 266.58,
+              "left": 394,
+              "width": 112,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 235.58,
+              "right": 506,
+              "bottom": 283.58,
+              "left": 394,
+              "width": 112,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgb(174, 191, 186)",
+              "right": "rgb(174, 191, 186)",
+              "bottom": "rgb(174, 191, 186)",
+              "left": "rgb(174, 191, 186)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 8,
+              "right": 8
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 1,
+            "cursor": "default",
+            "backgroundColor": "rgb(242, 245, 243)"
+          },
+          {
+            "controlId": "planned-clone-code",
+            "widgetCategory": "primary-dropdown-button",
+            "visibleBounds": {
+              "top": 235.58,
+              "right": 650,
+              "bottom": 266.58,
+              "left": 514,
+              "width": 136,
+              "height": 31
+            },
+            "targetBounds": {
+              "top": 235.58,
+              "right": 650,
+              "bottom": 283.58,
+              "left": 514,
+              "width": 136,
+              "height": 48
+            },
+            "borderWidthsPx": {
+              "top": 1,
+              "right": 1,
+              "bottom": 1,
+              "left": 1
+            },
+            "borderStyles": {
+              "top": "solid",
+              "right": "solid",
+              "bottom": "solid",
+              "left": "solid"
+            },
+            "borderColors": {
+              "top": "rgb(180, 198, 193)",
+              "right": "rgb(180, 198, 193)",
+              "bottom": "rgb(180, 198, 193)",
+              "left": "rgb(180, 198, 193)"
+            },
+            "radiiPx": {
+              "topLeft": 6,
+              "topRight": 6,
+              "bottomRight": 6,
+              "bottomLeft": 6
+            },
+            "paddingPx": {
+              "left": 8,
+              "right": 8
+            },
+            "fontSizePx": 13,
+            "letterSpacingPx": 0,
+            "textTransform": "none",
+            "splitBoundaryCount": 1,
+            "cursor": "default",
+            "backgroundColor": "rgb(223, 236, 232)"
+          }
+        ],
+        "geometryGroups": [
+          {
+            "groupId": "branch-tag-destinations",
+            "memberIds": [
+              "planned-branches-destination",
+              "planned-tags-destination"
+            ],
+            "gapsPx": [
+              8
+            ]
+          },
+          {
+            "groupId": "file-actions",
+            "memberIds": [
+              "planned-go-to-file",
+              "planned-add-file",
+              "planned-clone-code"
+            ],
+            "gapsPx": [
+              8,
+              8
+            ]
+          }
+        ],
+        "fileFrame": {
+          "borderWidthsPx": {
+            "top": 1,
+            "right": 0,
+            "bottom": 1,
+            "left": 0
+          },
+          "radiiPx": {
+            "topLeft": 0,
+            "topRight": 0,
+            "bottomRight": 0,
+            "bottomLeft": 0
+          },
+          "backgroundColor": "rgb(255, 255, 255)",
+          "boxShadow": "none",
+          "commitRowHeightPx": 63,
+          "fileRowHeightsPx": [
+            44,
+            44,
+            44
+          ],
+          "historyColumnCount": 0
+        },
+        "sidebarFrame": {
+          "borderWidthsPx": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "radiiPx": {
+            "topLeft": 0,
+            "topRight": 0,
+            "bottomRight": 0,
+            "bottomLeft": 0
+          },
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "sections": [
+            {
+              "id": "about-repository-summary",
+              "separatorBottomPx": 1
+            },
+            {
+              "id": "planned-releases",
+              "separatorBottomPx": 1
+            },
+            {
+              "id": "planned-packages-artifacts",
+              "separatorBottomPx": 1
+            },
+            {
+              "id": "planned-contributors",
+              "separatorBottomPx": 1
+            },
+            {
+              "id": "planned-languages",
+              "separatorBottomPx": 1
+            }
+          ]
+        },
+        "plannedItems": [
+          {
+            "controlId": "planned-branch-selector",
+            "location": "toolbar",
+            "widgetCategory": "branch-selector",
+            "primaryLabel": "main",
+            "status": "Planned",
+            "reason": "No selection",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-branches-destination",
+            "location": "toolbar",
+            "widgetCategory": "lightweight-destination",
+            "primaryLabel": "Branches",
+            "status": "Planned",
+            "reason": "Absent",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-tags-destination",
+            "location": "toolbar",
+            "widgetCategory": "lightweight-destination",
+            "primaryLabel": "Tags",
+            "status": "Planned",
+            "reason": "Absent",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-go-to-file",
+            "location": "toolbar",
+            "widgetCategory": "input-like",
+            "primaryLabel": "Go to file",
+            "status": "Planned",
+            "reason": "No browser",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-add-file",
+            "location": "toolbar",
+            "widgetCategory": "dropdown-button",
+            "primaryLabel": "Add file",
+            "status": "Planned",
+            "reason": "No write",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-clone-code",
+            "location": "toolbar",
+            "widgetCategory": "primary-dropdown-button",
+            "primaryLabel": "Clone / Code",
+            "status": "Planned",
+            "reason": "No clone",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "default"
+          },
+          {
+            "controlId": "planned-releases",
+            "location": "sidebar",
+            "widgetCategory": "unboxed-summary",
+            "primaryLabel": "Releases",
+            "status": "Planned",
+            "reason": "Release relation unavailable",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "auto"
+          },
+          {
+            "controlId": "planned-packages-artifacts",
+            "location": "sidebar",
+            "widgetCategory": "unboxed-summary",
+            "primaryLabel": "Packages / Artifacts",
+            "status": "Planned",
+            "reason": "Package relation unavailable",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "auto"
+          },
+          {
+            "controlId": "planned-contributors",
+            "location": "sidebar",
+            "widgetCategory": "unboxed-summary",
+            "primaryLabel": "Contributors",
+            "status": "Planned",
+            "reason": "Contributor relation unavailable",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "auto"
+          },
+          {
+            "controlId": "planned-languages",
+            "location": "sidebar",
+            "widgetCategory": "unboxed-summary",
+            "primaryLabel": "Languages",
+            "status": "Planned",
+            "reason": "Language data unavailable",
+            "interactiveDescendantCount": 0,
+            "inlineEventCount": 0,
+            "cursor": "auto"
+          }
+        ],
+        "exactFactValues": {
+          "repository-route": [
+            "manticore/magrathea/git",
+            "manticore/magrathea/git"
+          ],
+          "ref": [
+            "refs/heads/main",
+            "refs/heads/main"
+          ],
+          "local-ref": [
+            "main"
+          ],
+          "commit": [
+            "91a23c964cfa832e77e648598177706663ded758"
+          ],
+          "root-entry": [
+            "pom.xml",
+            "project.md",
+            "src"
+          ],
+          "commit-count": [
+            "2"
+          ],
+          "pull-request-number": [
+            "42"
+          ],
+          "pull-request-title": [
+            "Document forge navigation"
+          ],
+          "pull-request-status": [
+            "OPEN"
+          ]
+        }
+      }
+    }
+  ]
+}

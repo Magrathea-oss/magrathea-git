@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 3,
+  "proposal": {
+    "name": "Repository Workspace V7",
+    "status": "review-only",
+    "requirement": {
+      "id": "REQ-WEB-003",
+      "status": "partial"
+    }
+  },
+  "authority": {
+    "baseline": {
+      "path": "docs/baseline-reqweb-v7-column-alignment-no-refresh-receipt.md",
+      "id": "BL-REQWEB-V7-COLUMN-ALIGNMENT-NO-REFRESH-v1",
+      "sha256": "00da5ec3edf3cfcc9fe796e8cba4c036693aed5fd95aacf71657f4624c34acda"
+    },
+    "reference": {
+      "sourceId": "SRC-2026-08-27-015",
+      "sha256": "96cd42be10649d10ff486ed197930fe41d0d50a61aa19029ed2ed3d18d8e6d6a",
+      "width": 1311,
+      "height": 790
+    },
+    "positionalParent": {
+      "commit": "81e5b8a19c2a79bac0a973a27e4748b3c4a7a8d6",
+      "tree": "f79957ce5dbb85bffa22d2cc56003ec6ef5da126",
+      "proposalPath": "graphical-web-frontend/ux-proposals/repository-workspace-v6",
+      "proposalTree": "4d76c7df5e2766fe3749ced916fa5abe2450cfa4"
+    },
+    "approvedBase": {
+      "commit": "37184c11708eeed3d58d4190e2152ecb650184d5",
+      "tree": "0b35518f07525050f060d39c67a612e98551f58f"
+    }
+  },
+  "scope": {
+    "prefix": "graphical-web-frontend/ux-proposals/repository-workspace-v7/",
+    "productionImplementation": false,
+    "humanApprovalRequired": true
+  },
+  "facts": {
+    "repositoryRoute": "manticore/magrathea/git",
+    "canonicalRef": "refs/heads/main",
+    "localRef": "main",
+    "commit": "91a23c964cfa832e77e648598177706663ded758",
+    "rootEntries": [
+      "pom.xml",
+      "project.md",
+      "src"
+    ],
+    "commitCount": 2,
+    "pullRequest": {
+      "number": 42,
+      "title": "Document forge navigation",
+      "status": "OPEN"
+    }
+  },
+  "captures": [
+    {
+      "page": "index.html",
+      "name": "reference",
+      "width": 1311,
+      "height": 790,
+      "path": "captures/repository-code-reference-1311x790.png"
+    },
+    {
+      "page": "index.html",
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "path": "captures/repository-code-desktop-1440x900.png"
+    },
+    {
+      "page": "index.html",
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "path": "captures/repository-code-mobile-390x844.png"
+    }
+  ],
+  "morphologyContract": {
+    "desktop": {
+      "viewportNames": [
+        "reference",
+        "desktop"
+      ],
+      "visibleControlHeightPx": {
+        "target": 31,
+        "minimum": 30,
+        "maximum": 32
+      },
+      "borderedControlBorderPx": {
+        "target": 1,
+        "minimum": 0.75,
+        "maximum": 1.25
+      },
+      "controlRadiusPx": {
+        "target": 6,
+        "minimum": 4,
+        "maximum": 8
+      },
+      "controlHorizontalPaddingPx": {
+        "minimum": 6,
+        "maximum": 10
+      },
+      "controlFontSizePx": {
+        "minimum": 12,
+        "maximum": 14
+      },
+      "adjacentControlGapPx": {
+        "target": 8,
+        "minimum": 6,
+        "maximum": 10
+      },
+      "commitRowHeightPx": {
+        "target": 47,
+        "minimum": 44,
+        "maximum": 48
+      },
+      "fileRowHeightPx": {
+        "target": 37,
+        "minimum": 36,
+        "maximum": 40
+      },
+      "fileFrameBorderPx": {
+        "target": 1,
+        "minimum": 0.75,
+        "maximum": 1.25
+      },
+      "fileFrameTopRadiusPx": {
+        "target": 6,
+        "minimum": 4,
+        "maximum": 8
+      },
+      "minimumMainSidebarGapPx": 20,
+      "maximumMainSidebarGapPx": 32,
+      "minimumPrimaryWidthRatio": 0.72,
+      "maximumPrimaryWidthRatio": 0.78,
+      "minimumSidebarWidthRatio": 0.22,
+      "maximumSidebarWidthRatio": 0.28
+    },
+    "adjacency": {
+      "maximumToolbarToContentGapPx": 1,
+      "maximumCommitToRowsGapPx": 1
+    },
+    "mobile": {
+      "minimumActiveTargetPx": 44,
+      "onlyHorizontalOverflowRegion": "planned-toolbar-scroll",
+      "overflowLabel": "Planned controls \u00b7 swipe horizontally",
+      "sidebarFollowsPrimaryContent": true
+    },
+    "planned": {
+      "toolbarControlIds": [
+        "planned-branch-selector",
+        "planned-branches-destination",
+        "planned-tags-destination",
+        "planned-go-to-file",
+        "planned-add-file",
+        "planned-clone-code"
+      ],
+      "sidebarControlIds": [
+        "planned-releases",
+        "planned-packages-artifacts",
+        "planned-contributors",
+        "planned-languages"
+      ],
+      "numbersAllowed": false,
+      "interaction": "none"
+    }
+  },
+  "alignmentContract": {
+    "desktop": {
+      "viewportNames": [
+        "reference",
+        "desktop"
+      ],
+      "maximumEdgeDeltaPx": 1,
+      "maximumSilhouetteSpreadPx": 1,
+      "maximumReasonBaselineSpreadPx": 1,
+      "maximumToolbarSidebarIntrusionPx": 0,
+      "mainSidebarGapPx": {
+        "target": 28,
+        "minimum": 20,
+        "maximum": 32
+      }
+    },
+    "structure": {
+      "gridSelector": ".workspace-grid",
+      "primarySelector": ".repository-primary",
+      "toolbarSelector": ".repository-toolbar",
+      "fileFrameSelector": ".code-browser",
+      "secondarySelector": ".repository-sidebar",
+      "gridEstablishedBeforeToolbar": true,
+      "toolbarAndFileSharePrimaryColumn": true,
+      "sidebarStartsBesideToolbar": true,
+      "toolbarLastControlId": "planned-clone-code",
+      "toolbarControlOrder": [
+        "planned-branch-selector",
+        "planned-branches-destination",
+        "planned-tags-destination",
+        "planned-go-to-file",
+        "planned-add-file",
+        "planned-clone-code"
+      ],
+      "emptyToolbarSlotsAllowed": false
+    },
+    "removedSurface": {
+      "controlIds": [
+        "refresh-repository-action"
+      ],
+      "iconIds": [
+        "refresh"
+      ],
+      "slotTokens": [
+        "refresh-slot",
+        "refresh-spacer"
+      ],
+      "renderedCount": 0,
+      "inventoryCount": 0
+    }
+  }
+}
