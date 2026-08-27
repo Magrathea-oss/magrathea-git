@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Review-only Repository Workspace V4 collection proposal with compact contextual creation placement"
+    />
+    <meta name="theme-color" content="#08282d" />
+    <meta name="color-scheme" content="light" />
+    <title>Repository collection · Workspace V4 proposal · Magrathea</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="collection-page">
+    <a
+      class="skip-link"
+      href="#collection-content"
+      data-control-id="collection-skip-navigation"
+      data-control-class="navigation"
+    >
+      <span data-visible-label>Skip to repository collection</span>
+    </a>
+
+    <header class="global-bar">
+      <div class="global-bar__inner" data-probe-siblings>
+        <a
+          class="brand"
+          href="./collection.html"
+          aria-current="page"
+          data-control-id="collection-brand-navigation"
+          data-control-class="navigation"
+        >
+          <svg class="icon icon--24" width="24" height="24" aria-hidden="true" focusable="false" data-icon-id="orbit" data-icon-size="24">
+            <use href="./icons.svg#icon-orbit"></use>
+          </svg>
+          <span class="brand__name" data-visible-label>Magrathea</span>
+          <span class="brand__context">Repository collection</span>
+        </a>
+
+        <nav class="global-navigation" aria-label="Global navigation">
+          <a
+            class="global-navigation__link"
+            href="./index.html"
+            data-control-id="collection-global-code-navigation"
+            data-control-class="navigation"
+          >
+            <svg class="icon icon--20" width="20" height="20" aria-hidden="true" focusable="false" data-icon-id="code" data-icon-size="20">
+              <use href="./icons.svg#icon-code"></use>
+            </svg>
+            <span data-visible-label>Repository Code</span>
+          </a>
+        </nav>
+
+        <div class="review-status" aria-label="Review-only proposal version four">
+          <span>Review only</span>
+          <strong>V4</strong>
+        </div>
+      </div>
+    </header>
+
+    <main id="collection-content" class="collection-main surface-width">
+      <p class="collection-location">
+        <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="collection" data-icon-size="16">
+          <use href="./icons.svg#icon-collection"></use>
+        </svg>
+        <span>Repository collection</span>
+        <strong>manticore / magrathea</strong>
+      </p>
+
+      <section class="collection-hero" aria-labelledby="collection-title" data-probe-siblings>
+        <div class="collection-identity">
+          <div class="identity-mark" aria-hidden="true">
+            <svg class="icon icon--24" width="24" height="24" aria-hidden="true" focusable="false" data-icon-id="collection" data-icon-size="24">
+              <use href="./icons.svg#icon-collection"></use>
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Repository collection</p>
+            <h1 id="collection-title">magrathea</h1>
+            <p>Context derived only from the captured repository route.</p>
+          </div>
+        </div>
+
+        <div class="collection-context-actions">
+          <p class="eyebrow">Contextual action</p>
+          <button
+            class="button button--primary"
+            type="button"
+            data-control-id="create-group-repository-action"
+            data-control-class="active-action"
+            aria-describedby="collection-boundary"
+          >
+            <svg class="icon icon--20" width="20" height="20" aria-hidden="true" focusable="false" data-icon-id="add" data-icon-size="20">
+              <use href="./icons.svg#icon-add"></use>
+            </svg>
+            <span data-visible-label>Create group or repository</span>
+          </button>
+          <p>Compact placement in the collection header, not a disconnected panel.</p>
+        </div>
+      </section>
+
+      <div class="collection-layout" data-probe-siblings>
+        <section class="collection-repositories" aria-labelledby="repositories-title">
+          <header class="panel-header">
+            <div>
+              <p class="eyebrow">Available destination</p>
+              <h2 id="repositories-title">Repositories</h2>
+            </div>
+          </header>
+
+          <a
+            class="repository-row"
+            href="./index.html"
+            data-control-id="collection-repository-git-navigation"
+            data-control-class="navigation"
+          >
+            <svg class="icon icon--24" width="24" height="24" aria-hidden="true" focusable="false" data-icon-id="repository" data-icon-size="24">
+              <use href="./icons.svg#icon-repository"></use>
+            </svg>
+            <span class="repository-row__copy" data-visible-label>
+              <strong>git</strong>
+              <code data-fact-key="repository-route" data-fact-value="manticore/magrathea/git">manticore/magrathea/git</code>
+            </span>
+            <span>Open Code</span>
+          </a>
+        </section>
+
+        <aside
+          class="collection-fact"
+          aria-labelledby="collection-fact-title"
+          data-control-id="collection-route-summary"
+          data-control-class="factual-summary"
+        >
+          <p class="eyebrow">Factual boundary</p>
+          <h2 id="collection-fact-title">Captured route only</h2>
+          <p>No group total, actor, permission, or additional repository is asserted.</p>
+          <dl class="fact-list">
+            <div>
+              <dt>Repository route</dt>
+              <dd><code data-fact-key="repository-route" data-fact-value="manticore/magrathea/git">manticore/magrathea/git</code></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <p
+        id="collection-boundary"
+        class="proposal-boundary collection-boundary"
+        data-control-id="collection-static-proposal-summary"
+        data-control-class="factual-summary"
+      >
+        Review-only placement. The static create control opens no form and submits no data.
+      </p>
+    </main>
+
+    <footer class="proposal-footer">
+      <div class="surface-width">
+        <p><strong>Repository Workspace V4</strong> · compact collection-action placement for visual review.</p>
+        <p>Production form, orchestration, authorization, and persistence remain excluded.</p>
+      </div>
+    </footer>
+  </body>
+</html>

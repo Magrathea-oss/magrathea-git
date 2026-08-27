@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "proposal": {
+    "baselineId": "BL-REQWEB-V4-ICON-CONTROL-LAYOUT-v1",
+    "baselineSha256": "30bb96a97f8cfacd13bd0a25af140596107c1a34400d12bfbfd1761ffe65b90c",
+    "status": "review-only"
+  },
+  "grammar": {
+    "coordinateGrid": "0 0 24 24",
+    "registeredRenderSizesPx": [16, 20, 24],
+    "strokeWidth": 1.75,
+    "strokeLineCap": "round",
+    "strokeLineJoin": "round",
+    "colorModel": "currentColor",
+    "gradients": false,
+    "filters": false,
+    "shadows": false,
+    "framingTiles": false
+  },
+  "assetFile": {
+    "path": "icons.svg",
+    "sha256": "59d5641a1aa1134600620e1480d96c6b97046de468724524b2eef795bd265e6a",
+    "author": "Magrathea Repository Workspace V4 proposal",
+    "origin": "Original proposal-local vector geometry authored for BL-REQWEB-V4-ICON-CONTROL-LAYOUT-v1",
+    "derivedFrom": [],
+    "thirdPartyAssetsUsed": false,
+    "vendorMarksUsed": false,
+    "licenseStatus": "Review-only project artifact; no external asset or public package license is asserted"
+  },
+  "icons": [
+    {
+      "semanticId": "orbit",
+      "symbolId": "icon-orbit",
+      "sizesUsedPx": [24],
+      "geometrySummary": "Two open orbital paths with restrained solid waypoints",
+      "intendedRoles": ["Magrathea identity"]
+    },
+    {
+      "semanticId": "collection",
+      "symbolId": "icon-collection",
+      "sizesUsedPx": [16, 20, 24],
+      "geometrySummary": "Open collection folder with two content rules",
+      "intendedRoles": ["repository collection navigation", "collection identity", "location context"]
+    },
+    {
+      "semanticId": "repository",
+      "symbolId": "icon-repository",
+      "sizesUsedPx": [24],
+      "geometrySummary": "Unframed repository document with spine and content rules",
+      "intendedRoles": ["repository identity", "repository factual summary"]
+    },
+    {
+      "semanticId": "code",
+      "symbolId": "icon-code",
+      "sizesUsedPx": [20],
+      "geometrySummary": "Opposing code chevrons with a central slash",
+      "intendedRoles": ["Code navigation"]
+    },
+    {
+      "semanticId": "commit",
+      "symbolId": "icon-commit",
+      "sizesUsedPx": [20, 24],
+      "geometrySummary": "Commit node crossing one continuous history line",
+      "intendedRoles": ["Commits navigation", "captured commit state", "history summary"]
+    },
+    {
+      "semanticId": "pull-request",
+      "symbolId": "icon-pull-request",
+      "sizesUsedPx": [20, 24],
+      "geometrySummary": "Three nodes joined by a directed review path",
+      "intendedRoles": ["Pull requests navigation", "open pull-request summary"]
+    },
+    {
+      "semanticId": "contributors",
+      "symbolId": "icon-contributors",
+      "sizesUsedPx": [16],
+      "geometrySummary": "Two distinct person outlines without avatar framing",
+      "intendedRoles": ["planned contributors and membership slot"]
+    },
+    {
+      "semanticId": "issue",
+      "symbolId": "icon-issue",
+      "sizesUsedPx": [16],
+      "geometrySummary": "Issue ring with line and solid endpoint",
+      "intendedRoles": ["planned issues slot"]
+    },
+    {
+      "semanticId": "pipeline",
+      "symbolId": "icon-pipeline",
+      "sizesUsedPx": [16],
+      "geometrySummary": "Three connected process nodes",
+      "intendedRoles": ["planned CI/CD slot"]
+    },
+    {
+      "semanticId": "release",
+      "symbolId": "icon-release",
+      "sizesUsedPx": [16],
+      "geometrySummary": "Open release tag with a small relation mark",
+      "intendedRoles": ["planned releases slot"]
+    },
+    {
+      "semanticId": "artifact",
+      "symbolId": "icon-artifact",
+      "sizesUsedPx": [16],
+      "geometrySummary": "Wireframe package with visible faces",
+      "intendedRoles": ["planned artifacts slot"]
+    },
+    {
+      "semanticId": "branch",
+      "symbolId": "icon-branch",
+      "sizesUsedPx": [16, 20],
+      "geometrySummary": "Three nodes joined by one diverging ref path",
+      "intendedRoles": ["current ref state", "planned branches and tags slot"]
+    },
+    {
+      "semanticId": "clone",
+      "symbolId": "icon-clone",
+      "sizesUsedPx": [16],
+      "geometrySummary": "Downward transfer arrow meeting an open tray",
+      "intendedRoles": ["planned clone and access slot"]
+    },
+    {
+      "semanticId": "settings",
+      "symbolId": "icon-settings",
+      "sizesUsedPx": [16],
+      "geometrySummary": "Three independent governance sliders",
+      "intendedRoles": ["planned settings and governance slot"]
+    },
+    {
+      "semanticId": "refresh",
+      "symbolId": "icon-refresh",
+      "sizesUsedPx": [20],
+      "geometrySummary": "Two open directional arcs",
+      "intendedRoles": ["refresh repository action"]
+    },
+    {
+      "semanticId": "file",
+      "symbolId": "icon-file",
+      "sizesUsedPx": [20],
+      "geometrySummary": "Folded document outline with content rules",
+      "intendedRoles": ["captured file entries"]
+    },
+    {
+      "semanticId": "folder",
+      "symbolId": "icon-folder",
+      "sizesUsedPx": [20],
+      "geometrySummary": "Open folder outline with a single top division",
+      "intendedRoles": ["captured source entry"]
+    },
+    {
+      "semanticId": "add",
+      "symbolId": "icon-add",
+      "sizesUsedPx": [20],
+      "geometrySummary": "Add cross bounded by four open contextual corners",
+      "intendedRoles": ["create group or repository action"]
+    }
+  ]
+}

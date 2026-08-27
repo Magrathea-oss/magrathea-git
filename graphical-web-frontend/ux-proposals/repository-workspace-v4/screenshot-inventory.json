@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "proposal": {
+    "baselineId": "BL-REQWEB-V4-ICON-CONTROL-LAYOUT-v1",
+    "baselineSha256": "30bb96a97f8cfacd13bd0a25af140596107c1a34400d12bfbfd1761ffe65b90c",
+    "status": "review-only"
+  },
+  "captures": [
+    {
+      "page": "index.html",
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "captures/repository-code-desktop-1440x900.png",
+      "sha256": "4f5856612fc728ba906054505a5633c06dc417629b5e3a94917ea3609f5f3c29",
+      "bytes": 129196
+    },
+    {
+      "page": "index.html",
+      "name": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "captures/repository-code-mobile-390x844.png",
+      "sha256": "f427170db706fdcb436f4be0bc17ca6a2a2b6b6145965b7266d5492bdb26da1f",
+      "bytes": 71023
+    },
+    {
+      "page": "collection.html",
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "captures/repository-collection-desktop-1440x900.png",
+      "sha256": "8ed2eb0bf6e8c36f9209d3e914fa44ffd498606aa688e4d4fdd150767898ea71",
+      "bytes": 68378
+    },
+    {
+      "page": "collection.html",
+      "name": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "captures/repository-collection-mobile-390x844.png",
+      "sha256": "f822a5ae3f9fbbd676667bb68071e8ae2ac91f202e26fbe2ee039ea145f3118d",
+      "bytes": 49681
+    }
+  ]
+}

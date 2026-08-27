@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "proposal": {
+    "baselineId": "BL-REQWEB-V4-ICON-CONTROL-LAYOUT-v1",
+    "baselineSha256": "30bb96a97f8cfacd13bd0a25af140596107c1a34400d12bfbfd1761ffe65b90c",
+    "status": "review-only",
+    "requirementStatus": "partial"
+  },
+  "classificationDefinitions": {
+    "navigation": "An active destination with a visible text label.",
+    "state": "Read-only current context; never styled or structured as a selector in this proposal.",
+    "active-action": "A visually primary available action placement; static proposal execution is excluded.",
+    "secondary-action": "An available but subordinate action or destination with a visible text label.",
+    "factual-summary": "Read-only captured evidence, visually separate from controls.",
+    "planned-inert-slot": "A number-free reserved location with Planned status, a reason, and no interactive semantics."
+  },
+  "snapshot": {
+    "repositoryRoute": "manticore/magrathea/git",
+    "ref": "main",
+    "commit": "91a23c964cfa832e77e648598177706663ded758",
+    "rootEntries": ["pom.xml", "project.md", "src"],
+    "commitCount": 2,
+    "pullRequest": {
+      "number": 42,
+      "title": "Document forge navigation",
+      "status": "OPEN"
+    }
+  },
+  "controls": [
+    {
+      "controlId": "repo-skip-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "Skip to repository code",
+      "iconId": null,
+      "location": "accessibility entry",
+      "interaction": "local fragment navigation",
+      "rationale": "Provides direct keyboard navigation to the primary Code work area."
+    },
+    {
+      "controlId": "repo-brand-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "Magrathea",
+      "iconId": "orbit",
+      "location": "global bar",
+      "interaction": "opens the static repository collection proposal",
+      "rationale": "Keeps original Magrathea identity distinct from repository-local controls."
+    },
+    {
+      "controlId": "repo-global-collection-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "Repository collection",
+      "iconId": "collection",
+      "location": "global bar",
+      "interaction": "opens collection.html",
+      "rationale": "Collection navigation belongs at global scope rather than inside file content."
+    },
+    {
+      "controlId": "code-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "Code",
+      "iconId": "code",
+      "location": "workspace navigation",
+      "interaction": "local Code destination; current page",
+      "rationale": "Primary current workspace destination."
+    },
+    {
+      "controlId": "commits-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "Commits",
+      "iconId": "commit",
+      "location": "workspace navigation",
+      "interaction": "local captured-history destination",
+      "rationale": "History is an available workspace destination and remains separate from current-state facts."
+    },
+    {
+      "controlId": "pull-requests-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "Pull requests",
+      "iconId": "pull-request",
+      "location": "workspace navigation",
+      "interaction": "local current-review destination",
+      "rationale": "Pull requests are an available workspace destination with no fabricated total."
+    },
+    {
+      "controlId": "planned-contributors",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Contributors",
+      "iconId": "contributors",
+      "location": "workspace navigation · collaboration",
+      "interaction": "none",
+      "rationale": "No contributor or membership relation is captured."
+    },
+    {
+      "controlId": "planned-issues",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Issues",
+      "iconId": "issue",
+      "location": "workspace navigation · collaboration",
+      "interaction": "none",
+      "rationale": "No issue relation is captured."
+    },
+    {
+      "controlId": "planned-cicd",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "CI/CD",
+      "iconId": "pipeline",
+      "location": "workspace navigation · delivery",
+      "interaction": "none",
+      "rationale": "No pipeline relation is captured."
+    },
+    {
+      "controlId": "planned-releases",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Releases",
+      "iconId": "release",
+      "location": "workspace navigation · delivery",
+      "interaction": "none",
+      "rationale": "No release relation is captured."
+    },
+    {
+      "controlId": "planned-artifacts",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Artifacts",
+      "iconId": "artifact",
+      "location": "workspace navigation · delivery",
+      "interaction": "none",
+      "rationale": "No artifact relation is captured."
+    },
+    {
+      "controlId": "current-ref-state",
+      "page": "index.html",
+      "classification": "state",
+      "visibleLabel": "Current ref main",
+      "iconId": "branch",
+      "location": "repository action band · current state",
+      "interaction": "none",
+      "rationale": "Shows only the captured current ref and does not imply a branch selector."
+    },
+    {
+      "controlId": "captured-commit-state",
+      "page": "index.html",
+      "classification": "state",
+      "visibleLabel": "Captured commit",
+      "iconId": "commit",
+      "location": "repository action band · current state",
+      "interaction": "none",
+      "rationale": "Preserves the exact captured commit independently from available actions."
+    },
+    {
+      "controlId": "refresh-repository-action",
+      "page": "index.html",
+      "classification": "active-action",
+      "visibleLabel": "Refresh repository",
+      "iconId": "refresh",
+      "location": "repository action band · available actions",
+      "interaction": "visual placement only in this static proposal",
+      "rationale": "The existing refresh affordance is the primary repository-local action."
+    },
+    {
+      "controlId": "repository-collection-action",
+      "page": "index.html",
+      "classification": "secondary-action",
+      "visibleLabel": "Repository collection",
+      "iconId": "collection",
+      "location": "repository action band · available actions",
+      "interaction": "opens collection.html",
+      "rationale": "Collection navigation remains available but subordinate to repository-local work."
+    },
+    {
+      "controlId": "planned-branches-tags",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Branches & tags",
+      "iconId": "branch",
+      "location": "repository action band · adjacent to current state",
+      "interaction": "none",
+      "rationale": "Only the current ref is captured; selection and management are absent."
+    },
+    {
+      "controlId": "planned-clone-access",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Clone / access",
+      "iconId": "clone",
+      "location": "repository action band · repository access",
+      "interaction": "none",
+      "rationale": "No clone or access relation is captured."
+    },
+    {
+      "controlId": "planned-settings-governance",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Settings / governance",
+      "iconId": "settings",
+      "location": "repository action band · repository governance",
+      "interaction": "none",
+      "rationale": "No governance or settings relation is captured."
+    },
+    {
+      "controlId": "root-entry-summary",
+      "page": "index.html",
+      "classification": "factual-summary",
+      "visibleLabel": "Captured root entries",
+      "iconId": null,
+      "location": "Code panel header",
+      "interaction": "none",
+      "rationale": "Labels the captured list without presenting an invented total."
+    },
+    {
+      "controlId": "file-pom-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "pom.xml",
+      "iconId": "file",
+      "location": "Code entry list",
+      "interaction": "static file destination placement",
+      "rationale": "Preserves a recognizable destination for the captured entry."
+    },
+    {
+      "controlId": "file-project-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "project.md",
+      "iconId": "file",
+      "location": "Code entry list",
+      "interaction": "static file destination placement",
+      "rationale": "Preserves a recognizable destination for the captured entry."
+    },
+    {
+      "controlId": "directory-src-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "src",
+      "iconId": "folder",
+      "location": "Code entry list",
+      "interaction": "static entry destination placement",
+      "rationale": "Preserves a recognizable destination for the captured entry."
+    },
+    {
+      "controlId": "static-proposal-summary",
+      "page": "index.html",
+      "classification": "factual-summary",
+      "visibleLabel": "Review-only placement",
+      "iconId": null,
+      "location": "Code panel footer",
+      "interaction": "none",
+      "rationale": "Makes the non-production boundary visible beside proposal actions."
+    },
+    {
+      "controlId": "about-route-summary",
+      "page": "index.html",
+      "classification": "factual-summary",
+      "visibleLabel": "About",
+      "iconId": "repository",
+      "location": "factual sidebar",
+      "interaction": "none",
+      "rationale": "Keeps repository identity facts separate from controls."
+    },
+    {
+      "controlId": "history-factual-summary",
+      "page": "index.html",
+      "classification": "factual-summary",
+      "visibleLabel": "Two commits",
+      "iconId": "commit",
+      "location": "factual sidebar",
+      "interaction": "none",
+      "rationale": "Shows the captured bounded history without inventing commit details."
+    },
+    {
+      "controlId": "pull-request-factual-summary",
+      "page": "index.html",
+      "classification": "factual-summary",
+      "visibleLabel": "Current review",
+      "iconId": "pull-request",
+      "location": "factual sidebar",
+      "interaction": "none",
+      "rationale": "Keeps pull-request state and identity in a factual summary."
+    },
+    {
+      "controlId": "pull-request-forty-two-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "#42 Document forge navigation",
+      "iconId": null,
+      "location": "open pull-request summary",
+      "interaction": "static pull-request destination placement",
+      "rationale": "Preserves the exact captured open pull-request destination."
+    },
+    {
+      "controlId": "collection-skip-navigation",
+      "page": "collection.html",
+      "classification": "navigation",
+      "visibleLabel": "Skip to repository collection",
+      "iconId": null,
+      "location": "accessibility entry",
+      "interaction": "local fragment navigation",
+      "rationale": "Provides direct keyboard navigation to collection content."
+    },
+    {
+      "controlId": "collection-brand-navigation",
+      "page": "collection.html",
+      "classification": "navigation",
+      "visibleLabel": "Magrathea",
+      "iconId": "orbit",
+      "location": "global bar",
+      "interaction": "current static collection page",
+      "rationale": "Preserves original Magrathea identity."
+    },
+    {
+      "controlId": "collection-global-code-navigation",
+      "page": "collection.html",
+      "classification": "navigation",
+      "visibleLabel": "Repository Code",
+      "iconId": "code",
+      "location": "global bar",
+      "interaction": "opens index.html",
+      "rationale": "Provides an explicit labelled return to repository work."
+    },
+    {
+      "controlId": "create-group-repository-action",
+      "page": "collection.html",
+      "classification": "active-action",
+      "visibleLabel": "Create group or repository",
+      "iconId": "add",
+      "location": "collection contextual header",
+      "interaction": "visual placement only; no static form or handler",
+      "rationale": "Compacts creation into the owning collection context instead of a disconnected panel."
+    },
+    {
+      "controlId": "collection-repository-git-navigation",
+      "page": "collection.html",
+      "classification": "navigation",
+      "visibleLabel": "git manticore/magrathea/git",
+      "iconId": "repository",
+      "location": "repository collection",
+      "interaction": "opens index.html",
+      "rationale": "Uses only the repository captured in the approved receipt."
+    },
+    {
+      "controlId": "collection-route-summary",
+      "page": "collection.html",
+      "classification": "factual-summary",
+      "visibleLabel": "Captured route only",
+      "iconId": null,
+      "location": "collection factual sidebar",
+      "interaction": "none",
+      "rationale": "Explicitly rejects unobserved collection totals and identities."
+    },
+    {
+      "controlId": "collection-static-proposal-summary",
+      "page": "collection.html",
+      "classification": "factual-summary",
+      "visibleLabel": "Review-only placement",
+      "iconId": null,
+      "location": "collection content footer",
+      "interaction": "none",
+      "rationale": "States that the proposed creation control has no static behavior."
+    }
+  ]
+}
