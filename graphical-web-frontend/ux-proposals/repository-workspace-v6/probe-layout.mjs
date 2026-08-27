@@ -12,7 +12,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, dirname, join } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -24,6 +24,11 @@ const REFERENCE_SHA256 = '96cd42be10649d10ff486ed197930fe41d0d50a61aa19029ed2ed3
 const POSITIONAL_PARENT = '427e5cb6511f8c5cc05b6d90cf91e80956ee8ff2';
 const COMMIT = '91a23c964cfa832e77e648598177706663ded758';
 const ROOT_ENTRIES = ['pom.xml', 'project.md', 'src'];
+const CHROME_TERM_TIMEOUT_MILLISECONDS = 1600;
+const CHROME_KILL_TIMEOUT_MILLISECONDS = 1600;
+const PROFILE_REMOVE_MAX_RETRIES = 5;
+const PROFILE_REMOVE_RETRY_DELAY_MILLISECONDS = 100;
+const RETRYABLE_PROFILE_REMOVE_CODES = new Set(['EBUSY', 'EMFILE', 'ENFILE', 'ENOTEMPTY', 'EPERM']);
 const PLANNED_TOOLBAR = [
   'planned-branch-selector',
   'planned-branches-destination',
@@ -80,6 +85,79 @@ function requireProbe(condition, message) {
 
 function pause(milliseconds) {
   return new Promise((resolvePause) => setTimeout(resolvePause, milliseconds));
+}
+
+function chromeHasExited(child) {
+  return child.exitCode !== null || child.signalCode !== null;
+}
+
+async function waitForChromeExit(child, timeoutMilliseconds) {
+  if (chromeHasExited(child)) return true;
+  return new Promise((resolveExit) => {
+    let settled = false;
+    let timer;
+    const finish = (exited) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      child.removeListener('exit', onExit);
+      resolveExit(exited);
+    };
+    const onExit = () => finish(true);
+    child.once('exit', onExit);
+    timer = setTimeout(() => finish(chromeHasExited(child)), timeoutMilliseconds);
+    if (chromeHasExited(child)) finish(true);
+  });
+}
+
+export async function removeChromeProfile(profile, {
+  maxRetries = PROFILE_REMOVE_MAX_RETRIES,
+  retryDelayMilliseconds = PROFILE_REMOVE_RETRY_DELAY_MILLISECONDS,
+  remove = (target) => rmSync(target, { recursive: true, force: true }),
+  wait = pause,
+} = {}) {
+  if (!Number.isInteger(maxRetries) || maxRetries < 0) {
+    throw new TypeError('Chrome profile maxRetries must be a non-negative integer');
+  }
+  if (!Number.isFinite(retryDelayMilliseconds) || retryDelayMilliseconds < 0) {
+    throw new TypeError('Chrome profile retry delay must be a non-negative number');
+  }
+  let retries = 0;
+  while (true) {
+    try {
+      remove(profile);
+      return;
+    } catch (error) {
+      if (!RETRYABLE_PROFILE_REMOVE_CODES.has(error?.code) || retries >= maxRetries) throw error;
+      retries += 1;
+      await wait(retryDelayMilliseconds * retries);
+    }
+  }
+}
+
+export async function stopChrome(child, profile, {
+  termTimeoutMilliseconds = CHROME_TERM_TIMEOUT_MILLISECONDS,
+  killTimeoutMilliseconds = CHROME_KILL_TIMEOUT_MILLISECONDS,
+  waitForExit = waitForChromeExit,
+  removeProfile = removeChromeProfile,
+} = {}) {
+  if (!chromeHasExited(child)) {
+    child.kill('SIGTERM');
+    const exitedAfterTerm = await waitForExit(child, termTimeoutMilliseconds);
+    if (!exitedAfterTerm) {
+      child.kill('SIGKILL');
+      const exitedAfterKill = await waitForExit(child, killTimeoutMilliseconds);
+      if (!exitedAfterKill) throw new Error('Chrome did not exit after SIGKILL');
+    }
+  }
+  await removeProfile(profile);
+}
+
+export function combineFailures(primary, secondary, context) {
+  if (!primary) return secondary;
+  const primaryMessage = primary instanceof Error ? primary.message : String(primary);
+  const secondaryMessage = secondary instanceof Error ? secondary.message : String(secondary);
+  return new AggregateError([primary, secondary], `${primaryMessage}; ${context}: ${secondaryMessage}`);
 }
 
 async function eventually(check, message, timeoutMilliseconds = 12000) {
@@ -240,13 +318,7 @@ async function launchChrome() {
     profile,
     port,
     async stop() {
-      child.kill('SIGTERM');
-      await Promise.race([
-        new Promise((resolveExit) => child.once('exit', resolveExit)),
-        pause(1600),
-      ]);
-      if (child.exitCode == null) child.kill('SIGKILL');
-      rmSync(profile, { recursive: true, force: true });
+      await stopChrome(child, profile);
     },
   };
 }
@@ -915,6 +987,7 @@ async function main() {
   mkdirSync(CAPTURE_DIR, { recursive: true });
   const chrome = await launchChrome();
   let session;
+  let failure;
   try {
     const targets = await eventually(async () => {
       const response = await fetch(`http://127.0.0.1:${chrome.port}/json/list`);
@@ -997,13 +1070,25 @@ async function main() {
     writeFileSync(join(HERE, 'screenshot-inventory.json'), `${JSON.stringify(inventory, null, 2)}\n`);
     console.log(`PASS captures: ${captures.map((item) => `${item.path} ${item.sha256}`).join('; ')}`);
     console.log(`GREEN browser morphology probe passed with ${basename(chrome.executable)} ${version}`);
-  } finally {
-    session?.close();
-    await chrome.stop();
+  } catch (error) {
+    failure = error;
   }
+  try {
+    session?.close();
+  } catch (error) {
+    failure = combineFailures(failure, error, 'DevTools session cleanup failed');
+  }
+  try {
+    await chrome.stop();
+  } catch (error) {
+    failure = combineFailures(failure, error, 'Chrome cleanup failed');
+  }
+  if (failure) throw failure;
 }
 
-main().catch((error) => {
-  console.error(`FAIL browser morphology probe: ${error.message}`);
-  process.exitCode = 1;
-});
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    console.error(`FAIL browser morphology probe: ${error.message}`);
+    process.exitCode = 1;
+  });
+}

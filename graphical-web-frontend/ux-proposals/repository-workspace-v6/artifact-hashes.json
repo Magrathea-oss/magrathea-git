@@ -16,11 +16,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "021b7426d422ec179a8196b4a11eda59a8b3706ba49db19eed66fa0af7b84e93"
+      "sha256": "04bc90c22c43e7fd27e34d6d3ed9e039db6bd0184411682d0796b68ae4cebf1d"
     },
     {
       "path": "VALIDATION.md",
-      "sha256": "b9fe606489bf750019676acc1d4d28ae50f0c09a1649a189b76ee1bc174a3a6a"
+      "sha256": "9999774fce22dfdc02307290dc306645a8695001f596127d560798f9ef9256ce"
     },
     {
       "path": "captures/repository-code-desktop-1440x900.png",
@@ -56,7 +56,7 @@
     },
     {
       "path": "probe-layout.mjs",
-      "sha256": "a49ad734f2089a1e463c288dc3a859db5947f60221d37470df4c60e2c95aa617"
+      "sha256": "01e4bd9815a9a485680074c918d5ba50745b3c14833bae776f8a42b161080bb3"
     },
     {
       "path": "screenshot-inventory.json",
@@ -67,12 +67,16 @@
       "sha256": "22e3a33744bdc1de389a3ac451acbef4e07035f9953485532fa7ee6a2ade0bfd"
     },
     {
+      "path": "test-probe-lifecycle.mjs",
+      "sha256": "da8d6a69bf83a1a5d05180798a491f520905ea8ef4b995a67a9934c1a153f444"
+    },
+    {
       "path": "test_validate_proposal.py",
       "sha256": "7eab8dc6ef5cfbb67982c73566079e11c622018c46ce5bfac2127cb16aa5c86f"
     },
     {
       "path": "validate-proposal.py",
-      "sha256": "cc21a0dce1a349cab2254fce29f299ece942e8a30fc75c808540945dba6f4c0f"
+      "sha256": "b8788993759529de40019177f45175cf3bd836a4770df701e1b165622d320482"
     },
     {
       "path": "widget-geometry-inventory.json",

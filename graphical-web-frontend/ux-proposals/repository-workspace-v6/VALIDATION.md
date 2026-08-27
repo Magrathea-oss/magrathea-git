@@ -27,6 +27,17 @@ exit=2
 
 The absent V6 contract and validator meant the approved widget-morphology behavior could not be bound or evaluated. No production behavior was changed to obtain RED.
 
+### Cleanup reliability RED
+
+At review commit `2b88c5a5d0e26df35221674985d4ca50b88e5168`, an independent first probe completed every assertion and capture but exited `1` because immediate temporary-profile removal encountered transient `ENOTEMPTY`; its immediate rerun passed. The focused lifecycle self-test was added before the cleanup implementation and produced:
+
+```text
+SyntaxError: The requested module './probe-layout.mjs' does not provide an export named 'combineFailures'
+RED lifecycle self-test exit=1
+```
+
+This RED established that no testable bounded cleanup lifecycle existed. It did not alter visual or product behavior.
+
 ## Browser morphology GREEN
 
 Command:
@@ -35,7 +46,7 @@ Command:
 node graphical-web-frontend/ux-proposals/repository-workspace-v6/probe-layout.mjs
 ```
 
-Outcome: exit `0` with Chrome `151.0.7922.108` at device scale factor `1`.
+Outcome: `10` consecutive invocations exited `0` with Chrome `151.0.7922.108` at device scale factor `1`. All ten regenerated the exact capture bytes listed below. Temporary `magrathea-workspace-v6-*` profile-directory counts were `0` before and `0` after the repeated run.
 
 ### Objective geometry
 
@@ -73,6 +84,18 @@ The browser probe also passed exact widget-category matching, split-boundary own
 
 `screenshot-inventory.json` binds each capture to its viewport, browser provenance, per-control geometry, file-frame geometry, sidebar geometry, topology, planned states, exact facts, and zero-count overlap/clipping findings.
 
+## Chrome lifecycle GREEN
+
+Command:
+
+```bash
+node --test graphical-web-frontend/ux-proposals/repository-workspace-v6/test-probe-lifecycle.mjs
+```
+
+All `8` focused tests passed. They simulate transient and persistent `ENOTEMPTY`, prove initial-attempt-plus-`maxRetries` bounds and `100ms`-unit linear backoff semantics, reject immediate retry of non-retryable failures, prove `SIGTERM` wait and `SIGKILL` escalation/wait ordering, withhold profile removal while exit remains unconfirmed, avoid signalling an already stopped process, and retain cleanup failure without replacing an earlier browser/assertion failure. These are probe-lifecycle tests only; they launch no fake product behavior.
+
+Production probe cleanup uses `1600ms` termination and kill waits, then up to five retries for `EBUSY`, `EMFILE`, `ENFILE`, `ENOTEMPTY`, or `EPERM`, with delays of `100ms`, `200ms`, `300ms`, `400ms`, and `500ms`. A retry-exhausted removal error is rethrown only after Chrome exit is confirmed.
+
 ## Static and negative GREEN
 
 Commands:
@@ -84,7 +107,7 @@ python3 graphical-web-frontend/ux-proposals/repository-workspace-v6/test_validat
 
 The static validator binds the receipt, reference bytes and dimensions, V5 positional parent commit/tree/proposal tree, fixed approved base/tree, exact facts, exact widget categories, original sprite, geometry contract, source hygiene, capture bytes, artifact hashes, fixed-base ancestry, and V6-only committed/worktree scope. It does not require `HEAD` equality.
 
-The self-test suite contains `61` authority, source, DOM, inventory, geometry, capture, Git lifecycle, and artifact-hash tests. Its negative mutations reject:
+The Python self-test suite still contains `61` authority, source, DOM, inventory, geometry, capture, Git lifecycle, and artifact-hash tests; together with the `8` focused Node lifecycle tests, the bounded proposal has `69` executable self-tests. Its negative mutations reject:
 
 - wrong baseline/reference hashes and changed source bytes;
 - wrong approved base/tree and wrong V5 parent/tree/proposal tree;
@@ -117,6 +140,7 @@ python3 -m json.tool graphical-web-frontend/ux-proposals/repository-workspace-v6
 python3 -m json.tool graphical-web-frontend/ux-proposals/repository-workspace-v6/screenshot-inventory.json >/dev/null
 python3 -m json.tool graphical-web-frontend/ux-proposals/repository-workspace-v6/artifact-hashes.json >/dev/null
 node --check graphical-web-frontend/ux-proposals/repository-workspace-v6/probe-layout.mjs
+node --check graphical-web-frontend/ux-proposals/repository-workspace-v6/test-probe-lifecycle.mjs
 python3 - <<'PY'
 import ast
 from pathlib import Path

@@ -254,6 +254,7 @@ EXPECTED_FILES = {
     "probe-layout.mjs",
     "screenshot-inventory.json",
     "styles.css",
+    "test-probe-lifecycle.mjs",
     "test_validate_proposal.py",
     "validate-proposal.py",
     "widget-geometry-inventory.json",

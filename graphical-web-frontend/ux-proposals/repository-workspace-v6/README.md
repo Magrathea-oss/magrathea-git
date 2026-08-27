@@ -56,7 +56,8 @@ No missing history column, actor, message, timestamp, metric, total, language sh
 - `control-inventory.json` — exact control classification, category, label, icon, interaction, and reason inventory.
 - `widget-geometry-inventory.json` — exact category, target, group, frame, sidebar, surface, and mobile geometry contracts.
 - `MORPHOLOGY-MAPPING.md` — widget-by-widget comparison and adaptation notes.
-- `probe-layout.mjs` — browser geometry, hit-target, topology, overlap, clipping, overflow, planned-state, and exact-fact probe.
+- `probe-layout.mjs` — browser geometry, hit-target, topology, overlap, clipping, overflow, planned-state, exact-fact, and deterministic Chrome lifecycle probe.
+- `test-probe-lifecycle.mjs` — focused shutdown and bounded profile-removal retry self-tests, with no product behavior.
 - `validate-proposal.py` — deterministic authority, source, inventory, capture, hash, and Git-boundary validator.
 - `test_validate_proposal.py` — negative mutation and Git lifecycle self-tests.
 - `screenshot-inventory.json` — browser provenance, capture hashes, and objective per-viewport measurements.
@@ -72,6 +73,7 @@ Run from the repository root:
 
 ```bash
 node graphical-web-frontend/ux-proposals/repository-workspace-v6/probe-layout.mjs
+node --test graphical-web-frontend/ux-proposals/repository-workspace-v6/test-probe-lifecycle.mjs
 python3 graphical-web-frontend/ux-proposals/repository-workspace-v6/validate-proposal.py
 python3 graphical-web-frontend/ux-proposals/repository-workspace-v6/test_validate_proposal.py
 xmllint --noout graphical-web-frontend/ux-proposals/repository-workspace-v6/icons.svg
@@ -82,6 +84,8 @@ python3 -m json.tool graphical-web-frontend/ux-proposals/repository-workspace-v6
 python3 -m json.tool graphical-web-frontend/ux-proposals/repository-workspace-v6/screenshot-inventory.json >/dev/null
 python3 -m json.tool graphical-web-frontend/ux-proposals/repository-workspace-v6/artifact-hashes.json >/dev/null
 ```
+
+The probe waits for Chrome exit after `SIGTERM`, escalates to `SIGKILL` only after a bounded timeout, waits again, and removes the temporary profile only after exit is confirmed. Retryable profile-removal failures use five bounded retries with `100ms` linear backoff; exhausted cleanup errors remain failures, and an earlier browser/assertion failure remains primary evidence.
 
 The validator resolves the concrete reference from the workspace sibling admitted by the receipt. `REPOSITORY_WORKSPACE_V6_REFERENCE` may point to the same immutable source in another checkout; its bytes and dimensions must still match.
 
