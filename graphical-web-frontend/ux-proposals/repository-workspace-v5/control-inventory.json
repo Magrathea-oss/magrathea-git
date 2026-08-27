@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "proposal": {
+    "baselineId": "BL-REQWEB-V5-GITHUB-CODE-REFERENCE-v1",
+    "baselineSha256": "bbd2a988dfea066b4bfc59e634c3484065251745f4e3f0b3c7e06791a71fb14d",
+    "referenceSourceId": "SRC-2026-08-27-015",
+    "referenceSha256": "96cd42be10649d10ff486ed197930fe41d0d50a61aa19029ed2ed3d18d8e6d6a",
+    "status": "review-only",
+    "requirementStatus": "partial"
+  },
+  "classificationDefinitions": {
+    "navigation": "An available destination represented as a labelled local prototype link.",
+    "state": "Read-only factual context with no interaction.",
+    "active-action": "An available production action whose V5 artifact is placement-only.",
+    "factual-summary": "Captured repository evidence with no interaction.",
+    "planned-inert-slot": "Number-free reserved capacity with a visible reason and no active semantics."
+  },
+  "snapshot": {
+    "repositoryRoute": "manticore/magrathea/git",
+    "canonicalRef": "refs/heads/main",
+    "localRef": "main",
+    "commit": "91a23c964cfa832e77e648598177706663ded758",
+    "rootEntries": [
+      "pom.xml",
+      "project.md",
+      "src"
+    ],
+    "commitCount": 2,
+    "pullRequest": {
+      "number": 42,
+      "title": "Document forge navigation",
+      "status": "OPEN"
+    }
+  },
+  "controls": [
+    {
+      "controlId": "skip-to-files-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "Skip to repository files",
+      "iconId": null,
+      "location": "Accessibility entry before the global header",
+      "interaction": "local fragment navigation",
+      "rationale": "Provides direct keyboard access to the dominant content."
+    },
+    {
+      "controlId": "brand-workspace-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "Magrathea",
+      "iconId": "waypoint",
+      "location": "Compact global header",
+      "interaction": "local fragment navigation",
+      "rationale": "Keeps original product identity subordinate to repository content."
+    },
+    {
+      "controlId": "repository-collection-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "Repositories",
+      "iconId": "collection",
+      "location": "Compact global header",
+      "interaction": "local prototype navigation",
+      "rationale": "Reserves the existing collection entry without adding a dashboard surface."
+    },
+    {
+      "controlId": "code-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "Code",
+      "iconId": "code",
+      "location": "Compact repository workspace navigation",
+      "interaction": "local fragment navigation",
+      "rationale": "Marks the current available workspace."
+    },
+    {
+      "controlId": "commits-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "Commits",
+      "iconId": "commit",
+      "location": "Compact repository workspace navigation",
+      "interaction": "local fragment navigation",
+      "rationale": "Represents the available bounded history surface."
+    },
+    {
+      "controlId": "pull-requests-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "Pull requests",
+      "iconId": "pull-request",
+      "location": "Compact repository workspace navigation",
+      "interaction": "local fragment navigation",
+      "rationale": "Represents the available pull request surface."
+    },
+    {
+      "controlId": "current-ref-state",
+      "page": "index.html",
+      "classification": "state",
+      "visibleLabel": "Current ref refs/heads/main main",
+      "iconId": "branch",
+      "location": "Left side of the stable content toolbar",
+      "interaction": "none",
+      "rationale": "Keeps the canonical ref factual and adds the local label without substitution."
+    },
+    {
+      "controlId": "planned-branches-tags",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Branches / Tags",
+      "iconId": "branch",
+      "location": "Stable content toolbar",
+      "interaction": "none",
+      "rationale": "Selection interface absent"
+    },
+    {
+      "controlId": "planned-go-to-file",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Go to file",
+      "iconId": "search",
+      "location": "Stable content toolbar",
+      "interaction": "none",
+      "rationale": "Browser relation absent"
+    },
+    {
+      "controlId": "planned-add-file",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Add file",
+      "iconId": "add-file",
+      "location": "Stable content toolbar",
+      "interaction": "none",
+      "rationale": "Mutation relation absent"
+    },
+    {
+      "controlId": "planned-clone-code",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Clone / Code",
+      "iconId": "clone",
+      "location": "Stable content toolbar",
+      "interaction": "none",
+      "rationale": "Clone relation absent"
+    },
+    {
+      "controlId": "refresh-repository-action",
+      "page": "index.html",
+      "classification": "active-action",
+      "visibleLabel": "Refresh",
+      "iconId": "refresh",
+      "location": "Right edge of the stable content toolbar",
+      "interaction": "available production action; static proposal placement only",
+      "rationale": "Shows the existing refresh action without claiming prototype execution."
+    },
+    {
+      "controlId": "captured-commit-summary",
+      "page": "index.html",
+      "classification": "factual-summary",
+      "visibleLabel": "Captured commit 91a23c964cfa832e77e648598177706663ded758",
+      "iconId": "commit",
+      "location": "First row inside the file-list frame",
+      "interaction": "none",
+      "rationale": "Integrates exact commit context immediately above root entries."
+    },
+    {
+      "controlId": "file-pom-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "pom.xml",
+      "iconId": "file",
+      "location": "Repository root file list",
+      "interaction": "local prototype navigation",
+      "rationale": "Represents available file browsing for the captured entry."
+    },
+    {
+      "controlId": "file-project-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "project.md",
+      "iconId": "file",
+      "location": "Repository root file list",
+      "interaction": "local prototype navigation",
+      "rationale": "Represents available file browsing for the captured entry."
+    },
+    {
+      "controlId": "directory-src-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "src",
+      "iconId": "folder",
+      "location": "Repository root file list",
+      "interaction": "local prototype navigation",
+      "rationale": "Represents available directory browsing for the captured entry."
+    },
+    {
+      "controlId": "two-commits-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "Two commits",
+      "iconId": "commit",
+      "location": "Compact activity strip below root entries",
+      "interaction": "local prototype navigation",
+      "rationale": "Shows the exact bounded commit count without fabricating history details."
+    },
+    {
+      "controlId": "pull-request-forty-two-navigation",
+      "page": "index.html",
+      "classification": "navigation",
+      "visibleLabel": "#42 Document forge navigation",
+      "iconId": "pull-request",
+      "location": "Compact activity strip below root entries",
+      "interaction": "local prototype navigation",
+      "rationale": "Shows the exact open pull request and no additional review facts."
+    },
+    {
+      "controlId": "about-repository-summary",
+      "page": "index.html",
+      "classification": "factual-summary",
+      "visibleLabel": "About",
+      "iconId": "repository",
+      "location": "Narrow repository sidebar",
+      "interaction": "none",
+      "rationale": "Keeps route and canonical ref secondary to the file list."
+    },
+    {
+      "controlId": "planned-releases",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Releases",
+      "iconId": "release",
+      "location": "Narrow repository sidebar",
+      "interaction": "none",
+      "rationale": "No release relation is advertised"
+    },
+    {
+      "controlId": "planned-packages-artifacts",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Packages / Artifacts",
+      "iconId": "artifact",
+      "location": "Narrow repository sidebar",
+      "interaction": "none",
+      "rationale": "No package or artifact relation is advertised"
+    },
+    {
+      "controlId": "planned-contributors",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Contributors",
+      "iconId": "contributors",
+      "location": "Narrow repository sidebar",
+      "interaction": "none",
+      "rationale": "No contributor relation is advertised"
+    },
+    {
+      "controlId": "planned-languages",
+      "page": "index.html",
+      "classification": "planned-inert-slot",
+      "visibleLabel": "Languages",
+      "iconId": "languages",
+      "location": "Narrow repository sidebar",
+      "interaction": "none",
+      "rationale": "No language data is captured"
+    }
+  ]
+}

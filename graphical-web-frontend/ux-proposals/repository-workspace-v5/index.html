@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Review-only Repository Workspace V5 content-first Code proposal" />
+    <meta name="theme-color" content="#102f35" />
+    <meta name="color-scheme" content="light" />
+    <title>Repository Code · Workspace V5 proposal · Magrathea</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#repository-files"
+      data-control-id="skip-to-files-navigation"
+      data-control-class="navigation"
+    ><span data-visible-label>Skip to repository files</span></a>
+
+    <header class="global-header">
+      <div class="global-header__inner page-width" data-probe-siblings>
+        <a
+          class="brand-link"
+          href="#repository-identity"
+          data-control-id="brand-workspace-navigation"
+          data-control-class="navigation"
+        >
+          <svg class="icon icon--20" width="20" height="20" aria-hidden="true" focusable="false" data-icon-id="waypoint" data-icon-size="20">
+            <use href="./icons.svg#icon-waypoint"></use>
+          </svg>
+          <span data-visible-label>Magrathea</span>
+          <span class="brand-context">Git workspace</span>
+        </a>
+        <nav class="global-navigation" aria-label="Global navigation">
+          <a
+            href="#repository-identity"
+            data-control-id="repository-collection-navigation"
+            data-control-class="navigation"
+          >
+            <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="collection" data-icon-size="16">
+              <use href="./icons.svg#icon-collection"></use>
+            </svg>
+            <span data-visible-label>Repositories</span>
+          </a>
+        </nav>
+        <p class="review-badge"><span>Review only</span><strong>V5</strong></p>
+      </div>
+    </header>
+
+    <main id="repository-workspace">
+      <section id="repository-identity" class="repository-identity page-width" aria-labelledby="repository-title" data-probe-siblings>
+        <svg class="icon icon--20 identity-icon" width="20" height="20" aria-hidden="true" focusable="false" data-icon-id="repository" data-icon-size="20">
+          <use href="./icons.svg#icon-repository"></use>
+        </svg>
+        <div class="identity-copy">
+          <span class="identity-kind">Repository</span>
+          <h1 id="repository-title" data-fact-key="repository-route" data-fact-value="manticore/magrathea/git">manticore/magrathea/git</h1>
+        </div>
+        <p class="requirement-state"><strong>REQ-WEB-003</strong><span>Partial</span></p>
+      </section>
+
+      <nav class="workspace-navigation page-width" aria-label="Repository workspace" data-probe-siblings>
+        <a
+          class="workspace-navigation__link workspace-navigation__link--current"
+          href="#repository-files"
+          aria-current="page"
+          data-control-id="code-navigation"
+          data-control-class="navigation"
+        >
+          <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="code" data-icon-size="16">
+            <use href="./icons.svg#icon-code"></use>
+          </svg>
+          <span data-visible-label>Code</span>
+        </a>
+        <a
+          class="workspace-navigation__link"
+          href="#history-fact"
+          data-control-id="commits-navigation"
+          data-control-class="navigation"
+        >
+          <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="commit" data-icon-size="16">
+            <use href="./icons.svg#icon-commit"></use>
+          </svg>
+          <span data-visible-label>Commits</span>
+        </a>
+        <a
+          class="workspace-navigation__link"
+          href="#pull-request-fact"
+          data-control-id="pull-requests-navigation"
+          data-control-class="navigation"
+        >
+          <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="pull-request" data-icon-size="16">
+            <use href="./icons.svg#icon-pull-request"></use>
+          </svg>
+          <span data-visible-label>Pull requests</span>
+        </a>
+      </nav>
+
+      <section class="workspace-shell page-width" aria-label="Repository content and controls">
+        <div class="repository-toolbar" aria-label="Repository content toolbar" data-probe-siblings>
+          <div
+            class="current-ref"
+            data-control-id="current-ref-state"
+            data-control-class="state"
+          >
+            <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="branch" data-icon-size="16">
+              <use href="./icons.svg#icon-branch"></use>
+            </svg>
+            <span class="current-ref__copy">
+              <span class="toolbar-kicker">Current ref</span>
+              <span class="ref-values">
+                <code data-fact-key="ref" data-fact-value="refs/heads/main">refs/heads/main</code>
+                <span class="local-ref" data-fact-key="local-ref" data-fact-value="main">main</span>
+              </span>
+            </span>
+          </div>
+
+          <section class="planned-toolbar-region" aria-labelledby="planned-toolbar-title">
+            <p id="planned-toolbar-title" class="planned-overflow-label">Planned toolbar capacity · swipe to review</p>
+            <div class="planned-toolbar-scroll">
+              <ul class="toolbar-planned-list" data-probe-siblings>
+                <li
+                  class="planned-slot planned-slot--toolbar"
+                  data-control-id="planned-branches-tags"
+                  data-control-class="planned-inert-slot"
+                  data-planned-slot="toolbar"
+                  data-interaction="none"
+                >
+                  <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="branch" data-icon-size="16">
+                    <use href="./icons.svg#icon-branch"></use>
+                  </svg>
+                  <span class="planned-copy"><span class="planned-title">Branches / Tags <span class="planned-badge">Planned</span></span><small class="planned-reason">Selection interface absent</small></span>
+                </li>
+                <li
+                  class="planned-slot planned-slot--toolbar"
+                  data-control-id="planned-go-to-file"
+                  data-control-class="planned-inert-slot"
+                  data-planned-slot="toolbar"
+                  data-interaction="none"
+                >
+                  <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="search" data-icon-size="16">
+                    <use href="./icons.svg#icon-search"></use>
+                  </svg>
+                  <span class="planned-copy"><span class="planned-title">Go to file <span class="planned-badge">Planned</span></span><small class="planned-reason">Browser relation absent</small></span>
+                </li>
+                <li
+                  class="planned-slot planned-slot--toolbar"
+                  data-control-id="planned-add-file"
+                  data-control-class="planned-inert-slot"
+                  data-planned-slot="toolbar"
+                  data-interaction="none"
+                >
+                  <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="add-file" data-icon-size="16">
+                    <use href="./icons.svg#icon-add-file"></use>
+                  </svg>
+                  <span class="planned-copy"><span class="planned-title">Add file <span class="planned-badge">Planned</span></span><small class="planned-reason">Mutation relation absent</small></span>
+                </li>
+                <li
+                  class="planned-slot planned-slot--toolbar"
+                  data-control-id="planned-clone-code"
+                  data-control-class="planned-inert-slot"
+                  data-planned-slot="toolbar"
+                  data-interaction="none"
+                >
+                  <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="clone" data-icon-size="16">
+                    <use href="./icons.svg#icon-clone"></use>
+                  </svg>
+                  <span class="planned-copy"><span class="planned-title">Clone / Code <span class="planned-badge">Planned</span></span><small class="planned-reason">Clone relation absent</small></span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <button
+            class="refresh-button"
+            type="button"
+            data-control-id="refresh-repository-action"
+            data-control-class="active-action"
+            data-prototype-behavior="placement-only"
+            aria-describedby="prototype-boundary"
+          >
+            <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="refresh" data-icon-size="16">
+              <use href="./icons.svg#icon-refresh"></use>
+            </svg>
+            <span data-visible-label>Refresh</span>
+          </button>
+        </div>
+
+        <div class="content-grid" data-probe-siblings>
+          <section id="repository-files" class="code-browser" aria-label="Repository root entries">
+            <div
+              class="commit-strip"
+              data-control-id="captured-commit-summary"
+              data-control-class="factual-summary"
+            >
+              <svg class="icon icon--20" width="20" height="20" aria-hidden="true" focusable="false" data-icon-id="commit" data-icon-size="20">
+                <use href="./icons.svg#icon-commit"></use>
+              </svg>
+              <span class="commit-strip__label">Captured commit</span>
+              <code data-fact-key="commit" data-fact-value="91a23c964cfa832e77e648598177706663ded758">91a23c964cfa832e77e648598177706663ded758</code>
+            </div>
+
+            <ul class="file-list" aria-label="Captured repository root entries">
+              <li id="entry-pom" data-root-entry="pom.xml">
+                <a
+                  class="file-row"
+                  href="#entry-pom"
+                  data-control-id="file-pom-navigation"
+                  data-control-class="navigation"
+                  aria-describedby="prototype-boundary"
+                >
+                  <svg class="icon icon--20" width="20" height="20" aria-hidden="true" focusable="false" data-icon-id="file" data-icon-size="20">
+                    <use href="./icons.svg#icon-file"></use>
+                  </svg>
+                  <span data-visible-label data-fact-key="root-entry" data-fact-value="pom.xml">pom.xml</span>
+                  <small>Root entry</small>
+                </a>
+              </li>
+              <li id="entry-project" data-root-entry="project.md">
+                <a
+                  class="file-row"
+                  href="#entry-project"
+                  data-control-id="file-project-navigation"
+                  data-control-class="navigation"
+                  aria-describedby="prototype-boundary"
+                >
+                  <svg class="icon icon--20" width="20" height="20" aria-hidden="true" focusable="false" data-icon-id="file" data-icon-size="20">
+                    <use href="./icons.svg#icon-file"></use>
+                  </svg>
+                  <span data-visible-label data-fact-key="root-entry" data-fact-value="project.md">project.md</span>
+                  <small>Root entry</small>
+                </a>
+              </li>
+              <li id="entry-src" data-root-entry="src">
+                <a
+                  class="file-row"
+                  href="#entry-src"
+                  data-control-id="directory-src-navigation"
+                  data-control-class="navigation"
+                  aria-describedby="prototype-boundary"
+                >
+                  <svg class="icon icon--20" width="20" height="20" aria-hidden="true" focusable="false" data-icon-id="folder" data-icon-size="20">
+                    <use href="./icons.svg#icon-folder"></use>
+                  </svg>
+                  <span data-visible-label data-fact-key="root-entry" data-fact-value="src">src</span>
+                  <small>Root entry</small>
+                </a>
+              </li>
+            </ul>
+
+            <div class="activity-strip" data-probe-siblings>
+              <a
+                id="history-fact"
+                class="activity-link"
+                href="#history-fact"
+                data-control-id="two-commits-navigation"
+                data-control-class="navigation"
+              >
+                <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="commit" data-icon-size="16">
+                  <use href="./icons.svg#icon-commit"></use>
+                </svg>
+                <span data-visible-label data-fact-key="commit-count" data-fact-value="2">Two commits</span>
+              </a>
+              <a
+                id="pull-request-fact"
+                class="activity-link activity-link--review"
+                href="#pull-request-fact"
+                data-control-id="pull-request-forty-two-navigation"
+                data-control-class="navigation"
+              >
+                <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="pull-request" data-icon-size="16">
+                  <use href="./icons.svg#icon-pull-request"></use>
+                </svg>
+                <span class="activity-link__copy" data-visible-label><strong data-fact-key="pull-request-number" data-fact-value="42">#42</strong><span data-fact-key="pull-request-title" data-fact-value="Document forge navigation">Document forge navigation</span></span>
+                <span class="open-label" data-fact-key="pull-request-status" data-fact-value="OPEN">OPEN</span>
+              </a>
+            </div>
+
+            <p id="prototype-boundary" class="prototype-boundary">Review-only placement. This static proposal performs no repository operation.</p>
+          </section>
+
+          <aside class="repository-sidebar" aria-label="Repository summary and planned capacity">
+            <section
+              class="about-section"
+              aria-labelledby="about-title"
+              data-control-id="about-repository-summary"
+              data-control-class="factual-summary"
+            >
+              <div class="sidebar-heading">
+                <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="repository" data-icon-size="16">
+                  <use href="./icons.svg#icon-repository"></use>
+                </svg>
+                <h2 id="about-title">About</h2>
+              </div>
+              <dl class="about-facts">
+                <div><dt>Route</dt><dd><code data-fact-key="repository-route" data-fact-value="manticore/magrathea/git">manticore/magrathea/git</code></dd></div>
+                <div><dt>Ref</dt><dd><code data-fact-key="ref" data-fact-value="refs/heads/main">refs/heads/main</code></dd></div>
+              </dl>
+            </section>
+
+            <section class="planned-summary" aria-labelledby="planned-summary-title">
+              <div class="sidebar-heading sidebar-heading--planned">
+                <h2 id="planned-summary-title">Reserved summaries</h2>
+                <span>Planned</span>
+              </div>
+              <ul class="sidebar-planned-list">
+                <li
+                  class="planned-slot planned-slot--sidebar"
+                  data-control-id="planned-releases"
+                  data-control-class="planned-inert-slot"
+                  data-planned-slot="sidebar"
+                  data-interaction="none"
+                >
+                  <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="release" data-icon-size="16">
+                    <use href="./icons.svg#icon-release"></use>
+                  </svg>
+                  <span class="planned-copy"><span class="planned-title">Releases <span class="planned-badge">Planned</span></span><small class="planned-reason">No release relation is advertised</small></span>
+                </li>
+                <li
+                  class="planned-slot planned-slot--sidebar"
+                  data-control-id="planned-packages-artifacts"
+                  data-control-class="planned-inert-slot"
+                  data-planned-slot="sidebar"
+                  data-interaction="none"
+                >
+                  <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="artifact" data-icon-size="16">
+                    <use href="./icons.svg#icon-artifact"></use>
+                  </svg>
+                  <span class="planned-copy"><span class="planned-title">Packages / Artifacts <span class="planned-badge">Planned</span></span><small class="planned-reason">No package or artifact relation is advertised</small></span>
+                </li>
+                <li
+                  class="planned-slot planned-slot--sidebar"
+                  data-control-id="planned-contributors"
+                  data-control-class="planned-inert-slot"
+                  data-planned-slot="sidebar"
+                  data-interaction="none"
+                >
+                  <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="contributors" data-icon-size="16">
+                    <use href="./icons.svg#icon-contributors"></use>
+                  </svg>
+                  <span class="planned-copy"><span class="planned-title">Contributors <span class="planned-badge">Planned</span></span><small class="planned-reason">No contributor relation is advertised</small></span>
+                </li>
+                <li
+                  class="planned-slot planned-slot--sidebar"
+                  data-control-id="planned-languages"
+                  data-control-class="planned-inert-slot"
+                  data-planned-slot="sidebar"
+                  data-interaction="none"
+                >
+                  <svg class="icon icon--16" width="16" height="16" aria-hidden="true" focusable="false" data-icon-id="languages" data-icon-size="16">
+                    <use href="./icons.svg#icon-languages"></use>
+                  </svg>
+                  <span class="planned-copy"><span class="planned-title">Languages <span class="planned-badge">Planned</span></span><small class="planned-reason">No language data is captured</small></span>
+                </li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="proposal-footer">
+      <div class="page-width"><strong>Repository Workspace V5</strong><span>Review-only proposal · human approval required before production work</span></div>
+    </footer>
+  </body>
+</html>

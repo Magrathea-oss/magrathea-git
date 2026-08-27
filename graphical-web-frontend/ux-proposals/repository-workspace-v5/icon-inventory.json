@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "proposal": {
+    "baselineId": "BL-REQWEB-V5-GITHUB-CODE-REFERENCE-v1",
+    "baselineSha256": "bbd2a988dfea066b4bfc59e634c3484065251745f4e3f0b3c7e06791a71fb14d",
+    "referenceSourceId": "SRC-2026-08-27-015",
+    "referenceSha256": "96cd42be10649d10ff486ed197930fe41d0d50a61aa19029ed2ed3d18d8e6d6a",
+    "status": "review-only"
+  },
+  "asset": {
+    "path": "icons.svg",
+    "sha256": "3318a862abcdfed927084743e8019d7fc3649ee0d76c225f4b78395c1e2e75f6",
+    "origin": "Original proposal-local geometric line work",
+    "derivedFrom": [],
+    "thirdPartyAssetsUsed": false,
+    "vendorMarksUsed": false
+  },
+  "grammar": {
+    "coordinateGrid": "0 0 24 24",
+    "registeredRenderSizesPx": [
+      16,
+      20
+    ],
+    "strokeWidth": 1.75,
+    "strokeLineCap": "round",
+    "strokeLineJoin": "round",
+    "colorModel": "currentColor",
+    "filledPlates": false,
+    "gradients": false,
+    "filters": false,
+    "shadows": false
+  },
+  "icons": [
+    {
+      "semanticId": "waypoint",
+      "symbolId": "icon-waypoint",
+      "purpose": "Original Magrathea workspace signifier",
+      "sizesUsedPx": [20],
+      "origin": "original"
+    },
+    {
+      "semanticId": "collection",
+      "symbolId": "icon-collection",
+      "purpose": "Repository collection navigation",
+      "sizesUsedPx": [16],
+      "origin": "original"
+    },
+    {
+      "semanticId": "repository",
+      "symbolId": "icon-repository",
+      "purpose": "Repository identity and About context",
+      "sizesUsedPx": [16, 20],
+      "origin": "original"
+    },
+    {
+      "semanticId": "code",
+      "symbolId": "icon-code",
+      "purpose": "Code workspace navigation",
+      "sizesUsedPx": [16],
+      "origin": "original"
+    },
+    {
+      "semanticId": "commit",
+      "symbolId": "icon-commit",
+      "purpose": "Commit navigation and captured commit context",
+      "sizesUsedPx": [16, 20],
+      "origin": "original"
+    },
+    {
+      "semanticId": "pull-request",
+      "symbolId": "icon-pull-request",
+      "purpose": "Pull request navigation and summary",
+      "sizesUsedPx": [16],
+      "origin": "original"
+    },
+    {
+      "semanticId": "branch",
+      "symbolId": "icon-branch",
+      "purpose": "Current ref and reserved branch or tag capacity",
+      "sizesUsedPx": [16],
+      "origin": "original"
+    },
+    {
+      "semanticId": "search",
+      "symbolId": "icon-search",
+      "purpose": "Reserved go-to-file capacity",
+      "sizesUsedPx": [16],
+      "origin": "original"
+    },
+    {
+      "semanticId": "add-file",
+      "symbolId": "icon-add-file",
+      "purpose": "Reserved add-file capacity",
+      "sizesUsedPx": [16],
+      "origin": "original"
+    },
+    {
+      "semanticId": "clone",
+      "symbolId": "icon-clone",
+      "purpose": "Reserved clone or code-access capacity",
+      "sizesUsedPx": [16],
+      "origin": "original"
+    },
+    {
+      "semanticId": "refresh",
+      "symbolId": "icon-refresh",
+      "purpose": "Refresh placement",
+      "sizesUsedPx": [16],
+      "origin": "original"
+    },
+    {
+      "semanticId": "file",
+      "symbolId": "icon-file",
+      "purpose": "Captured file entry",
+      "sizesUsedPx": [20],
+      "origin": "original"
+    },
+    {
+      "semanticId": "folder",
+      "symbolId": "icon-folder",
+      "purpose": "Captured directory entry",
+      "sizesUsedPx": [20],
+      "origin": "original"
+    },
+    {
+      "semanticId": "release",
+      "symbolId": "icon-release",
+      "purpose": "Reserved release summary",
+      "sizesUsedPx": [16],
+      "origin": "original"
+    },
+    {
+      "semanticId": "artifact",
+      "symbolId": "icon-artifact",
+      "purpose": "Reserved package or artifact summary",
+      "sizesUsedPx": [16],
+      "origin": "original"
+    },
+    {
+      "semanticId": "contributors",
+      "symbolId": "icon-contributors",
+      "purpose": "Reserved contributor summary",
+      "sizesUsedPx": [16],
+      "origin": "original"
+    },
+    {
+      "semanticId": "languages",
+      "symbolId": "icon-languages",
+      "purpose": "Reserved language summary",
+      "sizesUsedPx": [16],
+      "origin": "original"
+    }
+  ]
+}

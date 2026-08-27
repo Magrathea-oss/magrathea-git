@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "proposal": {
+    "baselineId": "BL-REQWEB-V5-GITHUB-CODE-REFERENCE-v1",
+    "baselineSha256": "bbd2a988dfea066b4bfc59e634c3484065251745f4e3f0b3c7e06791a71fb14d",
+    "referenceSourceId": "SRC-2026-08-27-015",
+    "referenceSha256": "96cd42be10649d10ff486ed197930fe41d0d50a61aa19029ed2ed3d18d8e6d6a",
+    "status": "review-only"
+  },
+  "browser": {
+    "engine": "Chrome",
+    "version": "151.0.7922.108",
+    "deviceScaleFactor": 1
+  },
+  "captures": [
+    {
+      "page": "index.html",
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "path": "captures/repository-code-desktop-1440x900.png",
+      "sha256": "11487b11230a763ec56a8d997dd3fc55a202c9a6def8f5a811dd3df4f6132f72",
+      "metrics": {
+        "contentTopPx": 222.19,
+        "fileRowsTopPx": 286.19,
+        "identityHeightPx": 52,
+        "navigationHeightPx": 46,
+        "toolbarHeightPx": 76.19,
+        "toolbarToContentGapPx": 0,
+        "commitToRowsGapPx": 0,
+        "fileWidthRatio": 0.75,
+        "sidebarWidthRatio": 0.25,
+        "plannedToPrimaryAreaRatio": 0.23,
+        "minimumActiveTargetWidthPx": 80.7,
+        "minimumActiveTargetHeightPx": 44,
+        "documentWidthPx": 1440,
+        "bodyWidthPx": 1440,
+        "horizontalOverflowRegions": [],
+        "sidebarFollowsPrimaryContent": false
+      }
+    },
+    {
+      "page": "index.html",
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "path": "captures/repository-code-mobile-390x844.png",
+      "sha256": "21064f7c36ed9bfc74cb45dc0e03811e571a51569850cd484e02a5acf915ae6a",
+      "metrics": {
+        "contentTopPx": 311.97,
+        "fileRowsTopPx": 385.56,
+        "identityHeightPx": 52,
+        "navigationHeightPx": 50,
+        "toolbarHeightPx": 157.97,
+        "toolbarToContentGapPx": 0,
+        "commitToRowsGapPx": 0,
+        "fileWidthRatio": null,
+        "sidebarWidthRatio": null,
+        "plannedToPrimaryAreaRatio": 0.39,
+        "minimumActiveTargetWidthPx": 98.05,
+        "minimumActiveTargetHeightPx": 44,
+        "documentWidthPx": 390,
+        "bodyWidthPx": 390,
+        "horizontalOverflowRegions": [
+          "planned-toolbar-scroll"
+        ],
+        "sidebarFollowsPrimaryContent": true
+      }
+    }
+  ]
+}
