@@ -1,0 +1,12 @@
+
+> @magrathea-git/graphical-web@0.1.0 test
+> vitest run src/app/preview-request.test.js src/app/preview-main.test.js src/app/hal-client.test.js src/app/route-history.test.js src/app/router-canonical-navigation.test.js src/app/router-repository-overview.test.js src/app/router-v3-state-orchestration.test.js src/app/repository-v3-composition.test.js src/app/local-label-app-integration.test.js src/app/forge-shell-visual-ia.test.js src/app/repository-widget-projection.test.js
+
+
+ RUN  v4.1.10 <repository>/graphical-web-frontend
+
+
+ Test Files  11 passed (11)
+      Tests  75 passed (75)
+   Start at  10:34:38
+   Duration  327ms (transform 722ms, setup 0ms, import 936ms, tests 568ms, environment 1ms)

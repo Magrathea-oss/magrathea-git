@@ -1,0 +1,1 @@
+NO_LOGIN_VISUAL_VALIDATION_PASS BL-REQWEB-VISUAL-NO-LOGIN-PREVIEW-v1 checks=79 pointerActions=31 keyboardActions=18 screenshots=14

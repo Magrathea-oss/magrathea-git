@@ -1,0 +1,1 @@
+PASS harness source policy {"domClickCalls":0,"directLocationAssignments":0,"directLocationMethods":0,"fetchInterception":0,"syntheticSubmits":0}

@@ -1,0 +1,9 @@
+
+> @magrathea-git/graphical-web@0.1.0 verify:visual-preview-build
+> node scripts/verify-visual-preview-build.mjs
+
+PASS index-BYZbsJDd.js SHA-256 2013d9400ba197cfc7bae95c74101fe1d5dcf225d08962934ea15ced43406d31
+PASS index-Cvbtfk88.css SHA-256 fb2cbbaaccaebceb1dd3b0ef1016b2368d3b8b4b41fff6e6bdc29a7935c398bf
+PASS visual-preview index preserves the authoritative shell and uses generated assets
+PASS visual-preview entry is isolated from production authentication composition
+PASS visual-preview output contains no bearer/JWT values, credential exchange, or secret material
