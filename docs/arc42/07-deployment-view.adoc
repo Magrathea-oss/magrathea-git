@@ -12,7 +12,7 @@ Backend LOCAL security remains enabled. The authority-pinned test proxy (SHA-256
 
 == Single-Node MVP
 
-Default Structurizr view: `SingleNodeDeployment`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow]. `REQ-WEB-003` V3 changes no deployment node: the C4 owner reconciled only Browser Frontend C3/runtime views (`BrowserRepositoryWorkspaceComponents`, `BrowserRepositoryWorkspaceRestoration`, and test-only `EphemeralTestBearerHandoff`).
+Default Structurizr view: `SingleNodeDeployment`. See xref:index.adoc#c4-viewing-workflow[the authoritative C4 viewing workflow]. The approved V8 `REQ-WEB-003` slice changes no deployment node: production remains unchanged, and later validation must reuse the existing isolated credential-free-browser preview boundary without turning it into a supported production proxy/container. Existing Browser Frontend/restoration/test-boundary views remain applicable; no C4 deployment update or delegation is required.
 
 === Executable JAR and Docker Mapping
 
