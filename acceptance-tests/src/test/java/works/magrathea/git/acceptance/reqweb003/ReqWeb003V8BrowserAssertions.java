@@ -515,6 +515,18 @@ final class ReqWeb003V8BrowserAssertions {
                         "alignment contract", "sidebar begins level with the toolbar and no toolbar"
                                 + " item intrudes into it"),
                 Map.of(
+                        "functional zone", "bounded desktop workspace",
+                        "target morphology", "two-column workspace is 1080 pixels wide at both"
+                                + " viewports: 808 pixel primary column, 28 pixel gap, and 244 pixel"
+                                + " sidebar",
+                        "alignment contract", "browser rounding differs from each listed width and"
+                                + " gap by no more than 1 CSS pixel"),
+                Map.of(
+                        "functional zone", "Go to file",
+                        "target morphology", "199 pixels wide at both viewports",
+                        "alignment contract", "browser rounding differs from the width by no more"
+                                + " than 1 CSS pixel"),
+                Map.of(
                         "functional zone", "Add file and Code",
                         "target morphology", "8 pixel gap followed by the 97 by 31 pixel Code silhouette",
                         "alignment contract", "Code and file-frame right edges coincide, reclaimed space"
@@ -541,11 +553,52 @@ final class ReqWeb003V8BrowserAssertions {
         geometryChecked = true;
     }
 
-    void assertDesktopRoundingWithinOnePixel() {
+    void assertDesktopRoundingWithinOnePixel(
+            String gherkinCommit,
+            int expectedWorkspaceWidth,
+            int expectedPrimaryWidth,
+            int expectedGapWidth,
+            int expectedSidebarWidth,
+            int expectedGoToFileWidth,
+            int roundingTolerance) {
+        requireEquals(
+                "acbcdde113d6a2db10769b26d950e3a0ef177fb9",
+                gherkinCommit,
+                "approved V8 bounded desktop geometry Gherkin commit");
+        require(expectedWorkspaceWidth == 1080
+                        && expectedPrimaryWidth == 808
+                        && expectedGapWidth == 28
+                        && expectedSidebarWidth == 244
+                        && expectedGoToFileWidth == 199
+                        && roundingTolerance == 1,
+                "The approved V8 bounded desktop geometry targets changed");
         requireEquals(Set.of("1311x790", "1440x900"), desktopGeometry.keySet(),
                 "V8 desktop geometry evidence viewports");
+
+        Map<String, Integer> boundedTargets = new LinkedHashMap<>();
+        boundedTargets.put("workspaceWidth", expectedWorkspaceWidth);
+        boundedTargets.put("primaryWidth", expectedPrimaryWidth);
+        boundedTargets.put("mainSidebarGap", expectedGapWidth);
+        boundedTargets.put("sidebarWidth", expectedSidebarWidth);
+        boundedTargets.put("goToFileWidth", expectedGoToFileWidth);
+        Map<String, Map<String, Object>> boundedObservations = new LinkedHashMap<>();
+        List<String> boundedViolations = new ArrayList<>();
+
         for (Map.Entry<String, Map<String, Object>> entry : desktopGeometry.entrySet()) {
             Map<String, Object> evidence = entry.getValue();
+            Map<String, Object> observedTargets = new LinkedHashMap<>();
+            for (Map.Entry<String, Integer> target : boundedTargets.entrySet()) {
+                Object rawObserved = evidence.get(target.getKey());
+                double observed = numberValue(rawObserved);
+                observedTargets.put(target.getKey(), rawObserved);
+                double delta = Math.abs(observed - target.getValue());
+                if (!within(observed, target.getValue(), roundingTolerance)) {
+                    boundedViolations.add(entry.getKey() + " " + target.getKey()
+                            + " expected=" + target.getValue() + " observed=" + observed
+                            + " delta=" + delta);
+                }
+            }
+            boundedObservations.put(entry.getKey(), observedTargets);
             for (String delta : List.of(
                     "toolbarFrameLeftDelta",
                     "toolbarFrameRightDelta",
@@ -555,7 +608,7 @@ final class ReqWeb003V8BrowserAssertions {
                     "controlHeightSpread",
                     "reasonBaselineSpread",
                     "codeFrameRightDelta")) {
-                require(numberValue(evidence.get(delta)) <= 1.0,
+                require(numberValue(evidence.get(delta)) <= roundingTolerance,
                         "V8 desktop edge/baseline drift exceeds one CSS pixel at "
                                 + entry.getKey() + ": " + delta + "=" + evidence.get(delta)
                                 + "; observed=" + evidence);
@@ -564,6 +617,11 @@ final class ReqWeb003V8BrowserAssertions {
                     "A toolbar item intrudes into the sidebar at " + entry.getKey()
                             + "; observed=" + evidence);
         }
+        require(boundedViolations.isEmpty(),
+                "V8 bounded desktop geometry from Gherkin commit " + gherkinCommit
+                        + " differs from a target by more than " + roundingTolerance
+                        + " CSS pixel; expected=" + boundedTargets + "; observed="
+                        + boundedObservations + "; violations=" + boundedViolations);
     }
 
     void assertPlannedSurfacesContainNoNumbers() {
@@ -1066,6 +1124,7 @@ final class ReqWeb003V8BrowserAssertions {
                     return { left: box.left, right: box.right, top: box.top,
                       bottom: box.bottom, width: box.width, height: box.height };
                   };
+                  const workspace = document.querySelector('.workspace-grid');
                   const toolbar = document.querySelector('.repository-toolbar');
                   const frame = document.querySelector('.code-browser');
                   const primary = document.querySelector('.repository-primary');
@@ -1096,12 +1155,15 @@ final class ReqWeb003V8BrowserAssertions {
                       reasonBaseline: range.getBoundingClientRect().bottom
                     };
                   });
+                  const workspaceBox = rect(workspace);
                   const toolbarBox = rect(toolbar);
                   const frameBox = rect(frame);
                   const primaryBox = rect(primary);
                   const sidebarBox = rect(sidebar);
                   const commitBox = rect(commit);
                   const rowBoxes = fileRows.map(rect);
+                  const goToFile = controls.find((control) =>
+                    control.id === 'planned-go-to-file');
                   const code = controls.at(-1);
                   const add = controls.at(-2);
                   const tops = controls.map((control) => control.top);
@@ -1111,6 +1173,10 @@ final class ReqWeb003V8BrowserAssertions {
                   const min = (values) => Math.min(...values);
                   return {
                     controls,
+                    workspaceWidth: workspaceBox.width,
+                    primaryWidth: primaryBox.width,
+                    sidebarWidth: sidebarBox.width,
+                    goToFileWidth: goToFile.width,
                     commitHeight: commitBox.height,
                     fileRowHeights: rowBoxes.map((row) => row.height),
                     mainSidebarGap: sidebarBox.left - primaryBox.right,

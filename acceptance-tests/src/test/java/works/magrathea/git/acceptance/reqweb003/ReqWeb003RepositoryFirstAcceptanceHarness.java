@@ -24,6 +24,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -39,16 +41,22 @@ import org.eclipse.jgit.lib.TreeFormatter;
 import org.eclipse.jgit.storage.file.FileRepositoryBuilder;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.server.reactive.ReactorHttpHandlerAdapter;
+import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.ReactiveAuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.web.server.WebFilterChainProxy;
+import org.springframework.test.web.reactive.server.EntityExchangeResult;
+import org.springframework.test.web.reactive.server.WebTestClient;
 import org.springframework.web.reactive.function.server.RouterFunction;
 import org.springframework.web.reactive.function.server.RouterFunctions;
 import org.springframework.web.reactive.function.server.ServerResponse;
+import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.WebHandler;
 import org.springframework.web.server.adapter.HttpWebHandlerAdapter;
 import reactor.core.publisher.Mono;
@@ -93,12 +101,16 @@ import works.magrathea.git.web.experience.adapter.RepositoryBrowsingRestHandler;
 /**
  * Real browser/application/infrastructure acceptance boundary for REQ-WEB-003.
  *
- * <p>The packaged SPA, the production LOCAL security chain, real REST handlers,
- * a real SQLite namespace catalog and pull-request store, and a real JGit bare
- * repository share one reactor-netty origin. The only substitution is the same
- * labelled process-memory bearer fixture already admitted by REQ-WEB-020. It is
- * inserted into an in-memory served copy of the current packaged bundle; no API
- * request or response is intercepted, stubbed, or fabricated.</p>
+ * <p>The browser executes the actual separately built visual-preview entry from
+ * {@code dist-visual-preview}. Its same-origin, read-only API requests carry no
+ * credential. A test-only server-side proxy mutates each admitted exchange with
+ * the labelled process-memory bearer and delegates to the production LOCAL
+ * security chain, real REST handlers, real SQLite stores, and real JGit storage.
+ * It never intercepts Fetch or fabricates an API request or response.</p>
+ *
+ * <p>The normal packaged production index, bundle, and stylesheet remain loaded
+ * separately for strict, byte-stable, unpatched comparison; preview output is
+ * never copied into the production classpath or static package.</p>
  *
  * <p>Persistence classification: namespace and pull-request data are current-
  * state SQLite repositories; Git objects and refs belong to hosted JGit storage.
@@ -109,6 +121,14 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
 
     private static final ObjectMapper JSON = JsonMapper.builder().build();
     private static final String BASELINE_ID = "BL-REQWEB-FORGE-UX-V3-APPROVAL-v1";
+    private static final String V8_GEOMETRY_GHERKIN_COMMIT =
+            "acbcdde113d6a2db10769b26d950e3a0ef177fb9";
+    private static final int V8_DESKTOP_WORKSPACE_WIDTH = 1080;
+    private static final int V8_DESKTOP_PRIMARY_WIDTH = 808;
+    private static final int V8_DESKTOP_GAP_WIDTH = 28;
+    private static final int V8_DESKTOP_SIDEBAR_WIDTH = 244;
+    private static final int V8_GO_TO_FILE_WIDTH = 199;
+    private static final int V8_DESKTOP_ROUNDING_TOLERANCE = 1;
     private static final String PRINCIPAL = "alice";
     private static final String GROUP_PATH = "engineering/platform";
     private static final String REPOSITORY_NAME = "road-runner";
@@ -133,19 +153,19 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
             """;
     private static final String TEST_BEARER = "TEST_ONLY_REQ_WEB_003_MEMORY_BEARER";
     private static final String AUTHORIZATION = "Bearer " + TEST_BEARER;
-    private static final String TOKEN_MARKER = "var e=null;function t(){return e}";
-    private static final String TOKEN_REPLACEMENT =
-            "var e=\"" + TEST_BEARER + "\";function t(){return e}";
+    private static final String INTERNAL_PROXY_PREFIX = "/__req-web-003-internal-proxy/";
     private static final Pattern SCRIPT_PATH = Pattern.compile(
             "src=\"(/app/assets/[^\"]+\\.js)\"");
     private static final Pattern STYLE_PATH = Pattern.compile(
             "href=\"(/app/assets/[^\"]+\\.css)\"");
 
     private final AtomicReference<WebHandler> liveHandler = new AtomicReference<>();
+    private final List<ProxyInvocation> proxyInvocations = new CopyOnWriteArrayList<>();
     private final List<Map<String, Object>> keyboardFocusEvidence = new ArrayList<>();
 
     private Path scenarioRoot;
     private Path hostedRoot;
+    private Path visualPreviewRoot;
     private SqliteNamespaceCatalogAdapter catalogStore;
     private GroupCatalogService catalog;
     private LocalBareHostedRepositoryProvisioningAdapter provisioning;
@@ -153,13 +173,26 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
     private SqlitePullRequestRepositoryAdapter pullRequestStore;
     private DisposableServer server;
     private HttpWebHandlerAdapter socketAdapter;
+    private WebHandler protectedBackendHandler;
+    private WebTestClient protectedBackendClient;
     private URI runtimeOrigin;
     private ReqWeb003CdpBrowser browser;
+    private Map<String, PreviewAsset> visualPreviewAssets = Map.of();
     private byte[] packagedIndex;
     private byte[] packagedBundle;
     private byte[] packagedStyle;
-    private String scriptPath;
-    private String stylePath;
+    private byte[] previewIndex;
+    private byte[] previewBundle;
+    private byte[] previewStyle;
+    private String productionScriptPath;
+    private String productionStylePath;
+    private String previewScriptPath;
+    private String previewStylePath;
+    private String packagedBundleSha256;
+    private int browserProxyStartIndex;
+    private boolean backendCredentialBoundaryVerified;
+    private boolean runtimeProxyProbeVerified;
+    private boolean browserProxyBoundaryVerified;
     private GroupId engineeringGroupId;
     private GroupId platformGroupId;
     private UUID repositoryId;
@@ -239,6 +272,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         requireEquals(PRINCIPAL, principal, "browser principal");
         requireEquals(GROUP_PATH, canonicalGroupPath, "browser group path");
         require(runtimeOrigin != null, "The real same-origin runtime is unavailable");
+        browserProxyStartIndex = proxyInvocations.size();
         browser = ReqWeb003CdpBrowser.launch();
         browser.setViewport(1440, 900, false);
         browser.navigate(runtimeOrigin + "/app/index.html");
@@ -357,9 +391,8 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                         request.pathAndQuery().contains("/file?")
                                 && request.pathAndQuery().contains("path=README.md")),
                 "Chrome did not request the real README file route");
-        require(repositoryRequests.stream().allMatch(
-                        ReqWeb003CdpBrowser.BrowserRequest::authorizationPresent),
-                "A protected repository browser request omitted its bearer credential");
+        assertCredentialFreeProxyCoverage(
+                repositoryRequests, "repository content browser requests");
         String sectionText = string(desktopRepositorySnapshot, "repositoryText");
         for (String fabricated : List.of(
                 "No code tree", "Repository unavailable", "sample data", "placeholder")) {
@@ -626,14 +659,16 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         require(Files.isRegularFile(
                         provisioning.repositoryDirectory(repositoryId).resolve("config")),
                 "The seeded hosted repository is not a physical bare JGit repository");
-        require(liveStatus("/api/repositories/" + repositoryId, null) == 401,
-                "The repository detail is not authorization-filtered");
-        require(liveStatus("/api/repositories/" + repositoryId, AUTHORIZATION) == 200,
-                "The authorized repository detail is unavailable");
-        require(liveStatus("/api/repositories/" + repositoryId + "/tree", null) == 401,
-                "The JGit tree response is not authorization-filtered");
-        require(liveStatus("/api/repositories/" + repositoryId + "/pull-requests", null) == 401,
-                "The SQLite pull-request response is not authorization-filtered");
+        require(backendStatus("/api/repositories/" + repositoryId, null) == 401,
+                "The protected backend repository detail is not bearer-strict");
+        require(backendStatus("/api/repositories/" + repositoryId, AUTHORIZATION) == 200,
+                "The protected backend rejected the labelled proxy credential");
+        require(backendStatus("/api/repositories/" + repositoryId + "/tree", null) == 401,
+                "The protected JGit tree response is not authorization-filtered");
+        require(backendStatus(
+                        "/api/repositories/" + repositoryId + "/pull-requests", null) == 401,
+                "The protected SQLite pull-request response is not authorization-filtered");
+        backendCredentialBoundaryVerified = true;
     }
 
     void assertCompleteBoundedRepositoryFacts(
@@ -734,16 +769,21 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
     }
 
     void assertNoRepositoryFactSubstitution() {
-        String bundle = new String(packagedBundle, StandardCharsets.UTF_8);
-        String served = bundle.replace(TOKEN_MARKER, TOKEN_REPLACEMENT);
-        require(countOccurrences(bundle, TOKEN_MARKER) == 1
-                        && countOccurrences(served, TOKEN_REPLACEMENT) == 1,
-                "The labelled process-memory bearer substitution is not isolated");
+        assertProductionBundleStrictAndUnpatched();
+        String productionBundle = new String(packagedBundle, StandardCharsets.UTF_8);
+        String visualPreviewBundle = new String(previewBundle, StandardCharsets.UTF_8);
+        require(!productionScriptPath.equals(previewScriptPath)
+                        && !java.util.Arrays.equals(packagedBundle, previewBundle),
+                "The browser is not exercising a separately built visual-preview entry");
+        require(!productionBundle.contains(TEST_BEARER)
+                        && !visualPreviewBundle.contains(TEST_BEARER),
+                "A frontend bundle contains the labelled server-side credential");
         for (String repositoryFact : List.of(
                 repositoryId.toString(), mainCommitId, featureCommitId,
                 README_CONTENT.strip(), CANONICAL_PATH)) {
-            require(!bundle.contains(repositoryFact),
-                    "The packaged SPA embeds a seeded repository fact: " + repositoryFact);
+            require(!productionBundle.contains(repositoryFact)
+                            && !visualPreviewBundle.contains(repositoryFact),
+                    "A frontend bundle embeds a seeded repository fact: " + repositoryFact);
         }
         require(catalogStore.getClass() == SqliteNamespaceCatalogAdapter.class,
                 "The namespace facts do not use the real SQLite adapter");
@@ -773,6 +813,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         platformGroupTruth = apiJson(
                 "/api/groups/" + platformGroupId.value());
 
+        browserProxyStartIndex = proxyInvocations.size();
         browser = ReqWeb003CdpBrowser.launch();
         browser.setViewport(width, height, false);
         browser.navigate(appUrl(rootGroupsHash()));
@@ -908,7 +949,14 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
     }
 
     void assertV8DesktopRoundingWithinOnePixel() {
-        v8().assertDesktopRoundingWithinOnePixel();
+        v8().assertDesktopRoundingWithinOnePixel(
+                V8_GEOMETRY_GHERKIN_COMMIT,
+                V8_DESKTOP_WORKSPACE_WIDTH,
+                V8_DESKTOP_PRIMARY_WIDTH,
+                V8_DESKTOP_GAP_WIDTH,
+                V8_DESKTOP_SIDEBAR_WIDTH,
+                V8_GO_TO_FILE_WIDTH,
+                V8_DESKTOP_ROUNDING_TOLERANCE);
     }
 
     void assertAvailableRepositoryValuesUseAuthorizedResponsesAndRelations() {
@@ -963,10 +1011,16 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         requireEquals(link(repositoryTruth, "urn:magrathea-git:rel:pull-requests"),
                 rendered.get("pullRequestsHref"),
                 "available Pull requests advertised relation");
-        require(browser.requests().stream().anyMatch(request ->
+        List<ReqWeb003CdpBrowser.BrowserRequest> liveDataRequests = browser.requests().stream()
+                .filter(request -> request.pathAndQuery().startsWith(
+                        "/api/repositories/" + repositoryId))
+                .toList();
+        require(liveDataRequests.stream().anyMatch(request ->
                         request.pathAndQuery().equals(
                                 "/api/repositories/" + repositoryId)),
                 "The browser did not obtain the current authorized repository response");
+        assertCredentialFreeProxyCoverage(
+                liveDataRequests, "available repository live-data browser requests");
     }
 
     void assertDisplayedNumbersUseCompleteCurrentResponses() {
@@ -1093,14 +1147,45 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
     }
 
     void assertProductionAndPreviewBuildSeparation(String previewScriptName) {
+        assertProductionBundleStrictAndUnpatched();
+        require(visualPreviewRoot != null
+                        && Files.isRegularFile(visualPreviewRoot.resolve("index.html"))
+                        && !productionScriptPath.equals(previewScriptPath)
+                        && java.util.Arrays.equals(previewIndex, liveBytes("/app/index.html"))
+                        && java.util.Arrays.equals(previewBundle, liveBytes(previewScriptPath))
+                        && java.util.Arrays.equals(previewStyle, liveBytes(previewStylePath)),
+                "The browser origin is not serving the separately built visual-preview assets");
         v8().assertProductionAndPreviewBuildSeparation(previewScriptName);
     }
 
     void assertBrowserCarriesNoCredential() {
         v8().assertBrowserCarriesNoCredential();
+        List<ReqWeb003CdpBrowser.BrowserRequest> apiRequests = browser.requests().stream()
+                .filter(request -> isApiPath(URI.create(request.url()).getRawPath()))
+                .toList();
+        assertCredentialFreeProxyCoverage(apiRequests, "all browser API requests");
+        require(backendCredentialBoundaryVerified && runtimeProxyProbeVerified,
+                "The protected backend 401/200 boundary or preview proxy probe is absent");
+        browserProxyBoundaryVerified = true;
     }
 
     void assertNoCredentialMaterialInBrowserOrPackagedAssets() {
+        String previewStatic = new String(previewIndex, StandardCharsets.UTF_8)
+                + new String(previewBundle, StandardCharsets.UTF_8)
+                + new String(previewStyle, StandardCharsets.UTF_8);
+        require(!previewStatic.contains(TEST_BEARER)
+                        && !new String(liveBytes("/app/index.html"), StandardCharsets.UTF_8)
+                                .contains(TEST_BEARER)
+                        && !new String(liveBytes(previewScriptPath), StandardCharsets.UTF_8)
+                                .contains(TEST_BEARER)
+                        && !new String(liveBytes(previewStylePath), StandardCharsets.UTF_8)
+                                .contains(TEST_BEARER),
+                "The visual-preview HTML, JavaScript, or CSS exposes the proxy credential");
+        require(browserProxyInvocations().stream().allMatch(invocation ->
+                        !invocation.browserAuthorizationPresent()
+                                && !invocation.browserCookiePresent()
+                                && invocation.labelledBearerAdded()),
+                "Browser-facing proxy evidence contains credential-bearing inbound traffic");
         v8().assertNoCredentialMaterialInBrowserOrPackagedAssets();
     }
 
@@ -1129,9 +1214,12 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                         && restorationEvidence.size() == 32
                         && layoutEvidence.keySet().equals(Set.of("1440x900", "390x844"))
                         && staleResponseVerified
-                        && iconManifest != null,
+                        && iconManifest != null
+                        && backendCredentialBoundaryVerified
+                        && runtimeProxyProbeVerified
+                        && browserProxyBoundaryVerified,
                 "V8 status promotion lacks current browser, real-data, restoration, stale-response,"
-                        + " responsive, or asset evidence");
+                        + " responsive, asset, or credential-boundary evidence");
     }
 
     void assertCanonicalUuidHashesAndHalLinksRemainAuthoritative() {
@@ -1205,10 +1293,8 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 .filter(request -> request.pathAndQuery().startsWith("/api/groups")
                         || request.pathAndQuery().startsWith("/api/repositories"))
                 .toList();
-        require(!identityRequests.isEmpty()
-                        && identityRequests.stream().allMatch(
-                                ReqWeb003CdpBrowser.BrowserRequest::authorizationPresent),
-                "A canonical GroupId or RepositoryId browser request bypassed authorization");
+        assertCredentialFreeProxyCoverage(
+                identityRequests, "canonical GroupId and RepositoryId browser requests");
         require(localLabelPointerEvidence.size() == 2
                         && localLabelPointerEvidence.stream().allMatch(pointer ->
                                 pointer.trusted() && pointer.hitTarget()
@@ -1470,10 +1556,8 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         List<ReqWeb003CdpBrowser.BrowserRequest> protectedRequests = browser.requests().stream()
                 .filter(request -> request.pathAndQuery().startsWith("/api/repositories/"))
                 .toList();
-        require(!protectedRequests.isEmpty()
-                        && protectedRequests.stream().allMatch(
-                                ReqWeb003CdpBrowser.BrowserRequest::authorizationPresent),
-                "A live repository widget request omitted the authorized bearer boundary");
+        assertCredentialFreeProxyCoverage(
+                protectedRequests, "live repository widget browser requests");
     }
 
     void assertDerivedValuesUseCompleteBoundaries() {
@@ -2311,20 +2395,22 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                         + ".every((image) => image.complete && image.naturalWidth > 0"
                         + " && image.naturalHeight > 0)",
                 "all locally served icons");
-        Map<String, Object> normal = browser.evaluateMap(iconLegibilityExpression());
-        long registeredIconCount = registeredIconAssets().size();
-        require(number(normal, "uniqueIcons") == registeredIconCount
-                        && number(normal, "unloadedIcons") == 0
-                        && number(normal, "invalidRegisteredSizes") == 0
-                        && number(normal, "clippedIcons") == 0,
-                "An icon is unloaded, clipped, or lacks a registered CSS size: " + normal);
+        List<Map<String, Object>> registeredAssets = registeredIconAssets();
+        Map<String, List<Integer>> registeredSizesByIcon =
+                registeredIntendedIconSizes(registeredAssets);
+        String legibilityExpression = iconLegibilityExpression(registeredSizesByIcon);
+        long registeredIconCount = registeredAssets.size();
+        Map<String, Object> normal = browser.evaluateMap(legibilityExpression);
+        require(iconLegibilityEvidenceIsValid(normal, registeredIconCount),
+                "An icon is not a loaded nonzero SVG, is clipped, differs from its positive"
+                        + " integer declared dimensions by more than one CSS pixel, or uses a"
+                        + " size not authorized for its icon ID: " + normal);
         browser.setPageScaleFactor(2.0);
         browser.waitForExpression("visualViewport.scale >= 1.9", "200 percent browser zoom");
-        Map<String, Object> zoomed = browser.evaluateMap(iconLegibilityExpression());
-        require(number(zoomed, "uniqueIcons") == registeredIconCount
-                        && number(zoomed, "unloadedIcons") == 0
-                        && number(zoomed, "clippedIcons") == 0,
-                "An icon became illegible or clipped when zoomed: " + zoomed);
+        Map<String, Object> zoomed = browser.evaluateMap(legibilityExpression);
+        require(iconLegibilityEvidenceIsValid(zoomed, registeredIconCount),
+                "An icon became unloaded, clipped, dimensionally inaccurate, or unauthorized"
+                        + " when zoomed: " + zoomed);
         browser.setPageScaleFactor(1.0);
     }
 
@@ -2606,6 +2692,41 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
             Destination destination,
             Map<String, Object> context,
             ReqWeb003CdpBrowser.ActionObservations observations) {
+    }
+
+    private record ProxyInvocation(
+            String pathAndQuery,
+            String method,
+            boolean browserAuthorizationPresent,
+            boolean browserCookiePresent,
+            boolean labelledBearerAdded) {
+    }
+
+    private record PreviewAsset(MediaType contentType, byte[] content) {
+        private PreviewAsset {
+            content = content.clone();
+        }
+    }
+
+    private record VisualPreview(
+            Path root,
+            Map<String, PreviewAsset> assets,
+            byte[] index,
+            byte[] bundle,
+            byte[] style,
+            String scriptPath,
+            String stylePath) {
+        private VisualPreview {
+            index = index.clone();
+            bundle = bundle.clone();
+            style = style.clone();
+        }
+    }
+
+    private record BackendResponse(int status, byte[] body) {
+        private BackendResponse {
+            body = body.clone();
+        }
     }
 
     private ActionPlan actionPlan(String action) {
@@ -3355,33 +3476,101 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 """;
     }
 
-    private static String iconLegibilityExpression() {
+    private static boolean iconLegibilityEvidenceIsValid(
+            Map<String, Object> evidence, long registeredIconCount) {
+        return number(evidence, "uniqueIcons") == registeredIconCount
+                && number(evidence, "missingRegisteredIcons") == 0
+                && number(evidence, "unknownIconIds") == 0
+                && number(evidence, "unloadedOrNonSvgIcons") == 0
+                && number(evidence, "invalidDeclaredSizes") == 0
+                && number(evidence, "renderedSizeMismatches") == 0
+                && number(evidence, "unauthorizedDeclaredSizes") == 0
+                && number(evidence, "clippedIcons") == 0;
+    }
+
+    private static String iconLegibilityExpression(
+            Map<String, List<Integer>> registeredSizesByIcon) {
         return """
                 (() => {
+                  const registeredSizesByIcon = %s;
                   const icons = [...document.querySelectorAll('img[data-icon-id]')];
                   const unique = new Set(icons.map((icon) =>
                     icon.getAttribute('data-icon-id')));
+                  const declaration = (icon) => {
+                    const widthAttribute = icon.getAttribute('width');
+                    const heightAttribute = icon.getAttribute('height');
+                    return {
+                      widthAttribute,
+                      heightAttribute,
+                      width: Number(widthAttribute),
+                      height: Number(heightAttribute),
+                      valid: /^[1-9]\\d*$/u.test(widthAttribute ?? '')
+                        && /^[1-9]\\d*$/u.test(heightAttribute ?? '')
+                    };
+                  };
+                  const loadedNonzeroSvg = (icon) => {
+                    const box = icon.getBoundingClientRect();
+                    let svgSource = false;
+                    try {
+                      const source = new URL(
+                        icon.currentSrc || icon.getAttribute('src') || '',
+                        document.baseURI);
+                      svgSource = source.pathname.toLowerCase().endsWith('.svg');
+                    } catch (_invalidSource) {
+                      svgSource = false;
+                    }
+                    return icon.complete && icon.naturalWidth > 0
+                      && icon.naturalHeight > 0 && box.width > 0 && box.height > 0
+                      && svgSource;
+                  };
+                  const clipped = (icon) => {
+                    const box = icon.getBoundingClientRect();
+                    const parent = icon.parentElement?.getBoundingClientRect();
+                    return box.width <= 0 || box.height <= 0 || !parent
+                      || box.left < parent.left - 0.5 || box.right > parent.right + 0.5
+                      || box.top < parent.top - 0.5 || box.bottom > parent.bottom + 0.5;
+                  };
+                  const knownIcon = (id) => Object.prototype.hasOwnProperty.call(
+                    registeredSizesByIcon, id);
                   return {
                     uniqueIcons: unique.size,
-                    unloadedIcons: icons.filter((icon) => !icon.complete
-                      || icon.naturalWidth <= 0 || icon.naturalHeight <= 0).length,
-                    invalidRegisteredSizes: icons.filter((icon) => {
-                      const width = Number(icon.getAttribute('width'));
-                      const height = Number(icon.getAttribute('height'));
-                      const box = icon.getBoundingClientRect();
-                      return !Number.isInteger(width) || !Number.isInteger(height)
-                        || width < 18 || height < 18 || box.width < 18 || box.height < 18;
+                    missingRegisteredIcons: Object.keys(registeredSizesByIcon)
+                      .filter((id) => !unique.has(id)).length,
+                    unknownIconIds: [...unique].filter((id) => !knownIcon(id)).length,
+                    unloadedOrNonSvgIcons: icons.filter((icon) =>
+                      !loadedNonzeroSvg(icon)).length,
+                    invalidDeclaredSizes: icons.filter((icon) => {
+                      const size = declaration(icon);
+                      return !size.valid || !Number.isInteger(size.width)
+                        || !Number.isInteger(size.height)
+                        || size.width <= 0 || size.height <= 0;
                     }).length,
-                    clippedIcons: icons.filter((icon) => {
+                    renderedSizeMismatches: icons.filter((icon) => {
+                      const size = declaration(icon);
+                      if (!size.valid || !Number.isInteger(size.width)
+                        || !Number.isInteger(size.height)
+                        || size.width <= 0 || size.height <= 0) return false;
                       const box = icon.getBoundingClientRect();
-                      const parent = icon.parentElement?.getBoundingClientRect();
-                      return box.width <= 0 || box.height <= 0 || !parent
-                        || box.left < parent.left - 0.5 || box.right > parent.right + 0.5;
+                      return Math.abs(box.width - size.width) > 1
+                        || Math.abs(box.height - size.height) > 1;
                     }).length,
+                    unauthorizedDeclaredSizes: icons.filter((icon) => {
+                      const id = icon.getAttribute('data-icon-id');
+                      const size = declaration(icon);
+                      if (!knownIcon(id) || !size.valid
+                        || !Number.isInteger(size.width)
+                        || !Number.isInteger(size.height)
+                        || size.width <= 0 || size.height <= 0) return false;
+                      const authorized = registeredSizesByIcon[id];
+                      return authorized.length > 0
+                        && (size.width !== size.height
+                          || !authorized.includes(size.width));
+                    }).length,
+                    clippedIcons: icons.filter(clipped).length,
                     zoom: visualViewport?.scale ?? 1
                   };
                 })()
-                """;
+                """.formatted(jsonValue(registeredSizesByIcon));
     }
 
     private Map<String, Object> servedJson(String path) {
@@ -3420,20 +3609,31 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
 
     private void start() throws IOException {
         packagedIndex = readClasspath("graphical-web/index.html");
-        String index = new String(packagedIndex, StandardCharsets.UTF_8);
-        scriptPath = extractPath(SCRIPT_PATH, index, "hashed JavaScript bundle");
-        stylePath = extractPath(STYLE_PATH, index, "hashed stylesheet");
-        packagedBundle = readClasspath("graphical-web" + scriptPath.substring(4));
-        packagedStyle = readClasspath("graphical-web" + stylePath.substring(4));
-        String bundle = new String(packagedBundle, StandardCharsets.UTF_8);
-        require(countOccurrences(bundle, TOKEN_MARKER) == 1,
-                "The packaged bundle lacks exactly one module-local bearer marker");
-        String testServedBundle = bundle.replace(TOKEN_MARKER, TOKEN_REPLACEMENT);
+        String productionIndex = new String(packagedIndex, StandardCharsets.UTF_8);
+        productionScriptPath = extractPath(
+                SCRIPT_PATH, productionIndex, "production hashed JavaScript bundle");
+        productionStylePath = extractPath(
+                STYLE_PATH, productionIndex, "production hashed stylesheet");
+        packagedBundle = readClasspath(
+                "graphical-web" + productionScriptPath.substring(4));
+        packagedStyle = readClasspath(
+                "graphical-web" + productionStylePath.substring(4));
+        packagedBundleSha256 = sha256(packagedBundle);
+
+        VisualPreview visualPreview = loadVisualPreview();
+        visualPreviewRoot = visualPreview.root();
+        visualPreviewAssets = visualPreview.assets();
+        previewIndex = visualPreview.index();
+        previewBundle = visualPreview.bundle();
+        previewStyle = visualPreview.style();
+        previewScriptPath = visualPreview.scriptPath();
+        previewStylePath = visualPreview.stylePath();
+        assertProductionBundleStrictAndUnpatched();
 
         ReactiveAuthenticationManager fixtureAuthentication = authentication -> {
             if (!TEST_BEARER.equals(authentication.getCredentials())) {
                 return Mono.error(new BadCredentialsException(
-                        "Labelled REQ-WEB-003 bearer did not match"));
+                        "Labelled REQ-WEB-003 proxy credential did not match"));
             }
             return Mono.just(UsernamePasswordAuthenticationToken.authenticated(
                     PRINCIPAL,
@@ -3493,18 +3693,19 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 (LoadPullRequestPort) pullRequestStore,
                 (ResolvePrincipalReadPermissionPort) pullRequestStore,
                 (ResolvePrincipalViewPullRequestPort) pullRequestStore);
-        RouterFunction<ServerResponse> testBundleRoute = RouterFunctions.route()
-                .GET(scriptPath, request -> ServerResponse.ok()
-                        .contentType(MediaType.valueOf("text/javascript"))
-                        .bodyValue(testServedBundle))
-                .build();
-        RouterFunction<ServerResponse> allRoutes = testBundleRoute
-                .and(surface.routes())
+        RouterFunction<ServerResponse> protectedRoutes = surface.routes()
                 .and(catalogHandler.routes())
                 .and(repositoryHandler.routes())
                 .and(pullRequestHandler.routes());
-        liveHandler.set(securedHandler(allRoutes, surface));
-        probeLiveRuntime(testServedBundle);
+        protectedBackendHandler = securedHandler(protectedRoutes, surface);
+        protectedBackendClient = WebTestClient.bindToWebHandler(protectedBackendHandler)
+                .configureClient()
+                .responseTimeout(Duration.ofSeconds(10))
+                .build();
+        WebHandler previewAssetHandler = RouterFunctions.toWebHandler(
+                visualPreviewRoutes());
+        liveHandler.set(previewGateway(previewAssetHandler, protectedBackendHandler));
+        probeLiveRuntime();
     }
 
     private void seedGroup(String canonicalGroupPath) {
@@ -3688,6 +3889,73 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         runtimeOrigin = URI.create("http://127.0.0.1:" + server.port());
     }
 
+    private RouterFunction<ServerResponse> visualPreviewRoutes() {
+        RouterFunctions.Builder routes = RouterFunctions.route();
+        for (Map.Entry<String, PreviewAsset> entry : visualPreviewAssets.entrySet()) {
+            String route = entry.getKey();
+            PreviewAsset asset = entry.getValue();
+            routes.GET(route, request -> ServerResponse.ok()
+                    .contentType(asset.contentType())
+                    .header(HttpHeaders.CACHE_CONTROL, "no-store")
+                    .bodyValue(asset.content()));
+        }
+        return routes.build();
+    }
+
+    private WebHandler previewGateway(
+            WebHandler previewAssets, WebHandler protectedBackend) {
+        return exchange -> Mono.defer(() -> {
+            String path = exchange.getRequest().getURI().getRawPath();
+            if (path.startsWith(INTERNAL_PROXY_PREFIX)) {
+                return reject(exchange, HttpStatus.NOT_FOUND);
+            }
+            if (isApiPath(path)) {
+                return forwardPreviewApi(exchange, protectedBackend);
+            }
+            return previewAssets.handle(exchange);
+        });
+    }
+
+    private Mono<Void> forwardPreviewApi(
+            ServerWebExchange exchange, WebHandler protectedBackend) {
+        HttpHeaders inbound = exchange.getRequest().getHeaders();
+        boolean authorizationPresent = inbound.getFirst(HttpHeaders.AUTHORIZATION) != null;
+        boolean cookiePresent = inbound.getFirst(HttpHeaders.COOKIE) != null
+                || !exchange.getRequest().getCookies().isEmpty();
+        boolean readOnly = HttpMethod.GET.equals(exchange.getRequest().getMethod());
+        boolean admitted = readOnly && !authorizationPresent && !cookiePresent;
+        proxyInvocations.add(new ProxyInvocation(
+                pathAndQuery(exchange.getRequest().getURI()),
+                String.valueOf(exchange.getRequest().getMethod()),
+                authorizationPresent,
+                cookiePresent,
+                admitted));
+        if (authorizationPresent || cookiePresent) {
+            return reject(exchange, HttpStatus.BAD_REQUEST);
+        }
+        if (!readOnly) {
+            return reject(exchange, HttpStatus.METHOD_NOT_ALLOWED);
+        }
+
+        ServerHttpRequest authenticatedBackendRequest = exchange.getRequest().mutate()
+                .headers(headers -> {
+                    headers.remove(HttpHeaders.AUTHORIZATION);
+                    headers.remove(HttpHeaders.COOKIE);
+                    headers.set(HttpHeaders.AUTHORIZATION, AUTHORIZATION);
+                })
+                .build();
+        ServerWebExchange authenticatedBackendExchange = exchange.mutate()
+                .request(authenticatedBackendRequest)
+                .build();
+        return protectedBackend.handle(authenticatedBackendExchange);
+    }
+
+    private static Mono<Void> reject(
+            ServerWebExchange exchange, HttpStatus status) {
+        exchange.getResponse().setStatusCode(status);
+        return exchange.getResponse().setComplete();
+    }
+
     private static WebHandler securedHandler(
             RouterFunction<ServerResponse> routes, RuntimeSurface surface) {
         WebHandler routed = RouterFunctions.toWebHandler(routes);
@@ -3695,75 +3963,99 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         return exchange -> security.filter(exchange, routed::handle);
     }
 
-    private void probeLiveRuntime(String testServedBundle) {
-        HttpClient http = HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(5)).build();
+    private void probeLiveRuntime() {
+        HttpResponse<byte[]> index = browserFacingGet("/app/index.html");
+        HttpResponse<byte[]> bundle = browserFacingGet(previewScriptPath);
+        HttpResponse<byte[]> style = browserFacingGet(previewStylePath);
+        require(index.statusCode() == 200
+                        && bundle.statusCode() == 200
+                        && style.statusCode() == 200
+                        && java.util.Arrays.equals(previewIndex, index.body())
+                        && java.util.Arrays.equals(previewBundle, bundle.body())
+                        && java.util.Arrays.equals(previewStyle, style.body()),
+                "The live browser origin did not serve the actual visual-preview assets");
+        assertProductionBundleStrictAndUnpatched();
+
+        require(backendStatus("/api/groups", null) == 401,
+                "The protected backend is anonymously accessible");
+        require(backendStatus("/api/groups", AUTHORIZATION) == 200,
+                "The protected backend rejected the labelled proxy credential");
+        backendCredentialBoundaryVerified = true;
+
+        HttpResponse<byte[]> proxied = browserFacingGet("/api/groups");
+        require(proxied.statusCode() == 200
+                        && proxied.headers().allValues(HttpHeaders.SET_COOKIE).isEmpty()
+                        && proxied.headers().map().values().stream()
+                                .flatMap(List::stream)
+                                .noneMatch(value -> value.contains(TEST_BEARER))
+                        && !new String(proxied.body(), StandardCharsets.UTF_8)
+                                .contains(TEST_BEARER),
+                "The credential-free browser-facing proxy did not return a clean backend response");
+        require(browserFacingGet(INTERNAL_PROXY_PREFIX + "api/groups").statusCode() == 404,
+                "An internal proxy path is externally reachable");
+        ProxyInvocation probe = proxyInvocations.getLast();
+        require("/api/groups".equals(probe.pathAndQuery())
+                        && !probe.browserAuthorizationPresent()
+                        && !probe.browserCookiePresent()
+                        && probe.labelledBearerAdded(),
+                "The runtime probe did not cross the credential-free proxy boundary");
+        runtimeProxyProbeVerified = true;
+    }
+
+    private HttpResponse<byte[]> browserFacingGet(String path) {
         try {
-            HttpResponse<byte[]> index = http.send(
-                    HttpRequest.newBuilder(runtimeOrigin.resolve("/app/index.html"))
-                            .GET().build(),
-                    HttpResponse.BodyHandlers.ofByteArray());
-            require(index.statusCode() == 200
-                            && java.util.Arrays.equals(packagedIndex, index.body()),
-                    "The live runtime did not serve the current packaged index");
-            HttpResponse<String> bundle = http.send(
-                    HttpRequest.newBuilder(runtimeOrigin.resolve(scriptPath)).GET().build(),
-                    HttpResponse.BodyHandlers.ofString());
-            require(bundle.statusCode() == 200
-                            && testServedBundle.equals(bundle.body())
-                            && sha256(packagedBundle).equals(sha256(
-                                    bundle.body().replace(TOKEN_REPLACEMENT, TOKEN_MARKER)
-                                            .getBytes(StandardCharsets.UTF_8))),
-                    "The labelled test bundle did not derive solely from the packaged bundle");
-            require(liveStatus("/api/groups", null) == 401,
-                    "The real API is anonymously accessible");
-            require(liveStatus("/api/groups", AUTHORIZATION) == 200,
-                    "The real API rejected the labelled test bearer");
+            HttpRequest request = HttpRequest.newBuilder(runtimeOrigin.resolve(path))
+                    .header(HttpHeaders.ACCEPT, "application/hal+json, application/json, */*")
+                    .timeout(Duration.ofSeconds(10))
+                    .GET()
+                    .build();
+            return HttpClient.newBuilder()
+                    .connectTimeout(Duration.ofSeconds(5))
+                    .build()
+                    .send(request, HttpResponse.BodyHandlers.ofByteArray());
         } catch (IOException failure) {
-            throw new IllegalStateException("The REQ-WEB-003 live runtime probe failed", failure);
+            throw new IllegalStateException("Browser-facing runtime probe failed", failure);
         } catch (InterruptedException failure) {
             Thread.currentThread().interrupt();
-            throw new IllegalStateException(
-                    "The REQ-WEB-003 live runtime probe was interrupted", failure);
+            throw new IllegalStateException("Browser-facing runtime probe interrupted", failure);
         }
     }
 
-    private int liveStatus(String path, String authorization) {
-        try {
-            HttpRequest.Builder request = HttpRequest.newBuilder(runtimeOrigin.resolve(path));
-            if (authorization != null) {
-                request.header(HttpHeaders.AUTHORIZATION, authorization);
-            }
-            return HttpClient.newHttpClient().send(
-                    request.GET().build(), HttpResponse.BodyHandlers.discarding())
-                    .statusCode();
-        } catch (IOException failure) {
-            throw new IllegalStateException("Live status probe failed", failure);
-        } catch (InterruptedException failure) {
-            Thread.currentThread().interrupt();
-            throw new IllegalStateException("Live status probe interrupted", failure);
-        }
+    private int backendStatus(String path, String authorization) {
+        return backendGet(path, authorization).status();
+    }
+
+    private BackendResponse backendGet(String path, String authorization) {
+        EntityExchangeResult<byte[]> result = authorization == null
+                ? protectedBackendClient.get()
+                        .uri(path)
+                        .header(HttpHeaders.ACCEPT, "application/hal+json, application/json")
+                        .exchange()
+                        .expectBody()
+                        .returnResult()
+                : protectedBackendClient.get()
+                        .uri(path)
+                        .header(HttpHeaders.AUTHORIZATION, authorization)
+                        .header(HttpHeaders.ACCEPT, "application/hal+json, application/json")
+                        .exchange()
+                        .expectBody()
+                        .returnResult();
+        byte[] body = result.getResponseBody() == null
+                ? new byte[0]
+                : result.getResponseBody();
+        require(result.getResponseHeaders().headerSet().stream()
+                        .flatMap(entry -> entry.getValue().stream())
+                        .noneMatch(value -> value.contains(TEST_BEARER))
+                        && !new String(body, StandardCharsets.UTF_8).contains(TEST_BEARER),
+                "The protected backend response exposed the labelled proxy credential");
+        return new BackendResponse(result.getStatus().value(), body);
     }
 
     private Map<String, Object> apiJson(String path) {
-        try {
-            HttpRequest request = HttpRequest.newBuilder(runtimeOrigin.resolve(path))
-                    .header(HttpHeaders.AUTHORIZATION, AUTHORIZATION)
-                    .header(HttpHeaders.ACCEPT, "application/hal+json, application/json")
-                    .timeout(Duration.ofSeconds(10))
-                    .GET().build();
-            HttpResponse<byte[]> response = HttpClient.newHttpClient().send(
-                    request, HttpResponse.BodyHandlers.ofByteArray());
-            require(response.statusCode() == 200,
-                    "Real API GET " + path + " returned " + response.statusCode()
-                            + " body=" + new String(response.body(), StandardCharsets.UTF_8));
-            return jsonMap(response.body());
-        } catch (IOException failure) {
-            throw new IllegalStateException("Real API probe failed for " + path, failure);
-        } catch (InterruptedException failure) {
-            Thread.currentThread().interrupt();
-            throw new IllegalStateException("Real API probe interrupted for " + path, failure);
-        }
+        BackendResponse response = backendGet(path, AUTHORIZATION);
+        require(response.status() == 200,
+                "Protected backend GET " + path + " returned " + response.status());
+        return jsonMap(response.body());
     }
 
     private void clickEntity(String label) {
@@ -3918,6 +4210,28 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
             iconManifest = servedJson("/app/assets/forge-icons-v3/icon-provenance.json");
         }
         return mapList(iconManifest.get("assets"));
+    }
+
+    private static Map<String, List<Integer>> registeredIntendedIconSizes(
+            List<Map<String, Object>> assets) {
+        Pattern intendedSize = Pattern.compile("\\b([1-9]\\d*)px\\b");
+        Map<String, List<Integer>> sizesByIcon = new LinkedHashMap<>();
+        for (Map<String, Object> asset : assets) {
+            String id = String.valueOf(asset.get("semanticId"));
+            require(!sizesByIcon.containsKey(id),
+                    "The served icon registry repeats icon ID " + id);
+            Set<Integer> sizes = new LinkedHashSet<>();
+            if (asset.get("intendedUiRoles") instanceof List<?> roles) {
+                for (Object role : roles) {
+                    Matcher matcher = intendedSize.matcher(String.valueOf(role));
+                    while (matcher.find()) {
+                        sizes.add(Integer.parseInt(matcher.group(1)));
+                    }
+                }
+            }
+            sizesByIcon.put(id, List.copyOf(sizes));
+        }
+        return Map.copyOf(sizesByIcon);
     }
 
     private static String groupSnapshotExpression() {
@@ -4153,6 +4467,173 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         return new NamespacePath(List.copyOf(List.of(canonicalPath.split("/"))));
     }
 
+    private VisualPreview loadVisualPreview() throws IOException {
+        Path frontendRoot = repositoryRoot().resolve("graphical-web-frontend");
+        Path outputRoot = frontendRoot.resolve("dist-visual-preview").normalize();
+        Path indexFile = outputRoot.resolve("index.html");
+        if (!Files.isRegularFile(indexFile)) {
+            generateVisualPreview(frontendRoot);
+        }
+
+        String index = Files.readString(indexFile, StandardCharsets.UTF_8);
+        String script = extractPath(
+                SCRIPT_PATH, index, "visual-preview hashed JavaScript bundle");
+        String style = extractPath(
+                STYLE_PATH, index, "visual-preview hashed stylesheet");
+        Path scriptFile = previewFile(outputRoot, script);
+        Path styleFile = previewFile(outputRoot, style);
+        if (!Files.isRegularFile(scriptFile) || !Files.isRegularFile(styleFile)) {
+            generateVisualPreview(frontendRoot);
+            index = Files.readString(indexFile, StandardCharsets.UTF_8);
+            script = extractPath(
+                    SCRIPT_PATH, index, "visual-preview hashed JavaScript bundle");
+            style = extractPath(
+                    STYLE_PATH, index, "visual-preview hashed stylesheet");
+            scriptFile = previewFile(outputRoot, script);
+            styleFile = previewFile(outputRoot, style);
+        }
+        require(Files.isRegularFile(scriptFile) && Files.isRegularFile(styleFile),
+                "The deterministic visual-preview build lacks its entry assets");
+
+        Map<String, PreviewAsset> assets = new LinkedHashMap<>();
+        List<Path> files;
+        try (var walked = Files.walk(outputRoot)) {
+            files = walked.filter(Files::isRegularFile).sorted().toList();
+        }
+        for (Path file : files) {
+            String relative = outputRoot.relativize(file).toString().replace('\\', '/');
+            assets.put("/app/" + relative, new PreviewAsset(
+                    mediaType(relative), Files.readAllBytes(file)));
+        }
+        require(assets.containsKey("/app/index.html")
+                        && assets.containsKey(script)
+                        && assets.containsKey(style),
+                "The visual-preview route inventory is incomplete");
+        return new VisualPreview(
+                outputRoot,
+                Map.copyOf(assets),
+                Files.readAllBytes(indexFile),
+                Files.readAllBytes(scriptFile),
+                Files.readAllBytes(styleFile),
+                script,
+                style);
+    }
+
+    private static void generateVisualPreview(Path frontendRoot) throws IOException {
+        Path output = Files.createTempFile("req-web-003-visual-preview-", ".log");
+        Process process = null;
+        try {
+            process = new ProcessBuilder("npm", "run", "build:visual-preview")
+                    .directory(frontendRoot.toFile())
+                    .redirectErrorStream(true)
+                    .redirectOutput(output.toFile())
+                    .start();
+            if (!process.waitFor(2, TimeUnit.MINUTES)) {
+                process.destroyForcibly();
+                throw new IllegalStateException(
+                        "The deterministic visual-preview build exceeded two minutes");
+            }
+            if (process.exitValue() != 0) {
+                String log = Files.readString(output, StandardCharsets.UTF_8)
+                        .replace(repositoryRoot().toString(), ".")
+                        .replace(TEST_BEARER, "[redacted]");
+                int start = Math.max(0, log.length() - 4_000);
+                throw new IllegalStateException(
+                        "The deterministic visual-preview build failed:\n" + log.substring(start));
+            }
+        } catch (InterruptedException failure) {
+            Thread.currentThread().interrupt();
+            if (process != null) {
+                process.destroyForcibly();
+            }
+            throw new IllegalStateException(
+                    "The deterministic visual-preview build was interrupted", failure);
+        } finally {
+            Files.deleteIfExists(output);
+        }
+    }
+
+    private static Path repositoryRoot() {
+        Path current = Path.of("").toAbsolutePath().normalize();
+        while (current != null) {
+            if (Files.isRegularFile(current.resolve("graphical-web-frontend/package.json"))) {
+                return current;
+            }
+            current = current.getParent();
+        }
+        throw new IllegalStateException("Cannot locate the repository root for preview setup");
+    }
+
+    private static Path previewFile(Path outputRoot, String publicPath) {
+        require(publicPath.startsWith("/app/"),
+                "A visual-preview asset is outside the /app origin boundary");
+        Path file = outputRoot.resolve(publicPath.substring(5)).normalize();
+        require(file.startsWith(outputRoot),
+                "A visual-preview asset escapes its generated output directory");
+        return file;
+    }
+
+    private static MediaType mediaType(String path) {
+        if (path.endsWith(".html")) return MediaType.TEXT_HTML;
+        if (path.endsWith(".js")) return MediaType.valueOf("text/javascript");
+        if (path.endsWith(".css")) return MediaType.valueOf("text/css");
+        if (path.endsWith(".json")) return MediaType.APPLICATION_JSON;
+        if (path.endsWith(".svg")) return MediaType.valueOf("image/svg+xml");
+        return MediaType.APPLICATION_OCTET_STREAM;
+    }
+
+    private void assertProductionBundleStrictAndUnpatched() {
+        String production = new String(packagedBundle, StandardCharsets.UTF_8);
+        String productionIndex = new String(packagedIndex, StandardCharsets.UTF_8);
+        require(production.contains("a non-blank bearer token is required")
+                        && !production.contains(TEST_BEARER)
+                        && !productionIndex.contains("preview-main")
+                        && packagedBundleSha256.equals(sha256(packagedBundle))
+                        && java.util.Arrays.equals(
+                                packagedIndex, readClasspath("graphical-web/index.html"))
+                        && java.util.Arrays.equals(
+                                packagedBundle,
+                                readClasspath("graphical-web"
+                                        + productionScriptPath.substring(4))),
+                "The normal packaged production frontend is not bearer-strict and unpatched");
+    }
+
+    private void assertCredentialFreeProxyCoverage(
+            List<ReqWeb003CdpBrowser.BrowserRequest> requests, String description) {
+        require(!requests.isEmpty(), "No " + description + " were observed");
+        require(requests.stream().noneMatch(
+                        ReqWeb003CdpBrowser.BrowserRequest::authorizationPresent),
+                "A " + description + " request carried browser Authorization");
+        List<ProxyInvocation> proxied = browserProxyInvocations();
+        require(!proxied.isEmpty()
+                        && proxied.stream().allMatch(invocation ->
+                                "GET".equals(invocation.method())
+                                        && !invocation.browserAuthorizationPresent()
+                                        && !invocation.browserCookiePresent()
+                                        && invocation.labelledBearerAdded()),
+                "The browser-facing preview proxy admitted credentials or non-read-only traffic");
+        for (ReqWeb003CdpBrowser.BrowserRequest request : requests) {
+            require(proxied.stream().anyMatch(invocation ->
+                            invocation.pathAndQuery().equals(request.pathAndQuery())),
+                    "A browser API request did not cross the server-side preview proxy: "
+                            + request.pathAndQuery());
+        }
+    }
+
+    private List<ProxyInvocation> browserProxyInvocations() {
+        int start = Math.min(Math.max(browserProxyStartIndex, 0), proxyInvocations.size());
+        return List.copyOf(proxyInvocations.subList(start, proxyInvocations.size()));
+    }
+
+    private static boolean isApiPath(String path) {
+        return "/api".equals(path) || path.startsWith("/api/");
+    }
+
+    private static String pathAndQuery(URI uri) {
+        String path = uri.getRawPath() == null ? "" : uri.getRawPath();
+        return uri.getRawQuery() == null ? path : path + "?" + uri.getRawQuery();
+    }
+
     private static byte[] readClasspath(String path) {
         ClassPathResource resource = new ClassPathResource(path);
         try (InputStream input = resource.getInputStream()) {
@@ -4166,23 +4647,17 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
     private static String extractPath(
             Pattern pattern, String index, String description) {
         Matcher matcher = pattern.matcher(index);
-        require(matcher.find(), "Packaged index lacks its " + description);
+        require(matcher.find(), "Index lacks its " + description);
         String result = matcher.group(1);
-        require(!matcher.find(), "Packaged index has multiple " + description + " references");
+        require(!matcher.find(), "Index has multiple " + description + " references");
         return result;
     }
 
-    private static int countOccurrences(String value, String marker) {
-        int count = 0;
-        for (int index = value.indexOf(marker);
-                index >= 0;
-                index = value.indexOf(marker, index + marker.length())) {
-            count++;
-        }
-        return count;
+    private static String jsonString(String value) {
+        return jsonValue(value);
     }
 
-    private static String jsonString(String value) {
+    private static String jsonValue(Object value) {
         try {
             return JSON.writeValueAsString(value);
         } catch (Exception failure) {
