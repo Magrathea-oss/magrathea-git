@@ -68,6 +68,8 @@ Ability: Navigate collaboration features through an original and familiar web ex
       | commit row            | 47 pixel integrated row                                                           | row begins directly beneath the toolbar inside the file frame                                                |
       | file rows             | approximately 37 pixels each                                                       | rows remain compact inside the same primary-column frame                                                     |
       | primary and sidebar   | 28 pixel desktop gap                                                              | sidebar begins level with the toolbar and no toolbar item intrudes into it                                   |
+      | bounded desktop workspace | two-column workspace is 1080 pixels wide at both viewports: 808 pixel primary column, 28 pixel gap, and 244 pixel sidebar | browser rounding differs from each listed width and gap by no more than 1 CSS pixel                             |
+      | Go to file            | 199 pixels wide at both viewports                                                  | browser rounding differs from the width by no more than 1 CSS pixel                                           |
       | Add file and Code     | 8 pixel gap followed by the 97 by 31 pixel Code silhouette                        | Code and file-frame right edges coincide, reclaimed space belongs to Go to file, and no trailing slot remains |
     And browser rounding differs from each bounded desktop target, aligned edge, or planned-reason baseline by no more than one CSS pixel
     And every available repository value and action comes from the current authorized response or an advertised relation
