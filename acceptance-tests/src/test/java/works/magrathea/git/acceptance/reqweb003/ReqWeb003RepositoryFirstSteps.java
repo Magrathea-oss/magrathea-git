@@ -719,6 +719,15 @@ public final class ReqWeb003RepositoryFirstSteps {
     }
 
     @Then(
+            "every deployed provenance source reference uses stable public text or project-qualified"
+                    + " repository-relative text, while built HTML, JavaScript, CSS, JSON, and SVG"
+                    + " expose no absolute private machine path, home-directory segment, temporary"
+                    + " path, file URI, or Windows user path")
+    public void deployedProvenanceReferencesExposeNoPrivatePaths() {
+        harness.assertDeployedProvenanceReferencesExposeNoPrivatePaths();
+    }
+
+    @Then(
             "it ships no concrete-reference raster, copied repository data, vendor asset, vendor mark,"
                     + " Octicon, name, logo, mascot, product lockup, or implication of vendor"
                     + " affiliation, endorsement, or sponsorship")

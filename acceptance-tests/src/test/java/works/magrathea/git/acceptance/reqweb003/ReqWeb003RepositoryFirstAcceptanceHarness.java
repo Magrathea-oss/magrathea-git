@@ -1243,6 +1243,11 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         assertMissingSpdxRemainsNeedsReview();
     }
 
+    void assertDeployedProvenanceReferencesExposeNoPrivatePaths() {
+        new ReqWeb003DeployedProvenanceAssertions(repositoryRoot())
+                .assertFreshlyRebuiltOutputsExposeNoPrivatePaths();
+    }
+
     void assertNoReferenceRasterCopiedDataOrVendorSurface() {
         v8().assertNoReferenceRasterCopiedDataOrVendorSurface(
                 repositoryId.toString(), mainCommitId, CANONICAL_PATH);
