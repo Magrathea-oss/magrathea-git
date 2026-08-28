@@ -1,0 +1,84 @@
+
+> @magrathea-git/graphical-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.10 <REPOSITORY_ROOT>/graphical-web-frontend
+
+
+ Test Files  28 passed (28)
+      Tests  260 passed (260)
+   Start at  20:12:37
+   Duration  446ms (transform 3.10s, setup 0ms, import 3.60s, tests 1.11s, environment 2ms)
+
+
+> @magrathea-git/graphical-web@0.1.0 build
+> vite build && npm run verify:icon-build
+
+vite v8.1.4 building client environment for production...
+
+transforming...✓ 20 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  2.82 kB │ gzip:  0.92 kB
+dist/assets/index-RRphaBW6.css  35.91 kB │ gzip:  7.33 kB
+dist/assets/index-B7Bd-WqB.js   86.45 kB │ gzip: 23.81 kB
+
+✓ built in 39ms
+
+> @magrathea-git/graphical-web@0.1.0 verify:icon-build
+> node scripts/verify-icon-build.mjs
+
+PASS emitted icon inventory: 14 assets (3 authorized Semantic Icons, 11 original Magrathea icons) plus manifest
+PASS emitted manifest SHA-256 bbda2ac16f129812db387d88820a31a940e3fdb132f31a07221245e3a3ccf147
+PASS emitted icon inventory SHA-256 35f6938f8272a248e8369052016661b0e574fe1cc8c3e323d8e75ad6cea3d051
+PASS emitted path policy scanned 20 CSS/HTML/JS/JSON/SVG files
+PASS retained bytes and approved V8 chevron provenance match production output
+PASS removed repository reread artwork is absent from production output
+
+> @magrathea-git/graphical-web@0.1.0 build:visual-preview
+> vite build --config vite.visual-preview.config.js && npm run verify:visual-preview-build
+
+vite v8.1.4 building client environment for production...
+
+transforming...✓ 19 modules transformed.
+rendering chunks...
+PASS visual-preview module graph uses preview-main.js without production authentication entries
+computing gzip size...
+dist-visual-preview/index.html                  2.82 kB │ gzip:  0.92 kB
+dist-visual-preview/assets/index-RRphaBW6.css  35.91 kB │ gzip:  7.33 kB
+dist-visual-preview/assets/index-CfyDo0_a.js   86.62 kB │ gzip: 23.82 kB
+
+✓ built in 44ms
+
+> @magrathea-git/graphical-web@0.1.0 verify:visual-preview-build
+> node scripts/verify-visual-preview-build.mjs
+
+PASS index-CfyDo0_a.js SHA-256 37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb
+PASS index-RRphaBW6.css SHA-256 fe9061260f93adb55810eb5e51b38800432a7443d070140b8de0c930b6573c83
+PASS visual-preview index preserves the authoritative shell and uses generated assets
+PASS emitted path policy scanned 20 CSS/HTML/JS/JSON/SVG files
+PASS visual-preview entry is isolated from production authentication composition
+PASS visual-preview output contains no bearer/JWT values, credential exchange, or secret material
+
+> @magrathea-git/graphical-web@0.1.0 verify:icon-build
+> node scripts/verify-icon-build.mjs
+
+PASS emitted icon inventory: 14 assets (3 authorized Semantic Icons, 11 original Magrathea icons) plus manifest
+PASS emitted manifest SHA-256 bbda2ac16f129812db387d88820a31a940e3fdb132f31a07221245e3a3ccf147
+PASS emitted icon inventory SHA-256 35f6938f8272a248e8369052016661b0e574fe1cc8c3e323d8e75ad6cea3d051
+PASS emitted path policy scanned 20 CSS/HTML/JS/JSON/SVG files
+PASS retained bytes and approved V8 chevron provenance match production output
+PASS removed repository reread artwork is absent from production output
+
+> @magrathea-git/graphical-web@0.1.0 verify:visual-preview-build
+> node scripts/verify-visual-preview-build.mjs
+
+PASS index-CfyDo0_a.js SHA-256 37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb
+PASS index-RRphaBW6.css SHA-256 fe9061260f93adb55810eb5e51b38800432a7443d070140b8de0c930b6573c83
+PASS visual-preview index preserves the authoritative shell and uses generated assets
+PASS emitted path policy scanned 20 CSS/HTML/JS/JSON/SVG files
+PASS visual-preview entry is isolated from production authentication composition
+PASS visual-preview output contains no bearer/JWT values, credential exchange, or secret material
+EVIDENCE_VALIDATION_PASS checks=151/151 files=30 screenshots=15 manifest=50c45f838563cf5f5cd4b20c4cd694486712dffb62ff5eddef919d434d5060d9
+MANIFEST_VERIFY_PASS files=30 bytes=5045671

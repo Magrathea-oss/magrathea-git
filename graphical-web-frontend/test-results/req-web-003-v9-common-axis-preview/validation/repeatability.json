@@ -1,11 +1,122 @@
 {
-  "schema": "req-web-003-v9-validator-repeatability-v1",
+  "schema": "req-web-003-v9-validator-repeatability-v4",
   "outcome": "PASS",
-  "validatorRuns": 2,
-  "attemptReceiptSha256": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f",
+  "correctionScope": {
+    "purpose": "trailing-horizontal-whitespace-sanitization",
+    "productTestsRerun": false,
+    "rawTargetInputsChanged": false,
+    "derivedLogsChanged": true,
+    "causalContentDropped": 0,
+    "causalLinesDropped": 0
+  },
+  "finalTechnicalVerificationSource": {
+    "commit": "b563f589a601bcdaccc612ddbda465811d562f5f",
+    "tree": "5028e63854e53fcb6381f40eb6d61fcb77481cf3",
+    "workingTreeStateAtCommandStart": "clean"
+  },
+  "finalTechnicalVerificationReceiptSha256": "ea2840ffebd289f149ba8471253af7e1abb42c24818692b08a7393d5f3dde49e",
+  "normalization": {
+    "step": "remove trailing horizontal whitespace before LF on every line",
+    "logicalLineCountsPreserved": true,
+    "logicalLineOrderPreserved": true,
+    "files": {
+      "verification/frontend-and-evidence.log": {
+        "linesNormalized": 0,
+        "logicalLines": 84,
+        "sha256": "7dd1355d946e5d881db6a0c046f0a1d49511a3adf33a6d0b6422ad7d4f3ab3e5"
+      },
+      "verification/focused-cucumber.log": {
+        "linesNormalized": 167,
+        "logicalLines": 769,
+        "sha256": "9f8d25f48e692cced9fea77906319eddcc2d022fdcdd5ba1f528e4228263ee32"
+      },
+      "verification/maven-verify.log": {
+        "linesNormalized": 217,
+        "logicalLines": 4301,
+        "sha256": "199187fe716d2bc670c281534bb3d1dc8c190bc1d1a962438a10037f9ae4add3"
+      },
+      "verification/evidence-validation.json": {
+        "linesNormalized": 0,
+        "logicalLines": 48,
+        "sha256": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f"
+      }
+    },
+    "totalLinesNormalized": 384,
+    "causalContentDropped": 0,
+    "causalLinesDropped": 0
+  },
+  "validatorRunCount": 2,
+  "validatorRuns": [
+    {
+      "ordinal": 1,
+      "cwd": "graphical-web-frontend",
+      "command": "node test-results/req-web-003-v9-common-axis-preview/validate-evidence.mjs --receipt validation/attempt-1.json",
+      "outcome": "PASS",
+      "receiptPath": "validation/attempt-1.json",
+      "receiptSha256": "b3669330a2a6f7a0c6e4ce35873a343c33d3f575e0501a5d646779a2bf892e6e"
+    },
+    {
+      "ordinal": 2,
+      "cwd": "graphical-web-frontend",
+      "command": "node test-results/req-web-003-v9-common-axis-preview/validate-evidence.mjs --receipt validation/attempt-2.json",
+      "outcome": "PASS",
+      "receiptPath": "validation/attempt-2.json",
+      "receiptSha256": "b3669330a2a6f7a0c6e4ce35873a343c33d3f575e0501a5d646779a2bf892e6e"
+    }
+  ],
+  "attemptReceiptSha256": "b3669330a2a6f7a0c6e4ce35873a343c33d3f575e0501a5d646779a2bf892e6e",
   "byteIdentical": true,
-  "manifestVerificationRuns": 2,
-  "manifestSha256": "50c45f838563cf5f5cd4b20c4cd694486712dffb62ff5eddef919d434d5060d9",
-  "gitDiffCheckRequired": true,
-  "gitDiffCheckOutcome": "PASS"
+  "validatedCounts": {
+    "externalEvidence": "151/151",
+    "frontend": "260/260",
+    "focusedCucumber": "1 scenario/68 steps",
+    "fullMaven": "14502 tests/0 failures/0 errors"
+  },
+  "validatorReportedFindings": {
+    "findingCount": 0,
+    "leakageFindings": 0,
+    "controlNoiseFindings": 0,
+    "trailingHorizontalWhitespaceFindings": 0,
+    "forbiddenRawJsonKeyFindings": 0
+  },
+  "manifestVerificationRunCount": 2,
+  "manifestVerificationRuns": [
+    {
+      "ordinal": 1,
+      "cwd": "graphical-web-frontend",
+      "command": "node test-results/req-web-003-v9-common-axis-preview/generate-manifest.mjs --verify",
+      "outcome": "PASS"
+    },
+    {
+      "ordinal": 2,
+      "cwd": "graphical-web-frontend",
+      "command": "node test-results/req-web-003-v9-common-axis-preview/generate-manifest.mjs --verify",
+      "outcome": "PASS"
+    }
+  ],
+  "manifestSha256": "940b04524114d9cfc33442da25ef02c091cd2130c83b5141b31cff3bd22c628d",
+  "manifestFileCount": 36,
+  "manifestTotalBytes": 5963208,
+  "correctedDerivedEvidenceHashes": {
+    "verification/frontend-and-evidence.log": "7dd1355d946e5d881db6a0c046f0a1d49511a3adf33a6d0b6422ad7d4f3ab3e5",
+    "verification/focused-cucumber.log": "9f8d25f48e692cced9fea77906319eddcc2d022fdcdd5ba1f528e4228263ee32",
+    "verification/maven-verify.log": "199187fe716d2bc670c281534bb3d1dc8c190bc1d1a962438a10037f9ae4add3",
+    "verification/evidence-validation.json": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f"
+  },
+  "explicitVerificationTextScans": {
+    "textFilesScanned": 6,
+    "trailingHorizontalWhitespaceFindings": 0,
+    "credentialMaterialFindings": 0,
+    "privatePathFindings": 0,
+    "outcome": "PASS"
+  },
+  "gitChecks": {
+    "workingTreeCommand": "git diff --check",
+    "workingTreeOutcome": "PASS",
+    "temporaryStageCommand": "git add -f graphical-web-frontend/test-results/req-web-003-v9-common-axis-preview",
+    "cachedCommand": "git diff --cached --check",
+    "cachedOutcome": "PASS",
+    "unstagedWithoutDiscardingChanges": true,
+    "stagedEntriesAfterUnstage": 0
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "schema": "req-web-003-v9-common-axis-preview-evidence-manifest-v1",
+  "schema": "req-web-003-v9-common-axis-preview-evidence-manifest-v2",
   "status": "validated",
   "outcome": "PASS",
   "generatedAt": "2026-08-28T17:56:09.178Z",
@@ -17,12 +17,106 @@
     "geometryReportSha256": "c36b752a937d2df9590c5392c1047d0c61f6e722566fcebee74612f2425773f0",
     "deploymentEquivalenceSha256": "5926abb460a028230c99e85b00458e8f6f48cff255c346ebc28d5d2781a80320",
     "keyEvidenceSha256": "d004fd6919e2da347877986e6c4ff4f326e9fd59570e6033b27ea15c966eda4c",
-    "screenshotInventorySha256": "774859b3dc0a1f85ae0362b097a96c9031d1ad49319490643c24dae6b87af36d"
+    "screenshotInventorySha256": "774859b3dc0a1f85ae0362b097a96c9031d1ad49319490643c24dae6b87af36d",
+    "finalTechnicalVerificationReceiptSha256": "ea2840ffebd289f149ba8471253af7e1abb42c24818692b08a7393d5f3dde49e"
   },
   "checks": {
     "browser": "72/72",
     "geometry": "79/79",
     "combined": "151/151"
+  },
+  "finalTechnicalVerification": {
+    "outcome": "PASS",
+    "source": {
+      "commit": "b563f589a601bcdaccc612ddbda465811d562f5f",
+      "tree": "5028e63854e53fcb6381f40eb6d61fcb77481cf3",
+      "workingTreeStateAtCommandStart": "clean"
+    },
+    "receiptPath": "verification/final-technical-verification-receipt.json",
+    "receiptSha256": "ea2840ffebd289f149ba8471253af7e1abb42c24818692b08a7393d5f3dde49e",
+    "rawInputHashes": {
+      "target/req-web-003-v9-final/frontend-and-evidence.log": "c6afa648c6bf3e388c3f6c724bd04aa3cb01374acf535265b6f95b148644183d",
+      "target/req-web-003-v9-final/focused-cucumber.log": "246bd7670e051a80981a46bbfce3b03fd4e4f4c011e3722e1c266c9df66cc686",
+      "target/req-web-003-v9-final/maven-verify.log": "c765a7f68735e04e9a4a864a0eb5a2b64eea541d4fafbf2d935efa62baeb9fe4",
+      "target/req-web-003-v9-final/evidence-validation.json": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f"
+    },
+    "derivedOutputHashes": {
+      "verification/frontend-and-evidence.log": "7dd1355d946e5d881db6a0c046f0a1d49511a3adf33a6d0b6422ad7d4f3ab3e5",
+      "verification/focused-cucumber.log": "9f8d25f48e692cced9fea77906319eddcc2d022fdcdd5ba1f528e4228263ee32",
+      "verification/maven-verify.log": "199187fe716d2bc670c281534bb3d1dc8c190bc1d1a962438a10037f9ae4add3",
+      "verification/evidence-validation.json": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f"
+    },
+    "derivedOutputNormalization": {
+      "verification/frontend-and-evidence.log": {
+        "trailingHorizontalWhitespaceLinesNormalized": 0,
+        "trailingHorizontalWhitespaceCharactersNormalized": 0,
+        "causalContentDropped": 0,
+        "causalLinesDropped": 0
+      },
+      "verification/focused-cucumber.log": {
+        "trailingHorizontalWhitespaceLinesNormalized": 167,
+        "trailingHorizontalWhitespaceCharactersNormalized": 167,
+        "causalContentDropped": 0,
+        "causalLinesDropped": 0
+      },
+      "verification/maven-verify.log": {
+        "trailingHorizontalWhitespaceLinesNormalized": 217,
+        "trailingHorizontalWhitespaceCharactersNormalized": 217,
+        "causalContentDropped": 0,
+        "causalLinesDropped": 0
+      },
+      "verification/evidence-validation.json": {
+        "trailingHorizontalWhitespaceLinesNormalized": 0,
+        "trailingHorizontalWhitespaceCharactersNormalized": 0,
+        "causalContentDropped": 0,
+        "causalLinesDropped": 0
+      }
+    },
+    "normalizationTotals": {
+      "trailingHorizontalWhitespaceLinesNormalized": 384,
+      "trailingHorizontalWhitespaceCharactersNormalized": 384,
+      "causalContentDropped": 0,
+      "causalLinesDropped": 0
+    },
+    "outcomes": {
+      "frontendTests": "260/260",
+      "buildsAndPathVerifiers": "4/4",
+      "externalEvidence": "151/151",
+      "focusedCucumber": "1 scenario/68 steps",
+      "fullMaven": "14502 tests/0 failures/0 errors"
+    },
+    "commandProvenance": {
+      "external-evidence-validator": {
+        "cwd": "graphical-web-frontend",
+        "command": "node test-results/req-web-003-v9-common-axis-preview/validate-evidence.mjs --receipt ../../../../target/req-web-003-v9-final/evidence-validation.json"
+      },
+      "external-evidence-manifest-verifier": {
+        "cwd": "graphical-web-frontend",
+        "command": "node test-results/req-web-003-v9-common-axis-preview/generate-manifest.mjs --verify"
+      },
+      "focused-cucumber": {
+        "cwd": ".",
+        "command": "./mvnw -B -pl acceptance-tests -am -Dtest=ReqWeb003AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test -Dstyle.color=never"
+      },
+      "full-maven-reactor": {
+        "cwd": ".",
+        "command": "./mvnw -B verify -Dstyle.color=never"
+      }
+    },
+    "executionBoundary": {
+      "receiptResolutionBase": "evidence-script-root",
+      "receiptCreatedPath": "<project-parent>/target/req-web-003-v9-final/evidence-validation.json",
+      "receiptSha256": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f",
+      "semanticCommandOutcome": "PASS",
+      "enclosingShellExitCode": 1,
+      "enclosingShellClassification": "operator-path-bookkeeping",
+      "productOrTestFailure": false,
+      "operatorPathBookkeepingOutcome": "PASS",
+      "operatorPathBookkeepingExactCommandRecorded": false,
+      "receiptSha256Unchanged": true,
+      "discardedPreliminaryAttemptIncludedAsEvidence": false,
+      "discardedPreliminaryAttemptArtifactsRemoved": true
+    }
   },
   "screenshots": {
     "count": 15,
@@ -35,13 +129,15 @@
     "manifest.json",
     "validation/**"
   ],
-  "fileCount": 30,
-  "totalBytes": 5045671,
+  "fileCount": 36,
+  "totalBytes": 5963208,
   "byExtension": {
-    ".json": 7,
+    ".json": 9,
+    ".log": 3,
     ".md": 1,
     ".mjs": 7,
-    ".png": 15
+    ".png": 15,
+    "<none>": 1
   },
   "files": [
     {
@@ -61,8 +157,8 @@
     },
     {
       "file": "generate-manifest.mjs",
-      "bytes": 4930,
-      "sha256": "ae96622c92f339b131efbac01adeea2946e8813e230b020a92ca6530f1501b04"
+      "bytes": 9772,
+      "sha256": "256babcc39e61a3fcffcb6dc21898a8deb6333c158b0a7495dc32782d636a029"
     },
     {
       "file": "reports/browser-report.json",
@@ -246,13 +342,43 @@
     },
     {
       "file": "summary.md",
-      "bytes": 6028,
-      "sha256": "f4a2f54336175a77211fe642208b080bd78d82e99d5fd4f66fcc41e8005ceeb9"
+      "bytes": 10803,
+      "sha256": "faa017094b95af39ec59b5f2ad932d810f6608f005d940adb0c9b7019e107da2"
     },
     {
       "file": "validate-evidence.mjs",
-      "bytes": 39392,
-      "sha256": "7f2f4f4cc2ab5ae28990e0e3ba2e1c0cf8d499fd653a545ea64c9f9c554c1e56"
+      "bytes": 70958,
+      "sha256": "bb539b0eb23e3cefbb31c38b5c37556195c4b63831d7b3324b58474d55d168f5"
+    },
+    {
+      "file": "verification/.gitignore",
+      "bytes": 7,
+      "sha256": "e027cf8ebf80d6dcdacced8a4dbd1c440e2436fb1868ec851db4061cb67bb787"
+    },
+    {
+      "file": "verification/evidence-validation.json",
+      "bytes": 1938,
+      "sha256": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f"
+    },
+    {
+      "file": "verification/final-technical-verification-receipt.json",
+      "bytes": 14569,
+      "sha256": "ea2840ffebd289f149ba8471253af7e1abb42c24818692b08a7393d5f3dde49e"
+    },
+    {
+      "file": "verification/focused-cucumber.log",
+      "bytes": 84598,
+      "sha256": "9f8d25f48e692cced9fea77906319eddcc2d022fdcdd5ba1f528e4228263ee32"
+    },
+    {
+      "file": "verification/frontend-and-evidence.log",
+      "bytes": 4039,
+      "sha256": "7dd1355d946e5d881db6a0c046f0a1d49511a3adf33a6d0b6422ad7d4f3ab3e5"
+    },
+    {
+      "file": "verification/maven-verify.log",
+      "bytes": 771203,
+      "sha256": "199187fe716d2bc670c281534bb3d1dc8c190bc1d1a962438a10037f9ae4add3"
     }
   ]
 }

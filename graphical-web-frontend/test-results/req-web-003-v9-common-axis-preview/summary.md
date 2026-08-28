@@ -4,8 +4,10 @@
 
 **PASS — implemented-and-validated external preview slice.** `REQ-WEB-003` remains source-declared `@partial`; this package does not change Gherkin, documentation, status, production/test source, backend/proxy state, or the remote deployment.
 
-- Source commit: `0ae85a9ef77ccd9d82749f5296b9558fb6bbd482`
-- Source tree: `4bed6000a2f588599ba9e8fccbeb313b53c86e57`
+- External-evidence source commit: `0ae85a9ef77ccd9d82749f5296b9558fb6bbd482`
+- External-evidence source tree: `4bed6000a2f588599ba9e8fccbeb313b53c86e57`
+- Final technical-verification source commit: `b563f589a601bcdaccc612ddbda465811d562f5f`
+- Final technical-verification source tree: `5028e63854e53fcb6381f40eb6d61fcb77481cf3`
 - Baseline: `BL-REQWEB-V9-COMMON-TEMPLATE-AXIS-v1`
 - Baseline SHA-256: `4c0dbe969ce2c35ef6a5e4c8a3ce3eb26dd1a281a0cce8fa8210ffff82b29395`
 - Feature SHA-256: `24acc952b287d2ceb5990d055db595cf2c7c5aa3d5e2f5a7cb4b9217f4b02b7c`
@@ -50,6 +52,39 @@ The browser observed repository UUID `19603148-a46d-45fc-90dd-6ca40ac254cf`, par
 - Screenshots: `15`, `1336742` bytes; inventory manifest SHA-256 `d084e003273e548b5730eaa6cfdd616086ec3d65b908672cff0fbe448c71d687`
 
 Historical RED logs are not copied. Their referenced SHA-256 receipts are recorded in `reports/key-evidence.json`.
+
+## Final technical verification
+
+The final commands ran from exact clean HEAD `b563f589a601bcdaccc612ddbda465811d562f5f` and tree `5028e63854e53fcb6381f40eb6d61fcb77481cf3`. Packaging these results did not rerun tests or change production, tests, Gherkin, project documentation, or declared status.
+
+| Command | Exact outcome |
+|---|---|
+| `npm test` from `graphical-web-frontend` | PASS — `28/28` test files and `260/260` tests |
+| `npm run build` from `graphical-web-frontend` | PASS — production build, `20` transformed modules, and `20` path-policy files |
+| `npm run build:visual-preview` from `graphical-web-frontend` | PASS — isolated preview build, `19` transformed modules, and `20` path-policy files |
+| `npm run verify:icon-build` from `graphical-web-frontend` | PASS — `20` path-policy files, `3` authorized Semantic Icons, and `11` original Magrathea icons |
+| `npm run verify:visual-preview-build` from `graphical-web-frontend` | PASS — `20` path-policy files and credential-isolation boundary |
+| `node test-results/req-web-003-v9-common-axis-preview/validate-evidence.mjs --receipt ../../../../target/req-web-003-v9-final/evidence-validation.json` from `graphical-web-frontend` | PASS — external evidence `151/151`, `30` manifested files, and `15` screenshots |
+| `node test-results/req-web-003-v9-common-axis-preview/generate-manifest.mjs --verify` from `graphical-web-frontend` | PASS — `30` files and `5045671` bytes at the clean verification source |
+| `./mvnw -B -pl acceptance-tests -am -Dtest=ReqWeb003AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test -Dstyle.color=never` | PASS — focused Cucumber `1/1` scenario and `68/68` steps |
+| `./mvnw -B verify -Dstyle.color=never` | PASS — full reactor `14502` tests, `0` failures, and `0` errors |
+
+The validator and manifest-verifier rows above were the successful second frontend subshell, in that order. Receipt resolution is relative to the evidence-script root, so the validator created `<project-parent>/target/req-web-003-v9-final/evidence-validation.json`, SHA-256 `928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f`.
+
+The enclosing shell returned `1` only after every semantic command had passed: its final `sha256sum target/req-web-003-v9-final/evidence-validation.json` looked in the repository target before relocation. This was operator path bookkeeping, not a product or test failure. A subsequent bookkeeping command moved the unchanged receipt to `target/req-web-003-v9-final/evidence-validation.json`, removed the now-empty temporary parent directories, and verified all four raw-input hashes, HEAD `b563f589a601bcdaccc612ddbda465811d562f5f`, tree `5028e63854e53fcb6381f40eb6d61fcb77481cf3`, and clean status. Its exact shell text is not reconstructed.
+
+The discarded preliminary attempt is not an evidence input. A malformed receipt-relative path had nested its generated receipt inside the evidence package, so manifest verification failed before focused or full Maven execution; the generated artifact and attempt were removed.
+
+The ignored raw inputs remain read-only outside this package. Each derived path preserves its raw logical-line count and order while removing terminal noise and replacing private path material with neutral tokens. The added deterministic final step removes spaces and tabs at line ends; it normalized `0` frontend/evidence lines, `167` focused-Cucumber lines and `217` full-Maven lines. Causal content dropped: `0`; causal lines dropped: `0`.
+
+| Raw input SHA-256 | Derived package path | Derived SHA-256 | Lines with trailing horizontal whitespace normalized |
+|---|---|---|---:|
+| `c6afa648c6bf3e388c3f6c724bd04aa3cb01374acf535265b6f95b148644183d` | `verification/frontend-and-evidence.log` | `7dd1355d946e5d881db6a0c046f0a1d49511a3adf33a6d0b6422ad7d4f3ab3e5` | `0` |
+| `246bd7670e051a80981a46bbfce3b03fd4e4f4c011e3722e1c266c9df66cc686` | `verification/focused-cucumber.log` | `9f8d25f48e692cced9fea77906319eddcc2d022fdcdd5ba1f528e4228263ee32` | `167` |
+| `c765a7f68735e04e9a4a864a0eb5a2b64eea541d4fafbf2d935efa62baeb9fe4` | `verification/maven-verify.log` | `199187fe716d2bc670c281534bb3d1dc8c190bc1d1a962438a10037f9ae4add3` | `217` |
+| `928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f` | `verification/evidence-validation.json` | `928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f` | `0` |
+
+Machine-readable raw-to-derived receipt: `verification/final-technical-verification-receipt.json`, SHA-256 `ea2840ffebd289f149ba8471253af7e1abb42c24818692b08a7393d5f3dde49e`.
 
 ## Residual risks
 

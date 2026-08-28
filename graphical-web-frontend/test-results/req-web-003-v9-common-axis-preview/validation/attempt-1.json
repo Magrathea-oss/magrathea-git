@@ -1,5 +1,5 @@
 {
-  "schema": "req-web-003-v9-evidence-validation-receipt-v1",
+  "schema": "req-web-003-v9-evidence-validation-receipt-v2",
   "outcome": "PASS",
   "evidenceGeneratedAt": "2026-08-28T17:56:09.178Z",
   "source": {
@@ -9,6 +9,11 @@
   },
   "baselineId": "BL-REQWEB-V9-COMMON-TEMPLATE-AXIS-v1",
   "baselineReceiptSha256": "4c0dbe969ce2c35ef6a5e4c8a3ce3eb26dd1a281a0cce8fa8210ffff82b29395",
+  "finalTechnicalVerificationSource": {
+    "commit": "b563f589a601bcdaccc612ddbda465811d562f5f",
+    "tree": "5028e63854e53fcb6381f40eb6d61fcb77481cf3",
+    "workingTreeStateAtCommandStart": "clean"
+  },
   "validatedReports": {
     "browser": "2a7bc60318012501c79029bbb6625117970c0c89a078175b3f6ccc3c6d3f7053",
     "geometry": "c36b752a937d2df9590c5392c1047d0c61f6e722566fcebee74612f2425773f0",
@@ -17,7 +22,12 @@
     "runtimeBefore": "4a97172401fb25ad9a76a8399633679498d43d3e578aef3a2a8b568dbd052314",
     "runtimeAfter": "e8f776c4958d11b469629b3e3d5f20a4c3a460167dc627e990b2d6cd17742b3f",
     "screenshotInventory": "774859b3dc0a1f85ae0362b097a96c9031d1ad49319490643c24dae6b87af36d",
-    "manifest": "50c45f838563cf5f5cd4b20c4cd694486712dffb62ff5eddef919d434d5060d9"
+    "finalTechnicalVerificationReceipt": "ea2840ffebd289f149ba8471253af7e1abb42c24818692b08a7393d5f3dde49e",
+    "frontendAndEvidenceLog": "7dd1355d946e5d881db6a0c046f0a1d49511a3adf33a6d0b6422ad7d4f3ab3e5",
+    "focusedCucumberLog": "9f8d25f48e692cced9fea77906319eddcc2d022fdcdd5ba1f528e4228263ee32",
+    "fullMavenLog": "199187fe716d2bc670c281534bb3d1dc8c190bc1d1a962438a10037f9ae4add3",
+    "historicalExternalValidationReceipt": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f",
+    "manifest": "940b04524114d9cfc33442da25ef02c091cd2130c83b5141b31cff3bd22c628d"
   },
   "exactCounts": {
     "combinedChecks": 151,
@@ -29,19 +39,32 @@
     "requiredApiRequests": 269,
     "geometryRequests": 25,
     "screenshots": 15,
-    "deployedFiles": 20
+    "deployedFiles": 20,
+    "frontendTests": 260,
+    "focusedCucumberScenarios": 1,
+    "focusedCucumberSteps": 68,
+    "fullMavenTests": 14502,
+    "fullMavenFailures": 0,
+    "fullMavenErrors": 0
   },
   "leakageFindings": 0,
+  "controlNoiseFindings": 0,
+  "trailingHorizontalWhitespaceFindings": 0,
   "forbiddenRawJsonKeyFindings": 0,
   "selfTests": {
     "privatePathRejected": true,
+    "fileUriRejected": true,
+    "controlNoiseRejected": true,
+    "trailingHorizontalWhitespaceRejected": true,
     "credentialRejected": true,
     "wrongSourceRejected": true,
     "geometryDriftRejected": true,
     "missingCaptureRejected": true,
     "actionCountDriftRejected": true,
     "mutationRejected": true,
-    "manifestDriftRejected": true
+    "manifestDriftRejected": true,
+    "technicalReceiptDriftRejected": true,
+    "technicalDerivedHashDriftRejected": true
   },
   "findingCount": 0,
   "findings": []

@@ -1,0 +1,373 @@
+{
+  "schema": "req-web-003-v9-final-technical-verification-receipt-v1",
+  "outcome": "PASS",
+  "source": {
+    "commit": "b563f589a601bcdaccc612ddbda465811d562f5f",
+    "tree": "5028e63854e53fcb6381f40eb6d61fcb77481cf3",
+    "workingTreeStateAtCommandStart": "clean"
+  },
+  "scope": {
+    "requirement": "REQ-WEB-003",
+    "requirementDeclaredStatus": "partial",
+    "baselineId": "BL-REQWEB-V9-COMMON-TEMPLATE-AXIS-v1",
+    "testsRerunDuringDerivation": false,
+    "productionTestsGherkinProjectDocsOrStatusChanged": false,
+    "correction": {
+      "reason": "staged-diff-trailing-horizontal-whitespace",
+      "rawInputsChanged": false,
+      "derivedVerificationLogsRegenerated": true,
+      "logicalLinesRemovedOrReordered": false
+    }
+  },
+  "externalEvidenceAtVerification": {
+    "sourceCommit": "0ae85a9ef77ccd9d82749f5296b9558fb6bbd482",
+    "sourceTree": "4bed6000a2f588599ba9e8fccbeb313b53c86e57",
+    "validationReceiptSha256": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f",
+    "manifestSha256": "50c45f838563cf5f5cd4b20c4cd694486712dffb62ff5eddef919d434d5060d9",
+    "manifestFileCount": 30,
+    "manifestTotalBytes": 5045671,
+    "checks": {
+      "passed": 151,
+      "total": 151,
+      "screenshots": 15
+    }
+  },
+  "executionProvenance": {
+    "successfulSecondFrontendSubshell": {
+      "cwd": "graphical-web-frontend",
+      "commandsInOrder": [
+        "node test-results/req-web-003-v9-common-axis-preview/validate-evidence.mjs --receipt ../../../../target/req-web-003-v9-final/evidence-validation.json",
+        "node test-results/req-web-003-v9-common-axis-preview/generate-manifest.mjs --verify"
+      ],
+      "outcome": "PASS"
+    },
+    "receiptResolution": {
+      "base": "evidence-script-root",
+      "argument": "../../../../target/req-web-003-v9-final/evidence-validation.json",
+      "createdPath": "<project-parent>/target/req-web-003-v9-final/evidence-validation.json",
+      "sha256": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f",
+      "bytes": 1938
+    },
+    "enclosingShell": {
+      "semanticCommandsCompleted": true,
+      "semanticCommandOutcome": "PASS",
+      "exitCode": 1,
+      "finalCommand": "sha256sum target/req-web-003-v9-final/evidence-validation.json",
+      "finalCommandCwd": ".",
+      "classification": "operator-path-bookkeeping",
+      "reason": "The final checksum looked in the repository target before receipt relocation.",
+      "productOrTestFailure": false
+    },
+    "operatorPathBookkeeping": {
+      "recordingMode": "observed-path-bookkeeping-effects",
+      "exactCommandRecorded": false,
+      "receiptMovedFrom": "<project-parent>/target/req-web-003-v9-final/evidence-validation.json",
+      "receiptMovedTo": "target/req-web-003-v9-final/evidence-validation.json",
+      "emptyTemporaryParentDirectoriesRemoved": true,
+      "receiptSha256BeforeMove": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f",
+      "receiptSha256AfterMove": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f",
+      "verifiedRawInputHashes": {
+        "target/req-web-003-v9-final/frontend-and-evidence.log": "c6afa648c6bf3e388c3f6c724bd04aa3cb01374acf535265b6f95b148644183d",
+        "target/req-web-003-v9-final/focused-cucumber.log": "246bd7670e051a80981a46bbfce3b03fd4e4f4c011e3722e1c266c9df66cc686",
+        "target/req-web-003-v9-final/maven-verify.log": "c765a7f68735e04e9a4a864a0eb5a2b64eea541d4fafbf2d935efa62baeb9fe4",
+        "target/req-web-003-v9-final/evidence-validation.json": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f"
+      },
+      "verifiedSource": {
+        "commit": "b563f589a601bcdaccc612ddbda465811d562f5f",
+        "tree": "5028e63854e53fcb6381f40eb6d61fcb77481cf3",
+        "workingTreeState": "clean"
+      },
+      "outcome": "PASS"
+    },
+    "discardedPreliminaryAttempt": {
+      "includedAsEvidence": false,
+      "failure": "A malformed receipt-relative path nested a generated receipt inside the evidence package.",
+      "manifestVerificationOutcome": "FAIL",
+      "focusedMavenExecuted": false,
+      "fullMavenExecuted": false,
+      "generatedNestedReceiptRemoved": true,
+      "attemptArtifactsRemoved": true
+    }
+  },
+  "commands": [
+    {
+      "id": "frontend-tests",
+      "cwd": "graphical-web-frontend",
+      "command": "npm test",
+      "derivedEvidencePath": "verification/frontend-and-evidence.log",
+      "outcome": "PASS",
+      "counts": {
+        "testFilesPassed": 28,
+        "testFilesTotal": 28,
+        "testsPassed": 260,
+        "testsTotal": 260,
+        "testsFailed": 0
+      }
+    },
+    {
+      "id": "production-build",
+      "cwd": "graphical-web-frontend",
+      "command": "npm run build",
+      "derivedEvidencePath": "verification/frontend-and-evidence.log",
+      "outcome": "PASS",
+      "counts": {
+        "modulesTransformed": 20,
+        "pathPolicyFilesScanned": 20
+      }
+    },
+    {
+      "id": "visual-preview-build",
+      "cwd": "graphical-web-frontend",
+      "command": "npm run build:visual-preview",
+      "derivedEvidencePath": "verification/frontend-and-evidence.log",
+      "outcome": "PASS",
+      "counts": {
+        "modulesTransformed": 19,
+        "pathPolicyFilesScanned": 20
+      }
+    },
+    {
+      "id": "production-path-verifier",
+      "cwd": "graphical-web-frontend",
+      "command": "npm run verify:icon-build",
+      "derivedEvidencePath": "verification/frontend-and-evidence.log",
+      "outcome": "PASS",
+      "counts": {
+        "pathPolicyFilesScanned": 20,
+        "authorizedSemanticIcons": 3,
+        "originalMagratheaIcons": 11
+      }
+    },
+    {
+      "id": "visual-preview-path-verifier",
+      "cwd": "graphical-web-frontend",
+      "command": "npm run verify:visual-preview-build",
+      "derivedEvidencePath": "verification/frontend-and-evidence.log",
+      "outcome": "PASS",
+      "counts": {
+        "pathPolicyFilesScanned": 20
+      }
+    },
+    {
+      "id": "external-evidence-validator",
+      "cwd": "graphical-web-frontend",
+      "command": "node test-results/req-web-003-v9-common-axis-preview/validate-evidence.mjs --receipt ../../../../target/req-web-003-v9-final/evidence-validation.json",
+      "derivedEvidencePath": "verification/frontend-and-evidence.log",
+      "receiptResolutionBase": "evidence-script-root",
+      "receiptArgument": "../../../../target/req-web-003-v9-final/evidence-validation.json",
+      "receiptCreatedPath": "<project-parent>/target/req-web-003-v9-final/evidence-validation.json",
+      "receiptPathAfterBookkeeping": "target/req-web-003-v9-final/evidence-validation.json",
+      "packagedDerivedReceiptPath": "verification/evidence-validation.json",
+      "receiptSha256": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f",
+      "outcome": "PASS",
+      "counts": {
+        "checksPassed": 151,
+        "checksTotal": 151,
+        "manifestFiles": 30,
+        "screenshots": 15
+      }
+    },
+    {
+      "id": "external-evidence-manifest-verifier",
+      "cwd": "graphical-web-frontend",
+      "command": "node test-results/req-web-003-v9-common-axis-preview/generate-manifest.mjs --verify",
+      "derivedEvidencePath": "verification/frontend-and-evidence.log",
+      "outcome": "PASS",
+      "counts": {
+        "manifestFiles": 30,
+        "manifestBytes": 5045671
+      }
+    },
+    {
+      "id": "focused-cucumber",
+      "cwd": ".",
+      "command": "./mvnw -B -pl acceptance-tests -am -Dtest=ReqWeb003AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test -Dstyle.color=never",
+      "derivedEvidencePath": "verification/focused-cucumber.log",
+      "outcome": "PASS",
+      "counts": {
+        "scenariosPassed": 1,
+        "scenariosTotal": 1,
+        "stepsPassed": 68,
+        "stepsTotal": 68,
+        "stepsFailed": 0
+      }
+    },
+    {
+      "id": "full-maven-reactor",
+      "cwd": ".",
+      "command": "./mvnw -B verify -Dstyle.color=never",
+      "derivedEvidencePath": "verification/maven-verify.log",
+      "outcome": "PASS",
+      "counts": {
+        "testsRun": 14502,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 14333
+      }
+    }
+  ],
+  "derivation": {
+    "rawInputRoot": "target/req-web-003-v9-final",
+    "derivedOutputRoot": "graphical-web-frontend/test-results/req-web-003-v9-common-axis-preview/verification",
+    "rawInputsReadOnly": true,
+    "rawInputsGitIgnored": true,
+    "relationship": "Each derived output is a sanitized-derived-copy-of its named raw input; raw inputs are not packaged.",
+    "policy": {
+      "encoding": "UTF-8-strict",
+      "lineEndings": "LF",
+      "lineRemovalAllowed": false,
+      "logicalLineCountsPreserved": true,
+      "logicalLineOrderPreserved": true,
+      "credentialMaterialAllowed": false,
+      "causalContentRemovalAllowed": false,
+      "stepsInOrder": [
+        "Remove ANSI terminal escape sequences.",
+        "Normalize carriage-return line endings to LF.",
+        "Remove file URI schemes and replace private repository, user-home, temporary, and Windows-user path prefixes with explicit neutral tokens.",
+        "Remove remaining non-printing control characters except LF and horizontal tab.",
+        "Remove trailing horizontal whitespace (spaces and tabs) before LF on every line, including a final unterminated line.",
+        "Refuse derivation if credential material is detected."
+      ]
+    },
+    "files": [
+      {
+        "id": "frontend-and-evidence",
+        "relationship": "sanitized-derived-copy-of",
+        "raw": {
+          "path": "target/req-web-003-v9-final/frontend-and-evidence.log",
+          "sha256": "c6afa648c6bf3e388c3f6c724bd04aa3cb01374acf535265b6f95b148644183d",
+          "bytes": 4077,
+          "logicalLines": 84
+        },
+        "derived": {
+          "path": "verification/frontend-and-evidence.log",
+          "sha256": "7dd1355d946e5d881db6a0c046f0a1d49511a3adf33a6d0b6422ad7d4f3ab3e5",
+          "bytes": 4039,
+          "logicalLines": 84
+        },
+        "sanitization": {
+          "ansiSequencesRemoved": 2,
+          "crlfNormalized": 0,
+          "loneCarriageReturnsNormalized": 2,
+          "fileUriSchemesRemoved": 0,
+          "repositoryRootReplacements": 1,
+          "mavenHomeReplacements": 0,
+          "otherUserHomeReplacements": 0,
+          "temporaryPathReplacements": 0,
+          "controlCharactersRemovedAfterAnsi": 0,
+          "trailingHorizontalWhitespaceLinesNormalized": 0,
+          "trailingHorizontalWhitespaceCharactersNormalized": 0,
+          "credentialFindings": 0,
+          "causalContentDropped": 0,
+          "causalLinesDropped": 0
+        }
+      },
+      {
+        "id": "focused-cucumber",
+        "relationship": "sanitized-derived-copy-of",
+        "raw": {
+          "path": "target/req-web-003-v9-final/focused-cucumber.log",
+          "sha256": "246bd7670e051a80981a46bbfce3b03fd4e4f4c011e3722e1c266c9df66cc686",
+          "bytes": 86457,
+          "logicalLines": 769
+        },
+        "derived": {
+          "path": "verification/focused-cucumber.log",
+          "sha256": "9f8d25f48e692cced9fea77906319eddcc2d022fdcdd5ba1f528e4228263ee32",
+          "bytes": 84598,
+          "logicalLines": 769
+        },
+        "sanitization": {
+          "ansiSequencesRemoved": 0,
+          "crlfNormalized": 0,
+          "loneCarriageReturnsNormalized": 1,
+          "fileUriSchemesRemoved": 2,
+          "repositoryRootReplacements": 56,
+          "mavenHomeReplacements": 2,
+          "otherUserHomeReplacements": 0,
+          "temporaryPathReplacements": 0,
+          "controlCharactersRemovedAfterAnsi": 0,
+          "trailingHorizontalWhitespaceLinesNormalized": 167,
+          "trailingHorizontalWhitespaceCharactersNormalized": 167,
+          "credentialFindings": 0,
+          "causalContentDropped": 0,
+          "causalLinesDropped": 0
+        }
+      },
+      {
+        "id": "maven-verify",
+        "relationship": "sanitized-derived-copy-of",
+        "raw": {
+          "path": "target/req-web-003-v9-final/maven-verify.log",
+          "sha256": "c765a7f68735e04e9a4a864a0eb5a2b64eea541d4fafbf2d935efa62baeb9fe4",
+          "bytes": 773325,
+          "logicalLines": 4301
+        },
+        "derived": {
+          "path": "verification/maven-verify.log",
+          "sha256": "199187fe716d2bc670c281534bb3d1dc8c190bc1d1a962438a10037f9ae4add3",
+          "bytes": 771203,
+          "logicalLines": 4301
+        },
+        "sanitization": {
+          "ansiSequencesRemoved": 0,
+          "crlfNormalized": 0,
+          "loneCarriageReturnsNormalized": 1,
+          "fileUriSchemesRemoved": 2,
+          "repositoryRootReplacements": 63,
+          "mavenHomeReplacements": 2,
+          "otherUserHomeReplacements": 1,
+          "temporaryPathReplacements": 0,
+          "controlCharactersRemovedAfterAnsi": 0,
+          "trailingHorizontalWhitespaceLinesNormalized": 217,
+          "trailingHorizontalWhitespaceCharactersNormalized": 217,
+          "credentialFindings": 0,
+          "causalContentDropped": 0,
+          "causalLinesDropped": 0
+        }
+      },
+      {
+        "id": "evidence-validation",
+        "relationship": "sanitized-derived-copy-of",
+        "raw": {
+          "path": "target/req-web-003-v9-final/evidence-validation.json",
+          "sha256": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f",
+          "bytes": 1938,
+          "logicalLines": 48
+        },
+        "derived": {
+          "path": "verification/evidence-validation.json",
+          "sha256": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f",
+          "bytes": 1938,
+          "logicalLines": 48
+        },
+        "sanitization": {
+          "ansiSequencesRemoved": 0,
+          "crlfNormalized": 0,
+          "loneCarriageReturnsNormalized": 0,
+          "fileUriSchemesRemoved": 0,
+          "repositoryRootReplacements": 0,
+          "mavenHomeReplacements": 0,
+          "otherUserHomeReplacements": 0,
+          "temporaryPathReplacements": 0,
+          "controlCharactersRemovedAfterAnsi": 0,
+          "trailingHorizontalWhitespaceLinesNormalized": 0,
+          "trailingHorizontalWhitespaceCharactersNormalized": 0,
+          "credentialFindings": 0,
+          "causalContentDropped": 0,
+          "causalLinesDropped": 0
+        }
+      }
+    ]
+  },
+  "sanitizedEvidenceFindings": {
+    "privatePaths": 0,
+    "fileUris": 0,
+    "credentialMaterial": 0,
+    "ansiOrControlNoise": 0,
+    "trailingHorizontalWhitespaceLinesNormalized": 384,
+    "trailingHorizontalWhitespaceCharactersNormalized": 384,
+    "causalContentDropped": 0,
+    "causalLinesDropped": 0
+  }
+}

@@ -63,12 +63,19 @@ const geometryBytes = await readFile(resolve(root, 'reports/geometry-report.json
 const deploymentBytes = await readFile(resolve(root, 'reports/deployment-equivalence.json'));
 const keyBytes = await readFile(resolve(root, 'reports/key-evidence.json'));
 const screenshotInventoryBytes = await readFile(resolve(root, 'screenshot-inventory.json'));
+const technicalVerificationReceiptBytes = await readFile(resolve(root, 'verification/final-technical-verification-receipt.json'));
 const browser = JSON.parse(browserBytes);
 const screenshots = JSON.parse(screenshotInventoryBytes);
+const technicalVerification = JSON.parse(technicalVerificationReceiptBytes);
+if (technicalVerification.schema !== 'req-web-003-v9-final-technical-verification-receipt-v1'
+  || technicalVerification.outcome !== 'PASS') {
+  throw new Error('MANIFEST_GENERATION_FAILED invalid final technical-verification receipt');
+}
+const technicalCommands = new Map(technicalVerification.commands.map((command) => [command.id, command]));
 const byExtension = Object.fromEntries([...new Set(files.map((item) => extname(item.file) || '<none>'))]
   .sort().map((extension) => [extension, files.filter((item) => (extname(item.file) || '<none>') === extension).length]));
 const manifest = {
-  schema: 'req-web-003-v9-common-axis-preview-evidence-manifest-v1',
+  schema: 'req-web-003-v9-common-axis-preview-evidence-manifest-v2',
   status: 'validated',
   outcome: 'PASS',
   generatedAt: browser.generatedAt,
@@ -87,8 +94,64 @@ const manifest = {
     deploymentEquivalenceSha256: sha256(deploymentBytes),
     keyEvidenceSha256: sha256(keyBytes),
     screenshotInventorySha256: sha256(screenshotInventoryBytes),
+    finalTechnicalVerificationReceiptSha256: sha256(technicalVerificationReceiptBytes),
   },
   checks: { browser: '72/72', geometry: '79/79', combined: '151/151' },
+  finalTechnicalVerification: {
+    outcome: technicalVerification.outcome,
+    source: technicalVerification.source,
+    receiptPath: 'verification/final-technical-verification-receipt.json',
+    receiptSha256: sha256(technicalVerificationReceiptBytes),
+    rawInputHashes: Object.fromEntries(technicalVerification.derivation.files
+      .map((item) => [item.raw.path, item.raw.sha256])),
+    derivedOutputHashes: Object.fromEntries(technicalVerification.derivation.files
+      .map((item) => [item.derived.path, item.derived.sha256])),
+    derivedOutputNormalization: Object.fromEntries(technicalVerification.derivation.files
+      .map((item) => [item.derived.path, {
+        trailingHorizontalWhitespaceLinesNormalized: item.sanitization.trailingHorizontalWhitespaceLinesNormalized,
+        trailingHorizontalWhitespaceCharactersNormalized: item.sanitization.trailingHorizontalWhitespaceCharactersNormalized,
+        causalContentDropped: item.sanitization.causalContentDropped,
+        causalLinesDropped: item.sanitization.causalLinesDropped,
+      }])),
+    normalizationTotals: {
+      trailingHorizontalWhitespaceLinesNormalized:
+        technicalVerification.sanitizedEvidenceFindings.trailingHorizontalWhitespaceLinesNormalized,
+      trailingHorizontalWhitespaceCharactersNormalized:
+        technicalVerification.sanitizedEvidenceFindings.trailingHorizontalWhitespaceCharactersNormalized,
+      causalContentDropped: technicalVerification.sanitizedEvidenceFindings.causalContentDropped,
+      causalLinesDropped: technicalVerification.sanitizedEvidenceFindings.causalLinesDropped,
+    },
+    outcomes: {
+      frontendTests: `${technicalCommands.get('frontend-tests').counts.testsPassed}/${technicalCommands.get('frontend-tests').counts.testsTotal}`,
+      buildsAndPathVerifiers: '4/4',
+      externalEvidence: `${technicalCommands.get('external-evidence-validator').counts.checksPassed}/${technicalCommands.get('external-evidence-validator').counts.checksTotal}`,
+      focusedCucumber: `${technicalCommands.get('focused-cucumber').counts.scenariosPassed} scenario/${technicalCommands.get('focused-cucumber').counts.stepsPassed} steps`,
+      fullMaven: `${technicalCommands.get('full-maven-reactor').counts.testsRun} tests/${technicalCommands.get('full-maven-reactor').counts.failures} failures/${technicalCommands.get('full-maven-reactor').counts.errors} errors`,
+    },
+    commandProvenance: Object.fromEntries([
+      'external-evidence-validator', 'external-evidence-manifest-verifier', 'focused-cucumber', 'full-maven-reactor',
+    ].map((id) => [id, {
+      cwd: technicalCommands.get(id).cwd,
+      command: technicalCommands.get(id).command,
+    }])),
+    executionBoundary: {
+      receiptResolutionBase: technicalVerification.executionProvenance.receiptResolution.base,
+      receiptCreatedPath: technicalVerification.executionProvenance.receiptResolution.createdPath,
+      receiptSha256: technicalVerification.executionProvenance.receiptResolution.sha256,
+      semanticCommandOutcome: technicalVerification.executionProvenance.enclosingShell.semanticCommandOutcome,
+      enclosingShellExitCode: technicalVerification.executionProvenance.enclosingShell.exitCode,
+      enclosingShellClassification: technicalVerification.executionProvenance.enclosingShell.classification,
+      productOrTestFailure: technicalVerification.executionProvenance.enclosingShell.productOrTestFailure,
+      operatorPathBookkeepingOutcome: technicalVerification.executionProvenance.operatorPathBookkeeping.outcome,
+      operatorPathBookkeepingExactCommandRecorded: technicalVerification.executionProvenance.operatorPathBookkeeping.exactCommandRecorded,
+      receiptSha256Unchanged: technicalVerification.executionProvenance.operatorPathBookkeeping.receiptSha256BeforeMove
+        === technicalVerification.executionProvenance.operatorPathBookkeeping.receiptSha256AfterMove,
+      discardedPreliminaryAttemptIncludedAsEvidence:
+        technicalVerification.executionProvenance.discardedPreliminaryAttempt.includedAsEvidence,
+      discardedPreliminaryAttemptArtifactsRemoved:
+        technicalVerification.executionProvenance.discardedPreliminaryAttempt.attemptArtifactsRemoved,
+    },
+  },
   screenshots: {
     count: screenshots.count,
     totalBytes: screenshots.totalBytes,
