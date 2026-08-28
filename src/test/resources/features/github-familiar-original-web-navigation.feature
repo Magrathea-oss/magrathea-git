@@ -140,6 +140,7 @@ Ability: Navigate collaboration features through an original and familiar web ex
     And icons remain legible at their registered intended sizes and when the browser is zoomed
     And the experience uses only original Magrathea assets or already-authorized Semantic Icons for their registered roles
     And the asset provenance registry records each source, author, source and local hash, modification, intended role, and declared license status, marking an unknown public license identifier as needing review instead of inventing an SPDX identifier
+    And every deployed provenance source reference uses stable public text or project-qualified repository-relative text, while built HTML, JavaScript, CSS, JSON, and SVG expose no absolute private machine path, home-directory segment, temporary path, file URI, or Windows user path
     And the experience retains the original Magrathea Git identity and the canvas "#eef3ef", accent "#0c776e", and night "#08282d" tokens
     And it ships no concrete-reference raster, copied repository data, vendor asset, vendor mark, Octicon, name, logo, mascot, product lockup, or implication of vendor affiliation, endorsement, or sponsorship
     And familiar forge information architecture and interaction conventions do not copy another vendor's protected trade dress
