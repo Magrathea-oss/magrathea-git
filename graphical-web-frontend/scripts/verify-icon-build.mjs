@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verifyEmittedPathPolicy } from './emitted-output-path-policy.mjs';
 
 const FRONTEND_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const V3_SOURCE_ROOT = join(
@@ -139,6 +140,11 @@ for (const asset of production.value.assets) {
   inventoryLines.push(`${sha256(publicBytes)}  ${asset.localPath}`);
 }
 
+const pathPolicyReceipt = await verifyEmittedPathPolicy({
+  outputRoot: join(FRONTEND_ROOT, 'dist'),
+  checkoutRoot: join(FRONTEND_ROOT, '..'),
+  outputLabel: 'production dist',
+});
 const manifestHash = sha256(emitted.bytes);
 const inventoryHash = sha256(Buffer.from(
   `${inventoryLines.sort().join('\n')}\n`,
@@ -152,5 +158,9 @@ console.log(
 );
 console.log(`PASS emitted manifest SHA-256 ${manifestHash}`);
 console.log(`PASS emitted icon inventory SHA-256 ${inventoryHash}`);
+console.log(
+  `PASS emitted path policy scanned ${pathPolicyReceipt.scannedFileCount} `
+    + `${pathPolicyReceipt.extensions.map((value) => value.toUpperCase()).join('/')} files`,
+);
 console.log('PASS retained bytes and approved V8 chevron provenance match production output');
 console.log('PASS removed repository reread artwork is absent from production output');

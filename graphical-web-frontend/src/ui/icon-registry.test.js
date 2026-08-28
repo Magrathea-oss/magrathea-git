@@ -42,6 +42,12 @@ const PRODUCTION_LICENSE_STATUS = [
   'exact public-package SPDX identifier remains needs-review',
 ].join('; ');
 
+const EXPECTED_SEMANTIC_SOURCE_PATHS = Object.freeze({
+  'semantic-repository': 'semantic-icons/icons/repository/glossy.svg',
+  'semantic-codebase': 'semantic-icons/icons/codebase/glossy.svg',
+  'semantic-users': 'semantic-icons/icons/users/glossy.svg',
+});
+
 const EXPECTED_ICONS = Object.freeze({
   'semantic-repository': 'icons/semantic/repository/glossy.svg',
   'semantic-codebase': 'icons/semantic/codebase/glossy.svg',
@@ -241,6 +247,11 @@ describe('approved V8 production icon registry', () => {
     });
     expect(production.assets.map(({ semanticId }) => semanticId))
       .toEqual(Object.keys(EXPECTED_ICONS));
+    expect(Object.fromEntries(
+      production.assets
+        .filter(({ semanticId }) => semanticId.startsWith('semantic-'))
+        .map(({ semanticId, exactSourcePath }) => [semanticId, exactSourcePath]),
+    )).toEqual(EXPECTED_SEMANTIC_SOURCE_PATHS);
 
     const v3ById = new Map(v3.assets.map((asset) => [asset.semanticId, asset]));
     for (const productionAsset of production.assets) {

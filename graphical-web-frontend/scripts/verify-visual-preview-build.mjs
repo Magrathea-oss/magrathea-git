@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { basename, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verifyEmittedPathPolicy } from './emitted-output-path-policy.mjs';
 
 const FRONTEND_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SOURCE_INDEX = join(FRONTEND_ROOT, 'index.html');
@@ -142,11 +143,21 @@ invariant(
   'The preview request boundary must retain its defensive Authorization removal.',
 );
 
+const pathPolicyReceipt = await verifyEmittedPathPolicy({
+  outputRoot: OUTPUT_ROOT,
+  checkoutRoot: join(FRONTEND_ROOT, '..'),
+  outputLabel: 'visual-preview dist',
+});
+
 for (const [publicUrl, bytes] of [...scriptUrls, ...stylesheetUrls].map(
   (url, index) => [url, referencedAssetBytes[index]],
 )) {
   console.log(`PASS ${basename(publicUrl)} SHA-256 ${sha256(bytes)}`);
 }
 console.log('PASS visual-preview index preserves the authoritative shell and uses generated assets');
+console.log(
+  `PASS emitted path policy scanned ${pathPolicyReceipt.scannedFileCount} `
+    + `${pathPolicyReceipt.extensions.map((value) => value.toUpperCase()).join('/')} files`,
+);
 console.log('PASS visual-preview entry is isolated from production authentication composition');
 console.log('PASS visual-preview output contains no bearer/JWT values, credential exchange, or secret material');
