@@ -399,32 +399,67 @@ describe('V8 repository semantic composition', () => {
     expect(byClass(code, 'control-meta')[0].parentElement).toBe(code);
   });
 
-  it('binds the approved desktop workspace widths and restores a fluid mobile column', async () => {
+  it('derives the desktop shell and workspace from one 1080px content axis and restores a fluid shared-gutter mobile column', async () => {
     const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
+    const rootRule = cssRule(css, ':root');
+    const globalInnerRule = cssRule(css, '.global-bar__inner');
+    const appMainRule = cssRule(css, '.app-main');
     const workspaceRule = cssRule(css, '.workspace-grid');
     const toolbarRule = cssRule(css, '.repository-toolbar');
     const browserRule = cssRule(css, '.code-browser');
     const goToFileRule = cssRule(css, '.planned-control--go-to-file');
 
-    const workspaceWidth = cssPixels(workspaceRule, 'width');
+    const contentAxisWidth = Number(
+      rootRule.match(/--content-axis-width:\s*([0-9.]+)px\s*;/)?.[1],
+    );
+    const desktopGutterRem = Number(
+      rootRule.match(/--space-5:\s*([0-9.]+)rem\s*;/)?.[1],
+    );
+    const desktopGutterWidth = desktopGutterRem * 16;
     const primaryWidth = 808;
     const gapWidth = cssPixels(workspaceRule, 'gap');
     const sidebarWidth = 244;
 
-    expect(workspaceWidth).toBe(1080);
+    expect(contentAxisWidth).toBe(1080);
+    expect(rootRule).toMatch(/--shell-gutter:\s*var\(--space-5\)\s*;/s);
+    expect(rootRule).toMatch(
+      /--shell-width:\s*calc\(\s*var\(--content-axis-width\)\s*\+\s*var\(--shell-gutter\)\s*\+\s*var\(--shell-gutter\)\s*\)\s*;/s,
+    );
+    for (const rule of [globalInnerRule, appMainRule]) {
+      expect(rule).toMatch(
+        /(?:^|[;{])\s*width:\s*min\(100%,\s*var\(--shell-width\)\)\s*;/s,
+      );
+      expect(rule).toMatch(/(?:^|[;{])\s*margin-inline:\s*auto\s*;/s);
+      expect(rule).toMatch(/padding[^;]*var\(--shell-gutter\)[^;]*;/s);
+    }
+    expect(workspaceRule).toMatch(
+      /(?:^|[;{])\s*width:\s*var\(--content-axis-width\)\s*;/s,
+    );
     expect(workspaceRule).toMatch(/(?:^|[;{])\s*max-width:\s*100%\s*;/s);
     expect(workspaceRule).toMatch(/(?:^|[;{])\s*margin-inline:\s*auto\s*;/s);
     expect(workspaceRule).toMatch(
       /grid-template-columns:\s*808px\s+244px\s*;/s,
     );
     expect(gapWidth).toBe(28);
-    expect(primaryWidth + gapWidth + sidebarWidth).toBe(workspaceWidth);
+    expect(primaryWidth + gapWidth + sidebarWidth).toBe(contentAxisWidth);
+
+    const shellWidth = contentAxisWidth + (2 * desktopGutterWidth);
+    for (const clientWidth of [1296, 1440]) {
+      const shellLeft = (clientWidth - shellWidth) / 2;
+      const sharedContentLeft = shellLeft + desktopGutterWidth;
+      expect(sharedContentLeft).toBe((clientWidth - contentAxisWidth) / 2);
+      expect(sharedContentLeft + contentAxisWidth)
+        .toBe((clientWidth + contentAxisWidth) / 2);
+    }
+
     expect(toolbarRule).toMatch(/(?:^|[;{])\s*width:\s*100%\s*;/s);
     expect(browserRule).toMatch(/(?:^|[;{])\s*width:\s*100%\s*;/s);
     expect(cssPixels(goToFileRule, 'width')).toBe(199);
 
     const mobile = css.slice(css.indexOf('@media (max-width: 48rem)'));
+    const mobileRootRule = cssRule(mobile, ':root');
     const mobileWorkspaceRule = cssRule(mobile, '.workspace-grid');
+    expect(mobileRootRule).toMatch(/--shell-gutter:\s*var\(--space-3\)\s*;/s);
     expect(mobileWorkspaceRule).toMatch(/(?:^|[;{])\s*width:\s*100%\s*;/s);
     expect(mobileWorkspaceRule).toMatch(
       /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*;/s,

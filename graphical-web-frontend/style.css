@@ -34,7 +34,11 @@
   --space-4: 1rem;
   --space-5: 1.5rem;
   --space-6: 2rem;
-  --content-width: 84rem;
+  --content-axis-width: 1080px;
+  --shell-gutter: var(--space-5);
+  --shell-width: calc(
+    var(--content-axis-width) + var(--shell-gutter) + var(--shell-gutter)
+  );
   font-family: "Segoe UI Variable", "Aptos", Inter, ui-sans-serif, system-ui,
     -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
@@ -161,10 +165,10 @@ pre {
 
 .header-inner,
 .global-bar__inner {
-  width: min(100%, var(--content-width));
+  width: min(100%, var(--shell-width));
   min-height: 3rem;
   margin-inline: auto;
-  padding: 0.25rem var(--space-5);
+  padding: 0.25rem var(--shell-gutter);
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -229,9 +233,9 @@ pre {
 }
 
 .app-main {
-  width: min(100%, var(--content-width));
+  width: min(100%, var(--shell-width));
   margin-inline: auto;
-  padding: 0.75rem var(--space-5) 3rem;
+  padding: 0.75rem var(--shell-gutter) 3rem;
 }
 
 .context-bar {
@@ -1354,7 +1358,7 @@ pre {
 }
 
 .workspace-grid {
-  width: 1080px;
+  width: var(--content-axis-width);
   max-width: 100%;
   min-width: 0;
   margin-top: 8px;
@@ -2074,9 +2078,13 @@ button.file-browser-entry {
 }
 
 @media (max-width: 48rem) {
+  :root {
+    --shell-gutter: var(--space-3);
+  }
+
   .header-inner,
   .global-bar__inner {
-    padding-inline: var(--space-3);
+    padding-inline: var(--shell-gutter);
     gap: var(--space-2);
   }
 
@@ -2090,7 +2098,7 @@ button.file-browser-entry {
   }
 
   .app-main {
-    padding: 0.55rem var(--space-3) 2rem;
+    padding: 0.55rem var(--shell-gutter) 2rem;
   }
 
   .context-bar {

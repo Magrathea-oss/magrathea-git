@@ -268,8 +268,9 @@ describe('V8 repository visual/IA chrome (REQ-WEB-003)', () => {
 
     expect(missing, 'production V8 repository presentation rules must exist in style.css')
       .toEqual([]);
+    expect(css).toMatch(/--content-axis-width:\s*1080px;/s);
     expect(css).toMatch(
-      /\.workspace-grid\s*\{[^}]*width:\s*1080px;[^}]*max-width:\s*100%;[^}]*margin-inline:\s*auto;[^}]*grid-template-columns:\s*808px\s+244px;[^}]*gap:\s*28px;/s,
+      /\.workspace-grid\s*\{[^}]*width:\s*var\(--content-axis-width\);[^}]*max-width:\s*100%;[^}]*margin-inline:\s*auto;[^}]*grid-template-columns:\s*808px\s+244px;[^}]*gap:\s*28px;/s,
     );
     for (const obsolete of [
       '.snapshot-identity',
