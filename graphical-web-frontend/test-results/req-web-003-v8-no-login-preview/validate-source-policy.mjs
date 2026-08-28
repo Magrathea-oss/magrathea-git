@@ -14,6 +14,16 @@ function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
 }
 
+function immutableEvidenceTimestamp(report) {
+  const timestamp = report?.generatedAt;
+  if (typeof timestamp !== 'string'
+    || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/u.test(timestamp)
+    || !Number.isFinite(Date.parse(timestamp))) {
+    throw new Error('Green report does not contain a canonical immutable evidence timestamp');
+  }
+  return timestamp;
+}
+
 function occurrences(source, pattern) {
   return [...source.matchAll(pattern)].length;
 }
@@ -34,6 +44,7 @@ const [harnessBytes, reportText, main, previewMain, previewRequest, auth, halCli
 ]);
 const source = harnessBytes.toString('utf8');
 const report = JSON.parse(reportText);
+const generatedAt = immutableEvidenceTimestamp(report);
 const forbidden = {
   domClickCalls: occurrences(source, /\.\s*click\s*\(/gu),
   directLocationAssignments: occurrences(source, /\b(?:window\.)?location(?:\.href)?\s*=(?!=)/gu),
@@ -116,7 +127,7 @@ invariant(vitePreview.includes("outDir: 'dist-visual-preview'")
 const validation = {
   schema: 'req-web-003-v8-source-policy-validation-v1',
   status: 'PASS',
-  generatedAt: new Date().toISOString(),
+  generatedAt,
   harnessSha256: sha256(harnessBytes),
   actionCount: allActionNames.length,
   pointerActionCount: report.actions.length,

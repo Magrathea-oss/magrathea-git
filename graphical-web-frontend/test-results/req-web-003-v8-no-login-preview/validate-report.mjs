@@ -104,6 +104,16 @@ function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
 }
 
+function immutableEvidenceTimestamp(report) {
+  const timestamp = report?.generatedAt;
+  if (typeof timestamp !== 'string'
+    || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/u.test(timestamp)
+    || !Number.isFinite(Date.parse(timestamp))) {
+    throw new Error('Green report does not contain a canonical immutable evidence timestamp');
+  }
+  return timestamp;
+}
+
 function clone(value) {
   return structuredClone(value);
 }
@@ -565,6 +575,7 @@ const [
 const green = JSON.parse(greenBytes);
 const red = JSON.parse(redBytes);
 const deploymentManifest = JSON.parse(deploymentManifestBytes);
+const generatedAt = immutableEvidenceTimestamp(green);
 const greenFindings = validateGreenModel(green);
 const redFindings = validateRedModel(red);
 const lifecycleFindings = validateLifecycle(red, green);
@@ -610,7 +621,7 @@ if (allFindings.length > 0) {
 const selfTest = {
   schema: 'req-web-003-v8-validator-self-test-v1',
   status: 'PASS',
-  generatedAt: new Date().toISOString(),
+  generatedAt,
   caseCount: selfTestCases.length,
   cases: selfTestCases,
 };
@@ -618,7 +629,7 @@ await writeFile(selfTestPath, `${JSON.stringify(selfTest, null, 2)}\n`);
 const validation = {
   schema: 'req-web-003-v8-report-validation-v1',
   status: 'PASS',
-  generatedAt: new Date().toISOString(),
+  generatedAt,
   baselineId: BASELINE_ID,
   greenReportSha256: sha256(greenBytes),
   redReportSha256: sha256(redBytes),

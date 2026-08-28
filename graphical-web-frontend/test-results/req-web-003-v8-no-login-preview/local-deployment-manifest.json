@@ -8,7 +8,7 @@
     "gherkinWidthRefinementCommit": "acbcdde113d6a2db10769b26d950e3a0ef177fb9",
     "productionCommit": "2b166dc1d8ba6c25861b84510bb1e9f40909746f"
   },
-  "generatedAt": "2026-08-28T09:22:01.197Z",
+  "generatedAt": "2026-08-28T08:12:25.465Z",
   "sourceDirectory": "graphical-web-frontend/dist-visual-preview",
   "deployTarget": "/home/pop/magrathea-spa-visual/app",
   "fileCount": 20,

@@ -17,6 +17,16 @@ function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
 }
 
+function immutableEvidenceTimestamp(report) {
+  const timestamp = report?.generatedAt;
+  if (typeof timestamp !== 'string'
+    || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/u.test(timestamp)
+    || !Number.isFinite(Date.parse(timestamp))) {
+    throw new Error('Green report does not contain a canonical immutable evidence timestamp');
+  }
+  return timestamp;
+}
+
 async function collect(current = root) {
   const entries = await readdir(current, { withFileTypes: true });
   const files = [];
@@ -78,7 +88,7 @@ const manifest = {
     gherkinWidthRefinementCommit: 'acbcdde113d6a2db10769b26d950e3a0ef177fb9',
     productionCommit: '2b166dc1d8ba6c25861b84510bb1e9f40909746f',
   },
-  generatedAt: new Date().toISOString(),
+  generatedAt: immutableEvidenceTimestamp(report),
   status: 'validated',
   redGreen: {
     redOutcome: redReport.outcome,

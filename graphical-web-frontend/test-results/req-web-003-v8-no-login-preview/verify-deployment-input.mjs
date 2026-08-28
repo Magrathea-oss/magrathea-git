@@ -8,6 +8,7 @@ const evidenceRoot = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const frontendRoot = resolve(evidenceRoot, '../..');
 const distRoot = resolve(frontendRoot, 'dist-visual-preview');
 const outputPath = resolve(evidenceRoot, 'local-deployment-manifest.json');
+const greenReportPath = resolve(evidenceRoot, 'green', 'report.json');
 const baselineId = 'BL-REQWEB-V8-PRODUCTION-COMPLETION-v1';
 const baselineReceiptSha256 = 'b9e0fb8ebb16651dd44692b1cf6f9c8668e25982ae2e47972a06478d8542bef9';
 
@@ -17,6 +18,18 @@ function invariant(condition, message) {
 
 function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
+}
+
+function immutableEvidenceTimestamp(report) {
+  const timestamp = report?.generatedAt;
+  invariant(report?.status === 'validated'
+    && report?.outcome === 'GREEN'
+    && report?.baselineId === baselineId
+    && typeof timestamp === 'string'
+    && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/u.test(timestamp)
+    && Number.isFinite(Date.parse(timestamp)),
+  'Green report does not bind a canonical immutable evidence timestamp');
+  return timestamp;
 }
 
 function credentialMaterial(source) {
@@ -113,6 +126,8 @@ invariant(iconManifest.productionImplementation?.receiptId === baselineId
 invariant((iconManifest.assets ?? []).length === 14, 'Expected 14 authorized icon assets');
 invariant(!(iconManifest.assets ?? []).some((asset) => /refresh/iu.test(asset.semanticId)), 'Refresh icon remains registered');
 
+const greenReport = JSON.parse(await readFile(greenReportPath, 'utf8'));
+const generatedAt = immutableEvidenceTimestamp(greenReport);
 const manifest = {
   schema: 'req-web-003-v8-deployment-input-manifest-v1',
   baselineId,
@@ -123,7 +138,7 @@ const manifest = {
     gherkinWidthRefinementCommit: 'acbcdde113d6a2db10769b26d950e3a0ef177fb9',
     productionCommit: '2b166dc1d8ba6c25861b84510bb1e9f40909746f',
   },
-  generatedAt: new Date().toISOString(),
+  generatedAt,
   sourceDirectory: 'graphical-web-frontend/dist-visual-preview',
   deployTarget: '/home/pop/magrathea-spa-visual/app',
   fileCount: files.length,

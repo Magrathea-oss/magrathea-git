@@ -1,7 +1,7 @@
 {
   "schema": "req-web-003-v8-evidence-sanitization-self-test-v1",
   "status": "PASS",
-  "generatedAt": "2026-08-28T09:22:01.569Z",
+  "generatedAt": "2026-08-28T08:12:25.465Z",
   "caseCount": 13,
   "negativeCaseCount": 9,
   "positiveCaseCount": 3,

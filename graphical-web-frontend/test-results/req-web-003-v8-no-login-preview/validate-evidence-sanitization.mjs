@@ -10,6 +10,7 @@ const repositoryRoot = resolve(root, '..', '..', '..');
 const outputPath = resolve(root, 'evidence-sanitization-validation.json');
 const selfTestOutputPath = resolve(root, 'evidence-sanitization-self-test.json');
 const deploymentPathsPath = resolve(root, 'deployment-paths.json');
+const greenReportPath = resolve(root, 'green', 'report.json');
 const verify = process.argv.includes('--verify');
 const generatedRelativePaths = new Set([
   'evidence-sanitization-validation.json',
@@ -22,6 +23,19 @@ const textExtensions = new Set([
 
 function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
+}
+
+async function immutableEvidenceTimestamp() {
+  const report = JSON.parse(await readFile(greenReportPath, 'utf8'));
+  const timestamp = report?.generatedAt;
+  if (report?.status !== 'validated'
+    || report?.outcome !== 'GREEN'
+    || typeof timestamp !== 'string'
+    || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/u.test(timestamp)
+    || !Number.isFinite(Date.parse(timestamp))) {
+    throw new Error('Green report does not bind a canonical immutable evidence timestamp');
+  }
+  return timestamp;
 }
 
 function normalizedPath(value) {
@@ -196,7 +210,7 @@ function isTextEvidence(path, bytes) {
   return textExtensions.has(extname(path).toLowerCase()) && !bytes.includes(0);
 }
 
-async function runSelfTests(context) {
+async function runSelfTests(context, generatedAt) {
   const joinPosix = (...parts) => `/${parts.join('/')}`;
   const testerVector = joinPosix('home', '<private-user>', 'workspace', 'private-project');
   const linuxVector = joinPosix('home', 'alice', 'work', 'private-repository');
@@ -263,7 +277,7 @@ async function runSelfTests(context) {
   return {
     schema: 'req-web-003-v8-evidence-sanitization-self-test-v1',
     status: 'PASS',
-    generatedAt: new Date().toISOString(),
+    generatedAt,
     caseCount: cases.length,
     negativeCaseCount: cases.filter((testCase) => testCase.expectation === 'REJECT').length,
     positiveCaseCount: cases.filter((testCase) => testCase.expectation === 'ACCEPT').length,
@@ -362,7 +376,8 @@ async function main() {
     approvedRemoteRoots: await approvedRemoteRoots(),
     privateRoots: privateRoots(),
   };
-  const selfTest = await runSelfTests(context);
+  const generatedAt = await immutableEvidenceTimestamp();
+  const selfTest = await runSelfTests(context, generatedAt);
   if (!verify) await writeFile(selfTestOutputPath, `${JSON.stringify(selfTest, null, 2)}\n`);
   const scan = await scanEvidence(context);
   failIfFindings(scan);
@@ -392,7 +407,7 @@ async function main() {
   const validation = {
     schema: 'req-web-003-v8-evidence-sanitization-validation-v2',
     status: 'PASS',
-    generatedAt: new Date().toISOString(),
+    generatedAt,
     scannedFileCount: scan.inventory.length,
     textScannedFileCount: scan.inventory.filter((file) => file.textScanned).length,
     sensitiveValueFindingCount: scan.totals.sensitive,
