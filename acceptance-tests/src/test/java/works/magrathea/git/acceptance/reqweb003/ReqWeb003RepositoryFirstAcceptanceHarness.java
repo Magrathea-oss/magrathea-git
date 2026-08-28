@@ -981,6 +981,14 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         v8().assertMobileSharedGutters(width, height);
     }
 
+    void assertV9ResponsiveBoundaryAtPhysicalViewports(
+            String overflowRegion,
+            String overflowLabel,
+            List<Map<String, String>> rows) {
+        v8().assertResponsiveBoundaryAtPhysicalViewports(
+                overflowRegion, overflowLabel, rows);
+    }
+
     void assertV8DesktopRoundingWithinOnePixel() {
         v8().assertDesktopRoundingWithinOnePixel(
                 V8_GEOMETRY_GHERKIN_COMMIT,
@@ -4504,9 +4512,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         Path frontendRoot = repositoryRoot().resolve("graphical-web-frontend");
         Path outputRoot = frontendRoot.resolve("dist-visual-preview").normalize();
         Path indexFile = outputRoot.resolve("index.html");
-        if (!Files.isRegularFile(indexFile)) {
-            generateVisualPreview(frontendRoot);
-        }
+        generateVisualPreview(frontendRoot);
 
         String index = Files.readString(indexFile, StandardCharsets.UTF_8);
         String script = extractPath(

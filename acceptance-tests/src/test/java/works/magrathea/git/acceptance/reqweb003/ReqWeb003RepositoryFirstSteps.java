@@ -646,6 +646,23 @@ public final class ReqWeb003RepositoryFirstSteps {
     }
 
     @Then(
+            "at each listed physical browser viewport the repository template fits within the"
+                    + " browser's actual CSS client width, preserves its shared gutters and normal"
+                    + " document flow, and has zero page-level horizontal overflow and no clipped"
+                    + " active targets; where the toolbar cannot retain its desktop morphology,"
+                    + " only the {string} region labelled {string} may overflow horizontally,"
+                    + " never the page:")
+    public void responsiveBoundaryFitsActualClientWidth(
+            String overflowRegion,
+            String overflowLabel,
+            DataTable table) {
+        harness.assertV9ResponsiveBoundaryAtPhysicalViewports(
+                overflowRegion,
+                overflowLabel,
+                table.asMaps(String.class, String.class));
+    }
+
+    @Then(
             "at {int} by {int} pixels primary content precedes the sidebar, visible labels remain"
                     + " present, and the planned-toolbar strip labelled {string} is the only"
                     + " horizontal overflow region")

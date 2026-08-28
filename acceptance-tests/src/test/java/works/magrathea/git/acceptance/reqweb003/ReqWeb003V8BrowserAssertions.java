@@ -74,6 +74,33 @@ final class ReqWeb003V8BrowserAssertions {
     private static final Map<String, List<Integer>> V9_EXPECTED_COMMON_AXES = Map.of(
             "1311x790", List.of(1296, 108, 1188),
             "1440x900", List.of(1440, 180, 1260));
+    private static final String V9_RESPONSIVE_OVERFLOW_SELECTOR =
+            ".planned-toolbar-scroll";
+    private static final List<PhysicalViewport> V9_RESPONSIVE_BOUNDARY_VIEWPORTS = List.of(
+            new PhysicalViewport(800, 790),
+            new PhysicalViewport(1023, 790),
+            new PhysicalViewport(1024, 790),
+            new PhysicalViewport(1025, 790),
+            new PhysicalViewport(1127, 790),
+            new PhysicalViewport(1128, 790));
+    private static final List<String> V9_RESPONSIVE_SURFACE_KEYS = List.of(
+            "globalHeaderContent",
+            "contextBar",
+            "repositoryIdentity",
+            "repositoryTabs",
+            "workspaceGrid",
+            "repositoryPrimary",
+            "repositoryToolbar",
+            "fileFrame",
+            "readmeSurface",
+            "readmeContent",
+            "sidebar");
+    private static final List<String> V9_RESPONSIVE_SHARED_GUTTER_KEYS = List.of(
+            "globalHeaderContent",
+            "contextBar",
+            "repositoryIdentity",
+            "repositoryTabs",
+            "workspaceGrid");
 
     private final ReqWeb003CdpBrowser browser;
     private final byte[] packagedIndex;
@@ -879,6 +906,67 @@ final class ReqWeb003V8BrowserAssertions {
                         + "; primaryAboveSidebar=" + evidence.get("primaryAboveSidebar"));
     }
 
+    void assertResponsiveBoundaryAtPhysicalViewports(
+            String overflowRegion,
+            String overflowLabel,
+            List<Map<String, String>> rows) {
+        requireEquals(V9_RESPONSIVE_OVERFLOW_SELECTOR, overflowRegion,
+                "approved V9 responsive overflow region");
+        requireEquals(MOBILE_OVERFLOW_LABEL, overflowLabel,
+                "approved V9 responsive overflow label");
+        requireEquals(
+                V9_RESPONSIVE_BOUNDARY_VIEWPORTS.stream()
+                        .map(viewport -> Map.of(
+                                "physical browser viewport", viewport.tableValue()))
+                        .toList(),
+                rows,
+                "approved V9 responsive physical viewport table");
+
+        Map<String, Map<String, Object>> measurements = new LinkedHashMap<>();
+        List<String> violations = new ArrayList<>();
+        for (PhysicalViewport viewport : V9_RESPONSIVE_BOUNDARY_VIEWPORTS) {
+            try {
+                browser.setPhysicalViewport(viewport.width(), viewport.height());
+                browser.waitForExpression(
+                        "Boolean(document.querySelector('.global-bar__inner'))"
+                                + " && Boolean(document.querySelector('.workspace-grid'))"
+                                + " && Boolean(document.querySelector('.repository-sidebar'))"
+                                + " && Boolean(document.querySelector("
+                                + "'.repository-readme-content'))",
+                        "V9 responsive repository surfaces at " + viewport.key());
+                browser.evaluate("new Promise((resolve) => requestAnimationFrame("
+                        + "() => requestAnimationFrame(() => resolve(true))))");
+                Map<String, Object> evidence = browser.evaluateMap(
+                        v9ResponsiveBoundaryExpression());
+                measurements.put(viewport.key(),
+                        responsiveBoundaryMeasurement(evidence));
+                collectResponsiveBoundaryViolations(
+                        viewport, evidence, overflowLabel, violations);
+            } catch (AssertionError | RuntimeException captureFailure) {
+                Map<String, Object> failure = new LinkedHashMap<>();
+                failure.put("captureFailure",
+                        captureFailure.getClass().getSimpleName() + ": "
+                                + captureFailure.getMessage());
+                measurements.put(viewport.key(), failure);
+                violations.add(viewport.key() + " capture failed: "
+                        + captureFailure.getMessage());
+            }
+        }
+        try {
+            browser.setViewport(1440, 900, false);
+        } catch (AssertionError | RuntimeException restoreFailure) {
+            violations.add("desktop viewport restoration failed: "
+                    + restoreFailure.getMessage());
+        }
+
+        require(violations.isEmpty(),
+                "V9 responsive boundary failed after all " + measurements.size() + "/"
+                        + V9_RESPONSIVE_BOUNDARY_VIEWPORTS.size()
+                        + " listed physical viewports were measured with a one-CSS-pixel"
+                        + " page/edge tolerance; measurements=" + measurements
+                        + "; violations=" + violations);
+    }
+
     void assertDesktopRoundingWithinOnePixel(
             String gherkinCommit,
             int expectedWorkspaceWidth,
@@ -1623,6 +1711,265 @@ final class ReqWeb003V8BrowserAssertions {
                 """;
     }
 
+    private static String v9ResponsiveBoundaryExpression() {
+        return """
+                (() => {
+                  const numeric = (value) => Number.parseFloat(value || '0');
+                  const visible = (node) => {
+                    if (!node) return false;
+                    const box = node.getBoundingClientRect();
+                    const style = getComputedStyle(node);
+                    return box.width > 0 && box.height > 0
+                      && style.display !== 'none' && style.visibility !== 'hidden'
+                      && Number(style.opacity) > 0;
+                  };
+                  const surface = (node, content = false) => {
+                    if (!node) return { present: false, visible: false,
+                      left: -1, right: -1, width: -1, position: '',
+                      transform: '', normalFlow: false };
+                    const box = node.getBoundingClientRect();
+                    const style = getComputedStyle(node);
+                    const left = content ? box.left + numeric(style.borderLeftWidth)
+                      + numeric(style.paddingLeft) : box.left;
+                    const right = content ? box.right - numeric(style.borderRightWidth)
+                      - numeric(style.paddingRight) : box.right;
+                    return {
+                      present: true,
+                      visible: visible(node),
+                      left,
+                      right,
+                      width: right - left,
+                      position: style.position,
+                      transform: style.transform,
+                      normalFlow: node.isConnected
+                        && !['absolute', 'fixed'].includes(style.position)
+                        && style.transform === 'none'
+                    };
+                  };
+                  const labelFor = (node) => node.closest('.planned-toolbar-region')
+                    ?.querySelector('.planned-overflow-label') ?? null;
+                  const clientWidth = document.documentElement.clientWidth;
+                  const documentScrollWidth = document.documentElement.scrollWidth;
+                  const bodyScrollWidth = document.body.scrollWidth;
+                  const pageScrollWidth = Math.max(
+                    documentScrollWidth, bodyScrollWidth);
+                  const activeTargets = [...new Set([...document.querySelectorAll(
+                    'a[href],button:not(:disabled),input:not(:disabled),'
+                    + 'select:not(:disabled),textarea:not(:disabled),summary,'
+                    + '[role="button"]:not([aria-disabled="true"]),[role="link"]')])]
+                    .filter(visible).map((node) => {
+                      const box = node.getBoundingClientRect();
+                      const text = node.textContent.replace(/\\s+/g, ' ').trim();
+                      return {
+                        name: node.getAttribute('aria-label') || text.slice(0, 80)
+                          || `${node.tagName.toLowerCase()}${node.id ? `#${node.id}` : ''}`,
+                        left: box.left,
+                        right: box.right,
+                        width: box.width,
+                        clipped: box.left < -1 || box.right > clientWidth + 1
+                      };
+                    });
+                  const globalHeader = document.querySelector('.global-bar__inner');
+                  const contextBar = document.querySelector('.context-bar');
+                  const identity = document.querySelector('.repository-identity');
+                  const tabs = document.querySelector('.repository-tabs');
+                  const workspace = document.querySelector('.workspace-grid');
+                  const primary = document.querySelector('.repository-primary');
+                  const toolbar = document.querySelector('.repository-toolbar');
+                  const frame = document.querySelector('.code-browser');
+                  const readme = document.querySelector('.project-document');
+                  const readmeContent = document.querySelector(
+                    '.repository-readme-content');
+                  const sidebar = document.querySelector('.repository-sidebar');
+                  const follows = (left, right) => Boolean(left && right
+                    && (left.compareDocumentPosition(right)
+                      & Node.DOCUMENT_POSITION_FOLLOWING));
+                  const horizontalScrollRegions = [...document.querySelectorAll('body *')]
+                    .filter(visible).filter((node) => {
+                      const style = getComputedStyle(node);
+                      return node.scrollWidth > node.clientWidth + 1
+                        && ['auto', 'scroll'].includes(style.overflowX);
+                    }).map((node) => {
+                      const label = labelFor(node);
+                      return {
+                        className: String(node.className),
+                        scrollWidth: node.scrollWidth,
+                        clientWidth: node.clientWidth,
+                        overflowPixels: node.scrollWidth - node.clientWidth,
+                        overflowX: getComputedStyle(node).overflowX,
+                        selectorExact: node.matches('.planned-toolbar-scroll')
+                          && node.classList.length === 1,
+                        label: label?.textContent.trim() ?? '',
+                        labelVisible: visible(label)
+                      };
+                    });
+                  return {
+                    outerWidth,
+                    outerHeight,
+                    innerWidth,
+                    innerHeight,
+                    clientWidth,
+                    documentScrollWidth,
+                    bodyScrollWidth,
+                    pageScrollWidth,
+                    documentOverflowPixels: Math.max(
+                      0, documentScrollWidth - clientWidth),
+                    pageOverflowPixels: Math.max(0, pageScrollWidth - clientWidth),
+                    activeTargets,
+                    surfaces: {
+                      globalHeaderContent: surface(globalHeader, true),
+                      contextBar: surface(contextBar),
+                      repositoryIdentity: surface(identity),
+                      repositoryTabs: surface(tabs),
+                      workspaceGrid: surface(workspace),
+                      repositoryPrimary: surface(primary),
+                      repositoryToolbar: surface(toolbar),
+                      fileFrame: surface(frame),
+                      readmeSurface: surface(readme),
+                      readmeContent: surface(readmeContent),
+                      sidebar: surface(sidebar)
+                    },
+                    normalFlowOrder: follows(identity, tabs)
+                      && follows(tabs, workspace) && follows(primary, sidebar),
+                    horizontalScrollRegions
+                  };
+                })()
+                """;
+    }
+
+    private static void collectResponsiveBoundaryViolations(
+            PhysicalViewport viewport,
+            Map<String, Object> evidence,
+            String expectedOverflowLabel,
+            List<String> violations) {
+        String key = viewport.key();
+        if (number(evidence, "outerWidth") != viewport.width()
+                || number(evidence, "outerHeight") != viewport.height()) {
+            violations.add(key + " physical viewport mismatch: outer="
+                    + evidence.get("outerWidth") + "x" + evidence.get("outerHeight"));
+        }
+        double clientWidth = numberValue(evidence.get("clientWidth"));
+        double documentOverflow = numberValue(evidence.get("documentOverflowPixels"));
+        double pageOverflow = numberValue(evidence.get("pageOverflowPixels"));
+        if (documentOverflow > 1 || pageOverflow > 1) {
+            violations.add(key + " page overflow: clientWidth="
+                    + cssNumber(clientWidth) + " documentScrollWidth="
+                    + evidence.get("documentScrollWidth")
+                    + " documentOverflowPixels=" + cssNumber(documentOverflow)
+                    + " bodyScrollWidth=" + evidence.get("bodyScrollWidth")
+                    + " pageScrollWidth=" + evidence.get("pageScrollWidth")
+                    + " pageOverflowPixels=" + cssNumber(pageOverflow));
+        }
+
+        List<Map<String, Object>> clippedTargets = mapList(evidence.get("activeTargets"))
+                .stream().filter(target -> booleanValue(target.get("clipped"))).toList();
+        if (!clippedTargets.isEmpty()) {
+            violations.add(key + " clipped active targets=" + clippedTargets.stream()
+                    .map(target -> string(target, "name") + "@" + axis(target))
+                    .toList());
+        }
+
+        Map<String, Object> surfaces = map(evidence.get("surfaces"));
+        for (String surfaceKey : V9_RESPONSIVE_SURFACE_KEYS) {
+            Object rawSurface = surfaces.get(surfaceKey);
+            if (!(rawSurface instanceof Map<?, ?>)) {
+                violations.add(key + " missing shared repository surface " + surfaceKey);
+                continue;
+            }
+            Map<String, Object> measured = map(rawSurface);
+            if (!booleanValue(measured.get("present"))
+                    || !booleanValue(measured.get("visible"))) {
+                violations.add(key + " absent/hidden shared repository surface "
+                        + surfaceKey + "=" + measured);
+                continue;
+            }
+            double left = numberValue(measured.get("left"));
+            double right = numberValue(measured.get("right"));
+            if (left < -1 || right > clientWidth + 1) {
+                violations.add(key + " shared repository surface outside client width: "
+                        + surfaceKey + "=" + axis(measured)
+                        + " clientWidth=" + cssNumber(clientWidth));
+            }
+            if (!booleanValue(measured.get("normalFlow"))) {
+                violations.add(key + " shared repository surface left normal flow: "
+                        + surfaceKey + " position=" + measured.get("position")
+                        + " transform=" + measured.get("transform"));
+            }
+        }
+        if (!booleanValue(evidence.get("normalFlowOrder"))) {
+            violations.add(key + " repository identity/tabs/workspace/primary/sidebar"
+                    + " source order is not normal flow");
+        }
+
+        Object rawReference = surfaces.get("globalHeaderContent");
+        if (rawReference instanceof Map<?, ?>) {
+            Map<String, Object> reference = map(rawReference);
+            for (String surfaceKey : V9_RESPONSIVE_SHARED_GUTTER_KEYS) {
+                Object rawSurface = surfaces.get(surfaceKey);
+                if (!(rawSurface instanceof Map<?, ?>)) continue;
+                Map<String, Object> measured = map(rawSurface);
+                double leftDelta = Math.abs(numberValue(measured.get("left"))
+                        - numberValue(reference.get("left")));
+                double rightDelta = Math.abs(numberValue(measured.get("right"))
+                        - numberValue(reference.get("right")));
+                if (leftDelta > 1 || rightDelta > 1) {
+                    violations.add(key + " shared-gutter drift: " + surfaceKey
+                            + "=" + axis(measured) + " shared=" + axis(reference)
+                            + " leftDelta=" + cssNumber(leftDelta)
+                            + " rightDelta=" + cssNumber(rightDelta));
+                }
+            }
+        }
+
+        List<Map<String, Object>> scrollRegions =
+                mapList(evidence.get("horizontalScrollRegions"));
+        if (scrollRegions.size() > 1) {
+            violations.add(key + " has more than one horizontal scroll region: "
+                    + scrollRegions);
+        }
+        for (Map<String, Object> region : scrollRegions) {
+            if (!booleanValue(region.get("selectorExact"))
+                    || !booleanValue(region.get("labelVisible"))
+                    || !expectedOverflowLabel.equals(region.get("label"))) {
+                violations.add(key + " unauthorized or unlabelled horizontal scroll region: "
+                        + region);
+            }
+        }
+    }
+
+    private static Map<String, Object> responsiveBoundaryMeasurement(
+            Map<String, Object> evidence) {
+        Map<String, Object> measurement = new LinkedHashMap<>();
+        measurement.put("outer", evidence.get("outerWidth") + "x"
+                + evidence.get("outerHeight"));
+        measurement.put("innerWidth", evidence.get("innerWidth"));
+        measurement.put("clientWidth", evidence.get("clientWidth"));
+        measurement.put("documentScrollWidth", evidence.get("documentScrollWidth"));
+        measurement.put("bodyScrollWidth", evidence.get("bodyScrollWidth"));
+        measurement.put("pageScrollWidth", evidence.get("pageScrollWidth"));
+        measurement.put("documentOverflowPixels",
+                evidence.get("documentOverflowPixels"));
+        measurement.put("pageOverflowPixels", evidence.get("pageOverflowPixels"));
+        List<Map<String, Object>> activeTargets = mapList(evidence.get("activeTargets"));
+        measurement.put("visibleActiveTargets", activeTargets.size());
+        measurement.put("clippedActiveTargets", activeTargets.stream()
+                .filter(target -> booleanValue(target.get("clipped")))
+                .map(target -> string(target, "name") + "@" + axis(target)).toList());
+        Map<String, Object> surfaces = map(evidence.get("surfaces"));
+        Map<String, String> surfaceAxes = new LinkedHashMap<>();
+        for (String surfaceKey : V9_RESPONSIVE_SURFACE_KEYS) {
+            Map<String, Object> measured = map(surfaces.get(surfaceKey));
+            surfaceAxes.put(surfaceKey, axis(measured) + ",position="
+                    + measured.get("position") + ",normalFlow="
+                    + measured.get("normalFlow"));
+        }
+        measurement.put("surfaceAxes", surfaceAxes);
+        measurement.put("normalFlowOrder", evidence.get("normalFlowOrder"));
+        measurement.put("horizontalScrollRegions",
+                evidence.get("horizontalScrollRegions"));
+        return measurement;
+    }
+
     private static void assertV9CommonAxisCapture(
             String viewport, Map<String, Object> evidence) {
         Map<String, Object> outer = map(evidence.get("outerSurfaces"));
@@ -1882,6 +2229,16 @@ final class ReqWeb003V8BrowserAssertions {
                         && numberValue(evidence.get("trailingSlot")) <= 1,
                 "V8 28px column gap or final Add-file/Code geometry mismatch at " + viewport
                         + "; observed=" + evidence);
+    }
+
+    private record PhysicalViewport(int width, int height) {
+        String key() {
+            return width + "x" + height;
+        }
+
+        String tableValue() {
+            return width + " by " + height + " pixels";
+        }
     }
 
     private static String controlExpression(String id) {
