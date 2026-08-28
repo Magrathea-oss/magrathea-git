@@ -723,7 +723,6 @@ describe('repository page presentation (REQ-WEB-001)', () => {
       goCommits() { invoked.push('commits'); },
       goPullRequests() { invoked.push('pull-requests'); },
       goGroup() { invoked.push('group'); },
-      goRepository() { invoked.push('repository'); },
       openDirectory() {},
       openFile() {},
     };
@@ -778,23 +777,20 @@ describe('repository page presentation (REQ-WEB-001)', () => {
     const contextualLinks = allElements(region).filter((node) => (
       node.tagName === 'A' && /advertised-link/.test(node.className)
     ));
-    const refresh = allElements(region).find((node) => (
-      node.tagName === 'BUTTON'
-      && node.getAttribute('data-widget-id') === 'refresh-repository-action'
-    ));
     expect.soft(primaryLinks, 'inactive code relations belong in the primary repository nav')
       .toHaveLength(2);
     expect.soft(currentTab?.tagName, 'the current Code destination is non-interactive')
       .toBe('SPAN');
     expect.soft(contextualLinks, 'repository collection stays a canonical contextual link')
       .toHaveLength(1);
-    expect.soft(refresh?.tagName, 'repository refresh stays a keyboard-operable button')
-      .toBe('BUTTON');
+    expect.soft(allElements(region).some((node) => (
+      /refresh/i.test(node.getAttribute('data-widget-id') ?? '')
+    )), 'removed repository reread action must stay absent').toBe(false);
     expect.soft(invoked, 'no router action runs before activation').toHaveLength(0);
 
-    // Inactive section links, collection navigation, and refresh must all carry
-    // working router activation. The current Code tab deliberately carries none.
-    for (const control of [...primaryLinks, ...contextualLinks, refresh]) {
+    // Inactive section links and collection navigation carry working router
+    // activation. The current Code tab deliberately carries none.
+    for (const control of [...primaryLinks, ...contextualLinks]) {
       const handlers = control.listeners?.get?.('click') ?? [];
       expect.soft(
         handlers.length,
@@ -804,12 +800,11 @@ describe('repository page presentation (REQ-WEB-001)', () => {
     }
 
     expect.soft(invoked.length, 'every actionable repository control must reach a router action')
-      .toBe(4);
+      .toBe(3);
     expect.soft(invoked).not.toContain('code');
     expect.soft(invoked).toContain('commits');
     expect.soft(invoked).toContain('pull-requests');
     expect.soft(invoked).toContain('group');
-    expect.soft(invoked).toContain('repository');
   });
 
   it('withholds the file workbench when no exact commit identity can open blobs (AC-LINK-1)', () => {

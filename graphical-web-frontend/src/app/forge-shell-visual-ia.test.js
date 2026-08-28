@@ -2,13 +2,11 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { readFile } from 'node:fs/promises';
 import { renderRepositoriesView } from './views/repositories.js';
 
-// GitHub-familiar VISUAL/IA contract (REQ-WEB-003).
+// V8 repository VISUAL/IA contract (REQ-WEB-003).
 //
-// This suite certifies the presentation layer that the lower-level
-// forge-shell-presentation contract deliberately does not: header information
-// architecture, repository tab chrome, file-browser/tree styling, commit-list
-// styling, and responsive mobile layout. It complements (never replaces) the
-// semantic presentation contract.
+// This suite certifies compact morphology, content-first source order, local
+// identity, inert planned disclosures, and responsive overflow behavior. It
+// complements rather than replaces the semantic presentation contract.
 
 class TestElement {
   constructor(tagName) {
@@ -199,7 +197,7 @@ function repositoryTabChromeState() {
   };
 }
 
-describe('GitHub-familiar visual/IA chrome (REQ-WEB-003)', () => {
+describe('V8 repository visual/IA chrome (REQ-WEB-003)', () => {
   beforeEach(() => installTestDocument());
 
   it('keeps the slim global bar to the approved Magrathea brand and Catalog destination', async () => {
@@ -245,38 +243,47 @@ describe('GitHub-familiar visual/IA chrome (REQ-WEB-003)', () => {
       .toBe(true);
   });
 
-  it('defines the flat V3 repository workbench without obsolete hero or list-card rules', async () => {
+  it('defines the compact V8 grid and removes obsolete V3 cards, pulse, and runway rules', async () => {
     const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
     const requiredRules = [
       '.repository-identity',
-      '.snapshot-identity',
       '.section-tabs',
-      '.section-tab',
-      '.workspace-layout',
-      '.workbench-toolbar',
-      '.file-table',
+      '.workspace-grid',
+      '.repository-primary',
+      '.repository-toolbar',
+      '.planned-toolbar-scroll',
+      '.control-shape',
+      '.code-browser',
+      '.commit-row',
+      '.file-row',
       '.file-browser-entry',
       '.project-document',
       '.repository-sidebar',
-      '.pulse-metrics',
-      '.planned-item',
+      '.planned-summary',
       '.file-blob',
       '.commit-list',
       '.commit-item',
     ];
     const missing = requiredRules.filter((rule) => !css.includes(rule));
 
-    expect(missing, 'production V3 repository presentation rules must exist in style.css')
+    expect(missing, 'production V8 repository presentation rules must exist in style.css')
       .toEqual([]);
     expect(css).toMatch(
-      /\.workspace-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(/s,
+      /\.workspace-grid\s*\{[^}]*width:\s*1080px;[^}]*max-width:\s*100%;[^}]*margin-inline:\s*auto;[^}]*grid-template-columns:\s*808px\s+244px;[^}]*gap:\s*28px;/s,
     );
-    expect(css).not.toContain('.repository-header.page-heading');
-    expect(css).not.toContain('.file-browser-list');
-    expect(css).not.toContain('.file-browser-item');
+    for (const obsolete of [
+      '.snapshot-identity',
+      '.workspace-layout',
+      '.workbench-toolbar',
+      '.rail-widget',
+      '.pulse-metrics',
+      '.planned-item',
+    ]) {
+      expect(css).not.toContain(obsolete);
+    }
   });
 
-  it('pins accessible V3 tokens, active microcopy contrast, focus and forced-color support', async () => {
+  it('pins accessible V8 tokens, contrast, focus, and forced-color support', async () => {
     const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
     const focusOnLight = cssHexToken(css, 'focus-on-light');
     const focusOnDark = cssHexToken(css, 'focus-on-dark');
@@ -314,20 +321,22 @@ describe('GitHub-familiar visual/IA chrome (REQ-WEB-003)', () => {
     expect(forcedColors).toMatch(/:focus-visible[^{}]*\{[^}]*outline:\s*3px\s+solid\s+Highlight;/s);
   });
 
-  it('keeps Latest commit microcopy readable on its accent hover surface', async () => {
+  it('pins the exact V8 control, commit-row, file-row, and Code silhouette morphology', async () => {
     const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
-    const latestCommitMicrocopyRule = css.match(
-      /\.latest-commit-summary\s+\.context-fact__copy\s*>\s*span:first-child\s*\{[^}]*\}/s,
-    )?.[0] ?? '';
-    const linkedFactHoverRule = css.match(/\.context-fact--link:hover\s*\{[^}]*\}/s)?.[0] ?? '';
-    const foreground = cssHexToken(css, 'accent-strong');
-    const background = cssHexToken(css, 'surface-accent');
+    const control = css.match(/\.control-shape\s*\{[^}]*\}/s)?.[0] ?? '';
+    const code = css.match(/\.planned-control--code\s*\{[^}]*\}/s)?.[0] ?? '';
+    const primary = css.match(/\.control-shape--primary\s*\{[^}]*\}/s)?.[0] ?? '';
+    const commit = css.match(/\.commit-row\s*\{[^}]*\}/s)?.[0] ?? '';
+    const file = css.match(/\.file-row\s*\{[^}]*\}/s)?.[0] ?? '';
 
-    expect(latestCommitMicrocopyRule).toMatch(/color:\s*var\(--accent-strong\);/);
-    expect(linkedFactHoverRule).toMatch(/background:\s*var\(--surface-accent\);/);
-    expect(foreground).toBe('#075f59');
-    expect(background).toBe('#e2f1ec');
-    expect(contrastRatio(foreground, background)).toBeGreaterThanOrEqual(6.46);
+    expect(control).toMatch(/height:\s*31px;/);
+    expect(control).toMatch(/border:\s*1px\s+solid/);
+    expect(control).toMatch(/border-radius:\s*6px;/);
+    expect(code).toMatch(/width:\s*97px;/);
+    expect(primary).toMatch(/color:\s*#ffffff;/);
+    expect(primary).toMatch(/background:\s*#0c776e;/);
+    expect(commit).toMatch(/height:\s*47px;/);
+    expect(file).toMatch(/height:\s*37px;/);
   });
 
   it('exposes the local icon provenance manifest as honest document metadata', async () => {
@@ -346,16 +355,19 @@ describe('GitHub-familiar visual/IA chrome (REQ-WEB-003)', () => {
     expect(markupAttribute(provenanceLink, 'href')).not.toMatch(/^(?:https?:)?\/\//i);
   });
 
-  it('provides one-column reflow and 44px repository targets at the V3 mobile breakpoint', async () => {
+  it('provides one-column reflow, one labelled toolbar overflow, and 44px mobile targets', async () => {
     const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
     const mobile = css.slice(css.indexOf('@media (max-width: 48rem)'));
 
     expect(mobile).toMatch(
-      /\.workspace-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s,
+      /\.workspace-grid\s*\{[^}]*width:\s*100%;[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s,
     );
-    expect(mobile).toMatch(/\.repository-tab[^{}]*\{[^}]*min-height:\s*2\.75rem/s);
-    expect(mobile).toMatch(/\.context-action[^{}]*\{[^}]*min-height:\s*2\.75rem/s);
-    expect(mobile).toMatch(/\.file-browser-entry[^{}]*\{[^}]*min-height:\s*2\.75rem/s);
+    expect(mobile).toMatch(
+      /\.planned-toolbar-scroll\s*\{[^}]*overflow-x:\s*auto;[^}]*overflow-y:\s*hidden;/s,
+    );
+    expect(mobile).toMatch(/\.planned-overflow-label\s*\{[^}]*display:\s*flex;/s);
+    expect(mobile).toMatch(/\.repository-tab[^{}]*\{[^}]*min-height:\s*44px/s);
+    expect(mobile).toMatch(/\.file-browser-entry[^{}]*\{[^}]*min-height:\s*44px/s);
   });
 
   it('uses only approved local shell icons and no external or vendor resources', async () => {

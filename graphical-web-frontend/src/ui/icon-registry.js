@@ -1,13 +1,11 @@
-// Approved V3 icon registry for BL-REQWEB-FORGE-UX-V3-APPROVAL-v1.
-// The public subtree is copied unchanged by Vite; consumers receive only
-// deployment-local URLs rooted at the configured application base.
+// Production V8 icon registry. The retained V3 assets remain covered by their
+// owner authorization; the approved V8 chevron supplies compact dropdown
+// grammar. Consumers receive only deployment-local URLs under the Vite base.
 
 const ICON_PATHS = Object.freeze({
   'semantic-repository': 'icons/semantic/repository/glossy.svg',
   'semantic-codebase': 'icons/semantic/codebase/glossy.svg',
-  'semantic-cli': 'icons/semantic/cli/glossy.svg',
   'semantic-users': 'icons/semantic/users/glossy.svg',
-  'semantic-settings': 'icons/semantic/settings/glossy.svg',
   'forge-orbit': 'icons/custom/forge-orbit.svg',
   'forge-code': 'icons/custom/code.svg',
   'forge-branch-ref': 'icons/custom/branch-ref.svg',
@@ -17,9 +15,8 @@ const ICON_PATHS = Object.freeze({
   'forge-directory': 'icons/custom/directory.svg',
   'forge-release': 'icons/custom/release.svg',
   'forge-package-artifact': 'icons/custom/package-artifact.svg',
-  'forge-check-status': 'icons/custom/check-status.svg',
   'forge-collection': 'icons/custom/collection.svg',
-  'forge-refresh': 'icons/custom/refresh.svg',
+  'forge-chevron': 'icons/custom/chevron.svg',
 });
 
 const REQUIRED_VITE_BASE_URL = '/app/';

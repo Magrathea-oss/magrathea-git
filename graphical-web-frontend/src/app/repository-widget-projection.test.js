@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { createRepositoryWidgetProjection } from './repository-widget-projection.js';
 
-const RECEIPT_ID = 'BL-REQWEB-FORGE-UX-V3-APPROVAL-v1';
+const RECEIPT_ID = 'BL-REQWEB-V8-PRODUCTION-COMPLETION-v1';
 const REPOSITORY_ID = '11111111-2222-3333-4444-555555555555';
 const OTHER_REPOSITORY_ID = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee';
 const COMMIT_ID = '91a23c964cfa832e77e648598177706663ded758';
 const OTHER_COMMIT_ID = 'ffffffffffffffffffffffffffffffffffffffff';
 
 const RELATIONS = Object.freeze({
-  self: 'self',
   collection: 'urn:magrathea-git:rel:repositories-navigation',
   tree: 'urn:magrathea-git:rel:code-tree',
   commits: 'urn:magrathea-git:rel:commits',
@@ -32,7 +31,7 @@ function repository(overrides = {}) {
     license: 'invented-license',
     visibility: 'private',
     _links: {
-      [RELATIONS.self]: { href: `/api/repositories/${REPOSITORY_ID}` },
+      self: { href: `/api/repositories/${REPOSITORY_ID}` },
       [RELATIONS.collection]: { href: '/api/groups/group-id/repositories' },
       [RELATIONS.tree]: { href: `/api/repositories/${REPOSITORY_ID}/tree` },
       [RELATIONS.commits]: { href: `/api/repositories/${REPOSITORY_ID}/commits` },
@@ -120,41 +119,41 @@ function allKeys(value, result = []) {
   return result;
 }
 
-describe('V3 repository widget projection (BL-REQWEB-FORGE-UX-V3-APPROVAL-v1)', () => {
-  it('projects the exact approved 3/2/1 snapshot and 19-widget inventory', () => {
+describe('V8 repository truth projection (BL-REQWEB-V8-PRODUCTION-COMPLETION-v1)', () => {
+  it('projects the exact V8 inventory and complete current repository facts', () => {
     const projection = createRepositoryWidgetProjection(completeInput());
     const widgets = widgetsById(projection);
 
     expect(projection.receiptId).toBe(RECEIPT_ID);
     expect(projection.inventory).toEqual({
       total: 19,
-      counts: { live: 8, 'derived-live': 4, planned: 7 },
+      counts: { live: 6, 'derived-live': 3, planned: 10 },
     });
     expect(projection.widgets.map((widget) => [
       widget.widgetId,
+      widget.label,
       widget.status,
-      widget.iconId,
       widget.interactive,
     ])).toEqual([
-      ['repository-identity', 'live', 'semantic-repository', false],
-      ['code-navigation', 'derived-live', 'forge-code', true],
-      ['commits-navigation', 'derived-live', 'forge-commit', true],
-      ['pull-requests-navigation', 'derived-live', 'forge-pull-request', true],
-      ['current-ref', 'live', 'forge-branch-ref', false],
-      ['latest-commit', 'live', 'forge-commit', true],
-      ['repository-collection-action', 'live', 'forge-collection', true],
-      ['refresh-repository-action', 'live', 'forge-refresh', true],
-      ['file-workbench', 'live', 'forge-directory', true],
-      ['project-document', 'live', 'forge-file', false],
-      ['about-summary', 'live', 'semantic-codebase', false],
-      ['repository-pulse', 'derived-live', 'forge-check-status', false],
-      ['planned-clone-access', 'planned', 'semantic-cli', false],
-      ['planned-branches-tags', 'planned', 'forge-branch-ref', false],
-      ['planned-contributors-membership', 'planned', 'semantic-users', false],
-      ['planned-releases', 'planned', 'forge-release', false],
-      ['planned-external-checks', 'planned', 'forge-check-status', false],
-      ['planned-external-artifacts', 'planned', 'forge-package-artifact', false],
-      ['planned-governance-settings', 'planned', 'semantic-settings', false],
+      ['repository-identity', 'Repository identity', 'live', false],
+      ['code-navigation', 'Code', 'derived-live', true],
+      ['commits-navigation', 'Commits', 'derived-live', true],
+      ['pull-requests-navigation', 'Pull requests', 'derived-live', true],
+      ['current-ref', 'Current ref', 'live', false],
+      ['latest-commit', 'Captured commit', 'live', true],
+      ['repository-collection-action', 'Repository collection', 'live', true],
+      ['file-workbench', 'File workbench', 'live', true],
+      ['about-summary', 'About', 'live', false],
+      ['planned-branch-selector', 'main', 'planned', false],
+      ['planned-branches-destination', 'Branches', 'planned', false],
+      ['planned-tags-destination', 'Tags', 'planned', false],
+      ['planned-go-to-file', 'Go to file', 'planned', false],
+      ['planned-add-file', 'Add file', 'planned', false],
+      ['planned-code', 'Code', 'planned', false],
+      ['planned-releases', 'Releases', 'planned', false],
+      ['planned-packages-artifacts', 'Packages / Artifacts', 'planned', false],
+      ['planned-contributors', 'Contributors', 'planned', false],
+      ['planned-languages', 'Languages', 'planned', false],
     ]);
 
     expect(widgets['repository-identity'].data).toEqual({
@@ -203,11 +202,6 @@ describe('V3 repository widget projection (BL-REQWEB-FORGE-UX-V3-APPROVAL-v1)', 
       value: { href: '/api/groups/group-id/repositories' },
       reason: null,
     });
-    expect(widgets['refresh-repository-action'].data).toEqual({
-      status: 'live',
-      value: { href: `/api/repositories/${REPOSITORY_ID}` },
-      reason: null,
-    });
     expect(widgets['file-workbench'].data).toEqual({
       status: 'live',
       value: {
@@ -223,15 +217,6 @@ describe('V3 repository widget projection (BL-REQWEB-FORGE-UX-V3-APPROVAL-v1)', 
       sourceState: 'live',
       reason: null,
     });
-    expect(widgets['project-document'].data).toEqual({
-      status: 'live',
-      value: {
-        path: 'project.md',
-        commitId: COMMIT_ID,
-        content: '# Magrathea Git forge\n\nMagrathea Git is a local-first Git forge.\n\nSecond paragraph.',
-      },
-      reason: null,
-    });
     expect(widgets['about-summary'].data).toEqual({
       status: 'live',
       value: {
@@ -240,36 +225,29 @@ describe('V3 repository widget projection (BL-REQWEB-FORGE-UX-V3-APPROVAL-v1)', 
       },
       reason: null,
     });
-    expect(widgets['repository-pulse'].data).toEqual({
-      status: 'derived-live',
-      metrics: [
-        {
-          metricId: 'commits',
-          status: 'derived-live',
-          value: 2,
-          boundaryLabel: 'complete bounded history',
-          sourceState: 'live',
-          reason: null,
-        },
-        {
-          metricId: 'open-pull-requests',
-          status: 'derived-live',
-          value: 1,
-          boundaryLabel: 'current collection',
-          sourceState: 'live',
-          reason: null,
-        },
-        {
-          metricId: 'root-entries',
-          status: 'derived-live',
-          value: 3,
-          boundaryLabel: 'complete root level',
-          sourceState: 'live',
-          reason: null,
-        },
-      ],
-      reason: null,
+    expect(widgets).not.toHaveProperty('refresh-repository-action');
+    expect(widgets).not.toHaveProperty('repository-pulse');
+    expect(widgets).not.toHaveProperty('project-document');
+    expect(JSON.stringify(projection)).not.toMatch(/refresh|forge-refresh/i);
+  });
+
+  it('keeps the canonical ref fact separate from the dynamic local planned label', () => {
+    const input = completeInput();
+    input.rootTree.representation.ref = 'refs/heads/release-candidate';
+    input.commits.representation.ref = 'refs/heads/release-candidate';
+
+    const widgets = widgetsById(createRepositoryWidgetProjection(input));
+    expect(widgets['current-ref'].data.value).toEqual({
+      name: 'refs/heads/release-candidate',
+      shortName: 'release-candidate',
     });
+    expect(widgets['planned-branch-selector'].label).toBe('release-candidate');
+    expect(widgets['planned-branch-selector'].data).toEqual({
+      status: 'planned',
+      reason: 'No selection',
+    });
+    expect(JSON.stringify(widgets['planned-branch-selector']))
+      .not.toContain('refs/heads/release-candidate');
   });
 
   it('withholds root and commit values for truncated, incomplete, and non-root pages', () => {
@@ -288,10 +266,7 @@ describe('V3 repository widget projection (BL-REQWEB-FORGE-UX-V3-APPROVAL-v1)', 
     expect(widgets['commits-navigation'].data).toMatchObject({
       status: 'unavailable', value: null, reason: 'incomplete',
     });
-    expect(widgets['project-document'].data.value).toBeNull();
     expect(widgets['about-summary'].data.value).toBeNull();
-    expect(widgets['repository-pulse'].data.metrics.map((metric) => metric.value))
-      .toEqual([null, 1, null]);
 
     const nested = completeInput();
     nested.rootTree.representation.treePath = 'src';
@@ -302,10 +277,10 @@ describe('V3 repository widget projection (BL-REQWEB-FORGE-UX-V3-APPROVAL-v1)', 
     expect(nestedWidgets['file-workbench'].data).toMatchObject({
       status: 'unavailable', value: null, reason: 'non-root',
     });
-    expect(nestedWidgets['project-document'].data.value).toBeNull();
+    expect(nestedWidgets['about-summary'].data.value).toBeNull();
   });
 
-  it('ignores stale representations in loading, unavailable, and forbidden envelopes on pure recomputation', () => {
+  it('ignores stale payloads in loading, unavailable, forbidden, and incomplete envelopes', () => {
     const complete = completeInput();
     const prior = createRepositoryWidgetProjection(complete);
     expect(widgetsById(prior)['code-navigation'].data.value).toBe(3);
@@ -326,7 +301,7 @@ describe('V3 repository widget projection (BL-REQWEB-FORGE-UX-V3-APPROVAL-v1)', 
         representation: complete.pullRequests.representation,
       },
       projectDescription: {
-        status: 'loading',
+        status: 'incomplete',
         representation: complete.projectDescription.representation,
         request: complete.projectDescription.request,
       },
@@ -349,19 +324,15 @@ describe('V3 repository widget projection (BL-REQWEB-FORGE-UX-V3-APPROVAL-v1)', 
       status: 'loading', value: null,
     });
     expect(widgets['file-workbench'].data.value).toBeNull();
-    expect(widgets['project-document'].data).toMatchObject({
-      status: 'loading', value: null,
-    });
     expect(widgets['about-summary'].data).toMatchObject({
       status: 'loading', value: null,
     });
-    expect(widgets['repository-pulse'].data.metrics.map((metric) => metric.value))
-      .toEqual([null, null, null]);
+    expect(widgets['planned-branch-selector'].label).toBe('Current ref');
     expect(JSON.stringify(recomputed)).not.toContain(COMMIT_ID);
     expect(JSON.stringify(recomputed)).not.toContain('pom.xml');
   });
 
-  it('rejects mismatched repository and exact-commit identities without projecting stale payloads', () => {
+  it('rejects mismatched repository and exact-commit identities without stale facts', () => {
     const mismatched = completeInput();
     mismatched.rootTree.representation.repositoryId = OTHER_REPOSITORY_ID;
     mismatched.commits.representation.repositoryId = OTHER_REPOSITORY_ID;
@@ -377,7 +348,6 @@ describe('V3 repository widget projection (BL-REQWEB-FORGE-UX-V3-APPROVAL-v1)', 
       'current-ref',
       'latest-commit',
       'file-workbench',
-      'project-document',
       'about-summary',
     ]) {
       expect(widgets[widgetId].data.value).toBeNull();
@@ -397,12 +367,11 @@ describe('V3 repository widget projection (BL-REQWEB-FORGE-UX-V3-APPROVAL-v1)', 
       objectId: COMMIT_ID,
       shortId: '91a23c964cfa',
     });
-    expect(staleWidgets['project-document'].data.value).toBeNull();
     expect(staleWidgets['about-summary'].data.value).toBeNull();
     expect(JSON.stringify(staleProjection)).not.toContain(OTHER_COMMIT_ID);
   });
 
-  it('does not fabricate author, message, language, license, visibility, or contributor data', () => {
+  it('does not fabricate author, message, language, license, visibility, or contributors', () => {
     const projection = createRepositoryWidgetProjection(completeInput());
     const nonPlannedData = projection.widgets
       .filter((widget) => widget.status !== 'planned')
@@ -420,62 +389,94 @@ describe('V3 repository widget projection (BL-REQWEB-FORGE-UX-V3-APPROVAL-v1)', 
       .toEqual({ objectId: COMMIT_ID, shortId: '91a23c964cfa' });
   });
 
-  it('keeps the exact seven approved planned widgets number-free and inert', () => {
+  it('projects exactly ten reasoned, number-free, inert planned forms', () => {
     const planned = createRepositoryWidgetProjection(completeInput()).widgets
       .filter((widget) => widget.status === 'planned');
 
-    expect(planned.map(({ widgetId, iconId, data }) => ({
+    expect(planned.map(({ widgetId, label, data }) => ({
       widgetId,
-      iconId,
+      label,
+      status: data.status,
       reason: data.reason,
     }))).toEqual([
       {
-        widgetId: 'planned-clone-access',
-        iconId: 'semantic-cli',
-        reason: 'Planned until the repository advertises an authorized clone relation.',
+        widgetId: 'planned-branch-selector',
+        label: 'main',
+        status: 'planned',
+        reason: 'No selection',
       },
       {
-        widgetId: 'planned-branches-tags',
-        iconId: 'forge-branch-ref',
-        reason: 'Only the selected ref is present; the current repository representation advertises no branches or tags management relation.',
+        widgetId: 'planned-branches-destination',
+        label: 'Branches',
+        status: 'planned',
+        reason: 'Absent',
       },
       {
-        widgetId: 'planned-contributors-membership',
-        iconId: 'semantic-users',
-        reason: 'The current repository representation advertises no contributor or membership source.',
+        widgetId: 'planned-tags-destination',
+        label: 'Tags',
+        status: 'planned',
+        reason: 'Absent',
+      },
+      {
+        widgetId: 'planned-go-to-file',
+        label: 'Go to file',
+        status: 'planned',
+        reason: 'No browser',
+      },
+      {
+        widgetId: 'planned-add-file',
+        label: 'Add file',
+        status: 'planned',
+        reason: 'No write',
+      },
+      {
+        widgetId: 'planned-code',
+        label: 'Code',
+        status: 'planned',
+        reason: 'No link',
       },
       {
         widgetId: 'planned-releases',
-        iconId: 'forge-release',
-        reason: 'The current repository representation advertises no release surface.',
+        label: 'Releases',
+        status: 'planned',
+        reason: 'Release relation unavailable',
       },
       {
-        widgetId: 'planned-external-checks',
-        iconId: 'forge-check-status',
-        reason: 'External Jenkins-like checks are absent from the current repository HAL and Magrathea does not claim an internal runner.',
+        widgetId: 'planned-packages-artifacts',
+        label: 'Packages / Artifacts',
+        status: 'planned',
+        reason: 'Package or artifact relation unavailable',
       },
       {
-        widgetId: 'planned-external-artifacts',
-        iconId: 'forge-package-artifact',
-        reason: 'External Nexus-like artifacts are absent from the current repository HAL and Magrathea does not claim an internal registry.',
+        widgetId: 'planned-contributors',
+        label: 'Contributors',
+        status: 'planned',
+        reason: 'Contributor relation unavailable',
       },
       {
-        widgetId: 'planned-governance-settings',
-        iconId: 'semantic-settings',
-        reason: 'The current repository HAL advertises no repository governance or settings surface.',
+        widgetId: 'planned-languages',
+        label: 'Languages',
+        status: 'planned',
+        reason: 'Language data unavailable',
       },
     ]);
     for (const widget of planned) {
       expect(widget.interactive).toBe(false);
-      expect(widget.data.status).toBe('planned');
-      expect(widget.data.value).toBeNull();
-      expect(allKeys(widget)).not.toContain('href');
-      expect(allKeys(widget)).not.toContain('count');
-      expect(JSON.stringify(widget.data.value)).not.toMatch(/\d/);
+      expect(widget.data).toEqual({
+        status: 'planned',
+        reason: widget.data.reason,
+      });
+      const dataKeys = allKeys(widget.data);
+      for (const forbiddenKey of [
+        'href', 'action', 'count', 'value', 'enabled',
+      ]) {
+        expect(dataKeys).not.toContain(forbiddenKey);
+      }
+      expect(JSON.stringify(widget)).not.toMatch(/\d/);
     }
   });
 
-  it('returns detached deeply immutable output and preserves safe empty content without fallback text', () => {
+  it('returns detached deeply immutable output and preserves safe empty content', () => {
     const input = completeInput();
     input.rootTree.representation.entries = [
       { path: 'project.md', kind: 'FILE', metadata: { exact: true } },
@@ -490,9 +491,8 @@ describe('V3 repository widget projection (BL-REQWEB-FORGE-UX-V3-APPROVAL-v1)', 
 
     expect(widgets['commits-navigation'].data.value).toBe(0);
     expect(widgets['pull-requests-navigation'].data.value).toBe(0);
-    expect(widgets['project-document'].data.value.content).toBe('');
     expect(widgets['about-summary'].data.value.content).toBe('');
-    expect(widgets['project-document'].data.value.content).not.toContain('Unavailable');
+    expect(widgets['about-summary'].data.value.content).not.toContain('Unavailable');
     expect(projectedEntry).not.toBe(input.rootTree.representation.entries[0]);
     expect(projectedEntry.metadata).not.toBe(
       input.rootTree.representation.entries[0].metadata,
@@ -502,6 +502,7 @@ describe('V3 repository widget projection (BL-REQWEB-FORGE-UX-V3-APPROVAL-v1)', 
     expect(Object.isFrozen(projection.widgets)).toBe(true);
     expect(Object.isFrozen(widgets['file-workbench'])).toBe(true);
     expect(Object.isFrozen(widgets['file-workbench'].data)).toBe(true);
+    expect(Object.isFrozen(widgets['planned-code'].data)).toBe(true);
     expect(Object.isFrozen(projectedEntry)).toBe(true);
     expect(Object.isFrozen(projectedEntry.metadata)).toBe(true);
     expect(() => { projectedEntry.path = 'stale.md'; }).toThrow(TypeError);

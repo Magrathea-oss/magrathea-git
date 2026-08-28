@@ -28,7 +28,7 @@
       "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
       "modifications": "none; copied byte-for-byte",
       "intendedUiRoles": [
-        "repository identity at 52px"
+        "repository identity at 20px"
       ]
     },
     {
@@ -45,24 +45,7 @@
       "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
       "modifications": "none; copied byte-for-byte",
       "intendedUiRoles": [
-        "About and project summary at 40px"
-      ]
-    },
-    {
-      "semanticId": "semantic-cli",
-      "source": "Semantic Icons catalog original generic glossy artwork",
-      "author": "Semantic Icons project",
-      "exactSourcePath": "/home/paperboy/workspace/projects/tools/semantic-icons/icons/cli/glossy.svg",
-      "localPath": "icons/semantic/cli/glossy.svg",
-      "sourceSha256": "83a22baa0e52bcf77953339bc38630146f6c7bfdfa4b788d281d65a62fe2cd32",
-      "localSha256": "83a22baa0e52bcf77953339bc38630146f6c7bfdfa4b788d281d65a62fe2cd32",
-      "assetStatus": "copied",
-      "catalogStatus": "implemented; original generic artwork",
-      "trademarkReviewRequired": false,
-      "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
-      "modifications": "none; copied byte-for-byte",
-      "intendedUiRoles": [
-        "planned clone and access status at 36px"
+        "About summary and planned Languages disclosure at 16px"
       ]
     },
     {
@@ -79,24 +62,7 @@
       "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
       "modifications": "none; copied byte-for-byte",
       "intendedUiRoles": [
-        "planned contributors and membership status at 36px"
-      ]
-    },
-    {
-      "semanticId": "semantic-settings",
-      "source": "Semantic Icons catalog original generic glossy artwork",
-      "author": "Semantic Icons project",
-      "exactSourcePath": "/home/paperboy/workspace/projects/tools/semantic-icons/icons/settings/glossy.svg",
-      "localPath": "icons/semantic/settings/glossy.svg",
-      "sourceSha256": "15842b9b8dbe0be4a54cb370789904549af03beb77e26048609f2c459c36d67b",
-      "localSha256": "15842b9b8dbe0be4a54cb370789904549af03beb77e26048609f2c459c36d67b",
-      "assetStatus": "copied",
-      "catalogStatus": "implemented; original generic artwork",
-      "trademarkReviewRequired": false,
-      "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
-      "modifications": "none; copied byte-for-byte",
-      "intendedUiRoles": [
-        "planned governance and settings status at 36px"
+        "planned Contributors disclosure at 16px"
       ]
     },
     {
@@ -130,7 +96,7 @@
       "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
       "modifications": "canonical proposal source; no downstream modifications",
       "intendedUiRoles": [
-        "Code navigation at 20px"
+        "Code navigation and final planned Code silhouette at 16px"
       ]
     },
     {
@@ -147,8 +113,7 @@
       "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
       "modifications": "canonical proposal source; no downstream modifications",
       "intendedUiRoles": [
-        "current ref at 20px",
-        "planned branches and tags at 32px"
+        "current ref and planned branch or tag forms at 16px"
       ]
     },
     {
@@ -165,9 +130,7 @@
       "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
       "modifications": "canonical proposal source; no downstream modifications",
       "intendedUiRoles": [
-        "Commits navigation at 20px",
-        "latest commit at 20px",
-        "pulse metric at 24px"
+        "Commits navigation, captured commit, and bounded activity at 16px"
       ]
     },
     {
@@ -184,8 +147,7 @@
       "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
       "modifications": "canonical proposal source; no downstream modifications",
       "intendedUiRoles": [
-        "Pull requests navigation at 20px",
-        "open pull-request pulse metric at 24px"
+        "Pull requests navigation and current pull-request activity at 16px"
       ]
     },
     {
@@ -202,8 +164,7 @@
       "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
       "modifications": "canonical proposal source; no downstream modifications",
       "intendedUiRoles": [
-        "root file entries at 20px",
-        "project document label at 20px"
+        "planned file controls, root files, and project document at 16px"
       ]
     },
     {
@@ -220,8 +181,7 @@
       "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
       "modifications": "canonical proposal source; no downstream modifications",
       "intendedUiRoles": [
-        "root directory entry at 20px",
-        "root-entry pulse metric at 24px"
+        "root directory entries at 16px"
       ]
     },
     {
@@ -238,7 +198,7 @@
       "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
       "modifications": "canonical proposal source; no downstream modifications",
       "intendedUiRoles": [
-        "planned releases at 32px"
+        "planned Releases disclosure at 16px"
       ]
     },
     {
@@ -255,25 +215,7 @@
       "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
       "modifications": "canonical proposal source; no downstream modifications",
       "intendedUiRoles": [
-        "planned external artifacts at 32px"
-      ]
-    },
-    {
-      "semanticId": "forge-check-status",
-      "source": "Original Magrathea V3 proposal artwork",
-      "author": "Magrathea repository-workspace V3 proposal",
-      "exactSourcePath": "graphical-web-frontend/ux-proposals/repository-workspace-v3/icons/custom/check-status.svg",
-      "localPath": "icons/custom/check-status.svg",
-      "sourceSha256": "8145445f6c0f9cb3c4066853a9bf4e77a14e18fa4d184778ec934d85d2355668",
-      "localSha256": "8145445f6c0f9cb3c4066853a9bf4e77a14e18fa4d184778ec934d85d2355668",
-      "assetStatus": "custom",
-      "catalogStatus": "proposal-local original; not cataloged",
-      "trademarkReviewRequired": false,
-      "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
-      "modifications": "canonical proposal source; no downstream modifications",
-      "intendedUiRoles": [
-        "repository pulse at 32px",
-        "planned external checks at 32px"
+        "planned Packages / Artifacts disclosure at 16px"
       ]
     },
     {
@@ -290,26 +232,31 @@
       "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
       "modifications": "canonical proposal source; no downstream modifications",
       "intendedUiRoles": [
-        "Catalog navigation at 18px",
-        "repository collection action at 18px"
+        "Catalog navigation at 18px and owning namespace context at 16px"
       ]
     },
     {
-      "semanticId": "forge-refresh",
-      "source": "Original Magrathea V3 proposal artwork",
-      "author": "Magrathea repository-workspace V3 proposal",
-      "exactSourcePath": "graphical-web-frontend/ux-proposals/repository-workspace-v3/icons/custom/refresh.svg",
-      "localPath": "icons/custom/refresh.svg",
-      "sourceSha256": "c16afdaf305690f2c7ccc83b51359e2a5c8d17dd42fdeef0760f253a3897ae01",
-      "localSha256": "c16afdaf305690f2c7ccc83b51359e2a5c8d17dd42fdeef0760f253a3897ae01",
+      "semanticId": "forge-chevron",
+      "source": "Original Magrathea V8 proposal artwork",
+      "author": "Magrathea repository-workspace V8 proposal",
+      "exactSourcePath": "graphical-web-frontend/ux-proposals/repository-workspace-v8/icons.svg",
+      "localPath": "icons/custom/chevron.svg",
+      "sourceSha256": "1877a4e9ea6a0c0f0df345d8a6ca70dc4dd2ece96aa1eb4088b25836d3cf7778",
+      "localSha256": "48369b6d72ec3127ee631e1ce9d34c650f792b213610172490135f0a8049818d",
       "assetStatus": "custom",
-      "catalogStatus": "proposal-local original; not cataloged",
+      "catalogStatus": "approved V8 original extracted as a standalone production SVG",
       "trademarkReviewRequired": false,
-      "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-FORGE-UX-V3-APPROVAL-v1; exact public-package SPDX identifier remains needs-review",
-      "modifications": "canonical proposal source; no downstream modifications",
+      "licenseStatus": "authorized for Magrathea production use under BL-REQWEB-V8-PRODUCTION-COMPLETION-v1; exact public-package SPDX identifier remains needs-review",
+      "modifications": "approved chevron symbol extracted into a self-contained SVG; path geometry, viewBox, stroke width, caps, and joins are unchanged",
       "intendedUiRoles": [
-        "refresh repository action at 18px"
+        "planned branch, Add file, and Code dropdown grammar at 16px"
       ]
     }
-  ]
+  ],
+  "productionImplementation": {
+    "receiptId": "BL-REQWEB-V8-PRODUCTION-COMPLETION-v1",
+    "receiptSha256": "b9e0fb8ebb16651dd44692b1cf6f9c8668e25982ae2e47972a06478d8542bef9",
+    "status": "approved",
+    "scope": "V8 repository Code workspace production presentation"
+  }
 }

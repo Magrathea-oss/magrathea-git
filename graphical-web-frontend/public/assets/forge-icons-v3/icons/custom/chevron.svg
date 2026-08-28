@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-labelledby="chevron-title chevron-desc">
+  <title id="chevron-title">Chevron</title>
+  <desc id="chevron-desc">Original Magrathea downward chevron for compact dropdown silhouettes.</desc>
+  <path d="m7 9 5 5 5-5" fill="none" stroke="#08282d" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

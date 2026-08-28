@@ -208,18 +208,22 @@ function render(section = 'code') {
   return { region, router };
 }
 
-describe('repository-first page composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', () => {
+describe('repository-first V8 page composition', () => {
   beforeEach(() => {
     globalThis.document = { createElement: (tagName) => new TestElement(tagName) };
   });
 
-  it('orders local identity with separate canonical context, primary nav, real Code context, files, and fetched project description', () => {
+  it('orders compact local identity, navigation, toolbar, current files, and unboxed sidebar', () => {
     const { region } = render('code');
     const view = region.children[0];
     const header = view.children[0];
     const repositoryPage = view.children[1];
     const tabNav = repositoryPage.children[0];
-    const codeSection = byClass(repositoryPage, 'repository-section--code')[0];
+    const grid = byClass(repositoryPage, 'workspace-grid')[0];
+    const primary = byClass(grid, 'repository-primary')[0];
+    const sidebar = byClass(grid, 'repository-sidebar')[0];
+    const toolbar = byClass(primary, 'repository-toolbar')[0];
+    const browser = byClass(primary, 'code-browser')[0];
 
     expect(hasClass(header, 'repository-header')).toBe(true);
     expect(byClass(header, 'page-heading-artwork')).toHaveLength(0);
@@ -228,61 +232,66 @@ describe('repository-first page composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', 
     expect(heading?.getAttribute('aria-label')).toMatch(/road-runner.*engineering.*platform/i);
     expect(header.getAttribute('data-repository-path'))
       .toBe('engineering/platform/road-runner');
+    expect(header.textContent).toContain('engineering/platform');
+    expect(header.textContent).toContain('refs/heads/main');
     expect(tabNav.tagName).toBe('NAV');
     expect(tabNav.getAttribute('aria-label')).toBe('Repository sections');
 
-    const ordered = allElements(codeSection);
-    const indexes = [
-      byClass(codeSection, 'repository-context-toolbar')[0],
-      byClass(codeSection, 'repository-ref')[0],
-      byClass(codeSection, 'latest-commit-summary')[0],
-      byClass(codeSection, 'file-browser-table')[0],
-      byClass(codeSection, 'repository-readme')[0],
-    ].map((node) => ordered.indexOf(node));
-    expect(indexes.every((index) => index >= 0)).toBe(true);
-    expect(indexes).toEqual([...indexes].sort((left, right) => left - right));
+    expect(grid.children).toEqual([primary, sidebar]);
+    expect(primary.children[0]).toBe(toolbar);
+    expect(primary.children[1]).toBe(browser);
+    expect(toolbar.parentElement).toBe(primary);
+    expect(browser.parentElement).toBe(primary);
 
-    const ref = byClass(codeSection, 'repository-ref')[0];
-    expect(ref.getAttribute('data-repository-ref')).toBe('refs/heads/main');
-    expect(ref.textContent).toContain('main');
-    expect(byClass(codeSection, 'latest-commit-summary')[0].textContent).toContain('aaaaaaaaaaaa');
-    const readme = byClass(codeSection, 'repository-readme')[0];
-    expect(readme.getAttribute('data-readme')).toBe('README.md');
-    expect(readme.textContent).toContain('Road Runner project description');
+    const rows = byClass(browser, 'file-row');
+    expect(rows.map((row) => row.textContent)).toEqual(['README.md', 'src']);
+    expect(byClass(browser, 'commit-row')[0].textContent).toContain('aaaaaaaaaaaa');
+    expect(byClass(primary, 'repository-readme')[0].getAttribute('data-readme'))
+      .toBe('README.md');
+    expect(byClass(sidebar, 'repository-about')[0].textContent)
+      .toContain('Road Runner project description');
   });
 
-  it('uses canonical contextual actions and the approved inert runway without create controls', () => {
+  it('keeps namespace navigation canonical and replaces V3 runway/refresh with inert V8 forms', () => {
     const { region, router } = render('code');
     const elements = allElements(region);
-    expect(region.textContent).not.toContain('Advertised navigation');
-    expect(byClass(region, 'catalog-section--navigation')).toHaveLength(0);
-
     const contextualLinks = byClass(region, 'advertised-link');
-    expect(contextualLinks.map((link) => link.getAttribute('data-hal-relation')))
-      .toEqual([REPOSITORIES_REL]);
+    expect(contextualLinks).toHaveLength(1);
     expect(contextualLinks[0].getAttribute('href'))
       .toBe('#/groups/22222222-3333-4444-5555-666666666666');
     expect(contextualLinks[0].getAttribute('data-hal-href'))
       .toBe('/api/groups/22222222-3333-4444-5555-666666666666/repositories');
-    expect(ancestorWithClass(contextualLinks[0], 'repository-section--code')).toBeTruthy();
+    expect(ancestorWithClass(contextualLinks[0], 'repository-identity')).toBeTruthy();
     contextualLinks[0].dispatch('click');
     expect(router.goGroup).toHaveBeenCalledTimes(1);
 
-    const refresh = elements.find(
-      (node) => node.getAttribute('data-widget-id') === 'refresh-repository-action',
-    );
-    expect(refresh.tagName).toBe('BUTTON');
-    expect(ancestorWithClass(refresh, 'repository-section--code')).toBeTruthy();
-    refresh.dispatch('click');
-    expect(router.goRepository).toHaveBeenCalledTimes(1);
-
     expect(elements.filter((node) => node.tagName === 'FORM')).toHaveLength(0);
     expect(elements.filter((node) => node.tagName === 'DETAILS')).toHaveLength(0);
-    expect(region.textContent).not.toContain('Create another repository');
-    expect(region.textContent).toContain('Forge runway');
+    expect(byClass(region, 'repository-runway')).toHaveLength(0);
+    expect(byClass(region, 'rail-widget')).toHaveLength(0);
+    expect(elements.some((node) => /refresh/i.test(
+      node.getAttribute('data-widget-id') ?? '',
+    ))).toBe(false);
+
+    const toolbarIds = allElements(byClass(region, 'repository-toolbar')[0])
+      .map((node) => node.getAttribute('data-widget-id'))
+      .filter((id) => id?.startsWith('planned-'));
+    expect(toolbarIds).toEqual([
+      'planned-branch-selector',
+      'planned-branches-destination',
+      'planned-tags-destination',
+      'planned-go-to-file',
+      'planned-add-file',
+      'planned-code',
+    ]);
+    expect(toolbarIds.every((id) => {
+      const node = elements.find((candidate) => candidate.getAttribute('data-widget-id') === id);
+      return node.getAttribute('aria-disabled') === 'true'
+        && node.getAttribute('data-interaction') === 'none';
+    })).toBe(true);
   });
 
-  it('exposes canonical route hashes on tabs, commits, blobs, and pull requests while retaining HAL hrefs', () => {
+  it('exposes canonical route hashes on tabs, commits, blobs, and pull requests', () => {
     const repositoryId = '11111111-2222-3333-4444-555555555555';
     const commitId = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
     const { region: codeRegion } = render('code');
@@ -317,7 +326,7 @@ describe('repository-first page composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', 
       .toBe(`/api/repositories/${repositoryId}/pull-requests`);
   });
 
-  it('discloses a route-owned repository load failure without showing another work surface', () => {
+  it('discloses a route-owned repository load failure without another work surface', () => {
     const state = {
       ...repositoryState('code'),
       offline: true,
@@ -334,29 +343,29 @@ describe('repository-first page composition (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', 
     expect(region.textContent).toContain('Repository unavailable');
     expect(byClass(region, 'status-panel--danger')).toHaveLength(1);
     expect(byClass(region, 'repository-page')).toHaveLength(0);
-    expect(region.textContent).not.toContain('Planned capabilities');
-    expect(region.textContent).not.toContain('Create another repository');
+    expect(region.textContent).not.toContain('Planned controls');
   });
 
   it.each([
     ['commits', 'repository-section--commits'],
     ['pull-requests', 'repository-section--pull-requests'],
-  ])('keeps the same local header, canonical identity data, and primary nav on the %s surface', (section, sectionClass) => {
+  ])('retains compact identity, canonical nav, primary-before-sidebar order on %s', (section, sectionClass) => {
     const { region } = render(section);
     const view = region.children[0];
     const repositoryPage = view.children[1];
-    const activeSection = byClass(repositoryPage, sectionClass)[0];
+    const grid = byClass(repositoryPage, 'workspace-grid')[0];
+    const primary = byClass(grid, 'repository-primary')[0];
+    const sidebar = byClass(grid, 'repository-sidebar')[0];
     expect(allElements(view).find((node) => node.tagName === 'H1')?.textContent)
       .toBe('road-runner');
     expect(view.children[0].getAttribute('data-repository-path'))
       .toBe('engineering/platform/road-runner');
     expect(repositoryPage.children[0].tagName).toBe('NAV');
-    expect(activeSection).toBeTruthy();
-    expect(byClass(activeSection, 'repository-context-toolbar')).toHaveLength(1);
-    expect(byClass(activeSection, 'advertised-link')).toHaveLength(1);
-    expect(allElements(activeSection).filter(
-      (node) => node.getAttribute('data-widget-id') === 'refresh-repository-action'
-        && node.tagName === 'BUTTON',
-    )).toHaveLength(1);
+    expect(byClass(primary, sectionClass)).toHaveLength(1);
+    expect(grid.children).toEqual([primary, sidebar]);
+    expect(byClass(region, 'repository-context-toolbar')).toHaveLength(0);
+    expect(allElements(region).some((node) => /refresh/i.test(
+      node.getAttribute('data-widget-id') ?? '',
+    ))).toBe(false);
   });
 });

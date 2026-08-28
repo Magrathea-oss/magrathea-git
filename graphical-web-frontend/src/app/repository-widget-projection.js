@@ -1,12 +1,11 @@
 import { createRepositoryCodeOverview } from './repository-code-overview.js';
 
-// Pure V3 widget projection for BL-REQWEB-FORGE-UX-V3-APPROVAL-v1.
+// Pure V8 truth projection for BL-REQWEB-V8-PRODUCTION-COMPLETION-v1.
 // The application layer supplies current representations in explicit state
 // envelopes. This module performs no I/O, routing, rendering, or platform work.
 
-const RECEIPT_ID = 'BL-REQWEB-FORGE-UX-V3-APPROVAL-v1';
+const RECEIPT_ID = 'BL-REQWEB-V8-PRODUCTION-COMPLETION-v1';
 
-const SELF_REL = 'self';
 const REPOSITORIES_NAVIGATION_REL = 'urn:magrathea-git:rel:repositories-navigation';
 const CODE_TREE_REL = 'urn:magrathea-git:rel:code-tree';
 const COMMITS_REL = 'urn:magrathea-git:rel:commits';
@@ -15,49 +14,69 @@ const PULL_REQUESTS_REL = 'urn:magrathea-git:rel:pull-requests';
 const ROOT_BOUNDARY = 'complete root level';
 const HISTORY_BOUNDARY = 'complete bounded history';
 const PULL_REQUEST_BOUNDARY = 'current collection';
+const UNAVAILABLE_LOCAL_REF_LABEL = 'Current ref';
 
+// The first six forms belong to the primary toolbar; the final four belong to
+// the unboxed sidebar. Their sequence is the V8 rendering contract.
 const PLANNED_WIDGETS = [
   {
-    widgetId: 'planned-clone-access',
-    label: 'Clone / access',
-    iconId: 'semantic-cli',
-    reason: 'Planned until the repository advertises an authorized clone relation.',
-  },
-  {
-    widgetId: 'planned-branches-tags',
-    label: 'Branches & tags',
+    widgetId: 'planned-branch-selector',
     iconId: 'forge-branch-ref',
-    reason: 'Only the selected ref is present; the current repository representation advertises no branches or tags management relation.',
+    reason: 'No selection',
   },
   {
-    widgetId: 'planned-contributors-membership',
-    label: 'Contributors / membership',
-    iconId: 'semantic-users',
-    reason: 'The current repository representation advertises no contributor or membership source.',
+    widgetId: 'planned-branches-destination',
+    label: 'Branches',
+    iconId: 'forge-branch-ref',
+    reason: 'Absent',
+  },
+  {
+    widgetId: 'planned-tags-destination',
+    label: 'Tags',
+    iconId: 'forge-branch-ref',
+    reason: 'Absent',
+  },
+  {
+    widgetId: 'planned-go-to-file',
+    label: 'Go to file',
+    iconId: 'forge-file',
+    reason: 'No browser',
+  },
+  {
+    widgetId: 'planned-add-file',
+    label: 'Add file',
+    iconId: 'forge-file',
+    reason: 'No write',
+  },
+  {
+    widgetId: 'planned-code',
+    label: 'Code',
+    iconId: 'forge-code',
+    reason: 'No link',
   },
   {
     widgetId: 'planned-releases',
     label: 'Releases',
     iconId: 'forge-release',
-    reason: 'The current repository representation advertises no release surface.',
+    reason: 'Release relation unavailable',
   },
   {
-    widgetId: 'planned-external-checks',
-    label: 'External checks',
-    iconId: 'forge-check-status',
-    reason: 'External Jenkins-like checks are absent from the current repository HAL and Magrathea does not claim an internal runner.',
-  },
-  {
-    widgetId: 'planned-external-artifacts',
-    label: 'External artifacts',
+    widgetId: 'planned-packages-artifacts',
+    label: 'Packages / Artifacts',
     iconId: 'forge-package-artifact',
-    reason: 'External Nexus-like artifacts are absent from the current repository HAL and Magrathea does not claim an internal registry.',
+    reason: 'Package or artifact relation unavailable',
   },
   {
-    widgetId: 'planned-governance-settings',
-    label: 'Governance / settings',
-    iconId: 'semantic-settings',
-    reason: 'The current repository HAL advertises no repository governance or settings surface.',
+    widgetId: 'planned-contributors',
+    label: 'Contributors',
+    iconId: 'semantic-users',
+    reason: 'Contributor relation unavailable',
+  },
+  {
+    widgetId: 'planned-languages',
+    label: 'Languages',
+    iconId: 'semantic-codebase',
+    reason: 'Language data unavailable',
   },
 ];
 
@@ -434,56 +453,29 @@ function aboutData(projectDocument) {
   });
 }
 
-function metric(metricId, countData) {
-  return {
-    metricId,
-    status: countData.status,
-    value: countData.value,
-    boundaryLabel: countData.boundaryLabel,
-    sourceState: countData.sourceState,
-    reason: countData.reason,
-  };
-}
-
-function repositoryPulseData(commitsCount, pullRequestCount, rootCount) {
-  const metrics = [
-    metric('commits', commitsCount),
-    metric('open-pull-requests', pullRequestCount),
-    metric('root-entries', rootCount),
-  ];
-  const statuses = metrics.map((item) => item.status);
-  const status = statuses.every((candidate) => candidate === 'derived-live')
-    ? 'derived-live'
-    : statuses.includes('loading')
-      ? 'loading'
-      : 'unavailable';
-  const reason = status === 'unavailable'
-    ? metrics.find((item) => item.reason != null)?.reason ?? 'unavailable'
-    : null;
-  return { status, metrics, reason };
-}
-
 function widget(widgetId, label, status, iconId, interactive, data) {
   return { widgetId, label, status, iconId, interactive, data };
 }
 
-function plannedWidget(definition) {
+function plannedWidget(definition, currentRef) {
+  const label = definition.label
+    ?? nonBlankString(currentRef?.value?.shortName)
+    ?? UNAVAILABLE_LOCAL_REF_LABEL;
   return widget(
     definition.widgetId,
-    definition.label,
+    label,
     'planned',
     definition.iconId,
     false,
     {
       status: 'planned',
-      value: null,
       reason: definition.reason,
     },
   );
 }
 
 /**
- * Builds the immutable V3 repository widget model.
+ * Builds the immutable V8 repository truth model.
  *
  * `repository` is the current authorization-filtered HAL detail. Each async
  * input is an explicit envelope:
@@ -565,9 +557,6 @@ export function createRepositoryWidgetProjection(input = {}) {
   );
   const about = aboutData(projectDocument);
 
-  const selfHref = identityData.status === 'live'
-    ? advertisedHref(repository, SELF_REL)
-    : null;
   const collectionHref = identityData.status === 'live'
     ? advertisedHref(repository, REPOSITORIES_NAVIGATION_REL)
     : null;
@@ -581,7 +570,6 @@ export function createRepositoryWidgetProjection(input = {}) {
     ? advertisedHref(repository, PULL_REQUESTS_REL)
     : null;
   const collection = relationData(identityData, collectionHref);
-  const refresh = relationData(identityData, selfHref);
 
   const widgets = [
     widget(
@@ -626,7 +614,7 @@ export function createRepositoryWidgetProjection(input = {}) {
     ),
     widget(
       'latest-commit',
-      'Latest commit',
+      'Captured commit',
       'live',
       'forge-commit',
       commitsHref != null && latestCommit.status === 'live',
@@ -641,28 +629,12 @@ export function createRepositoryWidgetProjection(input = {}) {
       collection,
     ),
     widget(
-      'refresh-repository-action',
-      'Refresh repository',
-      'live',
-      'forge-refresh',
-      refresh.status === 'live',
-      refresh,
-    ),
-    widget(
       'file-workbench',
       'File workbench',
       'live',
       'forge-directory',
       treeHref != null && fileWorkbench.status === 'live',
       fileWorkbench,
-    ),
-    widget(
-      'project-document',
-      'Project document',
-      'live',
-      'forge-file',
-      false,
-      projectDocument,
     ),
     widget(
       'about-summary',
@@ -672,15 +644,10 @@ export function createRepositoryWidgetProjection(input = {}) {
       false,
       about,
     ),
-    widget(
-      'repository-pulse',
-      'Repository pulse',
-      'derived-live',
-      'forge-check-status',
-      false,
-      repositoryPulseData(commitsCount, pullRequestCount, rootCount),
-    ),
-    ...PLANNED_WIDGETS.map(plannedWidget),
+    ...PLANNED_WIDGETS.map((definition) => plannedWidget(
+      definition,
+      currentRef,
+    )),
   ];
 
   const counts = widgets.reduce((result, item) => {
