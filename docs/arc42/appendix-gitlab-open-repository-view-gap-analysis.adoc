@@ -74,7 +74,7 @@ The current browser evidence is real and material: the 2026-08-23 report is GREE
 |Observed against real HAL/JGit/SQLite facts at the named test endpoint. The `.161` proxy and ephemeral bearer remain test-only; the evidence establishes neither production authentication/proxy trust nor deployment TLS.
 |===
 
-That evidence does *not* turn the seven `Planned` runway rows into capabilities. The report itself classifies them as `gap-disclosure-only`, `implementedCapabilityCount: 0`, with no href or actionable element. `REQ-WEB-003` remains declared `@partial` even though its bounded technical gate is green. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-024`
+That evidence does *not* turn the seven `Planned` runway rows into capabilities. The report itself classifies them as `gap-disclosure-only`, `implementedCapabilityCount: 0`, with no href or actionable element. At this research snapshot `REQ-WEB-003` was declared `@partial`; current V9 is `@implemented-and-validated` at its separate bounded Chrome/test-preview scope, without promoting these absent capabilities. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-024`
 
 === Status vocabulary
 
@@ -974,7 +974,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab file tree/editor docs include keyboard patterns; baseline requires responsive accessible primary tasks. `sources/SRC-2026-08-23-003` `sources/SRC-2026-08-23-011`
 |Complete repository tasks without pointer/large screen.
 |Every active/open state.
-|*partial* — desktop/mobile, keyboard, focus, contrast and 44px checks are green, but `REQ-WEB-003` awaits human acceptance and broader tasks do not exist. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-028`
+|*partial* — current V9 desktop/mobile, keyboard, focus, contrast and 44px automated checks are green, but manual assistive-technology acceptance and the broader tasks do not exist. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-028`
 |Repeat semantic/manual AT validation for clone/ref/tree/history/diff/settings additions; select WCAG/browser matrix.
 |P0
 |`HUMAN_DECISION_REQUIRED` for WCAG/manual acceptance target.
