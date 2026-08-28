@@ -23,7 +23,7 @@ Ability: Navigate collaboration features through an original and familiar web ex
     And the repository identifier and its GitHub-familiar breadcrumb or tab context are preserved
     And "alice" can return from pull request "42" to the repository code section
 
-  @REQ-WEB-003 @functional-requirement @non-functional-requirement @implemented-and-validated
+  @REQ-WEB-003 @functional-requirement @non-functional-requirement @partial
   Scenario: Work in a truthful, compact, and reliably navigable repository Code workspace
     Approved V8 is the visual and interaction-form authority for this production slice.
     Given principal "alice" may view group "engineering/platform"
@@ -71,6 +71,21 @@ Ability: Navigate collaboration features through an original and familiar web ex
       | bounded desktop workspace | two-column workspace is 1080 pixels wide at both viewports: 808 pixel primary column, 28 pixel gap, and 244 pixel sidebar | browser rounding differs from each listed width and gap by no more than 1 CSS pixel                             |
       | Go to file            | 199 pixels wide at both viewports                                                  | browser rounding differs from the width by no more than 1 CSS pixel                                           |
       | Add file and Code     | 8 pixel gap followed by the 97 by 31 pixel Code silhouette                        | Code and file-frame right edges coincide, reclaimed space belongs to Go to file, and no trailing slot remains |
+    And every active repository surface shares one centered 1080 CSS pixel common content axis derived from the browser's actual CSS client width:
+      | surface                                                                                          |
+      | product and header inner content while the repository destination is active                      |
+      | canonical breadcrumb and context bar                                                              |
+      | repository identity with its owning-namespace and current-ref context                              |
+      | Code, Commits, and Pull requests tabs                                                             |
+      | repository workspace enclosing its toolbar, file frame, README content, and sidebar               |
+    And the common axis left edge equals half the difference between the actual CSS client width and 1080 pixels, and its right edge equals that left edge plus 1080 pixels
+    And current Chrome rendering has these expected common-axis coordinates:
+      | comparison viewport | actual CSS client width | expected common axis     |
+      | 1311 by 790 pixels  | 1296 pixels             | 108 through 1188 pixels |
+      | 1440 by 900 pixels  | 1440 pixels             | 180 through 1260 pixels |
+    And every listed outer surface's left and right bounding edges differ from the common axis by no more than one CSS pixel
+    And no title, context control, tab, toolbar item, file frame, README surface, or sidebar extends beyond the common axis
+    And browser validation compares the actual bounding rectangles of every listed global template surface and of the repository toolbar, file frame, README content, and sidebar; passing only the 808 pixel primary column, 28 pixel gap, and 244 pixel sidebar checks is insufficient
     And browser rounding differs from each bounded desktop target, aligned edge, or planned-reason baseline by no more than one CSS pixel
     And every available repository value and action comes from the current authorized response or an advertised relation
     And any displayed number is derived only from a complete bounded response whose scope is disclosed, while a missing, incomplete, forbidden, stale, or unavailable response shows a reasoned state and never a retained or fabricated value
@@ -107,6 +122,7 @@ Ability: Navigate collaboration features through an original and familiar web ex
     And selection, available state, planned state, and failure state are never communicated by an icon or color alone
     And every keyboard action has a visible focus indicator, text contrast is at least 4.5 to 1, and focus and other non-text indicators contrast by at least 3 to 1
     And narrow-layout available targets are at least 44 by 44 CSS pixels
+    And at 390 by 844 pixels the active product and header inner content, canonical breadcrumb and context bar, repository identity and context, repository tabs, primary content, and sidebar share the same available page gutters
     And at 390 by 844 pixels primary content precedes the sidebar, visible labels remain present, and the planned-toolbar strip labelled "Planned controls · swipe horizontally" is the only horizontal overflow region
     And the mobile page has no overlap, clipping, or page-level horizontal overflow and does not hide the canonical path, selected ref, current section, visible text labels, or available target
     And neither viewport replaces a local group or repository label with its concatenated canonical path
