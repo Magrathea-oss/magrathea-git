@@ -1262,7 +1262,10 @@ pre {
 }
 
 .repository-page {
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
+  container: repository-page / inline-size;
   display: grid;
 }
 
@@ -1371,6 +1374,7 @@ pre {
 
 .repository-primary {
   min-width: 0;
+  container: repository-primary / inline-size;
 }
 
 .repository-toolbar {
@@ -2047,14 +2051,59 @@ button.file-browser-entry {
   text-decoration: none;
 }
 
-@media (max-width: 64rem) {
+/* 1128px = the 1080px repository axis plus two 24px desktop shell gutters.
+   Query the actual 1080px content container so a vertical scrollbar also
+   triggers fluid normal-flow reflow; exactly 1080px keeps the V8 desktop grid. */
+@container repository-page (inline-size < 1080px) {
   .workspace-grid {
+    width: 100%;
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 
   .repository-sidebar {
     margin: 0;
+  }
+}
+
+/* 856px = the 808px V8 toolbar plus the same two 24px shell gutters.
+   The primary container is the authoritative available width: below 808px,
+   only the labelled planned-control strip owns horizontal scrolling. */
+@container repository-primary (inline-size < 808px) {
+  .repository-toolbar {
+    height: auto;
+    padding: 0 8px 8px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .planned-toolbar-region {
+    border-top: 1px solid var(--line);
+  }
+
+  .planned-overflow-label {
+    height: 18px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    color: var(--planned-ink);
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+
+  .planned-toolbar-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+  }
+
+  .planned-toolbar-layout {
+    width: max-content;
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
   }
 }
 
@@ -2244,49 +2293,6 @@ button.file-browser-entry {
 
   .repository-tab-state {
     display: none;
-  }
-
-  .workspace-grid {
-    width: 100%;
-    margin-top: 8px;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
-  .repository-toolbar {
-    height: auto;
-    padding: 0 8px 8px;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .planned-toolbar-region {
-    border-top: 1px solid var(--line);
-  }
-
-  .planned-overflow-label {
-    height: 18px;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    color: var(--planned-ink);
-    font-size: 12px;
-    font-weight: 650;
-    white-space: nowrap;
-  }
-
-  .planned-toolbar-scroll {
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-inline: contain;
-  }
-
-  .planned-toolbar-layout {
-    width: max-content;
-    display: flex;
-    justify-content: flex-start;
-    gap: 8px;
   }
 
   .code-browser {

@@ -14,6 +14,9 @@ const COMMIT_ID = '91a23c964cfa832e77e648598177706663ded758';
 const PARENT_COMMIT_ID = '8888888888888888888888888888888888888888';
 const BROWSER_ROUNDING_TOLERANCE_PX = 0.25;
 const EXPOSED_SHRUNK_CHEVRON_WIDTH_PX = 9.640625;
+const CONTENT_AXIS_WIDTH_PX = 1080;
+const DESKTOP_SHELL_GUTTER_WIDTH_PX = 24;
+const DESKTOP_PRIMARY_WIDTH_PX = 808;
 
 const EXPECTED_TOOLBAR = [
   ['planned-branch-selector', 'main', 'No selection'],
@@ -134,6 +137,20 @@ function descendants(root) {
 function cssRule(css, selector) {
   const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return css.match(new RegExp(`${escapedSelector}\\s*\\{[^}]*\\}`, 's'))?.[0] ?? '';
+}
+
+function cssBlock(css, prelude) {
+  const start = css.indexOf(prelude);
+  if (start === -1) return '';
+  const openingBrace = css.indexOf('{', start + prelude.length);
+  if (openingBrace === -1) return '';
+  let depth = 0;
+  for (let index = openingBrace; index < css.length; index += 1) {
+    if (css[index] === '{') depth += 1;
+    if (css[index] === '}') depth -= 1;
+    if (depth === 0) return css.slice(start, index + 1);
+  }
+  return '';
 }
 
 function cssPixels(rule, property) {
@@ -416,11 +433,11 @@ describe('V8 repository semantic composition', () => {
       rootRule.match(/--space-5:\s*([0-9.]+)rem\s*;/)?.[1],
     );
     const desktopGutterWidth = desktopGutterRem * 16;
-    const primaryWidth = 808;
+    const primaryWidth = DESKTOP_PRIMARY_WIDTH_PX;
     const gapWidth = cssPixels(workspaceRule, 'gap');
     const sidebarWidth = 244;
 
-    expect(contentAxisWidth).toBe(1080);
+    expect(contentAxisWidth).toBe(CONTENT_AXIS_WIDTH_PX);
     expect(rootRule).toMatch(/--shell-gutter:\s*var\(--space-5\)\s*;/s);
     expect(rootRule).toMatch(
       /--shell-width:\s*calc\(\s*var\(--content-axis-width\)\s*\+\s*var\(--shell-gutter\)\s*\+\s*var\(--shell-gutter\)\s*\)\s*;/s,
@@ -458,12 +475,72 @@ describe('V8 repository semantic composition', () => {
 
     const mobile = css.slice(css.indexOf('@media (max-width: 48rem)'));
     const mobileRootRule = cssRule(mobile, ':root');
-    const mobileWorkspaceRule = cssRule(mobile, '.workspace-grid');
+    const fluidAxis = cssBlock(
+      css,
+      `@container repository-page (inline-size < ${CONTENT_AXIS_WIDTH_PX}px)`,
+    );
+    const fluidWorkspaceRule = cssRule(fluidAxis, '.workspace-grid');
     expect(mobileRootRule).toMatch(/--shell-gutter:\s*var\(--space-3\)\s*;/s);
-    expect(mobileWorkspaceRule).toMatch(/(?:^|[;{])\s*width:\s*100%\s*;/s);
-    expect(mobileWorkspaceRule).toMatch(
+    expect(fluidWorkspaceRule).toMatch(/(?:^|[;{])\s*width:\s*100%\s*;/s);
+    expect(fluidWorkspaceRule).toMatch(
       /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*;/s,
     );
+  });
+
+  it('reflows on actual 1080px axis and 808px toolbar capacity boundaries', async () => {
+    const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
+    const repositoryPageRule = cssRule(css, '.repository-page');
+    const primaryRule = cssRule(css, '.repository-primary');
+    const htmlRule = cssRule(css, 'html');
+    const bodyRule = cssRule(css, 'body');
+    const axisContainer = cssBlock(
+      css,
+      `@container repository-page (inline-size < ${CONTENT_AXIS_WIDTH_PX}px)`,
+    );
+    const toolbarContainer = cssBlock(
+      css,
+      `@container repository-primary (inline-size < ${DESKTOP_PRIMARY_WIDTH_PX}px)`,
+    );
+
+    const desktopShellFitWidth = CONTENT_AXIS_WIDTH_PX
+      + (2 * DESKTOP_SHELL_GUTTER_WIDTH_PX);
+    const desktopToolbarFitWidth = DESKTOP_PRIMARY_WIDTH_PX
+      + (2 * DESKTOP_SHELL_GUTTER_WIDTH_PX);
+    expect(desktopShellFitWidth).toBe(1128);
+    expect(desktopToolbarFitWidth).toBe(856);
+
+    expect(repositoryPageRule).toMatch(
+      /(?:^|[;{])\s*container:\s*repository-page\s*\/\s*inline-size\s*;/s,
+    );
+    expect(primaryRule).toMatch(
+      /(?:^|[;{])\s*container:\s*repository-primary\s*\/\s*inline-size\s*;/s,
+    );
+
+    const fluidWorkspaceRule = cssRule(axisContainer, '.workspace-grid');
+    expect(fluidWorkspaceRule).toMatch(/(?:^|[;{])\s*width:\s*100%\s*;/s);
+    expect(fluidWorkspaceRule).toMatch(
+      /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*;/s,
+    );
+
+    const narrowToolbarRule = cssRule(toolbarContainer, '.repository-toolbar');
+    const overflowLabelRule = cssRule(toolbarContainer, '.planned-overflow-label');
+    const scrollRule = cssRule(toolbarContainer, '.planned-toolbar-scroll');
+    const layoutRule = cssRule(toolbarContainer, '.planned-toolbar-layout');
+    expect(narrowToolbarRule).toMatch(
+      /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*;/s,
+    );
+    expect(overflowLabelRule).toMatch(/(?:^|[;{])\s*display:\s*flex\s*;/s);
+    expect(scrollRule).toMatch(/(?:^|[;{])\s*max-width:\s*100%\s*;/s);
+    expect(scrollRule).toMatch(/(?:^|[;{])\s*overflow-x:\s*auto\s*;/s);
+    expect(scrollRule).toMatch(/(?:^|[;{])\s*overflow-y:\s*hidden\s*;/s);
+    expect(layoutRule).toMatch(/(?:^|[;{])\s*width:\s*max-content\s*;/s);
+
+    for (const responsiveRule of [axisContainer, toolbarContainer]) {
+      expect(responsiveRule).not.toMatch(/(?:^|[;{])\s*transform\s*:/s);
+      expect(responsiveRule).not.toMatch(/margin(?:-inline|-left|-right)?\s*:\s*-/s);
+    }
+    expect(htmlRule).not.toMatch(/overflow-x:\s*hidden/s);
+    expect(bodyRule).not.toMatch(/overflow-x:\s*hidden/s);
   });
 
   it('preserves every declared 16px toolbar chevron under the exposed flex constraint', async () => {

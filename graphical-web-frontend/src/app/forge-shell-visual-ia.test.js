@@ -8,6 +8,9 @@ import { renderRepositoriesView } from './views/repositories.js';
 // identity, inert planned disclosures, and responsive overflow behavior. It
 // complements rather than replaces the semantic presentation contract.
 
+const CONTENT_AXIS_WIDTH_PX = 1080;
+const DESKTOP_PRIMARY_WIDTH_PX = 808;
+
 class TestElement {
   constructor(tagName) {
     this.tagName = String(tagName).toUpperCase();
@@ -356,17 +359,24 @@ describe('V8 repository visual/IA chrome (REQ-WEB-003)', () => {
     expect(markupAttribute(provenanceLink, 'href')).not.toMatch(/^(?:https?:)?\/\//i);
   });
 
-  it('provides one-column reflow, one labelled toolbar overflow, and 44px mobile targets', async () => {
+  it('provides capacity-driven reflow, one labelled toolbar overflow, and 44px mobile targets', async () => {
     const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
     const mobile = css.slice(css.indexOf('@media (max-width: 48rem)'));
 
-    expect(mobile).toMatch(
-      /\.workspace-grid\s*\{[^}]*width:\s*100%;[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s,
-    );
-    expect(mobile).toMatch(
-      /\.planned-toolbar-scroll\s*\{[^}]*overflow-x:\s*auto;[^}]*overflow-y:\s*hidden;/s,
-    );
-    expect(mobile).toMatch(/\.planned-overflow-label\s*\{[^}]*display:\s*flex;/s);
+    expect(css).toMatch(new RegExp(
+      `@container repository-page \\(inline-size < ${CONTENT_AXIS_WIDTH_PX}px\\)`
+      + '[\\s\\S]*?\\.workspace-grid\\s*\\{[^}]*width:\\s*100%;'
+      + '[^}]*grid-template-columns:\\s*minmax\\(0,\\s*1fr\\)',
+    ));
+    expect(css).toMatch(new RegExp(
+      `@container repository-primary \\(inline-size < ${DESKTOP_PRIMARY_WIDTH_PX}px\\)`
+      + '[\\s\\S]*?\\.planned-toolbar-scroll\\s*\\{'
+      + '[^}]*overflow-x:\\s*auto;[^}]*overflow-y:\\s*hidden;',
+    ));
+    expect(css).toMatch(new RegExp(
+      `@container repository-primary \\(inline-size < ${DESKTOP_PRIMARY_WIDTH_PX}px\\)`
+      + '[\\s\\S]*?\\.planned-overflow-label\\s*\\{[^}]*display:\\s*flex;',
+    ));
     expect(mobile).toMatch(/\.repository-tab[^{}]*\{[^}]*min-height:\s*44px/s);
     expect(mobile).toMatch(/\.file-browser-entry[^{}]*\{[^}]*min-height:\s*44px/s);
   });
