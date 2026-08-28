@@ -1,0 +1,48 @@
+{
+  "schema": "req-web-003-v9-evidence-validation-receipt-v1",
+  "outcome": "PASS",
+  "evidenceGeneratedAt": "2026-08-28T17:56:09.178Z",
+  "source": {
+    "commit": "0ae85a9ef77ccd9d82749f5296b9558fb6bbd482",
+    "tree": "4bed6000a2f588599ba9e8fccbeb313b53c86e57",
+    "featureSha256": "24acc952b287d2ceb5990d055db595cf2c7c5aa3d5e2f5a7cb4b9217f4b02b7c"
+  },
+  "baselineId": "BL-REQWEB-V9-COMMON-TEMPLATE-AXIS-v1",
+  "baselineReceiptSha256": "4c0dbe969ce2c35ef6a5e4c8a3ce3eb26dd1a281a0cce8fa8210ffff82b29395",
+  "validatedReports": {
+    "browser": "2a7bc60318012501c79029bbb6625117970c0c89a078175b3f6ccc3c6d3f7053",
+    "geometry": "c36b752a937d2df9590c5392c1047d0c61f6e722566fcebee74612f2425773f0",
+    "deploymentEquivalence": "5926abb460a028230c99e85b00458e8f6f48cff255c346ebc28d5d2781a80320",
+    "keyEvidence": "d004fd6919e2da347877986e6c4ff4f326e9fd59570e6033b27ea15c966eda4c",
+    "runtimeBefore": "4a97172401fb25ad9a76a8399633679498d43d3e578aef3a2a8b568dbd052314",
+    "runtimeAfter": "e8f776c4958d11b469629b3e3d5f20a4c3a460167dc627e990b2d6cd17742b3f",
+    "screenshotInventory": "774859b3dc0a1f85ae0362b097a96c9031d1ad49319490643c24dae6b87af36d",
+    "manifest": "50c45f838563cf5f5cd4b20c4cd694486712dffb62ff5eddef919d434d5060d9"
+  },
+  "exactCounts": {
+    "combinedChecks": 151,
+    "pointerActions": 27,
+    "keyboardActions": 18,
+    "canonicalRestorations": 14,
+    "browserRequests": 718,
+    "browserResponses": 712,
+    "requiredApiRequests": 269,
+    "geometryRequests": 25,
+    "screenshots": 15,
+    "deployedFiles": 20
+  },
+  "leakageFindings": 0,
+  "forbiddenRawJsonKeyFindings": 0,
+  "selfTests": {
+    "privatePathRejected": true,
+    "credentialRejected": true,
+    "wrongSourceRejected": true,
+    "geometryDriftRejected": true,
+    "missingCaptureRejected": true,
+    "actionCountDriftRejected": true,
+    "mutationRejected": true,
+    "manifestDriftRejected": true
+  },
+  "findingCount": 0,
+  "findings": []
+}

@@ -1,0 +1,718 @@
+{
+  "schema": "req-web-003-v9-deployment-equivalence-v1",
+  "outcome": "PASS",
+  "generatedAt": "2026-08-28T17:59:47.637Z",
+  "source": {
+    "commit": "0ae85a9ef77ccd9d82749f5296b9558fb6bbd482",
+    "tree": "4bed6000a2f588599ba9e8fccbeb313b53c86e57",
+    "featureSha256": "24acc952b287d2ceb5990d055db595cf2c7c5aa3d5e2f5a7cb4b9217f4b02b7c",
+    "baselineId": "BL-REQWEB-V9-COMMON-TEMPLATE-AXIS-v1",
+    "baselineReceiptSha256": "4c0dbe969ce2c35ef6a5e4c8a3ce3eb26dd1a281a0cce8fa8210ffff82b29395",
+    "materialization": "git archive of exact commit"
+  },
+  "target": "192.168.5.161:8083/app/index.html#/groups",
+  "requestPolicy": "GET-only, no credential, no cookie, no mutation",
+  "expected": {
+    "commit": "0ae85a9ef77ccd9d82749f5296b9558fb6bbd482",
+    "tree": "4bed6000a2f588599ba9e8fccbeb313b53c86e57",
+    "baselineId": "BL-REQWEB-V9-COMMON-TEMPLATE-AXIS-v1",
+    "baselineReceiptSha256": "4c0dbe969ce2c35ef6a5e4c8a3ce3eb26dd1a281a0cce8fa8210ffff82b29395",
+    "featureSha256": "24acc952b287d2ceb5990d055db595cf2c7c5aa3d5e2f5a7cb4b9217f4b02b7c",
+    "productionManifestSha256": "71b0ee2c3bb61c32649a1e6bc81345feec91f711edd610cf99eed1a421a2d508",
+    "previewManifestSha256": "4e3935fce996afedd720ab42e360a55136d1f7dcb5bff3b70952b1320220bebd",
+    "indexSha256": "69ae57093a05c06d46c90f94e037146276937d0fcae881f7fcc5466edca2d004",
+    "javascriptPath": "assets/index-CfyDo0_a.js",
+    "javascriptSha256": "37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb",
+    "stylesheetPath": "assets/index-RRphaBW6.css",
+    "stylesheetSha256": "fe9061260f93adb55810eb5e51b38800432a7443d070140b8de0c930b6573c83",
+    "iconManifestPath": "assets/forge-icons-v3/icon-provenance.json",
+    "iconManifestSha256": "bbda2ac16f129812db387d88820a31a940e3fdb132f31a07221245e3a3ccf147"
+  },
+  "localBuild": {
+    "production": {
+      "fileCount": 20,
+      "totalBytes": 152473,
+      "manifestSha256": "71b0ee2c3bb61c32649a1e6bc81345feec91f711edd610cf99eed1a421a2d508",
+      "entries": [
+        {
+          "path": "assets/forge-icons-v3/icon-provenance.json",
+          "bytes": 14631,
+          "mode": "644",
+          "sha256": "bbda2ac16f129812db387d88820a31a940e3fdb132f31a07221245e3a3ccf147"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/branch-ref.svg",
+          "bytes": 657,
+          "mode": "644",
+          "sha256": "e865c57827bfa4c381f914ab90139ea515da1a741b44f68a37cf72d895aa721d"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/chevron.svg",
+          "bytes": 394,
+          "mode": "644",
+          "sha256": "48369b6d72ec3127ee631e1ce9d34c650f792b213610172490135f0a8049818d"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/code.svg",
+          "bytes": 400,
+          "mode": "644",
+          "sha256": "dac70dfb1d9dfc136fd848b9eb6e77655d652780bb71e39f38b1ebb9140e5189"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/collection.svg",
+          "bytes": 540,
+          "mode": "644",
+          "sha256": "df6c9fe9948f680028df957fe38285982a1f1a7493d60224f417241cce18a7db"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/commit.svg",
+          "bytes": 481,
+          "mode": "644",
+          "sha256": "4b7b9d9d245ba8294ba36ef1adf26d1a638d284c95aea62d8c48ac47d5a42663"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/directory.svg",
+          "bytes": 468,
+          "mode": "644",
+          "sha256": "47920b3177d54845790c944dbc0d318bd5085cf71c24986f10548c9391e3573d"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/file.svg",
+          "bytes": 501,
+          "mode": "644",
+          "sha256": "03d77952c944e941a8785d0503753cde6c9437597ff14eae73a49f99ab44745f"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/forge-orbit.svg",
+          "bytes": 780,
+          "mode": "644",
+          "sha256": "f8e5d708c464361d3fa9b14285c87d6caaa08dc827b1ba0e8885615f1b7709a3"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/package-artifact.svg",
+          "bytes": 550,
+          "mode": "644",
+          "sha256": "8bf596ccf0d08b341e7e0ebbc25140d653f9b0b59e92dd8ebb9a3e077e887e56"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/pull-request.svg",
+          "bytes": 697,
+          "mode": "644",
+          "sha256": "be72616b385d4ce8e75d0161b4f86ebc4fac188fba0979e4e58b6d7ccf76bf5f"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/release.svg",
+          "bytes": 506,
+          "mode": "644",
+          "sha256": "6506358385aa04a9c606da7a0b3d54fb1a998a7bc6e5b515426fc3eb152192ac"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/semantic/codebase/glossy.svg",
+          "bytes": 1501,
+          "mode": "644",
+          "sha256": "a4087ad78895bd1cf5244a093994774cc71493ff3678d81aba17186991dae8aa"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/semantic/repository/glossy.svg",
+          "bytes": 1758,
+          "mode": "644",
+          "sha256": "ba80338476a13f27302bc6d7c999e9de8b13096cd19b06ebe9bc640416d40ca2"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/semantic/users/glossy.svg",
+          "bytes": 1931,
+          "mode": "644",
+          "sha256": "d9bda765f43987db167e608bff74af92d0ed716ea2d601f1717cd0cb68cada7f"
+        },
+        {
+          "path": "assets/index-B7Bd-WqB.js",
+          "bytes": 86456,
+          "mode": "644",
+          "sha256": "f2766b67f981537a6132aa05c04e47ac02dfcff5ba3b9abf3cbd05c4fc720495"
+        },
+        {
+          "path": "assets/index-RRphaBW6.css",
+          "bytes": 35910,
+          "mode": "644",
+          "sha256": "fe9061260f93adb55810eb5e51b38800432a7443d070140b8de0c930b6573c83"
+        },
+        {
+          "path": "index.html",
+          "bytes": 2823,
+          "mode": "644",
+          "sha256": "fe00365972937459a2da885279138983d7d07211f2e36a1d14a4622256c1c02c"
+        },
+        {
+          "path": "magrathea-orbit.provenance.json",
+          "bytes": 374,
+          "mode": "644",
+          "sha256": "949679adbb1ab8ac1c2ba9aa789c03060650111339fda9f97fcf57bac10ca53a"
+        },
+        {
+          "path": "magrathea-orbit.svg",
+          "bytes": 1115,
+          "mode": "644",
+          "sha256": "c1cfdeb21e057dff9372d10bba63013522d25330dc784cc5649da7c2f10639d9"
+        }
+      ]
+    },
+    "visualPreview": {
+      "fileCount": 20,
+      "totalBytes": 152641,
+      "manifestSha256": "4e3935fce996afedd720ab42e360a55136d1f7dcb5bff3b70952b1320220bebd",
+      "entries": [
+        {
+          "path": "assets/forge-icons-v3/icon-provenance.json",
+          "bytes": 14631,
+          "mode": "644",
+          "sha256": "bbda2ac16f129812db387d88820a31a940e3fdb132f31a07221245e3a3ccf147"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/branch-ref.svg",
+          "bytes": 657,
+          "mode": "644",
+          "sha256": "e865c57827bfa4c381f914ab90139ea515da1a741b44f68a37cf72d895aa721d"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/chevron.svg",
+          "bytes": 394,
+          "mode": "644",
+          "sha256": "48369b6d72ec3127ee631e1ce9d34c650f792b213610172490135f0a8049818d"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/code.svg",
+          "bytes": 400,
+          "mode": "644",
+          "sha256": "dac70dfb1d9dfc136fd848b9eb6e77655d652780bb71e39f38b1ebb9140e5189"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/collection.svg",
+          "bytes": 540,
+          "mode": "644",
+          "sha256": "df6c9fe9948f680028df957fe38285982a1f1a7493d60224f417241cce18a7db"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/commit.svg",
+          "bytes": 481,
+          "mode": "644",
+          "sha256": "4b7b9d9d245ba8294ba36ef1adf26d1a638d284c95aea62d8c48ac47d5a42663"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/directory.svg",
+          "bytes": 468,
+          "mode": "644",
+          "sha256": "47920b3177d54845790c944dbc0d318bd5085cf71c24986f10548c9391e3573d"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/file.svg",
+          "bytes": 501,
+          "mode": "644",
+          "sha256": "03d77952c944e941a8785d0503753cde6c9437597ff14eae73a49f99ab44745f"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/forge-orbit.svg",
+          "bytes": 780,
+          "mode": "644",
+          "sha256": "f8e5d708c464361d3fa9b14285c87d6caaa08dc827b1ba0e8885615f1b7709a3"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/package-artifact.svg",
+          "bytes": 550,
+          "mode": "644",
+          "sha256": "8bf596ccf0d08b341e7e0ebbc25140d653f9b0b59e92dd8ebb9a3e077e887e56"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/pull-request.svg",
+          "bytes": 697,
+          "mode": "644",
+          "sha256": "be72616b385d4ce8e75d0161b4f86ebc4fac188fba0979e4e58b6d7ccf76bf5f"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/custom/release.svg",
+          "bytes": 506,
+          "mode": "644",
+          "sha256": "6506358385aa04a9c606da7a0b3d54fb1a998a7bc6e5b515426fc3eb152192ac"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/semantic/codebase/glossy.svg",
+          "bytes": 1501,
+          "mode": "644",
+          "sha256": "a4087ad78895bd1cf5244a093994774cc71493ff3678d81aba17186991dae8aa"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/semantic/repository/glossy.svg",
+          "bytes": 1758,
+          "mode": "644",
+          "sha256": "ba80338476a13f27302bc6d7c999e9de8b13096cd19b06ebe9bc640416d40ca2"
+        },
+        {
+          "path": "assets/forge-icons-v3/icons/semantic/users/glossy.svg",
+          "bytes": 1931,
+          "mode": "644",
+          "sha256": "d9bda765f43987db167e608bff74af92d0ed716ea2d601f1717cd0cb68cada7f"
+        },
+        {
+          "path": "assets/index-CfyDo0_a.js",
+          "bytes": 86624,
+          "mode": "644",
+          "sha256": "37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb"
+        },
+        {
+          "path": "assets/index-RRphaBW6.css",
+          "bytes": 35910,
+          "mode": "644",
+          "sha256": "fe9061260f93adb55810eb5e51b38800432a7443d070140b8de0c930b6573c83"
+        },
+        {
+          "path": "index.html",
+          "bytes": 2823,
+          "mode": "644",
+          "sha256": "69ae57093a05c06d46c90f94e037146276937d0fcae881f7fcc5466edca2d004"
+        },
+        {
+          "path": "magrathea-orbit.provenance.json",
+          "bytes": 374,
+          "mode": "644",
+          "sha256": "949679adbb1ab8ac1c2ba9aa789c03060650111339fda9f97fcf57bac10ca53a"
+        },
+        {
+          "path": "magrathea-orbit.svg",
+          "bytes": 1115,
+          "mode": "644",
+          "sha256": "c1cfdeb21e057dff9372d10bba63013522d25330dc784cc5649da7c2f10639d9"
+        }
+      ]
+    }
+  },
+  "remote": {
+    "fileCount": 20,
+    "totalBytes": 152641,
+    "manifestSha256": "4e3935fce996afedd720ab42e360a55136d1f7dcb5bff3b70952b1320220bebd",
+    "entries": [
+      {
+        "path": "assets/forge-icons-v3/icon-provenance.json",
+        "bytes": 14631,
+        "mode": "644",
+        "sha256": "bbda2ac16f129812db387d88820a31a940e3fdb132f31a07221245e3a3ccf147",
+        "status": 200
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/branch-ref.svg",
+        "bytes": 657,
+        "mode": "644",
+        "sha256": "e865c57827bfa4c381f914ab90139ea515da1a741b44f68a37cf72d895aa721d",
+        "status": 200
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/chevron.svg",
+        "bytes": 394,
+        "mode": "644",
+        "sha256": "48369b6d72ec3127ee631e1ce9d34c650f792b213610172490135f0a8049818d",
+        "status": 200
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/code.svg",
+        "bytes": 400,
+        "mode": "644",
+        "sha256": "dac70dfb1d9dfc136fd848b9eb6e77655d652780bb71e39f38b1ebb9140e5189",
+        "status": 200
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/collection.svg",
+        "bytes": 540,
+        "mode": "644",
+        "sha256": "df6c9fe9948f680028df957fe38285982a1f1a7493d60224f417241cce18a7db",
+        "status": 200
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/commit.svg",
+        "bytes": 481,
+        "mode": "644",
+        "sha256": "4b7b9d9d245ba8294ba36ef1adf26d1a638d284c95aea62d8c48ac47d5a42663",
+        "status": 200
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/directory.svg",
+        "bytes": 468,
+        "mode": "644",
+        "sha256": "47920b3177d54845790c944dbc0d318bd5085cf71c24986f10548c9391e3573d",
+        "status": 200
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/file.svg",
+        "bytes": 501,
+        "mode": "644",
+        "sha256": "03d77952c944e941a8785d0503753cde6c9437597ff14eae73a49f99ab44745f",
+        "status": 200
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/forge-orbit.svg",
+        "bytes": 780,
+        "mode": "644",
+        "sha256": "f8e5d708c464361d3fa9b14285c87d6caaa08dc827b1ba0e8885615f1b7709a3",
+        "status": 200
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/package-artifact.svg",
+        "bytes": 550,
+        "mode": "644",
+        "sha256": "8bf596ccf0d08b341e7e0ebbc25140d653f9b0b59e92dd8ebb9a3e077e887e56",
+        "status": 200
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/pull-request.svg",
+        "bytes": 697,
+        "mode": "644",
+        "sha256": "be72616b385d4ce8e75d0161b4f86ebc4fac188fba0979e4e58b6d7ccf76bf5f",
+        "status": 200
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/release.svg",
+        "bytes": 506,
+        "mode": "644",
+        "sha256": "6506358385aa04a9c606da7a0b3d54fb1a998a7bc6e5b515426fc3eb152192ac",
+        "status": 200
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/semantic/codebase/glossy.svg",
+        "bytes": 1501,
+        "mode": "644",
+        "sha256": "a4087ad78895bd1cf5244a093994774cc71493ff3678d81aba17186991dae8aa",
+        "status": 200
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/semantic/repository/glossy.svg",
+        "bytes": 1758,
+        "mode": "644",
+        "sha256": "ba80338476a13f27302bc6d7c999e9de8b13096cd19b06ebe9bc640416d40ca2",
+        "status": 200
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/semantic/users/glossy.svg",
+        "bytes": 1931,
+        "mode": "644",
+        "sha256": "d9bda765f43987db167e608bff74af92d0ed716ea2d601f1717cd0cb68cada7f",
+        "status": 200
+      },
+      {
+        "path": "assets/index-CfyDo0_a.js",
+        "bytes": 86624,
+        "mode": "644",
+        "sha256": "37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb",
+        "status": 200
+      },
+      {
+        "path": "assets/index-RRphaBW6.css",
+        "bytes": 35910,
+        "mode": "644",
+        "sha256": "fe9061260f93adb55810eb5e51b38800432a7443d070140b8de0c930b6573c83",
+        "status": 200
+      },
+      {
+        "path": "index.html",
+        "bytes": 2823,
+        "mode": "644",
+        "sha256": "69ae57093a05c06d46c90f94e037146276937d0fcae881f7fcc5466edca2d004",
+        "status": 200
+      },
+      {
+        "path": "magrathea-orbit.provenance.json",
+        "bytes": 374,
+        "mode": "644",
+        "sha256": "949679adbb1ab8ac1c2ba9aa789c03060650111339fda9f97fcf57bac10ca53a",
+        "status": 200
+      },
+      {
+        "path": "magrathea-orbit.svg",
+        "bytes": 1115,
+        "mode": "644",
+        "sha256": "c1cfdeb21e057dff9372d10bba63013522d25330dc784cc5649da7c2f10639d9",
+        "status": 200
+      }
+    ],
+    "setCookieResponseCount": 0,
+    "wwwAuthenticateResponseCount": 0
+  },
+  "equivalence": {
+    "localRemoteDifferenceCount": 0,
+    "differingPaths": [],
+    "allTwentyFilesEquivalent": true
+  },
+  "productionPreviewSeparation": {
+    "distinctIndexBytes": true,
+    "distinctJavaScriptBytes": true,
+    "productionJavaScriptPath": "assets/index-B7Bd-WqB.js",
+    "productionJavaScriptSha256": "f2766b67f981537a6132aa05c04e47ac02dfcff5ba3b9abf3cbd05c4fc720495",
+    "previewJavaScriptPath": "assets/index-CfyDo0_a.js",
+    "previewJavaScriptSha256": "37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb",
+    "sharedStylesheetSha256": "fe9061260f93adb55810eb5e51b38800432a7443d070140b8de0c930b6573c83",
+    "previewRelativePathBoundaryPresent": true,
+    "productionRelativePathBoundaryAbsent": true,
+    "previewDefensiveAuthorizationRemovalPresent": true,
+    "normalProductionAndPreviewAreSeparate": true
+  },
+  "deployedTextAudit": {
+    "scannedFileCount": 20,
+    "extensions": [
+      "css",
+      "html",
+      "js",
+      "json",
+      "svg"
+    ],
+    "privatePathFindingCount": 0,
+    "credentialFindingCount": 0,
+    "provenancePathCount": 14,
+    "unsafeProvenancePathCount": 0,
+    "files": [
+      {
+        "path": "assets/forge-icons-v3/icon-provenance.json",
+        "bytes": 14631,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 14,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/branch-ref.svg",
+        "bytes": 657,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/chevron.svg",
+        "bytes": 394,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/code.svg",
+        "bytes": 400,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/collection.svg",
+        "bytes": 540,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/commit.svg",
+        "bytes": 481,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/directory.svg",
+        "bytes": 468,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/file.svg",
+        "bytes": 501,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/forge-orbit.svg",
+        "bytes": 780,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/package-artifact.svg",
+        "bytes": 550,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/pull-request.svg",
+        "bytes": 697,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/custom/release.svg",
+        "bytes": 506,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/semantic/codebase/glossy.svg",
+        "bytes": 1501,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/semantic/repository/glossy.svg",
+        "bytes": 1758,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/forge-icons-v3/icons/semantic/users/glossy.svg",
+        "bytes": 1931,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/index-CfyDo0_a.js",
+        "bytes": 86624,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "assets/index-RRphaBW6.css",
+        "bytes": 35910,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "index.html",
+        "bytes": 2823,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "magrathea-orbit.provenance.json",
+        "bytes": 374,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      },
+      {
+        "path": "magrathea-orbit.svg",
+        "bytes": 1115,
+        "validUtf8": true,
+        "privatePathFindingCount": 0,
+        "privatePathFindingKinds": [],
+        "credentialFindingCount": 0,
+        "provenancePathCount": 0,
+        "unsafeProvenancePathCount": 0
+      }
+    ]
+  },
+  "semanticIcons": [
+    {
+      "semanticId": "semantic-repository",
+      "exactSourcePath": "semantic-icons/icons/repository/glossy.svg",
+      "localPath": "icons/semantic/repository/glossy.svg",
+      "sourceSha256": "ba80338476a13f27302bc6d7c999e9de8b13096cd19b06ebe9bc640416d40ca2",
+      "localSha256": "ba80338476a13f27302bc6d7c999e9de8b13096cd19b06ebe9bc640416d40ca2",
+      "deployedSha256": "ba80338476a13f27302bc6d7c999e9de8b13096cd19b06ebe9bc640416d40ca2",
+      "author": "Semantic Icons project",
+      "assetStatus": "copied",
+      "modifications": "none; copied byte-for-byte",
+      "intendedUiRoleCount": 1,
+      "licenseNeedsReview": true,
+      "passed": true
+    },
+    {
+      "semanticId": "semantic-codebase",
+      "exactSourcePath": "semantic-icons/icons/codebase/glossy.svg",
+      "localPath": "icons/semantic/codebase/glossy.svg",
+      "sourceSha256": "a4087ad78895bd1cf5244a093994774cc71493ff3678d81aba17186991dae8aa",
+      "localSha256": "a4087ad78895bd1cf5244a093994774cc71493ff3678d81aba17186991dae8aa",
+      "deployedSha256": "a4087ad78895bd1cf5244a093994774cc71493ff3678d81aba17186991dae8aa",
+      "author": "Semantic Icons project",
+      "assetStatus": "copied",
+      "modifications": "none; copied byte-for-byte",
+      "intendedUiRoleCount": 1,
+      "licenseNeedsReview": true,
+      "passed": true
+    },
+    {
+      "semanticId": "semantic-users",
+      "exactSourcePath": "semantic-icons/icons/users/glossy.svg",
+      "localPath": "icons/semantic/users/glossy.svg",
+      "sourceSha256": "d9bda765f43987db167e608bff74af92d0ed716ea2d601f1717cd0cb68cada7f",
+      "localSha256": "d9bda765f43987db167e608bff74af92d0ed716ea2d601f1717cd0cb68cada7f",
+      "deployedSha256": "d9bda765f43987db167e608bff74af92d0ed716ea2d601f1717cd0cb68cada7f",
+      "author": "Semantic Icons project",
+      "assetStatus": "copied",
+      "modifications": "none; copied byte-for-byte",
+      "intendedUiRoleCount": 1,
+      "licenseNeedsReview": true,
+      "passed": true
+    }
+  ],
+  "credentialsCaptured": false,
+  "rawHeadersPersisted": false,
+  "rawBodiesPersisted": false,
+  "remoteMutationPerformed": false
+}

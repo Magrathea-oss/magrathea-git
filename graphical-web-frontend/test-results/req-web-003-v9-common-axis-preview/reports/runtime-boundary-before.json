@@ -1,0 +1,22 @@
+{
+  "schema": "req-web-003-v9-sanitized-runtime-boundary-v1",
+  "capturedAt": "2026-08-28T17:49:01.929Z",
+  "target": "192.168.5.161:8083",
+  "captureMode": "read-only-inspect",
+  "containerName": "magrathea-spa-visual",
+  "containerId": "22aa4eb00a9f5e7e728925e00540ebf2a1100cfc2501d7c132e9f59918d6dff6",
+  "imageId": "sha256:92ead3ea59cf2258eadcab3cc0286ea886fab696a16b56745e39b2ea75de42f0",
+  "imageReference": "magrathea-spa-visual:no-login-preview-v1",
+  "containerStatus": "running",
+  "proxyScriptSha256": "cee3c7eab232e758951da29d0b37fb69f34d9859f63e1e9b467bd33952b2c66b",
+  "backendContainerName": "magrathea-git-reqweb020-final",
+  "backendContainerId": "d5db6d2cb6bda2f7c9db4b6b6db9b4c497bce90025209c4dbaa6396da0aa5fc2",
+  "backendImageId": "sha256:b46a9736e7b156deaf9466b761797a2817c139b97b148d2590cb017d27a01631",
+  "backendStatus": "running",
+  "backendPublishedPort": 8082,
+  "frontendTopologySha256": "c1be0adb7e7cc712a4ee7d5ab450bee390ccff044ee34aa7508c9c04a9bcf081",
+  "backendTopologySha256": "78a40afff41861b45d110eee910a654ab9f87adae295240b5fc0325329d73379",
+  "credentialInspected": false,
+  "credentialPrinted": false,
+  "credentialPersisted": false
+}

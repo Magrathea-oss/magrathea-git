@@ -1,0 +1,11 @@
+{
+  "schema": "req-web-003-v9-validator-repeatability-v1",
+  "outcome": "PASS",
+  "validatorRuns": 2,
+  "attemptReceiptSha256": "928d6c3a8516b6dabbe951462b4c7297e9bbfd40783e13d5548257427fb4228f",
+  "byteIdentical": true,
+  "manifestVerificationRuns": 2,
+  "manifestSha256": "50c45f838563cf5f5cd4b20c4cd694486712dffb62ff5eddef919d434d5060d9",
+  "gitDiffCheckRequired": true,
+  "gitDiffCheckOutcome": "PASS"
+}

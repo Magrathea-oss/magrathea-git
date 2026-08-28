@@ -1,0 +1,258 @@
+{
+  "schema": "req-web-003-v9-common-axis-preview-evidence-manifest-v1",
+  "status": "validated",
+  "outcome": "PASS",
+  "generatedAt": "2026-08-28T17:56:09.178Z",
+  "requirement": "REQ-WEB-003",
+  "requirementDeclaredStatus": "partial",
+  "baselineId": "BL-REQWEB-V9-COMMON-TEMPLATE-AXIS-v1",
+  "baselineReceiptSha256": "4c0dbe969ce2c35ef6a5e4c8a3ce3eb26dd1a281a0cce8fa8210ffff82b29395",
+  "source": {
+    "commit": "0ae85a9ef77ccd9d82749f5296b9558fb6bbd482",
+    "tree": "4bed6000a2f588599ba9e8fccbeb313b53c86e57",
+    "featureSha256": "24acc952b287d2ceb5990d055db595cf2c7c5aa3d5e2f5a7cb4b9217f4b02b7c"
+  },
+  "reportHashes": {
+    "browserReportSha256": "2a7bc60318012501c79029bbb6625117970c0c89a078175b3f6ccc3c6d3f7053",
+    "geometryReportSha256": "c36b752a937d2df9590c5392c1047d0c61f6e722566fcebee74612f2425773f0",
+    "deploymentEquivalenceSha256": "5926abb460a028230c99e85b00458e8f6f48cff255c346ebc28d5d2781a80320",
+    "keyEvidenceSha256": "d004fd6919e2da347877986e6c4ff4f326e9fd59570e6033b27ea15c966eda4c",
+    "screenshotInventorySha256": "774859b3dc0a1f85ae0362b097a96c9031d1ad49319490643c24dae6b87af36d"
+  },
+  "checks": {
+    "browser": "72/72",
+    "geometry": "79/79",
+    "combined": "151/151"
+  },
+  "screenshots": {
+    "count": 15,
+    "totalBytes": 1336742,
+    "manifestSha256": "d084e003273e548b5730eaa6cfdd616086ec3d65b908672cff0fbe448c71d687"
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_FRONTEND",
+  "exclusions": [
+    "manifest.json",
+    "validation/**"
+  ],
+  "fileCount": 30,
+  "totalBytes": 5045671,
+  "byExtension": {
+    ".json": 7,
+    ".md": 1,
+    ".mjs": 7,
+    ".png": 15
+  },
+  "files": [
+    {
+      "file": "capture-runtime-boundary.mjs",
+      "bytes": 3953,
+      "sha256": "b2c2907ba7a43142694e9e061a82674a8d917b892029972c2441abebb725d10f"
+    },
+    {
+      "file": "generate-deployment-equivalence.mjs",
+      "bytes": 19052,
+      "sha256": "63ec37743d8d50b914051a2443fd9470438444840ee73205c0d357b63093051f"
+    },
+    {
+      "file": "generate-derived-evidence.mjs",
+      "bytes": 12101,
+      "sha256": "d69c2c5270314e3b792913c05b3a87149b80debfdc87b370f61c732c2482e2a8"
+    },
+    {
+      "file": "generate-manifest.mjs",
+      "bytes": 4930,
+      "sha256": "ae96622c92f339b131efbac01adeea2946e8813e230b020a92ca6530f1501b04"
+    },
+    {
+      "file": "reports/browser-report.json",
+      "bytes": 3055794,
+      "sha256": "2a7bc60318012501c79029bbb6625117970c0c89a078175b3f6ccc3c6d3f7053"
+    },
+    {
+      "file": "reports/deployment-equivalence.json",
+      "bytes": 25600,
+      "sha256": "5926abb460a028230c99e85b00458e8f6f48cff255c346ebc28d5d2781a80320"
+    },
+    {
+      "file": "reports/geometry-report.json",
+      "bytes": 214848,
+      "sha256": "c36b752a937d2df9590c5392c1047d0c61f6e722566fcebee74612f2425773f0"
+    },
+    {
+      "file": "reports/key-evidence.json",
+      "bytes": 10678,
+      "sha256": "d004fd6919e2da347877986e6c4ff4f326e9fd59570e6033b27ea15c966eda4c"
+    },
+    {
+      "file": "reports/runtime-boundary-after.json",
+      "bytes": 1175,
+      "sha256": "e8f776c4958d11b469629b3e3d5f20a4c3a460167dc627e990b2d6cd17742b3f"
+    },
+    {
+      "file": "reports/runtime-boundary-before.json",
+      "bytes": 1175,
+      "sha256": "4a97172401fb25ad9a76a8399633679498d43d3e578aef3a2a8b568dbd052314"
+    },
+    {
+      "file": "run-external-browser-validation.mjs",
+      "bytes": 272734,
+      "sha256": "7b163e4f807b7b4660d4bcb6906f70609fdb6539c2769bb700ec587297d2cf41"
+    },
+    {
+      "file": "run-external-geometry-validation.mjs",
+      "bytes": 36940,
+      "sha256": "7b95138732be66047e0e4aded74b3bf9f223d6e89ebe1b1b302ffcaf28422cbe"
+    },
+    {
+      "file": "screenshot-inventory.json",
+      "bytes": 4529,
+      "sha256": "774859b3dc0a1f85ae0362b097a96c9031d1ad49319490643c24dae6b87af36d"
+    },
+    {
+      "file": "screenshots/v9-common-axis-code-exact-1311x790.png",
+      "bytes": 142262,
+      "sha256": "423688ce55586e9200adb45683c4bd9b82ac9984b7b7e5542f5686d3c1f31d11",
+      "image": {
+        "width": 1311,
+        "height": 790
+      }
+    },
+    {
+      "file": "screenshots/v9-common-axis-code-exact-1440x900.png",
+      "bytes": 144461,
+      "sha256": "f3f5b26e09d1345266cd9b9e07f449b43a6801511699c164d3ccb725c4e7a490",
+      "image": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "screenshots/v9-common-axis-code-exact-390x844.png",
+      "bytes": 57723,
+      "sha256": "789579168778d97b0b2955d28e0ce1cf3ea3488e9bc67b96b4296912bb6d66c4",
+      "image": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "screenshots/v9-common-axis-desktop-commits-1440x900.png",
+      "bytes": 97791,
+      "sha256": "24e75e724e898c1bed79ccac6d836a99be0a02b1ff6295417e2e78ad0cabd4ea",
+      "image": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "screenshots/v9-common-axis-desktop-project-md-1440x900.png",
+      "bytes": 167328,
+      "sha256": "2614fb2e11f760d898bfd4a8c60cbde63ff0abf15eb0f8a5f049094d174363cd",
+      "image": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "screenshots/v9-common-axis-desktop-pull-request-42-1440x900.png",
+      "bytes": 99611,
+      "sha256": "3f0cd63644eb178e6d2f260ddd70cafa4162a94a52aed0be9b462683a8cac019",
+      "image": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "screenshots/v9-common-axis-desktop-pull-requests-1440x900.png",
+      "bytes": 91521,
+      "sha256": "0105f030dd1471242e52bc3abb62ef62fa2ef8b4bf90e89bdc365ed07126513f",
+      "image": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "screenshots/v9-common-axis-desktop-root-groups-1440x900.png",
+      "bytes": 81911,
+      "sha256": "559c78986dd015a0ba68c0f33bfe9e3cb8a4d9cb9cd041f8b5a7bf223024db8c",
+      "image": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "screenshots/v9-common-axis-desktop-subgroup-1440x900.png",
+      "bytes": 93054,
+      "sha256": "ef57c74a011ae2f97ea7c62892bfa18a6b6ba2f32f10a4060af5c7e9e2aafb77",
+      "image": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "screenshots/v9-common-axis-mobile-commits-390x844.png",
+      "bytes": 62922,
+      "sha256": "a1c08b490c13802a0e9a402ce75ea6f127dfc2d1cbfd3b013b8048bfcd735466",
+      "image": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "screenshots/v9-common-axis-mobile-project-md-390x844.png",
+      "bytes": 57730,
+      "sha256": "b979e4949bbff2fb9226320103cbc260abcf59e28136dee85cd4fa3febd5b560",
+      "image": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "screenshots/v9-common-axis-mobile-pull-request-42-390x844.png",
+      "bytes": 62170,
+      "sha256": "4b1abf127d73fabcb984150e03e912d11f29a5c40605ffd87577f6a3b01cd8c9",
+      "image": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "screenshots/v9-common-axis-mobile-pull-requests-390x844.png",
+      "bytes": 59127,
+      "sha256": "e572614fa9a876b7f55d43ea30a8658a26224a4a7a4bf0e93d74a5dc6e818cf4",
+      "image": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "screenshots/v9-common-axis-mobile-root-groups-390x844.png",
+      "bytes": 52666,
+      "sha256": "8fc0dd4446c3759d4b904dd1ccb7fd20eb087d35f431192e656ec98e503901e1",
+      "image": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "screenshots/v9-common-axis-mobile-subgroup-390x844.png",
+      "bytes": 66465,
+      "sha256": "a2bac3f6b646781872c22fe16b5c79046a313648d9ae2d0ebf7ff915c7cd2315",
+      "image": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "summary.md",
+      "bytes": 6028,
+      "sha256": "f4a2f54336175a77211fe642208b080bd78d82e99d5fd4f66fcc41e8005ceeb9"
+    },
+    {
+      "file": "validate-evidence.mjs",
+      "bytes": 39392,
+      "sha256": "7f2f4f4cc2ab5ae28990e0e3ba2e1c0cf8d499fd653a545ea64c9f9c554c1e56"
+    }
+  ]
+}
