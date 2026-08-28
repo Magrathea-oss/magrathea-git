@@ -948,6 +948,39 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 rows);
     }
 
+    void captureV9CommonAxisSurfaceGeometry(
+            int axisWidth, List<Map<String, String>> rows) {
+        v8().captureCommonAxisSurfaceGeometry(axisWidth, rows);
+    }
+
+    void assertV9CommonAxisFormula(int axisWidth, int rightEdgeSpan) {
+        v8().assertCommonAxisFormula(axisWidth, rightEdgeSpan);
+    }
+
+    void assertV9CommonAxisCoordinates(List<Map<String, String>> rows) {
+        v8().assertExpectedCommonAxisCoordinates(rows);
+    }
+
+    void assertV9OuterSurfaceEdgesWithinOnePixel() {
+        v8().assertOuterSurfacesWithinCommonAxis();
+    }
+
+    void assertV9NoSurfaceExtendsBeyondCommonAxis() {
+        v8().assertNoSurfaceExtendsBeyondCommonAxis();
+    }
+
+    void assertV9BoundingRectangleCoverage(
+            int expectedPrimaryWidth,
+            int expectedGap,
+            int expectedSidebarWidth) {
+        v8().assertBoundingRectangleCoverage(
+                expectedPrimaryWidth, expectedGap, expectedSidebarWidth);
+    }
+
+    void assertV9MobileSharedGutters(int width, int height) {
+        v8().assertMobileSharedGutters(width, height);
+    }
+
     void assertV8DesktopRoundingWithinOnePixel() {
         v8().assertDesktopRoundingWithinOnePixel(
                 V8_GEOMETRY_GHERKIN_COMMIT,

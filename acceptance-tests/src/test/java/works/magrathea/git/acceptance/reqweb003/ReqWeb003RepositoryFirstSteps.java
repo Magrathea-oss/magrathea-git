@@ -446,6 +446,65 @@ public final class ReqWeb003RepositoryFirstSteps {
     }
 
     @Then(
+            "every active repository surface shares one centered {int} CSS pixel common content"
+                    + " axis derived from the browser's actual CSS client width:")
+    public void activeRepositorySurfacesShareCommonAxis(
+            int axisWidth, DataTable table) {
+        harness.captureV9CommonAxisSurfaceGeometry(
+                axisWidth, table.asMaps(String.class, String.class));
+    }
+
+    @Then(
+            "the common axis left edge equals half the difference between the actual CSS client"
+                    + " width and {int} pixels, and its right edge equals that left edge plus {int}"
+                    + " pixels")
+    public void commonAxisUsesActualClientWidth(
+            int axisWidth, int rightEdgeSpan) {
+        harness.assertV9CommonAxisFormula(axisWidth, rightEdgeSpan);
+    }
+
+    @Then("current Chrome rendering has these expected common-axis coordinates:")
+    public void chromeHasExpectedCommonAxisCoordinates(DataTable table) {
+        harness.assertV9CommonAxisCoordinates(
+                table.asMaps(String.class, String.class));
+    }
+
+    @Then(
+            "every listed outer surface's left and right bounding edges differ from the common"
+                    + " axis by no more than one CSS pixel")
+    public void outerSurfaceEdgesStayWithinCommonAxis() {
+        harness.assertV9OuterSurfaceEdgesWithinOnePixel();
+    }
+
+    @Then(
+            "no title, context control, tab, toolbar item, file frame, README surface, or sidebar"
+                    + " extends beyond the common axis")
+    public void repositorySurfacesStayInsideCommonAxis() {
+        harness.assertV9NoSurfaceExtendsBeyondCommonAxis();
+    }
+
+    @Then(
+            "browser validation compares the actual bounding rectangles of every listed global"
+                    + " template surface and of the repository toolbar, file frame, README content,"
+                    + " and sidebar; passing only the {int} pixel primary column, {int} pixel gap,"
+                    + " and {int} pixel sidebar checks is insufficient")
+    public void browserComparesEveryCommonAxisRectangle(
+            int expectedPrimaryWidth,
+            int expectedGap,
+            int expectedSidebarWidth) {
+        harness.assertV9BoundingRectangleCoverage(
+                expectedPrimaryWidth, expectedGap, expectedSidebarWidth);
+    }
+
+    @Then(
+            "at {int} by {int} pixels the active product and header inner content, canonical"
+                    + " breadcrumb and context bar, repository identity and context, repository"
+                    + " tabs, primary content, and sidebar share the same available page gutters")
+    public void mobileSurfacesShareAvailablePageGutters(int width, int height) {
+        harness.assertV9MobileSharedGutters(width, height);
+    }
+
+    @Then(
             "browser rounding differs from each bounded desktop target, aligned edge, or"
                     + " planned-reason baseline by no more than one CSS pixel")
     public void desktopRoundingStaysWithinOnePixel() {

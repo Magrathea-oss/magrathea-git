@@ -45,13 +45,48 @@ final class ReqWeb003V8BrowserAssertions {
                     + "|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"
                     + "|client[_-]?secret\\s*[:=]\\s*[\"'][^\"']+[\"']"
                     + "|api[_-]?key\\s*[:=]\\s*[\"'][^\"']+[\"'])");
+    private static final List<String> V9_COMMON_AXIS_SURFACES = List.of(
+            "product and header inner content while the repository destination is active",
+            "canonical breadcrumb and context bar",
+            "repository identity with its owning-namespace and current-ref context",
+            "Code, Commits, and Pull requests tabs",
+            "repository workspace enclosing its toolbar, file frame, README content, and sidebar");
+    private static final List<String> V9_OUTER_SURFACE_KEYS = List.of(
+            "globalHeaderContent",
+            "contextBar",
+            "repositoryIdentity",
+            "repositoryTabs",
+            "workspaceGrid");
+    private static final List<String> V9_NESTED_SURFACE_KEYS = List.of(
+            "repositoryPrimary",
+            "repositoryToolbar",
+            "fileFrame",
+            "readmeSurface",
+            "readmeContent",
+            "sidebar");
+    private static final List<String> V9_NESTED_MOBILE_SURFACE_KEYS = List.of(
+            "globalHeaderContent",
+            "contextBar",
+            "repositoryIdentity",
+            "repositoryTabs",
+            "primaryContent",
+            "sidebar");
+    private static final Map<String, List<Integer>> V9_EXPECTED_COMMON_AXES = Map.of(
+            "1311x790", List.of(1296, 108, 1188),
+            "1440x900", List.of(1440, 180, 1260));
 
     private final ReqWeb003CdpBrowser browser;
     private final byte[] packagedIndex;
     private final byte[] packagedBundle;
     private final byte[] packagedStyle;
     private final Map<String, Map<String, Object>> desktopGeometry = new LinkedHashMap<>();
+    private final Map<String, Map<String, Object>> v9CommonAxisDesktop =
+            new LinkedHashMap<>();
     private Map<String, Object> mobileLayout = Map.of();
+    private int v9CommonAxisWidth;
+    private boolean v9CommonAxisFormulaChecked;
+    private boolean v9CommonAxisCoordinatesChecked;
+    private boolean v9OuterEdgesChecked;
     private boolean contentCompositionChecked;
     private boolean toolbarChecked;
     private boolean geometryChecked;
@@ -551,6 +586,297 @@ final class ReqWeb003V8BrowserAssertions {
         }
         browser.setViewport(desktopWidth, desktopHeight, false);
         geometryChecked = true;
+    }
+
+    void captureCommonAxisSurfaceGeometry(
+            int axisWidth, List<Map<String, String>> rows) {
+        require(axisWidth == 1080,
+                "The approved V9 common content-axis width changed");
+        requireEquals(
+                V9_COMMON_AXIS_SURFACES.stream()
+                        .map(surface -> Map.of("surface", surface))
+                        .toList(),
+                rows,
+                "approved V9 common-axis surface inventory");
+
+        v9CommonAxisWidth = axisWidth;
+        v9CommonAxisFormulaChecked = false;
+        v9CommonAxisCoordinatesChecked = false;
+        v9OuterEdgesChecked = false;
+        v9CommonAxisDesktop.clear();
+        for (int[] viewport : List.of(
+                new int[] {1311, 790}, new int[] {1440, 900})) {
+            browser.setPhysicalViewport(viewport[0], viewport[1]);
+            browser.waitForExpression(
+                    "Boolean(document.querySelector('.global-bar__inner'))"
+                            + " && Boolean(document.querySelector('.workspace-grid'))"
+                            + " && Boolean(document.querySelector('.repository-readme-content'))",
+                    "V9 global template and repository workspace surfaces");
+            browser.evaluate("new Promise((resolve) => requestAnimationFrame("
+                    + "() => requestAnimationFrame(() => resolve(true))))");
+            String viewportKey = viewport[0] + "x" + viewport[1];
+            Map<String, Object> evidence = browser.evaluateMap(
+                    v9CommonAxisDesktopExpression());
+            assertV9CommonAxisCapture(viewportKey, evidence);
+            v9CommonAxisDesktop.put(viewportKey, evidence);
+        }
+        browser.setViewport(1440, 900, false);
+    }
+
+    void assertCommonAxisFormula(int axisWidth, int rightEdgeSpan) {
+        require(axisWidth == 1080 && rightEdgeSpan == 1080
+                        && v9CommonAxisWidth == 1080,
+                "The approved V9 centered-axis formula changed");
+        requireEquals(V9_EXPECTED_COMMON_AXES.keySet(), v9CommonAxisDesktop.keySet(),
+                "captured V9 common-axis comparison viewports");
+        for (Map<String, Object> evidence : v9CommonAxisDesktop.values()) {
+            double clientWidth = numberValue(evidence.get("clientWidth"));
+            double left = (clientWidth - axisWidth) / 2.0;
+            double right = left + rightEdgeSpan;
+            require(within(right - left, axisWidth, 0.001)
+                            && within(left, clientWidth - right, 0.001),
+                    "The V9 axis is not centered from the actual document clientWidth;"
+                            + " clientWidth=" + clientWidth + ", left=" + left
+                            + ", right=" + right);
+        }
+        v9CommonAxisFormulaChecked = true;
+    }
+
+    void assertExpectedCommonAxisCoordinates(List<Map<String, String>> rows) {
+        require(v9CommonAxisFormulaChecked,
+                "The V9 client-width-centered axis formula was not checked");
+        requireEquals(List.of(
+                Map.of(
+                        "comparison viewport", "1311 by 790 pixels",
+                        "actual CSS client width", "1296 pixels",
+                        "expected common axis", "108 through 1188 pixels"),
+                Map.of(
+                        "comparison viewport", "1440 by 900 pixels",
+                        "actual CSS client width", "1440 pixels",
+                        "expected common axis", "180 through 1260 pixels")),
+                rows,
+                "approved V9 Chrome common-axis coordinates");
+
+        for (Map.Entry<String, List<Integer>> entry
+                : V9_EXPECTED_COMMON_AXES.entrySet()) {
+            Map<String, Object> evidence = v9CommonAxisDesktop.get(entry.getKey());
+            List<Integer> expected = entry.getValue();
+            double clientWidth = numberValue(evidence.get("clientWidth"));
+            double left = (clientWidth - v9CommonAxisWidth) / 2.0;
+            double right = left + v9CommonAxisWidth;
+            require(within(clientWidth, expected.get(0), 0.001)
+                            && within(left, expected.get(1), 0.001)
+                            && within(right, expected.get(2), 0.001),
+                    "Chrome did not expose the approved V9 client width and derived axis at "
+                            + entry.getKey() + "; expected=" + expected
+                            + ", observed clientWidth=" + clientWidth
+                            + ", axis=" + left + ".." + right);
+        }
+        v9CommonAxisCoordinatesChecked = true;
+    }
+
+    void assertOuterSurfacesWithinCommonAxis() {
+        require(v9CommonAxisCoordinatesChecked,
+                "The V9 expected Chrome coordinates were not checked");
+        Map<String, Object> expectedAxes = new LinkedHashMap<>();
+        Map<String, Object> observedAxes = new LinkedHashMap<>();
+        Map<String, Object> preservedInternalGrid = new LinkedHashMap<>();
+        List<String> violations = new ArrayList<>();
+
+        for (Map.Entry<String, Map<String, Object>> entry
+                : v9CommonAxisDesktop.entrySet()) {
+            String viewport = entry.getKey();
+            Map<String, Object> evidence = entry.getValue();
+            List<Integer> expected = V9_EXPECTED_COMMON_AXES.get(viewport);
+            double expectedLeft = expected.get(1);
+            double expectedRight = expected.get(2);
+            expectedAxes.put(viewport, "clientWidth=" + expected.get(0)
+                    + " axis=" + expected.get(1) + ".." + expected.get(2));
+
+            Map<String, Object> internal = map(evidence.get("internalGrid"));
+            Map<String, Object> internalSummary = new LinkedHashMap<>();
+            internalSummary.put("workspace", internal.get("workspaceWidth"));
+            internalSummary.put("primary", internal.get("primaryWidth"));
+            internalSummary.put("gap", internal.get("gap"));
+            internalSummary.put("sidebar", internal.get("sidebarWidth"));
+            Map<String, Object> nested = map(evidence.get("nestedSurfaces"));
+            internalSummary.put("toolbarAxis",
+                    axis(map(nested.get("repositoryToolbar"))));
+            internalSummary.put("fileFrameAxis", axis(map(nested.get("fileFrame"))));
+            internalSummary.put("readmeSurfaceAxis",
+                    axis(map(nested.get("readmeSurface"))));
+            internalSummary.put("readmeContentAxis",
+                    axis(map(nested.get("readmeContent"))));
+            internalSummary.put("sidebarAxis", axis(map(nested.get("sidebar"))));
+            preservedInternalGrid.put(viewport, internalSummary);
+            require(within(numberValue(internal.get("workspaceWidth")), 1080, 1)
+                            && within(numberValue(internal.get("primaryWidth")), 808, 1)
+                            && within(numberValue(internal.get("gap")), 28, 1)
+                            && within(numberValue(internal.get("sidebarWidth")), 244, 1),
+                    "The V9 outer-axis RED is not isolated from the accepted 1080/808/28/244"
+                            + " internal grid at " + viewport + "; observed=" + internal);
+
+            Map<String, Object> surfaces = map(evidence.get("outerSurfaces"));
+            Map<String, String> viewportObservation = new LinkedHashMap<>();
+            for (String surfaceKey : V9_OUTER_SURFACE_KEYS) {
+                Map<String, Object> rectangle = map(surfaces.get(surfaceKey));
+                double leftDelta = Math.abs(
+                        numberValue(rectangle.get("left")) - expectedLeft);
+                double rightDelta = Math.abs(
+                        numberValue(rectangle.get("right")) - expectedRight);
+                viewportObservation.put(surfaceKey,
+                        axisSummary(rectangle, leftDelta, rightDelta));
+                if (leftDelta > 1 || rightDelta > 1) {
+                    violations.add(viewport + " " + surfaceKey
+                            + " expected=" + expected.get(1) + ".." + expected.get(2)
+                            + " observed=" + axis(rectangle)
+                            + " leftDelta=" + cssNumber(leftDelta)
+                            + " rightDelta=" + cssNumber(rightDelta));
+                }
+            }
+            observedAxes.put(viewport, viewportObservation);
+        }
+
+        require(violations.isEmpty(),
+                "V9 common-template outer-axis drift exceeds 1 CSS pixel while the accepted"
+                        + " 808/28/244 internal grid remains green; expected=" + expectedAxes
+                        + "; observed=" + observedAxes
+                        + "; preservedInternalGrid=" + preservedInternalGrid
+                        + "; violations=" + violations);
+        v9OuterEdgesChecked = true;
+    }
+
+    void assertNoSurfaceExtendsBeyondCommonAxis() {
+        require(v9CommonAxisCoordinatesChecked,
+                "The V9 expected common axis was not established");
+        List<String> violations = new ArrayList<>();
+        for (Map.Entry<String, Map<String, Object>> entry
+                : v9CommonAxisDesktop.entrySet()) {
+            String viewport = entry.getKey();
+            Map<String, Object> evidence = entry.getValue();
+            assertV9RectangleCoverage(viewport, evidence);
+            List<Integer> expected = V9_EXPECTED_COMMON_AXES.get(viewport);
+            double expectedLeft = expected.get(1);
+            double expectedRight = expected.get(2);
+            for (Map<String, Object> surface
+                    : mapList(evidence.get("containedSurfaces"))) {
+                double left = numberValue(surface.get("left"));
+                double right = numberValue(surface.get("right"));
+                if (left < expectedLeft - 1 || right > expectedRight + 1) {
+                    violations.add(viewport + " " + surface.get("name")
+                            + " expected containment=" + expected.get(1) + ".."
+                            + expected.get(2) + " observed=" + cssNumber(left)
+                            + ".." + cssNumber(right));
+                }
+            }
+        }
+        require(violations.isEmpty(),
+                "A V9 title, context control, tab, toolbar item, file frame, README surface,"
+                        + " or sidebar extends beyond the common axis; violations="
+                        + violations);
+    }
+
+    void assertBoundingRectangleCoverage(
+            int expectedPrimaryWidth,
+            int expectedGap,
+            int expectedSidebarWidth) {
+        require(expectedPrimaryWidth == 808 && expectedGap == 28
+                        && expectedSidebarWidth == 244,
+                "The accepted V8 internal-grid comparison values changed");
+        require(v9OuterEdgesChecked,
+                "Bounding-rectangle coverage cannot replace the V9 outer-axis assertion");
+
+        for (Map.Entry<String, Map<String, Object>> entry
+                : v9CommonAxisDesktop.entrySet()) {
+            String viewport = entry.getKey();
+            Map<String, Object> evidence = entry.getValue();
+            assertV9RectangleCoverage(viewport, evidence);
+            Map<String, Object> outer = map(evidence.get("outerSurfaces"));
+            Map<String, Object> nested = map(evidence.get("nestedSurfaces"));
+            Map<String, Object> workspace = map(outer.get("workspaceGrid"));
+            Map<String, Object> primary = map(nested.get("repositoryPrimary"));
+            Map<String, Object> toolbar = map(nested.get("repositoryToolbar"));
+            Map<String, Object> frame = map(nested.get("fileFrame"));
+            Map<String, Object> readme = map(nested.get("readmeSurface"));
+            Map<String, Object> readmeContent = map(nested.get("readmeContent"));
+            Map<String, Object> sidebar = map(nested.get("sidebar"));
+            List<Integer> expectedAxis = V9_EXPECTED_COMMON_AXES.get(viewport);
+
+            boolean acceptedInternalGrid =
+                    within(numberValue(workspace.get("width")), 1080, 1)
+                    && within(numberValue(primary.get("width")), expectedPrimaryWidth, 1)
+                    && within(numberValue(sidebar.get("left"))
+                                    - numberValue(primary.get("right")), expectedGap, 1)
+                    && within(numberValue(sidebar.get("width")), expectedSidebarWidth, 1);
+            boolean primarySurfacesAligned = List.of(toolbar, frame, readme, readmeContent)
+                    .stream().allMatch(surface ->
+                            within(numberValue(surface.get("left")),
+                                    numberValue(primary.get("left")), 1)
+                            && within(numberValue(surface.get("right")),
+                                    numberValue(primary.get("right")), 1));
+            boolean workspaceEdgesAligned =
+                    within(numberValue(workspace.get("left")), expectedAxis.get(1), 1)
+                    && within(numberValue(workspace.get("right")), expectedAxis.get(2), 1)
+                    && within(numberValue(sidebar.get("right")),
+                            numberValue(workspace.get("right")), 1);
+            require(acceptedInternalGrid && primarySurfacesAligned && workspaceEdgesAligned,
+                    "V9 bounding-rectangle coverage does not preserve the real"
+                            + " toolbar/file/README/sidebar composition at " + viewport
+                            + "; outer=" + outer + "; nested=" + nested);
+        }
+    }
+
+    void assertMobileSharedGutters(int width, int height) {
+        require(width == 390 && height == 844,
+                "The approved V9 mobile comparison viewport changed");
+        browser.setViewport(width, height, true);
+        browser.waitForExpression(
+                "Boolean(document.querySelector('.global-bar__inner'))"
+                        + " && Boolean(document.querySelector('.repository-sidebar'))",
+                "V9 mobile global template and repository surfaces");
+        browser.evaluate("new Promise((resolve) => requestAnimationFrame("
+                + "() => requestAnimationFrame(() => resolve(true))))");
+        Map<String, Object> evidence = browser.evaluateMap(v9CommonAxisMobileExpression());
+        require(number(evidence, "clientWidth") == width,
+                "V9 mobile CSS client width changed; observed=" + evidence.get("clientWidth"));
+
+        Map<String, Object> surfaces = map(evidence.get("surfaces"));
+        requireEquals(Set.copyOf(V9_NESTED_MOBILE_SURFACE_KEYS), surfaces.keySet(),
+                "V9 mobile shared-gutter surface inventory");
+        Map<String, Object> reference = map(surfaces.get("globalHeaderContent"));
+        Map<String, String> observedGutters = new LinkedHashMap<>();
+        List<String> gutterViolations = new ArrayList<>();
+        for (String surfaceKey : V9_NESTED_MOBILE_SURFACE_KEYS) {
+            Map<String, Object> surface = map(surfaces.get(surfaceKey));
+            double leftDelta = Math.abs(numberValue(surface.get("left"))
+                    - numberValue(reference.get("left")));
+            double rightDelta = Math.abs(numberValue(surface.get("right"))
+                    - numberValue(reference.get("right")));
+            observedGutters.put(surfaceKey,
+                    axisSummary(surface, leftDelta, rightDelta));
+            if (leftDelta > 1 || rightDelta > 1) {
+                gutterViolations.add(surfaceKey + " observed=" + axis(surface)
+                        + " shared=" + axis(reference)
+                        + " leftDelta=" + cssNumber(leftDelta)
+                        + " rightDelta=" + cssNumber(rightDelta));
+            }
+        }
+        List<Map<String, Object>> overflowRegions =
+                mapList(evidence.get("overflowRegions"));
+        boolean onePlannedToolbarOverflow = overflowRegions.size() == 1
+                && booleanValue(overflowRegions.getFirst().get("plannedToolbar"));
+        require(gutterViolations.isEmpty()
+                        && number(evidence, "pageOverflowPixels") == 0
+                        && onePlannedToolbarOverflow
+                        && booleanValue(evidence.get("primaryBeforeSidebar"))
+                        && booleanValue(evidence.get("primaryAboveSidebar")),
+                "The 390x844 V9 layout does not share fluid gutters or isolate overflow to"
+                        + " the planned toolbar; gutters=" + observedGutters
+                        + "; gutterViolations=" + gutterViolations
+                        + "; pageOverflowPixels=" + evidence.get("pageOverflowPixels")
+                        + "; overflowRegions=" + overflowRegions
+                        + "; primaryBeforeSidebar=" + evidence.get("primaryBeforeSidebar")
+                        + "; primaryAboveSidebar=" + evidence.get("primaryAboveSidebar"));
     }
 
     void assertDesktopRoundingWithinOnePixel(
@@ -1104,6 +1430,259 @@ final class ReqWeb003V8BrowserAssertions {
                   });
                 })()
                 """));
+    }
+
+    private static String v9CommonAxisDesktopExpression() {
+        return """
+                (() => {
+                  const numeric = (value) => Number.parseFloat(value || '0');
+                  const rectangle = (node) => {
+                    if (!node) return null;
+                    const box = node.getBoundingClientRect();
+                    return { left: box.left, right: box.right, top: box.top,
+                      bottom: box.bottom, width: box.width, height: box.height };
+                  };
+                  const contentRectangle = (node) => {
+                    const box = rectangle(node);
+                    if (!box) return null;
+                    const style = getComputedStyle(node);
+                    const left = box.left + numeric(style.borderLeftWidth)
+                      + numeric(style.paddingLeft);
+                    const right = box.right - numeric(style.borderRightWidth)
+                      - numeric(style.paddingRight);
+                    return { left, right, top: box.top, bottom: box.bottom,
+                      width: right - left, height: box.height };
+                  };
+                  const visible = (node) => {
+                    if (!node) return false;
+                    const box = node.getBoundingClientRect();
+                    const style = getComputedStyle(node);
+                    return box.width > 0 && box.height > 0
+                      && style.display !== 'none' && style.visibility !== 'hidden';
+                  };
+                  const globalHeader = document.querySelector('.global-bar__inner');
+                  const contextBar = document.querySelector('.context-bar');
+                  const identity = document.querySelector('.repository-identity');
+                  const tabs = document.querySelector('.repository-tabs');
+                  const workspace = document.querySelector('.workspace-grid');
+                  const primary = document.querySelector('.repository-primary');
+                  const toolbar = document.querySelector('.repository-toolbar');
+                  const frame = document.querySelector('.code-browser');
+                  const readme = document.querySelector('.project-document');
+                  const readmeContent = document.querySelector(
+                    '.repository-readme-content');
+                  const sidebar = document.querySelector('.repository-sidebar');
+                  const toolbarItems = [...document.querySelectorAll(
+                    '[data-planned-location="toolbar"]')].filter(visible);
+                  const repositoryTabs = [...document.querySelectorAll(
+                    '.repository-tab')].filter(visible);
+                  const identityControls = [...document.querySelectorAll(
+                    '.repository-namespace-context,.repository-current-ref')]
+                    .filter(visible);
+                  const contextItems = [...new Set([...document.querySelectorAll(
+                    '.context-bar .context-label,.context-bar .crumb,'
+                    + '.context-bar a[href],.context-bar button')])].filter(visible);
+                  const contained = [];
+                  const addContained = (name, node) => {
+                    const box = rectangle(node);
+                    if (box) contained.push({ name, ...box });
+                  };
+                  addContained('repositoryTitle', identity?.querySelector('h1'));
+                  contextItems.forEach((node, index) => addContained(
+                    `context:${node.textContent.replace(/\\s+/g, ' ').trim() || index}`,
+                    node));
+                  identityControls.forEach((node, index) => addContained(
+                    `identityContext:${node.className || index}`, node));
+                  repositoryTabs.forEach((node, index) => addContained(
+                    `tab:${node.textContent.replace(/\\s+/g, ' ').trim() || index}`,
+                    node));
+                  toolbarItems.forEach((node, index) => addContained(
+                    `toolbar:${node.getAttribute('data-control-id')
+                      ?? node.getAttribute('data-widget-id') ?? index}`, node));
+                  addContained('fileFrame', frame);
+                  addContained('readmeSurface', readme);
+                  addContained('readmeContent', readmeContent);
+                  addContained('sidebar', sidebar);
+                  const primaryBox = rectangle(primary);
+                  const sidebarBox = rectangle(sidebar);
+                  const workspaceBox = rectangle(workspace);
+                  return {
+                    outerWidth,
+                    outerHeight,
+                    innerWidth,
+                    innerHeight,
+                    clientWidth: document.documentElement.clientWidth,
+                    outerSurfaces: {
+                      globalHeaderContent: contentRectangle(globalHeader),
+                      contextBar: rectangle(contextBar),
+                      repositoryIdentity: rectangle(identity),
+                      repositoryTabs: rectangle(tabs),
+                      workspaceGrid: workspaceBox
+                    },
+                    nestedSurfaces: {
+                      repositoryPrimary: primaryBox,
+                      repositoryToolbar: rectangle(toolbar),
+                      fileFrame: rectangle(frame),
+                      readmeSurface: rectangle(readme),
+                      readmeContent: rectangle(readmeContent),
+                      sidebar: sidebarBox
+                    },
+                    containedSurfaces: contained,
+                    coverage: {
+                      title: visible(identity?.querySelector('h1')) ? 1 : 0,
+                      contextItems: contextItems.length,
+                      identityControls: identityControls.length,
+                      tabs: repositoryTabs.length,
+                      toolbarItems: toolbarItems.length,
+                      fileFrame: visible(frame) ? 1 : 0,
+                      readmeSurface: visible(readme) ? 1 : 0,
+                      readmeContent: visible(readmeContent) ? 1 : 0,
+                      sidebar: visible(sidebar) ? 1 : 0
+                    },
+                    internalGrid: {
+                      workspaceWidth: workspaceBox?.width ?? -1,
+                      primaryWidth: primaryBox?.width ?? -1,
+                      gap: primaryBox && sidebarBox
+                        ? sidebarBox.left - primaryBox.right : -1,
+                      sidebarWidth: sidebarBox?.width ?? -1
+                    }
+                  };
+                })()
+                """;
+    }
+
+    private static String v9CommonAxisMobileExpression() {
+        return """
+                (() => {
+                  const numeric = (value) => Number.parseFloat(value || '0');
+                  const rectangle = (node) => {
+                    if (!node) return null;
+                    const box = node.getBoundingClientRect();
+                    return { left: box.left, right: box.right, top: box.top,
+                      bottom: box.bottom, width: box.width, height: box.height };
+                  };
+                  const contentRectangle = (node) => {
+                    const box = rectangle(node);
+                    if (!box) return null;
+                    const style = getComputedStyle(node);
+                    const left = box.left + numeric(style.borderLeftWidth)
+                      + numeric(style.paddingLeft);
+                    const right = box.right - numeric(style.borderRightWidth)
+                      - numeric(style.paddingRight);
+                    return { left, right, top: box.top, bottom: box.bottom,
+                      width: right - left, height: box.height };
+                  };
+                  const visible = (node) => {
+                    if (!node) return false;
+                    const box = node.getBoundingClientRect();
+                    const style = getComputedStyle(node);
+                    return box.width > 0 && box.height > 0
+                      && style.display !== 'none' && style.visibility !== 'hidden';
+                  };
+                  const globalHeader = document.querySelector('.global-bar__inner');
+                  const contextBar = document.querySelector('.context-bar');
+                  const identity = document.querySelector('.repository-identity');
+                  const tabs = document.querySelector('.repository-tabs');
+                  const primary = document.querySelector('.repository-primary');
+                  const sidebar = document.querySelector('.repository-sidebar');
+                  const primaryBox = rectangle(primary);
+                  const sidebarBox = rectangle(sidebar);
+                  const overflowRegions = [...document.querySelectorAll('body *')]
+                    .filter(visible).filter((node) => {
+                      const style = getComputedStyle(node);
+                      return node.scrollWidth > node.clientWidth + 1
+                        && ['auto', 'scroll'].includes(style.overflowX);
+                    }).map((node) => ({
+                      className: node.className,
+                      scrollWidth: node.scrollWidth,
+                      clientWidth: node.clientWidth,
+                      plannedToolbar: node.classList.contains('planned-toolbar-scroll')
+                    }));
+                  const clientWidth = document.documentElement.clientWidth;
+                  const scrollWidth = Math.max(
+                    document.documentElement.scrollWidth, document.body.scrollWidth);
+                  return {
+                    clientWidth,
+                    surfaces: {
+                      globalHeaderContent: contentRectangle(globalHeader),
+                      contextBar: rectangle(contextBar),
+                      repositoryIdentity: rectangle(identity),
+                      repositoryTabs: rectangle(tabs),
+                      primaryContent: primaryBox,
+                      sidebar: sidebarBox
+                    },
+                    pageOverflowPixels: Math.max(0, scrollWidth - clientWidth),
+                    overflowRegions,
+                    primaryBeforeSidebar: Boolean(primary && sidebar
+                      && (primary.compareDocumentPosition(sidebar)
+                        & Node.DOCUMENT_POSITION_FOLLOWING)),
+                    primaryAboveSidebar: Boolean(primaryBox && sidebarBox
+                      && primaryBox.top < sidebarBox.top)
+                  };
+                })()
+                """;
+    }
+
+    private static void assertV9CommonAxisCapture(
+            String viewport, Map<String, Object> evidence) {
+        Map<String, Object> outer = map(evidence.get("outerSurfaces"));
+        Map<String, Object> nested = map(evidence.get("nestedSurfaces"));
+        requireEquals(Set.copyOf(V9_OUTER_SURFACE_KEYS), outer.keySet(),
+                "V9 outer-surface capture at " + viewport);
+        requireEquals(Set.copyOf(V9_NESTED_SURFACE_KEYS), nested.keySet(),
+                "V9 nested-surface capture at " + viewport);
+        for (String key : V9_OUTER_SURFACE_KEYS) {
+            require(outer.get(key) instanceof Map<?, ?>,
+                    "Missing V9 outer bounding rectangle " + key + " at " + viewport);
+        }
+        for (String key : V9_NESTED_SURFACE_KEYS) {
+            require(nested.get(key) instanceof Map<?, ?>,
+                    "Missing V9 nested bounding rectangle " + key + " at " + viewport);
+        }
+        String[] dimensions = viewport.split("x", -1);
+        require(number(evidence, "outerWidth") == Integer.parseInt(dimensions[0])
+                        && number(evidence, "outerHeight") == Integer.parseInt(dimensions[1]),
+                "Chrome did not expose the requested V9 physical comparison viewport at "
+                        + viewport + "; observed outer=" + evidence.get("outerWidth")
+                        + "x" + evidence.get("outerHeight"));
+        require(number(evidence, "clientWidth") > 1080,
+                "The V9 desktop document client width is not wider than its bounded axis at "
+                        + viewport);
+        assertV9RectangleCoverage(viewport, evidence);
+    }
+
+    private static void assertV9RectangleCoverage(
+            String viewport, Map<String, Object> evidence) {
+        Map<String, Object> coverage = map(evidence.get("coverage"));
+        require(number(coverage, "title") == 1
+                        && number(coverage, "contextItems") > 0
+                        && number(coverage, "identityControls") == 2
+                        && number(coverage, "tabs") == 3
+                        && number(coverage, "toolbarItems") == 6
+                        && number(coverage, "fileFrame") == 1
+                        && number(coverage, "readmeSurface") == 1
+                        && number(coverage, "readmeContent") == 1
+                        && number(coverage, "sidebar") == 1,
+                "V9 browser bounding-rectangle coverage is incomplete at " + viewport
+                        + "; observed=" + coverage);
+    }
+
+    private static String axisSummary(
+            Map<String, Object> rectangle, double leftDelta, double rightDelta) {
+        return axis(rectangle) + " (leftDelta=" + cssNumber(leftDelta)
+                + ",rightDelta=" + cssNumber(rightDelta) + ")";
+    }
+
+    private static String axis(Map<String, Object> rectangle) {
+        return cssNumber(numberValue(rectangle.get("left"))) + ".."
+                + cssNumber(numberValue(rectangle.get("right")));
+    }
+
+    private static String cssNumber(double value) {
+        if (Math.abs(value - Math.rint(value)) < 0.000_001) {
+            return String.format(Locale.ROOT, "%.0f", value);
+        }
+        return String.format(Locale.ROOT, "%.3f", value);
     }
 
     private static String geometryExpression() {

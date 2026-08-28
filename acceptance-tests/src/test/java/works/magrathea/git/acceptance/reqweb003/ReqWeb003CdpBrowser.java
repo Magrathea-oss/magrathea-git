@@ -162,6 +162,17 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
                 "screenHeight", height));
     }
 
+    void setPhysicalViewport(int width, int height) {
+        command("Emulation.clearDeviceMetricsOverride", Map.of());
+        Map<String, Object> window = command("Browser.getWindowForTarget", Map.of());
+        command("Browser.setWindowBounds", Map.of(
+                "windowId", window.get("windowId"),
+                "bounds", Map.of(
+                        "windowState", "normal",
+                        "width", width,
+                        "height", height)));
+    }
+
     void navigate(String url) {
         command("Page.navigate", Map.of("url", url));
         require(waitFor(() -> Boolean.TRUE.equals(evaluate(
