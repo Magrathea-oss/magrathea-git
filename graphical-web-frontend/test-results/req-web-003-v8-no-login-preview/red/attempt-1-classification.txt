@@ -1,0 +1,1 @@
+Preserved initial fail-closed source-policy attempt; no browser/deployment side effect.

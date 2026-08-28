@@ -1,0 +1,10 @@
+{
+  "schema": "req-web-003-v8-remote-deployment-paths-v1",
+  "target": "pop@192.168.5.161",
+  "assetRoot": "/home/pop/magrathea-spa-visual",
+  "servedDirectory": "/home/pop/magrathea-spa-visual/app",
+  "stagingDirectory": "/home/pop/magrathea-spa-visual/.staging-req-web-003-v8-20260828T074612Z-2fa70416",
+  "rollbackDirectory": "/home/pop/magrathea-spa-visual/.rollback-req-web-003-v3-20260828T074612Z-641facdc",
+  "newIndexSha256": "2fa70416c40591f20c19dae7bce37dd68bf6d3062efe9019bb4458ae59d1c144",
+  "oldIndexSha256": "641facdc9c1a561ebf9d1187cf9b1c3af22d9d05801548a21d6ea5c264815a2c"
+}

@@ -1,0 +1,9 @@
+<evidence-root>/validate-source-policy.mjs:22
+  if (!condition) throw new Error(message);
+                        ^
+
+Error: Normal production bearer guard is absent
+    at invariant (<evidence-root>/validate-source-policy.mjs:22:25)
+    at <evidence-root>/validate-source-policy.mjs:104:1
+
+Node.js v22.23.0

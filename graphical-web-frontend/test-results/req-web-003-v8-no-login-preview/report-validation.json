@@ -1,0 +1,46 @@
+{
+  "schema": "req-web-003-v8-report-validation-v1",
+  "status": "PASS",
+  "generatedAt": "2026-08-28T09:22:01.503Z",
+  "baselineId": "BL-REQWEB-V8-PRODUCTION-COMPLETION-v1",
+  "greenReportSha256": "e72cde12c5a2ca082c9f6ab12f5666d1427fc817ee5b648df4b4ce29909c9d3f",
+  "redReportSha256": "11f586aa676292e38896b7dec2e089388936fd050baa6d5343ce48dea4c74a54",
+  "harnessSha256": "193d1488b72055de0b0bad0d1e3452d1a172b69f09d19681abed096a3226a505",
+  "deploymentManifestSha256": "e5640d2bfff71469c798e8e42a9d713f40427eecbf7a37c51c1986d7e955a743",
+  "greenAssertionCount": 72,
+  "redAssertionCount": 72,
+  "greenScreenshotCount": 15,
+  "redScreenshotCount": 15,
+  "negativeSelfTestCount": 14,
+  "lifecycleChecks": 5,
+  "consolePageEvidence": {
+    "wording": "zero unexpected console/page errors",
+    "unexpectedCount": 0,
+    "expectedStaleRepositoryProbe404Count": 1,
+    "expectedEventIsJourneyFailure": false
+  },
+  "backendEvidenceBoundary": {
+    "currentContainerName": "magrathea-git-reqweb020-final",
+    "currentPublishedPort": 8082,
+    "deploymentCommandsTargetedBackend": false,
+    "preDeployFullContainerIdCaptured": false,
+    "prePostIdentityClaimed": false
+  },
+  "exactCodeCaptures": [
+    {
+      "file": "v8-no-login-code-exact-1311x790.png",
+      "width": 1311,
+      "height": 790
+    },
+    {
+      "file": "v8-no-login-code-exact-1440x900.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "v8-no-login-code-exact-390x844.png",
+      "width": 390,
+      "height": 844
+    }
+  ]
+}

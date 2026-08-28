@@ -1,0 +1,785 @@
+{
+  "plannedAcross": [
+    {
+      "viewport": "1440x900",
+      "destination": "repository-collection",
+      "expectedCount": 8,
+      "actualCount": 4,
+      "widgets": [
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "ReleasesPlannedRelease relation unavailable",
+          "label": "Releases",
+          "status": "Planned",
+          "reason": "Release relation unavailable",
+          "visible": true,
+          "intersectsViewport": true,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-releases",
+          "dataControlId": "planned-releases"
+        },
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "Packages / ArtifactsPlannedPackage or artifact relation unavailable",
+          "label": "Packages / Artifacts",
+          "status": "Planned",
+          "reason": "Package or artifact relation unavailable",
+          "visible": true,
+          "intersectsViewport": true,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-packages-artifacts",
+          "dataControlId": "planned-packages-artifacts"
+        },
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "ContributorsPlannedContributor relation unavailable",
+          "label": "Contributors",
+          "status": "Planned",
+          "reason": "Contributor relation unavailable",
+          "visible": true,
+          "intersectsViewport": true,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-contributors",
+          "dataControlId": "planned-contributors"
+        },
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "LanguagesPlannedLanguage data unavailable",
+          "label": "Languages",
+          "status": "Planned",
+          "reason": "Language data unavailable",
+          "visible": true,
+          "intersectsViewport": true,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-languages",
+          "dataControlId": "planned-languages"
+        }
+      ]
+    },
+    {
+      "viewport": "390x844",
+      "destination": "repository-collection",
+      "expectedCount": 8,
+      "actualCount": 4,
+      "widgets": [
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "ReleasesPlannedRelease relation unavailable",
+          "label": "Releases",
+          "status": "Planned",
+          "reason": "Release relation unavailable",
+          "visible": true,
+          "intersectsViewport": false,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-releases",
+          "dataControlId": "planned-releases"
+        },
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "Packages / ArtifactsPlannedPackage or artifact relation unavailable",
+          "label": "Packages / Artifacts",
+          "status": "Planned",
+          "reason": "Package or artifact relation unavailable",
+          "visible": true,
+          "intersectsViewport": false,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-packages-artifacts",
+          "dataControlId": "planned-packages-artifacts"
+        },
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "ContributorsPlannedContributor relation unavailable",
+          "label": "Contributors",
+          "status": "Planned",
+          "reason": "Contributor relation unavailable",
+          "visible": true,
+          "intersectsViewport": false,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-contributors",
+          "dataControlId": "planned-contributors"
+        },
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "LanguagesPlannedLanguage data unavailable",
+          "label": "Languages",
+          "status": "Planned",
+          "reason": "Language data unavailable",
+          "visible": true,
+          "intersectsViewport": false,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-languages",
+          "dataControlId": "planned-languages"
+        }
+      ]
+    }
+  ],
+  "plannedDepth": {
+    "baselineId": "BL-REQWEB-V8-PRODUCTION-COMPLETION-v1",
+    "classification": "gap-disclosure-only",
+    "note": "Six toolbar and four sidebar Planned forms are gap disclosure only; they are not implemented capabilities.",
+    "disclosedGapCount": 10,
+    "implementedCapabilityCount": 0,
+    "plannedWidgetIds": [
+      "planned-branch-selector",
+      "planned-branches-destination",
+      "planned-tags-destination",
+      "planned-go-to-file",
+      "planned-add-file",
+      "planned-code",
+      "planned-releases",
+      "planned-packages-artifacts",
+      "planned-contributors",
+      "planned-languages"
+    ],
+    "missingRelationDisclosures": [
+      {
+        "id": "planned-branch-selector",
+        "label": "main",
+        "reason": "No selection",
+        "missingRelationReason": true,
+        "plannedActionableCount": 0,
+        "hrefCount": 0
+      },
+      {
+        "id": "planned-branches-destination",
+        "label": "Branches",
+        "reason": "Absent",
+        "missingRelationReason": true,
+        "plannedActionableCount": 0,
+        "hrefCount": 0
+      },
+      {
+        "id": "planned-tags-destination",
+        "label": "Tags",
+        "reason": "Absent",
+        "missingRelationReason": true,
+        "plannedActionableCount": 0,
+        "hrefCount": 0
+      },
+      {
+        "id": "planned-go-to-file",
+        "label": "Go to file",
+        "reason": "No browser",
+        "missingRelationReason": true,
+        "plannedActionableCount": 0,
+        "hrefCount": 0
+      },
+      {
+        "id": "planned-add-file",
+        "label": "Add file",
+        "reason": "No write",
+        "missingRelationReason": true,
+        "plannedActionableCount": 0,
+        "hrefCount": 0
+      },
+      {
+        "id": "planned-code",
+        "label": "Code",
+        "reason": "No link",
+        "missingRelationReason": true,
+        "plannedActionableCount": 0,
+        "hrefCount": 0
+      },
+      {
+        "id": "planned-releases",
+        "label": "Releases",
+        "reason": "Release relation unavailable",
+        "missingRelationReason": true,
+        "plannedActionableCount": 0,
+        "hrefCount": 0
+      },
+      {
+        "id": "planned-packages-artifacts",
+        "label": "Packages / Artifacts",
+        "reason": "Package or artifact relation unavailable",
+        "missingRelationReason": true,
+        "plannedActionableCount": 0,
+        "hrefCount": 0
+      },
+      {
+        "id": "planned-contributors",
+        "label": "Contributors",
+        "reason": "Contributor relation unavailable",
+        "missingRelationReason": true,
+        "plannedActionableCount": 0,
+        "hrefCount": 0
+      },
+      {
+        "id": "planned-languages",
+        "label": "Languages",
+        "reason": "Language data unavailable",
+        "missingRelationReason": true,
+        "plannedActionableCount": 0,
+        "hrefCount": 0
+      }
+    ],
+    "advertisedRepositoryRelations": [
+      "urn:magrathea-git:rel:create-repository",
+      "urn:magrathea-git:rel:pull-requests",
+      "urn:magrathea-git:rel:code-tree",
+      "urn:magrathea-git:rel:commits",
+      "urn:magrathea-git:rel:repositories-navigation",
+      "self"
+    ]
+  },
+  "collection": {
+    "desktop": {
+      "url": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests/42",
+      "h1": "git",
+      "heading": {
+        "visibleLabel": "git",
+        "accessibleName": "Repository git in manticore / magrathea",
+        "dataIdentity": {
+          "data-repository-id": "19603148-a46d-45fc-90dd-6ca40ac254cf",
+          "data-repository-path": "manticore/magrathea/git",
+          "data-hal-href": "/api/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf",
+          "data-widget-id": "repository-identity",
+          "data-widget-status": "live",
+          "data-widget-data-status": "live"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "text": "Groups",
+          "visibleLabel": "Groups",
+          "accessibleName": "Groups",
+          "tag": "A",
+          "href": "#/groups",
+          "canonicalHref": "#/groups",
+          "resourceHref": "/api/groups",
+          "dataIdentity": {
+            "data-hal-href": "/api/groups"
+          },
+          "current": false,
+          "inert": false
+        },
+        {
+          "text": "manticore",
+          "visibleLabel": "manticore",
+          "accessibleName": "manticore",
+          "tag": "A",
+          "href": "#/groups/edbfe975-85ae-4719-9333-bab8b7618738",
+          "canonicalHref": "#/groups/edbfe975-85ae-4719-9333-bab8b7618738",
+          "resourceHref": "/api/groups/edbfe975-85ae-4719-9333-bab8b7618738",
+          "dataIdentity": {
+            "data-hal-href": "/api/groups/edbfe975-85ae-4719-9333-bab8b7618738"
+          },
+          "current": false,
+          "inert": false
+        },
+        {
+          "text": "magrathea",
+          "visibleLabel": "magrathea",
+          "accessibleName": "magrathea",
+          "tag": "A",
+          "href": "#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
+          "canonicalHref": "#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
+          "resourceHref": "/api/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
+          "dataIdentity": {
+            "data-hal-href": "/api/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca"
+          },
+          "current": false,
+          "inert": false
+        },
+        {
+          "text": "git",
+          "visibleLabel": "git",
+          "accessibleName": "git",
+          "tag": "SPAN",
+          "href": null,
+          "canonicalHref": null,
+          "resourceHref": null,
+          "dataIdentity": {},
+          "current": true,
+          "inert": false
+        }
+      ],
+      "owningNamespaceContext": {
+        "visibleLabel": "manticore / magrathea",
+        "navigable": true,
+        "crumbs": [
+          {
+            "text": "manticore",
+            "visibleLabel": "manticore",
+            "accessibleName": "manticore",
+            "tag": "A",
+            "href": "#/groups/edbfe975-85ae-4719-9333-bab8b7618738",
+            "canonicalHref": "#/groups/edbfe975-85ae-4719-9333-bab8b7618738",
+            "resourceHref": "/api/groups/edbfe975-85ae-4719-9333-bab8b7618738",
+            "dataIdentity": {
+              "data-hal-href": "/api/groups/edbfe975-85ae-4719-9333-bab8b7618738"
+            },
+            "current": false,
+            "inert": false
+          },
+          {
+            "text": "magrathea",
+            "visibleLabel": "magrathea",
+            "accessibleName": "magrathea",
+            "tag": "A",
+            "href": "#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
+            "canonicalHref": "#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
+            "resourceHref": "/api/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
+            "dataIdentity": {
+              "data-hal-href": "/api/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca"
+            },
+            "current": false,
+            "inert": false
+          }
+        ]
+      },
+      "repositoryTitle": "git",
+      "repositoryCanonicalPath": "manticore/magrathea/git",
+      "activeTab": "Pull requests",
+      "activeTabText": "Pull requests",
+      "activeTabMetric": null,
+      "activeTabMetricBoundary": "",
+      "currentRef": "Current refrefs/heads/main",
+      "latestCommit": "",
+      "entityTitles": [],
+      "fileEntries": [],
+      "blobHeading": "",
+      "blobContentLength": 0,
+      "blobExcerpt": "",
+      "commitCount": 0,
+      "pullRequestEntries": [
+        {
+          "text": "PR 42",
+          "id": "42"
+        }
+      ],
+      "pullRequestDetail": "PR 42",
+      "pullRequestStatus": "Status: OPEN",
+      "rootView": false,
+      "groupView": false,
+      "repositoryView": true,
+      "unavailable": [],
+      "visiblePlannedWidgets": [
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "ReleasesPlannedRelease relation unavailable",
+          "label": "Releases",
+          "status": "Planned",
+          "reason": "Release relation unavailable",
+          "visible": true,
+          "intersectsViewport": true,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-releases",
+          "dataControlId": "planned-releases"
+        },
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "Packages / ArtifactsPlannedPackage or artifact relation unavailable",
+          "label": "Packages / Artifacts",
+          "status": "Planned",
+          "reason": "Package or artifact relation unavailable",
+          "visible": true,
+          "intersectsViewport": true,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-packages-artifacts",
+          "dataControlId": "planned-packages-artifacts"
+        },
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "ContributorsPlannedContributor relation unavailable",
+          "label": "Contributors",
+          "status": "Planned",
+          "reason": "Contributor relation unavailable",
+          "visible": true,
+          "intersectsViewport": true,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-contributors",
+          "dataControlId": "planned-contributors"
+        },
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "LanguagesPlannedLanguage data unavailable",
+          "label": "Languages",
+          "status": "Planned",
+          "reason": "Language data unavailable",
+          "visible": true,
+          "intersectsViewport": true,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-languages",
+          "dataControlId": "planned-languages"
+        }
+      ],
+      "bodyExcerpt": "Skip to namespace content Magrathea Catalog Location Groupsmanticoremagratheagit Repositorygitmanticore/magrathea/gitOwning namespacemanticore/magratheaCurrent refrefs/heads/mainCodeCommitsPull requestsPull requestsOpen pull requests from the complete current …"
+    },
+    "narrow": {
+      "url": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests/42",
+      "h1": "git",
+      "heading": {
+        "visibleLabel": "git",
+        "accessibleName": "Repository git in manticore / magrathea",
+        "dataIdentity": {
+          "data-repository-id": "19603148-a46d-45fc-90dd-6ca40ac254cf",
+          "data-repository-path": "manticore/magrathea/git",
+          "data-hal-href": "/api/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf",
+          "data-widget-id": "repository-identity",
+          "data-widget-status": "live",
+          "data-widget-data-status": "live"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "text": "Groups",
+          "visibleLabel": "Groups",
+          "accessibleName": "Groups",
+          "tag": "A",
+          "href": "#/groups",
+          "canonicalHref": "#/groups",
+          "resourceHref": "/api/groups",
+          "dataIdentity": {
+            "data-hal-href": "/api/groups"
+          },
+          "current": false,
+          "inert": false
+        },
+        {
+          "text": "manticore",
+          "visibleLabel": "manticore",
+          "accessibleName": "manticore",
+          "tag": "A",
+          "href": "#/groups/edbfe975-85ae-4719-9333-bab8b7618738",
+          "canonicalHref": "#/groups/edbfe975-85ae-4719-9333-bab8b7618738",
+          "resourceHref": "/api/groups/edbfe975-85ae-4719-9333-bab8b7618738",
+          "dataIdentity": {
+            "data-hal-href": "/api/groups/edbfe975-85ae-4719-9333-bab8b7618738"
+          },
+          "current": false,
+          "inert": false
+        },
+        {
+          "text": "magrathea",
+          "visibleLabel": "magrathea",
+          "accessibleName": "magrathea",
+          "tag": "A",
+          "href": "#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
+          "canonicalHref": "#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
+          "resourceHref": "/api/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
+          "dataIdentity": {
+            "data-hal-href": "/api/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca"
+          },
+          "current": false,
+          "inert": false
+        },
+        {
+          "text": "git",
+          "visibleLabel": "git",
+          "accessibleName": "git",
+          "tag": "SPAN",
+          "href": null,
+          "canonicalHref": null,
+          "resourceHref": null,
+          "dataIdentity": {},
+          "current": true,
+          "inert": false
+        }
+      ],
+      "owningNamespaceContext": {
+        "visibleLabel": "manticore / magrathea",
+        "navigable": true,
+        "crumbs": [
+          {
+            "text": "manticore",
+            "visibleLabel": "manticore",
+            "accessibleName": "manticore",
+            "tag": "A",
+            "href": "#/groups/edbfe975-85ae-4719-9333-bab8b7618738",
+            "canonicalHref": "#/groups/edbfe975-85ae-4719-9333-bab8b7618738",
+            "resourceHref": "/api/groups/edbfe975-85ae-4719-9333-bab8b7618738",
+            "dataIdentity": {
+              "data-hal-href": "/api/groups/edbfe975-85ae-4719-9333-bab8b7618738"
+            },
+            "current": false,
+            "inert": false
+          },
+          {
+            "text": "magrathea",
+            "visibleLabel": "magrathea",
+            "accessibleName": "magrathea",
+            "tag": "A",
+            "href": "#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
+            "canonicalHref": "#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
+            "resourceHref": "/api/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
+            "dataIdentity": {
+              "data-hal-href": "/api/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca"
+            },
+            "current": false,
+            "inert": false
+          }
+        ]
+      },
+      "repositoryTitle": "git",
+      "repositoryCanonicalPath": "manticore/magrathea/git",
+      "activeTab": "Pull requests",
+      "activeTabText": "Pull requests",
+      "activeTabMetric": null,
+      "activeTabMetricBoundary": "",
+      "currentRef": "Current refrefs/heads/main",
+      "latestCommit": "",
+      "entityTitles": [],
+      "fileEntries": [],
+      "blobHeading": "",
+      "blobContentLength": 0,
+      "blobExcerpt": "",
+      "commitCount": 0,
+      "pullRequestEntries": [
+        {
+          "text": "PR 42",
+          "id": "42"
+        }
+      ],
+      "pullRequestDetail": "PR 42",
+      "pullRequestStatus": "Status: OPEN",
+      "rootView": false,
+      "groupView": false,
+      "repositoryView": true,
+      "unavailable": [],
+      "visiblePlannedWidgets": [
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "ReleasesPlannedRelease relation unavailable",
+          "label": "Releases",
+          "status": "Planned",
+          "reason": "Release relation unavailable",
+          "visible": true,
+          "intersectsViewport": false,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-releases",
+          "dataControlId": "planned-releases"
+        },
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "Packages / ArtifactsPlannedPackage or artifact relation unavailable",
+          "label": "Packages / Artifacts",
+          "status": "Planned",
+          "reason": "Package or artifact relation unavailable",
+          "visible": true,
+          "intersectsViewport": false,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-packages-artifacts",
+          "dataControlId": "planned-packages-artifacts"
+        },
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "ContributorsPlannedContributor relation unavailable",
+          "label": "Contributors",
+          "status": "Planned",
+          "reason": "Contributor relation unavailable",
+          "visible": true,
+          "intersectsViewport": false,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-contributors",
+          "dataControlId": "planned-contributors"
+        },
+        {
+          "kind": "v8-sidebar-gap",
+          "location": "sidebar",
+          "tag": "SECTION",
+          "text": "LanguagesPlannedLanguage data unavailable",
+          "label": "Languages",
+          "status": "Planned",
+          "reason": "Language data unavailable",
+          "visible": true,
+          "intersectsViewport": false,
+          "plannedLabelVisible": true,
+          "numberFree": true,
+          "reasoned": true,
+          "inert": true,
+          "rootInteractive": false,
+          "actionCount": 0,
+          "hrefCount": 0,
+          "handlerAttributes": [],
+          "dataWidgetId": "planned-languages",
+          "dataControlId": "planned-languages"
+        }
+      ],
+      "bodyExcerpt": "Skip to namespace content Magrathea Catalog Location Groupsmanticoremagratheagit Repositorygitmanticore/magrathea/gitOwning namespacemanticore/magratheaCurrent refrefs/heads/mainCodeCommitsPull requestsPull requestsOpen pull requests from the complete current …"
+    }
+  },
+  "distinct": {
+    "expectedDistinct": 7,
+    "observedDistinct": 7,
+    "locations": [
+      {
+        "key": "manticore",
+        "url": "http://192.168.5.161:8083/app/index.html#/groups/edbfe975-85ae-4719-9333-bab8b7618738"
+      },
+      {
+        "key": "manticore/magrathea",
+        "url": "http://192.168.5.161:8083/app/index.html#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca"
+      },
+      {
+        "key": "repository-code",
+        "url": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/code"
+      },
+      {
+        "key": "repository-commits",
+        "url": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/commits"
+      },
+      {
+        "key": "project.md",
+        "url": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/blob/91a23c964cfa832e77e648598177706663ded758/project.md"
+      },
+      {
+        "key": "pull-requests",
+        "url": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests"
+      },
+      {
+        "key": "pull-request-42",
+        "url": "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests/42"
+      }
+    ],
+    "aliases": {
+      "repositoryEntryAndSelectedCodeDesktop": [
+        "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/code",
+        "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/code"
+      ],
+      "repositoryEntryAndSelectedCodeNarrow": [
+        "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/code",
+        "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/code"
+      ],
+      "parentNamespaceAndRepositoryCollection": [
+        "http://192.168.5.161:8083/app/index.html#/groups/33b6c2d0-f3cf-4ed6-a678-c9e2b3cb61ca",
+        "http://192.168.5.161:8083/app/index.html#/repositories/19603148-a46d-45fc-90dd-6ca40ac254cf/pull-requests/42"
+      ]
+    }
+  }
+}

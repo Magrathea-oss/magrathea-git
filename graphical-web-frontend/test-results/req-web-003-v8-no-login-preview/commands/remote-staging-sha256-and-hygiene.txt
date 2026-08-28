@@ -1,0 +1,21 @@
+f89c509d2b2fd333acc245b02a3ec169fcfe2672248d710931199c2d7fd476e6  ./assets/forge-icons-v3/icon-provenance.json
+e865c57827bfa4c381f914ab90139ea515da1a741b44f68a37cf72d895aa721d  ./assets/forge-icons-v3/icons/custom/branch-ref.svg
+48369b6d72ec3127ee631e1ce9d34c650f792b213610172490135f0a8049818d  ./assets/forge-icons-v3/icons/custom/chevron.svg
+dac70dfb1d9dfc136fd848b9eb6e77655d652780bb71e39f38b1ebb9140e5189  ./assets/forge-icons-v3/icons/custom/code.svg
+df6c9fe9948f680028df957fe38285982a1f1a7493d60224f417241cce18a7db  ./assets/forge-icons-v3/icons/custom/collection.svg
+4b7b9d9d245ba8294ba36ef1adf26d1a638d284c95aea62d8c48ac47d5a42663  ./assets/forge-icons-v3/icons/custom/commit.svg
+47920b3177d54845790c944dbc0d318bd5085cf71c24986f10548c9391e3573d  ./assets/forge-icons-v3/icons/custom/directory.svg
+03d77952c944e941a8785d0503753cde6c9437597ff14eae73a49f99ab44745f  ./assets/forge-icons-v3/icons/custom/file.svg
+f8e5d708c464361d3fa9b14285c87d6caaa08dc827b1ba0e8885615f1b7709a3  ./assets/forge-icons-v3/icons/custom/forge-orbit.svg
+8bf596ccf0d08b341e7e0ebbc25140d653f9b0b59e92dd8ebb9a3e077e887e56  ./assets/forge-icons-v3/icons/custom/package-artifact.svg
+be72616b385d4ce8e75d0161b4f86ebc4fac188fba0979e4e58b6d7ccf76bf5f  ./assets/forge-icons-v3/icons/custom/pull-request.svg
+6506358385aa04a9c606da7a0b3d54fb1a998a7bc6e5b515426fc3eb152192ac  ./assets/forge-icons-v3/icons/custom/release.svg
+a4087ad78895bd1cf5244a093994774cc71493ff3678d81aba17186991dae8aa  ./assets/forge-icons-v3/icons/semantic/codebase/glossy.svg
+ba80338476a13f27302bc6d7c999e9de8b13096cd19b06ebe9bc640416d40ca2  ./assets/forge-icons-v3/icons/semantic/repository/glossy.svg
+d9bda765f43987db167e608bff74af92d0ed716ea2d601f1717cd0cb68cada7f  ./assets/forge-icons-v3/icons/semantic/users/glossy.svg
+293523cf4a14166f69a009c1137dc2ee9c6c77a14261a70646f22d6e8826f8d4  ./assets/index-DydprLZd.css
+37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb  ./assets/index-phCr-gNo.js
+2fa70416c40591f20c19dae7bce37dd68bf6d3062efe9019bb4458ae59d1c144  ./index.html
+949679adbb1ab8ac1c2ba9aa789c03060650111339fda9f97fcf57bac10ca53a  ./magrathea-orbit.provenance.json
+c1cfdeb21e057dff9372d10bba63013522d25330dc784cc5649da7c2f10639d9  ./magrathea-orbit.svg
+REMOTE_STAGE_HYGIENE_PASS files=20 symlinks=0 special=0

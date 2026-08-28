@@ -1,0 +1,6 @@
+REPORT_VALIDATION_PASS green=72/72 red=55/72
+LIFECYCLE_VALIDATION_PASS red=RED green=GREEN
+NEGATIVE_SELF_TESTS_PASS cases=14
+CONSOLE_PAGE_AUDIT_PASS zero unexpected console/page errors expectedStaleRepositoryProbe404=1 journeyFailures=0
+BACKEND_EVIDENCE_BOUNDARY_PASS currentName=magrathea-git-reqweb020-final currentPort=8082 deploymentCommandsTargetedBackend=0 preDeployFullIdCaptured=0 prePostIdentityClaimed=0
+SCREENSHOT_INTEGRITY_PASS green=15 red=15

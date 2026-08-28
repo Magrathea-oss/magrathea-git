@@ -1,0 +1,1 @@
+Harness defects isolated: removed non-required legacy Repository collection activation, bound Back/Forward to Pull requests <-> PR #42, admitted commit-detail routes, scoped vendor scans to shipped chrome/assets, and treated off-viewport icons inside the sole approved mobile overflow as legible rather than clipped. No production or remote asset bytes changed.

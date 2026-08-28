@@ -1,0 +1,219 @@
+{
+  "schema": "req-web-003-v8-no-login-preview-browser-validation-v1",
+  "status": "validated",
+  "outcome": "GREEN",
+  "baselineId": "BL-REQWEB-V8-PRODUCTION-COMPLETION-v1",
+  "baselineReceiptSha256": "b9e0fb8ebb16651dd44692b1cf6f9c8668e25982ae2e47972a06478d8542bef9",
+  "sourceRevision": {
+    "commit": "5dc85c6fa5aa530e783a121267d291459a22b000",
+    "tree": "90e5764d56039ce9a8db1ccd266676c4117f8a71",
+    "gherkinWidthRefinementCommit": "acbcdde113d6a2db10769b26d950e3a0ef177fb9",
+    "productionCommit": "2b166dc1d8ba6c25861b84510bb1e9f40909746f"
+  },
+  "executionPhase": "green",
+  "requirementStatus": {
+    "REQ-WEB-003": "implemented-and-validated-external-preview-slice",
+    "previewSecurityBoundary": "validated"
+  },
+  "browser": "Chrome/151.0.7922.108",
+  "checks": 72,
+  "failedChecks": [],
+  "counts": {
+    "validationScenarios": 1,
+    "journeyViewports": 2,
+    "captureViewports": 3,
+    "assertions": 72,
+    "passedAssertions": 72,
+    "failedAssertions": 0,
+    "pointerActions": 27,
+    "trustedPointerActivations": 25,
+    "selectedCurrentPointerInspections": 2,
+    "keyboardActions": 18,
+    "trustedKeyboardActivations": 16,
+    "selectedCurrentKeyboardInspections": 2,
+    "canonicalDestinationsRestored": 7,
+    "requiredApiRequests": 170,
+    "browserHttpRequests": 443,
+    "browserResponses": 441,
+    "browserResources": 443,
+    "screenshots": 15,
+    "unexpectedConsoleOrPageErrors": 0
+  },
+  "remote": {
+    "schema": "req-web-003-v8-remote-runtime-boundary-v1",
+    "capturedAt": "2026-08-28T07:47:42Z",
+    "target": "pop@192.168.5.161",
+    "containerName": "magrathea-spa-visual",
+    "containerId": "22aa4eb00a9f5e7e728925e00540ebf2a1100cfc2501d7c132e9f59918d6dff6",
+    "imageId": "sha256:92ead3ea59cf2258eadcab3cc0286ea886fab696a16b56745e39b2ea75de42f0",
+    "imageReference": "magrathea-spa-visual:no-login-preview-v1",
+    "proxyScriptSha256": "cee3c7eab232e758951da29d0b37fb69f34d9859f63e1e9b467bd33952b2c66b",
+    "backendContainerName": "magrathea-git-reqweb020-final",
+    "backendPublishedPort": 8082,
+    "hostAssetRoot": "/home/pop/magrathea-spa-visual",
+    "servedAssetDirectory": "app",
+    "rollbackDirectory": "/home/pop/magrathea-spa-visual/.rollback-req-web-003-v3-20260828T074612Z-641facdc",
+    "credentialInspected": false,
+    "credentialPrinted": false,
+    "credentialPersisted": false,
+    "containerTouched": false,
+    "imageTouched": false,
+    "proxyScriptTouched": false,
+    "backendTouched": false
+  },
+  "assets": {
+    "expectedRemoteBoundary": {
+      "containerId": "22aa4eb00a9f5e7e728925e00540ebf2a1100cfc2501d7c132e9f59918d6dff6",
+      "imageId": "sha256:92ead3ea59cf2258eadcab3cc0286ea886fab696a16b56745e39b2ea75de42f0",
+      "imageReference": "magrathea-spa-visual:no-login-preview-v1",
+      "indexSha256": "2fa70416c40591f20c19dae7bce37dd68bf6d3062efe9019bb4458ae59d1c144",
+      "javascriptPath": "/app/assets/index-phCr-gNo.js",
+      "javascriptSha256": "37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb",
+      "stylesheetPath": "/app/assets/index-DydprLZd.css",
+      "stylesheetSha256": "293523cf4a14166f69a009c1137dc2ee9c6c77a14261a70646f22d6e8826f8d4",
+      "iconManifestPath": "/app/assets/forge-icons-v3/icon-provenance.json",
+      "iconManifestSha256": "f89c509d2b2fd333acc245b02a3ec169fcfe2672248d710931199c2d7fd476e6",
+      "proxySha256": "cee3c7eab232e758951da29d0b37fb69f34d9859f63e1e9b467bd33952b2c66b"
+    },
+    "verificationScope": "Independently fetched HTTP bytes, content hashes, content-hashed paths, icon manifest, and credential-material scans. Container/image/proxy pins are corroborated separately without reading proxy configuration.",
+    "entry": "http://192.168.5.161:8083/app/index.html#/groups",
+    "index": {
+      "url": "http://192.168.5.161:8083/app/index.html",
+      "status": 200,
+      "sha256": "2fa70416c40591f20c19dae7bce37dd68bf6d3062efe9019bb4458ae59d1c144",
+      "expectedSha256": "2fa70416c40591f20c19dae7bce37dd68bf6d3062efe9019bb4458ae59d1c144",
+      "hashMatches": true,
+      "bytes": 2823,
+      "credentialMaterial": {
+        "counts": {
+          "testBearerBootstrapMarkers": 0,
+          "credentialExchangeReferences": 0,
+          "jwtValues": 0,
+          "opaqueBearerValues": 0,
+          "privateKeyBlocks": 0,
+          "assignedClientSecrets": 0,
+          "assignedApiKeys": 0
+        },
+        "total": 0
+      }
+    },
+    "bundle": {
+      "url": "http://192.168.5.161:8083/app/assets/index-phCr-gNo.js",
+      "path": "/app/assets/index-phCr-gNo.js",
+      "status": 200,
+      "sha256": "37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb",
+      "expectedSha256": "37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb",
+      "hashMatches": true,
+      "pathMatches": true,
+      "contentHashed": true,
+      "bytes": 86624,
+      "credentialMaterial": {
+        "counts": {
+          "testBearerBootstrapMarkers": 0,
+          "credentialExchangeReferences": 0,
+          "jwtValues": 0,
+          "opaqueBearerValues": 0,
+          "privateKeyBlocks": 0,
+          "assignedClientSecrets": 0,
+          "assignedApiKeys": 0
+        },
+        "total": 0
+      },
+      "defensiveAuthorizationRemovalPresent": true,
+      "previewBoundaryPresent": true,
+      "forbiddenRefreshMarkers": {
+        "refresh-repository-action": 0,
+        "forge-refresh": 0,
+        "refresh-slot": 0,
+        "refresh-spacer": 0
+      },
+      "forbiddenVendorIdentifiers": {
+        "github": 0,
+        "gitlab": 0,
+        "octicon": 0,
+        "octocat": 0,
+        "invertocat": 0,
+        "tanuki": 0
+      }
+    },
+    "stylesheet": {
+      "url": "http://192.168.5.161:8083/app/assets/index-DydprLZd.css",
+      "path": "/app/assets/index-DydprLZd.css",
+      "status": 200,
+      "sha256": "293523cf4a14166f69a009c1137dc2ee9c6c77a14261a70646f22d6e8826f8d4",
+      "expectedSha256": "293523cf4a14166f69a009c1137dc2ee9c6c77a14261a70646f22d6e8826f8d4",
+      "hashMatches": true,
+      "pathMatches": true,
+      "contentHashed": true,
+      "bytes": 35607,
+      "credentialMaterial": {
+        "counts": {
+          "testBearerBootstrapMarkers": 0,
+          "credentialExchangeReferences": 0,
+          "jwtValues": 0,
+          "opaqueBearerValues": 0,
+          "privateKeyBlocks": 0,
+          "assignedClientSecrets": 0,
+          "assignedApiKeys": 0
+        },
+        "total": 0
+      },
+      "requiredMagratheaTokens": {
+        "#eef3ef": true,
+        "#0c776e": true,
+        "#08282d": true
+      }
+    },
+    "iconManifest": {
+      "url": "http://192.168.5.161:8083/app/assets/forge-icons-v3/icon-provenance.json",
+      "path": "/app/assets/forge-icons-v3/icon-provenance.json",
+      "status": 200,
+      "sha256": "f89c509d2b2fd333acc245b02a3ec169fcfe2672248d710931199c2d7fd476e6",
+      "expectedSha256": "f89c509d2b2fd333acc245b02a3ec169fcfe2672248d710931199c2d7fd476e6",
+      "hashMatches": true,
+      "bytes": 14751,
+      "credentialMaterial": {
+        "counts": {
+          "testBearerBootstrapMarkers": 0,
+          "credentialExchangeReferences": 0,
+          "jwtValues": 0,
+          "opaqueBearerValues": 0,
+          "privateKeyBlocks": 0,
+          "assignedClientSecrets": 0,
+          "assignedApiKeys": 0
+        },
+        "total": 0
+      }
+    },
+    "contentHashedJavascriptAndStylesheet": true,
+    "passed": true,
+    "error": null
+  },
+  "security": {
+    "audit": {
+      "httpRequestCount": 443,
+      "requestExtraInfoCount": 442,
+      "responseExtraInfoCount": 441,
+      "authorizationHeaderRequestCount": 0,
+      "cookieHeaderRequestCount": 0,
+      "sensitiveQueryRequestCount": 0,
+      "userInfoRequestCount": 0,
+      "credentialMaterialRequestHeaderCount": 0,
+      "setCookieResponseCount": 0,
+      "credentialMaterialResponseHeaderCount": 0,
+      "credentialMaterialResponseBodyCount": 0,
+      "findings": [],
+      "passed": true
+    },
+    "snapshotCount": 4,
+    "snapshotsPassed": true,
+    "authEndpoints": 0,
+    "mutations": 0,
+    "unexpectedErrors": 0,
+    "proxyInference": {
+      "assertedWithoutCredentialCapture": true,
+      "basis": "Successful protected real HAL/JGit/SQLite reads with zero browser Authorization; only the unchanged proxy-to-backend hop can satisfy the protected backend.",
+      "credentialCaptured": false
+    }
+  }
+}

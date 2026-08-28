@@ -1,0 +1,12 @@
+
+> @magrathea-git/graphical-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.10 <frontend-root>
+
+
+ Test Files  27 passed (27)
+      Tests  244 passed (244)
+   Start at  09:44:35
+   Duration  450ms (transform 2.78s, setup 0ms, import 3.59s, tests 894ms, environment 2ms)

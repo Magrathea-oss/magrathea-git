@@ -1,0 +1,6 @@
+command=Linux renameat2(RENAME_EXCHANGE) app/staging, then retain old app as bounded rollback
+startedAt=2026-08-28T07:47:35Z
+stagingDirectory=/home/pop/magrathea-spa-visual/.staging-req-web-003-v8-20260828T074612Z-2fa70416
+rollbackDirectory=/home/pop/magrathea-spa-visual/.rollback-req-web-003-v3-20260828T074612Z-641facdc
+exitCode=0
+finishedAt=2026-08-28T07:47:36Z

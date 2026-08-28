@@ -1,0 +1,4 @@
+command=credential-free HTTP byte/hash verification for served index, content-hashed JS/CSS, and icon manifest
+startedAt=2026-08-28T07:48:17Z
+exitCode=0
+finishedAt=2026-08-28T07:48:18Z

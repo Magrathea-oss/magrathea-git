@@ -1,0 +1,4 @@
+command=node validate-report.mjs
+startedAt=2026-08-28T08:00:54Z
+exitCode=1
+finishedAt=2026-08-28T08:00:54Z

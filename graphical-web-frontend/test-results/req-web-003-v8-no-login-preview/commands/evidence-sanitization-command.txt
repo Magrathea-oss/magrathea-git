@@ -1,0 +1,7 @@
+command=node validate-evidence-sanitization.mjs
+finalReadOnlyVerificationCommand=node validate-evidence-sanitization.mjs --verify
+startedAt=2026-08-28T09:04:27Z
+writeValidationRegeneratedAt=2026-08-28T09:04:56Z
+writeValidationExitCode=0
+finalReadOnlyVerificationExitCode=0
+finishedAt=2026-08-28T09:04:56Z

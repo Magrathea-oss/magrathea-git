@@ -1,0 +1,4 @@
+command=npm test
+startedAt=2026-08-28T07:44:35Z
+exitCode=0
+finishedAt=2026-08-28T07:44:36Z

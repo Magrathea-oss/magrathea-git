@@ -1,0 +1,90 @@
+{
+  "schema": "req-web-003-v8-evidence-sanitization-self-test-v1",
+  "status": "PASS",
+  "generatedAt": "2026-08-28T09:22:01.569Z",
+  "caseCount": 13,
+  "negativeCaseCount": 9,
+  "positiveCaseCount": 3,
+  "lifecycleCaseCount": 1,
+  "cases": [
+    {
+      "name": "tester-linux-private-user-vector",
+      "expectation": "REJECT",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1
+    },
+    {
+      "name": "linux-home-profile",
+      "expectation": "REJECT",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1
+    },
+    {
+      "name": "macos-users-profile",
+      "expectation": "REJECT",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1
+    },
+    {
+      "name": "windows-users-backslash-profile",
+      "expectation": "REJECT",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1
+    },
+    {
+      "name": "windows-users-forward-slash-profile",
+      "expectation": "REJECT",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1
+    },
+    {
+      "name": "windows-legacy-user-profile",
+      "expectation": "REJECT",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1
+    },
+    {
+      "name": "json-escaped-windows-user-profile",
+      "expectation": "REJECT",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1
+    },
+    {
+      "name": "exact-configured-private-workspace-root",
+      "expectation": "REJECT",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1
+    },
+    {
+      "name": "exact-current-evidence-root",
+      "expectation": "REJECT",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1
+    },
+    {
+      "name": "approved-remote-staging-path",
+      "expectation": "ACCEPT",
+      "result": "ACCEPTED_AS_EXPECTED",
+      "findingCount": 0
+    },
+    {
+      "name": "approved-remote-rollback-path",
+      "expectation": "ACCEPT",
+      "result": "ACCEPTED_AS_EXPECTED",
+      "findingCount": 0
+    },
+    {
+      "name": "neutral-placeholders",
+      "expectation": "ACCEPT",
+      "result": "ACCEPTED_AS_EXPECTED",
+      "findingCount": 0
+    },
+    {
+      "name": "private-path-injected-then-sanitized",
+      "expectation": "REJECT_THEN_ACCEPT",
+      "result": "REJECTED_THEN_CLEAN_PASS",
+      "injectedFindingCount": 1,
+      "sanitizedFindingCount": 0
+    }
+  ]
+}

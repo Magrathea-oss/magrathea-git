@@ -1,0 +1,7 @@
+command=node generate-manifest.mjs
+verificationCommand=node generate-manifest.mjs --verify
+startedAt=2026-08-28T09:05:39Z
+excluded=manifest.json,commands/manifest-generation-command.txt,commands/manifest-generation-output.txt
+generationExitCode=0
+verificationExitCode=0
+finishedAt=2026-08-28T09:05:39Z

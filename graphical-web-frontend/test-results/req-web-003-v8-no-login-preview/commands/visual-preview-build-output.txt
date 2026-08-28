@@ -1,0 +1,23 @@
+
+> @magrathea-git/graphical-web@0.1.0 build:visual-preview
+> vite build --config vite.visual-preview.config.js && npm run verify:visual-preview-build
+
+vite v8.1.4 building client environment for production...
+[2Ktransforming...✓ 19 modules transformed.
+rendering chunks...
+PASS visual-preview module graph uses preview-main.js without production authentication entries
+computing gzip size...
+dist-visual-preview/index.html                  2.82 kB │ gzip:  0.91 kB
+dist-visual-preview/assets/index-DydprLZd.css  35.60 kB │ gzip:  7.24 kB
+dist-visual-preview/assets/index-phCr-gNo.js   86.62 kB │ gzip: 23.82 kB
+
+✓ built in 42ms
+
+> @magrathea-git/graphical-web@0.1.0 verify:visual-preview-build
+> node scripts/verify-visual-preview-build.mjs
+
+PASS index-phCr-gNo.js SHA-256 37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb
+PASS index-DydprLZd.css SHA-256 293523cf4a14166f69a009c1137dc2ee9c6c77a14261a70646f22d6e8826f8d4
+PASS visual-preview index preserves the authoritative shell and uses generated assets
+PASS visual-preview entry is isolated from production authentication composition
+PASS visual-preview output contains no bearer/JWT values, credential exchange, or secret material

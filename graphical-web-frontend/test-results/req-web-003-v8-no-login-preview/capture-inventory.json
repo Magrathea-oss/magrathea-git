@@ -1,0 +1,449 @@
+{
+  "schema": "req-web-003-v8-capture-inventory-v1",
+  "baselineId": "BL-REQWEB-V8-PRODUCTION-COMPLETION-v1",
+  "red": {
+    "outcome": "RED",
+    "reportSha256": "11f586aa676292e38896b7dec2e089388936fd050baa6d5343ce48dea4c74a54",
+    "count": 15,
+    "captures": [
+      {
+        "file": "v8-no-login-red-desktop-root-groups-1440x900.png",
+        "sha256": "5e7d20087ce99895b94e8d80379fea3b8ff08a573956f802c331a767b8aa3dba",
+        "bytes": 81458,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "image": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "file": "v8-no-login-red-desktop-subgroup-1440x900.png",
+        "sha256": "7e2560cb5253da2d3fa6e510950ebd9b782ae1775ea176652096784f6e5b7b28",
+        "bytes": 96147,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "image": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "file": "v8-no-login-red-code-exact-1440x900.png",
+        "sha256": "54a75296844d0f27b29c6391196cdbfccee6343937ca6e10c509d503f4d49a4a",
+        "bytes": 153856,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "image": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "file": "v8-no-login-red-code-exact-1311x790.png",
+        "sha256": "64075e44241edd0ed738181f57d9734737397bd563b5719f3e4667dfbf6878a2",
+        "bytes": 137333,
+        "viewport": {
+          "width": 1311,
+          "height": 790
+        },
+        "image": {
+          "width": 1311,
+          "height": 790
+        }
+      },
+      {
+        "file": "v8-no-login-red-desktop-commits-1440x900.png",
+        "sha256": "e3dd0cb9d38ebb3c5c9af3a542d487cabb0c28e9e543e98da46739b86ec4c27e",
+        "bytes": 123382,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "image": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "file": "v8-no-login-red-desktop-project-md-1440x900.png",
+        "sha256": "3709c5b5c51b226162196a460187a75dd76c5209c98d6f6dc7cb6d3541a2fc7e",
+        "bytes": 170808,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "image": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "file": "v8-no-login-red-desktop-pull-requests-1440x900.png",
+        "sha256": "33b9b84995f1cbdf5cb8c5ecb4e5ec23df1dbe64908961c499e39d5050ee2a01",
+        "bytes": 117636,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "image": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "file": "v8-no-login-red-desktop-pull-request-42-1440x900.png",
+        "sha256": "efeac0676d8f030c2c0f3c5588e7f03c2e55072d00eb678e73a872b69e93e60f",
+        "bytes": 124953,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "image": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "file": "v8-no-login-red-mobile-root-groups-390x844.png",
+        "sha256": "8fc0dd4446c3759d4b904dd1ccb7fd20eb087d35f431192e656ec98e503901e1",
+        "bytes": 52666,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "v8-no-login-red-mobile-subgroup-390x844.png",
+        "sha256": "a2bac3f6b646781872c22fe16b5c79046a313648d9ae2d0ebf7ff915c7cd2315",
+        "bytes": 66465,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "v8-no-login-red-code-exact-390x844.png",
+        "sha256": "74c4d054ea9ae71f940f992a27379d2e3ba805ee4b17567d89ad5d95fbf0693c",
+        "bytes": 61037,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "v8-no-login-red-mobile-commits-390x844.png",
+        "sha256": "aed67188376c10e9a6e1610369ec7e299aad02fe7d8e9e120b1869fe39532661",
+        "bytes": 67443,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "v8-no-login-red-mobile-project-md-390x844.png",
+        "sha256": "124a854eb56b806ebeb19486a8c9ba79ccbc0713321b5e17b697be83891e18a9",
+        "bytes": 60659,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "v8-no-login-red-mobile-pull-requests-390x844.png",
+        "sha256": "3421156ef0679ee7cc30274ce9122b0d4a64c9b226e1e498d4ab1c415b562ed1",
+        "bytes": 66733,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "v8-no-login-red-mobile-pull-request-42-390x844.png",
+        "sha256": "f79222fd2e235eb04255777257f4993f295d15d0ade85b59d3779ae3991e4652",
+        "bytes": 65478,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    ]
+  },
+  "green": {
+    "outcome": "GREEN",
+    "reportSha256": "e72cde12c5a2ca082c9f6ab12f5666d1427fc817ee5b648df4b4ce29909c9d3f",
+    "count": 15,
+    "captures": [
+      {
+        "file": "v8-no-login-desktop-root-groups-1440x900.png",
+        "sha256": "5e7d20087ce99895b94e8d80379fea3b8ff08a573956f802c331a767b8aa3dba",
+        "bytes": 81458,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "image": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "file": "v8-no-login-desktop-subgroup-1440x900.png",
+        "sha256": "7e2560cb5253da2d3fa6e510950ebd9b782ae1775ea176652096784f6e5b7b28",
+        "bytes": 96147,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "image": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "file": "v8-no-login-code-exact-1440x900.png",
+        "sha256": "85d54b275c19268a3dbe4b62cda8f1f0a7f4784bc8b783162e4a5cc418611f0e",
+        "bytes": 144449,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "image": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "file": "v8-no-login-code-exact-1311x790.png",
+        "sha256": "7b6450184b240f5aebde5b79ea14d1f512ed3bb1847e57bb5e4b3367355cc75f",
+        "bytes": 142275,
+        "viewport": {
+          "width": 1311,
+          "height": 790
+        },
+        "image": {
+          "width": 1311,
+          "height": 790
+        }
+      },
+      {
+        "file": "v8-no-login-desktop-commits-1440x900.png",
+        "sha256": "8599c13b6ecb50849ce28dc96be8f98b271faef315533cc7695b55596975dab9",
+        "bytes": 97765,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "image": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "file": "v8-no-login-desktop-project-md-1440x900.png",
+        "sha256": "f1d50354d74eec0234ca79221f68f69176539cee32bd0e939a9babbe4314daa2",
+        "bytes": 167347,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "image": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "file": "v8-no-login-desktop-pull-requests-1440x900.png",
+        "sha256": "7ed60da1e3147748fec355a463c71dd12ad3a7c7b0dffdd7b5d5ca33cc4cf3d6",
+        "bytes": 91485,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "image": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "file": "v8-no-login-desktop-pull-request-42-1440x900.png",
+        "sha256": "1473147f483f1e52f145b2760eabaf2cd8c74b1026bc55e173314e918f2db7fd",
+        "bytes": 99595,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "image": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "file": "v8-no-login-mobile-root-groups-390x844.png",
+        "sha256": "8fc0dd4446c3759d4b904dd1ccb7fd20eb087d35f431192e656ec98e503901e1",
+        "bytes": 52666,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "v8-no-login-mobile-subgroup-390x844.png",
+        "sha256": "a2bac3f6b646781872c22fe16b5c79046a313648d9ae2d0ebf7ff915c7cd2315",
+        "bytes": 66465,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "v8-no-login-code-exact-390x844.png",
+        "sha256": "789579168778d97b0b2955d28e0ce1cf3ea3488e9bc67b96b4296912bb6d66c4",
+        "bytes": 57723,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "v8-no-login-mobile-commits-390x844.png",
+        "sha256": "a1c08b490c13802a0e9a402ce75ea6f127dfc2d1cbfd3b013b8048bfcd735466",
+        "bytes": 62922,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "v8-no-login-mobile-project-md-390x844.png",
+        "sha256": "b979e4949bbff2fb9226320103cbc260abcf59e28136dee85cd4fa3febd5b560",
+        "bytes": 57730,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "v8-no-login-mobile-pull-requests-390x844.png",
+        "sha256": "e572614fa9a876b7f55d43ea30a8658a26224a4a7a4bf0e93d74a5dc6e818cf4",
+        "bytes": 59127,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "v8-no-login-mobile-pull-request-42-390x844.png",
+        "sha256": "4b1abf127d73fabcb984150e03e912d11f29a5c40605ffd87577f6a3b01cd8c9",
+        "bytes": 62170,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    ]
+  },
+  "exactCodeCaptures": [
+    {
+      "file": "v8-no-login-code-exact-1440x900.png",
+      "sha256": "85d54b275c19268a3dbe4b62cda8f1f0a7f4784bc8b783162e4a5cc418611f0e",
+      "bytes": 144449,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "v8-no-login-code-exact-1311x790.png",
+      "sha256": "7b6450184b240f5aebde5b79ea14d1f512ed3bb1847e57bb5e4b3367355cc75f",
+      "bytes": 142275,
+      "viewport": {
+        "width": 1311,
+        "height": 790
+      },
+      "image": {
+        "width": 1311,
+        "height": 790
+      }
+    },
+    {
+      "file": "v8-no-login-code-exact-390x844.png",
+      "sha256": "789579168778d97b0b2955d28e0ce1cf3ea3488e9bc67b96b4296912bb6d66c4",
+      "bytes": 57723,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ]
+}

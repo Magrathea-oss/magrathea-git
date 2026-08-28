@@ -1,0 +1,1 @@
+This run was 72/72 for the then-current harness but covered Back/Forward and seven direct-open/reload destinations only at 1440x900. It was demoted after a requirement-gap review identified that the task requires the same lifecycle at 390x844. No production or remote bytes changed; the harness was extended before the final run.

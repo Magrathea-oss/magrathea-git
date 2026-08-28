@@ -1,0 +1,10 @@
+<evidence-root>/validate-report.mjs:492
+    if (findings.length === 0) throw new Error(`Negative validator self-test was admitted: ${name}`);
+                                     ^
+
+Error: Negative validator self-test was admitted: desktop-width-drift
+    at rejected (<evidence-root>/validate-report.mjs:492:38)
+    at runNegativeSelfTests (<evidence-root>/validate-report.mjs:508:3)
+    at <evidence-root>/validate-report.mjs:567:23
+
+Node.js v22.23.0

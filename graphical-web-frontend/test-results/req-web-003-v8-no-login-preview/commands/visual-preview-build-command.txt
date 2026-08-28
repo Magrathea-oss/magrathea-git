@@ -1,0 +1,4 @@
+command=npm run build:visual-preview
+startedAt=2026-08-28T07:44:48Z
+exitCode=0
+finishedAt=2026-08-28T07:44:48Z

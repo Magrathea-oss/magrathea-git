@@ -1,0 +1,92 @@
+{
+  "schema": "req-web-003-v8-validator-self-test-v1",
+  "status": "PASS",
+  "generatedAt": "2026-08-28T09:22:01.502Z",
+  "caseCount": 14,
+  "cases": [
+    {
+      "name": "green-outcome-downgrade",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1,
+      "firstFinding": "GREEN_STATUS"
+    },
+    {
+      "name": "authorization-header-observed",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1,
+      "firstFinding": "SECURITY_authorizationHeaderRequestCount"
+    },
+    {
+      "name": "mutation-request-observed",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1,
+      "firstFinding": "SECURITY_MUTATIONS"
+    },
+    {
+      "name": "credential-snapshot-removed",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1,
+      "firstFinding": "SECURITY_SNAPSHOT_LIFECYCLE"
+    },
+    {
+      "name": "credential-snapshot-reordered",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1,
+      "firstFinding": "SECURITY_SNAPSHOT_LIFECYCLE"
+    },
+    {
+      "name": "desktop-width-drift",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1,
+      "firstFinding": "GEOMETRY_1440_workspaceWidth"
+    },
+    {
+      "name": "planned-control-made-interactive",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1,
+      "firstFinding": "V8_PLANNED_EXACT_INERT"
+    },
+    {
+      "name": "refresh-marker-reintroduced",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1,
+      "firstFinding": "V8_DEPLOYMENT_ASSETS"
+    },
+    {
+      "name": "mobile-overflow-unlabelled",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1,
+      "firstFinding": "V8_MOBILE_LAYOUT"
+    },
+    {
+      "name": "unexpected-console-error",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1,
+      "firstFinding": "SECURITY_UNEXPECTED_ERRORS"
+    },
+    {
+      "name": "expected-stale-probe-console-event-removed",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1,
+      "firstFinding": "SECURITY_EXPECTED_STALE_PROBE_CONSOLE_EVENT"
+    },
+    {
+      "name": "rollback-missing",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1,
+      "firstFinding": "GREEN_ROLLBACK"
+    },
+    {
+      "name": "red-falsely-promoted",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1,
+      "firstFinding": "RED_STATUS"
+    },
+    {
+      "name": "red-old-asset-proof-removed",
+      "result": "REJECTED_AS_EXPECTED",
+      "findingCount": 1,
+      "firstFinding": "RED_OLD_V3_ASSETS"
+    }
+  ]
+}

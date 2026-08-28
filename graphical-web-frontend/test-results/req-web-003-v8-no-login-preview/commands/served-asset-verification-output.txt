@@ -1,0 +1,6 @@
+SERVED_HASH_MATCH path=/app/index.html sha256=2fa70416c40591f20c19dae7bce37dd68bf6d3062efe9019bb4458ae59d1c144
+SERVED_HASH_MATCH path=/app/assets/index-phCr-gNo.js sha256=37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb
+SERVED_HASH_MATCH path=/app/assets/index-DydprLZd.css sha256=293523cf4a14166f69a009c1137dc2ee9c6c77a14261a70646f22d6e8826f8d4
+SERVED_HASH_MATCH path=/app/assets/forge-icons-v3/icon-provenance.json sha256=f89c509d2b2fd333acc245b02a3ec169fcfe2672248d710931199c2d7fd476e6
+OLD_ASSET_PATHS_ABSENT jsStatus=404 cssStatus=404
+CONTENT_HASHED_JS_CSS_PASS

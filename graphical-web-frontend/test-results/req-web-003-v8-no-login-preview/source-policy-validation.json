@@ -1,0 +1,48 @@
+{
+  "schema": "req-web-003-v8-source-policy-validation-v1",
+  "status": "PASS",
+  "generatedAt": "2026-08-28T09:22:01.544Z",
+  "harnessSha256": "193d1488b72055de0b0bad0d1e3452d1a172b69f09d19681abed096a3226a505",
+  "actionCount": 45,
+  "pointerActionCount": 27,
+  "keyboardActionCount": 18,
+  "forbidden": {
+    "domClickCalls": 0,
+    "directLocationAssignments": 0,
+    "directLocationMethods": 0,
+    "syntheticSubmitDispatches": 0,
+    "submitMethodCalls": 0,
+    "fetchInterception": 0,
+    "fetchReplacement": 0,
+    "routeFulfillment": 0,
+    "syntheticMouseEvents": 0,
+    "puppeteerOrPlaywright": 0
+  },
+  "required": {
+    "cdpMouse": true,
+    "onePressedSite": true,
+    "oneReleasedSite": true,
+    "physicalKeyboard": true,
+    "hitTesting": true,
+    "stableAdmission": true,
+    "trustedEvidence": true,
+    "destinationReadiness": true,
+    "networkGate": true,
+    "consoleGate": true,
+    "cacheDisabled": true,
+    "freshDocument": true,
+    "credentialAudit": true,
+    "v8Assertions": true
+  },
+  "retryPolicy": {
+    "uniqueActionNames": true,
+    "requiredInventoriesExact": true,
+    "actionRetryUntilGreen": false,
+    "readinessPollingDoesNotRepeatActivation": true
+  },
+  "frontendComposition": {
+    "normalProductionBearerStrict": true,
+    "visualPreviewCredentialFree": true,
+    "buildOutputsSeparated": true
+  }
+}

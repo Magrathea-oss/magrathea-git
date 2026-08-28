@@ -1,0 +1,7 @@
+ad1a43b5ce0cbfe9cff9bddbb3891f40d08922b16ed36c062ba1f387b7f411b7  graphical-web-frontend/test-results/no-login-visual-preview/browser-e2e-no-login.mjs
+Derived copy before V8-specific assertions: ad1a43b5ce0cbfe9cff9bddbb3891f40d08922b16ed36c062ba1f387b7f411b7
+Meaningful old-V3 RED report-bound harness: 12210ac972739c271f7254afca4c764bc8b3883158a1fa8ba4dbf7089f020e4f
+First deployed-V8 run report-bound harness: 12210ac972739c271f7254afca4c764bc8b3883158a1fa8ba4dbf7089f020e4f
+Deployed-V8 72/72 harness before dual-viewport lifecycle extension: 8a384199ccec93f314a76a999c919c199edf4b05a33ae3d42a4c0856b3702ebc
+Final harness with Back/Forward plus seven direct-open/reload destinations at both 1440x900 and 390x844: 193d1488b72055de0b0bad0d1e3452d1a172b69f09d19681abed096a3226a505
+No production source, Gherkin, Java, documentation, proposal, proxy, backend, container, or image was changed during harness evolution.

@@ -1,0 +1,4 @@
+command=node graphical-web-frontend/test-results/req-web-003-v8-no-login-preview/browser-e2e-v8-no-login.mjs --output red --phase red --remote-boundary red/remote-runtime-boundary.json --chrome /usr/bin/google-chrome-stable
+startedAt=2026-08-28T07:42:37Z
+exitCode=1
+finishedAt=2026-08-28T07:42:38Z

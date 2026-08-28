@@ -1,0 +1,4 @@
+command=post-final-browser immutable remote boundary and bounded rollback verification
+startedAt=2026-08-28T08:14:37Z
+exitCode=0
+finishedAt=2026-08-28T08:14:39Z

@@ -1,0 +1,3 @@
+ATOMIC_DIRECTORY_EXCHANGE_PASS
+ACTIVE_DIRECTORY=/home/pop/magrathea-spa-visual/app
+ROLLBACK_DIRECTORY=/home/pop/magrathea-spa-visual/.rollback-req-web-003-v3-20260828T074612Z-641facdc

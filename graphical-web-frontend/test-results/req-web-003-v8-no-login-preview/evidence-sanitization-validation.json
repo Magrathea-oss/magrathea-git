@@ -1,0 +1,2851 @@
+{
+  "schema": "req-web-003-v8-evidence-sanitization-validation-v2",
+  "status": "PASS",
+  "generatedAt": "2026-08-28T09:22:01.695Z",
+  "scannedFileCount": 144,
+  "textScannedFileCount": 84,
+  "sensitiveValueFindingCount": 0,
+  "forbiddenRawJsonKeyCount": 0,
+  "privateLocalPathFindingCount": 0,
+  "approvedRemoteOperationalPathOccurrenceCount": 43,
+  "neutralPlaceholderOccurrenceCount": 14,
+  "privateWorkspaceRootCount": 4,
+  "approvedRemoteOperationalRootCount": 4,
+  "selfTest": {
+    "status": "PASS",
+    "caseCount": 13,
+    "negativeCaseCount": 9,
+    "positiveCaseCount": 3,
+    "lifecycleCaseCount": 1,
+    "output": "evidence-sanitization-self-test.json",
+    "sha256": "8f0f9d3d94bb1de09b56bc31639672593ae9943350075401571b70d5fe1aea29"
+  },
+  "generationBoundary": {
+    "defaultScanExclusions": [
+      "evidence-sanitization-validation.json",
+      "manifest.json"
+    ],
+    "finalVerificationCommand": "node validate-evidence-sanitization.mjs --verify",
+    "finalVerificationScansGeneratedFiles": true
+  },
+  "declarations": {
+    "proxyCredentialInspected": false,
+    "proxyCredentialPrinted": false,
+    "proxyCredentialPersisted": false,
+    "rawBrowserHeadersPersisted": false,
+    "rawEnvironmentPersisted": false,
+    "sensitiveQueryValuesPersisted": false,
+    "privateLocalPathsPersisted": false,
+    "backendPreDeployFullIdClaimed": false
+  },
+  "inventory": [
+    {
+      "path": "browser-e2e-v8-no-login.mjs",
+      "bytes": 272046,
+      "sha256": "193d1488b72055de0b0bad0d1e3452d1a172b69f09d19681abed096a3226a505",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 1,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "capture-inventory.json",
+      "bytes": 11906,
+      "sha256": "a1d5e726fab41a7b4c75ad006901b64f6384d30fa29e5f6b807790de8842c98b",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/deployment-input-validation-command.txt",
+      "bytes": 115,
+      "sha256": "aee3fd7ed125a410c1e431c514bcc351f65fb41ad9014127ac80db6baaf995d4",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/deployment-input-validation-output.txt",
+      "bytes": 492,
+      "sha256": "419505f73f290d4126740f735af54639ea533f9a58ccb706a174f40c370357df",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/evidence-sanitization-command.txt",
+      "bytes": 305,
+      "sha256": "25934e99648333e34be26b99861d8ed8729a99defccf5f14910c8a1db3a348cb",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/evidence-sanitization-output.txt",
+      "bytes": 500,
+      "sha256": "9af0e14b09bfe508674274f75ec16410b07fd2a4fbaf7b6c82ff7a4253da8238",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/frontend-test-command.txt",
+      "bytes": 91,
+      "sha256": "1a1c3696a6fc0774e539de43a7492b6d276b11d6b20a19635e5d7bc816dd2d8e",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/frontend-test-output.txt",
+      "bytes": 262,
+      "sha256": "2bd1310cb6f5b8eda50cebd2a9c21748fd2c47537792cfccdbba3dd9bae0ce1c",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 1,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/green-harness-attempt-1-command.txt",
+      "bytes": 304,
+      "sha256": "cfc94c0181c687c2a301aa18f16dda10f7ff2e848100b3eab5b723645f5d97eb",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/green-harness-attempt-2-command.txt",
+      "bytes": 304,
+      "sha256": "12b41fa4f8601b826cc4f2d778bd9e9bfd22d00dc3e7e14871e2df38aacebe3f",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/green-harness-command.txt",
+      "bytes": 304,
+      "sha256": "9c0c7b051ee29d0d3a701396fdc0d41b0b5d18fe10dd3933776160ec0da6487e",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/local-build-determinism-diff.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/local-deployment-sha256.txt",
+      "bytes": 2223,
+      "sha256": "a3bbfdac0639ed747e64af4441565319baca39d3865dc05b6607824989ce4c69",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/local-postbuild-dist-hashes.txt",
+      "bytes": 2583,
+      "sha256": "a519b2ec04d951c36ccb5d1424f19f04c351d0f175fe8c7bbabe9b8782f975f7",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/local-prebuild-dist-hashes.txt",
+      "bytes": 2583,
+      "sha256": "a519b2ec04d951c36ccb5d1424f19f04c351d0f175fe8c7bbabe9b8782f975f7",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/local-remote-active-hash-diff.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/local-remote-staging-hash-diff.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/manifest-generation-command.txt",
+      "bytes": 302,
+      "sha256": "95ac09002349a03ef8a2b34b00da7af5a4aad3d8efc5962acc62223834912290",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/manifest-generation-output.txt",
+      "bytes": 73,
+      "sha256": "d1d907e6a069cf173b0e1f8d86621cb37087c1198cd4b19c8d930d90fff7d7c7",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/README.md",
+      "bytes": 2689,
+      "sha256": "e0254e47c9cfb01165107efe99fbffd5ccc094f38b800c4d068fafa5a855681a",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/red-harness-attempt-1-command.txt",
+      "bytes": 298,
+      "sha256": "4225324a4ad7cfffd76a42950a317a005917de0ddbffa5c48f14bb303c7ba149",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/red-harness-attempt-2-command.txt",
+      "bytes": 298,
+      "sha256": "fc366ffa2406ba8d22df1c9f130400b09fc3c36122d90fdfa45872b461961c51",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/red-harness-command.txt",
+      "bytes": 298,
+      "sha256": "7916c43a14a09c1ac371647008f41863273369770dee80cdb904f97b2668441e",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/remote-active-sha256.txt",
+      "bytes": 2223,
+      "sha256": "a3bbfdac0639ed747e64af4441565319baca39d3865dc05b6607824989ce4c69",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/remote-atomic-replace-command.txt",
+      "bytes": 366,
+      "sha256": "2fd74dc2b99d0f12ae73bcc8d246a20ab4bb74d67e620d44755b34b45329a0a5",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 2,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/remote-atomic-replace-output.txt",
+      "bytes": 184,
+      "sha256": "6b2573ac2e5d7c8b70584fa2d630522a104ab2a76b685fcb0abd50169a84388e",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 2,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/remote-final-boundary-command.txt",
+      "bytes": 161,
+      "sha256": "602c3f8c482155d352dd012f15524c4a59e01046aa07eb5ea25ce880fc1cd626",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/remote-final-boundary-output.txt",
+      "bytes": 700,
+      "sha256": "85e6c9341e3ce1052df8c48cb1cbd21c856fbb39c64b8b53798b8447e4915998",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 1,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/remote-post-swap-boundary-output.txt",
+      "bytes": 581,
+      "sha256": "6e7853d2bfac74dc3cd75b57583556d555a7161ab79bda846243cb04720a7ac1",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/remote-post-swap-validation-output.txt",
+      "bytes": 34,
+      "sha256": "77a9e48ecedc829286fff4633560e6b362bbd2f29c1a67deeee6a44edb71be98",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/remote-stage-command.txt",
+      "bytes": 336,
+      "sha256": "4af845289a61bb2c4719fca2a2656bc2550300a47320e5f16d3e68570dea9b8f",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 2,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/remote-stage-create-output.txt",
+      "bytes": 170,
+      "sha256": "fa7f6c34f53c029eeee23e043ea20ccb4680a89b1e36a5f179b1421c80a6a787",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 1,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/remote-stage-transfer-output.txt",
+      "bytes": 31,
+      "sha256": "0321dd02397aac70d67c91eeefb41b7cde3e6cd8d73f46f267c295dff8941566",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/remote-stage-validation-output.txt",
+      "bytes": 33,
+      "sha256": "2d4788335c81f2e054f53a66271d67cbbdce1d0e6349dfe11b7588122f749d1f",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/remote-staging-sha256-and-hygiene.txt",
+      "bytes": 2279,
+      "sha256": "1e0398fbe8916dfdb1cc5289dc001f52c8ef6171e9fb4e9f4f22effc2516bf52",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/remote-staging-sha256.txt",
+      "bytes": 2223,
+      "sha256": "a3bbfdac0639ed747e64af4441565319baca39d3865dc05b6607824989ce4c69",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/report-validation-attempt-1-command.txt",
+      "bytes": 107,
+      "sha256": "e729a382be2b79587536e643cba36452de51e57129f12e48bdae4706aa0257c2",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/report-validation-attempt-1-output.txt",
+      "bytes": 453,
+      "sha256": "fd4d00946baab77b30a621a4289d5a59f52c92ae27aa0ab5da44197fba18b5e0",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 4,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/report-validation-command.txt",
+      "bytes": 107,
+      "sha256": "fee477fd07145b730014a5e06b1b82456abab5f23cda7fd3d956ea5ecf3040ce",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/report-validation-output.txt",
+      "bytes": 456,
+      "sha256": "da87ddd99cd5041ce6a21d3e19b756d46bffe4419fa727ea9e932a9185d2e05e",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/served-asset-verification-command.txt",
+      "bytes": 185,
+      "sha256": "9858231ce15f7b60cba741c283c3ecd5be7e2afade7c8e84fd24963dc54123b6",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/served-asset-verification-output.txt",
+      "bytes": 582,
+      "sha256": "6b6217fd611d105c90bd1d86af027cded959566dd8e8262b07fe8c7aeaef02b4",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/source-policy-validation-attempt-1-command.txt",
+      "bytes": 114,
+      "sha256": "9cbc45bbb2841f7efc49af0a19f0e371924206345e24db5a47138995c842e291",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/source-policy-validation-attempt-1-output.txt",
+      "bytes": 307,
+      "sha256": "dd39cb97a2ce2874c3e792dddca2f8b43708fc1d07bb642fac7e0c5e58304c6f",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 3,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/source-policy-validation-command.txt",
+      "bytes": 114,
+      "sha256": "707d4dfb986373e7b97b76d27fbbefbc398da44a260993ec474b6883879f62d7",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/source-policy-validation-output.txt",
+      "bytes": 325,
+      "sha256": "bcf305d7ac6432e35c57a256a3f2c1798db145d30ba60ba49165eea725e10cd5",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/visual-preview-build-command.txt",
+      "bytes": 111,
+      "sha256": "7818483d268116bb36832ad3874f5435b674105f6503ab14043facfe2fa917bf",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "commands/visual-preview-build-output.txt",
+      "bytes": 1212,
+      "sha256": "ea371bcad88b0ad41e8eae4452d5ce7895e1fafcc91d6c39e32405d2a48da179",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "deployment-paths.json",
+      "bytes": 591,
+      "sha256": "0361c482495b3071f282836decb7a8537225b0111141023a77257de92d37658d",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 4,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "deployment-report.json",
+      "bytes": 9677,
+      "sha256": "45006bf2e7decefa2781cbbd597a769c169b75da874ed38ecec93eff241d4e25",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 7,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "evidence-sanitization-self-test.json",
+      "bytes": 2318,
+      "sha256": "8f0f9d3d94bb1de09b56bc31639672593ae9943350075401571b70d5fe1aea29",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "generate-manifest.mjs",
+      "bytes": 4549,
+      "sha256": "0a5c3c3e0df65693da7eabc96eb69a1c451709ddbc78330f8f41c57d7de04b43",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/browser-run-output.txt",
+      "bytes": 737,
+      "sha256": "7ca5fce41843d02a6eb2f668abce0b90eba943bdd51e41e54ebf86c472c9042a",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/classification.txt",
+      "bytes": 362,
+      "sha256": "f57ba6374076c5035e2761540c1c3cf39a06db90695e44b04bd571c6a4f8ec79",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/failure-planned-and-routes.json",
+      "bytes": 27126,
+      "sha256": "1fed5763682c622901085d582f24d14ac7a10cd2e4921ff847907d6553203180",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/failure-v8-icons.json",
+      "bytes": 29265,
+      "sha256": "d07485fd7e9eaea14e7bef89f7023a048b172c26c7044b64643e00137b485774",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/green-core-evidence-debug.json",
+      "bytes": 23404,
+      "sha256": "d1cadf0ff28ff5cd8262a390ff911b6e1437cacf7da84569f3213542ed18a62f",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/report.json",
+      "bytes": 2587189,
+      "sha256": "9ad42e447b1c5e31dfd2e5cc133f44b31a7235c5d0f627db6f27ceb2f5cf19a2",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 2,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-code-exact-1311x790.png",
+      "bytes": 142275,
+      "sha256": "7b6450184b240f5aebde5b79ea14d1f512ed3bb1847e57bb5e4b3367355cc75f",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-code-exact-1440x900.png",
+      "bytes": 144449,
+      "sha256": "85d54b275c19268a3dbe4b62cda8f1f0a7f4784bc8b783162e4a5cc418611f0e",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-code-exact-390x844.png",
+      "bytes": 57723,
+      "sha256": "789579168778d97b0b2955d28e0ce1cf3ea3488e9bc67b96b4296912bb6d66c4",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-desktop-commits-1440x900.png",
+      "bytes": 97765,
+      "sha256": "8599c13b6ecb50849ce28dc96be8f98b271faef315533cc7695b55596975dab9",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-desktop-project-md-1440x900.png",
+      "bytes": 167347,
+      "sha256": "f1d50354d74eec0234ca79221f68f69176539cee32bd0e939a9babbe4314daa2",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-desktop-pull-request-42-1440x900.png",
+      "bytes": 99595,
+      "sha256": "1473147f483f1e52f145b2760eabaf2cd8c74b1026bc55e173314e918f2db7fd",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-desktop-pull-requests-1440x900.png",
+      "bytes": 91485,
+      "sha256": "7ed60da1e3147748fec355a463c71dd12ad3a7c7b0dffdd7b5d5ca33cc4cf3d6",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-desktop-root-groups-1440x900.png",
+      "bytes": 81458,
+      "sha256": "5e7d20087ce99895b94e8d80379fea3b8ff08a573956f802c331a767b8aa3dba",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-desktop-subgroup-1440x900.png",
+      "bytes": 96147,
+      "sha256": "7e2560cb5253da2d3fa6e510950ebd9b782ae1775ea176652096784f6e5b7b28",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-mobile-commits-390x844.png",
+      "bytes": 62922,
+      "sha256": "a1c08b490c13802a0e9a402ce75ea6f127dfc2d1cbfd3b013b8048bfcd735466",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-mobile-project-md-390x844.png",
+      "bytes": 57730,
+      "sha256": "b979e4949bbff2fb9226320103cbc260abcf59e28136dee85cd4fa3febd5b560",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-mobile-pull-request-42-390x844.png",
+      "bytes": 62170,
+      "sha256": "4b1abf127d73fabcb984150e03e912d11f29a5c40605ffd87577f6a3b01cd8c9",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-mobile-pull-requests-390x844.png",
+      "bytes": 59127,
+      "sha256": "e572614fa9a876b7f55d43ea30a8658a26224a4a7a4bf0e93d74a5dc6e818cf4",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-mobile-root-groups-390x844.png",
+      "bytes": 52666,
+      "sha256": "8fc0dd4446c3759d4b904dd1ccb7fd20eb087d35f431192e656ec98e503901e1",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-1/v8-no-login-red-mobile-subgroup-390x844.png",
+      "bytes": 66465,
+      "sha256": "a2bac3f6b646781872c22fe16b5c79046a313648d9ae2d0ebf7ff915c7cd2315",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/browser-run-output.txt",
+      "bytes": 140,
+      "sha256": "cd32de24e5159bc1bafff340a5e0e72a56a292c68a6a9383cc2711e8fcc3fe5d",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/classification.txt",
+      "bytes": 330,
+      "sha256": "23c29fdbe25bcc57d2b3ccf02857542122f27c9978ea6ed9ac3367c210da0c1b",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/key-evidence.json",
+      "bytes": 8319,
+      "sha256": "36f89556c183dc5fea4f78330234c9069aee9a5ccb96121d305b5ae6399be8bf",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 2,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/report.json",
+      "bytes": 2532708,
+      "sha256": "866a0d4eeed4ef6d9f92a9a23640ce9eed99f9112785053313d739ce6fad0514",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 2,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-code-exact-1311x790.png",
+      "bytes": 142275,
+      "sha256": "7b6450184b240f5aebde5b79ea14d1f512ed3bb1847e57bb5e4b3367355cc75f",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-code-exact-1440x900.png",
+      "bytes": 144449,
+      "sha256": "85d54b275c19268a3dbe4b62cda8f1f0a7f4784bc8b783162e4a5cc418611f0e",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-code-exact-390x844.png",
+      "bytes": 57723,
+      "sha256": "789579168778d97b0b2955d28e0ce1cf3ea3488e9bc67b96b4296912bb6d66c4",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-desktop-commits-1440x900.png",
+      "bytes": 97765,
+      "sha256": "8599c13b6ecb50849ce28dc96be8f98b271faef315533cc7695b55596975dab9",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-desktop-project-md-1440x900.png",
+      "bytes": 167347,
+      "sha256": "f1d50354d74eec0234ca79221f68f69176539cee32bd0e939a9babbe4314daa2",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-desktop-pull-request-42-1440x900.png",
+      "bytes": 99595,
+      "sha256": "1473147f483f1e52f145b2760eabaf2cd8c74b1026bc55e173314e918f2db7fd",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-desktop-pull-requests-1440x900.png",
+      "bytes": 91485,
+      "sha256": "7ed60da1e3147748fec355a463c71dd12ad3a7c7b0dffdd7b5d5ca33cc4cf3d6",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-desktop-root-groups-1440x900.png",
+      "bytes": 81458,
+      "sha256": "5e7d20087ce99895b94e8d80379fea3b8ff08a573956f802c331a767b8aa3dba",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-desktop-subgroup-1440x900.png",
+      "bytes": 96147,
+      "sha256": "7e2560cb5253da2d3fa6e510950ebd9b782ae1775ea176652096784f6e5b7b28",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-mobile-commits-390x844.png",
+      "bytes": 62922,
+      "sha256": "a1c08b490c13802a0e9a402ce75ea6f127dfc2d1cbfd3b013b8048bfcd735466",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-mobile-project-md-390x844.png",
+      "bytes": 57730,
+      "sha256": "b979e4949bbff2fb9226320103cbc260abcf59e28136dee85cd4fa3febd5b560",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-mobile-pull-request-42-390x844.png",
+      "bytes": 62170,
+      "sha256": "4b1abf127d73fabcb984150e03e912d11f29a5c40605ffd87577f6a3b01cd8c9",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-mobile-pull-requests-390x844.png",
+      "bytes": 59127,
+      "sha256": "e572614fa9a876b7f55d43ea30a8658a26224a4a7a4bf0e93d74a5dc6e818cf4",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-mobile-root-groups-390x844.png",
+      "bytes": 52666,
+      "sha256": "8fc0dd4446c3759d4b904dd1ccb7fd20eb087d35f431192e656ec98e503901e1",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/attempt-2/v8-no-login-mobile-subgroup-390x844.png",
+      "bytes": 66465,
+      "sha256": "a2bac3f6b646781872c22fe16b5c79046a313648d9ae2d0ebf7ff915c7cd2315",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/browser-run-output.txt",
+      "bytes": 140,
+      "sha256": "cd32de24e5159bc1bafff340a5e0e72a56a292c68a6a9383cc2711e8fcc3fe5d",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/key-evidence.json",
+      "bytes": 4056,
+      "sha256": "8872f567c63f24ec2be04b716917f8a1935ae52e3cafbf56cbca398e28008676",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 2,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/remote-runtime-boundary.json",
+      "bytes": 995,
+      "sha256": "cf0502d8e2a27046582f98c7dc0ccd3bc099efb65398547d64f34781f189f0c2",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 2,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/report.json",
+      "bytes": 3052340,
+      "sha256": "e72cde12c5a2ca082c9f6ab12f5666d1427fc817ee5b648df4b4ce29909c9d3f",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 2,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-code-exact-1311x790.png",
+      "bytes": 142275,
+      "sha256": "7b6450184b240f5aebde5b79ea14d1f512ed3bb1847e57bb5e4b3367355cc75f",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-code-exact-1440x900.png",
+      "bytes": 144449,
+      "sha256": "85d54b275c19268a3dbe4b62cda8f1f0a7f4784bc8b783162e4a5cc418611f0e",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-code-exact-390x844.png",
+      "bytes": 57723,
+      "sha256": "789579168778d97b0b2955d28e0ce1cf3ea3488e9bc67b96b4296912bb6d66c4",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-desktop-commits-1440x900.png",
+      "bytes": 97765,
+      "sha256": "8599c13b6ecb50849ce28dc96be8f98b271faef315533cc7695b55596975dab9",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-desktop-project-md-1440x900.png",
+      "bytes": 167347,
+      "sha256": "f1d50354d74eec0234ca79221f68f69176539cee32bd0e939a9babbe4314daa2",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-desktop-pull-request-42-1440x900.png",
+      "bytes": 99595,
+      "sha256": "1473147f483f1e52f145b2760eabaf2cd8c74b1026bc55e173314e918f2db7fd",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-desktop-pull-requests-1440x900.png",
+      "bytes": 91485,
+      "sha256": "7ed60da1e3147748fec355a463c71dd12ad3a7c7b0dffdd7b5d5ca33cc4cf3d6",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-desktop-root-groups-1440x900.png",
+      "bytes": 81458,
+      "sha256": "5e7d20087ce99895b94e8d80379fea3b8ff08a573956f802c331a767b8aa3dba",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-desktop-subgroup-1440x900.png",
+      "bytes": 96147,
+      "sha256": "7e2560cb5253da2d3fa6e510950ebd9b782ae1775ea176652096784f6e5b7b28",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-mobile-commits-390x844.png",
+      "bytes": 62922,
+      "sha256": "a1c08b490c13802a0e9a402ce75ea6f127dfc2d1cbfd3b013b8048bfcd735466",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-mobile-project-md-390x844.png",
+      "bytes": 57730,
+      "sha256": "b979e4949bbff2fb9226320103cbc260abcf59e28136dee85cd4fa3febd5b560",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-mobile-pull-request-42-390x844.png",
+      "bytes": 62170,
+      "sha256": "4b1abf127d73fabcb984150e03e912d11f29a5c40605ffd87577f6a3b01cd8c9",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-mobile-pull-requests-390x844.png",
+      "bytes": 59127,
+      "sha256": "e572614fa9a876b7f55d43ea30a8658a26224a4a7a4bf0e93d74a5dc6e818cf4",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-mobile-root-groups-390x844.png",
+      "bytes": 52666,
+      "sha256": "8fc0dd4446c3759d4b904dd1ccb7fd20eb087d35f431192e656ec98e503901e1",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "green/v8-no-login-mobile-subgroup-390x844.png",
+      "bytes": 66465,
+      "sha256": "a2bac3f6b646781872c22fe16b5c79046a313648d9ae2d0ebf7ff915c7cd2315",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "local-deployment-manifest.json",
+      "bytes": 5975,
+      "sha256": "e5640d2bfff71469c798e8e42a9d713f40427eecbf7a37c51c1986d7e955a743",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 1,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/attempt-1-classification.txt",
+      "bytes": 88,
+      "sha256": "756fcf89fcf5bf3619537f6a0f53d50c6088efa6632d164e6524e804ad283ff8",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/attempt-2-classification.txt",
+      "bytes": 108,
+      "sha256": "f8a11a199dd73907bb5266056da4e825dfabf545fa022dc6d489e5d5c7d8c4f1",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/browser-run-attempt-1-policy-failure.txt",
+      "bytes": 576,
+      "sha256": "77aa38a313350b35c4e977502b037b61a11e1e5242bb8d762b3454cc3f845c00",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/browser-run-attempt-2-runtime-failure.txt",
+      "bytes": 153,
+      "sha256": "ea8484f5c61c62f0576de3364917853e3f77f33974e9a4cf89f2c927a0563265",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/browser-run-output.txt",
+      "bytes": 872,
+      "sha256": "c45e96a887b541fb33812715f8e8dd2ee0549aa3a9ae82fec4287ee4588e5fd5",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/red-key-evidence.json",
+      "bytes": 14550,
+      "sha256": "82370e2ca225881352883395172b02f8abad9ffafe173fa4e2f26582f34226a4",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/remote-runtime-boundary.json",
+      "bytes": 916,
+      "sha256": "8610bc4f1f95564bf6080f6ab209805b0c83de790ec8e7bd8a46784ed6bcb0b2",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 1,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/report.json",
+      "bytes": 2675600,
+      "sha256": "11f586aa676292e38896b7dec2e089388936fd050baa6d5343ce48dea4c74a54",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 1,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-code-exact-1311x790.png",
+      "bytes": 137333,
+      "sha256": "64075e44241edd0ed738181f57d9734737397bd563b5719f3e4667dfbf6878a2",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-code-exact-1440x900.png",
+      "bytes": 153856,
+      "sha256": "54a75296844d0f27b29c6391196cdbfccee6343937ca6e10c509d503f4d49a4a",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-code-exact-390x844.png",
+      "bytes": 61037,
+      "sha256": "74c4d054ea9ae71f940f992a27379d2e3ba805ee4b17567d89ad5d95fbf0693c",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-desktop-commits-1440x900.png",
+      "bytes": 123382,
+      "sha256": "e3dd0cb9d38ebb3c5c9af3a542d487cabb0c28e9e543e98da46739b86ec4c27e",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-desktop-project-md-1440x900.png",
+      "bytes": 170808,
+      "sha256": "3709c5b5c51b226162196a460187a75dd76c5209c98d6f6dc7cb6d3541a2fc7e",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-desktop-pull-request-42-1440x900.png",
+      "bytes": 124953,
+      "sha256": "efeac0676d8f030c2c0f3c5588e7f03c2e55072d00eb678e73a872b69e93e60f",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-desktop-pull-requests-1440x900.png",
+      "bytes": 117636,
+      "sha256": "33b9b84995f1cbdf5cb8c5ecb4e5ec23df1dbe64908961c499e39d5050ee2a01",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-desktop-root-groups-1440x900.png",
+      "bytes": 81458,
+      "sha256": "5e7d20087ce99895b94e8d80379fea3b8ff08a573956f802c331a767b8aa3dba",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-desktop-subgroup-1440x900.png",
+      "bytes": 96147,
+      "sha256": "7e2560cb5253da2d3fa6e510950ebd9b782ae1775ea176652096784f6e5b7b28",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-mobile-commits-390x844.png",
+      "bytes": 67443,
+      "sha256": "aed67188376c10e9a6e1610369ec7e299aad02fe7d8e9e120b1869fe39532661",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-mobile-project-md-390x844.png",
+      "bytes": 60659,
+      "sha256": "124a854eb56b806ebeb19486a8c9ba79ccbc0713321b5e17b697be83891e18a9",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-mobile-pull-request-42-390x844.png",
+      "bytes": 65478,
+      "sha256": "f79222fd2e235eb04255777257f4993f295d15d0ade85b59d3779ae3991e4652",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-mobile-pull-requests-390x844.png",
+      "bytes": 66733,
+      "sha256": "3421156ef0679ee7cc30274ce9122b0d4a64c9b226e1e498d4ab1c415b562ed1",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-mobile-root-groups-390x844.png",
+      "bytes": 52666,
+      "sha256": "8fc0dd4446c3759d4b904dd1ccb7fd20eb087d35f431192e656ec98e503901e1",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "red/v8-no-login-red-mobile-subgroup-390x844.png",
+      "bytes": 66465,
+      "sha256": "a2bac3f6b646781872c22fe16b5c79046a313648d9ae2d0ebf7ff915c7cd2315",
+      "textScanned": false,
+      "sensitiveFindings": {},
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "report-validation.json",
+      "bytes": 1522,
+      "sha256": "6dc2e328b9e7d39741f497b8f786a183b471dbcdb1724defe0ba65ed5b2fbd05",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "source-policy-validation.json",
+      "bytes": 1347,
+      "sha256": "5ab365169fdb9c206a002a7d45e6dd548ff6e687d194970dd36c2041dc593a26",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "summary.md",
+      "bytes": 10060,
+      "sha256": "1bee412cdf85811382f13343d84b99c46708b0f380671fe1edb8109b6bfb0a54",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 3,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "trusted-harness-lineage.txt",
+      "bytes": 917,
+      "sha256": "d3e7c5ecf37864bde9b20362e9a65bf12d4ab7009bd2f15a02f225699b05ed97",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "validate-evidence-sanitization.mjs",
+      "bytes": 19522,
+      "sha256": "2ecc5bdf95c4da246b2df1a1b8126a1729a8beb0d6a25775eba265c242517d35",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 6,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "validate-report.mjs",
+      "bytes": 35503,
+      "sha256": "0a951541f0967439741917b86cd11cf81f58c2f87dedaf6f207caf659c83b015",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 4,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "validate-source-policy.mjs",
+      "bytes": 7825,
+      "sha256": "dc7377c416c9ec7be4064751c37f022e109daa4e96050aaec629880ae6b4fd66",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "validator-self-test.json",
+      "bytes": 2537,
+      "sha256": "738a3428cb6cfa40a689f0a686b2c3a6f371161524336fd0098b43ef59de41aa",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 0,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    },
+    {
+      "path": "verify-deployment-input.mjs",
+      "bytes": 8761,
+      "sha256": "c7111ffc936c8d792e30e750ccd51c5978f4b9e62b6f898e3570200458a1708c",
+      "textScanned": true,
+      "sensitiveFindings": {
+        "jwtValue": 0,
+        "opaqueBearerValue": 0,
+        "privateKeyBlock": 0,
+        "assignedClientSecret": 0,
+        "assignedApiKey": 0
+      },
+      "privateLocalPathFindings": {
+        "linuxHomePath": 0,
+        "macOsUserPath": 0,
+        "windowsUserProfilePath": 0,
+        "exactPrivateWorkspaceRoot": 0
+      },
+      "approvedRemotePathOccurrences": 1,
+      "neutralPlaceholderOccurrences": 0,
+      "forbiddenJsonKeys": []
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "schema": "req-web-003-v8-no-login-preview-deployment-report-v1",
+  "status": "validated",
+  "baselineId": "BL-REQWEB-V8-PRODUCTION-COMPLETION-v1",
+  "baselineReceiptSha256": "b9e0fb8ebb16651dd44692b1cf6f9c8668e25982ae2e47972a06478d8542bef9",
+  "target": "pop@192.168.5.161",
+  "localDockerUsed": false,
+  "hostAssetRoot": "/home/pop/magrathea-spa-visual",
+  "activeDirectory": "/home/pop/magrathea-spa-visual/app",
+  "stagingDirectory": "/home/pop/magrathea-spa-visual/.staging-req-web-003-v8-20260828T074612Z-2fa70416",
+  "stagingRetained": false,
+  "atomicReplacement": {
+    "method": "renameat2(RENAME_EXCHANGE)",
+    "passed": true,
+    "replacedOnly": "/home/pop/magrathea-spa-visual/app"
+  },
+  "rollback": {
+    "directory": "/home/pop/magrathea-spa-visual/.rollback-req-web-003-v3-20260828T074612Z-641facdc",
+    "retained": true,
+    "boundedSliceDirectoryCount": 1,
+    "indexSha256": "641facdc9c1a561ebf9d1187cf9b1c3af22d9d05801548a21d6ea5c264815a2c"
+  },
+  "immutableRuntimeBoundary": {
+    "schema": "req-web-003-v8-remote-runtime-boundary-v1",
+    "capturedAt": "2026-08-28T07:47:42Z",
+    "target": "pop@192.168.5.161",
+    "containerName": "magrathea-spa-visual",
+    "containerId": "22aa4eb00a9f5e7e728925e00540ebf2a1100cfc2501d7c132e9f59918d6dff6",
+    "imageId": "sha256:92ead3ea59cf2258eadcab3cc0286ea886fab696a16b56745e39b2ea75de42f0",
+    "imageReference": "magrathea-spa-visual:no-login-preview-v1",
+    "proxyScriptSha256": "cee3c7eab232e758951da29d0b37fb69f34d9859f63e1e9b467bd33952b2c66b",
+    "backendContainerName": "magrathea-git-reqweb020-final",
+    "backendPublishedPort": 8082,
+    "hostAssetRoot": "/home/pop/magrathea-spa-visual",
+    "servedAssetDirectory": "app",
+    "rollbackDirectory": "/home/pop/magrathea-spa-visual/.rollback-req-web-003-v3-20260828T074612Z-641facdc",
+    "credentialInspected": false,
+    "credentialPrinted": false,
+    "credentialPersisted": false,
+    "containerTouched": false,
+    "imageTouched": false,
+    "proxyScriptTouched": false,
+    "backendTouched": false
+  },
+  "oldServedAssets": {
+    "index": {
+      "url": "http://192.168.5.161:8083/app/index.html",
+      "status": 200,
+      "sha256": "641facdc9c1a561ebf9d1187cf9b1c3af22d9d05801548a21d6ea5c264815a2c",
+      "expectedSha256": "2fa70416c40591f20c19dae7bce37dd68bf6d3062efe9019bb4458ae59d1c144",
+      "hashMatches": false,
+      "bytes": 2823,
+      "credentialMaterial": {
+        "counts": {
+          "testBearerBootstrapMarkers": 0,
+          "credentialExchangeReferences": 0,
+          "jwtValues": 0,
+          "opaqueBearerValues": 0,
+          "privateKeyBlocks": 0,
+          "assignedClientSecrets": 0,
+          "assignedApiKeys": 0
+        },
+        "total": 0
+      }
+    },
+    "javascript": {
+      "url": "http://192.168.5.161:8083/app/assets/index-BYZbsJDd.js",
+      "path": "/app/assets/index-BYZbsJDd.js",
+      "status": 200,
+      "sha256": "2013d9400ba197cfc7bae95c74101fe1d5dcf225d08962934ea15ced43406d31",
+      "expectedSha256": "37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb",
+      "hashMatches": false,
+      "pathMatches": false,
+      "contentHashed": true,
+      "bytes": 88425,
+      "credentialMaterial": {
+        "counts": {
+          "testBearerBootstrapMarkers": 0,
+          "credentialExchangeReferences": 0,
+          "jwtValues": 0,
+          "opaqueBearerValues": 0,
+          "privateKeyBlocks": 0,
+          "assignedClientSecrets": 0,
+          "assignedApiKeys": 0
+        },
+        "total": 0
+      },
+      "defensiveAuthorizationRemovalPresent": true,
+      "previewBoundaryPresent": true,
+      "forbiddenRefreshMarkers": {
+        "refresh-repository-action": 2,
+        "forge-refresh": 3,
+        "refresh-slot": 0,
+        "refresh-spacer": 0
+      }
+    },
+    "stylesheet": {
+      "url": "http://192.168.5.161:8083/app/assets/index-Cvbtfk88.css",
+      "path": "/app/assets/index-Cvbtfk88.css",
+      "status": 200,
+      "sha256": "fb2cbbaaccaebceb1dd3b0ef1016b2368d3b8b4b41fff6e6bdc29a7935c398bf",
+      "expectedSha256": "293523cf4a14166f69a009c1137dc2ee9c6c77a14261a70646f22d6e8826f8d4",
+      "hashMatches": false,
+      "pathMatches": false,
+      "contentHashed": true,
+      "bytes": 39999,
+      "credentialMaterial": {
+        "counts": {
+          "testBearerBootstrapMarkers": 0,
+          "credentialExchangeReferences": 0,
+          "jwtValues": 0,
+          "opaqueBearerValues": 0,
+          "privateKeyBlocks": 0,
+          "assignedClientSecrets": 0,
+          "assignedApiKeys": 0
+        },
+        "total": 0
+      },
+      "requiredMagratheaTokens": {
+        "#eef3ef": true,
+        "#0c776e": true,
+        "#08282d": true
+      }
+    },
+    "iconManifest": {
+      "url": "http://192.168.5.161:8083/app/assets/forge-icons-v3/icon-provenance.json",
+      "path": "/app/assets/forge-icons-v3/icon-provenance.json",
+      "status": 200,
+      "sha256": "a77426caa85b1d8555c3afb12c2b73778817a2ba8af1f7a8cc3d7b0c24780f9d",
+      "expectedSha256": "f89c509d2b2fd333acc245b02a3ec169fcfe2672248d710931199c2d7fd476e6",
+      "hashMatches": false,
+      "bytes": 17321,
+      "credentialMaterial": {
+        "counts": {
+          "testBearerBootstrapMarkers": 0,
+          "credentialExchangeReferences": 0,
+          "jwtValues": 0,
+          "opaqueBearerValues": 0,
+          "privateKeyBlocks": 0,
+          "assignedClientSecrets": 0,
+          "assignedApiKeys": 0
+        },
+        "total": 0
+      }
+    }
+  },
+  "newServedAssets": {
+    "index": {
+      "url": "http://192.168.5.161:8083/app/index.html",
+      "status": 200,
+      "sha256": "2fa70416c40591f20c19dae7bce37dd68bf6d3062efe9019bb4458ae59d1c144",
+      "expectedSha256": "2fa70416c40591f20c19dae7bce37dd68bf6d3062efe9019bb4458ae59d1c144",
+      "hashMatches": true,
+      "bytes": 2823,
+      "credentialMaterial": {
+        "counts": {
+          "testBearerBootstrapMarkers": 0,
+          "credentialExchangeReferences": 0,
+          "jwtValues": 0,
+          "opaqueBearerValues": 0,
+          "privateKeyBlocks": 0,
+          "assignedClientSecrets": 0,
+          "assignedApiKeys": 0
+        },
+        "total": 0
+      }
+    },
+    "javascript": {
+      "url": "http://192.168.5.161:8083/app/assets/index-phCr-gNo.js",
+      "path": "/app/assets/index-phCr-gNo.js",
+      "status": 200,
+      "sha256": "37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb",
+      "expectedSha256": "37704e24db506d30f2752df870474d698b863599a55dacce198b914ab71bc3eb",
+      "hashMatches": true,
+      "pathMatches": true,
+      "contentHashed": true,
+      "bytes": 86624,
+      "credentialMaterial": {
+        "counts": {
+          "testBearerBootstrapMarkers": 0,
+          "credentialExchangeReferences": 0,
+          "jwtValues": 0,
+          "opaqueBearerValues": 0,
+          "privateKeyBlocks": 0,
+          "assignedClientSecrets": 0,
+          "assignedApiKeys": 0
+        },
+        "total": 0
+      },
+      "defensiveAuthorizationRemovalPresent": true,
+      "previewBoundaryPresent": true,
+      "forbiddenRefreshMarkers": {
+        "refresh-repository-action": 0,
+        "forge-refresh": 0,
+        "refresh-slot": 0,
+        "refresh-spacer": 0
+      },
+      "forbiddenVendorIdentifiers": {
+        "github": 0,
+        "gitlab": 0,
+        "octicon": 0,
+        "octocat": 0,
+        "invertocat": 0,
+        "tanuki": 0
+      }
+    },
+    "stylesheet": {
+      "url": "http://192.168.5.161:8083/app/assets/index-DydprLZd.css",
+      "path": "/app/assets/index-DydprLZd.css",
+      "status": 200,
+      "sha256": "293523cf4a14166f69a009c1137dc2ee9c6c77a14261a70646f22d6e8826f8d4",
+      "expectedSha256": "293523cf4a14166f69a009c1137dc2ee9c6c77a14261a70646f22d6e8826f8d4",
+      "hashMatches": true,
+      "pathMatches": true,
+      "contentHashed": true,
+      "bytes": 35607,
+      "credentialMaterial": {
+        "counts": {
+          "testBearerBootstrapMarkers": 0,
+          "credentialExchangeReferences": 0,
+          "jwtValues": 0,
+          "opaqueBearerValues": 0,
+          "privateKeyBlocks": 0,
+          "assignedClientSecrets": 0,
+          "assignedApiKeys": 0
+        },
+        "total": 0
+      },
+      "requiredMagratheaTokens": {
+        "#eef3ef": true,
+        "#0c776e": true,
+        "#08282d": true
+      }
+    },
+    "iconManifest": {
+      "url": "http://192.168.5.161:8083/app/assets/forge-icons-v3/icon-provenance.json",
+      "path": "/app/assets/forge-icons-v3/icon-provenance.json",
+      "status": 200,
+      "sha256": "f89c509d2b2fd333acc245b02a3ec169fcfe2672248d710931199c2d7fd476e6",
+      "expectedSha256": "f89c509d2b2fd333acc245b02a3ec169fcfe2672248d710931199c2d7fd476e6",
+      "hashMatches": true,
+      "bytes": 14751,
+      "credentialMaterial": {
+        "counts": {
+          "testBearerBootstrapMarkers": 0,
+          "credentialExchangeReferences": 0,
+          "jwtValues": 0,
+          "opaqueBearerValues": 0,
+          "privateKeyBlocks": 0,
+          "assignedClientSecrets": 0,
+          "assignedApiKeys": 0
+        },
+        "total": 0
+      }
+    }
+  },
+  "localManifest": {
+    "sha256": "f12810fc87429077bb3e62c37577020fc739087dbd5ff4c6214a558b09ec2335",
+    "fileCount": 20,
+    "totalBytes": 152458,
+    "pathHygiene": {
+      "canonicalRoot": true,
+      "regularFilesOnly": true,
+      "symlinkCount": 0,
+      "escapeCount": 0,
+      "unsafePathCount": 0
+    },
+    "credentialHygiene": {
+      "scannedFileCount": 20,
+      "findingCount": 0,
+      "credentialValuesPersisted": false
+    }
+  },
+  "localRemoteHashMatch": true,
+  "servedHttpHashMatch": true,
+  "oldAssetPathsAbsent": true,
+  "credentialInspected": false,
+  "credentialPrinted": false,
+  "credentialPersisted": false
+}
