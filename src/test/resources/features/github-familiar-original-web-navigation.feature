@@ -122,6 +122,14 @@ Ability: Navigate collaboration features through an original and familiar web ex
     And selection, available state, planned state, and failure state are never communicated by an icon or color alone
     And every keyboard action has a visible focus indicator, text contrast is at least 4.5 to 1, and focus and other non-text indicators contrast by at least 3 to 1
     And narrow-layout available targets are at least 44 by 44 CSS pixels
+    And at each listed physical browser viewport the repository template fits within the browser's actual CSS client width, preserves its shared gutters and normal document flow, and has zero page-level horizontal overflow and no clipped active targets; where the toolbar cannot retain its desktop morphology, only the ".planned-toolbar-scroll" region labelled "Planned controls · swipe horizontally" may overflow horizontally, never the page:
+      | physical browser viewport |
+      | 800 by 790 pixels         |
+      | 1023 by 790 pixels        |
+      | 1024 by 790 pixels        |
+      | 1025 by 790 pixels        |
+      | 1127 by 790 pixels        |
+      | 1128 by 790 pixels        |
     And at 390 by 844 pixels the active product and header inner content, canonical breadcrumb and context bar, repository identity and context, repository tabs, primary content, and sidebar share the same available page gutters
     And at 390 by 844 pixels primary content precedes the sidebar, visible labels remain present, and the planned-toolbar strip labelled "Planned controls · swipe horizontally" is the only horizontal overflow region
     And the mobile page has no overlap, clipping, or page-level horizontal overflow and does not hide the canonical path, selected ref, current section, visible text labels, or available target
