@@ -355,4 +355,306 @@ public final class ReqWeb003RepositoryFirstSteps {
     public void productChromeAndIconsAreVendorFree() {
         harness.assertVendorFreeProductChromeAndIcons();
     }
+
+    @Given(
+            "no fixture, stub, mock, hardcoded repository fact, copied reference value, synthetic"
+                    + " total, or client-side Fetch replacement supplies those repository facts")
+    public void noFixtureOrCopiedFactSuppliesRepositoryFacts() {
+        harness.assertNoRepositoryFactSubstitution();
+    }
+
+    @Then(
+            "the repository destination and selected Code navigation surface are one semantic browser"
+                    + " destination with one canonical URL hash and deep link")
+    public void repositoryAndCodeNavigationAreOneDestination() {
+        harness.assertSingleSemanticCodeDestination();
+    }
+
+    @Then("the workspace uses this content-first compact composition:")
+    public void workspaceUsesContentFirstCompactComposition(DataTable table) {
+        harness.assertV8ContentFirstComposition(table.asMaps(String.class, String.class));
+    }
+
+    @Then(
+            "it presents no dashboard, hero, card runway, glossy control tile, or full-width toolbar"
+                    + " extending across the sidebar")
+    public void workspaceOmitsDecorativeAndFullWidthSurfaces() {
+        harness.assertNoDashboardHeroRunwayOrFullWidthToolbar();
+    }
+
+    @Then("the primary-column toolbar presents these eventual forms in order:")
+    public void toolbarPresentsEventualFormsInOrder(DataTable table) {
+        harness.assertV8ToolbarFormsInOrder(table.asMaps(String.class, String.class));
+    }
+
+    @Then(
+            "each unavailable toolbar form is number-free and structurally inert, with its concise"
+                    + " missing-relation reason outside the primary label")
+    public void toolbarFormsAreNumberFreeInertAndReasoned() {
+        harness.assertV8ToolbarFormsAreNumberFreeInertAndReasoned();
+    }
+
+    @Then(
+            "no unavailable form is a link, button, focus target, or handled control, and none has"
+                    + " pointer, hover, pressed, or enabled interaction semantics")
+    public void toolbarFormsHaveNoInteractionSemantics() {
+        harness.assertV8ToolbarFormsHaveNoInteractionSemantics();
+    }
+
+    @Then(
+            "the final Code silhouette is a {int} by {int} CSS pixel solid {string}"
+                    + " Magrathea-primary form with the original code icon, the exact label {string},"
+                    + " white icon, label, and right-aligned chevron, and no internal divider")
+    public void finalCodeSilhouetteMatchesV8(
+            int width,
+            int height,
+            String background,
+            String label) {
+        harness.assertV8FinalCodeSilhouette(width, height, background, label);
+    }
+
+    @Then(
+            "its visible {string} disclosure and inert semantics make clear that familiar solid form"
+                    + " is not clone, code-access, or completion evidence")
+    public void finalCodeDisclosureRemainsTruthful(String disclosure) {
+        harness.assertV8FinalCodeDisclosure(disclosure);
+    }
+
+    @Then(
+            "Refresh is completely absent, including any rendered control, DOM node, icon or sprite"
+                    + " symbol, inventory item, action, CSS slot, reserved space, empty spacer, or"
+                    + " interaction")
+    public void refreshIsCompletelyAbsent() {
+        harness.assertRefreshCompletelyAbsent();
+    }
+
+    @Then(
+            "at the approved {int} by {int} and {int} by {int} pixel desktop comparison viewports the"
+                    + " compact geometry reconciles by functional zone:")
+    public void desktopGeometryReconcilesByFunctionalZone(
+            int referenceWidth,
+            int referenceHeight,
+            int desktopWidth,
+            int desktopHeight,
+            DataTable table) {
+        harness.assertV8DesktopGeometry(
+                referenceWidth,
+                referenceHeight,
+                desktopWidth,
+                desktopHeight,
+                table.asMaps(String.class, String.class));
+    }
+
+    @Then(
+            "browser rounding differs from each bounded desktop target, aligned edge, or"
+                    + " planned-reason baseline by no more than one CSS pixel")
+    public void desktopRoundingStaysWithinOnePixel() {
+        harness.assertV8DesktopRoundingWithinOnePixel();
+    }
+
+    @Then(
+            "every available repository value and action comes from the current authorized response"
+                    + " or an advertised relation")
+    public void availableValuesUseAuthorizedResponsesAndRelations() {
+        harness.assertAvailableRepositoryValuesUseAuthorizedResponsesAndRelations();
+    }
+
+    @Then(
+            "any displayed number is derived only from a complete bounded response whose scope is"
+                    + " disclosed, while a missing, incomplete, forbidden, stale, or unavailable"
+                    + " response shows a reasoned state and never a retained or fabricated value")
+    public void displayedNumbersUseCompleteCurrentResponses() {
+        harness.assertDisplayedNumbersUseCompleteCurrentResponses();
+    }
+
+    @Then(
+            "the integrated commit row and file rows use current repository data, while unsupported"
+                    + " per-file actors, messages, and timestamps remain absent")
+    public void integratedRowsUseCurrentRepositoryData() {
+        harness.assertIntegratedRowsUseCurrentRepositoryData();
+    }
+
+    @Then(
+            "the unboxed sidebar uses ordinary headings and one-pixel separators, shows only current"
+                    + " real response content under About, and reserves these compact eventual"
+                    + " positions:")
+    public void sidebarIsUnboxedCurrentAndCompact(DataTable table) {
+        harness.assertV8UnboxedSidebar(table.asMaps(String.class, String.class));
+    }
+
+    @Then(
+            "each unavailable sidebar disclosure is visibly {string}, reasoned, number-free, inert,"
+                    + " and neither enclosed by a shared card nor presented as implemented"
+                    + " functionality")
+    public void sidebarDisclosuresAreTruthfullyInert(String plannedLabel) {
+        harness.assertV8SidebarDisclosuresAreInert(plannedLabel);
+    }
+
+    @When(
+            "at both {int} by {int} and {int} by {int} pixel browser viewports {string} completes each"
+                    + " available journey once with a trusted physical pointer at the rendered target"
+                    + " and once using only the keyboard:")
+    public void completesEveryAvailableJourneyWithPointerAndKeyboard(
+            int desktopWidth,
+            int desktopHeight,
+            int narrowWidth,
+            int narrowHeight,
+            String principal,
+            DataTable table) {
+        harness.completeJourneyWithPhysicalPointerAndKeyboard(
+                desktopWidth,
+                desktopHeight,
+                narrowWidth,
+                narrowHeight,
+                principal,
+                table.asMaps(String.class, String.class));
+    }
+
+    @Then(
+            "the selected Code navigation tab may be non-interactive or may idempotently keep the same"
+                    + " canonical URL and repository context")
+    public void selectedCodeNavigationUsesHonestSemantics() {
+        harness.assertSelectedCodeTabSemantics();
+    }
+
+    @Then(
+            "every other available journey changes both visible context and the canonical URL hash to"
+                    + " its deep link")
+    public void everyOtherAvailableJourneyChangesDeepLink() {
+        harness.assertActiveJourneyDestinationsChangeDeepLink();
+    }
+
+    @Then(
+            "each action waits for destination-specific content before its network and console gates"
+                    + " are evaluated")
+    public void actionsWaitForDestinationSpecificContent() {
+        harness.assertDestinationReadinessBeforeGates();
+    }
+
+    @Then(
+            "repository identity, selected ref, Code, Commits, Pull requests, file content, and"
+                    + " pull-request detail agree with their current real HAL, JGit, and SQLite"
+                    + " responses")
+    public void journeysAgreeWithCurrentRealResponses() {
+        harness.assertJourneyAgreesWithRealResponses();
+    }
+
+    @Then("a stale response cannot replace content for a newer canonical destination")
+    public void staleResponseCannotReplaceNewerDestination() {
+        harness.assertStaleResponseCannotReplaceNewerDestination();
+    }
+
+    @Then(
+            "the Pull requests collection and pull request {string} remain usable and retain canonical"
+                    + " repository identity {string} at both viewport sizes")
+    public void pullRequestsRetainCanonicalIdentity(
+            String pullRequestId,
+            String canonicalPath) {
+        harness.assertPullRequestsUsableAtBothViewports(pullRequestId, canonicalPath);
+    }
+
+    @Then(
+            "the matching repository Code workspace, commit history, pull-request collection, exact"
+                    + " file, or pull-request detail is restored from that location")
+    public void matchingDestinationIsRestored() {
+        harness.assertRestoredDestinationContent();
+    }
+
+    @Then(
+            "canonical repository identity, selected ref, current section, and selected detail are"
+                    + " restored without falling back to another view")
+    public void canonicalRepositoryContextIsRestored() {
+        harness.assertRestoredRepositoryContext();
+    }
+
+    @Then(
+            "every available action has a visible text label and a discernible accessible name, role,"
+                    + " and state")
+    public void availableActionsAreVisiblyAndAccessiblyNamed() {
+        harness.assertEveryActionIsVisiblyAndAccessiblyNamed();
+    }
+
+    @Then(
+            "selection, available state, planned state, and failure state are never communicated by an"
+                    + " icon or color alone")
+    public void statesAreNeverIconOrColorOnly() {
+        harness.assertAvailableAndPlannedStatesAreTextual();
+    }
+
+    @Then("narrow-layout available targets are at least {int} by {int} CSS pixels")
+    public void narrowAvailableTargetsMeetMinimum(int width, int height) {
+        harness.assertNarrowJourneyTargets(width, height);
+    }
+
+    @Then(
+            "at {int} by {int} pixels primary content precedes the sidebar, visible labels remain"
+                    + " present, and the planned-toolbar strip labelled {string} is the only"
+                    + " horizontal overflow region")
+    public void mobileCompositionHasOneLabelledOverflow(
+            int width,
+            int height,
+            String overflowLabel) {
+        harness.assertV8MobileComposition(width, height, overflowLabel);
+    }
+
+    @Then(
+            "the mobile page has no overlap, clipping, or page-level horizontal overflow and does not"
+                    + " hide the canonical path, selected ref, current section, visible text labels,"
+                    + " or available target")
+    public void mobilePagePreservesVisibleContext() {
+        harness.assertV8MobileHasNoOverlapClippingOrHiddenContext();
+    }
+
+    @Then(
+            "the normal production frontend remains bearer-strict while the separate {string}"
+                    + " composition is test-only and excluded from normal static packaging")
+    public void productionAndPreviewBuildsRemainSeparated(String previewScriptName) {
+        harness.assertProductionAndPreviewBuildSeparation(previewScriptName);
+    }
+
+    @Then(
+            "the browser carries no credential and only the isolated visual-preview proxy"
+                    + " authenticates proxy-to-backend traffic")
+    public void browserCarriesNoCredential() {
+        harness.assertBrowserCarriesNoCredential();
+    }
+
+    @Then(
+            "no credential appears in HTML, JavaScript, CSS, URLs, browser request headers, browser"
+                    + " storage, screenshots, reports, or committed artifacts")
+    public void noCredentialMaterialAppearsInBrowserOrAssets() {
+        harness.assertNoCredentialMaterialInBrowserOrPackagedAssets();
+    }
+
+    @Then(
+            "the experience uses only original Magrathea assets or already-authorized Semantic Icons"
+                    + " for their registered roles")
+    public void experienceUsesOnlyAuthorizedAssets() {
+        harness.assertOnlyAuthorizedOriginalOrSemanticAssets();
+    }
+
+    @Then(
+            "the asset provenance registry records each source, author, source and local hash,"
+                    + " modification, intended role, and declared license status, marking an unknown"
+                    + " public license identifier as needing review instead of inventing an SPDX"
+                    + " identifier")
+    public void assetProvenanceIsCompleteAndTruthful() {
+        harness.assertCompleteV8AssetProvenance();
+    }
+
+    @Then(
+            "it ships no concrete-reference raster, copied repository data, vendor asset, vendor mark,"
+                    + " Octicon, name, logo, mascot, product lockup, or implication of vendor"
+                    + " affiliation, endorsement, or sponsorship")
+    public void experienceShipsNoReferenceOrVendorSurface() {
+        harness.assertNoReferenceRasterCopiedDataOrVendorSurface();
+    }
+
+    @Then(
+            "approved V8 human acceptance permits implementation, but deployed equivalence and status"
+                    + " promotion still require current build, browser, real-data, accessibility,"
+                    + " credential-isolation, reactor, documentation, and independent-review evidence")
+    public void v8ApprovalDoesNotBypassCompletionEvidence() {
+        harness.assertV8CompletionEvidenceBoundary();
+    }
 }

@@ -1,0 +1,1337 @@
+package works.magrathea.git.acceptance.reqweb003;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.regex.Pattern;
+
+/** Browser-level V8 morphology, truthfulness, accessibility, and isolation assertions. */
+final class ReqWeb003V8BrowserAssertions {
+
+    private static final List<String> TOOLBAR_IDS = List.of(
+            "planned-branch-selector",
+            "planned-branches-destination",
+            "planned-tags-destination",
+            "planned-go-to-file",
+            "planned-add-file",
+            "planned-code");
+    private static final List<String> TOOLBAR_LABELS = List.of(
+            "main", "Branches", "Tags", "Go to file", "Add file", "Code");
+    private static final List<String> TOOLBAR_REASONS = List.of(
+            "No selection", "Absent", "Absent", "No browser", "No write", "No link");
+    private static final List<String> SIDEBAR_IDS = List.of(
+            "planned-releases",
+            "planned-packages-artifacts",
+            "planned-contributors",
+            "planned-languages");
+    private static final String MOBILE_OVERFLOW_LABEL =
+            "Planned controls · swipe horizontally";
+    private static final Pattern NUMBER = Pattern.compile(".*[0-9].*", Pattern.DOTALL);
+    private static final Pattern SENSITIVE_URL_PART = Pattern.compile(
+            "(?i)(?:authorization|bearer|jwt|token|credential|password|secret|api[-_]?key)");
+    private static final Pattern CREDENTIAL_MATERIAL = Pattern.compile(
+            "(?is)(?:Bearer\\s+(?:eyJ|[A-Za-z0-9._~-]{20,})"
+                    + "|\\beyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}"
+                    + "\\.[A-Za-z0-9_-]{8,}\\b"
+                    + "|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"
+                    + "|client[_-]?secret\\s*[:=]\\s*[\"'][^\"']+[\"']"
+                    + "|api[_-]?key\\s*[:=]\\s*[\"'][^\"']+[\"'])");
+
+    private final ReqWeb003CdpBrowser browser;
+    private final byte[] packagedIndex;
+    private final byte[] packagedBundle;
+    private final byte[] packagedStyle;
+    private final Map<String, Map<String, Object>> desktopGeometry = new LinkedHashMap<>();
+    private Map<String, Object> mobileLayout = Map.of();
+    private boolean contentCompositionChecked;
+    private boolean toolbarChecked;
+    private boolean geometryChecked;
+    private boolean sidebarChecked;
+    private boolean mobileChecked;
+    private boolean credentialPolicyChecked;
+
+    ReqWeb003V8BrowserAssertions(
+            ReqWeb003CdpBrowser browser,
+            byte[] packagedIndex,
+            byte[] packagedBundle,
+            byte[] packagedStyle) {
+        this.browser = Objects.requireNonNull(browser, "browser");
+        this.packagedIndex = packagedIndex.clone();
+        this.packagedBundle = packagedBundle.clone();
+        this.packagedStyle = packagedStyle.clone();
+    }
+
+    void assertContentFirstComposition(List<Map<String, String>> rows) {
+        requireEquals(List.of(
+                Map.of(
+                        "functional zone", "repository context",
+                        "approved content", "Magrathea Git identity, repository collection context,"
+                                + " local repository name, separate owning namespace, and visible"
+                                + " canonical ref \"refs/heads/main\""),
+                Map.of(
+                        "functional zone", "primary navigation",
+                        "approved content", "available Code, Commits, and Pull requests destinations"),
+                Map.of(
+                        "functional zone", "primary column",
+                        "approved content", "one repository toolbar followed directly by the integrated"
+                                + " commit row and live file frame"),
+                Map.of(
+                        "functional zone", "secondary column",
+                        "approved content", "unboxed About information and compact, truthfully planned"
+                                + " repository disclosures beginning beside the toolbar")),
+                rows,
+                "approved V8 content-first composition table");
+
+        Map<String, Object> structure = browser.evaluateMap("""
+                (() => {
+                  const grid = document.querySelector('.workspace-grid');
+                  const primary = document.querySelector('.repository-primary');
+                  const toolbar = document.querySelector('.repository-toolbar');
+                  const frame = document.querySelector('.code-browser');
+                  const sidebar = document.querySelector('.repository-sidebar');
+                  const ordered = (left, right) => Boolean(left && right
+                    && (left.compareDocumentPosition(right)
+                      & Node.DOCUMENT_POSITION_FOLLOWING));
+                  const directToolbarThenFrame = Boolean(primary && toolbar && frame
+                    && toolbar.parentElement === primary
+                    && frame.parentElement === primary
+                    && toolbar.nextElementSibling === frame);
+                  const gridOwnsColumns = Boolean(grid && primary && sidebar
+                    && primary.parentElement === grid && sidebar.parentElement === grid);
+                  const text = document.body.innerText.replace(/\\s+/g, ' ').trim();
+                  return {
+                    grid: Boolean(grid),
+                    primary: Boolean(primary),
+                    toolbar: Boolean(toolbar),
+                    frame: Boolean(frame),
+                    sidebar: Boolean(sidebar),
+                    directToolbarThenFrame,
+                    gridOwnsColumns,
+                    primaryBeforeSidebar: ordered(primary, sidebar),
+                    magrathea: text.includes('Magrathea'),
+                    repositoryName: text.includes('road-runner'),
+                    owningNamespace: text.includes('engineering/platform'),
+                    canonicalRef: text.includes('refs/heads/main'),
+                    navigation: ['Code', 'Commits', 'Pull requests'].every((label) =>
+                      [...document.querySelectorAll(
+                        'nav[aria-label="Repository sections"] [data-primary-label],'
+                        + 'nav[aria-label="Repository sections"] a,'
+                        + 'nav[aria-label="Repository sections"] span')]
+                        .some((node) => node.textContent.trim() === label))
+                  };
+                })()
+                """);
+        require(booleanValue(structure.get("grid"))
+                        && booleanValue(structure.get("primary"))
+                        && booleanValue(structure.get("toolbar"))
+                        && booleanValue(structure.get("frame"))
+                        && booleanValue(structure.get("sidebar"))
+                        && booleanValue(structure.get("directToolbarThenFrame"))
+                        && booleanValue(structure.get("gridOwnsColumns"))
+                        && booleanValue(structure.get("primaryBeforeSidebar")),
+                "V8 content-first primary-toolbar/file-frame/sidebar composition is absent; observed="
+                        + structure);
+        for (String key : List.of(
+                "magrathea", "repositoryName", "owningNamespace", "canonicalRef", "navigation")) {
+            require(booleanValue(structure.get(key)),
+                    "V8 repository context is incomplete: " + key + "; observed=" + structure);
+        }
+        contentCompositionChecked = true;
+    }
+
+    void assertNoDashboardHeroRunwayOrFullWidthToolbar() {
+        Map<String, Object> evidence = browser.evaluateMap("""
+                (() => {
+                  const workspace = document.querySelector('.workspace-grid')
+                    ?? document.querySelector('.workspace-layout');
+                  const toolbar = document.querySelector('.repository-toolbar');
+                  const primary = document.querySelector('.repository-primary');
+                  const sidebar = document.querySelector('.repository-sidebar');
+                  const toolbarBox = toolbar?.getBoundingClientRect();
+                  const primaryBox = primary?.getBoundingClientRect();
+                  const sidebarBox = sidebar?.getBoundingClientRect();
+                  return {
+                    dashboard: workspace?.querySelectorAll(
+                      '.dashboard,[data-surface="dashboard"]').length ?? -1,
+                    hero: workspace?.querySelectorAll(
+                      '.hero,.page-heading-artwork,[data-surface="hero"]').length ?? -1,
+                    runway: workspace?.querySelectorAll(
+                      '.card-runway,.repository-runway,.planned-shelf').length ?? -1,
+                    glossyTiles: workspace?.querySelectorAll(
+                      '.glossy-control,.glossy-asset,.rail-widget').length ?? -1,
+                    toolbarWithinPrimary: Boolean(toolbarBox && primaryBox
+                      && toolbarBox.left >= primaryBox.left - 1
+                      && toolbarBox.right <= primaryBox.right + 1),
+                    toolbarBeforeSidebar: Boolean(toolbarBox && sidebarBox
+                      && toolbarBox.right <= sidebarBox.left)
+                  };
+                })()
+                """);
+        for (String key : List.of("dashboard", "hero", "runway", "glossyTiles")) {
+            require(number(evidence, key) == 0,
+                    "V8 content-first workspace retains a forbidden " + key + "; observed="
+                            + evidence);
+        }
+        require(booleanValue(evidence.get("toolbarWithinPrimary"))
+                        && booleanValue(evidence.get("toolbarBeforeSidebar")),
+                "The repository toolbar extends across or into the sidebar; observed=" + evidence);
+    }
+
+    void assertToolbarFormsInOrder(List<Map<String, String>> rows) {
+        List<Map<String, String>> expectedRows = new ArrayList<>();
+        List<String> forms = List.of(
+                "current local ref selector showing \"main\"",
+                "Branches destination",
+                "Tags destination",
+                "Go to file input silhouette",
+                "Add file dropdown silhouette",
+                "final Code primary silhouette");
+        List<String> disclosures = List.of(
+                "Planned · No selection",
+                "Planned · Absent",
+                "Planned · Absent",
+                "Planned · No browser",
+                "Planned · No write",
+                "Planned · No link");
+        for (int index = 0; index < TOOLBAR_IDS.size(); index++) {
+            expectedRows.add(Map.of(
+                    "position", String.valueOf(index + 1),
+                    "form", forms.get(index),
+                    "visible disclosure", disclosures.get(index)));
+        }
+        requireEquals(expectedRows, rows, "approved ordered V8 toolbar table");
+
+        List<Map<String, Object>> controls = mapList(browser.evaluate("""
+                (() => {
+                  const ids = [
+                    'planned-branch-selector',
+                    'planned-branches-destination',
+                    'planned-tags-destination',
+                    'planned-go-to-file',
+                    'planned-add-file',
+                    'planned-code'
+                  ];
+                  const byId = (id) => document.querySelector(
+                    `[data-control-id="${id}"],[data-widget-id="${id}"]`);
+                  return ids.map((id) => {
+                    const node = byId(id);
+                    const label = node?.querySelector('[data-primary-label]');
+                    const status = node?.querySelector(
+                      '.control-meta strong,.planned-status,.planned-badge');
+                    const reason = node?.querySelector('.planned-reason');
+                    return {
+                      id,
+                      present: Boolean(node),
+                      label: label?.textContent.trim() ?? '',
+                      status: status?.textContent.trim() ?? '',
+                      reason: reason?.textContent.trim() ?? '',
+                      inToolbar: Boolean(node?.closest('.repository-toolbar')),
+                      position: node == null ? -1
+                        : [...node.closest('.repository-toolbar')
+                          .querySelectorAll('[data-control-id],[data-widget-id]')]
+                          .filter((candidate) => ids.includes(
+                            candidate.getAttribute('data-control-id')
+                              ?? candidate.getAttribute('data-widget-id')))
+                          .indexOf(node)
+                    };
+                  });
+                })()
+                """));
+        require(controls.size() == TOOLBAR_IDS.size(),
+                "The V8 toolbar inventory could not be measured");
+        for (int index = 0; index < controls.size(); index++) {
+            Map<String, Object> control = controls.get(index);
+            require(booleanValue(control.get("present"))
+                            && booleanValue(control.get("inToolbar")),
+                    "Missing V8 toolbar form " + TOOLBAR_IDS.get(index) + "; observed=" + control);
+            requireEquals(TOOLBAR_LABELS.get(index), control.get("label"),
+                    "V8 toolbar primary label " + TOOLBAR_IDS.get(index));
+            requireEquals("Planned", control.get("status"),
+                    "V8 toolbar planned status " + TOOLBAR_IDS.get(index));
+            requireEquals(TOOLBAR_REASONS.get(index), control.get("reason"),
+                    "V8 toolbar reason " + TOOLBAR_IDS.get(index));
+            require(number(control, "position") == index,
+                    "V8 toolbar order changed at " + TOOLBAR_IDS.get(index)
+                            + "; observed=" + controls);
+        }
+        toolbarChecked = true;
+    }
+
+    void assertToolbarFormsAreNumberFreeInertAndReasoned() {
+        List<Map<String, Object>> controls = toolbarSemantics();
+        for (Map<String, Object> control : controls) {
+            String id = string(control, "id");
+            require(!NUMBER.matcher(string(control, "text")).matches(),
+                    "Unavailable toolbar form contains a number: " + control);
+            requireEquals("Planned", control.get("status"),
+                    "visible planned status " + id);
+            require(!string(control, "reason").isBlank(),
+                    "Unavailable toolbar form lacks a concise reason: " + control);
+            require(booleanValue(control.get("metaOutsideLabel")),
+                    "Toolbar reason is inside the primary label: " + control);
+            require(number(control, "interactiveDescendants") == 0
+                            && !booleanValue(control.get("rootInteractive"))
+                            && !booleanValue(control.get("focusable"))
+                            && !booleanValue(control.get("handled")),
+                    "Unavailable toolbar form is interactive: " + control);
+        }
+    }
+
+    void assertToolbarFormsHaveNoInteractionSemantics() {
+        List<Map<String, Object>> controls = toolbarSemantics();
+        String initialHash = String.valueOf(browser.evaluate("location.hash"));
+        for (Map<String, Object> control : controls) {
+            String id = string(control, "id");
+            requireEquals("true", control.get("ariaDisabled"),
+                    "planned toolbar disabled state " + id);
+            requireEquals("none", control.get("interaction"),
+                    "planned toolbar interaction declaration " + id);
+            require(string(control, "role").isBlank()
+                            && string(control, "ariaPressed").isBlank()
+                            && !"pointer".equals(control.get("cursor"))
+                            && !string(control, "className").toLowerCase(Locale.ROOT)
+                                    .contains("hover"),
+                    "Unavailable toolbar form exposes role/pointer/hover/pressed semantics: "
+                            + control);
+            String expression = controlExpression(id);
+            require(browser.directEventListenerCount(expression) == 0,
+                    "Unavailable toolbar form has a direct event handler: " + id);
+            ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint = browser.markObservations();
+            browser.physicalClick(expression, "inspect inert toolbar form " + id);
+            ReqWeb003CdpBrowser.ActionObservations observations =
+                    browser.observationsSince(checkpoint);
+            requireEquals(initialHash, browser.evaluate("location.hash"),
+                    "inert toolbar hash after " + id);
+            require(observations.requests().isEmpty()
+                            && observations.responses().isEmpty()
+                            && observations.networkFailures().isEmpty()
+                            && observations.consoleErrors().isEmpty(),
+                    "Unavailable toolbar form caused browser work: " + id
+                            + "; observed=" + observations);
+        }
+    }
+
+    void assertFinalCodeSilhouette(
+            int expectedWidth,
+            int expectedHeight,
+            String expectedBackground,
+            String expectedLabel) {
+        require(expectedWidth == 97 && expectedHeight == 31,
+                "The approved Code dimensions changed");
+        requireEquals("#0c776e", expectedBackground.toLowerCase(Locale.ROOT),
+                "approved Code background");
+        requireEquals("Code", expectedLabel, "approved Code label");
+        Map<String, Object> code = browser.evaluateMap("""
+                (() => {
+                  const root = document.querySelector(
+                    '[data-control-id="planned-code"],'
+                    + '[data-widget-id="planned-code"]');
+                  const surface = root?.querySelector('[data-control-surface]');
+                  const label = root?.querySelector('[data-primary-label]');
+                  const icons = [...(surface?.querySelectorAll('[data-icon-id]') ?? [])];
+                  const codeIcon = icons.find((node) =>
+                    (node.getAttribute('data-icon-id') ?? '').toLowerCase().includes('code'));
+                  const chevron = icons.find((node) =>
+                    (node.getAttribute('data-icon-id') ?? '').toLowerCase().includes('chevron'));
+                  const box = surface?.getBoundingClientRect();
+                  const rootBox = root?.getBoundingClientRect();
+                  const style = surface == null ? null : getComputedStyle(surface);
+                  const order = surface == null ? [] : [...surface.children].map((node) => {
+                    if (node.matches('[data-primary-label]')) return node.textContent.trim();
+                    const icon = node.matches('[data-icon-id]')
+                      ? node : node.querySelector('[data-icon-id]');
+                    return icon?.getAttribute('data-icon-id') ?? node.textContent.trim();
+                  });
+                  const color = (node) => node == null ? '' : getComputedStyle(node).color;
+                  const divider = chevron == null ? 0
+                    : Number.parseFloat(getComputedStyle(chevron).borderLeftWidth || '0');
+                  return {
+                    present: Boolean(root && surface && label && codeIcon && chevron),
+                    rootWidth: rootBox?.width ?? -1,
+                    width: box?.width ?? -1,
+                    height: box?.height ?? -1,
+                    background: style?.backgroundColor ?? '',
+                    label: label?.textContent.trim() ?? '',
+                    labelColor: color(label),
+                    iconColor: color(codeIcon),
+                    chevronColor: color(chevron),
+                    chevronRightAligned: Boolean(box && chevron
+                      && Math.abs(chevron.getBoundingClientRect().right - (box.right - 8)) <= 2),
+                    order,
+                    splitBoundaryCount: root?.querySelectorAll('[data-split-boundary]').length ?? -1,
+                    divider
+                  };
+                })()
+                """);
+        require(booleanValue(code.get("present")),
+                "The final Code silhouette lacks its label, original code icon, or chevron; observed="
+                        + code);
+        require(within(numberValue(code.get("rootWidth")), expectedWidth, 1)
+                        && within(numberValue(code.get("width")), expectedWidth, 1)
+                        && within(numberValue(code.get("height")), expectedHeight, 1),
+                "The final Code silhouette is not 97x31 within one CSS pixel; observed=" + code);
+        requireEquals("rgb(12, 119, 110)", code.get("background"),
+                "final Code solid background");
+        requireEquals(expectedLabel, code.get("label"), "final Code exact label");
+        require("rgb(255, 255, 255)".equals(code.get("labelColor"))
+                        && "rgb(255, 255, 255)".equals(code.get("iconColor"))
+                        && "rgb(255, 255, 255)".equals(code.get("chevronColor")),
+                "The final Code icon, label, and chevron are not all white; observed=" + code);
+        require(booleanValue(code.get("chevronRightAligned")),
+                "The final Code chevron is not right-aligned; observed=" + code);
+        require(number(code, "splitBoundaryCount") == 0
+                        && numberValue(code.get("divider")) == 0.0,
+                "The final Code silhouette retains an internal divider; observed=" + code);
+        List<String> order = stringList(code.get("order"));
+        require(order.size() == 3
+                        && order.get(0).toLowerCase(Locale.ROOT).contains("code")
+                        && "Code".equals(order.get(1))
+                        && order.get(2).toLowerCase(Locale.ROOT).contains("chevron"),
+                "The final Code content order is not icon, Code, chevron; observed=" + order);
+    }
+
+    void assertFinalCodeDisclosure(String expectedDisclosure) {
+        requireEquals("Planned · No link", expectedDisclosure,
+                "approved final Code disclosure");
+        Map<String, Object> disclosure = browser.evaluateMap("""
+                (() => {
+                  const root = document.querySelector(
+                    '[data-control-id="planned-code"],'
+                    + '[data-widget-id="planned-code"]');
+                  const status = root?.querySelector(
+                    '.control-meta strong,.planned-status,.planned-badge');
+                  const reason = root?.querySelector('.planned-reason');
+                  const meta = status?.closest('.control-meta') ?? status?.parentElement;
+                  const visible = (node) => {
+                    if (!node) return false;
+                    const box = node.getBoundingClientRect();
+                    const style = getComputedStyle(node);
+                    return box.width > 0 && box.height > 0
+                      && style.display !== 'none' && style.visibility !== 'hidden';
+                  };
+                  return {
+                    status: status?.textContent.trim() ?? '',
+                    reason: reason?.textContent.trim() ?? '',
+                    visible: visible(status) && visible(reason),
+                    outsidePrimaryLabel: Boolean(meta
+                      && !root?.querySelector('[data-primary-label]')?.contains(meta)),
+                    inert: root?.getAttribute('data-interaction') === 'none'
+                      && root?.getAttribute('aria-disabled') === 'true'
+                  };
+                })()
+                """);
+        requireEquals("Planned", disclosure.get("status"),
+                "final Code visible planned state");
+        requireEquals("No link", disclosure.get("reason"),
+                "final Code visible missing-link reason");
+        require(booleanValue(disclosure.get("visible"))
+                        && booleanValue(disclosure.get("outsidePrimaryLabel"))
+                        && booleanValue(disclosure.get("inert")),
+                "The final Code disclosure does not distinguish familiar form from capability;"
+                        + " observed=" + disclosure);
+    }
+
+    void assertRefreshAbsent(List<Map<String, Object>> registeredAssets) {
+        Map<String, Object> rendered = browser.evaluateMap("""
+                (() => {
+                  const visibleText = [...document.querySelectorAll(
+                    'a,button,[role="button"],[role="link"],[data-control-id],'
+                    + '[data-widget-id]')].filter((node) => {
+                      const box = node.getBoundingClientRect();
+                      const style = getComputedStyle(node);
+                      return box.width > 0 && box.height > 0
+                        && style.display !== 'none' && style.visibility !== 'hidden';
+                    }).map((node) => node.textContent.replace(/\\s+/g, ' ').trim());
+                  return {
+                    controlNodes: document.querySelectorAll(
+                      '[data-control-id*="refresh" i],[data-widget-id*="refresh" i],'
+                      + '[data-action*="refresh" i]').length,
+                    iconNodes: document.querySelectorAll(
+                      '[data-icon-id*="refresh" i],use[href*="refresh" i],'
+                      + 'img[src*="refresh" i]').length,
+                    slotNodes: document.querySelectorAll(
+                      '[class*="refresh-slot" i],[class*="refresh-spacer" i],'
+                      + '[data-slot*="refresh" i]').length,
+                    visibleLabels: visibleText.filter((text) =>
+                      /(?:^|\\s)Refresh(?:\\s|$)/u.test(text)).length
+                  };
+                })()
+                """);
+        require(rendered.values().stream().allMatch(value -> ((Number) value).longValue() == 0),
+                "Refresh remains in the rendered DOM, icon/sprite use, inventory, slot, or label;"
+                        + " observed=" + rendered);
+        String staticSurface = (text(packagedIndex) + "\n" + text(packagedBundle)
+                + "\n" + text(packagedStyle)).toLowerCase(Locale.ROOT);
+        for (String forbidden : List.of(
+                "refresh-repository-action", "forge-refresh", "refresh-slot", "refresh-spacer")) {
+            require(!staticSurface.contains(forbidden),
+                    "Refresh remains in the packaged control/icon/layout surface: " + forbidden);
+        }
+        require(registeredAssets.stream().noneMatch(asset ->
+                        asset.values().stream().map(String::valueOf)
+                                .anyMatch(value -> value.toLowerCase(Locale.ROOT)
+                                        .contains("refresh"))),
+                "Refresh remains in the served asset inventory: " + registeredAssets);
+    }
+
+    void assertDesktopGeometry(
+            int referenceWidth,
+            int referenceHeight,
+            int desktopWidth,
+            int desktopHeight,
+            List<Map<String, String>> rows) {
+        require(referenceWidth == 1311 && referenceHeight == 790
+                        && desktopWidth == 1440 && desktopHeight == 900,
+                "The approved V8 desktop comparison viewports changed");
+        requireEquals(List.of(
+                Map.of(
+                        "functional zone", "repository toolbar",
+                        "target morphology", "31 pixel visible controls, 1 pixel borders, 6 pixel"
+                                + " radii, compact gaps, and sentence-case labels",
+                        "alignment contract", "toolbar and file-frame left and right edges coincide;"
+                                + " control edges and planned-reason baselines align"),
+                Map.of(
+                        "functional zone", "commit row",
+                        "target morphology", "47 pixel integrated row",
+                        "alignment contract", "row begins directly beneath the toolbar inside the"
+                                + " file frame"),
+                Map.of(
+                        "functional zone", "file rows",
+                        "target morphology", "approximately 37 pixels each",
+                        "alignment contract", "rows remain compact inside the same primary-column"
+                                + " frame"),
+                Map.of(
+                        "functional zone", "primary and sidebar",
+                        "target morphology", "28 pixel desktop gap",
+                        "alignment contract", "sidebar begins level with the toolbar and no toolbar"
+                                + " item intrudes into it"),
+                Map.of(
+                        "functional zone", "Add file and Code",
+                        "target morphology", "8 pixel gap followed by the 97 by 31 pixel Code silhouette",
+                        "alignment contract", "Code and file-frame right edges coincide, reclaimed space"
+                                + " belongs to Go to file, and no trailing slot remains")),
+                rows,
+                "approved V8 desktop geometry table");
+
+        desktopGeometry.clear();
+        for (int[] viewport : List.of(
+                new int[] {referenceWidth, referenceHeight},
+                new int[] {desktopWidth, desktopHeight})) {
+            browser.setViewport(viewport[0], viewport[1], false);
+            browser.waitForExpression(
+                    "Boolean(document.querySelector('.repository-toolbar'))"
+                            + " && Boolean(document.querySelector('.code-browser'))",
+                    "V8 desktop toolbar and file frame");
+            browser.evaluate("new Promise((resolve) => requestAnimationFrame("
+                    + "() => requestAnimationFrame(() => resolve(true))))");
+            Map<String, Object> evidence = browser.evaluateMap(geometryExpression());
+            assertDesktopTargetBounds(viewport[0] + "x" + viewport[1], evidence);
+            desktopGeometry.put(viewport[0] + "x" + viewport[1], evidence);
+        }
+        browser.setViewport(desktopWidth, desktopHeight, false);
+        geometryChecked = true;
+    }
+
+    void assertDesktopRoundingWithinOnePixel() {
+        requireEquals(Set.of("1311x790", "1440x900"), desktopGeometry.keySet(),
+                "V8 desktop geometry evidence viewports");
+        for (Map.Entry<String, Map<String, Object>> entry : desktopGeometry.entrySet()) {
+            Map<String, Object> evidence = entry.getValue();
+            for (String delta : List.of(
+                    "toolbarFrameLeftDelta",
+                    "toolbarFrameRightDelta",
+                    "toolbarFrameVerticalDelta",
+                    "sidebarTopDelta",
+                    "controlTopSpread",
+                    "controlHeightSpread",
+                    "reasonBaselineSpread",
+                    "codeFrameRightDelta")) {
+                require(numberValue(evidence.get(delta)) <= 1.0,
+                        "V8 desktop edge/baseline drift exceeds one CSS pixel at "
+                                + entry.getKey() + ": " + delta + "=" + evidence.get(delta)
+                                + "; observed=" + evidence);
+            }
+            require(numberValue(evidence.get("toolbarSidebarIntrusion")) <= 0.0,
+                    "A toolbar item intrudes into the sidebar at " + entry.getKey()
+                            + "; observed=" + evidence);
+        }
+    }
+
+    void assertPlannedSurfacesContainNoNumbers() {
+        List<Map<String, Object>> planned = mapList(browser.evaluate("""
+                (() => {
+                  const nodes = [...document.querySelectorAll(
+                    '[data-planned-location="toolbar"],'
+                    + '[data-planned-location="sidebar"]')];
+                  return nodes.map((node) => ({
+                    id: node.getAttribute('data-control-id')
+                      ?? node.getAttribute('data-widget-id') ?? '',
+                    text: node.textContent.replace(/\\s+/g, ' ').trim()
+                  }));
+                })()
+                """));
+        require(planned.size() == TOOLBAR_IDS.size() + SIDEBAR_IDS.size(),
+                "The complete ten-item V8 planned inventory is absent; observed=" + planned);
+        for (Map<String, Object> item : planned) {
+            require(!NUMBER.matcher(string(item, "text")).matches(),
+                    "A planned disclosure contains a number: " + item);
+        }
+    }
+
+    void assertUnboxedSidebar(
+            List<Map<String, String>> rows,
+            String canonicalPath,
+            String canonicalRef,
+            String currentAboutText) {
+        List<Map<String, String>> expected = List.of(
+                Map.of(
+                        "sidebar disclosure", "Releases",
+                        "truthful missing-data reason", "Release relation unavailable"),
+                Map.of(
+                        "sidebar disclosure", "Packages / Artifacts",
+                        "truthful missing-data reason", "Package or artifact relation unavailable"),
+                Map.of(
+                        "sidebar disclosure", "Contributors",
+                        "truthful missing-data reason", "Contributor relation unavailable"),
+                Map.of(
+                        "sidebar disclosure", "Languages",
+                        "truthful missing-data reason", "Language data unavailable"));
+        requireEquals(expected, rows, "approved V8 sidebar disclosure table");
+        Map<String, Object> sidebar = browser.evaluateMap("""
+                (() => {
+                  const ids = [
+                    'planned-releases',
+                    'planned-packages-artifacts',
+                    'planned-contributors',
+                    'planned-languages'
+                  ];
+                  const root = document.querySelector('.repository-sidebar');
+                  const about = root?.querySelector(
+                    '.about-section,[data-control-id="about-repository-summary"],'
+                    + '[data-widget-id="about-summary"]');
+                  const byId = (id) => root?.querySelector(
+                    `[data-control-id="${id}"],[data-widget-id="${id}"]`);
+                  const style = root == null ? null : getComputedStyle(root);
+                  return {
+                    present: Boolean(root),
+                    about: about?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
+                    ids: ids.map((id) => {
+                      const node = byId(id);
+                      const heading = node?.querySelector(
+                        '[data-primary-label],h2,h3');
+                      return {
+                        id,
+                        present: Boolean(node),
+                        heading: heading?.textContent.trim() ?? '',
+                        status: node?.querySelector(
+                          '.planned-status,.planned-badge,.control-meta strong')
+                          ?.textContent.trim() ?? '',
+                        reason: node?.querySelector('.planned-reason')
+                          ?.textContent.trim() ?? '',
+                        separator: node == null ? -1 : Math.max(
+                          Number.parseFloat(getComputedStyle(node).borderTopWidth || '0'),
+                          Number.parseFloat(getComputedStyle(node).borderBottomWidth || '0')),
+                        order: node == null ? -1 : [...root.querySelectorAll(
+                          '[data-planned-location="sidebar"]')].indexOf(node)
+                      };
+                    }),
+                    border: style == null ? -1 : Math.max(
+                      Number.parseFloat(style.borderTopWidth || '0'),
+                      Number.parseFloat(style.borderRightWidth || '0'),
+                      Number.parseFloat(style.borderBottomWidth || '0'),
+                      Number.parseFloat(style.borderLeftWidth || '0')),
+                    background: style?.backgroundColor ?? '',
+                    shadow: style?.boxShadow ?? '',
+                    sharedCard: Boolean(root?.closest('.card,.rail-widget')
+                      || root?.querySelector(':scope > .card,:scope > .rail-widget'))
+                  };
+                })()
+                """);
+        require(booleanValue(sidebar.get("present")), "The V8 unboxed sidebar is absent");
+        String about = string(sidebar, "about");
+        require(about.contains(canonicalPath)
+                        && about.contains(canonicalRef)
+                        && about.contains(currentAboutText),
+                "About does not show only current real route/ref/document content; observed=" + about);
+        require(numberValue(sidebar.get("border")) == 0.0
+                        && Set.of("rgba(0, 0, 0, 0)", "transparent")
+                                .contains(sidebar.get("background"))
+                        && "none".equals(sidebar.get("shadow"))
+                        && !booleanValue(sidebar.get("sharedCard")),
+                "The repository sidebar is boxed or card-like; observed=" + sidebar);
+        List<Map<String, Object>> observed = mapList(sidebar.get("ids"));
+        for (int index = 0; index < observed.size(); index++) {
+            Map<String, Object> item = observed.get(index);
+            require(booleanValue(item.get("present")),
+                    "Missing V8 sidebar disclosure " + SIDEBAR_IDS.get(index));
+            requireEquals(expected.get(index).get("sidebar disclosure"), item.get("heading"),
+                    "V8 sidebar heading " + SIDEBAR_IDS.get(index));
+            requireEquals("Planned", item.get("status"),
+                    "V8 sidebar planned status " + SIDEBAR_IDS.get(index));
+            requireEquals(expected.get(index).get("truthful missing-data reason"),
+                    item.get("reason"), "V8 sidebar reason " + SIDEBAR_IDS.get(index));
+            require(number(item, "order") == index
+                            && within(numberValue(item.get("separator")), 1, 0.25),
+                    "V8 sidebar order/separator changed: " + item);
+        }
+        sidebarChecked = true;
+    }
+
+    void assertSidebarDisclosuresAreInert(String plannedLabel) {
+        requireEquals("Planned", plannedLabel, "approved sidebar planned label");
+        String initialHash = String.valueOf(browser.evaluate("location.hash"));
+        for (String id : SIDEBAR_IDS) {
+            Map<String, Object> item = browser.evaluateMap("""
+                    (() => {
+                      const node = %s;
+                      return {
+                        present: Boolean(node),
+                        text: node?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
+                        status: node?.querySelector(
+                          '.planned-status,.planned-badge,.control-meta strong')
+                          ?.textContent.trim() ?? '',
+                        reason: node?.querySelector('.planned-reason')
+                          ?.textContent.trim() ?? '',
+                        tag: node?.tagName ?? '',
+                        rootInteractive: Boolean(node?.matches(
+                          'a[href],button,input,select,textarea,[role="button"],'
+                          + '[role="link"],[tabindex]:not([tabindex="-1"])')),
+                        nestedInteractive: node?.querySelectorAll(
+                          'a[href],button,input,select,textarea,[role="button"],'
+                          + '[role="link"],[tabindex]:not([tabindex="-1"])').length ?? -1,
+                        interaction: node?.getAttribute('data-interaction') ?? '',
+                        ariaDisabled: node?.getAttribute('aria-disabled') ?? '',
+                        sharedCard: Boolean(node?.closest('.card,.rail-widget'))
+                      };
+                    })()
+                    """.formatted(controlExpression(id)));
+            require(booleanValue(item.get("present"))
+                            && plannedLabel.equals(item.get("status"))
+                            && !string(item, "reason").isBlank()
+                            && !NUMBER.matcher(string(item, "text")).matches()
+                            && !booleanValue(item.get("rootInteractive"))
+                            && number(item, "nestedInteractive") == 0
+                            && "none".equals(item.get("interaction"))
+                            && "true".equals(item.get("ariaDisabled"))
+                            && !booleanValue(item.get("sharedCard")),
+                    "Sidebar disclosure is numbered, interactive, boxed, or unreasoned: " + item);
+            require(browser.directEventListenerCount(controlExpression(id)) == 0,
+                    "Sidebar disclosure has a direct event handler: " + id);
+            ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint = browser.markObservations();
+            browser.physicalClick(controlExpression(id), "inspect inert sidebar " + id);
+            ReqWeb003CdpBrowser.ActionObservations observations =
+                    browser.observationsSince(checkpoint);
+            requireEquals(initialHash, browser.evaluate("location.hash"),
+                    "inert sidebar hash after " + id);
+            require(observations.requests().isEmpty()
+                            && observations.responses().isEmpty()
+                            && observations.networkFailures().isEmpty()
+                            && observations.consoleErrors().isEmpty(),
+                    "Inert sidebar disclosure caused browser work: " + id);
+        }
+    }
+
+    void assertAvailableAndPlannedStatesAreTextual() {
+        Map<String, Object> states = browser.evaluateMap("""
+                (() => {
+                  const visible = (node) => {
+                    if (!node) return false;
+                    const box = node.getBoundingClientRect();
+                    const style = getComputedStyle(node);
+                    return box.width > 0 && box.height > 0
+                      && style.display !== 'none' && style.visibility !== 'hidden';
+                  };
+                  const actions = [...document.querySelectorAll('a[href],button')]
+                    .filter(visible).map((node) => ({
+                      text: node.textContent.replace(/\\s+/g, ' ').trim(),
+                      name: node.getAttribute('aria-label')
+                        ?? node.textContent.replace(/\\s+/g, ' ').trim(),
+                      role: node.getAttribute('role')
+                        ?? (node.tagName === 'A' ? 'link' : 'button'),
+                      state: node.getAttribute('aria-current')
+                        ?? node.getAttribute('aria-expanded')
+                        ?? node.getAttribute('aria-pressed') ?? ''
+                    }));
+                  const planned = [...document.querySelectorAll(
+                    '[data-planned-location="toolbar"],'
+                    + '[data-planned-location="sidebar"]')]
+                    .map((node) => node.textContent.replace(/\\s+/g, ' ').trim());
+                  const current = document.querySelector(
+                    '[data-widget-id="code-navigation"],'
+                    + '[data-control-id="code-navigation"]');
+                  const failures = [...document.querySelectorAll(
+                    '[role="alert"],.status-panel--danger,.widget-availability')]
+                    .filter(visible).map((node) => node.textContent.trim());
+                  return {
+                    actions,
+                    planned,
+                    selectionText: current?.textContent.trim() ?? '',
+                    selectionState: current?.getAttribute('aria-current') ?? '',
+                    failures
+                  };
+                })()
+                """);
+        List<Map<String, Object>> actions = mapList(states.get("actions"));
+        require(!actions.isEmpty(), "The V8 workspace exposes no available actions");
+        for (Map<String, Object> action : actions) {
+            require(!string(action, "text").isBlank()
+                            && !string(action, "name").isBlank()
+                            && Set.of("link", "button").contains(action.get("role")),
+                    "An available state is icon/color-only or unnamed: " + action);
+        }
+        require("Code".equals(states.get("selectionText"))
+                        && "page".equals(states.get("selectionState")),
+                "Selection is not conveyed by text and state; observed=" + states);
+        List<String> planned = stringList(states.get("planned"));
+        require(planned.size() == 10
+                        && planned.stream().allMatch(text -> text.contains("Planned")),
+                "A planned state is communicated only by icon/color; observed=" + planned);
+        require(stringList(states.get("failures")).stream().allMatch(text -> !text.isBlank()),
+                "A visible failure state lacks text");
+    }
+
+    void assertMobileComposition(int width, int height, String expectedOverflowLabel) {
+        require(width == 390 && height == 844,
+                "The approved V8 mobile viewport changed");
+        requireEquals(MOBILE_OVERFLOW_LABEL, expectedOverflowLabel,
+                "approved mobile overflow label");
+        browser.setViewport(width, height, true);
+        browser.waitForExpression(
+                "Boolean(document.querySelector('.repository-sidebar'))"
+                        + " && Boolean(document.querySelector('.code-browser'))",
+                "V8 mobile repository workspace");
+        browser.evaluate("new Promise((resolve) => requestAnimationFrame("
+                + "() => requestAnimationFrame(() => resolve(true))))");
+        mobileLayout = browser.evaluateMap(mobileExpression());
+        require(!booleanValue(mobileLayout.get("pageOverflow"))
+                        && booleanValue(mobileLayout.get("primaryBeforeSidebar"))
+                        && booleanValue(mobileLayout.get("primaryAboveSidebar"))
+                        && booleanValue(mobileLayout.get("labelsVisible"))
+                        && number(mobileLayout, "overflowCount") == 1
+                        && booleanValue(mobileLayout.get("plannedToolbarOnlyOverflow"))
+                        && number(mobileLayout, "overflowLabelCount") == 1
+                        && expectedOverflowLabel.equals(mobileLayout.get("overflowLabel")),
+                "The 390x844 layout does not have one labelled planned-toolbar overflow with"
+                        + " primary content first; observed=" + mobileLayout);
+        mobileChecked = true;
+    }
+
+    void assertMobileHasNoOverlapClippingOrHiddenContext() {
+        require(!mobileLayout.isEmpty(), "The V8 mobile layout was not captured");
+        require(number(mobileLayout, "overlapCount") == 0
+                        && number(mobileLayout, "clippedCount") == 0
+                        && !booleanValue(mobileLayout.get("pageOverflow"))
+                        && booleanValue(mobileLayout.get("canonicalPathVisible"))
+                        && booleanValue(mobileLayout.get("selectedRefVisible"))
+                        && booleanValue(mobileLayout.get("currentSectionVisible"))
+                        && booleanValue(mobileLayout.get("availableTargetVisible")),
+                "The mobile workspace overlaps, clips, overflows, or hides canonical context;"
+                        + " observed=" + mobileLayout);
+    }
+
+    void assertProductionAndPreviewBuildSeparation(String previewScriptName) {
+        requireEquals("build:visual-preview", previewScriptName,
+                "approved visual-preview build script");
+        Path root = repositoryRoot();
+        String packageJson = read(root.resolve("graphical-web-frontend/package.json"));
+        String main = read(root.resolve("graphical-web-frontend/src/app/main.js"));
+        String preview = read(root.resolve("graphical-web-frontend/src/app/preview-main.js"));
+        String previewRequest = read(
+                root.resolve("graphical-web-frontend/src/app/preview-request.js"));
+        String previewConfig = read(
+                root.resolve("graphical-web-frontend/vite.visual-preview.config.js"));
+        String packaging = read(
+                root.resolve("graphical-web-frontend/scripts/copy-dist.mjs"));
+        String productionBundle = text(packagedBundle);
+        String productionIndex = text(packagedIndex);
+        require(packageJson.contains("\"build:visual-preview\"")
+                        && packageJson.contains("vite.visual-preview.config.js"),
+                "The separate visual-preview build composition is absent");
+        require(main.contains("from './auth.js'")
+                        && main.contains("createHalClient({ getToken })")
+                        && productionBundle.contains("a non-blank bearer token is required"),
+                "The normal production frontend is not bearer-strict");
+        require(preview.contains("createPreviewRequest")
+                        && !preview.contains("./auth.js")
+                        && !preview.contains("test-bearer-bootstrap")
+                        && previewRequest.contains("credentials: 'omit'")
+                        && previewRequest.contains("headers.delete('Authorization')"),
+                "The visual-preview entry is not credential-free and isolated");
+        require(previewConfig.contains("outDir: 'dist-visual-preview'")
+                        && previewConfig.contains("FORBIDDEN_MODULE_SUFFIXES")
+                        && packaging.contains("/dist")
+                        && !packaging.contains("dist-visual-preview"),
+                "Visual-preview output is not excluded from normal static packaging");
+        require(!productionBundle.contains("relative-preview-path.invalid")
+                        && !productionBundle.contains(
+                                "preview requests require a relative /api/** path")
+                        && !productionIndex.contains("preview-main"),
+                "The test-only visual-preview composition leaked into normal static packaging");
+        credentialPolicyChecked = true;
+    }
+
+    void assertBrowserCarriesNoCredential() {
+        List<ReqWeb003CdpBrowser.BrowserRequest> requests = browser.requests();
+        require(!requests.isEmpty(), "The browser made no observable requests");
+        require(requests.stream().noneMatch(
+                        ReqWeb003CdpBrowser.BrowserRequest::authorizationPresent),
+                "The browser carried an Authorization credential instead of relying on the"
+                        + " isolated preview proxy; observed protected headers on "
+                        + requests.stream().filter(
+                                ReqWeb003CdpBrowser.BrowserRequest::authorizationPresent)
+                                .map(ReqWeb003CdpBrowser.BrowserRequest::pathAndQuery).toList());
+        Map<String, Object> browserState = browser.evaluateMap("""
+                (() => ({
+                  cookie: document.cookie,
+                  localStorage: Object.fromEntries(Object.entries(localStorage)),
+                  sessionStorage: Object.fromEntries(Object.entries(sessionStorage)),
+                  html: document.documentElement.outerHTML,
+                  url: location.href
+                }))()
+                """);
+        require(string(browserState, "cookie").isBlank()
+                        && map(browserState.get("localStorage")).isEmpty()
+                        && map(browserState.get("sessionStorage")).isEmpty(),
+                "The browser retained credential-bearing cookie or storage state: " + browserState);
+    }
+
+    void assertNoCredentialMaterialInBrowserOrPackagedAssets() {
+        String packaged = text(packagedIndex) + "\n" + text(packagedBundle)
+                + "\n" + text(packagedStyle);
+        require(!CREDENTIAL_MATERIAL.matcher(packaged).find(),
+                "A packaged HTML/JavaScript/CSS asset contains credential material");
+        String html = String.valueOf(browser.evaluate("document.documentElement.outerHTML"));
+        require(!CREDENTIAL_MATERIAL.matcher(html).find(),
+                "Rendered HTML contains credential material");
+        for (ReqWeb003CdpBrowser.BrowserRequest request : browser.requests()) {
+            require(!request.authorizationPresent(),
+                    "A browser request contains an Authorization credential: "
+                            + request.pathAndQuery());
+            require(!SENSITIVE_URL_PART.matcher(request.url()).find(),
+                    "A browser URL exposes a credential-like query/name: " + request.url());
+        }
+        for (String url : browser.resourceUrls()) {
+            require(!SENSITIVE_URL_PART.matcher(url).find(),
+                    "A browser resource URL exposes credential-like material: " + url);
+        }
+    }
+
+    void assertAuthorizedAssetRoles(List<Map<String, Object>> registeredAssets) {
+        require(!registeredAssets.isEmpty(), "The served asset provenance registry is empty");
+        Set<String> ids = new LinkedHashSet<>();
+        for (Map<String, Object> asset : registeredAssets) {
+            String id = String.valueOf(asset.get("semanticId"));
+            require(ids.add(id), "Duplicate registered asset role: " + id);
+            require(asset.get("source") instanceof String source && !source.isBlank()
+                            && asset.get("author") instanceof String author && !author.isBlank()
+                            && asset.get("localSha256") instanceof String localHash
+                            && localHash.matches("[0-9a-f]{64}")
+                            && asset.get("sourceSha256") instanceof String sourceHash
+                            && sourceHash.matches("[0-9a-f]{64}")
+                            && asset.get("intendedUiRoles") instanceof List<?> roles
+                            && !roles.isEmpty()
+                            && asset.get("licenseStatus") instanceof String license
+                            && license.contains("authorized for Magrathea production use"),
+                    "An asset lacks authorized provenance or a registered role: " + asset);
+            require(!id.toLowerCase(Locale.ROOT).contains("refresh"),
+                    "The removed Refresh icon remains registered: " + id);
+        }
+        @SuppressWarnings("unchecked")
+        List<String> rendered = (List<String>) browser.evaluate("""
+                [...new Set([...document.querySelectorAll('[data-icon-id]')]
+                  .map((node) => node.getAttribute('data-icon-id')).filter(Boolean))]
+                """);
+        require(!rendered.isEmpty()
+                        && rendered.stream().allMatch(id -> ids.contains(id)
+                                || ids.stream().anyMatch(registered ->
+                                        registered.endsWith(id) || id.endsWith(registered))),
+                "A rendered icon has no authorized registered role: rendered=" + rendered
+                        + ", registered=" + ids);
+    }
+
+    void assertNoReferenceRasterCopiedDataOrVendorSurface(
+            String repositoryId, String mainCommitId, String canonicalPath) {
+        String searchable = (text(packagedIndex) + "\n" + text(packagedBundle)
+                + "\n" + text(packagedStyle) + "\n"
+                + browser.evaluate("document.documentElement.outerHTML"))
+                .toLowerCase(Locale.ROOT);
+        for (String dynamicFact : List.of(
+                repositoryId.toLowerCase(Locale.ROOT),
+                mainCommitId.toLowerCase(Locale.ROOT))) {
+            require(!text(packagedBundle).toLowerCase(Locale.ROOT).contains(dynamicFact),
+                    "The packaged frontend embeds a runtime repository fact: " + dynamicFact);
+        }
+        require(!searchable.contains("91a23c964cfa832e77e648598177706663ded758")
+                        && !searchable.contains("manticore/magrathea/git")
+                        && !searchable.contains("repository-code-reference-1311x790")
+                        && browser.resourceUrls().stream().noneMatch(url ->
+                                url.contains("ux-proposals") || url.contains("captures/")),
+                "The production workspace ships the concrete-reference raster or copied proposal facts");
+        for (String vendor : List.of(
+                "github", "gitlab", "octicon", "octocat", "invertocat", "tanuki")) {
+            require(!searchable.contains(vendor),
+                    "The production workspace ships a vendor asset, name, or mark: " + vendor);
+        }
+        require(searchable.contains(canonicalPath.toLowerCase(Locale.ROOT)),
+                "The rendered workspace lost the current real canonical repository path");
+    }
+
+    void assertInternalV8EvidenceComplete() {
+        require(contentCompositionChecked
+                        && toolbarChecked
+                        && geometryChecked
+                        && sidebarChecked
+                        && mobileChecked
+                        && credentialPolicyChecked,
+                "V8 human approval alone cannot promote status; current internal evidence gates"
+                        + " are incomplete: composition=" + contentCompositionChecked
+                        + ", toolbar=" + toolbarChecked
+                        + ", geometry=" + geometryChecked
+                        + ", sidebar=" + sidebarChecked
+                        + ", mobile=" + mobileChecked
+                        + ", credentialPolicy=" + credentialPolicyChecked);
+    }
+
+    private List<Map<String, Object>> toolbarSemantics() {
+        return mapList(browser.evaluate("""
+                (() => {
+                  const ids = [
+                    'planned-branch-selector',
+                    'planned-branches-destination',
+                    'planned-tags-destination',
+                    'planned-go-to-file',
+                    'planned-add-file',
+                    'planned-code'
+                  ];
+                  const byId = (id) => document.querySelector(
+                    `[data-control-id="${id}"],[data-widget-id="${id}"]`);
+                  return ids.map((id) => {
+                    const node = byId(id);
+                    const label = node?.querySelector('[data-primary-label]');
+                    const meta = node?.querySelector('.control-meta');
+                    return {
+                      id,
+                      text: node?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
+                      status: node?.querySelector(
+                        '.control-meta strong,.planned-status,.planned-badge')
+                        ?.textContent.trim() ?? '',
+                      reason: node?.querySelector('.planned-reason')
+                        ?.textContent.trim() ?? '',
+                      metaOutsideLabel: Boolean(label && meta && !label.contains(meta)),
+                      rootInteractive: Boolean(node?.matches(
+                        'a[href],button,input,select,textarea,[role="button"],'
+                        + '[role="link"]')),
+                      interactiveDescendants: node?.querySelectorAll(
+                        'a[href],button,input,select,textarea,[role="button"],'
+                        + '[role="link"],[tabindex]:not([tabindex="-1"])').length ?? -1,
+                      focusable: Boolean(node && node.tabIndex >= 0),
+                      handled: Boolean(node && (node.hasAttribute('onclick')
+                        || node.onclick != null || node.hasAttribute('data-action'))),
+                      role: node?.getAttribute('role') ?? '',
+                      ariaPressed: node?.getAttribute('aria-pressed') ?? '',
+                      ariaDisabled: node?.getAttribute('aria-disabled') ?? '',
+                      interaction: node?.getAttribute('data-interaction') ?? '',
+                      cursor: node == null ? '' : getComputedStyle(node).cursor,
+                      className: node?.className ?? ''
+                    };
+                  });
+                })()
+                """));
+    }
+
+    private static String geometryExpression() {
+        return """
+                (() => {
+                  const ids = [
+                    'planned-branch-selector',
+                    'planned-branches-destination',
+                    'planned-tags-destination',
+                    'planned-go-to-file',
+                    'planned-add-file',
+                    'planned-code'
+                  ];
+                  const byId = (id) => document.querySelector(
+                    `[data-control-id="${id}"],[data-widget-id="${id}"]`);
+                  const rect = (node) => {
+                    const box = node.getBoundingClientRect();
+                    return { left: box.left, right: box.right, top: box.top,
+                      bottom: box.bottom, width: box.width, height: box.height };
+                  };
+                  const toolbar = document.querySelector('.repository-toolbar');
+                  const frame = document.querySelector('.code-browser');
+                  const primary = document.querySelector('.repository-primary');
+                  const sidebar = document.querySelector('.repository-sidebar');
+                  const commit = frame?.querySelector(
+                    '.commit-row,[data-control-id="captured-commit-summary"],'
+                    + '[data-widget-id="captured-commit-summary"]');
+                  const fileRows = [...(frame?.querySelectorAll(
+                    '[data-root-entry] .file-row,[data-entry-name]') ?? [])]
+                    .map((node) => node.closest('.file-row,tr,li') ?? node)
+                    .filter((node, index, all) => all.indexOf(node) === index);
+                  const controls = ids.map((id) => {
+                    const root = byId(id);
+                    const surface = root?.querySelector('[data-control-surface]');
+                    const reason = root?.querySelector('.planned-reason');
+                    const box = rect(surface);
+                    const style = getComputedStyle(surface);
+                    const range = document.createRange();
+                    range.selectNodeContents(reason);
+                    return {
+                      id, ...box,
+                      border: Math.max(
+                        Number.parseFloat(style.borderTopWidth || '0'),
+                        Number.parseFloat(style.borderRightWidth || '0'),
+                        Number.parseFloat(style.borderBottomWidth || '0'),
+                        Number.parseFloat(style.borderLeftWidth || '0')),
+                      radius: Number.parseFloat(style.borderTopLeftRadius || '0'),
+                      reasonBaseline: range.getBoundingClientRect().bottom
+                    };
+                  });
+                  const toolbarBox = rect(toolbar);
+                  const frameBox = rect(frame);
+                  const primaryBox = rect(primary);
+                  const sidebarBox = rect(sidebar);
+                  const commitBox = rect(commit);
+                  const rowBoxes = fileRows.map(rect);
+                  const code = controls.at(-1);
+                  const add = controls.at(-2);
+                  const tops = controls.map((control) => control.top);
+                  const heights = controls.map((control) => control.height);
+                  const baselines = controls.map((control) => control.reasonBaseline);
+                  const max = (values) => Math.max(...values);
+                  const min = (values) => Math.min(...values);
+                  return {
+                    controls,
+                    commitHeight: commitBox.height,
+                    fileRowHeights: rowBoxes.map((row) => row.height),
+                    mainSidebarGap: sidebarBox.left - primaryBox.right,
+                    toolbarFrameLeftDelta: Math.abs(toolbarBox.left - frameBox.left),
+                    toolbarFrameRightDelta: Math.abs(toolbarBox.right - frameBox.right),
+                    toolbarFrameVerticalDelta: Math.abs(toolbarBox.bottom - frameBox.top),
+                    sidebarTopDelta: Math.abs(sidebarBox.top - toolbarBox.top),
+                    controlTopSpread: max(tops) - min(tops),
+                    controlHeightSpread: max(heights) - min(heights),
+                    reasonBaselineSpread: max(baselines) - min(baselines),
+                    toolbarSidebarIntrusion: Math.max(0,
+                      max(controls.map((control) => control.right)) - sidebarBox.left),
+                    addCodeGap: code.left - add.right,
+                    codeFrameRightDelta: Math.abs(code.right - frameBox.right),
+                    codeWidth: code.width,
+                    trailingSlot: Math.max(0, frameBox.right - code.right)
+                  };
+                })()
+                """;
+    }
+
+    private static String mobileExpression() {
+        return """
+                (() => {
+                  const visible = (node) => {
+                    if (!node) return false;
+                    const box = node.getBoundingClientRect();
+                    const style = getComputedStyle(node);
+                    return box.width > 0 && box.height > 0
+                      && style.display !== 'none' && style.visibility !== 'hidden';
+                  };
+                  const primary = document.querySelector('.repository-primary');
+                  const sidebar = document.querySelector('.repository-sidebar');
+                  const overflow = [...document.querySelectorAll('body *')]
+                    .filter(visible).filter((node) => {
+                      const style = getComputedStyle(node);
+                      return node.scrollWidth > node.clientWidth + 1
+                        && ['auto', 'scroll'].includes(style.overflowX);
+                    });
+                  const labels = [...document.querySelectorAll('.planned-overflow-label')]
+                    .filter(visible);
+                  const targets = [...document.querySelectorAll('a[href],button')]
+                    .filter(visible);
+                  const boxes = targets.map((node) => {
+                    const box = node.getBoundingClientRect();
+                    return { node, left: box.left, right: box.right,
+                      top: box.top, bottom: box.bottom };
+                  });
+                  let overlaps = 0;
+                  for (let left = 0; left < boxes.length; left += 1) {
+                    for (let right = left + 1; right < boxes.length; right += 1) {
+                      const a = boxes[left]; const b = boxes[right];
+                      if (a.node.contains(b.node) || b.node.contains(a.node)) continue;
+                      const width = Math.max(0,
+                        Math.min(a.right, b.right) - Math.max(a.left, b.left));
+                      const height = Math.max(0,
+                        Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+                      if (width * height > 4) overlaps += 1;
+                    }
+                  }
+                  const primaryBox = primary?.getBoundingClientRect();
+                  const sidebarBox = sidebar?.getBoundingClientRect();
+                  const textVisible = (selector, expected = null) => {
+                    const node = document.querySelector(selector);
+                    return visible(node) && (expected == null
+                      || node.textContent.includes(expected));
+                  };
+                  return {
+                    pageOverflow: document.documentElement.scrollWidth > innerWidth + 1
+                      || document.body.scrollWidth > innerWidth + 1,
+                    primaryBeforeSidebar: Boolean(primary && sidebar
+                      && (primary.compareDocumentPosition(sidebar)
+                        & Node.DOCUMENT_POSITION_FOLLOWING)),
+                    primaryAboveSidebar: Boolean(primaryBox && sidebarBox
+                      && primaryBox.top < sidebarBox.top),
+                    labelsVisible: targets.every((node) =>
+                      node.textContent.replace(/\\s+/g, ' ').trim() !== ''),
+                    overflowCount: overflow.length,
+                    plannedToolbarOnlyOverflow: overflow.length === 1
+                      && overflow[0].classList.contains('planned-toolbar-scroll'),
+                    overflowLabelCount: labels.length,
+                    overflowLabel: labels[0]?.textContent.trim() ?? '',
+                    overlapCount: overlaps,
+                    clippedCount: boxes.filter((box) =>
+                      box.left < -0.5 || box.right > innerWidth + 0.5).length,
+                    canonicalPathVisible: textVisible(
+                      '.repository-identity', 'engineering/platform/road-runner'),
+                    selectedRefVisible: textVisible(
+                      '[data-control-id="planned-branch-selector"],'
+                      + '[data-widget-id="current-ref"]', 'main'),
+                    currentSectionVisible: textVisible(
+                      '[data-widget-id="code-navigation"],'
+                      + '[data-control-id="code-navigation"]', 'Code'),
+                    availableTargetVisible: targets.length > 0
+                  };
+                })()
+                """;
+    }
+
+    private static void assertDesktopTargetBounds(
+            String viewport, Map<String, Object> evidence) {
+        List<Map<String, Object>> controls = mapList(evidence.get("controls"));
+        require(controls.size() == 6,
+                "V8 desktop toolbar control inventory at " + viewport);
+        for (Map<String, Object> control : controls) {
+            require(within(numberValue(control.get("height")), 31, 1)
+                            && within(numberValue(control.get("border")), 1, 0.25)
+                            && within(numberValue(control.get("radius")), 6, 1),
+                    "V8 31px/1px/6px control grammar mismatch at " + viewport
+                            + ": " + control);
+        }
+        require(within(numberValue(evidence.get("commitHeight")), 47, 1),
+                "V8 commit row is not 47px within one CSS pixel at " + viewport
+                        + "; observed=" + evidence);
+        List<?> fileHeights = list(evidence.get("fileRowHeights"));
+        require(!fileHeights.isEmpty()
+                        && fileHeights.stream().allMatch(height ->
+                                within(numberValue(height), 37, 1)),
+                "V8 file rows are not approximately 37px at " + viewport
+                        + "; observed=" + fileHeights);
+        require(within(numberValue(evidence.get("mainSidebarGap")), 28, 1)
+                        && within(numberValue(evidence.get("addCodeGap")), 8, 1)
+                        && within(numberValue(evidence.get("codeWidth")), 97, 1)
+                        && numberValue(evidence.get("trailingSlot")) <= 1,
+                "V8 28px column gap or final Add-file/Code geometry mismatch at " + viewport
+                        + "; observed=" + evidence);
+    }
+
+    private static String controlExpression(String id) {
+        return "document.querySelector('[data-control-id=\"" + id
+                + "\"],[data-widget-id=\"" + id + "\"]')";
+    }
+
+    private static Path repositoryRoot() {
+        Path current = Path.of("").toAbsolutePath().normalize();
+        while (current != null) {
+            if (Files.isRegularFile(current.resolve("graphical-web-frontend/package.json"))) {
+                return current;
+            }
+            current = current.getParent();
+        }
+        throw new AssertionError("Cannot locate the repository root for frontend policy checks");
+    }
+
+    private static String read(Path path) {
+        try {
+            return Files.readString(path, StandardCharsets.UTF_8);
+        } catch (IOException failure) {
+            throw new AssertionError("Cannot read frontend policy artifact " + path.getFileName(),
+                    failure);
+        }
+    }
+
+    private static String text(byte[] value) {
+        return new String(value, StandardCharsets.UTF_8);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> map(Object value) {
+        if (!(value instanceof Map<?, ?>)) {
+            throw new AssertionError("Expected a map but observed " + value);
+        }
+        return (Map<String, Object>) value;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<Map<String, Object>> mapList(Object value) {
+        if (!(value instanceof List<?>)) {
+            throw new AssertionError("Expected a list of maps but observed " + value);
+        }
+        return (List<Map<String, Object>>) value;
+    }
+
+    private static List<?> list(Object value) {
+        if (!(value instanceof List<?> result)) {
+            throw new AssertionError("Expected a list but observed " + value);
+        }
+        return result;
+    }
+
+    private static List<String> stringList(Object value) {
+        return list(value).stream().map(String::valueOf).toList();
+    }
+
+    private static String string(Map<String, Object> value, String key) {
+        Object actual = value.get(key);
+        return actual == null ? "" : String.valueOf(actual);
+    }
+
+    private static long number(Map<String, Object> value, String key) {
+        Object actual = value.get(key);
+        if (!(actual instanceof Number number)) {
+            throw new AssertionError("Expected numeric " + key + " but observed " + actual);
+        }
+        return number.longValue();
+    }
+
+    private static double numberValue(Object value) {
+        if (!(value instanceof Number number)) {
+            throw new AssertionError("Expected a number but observed " + value);
+        }
+        return number.doubleValue();
+    }
+
+    private static boolean booleanValue(Object value) {
+        return Boolean.TRUE.equals(value);
+    }
+
+    private static boolean within(double observed, double target, double tolerance) {
+        return Math.abs(observed - target) <= tolerance;
+    }
+
+    private static void require(boolean condition, String message) {
+        if (!condition) {
+            throw new AssertionError(message);
+        }
+    }
+
+    private static void requireEquals(Object expected, Object actual, String message) {
+        if (!Objects.equals(expected, actual)) {
+            throw new AssertionError(message + "; expected=" + expected + ", actual=" + actual);
+        }
+    }
+}

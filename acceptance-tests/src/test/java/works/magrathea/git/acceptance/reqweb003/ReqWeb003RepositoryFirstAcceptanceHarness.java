@@ -196,6 +196,8 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
     private Map<String, Object> pullRequestsJourneySnapshot;
     private Map<String, Object> pullRequestDetailJourneySnapshot;
     private Map<String, Object> narrowSnapshot;
+    private ReqWeb003V8BrowserAssertions v8Assertions;
+    private boolean staleResponseVerified;
 
     void seedViewableGroup(String principal, String canonicalGroupPath) {
         requireEquals(PRINCIPAL, principal, "scenario principal");
@@ -852,6 +854,284 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         require(initialHashTrace.stream().noneMatch(hash ->
                         hash.contains("overview") || hash.matches(".*/repositories/[^/]+$")),
                 "The repository journey entered a separate overview destination");
+    }
+
+    void assertV8ContentFirstComposition(List<Map<String, String>> rows) {
+        v8().assertContentFirstComposition(rows);
+    }
+
+    void assertNoDashboardHeroRunwayOrFullWidthToolbar() {
+        v8().assertNoDashboardHeroRunwayOrFullWidthToolbar();
+    }
+
+    void assertV8ToolbarFormsInOrder(List<Map<String, String>> rows) {
+        v8().assertToolbarFormsInOrder(rows);
+    }
+
+    void assertV8ToolbarFormsAreNumberFreeInertAndReasoned() {
+        v8().assertToolbarFormsAreNumberFreeInertAndReasoned();
+    }
+
+    void assertV8ToolbarFormsHaveNoInteractionSemantics() {
+        v8().assertToolbarFormsHaveNoInteractionSemantics();
+    }
+
+    void assertV8FinalCodeSilhouette(
+            int expectedWidth,
+            int expectedHeight,
+            String expectedBackground,
+            String expectedLabel) {
+        v8().assertFinalCodeSilhouette(
+                expectedWidth, expectedHeight, expectedBackground, expectedLabel);
+    }
+
+    void assertV8FinalCodeDisclosure(String expectedDisclosure) {
+        v8().assertFinalCodeDisclosure(expectedDisclosure);
+    }
+
+    void assertRefreshCompletelyAbsent() {
+        v8().assertRefreshAbsent(registeredIconAssets());
+    }
+
+    void assertV8DesktopGeometry(
+            int referenceWidth,
+            int referenceHeight,
+            int desktopWidth,
+            int desktopHeight,
+            List<Map<String, String>> rows) {
+        v8().assertDesktopGeometry(
+                referenceWidth,
+                referenceHeight,
+                desktopWidth,
+                desktopHeight,
+                rows);
+    }
+
+    void assertV8DesktopRoundingWithinOnePixel() {
+        v8().assertDesktopRoundingWithinOnePixel();
+    }
+
+    void assertAvailableRepositoryValuesUseAuthorizedResponsesAndRelations() {
+        Map<String, Object> rendered = browser.evaluateMap("""
+                (() => {
+                  const identity = document.querySelector('.repository-identity');
+                  const currentRef = document.querySelector(
+                    '[data-widget-id="current-ref"],'
+                    + '[data-control-id="planned-branch-selector"]');
+                  const commit = document.querySelector(
+                    '.commit-row,[data-widget-id="latest-commit"],'
+                    + '[data-control-id="captured-commit-summary"]');
+                  const link = (id) => document.querySelector(
+                    `[data-widget-id="${id}"],[data-control-id="${id}"]`)
+                    ?.getAttribute('data-hal-href') ?? '';
+                  return {
+                    repositoryId: identity?.getAttribute('data-repository-id') ?? '',
+                    canonicalPath: identity?.getAttribute('data-repository-path') ?? '',
+                    selectedRef: currentRef?.getAttribute('data-repository-ref')
+                      ?? currentRef?.querySelector('[data-fact-key="local-ref"]')
+                        ?.getAttribute('data-fact-value') ?? '',
+                    commit: commit?.getAttribute('data-latest-commit')
+                      ?? commit?.querySelector('[data-fact-key="commit"]')
+                        ?.getAttribute('data-fact-value') ?? '',
+                    entries: [...document.querySelectorAll('[data-entry-name]')]
+                      .map((node) => node.getAttribute('data-entry-name')),
+                    codeHref: link('code-navigation'),
+                    commitsHref: link('commits-navigation'),
+                    pullRequestsHref: link('pull-requests-navigation')
+                  };
+                })()
+                """);
+        requireEquals(repositoryId.toString(), rendered.get("repositoryId"),
+                "available repository identity");
+        requireEquals(CANONICAL_PATH, rendered.get("canonicalPath"),
+                "available canonical repository path");
+        String selectedRef = String.valueOf(rendered.get("selectedRef"));
+        require(MAIN_REF.equals(selectedRef) || "main".equals(selectedRef),
+                "The visible selected ref does not come from the current authorized response;"
+                        + " observed=" + selectedRef);
+        requireEquals(mainCommitId, rendered.get("commit"),
+                "available current commit identity");
+        requireEquals(
+                mapList(treeTruth.get("entries")).stream()
+                        .map(entry -> String.valueOf(entry.get("path"))).toList(),
+                stringList(rendered.get("entries")),
+                "available current root entries");
+        requireEquals(link(repositoryTruth, "urn:magrathea-git:rel:code-tree"),
+                rendered.get("codeHref"), "available Code advertised relation");
+        requireEquals(link(repositoryTruth, "urn:magrathea-git:rel:commits"),
+                rendered.get("commitsHref"), "available Commits advertised relation");
+        requireEquals(link(repositoryTruth, "urn:magrathea-git:rel:pull-requests"),
+                rendered.get("pullRequestsHref"),
+                "available Pull requests advertised relation");
+        require(browser.requests().stream().anyMatch(request ->
+                        request.pathAndQuery().equals(
+                                "/api/repositories/" + repositoryId)),
+                "The browser did not obtain the current authorized repository response");
+    }
+
+    void assertDisplayedNumbersUseCompleteCurrentResponses() {
+        require(booleanValue(map(treeTruth.get("page")).get("complete"))
+                        && !booleanValue(map(treeTruth.get("page")).get("truncated"))
+                        && booleanValue(map(commitsTruth.get("page")).get("complete"))
+                        && !booleanValue(map(commitsTruth.get("page")).get("truncated"))
+                        && pullRequestStore.count().block() == 1,
+                "A displayed V8 repository number lacks a complete current source");
+        Map<String, Object> facts = browser.evaluateMap("""
+                (() => {
+                  const commitCount = document.querySelector(
+                    '[data-fact-key="commit-count"]');
+                  const pullRequest = document.querySelector(
+                    '[data-fact-key="pull-request-number"],'
+                    + '[data-pull-request-id="42"]');
+                  return {
+                    commitCount: commitCount?.getAttribute('data-fact-value')
+                      ?? commitCount?.textContent.match(/\\d+/u)?.[0] ?? '',
+                    pullRequest: pullRequest?.getAttribute('data-fact-value')
+                      ?? pullRequest?.getAttribute('data-pull-request-id') ?? '',
+                    commitScope: commitCount?.closest('[data-response-scope]')
+                      ?.getAttribute('data-response-scope')
+                      ?? commitCount?.getAttribute('data-response-scope') ?? ''
+                  };
+                })()
+                """);
+        requireEquals("2", facts.get("commitCount"),
+                "complete bounded commit count");
+        requireEquals(PULL_REQUEST_ID, facts.get("pullRequest"),
+                "complete current pull-request fact");
+        require(!String.valueOf(facts.get("commitScope")).isBlank(),
+                "The displayed commit count does not disclose its bounded response scope");
+        v8().assertPlannedSurfacesContainNoNumbers();
+    }
+
+    void assertIntegratedRowsUseCurrentRepositoryData() {
+        Map<String, Object> rows = browser.evaluateMap("""
+                (() => {
+                  const commit = document.querySelector(
+                    '.commit-row,[data-control-id="captured-commit-summary"],'
+                    + '[data-widget-id="captured-commit-summary"]');
+                  const fileNodes = [...document.querySelectorAll('[data-entry-name]')];
+                  const fileRows = fileNodes.map((node) =>
+                    node.closest('.file-row,tr,li') ?? node);
+                  return {
+                    commit: commit?.getAttribute('data-latest-commit')
+                      ?? commit?.querySelector('[data-fact-key="commit"]')
+                        ?.getAttribute('data-fact-value')
+                      ?? commit?.querySelector('code')?.textContent.trim() ?? '',
+                    entries: fileNodes.map((node) =>
+                      node.getAttribute('data-entry-name')),
+                    unsupportedMetadata: fileRows.reduce((count, row) => count
+                      + row.querySelectorAll(
+                        '.file-actor,.file-author,.file-message,.file-timestamp,'
+                        + '[data-file-actor],[data-file-message],[data-file-timestamp]')
+                        .length, 0),
+                    commitInsideFrame: Boolean(commit?.closest('.code-browser')),
+                    rowsInsideFrame: fileRows.every((row) =>
+                      Boolean(row.closest('.code-browser')))
+                  };
+                })()
+                """);
+        requireEquals(mainCommitId, rows.get("commit"),
+                "integrated current commit row");
+        requireEquals(
+                mapList(treeTruth.get("entries")).stream()
+                        .map(entry -> String.valueOf(entry.get("path"))).toList(),
+                stringList(rows.get("entries")),
+                "integrated current file rows");
+        require(number(rows, "unsupportedMetadata") == 0
+                        && booleanValue(rows.get("commitInsideFrame"))
+                        && booleanValue(rows.get("rowsInsideFrame")),
+                "The integrated live rows are outside the file frame or fabricate per-file"
+                        + " actors/messages/timestamps; observed=" + rows);
+    }
+
+    void assertV8UnboxedSidebar(List<Map<String, String>> rows) {
+        v8().assertUnboxedSidebar(
+                rows,
+                CANONICAL_PATH,
+                MAIN_REF,
+                "Road Runner is the repository-first Magrathea Git example project.");
+    }
+
+    void assertV8SidebarDisclosuresAreInert(String plannedLabel) {
+        v8().assertSidebarDisclosuresAreInert(plannedLabel);
+    }
+
+    void assertStaleResponseCannotReplaceNewerDestination() {
+        navigateFresh(Destination.CODE, 1440, 900);
+        ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint = browser.markObservations();
+        browser.physicalClick(
+                "document.querySelector('[data-widget-id=\"commits-navigation\"],"
+                        + "[data-control-id=\"commits-navigation\"]')",
+                "start older Commits destination");
+        browser.physicalClick(
+                "document.querySelector('[data-widget-id=\"pull-requests-navigation\"],"
+                        + "[data-control-id=\"pull-requests-navigation\"]')",
+                "select newer Pull requests destination");
+        waitForDestination(Destination.PULL_REQUESTS);
+        browser.evaluate("new Promise((resolve) => setTimeout(() => resolve(true), 250))");
+        Map<String, Object> settled = browser.evaluateMap(destinationContextExpression());
+        requireEquals(pullRequestsHash(), settled.get("hash"),
+                "newer canonical destination after competing responses");
+        require(destinationMatchesContext(Destination.PULL_REQUESTS, settled)
+                        && number(settled, "commitCount") == 0,
+                "An older response replaced the newer Pull requests destination; observed="
+                        + settled);
+        assertCleanActionGate("stale-response rejection", checkpoint);
+        staleResponseVerified = true;
+    }
+
+    void assertAvailableAndPlannedStatesAreTextual() {
+        v8().assertAvailableAndPlannedStatesAreTextual();
+    }
+
+    void assertV8MobileComposition(int width, int height, String overflowLabel) {
+        v8().assertMobileComposition(width, height, overflowLabel);
+    }
+
+    void assertV8MobileHasNoOverlapClippingOrHiddenContext() {
+        v8().assertMobileHasNoOverlapClippingOrHiddenContext();
+    }
+
+    void assertProductionAndPreviewBuildSeparation(String previewScriptName) {
+        v8().assertProductionAndPreviewBuildSeparation(previewScriptName);
+    }
+
+    void assertBrowserCarriesNoCredential() {
+        v8().assertBrowserCarriesNoCredential();
+    }
+
+    void assertNoCredentialMaterialInBrowserOrPackagedAssets() {
+        v8().assertNoCredentialMaterialInBrowserOrPackagedAssets();
+    }
+
+    void assertOnlyAuthorizedOriginalOrSemanticAssets() {
+        iconManifest = servedJson("/app/assets/forge-icons-v3/icon-provenance.json");
+        v8().assertAuthorizedAssetRoles(registeredIconAssets());
+    }
+
+    void assertCompleteV8AssetProvenance() {
+        if (iconManifest == null) {
+            iconManifest = servedJson("/app/assets/forge-icons-v3/icon-provenance.json");
+        }
+        assertCompleteAssetProvenanceAndAuthorization();
+        assertMissingSpdxRemainsNeedsReview();
+    }
+
+    void assertNoReferenceRasterCopiedDataOrVendorSurface() {
+        v8().assertNoReferenceRasterCopiedDataOrVendorSurface(
+                repositoryId.toString(), mainCommitId, CANONICAL_PATH);
+        assertVendorFreeProductChromeAndIcons();
+    }
+
+    void assertV8CompletionEvidenceBoundary() {
+        v8().assertInternalV8EvidenceComplete();
+        require(journeyEvidence.size() == 28
+                        && restorationEvidence.size() == 32
+                        && layoutEvidence.keySet().equals(Set.of("1440x900", "390x844"))
+                        && staleResponseVerified
+                        && iconManifest != null,
+                "V8 status promotion lacks current browser, real-data, restoration, stale-response,"
+                        + " responsive, or asset evidence");
     }
 
     void assertCanonicalUuidHashesAndHalLinksRemainAuthoritative() {
@@ -1568,7 +1848,8 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
 
     void assertSelectedCodeTabSemantics() {
         List<JourneyEvidence> codeInspections = journeyEvidence.stream()
-                .filter(evidence -> evidence.action().startsWith("inspect the selected Code tab"))
+                .filter(evidence -> evidence.action().startsWith(
+                        "inspect the selected Code navigation tab"))
                 .toList();
         require(codeInspections.size() == 4,
                 "Selected Code was not inspected by both inputs at both viewports");
@@ -1582,7 +1863,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
 
     void assertActiveJourneyDestinationsChangeDeepLink() {
         for (JourneyEvidence evidence : journeyEvidence) {
-            if (evidence.action().startsWith("inspect the selected Code tab")) {
+            if (evidence.action().startsWith("inspect the selected Code navigation tab")) {
                 continue;
             }
             require(!evidence.startHash().equals(evidence.endHash()),
@@ -2031,7 +2312,8 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                         + " && image.naturalHeight > 0)",
                 "all locally served icons");
         Map<String, Object> normal = browser.evaluateMap(iconLegibilityExpression());
-        require(number(normal, "uniqueIcons") == 17
+        long registeredIconCount = registeredIconAssets().size();
+        require(number(normal, "uniqueIcons") == registeredIconCount
                         && number(normal, "unloadedIcons") == 0
                         && number(normal, "invalidRegisteredSizes") == 0
                         && number(normal, "clippedIcons") == 0,
@@ -2039,7 +2321,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         browser.setPageScaleFactor(2.0);
         browser.waitForExpression("visualViewport.scale >= 1.9", "200 percent browser zoom");
         Map<String, Object> zoomed = browser.evaluateMap(iconLegibilityExpression());
-        require(number(zoomed, "uniqueIcons") == 17
+        require(number(zoomed, "uniqueIcons") == registeredIconCount
                         && number(zoomed, "unloadedIcons") == 0
                         && number(zoomed, "clippedIcons") == 0,
                 "An icon became illegible or clipped when zoomed: " + zoomed);
@@ -2333,7 +2615,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                     Destination.CODE,
                     repositoryEntityExpression(),
                     false);
-            case "inspect the selected Code tab" -> new ActionPlan(
+            case "inspect the selected Code navigation tab" -> new ActionPlan(
                     Destination.CODE,
                     Destination.CODE,
                     "document.querySelector('[data-widget-id=\"code-navigation\"]')",
@@ -2808,8 +3090,8 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                       node.getAttribute('href') ?? ''),
                     breadcrumbHalHrefs: crumbs.map((node) =>
                       node.getAttribute('data-hal-href') ?? ''),
-                    repositorySelfHalHref: document.querySelector(
-                      '[data-widget-id="refresh-repository-action"]')
+                    repositorySelfHalHref: identity?.getAttribute('data-hal-href')
+                    ?? document.querySelector('[data-widget-id="refresh-repository-action"]')
                       ?.getAttribute('data-hal-href') ?? '',
                     selectedRef: document.querySelector('[data-widget-id="current-ref"]')
                       ?.getAttribute('data-repository-ref') ?? '',
@@ -3620,6 +3902,22 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         return !Set.of("http", "https").contains(resource.getScheme())
                 || Objects.equals(runtimeOrigin.getScheme(), resource.getScheme())
                         && Objects.equals(runtimeOrigin.getAuthority(), resource.getAuthority());
+    }
+
+    private ReqWeb003V8BrowserAssertions v8() {
+        require(browser != null, "The V8 browser boundary is unavailable");
+        if (v8Assertions == null) {
+            v8Assertions = new ReqWeb003V8BrowserAssertions(
+                    browser, packagedIndex, packagedBundle, packagedStyle);
+        }
+        return v8Assertions;
+    }
+
+    private List<Map<String, Object>> registeredIconAssets() {
+        if (iconManifest == null) {
+            iconManifest = servedJson("/app/assets/forge-icons-v3/icon-provenance.json");
+        }
+        return mapList(iconManifest.get("assets"));
     }
 
     private static String groupSnapshotExpression() {
