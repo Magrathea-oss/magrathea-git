@@ -1,0 +1,96 @@
+{
+  "comparisonContract": {
+    "allFiveFieldsComparedPerPair": true,
+    "fieldCount": 5,
+    "fields": [
+      "dataDirectory",
+      "installationLock",
+      "catalogDatabase",
+      "hostedRoot",
+      "hostedRepository"
+    ],
+    "fileIdentityValuesEmitted": false,
+    "filesystemPathsEmitted": false,
+    "identitySource": "BasicFileAttributes.fileKey obtained without following symbolic links",
+    "sourceHelper": "SeparateJvmRepositoryRecoveryHarness.requireSameFilesystemIdentities"
+  },
+  "comparisonPairs": [
+    {
+      "actual": "post-B",
+      "allFiveEqualityOperandsEvaluated": true,
+      "expected": "post-A",
+      "pair": "post-A-to-post-B",
+      "sourceCallLine": 313
+    },
+    {
+      "actual": "final",
+      "allFiveEqualityOperandsEvaluated": true,
+      "expected": "post-A",
+      "pair": "post-A-to-final",
+      "sourceCallLine": 398
+    },
+    {
+      "actual": "final",
+      "allFiveEqualityOperandsEvaluated": true,
+      "expected": "post-B",
+      "pair": "post-B-to-final",
+      "sourceCallLine": 402
+    }
+  ],
+  "correctionBinding": {
+    "blockerId": "RQR-REQ-REPO-009-FS-ID-001",
+    "correctionReceipt": "correction-receipt.json",
+    "result": "PASS"
+  },
+  "evaluationProof": {
+    "explanation": "The helper joins the five equality operands with Java left-to-right conditional AND. A passing helper call therefore evaluated all five operands as true. The focused scenario passed the child-B step that owns the first call and the final-authority step that owns the remaining two calls.",
+    "focusedScenarioPassed": true,
+    "focusedScenarioTotalSteps": 40,
+    "helperCallCount": 3,
+    "helperFieldEqualityLines": [
+      569,
+      570,
+      571,
+      572,
+      573
+    ],
+    "postAToPostBStep": {
+      "logLine": 640,
+      "lineSha256": "4abe6e033196aab003fe2efa43f25f31d1bf529b962d5a0314d84484f344ab00",
+      "passed": true
+    },
+    "postAToFinalAndPostBToFinalStep": {
+      "logLine": 650,
+      "lineSha256": "1c1105cc5d928a38f1c76f02462deb7c424c60043a67e49cbecc309a1c981367",
+      "passed": true
+    }
+  },
+  "hostedRepositoryComparison": {
+    "comparisonIsSeparateFromFilesystemIdentityEquality": true,
+    "contentComparison": "Post-A and final HostedSnapshot equality covers relative directory shape, refs, object-file count, regular-file sizes, and content SHA-256 values",
+    "contentValuesEmitted": false,
+    "finalComparisonStep": {
+      "logLine": 658,
+      "lineSha256": "c559f8f642008b3838c5b43b09cd2b753f7f22655e0a89bc3b5a7d49c9375081",
+      "passed": true
+    },
+    "pathValuesEmitted": false,
+    "postARecordingStep": {
+      "logLine": 636,
+      "lineSha256": "f07d981800b08be9cadf17a35839d4e7cb6d1e709e31b4f7bd3d5b7ebfc889ce",
+      "passed": true
+    }
+  },
+  "receiptId": "REQ-REPO-009-FILESYSTEM-IDENTITY-V2-D2A94438",
+  "requirementId": "REQ-REPO-009",
+  "result": "PASS",
+  "schemaVersion": 2,
+  "source": {
+    "commit": "d2a944389e5690740afeb25b79234aceb753d16c",
+    "focusedLog": "03-focused-req-repo-009.log",
+    "focusedLogSha256": "1a2d0d35173396be0ebec46759d479998f3a8cb0c8dc4200ceb248ee42abf81f",
+    "harnessSha256": "f0a9227a678697153aee419f46c31d271aff22c02b48991fad0a788f14e9ea19",
+    "inspectorSha256": "dc2f469e6d69fa8c193bdf2088f0dd2d844fedcc0a132508e7461987c24ca799",
+    "tree": "a3004014298f88cd77aa66839f0232434aae34b2"
+  }
+}

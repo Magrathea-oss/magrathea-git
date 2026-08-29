@@ -1,0 +1,5 @@
+TEST-ORACLE filesystem identity accessor coverage
+accessor=catalogDatabase references=2 equality_asserted=true
+accessor=hostedRoot references=2 equality_asserted=true
+accessor=hostedRepository references=2 equality_asserted=true
+TEST-ORACLE GREEN: all previously omitted filesystem identities have explicit equality assertions

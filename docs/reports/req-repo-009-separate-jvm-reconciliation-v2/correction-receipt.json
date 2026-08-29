@@ -1,0 +1,78 @@
+{
+  "blocker": {
+    "correctionResult": "PASS",
+    "id": "RQR-REQ-REPO-009-FS-ID-001",
+    "originalFinding": "Three captured FileIdentities accessors were not consumed by the acceptance equality oracle",
+    "promotionWasBlocked": true
+  },
+  "changedAcceptanceFiles": [
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo009/acceptance/SeparateJvmRepositoryRecoveryHarness.java",
+      "postCorrectionSha256": "f0a9227a678697153aee419f46c31d271aff22c02b48991fad0a788f14e9ea19",
+      "preCorrectionSha256": "af432f5ecfbe1fc2506930238b40ce815e6d00a263bfa6a6979a567592e2199b"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo009/acceptance/SeparateJvmRepositoryRecoverySteps.java",
+      "postCorrectionSha256": "9d00c576050a4c6c9185e8f68eb69afcf6609698d835c15a0aea75b26418d060",
+      "preCorrectionSha256": "a283c9fa44aacce159dfa0eca5582ef6cf29476c00ab12a03fc40cb1532f218e"
+    }
+  ],
+  "correctionBoundary": {
+    "acceptanceFilesChanged": 2,
+    "arc42C4ReadmeFilesChanged": 0,
+    "baselineFilesChanged": 0,
+    "evidenceV1FilesChanged": 0,
+    "gherkinOrStatusFilesChanged": 0,
+    "pomFilesChanged": 0,
+    "productionFilesChanged": 0
+  },
+  "filesystemComparator": {
+    "allFiveFieldsExplicit": true,
+    "callCountInPassingScenario": 3,
+    "fields": [
+      "dataDirectory",
+      "installationLock",
+      "catalogDatabase",
+      "hostedRoot",
+      "hostedRepository"
+    ],
+    "previouslyOmittedFields": [
+      "catalogDatabase",
+      "hostedRoot",
+      "hostedRepository"
+    ],
+    "sourceMethod": "SeparateJvmRepositoryRecoveryHarness.requireSameFilesystemIdentities"
+  },
+  "oracleGreen": {
+    "classification": "TEST_ORACLE_GREEN",
+    "currentCommittedRevisionRerun": true,
+    "explicitComparatorReferencesPerPreviouslyOmittedAccessor": 2,
+    "log": "02-test-oracle-green.log",
+    "rawAndSanitizedBytesIdentical": true,
+    "rawSha256": "0e3ab6cb8939849e49ccc644d0a449b1c2f6ddee4d96da7c363797451e93b217",
+    "sanitizedSha256": "0e3ab6cb8939849e49ccc644d0a449b1c2f6ddee4d96da7c363797451e93b217"
+  },
+  "receiptId": "RQR-REQ-REPO-009-FS-ID-001-CORRECTION-V2-D2A94438",
+  "result": "PASS",
+  "schemaVersion": 2,
+  "source": {
+    "commit": "d2a944389e5690740afeb25b79234aceb753d16c",
+    "correctionCommitSubject": "test(repository): assert recovery filesystem identity",
+    "parentCommit": "440b59ac547902495114cd410254c1ab92033e5d",
+    "tree": "a3004014298f88cd77aa66839f0232434aae34b2"
+  },
+  "targetOracleRed": {
+    "classification": "TEST_ORACLE_COVERAGE_FAILURE_NOT_PRODUCTION_RED",
+    "exitCode": 1,
+    "log": "01-test-oracle-red.log",
+    "missingEqualityAccessors": [
+      "catalogDatabase",
+      "hostedRoot",
+      "hostedRepository"
+    ],
+    "productionBehaviorFailureObserved": false,
+    "rawAndSanitizedBytesIdentical": true,
+    "rawSha256": "49d5da2643167654acafededd5dd4ca02f69cca146f3d448a66249d7c6941c5d",
+    "sanitizedSha256": "49d5da2643167654acafededd5dd4ca02f69cca146f3d448a66249d7c6941c5d"
+  }
+}

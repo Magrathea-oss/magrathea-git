@@ -1,0 +1,7 @@
+TEST-ORACLE filesystem identity accessor coverage
+accessor=catalogDatabase references=0 equality_asserted=false
+accessor=hostedRoot references=0 equality_asserted=false
+accessor=hostedRepository references=0 equality_asserted=false
+TEST-ORACLE RED: oracle coverage failure
+missing_equality_accessors=catalogDatabase,hostedRoot,hostedRepository
+exit_code=1

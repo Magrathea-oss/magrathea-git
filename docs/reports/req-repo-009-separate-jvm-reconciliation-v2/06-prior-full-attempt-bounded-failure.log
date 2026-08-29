@@ -1,0 +1,40 @@
+HISTORICAL_FULL_VERIFY_ATTEMPT schema=1
+raw_capture_sha256=ea5f3a7fada9fa03592a6caafb29ac8978f7a25e3ab87147609b3f54f4057f9a
+raw_capture_bytes=819137
+raw_capture_lf_lines=4504
+source_head=440b59ac547902495114cd410254c1ab92033e5d
+source_virtual_tree=a3004014298f88cd77aa66839f0232434aae34b2
+later_exact_commit=d2a944389e5690740afeb25b79234aceb753d16c
+command=<FULL_UNFILTERED_VERIFY_COMMAND>
+source_green=false
+classification=FULL_RUN_FAILURE_OUTSIDE_CORRECTION_FILES_CAUSAL_RELATION_UNPROVEN
+
+BOUNDED_CAUSAL_EXCERPT original_line_order=true
+raw_line=2793 [INFO] Running works.magrathea.git.acceptance.ReqRepo009AcceptanceTest
+raw_line=2795 @REQ-REPO-009 @functional-requirement @non-functional-requirement @implemented-not-e2e-validated
+raw_line=2796 Scenario: Recover one pending VANILLA creation across graceful sequential JVM processes
+raw_line=2858 1 scenarios (1 passed)
+raw_line=2859 40 steps (40 passed)
+raw_line=2861 [WARNING] Tests run: 217, Failures: 0, Errors: 0, Skipped: 216 -- in ReqRepo009AcceptanceTest
+raw_line=3962 [INFO] Running works.magrathea.git.acceptance.ReqWeb020AcceptanceTest
+raw_line=3964 @REQ-WEB-020 @functional-requirement @non-functional-requirement @partial
+raw_line=3965 Scenario: Manage the namespace catalog and hosted repositories through live create forms and HAL affordances
+raw_line=3972 failed_step=collaborator opens the namespace catalog and manages through the web REST API
+raw_line=3973 error=CDP Runtime.evaluate timed out
+raw_lines=3974-3988 <STACK_TRACE_REDACTED>
+raw_line=4033 1 scenarios (1 failed)
+raw_line=4034 27 steps (8 passed, 18 skipped, 1 failed)
+raw_line=4036 [ERROR] Tests run: 217, Failures: 0, Errors: 1, Skipped: 216 -- in ReqWeb020AcceptanceTest
+raw_line=4452 [ERROR] sole_error=ReqWeb020AcceptanceTest CDP Runtime.evaluate timed out
+raw_line=4454 [ERROR] acceptance_tests=14990 failures=0 errors=1 skipped=14819
+raw_line=4484 [INFO] acceptance-tests FAILURE
+raw_line=4486 [INFO] BUILD FAILURE
+raw_line=4488 [INFO] Total time: 01:28 min
+raw_line=4489 [INFO] Finished at: 2026-08-29T23:22:31+02:00
+
+DERIVED_TOTALS cucumber_scenarios=171 passed=170 failed=1
+DERIVED_TOTALS cucumber_steps=2158 passed=2139 skipped=18 failed=1
+DERIVED_TOTALS maven_tests=15169 failures=0 errors=1 skipped=14819
+OBSERVED_BOUNDARY changed_files=2 req_repo_009_acceptance_only=true req_web_020_file_changed=false
+RELATION_ASSESSMENT direct_source_or_stack_relation=false shared_runtime_or_timing_relation=UNPROVEN
+RISK=INTERMITTENT_REQ_WEB_020_CDP_TIMEOUT_REMAINS_UNRESOLVED

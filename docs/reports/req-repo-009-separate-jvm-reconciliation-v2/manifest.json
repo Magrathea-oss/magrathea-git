@@ -1,0 +1,116 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "entries": [
+    {
+      "bytes": 356,
+      "lines": 7,
+      "path": "01-test-oracle-red.log",
+      "sha256": "49d5da2643167654acafededd5dd4ca02f69cca146f3d448a66249d7c6941c5d"
+    },
+    {
+      "bytes": 327,
+      "lines": 5,
+      "path": "02-test-oracle-green.log",
+      "sha256": "0e3ab6cb8939849e49ccc644d0a449b1c2f6ddee4d96da7c363797451e93b217"
+    },
+    {
+      "bytes": 59196,
+      "lines": 709,
+      "path": "03-focused-req-repo-009.log",
+      "sha256": "1a2d0d35173396be0ebec46759d479998f3a8cb0c8dc4200ceb248ee42abf81f"
+    },
+    {
+      "bytes": 132305,
+      "lines": 1006,
+      "path": "04-combined-regression.log",
+      "sha256": "1d546781347aef4c6ed37e7285db9fa6cb024abd316adeff6958ac93b721a682"
+    },
+    {
+      "bytes": 35318,
+      "lines": 557,
+      "path": "05-reactor-test-compile.log",
+      "sha256": "a55690e6c459aaa5c593af039afd2e5a4c78d1ccfaa4d1f42d8efccab08a4bef"
+    },
+    {
+      "bytes": 2514,
+      "lines": 40,
+      "path": "06-prior-full-attempt-bounded-failure.log",
+      "sha256": "ba66fcc1ac1b1a6f7f395b3f537598be9c14eee18c252562c55ccd7cac8e070b"
+    },
+    {
+      "bytes": 802365,
+      "lines": 4436,
+      "path": "07-full-unfiltered-verify.log",
+      "sha256": "05407be4d29327360c5c67f7ce3f5f9eff992345a96e40d29dbdfe7f0a842c6c"
+    },
+    {
+      "bytes": 11091,
+      "lines": 120,
+      "path": "README.md",
+      "sha256": "c500fb466ae0b5c9d219d6b1599d6120ca91e5d625b5d3276516af13d5c43e98"
+    },
+    {
+      "bytes": 18518,
+      "lines": 475,
+      "path": "acceptance-receipt.json",
+      "sha256": "e207ca5cb618d45cadae55ec062b66bf268e140f2acd7b8aef05ecb602f3d07f"
+    },
+    {
+      "bytes": 3025,
+      "lines": 78,
+      "path": "correction-receipt.json",
+      "sha256": "593dde17a9d030cbcd595fa93eac3f580cb65fb5601d519365fe115f630e8c44"
+    },
+    {
+      "bytes": 3348,
+      "lines": 96,
+      "path": "filesystem-identity-receipt.json",
+      "sha256": "75831f0cb90c211323718949b24f1ea499906979db4ed3a0aada47ed5879364e"
+    },
+    {
+      "bytes": 2918,
+      "lines": 81,
+      "path": "process-receipt.json",
+      "sha256": "0ca4da6a1db053f6decc7d4bec95d29d772f632eb1e5672e79c350a1f59cc9af"
+    },
+    {
+      "bytes": 9263,
+      "lines": 252,
+      "path": "sanitization-report.json",
+      "sha256": "88661edf5113e7244172ba94c5c1d3ca0bb70a548a23134bd57050cca26d1537"
+    },
+    {
+      "bytes": 4836,
+      "lines": 59,
+      "path": "trajectory-and-flake-report.md",
+      "sha256": "3057ac4c0ae2c2ec11c2de92cf937ac24cba91552201f5dc87089d3e9f7d5ee0"
+    },
+    {
+      "bytes": 24913,
+      "lines": 505,
+      "path": "validate-manifest.py",
+      "sha256": "86d2c8eb0d62a48db71061439e173e300dd7c252e12de683d1df04cf7414bfd2"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "manifestScope": "SHA-256, exact-byte, and LF-line inventory for the bounded immutable V2 evidence payload",
+  "requirementSource": {
+    "blockerId": "RQR-REQ-REPO-009-FS-ID-001",
+    "declaredStatus": "implemented-not-e2e-validated",
+    "featureSha256": "4e7a86b8347af454a22eb338ccb63d12615a508808cae47d84c957974ee74936",
+    "requirementId": "REQ-REPO-009"
+  },
+  "schemaVersion": 2,
+  "source": {
+    "commit": "d2a944389e5690740afeb25b79234aceb753d16c",
+    "tree": "a3004014298f88cd77aa66839f0232434aae34b2"
+  }
+}
