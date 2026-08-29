@@ -137,7 +137,7 @@ Ability: Create and browse hosted repositories
     And this scenario proves application-context reconstruction only, not a separate JVM, process, packaged application, container, crash, or deployment restart
     And scheduled or multi-intent reconciliation, polling, batching, backoff, public REST or HAL, browser behavior, live-socket validation, changed-principal or changed-parent variants, new security semantics, and release claims are not exercised or inferred
 
-  @REQ-REPO-009 @functional-requirement @non-functional-requirement @implemented-not-e2e-validated
+  @REQ-REPO-009 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Recover one pending VANILLA creation across graceful sequential JVM processes
     Given a parent acceptance oracle owns fresh private filesystem identities for the production installation lock, real file-backed SQLite database, and real UUID-addressed JGit hosted-storage root
     And bounded immutable oracle inputs select the exact contract-version-1 pending creation used by REQ-REPO-008 for RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"

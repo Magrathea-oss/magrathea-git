@@ -10,8 +10,8 @@ Each scenario has one repository-unique stable `@REQ-*` identifier, at least one
 - **143 unique requirements**
 - **130 functional-tagged / 121 non-functional-tagged requirements** (classifications overlap)
 - **217 concrete cases** after expanding Scenario Outlines
-- **112 `@implemented-and-validated`**
-- **6 `@implemented-not-e2e-validated`**
+- **113 `@implemented-and-validated`**
+- **5 `@implemented-not-e2e-validated`**
 - **8 `@partial`**
 - **1 `@placeholder`**
 - **16 `@not-implemented`**
@@ -37,7 +37,7 @@ Each scenario has one repository-unique stable `@REQ-*` identifier, at least one
 | `pragmatic-cqrs-metadata-behavior.feature` | 3 | 3 | REQ-CQRS-001, REQ-CQRS-002, REQ-CQRS-003 | — | — | — | — |
 | `pull-request-lifecycle-and-safe-merge.feature` | 6 | 7 | REQ-PR-001, REQ-PR-002, REQ-PR-003, REQ-PR-004, REQ-PR-005, REQ-PR-006 | — | — | — | — |
 | `push-authorization-and-protected-default-branch.feature` | 5 | 6 | — | REQ-PUSH-001, REQ-PUSH-002, REQ-PUSH-003, REQ-PUSH-004, REQ-PUSH-005 | — | — | — |
-| `repository-creation-and-browsing.feature` | 8 | 8 | REQ-REPO-001, REQ-REPO-005, REQ-REPO-008, REQ-REPO-007, REQ-REPO-006, REQ-REPO-002, REQ-REPO-003 | REQ-REPO-009 | — | — | — |
+| `repository-creation-and-browsing.feature` | 8 | 8 | REQ-REPO-001, REQ-REPO-005, REQ-REPO-008, REQ-REPO-009, REQ-REPO-007, REQ-REPO-006, REQ-REPO-002, REQ-REPO-003 | — | — | — | — |
 | `repository-governance-profile-lifecycle.feature` | 7 | 7 | REQ-GOV-001, REQ-GOV-002, REQ-GOV-003, REQ-GOV-004, REQ-GOV-005, REQ-GOV-006, REQ-GOV-007 | — | — | — | — |
 | `repository-policy-bootstrap-and-protected-main.feature` | 6 | 9 | REQ-GOV-008, REQ-GOV-009, REQ-GOV-010, REQ-GOV-011, REQ-GOV-012, REQ-GOV-013 | — | — | — | — |
 | `repository-policy-panel.feature` | 4 | 4 | REQ-GOV-021, REQ-GOV-023, REQ-GOV-024 | — | — | — | REQ-GOV-022 |
