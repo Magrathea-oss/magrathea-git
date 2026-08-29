@@ -76,6 +76,67 @@ Ability: Create and browse hosted repositories
     And no governance metadata, SSH-key mapping, catalog_repository row, route-keyed namespace_sibling_reservation, or vanilla_repository_provisioning row is created or changed
     And fixed transport username assignment, clone URI publication, REST exposure, and full SSH-listener end-to-end validation remain later requirements and are not inferred from this completion
 
+  @REQ-REPO-008 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Automatically complete one pending VANILLA creation after application-context reconstruction
+    Given a first fully production-wired application context opens a fresh real file-backed SQLite database and an initially empty real hosted-storage root
+    And through that context REQ-SQLITE-011 has committed exactly this online VANILLA begin state at revision 1
+      | durable record                  | exact committed state                                                                                                                                                                                               |
+      | Repository aggregate            | RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"; parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"; RepositoryName "road-runner"; RepositoryKind "VANILLA"; RepositoryState "RECOVERY_REQUIRED" |
+      | stable sibling reservation      | the same parent GroupId and exact name reserved for owner type "REPOSITORY" and the same RepositoryId                                                                                                              |
+      | creator direct Repository grants | principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d" has exactly "REPOSITORY_READ" and "REPOSITORY_PUSH" for the same RepositoryId                                                                                |
+      | creation WAL                    | canonical idempotency key "2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4"; contract version 1; RepositoryKind "VANILLA"; status "INTENT"; result RepositoryState "RECOVERY_REQUIRED"; revision 1; blocked reason absent     |
+    And current Identity and Access state authorizes retained principal "86bbc59a-fdb8-47f7-9254-ece0389a637d" for "CREATE_REPOSITORY" against retained stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"
+    And a controlled acceptance fault is armed only after trusted hosted-Git verification returns and before any SQLite completion transaction begins
+    When the first context delegates canonical idempotency key "2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4" to the existing REQ-REPO-005 online completion path
+    Then the retained principal is reauthorized for current "CREATE_REPOSITORY" against the retained stable parent immediately before Git collaboration
+    And the Namespace-owned Git anti-corruption layer passes only retained RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" to the real JGit adapter
+    And that adapter provisions and verifies the exact compatible UUID-addressed repository at derived directory "YzBhODAxMmUtN2Y0Yi00ZDNhLTllNjItMWI1YzhmMDdhNGQ5.git" under the configured hosted-storage root according to the established REQ-REPO-005 contract
+    And the controlled fault terminates completion after that verification and before the completion transaction
+    And no READY result or onNext signal is emitted
+    And the real SQLite database retains exactly the preceding aggregate, reservation, grant pair, and INTENT WAL values and counts, with no READY aggregate or COMPLETED WAL state
+    When the first fully production-wired application context is closed
+    Then every application, port, adapter, scheduler, and lifecycle instance owned by that first context is discarded
+    When a fresh fully production-wired application context opens the same SQLite database file and the same hosted-storage root
+    Then no first-context object, cached result, in-memory queue, route, or raw filesystem path acts as recovery authority
+    And the production Bootstrap startup lifecycle automatically triggers one cold Namespace Catalog reconciler and owns its sole runtime subscription
+    And application code neither subscribes nor blocks, and the reconciliation chain preserves 0..1 `Mono` cardinality
+    And the production SQLite discovery adapter uses the existing reconciliation index, deterministic ordering, and LIMIT 1 to return at most one immutable candidate
+    And for this state that 0..1 `Mono` emits exactly one candidate containing only canonical idempotency key "2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4", selected by this exact contract
+      | candidate predicate       | exact required value |
+      | contract version          | 1                    |
+      | RepositoryKind            | VANILLA              |
+      | WAL status                | INTENT               |
+      | result RepositoryState    | RECOVERY_REQUIRED    |
+      | monotonic revision        | 1                    |
+      | blocked reason            | absent               |
+    And the candidate exposes no principal, parent, route, grant provenance, raw filesystem path, SQL detail, or duplicate retained-intent snapshot
+    When the startup reconciler delegates that discovered key exactly once to the existing REQ-REPO-005 online completion path
+    Then that completion path reloads and matches the same retained intent, aggregate, reservation, and grant pair under the established REQ-SQLITE-011 and REQ-REPO-005 contracts
+    And it reauthorizes retained principal "86bbc59a-fdb8-47f7-9254-ece0389a637d" for current "CREATE_REPOSITORY" against retained stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" immediately before Git collaboration
+    And only retained RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" crosses the UUID-only Git boundary
+    And the real JGit adapter verifies the same already present compatible repository without provisioning a second directory or changing its refs or objects
+    And the completion path reauthorizes the same retained principal again for current "CREATE_REPOSITORY" against the same retained stable parent immediately before SQLite completion
+    And one short SQLite writer transaction atomically commits only these changes to the same durable identities
+      | durable record       | exact committed change                                                                                                                                       |
+      | Repository aggregate | the same aggregate changes from "RECOVERY_REQUIRED" to "READY" while every identity and immutable fact remains unchanged                                  |
+      | creation WAL         | the same row changes from "INTENT" to "COMPLETED", its result changes from "RECOVERY_REQUIRED" to "READY", and its revision changes from 1 to 2          |
+    And no completion result is emitted before that transaction commits
+    And only after commit exactly one result with outcome "READY" is emitted for the same RepositoryId, parent GroupId, exact RepositoryName, RepositoryKind, and canonical route "engineering/platform/road-runner"
+    And across the failed first completion and startup reconciliation the durable and hosted authorities contain exactly these totals
+      | retained authority or effect                         | exact total                                                                 |
+      | Repository aggregate                                 | 1; the same RepositoryId in READY                                            |
+      | stable sibling reservation                           | 1; the same parent, name, owner type, and RepositoryId                       |
+      | creator direct Repository grants                     | 2; the same READ and PUSH pair                                               |
+      | VANILLA creation WAL                                 | 1; the same key at COMPLETED and READY revision 2                            |
+      | UUID-addressed hosted repository directory           | 1; the same derived directory                                                |
+      | READY post-commit result                              | 1                                                                           |
+    And startup reconciliation performs zero RepositoryId allocation, begin transaction, reservation insert, grant write, WAL insert, second Git provisioning or Git mutation, governance query or write, and legacy write
+    And no catalog_repository, route-keyed namespace_sibling_reservation, vanilla_repository_provisioning, or repository_governance_metadata row is created or changed
+    And within this startup boundary empty discovery completes the 0..1 `Mono` without mutation, while authorization, retained-intent, aggregate, reservation, grant, or hosted-storage mismatch terminates without a false READY result
+    And detailed empty-discovery, denial, mismatch, blocked or corrupt row, incompatible-storage, and completion-failure matrices remain later requirements
+    And this scenario proves application-context reconstruction only, not a separate JVM, process, packaged application, container, crash, or deployment restart
+    And scheduled or multi-intent reconciliation, polling, batching, backoff, public REST or HAL, browser behavior, live-socket validation, changed-principal or changed-parent variants, new security semantics, and release claims are not exercised or inferred
+
   @REQ-REPO-007 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Replay the exact completed online VANILLA creation result without another effect
     Given a real file-backed SQLite catalog retains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" at canonical route "engineering/platform"
