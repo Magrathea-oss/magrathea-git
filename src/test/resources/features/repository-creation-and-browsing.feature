@@ -137,6 +137,68 @@ Ability: Create and browse hosted repositories
     And this scenario proves application-context reconstruction only, not a separate JVM, process, packaged application, container, crash, or deployment restart
     And scheduled or multi-intent reconciliation, polling, batching, backoff, public REST or HAL, browser behavior, live-socket validation, changed-principal or changed-parent variants, new security semantics, and release claims are not exercised or inferred
 
+  @REQ-REPO-009 @functional-requirement @non-functional-requirement @implemented-not-e2e-validated
+  Scenario: Recover one pending VANILLA creation across graceful sequential JVM processes
+    Given a parent acceptance oracle owns fresh private filesystem identities for the production installation lock, real file-backed SQLite database, and real UUID-addressed JGit hosted-storage root
+    And bounded immutable oracle inputs select the exact contract-version-1 pending creation used by REQ-REPO-008 for RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"
+    And each child launch obeys this acceptance transport contract
+      | concern            | required process evidence                                                                                                                                         |
+      | invocation         | a direct Java 21 ProcessBuilder argument vector without a shell                                                                                                    |
+      | inherited settings | unsafe ambient Java options, Spring configuration and profile overrides, authentication or credential inputs, and proxy settings are removed unless explicitly admitted |
+      | input              | only the shared installation paths and bounded immutable oracle inputs                                                                                             |
+      | time               | finite bounds for startup, recovery, normal shutdown, output draining, and cleanup                                                                                 |
+      | output             | stdout and stderr are drained without deadlock into finite sanitized buffers rather than accumulated without bound                                                |
+      | cleanup            | forced termination is cleanup only and invalidates successful evidence                                                                                             |
+    And each child may emit only bounded sanitized logs and one versioned immutable test receipt containing its phase, operating-system PID and start evidence, opaque correlation, outcome, and non-sensitive counts or state names
+    And no child output, environment dump, log, receipt, exception, or report exposes credentials, bearer values, signing or SSH keys, raw private paths, JDBC URLs, SQL, idempotency keys, principal identities, grant provenance, stack traces, command lines, or argument vectors
+    When the parent launches child JVM A with that direct argument vector
+    Then child A has an operating-system PID distinct from the parent and a recorded start instant
+    And child A starts the production Spring application with LOCAL wiring, acquires the real owner-only installation lock, and opens the fresh SQLite database and hosted-storage root
+    When child A establishes the REQ-REPO-008 pending state through the existing REQ-SQLITE-011 begin and REQ-REPO-005 completion collaborators
+    Then a child-A-only acceptance fault occurs exactly once after current authorization and trusted real-JGit verification and before the real SQLite completion port
+    And child A emits no READY result or onNext signal
+    And the durable and hosted authorities retain exactly this concise REQ-REPO-008 recovery boundary
+      | retained authority                 | exact post-A state                                                                                                      |
+      | Repository aggregate               | 1; the same RepositoryId in RECOVERY_REQUIRED with every immutable fact unchanged                                      |
+      | stable sibling reservation         | 1; the exact REQ-REPO-008 parent, name, owner type, and RepositoryId                                                    |
+      | creator direct Repository grants   | 2; the exact retained REPOSITORY_READ and REPOSITORY_PUSH pair                                                         |
+      | contract-version-1 creation WAL    | 1; the same row at INTENT, result RECOVERY_REQUIRED, and revision 1                                                    |
+      | UUID-addressed hosted repository   | 1; the same compatible derived directory already verified by real JGit                                                |
+      | READY result                       | 0                                                                                                                       |
+    When child A closes its production Spring application context normally
+    Then child A releases every context-owned scheduler, adapter, file, SQLite, JGit, and installation-lock resource
+    And child A exits successfully within its bound without forced termination and leaves no descendant process
+    When the parent independently acquires the same production installation lock after child A has exited
+    Then the parent verifies the exact post-A recovery boundary directly from SQLite and JGit rather than trusting child A's receipt
+    And the parent records a bounded immutable comparison of the compatible hosted repository's directory, refs, objects, and content bytes
+    When the parent releases that installation lock
+    And only then the parent launches child JVM B with a direct ProcessBuilder argument vector
+    Then child B has a different operating-system PID, a later start instant, and no lifetime overlap with child A
+    And child B opens the same installation-lock, SQLite-database, and hosted-storage filesystem identities used by child A
+    And from child A into child B only the parent-supplied installation paths and bounded immutable oracle inputs are reused; no product object, Spring context, bean, adapter, scheduler, subscription, cached result, queue, fault state, or child-A receipt is passed to B or acts as recovery authority
+    And child B uses production Spring and LOCAL wiring without the acceptance fault, a data initializer, or any explicit reconciler or completion invocation
+    When child B reaches the production ApplicationReadyEvent lifecycle
+    Then that lifecycle alone owns the sole runtime subscription and recovers the exact candidate through the established REQ-REPO-008 discovery and completion contract
+    And the existing completion path changes the same RepositoryId from RECOVERY_REQUIRED to READY and its same WAL row from INTENT revision 1 to COMPLETED with result READY at revision 2
+    And exactly one READY result is observed only after that completion commit
+    When child B closes its production Spring application context normally
+    Then child B releases every context-owned scheduler, adapter, file, SQLite, JGit, and installation-lock resource
+    And child B exits successfully within its bound without forced termination and leaves no descendant process
+    When the parent opens the released durable authorities independently without using either child receipt as product evidence
+    Then it verifies exactly this final state
+      | retained authority                 | exact final evidence                                                                                                    |
+      | Repository aggregate               | 1; the same RepositoryId in READY with every immutable fact unchanged                                                  |
+      | stable sibling reservation         | 1; the same parent, name, owner type, and RepositoryId                                                                 |
+      | creator direct Repository grants   | 2; the same REPOSITORY_READ and REPOSITORY_PUSH pair                                                                   |
+      | contract-version-1 creation WAL    | 1; the same row at COMPLETED, result READY, and revision 2                                                             |
+      | UUID-addressed hosted repository   | 1; the same compatible derived directory                                                                               |
+    And the final hosted repository has the same refs, objects, and content bytes recorded after child A, with no second provisioning or Git mutation
+    And there is no duplicate Repository aggregate, reservation, grant, creation WAL, hosted directory, or recovery effect
+    And the parent finds no catalog_repository, route-keyed namespace_sibling_reservation, vanilla_repository_provisioning, or repository_governance_metadata row created or changed and no legacy or governance durable effect
+    And this scenario proves only a graceful sequential separate-JVM/process restart of the existing REQ-REPO-008 production capability on the acceptance classpath
+    And abrupt crash, forced kill, power loss, corrupt shutdown, host reboot, and filesystem-failure behavior are not exercised or inferred
+    And packaged application, container, deployment, live-socket, scheduled or batched reconciliation, polling, multi-intent, detailed negative matrices, security changes, legacy cutover, and release behavior are not exercised or inferred
+
   @REQ-REPO-007 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Replay the exact completed online VANILLA creation result without another effect
     Given a real file-backed SQLite catalog retains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" at canonical route "engineering/platform"
