@@ -179,12 +179,12 @@ public final class VanillaRepositoryStartupReconciliationSteps {
         harness.requireNoExcludedPersistenceChange();
     }
 
-    @Then("within this startup boundary empty discovery completes the 0..1 `Mono` without mutation, while authorization, retained-intent, aggregate, reservation, grant, or hosted-storage mismatch terminates without a false READY result")
+    @Then("within this startup boundary empty discovery completes the 0..1 Mono without mutation, and the controlled post-Git completion failure terminates without a false READY result")
     public void requireEmptyAndFailClosedBoundaries() throws Exception {
         harness.requireEmptyAndFailClosedBoundaries();
     }
 
-    @Then("detailed empty-discovery, denial, mismatch, blocked or corrupt row, incompatible-storage, and completion-failure matrices remain later requirements")
+    @Then("detailed empty-discovery, authorization-denial, retained-intent mismatch, aggregate mismatch, reservation mismatch, grant mismatch, hosted-storage mismatch, blocked or corrupt row, incompatible-storage, and completion-failure matrices remain later requirements")
     public void requireNegativeMatricesExcluded() {
         harness.requireNegativeMatricesExcluded();
     }
