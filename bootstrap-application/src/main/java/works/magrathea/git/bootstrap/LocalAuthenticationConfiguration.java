@@ -55,6 +55,7 @@ import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
 import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCompletionUseCase;
 import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCreationUseCase;
 import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryReadyCreationCoordinator;
+import works.magrathea.git.namespace.catalog.application.VanillaRepositoryStartupReconciler;
 import works.magrathea.git.namespace.catalog.application.RepositoryAuthorizationOutcome;
 import works.magrathea.git.namespace.catalog.application.RepositorySummaryAvailable;
 import works.magrathea.git.namespace.catalog.application.RequestRepositorySummaryUseCase;
@@ -63,6 +64,8 @@ import works.magrathea.git.namespace.catalog.infrastructure.JacksonCoreSha256Onl
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCompletionTransaction;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCreationBeginTransaction;
+import works.magrathea.git.namespace.catalog.infrastructure.SqlitePendingOnlineVanillaRepositoryReconciliationAdapter;
+import works.magrathea.git.namespace.catalog.repository.application.PendingOnlineVanillaRepositoryReconciliationPort;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingUseCases;
 import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort;
 import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Allowed;
@@ -325,6 +328,18 @@ public class LocalAuthenticationConfiguration {
     }
 
     @Bean(destroyMethod = "close")
+    SqlitePendingOnlineVanillaRepositoryReconciliationAdapter
+            pendingOnlineVanillaRepositoryReconciliationAdapter(
+                    LocalAuthenticationProperties properties) {
+        LocalAuthenticationProperties.Capacity capacity = properties.sqlite();
+        return new SqlitePendingOnlineVanillaRepositoryReconciliationAdapter(
+                "jdbc:sqlite:"
+                        + properties.dataDirectory().resolve("namespace-catalog.sqlite"),
+                capacity.threadCap(),
+                capacity.queueCap());
+    }
+
+    @Bean(destroyMethod = "close")
     LocalBareHostedRepositoryProvisioningAdapter
             localBareHostedRepositoryProvisioningAdapter(
                     LocalAuthenticationProperties properties) {
@@ -360,6 +375,24 @@ public class LocalAuthenticationConfiguration {
                 completionTransaction,
                 hostedReadiness,
                 completionTransaction);
+    }
+
+    @Bean
+    VanillaRepositoryStartupReconciler vanillaRepositoryStartupReconciler(
+            PendingOnlineVanillaRepositoryReconciliationPort pendingReconciliation,
+            OnlineVanillaRepositoryCompletionUseCase completion) {
+        return new VanillaRepositoryStartupReconciler(
+                pendingReconciliation, completion);
+    }
+
+    @Bean(destroyMethod = "close")
+    VanillaRepositoryStartupReconciliationLifecycle
+            vanillaRepositoryStartupReconciliationLifecycle(
+                    VanillaRepositoryStartupReconciler reconciler,
+                    LocalAuthenticationProperties properties) {
+        LocalAuthenticationProperties.Capacity capacity = properties.sqlite();
+        return new VanillaRepositoryStartupReconciliationLifecycle(
+                reconciler, capacity.threadCap(), capacity.queueCap());
     }
 
     @Bean
