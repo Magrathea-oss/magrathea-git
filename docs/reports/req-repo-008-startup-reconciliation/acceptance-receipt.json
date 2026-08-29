@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "REQ-REPO-008-STARTUP-RECONCILIATION-E3336F08",
+  "requirementId": "REQ-REPO-008",
+  "baselineId": "BL-REPOSITORY-STARTUP-RECONCILIATION-v1",
+  "acceptanceEvidenceStatus": "PASS",
+  "acceptanceBoundary": "One automatic single-candidate reconciliation after full application-context disposal and reconstruction over the same real SQLite and UUID-addressed JGit authorities",
+  "claimExclusions": [
+    "Separate JVM or process restart",
+    "Packaged application, container, crash, deployment, or live-socket restart",
+    "Scheduled, polling, batched, multi-intent, backoff, or release behavior",
+    "Detailed negative matrices beyond the bounded empty and controlled-failure observations",
+    "Public REST, HAL, or browser behavior"
+  ],
+  "source": {
+    "commit": "e3336f08d71036b6bf03eab3101b234fd6d2469f",
+    "tree": "f345685541e374aec035803ab14262843f65e225",
+    "cleanAtAdmission": true,
+    "featurePath": "src/test/resources/features/repository-creation-and-browsing.feature",
+    "featureSha256": "c74be19636e8301eec7649365d7be007b7f660b9c8351012f92512e9ff0026a5",
+    "declaredStatus": "implemented-and-validated"
+  },
+  "authorityBoundary": {
+    "baselinePath": "docs/baseline-repository-startup-reconciliation-receipt.md",
+    "baselineSha256": "c636d7dbce7f6827437c580e08e342f6ba8b8aa5014f00a4ffb054bb269909f8",
+    "requirementTextClassificationAndStatusAuthority": "src/test/resources/features/repository-creation-and-browsing.feature",
+    "integratedArchitectureAuthority": "docs/arc42/index.adoc",
+    "architectureStatusAtSourceRevision": "STALE_FOR_REQ_REPO_008",
+    "evidenceAuthority": "Observed commands and hash-bound files in this report directory only",
+    "doesNotOverrideBaselineGherkinOrArc42": true
+  },
+  "architectureAdmission": {
+    "owningBoundedContext": "Namespace Catalog",
+    "durableBoundaries": {
+      "repositoryAggregateReservationAndGrants": "current-state repository",
+      "vanillaRepositoryCreationWal": "WAL/idempotency/exact-result store",
+      "hostedGitObjectsAndRefs": "Git storage authority"
+    },
+    "applicationBoundary": "Cold 0..1 Mono reconciler delegates a key to the existing completion use case",
+    "inboundRuntimeBoundary": "Bootstrap lifecycle owns the sole runtime subscription",
+    "outboundBoundaries": "SQLite deterministic LIMIT-1 discovery and RepositoryId-only JGit collaboration",
+    "newPureDomainBehaviorRequired": false,
+    "productionOrArchitectureEditPerformed": false
+  },
+  "meaningfulRedEvidence": {
+    "kind": "PRODUCER_OBSERVED_FULLY_BOUND_RUNTIME_RED",
+    "baseCommit": "1ec9a6d67a320b8476c1d5d7c3e2a8d21f601b8b",
+    "cucumber": {
+      "scenarios": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "steps": {
+        "total": 37,
+        "passed": 16,
+        "failed": 1,
+        "skipped": 20,
+        "includesInheritedBackground": true
+      }
+    },
+    "failure": "The fresh context retained the exact revision-1 INTENT because automatic reconciliation was absent",
+    "rawLogSha256": "c9e72b2bc4fd641b03c27e8338a4ef8828562b37800147d4213e32a8cc716964",
+    "rawBytesStatus": "REMOVED_BY_INTENTIONAL_CLEAN_COVERAGE_RUN",
+    "rawBytesReconstructed": false,
+    "producerReceiptAndHashOnly": true,
+    "undefinedDryRunsAcceptedAsMeaningfulRed": false
+  },
+  "currentVerification": [
+    {
+      "executionSequence": 1,
+      "id": "focused-req-repo-008",
+      "command": "./mvnw -pl acceptance-tests -am test -Dtest=ReqRepo008AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+      "exitCode": 0,
+      "sourceCommit": "e3336f08d71036b6bf03eab3101b234fd6d2469f",
+      "sourceTree": "f345685541e374aec035803ab14262843f65e225",
+      "cucumber": {
+        "scenarios": {"total": 1, "passed": 1, "failed": 0, "skipped": 0, "undefined": 0},
+        "steps": {"total": 37, "passed": 37, "failed": 0, "skipped": 0, "undefined": 0}
+      },
+      "mavenTests": {"total": 134, "failures": 0, "errors": 0, "skipped": 133, "nonSkipped": 1},
+      "log": {
+        "path": "01-focused-req-repo-008.log",
+        "sha256": "40bfdea597afe67b3306d8533168574c9cb8a3ce0d517c9f0433a34c6d7233a9",
+        "bytes": 57077,
+        "lines": 708
+      }
+    },
+    {
+      "executionSequence": 2,
+      "id": "reactor-test-compile",
+      "command": "./mvnw test-compile -Dstyle.color=never",
+      "exitCode": 0,
+      "sourceCommit": "e3336f08d71036b6bf03eab3101b234fd6d2469f",
+      "sourceTree": "f345685541e374aec035803ab14262843f65e225",
+      "cucumber": {
+        "scenarios": {"total": 0, "passed": 0, "failed": 0, "skipped": 0, "undefined": 0},
+        "steps": {"total": 0, "passed": 0, "failed": 0, "skipped": 0, "undefined": 0}
+      },
+      "mavenTests": {"total": 0, "failures": 0, "errors": 0, "skipped": 0, "nonSkipped": 0},
+      "testsExecuted": false,
+      "log": {
+        "path": "03-test-compile.log",
+        "sha256": "722aa7898e5b22a9479205bb61f10a2c3a9c53c2fa656ade24f2d5d4c2a106f8",
+        "bytes": 35382,
+        "lines": 558
+      }
+    },
+    {
+      "executionSequence": 3,
+      "id": "combined-req-repo-and-sqlite-regression",
+      "command": "./mvnw -pl acceptance-tests -am test -Dtest=ReqRepo005AcceptanceTest,ReqRepo007AcceptanceTest,ReqRepo008AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite012AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+      "exitCode": 0,
+      "sourceCommit": "e3336f08d71036b6bf03eab3101b234fd6d2469f",
+      "sourceTree": "f345685541e374aec035803ab14262843f65e225",
+      "cucumber": {
+        "scenarios": {"total": 5, "passed": 5, "failed": 0, "skipped": 0, "undefined": 0},
+        "steps": {"total": 128, "passed": 128, "failed": 0, "skipped": 0, "undefined": 0}
+      },
+      "mavenTests": {"total": 670, "failures": 0, "errors": 0, "skipped": 665, "nonSkipped": 5},
+      "log": {
+        "path": "02-combined-regression.log",
+        "sha256": "57f5a5aec3853e939edc682edf0851f6d8ffff0072ecdfecbd0e0f1f9d503fce",
+        "bytes": 114851,
+        "lines": 938
+      }
+    },
+    {
+      "executionSequence": 4,
+      "id": "full-unfiltered-reactor-verify",
+      "command": "./mvnw verify -Dstyle.color=never",
+      "exitCode": 0,
+      "sourceCommit": "e3336f08d71036b6bf03eab3101b234fd6d2469f",
+      "sourceTree": "f345685541e374aec035803ab14262843f65e225",
+      "unfiltered": true,
+      "cucumber": {
+        "runnerSummaries": 110,
+        "scenarios": {"total": 170, "passed": 170, "failed": 0, "skipped": 0, "undefined": 0},
+        "steps": {"total": 2118, "passed": 2118, "failed": 0, "skipped": 0, "undefined": 0}
+      },
+      "mavenTests": {
+        "total": 14924,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 14575,
+        "nonSkipped": 349,
+        "moduleResultSummaries": [
+          {"total": 6, "failures": 0, "errors": 0, "skipped": 0},
+          {"total": 23, "failures": 0, "errors": 0, "skipped": 0},
+          {"total": 113, "failures": 0, "errors": 0, "skipped": 0},
+          {"total": 7, "failures": 0, "errors": 0, "skipped": 0},
+          {"total": 3, "failures": 0, "errors": 0, "skipped": 0},
+          {"total": 27, "failures": 0, "errors": 0, "skipped": 0},
+          {"total": 14745, "failures": 0, "errors": 0, "skipped": 14575}
+        ]
+      },
+      "log": {
+        "path": "04-full-reactor-verify.log",
+        "sha256": "c41876f163dacfd08a0eee8803bf9ed15c6f1bd5d9c0ddec0966f863de29c2fc",
+        "bytes": 789158,
+        "lines": 4368
+      }
+    }
+  ],
+  "coverageEvidence": {
+    "kind": "DERIVED_FROM_ALREADY_VALIDATED_CUCUMBER_CORRELATED_AGGREGATE_JACOCO_RUN",
+    "productionCommit": "dae061c2c85adb047db13c465d1973d9e08100cd",
+    "productionTree": "4954957be7f70b250bbe3a21ae85f18bc5fb13e1",
+    "productionBytecodeInputsUnchangedThroughSourceCommit": true,
+    "changedPathsAfterProductionCommit": [
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo008/acceptance/VanillaRepositoryStartupReconciliationSteps.java",
+      "src/test/resources/features/README.md",
+      "src/test/resources/features/repository-creation-and-browsing.feature"
+    ],
+    "productionOrPomPathsChangedAfterCoverage": 0,
+    "summaryPath": "coverage-summary.md",
+    "instructionCoverage": {
+      "candidate": "100%",
+      "reconciler": "100%",
+      "sqliteAdapter": "80.47%",
+      "lifecycle": "93.10%",
+      "threeChangedConfigurationMethods": "100%"
+    },
+    "branchCoverage": {
+      "sqliteAdapter": "56.25%",
+      "lifecycle": "50%"
+    },
+    "coverageRerunAtCurrentCommit": false
+  },
+  "sanitization": {
+    "reportPath": "sanitization-report.json",
+    "rawCurrentCommandCapturesRetained": false,
+    "normalizedInputLines": 6572,
+    "outputLines": 6572,
+    "projectRootReplacements": 231,
+    "mavenRepositoryReplacements": 3,
+    "mavenHomeReplacements": 4,
+    "privateHomeReplacements": 1,
+    "temporaryPathReplacements": 0,
+    "credentialValueRedactions": 0,
+    "ansiSequencesRemoved": 0,
+    "bareCarriageReturnsNormalized": 4,
+    "trailingWhitespaceCharactersRemoved": 689,
+    "postSanitizationScan": "PASS"
+  },
+  "manifestValidation": {
+    "manifestPath": "manifest.json",
+    "validatorPath": "validate-manifest.py",
+    "runs": 2,
+    "result": "PASS",
+    "validationReceiptsByteIdentical": true,
+    "bundleWidePostGenerationScan": "PASS"
+  },
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryUnavailableReason": "The harness supplied no tool-registry fingerprint variable or fingerprint interface",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_PERSISTENT_EVENT_STREAM",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_PERSISTENT_EVENT_STREAM",
+    "baseCommit": "e3336f08d71036b6bf03eab3101b234fd6d2469f",
+    "baseTree": "f345685541e374aec035803ab14262843f65e225",
+    "finalCommit": "e3336f08d71036b6bf03eab3101b234fd6d2469f",
+    "finalTree": "f345685541e374aec035803ab14262843f65e225",
+    "finalGitTreeExcludesUncommittedEvidenceFiles": true
+  },
+  "verificationCommands": [
+    "./mvnw -pl acceptance-tests -am test -Dtest=ReqRepo008AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+    "./mvnw test-compile -Dstyle.color=never",
+    "./mvnw -pl acceptance-tests -am test -Dtest=ReqRepo005AcceptanceTest,ReqRepo007AcceptanceTest,ReqRepo008AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite012AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+    "./mvnw verify -Dstyle.color=never",
+    "python3 validate-manifest.py",
+    "git diff --check with all bundle files staged, including force-staged ignored logs"
+  ],
+  "filesChanged": [
+    "docs/reports/req-repo-008-startup-reconciliation/README.md",
+    "docs/reports/req-repo-008-startup-reconciliation/01-focused-req-repo-008.log",
+    "docs/reports/req-repo-008-startup-reconciliation/02-combined-regression.log",
+    "docs/reports/req-repo-008-startup-reconciliation/03-test-compile.log",
+    "docs/reports/req-repo-008-startup-reconciliation/04-full-reactor-verify.log",
+    "docs/reports/req-repo-008-startup-reconciliation/coverage-summary.md",
+    "docs/reports/req-repo-008-startup-reconciliation/sanitization-report.json",
+    "docs/reports/req-repo-008-startup-reconciliation/acceptance-receipt.json",
+    "docs/reports/req-repo-008-startup-reconciliation/manifest.json",
+    "docs/reports/req-repo-008-startup-reconciliation/validate-manifest.py",
+    "docs/reports/req-repo-008-startup-reconciliation/manifest-validation-1.json",
+    "docs/reports/req-repo-008-startup-reconciliation/manifest-validation-2.json"
+  ],
+  "preEditHashes": {
+    "scope": "All files in filesChanged",
+    "status": "ABSENT_NEW_FILES"
+  },
+  "postEditHashes": {
+    "payloadAuthority": "manifest.json",
+    "selfReferentialExclusions": [
+      "manifest.json",
+      "manifest-validation-1.json",
+      "manifest-validation-2.json"
+    ],
+    "excludedFileHashes": "Reported in the final structured handoff"
+  },
+  "gitDiffCheck": {
+    "result": "PASS",
+    "ignoredLogsForceStaged": true,
+    "allBundleFilesUnstagedAfterCheck": true
+  },
+  "requirementsQualityReview": "PENDING_SEPARATE_INDEPENDENT_REVIEW",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "commitCreated": false
+}

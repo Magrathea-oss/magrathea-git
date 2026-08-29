@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "algorithm": {
+    "contentPolicy": "No line filtering or truncation",
+    "encoding": "UTF-8",
+    "lineEndings": "LF",
+    "ansiSequences": "Removed",
+    "trailingHorizontalWhitespace": "Removed per line",
+    "absoluteLocations": "Repository root and private dependency/home locations replaced with stable placeholders",
+    "temporaryAndDataLocations": "Recognized private locations replaced; none occurred in these captures",
+    "credentials": "Recognized credential values redacted; none occurred in these captures"
+  },
+  "logs": [
+    {
+      "path": "01-focused-req-repo-008.log",
+      "inputCaptureRetained": false,
+      "inputBytes": 59109,
+      "outputBytes": 57077,
+      "normalizedInputLines": 708,
+      "outputLines": 708,
+      "terminalLfRetained": true,
+      "transformations": {
+        "crlfNormalized": 0,
+        "bareCrNormalized": 1,
+        "ansiSequencesRemoved": 0,
+        "trailingWhitespaceLines": 167,
+        "trailingWhitespaceCharactersRemoved": 167,
+        "replacements": {
+          "projectRoot": 56,
+          "mavenRepository": 1,
+          "mavenHome": 1,
+          "privateHome": 0,
+          "temporaryPath": 0,
+          "credentialValue": 0
+        }
+      }
+    },
+    {
+      "path": "02-combined-regression.log",
+      "inputCaptureRetained": false,
+      "inputBytes": 116883,
+      "outputBytes": 114851,
+      "normalizedInputLines": 938,
+      "outputLines": 938,
+      "terminalLfRetained": true,
+      "transformations": {
+        "crlfNormalized": 0,
+        "bareCrNormalized": 1,
+        "ansiSequencesRemoved": 0,
+        "trailingWhitespaceLines": 167,
+        "trailingWhitespaceCharactersRemoved": 167,
+        "replacements": {
+          "projectRoot": 56,
+          "mavenRepository": 1,
+          "mavenHome": 1,
+          "privateHome": 0,
+          "temporaryPath": 0,
+          "credentialValue": 0
+        }
+      }
+    },
+    {
+      "path": "03-test-compile.log",
+      "inputCaptureRetained": false,
+      "inputBytes": 37374,
+      "outputBytes": 35382,
+      "normalizedInputLines": 558,
+      "outputLines": 558,
+      "terminalLfRetained": true,
+      "transformations": {
+        "crlfNormalized": 0,
+        "bareCrNormalized": 1,
+        "ansiSequencesRemoved": 0,
+        "trailingWhitespaceLines": 138,
+        "trailingWhitespaceCharactersRemoved": 138,
+        "replacements": {
+          "projectRoot": 56,
+          "mavenRepository": 0,
+          "mavenHome": 1,
+          "privateHome": 0,
+          "temporaryPath": 0,
+          "credentialValue": 0
+        }
+      }
+    },
+    {
+      "path": "04-full-reactor-verify.log",
+      "inputCaptureRetained": false,
+      "inputBytes": 791471,
+      "outputBytes": 789158,
+      "normalizedInputLines": 4368,
+      "outputLines": 4368,
+      "terminalLfRetained": true,
+      "transformations": {
+        "crlfNormalized": 0,
+        "bareCrNormalized": 1,
+        "ansiSequencesRemoved": 0,
+        "trailingWhitespaceLines": 217,
+        "trailingWhitespaceCharactersRemoved": 217,
+        "replacements": {
+          "projectRoot": 63,
+          "mavenRepository": 1,
+          "mavenHome": 1,
+          "privateHome": 1,
+          "temporaryPath": 0,
+          "credentialValue": 0
+        }
+      }
+    }
+  ],
+  "totals": {
+    "inputBytes": 1004837,
+    "outputBytes": 996468,
+    "normalizedInputLines": 6572,
+    "outputLines": 6572,
+    "crlfNormalized": 0,
+    "bareCrNormalized": 4,
+    "ansiSequencesRemoved": 0,
+    "trailingWhitespaceLines": 689,
+    "trailingWhitespaceCharactersRemoved": 689,
+    "replacements": {
+      "projectRoot": 231,
+      "mavenRepository": 3,
+      "mavenHome": 4,
+      "privateHome": 1,
+      "temporaryPath": 0,
+      "credentialValue": 0
+    }
+  },
+  "postSanitizationScan": {
+    "filesScanned": 4,
+    "privateHomePathPrefixFindings": 0,
+    "temporaryRootPathPrefixFindings": 0,
+    "credentialValueFindings": 0,
+    "ansiFindings": 0,
+    "carriageReturnFindings": 0,
+    "trailingWhitespaceFindings": 0
+  }
+}

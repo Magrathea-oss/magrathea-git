@@ -1,0 +1,708 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:<MAVEN_HOME>/wrapper/dists/apache-maven-3.9.11/a2d47e15/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] Magrathea Git                                                      [pom]
+[INFO] Magrathea Git :: identity-access-domain                            [jar]
+[INFO] Magrathea Git :: identity-access-reactive-repository-application   [jar]
+[INFO] Magrathea Git :: identity-access-reactive-application              [jar]
+[INFO] Magrathea Git :: identity-access-reactive-infrastructure           [jar]
+[INFO] Magrathea Git :: namespace-catalog-domain                          [jar]
+[INFO] Magrathea Git :: namespace-catalog-reactive-repository-application [jar]
+[INFO] Magrathea Git :: namespace-catalog-reactive-application            [jar]
+[INFO] Magrathea Git :: namespace-catalog-reactive-infrastructure         [jar]
+[INFO] Magrathea Git :: git-repository-domain                             [jar]
+[INFO] Magrathea Git :: git-repository-reactive-repository-application    [jar]
+[INFO] Magrathea Git :: git-repository-reactive-application               [jar]
+[INFO] Magrathea Git :: git-repository-reactive-infrastructure            [jar]
+[INFO] Magrathea Git :: repository-governance-domain                      [jar]
+[INFO] repository-governance-reactive-repository-application              [jar]
+[INFO] repository-governance-reactive-application                         [jar]
+[INFO] repository-governance-reactive-infrastructure                      [jar]
+[INFO] Magrathea Git :: code-review-domain                                [jar]
+[INFO] Magrathea Git :: code-review-reactive-repository-application       [jar]
+[INFO] Magrathea Git :: code-review-reactive-application                  [jar]
+[INFO] Magrathea Git :: code-review-reactive-infrastructure               [jar]
+[INFO] Magrathea Git :: ssh-transport-reactive-application                [jar]
+[INFO] Magrathea Git :: ssh-transport-reactive-infrastructure             [jar]
+[INFO] Magrathea Git :: web-experience-adapter                            [jar]
+[INFO] Magrathea Git :: bootstrap-application                             [jar]
+[INFO] Magrathea Git :: acceptance-tests                                  [jar]
+[INFO]
+[INFO] --------------< works.magrathea.git:magrathea-git-parent >--------------
+[INFO] Building Magrathea Git 0.1.0-SNAPSHOT                             [1/26]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] -------------< works.magrathea.git:identity-access-domain >-------------
+[INFO] Building Magrathea Git :: identity-access-domain 0.1.0-SNAPSHOT   [2/26]
+[INFO]   from identity-access-domain/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ identity-access-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-domain/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ identity-access-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ identity-access-domain ---
+[INFO] javaspec: generated support for 4 specification(s) in <PROJECT_ROOT>/identity-access-domain/target/generated-sources/javaspec.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ identity-access-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-domain/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ identity-access-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ identity-access-domain ---
+[INFO]
+[INFO] --< works.magrathea.git:identity-access-reactive-repository-application >--
+[INFO] Building Magrathea Git :: identity-access-reactive-repository-application 0.1.0-SNAPSHOT [3/26]
+[INFO]   from identity-access-reactive-repository-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ identity-access-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-reactive-repository-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ identity-access-reactive-repository-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ identity-access-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-reactive-repository-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ identity-access-reactive-repository-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ identity-access-reactive-repository-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ------< works.magrathea.git:identity-access-reactive-application >------
+[INFO] Building Magrathea Git :: identity-access-reactive-application 0.1.0-SNAPSHOT [4/26]
+[INFO]   from identity-access-reactive-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ identity-access-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-reactive-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ identity-access-reactive-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ identity-access-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-reactive-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ identity-access-reactive-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ identity-access-reactive-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ----< works.magrathea.git:identity-access-reactive-infrastructure >-----
+[INFO] Building Magrathea Git :: identity-access-reactive-infrastructure 0.1.0-SNAPSHOT [5/26]
+[INFO]   from identity-access-reactive-infrastructure/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ identity-access-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-reactive-infrastructure/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ identity-access-reactive-infrastructure ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ identity-access-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-reactive-infrastructure/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ identity-access-reactive-infrastructure ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ identity-access-reactive-infrastructure ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ------------< works.magrathea.git:namespace-catalog-domain >------------
+[INFO] Building Magrathea Git :: namespace-catalog-domain 0.1.0-SNAPSHOT [6/26]
+[INFO]   from namespace-catalog-domain/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ namespace-catalog-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-domain/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ namespace-catalog-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ namespace-catalog-domain ---
+[INFO] javaspec: generated support for 9 specification(s) in <PROJECT_ROOT>/namespace-catalog-domain/target/generated-sources/javaspec.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ namespace-catalog-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-domain/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ namespace-catalog-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ namespace-catalog-domain ---
+[INFO]
+[INFO] --< works.magrathea.git:namespace-catalog-reactive-repository-application >--
+[INFO] Building Magrathea Git :: namespace-catalog-reactive-repository-application 0.1.0-SNAPSHOT [7/26]
+[INFO]   from namespace-catalog-reactive-repository-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ namespace-catalog-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-reactive-repository-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ namespace-catalog-reactive-repository-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ namespace-catalog-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-reactive-repository-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ namespace-catalog-reactive-repository-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ namespace-catalog-reactive-repository-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] -----< works.magrathea.git:namespace-catalog-reactive-application >-----
+[INFO] Building Magrathea Git :: namespace-catalog-reactive-application 0.1.0-SNAPSHOT [8/26]
+[INFO]   from namespace-catalog-reactive-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ namespace-catalog-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-reactive-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ namespace-catalog-reactive-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ namespace-catalog-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-reactive-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ namespace-catalog-reactive-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ namespace-catalog-reactive-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ---< works.magrathea.git:namespace-catalog-reactive-infrastructure >----
+[INFO] Building Magrathea Git :: namespace-catalog-reactive-infrastructure 0.1.0-SNAPSHOT [9/26]
+[INFO]   from namespace-catalog-reactive-infrastructure/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ namespace-catalog-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-reactive-infrastructure/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ namespace-catalog-reactive-infrastructure ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ namespace-catalog-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-reactive-infrastructure/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ namespace-catalog-reactive-infrastructure ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ namespace-catalog-reactive-infrastructure ---
+[INFO] No tests to run.
+[INFO]
+[INFO] -------------< works.magrathea.git:git-repository-domain >--------------
+[INFO] Building Magrathea Git :: git-repository-domain 0.1.0-SNAPSHOT   [10/26]
+[INFO]   from git-repository-domain/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ git-repository-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-domain/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ git-repository-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ git-repository-domain ---
+[INFO] javaspec: no specifications found for generation in <PROJECT_ROOT>/git-repository-domain/src/test/java.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ git-repository-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-domain/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ git-repository-domain ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ git-repository-domain ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --< works.magrathea.git:git-repository-reactive-repository-application >--
+[INFO] Building Magrathea Git :: git-repository-reactive-repository-application 0.1.0-SNAPSHOT [11/26]
+[INFO]   from git-repository-reactive-repository-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ git-repository-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-reactive-repository-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ git-repository-reactive-repository-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ git-repository-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-reactive-repository-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ git-repository-reactive-repository-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ git-repository-reactive-repository-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ------< works.magrathea.git:git-repository-reactive-application >-------
+[INFO] Building Magrathea Git :: git-repository-reactive-application 0.1.0-SNAPSHOT [12/26]
+[INFO]   from git-repository-reactive-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ git-repository-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-reactive-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ git-repository-reactive-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ git-repository-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-reactive-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ git-repository-reactive-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ git-repository-reactive-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] -----< works.magrathea.git:git-repository-reactive-infrastructure >-----
+[INFO] Building Magrathea Git :: git-repository-reactive-infrastructure 0.1.0-SNAPSHOT [13/26]
+[INFO]   from git-repository-reactive-infrastructure/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ git-repository-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-reactive-infrastructure/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ git-repository-reactive-infrastructure ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ git-repository-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-reactive-infrastructure/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ git-repository-reactive-infrastructure ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ git-repository-reactive-infrastructure ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ----------< works.magrathea.git:repository-governance-domain >----------
+[INFO] Building Magrathea Git :: repository-governance-domain 0.1.0-SNAPSHOT [14/26]
+[INFO]   from repository-governance-domain/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ repository-governance-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/repository-governance-domain/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ repository-governance-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ repository-governance-domain ---
+[INFO] javaspec: generated support for 22 specification(s) in <PROJECT_ROOT>/repository-governance-domain/target/generated-sources/javaspec.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ repository-governance-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/repository-governance-domain/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ repository-governance-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ repository-governance-domain ---
+[INFO]
+[INFO] --< works.magrathea.git:repository-governance-reactive-repository-application >--
+[INFO] Building repository-governance-reactive-repository-application 0.1.0-SNAPSHOT [15/26]
+[INFO]   from repository-governance-reactive-repository-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ repository-governance-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/repository-governance-reactive-repository-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ repository-governance-reactive-repository-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ repository-governance-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/repository-governance-reactive-repository-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ repository-governance-reactive-repository-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ repository-governance-reactive-repository-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ---< works.magrathea.git:repository-governance-reactive-application >---
+[INFO] Building repository-governance-reactive-application 0.1.0-SNAPSHOT [16/26]
+[INFO]   from repository-governance-reactive-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ repository-governance-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/repository-governance-reactive-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ repository-governance-reactive-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ repository-governance-reactive-application ---
+[INFO] javaspec: generated support for 1 specification(s) in <PROJECT_ROOT>/repository-governance-reactive-application/target/generated-sources/javaspec.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ repository-governance-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/repository-governance-reactive-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ repository-governance-reactive-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ repository-governance-reactive-application ---
+[INFO]
+[INFO] --< works.magrathea.git:repository-governance-reactive-infrastructure >--
+[INFO] Building repository-governance-reactive-infrastructure 0.1.0-SNAPSHOT [17/26]
+[INFO]   from repository-governance-reactive-infrastructure/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ repository-governance-reactive-infrastructure ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ repository-governance-reactive-infrastructure ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ repository-governance-reactive-infrastructure ---
+[INFO] javaspec: generated support for 1 specification(s) in <PROJECT_ROOT>/repository-governance-reactive-infrastructure/target/generated-sources/javaspec.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ repository-governance-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/repository-governance-reactive-infrastructure/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ repository-governance-reactive-infrastructure ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ repository-governance-reactive-infrastructure ---
+[INFO]
+[INFO] ---------------< works.magrathea.git:code-review-domain >---------------
+[INFO] Building Magrathea Git :: code-review-domain 0.1.0-SNAPSHOT      [18/26]
+[INFO]   from code-review-domain/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ code-review-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-domain/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ code-review-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ code-review-domain ---
+[INFO] javaspec: generated support for 4 specification(s) in <PROJECT_ROOT>/code-review-domain/target/generated-sources/javaspec.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ code-review-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-domain/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ code-review-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ code-review-domain ---
+[INFO]
+[INFO] --< works.magrathea.git:code-review-reactive-repository-application >---
+[INFO] Building Magrathea Git :: code-review-reactive-repository-application 0.1.0-SNAPSHOT [19/26]
+[INFO]   from code-review-reactive-repository-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ code-review-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-reactive-repository-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ code-review-reactive-repository-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ code-review-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-reactive-repository-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ code-review-reactive-repository-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ code-review-reactive-repository-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --------< works.magrathea.git:code-review-reactive-application >--------
+[INFO] Building Magrathea Git :: code-review-reactive-application 0.1.0-SNAPSHOT [20/26]
+[INFO]   from code-review-reactive-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ code-review-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-reactive-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ code-review-reactive-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ code-review-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-reactive-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ code-review-reactive-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ code-review-reactive-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ------< works.magrathea.git:code-review-reactive-infrastructure >-------
+[INFO] Building Magrathea Git :: code-review-reactive-infrastructure 0.1.0-SNAPSHOT [21/26]
+[INFO]   from code-review-reactive-infrastructure/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ code-review-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-reactive-infrastructure/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ code-review-reactive-infrastructure ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ code-review-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-reactive-infrastructure/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ code-review-reactive-infrastructure ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ code-review-reactive-infrastructure ---
+[INFO] No tests to run.
+[INFO]
+[INFO] -------< works.magrathea.git:ssh-transport-reactive-application >-------
+[INFO] Building Magrathea Git :: ssh-transport-reactive-application 0.1.0-SNAPSHOT [22/26]
+[INFO]   from ssh-transport-reactive-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ssh-transport-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/ssh-transport-reactive-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ ssh-transport-reactive-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ssh-transport-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/ssh-transport-reactive-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ ssh-transport-reactive-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ ssh-transport-reactive-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] -----< works.magrathea.git:ssh-transport-reactive-infrastructure >------
+[INFO] Building Magrathea Git :: ssh-transport-reactive-infrastructure 0.1.0-SNAPSHOT [23/26]
+[INFO]   from ssh-transport-reactive-infrastructure/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ssh-transport-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/ssh-transport-reactive-infrastructure/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ ssh-transport-reactive-infrastructure ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ssh-transport-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/ssh-transport-reactive-infrastructure/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ ssh-transport-reactive-infrastructure ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ ssh-transport-reactive-infrastructure ---
+[INFO] No tests to run.
+[INFO]
+[INFO] -------------< works.magrathea.git:web-experience-adapter >-------------
+[INFO] Building Magrathea Git :: web-experience-adapter 0.1.0-SNAPSHOT  [24/26]
+[INFO]   from web-experience-adapter/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- exec:3.6.3:exec (install-graphical-web-dependencies) @ web-experience-adapter ---
+
+added 46 packages in 363ms
+[INFO]
+[INFO] --- exec:3.6.3:exec (build-graphical-web) @ web-experience-adapter ---
+
+> @magrathea-git/graphical-web@0.1.0 build
+> vite build && npm run verify:icon-build
+
+vite v8.1.4 building client environment for production...
+
+transforming...✓ 20 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  2.82 kB │ gzip:  0.92 kB
+dist/assets/index-RRphaBW6.css  35.91 kB │ gzip:  7.33 kB
+dist/assets/index-B7Bd-WqB.js   86.45 kB │ gzip: 23.81 kB
+
+✓ built in 39ms
+
+> @magrathea-git/graphical-web@0.1.0 verify:icon-build
+> node scripts/verify-icon-build.mjs
+
+PASS emitted icon inventory: 14 assets (3 authorized Semantic Icons, 11 original Magrathea icons) plus manifest
+PASS emitted manifest SHA-256 bbda2ac16f129812db387d88820a31a940e3fdb132f31a07221245e3a3ccf147
+PASS emitted icon inventory SHA-256 35f6938f8272a248e8369052016661b0e574fe1cc8c3e323d8e75ad6cea3d051
+PASS emitted path policy scanned 20 CSS/HTML/JS/JSON/SVG files
+PASS retained bytes and approved V8 chevron provenance match production output
+PASS removed repository reread artwork is absent from production output
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ web-experience-adapter ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/web-experience-adapter/src/main/resources
+[INFO]
+[INFO] --- exec:3.6.3:exec (stage-graphical-web) @ web-experience-adapter ---
+
+> @magrathea-git/graphical-web@0.1.0 package:static
+> node scripts/copy-dist.mjs
+
+copied <PROJECT_ROOT>/graphical-web-frontend/dist -> <PROJECT_ROOT>/web-experience-adapter/target/classes/graphical-web
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ web-experience-adapter ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ web-experience-adapter ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/web-experience-adapter/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ web-experience-adapter ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ web-experience-adapter ---
+[INFO] No tests to run.
+[INFO]
+[INFO] -------------< works.magrathea.git:bootstrap-application >--------------
+[INFO] Building Magrathea Git :: bootstrap-application 0.1.0-SNAPSHOT   [25/26]
+[INFO]   from bootstrap-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ bootstrap-application ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ bootstrap-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ bootstrap-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/bootstrap-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ bootstrap-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ bootstrap-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ----------------< works.magrathea.git:acceptance-tests >----------------
+[INFO] Building Magrathea Git :: acceptance-tests 0.1.0-SNAPSHOT        [26/26]
+[INFO]   from acceptance-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ acceptance-tests ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/acceptance-tests/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ acceptance-tests ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ acceptance-tests ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] Copying 22 resources from ../src/test/resources to target/test-classes
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ acceptance-tests ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ acceptance-tests ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running works.magrathea.git.acceptance.ReqRepo008AcceptanceTest
+
+@UC-REPOSITORY-COLLABORATION @REQ-REPO-008 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: Automatically complete one pending VANILLA creation after application-context reconstruction                                                                                                                                                                       # classpath:features/repository-creation-and-browsing.feature:80
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:<MAVEN_REPOSITORY>/org/xerial/sqlite-jdbc/3.50.3.0/sqlite-jdbc-3.50.3.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+  ✔ Given a first fully production-wired application context opens a fresh real file-backed SQLite database and an initially empty real hosted-storage root                                                                                                                  # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.openFirstProductionContext()
+  ✔ And through that context REQ-SQLITE-011 has committed exactly this online VANILLA begin state at revision 1                                                                                                                                                              # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.commitExactBeginState(io.cucumber.datatable.DataTable)
+      | durable record                   | exact committed state                                                                                                                                                                                          |
+      | Repository aggregate             | RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"; parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"; RepositoryName "road-runner"; RepositoryKind "VANILLA"; RepositoryState "RECOVERY_REQUIRED"        |
+      | stable sibling reservation       | the same parent GroupId and exact name reserved for owner type "REPOSITORY" and the same RepositoryId                                                                                                          |
+      | creator direct Repository grants | principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d" has exactly "REPOSITORY_READ" and "REPOSITORY_PUSH" for the same RepositoryId                                                                              |
+      | creation WAL                     | canonical idempotency key "2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4"; contract version 1; RepositoryKind "VANILLA"; status "INTENT"; result RepositoryState "RECOVERY_REQUIRED"; revision 1; blocked reason absent |
+  ✔ And current Identity and Access state authorizes retained principal "86bbc59a-fdb8-47f7-9254-ece0389a637d" for "CREATE_REPOSITORY" against retained stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d"                                                         # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.authorizeRetainedPrincipal(java.lang.String,java.lang.String,java.lang.String)
+  ✔ And a controlled acceptance fault is armed only after trusted hosted-Git verification returns and before any SQLite completion transaction begins                                                                                                                        # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.armControlledFault()
+  ✔ When the first context delegates canonical idempotency key "2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4" to the existing REQ-REPO-005 online completion path                                                                                                                    # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.delegateFirstCompletion(java.lang.String)
+  ✔ Then the retained principal is reauthorized for current "CREATE_REPOSITORY" against the retained stable parent immediately before Git collaboration                                                                                                                      # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireFirstAuthorizationBeforeGit(java.lang.String)
+  ✔ And the Namespace-owned Git anti-corruption layer passes only retained RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" to the real JGit adapter                                                                                                                      # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireFirstUuidOnlyGitBoundary(java.lang.String)
+  ✔ And that adapter provisions and verifies the exact compatible UUID-addressed repository at derived directory "YzBhODAxMmUtN2Y0Yi00ZDNhLTllNjItMWI1YzhmMDdhNGQ5.git" under the configured hosted-storage root according to the established REQ-REPO-005 contract          # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireFirstCompatibleHostedRepository(java.lang.String)
+  ✔ And the controlled fault terminates completion after that verification and before the completion transaction                                                                                                                                                             # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireControlledFaultBoundary()
+  ✔ And no READY result or onNext signal is emitted                                                                                                                                                                                                                          # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireNoFirstReadySignal()
+  ✔ And the real SQLite database retains exactly the preceding aggregate, reservation, grant pair, and INTENT WAL values and counts, with no READY aggregate or COMPLETED WAL state                                                                                          # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireRecoveryStateRetained()
+  ✔ When the first fully production-wired application context is closed                                                                                                                                                                                                      # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.closeFirstProductionContext()
+  ✔ Then every application, port, adapter, scheduler, and lifecycle instance owned by that first context is discarded                                                                                                                                                        # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireFirstContextDiscarded()
+  ✔ When a fresh fully production-wired application context opens the same SQLite database file and the same hosted-storage root                                                                                                                                             # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.openFreshProductionContext()
+  ✔ Then no first-context object, cached result, in-memory queue, route, or raw filesystem path acts as recovery authority                                                                                                                                                   # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireOnlyDurableRecoveryAuthority()
+  ✔ And the production Bootstrap startup lifecycle automatically triggers one cold Namespace Catalog reconciler and owns its sole runtime subscription                                                                                                                       # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireAutomaticStartupLifecycle()
+  ✔ And application code neither subscribes nor blocks, and the reconciliation chain preserves 0..1 `Mono` cardinality                                                                                                                                                       # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireColdMonoApplicationChain()
+  ✔ And the production SQLite discovery adapter uses the existing reconciliation index, deterministic ordering, and LIMIT 1 to return at most one immutable candidate                                                                                                        # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireBoundedIndexedDiscovery()
+  ✔ And for this state that 0..1 `Mono` emits exactly one candidate containing only canonical idempotency key "2d6f1c8a-23e4-4a5b-8c6d-7e8f9012a3b4", selected by this exact contract                                                                                        # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireExactCandidate(java.lang.String,io.cucumber.datatable.DataTable)
+      | candidate predicate    | exact required value |
+      | contract version       | 1                    |
+      | RepositoryKind         | VANILLA              |
+      | WAL status             | INTENT               |
+      | result RepositoryState | RECOVERY_REQUIRED    |
+      | monotonic revision     | 1                    |
+      | blocked reason         | absent               |
+  ✔ And the candidate exposes no principal, parent, route, grant provenance, raw filesystem path, SQL detail, or duplicate retained-intent snapshot                                                                                                                          # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireKeyOnlyCandidate()
+  ✔ When the startup reconciler delegates that discovered key exactly once to the existing REQ-REPO-005 online completion path                                                                                                                                               # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireOneCompletionDelegation()
+  ✔ Then that completion path reloads and matches the same retained intent, aggregate, reservation, and grant pair under the established REQ-SQLITE-011 and REQ-REPO-005 contracts                                                                                           # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireReloadedRetainedState()
+  ✔ And it reauthorizes retained principal "86bbc59a-fdb8-47f7-9254-ece0389a637d" for current "CREATE_REPOSITORY" against retained stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" immediately before Git collaboration                                         # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireFreshAuthorizationBeforeGit(java.lang.String,java.lang.String,java.lang.String)
+  ✔ And only retained RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9" crosses the UUID-only Git boundary                                                                                                                                                                 # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireFreshUuidOnlyGitBoundary(java.lang.String)
+  ✔ And the real JGit adapter verifies the same already present compatible repository without provisioning a second directory or changing its refs or objects                                                                                                                # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireExistingGitUnchanged()
+  ✔ And the completion path reauthorizes the same retained principal again for current "CREATE_REPOSITORY" against the same retained stable parent immediately before SQLite completion                                                                                      # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireFreshAuthorizationBeforeCompletion(java.lang.String)
+  ✔ And one short SQLite writer transaction atomically commits only these changes to the same durable identities                                                                                                                                                             # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireAtomicReadyCommit(io.cucumber.datatable.DataTable)
+      | durable record       | exact committed change                                                                                                                          |
+      | Repository aggregate | the same aggregate changes from "RECOVERY_REQUIRED" to "READY" while every identity and immutable fact remains unchanged                        |
+      | creation WAL         | the same row changes from "INTENT" to "COMPLETED", its result changes from "RECOVERY_REQUIRED" to "READY", and its revision changes from 1 to 2 |
+  ✔ And no completion result is emitted before that transaction commits                                                                                                                                                                                                      # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireNoPreCommitResult()
+  ✔ And only after commit exactly one result with outcome "READY" is emitted for the same RepositoryId, parent GroupId, exact RepositoryName, RepositoryKind, and canonical route "engineering/platform/road-runner"                                                         # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireOneExactReadyResult(java.lang.String,java.lang.String)
+  ✔ And across the failed first completion and startup reconciliation the durable and hosted authorities contain exactly these totals                                                                                                                                        # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireExactTotals(io.cucumber.datatable.DataTable)
+      | retained authority or effect               | exact total                                            |
+      | Repository aggregate                       | 1; the same RepositoryId in READY                      |
+      | stable sibling reservation                 | 1; the same parent, name, owner type, and RepositoryId |
+      | creator direct Repository grants           | 2; the same READ and PUSH pair                         |
+      | VANILLA creation WAL                       | 1; the same key at COMPLETED and READY revision 2      |
+      | UUID-addressed hosted repository directory | 1; the same derived directory                          |
+      | READY post-commit result                   | 1                                                      |
+  ✔ And startup reconciliation performs zero RepositoryId allocation, begin transaction, reservation insert, grant write, WAL insert, second Git provisioning or Git mutation, governance query or write, and legacy write                                                   # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireNoDuplicateEffects()
+  ✔ And no catalog_repository, route-keyed namespace_sibling_reservation, vanilla_repository_provisioning, or repository_governance_metadata row is created or changed                                                                                                       # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireNoExcludedPersistenceChange()
+  ✔ And within this startup boundary empty discovery completes the 0..1 Mono without mutation, and the controlled post-Git completion failure terminates without a false READY result                                                                                        # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireEmptyAndFailClosedBoundaries()
+  ✔ And detailed empty-discovery, authorization-denial, retained-intent mismatch, aggregate mismatch, reservation mismatch, grant mismatch, hosted-storage mismatch, blocked or corrupt row, incompatible-storage, and completion-failure matrices remain later requirements # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireNegativeMatricesExcluded()
+  ✔ And this scenario proves application-context reconstruction only, not a separate JVM, process, packaged application, container, crash, or deployment restart                                                                                                             # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireContextReconstructionClaimOnly()
+  ✔ And scheduled or multi-intent reconciliation, polling, batching, backoff, public REST or HAL, browser behavior, live-socket validation, changed-principal or changed-parent variants, new security semantics, and release claims are not exercised or inferred           # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireRemainingScopeExcluded()
+
+1 scenarios (1 passed)
+37 steps (37 passed)
+0m 6.543s
+[WARNING] Tests run: 216, Failures: 0, Errors: 0, Skipped: 215, Time elapsed: 6.585 s -- in works.magrathea.git.acceptance.ReqRepo008AcceptanceTest
+[INFO]
+[INFO] Results:
+[INFO]
+[WARNING] Tests run: 134, Failures: 0, Errors: 0, Skipped: 133
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Magrathea Git 0.1.0-SNAPSHOT:
+[INFO]
+[INFO] Magrathea Git ...................................... SUCCESS [  0.001 s]
+[INFO] Magrathea Git :: identity-access-domain ............ SUCCESS [  0.392 s]
+[INFO] Magrathea Git :: identity-access-reactive-repository-application SUCCESS [  0.015 s]
+[INFO] Magrathea Git :: identity-access-reactive-application SUCCESS [  0.013 s]
+[INFO] Magrathea Git :: identity-access-reactive-infrastructure SUCCESS [  0.029 s]
+[INFO] Magrathea Git :: namespace-catalog-domain .......... SUCCESS [  0.057 s]
+[INFO] Magrathea Git :: namespace-catalog-reactive-repository-application SUCCESS [  0.010 s]
+[INFO] Magrathea Git :: namespace-catalog-reactive-application SUCCESS [  0.009 s]
+[INFO] Magrathea Git :: namespace-catalog-reactive-infrastructure SUCCESS [  0.015 s]
+[INFO] Magrathea Git :: git-repository-domain ............. SUCCESS [  0.007 s]
+[INFO] Magrathea Git :: git-repository-reactive-repository-application SUCCESS [  0.007 s]
+[INFO] Magrathea Git :: git-repository-reactive-application SUCCESS [  0.016 s]
+[INFO] Magrathea Git :: git-repository-reactive-infrastructure SUCCESS [  0.022 s]
+[INFO] Magrathea Git :: repository-governance-domain ...... SUCCESS [  0.160 s]
+[INFO] repository-governance-reactive-repository-application SUCCESS [  0.012 s]
+[INFO] repository-governance-reactive-application ......... SUCCESS [  0.023 s]
+[INFO] repository-governance-reactive-infrastructure ...... SUCCESS [  0.035 s]
+[INFO] Magrathea Git :: code-review-domain ................ SUCCESS [  0.018 s]
+[INFO] Magrathea Git :: code-review-reactive-repository-application SUCCESS [  0.007 s]
+[INFO] Magrathea Git :: code-review-reactive-application .. SUCCESS [  0.008 s]
+[INFO] Magrathea Git :: code-review-reactive-infrastructure SUCCESS [  0.009 s]
+[INFO] Magrathea Git :: ssh-transport-reactive-application  SUCCESS [  0.006 s]
+[INFO] Magrathea Git :: ssh-transport-reactive-infrastructure SUCCESS [  0.017 s]
+[INFO] Magrathea Git :: web-experience-adapter ............ SUCCESS [  0.912 s]
+[INFO] Magrathea Git :: bootstrap-application ............. SUCCESS [  0.028 s]
+[INFO] Magrathea Git :: acceptance-tests .................. SUCCESS [  7.171 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.170 s
+[INFO] Finished at: 2026-08-29T16:33:05+02:00
+[INFO] ------------------------------------------------------------------------

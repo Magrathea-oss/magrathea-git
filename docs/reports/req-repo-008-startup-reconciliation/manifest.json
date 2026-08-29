@@ -1,0 +1,75 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "entries": [
+    {
+      "bytes": 57077,
+      "lines": 708,
+      "path": "01-focused-req-repo-008.log",
+      "sha256": "40bfdea597afe67b3306d8533168574c9cb8a3ce0d517c9f0433a34c6d7233a9"
+    },
+    {
+      "bytes": 114851,
+      "lines": 938,
+      "path": "02-combined-regression.log",
+      "sha256": "57f5a5aec3853e939edc682edf0851f6d8ffff0072ecdfecbd0e0f1f9d503fce"
+    },
+    {
+      "bytes": 35382,
+      "lines": 558,
+      "path": "03-test-compile.log",
+      "sha256": "722aa7898e5b22a9479205bb61f10a2c3a9c53c2fa656ade24f2d5d4c2a106f8"
+    },
+    {
+      "bytes": 789158,
+      "lines": 4368,
+      "path": "04-full-reactor-verify.log",
+      "sha256": "c41876f163dacfd08a0eee8803bf9ed15c6f1bd5d9c0ddec0966f863de29c2fc"
+    },
+    {
+      "bytes": 5887,
+      "lines": 57,
+      "path": "README.md",
+      "sha256": "6d094a88db1fbed932f8596558ecb769fd0e8f356115747f423714c116d63796"
+    },
+    {
+      "bytes": 12461,
+      "lines": 273,
+      "path": "acceptance-receipt.json",
+      "sha256": "84fb7f49d9c9af5afb585aef564509650844af3ea71274ce2288e6537017cbf0"
+    },
+    {
+      "bytes": 3750,
+      "lines": 47,
+      "path": "coverage-summary.md",
+      "sha256": "cb71d081e5f64df0fb8da1907b719362f6f11bcf8d8cce168c10728f34a7e07a"
+    },
+    {
+      "bytes": 4028,
+      "lines": 139,
+      "path": "sanitization-report.json",
+      "sha256": "1b4323d8b6c25a6af2c942a823b623070145fa15026371addc1bba1819b46911"
+    },
+    {
+      "bytes": 5229,
+      "lines": 140,
+      "path": "validate-manifest.py",
+      "sha256": "fcd1721cde5d0ec0aed207df40280023c4bd094dcc7a3c1b0cbd4530df100c68"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "manifestScope": "Hash, byte, and LF-line inventory for immutable evidence payload files",
+  "schemaVersion": 1,
+  "source": {
+    "commit": "e3336f08d71036b6bf03eab3101b234fd6d2469f",
+    "featureSha256": "c74be19636e8301eec7649365d7be007b7f660b9c8351012f92512e9ff0026a5",
+    "tree": "f345685541e374aec035803ab14262843f65e225"
+  }
+}

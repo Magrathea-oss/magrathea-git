@@ -1,0 +1,14 @@
+{
+  "entriesDigest": "d95001ede54ebc24a539249e213aecf65be0c70c0c267416f8de80db621da5e0",
+  "entryCount": 9,
+  "manifestPath": "manifest.json",
+  "manifestSha256": "68eb6abc3f64a9964ca387bd4cbba389b7119d7b00cc71365558990f6398c547",
+  "result": "PASS",
+  "sanitizationScan": {
+    "filesScanned": 10,
+    "findingCount": 0,
+    "result": "PASS"
+  },
+  "schemaVersion": 1,
+  "violations": []
+}
